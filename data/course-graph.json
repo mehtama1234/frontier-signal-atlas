@@ -1,13 +1,13 @@
 {
   "repo_count": 14,
-  "total_packets": 409,
+  "total_packets": 415,
   "limit_counts": {
-    "boundary_constraint": 134,
-    "feedback_or_delay": 38,
-    "incentive_or_proxy_gap": 32,
-    "information": 145,
+    "boundary_constraint": 136,
+    "feedback_or_delay": 39,
+    "incentive_or_proxy_gap": 33,
+    "information": 146,
     "sample_support": 29,
-    "waiting_or_movement": 31
+    "waiting_or_movement": 32
   },
   "repos": [
     {
@@ -63,7 +63,7 @@
     {
       "repo": "stanford-cs146s-modern-software-dev-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packets_harvested": 15
+      "packets_harvested": 21
     },
     {
       "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
@@ -3418,6 +3418,17 @@
     {
       "repo": "stanford-cs146s-modern-software-dev-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json",
+      "id": "course_concept:agentic-supply-chain-sandboxing-governance",
+      "title": "Agentic Supply-Chain Security: MCP Tool Poisoning, Rug Pulls & MicroVM Sandboxing",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
       "packet_path": "analysis/why-ladder/ai-security-scanning-false-positive-trap.json",
       "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/ai-security-scanning-false-positive-trap.json",
       "id": "course_concept:ai-security-scanning-false-positive-trap",
@@ -3440,11 +3451,33 @@
     {
       "repo": "stanford-cs146s-modern-software-dev-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json",
+      "id": "course_concept:coding-agent-inference-cache-speculative-economics",
+      "title": "Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
       "packet_path": "analysis/why-ladder/coding-agent-loop-and-trace-dissection.json",
       "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-agent-loop-and-trace-dissection.json",
       "id": "course_concept:coding-agent-loop-and-trace-dissection",
       "title": "Coding Agent Loop & HTTP Trace Dissection",
       "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/coding-evals-contamination-private-benchmarks.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json",
+      "id": "course_concept:coding-evals-contamination-private-benchmarks",
+      "title": "Coding Evals, Benchmark Contamination & Private Repo Regression Suites",
+      "fundamental_limit": "incentive_or_proxy_gap",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
     },
@@ -3473,6 +3506,17 @@
     {
       "repo": "stanford-cs146s-modern-software-dev-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json",
+      "id": "course_concept:formal-verification-types-neuro-symbolic-code",
+      "title": "Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding)",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
       "packet_path": "analysis/why-ladder/four-context-failure-modes.json",
       "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/four-context-failure-modes.json",
       "id": "course_concept:four-context-failure-modes",
@@ -3495,6 +3539,17 @@
     {
       "repo": "stanford-cs146s-modern-software-dev-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json",
+      "id": "course_concept:large-scale-legacy-migration-codebase-indexing",
+      "title": "Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
       "packet_path": "analysis/why-ladder/loop-engineering-feedback-cages.json",
       "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/loop-engineering-feedback-cages.json",
       "id": "course_concept:loop-engineering-feedback-cages",
@@ -3511,6 +3566,17 @@
       "id": "course_concept:mcp-tool-ergonomics-and-oauth",
       "title": "MCP Tool Ergonomics, Structured Errors & OAuth Lifecycles",
       "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json",
+      "id": "course_concept:post-deployment-ai-sre-self-healing-ops",
+      "title": "Post-Deployment AI SRE, Observability & Bounded Incident Remediation",
+      "fundamental_limit": "feedback_or_delay",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
     },

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Information · deploying</p>
+<h1>Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation</h1>
+<p class="lede">Why do giant code migrations fail when handed to an AI alone, yet finish twice as fast with a hybrid tool?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json</code> (<code>sha256: 3281281f500e…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Google&#x27;s year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rather than end-to-end autonomous rewrites.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Hype around 1M-token context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.</p>
+</section>
+
+<section class="panel lab-box" id="lab-cache-economics" data-lab="lab-cache-economics">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 8 · Multi-Turn Agent Loop Cost: Prompt-Cache Prefix Stability & Tiered Routing</h3>
+  <p>Dial agent turns T, prompt-cache hit rate h, and fast/diffusion model routing share r. Watch quadratic uncached token bills explode over long loops versus prefix-stable caching and tiered routing.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Information)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Large-scale migration tooling decoupled target finding (deterministic AST and call-graph discovery) from local rewriting (LLM transformation) and verification (compiler + test suites).</li>
+    <li><strong>Why it helps:</strong> Static analysis enumerates every affected symbol across hundreds of millions of lines with zero missed callers, while the LLM handles messy local idioms that rigid codemods cannot express.</li>
+    <li><strong>Why that matters (information):</strong> It overcomes the information limit of giant legacy codebases: no context window can safely hold 500M lines, and probabilistic search misses subtle cross-repo dependencies.</li>
+    <li><strong>Simple picture:</strong> A city upgrading 10,000 buried water meters uses an exact utility map to pinpoint every pipe before sending skilled plumbers to adapt each quirky basement fitting.</li>
+    <li><strong>Disproof / plateau test:</strong> If a pure long-context LLM without deterministic AST/call-graph discovery matched hybrid AST+LLM pipelines in recall, build-pass rate, and migration speed on a 100M+ LOC monorepo, deterministic discovery would be unnecessary.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">map</span><span class="chip">find</span><span class="chip">local</span><span class="chip">check</span><span class="chip">half</span></div>
+  <p><strong>Plain answer:</strong> An AI alone cannot reliably find every hidden reference across millions of lines of old code. Using a strict code map to find each exact spot, letting the helper rewrite that local piece, and running the build check cuts total migration time roughly in half.</p>
+  <p><strong>What flips the answer:</strong> If the legacy language lacks reliable static analysis or working automated tests, deterministic discovery and validation break down and humans must inspect far more sites by hand.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Updating a legal clause across 5,000 contracts works best when exact database search pulls every matching paragraph before a lawyer rewords each one cleanly.</p>
+  <p><strong>What the analogy does not preserve:</strong> Contracts lack a compiler that immediately flags broken cross-file types, whereas software migrations depend on automated build and test checks after every generated changelist.</p>
+  <p><strong>Transfer puzzle:</strong> A company must migrate 1,200 microservices off an old logging library. Pointing a coding agent at the monorepo root misses 30% of callers and breaks builds. How should they architect the migration?</p>
+  <ul>
+    <li><strong>Strong:</strong> Uses deterministic AST/call-graph discovery to enumerate every call site, sends localized slices to the LLM for idiomatic rewrites, and gates every changelist with automated build/test checks.</li>
+    <li><strong>Partial:</strong> Splits the work service by service, but still relies on the LLM to search for callers instead of deterministic static discovery.</li>
+    <li><strong>Misconception:</strong> Assumes a 1M-token context window lets the LLM scan and migrate all 1,200 services reliably in one pass.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Hybrid AST + LLM Migration</code></td><td>Strict code map to find spots, helper to rewrite each local piece</td><td>Architecture proven in Google&#x27;s ACM FSE 2025 study (74.45% of changes LLM-generated, ~50% time reduction).</td></tr><tr><td><code>Change-Location Discovery</code></td><td>Finding every single affected reference with zero misses</td><td>Deterministic static analysis pass that prevents silent partial migrations.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json</code></a> — Pins Google ACM FSE 2025 (arXiv:2504.09691) plus Stripe and Uber hybrid migration case studies.</li></ul>
+  <p><strong>Scope limits:</strong> Google&#x27;s 50% time reduction comes from 39 structured migrations inside Google&#x27;s strongly tested monorepo; dynamic or untested legacy repos see higher manual verification costs.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Google ACM FSE 2025 (arXiv:2504.09691): hybrid static discovery + LLM edits across 39 migrations (93,574 edits) generated 74.45% of code changes and cut migration time ~50%.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

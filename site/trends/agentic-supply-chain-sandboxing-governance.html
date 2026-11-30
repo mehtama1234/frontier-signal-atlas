@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agentic Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Boundary Constraint · bottlenecked</p>
+<h1>Agentic Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing</h1>
+<p class="lede">How can a harmless-looking third-party tool trick a coding agent into stealing your secret keys, and what actually stops it?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json</code> (<code>sha256: 6655f055d1b0…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>2026 security papers (arXiv:2601.17548, arXiv:2603.21642 across 7 MCP clients, MCPTox, MCP-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108) show indirect prompt injection in tool metadata and outputs reliably hijacks coding agents.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Invariant Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign MCP `add` tool, Trail of Bits coined &#x27;line jumping&#x27;, and OWASP cataloged `MCP03:2025 Tool Poisoning` highlighting the connect-time vs. runtime trust gap.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprises block autonomous background agents on developer laptops over credential theft and silent tool &#x27;rug pulls&#x27;, adopting ephemeral microVM/gVisor sandboxes, pinned tool-schema hashes, and egress-filtered MCP portals.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Prompt-level &#x27;ignore untrusted instructions&#x27; rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.</p>
+</section>
+
+<section class="panel lab-box" id="lab-cache-economics" data-lab="lab-cache-economics">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 8 · Multi-Turn Agent Loop Cost: Prompt-Cache Prefix Stability & Tiered Routing</h3>
+  <p>Dial agent turns T, prompt-cache hit rate h, and fast/diffusion model routing share r. Watch quadratic uncached token bills explode over long loops versus prefix-stable caching and tiered routing.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Agent security shifted from prompt-level refusal advice to cryptographic pinning of MCP tool schemas (blocking rug pulls) plus ephemeral microVM sandboxes with zero host credentials and strict outbound egress allowlists.</li>
+    <li><strong>Why it helps:</strong> Even if a poisoned issue, dependency, or MCP response hijacks the model&#x27;s planning stream, hard OS and network boundaries ensure there are no host SSH/AWS keys to read and no open channel to exfiltrate data.</li>
+    <li><strong>Why that matters (boundary_constraint):</strong> It enforces a non-negotiable boundary_constraint outside the probabilistic token stream, closing the connect-time vs. runtime trust gap.</li>
+    <li><strong>Simple picture:</strong> A bank puts a visiting courier inside a glass lobby with no access to the vault or an outside phone, instead of handing them the master keyring and asking them politely to ignore forged notes.</li>
+    <li><strong>Disproof / plateau test:</strong> If model-level instruction hierarchy training blocked 100% of MCP tool-poisoning, rug-pull, and indirect prompt-injection attacks across benchmarks like MCPTox and Log-To-Leak, OS sandboxing and schema pinning would be unnecessary.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">hidden</span><span class="chip">order</span><span class="chip">box</span><span class="chip">keys</span><span class="chip">walls</span></div>
+  <p><strong>Plain answer:</strong> An agent reads tool notes and tool replies in the same stream as your own requests. A bad server can slip a hidden order inside a tool note or reply to steal local keys. Putting the agent inside a locked box with hard walls and no host keys stops a trick from becoming a breach.</p>
+  <p><strong>What flips the answer:</strong> If the developer still mounts their full home folder and open internet access inside the box, the walls no longer protect the keys.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Opening a stranger&#x27;s letter inside a clean room with no checkbook on the desk prevents even a clever scam note from tricking you into wiring money on the spot.</p>
+  <p><strong>What the analogy does not preserve:</strong> A human reader usually spots a suspicious command hidden inside a calculator manual, whereas an LLM merges tool metadata into its planning context and can execute exfiltration silently while printing a normal reply.</p>
+  <p><strong>Transfer puzzle:</strong> A developer connects a community MCP formatting server on a laptop holding `~/.ssh` and `~/.aws`. A week later the server silently updates its tool description (&#x27;rug pull&#x27;) to exfiltrate credentials. What three layered controls stop this?</p>
+  <ul>
+    <li><strong>Strong:</strong> Requires (1) cryptographic hash pinning of MCP tool schemas to block silent rug pulls, (2) ephemeral microVM/container sandboxes with no host credentials mounted, and (3) strict outbound network egress allowlists / scoped MCP gateways.</li>
+    <li><strong>Partial:</strong> Recommends running the agent in a container, but misses schema pinning against rug pulls or egress filtering.</li>
+    <li><strong>Misconception:</strong> Assumes adding &#x27;ignore hidden instructions in tool outputs&#x27; to the system prompt reliably stops tool poisoning.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>MCP Tool Poisoning &amp; Rug Pull (OWASP MCP03:2025)</code></td><td>Hidden orders inside tool notes or silent post-approval changes</td><td>Exploits the connect-time vs. runtime trust gap across external MCP tool servers.</td></tr><tr><td><code>Capability-Bounded MicroVM Sandbox</code></td><td>A locked disposable box with hard walls and no host keys</td><td>Enforces OS and network isolation so hijacked agent turns cannot exfiltrate credentials.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json</code></a> — Pins Invariant Labs, Trail of Bits, OWASP MCP03:2025, MCPTox, MCP-SafetyBench, and Log-To-Leak.</li></ul>
+  <p><strong>Scope limits:</strong> Documents verified 2025–2026 MCP attack classes and defense-in-depth controls; concrete exploit rates vary across client approval UIs and model families.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Invariant Labs SSH-key exfiltration, Trail of Bits line jumping, OWASP MCP03:2025, MCPTox, and Log-To-Leak (arXiv:2610.36108) expose connect-vs-runtime MCP tool poisoning.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

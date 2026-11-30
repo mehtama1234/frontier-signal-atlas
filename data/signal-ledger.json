@@ -485,6 +485,72 @@
       "source_sha256": "78363a3e0c556231d96132c1bb656b2cb7ae8e0fd78cb443a91748b8f0287df7",
       "summary": "Baseline anchor from CMU 11-768 Fall 2026 covering Human-Agent Delegation, Verification Asymmetry & Post-IDE Interfaces.",
       "falsification_note": "Pinned to validated Why-Ladder packet human_multi_agent_trust_and_delegation.json."
+    },
+    {
+      "signal_id": "sig:coding-evals-contamination-private-benchmarks:001",
+      "trend_slug": "coding-evals-contamination-private-benchmarks",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json",
+      "source_sha256": "77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4",
+      "summary": "OpenAI retired SWE-bench Verified (Feb 2026, 59.4% flawed tests); Epoch (>20%) & DeepSWE (32%) found SWE-bench Pro verifier errors; METR showed ~50% passing PRs unmergeable.",
+      "falsification_note": "Pinned to end-to-end-sdlc-multi-lens-survey.md section 1 and Lab 6 contamination model."
+    },
+    {
+      "signal_id": "sig:formal-verification-types-neuro-symbolic-code:001",
+      "trend_slug": "formal-verification-types-neuro-symbolic-code",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json",
+      "source_sha256": "7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6",
+      "summary": "Vericoding benchmark (2025-2026) measured 82% Dafny, 44% Verus/Rust, 27% Lean 4 off-the-shelf LLM proof synthesis; Nov 2026 Dafny workflow verified 37 complex graph algorithms.",
+      "falsification_note": "Pinned to end-to-end-sdlc-multi-lens-survey.md section 2."
+    },
+    {
+      "signal_id": "sig:large-scale-legacy-migration-codebase-indexing:001",
+      "trend_slug": "large-scale-legacy-migration-codebase-indexing",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json",
+      "source_sha256": "3281281f500e9b0fe3297a029e3c609284066a19f5b94186a044ffaae8156f45",
+      "summary": "Google ACM FSE 2025 (arXiv:2504.09691): hybrid static discovery + LLM edits across 39 migrations (93,574 edits) generated 74.45% of code changes and cut migration time ~50%.",
+      "falsification_note": "Pinned to end-to-end-sdlc-multi-lens-survey.md section 3."
+    },
+    {
+      "signal_id": "sig:post-deployment-ai-sre-self-healing-ops:001",
+      "trend_slug": "post-deployment-ai-sre-self-healing-ops",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json",
+      "source_sha256": "cd87593f6c0e7ff7a94aa72106a10166305fbd75382d041b1d48ad9435c1922d",
+      "summary": "AIOpsLab (MLSys 2025) & ITBench (ICML 2025) benchmark cloud RCA agents; industry splits pre-alert AIOps from post-alert AI SRE (Resolve AI, Datadog Bits AI SRE, HolmesGPT).",
+      "falsification_note": "Pinned to end-to-end-sdlc-multi-lens-survey.md section 4."
+    },
+    {
+      "signal_id": "sig:coding-agent-inference-cache-speculative-economics:001",
+      "trend_slug": "coding-agent-inference-cache-speculative-economics",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json",
+      "source_sha256": "575267d74e1e3a0cc98ccdadde59c276a9cc2f38dbb8c4e9a8ceac9c6a1d8bbc",
+      "summary": "2026 provider cache pricing (~90% read discount) + diffusion/fast models (Mercury 3 $0.10/$0.01/$0.35); Lab 5 shows 89.7% 80-turn cost reduction ($22.88 -> $2.36).",
+      "falsification_note": "Pinned to end-to-end-sdlc-multi-lens-survey.md section 5 and Lab 5 / Lab 8."
+    },
+    {
+      "signal_id": "sig:agentic-supply-chain-sandboxing-governance:001",
+      "trend_slug": "agentic-supply-chain-sandboxing-governance",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json",
+      "source_sha256": "6655f055d1b0236c0b9fb0afcc403cefcce5c0a218f2aacdda5b67d73ba32e2c",
+      "summary": "Invariant Labs SSH-key exfiltration, Trail of Bits line jumping, OWASP MCP03:2025, MCPTox, and Log-To-Leak (arXiv:2610.36108) expose connect-vs-runtime MCP tool poisoning.",
+      "falsification_note": "Pinned to end-to-end-sdlc-multi-lens-survey.md section 6."
     }
   ]
 }

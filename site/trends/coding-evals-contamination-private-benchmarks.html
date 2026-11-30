@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · Incentive / Proxy Gap · bottlenecked</p>
+<h1>Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</h1>
+<p class="lede">Why can a coding agent top a famous public leaderboard yet fail half its real pull requests at work?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json</code> (<code>sha256: 77d1f394b6bf…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Academic evaluation audits (arXiv:2512.10218, SWE-bench-Live, Epoch AI, DeepSWE) revealed widespread contamination, &gt;20% scoring defects, and a 32% combined verifier error rate on widely cited coding leaderboards.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>In February 2026 OpenAI formally stopped evaluating SWE-bench Verified (citing contamination and 59.4% flawed tests), while Scale AI shipped SWE-bench Pro V2 (642 offline tasks with sanitized git history) after Poolside disclosed future-commit leakage in Docker images.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>METR demonstrated that roughly half of SWE-bench-passing PRs would never be merged by real maintainers, forcing engineering orgs to build private, history-sanitized internal regression suites from real company PRs.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public suite (beating a generalist&#x27;s 64.2%) while losing 22.4% vs. 38.2% on private maintainer merges.</p>
+</section>
+
+<section class="panel lab-box" id="lab-review-cage" data-lab="lab-review-cage">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 7 · AI PR Volume, Security False-Positive Noise & Verifier-Cage Relief</h3>
+  <p>Dial AI PR volume multiplier M, AI scanner false-positive rate fp, and deterministic test-cage coverage c. Watch human review queue utilization blow past 100% under the Faros + Semgrep regime until deterministic cages absorb routine checks.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Coding evaluation shifted from static public issue benchmarks (SWE-bench Verified) to live refreshed tasks (SWE-bench-Live), history-sanitized offline containers (SWE-bench Pro V2), and private internal PR regression harnesses.</li>
+    <li><strong>Why it helps:</strong> Removing leaked git commits, auditing test verifiers, and measuring on unindexed private repositories prevents memorized fixes and loose grading scripts from masking poor real-world mergeability.</li>
+    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> It exposes the incentive_or_proxy_gap directly: optimizing coding agents against a contaminated or defective benchmark trains and selects models that pass toy checks while failing maintainer review.</li>
+    <li><strong>Simple picture:</strong> A driving school that posts the exact 10 exam turns online watches pass rates hit 95%, yet graduates still scrape bumpers on unfamiliar neighborhood streets.</li>
+    <li><strong>Disproof / plateau test:</strong> If scores on static public coding leaderboards predicted private internal PR merge rates without git-history sanitization or verifier audits, private and live evaluation suites would be redundant.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">leaked</span><span class="chip">broken</span><span class="chip">ruler</span><span class="chip">fresh</span><span class="chip">merge</span></div>
+  <p><strong>Plain answer:</strong> Public tests get leaked into training data and often carry a broken ruler. When an agent recalls old fixes or slips past loose checks, its score climbs even though real teams would never merge the patch. Only fresh private tests with audited checks measure real skill.</p>
+  <p><strong>What flips the answer:</strong> If a public benchmark continuously pulls brand-new issues, strips future history, and audits its grading checks, it stays trustworthy for tracking broad progress.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A spelling bee that reuses the same printed word list for five straight years stops measuring spelling skill because contestants simply memorize the sheet.</p>
+  <p><strong>What the analogy does not preserve:</strong> A spelling list has unambiguous right answers, whereas coding benchmarks also suffer from flawed test harnesses (20–32% scoring defects in 2026 audits) and leaked future git commits inside evaluation containers.</p>
+  <p><strong>Transfer puzzle:</strong> An engineering org adopts the #1 model on a two-year-old public coding leaderboard, then sees maintainers reject 55% of its internal PRs. How should they redesign agent evaluation?</p>
+  <ul>
+    <li><strong>Strong:</strong> Diagnoses contamination and verifier/mergeability gaps, and builds a private, offline, history-sanitized regression harness from real internal PRs with audited acceptance tests.</li>
+    <li><strong>Partial:</strong> Suggests piloting on a few internal tickets, but omits git-history sanitization and grading-harness audits.</li>
+    <li><strong>Misconception:</strong> Assumes picking the top score on any public coding benchmark guarantees top internal merge rates.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Benchmark Contamination &amp; Git-History Leakage</code></td><td>Leaked answers or future commits inside the test box</td><td>Explains why OpenAI retired SWE-bench Verified (59.4% flawed tests) and Scale AI shipped sanitized SWE-bench Pro V2.</td></tr><tr><td><code>Maintainer Mergeability Gap</code></td><td>Passing a loose test yet failing a real team merge</td><td>Quantified by METR showing roughly half of SWE-bench-passing PRs would not be merged into main.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json</code></a> — Pins 2026 SWE-bench Verified/Pro audits, METR mergeability gap, and Lab 6 contamination model.</li><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/verifier_selection_gap.json" target="_blank" rel="noopener"><code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/verifier_selection_gap.json</code></a> — Connects flawed benchmark verifiers to general grader proxy divergence.</li></ul>
+  <p><strong>Scope limits:</strong> Audited figures (59.4% flawed tests, &gt;20% Epoch defects, 32% DeepSWE verifier error, ~50% METR non-mergeable) come from published 2026 audits of SWE-bench Verified and SWE-bench Pro v1.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — OpenAI retired SWE-bench Verified (Feb 2026, 59.4% flawed tests); Epoch (&gt;20%) &amp; DeepSWE (32%) found SWE-bench Pro verifier errors; METR showed ~50% passing PRs unmergeable.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

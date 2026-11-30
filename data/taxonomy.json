@@ -272,11 +272,11 @@
     },
     {
       "id": "ai_native_software_engineering",
-      "title": "AI-Native Software Engineering & Agent Harnesses",
+      "title": "AI-Native Coding, Specs, Harnesses & Verification",
       "plain_question": "When coding agents write diffs faster than humans can read them, what keeps a codebase trustworthy?",
       "primary_limits": [
         "information",
-        "feedback_or_delay",
+        "boundary_constraint",
         "incentive_or_proxy_gap",
         "waiting_or_movement"
       ],
@@ -312,12 +312,20 @@
           "anchor_path": "analysis/why-ladder/ai-security-scanning-false-positive-trap.json"
         },
         {
-          "slug": "background-agents-software-factories",
-          "title": "Background Agents, Loop Engineering & Software Factories",
-          "maturity": "emerging",
-          "fundamental_limit": "feedback_or_delay",
+          "slug": "coding-evals-contamination-private-benchmarks",
+          "title": "Coding Evals, Benchmark Contamination & Private Repo Regression Suites",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "incentive_or_proxy_gap",
           "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
-          "anchor_path": "analysis/why-ladder/loop-engineering-feedback-cages.json"
+          "anchor_path": "analysis/why-ladder/coding-evals-contamination-private-benchmarks.json"
+        },
+        {
+          "slug": "formal-verification-types-neuro-symbolic-code",
+          "title": "Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding)",
+          "maturity": "emerging",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "anchor_path": "analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json"
         }
       ]
     },
@@ -509,6 +517,64 @@
           "fundamental_limit": "information",
           "anchor_repo": "cmu-11768-ai-agents-concepts-research",
           "anchor_path": "analysis/why-ladder/human_multi_agent_trust_and_delegation.json"
+        }
+      ]
+    },
+    {
+      "id": "autonomous_software_factories_and_ops",
+      "title": "Autonomous Software Factories, Operations & Economics",
+      "plain_question": "What keeps autonomous coding fleets fast, affordable, and safe from legacy migrations to live production outages?",
+      "primary_limits": [
+        "feedback_or_delay",
+        "waiting_or_movement",
+        "boundary_constraint",
+        "information"
+      ],
+      "course_repos": [
+        "stanford-cs146s-modern-software-dev-concepts-research",
+        "stanford-cs329a-self-improving-ai-agents-concepts-research",
+        "stanford-course-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "background-agents-software-factories",
+          "title": "Background Agents, Loop Engineering & Software Factories",
+          "maturity": "emerging",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "anchor_path": "analysis/why-ladder/loop-engineering-feedback-cages.json"
+        },
+        {
+          "slug": "large-scale-legacy-migration-codebase-indexing",
+          "title": "Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation",
+          "maturity": "deploying",
+          "fundamental_limit": "information",
+          "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "anchor_path": "analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json"
+        },
+        {
+          "slug": "post-deployment-ai-sre-self-healing-ops",
+          "title": "Post-Deployment AI SRE, Observability & Bounded Incident Remediation",
+          "maturity": "inflecting",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "anchor_path": "analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json"
+        },
+        {
+          "slug": "coding-agent-inference-cache-speculative-economics",
+          "title": "Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing",
+          "maturity": "deploying",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "anchor_path": "analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json"
+        },
+        {
+          "slug": "agentic-supply-chain-sandboxing-governance",
+          "title": "Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "anchor_path": "analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json"
         }
       ]
     }

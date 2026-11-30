@@ -1,0 +1,36 @@
+{
+  "id": "bet:formal-property-oracles-for-coding-agents",
+  "slug": "formal-property-oracles-for-coding-agents",
+  "title": "Zero-False-Positive Vericoding Oracles (Verus/Dafny/Property Checks) for High-Risk Agent Diffs",
+  "colliding_limits": [
+    "boundary_constraint",
+    "incentive_or_proxy_gap"
+  ],
+  "themes_bridged": [
+    "ai_native_software_engineering",
+    "test_time_compute_and_self_improvement"
+  ],
+  "related_trends": [
+    "formal-verification-types-neuro-symbolic-code",
+    "coding-evals-contamination-private-benchmarks",
+    "agentic-code-review-understanding-bottleneck"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Targeted formal/property-based oracles on critical invariants (auth, billing, state machines) eliminate the 82–86% false-positive alert fatigue of LLM security reviewers while giving coding agents an un-gameable RLVR/retry signal.",
+  "why_unexplored_white_space": "Most teams treat formal verification as all-or-nothing whole-program proofs and default to noisy LLM PR reviewers; partial invariant proofs on 5% of critical modules capture most production blast radius at practical spec cost.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "mechanism": "Semgrep 82–86% AI false-positive floor & Vericoding 82% Dafny / 44% Verus synthesis rates",
+      "bound": "LLM reviewers saturate human attention with false alarms, whereas auto-active SMT verifiers reject invalid proofs with zero false positives."
+    },
+    {
+      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
+      "mechanism": "Verifier selection gap under noisy proxies",
+      "bound": "Repeated sampling only scales monotonically when the verifier's false-positive rate approaches zero."
+    }
+  ],
+  "two_week_prototype": "Take Switchyard's webhook retry/idempotency state machine, encode 4 core invariants in Dafny or property-based tests (Hypothesis/Verus), and compare agent repair convergence and reviewer time against a baseline LLM PR reviewer.",
+  "kill_criteria": "Kill the bet if authoring and maintaining the 4 formal invariants takes longer than 3 engineer-days per module or if off-the-shelf agents cannot discharge >60% of proof obligations automatically."
+}

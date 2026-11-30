@@ -15,13 +15,13 @@
 <h1>Frontier Signal Desk v2: Themes, Subthemes &amp; Decision Engine</h1>
 <p class="lede">Every major AI, world-model, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
 <div class="stats">
-  <div class="stat"><strong>11 / 40</strong><span>Themes &amp; 3-lens trends</span></div>
-  <div class="stat"><strong>14 / 409</strong><span>Course repos &amp; packets</span></div>
-  <div class="stat"><strong>7</strong><span>Zero-GPU interactive labs</span></div>
-  <div class="stat"><strong>10</strong><span>Collision bet memos</span></div>
-  <div class="stat"><strong>44</strong><span>Pinned ledger signals</span></div>
+  <div class="stat"><strong>12 / 46</strong><span>Themes &amp; 3-lens trends</span></div>
+  <div class="stat"><strong>14 / 415</strong><span>Course repos &amp; packets</span></div>
+  <div class="stat"><strong>8</strong><span>Zero-GPU interactive labs</span></div>
+  <div class="stat"><strong>12</strong><span>Collision bet memos</span></div>
+  <div class="stat"><strong>50</strong><span>Pinned ledger signals</span></div>
 </div></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> All 40 trend briefs and 10 bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> All 46 trend briefs and 12 bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>
 <div class="filters" id="limit-filters"><button class="pill active" data-limit="all">All limits</button><button class="pill" data-limit="information">Information</button><button class="pill" data-limit="incentive_or_proxy_gap">Incentive / Proxy Gap</button><button class="pill" data-limit="feedback_or_delay">Feedback / Delay</button><button class="pill" data-limit="sample_support">Sample Support</button><button class="pill" data-limit="boundary_constraint">Boundary Constraint</button><button class="pill" data-limit="waiting_or_movement">Waiting / Movement</button></div>
 <section class="theme-block" id="test_time_compute_and_self_improvement">
   <h2>Test-Time Compute, Search &amp; Self-Improvement</h2>
@@ -264,7 +264,7 @@
 </article></div>
 </section>
 <section class="theme-block" id="ai_native_software_engineering">
-  <h2>AI-Native Software Engineering &amp; Agent Harnesses</h2>
+  <h2>AI-Native Coding, Specs, Harnesses &amp; Verification</h2>
   <p>When coding agents write diffs faster than humans can read them, what keeps a codebase trustworthy?</p>
   <div class="grid"><article class="card trend-card" data-limit="waiting_or_movement">
   <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
@@ -296,15 +296,25 @@
     <span class="chip maturity">bottlenecked</span>
     <a class="chip" href="trends/agentic-code-review-understanding-bottleneck.html">Open 3-lens brief + lab →</a>
   </div>
-</article><article class="card trend-card" data-limit="feedback_or_delay">
+</article><article class="card trend-card" data-limit="incentive_or_proxy_gap">
   <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
-  <h3><a href="trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a></h3>
-  <p>What separates a background coding fleet that ships clean pull requests from one that floods your team with broken code?</p>
-  <p><strong>Gap diagnosis:</strong> Autonomy without a locked feedback cage simply generates broken PRs in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</p>
+  <h3><a href="trends/coding-evals-contamination-private-benchmarks.html">Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</a></h3>
+  <p>Why can a coding agent top a famous public leaderboard yet fail half its real pull requests at work?</p>
+  <p><strong>Gap diagnosis:</strong> Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public suite (beating a generalist&#x27;s 64.2%) while losing 22.4% vs. 38.2% on private maintainer merges.</p>
   <div class="chips">
-    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip limit">Incentive / Proxy Gap</span>
+    <span class="chip maturity">bottlenecked</span>
+    <a class="chip" href="trends/coding-evals-contamination-private-benchmarks.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="boundary_constraint">
+  <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
+  <h3><a href="trends/formal-verification-types-neuro-symbolic-code.html">Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Vericoding)</a></h3>
+  <p>When agents write code ten times faster, how can a team check critical logic with zero false alarms?</p>
+  <p><strong>Gap diagnosis:</strong> Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.</p>
+  <div class="chips">
+    <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">emerging</span>
-    <a class="chip" href="trends/background-agents-software-factories.html">Open 3-lens brief + lab →</a>
+    <a class="chip" href="trends/formal-verification-types-neuro-symbolic-code.html">Open 3-lens brief + lab →</a>
   </div>
 </article></div>
 </section>
@@ -475,6 +485,61 @@
     <span class="chip limit">Information</span>
     <span class="chip maturity">emerging</span>
     <a class="chip" href="trends/human-agent-delegation-and-trust-asymmetry.html">Open 3-lens brief + lab →</a>
+  </div>
+</article></div>
+</section>
+<section class="theme-block" id="autonomous_software_factories_and_ops">
+  <h2>Autonomous Software Factories, Operations &amp; Economics</h2>
+  <p>What keeps autonomous coding fleets fast, affordable, and safe from legacy migrations to live production outages?</p>
+  <div class="grid"><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
+  <h3><a href="trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a></h3>
+  <p>What separates a background coding fleet that ships clean pull requests from one that floods your team with broken code?</p>
+  <p><strong>Gap diagnosis:</strong> Autonomy without a locked feedback cage simply generates broken PRs in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">emerging</span>
+    <a class="chip" href="trends/background-agents-software-factories.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="information">
+  <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
+  <h3><a href="trends/large-scale-legacy-migration-codebase-indexing.html">Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation</a></h3>
+  <p>Why do giant code migrations fail when handed to an AI alone, yet finish twice as fast with a hybrid tool?</p>
+  <p><strong>Gap diagnosis:</strong> Hype around 1M-token context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.</p>
+  <div class="chips">
+    <span class="chip limit">Information</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/large-scale-legacy-migration-codebase-indexing.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
+  <h3><a href="trends/post-deployment-ai-sre-self-healing-ops.html">Post-Deployment AI SRE, Observability &amp; Bounded Incident Remediation</a></h3>
+  <p>When a live service crashes at night, why do teams let AI agents investigate right away yet guard live fixes behind a gate?</p>
+  <p><strong>Gap diagnosis:</strong> Vendor pitches often blur &#x27;autonomous investigation&#x27; with &#x27;autonomous self-healing&#x27;; in production, read-only evidence synthesis compresses delay safely, whereas un-gated write remediation risks compounding a slowdown into a full outage.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/post-deployment-ai-sre-self-healing-ops.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="waiting_or_movement">
+  <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
+  <h3><a href="trends/coding-agent-inference-cache-speculative-economics.html">Coding-Agent Economics: Prompt Caching, Prefix Stability &amp; Tiered Routing</a></h3>
+  <p>Why can two coding agents running the same 80-step task differ by nearly ten times in cost and wait time?</p>
+  <p><strong>Gap diagnosis:</strong> Prompt-level &#x27;optimization&#x27; often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -&gt; $2.36).</p>
+  <div class="chips">
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/coding-agent-inference-cache-speculative-economics.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="boundary_constraint">
+  <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
+  <h3><a href="trends/agentic-supply-chain-sandboxing-governance.html">Agentic Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing</a></h3>
+  <p>How can a harmless-looking third-party tool trick a coding agent into stealing your secret keys, and what actually stops it?</p>
+  <p><strong>Gap diagnosis:</strong> Prompt-level &#x27;ignore untrusted instructions&#x27; rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.</p>
+  <div class="chips">
+    <span class="chip limit">Boundary Constraint</span>
+    <span class="chip maturity">bottlenecked</span>
+    <a class="chip" href="trends/agentic-supply-chain-sandboxing-governance.html">Open 3-lens brief + lab →</a>
   </div>
 </article></div>
 </section><script>

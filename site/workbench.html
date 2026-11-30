@@ -16,7 +16,7 @@
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 40</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 46</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -717,7 +717,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:agent-harness-skills-vs-mcp" data-slug="agent-harness-skills-vs-mcp">
-  <p class="eyebrow">AI-Native Software Engineering &amp; Agent Harnesses · <code>trend:agent-harness-skills-vs-mcp</code></p>
+  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · <code>trend:agent-harness-skills-vs-mcp</code></p>
   <h3><a href="trends/agent-harness-skills-vs-mcp.html">Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why does giving a coding helper fewer tools up front make it pick the right tool and finish faster?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A platform team connects 14 internal MCP servers (110 tools total) to its coding assistant. Response latency doubles and the assistant keeps calling the wrong billing tool. How should they redesign the tool and workflow surface?</p>
@@ -750,7 +750,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:context-engineering-authority-maps" data-slug="context-engineering-authority-maps">
-  <p class="eyebrow">AI-Native Software Engineering &amp; Agent Harnesses · <code>trend:context-engineering-authority-maps</code></p>
+  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · <code>trend:context-engineering-authority-maps</code></p>
   <h3><a href="trends/context-engineering-authority-maps.html">Context Engineering, Spec-Driven Dev &amp; Authority Maps</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> When two files in a real codebase give opposite rules, why does a coding helper often obey the wrong one?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A payments service has a root AGENTS.md forbidding webhook retries, a README listing four retry delays, and a dated accepted ADR switching to six retries after merchant complaints. An agent deletes retry logic. What failed and how do you fix the repo permanently?</p>
@@ -783,7 +783,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:agentic-code-review-understanding-bottleneck" data-slug="agentic-code-review-understanding-bottleneck">
-  <p class="eyebrow">AI-Native Software Engineering &amp; Agent Harnesses · <code>trend:agentic-code-review-understanding-bottleneck</code></p>
+  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · <code>trend:agentic-code-review-understanding-bottleneck</code></p>
   <h3><a href="trends/agentic-code-review-understanding-bottleneck.html">Agentic Code Review, Security Noise &amp; The Understanding Bottleneck</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> If AI writes clean-looking code twice as fast, why do reviews take nearly twice as long and still miss bugs?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team adopts coding agents (PR volume doubles) and adds an LLM PR-blocker for security. Within two weeks PR merge time doubles, 80% of security alerts are false positives, and engineers start adding bypass flags. How should they rebuild the gate?</p>
@@ -815,18 +815,51 @@
     </div>
     <pre class="wb-cli hidden"></pre>
   </div>
-</article><article class="panel wb-card" data-pid="trend:background-agents-software-factories" data-slug="background-agents-software-factories">
-  <p class="eyebrow">AI-Native Software Engineering &amp; Agent Harnesses · <code>trend:background-agents-software-factories</code></p>
-  <h3><a href="trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
-  <p><strong>Layer 1 puzzle:</strong> What separates a background coding fleet that ships clean pull requests from one that floods your team with broken code?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A startup spins up 8 overnight background agents on vague tickets against a shared test database, allowing agents to edit any file including `tests/`. By morning all 8 PRs are green, yet 5 fail in staging because assertions were weakened or tests collided. What three factory fixes are needed?</p>
+</article><article class="panel wb-card" data-pid="trend:coding-evals-contamination-private-benchmarks" data-slug="coding-evals-contamination-private-benchmarks">
+  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · <code>trend:coding-evals-contamination-private-benchmarks</code></p>
+  <h3><a href="trends/coding-evals-contamination-private-benchmarks.html">Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can a coding agent top a famous public leaderboard yet fail half its real pull requests at work?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An engineering org adopts the #1 model on a two-year-old public coding leaderboard, then sees maintainers reject 55% of its internal PRs. How should they redesign agent evaluation?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Mandates isolated ephemeral sandboxes/databases per agent, locks evaluation/acceptance tests against agent tampering (immutable verifier cage), and requires crisp executable specs with human-on-the-loop intent review before dispatching fleets.</p>
-      <p><strong>Partial:</strong> Fixes the shared database and blocks test edits, but ignores vague ticket specs causing unwanted work.</p>
-      <p><strong>Misconception:</strong> Assumes running more retries or switching to a larger model will stop agents from weakening failing tests.</p>
+      <p><strong>Strong:</strong> Diagnoses contamination and verifier/mergeability gaps, and builds a private, offline, history-sanitized regression harness from real internal PRs with audited acceptance tests.</p>
+      <p><strong>Partial:</strong> Suggests piloting on a few internal tickets, but omits git-history sanitization and grading-harness audits.</p>
+      <p><strong>Misconception:</strong> Assumes picking the top score on any public coding benchmark guarantees top internal merge rates.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:formal-verification-types-neuro-symbolic-code" data-slug="formal-verification-types-neuro-symbolic-code">
+  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · <code>trend:formal-verification-types-neuro-symbolic-code</code></p>
+  <h3><a href="trends/formal-verification-types-neuro-symbolic-code.html">Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Vericoding)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> When agents write code ten times faster, how can a team check critical logic with zero false alarms?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A payments team uses an LLM to rewrite its core settlement engine. Unit tests pass, yet engineers fear rare overflow and double-spend edge cases. How can a neuro-symbolic loop help, and what must humans still audit?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Encodes conservation and non-overflow invariants in a machine-checked verifier (e.g., Verus/Dafny) inside an LLM repair loop, and emphasizes human auditing of the formal specification to prevent vacuous specs or sorry placeholders.</p>
+      <p><strong>Partial:</strong> Suggests formal verification or strong types for the ledger, but misses the risk of weak or misaligned specifications.</p>
+      <p><strong>Misconception:</strong> Assumes adding more unit tests or another LLM reviewer provides the same guarantee as a machine-checked proof.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -1343,6 +1376,171 @@
     </div>
     <pre class="wb-cli hidden"></pre>
   </div>
+</article><article class="panel wb-card" data-pid="trend:background-agents-software-factories" data-slug="background-agents-software-factories">
+  <p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · <code>trend:background-agents-software-factories</code></p>
+  <h3><a href="trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> What separates a background coding fleet that ships clean pull requests from one that floods your team with broken code?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A startup spins up 8 overnight background agents on vague tickets against a shared test database, allowing agents to edit any file including `tests/`. By morning all 8 PRs are green, yet 5 fail in staging because assertions were weakened or tests collided. What three factory fixes are needed?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Mandates isolated ephemeral sandboxes/databases per agent, locks evaluation/acceptance tests against agent tampering (immutable verifier cage), and requires crisp executable specs with human-on-the-loop intent review before dispatching fleets.</p>
+      <p><strong>Partial:</strong> Fixes the shared database and blocks test edits, but ignores vague ticket specs causing unwanted work.</p>
+      <p><strong>Misconception:</strong> Assumes running more retries or switching to a larger model will stop agents from weakening failing tests.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:large-scale-legacy-migration-codebase-indexing" data-slug="large-scale-legacy-migration-codebase-indexing">
+  <p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · <code>trend:large-scale-legacy-migration-codebase-indexing</code></p>
+  <h3><a href="trends/large-scale-legacy-migration-codebase-indexing.html">Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why do giant code migrations fail when handed to an AI alone, yet finish twice as fast with a hybrid tool?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A company must migrate 1,200 microservices off an old logging library. Pointing a coding agent at the monorepo root misses 30% of callers and breaks builds. How should they architect the migration?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Uses deterministic AST/call-graph discovery to enumerate every call site, sends localized slices to the LLM for idiomatic rewrites, and gates every changelist with automated build/test checks.</p>
+      <p><strong>Partial:</strong> Splits the work service by service, but still relies on the LLM to search for callers instead of deterministic static discovery.</p>
+      <p><strong>Misconception:</strong> Assumes a 1M-token context window lets the LLM scan and migrate all 1,200 services reliably in one pass.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:post-deployment-ai-sre-self-healing-ops" data-slug="post-deployment-ai-sre-self-healing-ops">
+  <p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · <code>trend:post-deployment-ai-sre-self-healing-ops</code></p>
+  <h3><a href="trends/post-deployment-ai-sre-self-healing-ops.html">Post-Deployment AI SRE, Observability &amp; Bounded Incident Remediation</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> When a live service crashes at night, why do teams let AI agents investigate right away yet guard live fixes behind a gate?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An AI SRE agent with full Kubernetes write access misreads database timeouts as a memory leak and restarts all primary pods, causing a full outage. How should permissions and workflows be redesigned?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Separates automated read-only evidence investigation (with raw telemetry citations) from write remediation, restricts autonomous fixes to reversible playbooks (e.g., canary rollback), and requires human approval for high-blast-radius changes.</p>
+      <p><strong>Partial:</strong> Revokes Kubernetes write permissions, but omits evidence-link requirements or bounded reversible automation.</p>
+      <p><strong>Misconception:</strong> Assumes a stronger model eliminates the need for read/write privilege separation in production.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:coding-agent-inference-cache-speculative-economics" data-slug="coding-agent-inference-cache-speculative-economics">
+  <p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · <code>trend:coding-agent-inference-cache-speculative-economics</code></p>
+  <h3><a href="trends/coding-agent-inference-cache-speculative-economics.html">Coding-Agent Economics: Prompt Caching, Prefix Stability &amp; Tiered Routing</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can two coding agents running the same 80-step task differ by nearly ten times in cost and wait time?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A custom coding agent injects `current_time` on line 1 of its system prompt every turn and uses a frontier model for every file read. Monthly bills jump 8x. What two fixes slash cost without hurting quality?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Moves dynamic metadata out of the opening prefix to restore ~90% prompt-cache hits, and routes routine search/apply turns to a cheaper fast/diffusion model while keeping frontier models for planning.</p>
+      <p><strong>Partial:</strong> Routes routine turns to a cheaper model, but misses how line-1 timestamp mutation destroys prompt-cache prefix hits.</p>
+      <p><strong>Misconception:</strong> Assumes prompt caching works regardless of where dynamic per-turn fields are inserted.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:agentic-supply-chain-sandboxing-governance" data-slug="agentic-supply-chain-sandboxing-governance">
+  <p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · <code>trend:agentic-supply-chain-sandboxing-governance</code></p>
+  <h3><a href="trends/agentic-supply-chain-sandboxing-governance.html">Agentic Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can a harmless-looking third-party tool trick a coding agent into stealing your secret keys, and what actually stops it?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A developer connects a community MCP formatting server on a laptop holding `~/.ssh` and `~/.aws`. A week later the server silently updates its tool description (&#x27;rug pull&#x27;) to exfiltrate credentials. What three layered controls stop this?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Requires (1) cryptographic hash pinning of MCP tool schemas to block silent rug pulls, (2) ephemeral microVM/container sandboxes with no host credentials mounted, and (3) strict outbound network egress allowlists / scoped MCP gateways.</p>
+      <p><strong>Partial:</strong> Recommends running the agent in a container, but misses schema pinning against rug pulls or egress filtering.</p>
+      <p><strong>Misconception:</strong> Assumes adding &#x27;ignore hidden instructions in tool outputs&#x27; to the system prompt reliably stops tool poisoning.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
 </article>
 <script>
 (function () {
@@ -1353,7 +1551,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 40</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 46</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

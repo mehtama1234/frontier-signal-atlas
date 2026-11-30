@@ -1,0 +1,77 @@
+{
+  "id": "trend:post-deployment-ai-sre-self-healing-ops",
+  "slug": "post-deployment-ai-sre-self-healing-ops",
+  "theme_id": "autonomous_software_factories_and_ops",
+  "title": "Post-Deployment AI SRE, Observability & Bounded Incident Remediation",
+  "maturity": "inflecting",
+  "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+  "source_path": "analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json",
+  "source_sha256": "cd87593f6c0e7ff7a94aa72106a10166305fbd75382d041b1d48ad9435c1922d",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Systems benchmarks (AIOpsLab at MLSys 2025, ITBench at ICML 2025) evaluate autonomous cloud agents on live microservice fault localization, root-cause analysis, and remediation.",
+    "industrial_lab_signal": "A clean architectural split emerged between pre-alert AIOps (statistical alert deduplication) and post-alert AI SRE agents (Resolve AI, Traversal, Datadog Bits AI SRE, CNCF HolmesGPT) that query kubectl, traces, logs, and deploy diffs.",
+    "industry_signal": "Enterprises rapidly adopt read-only AI SRE triage to cut 3 a.m. investigation time, while keeping live production write actions behind human approval or pre-approved reversible rollbacks due to hallucinated-RCA blast radius.",
+    "gap_diagnosis": "Vendor pitches often blur 'autonomous investigation' with 'autonomous self-healing'; in production, read-only evidence synthesis compresses delay safely, whereas un-gated write remediation risks compounding a slowdown into a full outage."
+  },
+  "why_ladder": {
+    "what_changed": "Incident response adopted post-alert AI SRE agents that call read-only observability and infrastructure tools automatically when an alert fires, while gating production mutations behind reversible runbooks or human sign-off.",
+    "why_it_helps": "Parallel tool-calling across logs, metrics, traces, and recent deploys puts correlated evidence on one screen in minutes instead of requiring a sleepy engineer to click through ten dashboards.",
+    "why_that_matters": "It compresses the feedback_or_delay limit of outage diagnosis without violating the boundary_constraint of irreversible production blast radius.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "An ER triage nurse pulls lab results, past charts, and vital trends onto one clipboard in 60 seconds so the doctor can decide whether to operate, rather than starting surgery automatically.",
+    "disproof_test": "If AI SRE agents diagnosed root causes no faster than manual dashboard paging, or if un-gated autonomous write remediation never caused secondary outages from misdiagnosis, the read-only vs. gated-write split would fail."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "When a live service crashes at night, why do teams let AI agents investigate right away yet guard live fixes behind a gate?",
+      "everyday_words": [
+        "clues",
+        "fast",
+        "wrong",
+        "damage",
+        "gate"
+      ],
+      "layer_1_plain_answer": "An agent can pull logs, metrics, and recent deploys far faster than a sleepy human, putting the right clues on one screen in minutes. Yet a wrong guess during an outage can cause huge damage. Keeping investigation fast while holding a human gate on live fixes gives speed without reckless risk.",
+      "answer_changing_condition": "If a fix is strictly bounded and reversible—like rolling back a single failed canary deploy—automated remediation can run safely without waiting for a human."
+    },
+    "layer_2": {
+      "familiar_situation": "A building fire panel pinpoints the exact floor and sensor that tripped in seconds, while still requiring a firefighter to shut off the main gas valve.",
+      "what_analogy_does_not_preserve": "A smoke sensor rarely invents a plausible false story, whereas an AI SRE can weave real log snippets into a convincing but wrong root-cause narrative unless every claim links to raw telemetry.",
+      "transfer": {
+        "prompt": "An AI SRE agent with full Kubernetes write access misreads database timeouts as a memory leak and restarts all primary pods, causing a full outage. How should permissions and workflows be redesigned?",
+        "rubric": {
+          "strong": "Separates automated read-only evidence investigation (with raw telemetry citations) from write remediation, restricts autonomous fixes to reversible playbooks (e.g., canary rollback), and requires human approval for high-blast-radius changes.",
+          "partial": "Revokes Kubernetes write permissions, but omits evidence-link requirements or bounded reversible automation.",
+          "misconception": "Assumes a stronger model eliminates the need for read/write privilege separation in production."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "AI SRE vs. AIOps",
+          "plain_anchor": "Post-alert tool-calling investigation vs. pre-alert noise reduction",
+          "role": "Distinguishes multi-step RCA agents (Resolve AI, Datadog Bits AI SRE, HolmesGPT) from statistical alert clustering."
+        },
+        {
+          "term": "AIOpsLab / ITBench",
+          "plain_anchor": "Controlled live-cluster outage testbeds",
+          "role": "MLSys 2025 / ICML 2025 academic benchmarks measuring cloud incident diagnosis and remediation reliability."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "path": "analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json",
+          "why": "Pins AIOpsLab, ITBench, Resolve AI, Datadog Bits AI SRE, and HolmesGPT evidence."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in 2025–2026 academic benchmarks and commercial AI SRE architectures; actual MTTR gains depend heavily on existing observability and deploy-trace hygiene."
+      }
+    }
+  }
+}

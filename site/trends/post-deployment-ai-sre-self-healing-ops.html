@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Post-Deployment AI SRE, Observability &amp; Bounded Incident Remediation · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Feedback / Delay · inflecting</p>
+<h1>Post-Deployment AI SRE, Observability &amp; Bounded Incident Remediation</h1>
+<p class="lede">When a live service crashes at night, why do teams let AI agents investigate right away yet guard live fixes behind a gate?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json</code> (<code>sha256: cd87593f6c0e…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Systems benchmarks (AIOpsLab at MLSys 2025, ITBench at ICML 2025) evaluate autonomous cloud agents on live microservice fault localization, root-cause analysis, and remediation.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>A clean architectural split emerged between pre-alert AIOps (statistical alert deduplication) and post-alert AI SRE agents (Resolve AI, Traversal, Datadog Bits AI SRE, CNCF HolmesGPT) that query kubectl, traces, logs, and deploy diffs.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprises rapidly adopt read-only AI SRE triage to cut 3 a.m. investigation time, while keeping live production write actions behind human approval or pre-approved reversible rollbacks due to hallucinated-RCA blast radius.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Vendor pitches often blur &#x27;autonomous investigation&#x27; with &#x27;autonomous self-healing&#x27;; in production, read-only evidence synthesis compresses delay safely, whereas un-gated write remediation risks compounding a slowdown into a full outage.</p>
+</section>
+
+<section class="panel lab-box" id="lab-cache-economics" data-lab="lab-cache-economics">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 8 · Multi-Turn Agent Loop Cost: Prompt-Cache Prefix Stability & Tiered Routing</h3>
+  <p>Dial agent turns T, prompt-cache hit rate h, and fast/diffusion model routing share r. Watch quadratic uncached token bills explode over long loops versus prefix-stable caching and tiered routing.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Incident response adopted post-alert AI SRE agents that call read-only observability and infrastructure tools automatically when an alert fires, while gating production mutations behind reversible runbooks or human sign-off.</li>
+    <li><strong>Why it helps:</strong> Parallel tool-calling across logs, metrics, traces, and recent deploys puts correlated evidence on one screen in minutes instead of requiring a sleepy engineer to click through ten dashboards.</li>
+    <li><strong>Why that matters (feedback_or_delay):</strong> It compresses the feedback_or_delay limit of outage diagnosis without violating the boundary_constraint of irreversible production blast radius.</li>
+    <li><strong>Simple picture:</strong> An ER triage nurse pulls lab results, past charts, and vital trends onto one clipboard in 60 seconds so the doctor can decide whether to operate, rather than starting surgery automatically.</li>
+    <li><strong>Disproof / plateau test:</strong> If AI SRE agents diagnosed root causes no faster than manual dashboard paging, or if un-gated autonomous write remediation never caused secondary outages from misdiagnosis, the read-only vs. gated-write split would fail.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">clues</span><span class="chip">fast</span><span class="chip">wrong</span><span class="chip">damage</span><span class="chip">gate</span></div>
+  <p><strong>Plain answer:</strong> An agent can pull logs, metrics, and recent deploys far faster than a sleepy human, putting the right clues on one screen in minutes. Yet a wrong guess during an outage can cause huge damage. Keeping investigation fast while holding a human gate on live fixes gives speed without reckless risk.</p>
+  <p><strong>What flips the answer:</strong> If a fix is strictly bounded and reversible—like rolling back a single failed canary deploy—automated remediation can run safely without waiting for a human.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A building fire panel pinpoints the exact floor and sensor that tripped in seconds, while still requiring a firefighter to shut off the main gas valve.</p>
+  <p><strong>What the analogy does not preserve:</strong> A smoke sensor rarely invents a plausible false story, whereas an AI SRE can weave real log snippets into a convincing but wrong root-cause narrative unless every claim links to raw telemetry.</p>
+  <p><strong>Transfer puzzle:</strong> An AI SRE agent with full Kubernetes write access misreads database timeouts as a memory leak and restarts all primary pods, causing a full outage. How should permissions and workflows be redesigned?</p>
+  <ul>
+    <li><strong>Strong:</strong> Separates automated read-only evidence investigation (with raw telemetry citations) from write remediation, restricts autonomous fixes to reversible playbooks (e.g., canary rollback), and requires human approval for high-blast-radius changes.</li>
+    <li><strong>Partial:</strong> Revokes Kubernetes write permissions, but omits evidence-link requirements or bounded reversible automation.</li>
+    <li><strong>Misconception:</strong> Assumes a stronger model eliminates the need for read/write privilege separation in production.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>AI SRE vs. AIOps</code></td><td>Post-alert tool-calling investigation vs. pre-alert noise reduction</td><td>Distinguishes multi-step RCA agents (Resolve AI, Datadog Bits AI SRE, HolmesGPT) from statistical alert clustering.</td></tr><tr><td><code>AIOpsLab / ITBench</code></td><td>Controlled live-cluster outage testbeds</td><td>MLSys 2025 / ICML 2025 academic benchmarks measuring cloud incident diagnosis and remediation reliability.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json</code></a> — Pins AIOpsLab, ITBench, Resolve AI, Datadog Bits AI SRE, and HolmesGPT evidence.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in 2025–2026 academic benchmarks and commercial AI SRE architectures; actual MTTR gains depend heavily on existing observability and deploy-trace hygiene.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — AIOpsLab (MLSys 2025) &amp; ITBench (ICML 2025) benchmark cloud RCA agents; industry splits pre-alert AIOps from post-alert AI SRE (Resolve AI, Datadog Bits AI SRE, HolmesGPT).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

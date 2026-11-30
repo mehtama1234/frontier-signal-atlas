@@ -347,6 +347,61 @@
     render();
   }
 
+  // Lab 8: Multi-Turn Agent Loop Cost: Prompt-Cache Prefix Stability & Tiered Routing
+  function initCacheEconomics(el) {
+    const ctrls = el.querySelector('.lab-controls');
+    const stage = el.querySelector('.lab-stage');
+    const out = el.querySelector('.lab-readout');
+    ctrls.innerHTML =
+      slider('T', 'Agent turns T', 10, 140, 5, 80) +
+      slider('h', 'Prompt-cache hit h', 0.0, 0.95, 0.05, 0.90) +
+      slider('r', 'Fast-model routing r', 0.0, 0.85, 0.05, 0.65);
+
+    function render() {
+      const T = +ctrls.querySelector('[data-input="T"]').value;
+      const h = +ctrls.querySelector('[data-input="h"]').value;
+      const r = +ctrls.querySelector('[data-input="r"]').value;
+      ctrls.querySelector('[data-val-for="T"]').textContent = T;
+      ctrls.querySelector('[data-val-for="h"]').textContent = Math.round(h * 100) + '%';
+      ctrls.querySelector('[data-val-for="r"]').textContent = Math.round(r * 100) + '%';
+
+      const basePrefix = 12000, growth = 1100, outTok = 350;
+      let costUncached = 0, costCached = 0, costRouted = 0;
+      for (let t = 0; t < T; t++) {
+        const ctx = basePrefix + t * growth;
+        costUncached += (ctx * 5.0 + outTok * 25.0) / 1e6;
+        const cHit = t > 0 ? h : 0;
+        const cCost = ((ctx * cHit * 0.50) + (ctx * (1 - cHit) * 6.25) + outTok * 25.0) / 1e6;
+        costCached += cCost;
+        const fastCost = ((ctx * cHit * 0.01) + (ctx * (1 - cHit) * 0.125) + outTok * 0.35) / 1e6;
+        costRouted += (1 - r) * cCost + r * fastCost;
+      }
+
+      const W = 540, H = 190, pad = 34;
+      const maxC = Math.max(1.0, costUncached);
+      const bars = [
+        { label: 'Uncached Frontier', val: costUncached, fill: '#a64b2a' },
+        { label: 'Cached Frontier', val: costCached, fill: '#b87a24' },
+        { label: 'Cached + Routed', val: costRouted, fill: '#1f5f5b' },
+      ];
+      const bw = 115, gap = 36;
+      let inner = `<line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#998b7d"/>`;
+      bars.forEach((b, i) => {
+        const x = pad + 26 + i * (bw + gap);
+        const bh = (b.val / maxC) * (H - 2 * pad - 12);
+        const y = H - pad - bh;
+        inner += `<rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${Math.max(4, bh).toFixed(1)}" rx="4" fill="${b.fill}"/>
+          <text x="${x + bw/2}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="11" fill="#261e1a" font-family="monospace">$${b.val.toFixed(2)}</text>
+          <text x="${x + bw/2}" y="${H-12}" text-anchor="middle" font-size="11" fill="#261e1a" font-family="sans-serif">${b.label}</text>`;
+      });
+      stage.innerHTML = svgEl(W, H, inner);
+      const pct = Math.round((1 - costRouted / Math.max(0.001, costUncached)) * 100);
+      out.innerHTML = `At <strong>T = ${T} turns</strong>: uncached frontier = <strong>$${costUncached.toFixed(2)}</strong> vs. cached = <strong>$${costCached.toFixed(2)}</strong> vs. cached + routed = <strong>$${costRouted.toFixed(2)}</strong> (<strong>${pct}% savings</strong>).`;
+    }
+    ctrls.addEventListener('input', render);
+    render();
+  }
+
   const INITS = {
     'lab-search-proxy': initSearchProxy,
     'lab-auction-shading': initAuction,
@@ -355,6 +410,7 @@
     'lab-kuramoto-phase': initKuramoto,
     'lab-sindy-noise': initSindy,
     'lab-review-cage': initReviewCage,
+    'lab-cache-economics': initCacheEconomics,
   };
 
   document.addEventListener('DOMContentLoaded', () => {

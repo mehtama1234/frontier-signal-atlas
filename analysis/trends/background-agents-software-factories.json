@@ -1,7 +1,7 @@
 {
   "id": "trend:background-agents-software-factories",
   "slug": "background-agents-software-factories",
-  "theme_id": "ai_native_software_engineering",
+  "theme_id": "autonomous_software_factories_and_ops",
   "title": "Background Agents, Loop Engineering & Software Factories",
   "maturity": "emerging",
   "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
