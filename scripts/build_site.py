@@ -9,6 +9,7 @@ from pathlib import Path
 
 from labs_bundle import LAB_META, LABS_JS, THEME_TO_LAB, lab_container_html
 from studio_builder import build_studio_page
+from atlas_views import build_graph_page, build_search_page
 from signal_cli import compute_trend_status
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -174,6 +175,8 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("opportunities", f"{prefix}opportunities.html", "Collision Bets"),
         ("digest", f"{prefix}digest.html", "Digest"),
         ("bridge", f"{prefix}course-bridge.html", "27-Repo Portal"),
+        ("graph", f"{prefix}graph.html", "Concept Graph"),
+        ("search", f"{prefix}search.html", "Search"),
         ("studio", f"{prefix}studio.html", "Studio"),
     ]
     nav_html = "".join(
@@ -427,7 +430,7 @@ def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict
     return shell("Meaning-Review Workbench", "workbench", hero, main, depth=0)
 
 
-def build_watchlist(taxonomy: dict, trends: dict[str, dict], signal_data: dict) -> str:
+def build_watchlist(taxonomy: dict, trends: dict[str, dict], signal_data: dict, drift_report: dict | None = None) -> str:
     signals = signal_data["signals"]
     status_by_slug = compute_trend_status(signals)
     by_slug: dict[str, list[dict]] = defaultdict(list)
@@ -436,7 +439,38 @@ def build_watchlist(taxonomy: dict, trends: dict[str, dict], signal_data: dict) 
 
     hero = f"""<p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
 <h1>Watchlist &amp; Signal Ledger ({len(signals)} Pinned Signals)</h1>
-<p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code>.</p>"""
+<p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code> or run <code>scripts/ingest_signals.py --fetch-live</code>.</p>"""
+
+    triage_html = ""
+    if drift_report:
+        ds = drift_report.get("summary", {})
+        watch_lis = "".join(
+            f'<li><a href="opportunities.html#{esc(a["slug"])}"><strong>{esc(a["slug"])}</strong></a> <span class="verdict-badge verdict-{esc(a["verdict"])}">{esc(a["verdict"])}</span> — {esc(a["kill_check"])}</li>'
+            for a in drift_report.get("bet_watch_alerts", [])
+        ) or "<li>No active WATCH/KILL bet escalations.</li>"
+        bn_lis = "".join(
+            f'<li><a href="trends/{esc(b["slug"])}.html"><strong>{esc(b["title"])}</strong></a> ({b["signal_count"]} signal) — {esc(b["gap_diagnosis"])}</li>'
+            for b in drift_report.get("single_signal_bottlenecks", [])[:6]
+        ) or "<li>All bottlenecked trends have multi-signal corroboration.</li>"
+        cand_lis = "".join(
+            f'<li><code>{esc(c.get("published") or "unverified")}</code> · <a href="{esc(c["url"])}" target="_blank" rel="noopener">{esc(c["title"])}</a> (<code>{esc(c["trend_slug"])}</code>, <code>claims_allowed: false</code>)</li>'
+            for c in drift_report.get("candidate_signals", [])[:6]
+        ) or "<li>No pending unverified arXiv candidates. Run <code>python3 scripts/ingest_signals.py --fetch-live</code> (or wait for Monday weekly GitHub Action) to pull SHA-256-pinned candidates.</li>"
+        triage_html = f"""<section class="panel" id="signal-triage">
+  <p class="eyebrow">Automated Frontier Drift &amp; Signal Triage · <code>scripts/ingest_signals.py</code></p>
+  <h2>Signal Triage &amp; Drift Radar (Ref: {esc(drift_report.get('reference_signal_date', ''))})</h2>
+  <div class="chips" style="margin-bottom:0.8rem">
+    <span class="chip"><strong>{ds.get('single_signal_bottlenecks', 0)}</strong> single-signal bottlenecks</span>
+    <span class="chip"><strong>{ds.get('stale_trend_count', 0)}</strong> stale trends (&ge;30d)</span>
+    <span class="verdict-badge verdict-WATCH">Bet WATCH alerts: {ds.get('bet_watch_alerts', 0)}</span>
+    <span class="chip"><strong>{ds.get('candidate_signal_count', 0)}</strong> unverified arXiv candidates</span>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Active Bet Escalations</h3><ul>{watch_lis}</ul></div>
+    <div class="card"><h3>Single-Signal Bottlenecks Needing Evidence</h3><ul>{bn_lis}</ul></div>
+    <div class="card"><h3>Candidate Signals Awaiting Meaning Review</h3><ul>{cand_lis}</ul></div>
+  </div>
+</section>"""
 
     mat_pills = ['<button class="pill active" data-mat="all">All maturities</button>'] + [
         f'<button class="pill" data-mat="{m}">{m}</button>' for m in ["emerging", "inflecting", "deploying", "bottlenecked"]
@@ -471,7 +505,7 @@ document.querySelectorAll('#mat-filters .pill').forEach(btn => {
   });
 });
 </script>"""
-    main = f'<div class="filters" id="mat-filters">{"".join(mat_pills)}</div>{cli_help}{"".join(cards)}{script}'
+    main = f'{triage_html}<div class="filters" id="mat-filters">{"".join(mat_pills)}</div>{cli_help}{"".join(cards)}{script}'
     return shell("Watchlist & Signal Ledger", "watchlist", hero, main, depth=0)
 
 
@@ -593,12 +627,21 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
     return shell("Collision Bets", "opportunities", hero, main, depth=0)
 
 
-def build_digest(taxonomy: dict, trends: dict[str, dict], signal_data: dict, review_ledger: dict, bets: list[dict]) -> str:
+def build_digest(
+    taxonomy: dict,
+    trends: dict[str, dict],
+    signal_data: dict,
+    review_ledger: dict,
+    bets: list[dict],
+    bet_results: dict | None = None,
+) -> str:
+    bet_results = bet_results or {}
+    verdicts = bet_results.get("verdicts", {})
     mat_counts = Counter(t["maturity"] for t in trends.values())
     lim_counts = Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values())
     hero = """<p class="eyebrow">Executive Snapshot</p>
 <h1>Signal Desk Digest</h1>
-<p class="lede">Portfolio-level view of maturity stages, fundamental-limit concentration, review-gate completion, and active falsification bottlenecks.</p>"""
+<p class="lede">Portfolio-level view of maturity stages, fundamental-limit concentration, zero-GPU bet benchmark verdicts, review-gate completion, and active falsification bottlenecks.</p>"""
     bottlenecks = [t for t in trends.values() if t["maturity"] == "bottlenecked"]
     bn_lis = "".join(
         f'<li><a href="trends/{esc(t["slug"])}.html"><strong>{esc(t["title"])}</strong></a> — {esc(t["three_lenses"]["gap_diagnosis"])}</li>'
@@ -610,10 +653,10 @@ def build_digest(taxonomy: dict, trends: dict[str, dict], signal_data: dict, rev
   <section class="card"><h3>Maturity Breakdown</h3><ul>{mat_lis}</ul></section>
   <section class="card"><h3>Fundamental-Limit Concentration</h3><ul>{lim_lis}</ul></section>
   <section class="card"><h3>Governance &amp; Coverage</h3><ul>
-    <li>Trends pinned: <strong>{len(trends)}/18</strong></li>
+    <li>Trends pinned: <strong>{len(trends)}/{len(trends)}</strong> ({len(taxonomy['themes'])} themes)</li>
     <li>Live signals recorded: <strong>{len(signal_data['signals'])}</strong></li>
     <li>Human reviews committed: <strong>{len(review_ledger.get('entries', []))}</strong></li>
-    <li>Collision bet memos: <strong>{len(bets)}</strong></li>
+    <li>Collision bet memos: <strong>{len(bets)}</strong> ({bet_results.get('benchmark_count', 0)} benchmarked: <strong>{verdicts.get('PROCEED', 0)} PROCEED</strong>, <strong>{verdicts.get('WATCH', 0)} WATCH</strong>, <strong>{verdicts.get('KILL', 0)} KILL</strong>)</li>
   </ul></section>
 </div>
 <section class="panel" style="margin-top:1.2rem">
@@ -646,7 +689,7 @@ def build_course_bridge(graph: dict) -> str:
         limit_sections.append(f'<section class="panel"><h2 id="limit-{esc(lim)}">{esc(label)} ({len(items)} packets)</h2><ul>{lis}</ul>{more}</section>')
 
     main = f'<h2>Connected Course Repositories ({graph["repo_count"]})</h2><div class="grid">{repo_cards}</div><h2>Packets Grouped by Fundamental Limit</h2>{"".join(limit_sections)}'
-    return shell("10-Repo Course Bridge", "bridge", hero, main, depth=0)
+    return shell(f"{graph['repo_count']}-Repo Course Bridge", "bridge", hero, main, depth=0)
 
 
 def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:
@@ -825,6 +868,8 @@ def main() -> int:
     bets = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(BETS_DIR.glob("*.json"))]
     bet_results_path = ROOT / "data" / "bet-results.json"
     bet_results = json.loads(bet_results_path.read_text(encoding="utf-8")) if bet_results_path.exists() else {}
+    drift_path = ROOT / "data" / "signal-candidates.json"
+    drift_report = json.loads(drift_path.read_text(encoding="utf-8")) if drift_path.exists() else {}
 
     trends: dict[str, dict] = {}
     for theme in taxonomy["themes"]:
@@ -845,10 +890,12 @@ def main() -> int:
     (SITE / "matrix.html").write_text(build_matrix(taxonomy, trends), encoding="utf-8")
     (SITE / "labs.html").write_text(build_labs_page(), encoding="utf-8")
     (SITE / "workbench.html").write_text(build_workbench(taxonomy, trends, review_ledger), encoding="utf-8")
-    (SITE / "watchlist.html").write_text(build_watchlist(taxonomy, trends, signal_data), encoding="utf-8")
+    (SITE / "watchlist.html").write_text(build_watchlist(taxonomy, trends, signal_data, drift_report), encoding="utf-8")
     (SITE / "opportunities.html").write_text(build_opportunities(bets, trends, bet_results), encoding="utf-8")
-    (SITE / "digest.html").write_text(build_digest(taxonomy, trends, signal_data, review_ledger, bets), encoding="utf-8")
+    (SITE / "digest.html").write_text(build_digest(taxonomy, trends, signal_data, review_ledger, bets, bet_results), encoding="utf-8")
     (SITE / "course-bridge.html").write_text(build_course_bridge(graph), encoding="utf-8")
+    (SITE / "graph.html").write_text(build_graph_page(taxonomy, trends, graph, bets, bet_results, shell), encoding="utf-8")
+    (SITE / "search.html").write_text(build_search_page(taxonomy, trends, graph, bets, bet_results, signal_data, shell), encoding="utf-8")
     (SITE / "studio.html").write_text(build_studio_page(taxonomy, trends, graph, shell), encoding="utf-8")
     for theme in taxonomy["themes"]:
         for sub in theme["subthemes"]:
@@ -856,7 +903,7 @@ def main() -> int:
             (SITE / "trends" / f"{slug}.html").write_text(
                 build_trend_page(theme, trends[slug], by_slug_sigs[slug]), encoding="utf-8"
             )
-    print(f"built Signal Desk v2 site -> {SITE} (10 hub pages + {len(trends)} trend pages + {len(LAB_META)} Zero-GPU labs)")
+    print(f"built Signal Desk v2 site -> {SITE} (12 hub pages + {len(trends)} trend pages + {len(LAB_META)} Zero-GPU labs)")
     return 0
 
 

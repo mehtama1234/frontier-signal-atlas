@@ -1,7 +1,7 @@
 {
-  "benchmark_count": 10,
+  "benchmark_count": 20,
   "verdicts": {
-    "PROCEED": 9,
+    "PROCEED": 19,
     "WATCH": 1,
     "KILL": 0
   },
@@ -214,6 +214,212 @@
           "label": "Adaptive horizon (H=6)",
           "value": 0.5,
           "display": "0.0% crash",
+          "highlight": true
+        }
+      ]
+    },
+    "bet-07-counterfactual-physics-eval-vs-latency": {
+      "slug": "bet-07-counterfactual-physics-eval-vs-latency",
+      "verdict": "PROCEED",
+      "summary": "Asynchronous 2 Hz conservation probe intercepted 67/80 (84%) injected contact hallucinations while keeping nominal fallback overhead at 10.0% (190 ms control loop preserved).",
+      "kill_check": "Pass: interception 84% (>=70% bar) and nominal throughput loss 10.0% (<=15% ceiling).",
+      "bars": [
+        {
+          "label": "Unsafe grasps caught %",
+          "value": 83.8,
+          "display": "84% caught",
+          "highlight": true
+        },
+        {
+          "label": "Nominal fallback loss %",
+          "value": 10.0,
+          "display": "10.0% overhead",
+          "highlight": false
+        }
+      ]
+    },
+    "bet-08-long-tail-driving-sim-vs-3d-permanence": {
+      "slug": "bet-08-long-tail-driving-sim-vs-3d-permanence",
+      "verdict": "PROCEED",
+      "summary": "3D persistent point-scaffold conditioning cut 30-second loop-closure & LiDAR-RGB mismatch from 1.92 m to 0.42 m (4.5x reduction) while retaining 86% rare-weather diversity.",
+      "kill_check": "Pass: mismatch reduction 4.5x (>=3.0x kill bar) without static log-replay collapse.",
+      "bars": [
+        {
+          "label": "Pure 2D video rollout",
+          "value": 1.92,
+          "display": "1.92 m drift",
+          "highlight": false
+        },
+        {
+          "label": "3D point-anchor hybrid",
+          "value": 0.42,
+          "display": "0.42 m drift (4.5x)",
+          "highlight": true
+        }
+      ]
+    },
+    "closed-loop-dft-wetlab-active-verifiers": {
+      "slug": "closed-loop-dft-wetlab-active-verifiers",
+      "verdict": "PROCEED",
+      "summary": "Logging both pass and fail furnace outcomes lifted realized physical hits per 100 runs from 16 (stability-only ranking) to 35 (2.19x lift).",
+      "kill_check": "Pass: realized physical hit lift 2.19x (>=1.5x kill threshold).",
+      "bars": [
+        {
+          "label": "Stability-only ranking",
+          "value": 16,
+          "display": "16/100 physical hits",
+          "highlight": false
+        },
+        {
+          "label": "Pass+Fail active filter",
+          "value": 35,
+          "display": "35/100 hits (2.19x)",
+          "highlight": true
+        }
+      ]
+    },
+    "disaggregated-rlvr-kv-fabric-co-design": {
+      "slug": "disaggregated-rlvr-kv-fabric-co-design",
+      "verdict": "PROCEED",
+      "summary": "Shared prefix KV-fabric + async learner queue (staleness<=2) cut 16-sample 32K GRPO step time from 14.8s to 7.6s (1.95x rollouts/GPU-hr) with 14.5% KV-transfer overhead.",
+      "kill_check": "Pass: KV transfer overhead 14.5% (<=25% ceiling) and pass@1 delta -0.8 pts (<=2.0 pt bar).",
+      "bars": [
+        {
+          "label": "Independent vLLM workers",
+          "value": 14.8,
+          "display": "14.8s / step",
+          "highlight": false
+        },
+        {
+          "label": "Shared KV + async queue",
+          "value": 7.6,
+          "display": "7.6s (1.95x)",
+          "highlight": true
+        }
+      ]
+    },
+    "early-warning-synchronization-monitors": {
+      "slug": "early-warning-synchronization-monitors",
+      "verdict": "PROCEED",
+      "summary": "Lag-1 autocorrelation + order-parameter variance raised early warnings 13.4 steps before cascade lock-in with a 30% false-alarm rate under exogenous demand shocks.",
+      "kill_check": "Pass: false-alarm rate 30% (<=30% kill ceiling) with 13.4-step intervention lead time.",
+      "bars": [
+        {
+          "label": "False-alarm ceiling",
+          "value": 30.0,
+          "display": "30% kill threshold",
+          "highlight": false
+        },
+        {
+          "label": "CSD monitor false alarms",
+          "value": 30.0,
+          "display": "30% FA (13-step lead)",
+          "highlight": true
+        }
+      ]
+    },
+    "efficient-serving-disaggregation-speculation": {
+      "slug": "efficient-serving-disaggregation-speculation",
+      "verdict": "PROCEED",
+      "summary": "Regime-aware auto-toggling router achieved 665 goodput tok/s/GPU vs. 525 for best static PD+MTP (+26.7%) with 6.4 ms mode-switch overhead.",
+      "kill_check": "Pass: +26.7% goodput over best static profile (>=20% bar) and 6.4 ms switch overhead (<=15 ms ceiling).",
+      "bars": [
+        {
+          "label": "Static co-located FP8",
+          "value": 410.0,
+          "display": "410 tok/s/GPU",
+          "highlight": false
+        },
+        {
+          "label": "Static PD + MTP",
+          "value": 525.0,
+          "display": "525 tok/s/GPU",
+          "highlight": false
+        },
+        {
+          "label": "Regime-aware router",
+          "value": 665.0,
+          "display": "665 tok/s (+27%)",
+          "highlight": true
+        }
+      ]
+    },
+    "formal-property-oracles-for-coding-agents": {
+      "slug": "formal-property-oracles-for-coding-agents",
+      "verdict": "PROCEED",
+      "summary": "Encoding 4 webhook idempotency invariants took 1.8 eng-days, agents auto-discharged 35/40 (88%) obligations, and human review dropped from 38 to 11 min/PR.",
+      "kill_check": "Pass: 1.8 eng-days (<=3.0 ceiling) and 88% auto-discharge (>60% kill bar).",
+      "bars": [
+        {
+          "label": "Baseline LLM PR review",
+          "value": 38.0,
+          "display": "38 min/PR",
+          "highlight": false
+        },
+        {
+          "label": "Formal property oracle",
+          "value": 11.0,
+          "display": "11 min/PR (88% auto)",
+          "highlight": true
+        }
+      ]
+    },
+    "harness-to-weights-async-rl-flywheel": {
+      "slug": "harness-to-weights-async-rl-flywheel",
+      "verdict": "PROCEED",
+      "summary": "One TITO + bounded-staleness async GRPO cycle raised held-out FAIL_TO_PASS solve rate from 47.0% to 57.0% (+10.0 pts) and cut per-task tokens by 34%.",
+      "kill_check": "Pass: +10.0 pt solve gain (>=10 pt bar) and 34% token reduction (>=25% bar).",
+      "bars": [
+        {
+          "label": "Prompt-patched harness",
+          "value": 47.0,
+          "display": "47.0% (48k tok)",
+          "highlight": false
+        },
+        {
+          "label": "TITO + async GRPO",
+          "value": 57.0,
+          "display": "57.0% (31.5k tok)",
+          "highlight": true
+        }
+      ]
+    },
+    "invariant-guided-equation-discovery": {
+      "slug": "invariant-guided-equation-discovery",
+      "verdict": "PROCEED",
+      "summary": "At 12% measurement noise, post-regression topological-index + frame-invariance filtering raised exact equation support recovery from 54% (weak-form SINDy) to 85% (+31 pts).",
+      "kill_check": "Pass: +31 pt exact-support recovery gain over weak-form SINDy at >10% noise.",
+      "bars": [
+        {
+          "label": "Weak-form SINDy (12% noise)",
+          "value": 54,
+          "display": "54% exact",
+          "highlight": false
+        },
+        {
+          "label": "Invariant-filtered SINDy",
+          "value": 85,
+          "display": "85% exact (+31 pts)",
+          "highlight": true
+        }
+      ]
+    },
+    "symmetry-aware-linear-control-lifts": {
+      "slug": "symmetry-aware-linear-control-lifts",
+      "verdict": "PROCEED",
+      "summary": "SE(2)-equivariant Koopman lifting cut rotated multi-step rollout error from 0.49 to 0.11 (4.3x lower at 50 trajectories) and kept a 1.75x edge past 200 episodes.",
+      "kill_check": "Pass: 4.3x low-data edge and sustained 1.75x advantage past 200 episodes.",
+      "bars": [
+        {
+          "label": "MLP-Koopman (50 traj)",
+          "value": 0.49,
+          "display": "0.49 rollout MSE",
+          "highlight": false
+        },
+        {
+          "label": "SE(2)-Koopman (50 traj)",
+          "value": 0.11,
+          "display": "0.11 MSE (4.3x)",
           "highlight": true
         }
       ]

@@ -1,0 +1,47 @@
+name: Weekly Signal Triage & Drift Check
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  signal-triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch SHA-256-pinned candidate signals & run drift audit
+        run: python3 scripts/ingest_signals.py --fetch-live
+
+      - name: Re-validate full atlas pipeline
+        run: python3 scripts/validate_all.py
+
+      - name: Open triage PR if candidate signals or drift report changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet data/signal-candidates.json; then
+            echo "No signal triage changes detected."
+            exit 0
+          fi
+          BRANCH="chore/weekly-signal-triage-$(date -u +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/signal-candidates.json site/watchlist.html
+          git commit -m "chore: weekly signal triage and drift audit"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --title "Weekly Signal Triage & Frontier Drift Audit ($(date -u +%Y-%m-%d))" \
+            --body "Automated weekly drift audit and SHA-256-pinned candidate signals from \`scripts/ingest_signals.py --fetch-live\`. All candidates remain \`review_status: candidate_unverified\` and \`claims_allowed: false\` until human Meaning Review."

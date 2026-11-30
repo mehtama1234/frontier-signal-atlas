@@ -24,6 +24,8 @@ HUB_PAGES = [
     "digest.html",
     "course-bridge.html",
     "studio.html",
+    "graph.html",
+    "search.html",
     "trends/rlvr-verifiable-reasoning.html",
     "trends/agentic-auctions-compute-markets.html",
     "trends/agentic-code-review-understanding-bottleneck.html",
@@ -104,14 +106,40 @@ def main() -> int:
             if visible_cards == 0 or visible_cards == 80:
                 errors.append(f"index.html: limit filter produced unexpected visible count {visible_cards}")
 
-            # 5. Opportunities Zero-GPU Prototype Benchmarks
+            # 5. Opportunities Zero-GPU Prototype Benchmarks (20/20)
             page.goto(f"{base}/opportunities.html", wait_until="networkidle")
             bet_svgs = page.locator(".bet-bench svg").count()
-            if bet_svgs < 10:
-                errors.append(f"opportunities.html: expected >= 10 bet benchmark SVGs, got {bet_svgs}")
+            if bet_svgs != 20:
+                errors.append(f"opportunities.html: expected 20 bet benchmark SVGs, got {bet_svgs}")
             proceed_badges = page.locator(".verdict-PROCEED").count()
             if proceed_badges < 1:
                 errors.append("opportunities.html: expected at least 1 PROCEED verdict badge")
+
+            # 6. Watchlist Signal Triage & Drift Radar
+            page.goto(f"{base}/watchlist.html", wait_until="networkidle")
+            if not page.locator("#signal-triage").count():
+                errors.append("watchlist.html: missing #signal-triage panel")
+
+            # 7. Cross-Atlas Instant Search
+            page.goto(f"{base}/search.html", wait_until="networkidle")
+            page.locator("#atlasSearchInput").fill("roofline")
+            search_cnt = page.locator("#atlasSearchCount").inner_text()
+            if search_cnt.startswith("0 /"):
+                errors.append(f"search.html: expected matches for 'roofline', got {search_cnt!r}")
+            page.locator('#kind-filters .pill[data-kind="bet"]').click()
+            bet_cnt = page.locator("#atlasSearchCount").inner_text()
+            if bet_cnt.startswith("0 /"):
+                errors.append(f"search.html: expected bet match for 'roofline', got {bet_cnt!r}")
+
+            # 8. Concept Flow Graph & Learning Path Generator
+            page.goto(f"{base}/graph.html", wait_until="networkidle")
+            page.locator('#conceptFlowSvg .g-hub[data-lim="boundary_constraint"]').click()
+            insp_txt = page.locator("#limitInspector").inner_text()
+            if "Boundary Constraint" not in insp_txt:
+                errors.append("graph.html: clicking boundary_constraint hub did not update inspector")
+            path_txt = page.locator("#learningPathOut").inner_text().lower()
+            if "step 1" not in path_txt or "step 3" not in path_txt:
+                errors.append("graph.html: learning path generator did not render 3-step reading order")
 
             browser.close()
     finally:
@@ -121,7 +149,7 @@ def main() -> int:
         for e in errors:
             print(f"E2E ERROR: {e}", file=sys.stderr)
         return 1
-    print(f"e2e_site: {len(HUB_PAGES)} pages verified at desktop+mobile, 19/19 Zero-GPU labs + 10 bet benchmarks + Workbench + Studio + filters interactive (0 errors)")
+    print(f"e2e_site: {len(HUB_PAGES)} pages verified at desktop+mobile, 19/19 Zero-GPU labs + 20/20 bet benchmarks + Search + Concept Graph + Signal Triage + Studio (0 errors)")
     return 0
 
 

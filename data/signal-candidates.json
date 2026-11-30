@@ -1,0 +1,96 @@
+{
+  "reference_signal_date": "2026-11-30",
+  "mode": "deterministic_audit",
+  "summary": {
+    "total_trends": 80,
+    "total_signals": 92,
+    "unreviewed_drafts": 80,
+    "stale_trend_count": 0,
+    "single_signal_bottlenecks": 12,
+    "bet_watch_alerts": 1,
+    "candidate_signal_count": 0
+  },
+  "bet_watch_alerts": [
+    {
+      "slug": "interpretability-probes-vs-deterministic-locks",
+      "verdict": "WATCH",
+      "kill_check": "Watch: benign false-alarm rate 11% exceeded the 10% kill threshold (0% unauthorized tool execution); calibrate monitor before scaling."
+    }
+  ],
+  "single_signal_bottlenecks": [
+    {
+      "slug": "agentic-code-review-understanding-bottleneck",
+      "title": "Agentic Code Review, Security Noise & The Understanding Bottleneck",
+      "signal_count": 1,
+      "gap_diagnosis": "Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping\u2014proving that raw generation throughput without deterministic verification gates breaks trust."
+    },
+    {
+      "slug": "agentic-sandboxing-credentials-monitoring",
+      "title": "Agentic Security: Sandboxing, Credential Isolation & Runtime Monitors",
+      "signal_count": 1,
+      "gap_diagnosis": "Industry frequently confuses 'runs inside Docker' or 'system prompt says do not delete' with real containment; boundary-constraint analysis shows any secret or network route reachable inside the container becomes part of the agent's blast radius unless isolated behind least-privilege proxies and runtime monitors."
+    },
+    {
+      "slug": "agentic-supply-chain-sandboxing-governance",
+      "title": "Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing",
+      "signal_count": 1,
+      "gap_diagnosis": "Prompt-level 'ignore untrusted instructions' rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius."
+    },
+    {
+      "slug": "coding-evals-contamination-private-benchmarks",
+      "title": "Coding Evals, Benchmark Contamination & Private Repo Regression Suites",
+      "signal_count": 1,
+      "gap_diagnosis": "Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public suite (beating a generalist's 64.2%) while losing 22.4% vs. 38.2% on private maintainer merges."
+    },
+    {
+      "slug": "datacenter-power-hbm-optical-walls",
+      "title": "Datacenter Power, Cooling, HBM & Interconnect Walls",
+      "signal_count": 1,
+      "gap_diagnosis": "Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, HBM capacity, and inter-node optical bandwidth."
+    },
+    {
+      "slug": "defense-in-depth-and-elicitation-evals",
+      "title": "Defense-in-Depth Capability Locks & Adversarial Elicitation Evals",
+      "signal_count": 1,
+      "gap_diagnosis": "Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model."
+    },
+    {
+      "slug": "generative-materials-discovery-and-dft-bottlenecks",
+      "title": "Generative Materials Discovery & DFT/Synthesizability Bottlenecks",
+      "signal_count": 1,
+      "gap_diagnosis": "Candidate generation scaled 10,000\u00d7 faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into DFT queues and wet-lab furnaces."
+    },
+    {
+      "slug": "multi-step-agent-evals-macro-mcc",
+      "title": "Multi-Step Agent Evals, Macro-MCC & Trajectory Distillation",
+      "signal_count": 1,
+      "gap_diagnosis": "Industry buys tracing dashboards thinking logs equal evaluation; A2's macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20's verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling."
+    },
+    {
+      "slug": "preference-data-drift-and-data-provenance",
+      "title": "Preference-Data Drift, Sycophancy & Enterprise Data Provenance",
+      "signal_count": 1,
+      "gap_diagnosis": "Raw user thumbs-up/down clicks optimize for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels."
+    },
+    {
+      "slug": "sim-to-real-covariate-shift",
+      "title": "Compounding Error & Distribution Shift in Imitation Learning",
+      "signal_count": 1,
+      "gap_diagnosis": "Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate coverage of off-track recovery states, which remains costly and dangerous to gather at scale in physical environments."
+    },
+    {
+      "slug": "structured-nm-sparsity-and-hardware-pruning",
+      "title": "Structured 2:4 N:M Sparsity & Hardware-Aligned Pruning",
+      "signal_count": 1,
+      "gap_diagnosis": "Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense quantization delivers cleaner speed-quality trade-offs."
+    },
+    {
+      "slug": "verifier-proxy-hacking",
+      "title": "Verifier Selection Gaps & Reward Hacking",
+      "signal_count": 1,
+      "gap_diagnosis": "Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the same 25 math traces in the course lab, four grading rules produced 0%, 64%, 40%, and 44% scores, proving that a weak proxy signal actively misguides any verifier or training loop built on top of it."
+    }
+  ],
+  "stale_trends": [],
+  "candidate_signals": []
+}
