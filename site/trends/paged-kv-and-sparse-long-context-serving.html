@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paged KV-Cache, Attention Sinks &amp; Unified Long-Context Serving · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting / Movement · inflecting</p>
+<h1>Paged KV-Cache, Attention Sinks &amp; Unified Long-Context Serving</h1>
+<p class="lede">How can serving systems handle book-length chats for many users without running out of GPU memory room?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/long-context-sparse-attention-lserve.json</code> (<code>sha256: c05ddee7d521…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Long-context systems studies in MIT 6.5940 show that softmax attention dumps unused probability mass onto opening sink tokens (StreamingLLM) and separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both prefill and decode memory traffic across 100k+ token windows.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production LLM engines rely on paged KV blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level KV eviction is beginning to enter long-context agent serving.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Replacing contiguous max-length KV buffers and dense all-head attention with non-contiguous paged KV blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe).</li>
+    <li><strong>Why it helps:</strong> Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink tokens plus a recent window cuts KV bytes fetched per generated token.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> Autoregressive decoding must haul the entire live KV cache from HBM for every single generated token, so memory capacity and bandwidth strictly cap concurrent users and speed.</li>
+    <li><strong>Simple picture:</strong> Picture a research team reading a 1,000-page binder: two archivists keep the full binder indexed in neat loose-leaf folders, while everyone else only holds the cover page and the last two pages.</li>
+    <li><strong>Disproof / plateau test:</strong> If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full KV history, then attention roles are not separable across heads.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">block</span><span class="chip">room</span><span class="chip">cover</span><span class="chip">recent</span><span class="chip">share</span><span class="chip">skip</span></div>
+  <p><strong>Plain answer:</strong> Reserving one giant empty strip per chat wastes most of the chip memory room. Breaking stored notes into small blocks lets you fill gaps and share common starts across users. In long texts, most heads only need the opening cover and recent lines, so they can skip old pages.</p>
+  <p><strong>What flips the answer:</strong> If every chat is short, fixed-length, and demands all heads to cross-reference every token, static buffers work without paging or skipping.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Storing files on a disk in scattered 4 KB pages tracked by a table while keeping only the table of contents and current chapter open on your desk.</p>
+  <p><strong>What the analogy does not preserve:</strong> Disk pages are read sequentially by an OS, whereas GPU attention kernels gather scattered KV blocks in parallel and learn per-head retrieval vs streaming gates on calibration data.</p>
+  <p><strong>Transfer puzzle:</strong> A coding agent serves 500 developers sharing a 10k-token repo header with variable replies, and HBM fills up at batch size 10. Later, a naive sliding window drops the opening tokens and output turns to gibberish. Explain both failures and fixes.</p>
+  <ul>
+    <li><strong>Strong:</strong> Applies PagedAttention + prefix block sharing to stop max-length fragmentation and duplicate header storage, and explains softmax attention sinks (keeping initial sink tokens + recent window as in StreamingLLM/DuoAttention).</li>
+    <li><strong>Partial:</strong> Mentions prompt caching and keeping the system prompt, without explaining block paging or softmax attention sinks.</li>
+    <li><strong>Misconception:</strong> Assumes adding faster compute cores fixes the HBM capacity wall or blames sliding-window gibberish purely on positional encoding.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>PagedAttention &amp; Prefix Sharing</code></td><td>Storing growing notes in small scattered blocks and sharing identical opening blocks</td><td>Eliminates contiguous max-length fragmentation and duplicates across parallel prompts.</td></tr><tr><td><code>Attention Sinks (StreamingLLM)</code></td><td>Keeping opening cover words permanently so attention has a stable anchor</td><td>Absorbs excess softmax mass so infinite streaming stays numerically stable.</td></tr><tr><td><code>DuoAttention &amp; LServe</code></td><td>Letting local heads skip old pages while search heads keep full indexed blocks</td><td>Combines retrieval/streaming head separation with hierarchical paging for unified long-context serving.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/long-context-sparse-attention-lserve.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/long-context-sparse-attention-lserve.json</code></a> — Pins MIT 6.5940 Lectures 13 and 15 on PagedAttention, StreamingLLM, DuoAttention, and LServe.</li></ul>
+  <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 13 and 15 plus local KV paging simulation; exact retrieval-head fraction depends on model architecture and task.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 13 &amp; 15 covering PagedAttention, StreamingLLM attention sinks, DuoAttention, and LServe.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

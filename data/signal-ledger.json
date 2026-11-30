@@ -234,6 +234,83 @@
       "falsification_note": "If a smooth tangent arrow field on a closed sphere has zero stagnation points everywhere—or if the signed winding counts around all isolated zeros sum to any integer other than 2—then the Poincare-Hopf invariant bookkeeping law is refuted."
     },
     {
+      "signal_id": "sig:agent-harness-skills-vs-mcp:001",
+      "trend_slug": "agent-harness-skills-vs-mcp",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json",
+      "source_sha256": "0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5",
+      "summary": "CS146S Fall 2026 Weeks 1-3 + Lab 2: 120 always-on MCP schemas consume 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills.",
+      "falsification_note": "Pinned to stanford-cs146s-modern-software-dev-concepts-research Week 1-3 assignments and deterministic Lab 2."
+    },
+    {
+      "signal_id": "sig:context-engineering-authority-maps:001",
+      "trend_slug": "context-engineering-authority-maps",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json",
+      "source_sha256": "59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820",
+      "summary": "CS146S Fall 2026 Week 6 Switchyard repo: AGENTS.md/README contradict accepted ADR-0008/0009; Authority Map lifts accuracy from 13.6% to 90.8% in Lab 1.",
+      "falsification_note": "Pinned to directly inspected Switchyard AGENTS.md, README.md, and docs/adr/0009-at-least-once-delivery.md."
+    },
+    {
+      "signal_id": "sig:agentic-code-review-understanding-bottleneck:001",
+      "trend_slug": "agentic-code-review-understanding-bottleneck",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/ai-security-scanning-false-positive-trap.json",
+      "source_sha256": "47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440",
+      "summary": "CS146S Weeks 6-7 studies: Faros (+98% merged PRs, +91% PR review time) and Semgrep (46 real flaws at 82-86% FP rate & non-determinism across 11 OSS repos).",
+      "falsification_note": "Pinned to CS146S security & review week empirical study citations and Lab 3/Lab 7 queue model."
+    },
+    {
+      "signal_id": "sig:background-agents-software-factories:001",
+      "trend_slug": "background-agents-software-factories",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/loop-engineering-feedback-cages.json",
+      "source_sha256": "21687ab2ce2b96a5734b9c33ea38f303a2681b5b3e99c0b7a90485bcd8634c55",
+      "summary": "CS146S Fall 2026 Weeks 8-10 + Lab 4: 10-step open-loop success collapses to 18.5% at 15% fault rate vs. 99.5% immutable verifier cage (9.8% false-green if tests tamperable).",
+      "falsification_note": "Pinned to CS146S Weeks 8-10 Software Factory & OSS partner PR gate plus deterministic Lab 4."
+    },
+    {
+      "signal_id": "sig:outlier-aware-low-bit-quantization:001",
+      "trend_slug": "outlier-aware-low-bit-quantization",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json",
+      "source_sha256": "54ab899867daa4673a4a55d603876b3a1aaf0f71c9b4fc7123e04f42f8c02813",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lectures 5, 6, 13 & 18 covering SmoothQuant, AWQ, QServe, and W4A4 SVDQuant.",
+      "falsification_note": "Pinned to validated Why-Ladder packet llm-outlier-quantization-awq-smoothquant.json."
+    },
+    {
+      "signal_id": "sig:paged-kv-and-sparse-long-context-serving:001",
+      "trend_slug": "paged-kv-and-sparse-long-context-serving",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/long-context-sparse-attention-lserve.json",
+      "source_sha256": "c05ddee7d5215fc0e036bd130733b2af802a7db4b401920101a4e3d575692507",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lectures 13 & 15 covering PagedAttention, StreamingLLM attention sinks, DuoAttention, and LServe.",
+      "falsification_note": "Pinned to validated Why-Ladder packet long-context-sparse-attention-lserve.json."
+    },
+    {
+      "signal_id": "sig:hardware-codesigned-tinyml-and-edge-search:001",
+      "trend_slug": "hardware-codesigned-tinyml-and-edge-search",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json",
+      "source_sha256": "81f1a2dac23065fab05dcc68126ec5224470c007e1de0f3f88a24526d2668438",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lectures 8, 10 & 11 covering OFA, TinyNAS, MCUNetV2 patch SRAM budgeting, and TinyEngine codegen.",
+      "falsification_note": "Pinned to validated Why-Ladder packet mcunet-sram-peak-activation-budgeting.json."
+    },
+    {
       "signal_id": "sig:autonomous-driving-neural-world-simulators:001",
       "trend_slug": "autonomous-driving-neural-world-simulators",
       "date": "2026-11-29",

@@ -11,13 +11,16 @@ ORG_ROOT = ROOT.parent
 
 COURSE_REPOS = [
     "ammi-geometric-deep-learning-2022",
+    "cmu-11768-ai-agents-concepts-research",
     "eigensteve-concepts-research",
     "gravity-light-course-concepts-research",
     "lmu-physics-course-concepts-research",
+    "mit-65940-efficient-ai-concepts-research",
     "mit-game-theory-concepts-research",
     "rl-first-principles",
     "stanford-aa203-optimal-learning-control-concepts-research",
     "stanford-course-concepts-research",
+    "stanford-cs146s-modern-software-dev-concepts-research",
     "stanford-cs329a-self-improving-ai-agents-concepts-research",
     "topology-geometry-course-concepts-research",
     "upenn-cis6280-world-models-concepts-research",

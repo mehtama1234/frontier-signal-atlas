@@ -1,19 +1,24 @@
 {
-  "repo_count": 11,
-  "total_packets": 361,
+  "repo_count": 13,
+  "total_packets": 394,
   "limit_counts": {
-    "boundary_constraint": 126,
-    "feedback_or_delay": 31,
-    "incentive_or_proxy_gap": 26,
-    "information": 133,
-    "sample_support": 24,
-    "waiting_or_movement": 21
+    "boundary_constraint": 131,
+    "feedback_or_delay": 37,
+    "incentive_or_proxy_gap": 32,
+    "information": 142,
+    "sample_support": 26,
+    "waiting_or_movement": 26
   },
   "repos": [
     {
       "repo": "ammi-geometric-deep-learning-2022",
       "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
       "packets_harvested": 6
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packets_harvested": 18
     },
     {
       "repo": "eigensteve-concepts-research",
@@ -49,6 +54,11 @@
       "repo": "stanford-course-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-course-concepts-research",
       "packets_harvested": 6
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packets_harvested": 15
     },
     {
       "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
@@ -130,6 +140,204 @@
       "id": "course_concept:symmetry-and-equivariance",
       "title": "Symmetry, Invariance, and Equivariance as Geometric Priors",
       "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/affordance_grounded_planning.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/affordance_grounded_planning.json",
+      "id": "course_concept:affordance_grounded_planning",
+      "title": "Affordance-Grounded Planning vs. Unchecked Multi-Step Plans",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/agent_frameworks_and_interface_shift.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/agent_frameworks_and_interface_shift.json",
+      "id": "course_concept:agent_frameworks_and_interface_shift",
+      "title": "Agent Frameworks, Workflows vs. Open Loops, and Post-IDE Interfaces",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json",
+      "id": "course_concept:async_grpo_stragglers_and_prefix_trees",
+      "title": "Async Producer-Consumer RL, Straggler Rollouts, and Prefix Trees",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/coding_localize_edit_verify_loop.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/coding_localize_edit_verify_loop.json",
+      "id": "course_concept:coding_localize_edit_verify_loop",
+      "title": "Coding Agents: Localize, Reproduce, Edit, and Test-Verify",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/computer_use_gui_grounding.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/computer_use_gui_grounding.json",
+      "id": "course_concept:computer_use_gui_grounding",
+      "title": "Computer Use Agents: Visual Grounding vs. Structured UI State",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/deep_research_retrieval_synthesis.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/deep_research_retrieval_synthesis.json",
+      "id": "course_concept:deep_research_retrieval_synthesis",
+      "title": "Deep Research Agents: Iterative Search, Embeddings, and Grounded Synthesis",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/harness_vs_weights_loop.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/harness_vs_weights_loop.json",
+      "id": "course_concept:harness_vs_weights_loop",
+      "title": "Harness First, Weights Second: The Agent Loop Tradeoff",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/human_multi_agent_trust_and_delegation.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/human_multi_agent_trust_and_delegation.json",
+      "id": "course_concept:human_multi_agent_trust_and_delegation",
+      "title": "Trust, Verification Asymmetry, and Human/Multi-Agent Delegation",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/kv_cache_prefix_and_context_compaction.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/kv_cache_prefix_and_context_compaction.json",
+      "id": "course_concept:kv_cache_prefix_and_context_compaction",
+      "title": "Quadratic Context Growth, KV-Cache Prefix Stability, and Compaction",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/pass_at_k_verifier_ceiling_and_harness_opt.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/pass_at_k_verifier_ceiling_and_harness_opt.json",
+      "id": "course_concept:pass_at_k_verifier_ceiling_and_harness_opt",
+      "title": "Repeated Sampling Pass@k, Verifier Ceilings, and Harness Optimization",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/progressive_disclosure_skills_and_induction.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/progressive_disclosure_skills_and_induction.json",
+      "id": "course_concept:progressive_disclosure_skills_and_induction",
+      "title": "Progressive-Disclosure Skills, Episodic Memory, and Skill Induction",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/sandboxing_credentials_and_monitors.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/sandboxing_credentials_and_monitors.json",
+      "id": "course_concept:sandboxing_credentials_and_monitors",
+      "title": "Sandboxing, Credential Isolation, and Runtime Tool-Call Monitoring",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/sparse_reward_baseline_and_grpo.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/sparse_reward_baseline_and_grpo.json",
+      "id": "course_concept:sparse_reward_baseline_and_grpo",
+      "title": "Sparse Multi-Turn Rewards, Baselines, and Group-Relative Advantages",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json",
+      "id": "course_concept:terminal_exclusion_macro_mcc_eval",
+      "title": "Evaluating Multi-Step Agents: Macro-MCC and Grounded Validators",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/tito_and_sequence_extension.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/tito_and_sequence_extension.json",
+      "id": "course_concept:tito_and_sequence_extension",
+      "title": "Token-In Token-Out (TITO) and Sequence-Extension Trajectory Stitching",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/tool_protocols_and_constrained_decoding.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/tool_protocols_and_constrained_decoding.json",
+      "id": "course_concept:tool_protocols_and_constrained_decoding",
+      "title": "Tool Protocols, Grammar Masks, and Code as a Meta-Tool",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/trajectory_sft_action_masking.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/trajectory_sft_action_masking.json",
+      "id": "course_concept:trajectory_sft_action_masking",
+      "title": "Supervised Fine-Tuning on Agent Trajectories: Masking Observations",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/tree_search_and_simulation_in_environments.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/tree_search_and_simulation_in_environments.json",
+      "id": "course_concept:tree_search_and_simulation_in_environments",
+      "title": "Tree Search, Backtracking, and Simulation in Interactive Environments",
+      "fundamental_limit": "waiting_or_movement",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
     },
@@ -3014,6 +3222,171 @@
       "fundamental_limit": "sample_support",
       "review_status": "draft_awaiting_meaning_review",
       "question": "Why does normal trial-and-error learning break when you can only study recorded past data, and how can you still beat the average demonstrator?"
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json",
+      "id": "course_concept:agent-skills-vs-mcp-progressive-disclosure",
+      "title": "Agent Skills vs. MCP: Progressive Disclosure & Encoding Judgment",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/agentic-code-review-faros-paradox.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/agentic-code-review-faros-paradox.json",
+      "id": "course_concept:agentic-code-review-faros-paradox",
+      "title": "Agentic Code Review & The Faros Paradox (+98% PRs, +91% Review Time)",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/ai-security-scanning-false-positive-trap.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/ai-security-scanning-false-positive-trap.json",
+      "id": "course_concept:ai-security-scanning-false-positive-trap",
+      "title": "AI Security Scanning & The 82–86% False-Positive Trap",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json",
+      "id": "course_concept:authority-maps-and-stale-doc-conflicts",
+      "title": "Authority Maps & Surviving Stale-Doc Contradictions (Switchyard Case Study)",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/coding-agent-loop-and-trace-dissection.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-agent-loop-and-trace-dissection.json",
+      "id": "course_concept:coding-agent-loop-and-trace-dissection",
+      "title": "Coding Agent Loop & HTTP Trace Dissection",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/deterministic-hooks-and-harness-boundaries.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/deterministic-hooks-and-harness-boundaries.json",
+      "id": "course_concept:deterministic-hooks-and-harness-boundaries",
+      "title": "Deterministic Hooks & Harness Guardrails Around Probabilistic Models",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/eight-pillar-agent-readiness.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/eight-pillar-agent-readiness.json",
+      "id": "course_concept:eight-pillar-agent-readiness",
+      "title": "Eight-Pillar Agent Readiness & Critiquing Automated Checklists",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/four-context-failure-modes.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/four-context-failure-modes.json",
+      "id": "course_concept:four-context-failure-modes",
+      "title": "The Four Context Failure Modes: Poisoning, Distraction, Confusion & Conflict",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/human-on-the-loop-software-factories.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/human-on-the-loop-software-factories.json",
+      "id": "course_concept:human-on-the-loop-software-factories",
+      "title": "Human-on-the-Loop Software Factories & Open-Source Maintainer Gates",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/loop-engineering-feedback-cages.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/loop-engineering-feedback-cages.json",
+      "id": "course_concept:loop-engineering-feedback-cages",
+      "title": "Loop Engineering: Building Deterministic Feedback Cages Around Agents",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/mcp-tool-ergonomics-and-oauth.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/mcp-tool-ergonomics-and-oauth.json",
+      "id": "course_concept:mcp-tool-ergonomics-and-oauth",
+      "title": "MCP Tool Ergonomics, Structured Errors & OAuth Lifecycles",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/repo-context-files-signal-vs-noise.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/repo-context-files-signal-vs-noise.json",
+      "id": "course_concept:repo-context-files-signal-vs-noise",
+      "title": "AGENTS.md & CLAUDE.md: High-Signal Repo Context vs. Padding",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/sandboxed-background-agents-issue-to-pr.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/sandboxed-background-agents-issue-to-pr.json",
+      "id": "course_concept:sandboxed-background-agents-issue-to-pr",
+      "title": "Sandboxed Background Agents & Issue-to-PR Workspaces",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/spec-driven-development-reppit.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/spec-driven-development-reppit.json",
+      "id": "course_concept:spec-driven-development-reppit",
+      "title": "Spec-Driven Development & The RePPIT Iterative Loop",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "packet_path": "analysis/why-ladder/understanding-bottleneck-explain-diff.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/understanding-bottleneck-explain-diff.json",
+      "id": "course_concept:understanding-bottleneck-explain-diff",
+      "title": "Understanding as the New Bottleneck & Explain-Diff Comprehension Checks",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
     },
     {
       "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",

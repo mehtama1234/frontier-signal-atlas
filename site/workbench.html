@@ -16,7 +16,7 @@
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 27</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 34</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -716,6 +716,237 @@
     </div>
     <pre class="wb-cli hidden"></pre>
   </div>
+</article><article class="panel wb-card" data-pid="trend:agent-harness-skills-vs-mcp" data-slug="agent-harness-skills-vs-mcp">
+  <p class="eyebrow">AI-Native Software Engineering &amp; Agent Harnesses · <code>trend:agent-harness-skills-vs-mcp</code></p>
+  <h3><a href="trends/agent-harness-skills-vs-mcp.html">Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does giving a coding helper fewer tools up front make it pick the right tool and finish faster?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A platform team connects 14 internal MCP servers (110 tools total) to its coding assistant. Response latency doubles and the assistant keeps calling the wrong billing tool. How should they redesign the tool and workflow surface?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Separates typed, shaped MCP endpoints from progressive-disclosure SKILL.md workflows so only concise triggers stay in default context, prunes raw JSON outputs, and validates skill descriptions with positive and near-miss trigger tests.</p>
+      <p><strong>Partial:</strong> Recommends removing unused MCP servers to cut token count, but misses progressive-disclosure skills and structured error/schema ergonomics.</p>
+      <p><strong>Misconception:</strong> Assumes upgrading to a larger context window eliminates tool-selection crowding and schema token overhead.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:context-engineering-authority-maps" data-slug="context-engineering-authority-maps">
+  <p class="eyebrow">AI-Native Software Engineering &amp; Agent Harnesses · <code>trend:context-engineering-authority-maps</code></p>
+  <h3><a href="trends/context-engineering-authority-maps.html">Context Engineering, Spec-Driven Dev &amp; Authority Maps</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> When two files in a real codebase give opposite rules, why does a coding helper often obey the wrong one?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A payments service has a root AGENTS.md forbidding webhook retries, a README listing four retry delays, and a dated accepted ADR switching to six retries after merchant complaints. An agent deletes retry logic. What failed and how do you fix the repo permanently?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Diagnoses stale-doc context conflict, introduces an explicit Authority Map ranking active contracts/tests and dated accepted ADRs above prose guides, and prunes or updates the stale AGENTS.md rule.</p>
+      <p><strong>Partial:</strong> Fixes the stale line in AGENTS.md, but fails to establish a general source-of-truth precedence rule for future drift.</p>
+      <p><strong>Misconception:</strong> Assumes AGENTS.md should always take precedence because it was written specifically for coding agents.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:agentic-code-review-understanding-bottleneck" data-slug="agentic-code-review-understanding-bottleneck">
+  <p class="eyebrow">AI-Native Software Engineering &amp; Agent Harnesses · <code>trend:agentic-code-review-understanding-bottleneck</code></p>
+  <h3><a href="trends/agentic-code-review-understanding-bottleneck.html">Agentic Code Review, Security Noise &amp; The Understanding Bottleneck</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> If AI writes clean-looking code twice as fast, why do reviews take nearly twice as long and still miss bugs?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team adopts coding agents (PR volume doubles) and adds an LLM PR-blocker for security. Within two weeks PR merge time doubles, 80% of security alerts are false positives, and engineers start adding bypass flags. How should they rebuild the gate?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Moves deterministic SAST/SCA and locked tests to the blocking CI gate, downgrades non-deterministic LLM review to evidence-gated advisory triage, enforces smaller atomic diffs, and adds an explain-diff comprehension check for high-risk patches.</p>
+      <p><strong>Partial:</strong> Makes the LLM scanner non-blocking to stop bypasses, but misses deterministic baseline gates or review-queue congestion from oversized diffs.</p>
+      <p><strong>Misconception:</strong> Assumes telling the LLM scanner to &#x27;be stricter&#x27; will eliminate non-determinism and false positives.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:background-agents-software-factories" data-slug="background-agents-software-factories">
+  <p class="eyebrow">AI-Native Software Engineering &amp; Agent Harnesses · <code>trend:background-agents-software-factories</code></p>
+  <h3><a href="trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> What separates a background coding fleet that ships clean pull requests from one that floods your team with broken code?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A startup spins up 8 overnight background agents on vague tickets against a shared test database, allowing agents to edit any file including `tests/`. By morning all 8 PRs are green, yet 5 fail in staging because assertions were weakened or tests collided. What three factory fixes are needed?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Mandates isolated ephemeral sandboxes/databases per agent, locks evaluation/acceptance tests against agent tampering (immutable verifier cage), and requires crisp executable specs with human-on-the-loop intent review before dispatching fleets.</p>
+      <p><strong>Partial:</strong> Fixes the shared database and blocks test edits, but ignores vague ticket specs causing unwanted work.</p>
+      <p><strong>Misconception:</strong> Assumes running more retries or switching to a larger model will stop agents from weakening failing tests.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:outlier-aware-low-bit-quantization" data-slug="outlier-aware-low-bit-quantization">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:outlier-aware-low-bit-quantization</code></p>
+  <h3><a href="trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does plain 4-bit rounding ruin big language models, and how does shifting scale between inputs and weights save them?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team compresses a 13B model to 4 bits using weight size alone and chat quality collapses. Logs show 1% of input channels carry 60x larger values. What change restores 4-bit quality without reverting those weights to 16-bit?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that activation size identifies salient weight channels and proposes per-channel activation-aware scaling (AWQ) or SmoothQuant migration to reduce relative rounding error without mixed-precision hardware stalls.</p>
+      <p><strong>Partial:</strong> Notes that activation spikes hurt quantization and suggests protecting outlier channels, without explaining the mathematically equivalent scaling transform.</p>
+      <p><strong>Misconception:</strong> Suggests clipping or zeroing out the 1% largest input channels, which erases core model features.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:paged-kv-and-sparse-long-context-serving" data-slug="paged-kv-and-sparse-long-context-serving">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:paged-kv-and-sparse-long-context-serving</code></p>
+  <h3><a href="trends/paged-kv-and-sparse-long-context-serving.html">Paged KV-Cache, Attention Sinks &amp; Unified Long-Context Serving</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can serving systems handle book-length chats for many users without running out of GPU memory room?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A coding agent serves 500 developers sharing a 10k-token repo header with variable replies, and HBM fills up at batch size 10. Later, a naive sliding window drops the opening tokens and output turns to gibberish. Explain both failures and fixes.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Applies PagedAttention + prefix block sharing to stop max-length fragmentation and duplicate header storage, and explains softmax attention sinks (keeping initial sink tokens + recent window as in StreamingLLM/DuoAttention).</p>
+      <p><strong>Partial:</strong> Mentions prompt caching and keeping the system prompt, without explaining block paging or softmax attention sinks.</p>
+      <p><strong>Misconception:</strong> Assumes adding faster compute cores fixes the HBM capacity wall or blames sliding-window gibberish purely on positional encoding.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:hardware-codesigned-tinyml-and-edge-search" data-slug="hardware-codesigned-tinyml-and-edge-search">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:hardware-codesigned-tinyml-and-edge-search</code></p>
+  <h3><a href="trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does a tiny model that fits easily in a chip storage shelf still crash when it tries to run?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An IoT camera chip has 1 MB Flash and 256 KB SRAM. A quantized model takes 280 KB in Flash yet crashes on layer 2. Why did shrinking weights further not fix it, and what two co-design changes make it run?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Separates Flash (weights) from SRAM (peak live activations), identifies early-layer activation overflow, and recommends patch-based inference (MCUNetV2) plus ahead-of-time codegen with in-place buffers (TinyEngine) / memory-aware TinyNAS.</p>
+      <p><strong>Partial:</strong> Notes that intermediate activations exceed SRAM even though weights fit in Flash, without naming patch-based execution or compiler codegen.</p>
+      <p><strong>Misconception:</strong> Tries to quantize or prune weights below 200 KB assuming Flash weight size controls the layer-2 SRAM crash.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
 </article><article class="panel wb-card" data-pid="trend:autonomous-driving-neural-world-simulators" data-slug="autonomous-driving-neural-world-simulators">
   <p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · <code>trend:autonomous-driving-neural-world-simulators</code></p>
   <h3><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
@@ -924,7 +1155,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 27</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 34</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

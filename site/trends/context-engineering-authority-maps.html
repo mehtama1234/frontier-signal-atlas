@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Context Engineering, Spec-Driven Dev &amp; Authority Maps · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI-Native Software Engineering &amp; Agent Harnesses · Information · deploying</p>
+<h1>Context Engineering, Spec-Driven Dev &amp; Authority Maps</h1>
+<p class="lede">When two files in a real codebase give opposite rules, why does a coding helper often obey the wrong one?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json</code> (<code>sha256: 59a95f9eb00f…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Coursework in CS146S Fall 2026 (Weeks 2, 4, 6) classifies context degradation into four distinct failure modes—poisoning, distraction, confusion, and conflict—and constructs Switchyard to test how stale AGENTS.md rules actively sabotage agents.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Agent builders (Cognition, Anthropic, Basis) promote concise repo context files (~1 page), executable specs (RePPIT), and explicit Authority Maps ranking accepted ADRs and schemas above prose summaries.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Real production repositories accumulate years of stale READMEs, outdated wiki pages, and superseded conventions; teams adopting AGENTS.md often copy generic 400-line rules that drift out of sync within weeks.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6&#x27;s Switchyard codebase proves the opposite: when AGENTS.md claims &#x27;at-most-once&#x27; and &#x27;API assigns IDs&#x27; while accepted ADR-0009/0008 require &#x27;at-least-once&#x27; and &#x27;router assigns IDs&#x27;, an unranked root file becomes an active context-poisoning vector.</p>
+</section>
+
+<section class="panel lab-box" id="lab-review-cage" data-lab="lab-review-cage">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 7 · AI PR Volume, Security False-Positive Noise & Verifier-Cage Relief</h3>
+  <p>Dial AI PR volume multiplier M, AI scanner false-positive rate fp, and deterministic test-cage coverage c. Watch human review queue utilization blow past 100% under the Faros + Semgrep regime until deterministic cages absorb routine checks.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Information)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Engineering workflows shifted from ad-hoc chat prompts and unverified root READMEs to spec-driven development plus explicit Authority Maps that rank runtime contracts, tests, and dated accepted ADRs above prose summaries.</li>
+    <li><strong>Why it helps:</strong> Naming which artifact wins when documents disagree stops the agent from obeying stale instructions, while short one-page specs lock constraints and non-goals before multi-file generation starts.</li>
+    <li><strong>Why that matters (information):</strong> It resolves the information limit of contradictory context: without an explicit precedence rule, an agent treats a prominent stale instruction file as ground truth.</li>
+    <li><strong>Simple picture:</strong> A hospital posts one clear rule on every chart rack: a signed doctor&#x27;s order from today always overrides last week&#x27;s printed handover sheet.</li>
+    <li><strong>Disproof / plateau test:</strong> If coding agents reliably ignored stale AGENTS.md rules in favor of newer ADRs without an Authority Map, or if bare prompts matched one-page specs in architectural consistency, explicit authority hierarchies and specs would be redundant.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">stale</span><span class="chip">clash</span><span class="chip">rank</span><span class="chip">plan</span><span class="chip">truth</span></div>
+  <p><strong>Plain answer:</strong> Every aging project holds stale notes that no one cleaned up. When a top-level guide and a newer decision record clash, a helper trusts whichever file sits first in view. Setting a clear rank of truth and a short plan up front stops the helper from building on old rules.</p>
+  <p><strong>What flips the answer:</strong> If the human team itself has not agreed which document is current, no ranking rule can resolve the clash until someone settles and prunes the stale rule.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A construction crew checks the dated change order signed this morning before cutting beams, rather than trusting the original blueprint printed months earlier.</p>
+  <p><strong>What the analogy does not preserve:</strong> Experienced builders know instinctively to check dated change orders first, whereas a coding agent loads root AGENTS.md automatically and treats its imperative rules as binding unless told how to verify conflicts.</p>
+  <p><strong>Transfer puzzle:</strong> A payments service has a root AGENTS.md forbidding webhook retries, a README listing four retry delays, and a dated accepted ADR switching to six retries after merchant complaints. An agent deletes retry logic. What failed and how do you fix the repo permanently?</p>
+  <ul>
+    <li><strong>Strong:</strong> Diagnoses stale-doc context conflict, introduces an explicit Authority Map ranking active contracts/tests and dated accepted ADRs above prose guides, and prunes or updates the stale AGENTS.md rule.</li>
+    <li><strong>Partial:</strong> Fixes the stale line in AGENTS.md, but fails to establish a general source-of-truth precedence rule for future drift.</li>
+    <li><strong>Misconception:</strong> Assumes AGENTS.md should always take precedence because it was written specifically for coding agents.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Authority Map</code></td><td>Explicit rank telling the helper which file holds current truth</td><td>Ranks executable tests, schemas, and dated accepted ADRs ahead of stale READMEs or legacy summaries.</td></tr><tr><td><code>Context Conflict &amp; Poisoning</code></td><td>Clashing or wrong notes that stay in view and steer edits wrong</td><td>Directly demonstrated in Switchyard (week6/app/AGENTS.md vs. docs/adr/0009-at-least-once-delivery.md).</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json</code></a> — Pins Switchyard&#x27;s exact AGENTS.md vs. ADR-0008/0009 contradictions.</li><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/four-context-failure-modes.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/four-context-failure-modes.json</code></a> — Pins poisoning, distraction, confusion, and conflict diagnosis.</li></ul>
+  <p><strong>Scope limits:</strong> Directly verified in Switchyard (week6/app/) and deterministic Lab 1 (13.6% vs. 90.8% accuracy at 30 distracting files); real-world conflict rates vary with codebase age and doc hygiene.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — CS146S Fall 2026 Week 6 Switchyard repo: AGENTS.md/README contradict accepted ADR-0008/0009; Authority Map lifts accuracy from 13.6% to 90.8% in Lab 1.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

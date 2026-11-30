@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI-Native Software Engineering &amp; Agent Harnesses · Waiting / Movement · inflecting</p>
+<h1>Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</h1>
+<p class="lede">Why does giving a coding helper fewer tools up front make it pick the right tool and finish faster?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json</code> (<code>sha256: 0f343391a961…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design—tool schemas, structured error recovery, and context budget—rather than base-model weights alone.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production teams wrapping internal APIs via MCP hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.</p>
+</section>
+
+<section class="panel lab-box" id="lab-review-cage" data-lab="lab-review-cage">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 7 · AI PR Volume, Security False-Positive Noise & Verifier-Cage Relief</h3>
+  <p>Dial AI PR volume multiplier M, AI scanner false-positive rate fp, and deterministic test-cage coverage c. Watch human review queue utilization blow past 100% under the Faros + Semgrep regime until deterministic cages absorb routine checks.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Coding agent harnesses shifted from loading dozens of verbose raw-API tool definitions upfront to pairing typed, minimal-output MCP tools with progressive-disclosure Agent Skills (SKILL.md) that stay tiny until triggered.</li>
+    <li><strong>Why it helps:</strong> Keeping unused tool schemas and multi-page checklists out of default context eliminates recurring prompt-token overhead, lowers tool-selection crowding, and injects exact commands plus decision judgment only when a matching task arrives.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> It directly relieves the waiting_or_movement limit of finite context windows and attention budgets: every always-loaded schema pays a token latency and confusion tax on every single turn.</li>
+    <li><strong>Simple picture:</strong> A paramedic carries a small pocket index card of emergencies and opens the heavy trauma binder to one exact page only after seeing the specific injury.</li>
+    <li><strong>Disproof / plateau test:</strong> If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in token latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">space</span><span class="chip">crowded</span><span class="chip">trigger</span><span class="chip">short</span><span class="chip">choice</span></div>
+  <p><strong>Plain answer:</strong> Every tool description you load up front fills limited working space on every turn. When that space gets crowded, the helper slows down and makes the wrong choice. Keeping only a short trigger line visible until a matching job arrives keeps the desk clear.</p>
+  <p><strong>What flips the answer:</strong> If the short trigger line is written poorly, the helper either misses the right skill or triggers it on near-miss tasks where it does not belong.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A pilot keeps emergency checklists in a tabbed cockpit binder rather than taping every emergency page across the windshield during normal flight.</p>
+  <p><strong>What the analogy does not preserve:</strong> A human pilot pulls a specific tab deliberately by hand, whereas an AI agent matches natural-language prompts against short skill descriptions and therefore requires testing both positive triggers and near-miss negative prompts.</p>
+  <p><strong>Transfer puzzle:</strong> A platform team connects 14 internal MCP servers (110 tools total) to its coding assistant. Response latency doubles and the assistant keeps calling the wrong billing tool. How should they redesign the tool and workflow surface?</p>
+  <ul>
+    <li><strong>Strong:</strong> Separates typed, shaped MCP endpoints from progressive-disclosure SKILL.md workflows so only concise triggers stay in default context, prunes raw JSON outputs, and validates skill descriptions with positive and near-miss trigger tests.</li>
+    <li><strong>Partial:</strong> Recommends removing unused MCP servers to cut token count, but misses progressive-disclosure skills and structured error/schema ergonomics.</li>
+    <li><strong>Misconception:</strong> Assumes upgrading to a larger context window eliminates tool-selection crowding and schema token overhead.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Progressive-Disclosure Agent Skill (SKILL.md)</code></td><td>Short trigger line kept visible, full checklist loaded on demand</td><td>Portable agentskills.io format that encodes repeatable decision judgment and exact commands without bloating baseline turns.</td></tr><tr><td><code>MCP Agent Ergonomics</code></td><td>Notched input shapes, trimmed replies, and clear error notes</td><td>Using typed Literal constraints, shaped payloads, structured retryable vs. fatal errors, write-tool brakes, and silent OAuth refresh.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json</code></a> — Pins CS146S Fall 2026 Week 3 skill-authoring rubric and near-miss trigger testing.</li><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/mcp-tool-ergonomics-and-oauth.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/mcp-tool-ergonomics-and-oauth.json</code></a> — Pins CS146S Fall 2026 Week 2 MCP ergonomics and silent OAuth lifecycle contract.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in CS146S Fall 2026 Weeks 1–3 assignments and deterministic Lab 2 (22,800 vs. 3,780 tokens at 120 capabilities); real latency savings depend on provider prompt-caching rules.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — CS146S Fall 2026 Weeks 1-3 + Lab 2: 120 always-on MCP schemas consume 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>
