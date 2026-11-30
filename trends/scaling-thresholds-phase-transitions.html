@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Critical Thresholds, Grokking &amp; Emergent Order in Large Systems · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · Boundary Constraint · emerging</p>
+<h1>Critical Thresholds, Grokking &amp; Emergent Order in Large Systems</h1>
+<p class="lede">Why can a huge group stay messy for a long time and then snap into order all at once?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>lmu-physics-course-concepts-research/analysis/deep/ising-phase-transition.json</code> (<code>sha256: ce913bbc5878…</code>, complete_source_read)</div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Statistical physics and ML theory study how purely local neighbor rules produce sudden global alignment once system size and interaction dimension cross a boundary, contrasting exact 2D Ising criticality (T_c = 2.269) with naive mean-field averages (T_c = 4) and 1D non-transitions.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier training teams monitor delayed generalization and sharp capability jumps during large-scale pretraining and weight-decay runs, debating whether apparent step-changes reflect true critical phase boundaries or finite-size rounding over discrete evaluation metrics.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production model evaluators and capacity planners face abrupt reliability cliffs when scaling context, parameters, or agent counts, yet still extrapolate small-scale pilot curves linearly as if collective transitions did not bend or sharpen with scale.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Academia has exact critical-boundary machinery for lattices like the 2D Ising grid, whereas industrial labs lack reliable finite-size order parameters for neural training, leaving industry unable to predict whether extra compute will trigger sudden order or stay flat.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Replace single-unit or averaged mean-field extrapolations with finite-size order-parameter tracking across dimension and coupling-to-noise ratios, as modeled by Metropolis updates on a coupled 2D Ising lattice.</li>
+    <li><strong>Why it helps:</strong> Tracking spatial correlations and neighbor fluctuations separates genuine collective alignment across a critical boundary from smooth finite-grid rounding or mean-field overestimates that ignore local noise.</li>
+    <li><strong>Why that matters (boundary_constraint):</strong> It directly addresses a boundary_constraint limit: global order cannot form below the required interaction dimension (1D never transitions above zero temperature) or above the critical noise boundary, and finite grids inevitably blur the sharp corner.</li>
+    <li><strong>Simple picture:</strong> Imagine a crowd of neighbors on a city grid deciding whether to face north or south: when chatter noise is high each block flips randomly, but once chatter drops past a tipping point, neighbor agreement locks the whole city into one direction.</li>
+    <li><strong>Disproof / plateau test:</strong> If increasing grid size from 40 by 40 upward fails to sharpen the magnetization drop around T_c = 2.269—or if a 1D chain develops lasting nonzero alignment at positive temperature—then the dimensional and critical-boundary mechanism is falsified.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">neighbors</span><span class="chip">noise</span><span class="chip">tipping</span><span class="chip">grid</span><span class="chip">order</span></div>
+  <p><strong>Plain answer:</strong> Each piece only copies its close neighbors while random noise tries to shake it loose. When noise is strong, agreement dies out after a few steps. Once noise drops past a tipping point on a wide grid, neighbor agreement reinforces itself and global order snaps into place.</p>
+  <p><strong>What flips the answer:</strong> If pieces sit on a single line instead of a two-way grid, one break splits the chain and lasting order never forms while noise remains. On a small finite grid, the tipping switch also blurs into a gentle slope.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Freezing water in a tray: individual molecules obey the same local attraction at every degree, yet cooling across zero degrees turns scattered motion into a rigid crystal lattice.</p>
+  <p><strong>What the analogy does not preserve:</strong> Real water changes volume and forms complex crystal bonds, whereas the Ising grid only flips two-state spins on fixed sites without moving particles around.</p>
+  <p><strong>Transfer puzzle:</strong> A team tests a 20-node network of local vote-sharing agents and sees a smooth, gradual shift toward consensus as error rates fall. They claim no sharp threshold exists at 10,000 nodes. How do you critique their forecast?</p>
+  <ul>
+    <li><strong>Strong:</strong> Points out finite-size rounding: a 20-node grid blurs a real threshold into a smooth curve, and warns that testing connectivity geometry (line vs. 2D or higher) and scaling size up is required to tell if a sharp collective switch emerges.</li>
+    <li><strong>Partial:</strong> Notes that bigger networks can behave differently from small ones, but does not tie the smoothing to finite-size blurring or the role of neighbor connectivity dimension.</li>
+    <li><strong>Misconception:</strong> Assumes every large system automatically has a sharp jump regardless of dimension, or believes that a smooth curve on 20 nodes proves the 10,000-node system will also change smoothly.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Critical temperature (T_c)</code></td><td>tipping point of noise</td><td>Exact coupling-to-noise boundary (J/T_c = ln(1 + sqrt(2))/2, giving T_c = 2.269 on a 2D square lattice) separating disordered and magnetized phases.</td></tr><tr><td><code>Order parameter (magnetization M)</code></td><td>global order</td><td>Magnitude of average spin across the lattice, equal to 1 at full alignment and 0 in the infinite-grid disordered phase.</td></tr><tr><td><code>Finite-size rounding</code></td><td>blurred switch on a small grid</td><td>Smearing of the sharp phase transition on finite lattices (e.g., M = 0.58 at T = 2.27 on a 40x40 grid where the infinite-grid value is 0).</td></tr></tbody></table>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/HEAD/analysis/deep/ising-phase-transition.json" target="_blank" rel="noopener"><code>lmu-physics-course-concepts-research/analysis/deep/ising-phase-transition.json</code></a> — Provides Onsager&#x27;s exact 2D critical temperature T_c = 2.269, the 40x40 Metropolis run showing finite-size rounding, and the contrast with 1D non-transition and mean-field T_c = 4.</li></ul>
+  <p><strong>Scope limits:</strong> Anchor verifies exact 2D square-lattice Ising criticality and 40x40 Metropolis finite-size behavior; analogies to neural grokking or LLM emergence are structural hypotheses requiring domain-specific order parameters rather than proven Ising universality.</p>
+</section></main>
+  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+</body>
+</html>

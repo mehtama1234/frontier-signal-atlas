@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ad, Attention &amp; Compute Auctions for Automated Bidders · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · Incentive / Proxy Gap · deploying</p>
+<h1>Ad, Attention &amp; Compute Auctions for Automated Bidders</h1>
+<p class="lede">Can a seller write simple sale rules so selfish buyers tell the truth about what an item is worth to them, and when do those rules break?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-game-theory-concepts-research/analysis/deep/auctions.json</code> (<code>sha256: 60cfb440e55e…</code>, complete_source_read)</div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Academic mechanism design studies how payment rules shape strategic bidding, showing that single-item private-value second-price rules make truthful bidding weakly dominant while common values, budgets, and multi-slot scoring break simple truthfulness.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Economics and AI research groups build automated bidding agents and auction simulators to test how learning bidders behave under first-price, second-price, and quality-weighted ranking rules with repeated budget constraints.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Digital ad exchanges and cloud spot-compute markets run automated real-time auctions combining bids with quality scores, reserve thresholds, and budget pacing, forcing advertisers and workload schedulers to deploy automated bid-shading agents.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Teams routinely cite textbook second-price truthfulness as if calling a platform an auction guarantees honesty, yet real ad and compute markets combine quality scores, multiple slots, shared uncertainty, and budgets where automated bidders must shade bids or risk overpaying.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Auction designers decouple what a winner pays from the winner&#x27;s own submitted bid—charging the runner-up&#x27;s bid in a Vickrey rule rather than the winner&#x27;s bid—or add quality scores and thresholds to govern allocation.</li>
+    <li><strong>Why it helps:</strong> In the single-item private-value setting, charging the runner-up&#x27;s price means a bidder&#x27;s own number decides only whether they win, not what they pay conditional on winning, removing the incentive to guess rivals&#x27; bids and shade below true value.</li>
+    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> It directly addresses the incentive_or_proxy_gap between a bidder&#x27;s private valuation and their reported bid, while proving that any change to the payment rule, value structure, or budget constraint reopens strategic shading.</li>
+    <li><strong>Simple picture:</strong> Imagine a sealed-bid bake sale where the highest bidder wins the cake but pays only what the second-highest bidder wrote down; lying low risks losing a cake you wanted at a bargain, and lying high risks paying more than the cake is worth to you.</li>
+    <li><strong>Disproof / plateau test:</strong> If bidders share a common uncertain value (like an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner&#x27;s curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">bid</span><span class="chip">runner-up</span><span class="chip">shade</span><span class="chip">honesty</span><span class="chip">price</span></div>
+  <p><strong>Plain answer:</strong> When you pay your own winning bid, telling the truth leaves you no bargain. So smart buyers shade their bid lower and try to guess what rivals will offer. Flip one rule: the highest bid still wins, but the winner pays the runner-up price instead. Now your bid only decides whether you win, not the price you pay if you win. Under private values, honesty becomes the safest move because shading only risks losing a good deal.</p>
+  <p><strong>What flips the answer:</strong> Honesty stops being the safest move as soon as the item has one shared uncertain value, buyers face tight budgets, or the platform mixes bids with hidden quality scores.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> An online collectibles site lets you enter your true maximum price and automatically bids just above the runner-up on your behalf, so you do not have to hover and guess rivals&#x27; offers.</p>
+  <p><strong>What the analogy does not preserve:</strong> In a single collectible sale, you know how much you personally enjoy the item, whereas in automated ad or GPU compute markets, bidders face shared uncertain demand, repeated budgets, and platform quality scores that alter who wins.</p>
+  <p><strong>Transfer puzzle:</strong> A cloud provider launches a spot-GPU auction where the highest bidder gets the cluster and pays the second-highest bid, and tells customers their automated agents should simply bid their true value. However, customers have fixed daily budgets and multiple jobs competing across hours. Explain why bidding true value on every slot can fail.</p>
+  <ul>
+    <li><strong>Strong:</strong> Explains that second-price truthfulness relies on single-item private values without binding budgets; with fixed daily budgets across repeated slots, bidding full value early can drain the budget on expensive hours and miss cheaper high-margin slots later, requiring budget-aware shading.</li>
+    <li><strong>Partial:</strong> Notes that daily budgets change how much a customer can spend, but does not tie the breakdown back to the assumptions required for second-price honesty.</li>
+    <li><strong>Misconception:</strong> Assumes that because the rule is second-price, bidding true value is always optimal regardless of budgets or repeated rounds.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Vickrey (second-price) auction</code></td><td>Winner pays the runner-up price</td><td>Allocates a single item to the highest bidder at the second-highest bid, making truthful valuation reporting a weakly dominant strategy under independent private values and quasi-linear payoffs.</td></tr><tr><td><code>Bid shading &amp; revenue equivalence</code></td><td>Lowering your bid below true value to keep a bargain</td><td>In first-price auctions bidders shade strategically; in the 4-bidder uniform [0,1] simulation in auctions.json, both first-price and second-price formats yield identical expected seller revenue of 0.600.</td></tr><tr><td><code>Winner&#x27;s curse</code></td><td>Winning a shared-value item because your guess was too high</td><td>Failure mode under common uncertain values where winning itself conveys bad news about the bidder&#x27;s estimate, breaking single-item private-value truthfulness.</td></tr></tbody></table>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/analysis/deep/auctions.json" target="_blank" rel="noopener"><code>mit-game-theory-concepts-research/analysis/deep/auctions.json</code></a> — Provides the side-by-side first-price vs. second-price simulation (expected revenue 0.600 for four uniform [0,1] bidders), Vickrey truthfulness logic, winner&#x27;s curse breakdown, and Ad Rank platform caveats.</li></ul>
+  <p><strong>Scope limits:</strong> Expected revenue equality (0.600) is verified only for the simulated four-bidder independent private-value uniform [0,1] risk-neutral environment in auctions.json; real ad and compute auctions involve quality scores, thresholds, budgets, and repeated play.</p>
+</section></main>
+  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+</body>
+</html>

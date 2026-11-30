@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Repeated Play, Algorithmic Collusion &amp; Reputation Enforcement · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · Feedback / Delay · inflecting</p>
+<h1>Repeated Play, Algorithmic Collusion &amp; Reputation Enforcement</h1>
+<p class="lede">How can repeating the same encounter turn selfish cheaters into steady partners—or into quiet price-fixers—without any signed contract?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-game-theory-concepts-research/analysis/deep/folk_theorem.json</code> (<code>sha256: 33a5a55d3cb9…</code>, complete_source_read)</div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Repeated-game theory (the Folk Theorem) proves that when players value future rounds enough and can monitor past actions, credible punishment threats can sustain a wide set of outcomes—from mutual cooperation to tacit price collusion—without naming which one will emerge.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Multi-agent RL and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>E-commerce marketplaces, dynamic pricing software, and automated agent ecosystems face a dual challenge: building reputation systems that deter one-shot cheating while monitoring for unintended tacit collusion among automated repricers.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Engineers often assume repeated interaction automatically produces healthy cooperation, ignoring that the exact same future-punishment mechanism sustains cartels and that noisy monitoring or short-term impatience collapses trust back to one-shot defection.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Agents move from isolated one-shot encounters to infinitely or indefinitely repeated interactions with memory of past moves, allowing contingent strategies (like grim-trigger or Tit-for-Tat) to punish betrayal in later rounds.</li>
+    <li><strong>Why it helps:</strong> Memory plus future interaction turns future rounds into a self-enforcing lever: a short-term gain from cheating today is weighed against the loss of ongoing cooperative returns tomorrow.</li>
+    <li><strong>Why that matters (feedback_or_delay):</strong> It is governed by the feedback_or_delay limit: punishment arrives only in future rounds, so cooperation or collusion holds only when agents discount future feedback slowly enough and observe deviations clearly enough for the delayed penalty to outweigh today&#x27;s temptation.</li>
+    <li><strong>Simple picture:</strong> Imagine two neighborhood coffee shops that see each other&#x27;s prices every morning; neither slashes prices to steal one day of customers because both know a price war starting tomorrow will wipe out months of steady profit.</li>
+    <li><strong>Disproof / plateau test:</strong> If the discount factor drops below the critical patience threshold (0.50 in the standard Prisoner&#x27;s Dilemma model in folk_theorem.json) or players cannot observe who cheated, cooperation breaks down and defection returns as the dominant response.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">memory</span><span class="chip">tomorrow</span><span class="chip">temptation</span><span class="chip">punishment</span><span class="chip">patience</span></div>
+  <p><strong>Plain answer:</strong> In a single meeting, cheating pays more today and ends the story. Repeat the meeting with memory, and tomorrow enters the deal. If your partner promises to hit back after a betrayal, a one-day temptation loses its shine. With enough patience, the threat of future punishment keeps both sides in line without any referee. Yet that same patience can lock in either helpful teamwork or unfair price-fixing, because repetition opens many stable patterns.</p>
+  <p><strong>What flips the answer:</strong> Cooperation flips back to immediate cheating whenever patience drops too low, tomorrow feels too far away, or players cannot tell who broke the rule.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Two wholesale suppliers trade with the same grocer every week for years; neither slips rotten fruit into a crate because losing every future weekly order costs far more than one cheap trick.</p>
+  <p><strong>What the analogy does not preserve:</strong> Human suppliers can talk over misunderstandings and rely on community norms or courts, whereas repeated-game models show that even silent, purely self-interested rules can sustain many different splits—including harmful cartels—without telling you which split will arise.</p>
+  <p><strong>Transfer puzzle:</strong> Two automated airline pricing agents update ticket fares every hour on the same route and can observe each other&#x27;s posted fares. Neither agent was programmed to collude, yet both keep fares high and immediately match any price cut for several days. Explain this behavior and state what market change would break it.</p>
+  <ul>
+    <li><strong>Strong:</strong> Recognizes repeated-game enforcement: fast, visible feedback and high effective patience let retaliatory price-matching outweigh the one-hour temptation to undercut, sustaining tacit collusion; notes that hiding rival prices, adding long reporting delays, or lowering patience/frequency breaks the punishment threat.</li>
+    <li><strong>Partial:</strong> Identifies that the agents are punishing each other&#x27;s price cuts over repeated rounds, but does not explain the role of the patience threshold or monitoring visibility.</li>
+    <li><strong>Misconception:</strong> Claims the agents must be secretly sharing messages or that repeated play only produces socially beneficial cooperation.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Folk Theorem &amp; discount factor (delta)</code></td><td>Patience threshold where tomorrow&#x27;s punishment outweighs today&#x27;s temptation</td><td>In folk_theorem.json&#x27;s repeated Prisoner&#x27;s Dilemma (T=5, R=3, P=1, S=0), grim-trigger cooperation becomes a Nash equilibrium at delta &gt;= 0.50, expanding the supported set to feasible payoffs strictly above minmax.</td></tr><tr><td><code>Reciprocity vs. blind cooperation (invasion test)</code></td><td>Punishing cheaters resists takeover while blind niceness gets wiped out</td><td>In the repo&#x27;s evolutionary invasion run, Tit-for-Tat natives (2.81/round) beat invading defectors (1.16/round), whereas All-Cooperate natives (3.02/round) lose to defectors (4.86/round).</td></tr></tbody></table>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/analysis/deep/folk_theorem.json" target="_blank" rel="noopener"><code>mit-game-theory-concepts-research/analysis/deep/folk_theorem.json</code></a> — Documents the repeated Prisoner&#x27;s Dilemma discount-factor threshold (delta = 0.50), the equilibrium selection limit of the Folk Theorem, and the Tit-for-Tat vs. All-Cooperate evolutionary invasion numbers.</li></ul>
+  <p><strong>Scope limits:</strong> Computed thresholds (delta &gt;= 0.50 for grim-trigger Nash equilibrium; Tit-for-Tat 2.81 vs. 1.16 and All-Cooperate 3.02 vs. 4.86 invasion scores) come from the specific Prisoner&#x27;s Dilemma and population model in folk_theorem.json and do not predict which equilibrium a real market selects.</p>
+</section></main>
+  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+</body>
+</html>

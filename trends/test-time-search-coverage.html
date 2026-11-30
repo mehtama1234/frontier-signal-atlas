@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Repeated Sampling &amp; Test-Time Search Scaling · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Sample Support · deploying</p>
+<h1>Repeated Sampling &amp; Test-Time Search Scaling</h1>
+<p class="lede">Why can eight slightly messy attempts from the same model beat its single most careful try, and when do extra tries stop helping?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/repeated_sampling_coverage.json</code> (<code>sha256: 3f9ca36123d6…</code>, complete_source_read)</div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Academic test-time scaling studies separate coverage (pass@k, whether any of k independent samples solves the task) from selection accuracy (self-consistency voting or best-of-N), showing that repeated sampling can beat single greedy decoding without changing model weights.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>AI labs allocate inference budgets across parallel sampled reasoning paths and majority voting or verifier-guided search, trading extra test-time tokens for higher reach on hard math and coding problems.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Applied product teams deploy small or mid-sized models with multi-sample voting or pass@k retries in coding and math workflows, balancing latency and token cost against diminishing returns as the sampling curve flattens.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Sample Support)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Instead of taking one greedy temperature-0 answer from a fixed model, the system draws multiple independent sampled reasoning chains at nonzero temperature and aggregates their final answers by majority vote or a selector.</li>
+    <li><strong>Why it helps:</strong> A single greedy trace commits early to one reasoning path and cannot recover from an early slip, whereas independent noisy samples explore distinct chains so that scattered wrong answers cancel out while the recurring right answer wins the tally.</li>
+    <li><strong>Why that matters (sample_support):</strong> It directly probes the sample_support limit of a fixed model: repeated tries surface correct answers that already sit in the model&#x27;s reachable output space, but cannot manufacture solutions that have zero support across sampled paths.</li>
+    <li><strong>Simple picture:</strong> Imagine asking eight students in separate rooms to solve a tricky word problem; each person might slip on a different arithmetic step, yet the correct final number repeats across rooms while the random slips scatter in different directions.</li>
+    <li><strong>Disproof / plateau test:</strong> If majority-vote accuracy plateaus or drops as the sample count grows because the model consistently repeats the same systematic mistake across paths, then adding more samples without an external checker or model change will fail.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">attempts</span><span class="chip">vote</span><span class="chip">scatter</span><span class="chip">cluster</span><span class="chip">ceiling</span></div>
+  <p><strong>Plain answer:</strong> One careful try locks into a single chain of steps. If that chain slips early, the whole answer fails. Taking many independent attempts lets the model explore different paths. Wrong answers often scatter in many directions, while the right answer tends to cluster and repeat. A simple vote picks the most common result without retraining anything. Still, voting hits a hard ceiling whenever the right answer never shows up in the pile.</p>
+  <p><strong>What flips the answer:</strong> Voting flips from helpful to harmful whenever the model makes the same confident mistake on most attempts, because extra tries only make the wrong answer win by a wider margin.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A trivia team splits up so eight teammates each estimate a tricky date independently and compare notes; random memory slips cancel out while the true date shows up repeatedly.</p>
+  <p><strong>What the analogy does not preserve:</strong> Human teammates draw from different life experiences and independent memories, whereas repeated samples from one language model share the exact same weights and blind spots, so shared misconceptions repeat together.</p>
+  <p><strong>Transfer puzzle:</strong> An engineering team runs a small model 16 times on a tricky legacy-code refactor and picks the most common output patch. On simple syntax cleanups the vote helps, but on subtle concurrency bugs all 16 patches fail in the exact same way. Diagnose why more samples stopped helping.</p>
+  <ul>
+    <li><strong>Strong:</strong> Distinguishes coverage from voting: on concurrency bugs the model either has zero coverage (never generates a safe patch) or clusters on one shared misconception, so voting amplifies the popular mistake rather than finding truth; recommends an external verifier or a stronger generator.</li>
+    <li><strong>Partial:</strong> Notes that the model is making the same mistake repeatedly on concurrency bugs, but does not separate reachable coverage from popularity-based selection.</li>
+    <li><strong>Misconception:</strong> Suggests raising the sample count from 16 to 128 or lowering temperature back to zero so the model is more careful.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>pass@k (coverage)</code></td><td>Whether the right answer appears at least once in k attempts</td><td>Measures the upper-bound reach of a generator across k independent samples, independent of whether a selector can pick it.</td></tr><tr><td><code>Self-consistency (majority voting)</code></td><td>Counting candidate answers and keeping the most popular cluster</td><td>Training-free aggregation rule that selects the modal final answer across high-temperature reasoning traces.</td></tr><tr><td><code>Best-of-N</code></td><td>Picking the top-scored attempt from N tries</td><td>Test-time scaling pattern that pairs repeated sampling with an explicit scoring function or verifier.</td></tr></tbody></table>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/repeated_sampling_coverage.json" target="_blank" rel="noopener"><code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/repeated_sampling_coverage.json</code></a> — Documents the Qwen3-0.6B 14-problem GSM8K run (greedy 6/14 = 43%, single random sample avg 39%, majority vote of 8 = 8/14 = 57%, plateauing from 6 to 8 paths) and separates pass@k coverage from voting selection.</li></ul>
+  <p><strong>Scope limits:</strong> Empirical figures (43% greedy, 39% single sample, 57% majority-of-8 plateauing after 6 paths) are specific to the 14-problem GSM8K run on Qwen3-0.6B at temperature 0.9 documented in the anchor file and are not universal scaling constants.</p>
+</section></main>
+  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+</body>
+</html>
