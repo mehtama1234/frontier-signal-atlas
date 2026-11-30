@@ -1,13 +1,13 @@
 {
-  "repo_count": 14,
-  "total_packets": 409,
+  "repo_count": 27,
+  "total_packets": 487,
   "limit_counts": {
-    "boundary_constraint": 134,
-    "feedback_or_delay": 38,
-    "incentive_or_proxy_gap": 32,
-    "information": 145,
-    "sample_support": 29,
-    "waiting_or_movement": 31
+    "boundary_constraint": 152,
+    "feedback_or_delay": 45,
+    "incentive_or_proxy_gap": 36,
+    "information": 165,
+    "sample_support": 39,
+    "waiting_or_movement": 50
   },
   "repos": [
     {
@@ -79,6 +79,71 @@
       "repo": "upenn-cis6280-world-models-concepts-research",
       "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
       "packets_harvested": 20
+    },
+    {
+      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "david-mackay-information-theory-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "stanford-ee364a-convex-optimization-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "mit-6s184-flow-matching-diffusion-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "statistical-rethinking-2026-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "cmu-10714-deep-learning-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "stanford-cs329h-human-preferences-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "ai-safety-mechanistic-interp-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "cmu-mlip-ai-engineering-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "mit-65840-distributed-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "stanford-cs149-parallel-computing-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "mit-64210-robotic-manipulation-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research",
+      "packets_harvested": 6
+    },
+    {
+      "repo": "mit-68210-underactuated-robotics-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research",
+      "packets_harvested": 6
     }
   ],
   "entries": [
@@ -4578,6 +4643,864 @@
       "id": "course_concept:cis6280-st-normalizing-flows-world-models",
       "title": "Normalizing Flows for Exact-Likelihood World Models",
       "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
+      "packet_path": "analysis/why-ladder/arithmetic-intensity-and-roofline.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/arithmetic-intensity-and-roofline.json",
+      "id": "course_concept:cs336-arithmetic-intensity-roofline",
+      "title": "Why Moving Data Limits Modern Hardware More Than Doing Math",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
+      "packet_path": "analysis/why-ladder/bpe-subword-compression.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/bpe-subword-compression.json",
+      "id": "course_concept:cs336-bpe-subword-compression",
+      "title": "Why Subword Merging Beats Raw Characters and Fixed Dictionaries",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
+      "packet_path": "analysis/why-ladder/chinchilla-compute-optimal-scaling.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/chinchilla-compute-optimal-scaling.json",
+      "id": "course_concept:cs336-chinchilla-scaling-laws",
+      "title": "Why Compute-Optimal Training Balances Model Size and Data Tokens Together",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
+      "packet_path": "analysis/why-ladder/flash-attention-tiling.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/flash-attention-tiling.json",
+      "id": "course_concept:cs336-flash-attention-tiling",
+      "title": "Why Tiled Online Attention Avoids Writing the Full Score Matrix",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
+      "packet_path": "analysis/why-ladder/rlvr-verifiable-rewards.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/rlvr-verifiable-rewards.json",
+      "id": "course_concept:cs336-rlvr-verifiable-rewards",
+      "title": "Why Verifiable Outcome Checks Beat Learned Reward Proxies for Reasoning",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
+      "packet_path": "analysis/why-ladder/sharded-parallelism-communication.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/sharded-parallelism-communication.json",
+      "id": "course_concept:cs336-sharded-parallelism-communication",
+      "title": "Why Sharding Optimizer States Beats Copying Every Weight Everywhere",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "david-mackay-information-theory-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
+      "packet_path": "analysis/why-ladder/bayesian-occams-razor.json",
+      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/bayesian-occams-razor.json",
+      "id": "course_concept:mackay-bayesian-occams-razor",
+      "title": "Why Automatic Occam's Razor Penalizes Over-Flexible Models Without Ad-Hoc Tweaks",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "david-mackay-information-theory-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
+      "packet_path": "analysis/why-ladder/kullback-leibler-coding-penalty.json",
+      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/kullback-leibler-coding-penalty.json",
+      "id": "course_concept:mackay-kl-coding-penalty",
+      "title": "Why Using the Wrong Probability Model Costs Exact Extra Bits per Symbol",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "david-mackay-information-theory-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
+      "packet_path": "analysis/why-ladder/mcmc-high-dimensional-sampling.json",
+      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/mcmc-high-dimensional-sampling.json",
+      "id": "course_concept:mackay-mcmc-sampling",
+      "title": "Why Guided Random Walks Beat Grid Search in High Dimensions",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "david-mackay-information-theory-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
+      "packet_path": "analysis/why-ladder/noisy-channel-capacity-coding.json",
+      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/noisy-channel-capacity-coding.json",
+      "id": "course_concept:mackay-noisy-channel-capacity",
+      "title": "Why Smart Block Codes Beat Simple Repetition on a Noisy Wire",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "david-mackay-information-theory-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
+      "packet_path": "analysis/why-ladder/shannon-source-coding-limit.json",
+      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/shannon-source-coding-limit.json",
+      "id": "course_concept:mackay-shannon-source-coding",
+      "title": "Why Average Surprise Sets the Unbreakable Floor on Lossless Compression",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "david-mackay-information-theory-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
+      "packet_path": "analysis/why-ladder/variational-free-energy-bound.json",
+      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/variational-free-energy-bound.json",
+      "id": "course_concept:mackay-variational-free-energy",
+      "title": "Why Fitting a Simpler Distribution Turns Hard Integration into Optimization",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-ee364a-convex-optimization-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
+      "packet_path": "analysis/why-ladder/convex-local-implies-global.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/convex-local-implies-global.json",
+      "id": "course_concept:ee364a-convex-local-global",
+      "title": "Why Every Local Minimum in a Convex Problem Is Guaranteed to Be Global",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-ee364a-convex-optimization-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
+      "packet_path": "analysis/why-ladder/kkt-complementary-slackness.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/kkt-complementary-slackness.json",
+      "id": "course_concept:ee364a-kkt-complementary-slackness",
+      "title": "Why Active Constraints Carry Price While Slack Constraints Cost Zero",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-ee364a-convex-optimization-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
+      "packet_path": "analysis/why-ladder/lagrange-duality-and-slater.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/lagrange-duality-and-slater.json",
+      "id": "course_concept:ee364a-lagrange-duality-slater",
+      "title": "Why Dual Prices Certify How Close You Are to the True Optimum",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-ee364a-convex-optimization-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
+      "packet_path": "analysis/why-ladder/log-barrier-interior-point.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/log-barrier-interior-point.json",
+      "id": "course_concept:ee364a-log-barrier-interior-point",
+      "title": "Why Smooth Barrier Walls Let Newton's Method Solve Hard-Constrained Problems",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-ee364a-convex-optimization-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
+      "packet_path": "analysis/why-ladder/newton-curvature-vs-steepest-descent.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/newton-curvature-vs-steepest-descent.json",
+      "id": "course_concept:ee364a-newton-vs-gradient",
+      "title": "Why Curvature-Aware Newton Steps Stop Zig-Zagging in Narrow Valleys",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-ee364a-convex-optimization-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
+      "packet_path": "analysis/why-ladder/separating-hyperplane-geometry.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/separating-hyperplane-geometry.json",
+      "id": "course_concept:ee364a-separating-hyperplane",
+      "title": "Why Disjoint Convex Shapes Can Always Be Split by a Flat Wall",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-6s184-flow-matching-diffusion-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research",
+      "packet_path": "analysis/why-ladder/classifier-free-guidance-tradeoff.json",
+      "packet_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research/blob/HEAD/analysis/why-ladder/classifier-free-guidance-tradeoff.json",
+      "id": "course_concept:mit6s184-classifier-free-guidance",
+      "title": "Why Amplifying the Prompt Difference Sharpens Alignment While Shrinking Diversity",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-6s184-flow-matching-diffusion-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research",
+      "packet_path": "analysis/why-ladder/conditional-flow-matching-trick.json",
+      "packet_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research/blob/HEAD/analysis/why-ladder/conditional-flow-matching-trick.json",
+      "id": "course_concept:mit6s184-conditional-flow-matching",
+      "title": "Why Matching Simple Pairwise Paths Recovers the Exact Global Flow Field",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-6s184-flow-matching-diffusion-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research",
+      "packet_path": "analysis/why-ladder/latent-space-diffusion-compression.json",
+      "packet_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research/blob/HEAD/analysis/why-ladder/latent-space-diffusion-compression.json",
+      "id": "course_concept:mit6s184-latent-space-compression",
+      "title": "Why Running Diffusion in Compressed Latent Space Removes Imperceptible Pixel Waste",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-6s184-flow-matching-diffusion-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research",
+      "packet_path": "analysis/why-ladder/ode-sde-marginal-equivalence.json",
+      "packet_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research/blob/HEAD/analysis/why-ladder/ode-sde-marginal-equivalence.json",
+      "id": "course_concept:mit6s184-ode-sde-equivalence",
+      "title": "Why Deterministic Flows and Noisy Reverse Diffusion Share the Same Marginal Snapshots",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-6s184-flow-matching-diffusion-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research",
+      "packet_path": "analysis/why-ladder/score-function-and-denoising.json",
+      "packet_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research/blob/HEAD/analysis/why-ladder/score-function-and-denoising.json",
+      "id": "course_concept:mit6s184-score-denoising-equivalence",
+      "title": "Why Predicting Added Noise Automatically Points Uphill Toward Real Data",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-6s184-flow-matching-diffusion-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research",
+      "packet_path": "analysis/why-ladder/straight-paths-vs-curved-trajectories.json",
+      "packet_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research/blob/HEAD/analysis/why-ladder/straight-paths-vs-curved-trajectories.json",
+      "id": "course_concept:mit6s184-straight-paths-sampling-steps",
+      "title": "Why Straighter Transport Paths Need Far Fewer Sampling Steps",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "statistical-rethinking-2026-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research",
+      "packet_path": "analysis/why-ladder/fork-pipe-collider-confounds.json",
+      "packet_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research/blob/HEAD/analysis/why-ladder/fork-pipe-collider-confounds.json",
+      "id": "course_concept:sr2026-elemental-confounds",
+      "title": "Why Controlling for a Shared Effect Invents Fake Correlation Out of Thin Air",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "statistical-rethinking-2026-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research",
+      "packet_path": "analysis/why-ladder/garden-of-forking-data-updating.json",
+      "packet_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research/blob/HEAD/analysis/why-ladder/garden-of-forking-data-updating.json",
+      "id": "course_concept:sr2026-bayesian-updating",
+      "title": "Why Counting Ways Data Can Happen Updates Beliefs Without Arbitrary Cutoffs",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "statistical-rethinking-2026-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research",
+      "packet_path": "analysis/why-ladder/measurement-error-attenuation.json",
+      "packet_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research/blob/HEAD/analysis/why-ladder/measurement-error-attenuation.json",
+      "id": "course_concept:sr2026-measurement-error",
+      "title": "Why Ignoring Noisy Sensors Silently Shrinks Real Relationships Toward Zero",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "statistical-rethinking-2026-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research",
+      "packet_path": "analysis/why-ladder/missing-data-generative-imputation.json",
+      "packet_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research/blob/HEAD/analysis/why-ladder/missing-data-generative-imputation.json",
+      "id": "course_concept:sr2026-missing-data-imputation",
+      "title": "Why Dropping Incomplete Rows Biases Estimates When Missingness Has a Cause",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "statistical-rethinking-2026-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research",
+      "packet_path": "analysis/why-ladder/partial-pooling-multilevel-shrinkage.json",
+      "packet_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research/blob/HEAD/analysis/why-ladder/partial-pooling-multilevel-shrinkage.json",
+      "id": "course_concept:sr2026-partial-pooling",
+      "title": "Why Sharing Strength Across Groups Beats Treating Each Small Group in Isolation",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "statistical-rethinking-2026-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research",
+      "packet_path": "analysis/why-ladder/regularizing-priors-vs-overfitting.json",
+      "packet_url": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research/blob/HEAD/analysis/why-ladder/regularizing-priors-vs-overfitting.json",
+      "id": "course_concept:sr2026-overfitting-regularization",
+      "title": "Why Skeptical Starting Beliefs Stop Models From Memorizing Sample Noise",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-10714-deep-learning-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/activation-checkpointing-tradeoff.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/activation-checkpointing-tradeoff.json",
+      "id": "course_concept:cmu10714-activation-checkpointing",
+      "title": "Why Dropping and Recomputing Intermediate Layers Breaks the Memory Wall",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-10714-deep-learning-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/cache-tiled-matrix-multiplication.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/cache-tiled-matrix-multiplication.json",
+      "id": "course_concept:cmu10714-tiled-matmul",
+      "title": "Why Tiling Matrix Multiply Reuses Every Loaded Number Across Cache Lines",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-10714-deep-learning-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/im2col-convolution-to-gemm.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/im2col-convolution-to-gemm.json",
+      "id": "course_concept:cmu10714-im2col-gemm",
+      "title": "Why Unfolding Image Patches Turns Convolution Into Peak-Speed Matrix Multiply",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-10714-deep-learning-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/operator-fusion-and-kernel-launch.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/operator-fusion-and-kernel-launch.json",
+      "id": "course_concept:cmu10714-operator-fusion",
+      "title": "Why Fusing Elementwise Ops Eliminates Round-Trips to Main Memory",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-10714-deep-learning-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/reverse-mode-autodiff-cost.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/reverse-mode-autodiff-cost.json",
+      "id": "course_concept:cmu10714-reverse-mode-autodiff",
+      "title": "Why Walking the Computation Graph Backward Beats Forward Sensitivity for Scalar Loss",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-10714-deep-learning-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/strided-array-views-zero-copy.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/strided-array-views-zero-copy.json",
+      "id": "course_concept:cmu10714-strided-views",
+      "title": "Why Changing Array Strides Transposes and Slices Data Without Copying Bytes",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs329h-human-preferences-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
+      "packet_path": "analysis/why-ladder/active-preference-query-selection.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/analysis/why-ladder/active-preference-query-selection.json",
+      "id": "course_concept:cs329h-active-preference-queries",
+      "title": "Why Asking About Close Ties Learns Preferences Far Faster Than Random Pairs",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs329h-human-preferences-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
+      "packet_path": "analysis/why-ladder/bradley-terry-pairwise-choice.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/analysis/why-ladder/bradley-terry-pairwise-choice.json",
+      "id": "course_concept:cs329h-bradley-terry-choice",
+      "title": "Why Pairwise Comparisons Beat Raw Numerical Ratings for Human Feedback",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs329h-human-preferences-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
+      "packet_path": "analysis/why-ladder/dpo-implicit-reward-reparameterization.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/analysis/why-ladder/dpo-implicit-reward-reparameterization.json",
+      "id": "course_concept:cs329h-dpo-reparameterization",
+      "title": "Why Direct Preference Optimization Eliminates the Explicit Reward Model and RL Loop",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs329h-human-preferences-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
+      "packet_path": "analysis/why-ladder/kl-anchored-rlhf-overoptimization.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/analysis/why-ladder/kl-anchored-rlhf-overoptimization.json",
+      "id": "course_concept:cs329h-reward-overoptimization",
+      "title": "Why Pushing Too Far Against a Learned Reward Model Destroys True Quality",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs329h-human-preferences-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
+      "packet_path": "analysis/why-ladder/length-and-sycophancy-spurious-features.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/analysis/why-ladder/length-and-sycophancy-spurious-features.json",
+      "id": "course_concept:cs329h-spurious-preference-cues",
+      "title": "Why Human Raters Accidentally Train Models to Be Verbose and Agreeable",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs329h-human-preferences-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
+      "packet_path": "analysis/why-ladder/social-choice-condorcet-cycles.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/analysis/why-ladder/social-choice-condorcet-cycles.json",
+      "id": "course_concept:cs329h-social-choice-aggregation",
+      "title": "Why Aggregating Diverse Human Preferences Cannot Always Produce One Fair Ranking",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "ai-safety-mechanistic-interp-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research",
+      "packet_path": "analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json",
+      "packet_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json",
+      "id": "course_concept:safety-adversarial-defense-in-depth",
+      "title": "Why Single Input Filters Fail Against Adaptive Attackers and Need Layered Guards",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "ai-safety-mechanistic-interp-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research",
+      "packet_path": "analysis/why-ladder/causal-activation-patching.json",
+      "packet_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/causal-activation-patching.json",
+      "id": "course_concept:safety-causal-activation-patching",
+      "title": "Why Swapping Internal States Proves Causation Where Correlation Probes Fail",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "ai-safety-mechanistic-interp-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research",
+      "packet_path": "analysis/why-ladder/evaluation-sandbagging-and-contamination.json",
+      "packet_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/evaluation-sandbagging-and-contamination.json",
+      "id": "course_concept:safety-eval-validity-limits",
+      "title": "Why Static Public Benchmarks Overestimate Safety and Miss Hidden Capabilities",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "ai-safety-mechanistic-interp-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research",
+      "packet_path": "analysis/why-ladder/scalable-oversight-verification-asymmetry.json",
+      "packet_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/scalable-oversight-verification-asymmetry.json",
+      "id": "course_concept:safety-scalable-oversight",
+      "title": "Why Checking a Structured Debate Can Stay Easy Even When Solving Is Hard",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "ai-safety-mechanistic-interp-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research",
+      "packet_path": "analysis/why-ladder/sparse-autoencoders-feature-unmixing.json",
+      "packet_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/sparse-autoencoders-feature-unmixing.json",
+      "id": "course_concept:safety-sparse-autoencoders",
+      "title": "Why Sparse Overcomplete Dictionaries Unmix Tangled Activations Into Clean Features",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "ai-safety-mechanistic-interp-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research",
+      "packet_path": "analysis/why-ladder/superposition-and-polysemanticity.json",
+      "packet_url": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/superposition-and-polysemanticity.json",
+      "id": "course_concept:safety-superposition-polysemanticity",
+      "title": "Why Models Pack More Features Than Neurons Using Almost-Orthogonal Directions",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-mlip-ai-engineering-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research",
+      "packet_path": "analysis/why-ladder/concept-and-data-drift-monitoring.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/concept-and-data-drift-monitoring.json",
+      "id": "course_concept:mlip-drift-monitoring",
+      "title": "Why Static Offline Accuracy Decays Under Shifting Live Traffic",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-mlip-ai-engineering-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research",
+      "packet_path": "analysis/why-ladder/feedback-loops-and-selection-bias.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/feedback-loops-and-selection-bias.json",
+      "id": "course_concept:mlip-feedback-loops",
+      "title": "Why Retraining Only on Your Own Model's Past Decisions Creates Blind Echo Chambers",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-mlip-ai-engineering-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research",
+      "packet_path": "analysis/why-ladder/latency-cost-quality-serving-tradeoff.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/latency-cost-quality-serving-tradeoff.json",
+      "id": "course_concept:mlip-serving-tradeoffs",
+      "title": "Why Production AI Engineering Optimizes Cost and Tail Latency Alongside Accuracy",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-mlip-ai-engineering-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research",
+      "packet_path": "analysis/why-ladder/sliced-evaluation-and-fairness.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/sliced-evaluation-and-fairness.json",
+      "id": "course_concept:mlip-sliced-evaluation",
+      "title": "Why Overall Average Accuracy Hides Catastrophic Failures on Critical Subgroups",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-mlip-ai-engineering-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research",
+      "packet_path": "analysis/why-ladder/system-level-guardrails-around-unreliable-models.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/system-level-guardrails-around-unreliable-models.json",
+      "id": "course_concept:mlip-system-safety-architecture",
+      "title": "Why Reliable AI Products Wrap Probabilistic Models Inside Deterministic Guardrails",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-mlip-ai-engineering-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research",
+      "packet_path": "analysis/why-ladder/training-serving-skew.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/training-serving-skew.json",
+      "id": "course_concept:mlip-training-serving-skew",
+      "title": "Why Separate Code Paths for Training and Serving Silently Corrupt Live Predictions",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65840-distributed-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/idempotency-and-duplicate-rpc-detection.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/idempotency-and-duplicate-rpc-detection.json",
+      "id": "course_concept:mit65840-rpc-idempotency",
+      "title": "Why Unique Request IDs Make Retries Safe Over Unreliable Networks",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65840-distributed-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/linearizability-vs-eventual-consistency.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/linearizability-vs-eventual-consistency.json",
+      "id": "course_concept:mit65840-linearizability-tradeoff",
+      "title": "Why Strong Global Ordering Always Costs Network Round-Trip Waiting",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65840-distributed-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/mapreduce-fault-tolerant-batch-reexecution.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/mapreduce-fault-tolerant-batch-reexecution.json",
+      "id": "course_concept:mit65840-mapreduce-reexecution",
+      "title": "Why Pure Stateless Workers Turn Server Crashes Into Cheap Retries",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65840-distributed-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/raft-majority-quorum-split-brain.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/raft-majority-quorum-split-brain.json",
+      "id": "course_concept:mit65840-raft-quorum",
+      "title": "Why Requiring a Majority Quorum Prevents Split-Brain During Network Partitions",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65840-distributed-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/sharding-and-hot-key-skew.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/sharding-and-hot-key-skew.json",
+      "id": "course_concept:mit65840-sharding-skew",
+      "title": "Why Splitting Keys Across Replicas Scales Throughput Until One Hot Key Bottlenecks",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65840-distributed-systems-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research",
+      "packet_path": "analysis/why-ladder/two-phase-commit-blocking-limit.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/two-phase-commit-blocking-limit.json",
+      "id": "course_concept:mit65840-two-phase-commit",
+      "title": "Why Atomic Multi-Shard Transactions Require a Prepare Vote Before Committing",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs149-parallel-computing-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research",
+      "packet_path": "analysis/why-ladder/amdahls-law-serial-bottleneck.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research/blob/HEAD/analysis/why-ladder/amdahls-law-serial-bottleneck.json",
+      "id": "course_concept:cs149-amdahls-law",
+      "title": "Why Even a Tiny 10% Serial Step Caps Speedup at 10x Forever",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs149-parallel-computing-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research",
+      "packet_path": "analysis/why-ladder/communication-to-computation-surface-volume.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research/blob/HEAD/analysis/why-ladder/communication-to-computation-surface-volume.json",
+      "id": "course_concept:cs149-surface-to-volume",
+      "title": "Why Square Grid Partitions Cut Boundary Messages Compared to Thin Strips",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs149-parallel-computing-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research",
+      "packet_path": "analysis/why-ladder/dynamic-work-stealing-load-balance.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research/blob/HEAD/analysis/why-ladder/dynamic-work-stealing-load-balance.json",
+      "id": "course_concept:cs149-work-stealing",
+      "title": "Why Dynamic Task Queues Beat Static Chunks When Work Is Uneven",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs149-parallel-computing-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research",
+      "packet_path": "analysis/why-ladder/false-sharing-cache-coherence.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research/blob/HEAD/analysis/why-ladder/false-sharing-cache-coherence.json",
+      "id": "course_concept:cs149-false-sharing",
+      "title": "Why Two Threads Editing Different Variables Can Still Stall Each Other",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs149-parallel-computing-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research",
+      "packet_path": "analysis/why-ladder/latency-hiding-hardware-multithreading.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research/blob/HEAD/analysis/why-ladder/latency-hiding-hardware-multithreading.json",
+      "id": "course_concept:cs149-latency-hiding",
+      "title": "Why GPUs Keep Thousands of Extra Threads Active Just to Hide Memory Wait",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "stanford-cs149-parallel-computing-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research",
+      "packet_path": "analysis/why-ladder/simd-lanes-and-branch-divergence.json",
+      "packet_url": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research/blob/HEAD/analysis/why-ladder/simd-lanes-and-branch-divergence.json",
+      "id": "course_concept:cs149-simd-divergence",
+      "title": "Why If-Else Branches Waste Parallel Lanes on Vector and GPU Hardware",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-64210-robotic-manipulation-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research",
+      "packet_path": "analysis/why-ladder/configuration-space-collision-free-planning.json",
+      "packet_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/configuration-space-collision-free-planning.json",
+      "id": "course_concept:mit64210-cspace-planning",
+      "title": "Why Planning in Joint-Angle Space Turns a Complex Robot Arm Into One Moving Point",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-64210-robotic-manipulation-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research",
+      "packet_path": "analysis/why-ladder/diffusion-policy-multimodal-actions.json",
+      "packet_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/diffusion-policy-multimodal-actions.json",
+      "id": "course_concept:mit64210-diffusion-policy",
+      "title": "Why Averaging Two Good Robot Demonstrations Drives Straight Into the Obstacle",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-64210-robotic-manipulation-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research",
+      "packet_path": "analysis/why-ladder/force-closure-and-friction-cones.json",
+      "packet_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/force-closure-and-friction-cones.json",
+      "id": "course_concept:mit64210-friction-cones",
+      "title": "Why Grasping Without Crushing Depends on Friction Cones Rather Than Raw Squeeze Force",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-64210-robotic-manipulation-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research",
+      "packet_path": "analysis/why-ladder/icp-point-cloud-registration.json",
+      "packet_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/icp-point-cloud-registration.json",
+      "id": "course_concept:mit64210-icp-registration",
+      "title": "Why Alternating Nearest-Point Matching and Rigid Alignment Finds 3D Object Pose",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-64210-robotic-manipulation-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research",
+      "packet_path": "analysis/why-ladder/impedance-control-vs-stiff-position.json",
+      "packet_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/impedance-control-vs-stiff-position.json",
+      "id": "course_concept:mit64210-impedance-control",
+      "title": "Why Acting Like a Soft Spring Beats Rigid Position Tracking During Contact",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-64210-robotic-manipulation-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research",
+      "packet_path": "analysis/why-ladder/jacobian-kinematic-singularities.json",
+      "packet_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/jacobian-kinematic-singularities.json",
+      "id": "course_concept:mit64210-kinematic-singularities",
+      "title": "Why Straightening a Robot Elbow Destroys Freedom in One Direction",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-68210-underactuated-robotics-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research",
+      "packet_path": "analysis/why-ladder/curse-of-dimensionality-dynamic-programming.json",
+      "packet_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research/blob/HEAD/analysis/why-ladder/curse-of-dimensionality-dynamic-programming.json",
+      "id": "course_concept:mit68210-curse-of-dimensionality",
+      "title": "Why Grid-Based Exact Optimal Control Hits an Exponential Wall Past Four Dimensions",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-68210-underactuated-robotics-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research",
+      "packet_path": "analysis/why-ladder/direct-collocation-trajectory-optimization.json",
+      "packet_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research/blob/HEAD/analysis/why-ladder/direct-collocation-trajectory-optimization.json",
+      "id": "course_concept:mit68210-direct-collocation",
+      "title": "Why Optimizing States and Controls Together Beats Shooting Forward From Start to Finish",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-68210-underactuated-robotics-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research",
+      "packet_path": "analysis/why-ladder/energy-shaping-pendulum-swingup.json",
+      "packet_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research/blob/HEAD/analysis/why-ladder/energy-shaping-pendulum-swingup.json",
+      "id": "course_concept:mit68210-energy-shaping",
+      "title": "Why Pumping Natural Momentum Swings Up a Weak-Motor Pendulum Gravity Alone Blocks",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-68210-underactuated-robotics-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research",
+      "packet_path": "analysis/why-ladder/lqr-linearization-and-riccati-feedback.json",
+      "packet_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research/blob/HEAD/analysis/why-ladder/lqr-linearization-and-riccati-feedback.json",
+      "id": "course_concept:mit68210-lqr-balancing",
+      "title": "Why Local Linearization Turns Nonlinear Balancing Into One Optimal Feedback Gain",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-68210-underactuated-robotics-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research",
+      "packet_path": "analysis/why-ladder/lyapunov-region-of-attraction.json",
+      "packet_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research/blob/HEAD/analysis/why-ladder/lyapunov-region-of-attraction.json",
+      "id": "course_concept:mit68210-lyapunov-certificates",
+      "title": "Why a Downhill Energy Bowl Certifies Safety Without Simulating Every Possible Trajectory",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-68210-underactuated-robotics-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research",
+      "packet_path": "analysis/why-ladder/passive-dynamic-walking-limit-cycles.json",
+      "packet_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research/blob/HEAD/analysis/why-ladder/passive-dynamic-walking-limit-cycles.json",
+      "id": "course_concept:mit68210-limit-cycles",
+      "title": "Why Walking Robots Use Repeating Stability Loops Instead of Static Balance at Every Instant",
+      "fundamental_limit": "boundary_constraint",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
     }
