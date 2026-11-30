@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from labs_bundle import LAB_META, LABS_JS, THEME_TO_LAB, lab_container_html
+from studio_builder import build_studio_page
 from signal_cli import compute_trend_status
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -164,6 +165,7 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("opportunities", f"{prefix}opportunities.html", "Collision Bets"),
         ("digest", f"{prefix}digest.html", "Digest"),
         ("bridge", f"{prefix}course-bridge.html", "27-Repo Portal"),
+        ("studio", f"{prefix}studio.html", "Studio"),
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
@@ -771,13 +773,14 @@ def main() -> int:
     (SITE / "opportunities.html").write_text(build_opportunities(bets, trends), encoding="utf-8")
     (SITE / "digest.html").write_text(build_digest(taxonomy, trends, signal_data, review_ledger, bets), encoding="utf-8")
     (SITE / "course-bridge.html").write_text(build_course_bridge(graph), encoding="utf-8")
+    (SITE / "studio.html").write_text(build_studio_page(taxonomy, trends, graph, shell), encoding="utf-8")
     for theme in taxonomy["themes"]:
         for sub in theme["subthemes"]:
             slug = sub["slug"]
             (SITE / "trends" / f"{slug}.html").write_text(
                 build_trend_page(theme, trends[slug], by_slug_sigs[slug]), encoding="utf-8"
             )
-    print(f"built Signal Desk v2 site -> {SITE} (9 hub pages + {len(trends)} trend pages + 6 Zero-GPU labs)")
+    print(f"built Signal Desk v2 site -> {SITE} (10 hub pages + {len(trends)} trend pages + {len(LAB_META)} Zero-GPU labs)")
     return 0
 
 

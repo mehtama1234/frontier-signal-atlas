@@ -569,6 +569,103 @@
     ctrls.addEventListener('input', render); render();
   }
 
+  // Lab 16: Goodhart Reward Overoptimization & Observational Probe vs Causal Patch
+  function initGoodhartPatch(el) {
+    const ctrls = el.querySelector('.lab-controls'), stage = el.querySelector('.lab-stage'), out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('d', 'KL drift d', 0.5, 12.0, 0.5, 3.0) + slider('sig', 'Bystander noise σ', 0.1, 1.0, 0.05, 0.2);
+    function render() {
+      const d = +ctrls.querySelector('[data-input="d"]').value;
+      const sig = +ctrls.querySelector('[data-input="sig"]').value;
+      ctrls.querySelector('[data-val-for="d"]').textContent = d.toFixed(1);
+      ctrls.querySelector('[data-val-for="sig"]').textContent = sig.toFixed(2);
+      const rTrue = d * (1.2 - 0.55 * Math.log(d + 1.0));
+      const rProxy = d;
+      const probeR2 = 1.0 / (1.0 + sig * sig);
+      stage.innerHTML = barChartSvg([
+        { label: 'Proxy Reward', val: Math.max(0.1, rProxy), fill: '#b87a24', text: '+' + rProxy.toFixed(2) },
+        { label: 'True Quality', val: Math.max(0.05, Math.abs(rTrue)), fill: rTrue >= 0 ? '#1f5f5b' : '#a64b2a', text: (rTrue >= 0 ? '+' : '') + rTrue.toFixed(2) },
+        { label: 'Bystander Probe R²', val: probeR2 * 10, fill: '#6b5b4b', text: Math.round(probeR2 * 100) + '%' },
+        { label: 'Causal Patch Effect', val: 0.1, fill: '#1f5f5b', text: '0% (bystander)' },
+      ]);
+      const state = rTrue < 0 ? 'COLLAPSED under Goodhart drift' : (d <= 4.0 ? 'anchored near peak' : 'past peak, decaying');
+      out.innerHTML = `At KL drift <strong>d = ${d.toFixed(1)}</strong>, true human quality is <strong>${rTrue >= 0 ? '+' : ''}${rTrue.toFixed(2)}</strong> (${state}). Meanwhile, a linear probe reads the bystander with <strong>R² = ${(probeR2*100).toFixed(0)}%</strong> yet causal activation patching confirms <strong>0% direct effect</strong>.`;
+    }
+    ctrls.addEventListener('input', render); render();
+  }
+
+  // Lab 17: Straight OT Flow Sampling Steps & Compliant Impedance Contact Force
+  function initFlowImpedance(el) {
+    const ctrls = el.querySelector('.lab-controls'), stage = el.querySelector('.lab-stage'), out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('S', 'Euler steps S', 4, 50, 2, 8) + slider('Kp', 'Stiffness Kp (N/m)', 500, 50000, 500, 500);
+    function render() {
+      const S = +ctrls.querySelector('[data-input="S"]').value;
+      const Kp = +ctrls.querySelector('[data-input="Kp"]').value;
+      ctrls.querySelector('[data-val-for="S"]').textContent = S;
+      ctrls.querySelector('[data-val-for="Kp"]').textContent = Kp.toLocaleString();
+      // Curved path x(t)=sin(pi/2 t) Euler endpoint error vs straight OT path error (~0)
+      let x = 0; const dt = 1.0 / S;
+      for (let k = 0; k < S; k++) { x += dt * (Math.PI / 2) * Math.cos((Math.PI / 2) * k * dt); }
+      const curvedErr = Math.abs(x - 1.0);
+      const otErr = 0.002;
+      const contactF = Kp * 0.002; // 2 mm alignment error
+      stage.innerHTML = barChartSvg([
+        { label: 'Curved Euler Drift', val: curvedErr * 100, fill: '#a64b2a', text: (curvedErr * 100).toFixed(1) + '%' },
+        { label: 'Straight OT Drift', val: otErr * 100, fill: '#1f5f5b', text: (otErr * 100).toFixed(1) + '%' },
+        { label: 'Contact Force (2mm)', val: Math.min(100, contactF), fill: contactF > 15 ? '#a64b2a' : '#1f5f5b', text: contactF.toFixed(1) + ' N' },
+      ]);
+      const forceNote = contactF > 15 ? 'HIGH JAMMING RISK — lower stiffness Kp!' : 'safe compliant contact force.';
+      out.innerHTML = `At <strong>S = ${S} steps</strong>, curved diffusion incurs <strong>${(curvedErr*100).toFixed(1)}%</strong> Euler drift vs. <strong>0.2%</strong> on straight OT paths. Under 2 mm camera jitter, Kp = ${Kp.toLocaleString()} N/m generates <strong>${contactF.toFixed(1)} N</strong> (${forceNote})`;
+    }
+    ctrls.addEventListener('input', render); render();
+  }
+
+  // Lab 18: Causal Collider Bias & Small-Group Hierarchical Partial Pooling
+  function initColliderPooling(el) {
+    const ctrls = el.querySelector('.lab-controls'), stage = el.querySelector('.lab-stage'), out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('tau', 'Collider filter τ', 0.0, 2.0, 0.1, 1.5) + slider('n', 'Group sample size n', 3, 50, 1, 5);
+    function render() {
+      const tau = +ctrls.querySelector('[data-input="tau"]').value;
+      const n = +ctrls.querySelector('[data-input="n"]').value;
+      ctrls.querySelector('[data-val-for="tau"]').textContent = tau.toFixed(1);
+      ctrls.querySelector('[data-val-for="n"]').textContent = n;
+      // Approximate induced negative correlation when selecting T + L > tau for independent std normals
+      const fakeR = tau <= 0.05 ? 0.0 : Math.min(0.62, 0.28 * tau + 0.06 * tau * tau);
+      // Small-group MSE (p=0.5, between-group var=0.0064): raw = 0.25/n, shrunk = (0.25/n)*(0.0064/(0.0064+0.25/n))
+      const varRaw = 0.25 / n;
+      const varPool = varRaw * (0.0064 / (0.0064 + varRaw));
+      stage.innerHTML = barChartSvg([
+        { label: 'Fake Collider |r|', val: fakeR * 100, fill: fakeR > 0.1 ? '#a64b2a' : '#1f5f5b', text: (fakeR > 0 ? '-' : '') + fakeR.toFixed(2) },
+        { label: 'Raw Group Error', val: varRaw * 1000, fill: '#b87a24', text: 'MSE ' + varRaw.toFixed(4) },
+        { label: 'Partial Pooling', val: varPool * 1000, fill: '#1f5f5b', text: 'MSE ' + varPool.toFixed(4) },
+      ]);
+      out.innerHTML = `Conditioning on shared effect (T+L &gt; ${tau.toFixed(1)}) invents a fake correlation of <strong>r ≈ -${fakeR.toFixed(2)}</strong> between independent causes. For group size <strong>n = ${n}</strong>, hierarchical partial pooling cuts MSE by <strong>${(varRaw / varPool).toFixed(1)}x</strong>.`;
+    }
+    ctrls.addEventListener('input', render); render();
+  }
+
+  // Lab 19: Amdahl's Serial Ceiling & Idempotent Retries Under Network Reply Loss
+  function initRooflineRaft(el) {
+    const ctrls = el.querySelector('.lab-controls'), stage = el.querySelector('.lab-stage'), out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('s', 'Serial fraction s (%)', 1, 25, 1, 10) + slider('p', 'Reply drop rate p (%)', 0, 50, 5, 40);
+    function render() {
+      const s = +ctrls.querySelector('[data-input="s"]').value / 100;
+      const p = +ctrls.querySelector('[data-input="p"]').value / 100;
+      ctrls.querySelector('[data-val-for="s"]').textContent = Math.round(s * 100) + '%';
+      ctrls.querySelector('[data-val-for="p"]').textContent = Math.round(p * 100) + '%';
+      const speedup1k = 1.0 / (s + (1.0 - s) / 1000.0);
+      const maxCap = 1.0 / s;
+      const naiveCharges = Math.round(50 * (1 + p));
+      const idemCharges = 50;
+      stage.innerHTML = barChartSvg([
+        { label: '1,000-Core Speedup', val: speedup1k, fill: '#b87a24', text: speedup1k.toFixed(1) + 'x (cap ' + maxCap.toFixed(0) + 'x)' },
+        { label: 'Naive Retry Charges', val: naiveCharges, fill: '#a64b2a', text: naiveCharges + ' / 50 orders' },
+        { label: 'Idempotency-Key', val: idemCharges, fill: '#1f5f5b', text: idemCharges + ' / 50 (exact)' },
+      ]);
+      out.innerHTML = `With <strong>${Math.round(s*100)}% serial code</strong>, 1,000 cores peak at <strong>${speedup1k.toFixed(1)}x</strong> (hard ceiling ${maxCap.toFixed(0)}x). At <strong>${Math.round(p*100)}% reply loss</strong>, naive retries execute <strong>${naiveCharges - 50} duplicate charges</strong> while idempotency keys execute exactly 50.`;
+    }
+    ctrls.addEventListener('input', render); render();
+  }
+
   const INITS = {
     'lab-search-proxy': initSearchProxy,
     'lab-auction-shading': initAuction,
@@ -585,6 +682,10 @@
     'lab-disagg-serving': initDisaggServing,
     'lab-wetlab-funnel': initWetlabFunnel,
     'lab-synthetic-collapse': initSyntheticCollapse,
+    'lab-goodhart-patch': initGoodhartPatch,
+    'lab-flow-impedance': initFlowImpedance,
+    'lab-collider-pooling': initColliderPooling,
+    'lab-roofline-raft': initRooflineRaft,
   };
 
   document.addEventListener('DOMContentLoaded', () => {
