@@ -11,6 +11,7 @@ ORG_ROOT = ROOT.parent
 
 COURSE_REPOS = [
     "ammi-geometric-deep-learning-2022",
+    "cmu-11768-ai-agents-concepts-research",
     "eigensteve-concepts-research",
     "gravity-light-course-concepts-research",
     "lmu-physics-course-concepts-research",

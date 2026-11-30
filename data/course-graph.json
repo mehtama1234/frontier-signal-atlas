@@ -1,19 +1,24 @@
 {
   "repo_count": 13,
-  "total_packets": 391,
+  "total_packets": 394,
   "limit_counts": {
     "boundary_constraint": 131,
-    "feedback_or_delay": 35,
-    "incentive_or_proxy_gap": 29,
-    "information": 141,
-    "sample_support": 27,
-    "waiting_or_movement": 28
+    "feedback_or_delay": 37,
+    "incentive_or_proxy_gap": 32,
+    "information": 142,
+    "sample_support": 26,
+    "waiting_or_movement": 26
   },
   "repos": [
     {
       "repo": "ammi-geometric-deep-learning-2022",
       "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
       "packets_harvested": 6
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packets_harvested": 18
     },
     {
       "repo": "eigensteve-concepts-research",
@@ -29,11 +34,6 @@
       "repo": "lmu-physics-course-concepts-research",
       "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
       "packets_harvested": 6
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packets_harvested": 15
     },
     {
       "repo": "mit-game-theory-concepts-research",
@@ -140,6 +140,204 @@
       "id": "course_concept:symmetry-and-equivariance",
       "title": "Symmetry, Invariance, and Equivariance as Geometric Priors",
       "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/affordance_grounded_planning.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/affordance_grounded_planning.json",
+      "id": "course_concept:affordance_grounded_planning",
+      "title": "Affordance-Grounded Planning vs. Unchecked Multi-Step Plans",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/agent_frameworks_and_interface_shift.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/agent_frameworks_and_interface_shift.json",
+      "id": "course_concept:agent_frameworks_and_interface_shift",
+      "title": "Agent Frameworks, Workflows vs. Open Loops, and Post-IDE Interfaces",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json",
+      "id": "course_concept:async_grpo_stragglers_and_prefix_trees",
+      "title": "Async Producer-Consumer RL, Straggler Rollouts, and Prefix Trees",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/coding_localize_edit_verify_loop.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/coding_localize_edit_verify_loop.json",
+      "id": "course_concept:coding_localize_edit_verify_loop",
+      "title": "Coding Agents: Localize, Reproduce, Edit, and Test-Verify",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/computer_use_gui_grounding.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/computer_use_gui_grounding.json",
+      "id": "course_concept:computer_use_gui_grounding",
+      "title": "Computer Use Agents: Visual Grounding vs. Structured UI State",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/deep_research_retrieval_synthesis.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/deep_research_retrieval_synthesis.json",
+      "id": "course_concept:deep_research_retrieval_synthesis",
+      "title": "Deep Research Agents: Iterative Search, Embeddings, and Grounded Synthesis",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/harness_vs_weights_loop.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/harness_vs_weights_loop.json",
+      "id": "course_concept:harness_vs_weights_loop",
+      "title": "Harness First, Weights Second: The Agent Loop Tradeoff",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/human_multi_agent_trust_and_delegation.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/human_multi_agent_trust_and_delegation.json",
+      "id": "course_concept:human_multi_agent_trust_and_delegation",
+      "title": "Trust, Verification Asymmetry, and Human/Multi-Agent Delegation",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/kv_cache_prefix_and_context_compaction.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/kv_cache_prefix_and_context_compaction.json",
+      "id": "course_concept:kv_cache_prefix_and_context_compaction",
+      "title": "Quadratic Context Growth, KV-Cache Prefix Stability, and Compaction",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/pass_at_k_verifier_ceiling_and_harness_opt.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/pass_at_k_verifier_ceiling_and_harness_opt.json",
+      "id": "course_concept:pass_at_k_verifier_ceiling_and_harness_opt",
+      "title": "Repeated Sampling Pass@k, Verifier Ceilings, and Harness Optimization",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/progressive_disclosure_skills_and_induction.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/progressive_disclosure_skills_and_induction.json",
+      "id": "course_concept:progressive_disclosure_skills_and_induction",
+      "title": "Progressive-Disclosure Skills, Episodic Memory, and Skill Induction",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/sandboxing_credentials_and_monitors.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/sandboxing_credentials_and_monitors.json",
+      "id": "course_concept:sandboxing_credentials_and_monitors",
+      "title": "Sandboxing, Credential Isolation, and Runtime Tool-Call Monitoring",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/sparse_reward_baseline_and_grpo.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/sparse_reward_baseline_and_grpo.json",
+      "id": "course_concept:sparse_reward_baseline_and_grpo",
+      "title": "Sparse Multi-Turn Rewards, Baselines, and Group-Relative Advantages",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json",
+      "id": "course_concept:terminal_exclusion_macro_mcc_eval",
+      "title": "Evaluating Multi-Step Agents: Macro-MCC and Grounded Validators",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/tito_and_sequence_extension.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/tito_and_sequence_extension.json",
+      "id": "course_concept:tito_and_sequence_extension",
+      "title": "Token-In Token-Out (TITO) and Sequence-Extension Trajectory Stitching",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/tool_protocols_and_constrained_decoding.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/tool_protocols_and_constrained_decoding.json",
+      "id": "course_concept:tool_protocols_and_constrained_decoding",
+      "title": "Tool Protocols, Grammar Masks, and Code as a Meta-Tool",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/trajectory_sft_action_masking.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/trajectory_sft_action_masking.json",
+      "id": "course_concept:trajectory_sft_action_masking",
+      "title": "Supervised Fine-Tuning on Agent Trajectories: Masking Observations",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "cmu-11768-ai-agents-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
+      "packet_path": "analysis/why-ladder/tree_search_and_simulation_in_environments.json",
+      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/tree_search_and_simulation_in_environments.json",
+      "id": "course_concept:tree_search_and_simulation_in_environments",
+      "title": "Tree Search, Backtracking, and Simulation in Interactive Environments",
+      "fundamental_limit": "waiting_or_movement",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
     },
@@ -2430,171 +2628,6 @@
       "fundamental_limit": "boundary_constraint",
       "review_status": "draft_awaiting_meaning_review",
       "question": "How can a living cell switch protein patterns just by changing how many proteins it makes?"
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/compiler-codegen-tinyengine-parallelism.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/compiler-codegen-tinyengine-parallelism.json",
-      "id": "course_concept:compiler-codegen-tinyengine-parallelism",
-      "title": "Compiler-Level Codegen & Patch-Based Execution (TinyEngine)",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json",
-      "id": "course_concept:distributed-parallelism-dp-tp-pp-zero",
-      "title": "3D Distributed Training Parallelism (DP, TP, PP, ZeRO) & Communication Overlap",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/edge-hardware-co-design-naas.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/edge-hardware-co-design-naas.json",
-      "id": "course_concept:edge-hardware-co-design-naas",
-      "title": "Joint Model-Accelerator Co-Design (NAAS & Depthwise Primitives)",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/efficient-llm-post-training-peft.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/efficient-llm-post-training-peft.json",
-      "id": "course_concept:efficient-llm-post-training-peft",
-      "title": "Memory-Efficient LLM Post-Training, Low-Rank Adaptation & Alignment",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json",
-      "id": "course_concept:efficient-vit-and-diffusion-acceleration",
-      "title": "Linear-Attention ViTs & Diffusion Acceleration (DC-AE, SANA, Sparse VideoGen & W4A4)",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json",
-      "id": "course_concept:gpu-profiling-cuda-graphs-flashattention",
-      "title": "GPU Profiling, Kernel Launch Overhead & IO-Aware FlashAttention",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/knowledge-distillation-capacity-transfer.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/knowledge-distillation-capacity-transfer.json",
-      "id": "course_concept:knowledge-distillation-capacity-transfer",
-      "title": "Knowledge Distillation & Dark-Knowledge Capacity Transfer",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/linear-quantization-granularity-qat.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/linear-quantization-granularity-qat.json",
-      "id": "course_concept:linear-quantization-granularity-qat",
-      "title": "Linear Quantization Granularity, Dynamic Range & QAT",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json",
-      "id": "course_concept:llm-outlier-quantization-awq-smoothquant",
-      "title": "LLM Activation Outliers, SmoothQuant & Activation-Aware Weight Quantization (AWQ)",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/long-context-sparse-attention-lserve.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/long-context-sparse-attention-lserve.json",
-      "id": "course_concept:long-context-sparse-attention-lserve",
-      "title": "Long-Context Attention Sinks, Streaming & Unified Serving (LServe)",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json",
-      "id": "course_concept:mcunet-sram-peak-activation-budgeting",
-      "title": "MCUNet & Peak-Activation SRAM Budgeting on Microcontrollers",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/once-for-all-supernet-decoupled-nas.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/once-for-all-supernet-decoupled-nas.json",
-      "id": "course_concept:once-for-all-supernet-decoupled-nas",
-      "title": "Once-for-All Supernets & Decoupled Hardware-Aware NAS",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/paged-kv-cache-and-serving-memory.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/paged-kv-cache-and-serving-memory.json",
-      "id": "course_concept:paged-kv-cache-and-serving-memory",
-      "title": "Paged KV-Cache, Block Mapping & Continuous Batching in LLM Serving",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/roofline-arithmetic-intensity-wall.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/roofline-arithmetic-intensity-wall.json",
-      "id": "course_concept:roofline-arithmetic-intensity-wall",
-      "title": "Roofline Arithmetic Intensity & Memory-Bandwidth Walls",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "mit-65940-efficient-ai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packet_path": "analysis/why-ladder/structured-nm-pruning-sparse-hardware.json",
-      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/structured-nm-pruning-sparse-hardware.json",
-      "id": "course_concept:structured-nm-pruning-sparse-hardware",
-      "title": "Unstructured vs. Structured N:M Pruning & Sparse Hardware PEs",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
     },
     {
       "repo": "mit-game-theory-concepts-research",
