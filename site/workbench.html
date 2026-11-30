@@ -16,7 +16,7 @@
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 18</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 21</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -299,6 +299,105 @@
       <p><strong>Strong:</strong> Explains that 500 more center walks still leave off-center states unsupported so covariate shift persists; proposes mounting side-facing cameras labeled with turn-back actions or running human-gated interventions so the dataset explicitly teaches recovery.</p>
       <p><strong>Partial:</strong> Notes that the drone needs examples of drifting left and right, but does not explain why more flawless runs leave the support gap intact or how to collect recovery labels safely.</p>
       <p><strong>Misconception:</strong> Claims 500 more clean walks will make the model accurate enough to never drift, ignoring that even tiny per-step errors compound quadratically once the drone leaves the expert&#x27;s state support.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:latent-jepa-vs-pixel-world-models" data-slug="latent-jepa-vs-pixel-world-models">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · <code>trend:latent-jepa-vs-pixel-world-models</code></p>
+  <h3><a href="trends/latent-jepa-vs-pixel-world-models.html">Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does trying to predict every tiny pixel of a video often make a robot worse at planning its next move?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A warehouse camera monitors a robotic gripper sorting small metal bolts under flickering overhead skylights and passing forklift shadows. One team trains a model to reconstruct full next-frame video before planning; a second team trains a latent predictor with anti-collapse regularization. Explain which team handles skylight flicker without wasting capacity and what new failure mode the second team must guard against.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that the pixel-reconstruction team wastes model capacity predicting uncontrollable skylight flicker and shadows (a proxy gap), whereas the latent predictor discards unpredictable lighting noise to track bolt-gripper motion—provided anti-collapse checks prevent trivial constant summaries and ensure tiny bolt orientations are not dropped.</p>
+      <p><strong>Partial:</strong> Correctly prefers the latent predictor for ignoring background shadows, but fails to mention either representation collapse or the risk of discarding small task-critical bolt details.</p>
+      <p><strong>Misconception:</strong> Claims full pixel reconstruction is always safer because it keeps all information, ignoring that finite-capacity models spend their error budget on high-variance lighting changes rather than small contact geometry.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:autoregressive-video-rollout-forcing" data-slug="autoregressive-video-rollout-forcing">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · <code>trend:autoregressive-video-rollout-forcing</code></p>
+  <h3><a href="trends/autoregressive-video-rollout-forcing.html">Autoregressive Video World Models: Self Forcing &amp; Fast Flow Sampling</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why do video simulators that look sharp for one second often melt into blurry chaos when you steer them live?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An autonomous-driving simulator generates crisp 2-second road clips from real dashcam starts, but when engineers switch it to interactive closed-loop testing for 20 seconds, lane markings warp and oncoming cars vanish. The team proposes training a larger model with the same clean-prefix next-frame loss. Diagnose why scaling the same loss will not fix the failure.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies exposure bias under teacher forcing: training only on clean ground-truth prefixes leaves the model untrained on its own slightly imperfect rollouts, so small per-frame errors compound over 20 seconds; recommends self-rollout training (Self Forcing / Diffusion Forcing) plus fast-sampling distillation for live latency.</p>
+      <p><strong>Partial:</strong> Notes that errors accumulate over longer clips and that interactive rollouts differ from 2-second training clips, but does not name the clean-prefix versus self-generated-prefix mismatch.</p>
+      <p><strong>Misconception:</strong> Assumes a bigger backbone or more clean dashcam clips will automatically eliminate long-horizon drift without changing how prefixes are fed during training.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:spatial-4d-and-world-action-models" data-slug="spatial-4d-and-world-action-models">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · <code>trend:spatial-4d-and-world-action-models</code></p>
+  <h3><a href="trends/spatial-4d-and-world-action-models.html">3D/4D Spatial Worlds &amp; Real-Time World-Action Models (WAMs)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can a robot learn physics from watching videos without becoming too slow to catch a slipping object in real time?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A robotics team upgrades their grasping controller from a fast reactive policy to a joint video-and-action model. In offline benchmarks, accuracy rises sharply, yet on the real conveyor belt the gripper repeatedly misses moving packages because control latency jumped from 190 ms to 810 ms. Explain how to keep the physical understanding gained from future-prediction training without paying the live latency penalty.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains the training-vs-deployment latency split: keep joint future-frame/3D-flow prediction as a training objective so the shared backbone learns physical dynamics, but decode actions directly at inference (Fast-WAM) or overlap visual imagination asynchronously with execution (LingBot-VA) to restore sub-200 ms closed-loop control.</p>
+      <p><strong>Partial:</strong> Recognizes that 810 ms is too slow for a moving conveyor belt and suggests using a smaller model, but misses decoupling training-time world prediction from test-time action execution.</p>
+      <p><strong>Misconception:</strong> Assumes the team must either abandon world-model training entirely or buy faster GPUs while keeping synchronous imagine-then-act inside every control tick.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -627,7 +726,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 18</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 21</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

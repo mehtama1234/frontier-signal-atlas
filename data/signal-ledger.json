@@ -102,6 +102,39 @@
       "falsification_note": "If adding more flawless expert runs reduces long-horizon drift failures just as fast as adding interactive recovery interventions at the learner's own drifted states, then state-coverage shift is not the primary bottleneck."
     },
     {
+      "signal_id": "sig:latent-jepa-vs-pixel-world-models:001",
+      "trend_slug": "latent-jepa-vs-pixel-world-models",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l06-jepa-masked-latent-prediction.json",
+      "source_sha256": "c16a72202c9bc232ac457d7bfc5e426d105efa48c755531a19263a779e8125c0",
+      "summary": "Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (incentive_or_proxy_gap).",
+      "falsification_note": "If adding high-variance random background textures causes a latent joint-embedding planner's success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity, then the latent objective is not filtering out irrelevant pixel variance."
+    },
+    {
+      "signal_id": "sig:autoregressive-video-rollout-forcing:001",
+      "trend_slug": "autoregressive-video-rollout-forcing",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json",
+      "source_sha256": "3ef669d21f11f8c5d773778cf512f34b43c0f207ffb15e507e884c5b06c7ee36",
+      "summary": "Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (feedback_or_delay).",
+      "falsification_note": "If a video world model trained with Self Forcing and few-step flow distillation still drifts into unrecognizable frames at the exact same rollout step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of rollout collapse."
+    },
+    {
+      "signal_id": "sig:spatial-4d-and-world-action-models:001",
+      "trend_slug": "spatial-4d-and-world-action-models",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l18-robotics-vla-world-action-models.json",
+      "source_sha256": "1e317a6eae024332808b7164b64729a3b1e9be9b8a24c0fdea7aab609cc12e3f",
+      "summary": "Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (waiting_or_movement).",
+      "falsification_note": "If a World-Action Model that skips visual rollout at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain."
+    },
+    {
       "signal_id": "sig:attention-memory-movement-wall:001",
       "trend_slug": "attention-memory-movement-wall",
       "date": "2026-11-29",

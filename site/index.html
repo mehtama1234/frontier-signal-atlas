@@ -15,11 +15,11 @@
 <h1>Frontier Signal Desk v2: Themes, Subthemes &amp; Decision Engine</h1>
 <p class="lede">Every major AI, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
 <div class="stats">
-  <div class="stat"><strong>6 / 18</strong><span>Themes &amp; 3-lens trends</span></div>
-  <div class="stat"><strong>10 / 343</strong><span>Course repos &amp; packets</span></div>
+  <div class="stat"><strong>6 / 21</strong><span>Themes &amp; 3-lens trends</span></div>
+  <div class="stat"><strong>11 / 361</strong><span>Course repos &amp; packets</span></div>
   <div class="stat"><strong>6</strong><span>Zero-GPU interactive labs</span></div>
   <div class="stat"><strong>6</strong><span>Collision bet memos</span></div>
-  <div class="stat"><strong>18</strong><span>Pinned ledger signals</span></div>
+  <div class="stat"><strong>21</strong><span>Pinned ledger signals</span></div>
 </div></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> All 18 trend briefs and 6 bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>
 <div class="filters" id="limit-filters"><button class="pill active" data-limit="all">All limits</button><button class="pill" data-limit="information">Information</button><button class="pill" data-limit="incentive_or_proxy_gap">Incentive / Proxy Gap</button><button class="pill" data-limit="feedback_or_delay">Feedback / Delay</button><button class="pill" data-limit="sample_support">Sample Support</button><button class="pill" data-limit="boundary_constraint">Boundary Constraint</button><button class="pill" data-limit="waiting_or_movement">Waiting / Movement</button></div>
@@ -125,6 +125,36 @@
     <span class="chip limit">Sample Support</span>
     <span class="chip maturity">bottlenecked</span>
     <a class="chip" href="trends/sim-to-real-covariate-shift.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="incentive_or_proxy_gap">
+  <p class="eyebrow">upenn-cis6280-world-models-concepts-research</p>
+  <h3><a href="trends/latent-jepa-vs-pixel-world-models.html">Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models</a></h3>
+  <p>Why does trying to predict every tiny pixel of a video often make a robot worse at planning its next move?</p>
+  <p><strong>Gap diagnosis:</strong> Latent prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth latent vector.</p>
+  <div class="chips">
+    <span class="chip limit">Incentive / Proxy Gap</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/latent-jepa-vs-pixel-world-models.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">upenn-cis6280-world-models-concepts-research</p>
+  <h3><a href="trends/autoregressive-video-rollout-forcing.html">Autoregressive Video World Models: Self Forcing &amp; Fast Flow Sampling</a></h3>
+  <p>Why do video simulators that look sharp for one second often melt into blurry chaos when you steer them live?</p>
+  <p><strong>Gap diagnosis:</strong> Self Forcing and few-step flow distillation narrow the training-test rollout gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/autoregressive-video-rollout-forcing.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="waiting_or_movement">
+  <p class="eyebrow">upenn-cis6280-world-models-concepts-research</p>
+  <h3><a href="trends/spatial-4d-and-world-action-models.html">3D/4D Spatial Worlds &amp; Real-Time World-Action Models (WAMs)</a></h3>
+  <p>How can a robot learn physics from watching videos without becoming too slow to catch a slipping object in real time?</p>
+  <p><strong>Gap diagnosis:</strong> Joint world-action pretraining transfers rich physical dynamics from unlabeled video, but imagining full high-resolution future frames inside the live robot control loop violates real-time latency budgets unless visual imagination is decoupled, overlapped, or compressed into lightweight 3D point flows.</p>
+  <div class="chips">
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">emerging</span>
+    <a class="chip" href="trends/spatial-4d-and-world-action-models.html">Open 3-lens brief + lab →</a>
   </div>
 </article></div>
 </section>

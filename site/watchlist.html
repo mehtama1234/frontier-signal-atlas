@@ -12,7 +12,7 @@
     <nav class="nav"><a href="index.html" class="">Themes</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="active">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
-<h1>Watchlist &amp; Signal Ledger (18 Pinned Signals)</h1>
+<h1>Watchlist &amp; Signal Ledger (21 Pinned Signals)</h1>
 <p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code>.</p></div></section>
   <main class="wrap"><div class="filters" id="mat-filters"><button class="pill active" data-mat="all">All maturities</button><button class="pill" data-mat="emerging">emerging</button><button class="pill" data-mat="inflecting">inflecting</button><button class="pill" data-mat="deploying">deploying</button><button class="pill" data-mat="bottlenecked">bottlenecked</button></div><section class="panel"><p class="eyebrow">Append a New Live Signal</p><pre>python3 scripts/signal_cli.py add --trend rlvr-verifiable-reasoning --institution academia --direction strengthens --source "https://arxiv.org/abs/..." --sha256 "&lt;digest&gt;" --summary "Key result" --note "Effect on disproof test"</pre></section><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
@@ -59,6 +59,21 @@
   <h3><a href="trends/sim-to-real-covariate-shift.html">Compounding Error &amp; Distribution Shift in Imitation Learning</a></h3>
   <p><strong>Disproof trigger to watch:</strong> If adding more flawless expert runs reduces long-horizon drift failures just as fast as adding interactive recovery interventions at the learner&#x27;s own drifted states, then state-coverage shift is not the primary bottleneck.</p>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-aa203-optimal-learning-control-concepts-research (sample_support). <code>sha256:2674bf29</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/latent-jepa-vs-pixel-world-models.html">Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If adding high-variance random background textures causes a latent joint-embedding planner&#x27;s success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity, then the latent objective is not filtering out irrelevant pixel variance.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (incentive_or_proxy_gap). <code>sha256:c16a7220</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/autoregressive-video-rollout-forcing.html">Autoregressive Video World Models: Self Forcing &amp; Fast Flow Sampling</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If a video world model trained with Self Forcing and few-step flow distillation still drifts into unrecognizable frames at the exact same rollout step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of rollout collapse.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (feedback_or_delay). <code>sha256:3ef669d2</code></li></ul>
+</article><article class="panel watch-card" data-mat="emerging">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · Drift: <code>baseline_pinned</code> · Maturity: <code>emerging</code></p>
+  <h3><a href="trends/spatial-4d-and-world-action-models.html">3D/4D Spatial Worlds &amp; Real-Time World-Action Models (WAMs)</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If a World-Action Model that skips visual rollout at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (waiting_or_movement). <code>sha256:1e317a6e</code></li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
   <h3><a href="trends/attention-memory-movement-wall.html">Long-Context Attention &amp; Hardware Memory-Movement Walls</a></h3>

@@ -82,7 +82,8 @@
       "course_repos": [
         "stanford-aa203-optimal-learning-control-concepts-research",
         "stanford-course-concepts-research",
-        "rl-first-principles"
+        "rl-first-principles",
+        "upenn-cis6280-world-models-concepts-research"
       ],
       "subthemes": [
         {
@@ -108,6 +109,30 @@
           "fundamental_limit": "sample_support",
           "anchor_repo": "stanford-aa203-optimal-learning-control-concepts-research",
           "anchor_path": "analysis/lectures/15.md"
+        },
+        {
+          "slug": "latent-jepa-vs-pixel-world-models",
+          "title": "Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models",
+          "maturity": "inflecting",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "upenn-cis6280-world-models-concepts-research",
+          "anchor_path": "analysis/why-ladder/l06-jepa-masked-latent-prediction.json"
+        },
+        {
+          "slug": "autoregressive-video-rollout-forcing",
+          "title": "Autoregressive Video World Models: Self Forcing & Fast Flow Sampling",
+          "maturity": "inflecting",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "upenn-cis6280-world-models-concepts-research",
+          "anchor_path": "analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json"
+        },
+        {
+          "slug": "spatial-4d-and-world-action-models",
+          "title": "3D/4D Spatial Worlds & Real-Time World-Action Models (WAMs)",
+          "maturity": "emerging",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "upenn-cis6280-world-models-concepts-research",
+          "anchor_path": "analysis/why-ladder/l18-robotics-vla-world-action-models.json"
         }
       ]
     },

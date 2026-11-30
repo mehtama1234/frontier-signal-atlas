@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Incentive / Proxy Gap · inflecting</p>
+<h1>Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models</h1>
+<p class="lede">Why does trying to predict every tiny pixel of a video often make a robot worse at planning its next move?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l06-jepa-masked-latent-prediction.json</code> (<code>sha256: c16a72202c9b…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-embedding predictive architectures (JEPA) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier labs split between pixel-generative video simulators and latent-space predictors such as V-JEPA 2, DINO-WM, and LeWorldModel, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Embodied-AI and robotics teams favor compact latent predictors for fast receding-horizon planning on edge hardware, yet still need pixel-level or 3D renderers when human operators must inspect imagined rollouts or verify subtle object contacts visually.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Latent prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth latent vector.</p>
+</section>
+
+<section class="panel lab-box" id="lab-mpc-shift" data-lab="lab-mpc-shift">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 3 · Receding-Horizon MPC vs. Open-Loop Covariate Shift</h3>
+  <p>Dial disturbance / model mismatch σ and MPC lookahead H. Watch open-loop imitation drift quadratically off-track while closed-loop MPC recovers — unless H is too short to stop before the boundary.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Instead of decoding every predicted future frame back into raw pixels, the world model encodes both current and future observations into a compact feature summary and predicts the future summary directly, using an exponential-moving-average target encoder or distributional regularizer to stop the encoder from outputting a constant.</li>
+    <li><strong>Why it helps:</strong> Predicting in feature space drops unpredictable surface noise like shifting shadows or background foliage so model capacity concentrates on the controllable object motion and contact states that actually change task outcomes.</li>
+    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Pixel-level reconstruction is a misaligned proxy for control: spending almost all loss weight on irrelevant background variance starves the small spatial regions where actions and contacts actually happen.</li>
+    <li><strong>Simple picture:</strong> Picture a coach sketching a soccer play on a whiteboard with moving magnets instead of painting every blade of grass and every fan in the stadium: keeping only player positions lets the team test ten plays in a minute.</li>
+    <li><strong>Disproof / plateau test:</strong> If adding high-variance random background textures causes a latent joint-embedding planner&#x27;s success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity, then the latent objective is not filtering out irrelevant pixel variance.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">summary</span><span class="chip">noise</span><span class="chip">move</span><span class="chip">focus</span><span class="chip">shortcut</span><span class="chip">blank</span></div>
+  <p><strong>Plain answer:</strong> A camera frame is packed with shifting noise like shadows, glare, and background motion that your move cannot change. If a planner tries to predict every dot, it wastes its focus on that noise instead of the object it touches. Predicting a short summary of the scene fixes this focus problem. The catch is a lazy shortcut: the model could turn every scene into the same blank summary so every guess matches. Extra balance rules block that blank shortcut while keeping the summary small.</p>
+  <p><strong>What flips the answer:</strong> This advantage flips if the summary drops a tiny detail that matters for the task, such as a thin wire or a slight tilt before a cup tips over.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Reading a subway map instead of an aerial photograph when planning a route across town: the map throws away rooftops and parked cars so your eye immediately tracks transfers and stops.</p>
+  <p><strong>What the analogy does not preserve:</strong> A human cartographer decides in advance which landmarks to keep on a subway map, whereas a learned latent predictor must discover which features to keep automatically while actively fighting trivial constant-output collapse.</p>
+  <p><strong>Transfer puzzle:</strong> A warehouse camera monitors a robotic gripper sorting small metal bolts under flickering overhead skylights and passing forklift shadows. One team trains a model to reconstruct full next-frame video before planning; a second team trains a latent predictor with anti-collapse regularization. Explain which team handles skylight flicker without wasting capacity and what new failure mode the second team must guard against.</p>
+  <ul>
+    <li><strong>Strong:</strong> Explains that the pixel-reconstruction team wastes model capacity predicting uncontrollable skylight flicker and shadows (a proxy gap), whereas the latent predictor discards unpredictable lighting noise to track bolt-gripper motion—provided anti-collapse checks prevent trivial constant summaries and ensure tiny bolt orientations are not dropped.</li>
+    <li><strong>Partial:</strong> Correctly prefers the latent predictor for ignoring background shadows, but fails to mention either representation collapse or the risk of discarding small task-critical bolt details.</li>
+    <li><strong>Misconception:</strong> Claims full pixel reconstruction is always safer because it keeps all information, ignoring that finite-capacity models spend their error budget on high-variance lighting changes rather than small contact geometry.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Joint-Embedding Predictive Architecture (JEPA)</code></td><td>Predicting a compact scene summary instead of raw pixels</td><td>Maps context and target views through encoders and predicts target representations from context representations plus optional action conditioning.</td></tr><tr><td><code>Representation Collapse</code></td><td>The lazy blank-summary shortcut where every input maps to the same output</td><td>Trivial zero-loss solution in non-contrastive latent prediction prevented by stop-gradient EMA teachers, variance-covariance penalties (VICReg), or 1D Gaussian projections (SIGReg).</td></tr><tr><td><code>Action-Conditioned Latent Planning</code></td><td>Testing candidate moves directly inside the compact summary space</td><td>Used in V-JEPA 2-AC, DINO-WM, and LeWorldModel to run MPC/CEM over short latent horizons without decoding pixels at every step.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l06-jepa-masked-latent-prediction.json" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l06-jepa-masked-latent-prediction.json</code></a> — Derives the 90x pixel-MSE background-vs-contact mismatch, JEPA architecture, DINO/BYOL/V-JEPA 2.1, VICReg outlier failure, and SIGReg/LeWorldModel.</li></ul>
+  <p><strong>Scope limits:</strong> Anchor CIS 6280 Lecture 6 establishes the proxy mismatch and anti-collapse mechanisms across PushT, I-JEPA, V-JEPA 2.1, and LeWorldModel, while noting that latent predictors cannot directly render human-auditable video without a separate decoder.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (incentive_or_proxy_gap).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

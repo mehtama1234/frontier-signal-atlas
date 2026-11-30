@@ -20,6 +20,7 @@ COURSE_REPOS = [
     "stanford-course-concepts-research",
     "stanford-cs329a-self-improving-ai-agents-concepts-research",
     "topology-geometry-course-concepts-research",
+    "upenn-cis6280-world-models-concepts-research",
 ]
 
 

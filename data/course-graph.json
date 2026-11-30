@@ -1,13 +1,13 @@
 {
-  "repo_count": 10,
-  "total_packets": 343,
+  "repo_count": 11,
+  "total_packets": 361,
   "limit_counts": {
-    "boundary_constraint": 123,
-    "feedback_or_delay": 27,
-    "incentive_or_proxy_gap": 23,
-    "information": 129,
-    "sample_support": 23,
-    "waiting_or_movement": 18
+    "boundary_constraint": 126,
+    "feedback_or_delay": 31,
+    "incentive_or_proxy_gap": 26,
+    "information": 133,
+    "sample_support": 24,
+    "waiting_or_movement": 21
   },
   "repos": [
     {
@@ -18,7 +18,7 @@
     {
       "repo": "eigensteve-concepts-research",
       "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packets_harvested": 94
+      "packets_harvested": 92
     },
     {
       "repo": "gravity-light-course-concepts-research",
@@ -59,6 +59,11 @@
       "repo": "topology-geometry-course-concepts-research",
       "repo_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
       "packets_harvested": 67
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packets_harvested": 20
     }
   ],
   "entries": [
@@ -780,17 +785,6 @@
     {
       "repo": "eigensteve-concepts-research",
       "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/dynamic-mode-decomposition.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/dynamic-mode-decomposition.json",
-      "id": "course_concept:dynamic-mode-decomposition",
-      "title": "Dynamic Mode Decomposition: Reading Hidden Rhythms from Snapshots",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
       "packet_path": "analysis/why-ladder/ids-001-overview.json",
       "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/ids-001-overview.json",
       "id": "course_lecture:ids-001-overview",
@@ -1139,17 +1133,6 @@
       "fundamental_limit": "feedback_or_delay",
       "review_status": "draft_awaiting_meaning_review",
       "question": "Why can't a fast feedback controller fix every disturbance when there is a lag or a wrong-way initial kick?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/sindy-sparse-discovery.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/sindy-sparse-discovery.json",
-      "id": "course_concept:sindy-sparse-discovery",
-      "title": "SINDy: Sparse Discovery of Governing Equations from Data",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
     },
     {
       "repo": "eigensteve-concepts-research",
@@ -3832,6 +3815,226 @@
       "id": "course_theme:shape-as-machine",
       "title": "Treat shape as a machine",
       "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l01-world-models-overview.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l01-world-models-overview.json",
+      "id": "course_concept:cis6280-l01-world-models-overview",
+      "title": "World Models: Learning an Internal Simulator to Act and Reason",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l02-probabilistic-formulation-rollouts.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l02-probabilistic-formulation-rollouts.json",
+      "id": "course_concept:cis6280-l02-probabilistic-formulation-rollouts",
+      "title": "Probabilistic World Models: From Historical Roots to Latent Transitions",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l03-environments-simulators-rollouts.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l03-environments-simulators-rollouts.json",
+      "id": "course_concept:cis6280-l03-environments-simulators-rollouts",
+      "title": "Environments, Simulators, and Rollouts: Inside Executable Physics and the Sim-to-Real Gap",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l04-state-space-models-belief-inference.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l04-state-space-models-belief-inference.json",
+      "id": "course_concept:cis6280-l04-state-space-models-belief-inference",
+      "title": "State-Space Models and Belief Inference: Tracking Hidden Reality from Noisy Clues",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l05-self-supervised-representations-i.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l05-self-supervised-representations-i.json",
+      "id": "course_concept:cis6280-l05-self-supervised-representations-i",
+      "title": "Self-Supervised Representations I: Learning Visual Structure Without Labels",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l06-jepa-masked-latent-prediction.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l06-jepa-masked-latent-prediction.json",
+      "id": "course_concept:cis6280-l06-jepa-masked-latent-prediction",
+      "title": "Self-Supervised Representations II: JEPA and Masked Latent Prediction",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l07-vaes-gans-latent-generative.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l07-vaes-gans-latent-generative.json",
+      "id": "course_concept:cis6280-l07-vaes-gans-latent-generative",
+      "title": "Generative Models I: VAEs, GANs, and Latent Image Generation",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l08-latent-world-models-rssm.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l08-latent-world-models-rssm.json",
+      "id": "course_concept:cis6280-l08-latent-world-models-rssm",
+      "title": "Latent World Models: RSSM, PlaNet, and Compact Imagined Rollouts",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l09-planning-control-mpc-cem-mppi.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l09-planning-control-mpc-cem-mppi.json",
+      "id": "course_concept:cis6280-l09-planning-control-mpc-cem-mppi",
+      "title": "Planning and Control with World Models: MPC, CEM, and MPPI",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l10-policy-value-learning-dreamer.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l10-policy-value-learning-dreamer.json",
+      "id": "course_concept:cis6280-l10-policy-value-learning-dreamer",
+      "title": "Policy and Value Learning in World Models: Dreamer and Actor-Critic Imagination",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l11-dreamer-diffusion-flow-matching.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l11-dreamer-diffusion-flow-matching.json",
+      "id": "course_concept:cis6280-l11-dreamer-diffusion-flow-matching",
+      "title": "From Dreamer Latent Rollouts to Diffusion and Flow Matching World Models",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l12-video-diffusion-dit-guidance.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l12-video-diffusion-dit-guidance.json",
+      "id": "course_concept:cis6280-l12-video-diffusion-dit-guidance",
+      "title": "Video Diffusion Models, Diffusion Transformers, and Guidance",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l13-video-world-models-diffusion-forcing.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l13-video-world-models-diffusion-forcing.json",
+      "id": "course_concept:cis6280-l13-video-world-models-diffusion-forcing",
+      "title": "Video World Models, Diffusion Forcing, and Fast Sampling",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json",
+      "id": "course_concept:cis6280-l14-fast-sampling-self-forcing-interactive",
+      "title": "Fast Sampling, Self Forcing, and Interactive Video World Models",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l15-3d-4d-world-representations.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l15-3d-4d-world-representations.json",
+      "id": "course_concept:cis6280-l15-3d-4d-world-representations",
+      "title": "3D and 4D World Representations: From Radiance Fields to Pointmaps",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l16-learning-3d-4d-pointworld.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l16-learning-3d-4d-pointworld.json",
+      "id": "course_concept:cis6280-l16-learning-3d-4d-pointworld",
+      "title": "Learning 3D and 4D World Models: PointWorld and 3D Flow",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l17-robotics-mpc-supermimic-sim2real.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l17-robotics-mpc-supermimic-sim2real.json",
+      "id": "course_concept:cis6280-l17-robotics-mpc-supermimic-sim2real",
+      "title": "World Models for Robotics I: MPC, Sim-to-Real, and SuperMimic",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l18-robotics-vla-world-action-models.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l18-robotics-vla-world-action-models.json",
+      "id": "course_concept:cis6280-l18-robotics-vla-world-action-models",
+      "title": "World Models for Robotics II: VLAs and World Action Models",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/l19-llms-code-executable-world-models.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l19-llms-code-executable-world-models.json",
+      "id": "course_concept:cis6280-l19-llms-code-executable-world-models",
+      "title": "LLMs and Code as Executable World Models",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_path": "analysis/why-ladder/st-normalizing-flows-world-models.json",
+      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/st-normalizing-flows-world-models.json",
+      "id": "course_concept:cis6280-st-normalizing-flows-world-models",
+      "title": "Normalizing Flows for Exact-Likelihood World Models",
+      "fundamental_limit": "incentive_or_proxy_gap",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
     }

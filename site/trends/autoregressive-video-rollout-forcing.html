@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Autoregressive Video World Models: Self Forcing &amp; Fast Flow Sampling · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Feedback / Delay · inflecting</p>
+<h1>Autoregressive Video World Models: Self Forcing &amp; Fast Flow Sampling</h1>
+<p class="lede">Why do video simulators that look sharp for one second often melt into blurry chaos when you steer them live?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json</code> (<code>sha256: 3ef669d21f11…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Formal analysis of autoregressive video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy rollout errors) and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching distillation (DMD/Drifting).</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-rollout supervision so generated worlds respond to user or robot actions in real time over long horizons.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production rollouts still degrade in fine physics, memory persistence, and rare corner cases once the rollout exceeds the training horizon.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Self Forcing and few-step flow distillation narrow the training-test rollout gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</p>
+</section>
+
+<section class="panel lab-box" id="lab-mpc-shift" data-lab="lab-mpc-shift">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 3 · Receding-Horizon MPC vs. Open-Loop Covariate Shift</h3>
+  <p>Dial disturbance / model mismatch σ and MPC lookahead H. Watch open-loop imitation drift quadratically off-track while closed-loop MPC recovers — unless H is too short to stop before the boundary.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Instead of training a video generator only on clean ground-truth past frames and running fifty denoising steps per frame, interactive world models train on their own autoregressively rolled-out frames (Self Forcing / Self-Forcing++) while distilling multi-step trajectories into few-step flow maps or distribution-matched generators.</li>
+    <li><strong>Why it helps:</strong> Exposing the model to its own imperfect past frames during training teaches it to correct small drift before errors compound, while collapsing dozens of iterative refinement steps into a handful of direct jumps cuts per-frame latency enough for live action feedback.</li>
+    <li><strong>Why that matters (feedback_or_delay):</strong> Interactive control cannot wait seconds per frame, and any tiny error left uncorrected compounds over consecutive generated frames until the imagined world dissolves into artifacts.</li>
+    <li><strong>Simple picture:</strong> Picture learning to balance a broomstick on your palm: studying still photos of a perfectly upright broom will not save you once it tilts, so you must practice catching your own wobbles in real time before the tilt runs away.</li>
+    <li><strong>Disproof / plateau test:</strong> If a video world model trained with Self Forcing and few-step flow distillation still drifts into unrecognizable frames at the exact same rollout step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of rollout collapse.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">frame</span><span class="chip">mistake</span><span class="chip">drift</span><span class="chip">live</span><span class="chip">wait</span><span class="chip">catch</span></div>
+  <p><strong>Plain answer:</strong> Most video models practice by guessing the next frame from a spotless real past frame. When you steer them live, each new frame has to rely on the model&#x27;s own slightly flawed last frame. Tiny mistakes stack up into runaway drift because the model never practiced recovering from its own flaws. Making the model practice on its own live rollouts teaches it to catch drift early. Cutting fifty slow polish steps down to a few fast jumps also removes the long wait between actions.</p>
+  <p><strong>What flips the answer:</strong> Even a fast model that catches its own visual drift still fails if it has no memory of objects that left the screen ten seconds earlier.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A musician practicing with a live metronome and recovering smoothly from a missed beat, compared to someone who only ever rehearses one clean bar at a time and freezes the moment they stumble on stage.</p>
+  <p><strong>What the analogy does not preserve:</strong> A musician hears an external metronome and audience cues that reset timing, whereas an open-loop autoregressive video rollout has no external ground-truth frame to re-anchor it once it leaves the training distribution.</p>
+  <p><strong>Transfer puzzle:</strong> An autonomous-driving simulator generates crisp 2-second road clips from real dashcam starts, but when engineers switch it to interactive closed-loop testing for 20 seconds, lane markings warp and oncoming cars vanish. The team proposes training a larger model with the same clean-prefix next-frame loss. Diagnose why scaling the same loss will not fix the failure.</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies exposure bias under teacher forcing: training only on clean ground-truth prefixes leaves the model untrained on its own slightly imperfect rollouts, so small per-frame errors compound over 20 seconds; recommends self-rollout training (Self Forcing / Diffusion Forcing) plus fast-sampling distillation for live latency.</li>
+    <li><strong>Partial:</strong> Notes that errors accumulate over longer clips and that interactive rollouts differ from 2-second training clips, but does not name the clean-prefix versus self-generated-prefix mismatch.</li>
+    <li><strong>Misconception:</strong> Assumes a bigger backbone or more clean dashcam clips will automatically eliminate long-horizon drift without changing how prefixes are fed during training.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Teacher Forcing vs. Self Forcing</code></td><td>Practicing on spotless real past frames versus practicing on your own live rollout frames</td><td>Self Forcing aligns training and inference distributions by rolling out causal chunks with a rolling KV cache and supervising the generated sequence via distribution matching.</td></tr><tr><td><code>Flow Maps / MeanFlow / DMD</code></td><td>Collapsing fifty slow polish steps into a few direct jumps without losing sharpness</td><td>Trajectory-based (Flow Maps, MeanFlow, BOOT, pi-Flow) and distribution-matching (DMD, Drifting, FD-Loss) methods cut NFE to enable real-time interactive frame rates.</td></tr><tr><td><code>Self-Forcing++</code></td><td>Catching drift even far beyond the short training clip length</td><td>Supervises random K-chunk windows extracted from long L &gt;&gt; K self-generated rollouts so horizon stability extends beyond the teacher&#x27;s clip length.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json</code></a> — Derives DMD/Drifting/FD-Loss, Self Forcing rolling KV cache, Causal Forcing future-noise averaging, and Self-Forcing++ long-horizon supervision.</li><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l13-video-world-models-diffusion-forcing.json" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l13-video-world-models-diffusion-forcing.json</code></a> — Covers Diffusion Forcing, Flow Maps, BOOT, pi-Flow, Consistency Models, and MeanFlow.</li></ul>
+  <p><strong>Scope limits:</strong> Anchor CIS 6280 Lectures 13–14 establish exposure-bias mitigation and few-step distillation for causal video rollouts, while noting that pixel-only memory still struggles with 3D loop closure once scenes rotate out of the KV window.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (feedback_or_delay).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>
