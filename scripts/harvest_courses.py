@@ -24,6 +24,23 @@ COURSE_REPOS = [
     "stanford-cs329a-self-improving-ai-agents-concepts-research",
     "topology-geometry-course-concepts-research",
     "upenn-cis6280-world-models-concepts-research",
+    # Wave 1
+    "stanford-cs336-lm-from-scratch-concepts-research",
+    "david-mackay-information-theory-concepts-research",
+    "stanford-ee364a-convex-optimization-concepts-research",
+    # Wave 2
+    "mit-6s184-flow-matching-diffusion-concepts-research",
+    "statistical-rethinking-2026-concepts-research",
+    "cmu-10714-deep-learning-systems-concepts-research",
+    # Wave 3
+    "stanford-cs329h-human-preferences-concepts-research",
+    "ai-safety-mechanistic-interp-concepts-research",
+    "cmu-mlip-ai-engineering-concepts-research",
+    # Wave 4
+    "mit-65840-distributed-systems-concepts-research",
+    "stanford-cs149-parallel-computing-concepts-research",
+    "mit-64210-robotic-manipulation-concepts-research",
+    "mit-68210-underactuated-robotics-concepts-research",
 ]
 
 

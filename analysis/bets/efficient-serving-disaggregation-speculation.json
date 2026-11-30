@@ -1,0 +1,36 @@
+{
+  "id": "bet:efficient-serving-disaggregation-speculation",
+  "slug": "efficient-serving-disaggregation-speculation",
+  "title": "Regime-Aware Serving Routers: Auto-Switching Disaggregation, MTP Speculation & W4A8/NVFP4 by Live Batch & Prefix Load",
+  "colliding_limits": [
+    "waiting_or_movement",
+    "incentive_or_proxy_gap"
+  ],
+  "themes_bridged": [
+    "efficient_ai_systems_and_hardware_codesign",
+    "test_time_compute_and_self_improvement"
+  ],
+  "related_trends": [
+    "speculative-decoding-and-disaggregated-serving",
+    "paged-kv-and-sparse-long-context-serving",
+    "outlier-aware-low-bit-quantization"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "A regime-aware serving controller that dynamically enables MTP/EAGLE-3 speculation only in low-concurrency memory-bound windows, routes shared-prefix agent loops to warm KV nodes, and disaggregates prefill only above the KV-transfer crossover improves SLO-compliant goodput per dollar by >35% over static vLLM/SGLang configurations.",
+  "why_unexplored_white_space": "Teams treat speculative decoding, PD disaggregation, and 4-bit quantization as static deploy-time flags, even though speculation degrades to 0.5x-0.6x at concurrency >= 32 and PD splitting adds pure overhead below high RPS—colliding the roofline memory wall with static throughput proxy tuning.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "mechanism": "Roofline arithmetic intensity ridge point & PagedAttention KV-cache capacity bound",
+      "bound": "Speculation wins strictly below the compute-bound batch ridge point; above it, rejected draft tokens waste scarce Tensor Core FLOPs."
+    },
+    {
+      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
+      "mechanism": "Repeated sampling & multi-turn agent prefix fan-out",
+      "bound": "Agentic test-time search creates highly skewed prefix-sharing and bursty prefill/decode mixes that break static co-located schedulers."
+    }
+  ],
+  "two_week_prototype": "Instrument a 2-node SGLang/vLLM harness on mixed chat + coding-agent traces (concurrency 1 to 64, 4k-32k prompts) comparing (A) static co-located FP8, (B) static PD + EAGLE-3/MTP, and (C) regime-aware auto-toggling controller; measure P99 TTFT, P99 TPOT, and goodput/GPU-hour.",
+  "kill_criteria": "Kill the bet if live regime switching adds >15 ms scheduling/KV-migration overhead or fails to beat the best static serving profile by at least 20% goodput across diurnal traffic swings."
+}

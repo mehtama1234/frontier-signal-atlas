@@ -84,7 +84,7 @@ def main() -> int:
             page.goto(f"{base}/index.html", wait_until="networkidle")
             page.locator('#limit-filters .pill[data-limit="information"]').click()
             visible_cards = page.locator(".trend-card:not(.hidden)").count()
-            if visible_cards == 0 or visible_cards == 58:
+            if visible_cards == 0 or visible_cards == 64:
                 errors.append(f"index.html: limit filter produced unexpected visible count {visible_cards}")
 
             browser.close()

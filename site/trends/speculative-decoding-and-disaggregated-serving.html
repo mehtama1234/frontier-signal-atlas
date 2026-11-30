@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Speculative Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Incentive / Proxy Gap · deploying</p>
+<h1>Speculative Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput</h1>
+<p class="lede">Why can a serving setup with great average speed still feel laggy to users, and how do splitting work and guessing ahead fix it?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/paged-kv-cache-and-serving-memory.json</code> (<code>sha256: ef9bf9292b18…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>DistServe (OSDI 2024), DuetServe (ICML 2026), EAGLE-3 (NeurIPS 2025), and DFlash (ICML 2026) formalize why co-locating compute-bound prefill with memory-bound decode causes severe tail-latency interference, and prove lossless draft-and-verify acceleration.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs ship native Multi-Token Prediction (MTP) heads (DeepSeek, Qwen3), EAGLE-3 feature drafters, block-diffusion drafters (DFlash), and disaggregated serving stacks (NVIDIA Dynamo, DeepSeek PD architecture).</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production engines (SGLang, vLLM, TensorRT-LLM, llama.cpp) deploy PD disaggregation and MTP/EAGLE-3 to hit strict TTFT and TPOT SLOs—while honestly disabling speculation at high concurrency (batch &gt;= 32) where verification waste drops speed below 1x.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Optimizing raw tokens-per-second hides P99 latency spikes and goodput collapse; splitting prefill from decode and speculating tokens only win inside specific traffic and batch regimes.</p>
+</section>
+
+<section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 9 · Quantization Bit-Width vs. HBM Speedup & Outlier Error</h3>
+  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HBM bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Separating compute-bound prompt prefill and memory-bound token decode onto distinct GPU pools (PD disaggregation) and drafting multiple candidate tokens per memory fetch for parallel target verification (MTP / EAGLE-3 / DFlash).</li>
+    <li><strong>Why it helps:</strong> Isolating prefill stops long prompts from stalling active users mid-sentence, while verifying several drafted tokens in one forward pass turns idle low-batch decode compute into lossless multi-token progress.</li>
+    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Production serving is judged on simultaneous time-to-first-token (TTFT) and time-per-output-token (TPOT) SLOs (goodput), which naive co-located throughput metrics completely hide.</li>
+    <li><strong>Simple picture:</strong> Picture a bakery that used to bake giant wedding cakes and hand out single coffees at the same counter (stalling every coffee line), splitting into a cake kitchen and an express coffee bar where baristas prep two likely next drinks in parallel.</li>
+    <li><strong>Disproof / plateau test:</strong> If a heavily batched decode server (concurrency &gt;= 32) or a small single-replica cluster sees lower goodput or slower decode with speculation and PD splitting turned on, then the overhead of rejected drafts or KV network transfers outweighs the gain.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">split</span><span class="chip">guess</span><span class="chip">check</span><span class="chip">line</span><span class="chip">pause</span><span class="chip">speed</span></div>
+  <p><strong>Plain answer:</strong> Reading a long prompt uses heavy math, while writing each reply word mostly waits on memory. Mixing both on one chip makes big prompts pause every live reply line, even when average speed looks fine. Splitting those jobs and letting a small helper guess several words for one quick check keeps replies snappy.</p>
+  <p><strong>What flips the answer:</strong> If many users already fill the chip math units at high batch size, guessing extra words wastes work on wrong guesses and actually slows replies down.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Putting bulk freight loading and express parcel pickup at separate warehouse docks so one giant truck never blocks twenty fast vans, while express clerks pre-print likely shipping labels.</p>
+  <p><strong>What the analogy does not preserve:</strong> Warehouse docks do not have to ship gigabytes of live conversation state between docks, whereas PD disaggregation must stream the entire prompt KV cache over fast NVLink or RDMA before decode can begin.</p>
+  <p><strong>Transfer puzzle:</strong> An API team enables EAGLE-3 speculative decoding on a busy 64-user endpoint and sees throughput drop 35%, while a single-user local RTX 5090 sees a 1.7x speedup. Explain the opposite outcomes.</p>
+  <ul>
+    <li><strong>Strong:</strong> Explains that batch=1 decode is memory-bandwidth bound with spare compute to verify drafted tokens almost for free, whereas at concurrency 64 the GPU is already compute-bound so verifying rejected draft tokens wastes arithmetic and lowers speed.</li>
+    <li><strong>Partial:</strong> Notes that speculative decoding works better for small batches than large batches without tying it to memory-bound vs compute-bound roofline regimes.</li>
+    <li><strong>Misconception:</strong> Assumes EAGLE-3 acceptance rates dropped at high concurrency or blames a serving bug instead of compute saturation.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Prefill-Decode (PD) Disaggregation</code></td><td>Splitting heavy prompt reading and memory-bound word writing onto separate chip pools</td><td>Eliminates prefill-induced P99 inter-token latency spikes across DistServe, SGLang, vLLM, and NVIDIA Dynamo.</td></tr><tr><td><code>Speculative Decoding (MTP / EAGLE-3 / DFlash)</code></td><td>Guessing several next words cheaply and checking them all in one pass</td><td>Uses lossless rejection sampling to turn idle low-batch decode FLOPs into 1.5x-4x single-user speedup.</td></tr><tr><td><code>Goodput (TTFT + TPOT SLO Compliance)</code></td><td>Counting only replies that finish fast enough on both start time and steady speed</td><td>Exposes tail-latency failures hidden by raw aggregate tokens-per-second proxies.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/paged-kv-cache-and-serving-memory.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/paged-kv-cache-and-serving-memory.json</code></a> — Establishes KV-cache memory-bound decoding, continuous batching, and prefix sharing from MIT 6.5940 Lectures 12-13.</li></ul>
+  <p><strong>Scope limits:</strong> Combines MIT 6.5940 Lectures 12-13 with 2024-2026 DistServe, EAGLE-3, DFlash, SGLang, and vLLM production reports; gains reverse at small single-replica scale or high-concurrency saturation.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 12-13 (KV-cache memory-bound decode, PagedAttention, continuous batching).</li><li><code>2025-03-03</code> · <strong>strengthens</strong> (academia) — EAGLE-3 (NeurIPS 2025) introduces multi-layer feature fusion and training-time test for lossless speculative decoding.</li><li><code>2026-11-07</code> · <strong>weakens</strong> (industry) — Nov 2026 benchmarks show MTP/EAGLE-3 speed up single-user RTX 5090 decode 1.5x-2.5x but drop to 0.5x-0.6x at concurrency &gt;= 32.</li><li><code>2026-11-07</code> · <strong>strengthens</strong> (industry) — SGLang, vLLM (NIXL/Mooncake), and NVIDIA Dynamo ship production Prefill-Decode disaggregation and prefix-aware routing across large H100/Blackwell clusters.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

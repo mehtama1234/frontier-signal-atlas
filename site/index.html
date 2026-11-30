@@ -11,17 +11,17 @@
     <a class="brand" href="index.html">Frontier Signal Desk v2</a>
     <nav class="nav"><a href="index.html" class="active">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">11-Repo Bridge</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Academia · Industrial Labs · Industry · 14 First-Principles Courses</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Academia · Industrial Labs · Industry · 27 First-Principles Courses</p>
 <h1>Frontier Signal Desk v2: Themes, Subthemes &amp; Decision Engine</h1>
 <p class="lede">Every major AI, world-model, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
 <div class="stats">
-  <div class="stat"><strong>15 / 58</strong><span>Themes &amp; 3-lens trends</span></div>
-  <div class="stat"><strong>14 / 415</strong><span>Course repos &amp; packets</span></div>
+  <div class="stat"><strong>15 / 64</strong><span>Themes &amp; 3-lens trends</span></div>
+  <div class="stat"><strong>27 / 487</strong><span>Course repos &amp; packets</span></div>
   <div class="stat"><strong>15</strong><span>Zero-GPU interactive labs</span></div>
-  <div class="stat"><strong>15</strong><span>Collision bet memos</span></div>
-  <div class="stat"><strong>64</strong><span>Pinned ledger signals</span></div>
+  <div class="stat"><strong>16</strong><span>Collision bet memos</span></div>
+  <div class="stat"><strong>76</strong><span>Pinned ledger signals</span></div>
 </div></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> All 58 trend briefs and 15 bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> All 64 trend briefs and 16 bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>
 <div class="filters" id="limit-filters"><button class="pill active" data-limit="all">All limits</button><button class="pill" data-limit="information">Information</button><button class="pill" data-limit="incentive_or_proxy_gap">Incentive / Proxy Gap</button><button class="pill" data-limit="feedback_or_delay">Feedback / Delay</button><button class="pill" data-limit="sample_support">Sample Support</button><button class="pill" data-limit="boundary_constraint">Boundary Constraint</button><button class="pill" data-limit="waiting_or_movement">Waiting / Movement</button></div>
 <section class="theme-block" id="test_time_compute_and_self_improvement">
   <h2>Test-Time Compute, Search &amp; Self-Improvement</h2>
@@ -350,6 +350,66 @@
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">deploying</span>
     <a class="chip" href="trends/hardware-codesigned-tinyml-and-edge-search.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="waiting_or_movement">
+  <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
+  <h3><a href="trends/kernel-compilers-and-io-aware-execution.html">Kernel Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</a></h3>
+  <p>Why do two programs running the exact same math finish at totally different speeds on the same chip?</p>
+  <p><strong>Gap diagnosis:</strong> Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth, so handwritten or compiler-fused IO-aware kernels matter more than shaving raw parameter counts.</p>
+  <div class="chips">
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/kernel-compilers-and-io-aware-execution.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="waiting_or_movement">
+  <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
+  <h3><a href="trends/structured-nm-sparsity-and-hardware-pruning.html">Structured 2:4 N:M Sparsity &amp; Hardware-Aligned Pruning</a></h3>
+  <p>Why can deleting half the weights in a model fail to make it run any faster on a real chip?</p>
+  <p><strong>Gap diagnosis:</strong> Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense quantization delivers cleaner speed-quality trade-offs.</p>
+  <div class="chips">
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">bottlenecked</span>
+    <a class="chip" href="trends/structured-nm-sparsity-and-hardware-pruning.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="waiting_or_movement">
+  <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
+  <h3><a href="trends/sparse-moe-routing-and-expert-parallelism.html">Sparse Mixture-of-Experts Routing &amp; All-to-All Expert Parallelism</a></h3>
+  <p>How can a model hold hundreds of billions of weights while doing the math of a much smaller model, and what slows it down?</p>
+  <p><strong>Gap diagnosis:</strong> MoE cuts active math per token dramatically, yet shifts the bottleneck directly into HBM capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</p>
+  <div class="chips">
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/sparse-moe-routing-and-expert-parallelism.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
+  <h3><a href="trends/distributed-parallelism-and-low-precision-training.html">3D/4D Distributed Parallelism &amp; Native FP8/FP4 Pretraining</a></h3>
+  <p>How do giant training clusters split work across thousands of chips and shrink training numbers down to 8 or 4 bits without stalling or breaking math?</p>
+  <p><strong>Gap diagnosis:</strong> Halving numeric bit-width doubles raw Tensor Core FLOPs, which makes inter-node network delay, pipeline bubbles, and subtle backward-pass rounding bias the true scaling walls.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/distributed-parallelism-and-low-precision-training.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="incentive_or_proxy_gap">
+  <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
+  <h3><a href="trends/speculative-decoding-and-disaggregated-serving.html">Speculative Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput</a></h3>
+  <p>Why can a serving setup with great average speed still feel laggy to users, and how do splitting work and guessing ahead fix it?</p>
+  <p><strong>Gap diagnosis:</strong> Optimizing raw tokens-per-second hides P99 latency spikes and goodput collapse; splitting prefill from decode and speculating tokens only win inside specific traffic and batch regimes.</p>
+  <div class="chips">
+    <span class="chip limit">Incentive / Proxy Gap</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/speculative-decoding-and-disaggregated-serving.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="information">
+  <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
+  <h3><a href="trends/efficient-multimodal-video-and-diffusion.html">Efficient Multimodal, Video &amp; Diffusion Generation (DC-AE, SANA &amp; Radial Attention)</a></h3>
+  <p>How can high-resolution image and video models run in seconds on a laptop instead of minutes on a data-center GPU?</p>
+  <p><strong>Gap diagnosis:</strong> Compressing spatial tokens 64x and skipping distant attention pairs unlock real-time video synthesis, yet aggressive compression still risks blurring small text and fine geometric consistency.</p>
+  <div class="chips">
+    <span class="chip limit">Information</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/efficient-multimodal-video-and-diffusion.html">Open 3-lens brief + lab →</a>
   </div>
 </article></div>
 </section>

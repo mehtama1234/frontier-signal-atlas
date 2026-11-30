@@ -16,7 +16,7 @@
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 58</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 64</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -959,6 +959,204 @@
       <p><strong>Strong:</strong> Separates Flash (weights) from SRAM (peak live activations), identifies early-layer activation overflow, and recommends patch-based inference (MCUNetV2) plus ahead-of-time codegen with in-place buffers (TinyEngine) / memory-aware TinyNAS.</p>
       <p><strong>Partial:</strong> Notes that intermediate activations exceed SRAM even though weights fit in Flash, without naming patch-based execution or compiler codegen.</p>
       <p><strong>Misconception:</strong> Tries to quantize or prune weights below 200 KB assuming Flash weight size controls the layer-2 SRAM crash.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:kernel-compilers-and-io-aware-execution" data-slug="kernel-compilers-and-io-aware-execution">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:kernel-compilers-and-io-aware-execution</code></p>
+  <h3><a href="trends/kernel-compilers-and-io-aware-execution.html">Kernel Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why do two programs running the exact same math finish at totally different speeds on the same chip?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team runs a four-step image filter as four separate GPU calls that each write the full image back to main memory; the profiler shows 40% GPU utilization. What two changes recover speed without changing the math?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Proposes fusing the four steps into one tiled on-chip kernel so intermediate pixels stay in registers/SRAM, plus capturing static launch sequences into a CUDA Graph to eliminate CPU dispatch gaps.</p>
+      <p><strong>Partial:</strong> Recommends fusing kernels to cut memory reads, without explaining on-chip SRAM vs off-chip HBM or launch gaps.</p>
+      <p><strong>Misconception:</strong> Tries to shrink floating-point precision first while keeping four separate main-memory round-trips intact.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:structured-nm-sparsity-and-hardware-pruning" data-slug="structured-nm-sparsity-and-hardware-pruning">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:structured-nm-sparsity-and-hardware-pruning</code></p>
+  <h3><a href="trends/structured-nm-sparsity-and-hardware-pruning.html">Structured 2:4 N:M Sparsity &amp; Hardware-Aligned Pruning</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can deleting half the weights in a model fail to make it run any faster on a real chip?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A speech team prunes 60% of individual weights in an edge model with no accuracy drop, yet phone latency gets 8% slower. What pruning change fixes wall-clock speed?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that irregular 60% sparsity adds index lookup overhead and breaks SIMD coalescing; recommends structured channel/filter pruning or hardware-supported 2:4 N:M sparsity (or combining with 4-bit quantization).</p>
+      <p><strong>Partial:</strong> Notes that unstructured pruning is hardware-unfriendly without naming structured channels, N:M patterns, or index/coalescing overhead.</p>
+      <p><strong>Misconception:</strong> Suggests pruning even more random weights to 75% assuming speedup will appear automatically once fewer multiplies remain.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:sparse-moe-routing-and-expert-parallelism" data-slug="sparse-moe-routing-and-expert-parallelism">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:sparse-moe-routing-and-expert-parallelism</code></p>
+  <h3><a href="trends/sparse-moe-routing-and-expert-parallelism.html">Sparse Mixture-of-Experts Routing &amp; All-to-All Expert Parallelism</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can a model hold hundreds of billions of weights while doing the math of a much smaller model, and what slows it down?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team deploys a 120B MoE model (6B active per token) across 8 GPUs using Expert Parallelism. Single-user chat speed barely beats a 30B dense model, and latency spikes under domain-specific prompts. Explain why.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that single-user decoding still pays cross-GPU All-to-All dispatch/combine latency and holds all 120B weights in HBM, while domain-specific prompts skew routing onto hot experts creating straggler stalls.</p>
+      <p><strong>Partial:</strong> Notes communication overhead or unbalanced experts, without connecting HBM capacity for dormant experts and batch-1 All-to-All latency.</p>
+      <p><strong>Misconception:</strong> Assumes a 6B-active MoE model should automatically run 5x faster than a 30B dense model at batch size 1 regardless of chip sharding.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:distributed-parallelism-and-low-precision-training" data-slug="distributed-parallelism-and-low-precision-training">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:distributed-parallelism-and-low-precision-training</code></p>
+  <h3><a href="trends/distributed-parallelism-and-low-precision-training.html">3D/4D Distributed Parallelism &amp; Native FP8/FP4 Pretraining</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How do giant training clusters split work across thousands of chips and shrink training numbers down to 8 or 4 bits without stalling or breaking math?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A cluster team puts 8-way Tensor Parallelism across slow inter-server Ethernet and switches to coarse 32-element power-of-two FP4 blocks; training crawls and loss stalls 2.5% worse than BF16. What two fixes address both bottlenecks?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Moves Tensor Parallelism inside fast intra-node NVLink (using microbatched PP + ZeRO/FSDP across servers) and switches to finer block scaling (FP8 128x128 or 16-element NVFP4 with FP8 scales + high-precision norms/optimizer/stochastic rounding).</p>
+      <p><strong>Partial:</strong> Fixes either the TP interconnect placement or the coarse FP4 block scaling without connecting both communication delay and block dynamic range.</p>
+      <p><strong>Misconception:</strong> Assumes adding more GPUs or lowering the learning rate alone will overcome inter-node TP wire stalls and coarse FP4 rounding error.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:speculative-decoding-and-disaggregated-serving" data-slug="speculative-decoding-and-disaggregated-serving">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:speculative-decoding-and-disaggregated-serving</code></p>
+  <h3><a href="trends/speculative-decoding-and-disaggregated-serving.html">Speculative Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can a serving setup with great average speed still feel laggy to users, and how do splitting work and guessing ahead fix it?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An API team enables EAGLE-3 speculative decoding on a busy 64-user endpoint and sees throughput drop 35%, while a single-user local RTX 5090 sees a 1.7x speedup. Explain the opposite outcomes.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that batch=1 decode is memory-bandwidth bound with spare compute to verify drafted tokens almost for free, whereas at concurrency 64 the GPU is already compute-bound so verifying rejected draft tokens wastes arithmetic and lowers speed.</p>
+      <p><strong>Partial:</strong> Notes that speculative decoding works better for small batches than large batches without tying it to memory-bound vs compute-bound roofline regimes.</p>
+      <p><strong>Misconception:</strong> Assumes EAGLE-3 acceptance rates dropped at high concurrency or blames a serving bug instead of compute saturation.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:efficient-multimodal-video-and-diffusion" data-slug="efficient-multimodal-video-and-diffusion">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:efficient-multimodal-video-and-diffusion</code></p>
+  <h3><a href="trends/efficient-multimodal-video-and-diffusion.html">Efficient Multimodal, Video &amp; Diffusion Generation (DC-AE, SANA &amp; Radial Attention)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can high-resolution image and video models run in seconds on a laptop instead of minutes on a data-center GPU?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A 3D medical imaging team runs dense self-attention on 512x512x64 scans and hits out-of-memory errors, while naive 4-bit quantization blurs tumor boundaries. What two visual-efficiency mechanisms transfer directly?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Recommends higher-ratio spatial latent compression (DC-AE style) plus linear or radial locality-aware sparse attention to cut quadratic 3D token cost, alongside low-rank outlier absorption (SVDQuant) to preserve sharp 4-bit boundary contrast.</p>
+      <p><strong>Partial:</strong> Suggests downsampling the scan or windowed attention without addressing how to protect outlier edge contrast under 4-bit quantization.</p>
+      <p><strong>Misconception:</strong> Assumes cutting denoising steps alone solves the single-step quadratic memory blowup of 3D dense attention.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -1947,7 +2145,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 58</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 64</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

@@ -553,6 +553,138 @@
       "falsification_note": "Pinned to end-to-end-sdlc-multi-lens-survey.md section 6."
     },
     {
+      "signal_id": "sig:kernel-compilers-and-io-aware-execution:001",
+      "trend_slug": "kernel-compilers-and-io-aware-execution",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json",
+      "source_sha256": "28a9d58729716b9ef2b83f468eb4503e80d6c6e9bd337261e437c3cb89a90055",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lecture 2 & Lab 1 (Roofline, CUDA Graphs, FlashAttention IO-awareness).",
+      "falsification_note": "Pinned to validated Why-Ladder packet gpu-profiling-cuda-graphs-flashattention.json."
+    },
+    {
+      "signal_id": "sig:structured-nm-sparsity-and-hardware-pruning:001",
+      "trend_slug": "structured-nm-sparsity-and-hardware-pruning",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/structured-nm-pruning-sparse-hardware.json",
+      "source_sha256": "49d45d0a82fbba59ccc95a753ab84b67dfb50394a26232d471d4859cc143dd73",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lectures 3-4 (pruning granularities, AMC/NetAdapt, EIE, 2:4 sparse MMA).",
+      "falsification_note": "Pinned to validated Why-Ladder packet structured-nm-pruning-sparse-hardware.json."
+    },
+    {
+      "signal_id": "sig:sparse-moe-routing-and-expert-parallelism:001",
+      "trend_slug": "sparse-moe-routing-and-expert-parallelism",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json",
+      "source_sha256": "551788f7f4ea695893415ace1acdaeeb48d0bcc601661f5f84787a9b40f7b72b",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lecture 19 distributed communication & sharding foundations.",
+      "falsification_note": "Pinned to validated Why-Ladder packet distributed-parallelism-dp-tp-pp-zero.json."
+    },
+    {
+      "signal_id": "sig:distributed-parallelism-and-low-precision-training:001",
+      "trend_slug": "distributed-parallelism-and-low-precision-training",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json",
+      "source_sha256": "551788f7f4ea695893415ace1acdaeeb48d0bcc601661f5f84787a9b40f7b72b",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lecture 19 (DP/TP/PP/SP, Recursive-Halving All-Reduce, ZeRO/FSDP).",
+      "falsification_note": "Pinned to validated Why-Ladder packet distributed-parallelism-dp-tp-pp-zero.json."
+    },
+    {
+      "signal_id": "sig:speculative-decoding-and-disaggregated-serving:001",
+      "trend_slug": "speculative-decoding-and-disaggregated-serving",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/paged-kv-cache-and-serving-memory.json",
+      "source_sha256": "ef9bf9292b18dfcaa7c2556d28ce5e8fdee4f23bf9043a0cc72a82ad3767f267",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lectures 12-13 (KV-cache memory-bound decode, PagedAttention, continuous batching).",
+      "falsification_note": "Pinned to validated Why-Ladder packet paged-kv-cache-and-serving-memory.json."
+    },
+    {
+      "signal_id": "sig:efficient-multimodal-video-and-diffusion:001",
+      "trend_slug": "efficient-multimodal-video-and-diffusion",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json",
+      "source_sha256": "03ea66e1f07a414d1ed47c3f632b97b2412ccb3f274b2a445346139ac7e69160",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lectures 16-18 (EfficientViT-SAM, DC-AE, SANA, Sparse VideoGen, Radial Attention, SVDQuant).",
+      "falsification_note": "Pinned to validated Why-Ladder packet efficient-vit-and-diffusion-acceleration.json."
+    },
+    {
+      "signal_id": "sig:speculative-decoding-and-disaggregated-serving:002",
+      "trend_slug": "speculative-decoding-and-disaggregated-serving",
+      "date": "2025-03-03",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://arxiv.org/abs/2503.01840",
+      "source_sha256": "28b779a3c29296af7fd2908203bb708e42c701abc507d76cf97db7a4f15de62b",
+      "summary": "EAGLE-3 (NeurIPS 2025) introduces multi-layer feature fusion and training-time test for lossless speculative decoding.",
+      "falsification_note": "Strengthens single-user/low-batch memory-bound decode acceleration."
+    },
+    {
+      "signal_id": "sig:speculative-decoding-and-disaggregated-serving:003",
+      "trend_slug": "speculative-decoding-and-disaggregated-serving",
+      "date": "2026-11-07",
+      "institution_type": "industry",
+      "direction": "weakens",
+      "source": "https://gpuwerk.com/blog/speculative-decoding-mtp-eagle/",
+      "source_sha256": "959d0a5aaab060b58dbdec8e8b93e5ba459e1bd4bdee4e77253c971fcce5ad47",
+      "summary": "Nov 2026 benchmarks show MTP/EAGLE-3 speed up single-user RTX 5090 decode 1.5x-2.5x but drop to 0.5x-0.6x at concurrency >= 32.",
+      "falsification_note": "Confirms roofline disproof boundary: turn speculation off once high batch saturates compute."
+    },
+    {
+      "signal_id": "sig:speculative-decoding-and-disaggregated-serving:004",
+      "trend_slug": "speculative-decoding-and-disaggregated-serving",
+      "date": "2026-11-07",
+      "institution_type": "industry",
+      "direction": "strengthens",
+      "source": "https://www.nodus-compute.ai/blog/vllm-vs-sglang/",
+      "source_sha256": "ecf00cc3eda4aa33c562d3edd135b85a1fce4c0c764f0ef59b030c90c911cf5a",
+      "summary": "SGLang, vLLM (NIXL/Mooncake), and NVIDIA Dynamo ship production Prefill-Decode disaggregation and prefix-aware routing across large H100/Blackwell clusters.",
+      "falsification_note": "Confirms PD disaggregation smooths TTFT/TPOT tails at high RPS while remaining overhead on small single-replica deployments."
+    },
+    {
+      "signal_id": "sig:sparse-moe-routing-and-expert-parallelism:002",
+      "trend_slug": "sparse-moe-routing-and-expert-parallelism",
+      "date": "2025-02-24",
+      "institution_type": "industrial_lab",
+      "direction": "strengthens",
+      "source": "https://github.com/deepseek-ai/DeepEP",
+      "source_sha256": "08b96935929c8530620d79c85a1dc2e4a605f6efd1128bb2a7adbcffcd219f8a",
+      "summary": "DeepSeek open-sources DeepEP (and 2026 DeepEP V2) low-latency All-to-All communication library for large-scale MoE Expert Parallelism.",
+      "falsification_note": "Directly attacks cross-GPU dispatch/combine movement wall in sparse MoE serving and training."
+    },
+    {
+      "signal_id": "sig:distributed-parallelism-and-low-precision-training:002",
+      "trend_slug": "distributed-parallelism-and-low-precision-training",
+      "date": "2026-06-15",
+      "institution_type": "industrial_lab",
+      "direction": "strengthens",
+      "source": "https://acingai.com/articles/llm-quantization-deep-dive",
+      "source_sha256": "2106dea8cb2f0f993c4dc7aaba23b06c207a12fa9eaa44e0f3afd258f796a95d",
+      "summary": "DeepSeek-V3 selective block-scaled FP8 (128x128) is production reality; NVIDIA NVFP4 (16-element blocks + FP8 scales) narrows pretraining loss gap to ~1.5% over BF16 vs ~2.5% for MXFP4.",
+      "falsification_note": "Shows block granularity and scale format directly govern native 4-bit pretraining token budgets."
+    },
+    {
+      "signal_id": "sig:efficient-multimodal-video-and-diffusion:002",
+      "trend_slug": "efficient-multimodal-video-and-diffusion",
+      "date": "2025-07-01",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/vbdi/epdserve",
+      "source_sha256": "825b036fe44bd723d2123034fd65334fda956718ca8db49caec3e3845f541e66",
+      "summary": "EPDServe (ICML 2025) extends disaggregation to Encode-Prefill-Decode pipelines for multimodal serving alongside MIT HAN Lab SANA/DC-AE/Radial Attention.",
+      "falsification_note": "Extends systems disaggregation and latent compression end-to-end into multimodal and video workloads."
+    },
+    {
       "signal_id": "sig:disaggregated-prefill-decode-kv-fabrics:001",
       "trend_slug": "disaggregated-prefill-decode-kv-fabrics",
       "date": "2026-11-30",
