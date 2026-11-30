@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ad, Attention &amp; Compute Auctions for Automated Bidders · Frontier Signal Atlas</title>
+  <title>Ad, Attention &amp; Compute Auctions for Automated Bidders · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · Incentive / Proxy Gap · deploying</p>
 <h1>Ad, Attention &amp; Compute Auctions for Automated Bidders</h1>
 <p class="lede">Can a seller write simple sale rules so selfish buyers tell the truth about what an item is worth to them, and when do those rules break?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-game-theory-concepts-research/analysis/deep/auctions.json</code> (<code>sha256: 60cfb440e55e…</code>, complete_source_read)</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-game-theory-concepts-research/analysis/deep/auctions.json</code> (<code>sha256: 60cfb440e55e…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -25,6 +25,15 @@
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Digital ad exchanges and cloud spot-compute markets run automated real-time auctions combining bids with quality scores, reserve thresholds, and budget pacing, forcing advertisers and workload schedulers to deploy automated bid-shading agents.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Teams routinely cite textbook second-price truthfulness as if calling a platform an auction guarantees honesty, yet real ad and compute markets combine quality scores, multiple slots, shared uncertainty, and budgets where automated bidders must shade bids or risk overpaying.</p>
+</section>
+
+<section class="panel lab-box" id="lab-auction-shading" data-lab="lab-auction-shading">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 2 · Second-Price Truthfulness vs. First-Price Bid Shading</h3>
+  <p>Compare expected surplus vs. bid b under Second-Price (Vickrey) and First-Price auctions with k rivals. Watch Vickrey peak at truthful bidding b = v while First-Price shifts strictly below v.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
@@ -55,11 +64,19 @@
     <li><strong>Misconception:</strong> Assumes that because the rule is second-price, bidding true value is always optimal regardless of budgets or repeated rounds.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Vickrey (second-price) auction</code></td><td>Winner pays the runner-up price</td><td>Allocates a single item to the highest bidder at the second-highest bid, making truthful valuation reporting a weakly dominant strategy under independent private values and quasi-linear payoffs.</td></tr><tr><td><code>Bid shading &amp; revenue equivalence</code></td><td>Lowering your bid below true value to keep a bargain</td><td>In first-price auctions bidders shade strategically; in the 4-bidder uniform [0,1] simulation in auctions.json, both first-price and second-price formats yield identical expected seller revenue of 0.600.</td></tr><tr><td><code>Winner&#x27;s curse</code></td><td>Winning a shared-value item because your guess was too high</td><td>Failure mode under common uncertain values where winning itself conveys bad news about the bidder&#x27;s estimate, breaking single-item private-value truthfulness.</td></tr></tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Vickrey (second-price) auction</code></td><td>Winner pays the runner-up price</td><td>Allocates a single item to the highest bidder at the second-highest bid, making truthful valuation reporting a weakly dominant strategy under independent private values and quasi-linear payoffs.</td></tr><tr><td><code>Bid shading &amp; revenue equivalence</code></td><td>Lowering your bid below true value to keep a bargain</td><td>In first-price auctions bidders shade strategically; in the 4-bidder uniform [0,1] simulation in auctions.json, both first-price and second-price formats yield identical expected seller revenue of 0.600.</td></tr><tr><td><code>Winner&#x27;s curse</code></td><td>Winning a shared-value item because your guess was too high</td><td>Failure mode under common uncertain values where winning itself conveys bad news about the bidder&#x27;s estimate, breaking single-item private-value truthfulness.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/analysis/deep/auctions.json" target="_blank" rel="noopener"><code>mit-game-theory-concepts-research/analysis/deep/auctions.json</code></a> — Provides the side-by-side first-price vs. second-price simulation (expected revenue 0.600 for four uniform [0,1] bidders), Vickrey truthfulness logic, winner&#x27;s curse breakdown, and Ad Rank platform caveats.</li></ul>
   <p><strong>Scope limits:</strong> Expected revenue equality (0.600) is verified only for the simulated four-bidder independent private-value uniform [0,1] risk-neutral environment in auctions.json; real ad and compute auctions involve quality scores, thresholds, budgets, and repeated play.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from mit-game-theory-concepts-research (incentive_or_proxy_gap).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
 </body>
 </html>

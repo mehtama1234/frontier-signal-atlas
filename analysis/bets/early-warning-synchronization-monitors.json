@@ -1,0 +1,36 @@
+{
+  "id": "bet:early-warning-synchronization-monitors",
+  "slug": "early-warning-synchronization-monitors",
+  "title": "Critical-Slowing-Down Monitors for Coupled Multi-Agent & Algorithmic Market Cascades",
+  "colliding_limits": [
+    "boundary_constraint",
+    "feedback_or_delay"
+  ],
+  "themes_bridged": [
+    "collective_dynamics_and_phase_transitions",
+    "strategic_agents_and_market_mechanisms"
+  ],
+  "related_trends": [
+    "scaling-thresholds-phase-transitions",
+    "multi-agent-synchronization-cascades",
+    "repeated-trust-reputation-collusion"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Tracking rising autocorrelation and cross-agent phase alignment (order-parameter variance) provides earlier warning of sudden algorithmic herding or flash cascades than monitoring mean price or average error alone.",
+  "why_unexplored_white_space": "Platform monitoring tracks aggregate averages that look calm right up to a critical coupling threshold, whereas statistical physics shows variance and recovery time spike before the flip.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "lmu-physics-course-concepts-research",
+      "mechanism": "Ising critical susceptibility & Kuramoto synchronization threshold K_c",
+      "bound": "Coupled systems stay macroscopically quiet below K_c and lock globally once coupling crosses the threshold."
+    },
+    {
+      "repo": "mit-game-theory-concepts-research",
+      "mechanism": "Repeated-game trigger thresholds",
+      "bound": "Small changes in monitoring delay or discount factor can flip a whole population between competitive and collusive regimes."
+    }
+  ],
+  "two_week_prototype": "Simulate a 100-agent coupled pricing/recommendation loop with slowly increasing cross-agent imitation weight; test whether lag-1 autocorrelation and order-parameter variance cross an alert threshold before the macroscopic cascade occurs.",
+  "kill_criteria": "Kill the bet if false-alarm rates exceed 30% under normal exogenous demand shocks or lead time is too short to intervene before lock-in."
+}

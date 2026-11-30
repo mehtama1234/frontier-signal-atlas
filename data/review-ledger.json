@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "policy": {
+    "revisit_days": {
+      "strong": 45,
+      "partial": 14,
+      "misconception": 3
+    },
+    "promotion_rule": "Only an explicit human 'accept' entry sets claims_allowed=true on a packet."
+  },
+  "entries": []
+}

@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sparse Symbolic &amp; Equation Discovery from Noisy Measurements · Frontier Signal Atlas</title>
+  <title>Sparse Symbolic &amp; Equation Discovery from Noisy Measurements · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Scientific Discovery &amp; Structure Recovery · Information · deploying</p>
 <h1>Sparse Symbolic &amp; Equation Discovery from Noisy Measurements</h1>
 <p class="lede">How can you pull a short, readable physical rule out of raw measurements instead of a black box you cannot inspect?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>eigensteve-concepts-research/analysis/deep/sindy.json</code> (<code>sha256: ab9814673dc6…</code>, complete_source_read)</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>eigensteve-concepts-research/analysis/deep/sindy.json</code> (<code>sha256: ab9814673dc6…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -25,6 +25,15 @@
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection, parameter studies, and trajectory optimization.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.</p>
+</section>
+
+<section class="panel lab-box" id="lab-sindy-noise" data-lab="lab-sindy-noise">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 6 · Sparse Equation Discovery (SINDy) Under Measurement Noise</h3>
+  <p>Dial measurement noise σ and sparsity threshold λ on true law dx/dt = -0.5x + 0.3x³. See exact recovery in the sweet spot, spurious terms when λ is too low, and dropped true terms when noise overwhelms differentiation.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
@@ -55,11 +64,19 @@
     <li><strong>Misconception:</strong> Assumes a sparse equation that fits past measurements tightly must be the true physical law, or suggests just raising the sparsity penalty without checking sampling rate and library coverage.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>SINDy (Sparse Identification of Nonlinear Dynamics)</code></td><td>menu of blocks with a charge per block</td><td>Matches estimated state derivatives dX/dt to a candidate function library Theta(X) via sparsity-promoting regression (e.g., sequential thresholded least squares or L1 penalty).</td></tr><tr><td><code>Weak-form SINDy</code></td><td>averaging over windows instead of raw noisy slopes</td><td>Replaces pointwise numerical derivatives with integral weak-form calculations so high-frequency measurement noise does not corrupt sparse PDE/ODE recovery.</td></tr><tr><td><code>SINDYc (with control)</code></td><td>adding outside nudges to the menu</td><td>Extends the candidate library with external actuation and feedback inputs to test whether omitted forcing explains an apparent autonomous equation.</td></tr></tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>SINDy (Sparse Identification of Nonlinear Dynamics)</code></td><td>menu of blocks with a charge per block</td><td>Matches estimated state derivatives dX/dt to a candidate function library Theta(X) via sparsity-promoting regression (e.g., sequential thresholded least squares or L1 penalty).</td></tr><tr><td><code>Weak-form SINDy</code></td><td>averaging over windows instead of raw noisy slopes</td><td>Replaces pointwise numerical derivatives with integral weak-form calculations so high-frequency measurement noise does not corrupt sparse PDE/ODE recovery.</td></tr><tr><td><code>SINDYc (with control)</code></td><td>adding outside nudges to the menu</td><td>Extends the candidate library with external actuation and feedback inputs to test whether omitted forcing explains an apparent autonomous equation.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/deep/sindy.json" target="_blank" rel="noopener"><code>eigensteve-concepts-research/analysis/deep/sindy.json</code></a> — Documents the controlled Lorenz trajectory recovery, explicit library/noise/derivative failure modes, weak-form SINDy and SINDYc citations, and the contrast with PINNs.</li></ul>
   <p><strong>Scope limits:</strong> Anchor demonstrates exact Lorenz recovery on a clean simulated trajectory; real-world discovery remains bounded by library completeness, derivative noise, steady-system assumptions, and mandatory held-out trajectory validation.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from eigensteve-concepts-research (information).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
 </body>
 </html>

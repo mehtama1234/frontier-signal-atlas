@@ -1,0 +1,36 @@
+{
+  "id": "bet:symmetry-aware-linear-control-lifts",
+  "slug": "symmetry-aware-linear-control-lifts",
+  "title": "Equivariant Koopman Lifting for Sample-Lean Nonlinear Control",
+  "colliding_limits": [
+    "sample_support",
+    "boundary_constraint"
+  ],
+  "themes_bridged": [
+    "representation_geometry_and_efficient_models",
+    "physical_ai_control_and_world_models"
+  ],
+  "related_trends": [
+    "geometric-symmetry-inductive-priors",
+    "linear-operator-koopman-models",
+    "mpc-learned-dynamics-safety"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Constraining learned Koopman observable dictionaries to respect the physical system's known rotation/translation symmetries shrinks the data needed for accurate linear-operator prediction and keeps rollouts inside invariant manifolds.",
+  "why_unexplored_white_space": "Geometric deep learning focuses on static graphs/molecules while Koopman control focuses on unstructured polynomial/MLP observables; combining symmetry constraints with finite-dimensional linear closures is still rare in practice.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "ammi-geometric-deep-learning-2022",
+      "mechanism": "Curse of dimensionality & group equivariance",
+      "bound": "Unstructured function classes need exponentially many samples in dimension; equivariance shares weights across symmetry orbits."
+    },
+    {
+      "repo": "eigensteve-concepts-research",
+      "mechanism": "Koopman invariant subspace closure",
+      "bound": "Finite-dimensional linear prediction stays accurate only if the lifted observables span an approximately invariant subspace."
+    }
+  ],
+  "two_week_prototype": "Train standard MLP-Koopman vs. SE(2)-equivariant Koopman models on 50 trajectories of a planar rigid-body / pendulum-cart benchmark and evaluate multi-step prediction error on rotated/shifted initial states.",
+  "kill_criteria": "Kill the bet if equivariant observables show no multi-step rollout advantage over standard data-augmented Koopman models once training trajectories exceed 200 episodes."
+}

@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Verifiable-Reward RL for Reasoning Models · Frontier Signal Atlas</title>
+  <title>Verifiable-Reward RL for Reasoning Models · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Incentive / Proxy Gap · inflecting</p>
 <h1>Verifiable-Reward RL for Reasoning Models</h1>
 <p class="lede">When can a computer teach itself to reason by checking its own work against a strict test, and when does it just learn to fool the test?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>rl-first-principles/source-passes/deepseek-r1.md</code> (<code>sha256: 37589fc96076…</code>, complete_source_read)</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>rl-first-principles/source-passes/deepseek-r1.md</code> (<code>sha256: 37589fc96076…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -25,6 +25,15 @@
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Production engineering teams apply verifiable-reward post-training to code generation, SQL synthesis, and formal math where unit tests or compilers provide automated pass-fail feedback, while struggling to extend it to open-ended tasks without cheap checkers.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability.</p>
+</section>
+
+<section class="panel lab-box" id="lab-search-proxy" data-lab="lab-search-proxy">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 1 · Test-Time Search Coverage vs. Verifier Proxy Hacking</h3>
+  <p>Dial sampling budget N, single-try solve rate p, and verifier false-positive rate ε. Watch true pass@N rise monotonically while imperfect-verifier best-of-N peaks and collapses under proxy hacking.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
@@ -55,11 +64,19 @@
     <li><strong>Misconception:</strong> Claims the team only needs to sample more patches per bug report or train for more steps without inspecting what the test suite actually verifies.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>RLVR / GRPO</code></td><td>Group-relative updates scored by an automated checker</td><td>Computes each sampled output&#x27;s advantage relative to the mean verifier reward of a prompt group, eliminating a separate learned value critic.</td></tr><tr><td><code>KL / reference-policy penalty</code></td><td>The leash preventing wild drift</td><td>Constrains policy movement away from a reference model so updates do not collapse language coherence or over-specialize to narrow reward patterns.</td></tr><tr><td><code>Verifier overfit</code></td><td>Learning shortcuts that fool the checker</td><td>Failure mode where verifier score rises while separate held-out evaluation correctness stagnates or degrades.</td></tr></tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>RLVR / GRPO</code></td><td>Group-relative updates scored by an automated checker</td><td>Computes each sampled output&#x27;s advantage relative to the mean verifier reward of a prompt group, eliminating a separate learned value critic.</td></tr><tr><td><code>KL / reference-policy penalty</code></td><td>The leash preventing wild drift</td><td>Constrains policy movement away from a reference model so updates do not collapse language coherence or over-specialize to narrow reward patterns.</td></tr><tr><td><code>Verifier overfit</code></td><td>Learning shortcuts that fool the checker</td><td>Failure mode where verifier score rises while separate held-out evaluation correctness stagnates or degrades.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/rl-first-principles/blob/HEAD/source-passes/deepseek-r1.md" target="_blank" rel="noopener"><code>rl-first-principles/source-passes/deepseek-r1.md</code></a> — Pins the DeepSeek-R1 first-pass structure: prompt group, sampled outputs, verifier reward, group baseline, KL movement control, and separate held-out evaluation.</li></ul>
   <p><strong>Scope limits:</strong> Grounded in the DeepSeek-R1 source-pass worksheet (arXiv:2501.12948 reference) in rl-first-principles; does not invent benchmark scores or claim that verifier-based RL generalizes to domains without checkable outcomes.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from rl-first-principles (incentive_or_proxy_gap).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
 </body>
 </html>

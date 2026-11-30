@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the full Frontier Signal Atlas validation and build pipeline."""
+"""Run the full Frontier Signal Desk v2 validation and build pipeline."""
 from __future__ import annotations
 
 import subprocess
@@ -17,6 +17,10 @@ def main() -> int:
     try:
         run(["python3", "scripts/trend_gate.py", "validate-all"])
         run(["python3", "scripts/trend_gate.py", "render-all"])
+        run(["python3", "scripts/signal_cli.py", "validate"])
+        run(["python3", "scripts/review_ledger.py", "validate"])
+        run(["python3", "scripts/bet_gate.py", "validate-all"])
+        run(["python3", "scripts/bet_gate.py", "render-all"])
         run(["python3", "scripts/build_site.py"])
         run(["python3", "scripts/validate_site.py"])
     except subprocess.CalledProcessError as exc:

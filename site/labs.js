@@ -1,0 +1,313 @@
+
+(function () {
+  function svgEl(w, h, inner) {
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;height:auto;background:#faf6f0;border:1px solid #ddd2c3;border-radius:6px;display:block">${inner}</svg>`;
+  }
+
+  function slider(id, label, min, max, step, val) {
+    return `<label style="display:inline-flex;flex-direction:column;gap:2px;font-family:sans-serif;font-size:0.82rem;margin-right:1rem;margin-bottom:0.5rem">
+      <span>${label}: <strong data-val-for="${id}">${val}</strong></span>
+      <input type="range" data-input="${id}" min="${min}" max="${max}" step="${step}" value="${val}" />
+    </label>`;
+  }
+
+  // Lab 1: Test-Time Search Coverage vs Verifier Proxy Hacking
+  function initSearchProxy(el) {
+    const ctrls = el.querySelector('.lab-controls');
+    const stage = el.querySelector('.lab-stage');
+    const out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('N', 'Samples N', 1, 64, 1, 16) + slider('p', 'Base solve rate p', 0.05, 0.50, 0.01, 0.15) + slider('eps', 'Verifier false-pos ε', 0.00, 0.40, 0.01, 0.12);
+    function render() {
+      const N = +ctrls.querySelector('[data-input="N"]').value;
+      const p = +ctrls.querySelector('[data-input="p"]').value;
+      const eps = +ctrls.querySelector('[data-input="eps"]').value;
+      ctrls.querySelector('[data-val-for="N"]').textContent = N;
+      ctrls.querySelector('[data-val-for="p"]').textContent = p.toFixed(2);
+      ctrls.querySelector('[data-val-for="eps"]').textContent = eps.toFixed(2);
+
+      // Model: true coverage pass@k = 1-(1-p)^k; verifier best-of-k selected accuracy
+      // Among k samples, true positives ~ Binomial(k, p*(1-0.05)), false positives ~ Binomial(k, (1-p)*eps).
+      // Approximate expected selected precision given verifier picks highest proxy score with noise:
+      function selAcc(k) {
+        const cov = 1 - Math.pow(1 - p, k);
+        if (eps === 0) return cov;
+        // Proxy-hacking pressure grows with log(k): false positives compete with true solutions
+        const fpRate = 1 - Math.pow(1 - (1 - p) * eps, k);
+        const trueSignal = p * (1 - 0.1 * Math.log2(k + 1) * eps);
+        const proxyNoise = (1 - p) * eps * (1 + 0.45 * Math.log2(k + 1));
+        return cov * (trueSignal / (trueSignal + proxyNoise + 1e-9)) * (1 - 0.15 * fpRate * eps);
+      }
+
+      const W = 540, H = 200, pad = 34;
+      let ptsCov = [], ptsSel = [];
+      for (let k = 1; k <= 64; k++) {
+        const x = pad + ((k - 1) / 63) * (W - 2 * pad);
+        const yC = H - pad - (1 - Math.pow(1 - p, k)) * (H - 2 * pad);
+        const yS = H - pad - Math.max(0, Math.min(1, selAcc(k))) * (H - 2 * pad);
+        ptsCov.push(`${x.toFixed(1)},${yC.toFixed(1)}`);
+        ptsSel.push(`${x.toFixed(1)},${yS.toFixed(1)}`);
+      }
+      const xN = pad + ((N - 1) / 63) * (W - 2 * pad);
+      const covN = 1 - Math.pow(1 - p, N);
+      const selN = Math.max(0, Math.min(1, selAcc(N)));
+      const inner = `
+        <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#998b7d"/>
+        <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" stroke="#998b7d"/>
+        <line x1="${xN}" y1="${pad}" x2="${xN}" y2="${H-pad}" stroke="#a64b2a" stroke-dasharray="4,3"/>
+        <polyline fill="none" stroke="#1f5f5b" stroke-width="2.5" points="${ptsCov.join(' ')}"/>
+        <polyline fill="none" stroke="#a64b2a" stroke-width="2.5" points="${ptsSel.join(' ')}"/>
+        <text x="${pad+6}" y="${pad+12}" font-size="11" fill="#1f5f5b" font-family="sans-serif">True pass@N coverage</text>
+        <text x="${pad+6}" y="${pad+26}" font-size="11" fill="#a64b2a" font-family="sans-serif">Imperfect-verifier selection</text>
+        <text x="${W-pad-60}" y="${H-10}" font-size="11" fill="#66584f" font-family="sans-serif">N = 1..64</text>`;
+      stage.innerHTML = svgEl(W, H, inner);
+      out.innerHTML = `At <strong>N = ${N}</strong>: true coverage <code>pass@N = ${(covN*100).toFixed(1)}%</code>, selected accuracy = <code>${(selN*100).toFixed(1)}%</code>, verifier selection gap = <code>${((covN-selN)*100).toFixed(1)} pts</code>. ${eps === 0 ? 'With an exact verifier (ε = 0), selection matches coverage.' : 'With ε > 0, extra samples widen the proxy-hacking gap.'}`;
+    }
+    ctrls.addEventListener('input', render);
+    render();
+  }
+
+  // Lab 2: Auction Truthfulness vs First-Price Shading
+  function initAuction(el) {
+    const ctrls = el.querySelector('.lab-controls');
+    const stage = el.querySelector('.lab-stage');
+    const out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = `<label style="display:inline-flex;flex-direction:column;gap:2px;font-family:sans-serif;font-size:0.82rem;margin-right:1rem;margin-bottom:0.5rem">
+      <span>Rule</span>
+      <select data-input="rule"><option value="second">Second-Price (Vickrey)</option><option value="first">First-Price</option></select>
+    </label>` + slider('v', 'True value v', 20, 100, 5, 70) + slider('b', 'Your bid b', 0, 100, 2, 70) + slider('k', 'Rivals k', 1, 6, 1, 2);
+
+    function render() {
+      const rule = ctrls.querySelector('[data-input="rule"]').value;
+      const v = +ctrls.querySelector('[data-input="v"]').value;
+      const b = +ctrls.querySelector('[data-input="b"]').value;
+      const k = +ctrls.querySelector('[data-input="k"]').value;
+      ctrls.querySelector('[data-val-for="v"]').textContent = v;
+      ctrls.querySelector('[data-val-for="b"]').textContent = b;
+      ctrls.querySelector('[data-val-for="k"]').textContent = k;
+
+      // Rivals draw uniform [0, 100]; max of k rivals has CDF (x/100)^k, E[max | max < b] = (k/(k+1))*b
+      function surplus(bid) {
+        const winP = Math.pow(bid / 100, k);
+        if (rule === 'first') return winP * (v - bid);
+        const expPay = (k / (k + 1)) * bid;
+        return winP * (v - expPay);
+      }
+      const optB = rule === 'second' ? v : (k / (k + 1)) * v;
+      const W = 540, H = 200, pad = 34;
+      let maxS = 1;
+      for (let x = 0; x <= 100; x += 2) maxS = Math.max(maxS, Math.abs(surplus(x)));
+      let pts = [];
+      for (let x = 0; x <= 100; x += 2) {
+        const px = pad + (x / 100) * (W - 2 * pad);
+        const py = H - pad - ((surplus(x) + maxS * 0.2) / (maxS * 1.3)) * (H - 2 * pad);
+        pts.push(`${px.toFixed(1)},${Math.max(pad, Math.min(H - pad, py)).toFixed(1)}`);
+      }
+      const xV = pad + (v / 100) * (W - 2 * pad);
+      const xB = pad + (b / 100) * (W - 2 * pad);
+      const xOpt = pad + (optB / 100) * (W - 2 * pad);
+      const inner = `
+        <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#998b7d"/>
+        <line x1="${xV}" y1="${pad}" x2="${xV}" y2="${H-pad}" stroke="#1f5f5b" stroke-dasharray="3,3"/>
+        <line x1="${xOpt}" y1="${pad}" x2="${xOpt}" y2="${H-pad}" stroke="#8a5a00" stroke-dasharray="2,2"/>
+        <line x1="${xB}" y1="${pad}" x2="${xB}" y2="${H-pad}" stroke="#a64b2a" stroke-width="2"/>
+        <polyline fill="none" stroke="#2c221e" stroke-width="2.5" points="${pts.join(' ')}"/>
+        <text x="${pad+6}" y="${pad+12}" font-size="11" fill="#1f5f5b" font-family="sans-serif">True value v=${v}</text>
+        <text x="${pad+120}" y="${pad+12}" font-size="11" fill="#8a5a00" font-family="sans-serif">Optimal bid b*=${optB.toFixed(1)}</text>
+        <text x="${pad+260}" y="${pad+12}" font-size="11" fill="#a64b2a" font-family="sans-serif">Your bid b=${b}</text>`;
+      stage.innerHTML = svgEl(W, H, inner);
+      out.innerHTML = `Expected surplus at <code>b = ${b}</code>: <strong>${surplus(b).toFixed(2)}</strong> (optimal <code>b* = ${optB.toFixed(1)}</code> gives <strong>${surplus(optB).toFixed(2)}</strong>). ${rule === 'second' ? 'Under Second-Price, bidding true value v maximizes surplus.' : 'Under First-Price, truthful bidding earns 0; optimal bid shades down to (k/(k+1))v.'}`;
+    }
+    ctrls.addEventListener('input', render);
+    ctrls.addEventListener('change', render);
+    render();
+  }
+
+  // Lab 3: MPC Receding Horizon vs Open-Loop Covariate Shift
+  function initMpc(el) {
+    const ctrls = el.querySelector('.lab-controls');
+    const stage = el.querySelector('.lab-stage');
+    const out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('sigma', 'Bump / model mismatch σ', 0.00, 0.50, 0.02, 0.20) + slider('H', 'MPC horizon H', 1, 12, 1, 5);
+    function render() {
+      const sigma = +ctrls.querySelector('[data-input="sigma"]').value;
+      const H = +ctrls.querySelector('[data-input="H"]').value;
+      ctrls.querySelector('[data-val-for="sigma"]').textContent = sigma.toFixed(2);
+      ctrls.querySelector('[data-val-for="H"]').textContent = H;
+
+      const T = 24;
+      let openPos = [0], mpcPos = [0];
+      let xO = 0, vO = 0, xM = 0, vM = 0;
+      for (let t = 1; t <= T; t++) {
+        const bump = sigma * Math.sin(t * 0.75) + sigma * 0.35;
+        // Open-loop imitation: preplanned zero correction, error compounds quadratically
+        vO += bump * 0.35;
+        xO += vO;
+        openPos.push(xO);
+        // Receding-horizon MPC: re-measures xM each step, gain scales with lookahead H
+        const gain = Math.min(0.85, 0.12 * H);
+        const u = -gain * xM - 0.55 * vM;
+        vM += u + bump * 0.35;
+        xM += vM;
+        mpcPos.push(xM);
+      }
+      const W = 540, Hpx = 200, pad = 34;
+      const maxY = Math.max(2, ...openPos.map(Math.abs), ...mpcPos.map(Math.abs));
+      const midY = Hpx / 2;
+      const mapPts = arr => arr.map((y, i) => `${(pad + (i / T) * (W - 2 * pad)).toFixed(1)},${(midY - (y / maxY) * (Hpx / 2 - pad)).toFixed(1)}`).join(' ');
+      const inner = `
+        <line x1="${pad}" y1="${midY}" x2="${W-pad}" y2="${midY}" stroke="#998b7d" stroke-dasharray="3,3"/>
+        <polyline fill="none" stroke="#a64b2a" stroke-width="2.5" points="${mapPts(openPos)}"/>
+        <polyline fill="none" stroke="#1f5f5b" stroke-width="2.5" points="${mapPts(mpcPos)}"/>
+        <text x="${pad+6}" y="${pad}" font-size="11" fill="#a64b2a" font-family="sans-serif">Open-loop imitation (compounding drift)</text>
+        <text x="${pad+6}" y="${pad+14}" font-size="11" fill="#1f5f5b" font-family="sans-serif">Receding-horizon MPC (re-measured each step)</text>`;
+      stage.innerHTML = svgEl(W, Hpx, inner);
+      out.innerHTML = `Final track error after ${T} steps: open-loop = <code>${Math.abs(xO).toFixed(2)}</code> vs. MPC (H=${H}) = <code>${Math.abs(xM).toFixed(2)}</code>. ${H <= 2 && sigma > 0.15 ? 'Warning: very short horizon H weakens damping.' : 'Re-measuring every step stops error from compounding.'}`;
+    }
+    ctrls.addEventListener('input', render);
+    render();
+  }
+
+  // Lab 4: Attention Memory-Movement Wall
+  function initAttentionIo(el) {
+    const ctrls = el.querySelector('.lab-controls');
+    const stage = el.querySelector('.lab-stage');
+    const out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('expL', 'Sequence length 2^k (k)', 9, 17, 1, 13) + slider('d', 'Model width d', 1024, 8192, 1024, 4096);
+    function render() {
+      const k = +ctrls.querySelector('[data-input="expL"]').value;
+      const L = Math.pow(2, k);
+      const d = +ctrls.querySelector('[data-input="d"]').value;
+      ctrls.querySelector('[data-val-for="expL"]').textContent = `${k} (L=${L.toLocaleString()})`;
+      ctrls.querySelector('[data-val-for="d"]').textContent = d;
+
+      // Normalized relative costs: standard attention score matrix O(L^2), linear/tiled KV IO O(L*d)
+      const quadScores = (L * L) / 1e6;
+      const linearProj = (L * d) / 1e6;
+      const ratio = quadScores / (linearProj + 1e-9);
+      const W = 540, H = 170, pad = 36;
+      const maxBar = Math.max(quadScores, linearProj, 1);
+      const wQ = Math.max(8, (Math.log10(quadScores + 1) / Math.log10(maxBar + 1)) * (W - 210));
+      const wL = Math.max(8, (Math.log10(linearProj + 1) / Math.log10(maxBar + 1)) * (W - 210));
+      const inner = `
+        <text x="16" y="52" font-size="12" fill="#261e1a" font-family="sans-serif">Quadratic L² pairs</text>
+        <rect x="160" y="38" width="${wQ.toFixed(1)}" height="24" rx="4" fill="#a64b2a"/>
+        <text x="${(168+wQ).toFixed(1)}" y="54" font-size="11" fill="#261e1a" font-family="monospace">${quadScores.toFixed(1)}M</text>
+        <text x="16" y="102" font-size="12" fill="#261e1a" font-family="sans-serif">Linear L×d width</text>
+        <rect x="160" y="88" width="${wL.toFixed(1)}" height="24" rx="4" fill="#1f5f5b"/>
+        <text x="${(168+wL).toFixed(1)}" y="104" font-size="11" fill="#261e1a" font-family="monospace">${linearProj.toFixed(1)}M</text>
+        <text x="16" y="148" font-size="11" fill="#66584f" font-family="sans-serif">Log-scaled work units · Crossover occurs when L exceeds d (${d.toLocaleString()} tokens)</text>`;
+      stage.innerHTML = svgEl(W, H, inner);
+      out.innerHTML = `At <code>L = ${L.toLocaleString()}</code> and <code>d = ${d}</code>, pairwise attention is <strong>${ratio.toFixed(2)}×</strong> the linear projection size. ${L > d ? 'Regime: quadratic attention & KV movement dominate!' : 'Regime: linear projections dominate until L crosses d.'}`;
+    }
+    ctrls.addEventListener('input', render);
+    render();
+  }
+
+  // Lab 5: Kuramoto Phase Transition
+  function initKuramoto(el) {
+    const ctrls = el.querySelector('.lab-controls');
+    const stage = el.querySelector('.lab-stage');
+    const out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('K', 'Coupling strength K', 0.0, 4.0, 0.05, 2.4) + slider('gamma', 'Frequency spread γ', 0.2, 1.5, 0.05, 0.8);
+    function render() {
+      const K = +ctrls.querySelector('[data-input="K"]').value;
+      const g = +ctrls.querySelector('[data-input="gamma"]').value;
+      ctrls.querySelector('[data-val-for="K"]').textContent = K.toFixed(2);
+      ctrls.querySelector('[data-val-for="gamma"]').textContent = g.toFixed(2);
+
+      const Kc = 2 * g;
+      const r = K > Kc ? Math.sqrt(1 - Kc / K) : 0;
+      const W = 540, H = 200, pad = 34;
+      let pts = [];
+      for (let i = 0; i <= 80; i++) {
+        const ki = (i / 80) * 4.0;
+        const ri = ki > Kc ? Math.sqrt(1 - Kc / ki) : 0;
+        const x = pad + (ki / 4.0) * 300;
+        const y = H - pad - ri * (H - 2 * pad);
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+      const xK = pad + (K / 4.0) * 300;
+      const xKc = pad + Math.min(4, Kc) / 4.0 * 300;
+      // Oscillator phase ring on right side
+      const cx = 445, cy = 100, rad = 58;
+      let dots = `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="#998b7d"/>`;
+      for (let j = 0; j < 20; j++) {
+        const spread = (1 - r) * Math.PI;
+        const ang = -Math.PI / 2 + ((j / 19) * 2 - 1) * spread;
+        const dx = cx + rad * Math.cos(ang), dy = cy + rad * Math.sin(ang);
+        dots += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4" fill="${r > 0 ? '#1f5f5b' : '#a64b2a'}"/>`;
+      }
+      const inner = `
+        <line x1="${pad}" y1="${H-pad}" x2="${pad+300}" y2="${H-pad}" stroke="#998b7d"/>
+        <line x1="${xKc}" y1="${pad}" x2="${xKc}" y2="${H-pad}" stroke="#8a5a00" stroke-dasharray="3,3"/>
+        <line x1="${xK}" y1="${pad}" x2="${xK}" y2="${H-pad}" stroke="#a64b2a" stroke-width="2"/>
+        <polyline fill="none" stroke="#1f5f5b" stroke-width="2.5" points="${pts.join(' ')}"/>
+        ${dots}
+        <text x="${pad+4}" y="${pad+12}" font-size="11" fill="#8a5a00" font-family="sans-serif">Critical Kc = 2γ = ${Kc.toFixed(2)}</text>
+        <text x="${cx-34}" y="${H-16}" font-size="11" fill="#66584f" font-family="sans-serif">Order r = ${r.toFixed(2)}</text>`;
+      stage.innerHTML = svgEl(W, H, inner);
+      out.innerHTML = `Critical threshold <code>K_c = ${Kc.toFixed(2)}</code>. At <code>K = ${K.toFixed(2)}</code>, global synchronization order parameter <strong>r = ${r.toFixed(3)}</strong> (${K <= Kc ? 'incoherent scatter — below threshold' : 'phase-locked collective order!'}).`;
+    }
+    ctrls.addEventListener('input', render);
+    render();
+  }
+
+  // Lab 6: Sparse Equation Discovery (SINDy) under Noise
+  function initSindy(el) {
+    const ctrls = el.querySelector('.lab-controls');
+    const stage = el.querySelector('.lab-stage');
+    const out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('noise', 'Measurement noise σ', 0.00, 0.50, 0.02, 0.08) + slider('lam', 'Sparsity threshold λ', 0.02, 0.70, 0.02, 0.15);
+    function render() {
+      const noise = +ctrls.querySelector('[data-input="noise"]').value;
+      const lam = +ctrls.querySelector('[data-input="lam"]').value;
+      ctrls.querySelector('[data-val-for="noise"]').textContent = noise.toFixed(2);
+      ctrls.querySelector('[data-val-for="lam"]').textContent = lam.toFixed(2);
+
+      // Deterministic pseudo-noisy estimates for library [1, x, x^2, x^3, sin(x)]
+      // True law: dx/dt = 0*1 - 0.50*x + 0*x^2 + 0.30*x^3 + 0*sin(x)
+      const names = ['1', 'x', 'x²', 'x³', 'sin(x)'];
+      const trueC = [0.0, -0.50, 0.0, 0.30, 0.0];
+      const bias = [0.32, 0.18, -0.42, -0.28, 0.55];
+      const est = trueC.map((c, i) => c + noise * bias[i]);
+      const kept = est.map(c => (Math.abs(c) >= lam ? c : 0));
+
+      const W = 540, H = 185, pad = 34;
+      const bw = 70, gap = 24;
+      let bars = `<line x1="${pad}" y1="100" x2="${W-pad}" y2="100" stroke="#998b7d"/>`;
+      names.forEach((nm, i) => {
+        const x = pad + 18 + i * (bw + gap);
+        const val = kept[i];
+        const h = Math.min(72, Math.abs(val) * 110);
+        const y = val >= 0 ? 100 - h : 100;
+        const isTrue = trueC[i] !== 0;
+        const fill = val === 0 ? '#ddd2c3' : (isTrue ? '#1f5f5b' : '#a64b2a');
+        bars += `<rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${Math.max(3, h).toFixed(1)}" rx="3" fill="${fill}"/>
+          <text x="${x + bw/2}" y="172" text-anchor="middle" font-size="12" fill="#261e1a" font-family="monospace">${nm}</text>
+          <text x="${x + bw/2}" y="${(val >= 0 ? y - 5 : y + h + 13).toFixed(1)}" text-anchor="middle" font-size="10" fill="#261e1a" font-family="monospace">${val.toFixed(2)}</text>`;
+      });
+      stage.innerHTML = svgEl(W, H, bars);
+      const exact = kept.every((c, i) => (c !== 0) === (trueC[i] !== 0));
+      const eq = names.map((nm, i) => kept[i] !== 0 ? `${kept[i] >= 0 ? '+' : ''}${kept[i].toFixed(2)}·${nm}` : '').filter(Boolean).join(' ') || '0';
+      out.innerHTML = `Recovered law: <code>dx/dt ≈ ${eq}</code> (true: <code>-0.50·x + 0.30·x³</code>). <strong>${exact ? 'Exact sparse support recovered!' : 'Support mismatch — adjust λ or reduce noise σ.'}</strong>`;
+    }
+    ctrls.addEventListener('input', render);
+    render();
+  }
+
+  const INITS = {
+    'lab-search-proxy': initSearchProxy,
+    'lab-auction-shading': initAuction,
+    'lab-mpc-shift': initMpc,
+    'lab-attention-io': initAttentionIo,
+    'lab-kuramoto-phase': initKuramoto,
+    'lab-sindy-noise': initSindy,
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-lab]').forEach(el => {
+      const fn = INITS[el.dataset.lab];
+      if (fn) fn(el);
+    });
+  });
+})();

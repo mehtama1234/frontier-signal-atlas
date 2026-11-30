@@ -1,0 +1,36 @@
+{
+  "id": "bet:horizon-adaptive-world-model-mpc",
+  "slug": "horizon-adaptive-world-model-mpc",
+  "title": "Uncertainty-Gated Receding-Horizon Control Over Learned Diffusion World Models",
+  "colliding_limits": [
+    "feedback_or_delay",
+    "sample_support"
+  ],
+  "themes_bridged": [
+    "physical_ai_control_and_world_models",
+    "test_time_compute_and_self_improvement"
+  ],
+  "related_trends": [
+    "mpc-learned-dynamics-safety",
+    "diffusion-visuomotor-policies",
+    "sim-to-real-covariate-shift"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Dynamically shortening the MPC rollout horizon and falling back to a conservative invariant safe set whenever ensemble disagreement rises prevents learned world models from hallucinating unsafe actions out of distribution.",
+  "why_unexplored_white_space": "Most learned-policy benchmarks run fixed planning horizons; fixed long horizons amplify model error off-support, while fixed short horizons lose terminal feasibility.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "stanford-aa203-optimal-learning-control-concepts-research",
+      "mechanism": "MPC terminal invariant set & DAgger compounding error",
+      "bound": "Recursive feasibility requires landing in a control-invariant terminal set; open-loop imitation error grows quadratically with horizon."
+    },
+    {
+      "repo": "stanford-course-concepts-research",
+      "mechanism": "Multimodal diffusion action sampling",
+      "bound": "Sampling multiple trajectories captures multimodal paths only if scoring rejects hallucinated transitions."
+    }
+  ],
+  "two_week_prototype": "Run a 2D obstacle-avoidance simulator with a deliberately misspecified learned dynamics model and measure collision rate vs. task completion for fixed-horizon MPC vs. disagreement-gated adaptive horizon MPC.",
+  "kill_criteria": "Kill the bet if adaptive horizon gating either triggers overly conservative stops (>40% timeouts) or fails to cut off-distribution collisions by at least half compared to fixed-horizon MPC."
+}

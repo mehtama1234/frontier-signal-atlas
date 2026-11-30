@@ -1,0 +1,36 @@
+{
+  "id": "bet:memory-bounded-test-time-search",
+  "slug": "memory-bounded-test-time-search",
+  "title": "KV-Cache-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
+  "colliding_limits": [
+    "waiting_or_movement",
+    "sample_support"
+  ],
+  "themes_bridged": [
+    "representation_geometry_and_efficient_models",
+    "test_time_compute_and_self_improvement"
+  ],
+  "related_trends": [
+    "attention-memory-movement-wall",
+    "test-time-search-coverage",
+    "rlvr-verifiable-reasoning"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Allocating test-time search branches to maximize shared KV-cache prefixes and pruning correlated branches early yields higher problem coverage per byte moved from HBM than independent parallel rollouts.",
+  "why_unexplored_white_space": "Test-time scaling papers measure compute in total tokens generated, ignoring that long-context inference is memory-bandwidth bound; independent rollouts duplicate KV traffic while naive shared-prefix trees collapse diversity.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "stanford-course-concepts-research",
+      "mechanism": "Attention quadratic memory & KV-cache movement wall",
+      "bound": "Decode latency scales with bytes moved from high-bandwidth memory per step, not raw FLOPs."
+    },
+    {
+      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
+      "mechanism": "Repeated sampling coverage vs. correlated errors",
+      "bound": "Coverage grows only when branches explore distinct solution paths rather than repeating the same early mistake."
+    }
+  ],
+  "two_week_prototype": "Build a roofline + diversity simulator modeling HBM bytes moved vs. independent-branch pass@N and prefix-shared tree search across varying prompt lengths (4k to 64k tokens) and branch-correlation levels.",
+  "kill_criteria": "Kill the bet if shared-prefix branching reduces branch diversity enough that coverage per gigabyte moved is no better than independent shorter rollouts."
+}

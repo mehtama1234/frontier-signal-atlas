@@ -1,0 +1,37 @@
+{
+  "id": "bet:invariant-guided-equation-discovery",
+  "slug": "invariant-guided-equation-discovery",
+  "title": "Coordinate-Free & Topological-Invariant Filters for Sparse Scientific Model Discovery",
+  "colliding_limits": [
+    "information",
+    "boundary_constraint"
+  ],
+  "themes_bridged": [
+    "scientific_discovery_and_structure_recovery",
+    "collective_dynamics_and_phase_transitions"
+  ],
+  "related_trends": [
+    "sparse-equation-discovery-sindy",
+    "curvature-invariants-physical-models",
+    "automated-conjecture-verification",
+    "topological-obstructions-invariants"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Pruning candidate sparse-regression equations that violate coordinate-free invariance or global topological index conservation eliminates physically impossible spurious terms under high measurement noise.",
+  "why_unexplored_white_space": "Sparse regression (SINDy) relies on local L0/L1 penalties that break down when noise corrupts numerical derivatives; global topological and geometric invariants provide a noise-robust discrete filter.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "eigensteve-concepts-research",
+      "mechanism": "SINDy sparse library recovery",
+      "bound": "Derivative estimation amplifies measurement noise, causing thresholded least squares to drop small true terms or include spurious ones."
+    },
+    {
+      "repo": "topology-geometry-course-concepts-research",
+      "mechanism": "Poincaré–Hopf index sum & Brouwer fixed-point obstruction",
+      "bound": "Global discrete invariants remain unchanged under smooth perturbations and immediately rule out inconsistent vector-field candidates."
+    }
+  ],
+  "two_week_prototype": "Run SINDy on noisy trajectories of a 2D planar oscillator and a spherical flow, adding a post-regression invariant filter (index sum + frame-invariance check) and measuring exact-support recovery across noise levels 0%–20%.",
+  "kill_criteria": "Kill the bet if invariant filtering fails to improve exact equation recovery over weak-form SINDy at 10%+ measurement noise."
+}

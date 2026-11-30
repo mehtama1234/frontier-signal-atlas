@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML · Frontier Signal Atlas</title>
+  <title>Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Scientific Discovery &amp; Structure Recovery · Information · emerging</p>
 <h1>Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML</h1>
 <p class="lede">How can you tell whether the ground or space you live in is curved without ever stepping outside to look at it?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>gravity-light-course-concepts-research/analysis/deep/curvature-geodesic-deviation.json</code> (<code>sha256: 21034f6b72b0…</code>, complete_source_read)</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>gravity-light-course-concepts-research/analysis/deep/curvature-geodesic-deviation.json</code> (<code>sha256: 21034f6b72b0…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -25,6 +25,15 @@
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Precision sensing systems—from gravitational-wave interferometers measuring tiny changes in mirror separation to satellite gradiometry and autonomous navigation—rely on differential measurements across separated baselines because a single local point looks flat.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Physics formalizes coordinate-free curvature cleanly via Riemann tidal components, while many scientific ML pipelines still train on raw coordinate charts that conflate uniform frame acceleration with intrinsic curvature.</p>
+</section>
+
+<section class="panel lab-box" id="lab-sindy-noise" data-lab="lab-sindy-noise">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 6 · Sparse Equation Discovery (SINDy) Under Measurement Noise</h3>
+  <p>Dial measurement noise σ and sparsity threshold λ on true law dx/dt = -0.5x + 0.3x³. See exact recovery in the sweet spot, spurious terms when λ is too low, and dropped true terms when noise overwhelms differentiation.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
@@ -55,11 +64,19 @@
     <li><strong>Misconception:</strong> Believes a sufficiently sensitive single accelerometer in free fall can directly measure local spacetime curvature without comparing separated paths.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Geodesic deviation (D^2 X / dt^2 = -K X)</code></td><td>self-driven drift in the gap between straight walkers</td><td>Relates the relative acceleration of neighboring straightest paths (geodesics) directly to intrinsic curvature K (positive closes the gap, negative opens it).</td></tr><tr><td><code>Riemann curvature / tidal field</code></td><td>how pull changes from one place to another</td><td>Coordinate-free tensor whose components govern tidal relative acceleration of nearby free-falling worldlines, observable in both ocean tides and gravitational-wave mirror separation.</td></tr><tr><td><code>Local flatness</code></td><td>tiny patch looking flat</td><td>Principle that a homogeneous gravitational field can be removed by falling with it, so curvature is only detectable across separated points or extended paths.</td></tr></tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Geodesic deviation (D^2 X / dt^2 = -K X)</code></td><td>self-driven drift in the gap between straight walkers</td><td>Relates the relative acceleration of neighboring straightest paths (geodesics) directly to intrinsic curvature K (positive closes the gap, negative opens it).</td></tr><tr><td><code>Riemann curvature / tidal field</code></td><td>how pull changes from one place to another</td><td>Coordinate-free tensor whose components govern tidal relative acceleration of nearby free-falling worldlines, observable in both ocean tides and gravitational-wave mirror separation.</td></tr><tr><td><code>Local flatness</code></td><td>tiny patch looking flat</td><td>Principle that a homogeneous gravitational field can be removed by falling with it, so curvature is only detectable across separated points or extended paths.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/gravity-light-course-concepts-research/blob/HEAD/analysis/deep/curvature-geodesic-deviation.json" target="_blank" rel="noopener"><code>gravity-light-course-concepts-research/analysis/deep/curvature-geodesic-deviation.json</code></a> — Derives the sphere meridian calculation (100 km at equator shrinking to 86.6 km at 30 deg, 50.0 km at 60 deg, and 1.7 km at 89 deg), connects tidal gravity to spacetime curvature, and cites LIGO&#x27;s 2015 mirror-separation observation.</li></ul>
   <p><strong>Scope limits:</strong> Course lectures derive surface geodesic deviation and Newtonian/relativistic tidal curvature; extensions to coordinate-free geometric ML architectures are an applied translation beyond the lecture transcripts.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from gravity-light-course-concepts-research (information).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
 </body>
 </html>

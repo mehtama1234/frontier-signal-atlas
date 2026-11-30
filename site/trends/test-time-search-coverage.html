@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Repeated Sampling &amp; Test-Time Search Scaling · Frontier Signal Atlas</title>
+  <title>Repeated Sampling &amp; Test-Time Search Scaling · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Sample Support · deploying</p>
 <h1>Repeated Sampling &amp; Test-Time Search Scaling</h1>
 <p class="lede">Why can eight slightly messy attempts from the same model beat its single most careful try, and when do extra tries stop helping?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/repeated_sampling_coverage.json</code> (<code>sha256: 3f9ca36123d6…</code>, complete_source_read)</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/repeated_sampling_coverage.json</code> (<code>sha256: 3f9ca36123d6…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -25,6 +25,15 @@
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Applied product teams deploy small or mid-sized models with multi-sample voting or pass@k retries in coding and math workflows, balancing latency and token cost against diminishing returns as the sampling curve flattens.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.</p>
+</section>
+
+<section class="panel lab-box" id="lab-search-proxy" data-lab="lab-search-proxy">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 1 · Test-Time Search Coverage vs. Verifier Proxy Hacking</h3>
+  <p>Dial sampling budget N, single-try solve rate p, and verifier false-positive rate ε. Watch true pass@N rise monotonically while imperfect-verifier best-of-N peaks and collapses under proxy hacking.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
@@ -55,11 +64,19 @@
     <li><strong>Misconception:</strong> Suggests raising the sample count from 16 to 128 or lowering temperature back to zero so the model is more careful.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>pass@k (coverage)</code></td><td>Whether the right answer appears at least once in k attempts</td><td>Measures the upper-bound reach of a generator across k independent samples, independent of whether a selector can pick it.</td></tr><tr><td><code>Self-consistency (majority voting)</code></td><td>Counting candidate answers and keeping the most popular cluster</td><td>Training-free aggregation rule that selects the modal final answer across high-temperature reasoning traces.</td></tr><tr><td><code>Best-of-N</code></td><td>Picking the top-scored attempt from N tries</td><td>Test-time scaling pattern that pairs repeated sampling with an explicit scoring function or verifier.</td></tr></tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>pass@k (coverage)</code></td><td>Whether the right answer appears at least once in k attempts</td><td>Measures the upper-bound reach of a generator across k independent samples, independent of whether a selector can pick it.</td></tr><tr><td><code>Self-consistency (majority voting)</code></td><td>Counting candidate answers and keeping the most popular cluster</td><td>Training-free aggregation rule that selects the modal final answer across high-temperature reasoning traces.</td></tr><tr><td><code>Best-of-N</code></td><td>Picking the top-scored attempt from N tries</td><td>Test-time scaling pattern that pairs repeated sampling with an explicit scoring function or verifier.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/repeated_sampling_coverage.json" target="_blank" rel="noopener"><code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/repeated_sampling_coverage.json</code></a> — Documents the Qwen3-0.6B 14-problem GSM8K run (greedy 6/14 = 43%, single random sample avg 39%, majority vote of 8 = 8/14 = 57%, plateauing from 6 to 8 paths) and separates pass@k coverage from voting selection.</li></ul>
   <p><strong>Scope limits:</strong> Empirical figures (43% greedy, 39% single sample, 57% majority-of-8 plateauing after 6 paths) are specific to the 14-problem GSM8K run on Qwen3-0.6B at temperature 0.9 documented in the anchor file and are not universal scaling constants.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-cs329a-self-improving-ai-agents-concepts-research (sample_support).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
 </body>
 </html>

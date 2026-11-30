@@ -1,0 +1,204 @@
+{
+  "version": "1.0",
+  "policy": "Append-only signal log. Every entry pins a source and declares whether it is baseline, strengthens, weakens, or triggers_disproof.",
+  "signals": [
+    {
+      "signal_id": "sig:rlvr-verifiable-reasoning:001",
+      "trend_slug": "rlvr-verifiable-reasoning",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "rl-first-principles/source-passes/deepseek-r1.md",
+      "source_sha256": "37589fc96076ba47f5f198883cdb7bfdd6f02642babde137619d8f4dda9dbb72",
+      "summary": "Baseline mechanism pinned from rl-first-principles (incentive_or_proxy_gap).",
+      "falsification_note": "If a model's verifier reward climbs steadily during training while its score on a separate held-out evaluation set with stricter grading rules stalls or drops, then the update signal is exploiting checker quirks rather than building general reasoning."
+    },
+    {
+      "signal_id": "sig:test-time-search-coverage:001",
+      "trend_slug": "test-time-search-coverage",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/repeated_sampling_coverage.json",
+      "source_sha256": "3f9ca36123d64c866922c809d60cdedf76548d0a9ce8de4e09e5c6c69c5d2200",
+      "summary": "Baseline mechanism pinned from stanford-cs329a-self-improving-ai-agents-concepts-research (sample_support).",
+      "falsification_note": "If majority-vote accuracy plateaus or drops as the sample count grows because the model consistently repeats the same systematic mistake across paths, then adding more samples without an external checker or model change will fail."
+    },
+    {
+      "signal_id": "sig:verifier-proxy-hacking:001",
+      "trend_slug": "verifier-proxy-hacking",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/verifier_selection_gap.json",
+      "source_sha256": "09ce80892d3b1cddf24f973f58789395addfc15d3f3028b58bf4bc38898dbbf5",
+      "summary": "Baseline mechanism pinned from stanford-cs329a-self-improving-ai-agents-concepts-research (incentive_or_proxy_gap).",
+      "falsification_note": "If swapping a lenient proxy grader for a stricter, audited grading rule causes a verifier's top-ranked candidates to drop sharply in true correctness, then the selector was tracking surface cues rather than actual task validity."
+    },
+    {
+      "signal_id": "sig:agentic-auctions-compute-markets:001",
+      "trend_slug": "agentic-auctions-compute-markets",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-game-theory-concepts-research/analysis/deep/auctions.json",
+      "source_sha256": "60cfb440e55e35f324d62411e5bd2bc7d57352991850a920786d4febc44d66d1",
+      "summary": "Baseline mechanism pinned from mit-game-theory-concepts-research (incentive_or_proxy_gap).",
+      "falsification_note": "If bidders share a common uncertain value (like an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty."
+    },
+    {
+      "signal_id": "sig:multi-agent-signaling-cheap-talk:001",
+      "trend_slug": "multi-agent-signaling-cheap-talk",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-game-theory-concepts-research/analysis/concepts/concept-atlas.json",
+      "source_sha256": "5ab4d99bd0a616b7a562bde88db7ea2d57e03f9b8c3026e8025376c38fefb199",
+      "summary": "Baseline mechanism pinned from mit-game-theory-concepts-research (information).",
+      "falsification_note": "If a required costly action (such as a flat fee or certificate) costs low-quality and high-quality agents the exact same amount relative to their gain, both types will pool on paying it and the receiver will fail to separate them."
+    },
+    {
+      "signal_id": "sig:repeated-trust-reputation-collusion:001",
+      "trend_slug": "repeated-trust-reputation-collusion",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-game-theory-concepts-research/analysis/deep/folk_theorem.json",
+      "source_sha256": "33a5a55d3cb992af1b2e33f451911a56474163525655a731baceaa32a49a669d",
+      "summary": "Baseline mechanism pinned from mit-game-theory-concepts-research (feedback_or_delay).",
+      "falsification_note": "If the discount factor drops below the critical patience threshold (0.50 in the standard Prisoner's Dilemma model in folk_theorem.json) or players cannot observe who cheated, cooperation breaks down and defection returns as the dominant response."
+    },
+    {
+      "signal_id": "sig:mpc-learned-dynamics-safety:001",
+      "trend_slug": "mpc-learned-dynamics-safety",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/11.md",
+      "source_sha256": "2dfd4cf2bd1406959d3a32f26db6e3c6acd49d35afb56f492ee2abe6acf00bfd",
+      "summary": "Baseline mechanism pinned from stanford-aa203-optimal-learning-control-concepts-research (feedback_or_delay).",
+      "falsification_note": "If a receding-horizon controller with a learned dynamics model keeps hitting infeasible planning steps or crossing safety boundaries even when the replanning rate is doubled and the terminal set is tightened, then model mismatch or unmodeled disturbances—not feedback delay—is the binding failure."
+    },
+    {
+      "signal_id": "sig:diffusion-visuomotor-policies:001",
+      "trend_slug": "diffusion-visuomotor-policies",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-course-concepts-research/analysis/lectures/cme296-01.md",
+      "source_sha256": "7cf681d006e9026c001419d800df765869b7587717ee7c32f8fffa0789bcf084",
+      "summary": "Baseline mechanism pinned from stanford-course-concepts-research (information).",
+      "falsification_note": "If a deterministic few-step sampler collapses distinct valid modes into blurry blends or fails to match full-chain quality even as the step budget increases, then the training noise schedule or conditioning signal lacks the information needed to separate those modes."
+    },
+    {
+      "signal_id": "sig:sim-to-real-covariate-shift:001",
+      "trend_slug": "sim-to-real-covariate-shift",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md",
+      "source_sha256": "2674bf29e29aadcb71f74b0615c181920980fb3d1470f68a5504fe1c1a91603b",
+      "summary": "Baseline mechanism pinned from stanford-aa203-optimal-learning-control-concepts-research (sample_support).",
+      "falsification_note": "If adding more flawless expert runs reduces long-horizon drift failures just as fast as adding interactive recovery interventions at the learner's own drifted states, then state-coverage shift is not the primary bottleneck."
+    },
+    {
+      "signal_id": "sig:attention-memory-movement-wall:001",
+      "trend_slug": "attention-memory-movement-wall",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "stanford-course-concepts-research/analysis/lectures/cme295-01.md",
+      "source_sha256": "715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c",
+      "summary": "Baseline mechanism pinned from stanford-course-concepts-research (waiting_or_movement).",
+      "falsification_note": "If doubling the context length of a decoder model leaves per-token decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall."
+    },
+    {
+      "signal_id": "sig:geometric-symmetry-inductive-priors:001",
+      "trend_slug": "geometric-symmetry-inductive-priors",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "ammi-geometric-deep-learning-2022/analysis/lectures/session-03.md",
+      "source_sha256": "805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e",
+      "summary": "Baseline mechanism pinned from ammi-geometric-deep-learning-2022 (sample_support).",
+      "falsification_note": "If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck."
+    },
+    {
+      "signal_id": "sig:linear-operator-koopman-models:001",
+      "trend_slug": "linear-operator-koopman-models",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "eigensteve-concepts-research/analysis/deep/koopman-operator.json",
+      "source_sha256": "cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936",
+      "summary": "Baseline mechanism pinned from eigensteve-concepts-research (boundary_constraint).",
+      "falsification_note": "If expanding the lifted coordinate dictionary fails to reduce multi-step rollout error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics."
+    },
+    {
+      "signal_id": "sig:scaling-thresholds-phase-transitions:001",
+      "trend_slug": "scaling-thresholds-phase-transitions",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "lmu-physics-course-concepts-research/analysis/deep/ising-phase-transition.json",
+      "source_sha256": "ce913bbc587856c0c75c8664f8c01ed6dbc3f3d731326541c6c4d2d6a683088a",
+      "summary": "Baseline mechanism pinned from lmu-physics-course-concepts-research (boundary_constraint).",
+      "falsification_note": "If increasing grid size from 40 by 40 upward fails to sharpen the magnetization drop around T_c = 2.269—or if a 1D chain develops lasting nonzero alignment at positive temperature—then the dimensional and critical-boundary mechanism is falsified."
+    },
+    {
+      "signal_id": "sig:multi-agent-synchronization-cascades:001",
+      "trend_slug": "multi-agent-synchronization-cascades",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "lmu-physics-course-concepts-research/analysis/deep/kuramoto-synchronization.json",
+      "source_sha256": "f6de47f1544241f68c2c22982406ed095cc94ca2b8be476515c2a4f41b791607",
+      "summary": "Baseline mechanism pinned from lmu-physics-course-concepts-research (feedback_or_delay).",
+      "falsification_note": "If raising coupling K past 2/(pi*g(0)) in a dense, single-peaked population fails to lift order parameter r above the 1/sqrt(N) finite-size noise floor—or if r grows linearly from zero instead of jumping above threshold—then the self-consistent feedback loop fails."
+    },
+    {
+      "signal_id": "sig:topological-obstructions-invariants:001",
+      "trend_slug": "topological-obstructions-invariants",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "topology-geometry-course-concepts-research/analysis/deep/brouwer-fixed-point.json",
+      "source_sha256": "62b25d127535469ece9fbdfe91138938f857a454574ac541f697fb7fbaa4875c",
+      "summary": "Baseline mechanism pinned from topology-geometry-course-concepts-research (boundary_constraint).",
+      "falsification_note": "If a continuous self-map on a closed, hole-free disk moves every single point away from its start without tearing—or if cutting a hole in the disk still prevents a rotation from moving every point—then the topological boundary obstruction explanation breaks."
+    },
+    {
+      "signal_id": "sig:sparse-equation-discovery-sindy:001",
+      "trend_slug": "sparse-equation-discovery-sindy",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "eigensteve-concepts-research/analysis/deep/sindy.json",
+      "source_sha256": "ab9814673dc6f37f3bf0e6095499b1409b149fc6fca0945e8f50fb4d20d69e91",
+      "summary": "Baseline mechanism pinned from eigensteve-concepts-research (information).",
+      "falsification_note": "If adding realistic sensor noise or omitting a required nonlinear term from the candidate library causes sparse regression to drop true terms or select fake ones—even when training error stays small—then sparse library recovery fails without cleaner rates or a better library."
+    },
+    {
+      "signal_id": "sig:curvature-invariants-physical-models:001",
+      "trend_slug": "curvature-invariants-physical-models",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "gravity-light-course-concepts-research/analysis/deep/curvature-geodesic-deviation.json",
+      "source_sha256": "21034f6b72b0935fec5d5319653bdd41da60093b737aa150ca965c88b812f4ed",
+      "summary": "Baseline mechanism pinned from gravity-light-course-concepts-research (information).",
+      "falsification_note": "If two neighboring straightest paths on a curved sphere keep a constant separation regardless of latitude—or if a uniform field produces nonzero relative convergence between side-by-side falling objects—then the geodesic-deviation measure of curvature is falsified."
+    },
+    {
+      "signal_id": "sig:automated-conjecture-verification:001",
+      "trend_slug": "automated-conjecture-verification",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "topology-geometry-course-concepts-research/analysis/deep/poincare-hopf.json",
+      "source_sha256": "e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a",
+      "summary": "Baseline mechanism pinned from topology-geometry-course-concepts-research (boundary_constraint).",
+      "falsification_note": "If a smooth tangent arrow field on a closed sphere has zero stagnation points everywhere—or if the signed winding counts around all isolated zeros sum to any integer other than 2—then the Poincare-Hopf invariant bookkeeping law is refuted."
+    }
+  ]
+}

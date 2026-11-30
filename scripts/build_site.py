@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Phase 4: Build the static Signal Desk editorial site into site/."""
+"""Phase 4 (v2): Build the full Frontier Signal Desk v2 static site into site/."""
 from __future__ import annotations
 
 import html
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
+
+from labs_bundle import LAB_META, LABS_JS, THEME_TO_LAB, lab_container_html
+from signal_cli import compute_trend_status
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 TRENDS_DIR = ROOT / "analysis" / "trends"
+BETS_DIR = ROOT / "analysis" / "bets"
 
 LIMIT_LABELS = {
     "information": "Information",
@@ -51,155 +55,95 @@ a:hover { text-decoration: underline; }
   background: var(--espresso-deep);
   color: var(--cream);
   border-bottom: 1px solid rgba(255,255,255,0.12);
-  padding: 0.9rem 1.5rem;
+  padding: 0.85rem 1.4rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.8rem;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 .brand { font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; color: var(--cream); }
-.nav { display: flex; gap: 1.2rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .nav a { color: #e8ddd0; }
 .nav a.active { color: #fff; font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
-.hero {
-  background: var(--espresso);
-  color: var(--cream);
-  padding: 2.8rem 1.5rem 2.4rem;
-}
-.hero-inner, .wrap { max-width: 1140px; margin: 0 auto; }
+.hero { background: var(--espresso); color: var(--cream); padding: 2.5rem 1.5rem 2.1rem; }
+.hero-inner, .wrap { max-width: 1160px; margin: 0 auto; }
 .eyebrow {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #d6b89c;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.45rem;
 }
 .card .eyebrow, .panel .eyebrow { color: var(--muted); }
-h1 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.18; margin: 0 0 0.9rem; font-weight: 600; }
-h2 { font-size: 1.45rem; margin: 2rem 0 0.6rem; color: var(--espresso); }
-h3 { font-size: 1.12rem; margin: 0.6rem 0 0.4rem; color: var(--espresso); }
-.lede { max-width: 72ch; color: #e8ddd0; font-size: 1.05rem; margin: 0 0 1.4rem; }
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.8rem;
-  margin-top: 1.4rem;
-}
+h1 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.18; margin: 0 0 0.8rem; font-weight: 600; }
+h2 { font-size: 1.4rem; margin: 1.8rem 0 0.6rem; color: var(--espresso); }
+h3 { font-size: 1.1rem; margin: 0.6rem 0 0.4rem; color: var(--espresso); }
+.lede { max-width: 74ch; color: #e8ddd0; font-size: 1.02rem; margin: 0 0 1.2rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-top: 1.2rem; }
 .stat {
   background: rgba(255,255,255,0.07);
   border: 1px solid rgba(255,255,255,0.14);
   border-radius: 6px;
-  padding: 0.85rem 1rem;
+  padding: 0.8rem 0.95rem;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-.stat strong { display: block; font-size: 1.45rem; color: #fff; }
-.stat span { font-size: 0.8rem; color: #d6c8bc; }
-main.wrap { padding: 2rem 1.5rem 3.5rem; }
+.stat strong { display: block; font-size: 1.38rem; color: #fff; }
+.stat span { font-size: 0.78rem; color: #d6c8bc; }
+main.wrap { padding: 1.8rem 1.5rem 3.5rem; }
 .banner {
   background: var(--amber-soft);
   border-left: 4px solid var(--amber);
   padding: 0.85rem 1rem;
   border-radius: 4px;
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.4rem;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0 0 1.6rem;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-.pill {
+.filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 1.4rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.pill, button.btn {
   background: var(--paper);
   border: 1px solid var(--border);
   color: var(--ink);
-  padding: 0.35rem 0.75rem;
+  padding: 0.38rem 0.8rem;
   border-radius: 999px;
   font-size: 0.8rem;
   cursor: pointer;
-}
-.pill.active { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 1rem;
-}
-.card, .panel {
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1.15rem 1.25rem;
-}
-.panel { margin-bottom: 1.2rem; }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.6rem 0 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-.chip {
-  display: inline-block;
-  font-size: 0.75rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 4px;
-  background: var(--sand);
-  color: var(--ink);
-}
+.pill.active, button.btn.primary { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+button.btn { border-radius: 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1rem; }
+.card, .panel { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1.2rem; }
+.panel { margin-bottom: 1.2rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.55rem 0 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.chip { display: inline-block; font-size: 0.74rem; padding: 0.2rem 0.55rem; border-radius: 4px; background: var(--sand); color: var(--ink); }
 .chip.limit { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
 .chip.maturity { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.lens-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 0.9rem;
-  margin: 1rem 0;
-}
-.lens {
-  background: var(--cream);
+.chip.warn { background: var(--amber-soft); color: var(--amber); font-weight: 600; }
+.lens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin: 0.9rem 0; }
+.lens { background: var(--cream); border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem 1rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--border); font-size: 0.88rem; }
+th, td { border-bottom: 1px solid var(--border); padding: 0.7rem 0.75rem; text-align: left; vertical-align: top; }
+th { background: var(--sand); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.83em; background: var(--sand); border-radius: 3px; }
+code { padding: 0.1rem 0.3rem; }
+pre { padding: 0.75rem 0.9rem; overflow-x: auto; }
+textarea, select, input[type="text"] {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.6rem;
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 0.9rem 1rem;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
   background: var(--paper);
-  border: 1px solid var(--border);
-  font-size: 0.9rem;
+  color: var(--ink);
 }
-th, td {
-  border-bottom: 1px solid var(--border);
-  padding: 0.75rem 0.8rem;
-  text-align: left;
-  vertical-align: top;
-}
-th {
-  background: var(--sand);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.84em;
-  background: var(--sand);
-  padding: 0.1rem 0.3rem;
-  border-radius: 3px;
-}
-footer {
-  border-top: 1px solid var(--border);
-  padding: 1.5rem;
-  text-align: center;
-  color: var(--muted);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.82rem;
-}
+textarea { width: 100%; min-height: 76px; }
+.lab-readout { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.86rem; background: var(--sand); padding: 0.65rem 0.85rem; border-radius: 6px; margin-top: 0.7rem; }
+footer { border-top: 1px solid var(--border); padding: 1.4rem; text-align: center; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.8rem; }
 .hidden { display: none !important; }
 """
 
@@ -208,54 +152,61 @@ def esc(val: str) -> str:
     return html.escape(str(val), quote=True)
 
 
-def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 0) -> str:
+def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 0, extra_js: str = "") -> str:
     prefix = "../" * depth
     nav_items = [
-        ("index", f"{prefix}index.html", "Themes & Trends"),
-        ("matrix", f"{prefix}matrix.html", "3-Lens Gap Matrix"),
-        ("bridge", f"{prefix}course-bridge.html", "10-Repo Course Bridge"),
+        ("index", f"{prefix}index.html", "Themes"),
+        ("matrix", f"{prefix}matrix.html", "3-Lens Matrix"),
+        ("labs", f"{prefix}labs.html", "Zero-GPU Labs"),
+        ("workbench", f"{prefix}workbench.html", "Review Workbench"),
+        ("watchlist", f"{prefix}watchlist.html", "Watchlist"),
+        ("opportunities", f"{prefix}opportunities.html", "Collision Bets"),
+        ("digest", f"{prefix}digest.html", "Digest"),
+        ("bridge", f"{prefix}course-bridge.html", "10-Repo Bridge"),
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
         for key, href, label in nav_items
     )
+    js_line = f'\n  <script src="{prefix}{extra_js}"></script>' if extra_js else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{esc(title)} · Frontier Signal Atlas</title>
+  <title>{esc(title)} · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="{prefix}style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{prefix}index.html">Frontier Signal Atlas</a>
+    <a class="brand" href="{prefix}index.html">Frontier Signal Desk v2</a>
     <nav class="nav">{nav_html}</nav>
   </header>
   <section class="hero"><div class="hero-inner">{hero_html}</div></section>
   <main class="wrap">{main_html}</main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>{js_line}
 </body>
 </html>
 """
 
 
-def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict) -> str:
-    hero = f"""<p class="eyebrow">Academia · Industrial Labs · Production Industry · 10 First-Principles Courses</p>
-<h1>Frontier Signal Atlas: Themes, Subthemes &amp; Live Trends</h1>
-<p class="lede">Every major AI, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—and traced down to one of six fundamental limits and the exact course foundations that explain it.</p>
+def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list[dict], signals: list[dict]) -> str:
+    hero = f"""<p class="eyebrow">Academia · Industrial Labs · Industry · 10 First-Principles Courses</p>
+<h1>Frontier Signal Desk v2: Themes, Subthemes &amp; Decision Engine</h1>
+<p class="lede">Every major AI, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
 <div class="stats">
-  <div class="stat"><strong>{len(taxonomy['themes'])}</strong><span>Cross-cutting themes</span></div>
-  <div class="stat"><strong>{len(trends)}</strong><span>3-Lens trend briefs</span></div>
-  <div class="stat"><strong>{graph['repo_count']}</strong><span>Course repos bridged</span></div>
-  <div class="stat"><strong>{graph['total_packets']}</strong><span>First-principles packets</span></div>
+  <div class="stat"><strong>{len(taxonomy['themes'])} / {len(trends)}</strong><span>Themes &amp; 3-lens trends</span></div>
+  <div class="stat"><strong>{graph['repo_count']} / {graph['total_packets']}</strong><span>Course repos &amp; packets</span></div>
+  <div class="stat"><strong>{len(LAB_META)}</strong><span>Zero-GPU interactive labs</span></div>
+  <div class="stat"><strong>{len(bets)}</strong><span>Collision bet memos</span></div>
+  <div class="stat"><strong>{len(signals)}</strong><span>Pinned ledger signals</span></div>
 </div>"""
 
     filter_pills = ['<button class="pill active" data-limit="all">All limits</button>'] + [
         f'<button class="pill" data-limit="{k}">{esc(v)}</button>' for k, v in LIMIT_LABELS.items()
     ]
     sections = [
-        '<div class="banner"><strong>Review Gate:</strong> All 18 Wave-1 trend briefs are pinned to inspected course sources with verified SHA-256 digests and remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) pending human Meaning Review.</div>',
+        '<div class="banner"><strong>Review Gate:</strong> All 18 trend briefs and 6 bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>',
         f'<div class="filters" id="limit-filters">{"".join(filter_pills)}</div>',
     ]
 
@@ -273,7 +224,7 @@ def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict) -> str:
   <div class="chips">
     <span class="chip limit">{esc(LIMIT_LABELS.get(lim, lim))}</span>
     <span class="chip maturity">{esc(t['maturity'])}</span>
-    <a class="chip" href="trends/{esc(sub['slug'])}.html">Open 3-lens brief →</a>
+    <a class="chip" href="trends/{esc(sub['slug'])}.html">Open 3-lens brief + lab →</a>
   </div>
 </article>""")
         sections.append(f"""<section class="theme-block" id="{esc(theme['id'])}">
@@ -300,7 +251,7 @@ document.querySelectorAll('#limit-filters .pill').forEach(btn => {
 def build_matrix(taxonomy: dict, trends: dict[str, dict]) -> str:
     hero = """<p class="eyebrow">Triangulation View</p>
 <h1>Academia vs. Industrial Lab vs. Industry Gap Matrix</h1>
-<p class="lede">Compare what theorems and benchmarks establish, what labs are scaling, where production systems hit walls, and what observable test would falsify each trend.</p>"""
+<p class="lede">Compare what theorems establish, what labs are scaling, where production systems hit walls, and what observable test would falsify each trend.</p>"""
     rows = []
     for theme in taxonomy["themes"]:
         for sub in theme["subthemes"]:
@@ -315,13 +266,284 @@ def build_matrix(taxonomy: dict, trends: dict[str, dict]) -> str:
   <td>{esc(tl['gap_diagnosis'])}</td>
   <td>{esc(wl['disproof_test'])}</td>
 </tr>""")
-    table = f"""<table>
+    table = f"""<div class="table-wrap"><table>
   <thead>
     <tr><th>Trend &amp; Limit</th><th>Academia</th><th>Industrial Lab</th><th>Industry Reality</th><th>Gap Diagnosis</th><th>Disproof / Plateau Test</th></tr>
   </thead>
   <tbody>{"".join(rows)}</tbody>
-</table>"""
+</table></div>"""
     return shell("3-Lens Gap Matrix", "matrix", hero, table, depth=0)
+
+
+def build_labs_page() -> str:
+    hero = """<p class="eyebrow">Interactive Verification · Pure JS + SVG · Zero GPU</p>
+<h1>Zero-GPU Interactive Micro-Labs</h1>
+<p class="lede">Drag a single slider to trigger each theme's <code>answer_changing_condition</code> and <code>disproof_test</code> live in your browser.</p>"""
+    body = "\n".join(lab_container_html(m[0]) for m in LAB_META)
+    return shell("Zero-GPU Labs", "labs", hero, body, depth=0, extra_js="labs.js")
+
+
+def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict) -> str:
+    hero = """<p class="eyebrow">Recall-First Mastery &amp; Human Meaning Review</p>
+<h1>Meaning-Review Workbench &amp; Spaced-Revisit Queue</h1>
+<p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p>"""
+
+    cards = []
+    for theme in taxonomy["themes"]:
+        for sub in theme["subthemes"]:
+            t = trends[sub["slug"]]
+            l1 = t["mml"]["layer_1"]
+            l2 = t["mml"]["layer_2"]
+            pid = t["id"]
+            cards.append(f"""<article class="panel wb-card" data-pid="{esc(pid)}" data-slug="{esc(sub['slug'])}">
+  <p class="eyebrow">{esc(theme['title'])} · <code>{esc(pid)}</code></p>
+  <h3><a href="trends/{esc(sub['slug'])}.html">{esc(t['title'])}</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> {esc(l1['question_and_purpose'])}</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> {esc(l2['transfer']['prompt'])}</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> {esc(l2['transfer']['rubric']['strong'])}</p>
+      <p><strong>Partial:</strong> {esc(l2['transfer']['rubric']['partial'])}</p>
+      <p><strong>Misconception:</strong> {esc(l2['transfer']['rubric']['misconception'])}</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article>""")
+
+    main = f"""<section class="panel" id="wb-summary">
+  <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / {len(trends)}</strong> · Committed in repo ledger: <strong>{len(review_ledger.get('entries', []))}</strong></p>
+  <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
+    <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
+    <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
+  </div>
+  <div id="wb-queue" style="margin-top:0.8rem"></div>
+</section>
+{"".join(cards)}
+<script>
+(function () {{
+  const KEY = 'fsa_v2_reviews';
+  const DAYS = {{ strong: 45, partial: 14, misconception: 3 }};
+  let store = {{}};
+  try {{ store = JSON.parse(localStorage.getItem(KEY) || '{{}}'); }} catch (e) {{ store = {{}}; }}
+
+  function refreshSummary() {{
+    const entries = Object.values(store);
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${{entries.length}} / {len(trends)}</strong> · Committed in repo ledger: <strong>{len(review_ledger.get('entries', []))}</strong>`;
+    const q = document.getElementById('wb-queue');
+    if (!entries.length) {{ q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }}
+    q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${{e.packet_id}}</code> — <strong>${{e.decision}}</strong> (${{e.self_grade}}), next revisit <code>${{e.next_revisit_utc.slice(0,10)}}</code></li>`).join('') + '</ul>';
+  }}
+
+  document.querySelectorAll('.wb-card').forEach(card => {{
+    const pid = card.dataset.pid;
+    const unlockBtn = card.querySelector('.wb-unlock');
+    const stage2 = card.querySelector('.wb-stage2');
+    const saveBtn = card.querySelector('.wb-save');
+    const cliPre = card.querySelector('.wb-cli');
+    const badge = card.querySelector('.wb-status');
+
+    function applySaved(rec) {{
+      stage2.classList.remove('hidden');
+      badge.textContent = `${{rec.decision}} (${{rec.self_grade}})`;
+      badge.className = 'chip limit wb-status';
+      cliPre.classList.remove('hidden');
+      cliPre.textContent = `python3 scripts/review_ledger.py record --id "${{rec.packet_id}}" --decision ${{rec.decision}} --grade ${{rec.self_grade}} --note "${{rec.reviewer_note.replace(/"/g, "'")}}"`;
+    }}
+    if (store[pid]) applySaved(store[pid]);
+
+    unlockBtn.addEventListener('click', () => {{
+      stage2.classList.remove('hidden');
+      unlockBtn.textContent = 'Rubric Unlocked';
+    }});
+    saveBtn.addEventListener('click', () => {{
+      const grade = card.querySelector('.wb-grade').value;
+      const decision = card.querySelector('.wb-decision').value;
+      const note = (card.querySelector('.wb-note').value || 'Reviewed via Workbench').trim();
+      const now = new Date();
+      const next = new Date(now.getTime() + DAYS[grade] * 86400000);
+      const rec = {{
+        packet_id: pid,
+        decision,
+        self_grade: grade,
+        reviewer_note: note,
+        timestamp_utc: now.toISOString(),
+        next_revisit_utc: next.toISOString(),
+      }};
+      store[pid] = rec;
+      try {{ localStorage.setItem(KEY, JSON.stringify(store)); }} catch (e) {{}}
+      applySaved(rec);
+      refreshSummary();
+    }});
+  }});
+
+  document.getElementById('wb-export').addEventListener('click', () => {{
+    const blob = new Blob([JSON.stringify({{ version: '1.0', entries: Object.values(store) }}, null, 2)], {{ type: 'application/json' }});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'review-ledger-export.json';
+    a.click();
+  }});
+  document.getElementById('wb-clear').addEventListener('click', () => {{
+    store = {{}};
+    try {{ localStorage.removeItem(KEY); }} catch (e) {{}}
+    location.reload();
+  }});
+  refreshSummary();
+}})();
+</script>"""
+    return shell("Meaning-Review Workbench", "workbench", hero, main, depth=0)
+
+
+def build_watchlist(taxonomy: dict, trends: dict[str, dict], signal_data: dict) -> str:
+    signals = signal_data["signals"]
+    status_by_slug = compute_trend_status(signals)
+    by_slug: dict[str, list[dict]] = defaultdict(list)
+    for s in signals:
+        by_slug[s["trend_slug"]].append(s)
+
+    hero = f"""<p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
+<h1>Watchlist &amp; Signal Ledger ({len(signals)} Pinned Signals)</h1>
+<p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code>.</p>"""
+
+    mat_pills = ['<button class="pill active" data-mat="all">All maturities</button>'] + [
+        f'<button class="pill" data-mat="{m}">{m}</button>' for m in ["emerging", "inflecting", "deploying", "bottlenecked"]
+    ]
+    cards = []
+    for theme in taxonomy["themes"]:
+        for sub in theme["subthemes"]:
+            slug = sub["slug"]
+            t = trends[slug]
+            st = status_by_slug[slug]
+            items = "".join(
+                f'<li><code>{esc(s["date"])}</code> · <strong>{esc(s["direction"])}</strong> ({esc(s["institution_type"])}) — {esc(s["summary"])} <code>sha256:{esc(s["source_sha256"][:8])}</code></li>'
+                for s in by_slug[slug]
+            )
+            cards.append(f"""<article class="panel watch-card" data-mat="{esc(t['maturity'])}">
+  <p class="eyebrow">{esc(theme['title'])} · Drift: <code>{esc(st['drift_status'])}</code> · Maturity: <code>{esc(t['maturity'])}</code></p>
+  <h3><a href="trends/{esc(slug)}.html">{esc(t['title'])}</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> {esc(t['why_ladder']['disproof_test'])}</p>
+  <ul>{items}</ul>
+</article>""")
+
+    cli_help = """<section class="panel"><p class="eyebrow">Append a New Live Signal</p><pre>python3 scripts/signal_cli.py add --trend rlvr-verifiable-reasoning --institution academia --direction strengthens --source "https://arxiv.org/abs/..." --sha256 "&lt;digest&gt;" --summary "Key result" --note "Effect on disproof test"</pre></section>"""
+    script = """<script>
+document.querySelectorAll('#mat-filters .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#mat-filters .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const m = btn.dataset.mat;
+    document.querySelectorAll('.watch-card').forEach(c => {
+      c.classList.toggle('hidden', m !== 'all' && c.dataset.mat !== m);
+    });
+  });
+});
+</script>"""
+    main = f'<div class="filters" id="mat-filters">{"".join(mat_pills)}</div>{cli_help}{"".join(cards)}{script}'
+    return shell("Watchlist & Signal Ledger", "watchlist", hero, main, depth=0)
+
+
+def build_opportunities(bets: list[dict], trends: dict[str, dict]) -> str:
+    hero = f"""<p class="eyebrow">White-Space Collision Radar</p>
+<h1>6×6 Fundamental-Limit Collisions &amp; Bet Memos ({len(bets)} Bets)</h1>
+<p class="lede">Where two fundamental limits collide across your 10 course repos, conventional single-field teams miss the interaction. Each bet memo defines the bounding course theorems, a 2-week prototype, and explicit kill criteria.</p>"""
+
+    lim_keys = list(LIMIT_LABELS.keys())
+    pair_map: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for b in bets:
+        a, c = b["colliding_limits"]
+        pair_map[(a, c)].append(b)
+        pair_map[(c, a)].append(b)
+
+    header = "<tr><th>Limit × Limit</th>" + "".join(f"<th>{esc(LIMIT_LABELS[k])}</th>" for k in lim_keys) + "</tr>"
+    matrix_rows = []
+    for r in lim_keys:
+        tds = [f"<th>{esc(LIMIT_LABELS[r])}</th>"]
+        for c in lim_keys:
+            if r == c:
+                tds.append("<td>—</td>")
+            elif pair_map.get((r, c)):
+                links = "<br/>".join(f'<a href="#{esc(b["slug"])}">{esc(b["slug"])}</a>' for b in pair_map[(r, c)])
+                tds.append(f'<td style="background:#e3f0ef">{links}</td>')
+            else:
+                tds.append('<td style="color:#998b7d">open</td>')
+        matrix_rows.append("<tr>" + "".join(tds) + "</tr>")
+
+    bet_cards = []
+    for b in bets:
+        bounds = "".join(
+            f'<li><code>{esc(m["repo"])}</code> — <strong>{esc(m["mechanism"])}</strong>: {esc(m["bound"])}</li>'
+            for m in b["course_theorems_bounding_it"]
+        )
+        tlinks = "".join(
+            f'<a class="chip" href="trends/{esc(slug)}.html">{esc(trends[slug]["title"])}</a>'
+            for slug in b["related_trends"]
+            if slug in trends
+        )
+        bet_cards.append(f"""<article class="panel" id="{esc(b['slug'])}">
+  <p class="eyebrow">Collision Bet · <code>{esc(b['colliding_limits'][0])}</code> × <code>{esc(b['colliding_limits'][1])}</code> · <code>{esc(b['review_status'])}</code></p>
+  <h3>{esc(b['title'])}</h3>
+  <p><strong>Hypothesis:</strong> {esc(b['hypothesis'])}</p>
+  <p><strong>Why white space:</strong> {esc(b['why_unexplored_white_space'])}</p>
+  <h4>Bounding Course Mechanisms</h4>
+  <ul>{bounds}</ul>
+  <p><strong>2-Week Falsifiable Prototype:</strong> {esc(b['two_week_prototype'])}</p>
+  <p><strong>Kill Criteria:</strong> {esc(b['kill_criteria'])}</p>
+  <div class="chips">{tlinks}</div>
+</article>""")
+
+    main = f'<h2>6×6 Limit-Collision Matrix</h2><div class="table-wrap"><table><thead>{header}</thead><tbody>{"".join(matrix_rows)}</tbody></table></div><h2>Research &amp; Product Bet Memos</h2>{"".join(bet_cards)}'
+    return shell("Collision Bets", "opportunities", hero, main, depth=0)
+
+
+def build_digest(taxonomy: dict, trends: dict[str, dict], signal_data: dict, review_ledger: dict, bets: list[dict]) -> str:
+    mat_counts = Counter(t["maturity"] for t in trends.values())
+    lim_counts = Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values())
+    hero = """<p class="eyebrow">Executive Snapshot</p>
+<h1>Signal Desk Digest</h1>
+<p class="lede">Portfolio-level view of maturity stages, fundamental-limit concentration, review-gate completion, and active falsification bottlenecks.</p>"""
+    bottlenecks = [t for t in trends.values() if t["maturity"] == "bottlenecked"]
+    bn_lis = "".join(
+        f'<li><a href="trends/{esc(t["slug"])}.html"><strong>{esc(t["title"])}</strong></a> — {esc(t["three_lenses"]["gap_diagnosis"])}</li>'
+        for t in bottlenecks
+    )
+    mat_lis = "".join(f"<li><strong>{esc(k)}</strong>: {v} trends</li>" for k, v in sorted(mat_counts.items()))
+    lim_lis = "".join(f"<li><strong>{esc(LIMIT_LABELS.get(k, k))}</strong>: {v} trends</li>" for k, v in lim_counts.most_common())
+    main = f"""<div class="grid">
+  <section class="card"><h3>Maturity Breakdown</h3><ul>{mat_lis}</ul></section>
+  <section class="card"><h3>Fundamental-Limit Concentration</h3><ul>{lim_lis}</ul></section>
+  <section class="card"><h3>Governance &amp; Coverage</h3><ul>
+    <li>Trends pinned: <strong>{len(trends)}/18</strong></li>
+    <li>Live signals recorded: <strong>{len(signal_data['signals'])}</strong></li>
+    <li>Human reviews committed: <strong>{len(review_ledger.get('entries', []))}</strong></li>
+    <li>Collision bet memos: <strong>{len(bets)}</strong></li>
+  </ul></section>
+</div>
+<section class="panel" style="margin-top:1.2rem">
+  <h2>Active Bottlenecked Trends ({len(bottlenecks)})</h2>
+  <ul>{bn_lis}</ul>
+</section>"""
+    return shell("Signal Digest", "digest", hero, main, depth=0)
 
 
 def build_course_bridge(graph: dict) -> str:
@@ -350,13 +572,15 @@ def build_course_bridge(graph: dict) -> str:
     return shell("10-Repo Course Bridge", "bridge", hero, main, depth=0)
 
 
-def build_trend_page(theme: dict, t: dict) -> str:
+def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:
     tl = t["three_lenses"]
     wl = t["why_ladder"]
     l1 = t["mml"]["layer_1"]
     l2 = t["mml"]["layer_2"]
     l3 = t["mml"]["layer_3"]
     lim = wl["fundamental_limit"]
+    lab_id = THEME_TO_LAB.get(theme["id"])
+    lab_html = lab_container_html(lab_id) if lab_id else ""
 
     hero = f"""<p class="eyebrow">{esc(theme['title'])} · {esc(LIMIT_LABELS.get(lim, lim))} · {esc(t['maturity'])}</p>
 <h1>{esc(t['title'])}</h1>
@@ -371,8 +595,12 @@ def build_trend_page(theme: dict, t: dict) -> str:
         f'<li><a href="https://github.com/mehtama1234/{esc(a["repo"])}/blob/HEAD/{esc(a["path"])}" target="_blank" rel="noopener"><code>{esc(a["repo"])}/{esc(a["path"])}</code></a> — {esc(a["why"])}</li>'
         for a in l3["course_anchors"]
     )
+    sig_rows = "".join(
+        f'<li><code>{esc(s["date"])}</code> · <strong>{esc(s["direction"])}</strong> ({esc(s["institution_type"])}) — {esc(s["summary"])}</li>'
+        for s in trend_signals
+    )
 
-    main = f"""<div class="banner"><strong>Review Gate:</strong> <code>{esc(t['review_status'])}</code> · <code>claims_allowed: {str(t['claims_allowed']).lower()}</code> · Pinned source: <code>{esc(t['source_repo'])}/{esc(t['source_path'])}</code> (<code>sha256: {esc(t['source_sha256'][:12])}…</code>, {esc(t['inspection_scope'])})</div>
+    main = f"""<div class="banner"><strong>Review Gate:</strong> <code>{esc(t['review_status'])}</code> · <code>claims_allowed: {str(t['claims_allowed']).lower()}</code> · Pinned source: <code>{esc(t['source_repo'])}/{esc(t['source_path'])}</code> (<code>sha256: {esc(t['source_sha256'][:12])}…</code>, {esc(t['inspection_scope'])}) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -384,6 +612,8 @@ def build_trend_page(theme: dict, t: dict) -> str:
   </div>
   <p><strong>Gap diagnosis:</strong> {esc(tl['gap_diagnosis'])}</p>
 </section>
+
+{lab_html}
 
 <section class="panel">
   <p class="eyebrow">5-Rung Why-Ladder</p>
@@ -413,35 +643,57 @@ def build_trend_page(theme: dict, t: dict) -> str:
     <li><strong>Misconception:</strong> {esc(l2['transfer']['rubric']['misconception'])}</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody>{terms}</tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody>{terms}</tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul>{anchors}</ul>
   <p><strong>Scope limits:</strong> {esc(l3['evidence']['scope_limits'])}</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul>{sig_rows}</ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section>"""
-    return shell(t["title"], "index", hero, main, depth=1)
+    return shell(t["title"], "index", hero, main, depth=1, extra_js="labs.js")
 
 
 def main() -> int:
     taxonomy = json.loads((ROOT / "data" / "taxonomy.json").read_text(encoding="utf-8"))
     graph = json.loads((ROOT / "data" / "course-graph.json").read_text(encoding="utf-8"))
+    signal_data = json.loads((ROOT / "data" / "signal-ledger.json").read_text(encoding="utf-8"))
+    review_ledger = json.loads((ROOT / "data" / "review-ledger.json").read_text(encoding="utf-8"))
+    bets = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(BETS_DIR.glob("*.json"))]
+
     trends: dict[str, dict] = {}
     for theme in taxonomy["themes"]:
         for sub in theme["subthemes"]:
             p = TRENDS_DIR / f"{sub['slug']}.json"
             trends[sub["slug"]] = json.loads(p.read_text(encoding="utf-8"))
 
+    by_slug_sigs: dict[str, list[dict]] = defaultdict(list)
+    for s in signal_data["signals"]:
+        by_slug_sigs[s["trend_slug"]].append(s)
+
     SITE.mkdir(parents=True, exist_ok=True)
     (SITE / "trends").mkdir(parents=True, exist_ok=True)
     (SITE / "style.css").write_text(STYLE_CSS, encoding="utf-8")
-    (SITE / "index.html").write_text(build_index(taxonomy, trends, graph), encoding="utf-8")
+    (SITE / "labs.js").write_text(LABS_JS, encoding="utf-8")
+    (SITE / "index.html").write_text(build_index(taxonomy, trends, graph, bets, signal_data["signals"]), encoding="utf-8")
     (SITE / "matrix.html").write_text(build_matrix(taxonomy, trends), encoding="utf-8")
+    (SITE / "labs.html").write_text(build_labs_page(), encoding="utf-8")
+    (SITE / "workbench.html").write_text(build_workbench(taxonomy, trends, review_ledger), encoding="utf-8")
+    (SITE / "watchlist.html").write_text(build_watchlist(taxonomy, trends, signal_data), encoding="utf-8")
+    (SITE / "opportunities.html").write_text(build_opportunities(bets, trends), encoding="utf-8")
+    (SITE / "digest.html").write_text(build_digest(taxonomy, trends, signal_data, review_ledger, bets), encoding="utf-8")
     (SITE / "course-bridge.html").write_text(build_course_bridge(graph), encoding="utf-8")
     for theme in taxonomy["themes"]:
         for sub in theme["subthemes"]:
-            (SITE / "trends" / f"{sub['slug']}.html").write_text(
-                build_trend_page(theme, trends[sub["slug"]]), encoding="utf-8"
+            slug = sub["slug"]
+            (SITE / "trends" / f"{slug}.html").write_text(
+                build_trend_page(theme, trends[slug], by_slug_sigs[slug]), encoding="utf-8"
             )
-    print(f"built Signal Desk site -> {SITE} (3 hub pages + {len(trends)} trend pages)")
+    print(f"built Signal Desk v2 site -> {SITE} (8 hub pages + {len(trends)} trend pages + 6 Zero-GPU labs)")
     return 0
 
 

@@ -1,0 +1,36 @@
+{
+  "id": "bet:verifiable-multi-agent-markets",
+  "slug": "verifiable-multi-agent-markets",
+  "title": "Incentive-Compatible Verifier Markets for Multi-Agent Tool & Compute Routing",
+  "colliding_limits": [
+    "incentive_or_proxy_gap",
+    "feedback_or_delay"
+  ],
+  "themes_bridged": [
+    "test_time_compute_and_self_improvement",
+    "strategic_agents_and_market_mechanisms"
+  ],
+  "related_trends": [
+    "verifier-proxy-hacking",
+    "agentic-auctions-compute-markets",
+    "repeated-trust-reputation-collusion"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Pairing verifiable execution receipts with repeated-game reputation and Vickrey-style pricing reduces proxy gaming in multi-agent task markets more effectively than static reward models alone.",
+  "why_unexplored_white_space": "RLVR teams treat verifiers as single-agent oracles, while mechanism-design teams assume static bidder utilities; when autonomous agents both bid for compute and generate outputs checked by imperfect verifiers, strategic gaming compounds across rounds.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "mit-game-theory-concepts-research",
+      "mechanism": "Second-price truthfulness & Folk Theorem patience threshold",
+      "bound": "Truthful reporting requires private-value quasi-linear rules; repeated cooperation fails whenever agents can reset identities faster than punishment arrives."
+    },
+    {
+      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
+      "mechanism": "Verifier selection gap",
+      "bound": "Any proxy score with non-zero false-positive rate degrades under aggressive best-of-N optimization."
+    }
+  ],
+  "two_week_prototype": "Simulate 8 heterogeneous solver agents bidding for verification budget on a deterministic code/math benchmark with an imperfect fast checker plus a costly exact audit; compare flat pricing vs. second-price audit-backed scoring over 500 rounds.",
+  "kill_criteria": "Kill the bet if audit-backed pricing fails to lower verifier false-positive selection rates relative to unpriced best-of-N at equal total compute cost."
+}

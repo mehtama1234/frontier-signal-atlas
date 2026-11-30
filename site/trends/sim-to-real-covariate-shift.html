@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Compounding Error &amp; Distribution Shift in Imitation Learning · Frontier Signal Atlas</title>
+  <title>Compounding Error &amp; Distribution Shift in Imitation Learning · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Sample Support · bottlenecked</p>
 <h1>Compounding Error &amp; Distribution Shift in Imitation Learning</h1>
 <p class="lede">Why does a robot that copies an expert almost perfectly on recorded examples still drift off course and crash when left on its own?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md</code> (<code>sha256: 2674bf29e29a…</code>, complete_source_read)</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md</code> (<code>sha256: 2674bf29e29a…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -25,6 +25,15 @@
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Warehouse and autonomous-driving deployments hit a stubborn long-tail bottleneck where collecting more flawless teleoperation runs barely reduces rare drift failures, forcing fleets to invest heavily in human-in-the-loop takeover logging and corrective shadow testing.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate coverage of off-track recovery states, which remains costly and dangerous to gather at scale in physical environments.</p>
+</section>
+
+<section class="panel lab-box" id="lab-mpc-shift" data-lab="lab-mpc-shift">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 3 · Receding-Horizon MPC vs. Open-Loop Covariate Shift</h3>
+  <p>Dial disturbance / model mismatch σ and MPC lookahead H. Watch open-loop imitation drift quadratically off-track while closed-loop MPC recovers — unless H is too short to stop before the boundary.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
@@ -55,11 +64,19 @@
     <li><strong>Misconception:</strong> Claims 500 more clean walks will make the model accurate enough to never drift, ignoring that even tiny per-step errors compound quadratically once the drone leaves the expert&#x27;s state support.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Covariate Shift in Imitation</code></td><td>The learner visits off-path states that the expert never showed</td><td>Divergence between the expert&#x27;s state trajectory distribution p_expert and the learner&#x27;s induced rollout distribution p_learner, causing errors to scale as O(epsilon * T^2) rather than O(epsilon * T).</td></tr><tr><td><code>DAgger (Dataset Aggregation)</code></td><td>Asking the expert how to recover from the spots the learner actually drifted into</td><td>Iteratively rolls out the current policy, queries the expert to label the visited learner states, aggregates the pairs, and retrains to align training support with rollout states.</td></tr><tr><td><code>Multimodal Action Collapse</code></td><td>Averaging left and right turns straight into the obstacle</td><td>Occurs when squared-error regression fits a single mean to a multi-peaked expert action distribution, requiring mixture, autoregressive, or diffusion/flow-matching policy heads.</td></tr></tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Covariate Shift in Imitation</code></td><td>The learner visits off-path states that the expert never showed</td><td>Divergence between the expert&#x27;s state trajectory distribution p_expert and the learner&#x27;s induced rollout distribution p_learner, causing errors to scale as O(epsilon * T^2) rather than O(epsilon * T).</td></tr><tr><td><code>DAgger (Dataset Aggregation)</code></td><td>Asking the expert how to recover from the spots the learner actually drifted into</td><td>Iteratively rolls out the current policy, queries the expert to label the visited learner states, aggregates the pairs, and retrains to align training support with rollout states.</td></tr><tr><td><code>Multimodal Action Collapse</code></td><td>Averaging left and right turns straight into the obstacle</td><td>Occurs when squared-error regression fits a single mean to a multi-peaked expert action distribution, requiring mixture, autoregressive, or diffusion/flow-matching policy heads.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/15.md" target="_blank" rel="noopener"><code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md</code></a> — Diagnoses covariate shift and multimodal collapse in behavior cloning, details DAgger and multi-camera recovery augmentation, and surveys distributional policies and goal conditioning.</li></ul>
   <p><strong>Scope limits:</strong> Anchor AA203 Lecture 15 cites the quadratic error bound for finite action spaces as intuition without full derivation, and notes that imitation alone cannot surpass the expert&#x27;s demonstrated capabilities without reinforcement learning.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-aa203-optimal-learning-control-concepts-research (sample_support).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate generated HTML files and internal links in site/."""
+"""Validate all generated Signal Desk v2 HTML files, assets, and internal links."""
 from __future__ import annotations
 
 import json
@@ -16,8 +16,14 @@ def main() -> int:
     expected_slugs = [sub["slug"] for t in taxonomy["themes"] for sub in t["subthemes"]]
     required = [
         SITE / "style.css",
+        SITE / "labs.js",
         SITE / "index.html",
         SITE / "matrix.html",
+        SITE / "labs.html",
+        SITE / "workbench.html",
+        SITE / "watchlist.html",
+        SITE / "opportunities.html",
+        SITE / "digest.html",
         SITE / "course-bridge.html",
         *[SITE / "trends" / f"{s}.html" for s in expected_slugs],
     ]
@@ -31,18 +37,19 @@ def main() -> int:
         text = hf.read_text(encoding="utf-8")
         if "TODO" in text or "FILL_ME" in text:
             errors.append(f"placeholder marker found in {hf}")
-        for href in re.findall(r'href="([^"]+)"', text):
-            if href.startswith(("http://", "https://", "#", "mailto:")):
-                continue
-            target = (hf.parent / href.split("#")[0]).resolve()
-            if not target.exists():
-                errors.append(f"broken internal link '{href}' in {hf.relative_to(SITE)}")
+        for attr in ("href", "src"):
+            for ref in re.findall(rf'{attr}="([^"]+)"', text):
+                if ref.startswith(("http://", "https://", "#", "mailto:")):
+                    continue
+                target = (hf.parent / ref.split("#")[0]).resolve()
+                if not target.exists():
+                    errors.append(f"broken internal {attr}='{ref}' in {hf.relative_to(SITE)}")
 
     if errors:
         for e in errors:
             print(f"ERROR: {e}", file=sys.stderr)
         return 1
-    print(f"validate_site: {len(html_files)} HTML files and all internal links valid (0 errors)")
+    print(f"validate_site: {len(html_files)} HTML files, assets, and all internal links valid (0 errors)")
     return 0
 
 
