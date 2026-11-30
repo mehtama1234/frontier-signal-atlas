@@ -1,0 +1,82 @@
+{
+  "id": "trend:human-agent-delegation-and-trust-asymmetry",
+  "slug": "human-agent-delegation-and-trust-asymmetry",
+  "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
+  "title": "Human-Agent Delegation, Verification Asymmetry & Post-IDE Interfaces",
+  "maturity": "emerging",
+  "source_repo": "cmu-11768-ai-agents-concepts-research",
+  "source_path": "analysis/why-ladder/human_multi_agent_trust_and_delegation.json",
+  "source_sha256": "78363a3e0c556231d96132c1bb656b2cb7ae8e0fd78cb443a91748b8f0287df7",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "CMU 11-768 Lectures 17–19 and 22 (Zora Wang, Saujas Vaduguru, Valerie Chen, Karthik Narasimhan) pinpoint the central human-agent tension: automation horizons are doubling every ~7 months and 'generation is cheap', making verification, pragmatic ambiguity clarification, and calibrated trust the true bottlenecks.",
+    "industrial_lab_signal": "Labs are migrating developers from line-by-line IDE autocomplete to terminal/CLI agents (Claude Code, Codex) and asynchronous Slack/GitHub/Canvas agents (OpenHands) built around diffs, plans, and trace logs rather than manual text editors.",
+    "industry_signal": "Teams adopting autonomous PR agents run headlong into review overload ('slop fatigue'): senior engineers spend more time auditing bloated, under-specified diffs than writing code, eroding trust and stalling merge velocity.",
+    "gap_diagnosis": "Tool vendors optimize for autonomous generation volume, while human organizations are bounded by verification bandwidth; without upfront ambiguity clarification, minimal scoped diffs, and attached automated proof bundles, faster generation actively slows human teams down."
+  },
+  "why_ladder": {
+    "what_changed": "Agent interfaces and collaboration protocols shifted from silent full-autonomy generation inside legacy IDEs to plan-first clarification, minimal scoped diffs, attached verification evidence, and async trace-review surfaces.",
+    "why_it_helps": "Clarifying ambiguous goals before executing stops twenty-turn wasted runs, while concise diffs paired with automated test proof let human reviewers verify outcomes in seconds instead of reverse-engineering huge edits.",
+    "why_that_matters": "It resolves the information bottleneck of generation-verification asymmetry: when producing 1,000 lines of output costs pennies, human attention—not token speed—governs safe delegation.",
+    "fundamental_limit": "information",
+    "simple_picture": "An architect who confirms your budget with a five-line sketch before drawing a hundred blueprints, then attaches the structural inspection stamp to the final plan.",
+    "disproof_test": "If human goals were always 100% unambiguous upfront and verifying a 2,000-line AI diff took zero human effort, clarification protocols and evidence-backed review surfaces would add pure friction."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why can making an AI agent generate code and reports faster actually slow down the team reviewing its work?",
+      "everyday_words": [
+        "cheap",
+        "check",
+        "ask",
+        "small",
+        "trust"
+      ],
+      "layer_1_plain_answer": "Generating huge drafts is now cheap, while checking whether they are right still takes scarce human time. If a helper guesses on an unclear request and dumps a giant change, trust collapses. Asking one quick question early, keeping changes small, and attaching test proof makes checking fast.",
+      "answer_changing_condition": "When a fully automated check can prove correctness with zero human reading, maximum silent autonomy beats stopping to ask."
+    },
+    "layer_2": {
+      "familiar_situation": "A junior analyst who checks the exact question in a two-minute chat and sends a one-page summary with source links, versus one who disappears for a day and emails a forty-page unverified deck.",
+      "what_analogy_does_not_preserve": "A human analyst gradually absorbs team norms over months of informal conversations, whereas agents need explicit plan modes, memory, and review rubrics to avoid repeating the same misunderstandings.",
+      "transfer": {
+        "prompt": "After enabling background coding agents on GitHub, a team's PR volume triples but weekly merged features drop 20% as senior engineers burn out reviewing 800-line diffs. What workflow changes restore velocity?",
+        "rubric": {
+          "strong": "Identifies generation-verification asymmetry, introduces upfront plan/ambiguity approval before large edits, caps diff scope, and requires automated test/evidence bundles attached to every PR before requesting human review.",
+          "partial": "Suggests limiting how many PRs the agent can open per day without fixing upfront clarification or automated verification evidence.",
+          "misconception": "Assumes higher PR generation volume automatically translates into higher software delivery speed."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Generation-Verification Asymmetry",
+          "plain_anchor": "Cheap, fast output generation colliding with scarce human checking time",
+          "role": "Karthik Narasimhan's Lecture 22 framing ('Generation is cheap') explaining why trust and verification gate delegation."
+        },
+        {
+          "term": "Post-IDE Async Agent Interface",
+          "plain_anchor": "Supervising agents through plans, small diffs, and trace logs instead of editing every line by hand",
+          "role": "CMU 11-768 Lecture 14–15 & 19 shift from IDEs to CLI, Slack, GitHub, and observability canvases."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "cmu-11768-ai-agents-concepts-research",
+          "path": "analysis/why-ladder/human_multi_agent_trust_and_delegation.json",
+          "why": "Pins CMU 11-768 Lectures 17, 18, 19, and 22 on future of work, multi-agent interaction, human-AI collaboration, and trust."
+        },
+        {
+          "repo": "cmu-11768-ai-agents-concepts-research",
+          "path": "analysis/why-ladder/agent_frameworks_and_interface_shift.json",
+          "why": "Pins Lectures 14 and 15 on OpenHands, workflow vs. open-loop structure, and post-IDE interfaces."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in CMU 11-768 Lectures 14, 15, 17–19, and 22 slide archives; optimal clarification frequency varies by task reversibility and reviewer expertise."
+      }
+    }
+  }
+}

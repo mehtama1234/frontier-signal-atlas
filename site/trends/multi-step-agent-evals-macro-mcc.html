@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Distillation · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Incentive / Proxy Gap · bottlenecked</p>
+<h1>Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Distillation</h1>
+<p class="lede">How can an automated agent judge score eighty percent accuracy while catching zero real bugs, and why does trying more times still get stuck?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json</code> (<code>sha256: 6456b7d7d558…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated LLM-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Industry buys tracing dashboards thinking logs equal evaluation; A2&#x27;s macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20&#x27;s verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Agent evaluation shifted from aggregate pass-rate accuracy and static final-answer grading to error-family macro-MCC scoring over full trajectories, controlled observation A/B experiments, and verifier-calibrated distillation (PDR/RTV).</li>
+    <li><strong>Why it helps:</strong> Balanced correlation metrics immediately expose majority-class collapse (constant &#x27;pass&#x27; judges score 0.0), terminal exclusion prevents double-counting crashes, and trajectory inspection catches silent wrong-data errors that final screenshots hide.</li>
+    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> It directly tightens the incentive_or_proxy_gap limit: every RL run, harness tweak, and test-time search loop is only as trustworthy as the verifier scoring it.</li>
+    <li><strong>Simple picture:</strong> Grading a building inspector by how well they spot rare gas leaks rather than giving them 95% accuracy for stamping &#x27;safe&#x27; on every door.</li>
+    <li><strong>Disproof / plateau test:</strong> If raw accuracy cleanly separated rubber-stamp LLM judges from real error detectors under class imbalance, or if scaling N in best-of-N overcame a 15% verifier false-positive rate, macro-MCC and verifier calibration would be unnecessary.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">rare</span><span class="chip">blind</span><span class="chip">judge</span><span class="chip">ceiling</span><span class="chip">proof</span></div>
+  <p><strong>Plain answer:</strong> When bugs are rare, a blind judge that stamps &#x27;good&#x27; on every run earns high accuracy while missing every failure. A balanced score exposes that trick right away. Worse, if a noisy judge accepts wrong runs, trying sixty-four times hits a hard ceiling unless you tighten the proof check.</p>
+  <p><strong>What flips the answer:</strong> When an exact executable test suite never accepts a broken patch, extra tries keep paying off without hitting a false-accept ceiling.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Auditing a spam filter when only 5% of emails are phishing—marking everything safe gives 95% accuracy yet fails 100% of the security job.</p>
+  <p><strong>What the analogy does not preserve:</strong> Email spam is a single binary label, whereas multi-step agent evaluation must separate fatal execution crashes from silent data-processing bugs and visual defects across long code traces.</p>
+  <p><strong>Transfer puzzle:</strong> A team uses an LLM judge (18% false-positive rate) to pick the best of 64 SQL-agent rollouts and reports 92% judge accuracy on a suite where 90% of queries are valid. Production error rates do not budge. Why?</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies both failure modes: raw 92% accuracy hides weak rare-bug detection (needs MCC per error family) and the 18% false-positive rate caps best-of-64 precision regardless of N; recommends executable/schema checks and calibrated error-family rubrics.</li>
+    <li><strong>Partial:</strong> Notes the judge is noisy and suggests better judge prompts without explaining the class-imbalance metric flaw or best-of-N false-positive ceiling.</li>
+    <li><strong>Misconception:</strong> Assumes increasing rollouts from 64 to 256 will average out the judge&#x27;s 18% false positives.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Terminal-Exclusion Macro-MCC</code></td><td>Balanced hit-and-miss score across error families that excludes fatal crashes from downstream quality buckets</td><td>CMU 11-768 Assignment 2 scoring rule that scores constant rubber-stamp judges at 0.000.</td></tr><tr><td><code>Verifier False-Positive Ceiling &amp; PDR/RTV</code></td><td>Upper limit on picking winners when a noisy judge accepts wrong tries, mitigated by distilling candidate summaries</td><td>CMU 11-768 Lecture 20 analysis of repeated sampling limits and tournament distillation.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json" target="_blank" rel="noopener"><code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json</code></a> — Pins Assignment 2 4-family macro-MCC rubric and deterministic Lab 3.</li><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/pass_at_k_verifier_ceiling_and_harness_opt.json" target="_blank" rel="noopener"><code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/pass_at_k_verifier_ceiling_and_harness_opt.json</code></a> — Pins Lecture 20 Pass@k verifier ceiling, PDR, and RTV.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in CMU 11-768 Assignment 2, Lecture 20, and deterministic Labs 3 and 5; MCC still requires separate auditing of explanation evidence quality.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Distillation.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

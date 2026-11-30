@@ -16,7 +16,7 @@
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 34</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 40</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -1145,6 +1145,204 @@
     </div>
     <pre class="wb-cli hidden"></pre>
   </div>
+</article><article class="panel wb-card" data-pid="trend:agentic-rl-systems-tito-async" data-slug="agentic-rl-systems-tito-async">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · <code>trend:agentic-rl-systems-tito-async</code></p>
+  <h3><a href="trends/agentic-rl-systems-tito-async.html">Agentic RL Systems: TITO, Sequence Extension &amp; Async GRPO</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why do training computers sit mostly idle during agent practice, and why does saving plain text instead of exact pieces break updates?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An ML team switches from synchronous to asynchronous GRPO on a 15-turn coding environment. GPU utilization jumps from 30% to 90%, but reward collapses after 80 steps with max staleness 16 and thinking-history stripping enabled. What two systems bugs must they fix?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Tightens the staleness bound and enables off-policy importance weighting to stop policy-lag collapse, and enables TITO plus sequence-extension preservation (keeping thinking history) to eliminate prefix recomputation and tokenization mismatch.</p>
+      <p><strong>Partial:</strong> Identifies stale rollouts or chat-template overhead, but misses either importance weighting or TITO parity.</p>
+      <p><strong>Misconception:</strong> Assumes lowering the learning rate alone fixes unbounded staleness and retokenization drift.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:harness-vs-weights-migration" data-slug="harness-vs-weights-migration">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · <code>trend:harness-vs-weights-migration</code></p>
+  <h3><a href="trends/harness-vs-weights-migration.html">Harness-vs-Weights Migration &amp; Automated Harness Optimization</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> When an agent keeps failing, should you patch the outer loop today or wait to retrain the model weights?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A startup built 40 custom prompt rules and a 4-stage retry scaffold for a 2025 model. After upgrading to a 2026 frontier model, task completion barely improves and latency doubles. Why, and what should they do?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Diagnoses scaffold drag (old workarounds displacing better native model habits and adding turns/tokens), ablates the harness on their eval suite, strips redundant rules, and keeps only domain-specific constraints and verifiers.</p>
+      <p><strong>Partial:</strong> Suggests simplifying prompts for speed without running controlled ablations to see which harness rules now hurt.</p>
+      <p><strong>Misconception:</strong> Assumes every harness guardrail that helped an older model automatically helps a newer model.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:gui-computer-use-and-deep-research-agents" data-slug="gui-computer-use-and-deep-research-agents">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · <code>trend:gui-computer-use-and-deep-research-agents</code></p>
+  <h3><a href="trends/gui-computer-use-and-deep-research-agents.html">Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why do screen-clicking and web-research agents look great in demos yet miss buttons or key footnotes in real work?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An operations team deploys a pixel-only browser agent to reconcile vendor invoices across three portals and a single-query RAG bot to flag contract clauses. Both fail weekly. How should they redesign each?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Replaces brittle pixel clicks with APIs or semantic DOM/accessibility selectors plus pre-commit confirmation on financial actions, and upgrades single-query RAG to multi-hop cross-reference retrieval with exact clause citations.</p>
+      <p><strong>Partial:</strong> Suggests higher-res screenshots or larger top-k retrieval without addressing semantic grounding or multi-hop query expansion.</p>
+      <p><strong>Misconception:</strong> Assumes a stronger vision-language model alone eliminates dynamic layout misclicks and multi-hop retrieval misses.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:multi-step-agent-evals-macro-mcc" data-slug="multi-step-agent-evals-macro-mcc">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · <code>trend:multi-step-agent-evals-macro-mcc</code></p>
+  <h3><a href="trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Distillation</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can an automated agent judge score eighty percent accuracy while catching zero real bugs, and why does trying more times still get stuck?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team uses an LLM judge (18% false-positive rate) to pick the best of 64 SQL-agent rollouts and reports 92% judge accuracy on a suite where 90% of queries are valid. Production error rates do not budge. Why?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies both failure modes: raw 92% accuracy hides weak rare-bug detection (needs MCC per error family) and the 18% false-positive rate caps best-of-64 precision regardless of N; recommends executable/schema checks and calibrated error-family rubrics.</p>
+      <p><strong>Partial:</strong> Notes the judge is noisy and suggests better judge prompts without explaining the class-imbalance metric flaw or best-of-N false-positive ceiling.</p>
+      <p><strong>Misconception:</strong> Assumes increasing rollouts from 64 to 256 will average out the judge&#x27;s 18% false positives.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:agentic-sandboxing-credentials-monitoring" data-slug="agentic-sandboxing-credentials-monitoring">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · <code>trend:agentic-sandboxing-credentials-monitoring</code></p>
+  <h3><a href="trends/agentic-sandboxing-credentials-monitoring.html">Agentic Security: Sandboxing, Credential Isolation &amp; Runtime Monitors</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why is putting an agent inside a container with a &#x27;be careful&#x27; prompt still not enough to stop destructive mistakes?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An enterprise puts its support agent inside a Modal container with a full read/write Stripe API key in `.env` and a system prompt forbidding refunds over $50. A malicious customer ticket triggers a $5,000 refund. Which layer failed and how do you fix it?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies that prompt rules are not a security boundary and that injecting an over-privileged Stripe key broke containment; moves the key out of the agent shell behind a scoped proxy enforcing a hard $50 deterministic cap plus runtime tool-call monitoring.</p>
+      <p><strong>Partial:</strong> Suggests sanitizing customer tickets and reinforcing the system prompt without revoking the full-access API key from the container.</p>
+      <p><strong>Misconception:</strong> Believes running the agent inside an isolated container protects external APIs whose keys are mounted inside it.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:human-agent-delegation-and-trust-asymmetry" data-slug="human-agent-delegation-and-trust-asymmetry">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · <code>trend:human-agent-delegation-and-trust-asymmetry</code></p>
+  <h3><a href="trends/human-agent-delegation-and-trust-asymmetry.html">Human-Agent Delegation, Verification Asymmetry &amp; Post-IDE Interfaces</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can making an AI agent generate code and reports faster actually slow down the team reviewing its work?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> After enabling background coding agents on GitHub, a team&#x27;s PR volume triples but weekly merged features drop 20% as senior engineers burn out reviewing 800-line diffs. What workflow changes restore velocity?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies generation-verification asymmetry, introduces upfront plan/ambiguity approval before large edits, caps diff scope, and requires automated test/evidence bundles attached to every PR before requesting human review.</p>
+      <p><strong>Partial:</strong> Suggests limiting how many PRs the agent can open per day without fixing upfront clarification or automated verification evidence.</p>
+      <p><strong>Misconception:</strong> Assumes higher PR generation volume automatically translates into higher software delivery speed.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
 </article>
 <script>
 (function () {
@@ -1155,7 +1353,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 34</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 40</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

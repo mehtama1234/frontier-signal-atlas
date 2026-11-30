@@ -12,7 +12,7 @@
     <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="active">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">11-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
-<h1>Watchlist &amp; Signal Ledger (38 Pinned Signals)</h1>
+<h1>Watchlist &amp; Signal Ledger (44 Pinned Signals)</h1>
 <p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code>.</p></div></section>
   <main class="wrap"><div class="filters" id="mat-filters"><button class="pill active" data-mat="all">All maturities</button><button class="pill" data-mat="emerging">emerging</button><button class="pill" data-mat="inflecting">inflecting</button><button class="pill" data-mat="deploying">deploying</button><button class="pill" data-mat="bottlenecked">bottlenecked</button></div><section class="panel"><p class="eyebrow">Append a New Live Signal</p><pre>python3 scripts/signal_cli.py add --trend rlvr-verifiable-reasoning --institution academia --direction strengthens --source "https://arxiv.org/abs/..." --sha256 "&lt;digest&gt;" --summary "Key result" --note "Effect on disproof test"</pre></section><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
@@ -184,6 +184,36 @@
   <h3><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</a></h3>
   <p><strong>Disproof trigger to watch:</strong> If small domain-specific simulators trained solely on in-house robot or driving logs match the physical generalization and synthetic-data value of 200M-clip pretrained World Foundation Models at lower total compute cost, then general WFM pretraining is not paying off.</p>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from frontier-signal-atlas (waiting_or_movement). <code>sha256:a4be98c9</code></li><li><code>2025-10-15</code> · <strong>weakens</strong> (academia) — WorldScore (arXiv:2504.00983, ICCV 2025) evaluates 19 open and closed world generation models across 3,000 static and dynamic scenes, exposing persistent controllability and dynamics gaps. <code>sha256:25e072d4</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/agentic-rl-systems-tito-async.html">Agentic RL Systems: TITO, Sequence Extension &amp; Async GRPO</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical token IDs, synchronous string-based RL would match async TITO throughput and stability.</p>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Agentic RL Systems: TITO, Sequence Extension &amp; Async GRPO. <code>sha256:17ab3e88</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/harness-vs-weights-migration.html">Harness-vs-Weights Migration &amp; Automated Harness Optimization</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If retraining model weights were as cheap and fast as editing harness code, or if hand-written prompt workarounds never became obsolete after base-model upgrades, the harness-first migration rule would not hold.</p>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Harness-vs-Weights Migration &amp; Automated Harness Optimization. <code>sha256:2e14f2e0</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/gui-computer-use-and-deep-research-agents.html">Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If pure pixel-coordinate clicking never broke on dynamic popups and single-query RAG retrieved all cross-referenced facts for multi-hop questions, hybrid grounding and iterative search would add pure latency.</p>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents. <code>sha256:8496276e</code></li></ul>
+</article><article class="panel watch-card" data-mat="bottlenecked">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Drift: <code>baseline_pinned</code> · Maturity: <code>bottlenecked</code></p>
+  <h3><a href="trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Distillation</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If raw accuracy cleanly separated rubber-stamp LLM judges from real error detectors under class imbalance, or if scaling N in best-of-N overcame a 15% verifier false-positive rate, macro-MCC and verifier calibration would be unnecessary.</p>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Distillation. <code>sha256:6456b7d7</code></li></ul>
+</article><article class="panel watch-card" data-mat="bottlenecked">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Drift: <code>baseline_pinned</code> · Maturity: <code>bottlenecked</code></p>
+  <h3><a href="trends/agentic-sandboxing-credentials-monitoring.html">Agentic Security: Sandboxing, Credential Isolation &amp; Runtime Monitors</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If system-prompt safety rules achieved 0% violation rates across context compaction, indirect prompt injection, and adversarial tasks, sandboxes and runtime monitors would add pure overhead.</p>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Agentic Security: Sandboxing, Credential Isolation &amp; Runtime Monitors. <code>sha256:404cf681</code></li></ul>
+</article><article class="panel watch-card" data-mat="emerging">
+  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Drift: <code>baseline_pinned</code> · Maturity: <code>emerging</code></p>
+  <h3><a href="trends/human-agent-delegation-and-trust-asymmetry.html">Human-Agent Delegation, Verification Asymmetry &amp; Post-IDE Interfaces</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If human goals were always 100% unambiguous upfront and verifying a 2,000-line AI diff took zero human effort, clarification protocols and evidence-backed review surfaces would add pure friction.</p>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Human-Agent Delegation, Verification Asymmetry &amp; Post-IDE Interfaces. <code>sha256:78363a3e</code></li></ul>
 </article><script>
 document.querySelectorAll('#mat-filters .pill').forEach(btn => {
   btn.addEventListener('click', () => {

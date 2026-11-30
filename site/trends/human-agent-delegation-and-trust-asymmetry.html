@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Human-Agent Delegation, Verification Asymmetry &amp; Post-IDE Interfaces · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Information · emerging</p>
+<h1>Human-Agent Delegation, Verification Asymmetry &amp; Post-IDE Interfaces</h1>
+<p class="lede">Why can making an AI agent generate code and reports faster actually slow down the team reviewing its work?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/human_multi_agent_trust_and_delegation.json</code> (<code>sha256: 78363a3e0c55…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>CMU 11-768 Lectures 17–19 and 22 (Zora Wang, Saujas Vaduguru, Valerie Chen, Karthik Narasimhan) pinpoint the central human-agent tension: automation horizons are doubling every ~7 months and &#x27;generation is cheap&#x27;, making verification, pragmatic ambiguity clarification, and calibrated trust the true bottlenecks.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs are migrating developers from line-by-line IDE autocomplete to terminal/CLI agents (Claude Code, Codex) and asynchronous Slack/GitHub/Canvas agents (OpenHands) built around diffs, plans, and trace logs rather than manual text editors.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Teams adopting autonomous PR agents run headlong into review overload (&#x27;slop fatigue&#x27;): senior engineers spend more time auditing bloated, under-specified diffs than writing code, eroding trust and stalling merge velocity.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Tool vendors optimize for autonomous generation volume, while human organizations are bounded by verification bandwidth; without upfront ambiguity clarification, minimal scoped diffs, and attached automated proof bundles, faster generation actively slows human teams down.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Information)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Agent interfaces and collaboration protocols shifted from silent full-autonomy generation inside legacy IDEs to plan-first clarification, minimal scoped diffs, attached verification evidence, and async trace-review surfaces.</li>
+    <li><strong>Why it helps:</strong> Clarifying ambiguous goals before executing stops twenty-turn wasted runs, while concise diffs paired with automated test proof let human reviewers verify outcomes in seconds instead of reverse-engineering huge edits.</li>
+    <li><strong>Why that matters (information):</strong> It resolves the information bottleneck of generation-verification asymmetry: when producing 1,000 lines of output costs pennies, human attention—not token speed—governs safe delegation.</li>
+    <li><strong>Simple picture:</strong> An architect who confirms your budget with a five-line sketch before drawing a hundred blueprints, then attaches the structural inspection stamp to the final plan.</li>
+    <li><strong>Disproof / plateau test:</strong> If human goals were always 100% unambiguous upfront and verifying a 2,000-line AI diff took zero human effort, clarification protocols and evidence-backed review surfaces would add pure friction.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">cheap</span><span class="chip">check</span><span class="chip">ask</span><span class="chip">small</span><span class="chip">trust</span></div>
+  <p><strong>Plain answer:</strong> Generating huge drafts is now cheap, while checking whether they are right still takes scarce human time. If a helper guesses on an unclear request and dumps a giant change, trust collapses. Asking one quick question early, keeping changes small, and attaching test proof makes checking fast.</p>
+  <p><strong>What flips the answer:</strong> When a fully automated check can prove correctness with zero human reading, maximum silent autonomy beats stopping to ask.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A junior analyst who checks the exact question in a two-minute chat and sends a one-page summary with source links, versus one who disappears for a day and emails a forty-page unverified deck.</p>
+  <p><strong>What the analogy does not preserve:</strong> A human analyst gradually absorbs team norms over months of informal conversations, whereas agents need explicit plan modes, memory, and review rubrics to avoid repeating the same misunderstandings.</p>
+  <p><strong>Transfer puzzle:</strong> After enabling background coding agents on GitHub, a team&#x27;s PR volume triples but weekly merged features drop 20% as senior engineers burn out reviewing 800-line diffs. What workflow changes restore velocity?</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies generation-verification asymmetry, introduces upfront plan/ambiguity approval before large edits, caps diff scope, and requires automated test/evidence bundles attached to every PR before requesting human review.</li>
+    <li><strong>Partial:</strong> Suggests limiting how many PRs the agent can open per day without fixing upfront clarification or automated verification evidence.</li>
+    <li><strong>Misconception:</strong> Assumes higher PR generation volume automatically translates into higher software delivery speed.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Generation-Verification Asymmetry</code></td><td>Cheap, fast output generation colliding with scarce human checking time</td><td>Karthik Narasimhan&#x27;s Lecture 22 framing (&#x27;Generation is cheap&#x27;) explaining why trust and verification gate delegation.</td></tr><tr><td><code>Post-IDE Async Agent Interface</code></td><td>Supervising agents through plans, small diffs, and trace logs instead of editing every line by hand</td><td>CMU 11-768 Lecture 14–15 &amp; 19 shift from IDEs to CLI, Slack, GitHub, and observability canvases.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/human_multi_agent_trust_and_delegation.json" target="_blank" rel="noopener"><code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/human_multi_agent_trust_and_delegation.json</code></a> — Pins CMU 11-768 Lectures 17, 18, 19, and 22 on future of work, multi-agent interaction, human-AI collaboration, and trust.</li><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/agent_frameworks_and_interface_shift.json" target="_blank" rel="noopener"><code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/agent_frameworks_and_interface_shift.json</code></a> — Pins Lectures 14 and 15 on OpenHands, workflow vs. open-loop structure, and post-IDE interfaces.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in CMU 11-768 Lectures 14, 15, 17–19, and 22 slide archives; optimal clarification frequency varies by task reversibility and reviewer expertise.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Human-Agent Delegation, Verification Asymmetry &amp; Post-IDE Interfaces.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

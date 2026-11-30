@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agentic RL Systems: TITO, Sequence Extension &amp; Async GRPO · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Waiting / Movement · inflecting</p>
+<h1>Agentic RL Systems: TITO, Sequence Extension &amp; Async GRPO</h1>
+<p class="lede">Why do training computers sit mostly idle during agent practice, and why does saving plain text instead of exact pieces break updates?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json</code> (<code>sha256: 17ab3e88da55…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks token-level logprob parity (requiring Token-In Token-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix tokens over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn rollouts up to 9.43x.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so rollout workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Outside frontier labs, almost no production engineering teams run multi-turn agentic RL yet; sandbox flakes, straggler GPU idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and harness patches.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn fine-tuning job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Agentic RL stacks replaced synchronous string-logged training loops with Token-In Token-Out (TITO) trajectory transport, single-sequence prefix stitching, prefix-tree batching, and asynchronous producer-consumer GRPO with bounded staleness.</li>
+    <li><strong>Why it helps:</strong> Transporting exact token IDs prevents retokenization logprob drift, stitching avoids recomputing shared prefixes per turn, and overlapping rollouts with weight updates eliminates GPU barrier idle time caused by slow straggler episodes.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> It directly relieves the waiting_or_movement limit of distributed RL GPUs: our CMU 11-768 lab shows sync barriers drop utilization to 29.0% under stragglers vs. 92.4% with async overlap, while preserving sequence extension cuts 12-turn token processing by 5.63x.</li>
+    <li><strong>Simple picture:</strong> A busy kitchen sends finished dishes out as they cook instead of holding seven salads under a lamp for one slow steak, while handing the chef exact recipe cards instead of re-translating orders by ear.</li>
+    <li><strong>Disproof / plateau test:</strong> If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical token IDs, synchronous string-based RL would match async TITO throughput and stability.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">wait</span><span class="chip">idle</span><span class="chip">pieces</span><span class="chip">stale</span><span class="chip">steady</span></div>
+  <p><strong>Plain answer:</strong> Some agent runs finish fast while one slow run drags on, leaving every other machine idle if they all wait together. Overlapping work removes the wait, as long as older runs are adjusted before they turn stale. Passing exact token pieces instead of plain text keeps every update steady.</p>
+  <p><strong>What flips the answer:</strong> If rollouts grow too stale before training uses them—or if you skip the staleness adjustment—the updates push the model off course and collapse learning.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> An assembly line with a small buffer between stations so one slow weld does not freeze the whole floor, paired with an expiration stamp that discards outdated parts.</p>
+  <p><strong>What the analogy does not preserve:</strong> Physical parts do not change their own probabilities when a machine adjusts, whereas in RL a stale rollout was sampled from an older policy and biases gradients unless importance-weighted or dropped.</p>
+  <p><strong>Transfer puzzle:</strong> An ML team switches from synchronous to asynchronous GRPO on a 15-turn coding environment. GPU utilization jumps from 30% to 90%, but reward collapses after 80 steps with max staleness 16 and thinking-history stripping enabled. What two systems bugs must they fix?</p>
+  <ul>
+    <li><strong>Strong:</strong> Tightens the staleness bound and enables off-policy importance weighting to stop policy-lag collapse, and enables TITO plus sequence-extension preservation (keeping thinking history) to eliminate prefix recomputation and tokenization mismatch.</li>
+    <li><strong>Partial:</strong> Identifies stale rollouts or chat-template overhead, but misses either importance weighting or TITO parity.</li>
+    <li><strong>Misconception:</strong> Assumes lowering the learning rate alone fixes unbounded staleness and retokenization drift.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Token-In, Token-Out (TITO)</code></td><td>Passing exact token pieces instead of plain text between sampler and trainer</td><td>Prevents many-to-one detokenization mismatches from corrupting off-policy importance ratios.</td></tr><tr><td><code>Async Producer-Consumer GRPO &amp; Prefix Trees</code></td><td>Overlapping fast runs with updates while sharing common prompt stems</td><td>Removes straggler GPU barriers (SkyRL/Tinker) and compresses shared multi-turn prefixes (AReaL-DTA/ZoRRo).</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json" target="_blank" rel="noopener"><code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json</code></a> — Pins CMU 11-768 Lecture 12 RL Systems and Assignment 3 async GRPO staleness ablations.</li><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/tito_and_sequence_extension.json" target="_blank" rel="noopener"><code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/tito_and_sequence_extension.json</code></a> — Pins TITO tokenization parity and Qwen3.5 sequence-extension stitching.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in CMU 11-768 Lecture 12 slides, Assignment 3 (scottyrl) specs, and deterministic Lab 4 (29.0% sync vs. 92.4% async utilization; 5.63x stitching speedup); real cluster throughput also depends on weight-sync bandwidth.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Agentic RL Systems: TITO, Sequence Extension &amp; Async GRPO.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

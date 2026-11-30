@@ -13,7 +13,8 @@
       "course_repos": [
         "stanford-cs329a-self-improving-ai-agents-concepts-research",
         "rl-first-principles",
-        "stanford-course-concepts-research"
+        "stanford-course-concepts-research",
+        "cmu-11768-ai-agents-concepts-research"
       ],
       "subthemes": [
         {
@@ -282,7 +283,8 @@
       "course_repos": [
         "stanford-cs146s-modern-software-dev-concepts-research",
         "stanford-cs329a-self-improving-ai-agents-concepts-research",
-        "mit-game-theory-concepts-research"
+        "mit-game-theory-concepts-research",
+        "cmu-11768-ai-agents-concepts-research"
       ],
       "subthemes": [
         {
@@ -439,6 +441,74 @@
           "fundamental_limit": "waiting_or_movement",
           "anchor_repo": "frontier-signal-atlas",
           "anchor_path": "data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt"
+        }
+      ]
+    },
+    {
+      "id": "end_to_end_ai_agents_systems_safety_and_trust",
+      "title": "End-to-End AI Agents: RL Systems, Verticals, Safety & Trust",
+      "plain_question": "What does it take to build, evaluate, train, sandbox, and trust multi-step AI agents end-to-end?",
+      "primary_limits": [
+        "waiting_or_movement",
+        "feedback_or_delay",
+        "information",
+        "incentive_or_proxy_gap",
+        "boundary_constraint"
+      ],
+      "course_repos": [
+        "cmu-11768-ai-agents-concepts-research",
+        "stanford-cs146s-modern-software-dev-concepts-research",
+        "stanford-cs329a-self-improving-ai-agents-concepts-research",
+        "rl-first-principles"
+      ],
+      "subthemes": [
+        {
+          "slug": "agentic-rl-systems-tito-async",
+          "title": "Agentic RL Systems: TITO, Sequence Extension & Async GRPO",
+          "maturity": "inflecting",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "cmu-11768-ai-agents-concepts-research",
+          "anchor_path": "analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json"
+        },
+        {
+          "slug": "harness-vs-weights-migration",
+          "title": "Harness-vs-Weights Migration & Automated Harness Optimization",
+          "maturity": "inflecting",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "cmu-11768-ai-agents-concepts-research",
+          "anchor_path": "analysis/why-ladder/harness_vs_weights_loop.json"
+        },
+        {
+          "slug": "gui-computer-use-and-deep-research-agents",
+          "title": "Computer-Use (GUI) & Multi-Hop Deep-Research Vertical Agents",
+          "maturity": "deploying",
+          "fundamental_limit": "information",
+          "anchor_repo": "cmu-11768-ai-agents-concepts-research",
+          "anchor_path": "analysis/why-ladder/computer_use_gui_grounding.json"
+        },
+        {
+          "slug": "multi-step-agent-evals-macro-mcc",
+          "title": "Multi-Step Agent Evals, Macro-MCC & Trajectory Distillation",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "cmu-11768-ai-agents-concepts-research",
+          "anchor_path": "analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json"
+        },
+        {
+          "slug": "agentic-sandboxing-credentials-monitoring",
+          "title": "Agentic Security: Sandboxing, Credential Isolation & Runtime Monitors",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "cmu-11768-ai-agents-concepts-research",
+          "anchor_path": "analysis/why-ladder/sandboxing_credentials_and_monitors.json"
+        },
+        {
+          "slug": "human-agent-delegation-and-trust-asymmetry",
+          "title": "Human-Agent Delegation, Verification Asymmetry & Post-IDE Interfaces",
+          "maturity": "emerging",
+          "fundamental_limit": "information",
+          "anchor_repo": "cmu-11768-ai-agents-concepts-research",
+          "anchor_path": "analysis/why-ladder/human_multi_agent_trust_and_delegation.json"
         }
       ]
     }

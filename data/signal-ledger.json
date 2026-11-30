@@ -419,6 +419,72 @@
       "source_sha256": "25e072d4d0c2f2b1297307e140024c27117e2d5a82c4754f46eb7a0a74fb2f40",
       "summary": "WorldScore (arXiv:2504.00983, ICCV 2025) evaluates 19 open and closed world generation models across 3,000 static and dynamic scenes, exposing persistent controllability and dynamics gaps.",
       "falsification_note": "Weakens the assumption that scaling passive video pretraining alone delivers reliable multi-view 3D/4D controllability."
+    },
+    {
+      "signal_id": "sig:agentic-rl-systems-tito-async:001",
+      "trend_slug": "agentic-rl-systems-tito-async",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "cmu-11768-ai-agents-concepts-research/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json",
+      "source_sha256": "17ab3e88da55209d7689daf90acc90a0898c8795bd04e95702fab60ab01a63f9",
+      "summary": "Baseline anchor from CMU 11-768 Fall 2026 covering Agentic RL Systems: TITO, Sequence Extension & Async GRPO.",
+      "falsification_note": "Pinned to validated Why-Ladder packet async_grpo_stragglers_and_prefix_trees.json."
+    },
+    {
+      "signal_id": "sig:harness-vs-weights-migration:001",
+      "trend_slug": "harness-vs-weights-migration",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "cmu-11768-ai-agents-concepts-research/analysis/why-ladder/harness_vs_weights_loop.json",
+      "source_sha256": "2e14f2e0819d0d2693344edbb2f1d9fb8bb3d93c94c1330a141b8edaa2e2bb30",
+      "summary": "Baseline anchor from CMU 11-768 Fall 2026 covering Harness-vs-Weights Migration & Automated Harness Optimization.",
+      "falsification_note": "Pinned to validated Why-Ladder packet harness_vs_weights_loop.json."
+    },
+    {
+      "signal_id": "sig:gui-computer-use-and-deep-research-agents:001",
+      "trend_slug": "gui-computer-use-and-deep-research-agents",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "cmu-11768-ai-agents-concepts-research/analysis/why-ladder/computer_use_gui_grounding.json",
+      "source_sha256": "8496276ecd83d001a688125135ef7a7aaa3c388c4bae045ec5cccfcc358e5196",
+      "summary": "Baseline anchor from CMU 11-768 Fall 2026 covering Computer-Use (GUI) & Multi-Hop Deep-Research Vertical Agents.",
+      "falsification_note": "Pinned to validated Why-Ladder packet computer_use_gui_grounding.json."
+    },
+    {
+      "signal_id": "sig:multi-step-agent-evals-macro-mcc:001",
+      "trend_slug": "multi-step-agent-evals-macro-mcc",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "cmu-11768-ai-agents-concepts-research/analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json",
+      "source_sha256": "6456b7d7d55889fe594e4c6b71b407ac5cf831cf60ea051450e9e963878d98c0",
+      "summary": "Baseline anchor from CMU 11-768 Fall 2026 covering Multi-Step Agent Evals, Macro-MCC & Trajectory Distillation.",
+      "falsification_note": "Pinned to validated Why-Ladder packet terminal_exclusion_macro_mcc_eval.json."
+    },
+    {
+      "signal_id": "sig:agentic-sandboxing-credentials-monitoring:001",
+      "trend_slug": "agentic-sandboxing-credentials-monitoring",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "cmu-11768-ai-agents-concepts-research/analysis/why-ladder/sandboxing_credentials_and_monitors.json",
+      "source_sha256": "404cf6812d85f2218235b0417fd2dbacf2a8231220e876e7d68386164834baca",
+      "summary": "Baseline anchor from CMU 11-768 Fall 2026 covering Agentic Security: Sandboxing, Credential Isolation & Runtime Monitors.",
+      "falsification_note": "Pinned to validated Why-Ladder packet sandboxing_credentials_and_monitors.json."
+    },
+    {
+      "signal_id": "sig:human-agent-delegation-and-trust-asymmetry:001",
+      "trend_slug": "human-agent-delegation-and-trust-asymmetry",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "cmu-11768-ai-agents-concepts-research/analysis/why-ladder/human_multi_agent_trust_and_delegation.json",
+      "source_sha256": "78363a3e0c556231d96132c1bb656b2cb7ae8e0fd78cb443a91748b8f0287df7",
+      "summary": "Baseline anchor from CMU 11-768 Fall 2026 covering Human-Agent Delegation, Verification Asymmetry & Post-IDE Interfaces.",
+      "falsification_note": "Pinned to validated Why-Ladder packet human_multi_agent_trust_and_delegation.json."
     }
   ]
 }

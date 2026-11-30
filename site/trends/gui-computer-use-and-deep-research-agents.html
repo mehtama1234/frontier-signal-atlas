@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Information · deploying</p>
+<h1>Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents</h1>
+<p class="lede">Why do screen-clicking and web-research agents look great in demos yet miss buttons or key footnotes in real work?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/computer_use_gui_grounding.json</code> (<code>sha256: 8496276ecd83…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>CMU 11-768 Lectures 7, 10, and 21 (JY Koh, Akari Asai) show that vertical agents fail mainly on missing or ambiguous environment state: GUIs need hybrid visual + accessibility/DOM grounding and reversible simulation for tree search, while deep research needs iterative multi-hop query refinement and citation-bound vector stores.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs shipped native Computer Use Agents (Claude Computer Use, Operator/CUA) and Deep Research pipelines trained on OSWorld, WebArena, and multi-hop search trajectories to operate legacy software and synthesize technical reports.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprise deployments hit brittle pixel clicks on dynamic layouts, CAPTCHA/auth walls, high multi-hop web latency, and SEO-poisoned retrieval sources—making API/CLI tools far more reliable wherever they exist.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Demo videos showcase zero-API pixel clicking and single-prompt research reports, but first-principles analysis shows both domains hit a hard information wall: without semantic UI handles, reversible sandboxes, and verified primary indexes, vertical agents click blind or echo web noise.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Information)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Vertical agents moved from single-shot screenshot guessing or single-query RAG to hybrid pixel+DOM grounding, iterative multi-hop search with evidence verification, and sandboxed state-space search before committing side effects.</li>
+    <li><strong>Why it helps:</strong> Pairing visual frames with structured UI trees anchors clicks against layout shifts, while multi-hop search fetches cross-referenced facts that were unknown at turn 1.</li>
+    <li><strong>Why that matters (information):</strong> It directly attacks the information limit: an agent cannot reliably click an element or cite a fact that never entered its grounded observation stream.</li>
+    <li><strong>Simple picture:</strong> Reading both a blurry photo and a labeled floorplan before flipping a breaker switch, and following footnotes across three filings instead of stopping at the first search hit.</li>
+    <li><strong>Disproof / plateau test:</strong> If pure pixel-coordinate clicking never broke on dynamic popups and single-query RAG retrieved all cross-referenced facts for multi-hop questions, hybrid grounding and iterative search would add pure latency.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">screen</span><span class="chip">clues</span><span class="chip">shift</span><span class="chip">blind</span><span class="chip">check</span></div>
+  <p><strong>Plain answer:</strong> Live screens shift when banners load, so clicking raw spots without structure makes the helper click blind. On hard research, the right search words only appear after reading the first clues. Pairing visual views with page structure and running multi-round checks closes those information gaps.</p>
+  <p><strong>What flips the answer:</strong> Whenever a clean API or local database already exists, clicking pixels or scraping web pages is slower and more fragile than calling the tool directly.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Following a paper trail in a courthouse archive where each deed names the next volume you must pull, while checking the index card so you do not grab the wrong shelf.</p>
+  <p><strong>What the analogy does not preserve:</strong> Courthouse archives do not rearrange their shelves mid-reach or inject spam pages, whereas live web apps shift layouts dynamically and mix primary facts with SEO noise.</p>
+  <p><strong>Transfer puzzle:</strong> An operations team deploys a pixel-only browser agent to reconcile vendor invoices across three portals and a single-query RAG bot to flag contract clauses. Both fail weekly. How should they redesign each?</p>
+  <ul>
+    <li><strong>Strong:</strong> Replaces brittle pixel clicks with APIs or semantic DOM/accessibility selectors plus pre-commit confirmation on financial actions, and upgrades single-query RAG to multi-hop cross-reference retrieval with exact clause citations.</li>
+    <li><strong>Partial:</strong> Suggests higher-res screenshots or larger top-k retrieval without addressing semantic grounding or multi-hop query expansion.</li>
+    <li><strong>Misconception:</strong> Assumes a stronger vision-language model alone eliminates dynamic layout misclicks and multi-hop retrieval misses.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Hybrid GUI Grounding (Visual + Accessibility/DOM)</code></td><td>Pairing the screen picture with hidden page structure</td><td>Prevents coordinate drift on dynamic UIs while still handling unlabeled canvas/icon elements.</td></tr><tr><td><code>Multi-Hop Deep Research Loop</code></td><td>Following newly discovered clues across multiple search rounds with citations</td><td>Expands evidence coverage beyond single-shot top-k vector retrieval.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/computer_use_gui_grounding.json" target="_blank" rel="noopener"><code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/computer_use_gui_grounding.json</code></a> — Pins CMU 11-768 Lecture 7 Computer Use Agents (JY Koh).</li><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/deep_research_retrieval_synthesis.json" target="_blank" rel="noopener"><code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/deep_research_retrieval_synthesis.json</code></a> — Pins CMU 11-768 Lecture 10 Deep Research Agents (Akari Asai).</li><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/tree_search_and_simulation_in_environments.json" target="_blank" rel="noopener"><code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/tree_search_and_simulation_in_environments.json</code></a> — Pins Lecture 21 tree search and reversibility boundaries in interactive environments.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in CMU 11-768 Lectures 7, 10, and 21 slide archives; production reliability remains bounded by website anti-bot gates, auth flows, and corpus freshness.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

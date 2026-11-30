@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harness-vs-Weights Migration &amp; Automated Harness Optimization · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Feedback / Delay · inflecting</p>
+<h1>Harness-vs-Weights Migration &amp; Automated Harness Optimization</h1>
+<p class="lede">When an agent keeps failing, should you patch the outer loop today or wait to retrain the model weights?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/harness_vs_weights_loop.json</code> (<code>sha256: 2e14f2e0819d…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>CMU 11-768 Lectures 1, 3, 4, and 20 frame the harness-vs-weights lifecycle: solve failures in the outer harness first, test whether skills help or hurt (SkillsBench: +16.6pp avg gain, yet hurt on 13/87 tasks), and treat the harness itself as an optimizable codebase searched by proposer agents over fixed weights.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier labs steadily absorb yesterday&#x27;s harness workarounds—tool calling, long-horizon coding loops, context compaction, and error recovery—into newer model weights every 6–12 months, shrinking static scaffold moats.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprises spend quarters hand-crafting complex multi-prompt scaffolds and fragile compaction rules that break or become dead weight on the next model drop, while neglecting pinned constraints and prefix-cache economics.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Industry treats bespoke harness code as a permanent moat; Neubig&#x27;s first-principles rule warns that harnesses are a fast feedback bridge (solving today&#x27;s bottleneck in minutes) whose lasting value lies in evaluation data, domain constraints, and automated harness search—not frozen prompt hacks.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Engineering teams shifted from hand-maintaining static prompt scaffolds to treating the harness as a thin, measurable outer loop—with stable KV prefixes, pinned-rule compaction, and automated proposer-agent harness optimization—designed to hand off recurring fixes into model training.</li>
+    <li><strong>Why it helps:</strong> Thin harnesses deliver immediate error recovery in minutes instead of weeks of GPU retraining, while logging structured failure traces that either guide automated harness edits or become training data for the next weight update.</li>
+    <li><strong>Why that matters (feedback_or_delay):</strong> It resolves the feedback_or_delay limit between fast product iteration and slow model post-training without locking teams into brittle scaffolds that degrade when base models improve.</li>
+    <li><strong>Simple picture:</strong> Putting training wheels and a checklist on a delivery bike today so packages stop spilling, while logging every wobble so the next bike frame fixes the balance permanently.</li>
+    <li><strong>Disproof / plateau test:</strong> If retraining model weights were as cheap and fast as editing harness code, or if hand-written prompt workarounds never became obsolete after base-model upgrades, the harness-first migration rule would not hold.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">loop</span><span class="chip">patch</span><span class="chip">fast</span><span class="chip">habit</span><span class="chip">logs</span></div>
+  <p><strong>Plain answer:</strong> Patch the outer loop first so you get fast feedback today without waiting weeks for a training run. Keep clean logs of which errors repeat every week. Once a model upgrade or training run turns that patch into a built-in habit, delete the old patch so it stops getting in the way.</p>
+  <p><strong>What flips the answer:</strong> If you never re-test and prune old patches when a stronger model arrives, yesterday&#x27;s guardrails can actually hold the new model back.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Adding a temporary ramp over a broken curb today so carts can roll, then removing the ramp once the city pours a smooth concrete curb.</p>
+  <p><strong>What the analogy does not preserve:</strong> A physical ramp is obviously redundant once the curb is fixed, whereas an outdated prompt rule or skill silently displaces a newer model&#x27;s better default strategy unless measured on an eval suite.</p>
+  <p><strong>Transfer puzzle:</strong> A startup built 40 custom prompt rules and a 4-stage retry scaffold for a 2025 model. After upgrading to a 2026 frontier model, task completion barely improves and latency doubles. Why, and what should they do?</p>
+  <ul>
+    <li><strong>Strong:</strong> Diagnoses scaffold drag (old workarounds displacing better native model habits and adding turns/tokens), ablates the harness on their eval suite, strips redundant rules, and keeps only domain-specific constraints and verifiers.</li>
+    <li><strong>Partial:</strong> Suggests simplifying prompts for speed without running controlled ablations to see which harness rules now hurt.</li>
+    <li><strong>Misconception:</strong> Assumes every harness guardrail that helped an older model automatically helps a newer model.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Harness-to-Weights Migration</code></td><td>Patching in the outer loop first, then absorbing stable fixes into model weights</td><td>Explains why harness advantages are a time-bounded window unless backed by proprietary evals and data flywheels.</td></tr><tr><td><code>Automated Harness Optimization</code></td><td>Using a coding agent to edit the outer loop based on logged traces and scores</td><td>CMU 11-768 Lecture 20 pattern optimizing harness code over fixed model weights.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/harness_vs_weights_loop.json" target="_blank" rel="noopener"><code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/harness_vs_weights_loop.json</code></a> — Pins CMU 11-768 Lecture 1 harness-vs-training thesis and Assignment 1 ReAct scaffold.</li><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/kv_cache_prefix_and_context_compaction.json" target="_blank" rel="noopener"><code>cmu-11768-ai-agents-concepts-research/analysis/why-ladder/kv_cache_prefix_and_context_compaction.json</code></a> — Pins Lecture 3 KV-cache prefix stability and 6k-token pinned-rule compaction.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in CMU 11-768 Lectures 1, 3, 4, and 20 plus deterministic Labs 1 and 2; the exact half-life of a harness patch varies by domain specificity.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Harness-vs-Weights Migration &amp; Automated Harness Optimization.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>
