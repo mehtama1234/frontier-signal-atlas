@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kernel Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting / Movement · deploying</p>
+<h1>Kernel Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</h1>
+<p class="lede">Why do two programs running the exact same math finish at totally different speeds on the same chip?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json</code> (<code>sha256: 28a9d5872971…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Roofline analysis and IO-aware algorithms (FlashAttention, MIT 6.5940 Lab 1) prove that off-chip HBM transfers and host kernel launch gaps—not arithmetic FLOPs—dominate runtime whenever operations per byte sit below the hardware ridge point.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs build warp-specialized SRAM-tiled kernels (FlashAttention-3, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip SRAM.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production inference servers capture static decode steps into CUDA Graphs and ship fused quantization-plus-attention kernels so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or HBM round-trips.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth, so handwritten or compiler-fused IO-aware kernels matter more than shaving raw parameter counts.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Replacing unfused eager kernel launches and HBM-materialized intermediate tables with SRAM-tiled fused kernels (FlashAttention/Triton) and replayable CUDA Graphs.</li>
+    <li><strong>Why it helps:</strong> Keeping intermediate blocks in on-chip SRAM eliminates redundant off-chip memory round-trips, while CUDA Graph capture removes repeated CPU-to-GPU launch pauses between tiny ops.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> Off-chip HBM bandwidth grows far slower than chip arithmetic throughput, leaving compute cores idle whenever intermediate tensors spill to main memory.</li>
+    <li><strong>Simple picture:</strong> Picture a carpenter who stops after every single nail waiting for instructions and walks half-built chairs back to a distant shed between screws, versus keeping all parts on one workbench and following one printed blueprint.</li>
+    <li><strong>Disproof / plateau test:</strong> If fusing elementwise ops into SRAM tiles and capturing static CUDA Graphs fails to reduce HBM bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">step</span><span class="chip">trip</span><span class="chip">desk</span><span class="chip">shed</span><span class="chip">pause</span><span class="chip">bundle</span></div>
+  <p><strong>Plain answer:</strong> Running the exact same math crawls if the chip pauses before every tiny step and takes extra trips to a distant shed. Keeping small chunks on a fast local desk lets the chip finish a whole bundle before writing back. Cutting pauses and shed trips makes the same math fly.</p>
+  <p><strong>What flips the answer:</strong> If every single math step is already huge enough to hide launch pauses and fits on the local desk, extra bundling and tiling add little speed.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Carrying groceries from checkout to the car one item per trip versus loading a full basket at the counter and walking out once.</p>
+  <p><strong>What the analogy does not preserve:</strong> A grocery basket flexes easily, whereas GPU on-chip SRAM has a strict fixed kilobyte budget that forces exact tile sizing and online rescaling of running sums.</p>
+  <p><strong>Transfer puzzle:</strong> A team runs a four-step image filter as four separate GPU calls that each write the full image back to main memory; the profiler shows 40% GPU utilization. What two changes recover speed without changing the math?</p>
+  <ul>
+    <li><strong>Strong:</strong> Proposes fusing the four steps into one tiled on-chip kernel so intermediate pixels stay in registers/SRAM, plus capturing static launch sequences into a CUDA Graph to eliminate CPU dispatch gaps.</li>
+    <li><strong>Partial:</strong> Recommends fusing kernels to cut memory reads, without explaining on-chip SRAM vs off-chip HBM or launch gaps.</li>
+    <li><strong>Misconception:</strong> Tries to shrink floating-point precision first while keeping four separate main-memory round-trips intact.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>IO-Aware SRAM Tiling (FlashAttention)</code></td><td>Keeping small blocks on the fast local desk to avoid shed trips</td><td>Computes exact attention in fused on-chip passes without writing N x N tables to HBM.</td></tr><tr><td><code>CUDA Graph Capture</code></td><td>Recording a fixed sequence of tiny steps as one replayable bundle to remove pauses</td><td>Eliminates repeated host-side kernel dispatch overhead during low-latency decoding.</td></tr><tr><td><code>Roofline Ridge Point</code></td><td>The reuse threshold where memory waiting ends and raw math speed takes over</td><td>Ratio of peak FLOP/s to memory bandwidth (bytes/s) determining memory-bound vs compute-bound regimes.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json</code></a> — Pins MIT 6.5940 Lecture 2 and Lab 1 on Roofline profiling, CUDA Graphs, and FlashAttention.</li></ul>
+  <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lecture 2, Lab 1, and local Roofline verification; compiler portability across non-NVIDIA accelerators remains actively evolving.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lecture 2 &amp; Lab 1 (Roofline, CUDA Graphs, FlashAttention IO-awareness).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

@@ -366,6 +366,54 @@
           "fundamental_limit": "boundary_constraint",
           "anchor_repo": "mit-65940-efficient-ai-concepts-research",
           "anchor_path": "analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json"
+        },
+        {
+          "slug": "kernel-compilers-and-io-aware-execution",
+          "title": "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution",
+          "maturity": "deploying",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "mit-65940-efficient-ai-concepts-research",
+          "anchor_path": "analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json"
+        },
+        {
+          "slug": "structured-nm-sparsity-and-hardware-pruning",
+          "title": "Structured 2:4 N:M Sparsity & Hardware-Aligned Pruning",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "mit-65940-efficient-ai-concepts-research",
+          "anchor_path": "analysis/why-ladder/structured-nm-pruning-sparse-hardware.json"
+        },
+        {
+          "slug": "sparse-moe-routing-and-expert-parallelism",
+          "title": "Sparse Mixture-of-Experts Routing & All-to-All Expert Parallelism",
+          "maturity": "deploying",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "mit-65940-efficient-ai-concepts-research",
+          "anchor_path": "analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json"
+        },
+        {
+          "slug": "distributed-parallelism-and-low-precision-training",
+          "title": "3D/4D Distributed Parallelism & Native FP8/FP4 Pretraining",
+          "maturity": "inflecting",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "mit-65940-efficient-ai-concepts-research",
+          "anchor_path": "analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json"
+        },
+        {
+          "slug": "speculative-decoding-and-disaggregated-serving",
+          "title": "Speculative Decoding, Prefill/Decode Disaggregation & Serving Goodput",
+          "maturity": "deploying",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "mit-65940-efficient-ai-concepts-research",
+          "anchor_path": "analysis/why-ladder/paged-kv-cache-and-serving-memory.json"
+        },
+        {
+          "slug": "efficient-multimodal-video-and-diffusion",
+          "title": "Efficient Multimodal, Video & Diffusion Generation (DC-AE, SANA & Radial Attention)",
+          "maturity": "inflecting",
+          "fundamental_limit": "information",
+          "anchor_repo": "mit-65940-efficient-ai-concepts-research",
+          "anchor_path": "analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json"
         }
       ]
     },

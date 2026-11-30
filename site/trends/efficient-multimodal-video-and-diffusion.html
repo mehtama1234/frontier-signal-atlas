@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Efficient Multimodal, Video &amp; Diffusion Generation (DC-AE, SANA &amp; Radial Attention) · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Information · inflecting</p>
+<h1>Efficient Multimodal, Video &amp; Diffusion Generation (DC-AE, SANA &amp; Radial Attention)</h1>
+<p class="lede">How can high-resolution image and video models run in seconds on a laptop instead of minutes on a data-center GPU?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json</code> (<code>sha256: 03ea66e1f07a…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>MIT 6.5940 Lectures 16-18 show that high-resolution images and long videos explode dense quadratic attention across dozens of denoising steps unless spatial tokens are aggressively compressed (DC-AE 32x-64x) and attention is linearized or localized.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>MIT HAN Lab and frontier media labs ship SANA (linear-attention 4K diffusion), SANA-Video, Sparse VideoGen, Radial Attention for long video, HART hybrid autoregressive-diffusion, and W4A4 SVDQuant.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Real-time image and video apps deploy few-step distilled linear/sparse denoisers and 4-bit quantized weights on consumer GPUs and laptops, while multimodal serving begins disaggregating vision encoders (EPDServe).</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Compressing spatial tokens 64x and skipping distant attention pairs unlock real-time video synthesis, yet aggressive compression still risks blurring small text and fine geometric consistency.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Information)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Replacing 8x VAEs and dense quadratic video/image attention with 32x-64x Deep Compression Autoencoders (DC-AE), linear/radial sparse attention (SANA, Sparse VideoGen), and W4A4 quantization with a 16-bit low-rank branch (SVDQuant).</li>
+    <li><strong>Why it helps:</strong> Shrinking spatial token grids by 64x and focusing attention on local spatial-temporal neighborhoods removes quadratic token scaling, while the low-rank branch absorbs extreme outliers so 4-bit math preserves fine edges.</li>
+    <li><strong>Why that matters (information):</strong> Visual generation multiplies tens of thousands of spatial-temporal tokens by dozens of denoising steps, overwhelming compute and memory unless redundant pixel information is compressed first.</li>
+    <li><strong>Simple picture:</strong> Picture sketching an animated storyboard by shrinking each frame to compact visual shorthand, checking only nearby frames for motion, and keeping one sharp ink pen for tiny crisp lettering.</li>
+    <li><strong>Disproof / plateau test:</strong> If 32x-64x latent compression or Radial Attention visibly degrades small text legibility and multi-second object permanence compared to dense 8x latent baselines, then too much spatial information was discarded.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">shrink</span><span class="chip">nearby</span><span class="chip">frame</span><span class="chip">detail</span><span class="chip">branch</span><span class="chip">fast</span></div>
+  <p><strong>Plain answer:</strong> High-resolution pictures and video frames create huge token grids that explode work on every step. Deep compression shrinks each frame into fewer tokens, and sparse checks focus on nearby motion instead of distant pixels. Keeping one tiny clean branch holds sharp detail so 4-bit math stays fast.</p>
+  <p><strong>What flips the answer:</strong> If a scene is packed with tiny text or fine wiring across the whole frame, heavy compression can blur small details.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Streaming 4K video by encoding key shapes and nearby frame motion vectors rather than sending every raw pixel independently thirty times per second.</p>
+  <p><strong>What the analogy does not preserve:</strong> Video codecs compress an already-filmed recording, whereas DC-AE, SANA, and Radial Attention must keep enough latent structure for a denoiser to invent brand-new coherent scenes from pure noise.</p>
+  <p><strong>Transfer puzzle:</strong> A 3D medical imaging team runs dense self-attention on 512x512x64 scans and hits out-of-memory errors, while naive 4-bit quantization blurs tumor boundaries. What two visual-efficiency mechanisms transfer directly?</p>
+  <ul>
+    <li><strong>Strong:</strong> Recommends higher-ratio spatial latent compression (DC-AE style) plus linear or radial locality-aware sparse attention to cut quadratic 3D token cost, alongside low-rank outlier absorption (SVDQuant) to preserve sharp 4-bit boundary contrast.</li>
+    <li><strong>Partial:</strong> Suggests downsampling the scan or windowed attention without addressing how to protect outlier edge contrast under 4-bit quantization.</li>
+    <li><strong>Misconception:</strong> Assumes cutting denoising steps alone solves the single-step quadratic memory blowup of 3D dense attention.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Deep Compression Autoencoder (DC-AE) &amp; SANA</code></td><td>Shrinking image frames 32x-64x into compact tokens paired with linear attention</td><td>Cuts quadratic token count dramatically so 4K image generation runs in sub-second latency.</td></tr><tr><td><code>Sparse VideoGen &amp; Radial Attention</code></td><td>Checking nearby spatial-temporal motion instead of every distant pixel pair</td><td>Exploits spatial-temporal locality in video diffusion for 2x+ speedup with intact quality.</td></tr><tr><td><code>SVDQuant (W4A4 + Low-Rank Branch)</code></td><td>Holding sharp outlier detail in a tiny high-precision branch while main math runs in 4-bit</td><td>Enables 4-bit weight and activation diffusion inference without visible quality loss.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json</code></a> — Pins MIT 6.5940 Lectures 16-18 on EfficientViT-SAM, VAR, HART, DC-AE, SANA, Sparse VideoGen, Radial Attention, and SVDQuant.</li></ul>
+  <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 16-18; fine-text fidelity and multi-minute video memory remain active open boundaries.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 16-18 (EfficientViT-SAM, DC-AE, SANA, Sparse VideoGen, Radial Attention, SVDQuant).</li><li><code>2025-07-01</code> · <strong>strengthens</strong> (academia) — EPDServe (ICML 2025) extends disaggregation to Encode-Prefill-Decode pipelines for multimodal serving alongside MIT HAN Lab SANA/DC-AE/Radial Attention.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>
