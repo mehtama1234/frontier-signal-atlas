@@ -1,0 +1,87 @@
+{
+  "id": "trend:prescriptive-cyber-physical-multimodal-ai",
+  "slug": "prescriptive-cyber-physical-multimodal-ai",
+  "theme_id": "multimodal_grounding_fusion_and_new_senses",
+  "title": "Prescriptive Decision-Focused AI & Grounded Cyber-Physical Control",
+  "maturity": "deploying",
+  "source_repo": "mit-mmai-concepts-research",
+  "source_path": "analysis/why-ladder/prescriptive-decision-focused-modeling.json",
+  "source_sha256": "564ae90a291bd186863f1dcf20b6cc61a2401b2d220449d7c5e6ea34b30efb77",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Operations research and multimodal AI converge on Prescriptive Neural Networks (PNN) with doubly-robust counterfactual rewards + Mirrored Optimal Classification Trees, multistage Decision-Focused Learning (arXiv:2611.34419, Nov 2026), Axiomatic FR-DP functional uncoupling, and Grounded AI for wicked urban problems.",
+    "industrial_lab_signal": "Applied labs build multimodal digital threads for LPBF metal manufacturing (IR + optical + acoustic emission per voxel), stepwise 3-stage ControlNet urban planning (He et al. 2025), and self-evolving algorithmic discovery agents (AlphaEvolve, CORAL, Meta-Harness) for operations and systems.",
+    "industry_signal": "Hospitals (TAVR, REBOA trauma), transit agencies (Chicago Transit Authority Route 81 RL bus dispatching), and power-grid/supply-chain operators report large operational gains when training directly on decision cost—but only when human compliance, interpretability, and functional uncoupling are designed in from day one.",
+    "gap_diagnosis": "Standard ML teams still optimize forecast MSE and ship opaque commands, even though REBOA trauma benchmarks (-19.69% Regress & Compare vs. +17.87% PNN), Newton Wellesley ER flow (~50% wait drop only after uncoupling), and CTA driver non-compliance (58% vs. 19% wait reduction) prove prediction accuracy alone fails in physical loops."
+  },
+  "why_ladder": {
+    "what_changed": "Replace two-stage MSE forecasting and functionally coupled black-box controllers with decision-focused prescriptive losses (PNN + Mirrored OCT), Axiomatic functional uncoupling, and human-in-the-loop stepwise physical control.",
+    "why_it_helps": "Training directly on doubly-robust counterfactual action cost aligns updates with asymmetric operational penalties, uncoupling functional requirements removes structural bottlenecks that parameter tuning cannot clear, and human-auditable rules preserve operator compliance.",
+    "why_that_matters": "Closes both the incentive_or_proxy_gap between forecast error and real operational cost and the feedback_or_delay wall caused by human operator overrides in live physical systems.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Packing an umbrella at a 30% rain chance beats predicting 'no rain' by average error because getting soaked hurts far more—and telling a bus driver to wait only works if the driver trusts the prompt.",
+    "disproof_test": "If minimizing symmetric forecast MSE consistently matched decision-focused prescriptive policies under asymmetric shortage/mortality costs, or if aggressive opaque RL commands maintained full operator compliance in transit and factories, prescriptive grounded design would not be needed."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why can an accurate forecast model still cause worse hospital, factory, or transit outcomes once its advice meets real people and uneven costs?",
+      "everyday_words": [
+        "cost",
+        "action",
+        "rule",
+        "split",
+        "trust"
+      ],
+      "layer_1_plain_answer": "Plain forecast models treat guessing too high and guessing too low as equal errors. In real operations, a shortage or wrong treatment carries a far heavier cost than a safe buffer. Training directly on action cost—and mirroring the network into a readable rule tree—picks safer decisions. Splitting clashing goals apart and earning human operator trust turns lab math into live gains.",
+      "answer_changing_condition": "If errors in both directions carry equal cost, past actions were assigned at random, and no human operator can override the action, plain forecasting suffices."
+    },
+    "layer_2": {
+      "familiar_situation": "An emergency room splits quick minor injuries from complex trauma into separate lanes instead of tuning one shared queue knob, cutting wait times in half.",
+      "what_analogy_does_not_preserve": "Physical lane layout is visible to every patient, whereas observational hospital and supply-chain records hide unobserved counterfactual outcomes that require doubly-robust estimation.",
+      "transfer": {
+        "prompt": "A power-grid utility trains a deep outage predictor to minimize mean-squared error and dispatches repair crews strictly by predicted mean outage count. Crews miss severe storm spikes and override the opaque schedule. What two structural changes fix this?",
+        "rubric": {
+          "strong": "Identifies the mismatch between symmetric forecast MSE and asymmetric outage cost (prescribing decision-focused prescriptive optimization) plus operator non-compliance with opaque schedules (prescribing interpretable mirrored rules and human-in-the-loop thresholds).",
+          "partial": "Suggests adding a manual storm safety margin, without changing the training loss to decision cost or addressing operator trust/interpretability.",
+          "misconception": "Assumes training a larger neural forecaster to reduce average MSE further will eliminate severe storm dispatch errors."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Prescriptive Neural Networks & Mirrored OCT",
+          "plain_anchor": "Training directly on action cost and copying into a readable rule tree",
+          "role": "Optimizes expected doubly-robust counterfactual rewards via differentiable softmax loss, then distills prescriptions into an Optimal Classification Tree."
+        },
+        {
+          "term": "Decision-Focused Learning (DFL / SPO)",
+          "plain_anchor": "Connecting prediction gradients straight to operational cost",
+          "role": "Extends predict-then-optimize to single- and multistage stochastic programs (arXiv:2611.34419) while auditing hindsight regret pitfalls (NeurIPS 2026 MLxOR)."
+        },
+        {
+          "term": "Grounded AI & Axiomatic Uncoupling",
+          "plain_anchor": "Splitting clashing goals and designing for live human trust",
+          "role": "Separates Functional Requirements from Design Parameters (Newton Wellesley ER ~50% wait drop) and models human compliance (CTA Route 81 58% vs. 19%)."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "mit-mmai-concepts-research",
+          "path": "analysis/why-ladder/prescriptive-decision-focused-modeling.json",
+          "why": "Pins MIT MMAI Lecture 12.1 (PNN, Mirrored OCT, 6 clinical/pricing benchmarks) and verified newsvendor experiment (-52.8% cost)."
+        },
+        {
+          "repo": "mit-mmai-concepts-research",
+          "path": "analysis/why-ladder/grounded-urban-transit-manufacturing-ai.json",
+          "why": "Pins MIT MMAI Lectures 11.1, 11.2, 13.1, and 13.2 on LPBF manufacturing, Axiomatic Design, CTA RL dispatching, and AV Agency Frontier."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in MIT MMAI Spring 2026 Lectures 11.1–13.2 plus Nov 2026 DFL multistage/regret-audit studies; doubly-robust counterfactuals still assume no severe unmeasured confounding, and perfect-foresight DFL regret metrics require careful auditing."
+      }
+    }
+  }
+}

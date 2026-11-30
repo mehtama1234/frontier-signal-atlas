@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Native Multimodal Scaling, Modality-Agnostic MoE &amp; Optimization Rebalancing · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence · Waiting / Movement · inflecting</p>
+<h1>Native Multimodal Scaling, Modality-Agnostic MoE &amp; Optimization Rebalancing</h1>
+<p class="lede">When can a single sparse model drop separate image readers altogether, and why do smaller teams still stick with bolted-on adapters?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-mmai-concepts-research/analysis/why-ladder/native-multimodal-early-fusion-scaling.json</code> (<code>sha256: a50fd163829f…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Scaling-law studies (Shukor et al., ICCV 2025 Oral, arXiv:2504.07951; Multimodal Data Mixtures, arXiv:2610.14423) establish that native early-fusion models follow text-like power laws (L proportional to C^-0.049) and modality-agnostic MoE outperforms modality-aware MoE, while OGR theory explains why faster modalities starve slower ones.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier labs (Meta Llama 4 herd, Apple MLR, Chameleon, MoMa) are moving from bolted-on frozen vision encoders toward native early-fusion sparse MoE transformers paired with low-bit quantization and chunked linear attention for long-context multimodal serving.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Mid-size enterprise teams still overwhelmingly ship adapter-bolted frozen LLMs (LoRA + CLIP/SigLIP) because training native early-fusion models from scratch demands massive balanced multimodal mixtures and specialized MoE serving infrastructure.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Labs prove native early fusion eliminates separate image encoders at massive pretraining budgets, while production teams with modest data budgets still see severe modality starvation and serving memory bottlenecks unless they use adapters, quantization, or adaptive rebalancing.</p>
+</section>
+
+<section class="panel lab-box" id="lab-multimodal-pid" data-lab="lab-multimodal-pid">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 8 · Multimodal Interaction Ceiling (Late vs. Early Fusion) & Modality Starvation</h3>
+  <p>Dial joint-only interaction share S, fast-modality dominance ratio R, and adaptive masking rate m. Watch late additive fusion hit a hard ceiling at 1 - 0.5·S while unbalanced training starves the slow modality unless adaptive masking is active.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Replace dense frozen-encoder late adapters with native early-fusion patch projection into sparse modality-agnostic Mixture-of-Experts, paired with LoRA/quantization/linear-attention serving and OGR modality rebalancing.</li>
+    <li><strong>Why it helps:</strong> Activating only k shared experts per token keeps per-token compute and weight movement sub-linear in total parameters, modality-agnostic routing prevents stranded expert capacity across shifting data mixtures, and adaptive masking prevents fast modalities from starving slower ones.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> Removes the waiting_or_movement compute/memory wall of dense multimodal scaling while preventing modality-starvation collapse during joint training.</li>
+    <li><strong>Simple picture:</strong> Instead of hiring two separate teams who wait at the door to swap memos, you cross-train one flexible team of specialists and call only two specialists per ticket while pausing the fastest talker so quieter specialists get practice.</li>
+    <li><strong>Disproof / plateau test:</strong> If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active FLOPs, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">patch</span><span class="chip">team</span><span class="chip">active</span><span class="chip">small</span><span class="chip">scale</span></div>
+  <p><strong>Plain answer:</strong> At huge scale, feeding raw image patches directly into one shared model matches separate image readers. Calling only a few active specialists from one shared team keeps running cost low as data mixes shift. Yet with small datasets, training from raw patches starves slower streams and loses to pretrained readers. So giant labs go native while smaller teams still attach light adapters.</p>
+  <p><strong>What flips the answer:</strong> If open native early-fusion checkpoints become cheap to adapt with small patches, even small teams can drop separate vision encoders.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A large hospital cross-trains one flexible float pool of nurses across emergency and outpatient care, while a tiny clinic still hires a visiting specialist once a week.</p>
+  <p><strong>What the analogy does not preserve:</strong> Human float pools coordinate by schedule, whereas sparse neural routers require explicit load-balancing losses to keep all tokens from piling onto the same two experts.</p>
+  <p><strong>Transfer puzzle:</strong> A startup with 50,000 paired medical scans and notes wants to build a multimodal assistant on two GPUs and asks whether to train a native early-fusion MoE from scratch or bolt a lightweight adapter onto a pretrained vision-language backbone. What should they choose and why?</p>
+  <ul>
+    <li><strong>Strong:</strong> Recommends adapting a pretrained backbone with lightweight LoRA/prefix adapters plus modality rebalancing, explaining that native early-fusion scaling parity only emerges at massive pretraining budgets and would starve/overfit on 50k examples.</li>
+    <li><strong>Partial:</strong> Picks adapters to save GPU cost, without linking the choice to the native scaling-law data regime or modality starvation risk.</li>
+    <li><strong>Misconception:</strong> Assumes native early-fusion from scratch is always superior at every dataset size because it matches encoders at frontier scale.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Native Multimodal Scaling Laws</code></td><td>How early-fusion models grow smoothly at huge scale</td><td>Empirical laws (arXiv:2504.07951, ICCV 2025 Oral) showing L proportional to C^-0.049 and parity between encoder-free early fusion and late fusion at large scale.</td></tr><tr><td><code>Modality-Agnostic Sparse MoE</code></td><td>One shared team of specialists called selectively per token</td><td>Routes text and visual tokens into a unified expert pool, outperforming siloed modality-aware experts at equal active compute.</td></tr><tr><td><code>Adaptive Modality Masking / OGR</code></td><td>Pausing the fast stream so slow streams learn</td><td>Tracks per-modality overfitting-to-generalization ratios and masks dominant streams during training to prevent modality starvation.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/analysis/why-ladder/native-multimodal-early-fusion-scaling.json" target="_blank" rel="noopener"><code>mit-mmai-concepts-research/analysis/why-ladder/native-multimodal-early-fusion-scaling.json</code></a> — Pins MIT MMAI Lectures 5.1, 5.2, and 14.1 on Native Multimodal Scaling Laws, modality-agnostic MoE, and MMOE routing.</li><li><a href="https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/analysis/why-ladder/efficient-lmm-adaptation-lora-quantization.json" target="_blank" rel="noopener"><code>mit-mmai-concepts-research/analysis/why-ladder/efficient-lmm-adaptation-lora-quantization.json</code></a> — Pins LoRA, 1.58-bit quantization, and chunked linear attention serving tradeoffs.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in MIT MMAI Spring 2026 Lectures 5.1 &amp; 14.1 and Shukor et al. (ICCV 2025, arXiv:2504.07951); does not claim sparse MoE eliminates memory-capacity requirements for storing inactive experts.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from mit-mmai-concepts-research (waiting_or_movement).</li><li><code>2025-04-14</code> · <strong>strengthens</strong> (industrial_lab) — Apple MLR Scaling Laws for Native Multimodal Models (ICCV 2025 Oral, arXiv:2504.07951) established L ~ C^-0.049 scaling parity between early-fusion NMMs and encoder-based VLMs plus modality-agnostic MoE superiority.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>
