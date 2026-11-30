@@ -15,11 +15,11 @@
 <h1>Frontier Signal Desk v2: Themes, Subthemes &amp; Decision Engine</h1>
 <p class="lede">Every major AI, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
 <div class="stats">
-  <div class="stat"><strong>7 / 25</strong><span>Themes &amp; 3-lens trends</span></div>
-  <div class="stat"><strong>12 / 376</strong><span>Course repos &amp; packets</span></div>
+  <div class="stat"><strong>8 / 28</strong><span>Themes &amp; 3-lens trends</span></div>
+  <div class="stat"><strong>13 / 391</strong><span>Course repos &amp; packets</span></div>
   <div class="stat"><strong>7</strong><span>Zero-GPU interactive labs</span></div>
   <div class="stat"><strong>7</strong><span>Collision bet memos</span></div>
-  <div class="stat"><strong>25</strong><span>Pinned ledger signals</span></div>
+  <div class="stat"><strong>28</strong><span>Pinned ledger signals</span></div>
 </div></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> All 18 trend briefs and 6 bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>
 <div class="filters" id="limit-filters"><button class="pill active" data-limit="all">All limits</button><button class="pill" data-limit="information">Information</button><button class="pill" data-limit="incentive_or_proxy_gap">Incentive / Proxy Gap</button><button class="pill" data-limit="feedback_or_delay">Feedback / Delay</button><button class="pill" data-limit="sample_support">Sample Support</button><button class="pill" data-limit="boundary_constraint">Boundary Constraint</button><button class="pill" data-limit="waiting_or_movement">Waiting / Movement</button></div>
@@ -305,6 +305,41 @@
     <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">emerging</span>
     <a class="chip" href="trends/background-agents-software-factories.html">Open 3-lens brief + lab →</a>
+  </div>
+</article></div>
+</section>
+<section class="theme-block" id="efficient_ai_systems_and_hardware_codesign">
+  <h2>Efficient AI Systems, Compression &amp; Hardware Co-Design</h2>
+  <p>How do you shrink, schedule, and co-design frontier models so chips stop waiting on memory wires and fit real devices?</p>
+  <div class="grid"><article class="card trend-card" data-limit="information">
+  <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
+  <h3><a href="trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant)</a></h3>
+  <p>Why does plain 4-bit rounding ruin big language models, and how does shifting scale between inputs and weights save them?</p>
+  <p><strong>Gap diagnosis:</strong> Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed.</p>
+  <div class="chips">
+    <span class="chip limit">Information</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/outlier-aware-low-bit-quantization.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="waiting_or_movement">
+  <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
+  <h3><a href="trends/paged-kv-and-sparse-long-context-serving.html">Paged KV-Cache, Attention Sinks &amp; Unified Long-Context Serving</a></h3>
+  <p>How can serving systems handle book-length chats for many users without running out of GPU memory room?</p>
+  <p><strong>Gap diagnosis:</strong> Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</p>
+  <div class="chips">
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/paged-kv-and-sparse-long-context-serving.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="boundary_constraint">
+  <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
+  <h3><a href="trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen</a></h3>
+  <p>Why does a tiny model that fits easily in a chip storage shelf still crash when it tries to run?</p>
+  <p><strong>Gap diagnosis:</strong> Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.</p>
+  <div class="chips">
+    <span class="chip limit">Boundary Constraint</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/hardware-codesigned-tinyml-and-edge-search.html">Open 3-lens brief + lab →</a>
   </div>
 </article></div>
 </section><script>

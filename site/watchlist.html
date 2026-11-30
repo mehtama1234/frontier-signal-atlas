@@ -12,7 +12,7 @@
     <nav class="nav"><a href="index.html" class="">Themes</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="active">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
-<h1>Watchlist &amp; Signal Ledger (25 Pinned Signals)</h1>
+<h1>Watchlist &amp; Signal Ledger (28 Pinned Signals)</h1>
 <p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code>.</p></div></section>
   <main class="wrap"><div class="filters" id="mat-filters"><button class="pill active" data-mat="all">All maturities</button><button class="pill" data-mat="emerging">emerging</button><button class="pill" data-mat="inflecting">inflecting</button><button class="pill" data-mat="deploying">deploying</button><button class="pill" data-mat="bottlenecked">bottlenecked</button></div><section class="panel"><p class="eyebrow">Append a New Live Signal</p><pre>python3 scripts/signal_cli.py add --trend rlvr-verifiable-reasoning --institution academia --direction strengthens --source "https://arxiv.org/abs/..." --sha256 "&lt;digest&gt;" --summary "Key result" --note "Effect on disproof test"</pre></section><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
@@ -139,6 +139,21 @@
   <h3><a href="trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a></h3>
   <p><strong>Disproof trigger to watch:</strong> If open-loop background agents without isolated runtime execution or immutable test harnesses achieved the same OSS PR merge rates as loop-engineered sandboxed factories, feedback cages would not drive convergence.</p>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — CS146S Fall 2026 Weeks 8-10 + Lab 4: 10-step open-loop success collapses to 18.5% at 15% fault rate vs. 99.5% immutable verifier cage (9.8% false-green if tests tamperable). <code>sha256:21687ab2</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant)</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If uniform per-tensor INT4 quantization matches SmoothQuant or AWQ perplexity on a 7B+ LLM with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.</p>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 5, 6, 13 &amp; 18 covering SmoothQuant, AWQ, QServe, and W4A4 SVDQuant. <code>sha256:54ab8998</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/paged-kv-and-sparse-long-context-serving.html">Paged KV-Cache, Attention Sinks &amp; Unified Long-Context Serving</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full KV history, then attention roles are not separable across heads.</p>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 13 &amp; 15 covering PagedAttention, StreamingLLM attention sinks, DuoAttention, and LServe. <code>sha256:c05ddee7</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If a standard layer-by-layer interpreter executes a high-resolution vision network inside 256 KB SRAM without patch slicing or ahead-of-time buffer scheduling, then peak activation memory and interpreter overhead are not the binding boundary.</p>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 8, 10 &amp; 11 covering OFA, TinyNAS, MCUNetV2 patch SRAM budgeting, and TinyEngine codegen. <code>sha256:81f1a2da</code></li></ul>
 </article><script>
 document.querySelectorAll('#mat-filters .pill').forEach(btn => {
   btn.addEventListener('click', () => {

@@ -14,6 +14,7 @@ COURSE_REPOS = [
     "eigensteve-concepts-research",
     "gravity-light-course-concepts-research",
     "lmu-physics-course-concepts-research",
+    "mit-65940-efficient-ai-concepts-research",
     "mit-game-theory-concepts-research",
     "rl-first-principles",
     "stanford-aa203-optimal-learning-control-concepts-research",

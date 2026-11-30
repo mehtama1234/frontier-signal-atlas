@@ -16,7 +16,7 @@
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 25</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 28</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -848,6 +848,105 @@
     </div>
     <pre class="wb-cli hidden"></pre>
   </div>
+</article><article class="panel wb-card" data-pid="trend:outlier-aware-low-bit-quantization" data-slug="outlier-aware-low-bit-quantization">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:outlier-aware-low-bit-quantization</code></p>
+  <h3><a href="trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does plain 4-bit rounding ruin big language models, and how does shifting scale between inputs and weights save them?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team compresses a 13B model to 4 bits using weight size alone and chat quality collapses. Logs show 1% of input channels carry 60x larger values. What change restores 4-bit quality without reverting those weights to 16-bit?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that activation size identifies salient weight channels and proposes per-channel activation-aware scaling (AWQ) or SmoothQuant migration to reduce relative rounding error without mixed-precision hardware stalls.</p>
+      <p><strong>Partial:</strong> Notes that activation spikes hurt quantization and suggests protecting outlier channels, without explaining the mathematically equivalent scaling transform.</p>
+      <p><strong>Misconception:</strong> Suggests clipping or zeroing out the 1% largest input channels, which erases core model features.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:paged-kv-and-sparse-long-context-serving" data-slug="paged-kv-and-sparse-long-context-serving">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:paged-kv-and-sparse-long-context-serving</code></p>
+  <h3><a href="trends/paged-kv-and-sparse-long-context-serving.html">Paged KV-Cache, Attention Sinks &amp; Unified Long-Context Serving</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can serving systems handle book-length chats for many users without running out of GPU memory room?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A coding agent serves 500 developers sharing a 10k-token repo header with variable replies, and HBM fills up at batch size 10. Later, a naive sliding window drops the opening tokens and output turns to gibberish. Explain both failures and fixes.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Applies PagedAttention + prefix block sharing to stop max-length fragmentation and duplicate header storage, and explains softmax attention sinks (keeping initial sink tokens + recent window as in StreamingLLM/DuoAttention).</p>
+      <p><strong>Partial:</strong> Mentions prompt caching and keeping the system prompt, without explaining block paging or softmax attention sinks.</p>
+      <p><strong>Misconception:</strong> Assumes adding faster compute cores fixes the HBM capacity wall or blames sliding-window gibberish purely on positional encoding.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:hardware-codesigned-tinyml-and-edge-search" data-slug="hardware-codesigned-tinyml-and-edge-search">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:hardware-codesigned-tinyml-and-edge-search</code></p>
+  <h3><a href="trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does a tiny model that fits easily in a chip storage shelf still crash when it tries to run?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An IoT camera chip has 1 MB Flash and 256 KB SRAM. A quantized model takes 280 KB in Flash yet crashes on layer 2. Why did shrinking weights further not fix it, and what two co-design changes make it run?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Separates Flash (weights) from SRAM (peak live activations), identifies early-layer activation overflow, and recommends patch-based inference (MCUNetV2) plus ahead-of-time codegen with in-place buffers (TinyEngine) / memory-aware TinyNAS.</p>
+      <p><strong>Partial:</strong> Notes that intermediate activations exceed SRAM even though weights fit in Flash, without naming patch-based execution or compiler codegen.</p>
+      <p><strong>Misconception:</strong> Tries to quantize or prune weights below 200 KB assuming Flash weight size controls the layer-2 SRAM crash.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
 </article>
 <script>
 (function () {
@@ -858,7 +957,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 25</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 28</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

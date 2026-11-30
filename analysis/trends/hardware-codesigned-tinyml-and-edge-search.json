@@ -1,0 +1,83 @@
+{
+  "id": "trend:hardware-codesigned-tinyml-and-edge-search",
+  "slug": "hardware-codesigned-tinyml-and-edge-search",
+  "theme_id": "efficient_ai_systems_and_hardware_codesign",
+  "title": "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen",
+  "maturity": "deploying",
+  "source_repo": "mit-65940-efficient-ai-concepts-research",
+  "source_path": "analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json",
+  "source_sha256": "81f1a2dac23065fab05dcc68126ec5224470c007e1de0f3f88a24526d2668438",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "TinyML co-design in MIT 6.5940 proves that peak early-layer activation SRAM—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.",
+    "industrial_lab_signal": "Edge labs combine two-stage memory-aware search (TinyNAS), patch-based spatial scheduling (MCUNetV2), and ahead-of-time model-specific codegen (TinyEngine) with joint neural-accelerator search (NAAS).",
+    "industry_signal": "Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and quantized subnetworks to hit millisecond budgets under tight watt and kilobyte caps.",
+    "gap_diagnosis": "Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device."
+  },
+  "why_ladder": {
+    "what_changed": "Co-designing weight-sharing architecture search (OFA / TinyNAS), patch-based early-layer inference (MCUNetV2), and ahead-of-time model-specific codegen with in-place buffers (TinyEngine).",
+    "why_it_helps": "Slicing early high-resolution feature maps into patches cuts peak live SRAM by 4x to 8x, while ahead-of-time codegen strips generic interpreter metadata and eliminates duplicate activation buffers.",
+    "why_that_matters": "Microcontrollers and tight edge chips have fixed on-chip SRAM walls with no DRAM swap; exceeding the ceiling on even one layer crashes execution completely.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Picture painting a giant mural on a tiny desk by unrolling one small square patch at a time with custom stencils instead of spreading the whole canvas and a 200-page generic manual across the floor.",
+    "disproof_test": "If a standard layer-by-layer interpreter executes a high-resolution vision network inside 256 KB SRAM without patch slicing or ahead-of-time buffer scheduling, then peak activation memory and interpreter overhead are not the binding boundary."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why does a tiny model that fits easily in a chip storage shelf still crash when it tries to run?",
+      "everyday_words": [
+        "shelf",
+        "desk",
+        "peak",
+        "patch",
+        "custom",
+        "fit"
+      ],
+      "layer_1_plain_answer": "A tiny chip has a larger storage shelf for weights but a tiny working desk for live sketches. Early image layers draw huge temporary sketches that overflow the desk and crash the run. Running one small patch at a time with custom compiled code shrinks the peak sketch so it can fit.",
+      "answer_changing_condition": "If the chip has megabytes of spare working memory or processes tiny low-resolution inputs, standard layer-by-layer execution fits without patch slicing."
+    },
+    "layer_2": {
+      "familiar_situation": "Editing a huge panoramic photo on an old phone by filtering one cropped strip at a time instead of loading the entire uncompressed canvas into RAM.",
+      "what_analogy_does_not_preserve": "Convolutional kernels overlap across patch borders, so patch-based inference must either recompute border pixels or redistribute receptive fields during architecture search.",
+      "transfer": {
+        "prompt": "An IoT camera chip has 1 MB Flash and 256 KB SRAM. A quantized model takes 280 KB in Flash yet crashes on layer 2. Why did shrinking weights further not fix it, and what two co-design changes make it run?",
+        "rubric": {
+          "strong": "Separates Flash (weights) from SRAM (peak live activations), identifies early-layer activation overflow, and recommends patch-based inference (MCUNetV2) plus ahead-of-time codegen with in-place buffers (TinyEngine) / memory-aware TinyNAS.",
+          "partial": "Notes that intermediate activations exceed SRAM even though weights fit in Flash, without naming patch-based execution or compiler codegen.",
+          "misconception": "Tries to quantize or prune weights below 200 KB assuming Flash weight size controls the layer-2 SRAM crash."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Peak Activation SRAM Wall",
+          "plain_anchor": "The largest live temporary sketch that must fit on the chip working desk at once",
+          "role": "Hard feasibility ceiling on microcontrollers without external DRAM."
+        },
+        {
+          "term": "MCUNetV2 Patch-Based Inference",
+          "plain_anchor": "Running early layers on one small spatial patch at a time to shrink the peak sketch",
+          "role": "Cuts early-layer peak SRAM footprint by 4x to 8x while preserving input resolution."
+        },
+        {
+          "term": "TinyEngine Ahead-of-Time Codegen",
+          "plain_anchor": "Compiling custom model-specific code that removes the generic runtime rulebook",
+          "role": "Eliminates runtime graph interpreter overhead and enables in-place depthwise buffer reuse."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "mit-65940-efficient-ai-concepts-research",
+          "path": "analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json",
+          "why": "Pins MIT 6.5940 Lectures 8, 10, and 11 on OFA, TinyNAS, MCUNetV2, and TinyEngine."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Anchored to MIT 6.5940 Fall 2026 Lectures 8, 10, and 11; exact SRAM savings depend on kernel receptive field and MCU instruction set."
+      }
+    }
+  }
+}

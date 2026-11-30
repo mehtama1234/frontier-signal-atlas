@@ -276,6 +276,39 @@
       "source_sha256": "21687ab2ce2b96a5734b9c33ea38f303a2681b5b3e99c0b7a90485bcd8634c55",
       "summary": "CS146S Fall 2026 Weeks 8-10 + Lab 4: 10-step open-loop success collapses to 18.5% at 15% fault rate vs. 99.5% immutable verifier cage (9.8% false-green if tests tamperable).",
       "falsification_note": "Pinned to CS146S Weeks 8-10 Software Factory & OSS partner PR gate plus deterministic Lab 4."
+    },
+    {
+      "signal_id": "sig:outlier-aware-low-bit-quantization:001",
+      "trend_slug": "outlier-aware-low-bit-quantization",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json",
+      "source_sha256": "54ab899867daa4673a4a55d603876b3a1aaf0f71c9b4fc7123e04f42f8c02813",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lectures 5, 6, 13 & 18 covering SmoothQuant, AWQ, QServe, and W4A4 SVDQuant.",
+      "falsification_note": "Pinned to validated Why-Ladder packet llm-outlier-quantization-awq-smoothquant.json."
+    },
+    {
+      "signal_id": "sig:paged-kv-and-sparse-long-context-serving:001",
+      "trend_slug": "paged-kv-and-sparse-long-context-serving",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/long-context-sparse-attention-lserve.json",
+      "source_sha256": "c05ddee7d5215fc0e036bd130733b2af802a7db4b401920101a4e3d575692507",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lectures 13 & 15 covering PagedAttention, StreamingLLM attention sinks, DuoAttention, and LServe.",
+      "falsification_note": "Pinned to validated Why-Ladder packet long-context-sparse-attention-lserve.json."
+    },
+    {
+      "signal_id": "sig:hardware-codesigned-tinyml-and-edge-search:001",
+      "trend_slug": "hardware-codesigned-tinyml-and-edge-search",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-65940-efficient-ai-concepts-research/analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json",
+      "source_sha256": "81f1a2dac23065fab05dcc68126ec5224470c007e1de0f3f88a24526d2668438",
+      "summary": "Baseline anchor from MIT 6.5940 Fall 2026 Lectures 8, 10 & 11 covering OFA, TinyNAS, MCUNetV2 patch SRAM budgeting, and TinyEngine codegen.",
+      "falsification_note": "Pinned to validated Why-Ladder packet mcunet-sram-peak-activation-budgeting.json."
     }
   ]
 }

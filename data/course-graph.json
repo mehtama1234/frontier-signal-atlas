@@ -1,13 +1,13 @@
 {
-  "repo_count": 12,
-  "total_packets": 376,
+  "repo_count": 13,
+  "total_packets": 391,
   "limit_counts": {
-    "boundary_constraint": 128,
-    "feedback_or_delay": 34,
+    "boundary_constraint": 131,
+    "feedback_or_delay": 35,
     "incentive_or_proxy_gap": 29,
-    "information": 138,
-    "sample_support": 24,
-    "waiting_or_movement": 23
+    "information": 141,
+    "sample_support": 27,
+    "waiting_or_movement": 28
   },
   "repos": [
     {
@@ -29,6 +29,11 @@
       "repo": "lmu-physics-course-concepts-research",
       "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
       "packets_harvested": 6
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packets_harvested": 15
     },
     {
       "repo": "mit-game-theory-concepts-research",
@@ -2425,6 +2430,171 @@
       "fundamental_limit": "boundary_constraint",
       "review_status": "draft_awaiting_meaning_review",
       "question": "How can a living cell switch protein patterns just by changing how many proteins it makes?"
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/compiler-codegen-tinyengine-parallelism.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/compiler-codegen-tinyengine-parallelism.json",
+      "id": "course_concept:compiler-codegen-tinyengine-parallelism",
+      "title": "Compiler-Level Codegen & Patch-Based Execution (TinyEngine)",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json",
+      "id": "course_concept:distributed-parallelism-dp-tp-pp-zero",
+      "title": "3D Distributed Training Parallelism (DP, TP, PP, ZeRO) & Communication Overlap",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/edge-hardware-co-design-naas.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/edge-hardware-co-design-naas.json",
+      "id": "course_concept:edge-hardware-co-design-naas",
+      "title": "Joint Model-Accelerator Co-Design (NAAS & Depthwise Primitives)",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/efficient-llm-post-training-peft.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/efficient-llm-post-training-peft.json",
+      "id": "course_concept:efficient-llm-post-training-peft",
+      "title": "Memory-Efficient LLM Post-Training, Low-Rank Adaptation & Alignment",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json",
+      "id": "course_concept:efficient-vit-and-diffusion-acceleration",
+      "title": "Linear-Attention ViTs & Diffusion Acceleration (DC-AE, SANA, Sparse VideoGen & W4A4)",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json",
+      "id": "course_concept:gpu-profiling-cuda-graphs-flashattention",
+      "title": "GPU Profiling, Kernel Launch Overhead & IO-Aware FlashAttention",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/knowledge-distillation-capacity-transfer.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/knowledge-distillation-capacity-transfer.json",
+      "id": "course_concept:knowledge-distillation-capacity-transfer",
+      "title": "Knowledge Distillation & Dark-Knowledge Capacity Transfer",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/linear-quantization-granularity-qat.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/linear-quantization-granularity-qat.json",
+      "id": "course_concept:linear-quantization-granularity-qat",
+      "title": "Linear Quantization Granularity, Dynamic Range & QAT",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json",
+      "id": "course_concept:llm-outlier-quantization-awq-smoothquant",
+      "title": "LLM Activation Outliers, SmoothQuant & Activation-Aware Weight Quantization (AWQ)",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/long-context-sparse-attention-lserve.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/long-context-sparse-attention-lserve.json",
+      "id": "course_concept:long-context-sparse-attention-lserve",
+      "title": "Long-Context Attention Sinks, Streaming & Unified Serving (LServe)",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json",
+      "id": "course_concept:mcunet-sram-peak-activation-budgeting",
+      "title": "MCUNet & Peak-Activation SRAM Budgeting on Microcontrollers",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/once-for-all-supernet-decoupled-nas.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/once-for-all-supernet-decoupled-nas.json",
+      "id": "course_concept:once-for-all-supernet-decoupled-nas",
+      "title": "Once-for-All Supernets & Decoupled Hardware-Aware NAS",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/paged-kv-cache-and-serving-memory.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/paged-kv-cache-and-serving-memory.json",
+      "id": "course_concept:paged-kv-cache-and-serving-memory",
+      "title": "Paged KV-Cache, Block Mapping & Continuous Batching in LLM Serving",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/roofline-arithmetic-intensity-wall.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/roofline-arithmetic-intensity-wall.json",
+      "id": "course_concept:roofline-arithmetic-intensity-wall",
+      "title": "Roofline Arithmetic Intensity & Memory-Bandwidth Walls",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "analysis/why-ladder/structured-nm-pruning-sparse-hardware.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/structured-nm-pruning-sparse-hardware.json",
+      "id": "course_concept:structured-nm-pruning-sparse-hardware",
+      "title": "Unstructured vs. Structured N:M Pruning & Sparse Hardware PEs",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
     },
     {
       "repo": "mit-game-theory-concepts-research",

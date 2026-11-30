@@ -5,7 +5,11 @@
       "id": "test_time_compute_and_self_improvement",
       "title": "Test-Time Compute, Search & Self-Improvement",
       "plain_question": "When can extra thinking time and automatic checking beat training a bigger model once?",
-      "primary_limits": ["sample_support", "incentive_or_proxy_gap", "waiting_or_movement"],
+      "primary_limits": [
+        "sample_support",
+        "incentive_or_proxy_gap",
+        "waiting_or_movement"
+      ],
       "course_repos": [
         "stanford-cs329a-self-improving-ai-agents-concepts-research",
         "rl-first-principles",
@@ -42,7 +46,11 @@
       "id": "strategic_agents_and_market_mechanisms",
       "title": "Strategic Agents, Markets & Incentive Design",
       "plain_question": "What happens when autonomous agents bargain, bid, and send messages with conflicting goals?",
-      "primary_limits": ["incentive_or_proxy_gap", "information", "feedback_or_delay"],
+      "primary_limits": [
+        "incentive_or_proxy_gap",
+        "information",
+        "feedback_or_delay"
+      ],
       "course_repos": [
         "mit-game-theory-concepts-research",
         "stanford-cs329a-self-improving-ai-agents-concepts-research"
@@ -78,7 +86,11 @@
       "id": "physical_ai_control_and_world_models",
       "title": "Physical AI, Control & World Models",
       "plain_question": "How do robots and learned controllers stay safe when reality drifts from their training data?",
-      "primary_limits": ["feedback_or_delay", "sample_support", "boundary_constraint"],
+      "primary_limits": [
+        "feedback_or_delay",
+        "sample_support",
+        "boundary_constraint"
+      ],
       "course_repos": [
         "stanford-aa203-optimal-learning-control-concepts-research",
         "stanford-course-concepts-research",
@@ -140,7 +152,11 @@
       "id": "representation_geometry_and_efficient_models",
       "title": "Representation, Geometry & Efficient Sequence/Field Models",
       "plain_question": "How do symmetry, memory-movement limits, and linear lifts keep models from choking on high dimensions?",
-      "primary_limits": ["waiting_or_movement", "sample_support", "boundary_constraint"],
+      "primary_limits": [
+        "waiting_or_movement",
+        "sample_support",
+        "boundary_constraint"
+      ],
       "course_repos": [
         "ammi-geometric-deep-learning-2022",
         "stanford-course-concepts-research",
@@ -177,7 +193,10 @@
       "id": "collective_dynamics_and_phase_transitions",
       "title": "Collective Dynamics, Emergence & Phase Transitions",
       "plain_question": "Why do large coupled systems stay flat for long stretches and then flip suddenly across a threshold?",
-      "primary_limits": ["boundary_constraint", "feedback_or_delay"],
+      "primary_limits": [
+        "boundary_constraint",
+        "feedback_or_delay"
+      ],
       "course_repos": [
         "lmu-physics-course-concepts-research",
         "topology-geometry-course-concepts-research",
@@ -214,7 +233,10 @@
       "id": "scientific_discovery_and_structure_recovery",
       "title": "Scientific Discovery & Structure Recovery",
       "plain_question": "When can data reveal compact, trustworthy physical laws instead of opaque curve fits?",
-      "primary_limits": ["information", "boundary_constraint"],
+      "primary_limits": [
+        "information",
+        "boundary_constraint"
+      ],
       "course_repos": [
         "eigensteve-concepts-research",
         "gravity-light-course-concepts-research",
@@ -251,7 +273,12 @@
       "id": "ai_native_software_engineering",
       "title": "AI-Native Software Engineering & Agent Harnesses",
       "plain_question": "When coding agents write diffs faster than humans can read them, what keeps a codebase trustworthy?",
-      "primary_limits": ["information", "feedback_or_delay", "incentive_or_proxy_gap", "waiting_or_movement"],
+      "primary_limits": [
+        "information",
+        "feedback_or_delay",
+        "incentive_or_proxy_gap",
+        "waiting_or_movement"
+      ],
       "course_repos": [
         "stanford-cs146s-modern-software-dev-concepts-research",
         "stanford-cs329a-self-improving-ai-agents-concepts-research",
@@ -289,6 +316,46 @@
           "fundamental_limit": "feedback_or_delay",
           "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
           "anchor_path": "analysis/why-ladder/loop-engineering-feedback-cages.json"
+        }
+      ]
+    },
+    {
+      "id": "efficient_ai_systems_and_hardware_codesign",
+      "title": "Efficient AI Systems, Compression & Hardware Co-Design",
+      "plain_question": "How do you shrink, schedule, and co-design frontier models so chips stop waiting on memory wires and fit real devices?",
+      "primary_limits": [
+        "waiting_or_movement",
+        "information",
+        "boundary_constraint"
+      ],
+      "course_repos": [
+        "mit-65940-efficient-ai-concepts-research",
+        "stanford-course-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "outlier-aware-low-bit-quantization",
+          "title": "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant)",
+          "maturity": "deploying",
+          "fundamental_limit": "information",
+          "anchor_repo": "mit-65940-efficient-ai-concepts-research",
+          "anchor_path": "analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json"
+        },
+        {
+          "slug": "paged-kv-and-sparse-long-context-serving",
+          "title": "Paged KV-Cache, Attention Sinks & Unified Long-Context Serving",
+          "maturity": "inflecting",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "mit-65940-efficient-ai-concepts-research",
+          "anchor_path": "analysis/why-ladder/long-context-sparse-attention-lserve.json"
+        },
+        {
+          "slug": "hardware-codesigned-tinyml-and-edge-search",
+          "title": "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen",
+          "maturity": "deploying",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "mit-65940-efficient-ai-concepts-research",
+          "anchor_path": "analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json"
         }
       ]
     }
