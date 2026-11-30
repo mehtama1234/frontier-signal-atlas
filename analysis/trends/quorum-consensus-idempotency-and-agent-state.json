@@ -1,0 +1,82 @@
+{
+  "id": "trend:quorum-consensus-idempotency-and-agent-state",
+  "slug": "quorum-consensus-idempotency-and-agent-state",
+  "theme_id": "distributed_consensus_parallel_silicon_and_production_ai",
+  "title": "Quorum Consensus, Idempotency Keys & Linearizable Agent State",
+  "maturity": "inflecting",
+  "source_repo": "mit-65840-distributed-systems-concepts-research",
+  "source_path": "analysis/why-ladder/raft-majority-quorum-split-brain.json",
+  "source_sha256": "311e8eda33b8d503a6f8b1353175e097ce853729184398e6a421452d1544ff1b",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.",
+    "industrial_lab_signal": "Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.",
+    "industry_signal": "Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern LLM loops.",
+    "gap_diagnosis": "Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts."
+  },
+  "why_ladder": {
+    "what_changed": "Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-quorum replicated logs (Raft).",
+    "why_it_helps": "Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.",
+    "why_that_matters": "Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.",
+    "fundamental_limit": "information",
+    "simple_picture": "Writing a unique check number on every bank check so mailing a photocopy twice never pays twice, and needing 3 of 5 board votes so two split rooms cannot pass rival rules.",
+    "disproof_test": "If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain?",
+      "everyday_words": [
+        "stamp",
+        "retry",
+        "twice",
+        "half",
+        "safe"
+      ],
+      "layer_1_plain_answer": "When a reply drops over a network, the caller cannot tell whether the job ran or never arrived. Stamping every request with a unique ID lets the server hand back the saved answer on any retry instead of running twice. Requiring more than half of servers to agree guarantees rival halves never split the record, keeping state safe.",
+      "answer_changing_condition": "If a server forgets its stamp table across a reboot—or if more than half the servers crash—safety or availability breaks until state is recovered."
+    },
+    "layer_2": {
+      "familiar_situation": "A concert hand stamp preventing double admission combined with a parliament quorum rule preventing two rival committees from passing conflicting laws.",
+      "what_analogy_does_not_preserve": "Network partitions also trade off speed-of-light waiting: guaranteed fresh global reads pay cross-region round-trip latency compared to fast local copies.",
+      "transfer": {
+        "prompt": "An autonomous support agent issues refunds via an HTTP API and retries after a 5-second timeout. During a brief network blip, 14 customers receive double refunds. What protocol change fixes this permanently?",
+        "rubric": {
+          "strong": "Adds a client-generated idempotency key per refund intent persisted durably in the server's deduplication table (atomically with the refund write) to enforce at-most-once execution.",
+          "partial": "Suggests increasing the HTTP timeout to 30 seconds without solving the lost-reply ambiguity.",
+          "misconception": "Thinks TCP delivery guarantees prevent application-level duplicate execution across timeouts and retries."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "At-most-once idempotency key",
+          "plain_anchor": "Unique request stamp cached durably by the server so retries never execute twice",
+          "role": "Essential safety primitive for every side-effecting AI agent tool."
+        },
+        {
+          "term": "Raft majority quorum",
+          "plain_anchor": "Requiring >N/2 votes so any two winning groups overlap and prevent split-brain",
+          "role": "Provides fault-tolerant linearizable state across crashes and partitions."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "mit-65840-distributed-systems-concepts-research",
+          "path": "analysis/why-ladder/raft-majority-quorum-split-brain.json",
+          "why": "Pins MIT 6.5840 majority-quorum split-brain lab."
+        },
+        {
+          "repo": "mit-65840-distributed-systems-concepts-research",
+          "path": "analysis/why-ladder/idempotency-and-duplicate-rpc-detection.json",
+          "why": "Pins MIT 6.5840 40%-reply-loss duplicate-charge lab."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in MIT 6.5840; crash-stop consensus assumes non-malicious servers and requires cross-region RTT for linearizable freshness."
+      }
+    }
+  }
+}

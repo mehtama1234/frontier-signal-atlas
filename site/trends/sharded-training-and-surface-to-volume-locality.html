@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Waiting / Movement · deploying</p>
+<h1>Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</h1>
+<p class="lede">Why does scaling a job from 8 chips to 1,000 chips often hit a frustrating ceiling?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs149-parallel-computing-concepts-research/analysis/why-ladder/amdahls-law-serial-bottleneck.json</code> (<code>sha256: a0ef5e5f89b6…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl&#x27;s cap.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl&#x27;s 10% serial wall (9.9x ceiling on 1,000 cores) immediately.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Distributed training partitions optimizer states across GPUs (FSDP/ZeRO), overlaps communication with compute, and structures multi-dimensional decompositions to minimize boundary-to-interior traffic.</li>
+    <li><strong>Why it helps:</strong> Sharding removes redundant memory copies per GPU while overlapping collectives and compact partitioning keeps slow inter-node wires from stalling fast compute cores.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> Any un-parallelized serial step or slow communication barrier caps cluster-wide utilization regardless of how many GPUs you add.</li>
+    <li><strong>Simple picture:</strong> Opening 100 airport check-in desks while still funneling every passenger through one single metal detector—or fencing square pastures instead of long skinny strips.</li>
+    <li><strong>Disproof / plateau test:</strong> If inter-node bandwidth drops below the layer&#x27;s communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">file</span><span class="chip">slice</span><span class="chip">edge</span><span class="chip">wait</span><span class="chip">cap</span></div>
+  <p><strong>Plain answer:</strong> Even a tiny ten-percent single-file step puts a hard cap of ten times speedup on a thousand chips. Meanwhile, copying giant states onto every chip overflows memory, and poorly shaped splits force huge edge chatter across slow wires. Sharding slices, shrinking shared edges, and removing single-file waits keep large clusters moving.</p>
+  <p><strong>What flips the answer:</strong> If you grow the total job size along with the cluster while keeping serial setup tiny, useful throughput scales much further.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Eight chefs sharing one spice rack by each keeping one shelf and passing jars while simmering, while making sure no single oven bottlenecks all eight chefs.</p>
+  <p><strong>What the analogy does not preserve:</strong> In GPU clusters, hardware collective topology (NVLink inside a node vs. InfiniBand across nodes) creates steep bandwidth cliffs across parallelism axes.</p>
+  <p><strong>Transfer puzzle:</strong> A team scales a training run from 1 GPU to 8 GPUs and only gets a 3.3x speedup because CPU data preprocessing takes 20% of each step. Should they buy 16 more GPUs or parallelize the data loader?</p>
+  <ul>
+    <li><strong>Strong:</strong> Applies Amdahl&#x27;s law (20% serial caps infinite GPUs at 5x) and parallelizes/prefetches the CPU data loader asynchronously before adding any GPUs.</li>
+    <li><strong>Partial:</strong> Identifies the CPU loader as the bottleneck without computing the 5x Amdahl ceiling.</li>
+    <li><strong>Misconception:</strong> Assumes scaling to 32 GPUs will amortize the CPU loader cost.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Amdahl&#x27;s law</code></td><td>Hard speedup cap 1/(s + (1-s)/P) set by the single-file serial fraction s</td><td>Prioritizes eliminating serial bottlenecks before scaling hardware.</td></tr><tr><td><code>FSDP / ZeRO sharding</code></td><td>Storing 1/N of optimizer and weight state per GPU and gathering active slices just in time</td><td>Breaks per-GPU memory walls during large-model training.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research/blob/HEAD/analysis/why-ladder/amdahls-law-serial-bottleneck.json" target="_blank" rel="noopener"><code>stanford-cs149-parallel-computing-concepts-research/analysis/why-ladder/amdahls-law-serial-bottleneck.json</code></a> — Pins CS149 Amdahl 10%-serial ceiling lab (1,000 cores -&gt; 9.91x).</li><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/sharded-parallelism-communication.json" target="_blank" rel="noopener"><code>stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/sharded-parallelism-communication.json</code></a> — Pins CS336 Lecture 7 FSDP/ZeRO sharding analysis.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in Stanford CS149 and CS336 Lecture 7; weak scaling (growing batch/model size with P) relaxes fixed-size Amdahl limits.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

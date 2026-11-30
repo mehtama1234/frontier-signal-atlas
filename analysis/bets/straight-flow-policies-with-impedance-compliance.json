@@ -1,0 +1,37 @@
+{
+  "id": "bet:straight-flow-policies-with-impedance-compliance",
+  "slug": "straight-flow-policies-with-impedance-compliance",
+  "title": "4-Step Optimal-Transport Flow Policies Wrapped in 1 kHz Impedance + Lyapunov Safety Filters",
+  "colliding_limits": [
+    "waiting_or_movement",
+    "boundary_constraint"
+  ],
+  "themes_bridged": [
+    "generative_flows_sdes_and_embodied_manipulation",
+    "physical_ai_control_and_world_models"
+  ],
+  "related_trends": [
+    "straight-ot-flow-matching-few-step-sampling",
+    "diffusion-policy-multimodal-manipulation",
+    "impedance-compliance-and-friction-closure",
+    "energy-shaping-lyapunov-and-direct-collocation"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Replacing 50-step curved diffusion action heads with 4-step straight optimal-transport flow chunks wrapped in a 1 kHz impedance/friction-cone safety filter cuts manipulation cycle latency by >4x and cuts contact-jamming failures by >70% on tight-tolerance assembly.",
+  "why_unexplored_white_space": "Learned VLA teams optimize vision backbones and diffusion steps in isolation while classical robotics labs hand-craft rigid planners; fusing few-step multimodal flows with low-level spring-damper compliance solves both speed and millimeter contact safety.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "mit-6s184-flow-matching-diffusion-concepts-research",
+      "mechanism": "Straight OT path Euler discretization bound",
+      "bound": "Reducing path curvature slashes required solver forward passes from ~50 to ~4–10 for the same endpoint accuracy."
+    },
+    {
+      "repo": "mit-64210-robotic-manipulation-concepts-research",
+      "mechanism": "Impedance force bound & Coulomb friction-cone closure",
+      "bound": "Rigid position control amplifies 2 mm camera jitter into destructive jamming forces; compliant stiffness caps contact force linearly with error."
+    }
+  ],
+  "two_week_prototype": "Benchmark peg-in-hole and mug-grasping under 2 mm injected pose noise in simulation comparing (A) 50-step diffusion + stiff position tracking vs. (B) 4-step OT flow + compliant impedance controller; measure success rate, peak contact force, and control Hz.",
+  "kill_criteria": "Kill if 4-step OT flow loses >5% multimodal grasp success on branching obstacles compared to 50-step diffusion, or if compliance softens tracking too much for high-speed free-space placement."
+}

@@ -163,7 +163,7 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("watchlist", f"{prefix}watchlist.html", "Watchlist"),
         ("opportunities", f"{prefix}opportunities.html", "Collision Bets"),
         ("digest", f"{prefix}digest.html", "Digest"),
-        ("bridge", f"{prefix}course-bridge.html", "11-Repo Bridge"),
+        ("bridge", f"{prefix}course-bridge.html", "27-Repo Portal"),
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
@@ -549,10 +549,10 @@ def build_digest(taxonomy: dict, trends: dict[str, dict], signal_data: dict, rev
 
 def build_course_bridge(graph: dict) -> str:
     hero = f"""<p class="eyebrow">Cross-Repo Knowledge Graph</p>
-<h1>10-Repository First-Principles Bridge</h1>
+<h1>{graph['repo_count']}-Repository First-Principles Portal</h1>
 <p class="lede">{graph['total_packets']} validated Why-Ladder &amp; MML packets harvested across {graph['repo_count']} course repositories, unified by the 6 fundamental limits.</p>"""
     repo_cards = "".join(
-        f'<div class="card"><h3><a href="{esc(r["repo_url"])}" target="_blank" rel="noopener">{esc(r["repo"])}</a></h3><p><strong>{r["packets_harvested"]}</strong> first-principles packets indexed</p></div>'
+        f'<div class="card"><h3><a href="{esc(r["repo_url"])}" target="_blank" rel="noopener">{esc(r["repo"])}</a></h3><p><strong>{r["packets_harvested"]}</strong> first-principles packets indexed · <a href="https://mehtama1234.github.io/{esc(r["repo"])}/" target="_blank" rel="noopener">Live Signal Desk &rarr;</a></p></div>'
         for r in graph["repos"]
     )
     by_limit: dict[str, list[dict]] = defaultdict(list)

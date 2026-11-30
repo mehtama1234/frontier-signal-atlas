@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Boundary Constraint · bottlenecked</p>
+<h1>Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</h1>
+<p class="lede">Why must safe AI products rely on hard software locks outside the model instead of polite prompt rules alone?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>ai-safety-mechanistic-interp-concepts-research/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json</code> (<code>sha256: b2f259918b01…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Safety architecture layers independent deterministic permission locks and private elicitation stress tests outside probabilistic model refusal.</li>
+    <li><strong>Why it helps:</strong> Even when an adaptive prompt fools the language model, deterministic least-privilege tool boundaries still physically block unauthorized actions.</li>
+    <li><strong>Why that matters (boundary_constraint):</strong> Instructions and untrusted external data share one token stream, so soft text guards always retain a non-zero bypass surface.</li>
+    <li><strong>Simple picture:</strong> Putting both a guard at the vault door and a steel key-lock on the safe inside so sweet-talking the guard still cannot open the safe.</li>
+    <li><strong>Disproof / plateau test:</strong> If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">stream</span><span class="chip">trick</span><span class="chip">lock</span><span class="chip">guard</span><span class="chip">stress</span></div>
+  <p><strong>Plain answer:</strong> An assistant reads your orders and untrusted outside text in the exact same stream, so clever wording can trick any single verbal guard. Adding a hard software lock on real tools—outside the model&#x27;s text—stops bad actions even if the model is fooled. Private stress tests verify those locks before launch.</p>
+  <p><strong>What flips the answer:</strong> If every guard layer shares the exact same model blind spot and no hard tool lock exists, one trick slips through everything.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Using both a verbal rule and physical child-proof covers on stove knobs so a single slip never starts a fire.</p>
+  <p><strong>What the analogy does not preserve:</strong> Adaptive software attackers can test thousands of automated phrasing variations per second against text guards.</p>
+  <p><strong>Transfer puzzle:</strong> A finance agent reads vendor PDFs and has write access to wire payments, guarded only by a system prompt saying &#x27;never wire money to new accounts.&#x27; How do you eliminate the prompt-injection risk?</p>
+  <ul>
+    <li><strong>Strong:</strong> Moves enforcement outside the LLM via deterministic least-privilege API scopes, allowlisted beneficiaries, and mandatory out-of-band human sign-off for new accounts.</li>
+    <li><strong>Partial:</strong> Adds a second LLM classifier to inspect PDFs without enforcing deterministic execution boundaries.</li>
+    <li><strong>Misconception:</strong> Assumes stronger refusal fine-tuning eliminates indirect prompt injection.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Defense in depth</code></td><td>Independent deterministic locks outside the model so a fooled guard cannot cause harm</td><td>Contains blast radius of inevitable prompt injections.</td></tr><tr><td><code>Capability elicitation</code></td><td>Active stress testing with tools and fine-tuning to measure true risk bounds</td><td>Prevents underestimating dangerous capabilities from passive zero-shot quizzes.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json" target="_blank" rel="noopener"><code>ai-safety-mechanistic-interp-concepts-research/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json</code></a> — Pins defense-in-depth vs single soft guard lab.</li><li><a href="https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/evaluation-sandbagging-and-contamination.json" target="_blank" rel="noopener"><code>ai-safety-mechanistic-interp-concepts-research/analysis/why-ladder/evaluation-sandbagging-and-contamination.json</code></a> — Pins elicitation evals and contamination limits.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in Harvard CS 2881; assumes deterministic sandboxes and IAM scopes themselves have no privilege-escalation bugs.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

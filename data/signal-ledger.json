@@ -837,6 +837,182 @@
       "source_sha256": "89f8933137b051a38174c4136a7973a74f3c248629700c2de2d5e5b4e366b11e",
       "summary": "Bet #8 prototype property_oracle_cage.py caught 174 silent delivery losses & 251 ID violations in Release-1 across 500 traces with 0 false positives on compliant Release-2.2.",
       "falsification_note": "Zero-false-positive property-based state-machine oracle self-test."
+    },
+    {
+      "signal_id": "sig:rlvr-vs-reward-overoptimization:001",
+      "trend_slug": "rlvr-vs-reward-overoptimization",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/rlvr-verifiable-rewards.json",
+      "source_sha256": "c5d39befa29a7acfac821d93d3c59448255850477bdabb39d9c0b045c0879ddc",
+      "summary": "Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.",
+      "falsification_note": "If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs."
+    },
+    {
+      "signal_id": "sig:pluralistic-social-choice-alignment:001",
+      "trend_slug": "pluralistic-social-choice-alignment",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/analysis/why-ladder/social-choice-condorcet-cycles.json",
+      "source_sha256": "94fa69ebdf25a58ce0133599e8fad220c76bead4d450cc241dc41a4b44dec944",
+      "summary": "Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove that aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow's impossibility limits.",
+      "falsification_note": "When all users share single-peaked preferences along one shared axis (like lower latency), a unique Condorcet winner exists and scalar ranking works cleanly."
+    },
+    {
+      "signal_id": "sig:superposition-saes-and-causal-patching:001",
+      "trend_slug": "superposition-saes-and-causal-patching",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/causal-activation-patching.json",
+      "source_sha256": "0bebfa68c7ba036ae2dd29e0987651b5322ef051a9eb1c004cc3bf4b0865de59",
+      "summary": "Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching.",
+      "falsification_note": "If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own."
+    },
+    {
+      "signal_id": "sig:defense-in-depth-and-elicitation-evals:001",
+      "trend_slug": "defense-in-depth-and-elicitation-evals",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json",
+      "source_sha256": "b2f259918b01633e02bc49e4df6abc3a7901a1c1774df3120be5df1a8a95fdb1",
+      "summary": "Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.",
+      "falsification_note": "If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together."
+    },
+    {
+      "signal_id": "sig:straight-ot-flow-matching-few-step-sampling:001",
+      "trend_slug": "straight-ot-flow-matching-few-step-sampling",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research/blob/HEAD/analysis/why-ladder/straight-paths-vs-curved-trajectories.json",
+      "source_sha256": "195b38f24488405dff439f37277e067dd61f64993118aa76a3165a0f8a2375aa",
+      "summary": "MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error and that straighter optimal-transport paths slash ODE discretization error.",
+      "falsification_note": "Falsified if a 4-step straight-path Euler solver shows higher endpoint error than a 50-step curved schedule on non-crossing paths, or plateaus when random pair crossings remain un-reflowed."
+    },
+    {
+      "signal_id": "sig:diffusion-policy-multimodal-manipulation:001",
+      "trend_slug": "diffusion-policy-multimodal-manipulation",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/diffusion-policy-multimodal-actions.json",
+      "source_sha256": "fee30753503fab686f4fbe82b9e0e6f365fbfebe5236aeeb893a258a3e3b653e",
+      "summary": "MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.",
+      "falsification_note": "Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform MSE on single-solution rail tasks."
+    },
+    {
+      "signal_id": "sig:impedance-compliance-and-friction-closure:001",
+      "trend_slug": "impedance-compliance-and-friction-closure",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/impedance-control-vs-stiff-position.json",
+      "source_sha256": "4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59",
+      "summary": "MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.",
+      "falsification_note": "Falsified if increasing rigid position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled taper outside the friction cone stops slipping."
+    },
+    {
+      "signal_id": "sig:energy-shaping-lyapunov-and-direct-collocation:001",
+      "trend_slug": "energy-shaping-lyapunov-and-direct-collocation",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research/blob/HEAD/analysis/why-ladder/energy-shaping-pendulum-swingup.json",
+      "source_sha256": "f237a3f1559fc0cfac8c6cdbd2d58a0debb975a8222cfbe519ab5e2eae1be6b8",
+      "summary": "MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.",
+      "falsification_note": "If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and trajectories can escape the safe rim."
+    },
+    {
+      "signal_id": "sig:shannon-coding-limits-and-llm-compression:001",
+      "trend_slug": "shannon-coding-limits-and-llm-compression",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/shannon-source-coding-limit.json",
+      "source_sha256": "8e304f73bfaea6006f0d2b5e4482a2ef8ffed38fc1fae3c9815632fa529fa2a4",
+      "summary": "David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.",
+      "falsification_note": "Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions."
+    },
+    {
+      "signal_id": "sig:convex-duality-certificates-and-interior-point:001",
+      "trend_slug": "convex-duality-certificates-and-interior-point",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/lagrange-duality-and-slater.json",
+      "source_sha256": "b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776",
+      "summary": "Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition, and solve hard constraints in polynomial time via log-barrier paths.",
+      "falsification_note": "Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap."
+    },
+    {
+      "signal_id": "sig:causal-dags-collider-traps-and-partial-pooling:001",
+      "trend_slug": "causal-dags-collider-traps-and-partial-pooling",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research/blob/HEAD/analysis/why-ladder/fork-pipe-collider-confounds.json",
+      "source_sha256": "a074cbcf5f037cef34f396b4071eee259cddccb397c7487545319e77dc810ae7",
+      "summary": "Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically.",
+      "falsification_note": "Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling."
+    },
+    {
+      "signal_id": "sig:bayesian-occams-razor-and-measurement-error:001",
+      "trend_slug": "bayesian-occams-razor-and-measurement-error",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/bayesian-occams-razor.json",
+      "source_sha256": "3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce",
+      "summary": "David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.",
+      "falsification_note": "If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes."
+    },
+    {
+      "signal_id": "sig:io-aware-kernels-and-roofline-tiling:001",
+      "trend_slug": "io-aware-kernels-and-roofline-tiling",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/flash-attention-tiling.json",
+      "source_sha256": "d1dae4cc4f0a1a77a310b8c1bd6711b400a49365427e2768ad252658fbe6a290",
+      "summary": "Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.",
+      "falsification_note": "If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup."
+    },
+    {
+      "signal_id": "sig:sharded-training-and-surface-to-volume-locality:001",
+      "trend_slug": "sharded-training-and-surface-to-volume-locality",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research/blob/HEAD/analysis/why-ladder/amdahls-law-serial-bottleneck.json",
+      "source_sha256": "a0ef5e5f89b62b99efd8c82937057e2e17ba85d5639355729a5501f5bfec4d17",
+      "summary": "Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl's serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.",
+      "falsification_note": "If inter-node bandwidth drops below the layer's communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets."
+    },
+    {
+      "signal_id": "sig:quorum-consensus-idempotency-and-agent-state:001",
+      "trend_slug": "quorum-consensus-idempotency-and-agent-state",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/raft-majority-quorum-split-brain.json",
+      "source_sha256": "311e8eda33b8d503a6f8b1353175e097ce853729184398e6a421452d1544ff1b",
+      "summary": "MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.",
+      "falsification_note": "If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time."
+    },
+    {
+      "signal_id": "sig:production-ai-assurance-skew-and-closed-loops:001",
+      "trend_slug": "production-ai-assurance-skew-and-closed-loops",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/training-serving-skew.json",
+      "source_sha256": "a5030de55604d54dbd5846c6649f75e26578ad81d2ef87a35bd31b6646217de5",
+      "summary": "CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.",
+      "falsification_note": "Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees."
     }
   ]
 }

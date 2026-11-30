@@ -1,0 +1,82 @@
+{
+  "id": "trend:superposition-saes-and-causal-patching",
+  "slug": "superposition-saes-and-causal-patching",
+  "theme_id": "preference_alignment_interpretability_and_safety",
+  "title": "Superposition, Sparse Autoencoders & Causal Activation Patching",
+  "maturity": "emerging",
+  "source_repo": "ai-safety-mechanistic-interp-concepts-research",
+  "source_path": "analysis/why-ladder/causal-activation-patching.json",
+  "source_sha256": "0bebfa68c7ba036ae2dd29e0987651b5322ef051a9eb1c004cc3bf4b0865de59",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching.",
+    "industrial_lab_signal": "Interpretability teams scale overcomplete Sparse Autoencoders (SAEs) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.",
+    "industry_signal": "Applied safety teams still struggle to deploy SAE monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.",
+    "gap_diagnosis": "Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers."
+  },
+  "why_ladder": {
+    "what_changed": "Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone.",
+    "why_it_helps": "Unmixing sparse near-orthogonal directions surfaces hidden concepts, while swapping internal states between clean and corrupted runs proves which features actually drive the output.",
+    "why_that_matters": "Observational probes routinely score 95%+ on passive bystander features that have zero causal effect on model decisions.",
+    "fundamental_limit": "information",
+    "simple_picture": "Flipping individual circuit breakers to prove which switch actually turns off the kitchen light instead of merely checking which breakers feel warm.",
+    "disproof_test": "If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "How can auditors tell whether a pattern spotted inside a model actually drives its decision?",
+      "everyday_words": [
+        "wire",
+        "swap",
+        "flip",
+        "driver",
+        "bystander"
+      ],
+      "layer_1_plain_answer": "Because many rare ideas share the same internal wires, looking at one wire alone looks messy. Unmixing those wires into clean signals still only shows what is present, not what controls the answer. Swapping one signal between two contrasting runs and watching whether the answer flips separates a real driver from a passive bystander.",
+      "answer_changing_condition": "If a hidden backup path computes the exact same answer in parallel, swapping only one path hides its role until both paths are tested together."
+    },
+    "layer_2": {
+      "familiar_situation": "Swapping a suspected faulty spark plug from a working car into a stalling car to confirm it is the true cause.",
+      "what_analogy_does_not_preserve": "Car parts are cleanly modular, whereas patching neural activations across unrelated prompts can push downstream layers off-distribution.",
+      "transfer": {
+        "prompt": "A compliance auditor trains a linear classifier on hidden activations and predicts customer gender with 94% accuracy, then flags the model for illegal bias. What causal test must run before concluding discrimination?",
+        "rubric": {
+          "strong": "Distinguishes observational probe accuracy from causal effect and runs counterfactual activation patching/ablation on the gender subspace while checking for backup paths.",
+          "partial": "Says correlation is not causation without specifying counterfactual internal patching.",
+          "misconception": "Treats 94% probe accuracy as proof that the model bases its decision on that attribute."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Superposition & SAE",
+          "plain_anchor": "Packing many sparse ideas into fewer wires, then unmixing them into a wide sparse switchboard",
+          "role": "Exposes monosemantic directions invisible to single-neuron inspection."
+        },
+        {
+          "term": "Activation patching",
+          "plain_anchor": "Counterfactual swapping of internal states to test whether the output flips",
+          "role": "Separates causal decision drivers from correlated bystanders."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "ai-safety-mechanistic-interp-concepts-research",
+          "path": "analysis/why-ladder/causal-activation-patching.json",
+          "why": "Pins causal patching vs observational probing lab (96% probe R^2 vs 0% causal effect)."
+        },
+        {
+          "repo": "ai-safety-mechanistic-interp-concepts-research",
+          "path": "analysis/why-ladder/superposition-and-polysemanticity.json",
+          "why": "Pins sparse superposition packing geometry."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in Harvard CS 2881 / Stanford CS221M; SAE reconstruction residuals mean current dictionaries do not yet capture 100% of frontier model computation."
+      }
+    }
+  }
+}

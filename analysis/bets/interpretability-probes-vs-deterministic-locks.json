@@ -1,0 +1,36 @@
+{
+  "id": "bet:interpretability-probes-vs-deterministic-locks",
+  "slug": "interpretability-probes-vs-deterministic-locks",
+  "title": "Hybrid Causal-Patching Monitors + Deterministic Capability Sandboxes for Tool-Using Agents",
+  "colliding_limits": [
+    "information",
+    "boundary_constraint"
+  ],
+  "themes_bridged": [
+    "preference_alignment_interpretability_and_safety",
+    "end_to_end_ai_agents_systems_safety_and_trust"
+  ],
+  "related_trends": [
+    "superposition-saes-and-causal-patching",
+    "defense-in-depth-and-elicitation-evals",
+    "rlvr-vs-reward-overoptimization"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Pairing causal-validated internal anomaly monitors (for early warning on subtle deception or sycophancy) with deterministic least-privilege tool locks reduces unauthorized agent actions to 0% while cutting false-positive refusals by >35% compared to prompt-only refusal guards.",
+  "why_unexplored_white_space": "Interpretability teams often treat SAE dashboards as standalone safety solutions while security teams ignore internal model signals entirely; combining causal internal alerts with hard external execution locks bridges both limits.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "ai-safety-mechanistic-interp-concepts-research",
+      "mechanism": "Causal activation patching vs. observational probe fallacy & single-stream prompt injection",
+      "bound": "Observational probes can fire on passive bystanders, and soft text guards always retain a non-zero adversarial bypass rate without external deterministic locks."
+    },
+    {
+      "repo": "stanford-cs329h-human-preferences-concepts-research",
+      "mechanism": "Goodhart reward overoptimization under KL drift",
+      "bound": "Optimizing purely against learned preference proxies increases sycophancy unless grounded in verifiable checks and hard boundaries."
+    }
+  ],
+  "two_week_prototype": "Run 50 indirect prompt-injection and deceptive-tool-use scenarios on a sandboxed finance/email agent comparing (A) refusal-tuned prompt guard alone vs. (B) deterministic least-privilege tool policy + causal-patched monitor alert; measure unauthorized tool calls and benign task completion rate.",
+  "kill_criteria": "Kill the internal-monitor half if false-alarm rate exceeds 10% on benign prompts or adds >50 ms p99 overhead without catching failures missed by deterministic tool locks."
+}

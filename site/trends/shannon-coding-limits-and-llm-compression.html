@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shannon Coding Floors, KL Mismatch &amp; Subword Token Compression · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · Information · deploying</p>
+<h1>Shannon Coding Floors, KL Mismatch &amp; Subword Token Compression</h1>
+<p class="lede">Why is training a language model the exact same problem as building the shortest possible lossless code?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>david-mackay-information-theory-concepts-research/analysis/why-ladder/shannon-source-coding-limit.json</code> (<code>sha256: 8e304f73bfae…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>David MacKay&#x27;s ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay&#x27;s coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Information)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Information-theoretic analysis unifies BPE tokenization and cross-entropy pretraining as optimal variable-length coding approaching the source entropy floor.</li>
+    <li><strong>Why it helps:</strong> Matching symbol lengths and predicted probabilities to true stream frequencies minimizes both sequence length (quadratic attention cost) and wasted mismatch bits.</li>
+    <li><strong>Why that matters (information):</strong> No lossless representation can compress below true source entropy, and every mismatch between model Q and reality P pays a strict non-negative bit penalty.</li>
+    <li><strong>Simple picture:</strong> Using a French Morse code table to send English telegrams: every word still arrives intact, but common English letters get long codes and triple your telegraph bill.</li>
+    <li><strong>Disproof / plateau test:</strong> Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">common</span><span class="chip">short</span><span class="chip">guess</span><span class="chip">extra</span><span class="chip">floor</span></div>
+  <p><strong>Plain answer:</strong> Giving common patterns short labels and rare patterns longer labels packs messages down toward an unbreakable surprise floor. Whenever your model&#x27;s guess disagrees with true reality, you pay an exact extra bit tax on every symbol. Better prediction literally means shorter messages and lower compute bills.</p>
+  <p><strong>What flips the answer:</strong> If a stream is pure uniform random noise with zero repeating structure, no code or model can shrink it below raw length.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Shorthand stenography giving common courtroom phrases a single stroke while spelling rare names letter by letter.</p>
+  <p><strong>What the analogy does not preserve:</strong> Human shorthand is static across trials, whereas autoregressive neural compressors dynamically update symbol probabilities at every single token based on full context.</p>
+  <p><strong>Transfer puzzle:</strong> A Japanese fintech company switches from an English-heavy tokenizer to a domain-matched tokenizer and sees LLM API latency and bill drop 45% with identical model quality. Why?</p>
+  <ul>
+    <li><strong>Strong:</strong> Explains that the English-heavy codebook suffered high KL/coding mismatch on Japanese and financial JSON, inflating sequence length and quadratic attention cost.</li>
+    <li><strong>Partial:</strong> Notes the old tokenizer split Japanese words into more pieces without linking to coding mismatch and attention cost.</li>
+    <li><strong>Misconception:</strong> Thinks fewer tokens means the model is throwing away information lossily.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Shannon entropy &amp; KL divergence</code></td><td>The unbreakable compression floor plus the exact extra bits paid when your guess misses truth</td><td>Equates cross-entropy pretraining loss directly to lossless coding efficiency.</td></tr><tr><td><code>BPE fertility</code></td><td>Average number of subword chunks needed per word or byte</td><td>Directly multiplies LLM inference latency and context-window consumption.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/shannon-source-coding-limit.json" target="_blank" rel="noopener"><code>david-mackay-information-theory-concepts-research/analysis/why-ladder/shannon-source-coding-limit.json</code></a> — Pins Shannon floor vs Huffman vs mismatched-guess lab.</li><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/bpe-subword-compression.json" target="_blank" rel="noopener"><code>stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/bpe-subword-compression.json</code></a> — Pins CS336 BPE merge compression lab.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in MacKay Ch. 4 and CS336 Lecture 1; lossy semantic compression (rate-distortion) allows lower bitrates by accepting controlled distortion.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — David MacKay&#x27;s ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

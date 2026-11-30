@@ -9,7 +9,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">Frontier Signal Desk v2</a>
-    <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="active">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">11-Repo Bridge</a></nav>
+    <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="active">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">27-Repo Portal</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Triangulation View</p>
 <h1>Academia vs. Industrial Lab vs. Industry Gap Matrix</h1>
@@ -466,6 +466,118 @@
   <td>Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.</td>
   <td>Raw user thumbs-up/down clicks optimize for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.</td>
   <td>If raw user thumbs-up ratings never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs, rubric separation and data provenance would be unnecessary.</td>
+</tr><tr>
+  <td><strong><a href="trends/rlvr-vs-reward-overoptimization.html">RLVR Verifiable Checkers vs. Learned Reward Overoptimization</a></strong><br/><span class="chip limit">Incentive / Proxy Gap</span> <span class="chip maturity">inflecting</span></td>
+  <td>Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.</td>
+  <td>Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.</td>
+  <td>Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.</td>
+  <td>Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.</td>
+  <td>If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.</td>
+</tr><tr>
+  <td><strong><a href="trends/pluralistic-social-choice-alignment.html">Pluralistic Social Choice &amp; Non-Transitive Human Preferences</a></strong><br/><span class="chip limit">Incentive / Proxy Gap</span> <span class="chip maturity">emerging</span></td>
+  <td>Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove that aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow&#x27;s impossibility limits.</td>
+  <td>Alignment labs are moving beyond single scalar Bradley-Terry reward models toward steerable system prompts, constitutional multi-objective specs, and preference-conditioned policies.</td>
+  <td>Global enterprise deployments hit friction when one default assistant tone satisfies neither terse developers, cautious legal teams, nor exploratory students.</td>
+  <td>Most post-training pipelines still assume human comparisons are noisy samples of one universal scalar utility, ignoring social-choice cycles that make a single averaged model unsatisfying to every subgroup.</td>
+  <td>When all users share single-peaked preferences along one shared axis (like lower latency), a unique Condorcet winner exists and scalar ranking works cleanly.</td>
+</tr><tr>
+  <td><strong><a href="trends/superposition-saes-and-causal-patching.html">Superposition, Sparse Autoencoders &amp; Causal Activation Patching</a></strong><br/><span class="chip limit">Information</span> <span class="chip maturity">emerging</span></td>
+  <td>Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching.</td>
+  <td>Interpretability teams scale overcomplete Sparse Autoencoders (SAEs) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.</td>
+  <td>Applied safety teams still struggle to deploy SAE monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.</td>
+  <td>Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.</td>
+  <td>If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.</td>
+</tr><tr>
+  <td><strong><a href="trends/defense-in-depth-and-elicitation-evals.html">Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</a></strong><br/><span class="chip limit">Boundary Constraint</span> <span class="chip maturity">bottlenecked</span></td>
+  <td>Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.</td>
+  <td>Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.</td>
+  <td>Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.</td>
+  <td>Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model.</td>
+  <td>If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together.</td>
+</tr><tr>
+  <td><strong><a href="trends/straight-ot-flow-matching-few-step-sampling.html">Straight Optimal-Transport Flows &amp; Few-Step Generative Sampling</a></strong><br/><span class="chip limit">Waiting / Movement</span> <span class="chip maturity">deploying</span></td>
+  <td>MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error and that straighter optimal-transport paths slash ODE discretization error.</td>
+  <td>Image, video, and audio foundation models (Flux, SD3, Sora-class latent flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed latent spaces.</td>
+  <td>Production creative and simulation APIs cut inference latency by 5x–10x by pairing straight flow paths with latent autoencoders, hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.</td>
+  <td>Marketing claims &#x27;1-step generation&#x27; everywhere, while MIT 6.S184 shows that path crossings still create local curvature unless straightened by reflow/distillation, and autoencoder compression permanently caps fine detail.</td>
+  <td>Falsified if a 4-step straight-path Euler solver shows higher endpoint error than a 50-step curved schedule on non-crossing paths, or plateaus when random pair crossings remain un-reflowed.</td>
+</tr><tr>
+  <td><strong><a href="trends/diffusion-policy-multimodal-manipulation.html">Multimodal Action-Chunk Policies for Dexterous Manipulation</a></strong><br/><span class="chip limit">Information</span> <span class="chip maturity">inflecting</span></td>
+  <td>MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.</td>
+  <td>Robotics foundation labs combine Vision-Language-Action (VLA) backbones with flow-matching / diffusion action heads predicting 16–50 step chunks at 10–50 Hz.</td>
+  <td>Warehouse and kitchen manipulation pilots see major gains on deformable objects (folding cloth, pouring) from multimodal action chunks, yet still fail sharply outside camera viewpoints and demo support.</td>
+  <td>Demo videos show fluid bimanual dexterity in familiar lab kitchens, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.</td>
+  <td>Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform MSE on single-solution rail tasks.</td>
+</tr><tr>
+  <td><strong><a href="trends/impedance-compliance-and-friction-closure.html">Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</a></strong><br/><span class="chip limit">Boundary Constraint</span> <span class="chip maturity">deploying</span></td>
+  <td>MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.</td>
+  <td>Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/impedance controllers and tactile force sensors so learned millimeter jitter never breaks parts.</td>
+  <td>Factory assembly and humanoid pilots discover that pure kinematic position playback fails on peg-in-hole and slippery objects until compliant wrists and force closure are enforced.</td>
+  <td>End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.</td>
+  <td>Falsified if increasing rigid position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled taper outside the friction cone stops slipping.</td>
+</tr><tr>
+  <td><strong><a href="trends/energy-shaping-lyapunov-and-direct-collocation.html">Underactuated Energy Shaping, Lyapunov ROAs &amp; Direct Collocation</a></strong><br/><span class="chip limit">Boundary Constraint</span> <span class="chip maturity">deploying</span></td>
+  <td>MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.</td>
+  <td>Locomotion and aerial robotics labs blend sim-to-real RL with model-based Lyapunov safety filters and direct collocation reference trajectories to achieve agile flips and low-energy walking.</td>
+  <td>Humanoid and drone companies face hard battery and safety-certification walls: brute-force stiff controllers drain batteries fast, and black-box RL policies lack formal recovery guarantees for regulators.</td>
+  <td>Pure RL policies often learn twitchy, energy-hungry gaits without formal safety boundaries, whereas underactuated control theory supplies natural limit cycles and certified Lyapunov capture basins.</td>
+  <td>If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and trajectories can escape the safe rim.</td>
+</tr><tr>
+  <td><strong><a href="trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, KL Mismatch &amp; Subword Token Compression</a></strong><br/><span class="chip limit">Information</span> <span class="chip maturity">deploying</span></td>
+  <td>David MacKay&#x27;s ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.</td>
+  <td>Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.</td>
+  <td>Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.</td>
+  <td>Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay&#x27;s coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.</td>
+  <td>Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.</td>
+</tr><tr>
+  <td><strong><a href="trends/convex-duality-certificates-and-interior-point.html">Convex Duality Certificates, KKT Slackness &amp; Log-Barrier Paths</a></strong><br/><span class="chip limit">Boundary Constraint</span> <span class="chip maturity">deploying</span></td>
+  <td>Stanford EE364A (Boyd &amp; Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater&#x27;s condition, and solve hard constraints in polynomial time via log-barrier paths.</td>
+  <td>Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.</td>
+  <td>Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.</td>
+  <td>Deep-learning engineers often default to heuristic non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.</td>
+  <td>Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap.</td>
+</tr><tr>
+  <td><strong><a href="trends/causal-dags-collider-traps-and-partial-pooling.html">Causal DAGs, Collider Bias Traps &amp; Hierarchical Partial Pooling</a></strong><br/><span class="chip limit">Sample Support</span> <span class="chip maturity">deploying</span></td>
+  <td>Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically.</td>
+  <td>Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.</td>
+  <td>Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.</td>
+  <td>Standard ML pipelines treat feature selection purely as &#x27;add every column that boosts correlation,&#x27; directly violating causal graph rules and causing severe bias on interventional decisions.</td>
+  <td>Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling.</td>
+</tr><tr>
+  <td><strong><a href="trends/bayesian-occams-razor-and-measurement-error.html">Marginal-Evidence Occam&#x27;s Razor &amp; Sensor Attenuation Correction</a></strong><br/><span class="chip limit">Sample Support</span> <span class="chip maturity">emerging</span></td>
+  <td>David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.</td>
+  <td>Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.</td>
+  <td>Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.</td>
+  <td>Teams assume &#x27;more rows fix noisy sensors&#x27; and &#x27;cross-validation alone picks complexity,&#x27; missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.</td>
+  <td>If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.</td>
+</tr><tr>
+  <td><strong><a href="trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Kernels, Cache Tiling &amp; Operator Fusion at the Roofline</a></strong><br/><span class="chip limit">Waiting / Movement</span> <span class="chip maturity">deploying</span></td>
+  <td>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.</td>
+  <td>AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate HBM round-trips.</td>
+  <td>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.</td>
+  <td>Practitioners still optimize FLOP counts on paper while ignoring HBM bytes moved; a &#x27;fewer-FLOP&#x27; layer that reads HBM twice often runs slower than a fused higher-FLOP kernel that stays in SRAM.</td>
+  <td>If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.</td>
+</tr><tr>
+  <td><strong><a href="trends/sharded-training-and-surface-to-volume-locality.html">Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</a></strong><br/><span class="chip limit">Waiting / Movement</span> <span class="chip maturity">deploying</span></td>
+  <td>Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</td>
+  <td>Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.</td>
+  <td>Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl&#x27;s cap.</td>
+  <td>Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl&#x27;s 10% serial wall (9.9x ceiling on 1,000 cores) immediately.</td>
+  <td>If inter-node bandwidth drops below the layer&#x27;s communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.</td>
+</tr><tr>
+  <td><strong><a href="trends/quorum-consensus-idempotency-and-agent-state.html">Quorum Consensus, Idempotency Keys &amp; Linearizable Agent State</a></strong><br/><span class="chip limit">Information</span> <span class="chip maturity">inflecting</span></td>
+  <td>MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.</td>
+  <td>Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.</td>
+  <td>Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern LLM loops.</td>
+  <td>Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts.</td>
+  <td>If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.</td>
+</tr><tr>
+  <td><strong><a href="trends/production-ai-assurance-skew-and-closed-loops.html">Production AI Assurance: Feature Parity, Sliced Evals &amp; Exploration Loops</a></strong><br/><span class="chip limit">Feedback / Delay</span> <span class="chip maturity">deploying</span></td>
+  <td>CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.</td>
+  <td>AI-engineering and eval-ops teams pair unified feature pipelines with sliced canary gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback).</td>
+  <td>Organizations launching ML and LLM features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.</td>
+  <td>Offline test sets are frozen snapshots with zero software-pipeline skew and zero closed-loop censoring; production systems fail silently whenever feature code diverges or the model stops exploring rejected options.</td>
+  <td>Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees.</td>
 </tr></tbody>
 </table></div></main>
   <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>

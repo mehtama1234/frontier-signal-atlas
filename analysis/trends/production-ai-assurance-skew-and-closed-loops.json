@@ -1,0 +1,82 @@
+{
+  "id": "trend:production-ai-assurance-skew-and-closed-loops",
+  "slug": "production-ai-assurance-skew-and-closed-loops",
+  "theme_id": "distributed_consensus_parallel_silicon_and_production_ai",
+  "title": "Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops",
+  "maturity": "deploying",
+  "source_repo": "cmu-mlip-ai-engineering-concepts-research",
+  "source_path": "analysis/why-ladder/training-serving-skew.json",
+  "source_sha256": "a5030de55604d54dbd5846c6649f75e26578ad81d2ef87a35bd31b6646217de5",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.",
+    "industrial_lab_signal": "AI-engineering and eval-ops teams pair unified feature pipelines with sliced canary gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback).",
+    "industry_signal": "Organizations launching ML and LLM features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.",
+    "gap_diagnosis": "Offline test sets are frozen snapshots with zero software-pipeline skew and zero closed-loop censoring; production systems fail silently whenever feature code diverges or the model stops exploring rejected options."
+  },
+  "why_ladder": {
+    "what_changed": "Production AI engineering enforces shared training/serving transforms, sliced subgroup release gates, deterministic output guardrails, and bounded randomized exploration holdouts.",
+    "why_it_helps": "Shared transforms eliminate silent unit/null skew, sliced evals expose minority-group failures hidden by global averages, and 5% exploration breaks closed-loop blindness.",
+    "why_that_matters": "Probabilistic models never throw a syntax error when fed skewed units or drifted traffic; they emit confident wrong answers until system assurance catches them.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Checking that the cockpit altimeter and simulator altimeter both use feet, inspecting every bridge cable instead of average bolts, and keeping a small test window open to spot shifting currents.",
+    "disproof_test": "Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why do models that score 95% in offline testing fail silently in live production without crashing once?",
+      "everyday_words": [
+        "path",
+        "silent",
+        "slice",
+        "loop",
+        "guard"
+      ],
+      "layer_1_plain_answer": "Separate offline and live data paths introduce silent unit mismatches that never trigger a crash. Global averages hide failing rare slices, and retraining only on past approvals creates a blind loop. Sharing one transform path, checking every critical slice, keeping a small exploration window, and wrapping outputs in hard guards keep live systems dependable.",
+      "answer_changing_condition": "In a static offline batch job with one shared script and external ground-truth labels on every item, skew and closed-loop blindness do not arise."
+    },
+    "layer_2": {
+      "familiar_situation": "A restaurant that stops ordering fish after one rainy Monday and later concludes zero customers ever want fish, while its kitchen switches from metric to US cups without telling the chef.",
+      "what_analogy_does_not_preserve": "In regulated domains like healthcare or lending, randomized exploration holdouts carry real human impact and must be tightly bounded and audited.",
+      "transfer": {
+        "prompt": "A deployed credit model has 96% offline accuracy, zero HTTP errors, and gets retrained monthly on approved loans. Six months later, defaults spike in one regional branch. Name three MLiP assurance checks that would have caught or prevented this.",
+        "rubric": {
+          "strong": "Names (1) logged-feature parity replay against training code for skew, (2) sliced regional/subgroup evaluation & drift telemetry, and (3) bounded exploration / external audits to break closed-loop censoring on rejected applicants.",
+          "partial": "Suggests retraining more often or monitoring global default rate without sliced evals, parity checks, or censored-feedback fixes.",
+          "misconception": "Assumes zero server errors and monthly retraining automatically maintain production accuracy."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Training-serving skew",
+          "plain_anchor": "Silent feature mismatch between offline training scripts and live serving pipelines",
+          "role": "Cuts live accuracy with zero runtime exceptions."
+        },
+        {
+          "term": "Sliced evaluation & censored loops",
+          "plain_anchor": "Checking rare subgroups separately and keeping a small exploration slice open",
+          "role": "Prevents majority-masked failures and self-reinforcing blind spots."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "cmu-mlip-ai-engineering-concepts-research",
+          "path": "analysis/why-ladder/training-serving-skew.json",
+          "why": "Pins CMU MLiP silent unit-skew lab (100% -> 50.5% accuracy with 0 crashes)."
+        },
+        {
+          "repo": "cmu-mlip-ai-engineering-concepts-research",
+          "path": "analysis/why-ladder/sliced-evaluation-and-fairness.json",
+          "why": "Pins 95.5% global vs 30% minority-slice lab."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in CMU MLiP Spring 2026; exploration rates in high-stakes domains must balance learning value against safety/ethical bounds."
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IO-Aware Kernels, Cache Tiling &amp; Operator Fusion at the Roofline · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Waiting / Movement · deploying</p>
+<h1>IO-Aware Kernels, Cache Tiling &amp; Operator Fusion at the Roofline</h1>
+<p class="lede">Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/flash-attention-tiling.json</code> (<code>sha256: d1dae4cc4f0a…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate HBM round-trips.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Practitioners still optimize FLOP counts on paper while ignoring HBM bytes moved; a &#x27;fewer-FLOP&#x27; layer that reads HBM twice often runs slower than a fused higher-FLOP kernel that stays in SRAM.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to HBM.</li>
+    <li><strong>Why it helps:</strong> Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused kernels starved waiting on data movement.</li>
+    <li><strong>Simple picture:</strong> Bringing a full tray of ingredients to the cutting board and finishing all prep in one stop instead of walking back to the pantry after slicing every single carrot.</li>
+    <li><strong>Disproof / plateau test:</strong> If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">desk</span><span class="chip">shelf</span><span class="chip">trip</span><span class="chip">block</span><span class="chip">wait</span></div>
+  <p><strong>Plain answer:</strong> Modern chips do math far faster than they carry numbers from the main shelf to the desk. Running steps separately or saving giant tables forces endless shelf trips while the math units wait. Combining steps and working on small desk-sized blocks cuts shelf trips dramatically for the exact same math.</p>
+  <p><strong>What flips the answer:</strong> If a block grows too large to fit on the fast desk, numbers spill back to the slow shelf and the speedup vanishes.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Washing, peeling, and slicing potatoes in one stop at the sink instead of returning each potato to the fridge between steps.</p>
+  <p><strong>What the analogy does not preserve:</strong> GPUs also hide remaining memory latency by keeping dozens of parallel warps resident in registers and switching in one clock cycle.</p>
+  <p><strong>Transfer puzzle:</strong> An engineer replaces standard attention with a new custom layer that uses 30% fewer FLOPs, yet runtime on an H100 gets 1.8x slower because it writes three extra intermediate tensors to HBM. Explain why.</p>
+  <ul>
+    <li><strong>Strong:</strong> Cites arithmetic intensity / memory-bound roofline: writing three extra HBM tensors increases slow memory traffic, outweighing the 30% FLOP reduction; fix via kernel fusion / tiling.</li>
+    <li><strong>Partial:</strong> Says memory transfers are slow without connecting to arithmetic intensity or operator fusion.</li>
+    <li><strong>Misconception:</strong> Assumes lower FLOP count always translates to faster wall-clock latency on GPUs.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>FlashAttention &amp; cache tiling</code></td><td>Processing small desk-sized blocks in fast SRAM so giant quadratic tables never hit main memory</td><td>Cuts attention HBM writes from O(N^2) to O(Nd) with exact output.</td></tr><tr><td><code>Operator fusion</code></td><td>Combining consecutive small steps into one pass while numbers stay in registers</td><td>Eliminates intermediate HBM round-trips and kernel launch overhead.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/flash-attention-tiling.json" target="_blank" rel="noopener"><code>stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/flash-attention-tiling.json</code></a> — Pins CS336 FlashAttention 32x HBM write reduction lab.</li><li><a href="https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/cache-tiled-matrix-multiplication.json" target="_blank" rel="noopener"><code>cmu-10714-deep-learning-systems-concepts-research/analysis/why-ladder/cache-tiled-matrix-multiplication.json</code></a> — Pins CMU 10-714 B=32 tiled GEMM memory-traffic lab.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in CS336 Lecture 6, CMU 10-714, and CS149; exact speedup depends on hardware SRAM capacity and batch/sequence shape.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

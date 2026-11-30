@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marginal-Evidence Occam&#x27;s Razor &amp; Sensor Attenuation Correction · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · Sample Support · emerging</p>
+<h1>Marginal-Evidence Occam&#x27;s Razor &amp; Sensor Attenuation Correction</h1>
+<p class="lede">Why do noisy measuring tools shrink real trends toward zero even when you collect millions of readings?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>david-mackay-information-theory-concepts-research/analysis/why-ladder/bayesian-occams-razor.json</code> (<code>sha256: 3d23388eea90…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Teams assume &#x27;more rows fix noisy sensors&#x27; and &#x27;cross-validation alone picks complexity,&#x27; missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Sample Support)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Probabilistic model evaluation integrates likelihood over all plausible parameter settings (marginal evidence) and models noisy inputs as measurements of hidden true variables.</li>
+    <li><strong>Why it helps:</strong> Probability conservation automatically penalizes vague overly flexible models, while explicit sensor-error modeling restores slopes flattened by input noise.</li>
+    <li><strong>Why that matters (sample_support):</strong> With finite data, peak-fit scoring overfits; and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.</li>
+    <li><strong>Simple picture:</strong> Reading a blurry ruler makes tall and short bars look closer together than they are, flattening the real trend no matter how many bars you measure.</li>
+    <li><strong>Disproof / plateau test:</strong> If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">blur</span><span class="chip">ruler</span><span class="chip">flat</span><span class="chip">simple</span><span class="chip">credit</span></div>
+  <p><strong>Plain answer:</strong> Random blur on an input ruler makes high readings look too high and low readings too low, tilting the fitted trend flat toward zero no matter how many rows you collect. Meanwhile, overly flexible models spread their total credit too thin to beat a simple explanation that predicts the data cleanly.</p>
+  <p><strong>What flips the answer:</strong> When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model—naive slopes stay sharp and richer models earn higher credit.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Betting $100 on one horse pays far more when it wins than spreading $1 across all hundred horses; and guessing runners&#x27; ages by eye smears the speed-versus-age curve flat.</p>
+  <p><strong>What the analogy does not preserve:</strong> Latent measurement-error models require calibration data or known sensor error variance to separate true variation from instrument noise.</p>
+  <p><strong>Transfer puzzle:</strong> A fitness app correlates noisy wrist-sensor calorie estimates against weight loss across 200,000 users and concludes calories barely matter. Why didn&#x27;t 200,000 users average out the sensor noise?</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies predictor measurement-error attenuation bias (regression dilution), which does not vanish as N grows, and recommends calibrating sensor error inside a latent measurement model.</li>
+    <li><strong>Partial:</strong> Says the wrist sensor is inaccurate without explaining why N=200,000 fails to remove the downward slope bias.</li>
+    <li><strong>Misconception:</strong> Believes random zero-mean sensor error always averages out in large samples.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Attenuation bias (regression dilution)</code></td><td>Systematic flattening of a real slope caused by random noise in the input measurement</td><td>Persists even at infinite sample size unless modeled explicitly.</td></tr><tr><td><code>Bayesian Occam&#x27;s razor</code></td><td>Automatic penalty on overly flexible models because total predictive probability must sum to one</td><td>Prevents overfitting without ad-hoc complexity penalties.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/bayesian-occams-razor.json" target="_blank" rel="noopener"><code>david-mackay-information-theory-concepts-research/analysis/why-ladder/bayesian-occams-razor.json</code></a> — Pins MacKay marginal-evidence Occam&#x27;s razor lab.</li><li><a href="https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research/blob/HEAD/analysis/why-ladder/measurement-error-attenuation.json" target="_blank" rel="noopener"><code>statistical-rethinking-2026-concepts-research/analysis/why-ladder/measurement-error-attenuation.json</code></a> — Pins Statistical Rethinking 2026 attenuation-bias lab (slope 2.00 -&gt; 1.01 despite N=3,000).</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in MacKay Ch. 28 and Statistical Rethinking 2026 Lecture 17; latent error correction requires an estimate of sensor noise variance.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "id": "bet:roofline-fused-serving-with-idempotent-quorum-state",
+  "slug": "roofline-fused-serving-with-idempotent-quorum-state",
+  "title": "Roofline-Fused Kernel Serving Paired With Idempotent Quorum State for Fleet Agents",
+  "colliding_limits": [
+    "waiting_or_movement",
+    "information"
+  ],
+  "themes_bridged": [
+    "distributed_consensus_parallel_silicon_and_production_ai",
+    "efficient_ai_systems_and_hardware_codesign"
+  ],
+  "related_trends": [
+    "io-aware-kernels-and-roofline-tiling",
+    "sharded-training-and-surface-to-volume-locality",
+    "quorum-consensus-idempotency-and-agent-state"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Co-designing IO-aware fused inference kernels (cutting GPU HBM waits) with an idempotent Raft-backed tool-execution ledger cuts end-to-end multi-step agent p99 latency by >35% while eliminating 100% of duplicate tool side effects under network retries.",
+  "why_unexplored_white_space": "GPU kernel engineers optimize token/sec in isolation while backend engineers bolt naive retry loops onto agent gateways; attacking both HBM movement limits and network retry ambiguity together enables reliable low-latency agent fleets.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+      "mechanism": "FlashAttention SRAM tiling & arithmetic intensity roofline",
+      "bound": "Unfused attention and elementwise ops bottleneck on HBM bandwidth long before tensor cores saturate."
+    },
+    {
+      "repo": "mit-65840-distributed-systems-concepts-research",
+      "mechanism": "At-most-once RPC idempotency & Raft majority quorum intersection",
+      "bound": "Lost replies over unreliable networks duplicate non-idempotent side effects unless every call carries a durable deduplication key."
+    }
+  ],
+  "two_week_prototype": "Stress-test a 100-agent workflow harness under 15% simulated packet drop comparing (A) unfused serving + naive retries vs. (B) fused attention kernels + idempotency-keyed tool ledger; measure p99 task latency and duplicate external mutations.",
+  "kill_criteria": "Kill if quorum ledger commit latency adds >20% to total step time on read-heavy workflows where local non-linearizable caches suffice."
+}

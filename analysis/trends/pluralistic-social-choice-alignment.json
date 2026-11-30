@@ -1,0 +1,82 @@
+{
+  "id": "trend:pluralistic-social-choice-alignment",
+  "slug": "pluralistic-social-choice-alignment",
+  "theme_id": "preference_alignment_interpretability_and_safety",
+  "title": "Pluralistic Social Choice & Non-Transitive Human Preferences",
+  "maturity": "emerging",
+  "source_repo": "stanford-cs329h-human-preferences-concepts-research",
+  "source_path": "analysis/why-ladder/social-choice-condorcet-cycles.json",
+  "source_sha256": "94fa69ebdf25a58ce0133599e8fad220c76bead4d450cc241dc41a4b44dec944",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove that aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow's impossibility limits.",
+    "industrial_lab_signal": "Alignment labs are moving beyond single scalar Bradley-Terry reward models toward steerable system prompts, constitutional multi-objective specs, and preference-conditioned policies.",
+    "industry_signal": "Global enterprise deployments hit friction when one default assistant tone satisfies neither terse developers, cautious legal teams, nor exploratory students.",
+    "gap_diagnosis": "Most post-training pipelines still assume human comparisons are noisy samples of one universal scalar utility, ignoring social-choice cycles that make a single averaged model unsatisfying to every subgroup."
+  },
+  "why_ladder": {
+    "what_changed": "Alignment design replaces one-size-fits-all scalar preference averaging with steerable, pluralistic, or explicitly policy-scoped preference models.",
+    "why_it_helps": "Separating genuinely conflicting user preferences avoids collapsing distinct valid styles into a bland averaged compromise that loses pairwise votes to specialized alternatives.",
+    "why_that_matters": "Even perfectly rational voters produce cyclic majority loops (A > B > C > A), proving no single scalar ranking can faithfully represent diverse groups.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Three friends voting on dinner where pizza beats sushi, sushi beats tacos, and tacos beat pizza—averaging all three into one blended smoothie pleases nobody.",
+    "disproof_test": "When all users share single-peaked preferences along one shared axis (like lower latency), a unique Condorcet winner exists and scalar ranking works cleanly."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why does blending feedback from different user groups into one single score often leave every group unhappy?",
+      "everyday_words": [
+        "group",
+        "vote",
+        "loop",
+        "blend",
+        "taste"
+      ],
+      "layer_1_plain_answer": "Even when every single person has clear consistent tastes, a group majority vote over three choices can trap itself in a loop. Forcing one single score to blend conflicting tastes creates a mushy middle nobody loves. Letting the system adapt to explicit user rules avoids that trap.",
+      "answer_changing_condition": "If everyone agrees on one shared axis—such as faster speed or fewer bugs—no voting loop happens and one shared ranking works cleanly."
+    },
+    "layer_2": {
+      "familiar_situation": "Setting one office thermostat temperature by averaging people who want 64 F and people who want 76 F, while ignoring simple personal sweaters or zoned vents.",
+      "what_analogy_does_not_preserve": "Temperature is one continuous number where a compromise is at least close, whereas value conflicts across tone, risk, and policy can be discrete and cyclic.",
+      "transfer": {
+        "prompt": "A support platform merges thumbs-up votes from power users (wanting 2-line CLI commands) and beginners (wanting step-by-step guides) into one reward model. Why do both groups rate the updated bot lower?",
+        "rubric": {
+          "strong": "Identifies preference heterogeneity and scalar-averaging collapse, proposing explicit user-level steering or persona-conditioned policies.",
+          "partial": "Notes power users and beginners want different lengths without connecting to social-choice aggregation limits.",
+          "misconception": "Thinks collecting 10x more mixed votes will converge to one universally preferred response style."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Condorcet cycle",
+          "plain_anchor": "A majority-vote loop (A beats B, B beats C, C beats A) among consistent voters",
+          "role": "Proves scalar Bradley-Terry models cannot represent all multi-group human preferences."
+        },
+        {
+          "term": "Pluralistic alignment",
+          "plain_anchor": "Steering outputs to explicit user/policy profiles instead of collapsing values to one average",
+          "role": "Resolves multi-stakeholder preference tension at inference time."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "stanford-cs329h-human-preferences-concepts-research",
+          "path": "analysis/why-ladder/social-choice-condorcet-cycles.json",
+          "why": "Pins CS329H Condorcet cycle and pluralistic alignment analysis."
+        },
+        {
+          "repo": "mit-game-theory-concepts-research",
+          "path": "analysis/why-ladder/INDEX.md",
+          "why": "Connects social-choice aggregation to MIT 14.12 strategic mechanism design."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in CS329H Condorcet lab and social-choice theory; hard safety boundaries still require non-negotiable policy constraints outside user preference."
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "trend:convex-duality-certificates-and-interior-point",
+  "slug": "convex-duality-certificates-and-interior-point",
+  "theme_id": "information_limits_convexity_and_causal_rigor",
+  "title": "Convex Duality Certificates, KKT Slackness & Log-Barrier Paths",
+  "maturity": "deploying",
+  "source_repo": "stanford-ee364a-convex-optimization-concepts-research",
+  "source_path": "analysis/why-ladder/lagrange-duality-and-slater.json",
+  "source_sha256": "b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition, and solve hard constraints in polynomial time via log-barrier paths.",
+    "industrial_lab_signal": "Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.",
+    "industry_signal": "Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.",
+    "gap_diagnosis": "Deep-learning engineers often default to heuristic non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates."
+  },
+  "why_ladder": {
+    "what_changed": "Casting resource, control, and safety subproblems as convex programs pairs fast curvature-aware log-barrier solvers with exact primal-dual optimality certificates.",
+    "why_it_helps": "Every local valley is guaranteed global, KKT complementary slackness identifies exact bottleneck constraints, and the duality gap bounds remaining error to zero.",
+    "why_that_matters": "Non-convex heuristics can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Weighing a parcel between a guaranteed floor scale and ceiling scale until both needles meet—proving exact optimality with zero guesswork.",
+    "disproof_test": "Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "When can an optimizer prove it found the exact best answer on the whole map instead of merely hoping it did not get stuck?",
+      "everyday_words": [
+        "bowl",
+        "floor",
+        "ceiling",
+        "gap",
+        "wall"
+      ],
+      "layer_1_plain_answer": "Inside a single smooth bowl, every downhill step heads toward the one true bottom with zero false traps. Turning hard limits into prices builds a guaranteed floor beneath the best possible cost, while any valid plan gives a ceiling. When that gap hits zero, you hold an exact proof and know which walls actually hold you back.",
+      "answer_changing_condition": "If the problem has discrete yes-or-no jumps or extra hills, a permanent gap can remain between the best floor and the true answer."
+    },
+    "layer_2": {
+      "familiar_situation": "Pouring water into a single smooth basin where water always settles at the lowest drain, and checking which walls the water actually presses against.",
+      "what_analogy_does_not_preserve": "Physical water only shows 3D height, whereas convex duality works in thousands of variables and reports exact marginal dollar values for relaxing every tight wall.",
+      "transfer": {
+        "prompt": "A cloud scheduler allocates GPU bandwidth across 500 jobs using a convex quadratic program, and management asks whether buying extra storage (currently 70% full) will speed up the schedule. What does KKT slackness say?",
+        "rubric": {
+          "strong": "Cites complementary slackness: a 70%-full (slack) constraint has zero dual shadow price at the optimum, so expanding storage gives zero gain; budget belongs on tight (active) bottlenecks.",
+          "partial": "Notes storage is not full without connecting to complementary slackness and dual prices.",
+          "misconception": "Assumes adding cheaper storage always improves the global optimal objective."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Strong duality & Slater's condition",
+          "plain_anchor": "Guaranteed zero gap between primal ceiling and dual floor when a convex problem has interior breathing room",
+          "role": "Certifies exact global optimality in real time."
+        },
+        {
+          "term": "Complementary slackness",
+          "plain_anchor": "Unused slack limits carry zero price; only tight walls hold back the optimum",
+          "role": "Pinpoints true economic and physical bottlenecks immediately."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "stanford-ee364a-convex-optimization-concepts-research",
+          "path": "analysis/why-ladder/lagrange-duality-and-slater.json",
+          "why": "Pins EE364A primal-dual gap zero-closure lab."
+        },
+        {
+          "repo": "stanford-ee364a-convex-optimization-concepts-research",
+          "path": "analysis/why-ladder/log-barrier-interior-point.json",
+          "why": "Pins log-barrier m/t central-path convergence lab."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in Boyd & Vandenberghe Ch. 4, 5, 11; integer and non-convex neural training problems do not admit zero-gap convex certificates."
+      }
+    }
+  }
+}

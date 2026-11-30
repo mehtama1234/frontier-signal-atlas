@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Impedance Compliance &amp; Friction-Cone Force Closure Under Contact · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Boundary Constraint · deploying</p>
+<h1>Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</h1>
+<p class="lede">Why must a robot hand act like a soft spring when touching solid objects instead of holding rigid exact coordinates?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/impedance-control-vs-stiff-position.json</code> (<code>sha256: 4fa9bb3d8485…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/impedance controllers and tactile force sensors so learned millimeter jitter never breaks parts.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Factory assembly and humanoid pilots discover that pure kinematic position playback fails on peg-in-hole and slippery objects until compliant wrists and force closure are enforced.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Low-level robot controllers command virtual spring-damper impedance and verify antipodal friction cones instead of enforcing rigid millimeter coordinates.</li>
+    <li><strong>Why it helps:</strong> Programmable compliance caps peak contact force to stiffness times position error (100x lower on 2 mm camera noise), while friction-cone closure prevents squeeze-induced ejection.</li>
+    <li><strong>Why that matters (boundary_constraint):</strong> Perception will always carry millimeter uncertainty; rigid controllers amplify tiny errors into broken parts or jammed pegs.</li>
+    <li><strong>Simple picture:</strong> Wiping a glass window with a relaxed springy wrist instead of ramming a rigid steel rod against the pane.</li>
+    <li><strong>Disproof / plateau test:</strong> Falsified if increasing rigid position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled taper outside the friction cone stops slipping.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">stiff</span><span class="chip">spring</span><span class="chip">bump</span><span class="chip">slip</span><span class="chip">force</span></div>
+  <p><strong>Plain answer:</strong> Cameras always have tiny millimeter errors. A stiff arm fighting a solid wall over a two-millimeter bump cranks motor force until parts jam or snap, and squeezing a steep surface outside its safe grip angle makes it slip out faster. Acting like a tuned spring bounds force safely during every bump.</p>
+  <p><strong>What flips the answer:</strong> In open empty air far from any solid surface, stiff position tracking moves faster and hits targets more accurately without contact force spikes.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Opening a stiff drawer by letting your wrist follow the wooden tracks rather than pulling in a rigid straight line.</p>
+  <p><strong>What the analogy does not preserve:</strong> Human muscles have passive tendon softness built in, whereas electric robots synthesize compliance through high-speed torque feedback that can vibrate if delayed.</p>
+  <p><strong>Transfer puzzle:</strong> A learned vision policy guides a robot arm to plug a USB cable into a server rack, but 2 mm depth-camera jitter snaps connectors. Should the team train a bigger vision model or change the low-level controller?</p>
+  <ul>
+    <li><strong>Strong:</strong> Changes the low-level controller to compliant impedance/force control (bounding contact force under 2 mm jitter) while keeping vision for coarse alignment.</li>
+    <li><strong>Partial:</strong> Suggests slowing the arm down without introducing compliant stiffness/impedance control.</li>
+    <li><strong>Misconception:</strong> Assumes higher-resolution cameras eliminate physical contact jamming.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Impedance control</code></td><td>Making a robot arm respond like a programmable spring and damper on contact</td><td>Caps peak jamming forces under inevitable millimeter perception error.</td></tr><tr><td><code>Coulomb friction cone</code></td><td>The safe range of contact angles where squeezing locks an object instead of shooting it out</td><td>Governs grasp stability independently of raw motor torque.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/impedance-control-vs-stiff-position.json" target="_blank" rel="noopener"><code>mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/impedance-control-vs-stiff-position.json</code></a> — Pins 100x force-reduction lab on 2 mm alignment error.</li><li><a href="https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/force-closure-and-friction-cones.json" target="_blank" rel="noopener"><code>mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/force-closure-and-friction-cones.json</code></a> — Pins friction-cone ejection boundary lab.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in MIT 6.4210 Fall 2026; requires torque-controlled or backdrivable actuators and low-latency control loops.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

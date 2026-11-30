@@ -1,0 +1,36 @@
+{
+  "id": "bet:causal-dag-and-partial-pooling-eval-engine",
+  "slug": "causal-dag-and-partial-pooling-eval-engine",
+  "title": "Causal-DAG + Hierarchical Partial-Pooling Evaluation Engine for Noisy Small-Slice Benchmarks",
+  "colliding_limits": [
+    "sample_support",
+    "information"
+  ],
+  "themes_bridged": [
+    "information_limits_convexity_and_causal_rigor",
+    "distributed_consensus_parallel_silicon_and_production_ai"
+  ],
+  "related_trends": [
+    "causal-dags-collider-traps-and-partial-pooling",
+    "bayesian-occams-razor-and-measurement-error",
+    "production-ai-assurance-skew-and-closed-loops"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Replacing raw subgroup averages and ad-hoc covariate controls in AI evaluation suites with hierarchical partial pooling plus explicit DAG collider checks cuts false model-release rollbacks by >50% on small high-stakes slices.",
+  "why_unexplored_white_space": "MLOps dashboards report raw percentages on 10-example slices and let analysts filter on post-treatment logs (colliders), importing classic statistical fallacies directly into automated CI/CD model promotion.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "statistical-rethinking-2026-concepts-research",
+      "mechanism": "Collider bias & hierarchical partial pooling MSE reduction",
+      "bound": "Conditioning on downstream outcomes invents spurious links, while unpooled small-group estimates suffer extreme variance."
+    },
+    {
+      "repo": "david-mackay-information-theory-concepts-research",
+      "mechanism": "Marginal-evidence Occam's razor",
+      "bound": "Judging models by peak in-sample score without integrating parameter uncertainty systematically crowns overfit models."
+    }
+  ],
+  "two_week_prototype": "Replay 12 months of sliced model-eval runs (mix of 5-item rare slices and 1,000-item majority slices) comparing raw slice gating vs. hierarchical partially-pooled credible intervals + DAG collider linting; measure false promotion and false rollback rates.",
+  "kill_criteria": "Kill if hierarchical pooling masks a genuine >15% regression on a truly non-exchangeable outlier subgroup longer than 1 release cycle."
+}

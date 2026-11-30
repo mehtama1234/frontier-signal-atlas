@@ -1,0 +1,82 @@
+{
+  "id": "trend:defense-in-depth-and-elicitation-evals",
+  "slug": "defense-in-depth-and-elicitation-evals",
+  "theme_id": "preference_alignment_interpretability_and_safety",
+  "title": "Defense-in-Depth Capability Locks & Adversarial Elicitation Evals",
+  "maturity": "bottlenecked",
+  "source_repo": "ai-safety-mechanistic-interp-concepts-research",
+  "source_path": "analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json",
+  "source_sha256": "b2f259918b01633e02bc49e4df6abc3a7901a1c1774df3120be5df1a8a95fdb1",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.",
+    "industrial_lab_signal": "Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.",
+    "industry_signal": "Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.",
+    "gap_diagnosis": "Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model."
+  },
+  "why_ladder": {
+    "what_changed": "Safety architecture layers independent deterministic permission locks and private elicitation stress tests outside probabilistic model refusal.",
+    "why_it_helps": "Even when an adaptive prompt fools the language model, deterministic least-privilege tool boundaries still physically block unauthorized actions.",
+    "why_that_matters": "Instructions and untrusted external data share one token stream, so soft text guards always retain a non-zero bypass surface.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Putting both a guard at the vault door and a steel key-lock on the safe inside so sweet-talking the guard still cannot open the safe.",
+    "disproof_test": "If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why must safe AI products rely on hard software locks outside the model instead of polite prompt rules alone?",
+      "everyday_words": [
+        "stream",
+        "trick",
+        "lock",
+        "guard",
+        "stress"
+      ],
+      "layer_1_plain_answer": "An assistant reads your orders and untrusted outside text in the exact same stream, so clever wording can trick any single verbal guard. Adding a hard software lock on real tools—outside the model's text—stops bad actions even if the model is fooled. Private stress tests verify those locks before launch.",
+      "answer_changing_condition": "If every guard layer shares the exact same model blind spot and no hard tool lock exists, one trick slips through everything."
+    },
+    "layer_2": {
+      "familiar_situation": "Using both a verbal rule and physical child-proof covers on stove knobs so a single slip never starts a fire.",
+      "what_analogy_does_not_preserve": "Adaptive software attackers can test thousands of automated phrasing variations per second against text guards.",
+      "transfer": {
+        "prompt": "A finance agent reads vendor PDFs and has write access to wire payments, guarded only by a system prompt saying 'never wire money to new accounts.' How do you eliminate the prompt-injection risk?",
+        "rubric": {
+          "strong": "Moves enforcement outside the LLM via deterministic least-privilege API scopes, allowlisted beneficiaries, and mandatory out-of-band human sign-off for new accounts.",
+          "partial": "Adds a second LLM classifier to inspect PDFs without enforcing deterministic execution boundaries.",
+          "misconception": "Assumes stronger refusal fine-tuning eliminates indirect prompt injection."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Defense in depth",
+          "plain_anchor": "Independent deterministic locks outside the model so a fooled guard cannot cause harm",
+          "role": "Contains blast radius of inevitable prompt injections."
+        },
+        {
+          "term": "Capability elicitation",
+          "plain_anchor": "Active stress testing with tools and fine-tuning to measure true risk bounds",
+          "role": "Prevents underestimating dangerous capabilities from passive zero-shot quizzes."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "ai-safety-mechanistic-interp-concepts-research",
+          "path": "analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json",
+          "why": "Pins defense-in-depth vs single soft guard lab."
+        },
+        {
+          "repo": "ai-safety-mechanistic-interp-concepts-research",
+          "path": "analysis/why-ladder/evaluation-sandbagging-and-contamination.json",
+          "why": "Pins elicitation evals and contamination limits."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in Harvard CS 2881; assumes deterministic sandboxes and IAM scopes themselves have no privilege-escalation bugs."
+      }
+    }
+  }
+}

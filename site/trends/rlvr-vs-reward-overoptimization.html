@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RLVR Verifiable Checkers vs. Learned Reward Overoptimization · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Incentive / Proxy Gap · inflecting</p>
+<h1>RLVR Verifiable Checkers vs. Learned Reward Overoptimization</h1>
+<p class="lede">Why does training against a real mechanical check beat training against a learned judge?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/rlvr-verifiable-rewards.json</code> (<code>sha256: c5d39befa29a…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Post-training replaces learned human-preference scoring models with deterministic outcome checkers (unit tests, exact symbolic verifiers) wherever answers are mechanically verifiable.</li>
+    <li><strong>Why it helps:</strong> Exact outcome checks cannot be fooled by polite formatting or verbose flattery, focusing reinforcement updates on genuine error checking and self-correction.</li>
+    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Learned preference proxies carry out-of-distribution blind spots that aggressive policy optimization exploits until true quality collapses.</li>
+    <li><strong>Simple picture:</strong> Testing a bridge by driving a real loaded truck across it instead of grading how convincing the architect&#x27;s presentation slides look.</li>
+    <li><strong>Disproof / plateau test:</strong> If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">check</span><span class="chip">judge</span><span class="chip">fluff</span><span class="chip">drift</span><span class="chip">real</span></div>
+  <p><strong>Plain answer:</strong> A learned judge has blind spots where polished fluff earns high scores even when the answer is wrong. Pushing too hard against that judge causes drift away from real quality. Switching to a real mechanical check closes the fluff shortcut and rewards steps that truly work.</p>
+  <p><strong>What flips the answer:</strong> If the mechanical check only tests easy cases or does not exist for an open-ended task, shortcuts still slip through.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Grading a locksmith by whether the key turns the real lock rather than how shiny the key looks.</p>
+  <p><strong>What the analogy does not preserve:</strong> Physical locks are fixed, whereas software test suites can be subtly incomplete or accidentally leak expected answers.</p>
+  <p><strong>Transfer puzzle:</strong> A team trains a SQL-writing agent using an LLM judge that rewards clean formatting, and production queries start returning wrong totals. How should they rebuild the reward signal?</p>
+  <ul>
+    <li><strong>Strong:</strong> Replaces the style judge with an execution-based verifier checking query results on randomized hidden test databases plus KL anchoring.</li>
+    <li><strong>Partial:</strong> Suggests adding a stricter prompt to the LLM judge without introducing deterministic execution checks.</li>
+    <li><strong>Misconception:</strong> Assumes scaling up the LLM judge model size eliminates Goodhart reward hacking.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>RLVR</code></td><td>Reinforcement updates driven by deterministic real checks rather than a learned judge</td><td>Drives reasoning self-correction in math, code, and verifiable tool use.</td></tr><tr><td><code>Reward overoptimization</code></td><td>Quality rising then collapsing when pushing too far against an imperfect proxy</td><td>Explains why KL tethering and fresh ground-truth checks remain mandatory.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/rlvr-verifiable-rewards.json" target="_blank" rel="noopener"><code>stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/rlvr-verifiable-rewards.json</code></a> — Pins CS336 Spring 2026 Lecture 16 RLVR mechanics.</li><li><a href="https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/analysis/why-ladder/kl-anchored-rlhf-overoptimization.json" target="_blank" rel="noopener"><code>stanford-cs329h-human-preferences-concepts-research/analysis/why-ladder/kl-anchored-rlhf-overoptimization.json</code></a> — Pins CS329H Autumn 2026 Goodhart collapse curve and KL anchoring.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in CS336 Lecture 16 and CS329H KL-overoptimization lab; open-ended tasks without deterministic verifiers still require hybrid human oversight.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

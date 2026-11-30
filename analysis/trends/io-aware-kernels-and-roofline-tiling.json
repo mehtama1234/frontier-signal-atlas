@@ -1,0 +1,82 @@
+{
+  "id": "trend:io-aware-kernels-and-roofline-tiling",
+  "slug": "io-aware-kernels-and-roofline-tiling",
+  "theme_id": "distributed_consensus_parallel_silicon_and_production_ai",
+  "title": "IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline",
+  "maturity": "deploying",
+  "source_repo": "stanford-cs336-lm-from-scratch-concepts-research",
+  "source_path": "analysis/why-ladder/flash-attention-tiling.json",
+  "source_sha256": "d1dae4cc4f0a1a77a310b8c1bd6711b400a49365427e2768ad252658fbe6a290",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.",
+    "industrial_lab_signal": "AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate HBM round-trips.",
+    "industry_signal": "Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.",
+    "gap_diagnosis": "Practitioners still optimize FLOP counts on paper while ignoring HBM bytes moved; a 'fewer-FLOP' layer that reads HBM twice often runs slower than a fused higher-FLOP kernel that stays in SRAM."
+  },
+  "why_ladder": {
+    "what_changed": "Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to HBM.",
+    "why_it_helps": "Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.",
+    "why_that_matters": "GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused kernels starved waiting on data movement.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Bringing a full tray of ingredients to the cutting board and finishing all prep in one stop instead of walking back to the pantry after slicing every single carrot.",
+    "disproof_test": "If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster?",
+      "everyday_words": [
+        "desk",
+        "shelf",
+        "trip",
+        "block",
+        "wait"
+      ],
+      "layer_1_plain_answer": "Modern chips do math far faster than they carry numbers from the main shelf to the desk. Running steps separately or saving giant tables forces endless shelf trips while the math units wait. Combining steps and working on small desk-sized blocks cuts shelf trips dramatically for the exact same math.",
+      "answer_changing_condition": "If a block grows too large to fit on the fast desk, numbers spill back to the slow shelf and the speedup vanishes."
+    },
+    "layer_2": {
+      "familiar_situation": "Washing, peeling, and slicing potatoes in one stop at the sink instead of returning each potato to the fridge between steps.",
+      "what_analogy_does_not_preserve": "GPUs also hide remaining memory latency by keeping dozens of parallel warps resident in registers and switching in one clock cycle.",
+      "transfer": {
+        "prompt": "An engineer replaces standard attention with a new custom layer that uses 30% fewer FLOPs, yet runtime on an H100 gets 1.8x slower because it writes three extra intermediate tensors to HBM. Explain why.",
+        "rubric": {
+          "strong": "Cites arithmetic intensity / memory-bound roofline: writing three extra HBM tensors increases slow memory traffic, outweighing the 30% FLOP reduction; fix via kernel fusion / tiling.",
+          "partial": "Says memory transfers are slow without connecting to arithmetic intensity or operator fusion.",
+          "misconception": "Assumes lower FLOP count always translates to faster wall-clock latency on GPUs."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "FlashAttention & cache tiling",
+          "plain_anchor": "Processing small desk-sized blocks in fast SRAM so giant quadratic tables never hit main memory",
+          "role": "Cuts attention HBM writes from O(N^2) to O(Nd) with exact output."
+        },
+        {
+          "term": "Operator fusion",
+          "plain_anchor": "Combining consecutive small steps into one pass while numbers stay in registers",
+          "role": "Eliminates intermediate HBM round-trips and kernel launch overhead."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+          "path": "analysis/why-ladder/flash-attention-tiling.json",
+          "why": "Pins CS336 FlashAttention 32x HBM write reduction lab."
+        },
+        {
+          "repo": "cmu-10714-deep-learning-systems-concepts-research",
+          "path": "analysis/why-ladder/cache-tiled-matrix-multiplication.json",
+          "why": "Pins CMU 10-714 B=32 tiled GEMM memory-traffic lab."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in CS336 Lecture 6, CMU 10-714, and CS149; exact speedup depends on hardware SRAM capacity and batch/sequence shape."
+      }
+    }
+  }
+}

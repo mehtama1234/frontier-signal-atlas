@@ -9,10 +9,10 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">Frontier Signal Desk v2</a>
-    <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="active">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">11-Repo Bridge</a></nav>
+    <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="active">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">27-Repo Portal</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
-<h1>Watchlist &amp; Signal Ledger (76 Pinned Signals)</h1>
+<h1>Watchlist &amp; Signal Ledger (92 Pinned Signals)</h1>
 <p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code>.</p></div></section>
   <main class="wrap"><div class="filters" id="mat-filters"><button class="pill active" data-mat="all">All maturities</button><button class="pill" data-mat="emerging">emerging</button><button class="pill" data-mat="inflecting">inflecting</button><button class="pill" data-mat="deploying">deploying</button><button class="pill" data-mat="bottlenecked">bottlenecked</button></div><section class="panel"><p class="eyebrow">Append a New Live Signal</p><pre>python3 scripts/signal_cli.py add --trend rlvr-verifiable-reasoning --institution academia --direction strengthens --source "https://arxiv.org/abs/..." --sha256 "&lt;digest&gt;" --summary "Key result" --note "Effect on disproof test"</pre></section><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
@@ -334,6 +334,86 @@
   <h3><a href="trends/preference-data-drift-and-data-provenance.html">Preference-Data Drift, Sycophancy &amp; Enterprise Data Provenance</a></h3>
   <p><strong>Disproof trigger to watch:</strong> If raw user thumbs-up ratings never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs, rubric separation and data provenance would be unnecessary.</p>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for Preference-Data Drift, Sycophancy &amp; Enterprise Data Provenance pinned to data/frontier-sources-2026.md. <code>sha256:f16ae7a8</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Drift: <code>strengthening</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/rlvr-vs-reward-overoptimization.html">RLVR Verifiable Checkers vs. Learned Reward Overoptimization</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains. <code>sha256:c5d39bef</code></li></ul>
+</article><article class="panel watch-card" data-mat="emerging">
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Drift: <code>strengthening</code> · Maturity: <code>emerging</code></p>
+  <h3><a href="trends/pluralistic-social-choice-alignment.html">Pluralistic Social Choice &amp; Non-Transitive Human Preferences</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> When all users share single-peaked preferences along one shared axis (like lower latency), a unique Condorcet winner exists and scalar ranking works cleanly.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove that aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow&#x27;s impossibility limits. <code>sha256:94fa69eb</code></li></ul>
+</article><article class="panel watch-card" data-mat="emerging">
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Drift: <code>strengthening</code> · Maturity: <code>emerging</code></p>
+  <h3><a href="trends/superposition-saes-and-causal-patching.html">Superposition, Sparse Autoencoders &amp; Causal Activation Patching</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching. <code>sha256:0bebfa68</code></li></ul>
+</article><article class="panel watch-card" data-mat="bottlenecked">
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Drift: <code>strengthening</code> · Maturity: <code>bottlenecked</code></p>
+  <h3><a href="trends/defense-in-depth-and-elicitation-evals.html">Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals. <code>sha256:b2f25991</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Drift: <code>strengthening</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/straight-ot-flow-matching-few-step-sampling.html">Straight Optimal-Transport Flows &amp; Few-Step Generative Sampling</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> Falsified if a 4-step straight-path Euler solver shows higher endpoint error than a 50-step curved schedule on non-crossing paths, or plateaus when random pair crossings remain un-reflowed.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error and that straighter optimal-transport paths slash ODE discretization error. <code>sha256:195b38f2</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Drift: <code>strengthening</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/diffusion-policy-multimodal-manipulation.html">Multimodal Action-Chunk Policies for Dexterous Manipulation</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform MSE on single-solution rail tasks.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode. <code>sha256:fee30753</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Drift: <code>strengthening</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/impedance-compliance-and-friction-closure.html">Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> Falsified if increasing rigid position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled taper outside the friction cone stops slipping.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded. <code>sha256:4fa9bb3d</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Drift: <code>strengthening</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/energy-shaping-lyapunov-and-direct-collocation.html">Underactuated Energy Shaping, Lyapunov ROAs &amp; Direct Collocation</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and trajectories can escape the safe rim.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls. <code>sha256:f237a3f1</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · Drift: <code>strengthening</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, KL Mismatch &amp; Subword Token Compression</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — David MacKay&#x27;s ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch. <code>sha256:8e304f73</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · Drift: <code>strengthening</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/convex-duality-certificates-and-interior-point.html">Convex Duality Certificates, KKT Slackness &amp; Log-Barrier Paths</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford EE364A (Boyd &amp; Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater&#x27;s condition, and solve hard constraints in polynomial time via log-barrier paths. <code>sha256:b54fe927</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · Drift: <code>strengthening</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/causal-dags-collider-traps-and-partial-pooling.html">Causal DAGs, Collider Bias Traps &amp; Hierarchical Partial Pooling</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically. <code>sha256:a074cbcf</code></li></ul>
+</article><article class="panel watch-card" data-mat="emerging">
+  <p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · Drift: <code>strengthening</code> · Maturity: <code>emerging</code></p>
+  <h3><a href="trends/bayesian-occams-razor-and-measurement-error.html">Marginal-Evidence Occam&#x27;s Razor &amp; Sensor Attenuation Correction</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero. <code>sha256:3d23388e</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Drift: <code>strengthening</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Kernels, Cache Tiling &amp; Operator Fusion at the Roofline</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion. <code>sha256:d1dae4cc</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Drift: <code>strengthening</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/sharded-training-and-surface-to-volume-locality.html">Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If inter-node bandwidth drops below the layer&#x27;s communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios. <code>sha256:a0ef5e5f</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Drift: <code>strengthening</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/quorum-consensus-idempotency-and-agent-state.html">Quorum Consensus, Idempotency Keys &amp; Linearizable Agent State</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits. <code>sha256:311e8eda</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Drift: <code>strengthening</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/production-ai-assurance-skew-and-closed-loops.html">Production AI Assurance: Feature Parity, Sliced Evals &amp; Exploration Loops</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees.</p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration. <code>sha256:a5030de5</code></li></ul>
 </article><script>
 document.querySelectorAll('#mat-filters .pill').forEach(btn => {
   btn.addEventListener('click', () => {

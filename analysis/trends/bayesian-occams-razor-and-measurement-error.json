@@ -1,0 +1,82 @@
+{
+  "id": "trend:bayesian-occams-razor-and-measurement-error",
+  "slug": "bayesian-occams-razor-and-measurement-error",
+  "theme_id": "information_limits_convexity_and_causal_rigor",
+  "title": "Marginal-Evidence Occam's Razor & Sensor Attenuation Correction",
+  "maturity": "emerging",
+  "source_repo": "david-mackay-information-theory-concepts-research",
+  "source_path": "analysis/why-ladder/bayesian-occams-razor.json",
+  "source_sha256": "3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.",
+    "industrial_lab_signal": "Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.",
+    "industry_signal": "Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.",
+    "gap_diagnosis": "Teams assume 'more rows fix noisy sensors' and 'cross-validation alone picks complexity,' missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly."
+  },
+  "why_ladder": {
+    "what_changed": "Probabilistic model evaluation integrates likelihood over all plausible parameter settings (marginal evidence) and models noisy inputs as measurements of hidden true variables.",
+    "why_it_helps": "Probability conservation automatically penalizes vague overly flexible models, while explicit sensor-error modeling restores slopes flattened by input noise.",
+    "why_that_matters": "With finite data, peak-fit scoring overfits; and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Reading a blurry ruler makes tall and short bars look closer together than they are, flattening the real trend no matter how many bars you measure.",
+    "disproof_test": "If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why do noisy measuring tools shrink real trends toward zero even when you collect millions of readings?",
+      "everyday_words": [
+        "blur",
+        "ruler",
+        "flat",
+        "simple",
+        "credit"
+      ],
+      "layer_1_plain_answer": "Random blur on an input ruler makes high readings look too high and low readings too low, tilting the fitted trend flat toward zero no matter how many rows you collect. Meanwhile, overly flexible models spread their total credit too thin to beat a simple explanation that predicts the data cleanly.",
+      "answer_changing_condition": "When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model—naive slopes stay sharp and richer models earn higher credit."
+    },
+    "layer_2": {
+      "familiar_situation": "Betting $100 on one horse pays far more when it wins than spreading $1 across all hundred horses; and guessing runners' ages by eye smears the speed-versus-age curve flat.",
+      "what_analogy_does_not_preserve": "Latent measurement-error models require calibration data or known sensor error variance to separate true variation from instrument noise.",
+      "transfer": {
+        "prompt": "A fitness app correlates noisy wrist-sensor calorie estimates against weight loss across 200,000 users and concludes calories barely matter. Why didn't 200,000 users average out the sensor noise?",
+        "rubric": {
+          "strong": "Identifies predictor measurement-error attenuation bias (regression dilution), which does not vanish as N grows, and recommends calibrating sensor error inside a latent measurement model.",
+          "partial": "Says the wrist sensor is inaccurate without explaining why N=200,000 fails to remove the downward slope bias.",
+          "misconception": "Believes random zero-mean sensor error always averages out in large samples."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Attenuation bias (regression dilution)",
+          "plain_anchor": "Systematic flattening of a real slope caused by random noise in the input measurement",
+          "role": "Persists even at infinite sample size unless modeled explicitly."
+        },
+        {
+          "term": "Bayesian Occam's razor",
+          "plain_anchor": "Automatic penalty on overly flexible models because total predictive probability must sum to one",
+          "role": "Prevents overfitting without ad-hoc complexity penalties."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "david-mackay-information-theory-concepts-research",
+          "path": "analysis/why-ladder/bayesian-occams-razor.json",
+          "why": "Pins MacKay marginal-evidence Occam's razor lab."
+        },
+        {
+          "repo": "statistical-rethinking-2026-concepts-research",
+          "path": "analysis/why-ladder/measurement-error-attenuation.json",
+          "why": "Pins Statistical Rethinking 2026 attenuation-bias lab (slope 2.00 -> 1.01 despite N=3,000)."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in MacKay Ch. 28 and Statistical Rethinking 2026 Lecture 17; latent error correction requires an estimate of sensor noise variance."
+      }
+    }
+  }
+}

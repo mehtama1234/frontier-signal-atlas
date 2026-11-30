@@ -1,0 +1,82 @@
+{
+  "id": "trend:shannon-coding-limits-and-llm-compression",
+  "slug": "shannon-coding-limits-and-llm-compression",
+  "theme_id": "information_limits_convexity_and_causal_rigor",
+  "title": "Shannon Coding Floors, KL Mismatch & Subword Token Compression",
+  "maturity": "deploying",
+  "source_repo": "david-mackay-information-theory-concepts-research",
+  "source_path": "analysis/why-ladder/shannon-source-coding-limit.json",
+  "source_sha256": "8e304f73bfaea6006f0d2b5e4482a2ef8ffed38fc1fae3c9815632fa529fa2a4",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.",
+    "industrial_lab_signal": "Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.",
+    "industry_signal": "Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.",
+    "gap_diagnosis": "Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost."
+  },
+  "why_ladder": {
+    "what_changed": "Information-theoretic analysis unifies BPE tokenization and cross-entropy pretraining as optimal variable-length coding approaching the source entropy floor.",
+    "why_it_helps": "Matching symbol lengths and predicted probabilities to true stream frequencies minimizes both sequence length (quadratic attention cost) and wasted mismatch bits.",
+    "why_that_matters": "No lossless representation can compress below true source entropy, and every mismatch between model Q and reality P pays a strict non-negative bit penalty.",
+    "fundamental_limit": "information",
+    "simple_picture": "Using a French Morse code table to send English telegrams: every word still arrives intact, but common English letters get long codes and triple your telegraph bill.",
+    "disproof_test": "Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why is training a language model the exact same problem as building the shortest possible lossless code?",
+      "everyday_words": [
+        "common",
+        "short",
+        "guess",
+        "extra",
+        "floor"
+      ],
+      "layer_1_plain_answer": "Giving common patterns short labels and rare patterns longer labels packs messages down toward an unbreakable surprise floor. Whenever your model's guess disagrees with true reality, you pay an exact extra bit tax on every symbol. Better prediction literally means shorter messages and lower compute bills.",
+      "answer_changing_condition": "If a stream is pure uniform random noise with zero repeating structure, no code or model can shrink it below raw length."
+    },
+    "layer_2": {
+      "familiar_situation": "Shorthand stenography giving common courtroom phrases a single stroke while spelling rare names letter by letter.",
+      "what_analogy_does_not_preserve": "Human shorthand is static across trials, whereas autoregressive neural compressors dynamically update symbol probabilities at every single token based on full context.",
+      "transfer": {
+        "prompt": "A Japanese fintech company switches from an English-heavy tokenizer to a domain-matched tokenizer and sees LLM API latency and bill drop 45% with identical model quality. Why?",
+        "rubric": {
+          "strong": "Explains that the English-heavy codebook suffered high KL/coding mismatch on Japanese and financial JSON, inflating sequence length and quadratic attention cost.",
+          "partial": "Notes the old tokenizer split Japanese words into more pieces without linking to coding mismatch and attention cost.",
+          "misconception": "Thinks fewer tokens means the model is throwing away information lossily."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Shannon entropy & KL divergence",
+          "plain_anchor": "The unbreakable compression floor plus the exact extra bits paid when your guess misses truth",
+          "role": "Equates cross-entropy pretraining loss directly to lossless coding efficiency."
+        },
+        {
+          "term": "BPE fertility",
+          "plain_anchor": "Average number of subword chunks needed per word or byte",
+          "role": "Directly multiplies LLM inference latency and context-window consumption."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "david-mackay-information-theory-concepts-research",
+          "path": "analysis/why-ladder/shannon-source-coding-limit.json",
+          "why": "Pins Shannon floor vs Huffman vs mismatched-guess lab."
+        },
+        {
+          "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+          "path": "analysis/why-ladder/bpe-subword-compression.json",
+          "why": "Pins CS336 BPE merge compression lab."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in MacKay Ch. 4 and CS336 Lecture 1; lossy semantic compression (rate-distortion) allows lower bitrates by accepting controlled distortion."
+      }
+    }
+  }
+}

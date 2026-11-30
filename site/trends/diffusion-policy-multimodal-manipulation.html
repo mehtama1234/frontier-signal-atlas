@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multimodal Action-Chunk Policies for Dexterous Manipulation · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Information · inflecting</p>
+<h1>Multimodal Action-Chunk Policies for Dexterous Manipulation</h1>
+<p class="lede">Why does teaching a robot from diverse human demonstrations work better when it samples one full plan instead of predicting the average move?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/diffusion-policy-multimodal-actions.json</code> (<code>sha256: fee30753503f…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Robotics foundation labs combine Vision-Language-Action (VLA) backbones with flow-matching / diffusion action heads predicting 16–50 step chunks at 10–50 Hz.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Warehouse and kitchen manipulation pilots see major gains on deformable objects (folding cloth, pouring) from multimodal action chunks, yet still fail sharply outside camera viewpoints and demo support.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Demo videos show fluid bimanual dexterity in familiar lab kitchens, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Information)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Visuomotor policies generate multi-step action chunks from conditional diffusion/flow distributions instead of regressing one mean action per frame.</li>
+    <li><strong>Why it helps:</strong> Sampling one coherent action sequence commits cleanly to either the left path or the right path instead of averaging both into the obstacle in between.</li>
+    <li><strong>Why that matters (information):</strong> Real physical tasks almost always admit multiple valid ways to succeed; unimodal averaging destroys valid demonstrations.</li>
+    <li><strong>Simple picture:</strong> Choosing either the northern road or the southern road around a lake instead of averaging both routes straight into the water.</li>
+    <li><strong>Disproof / plateau test:</strong> Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform MSE on single-solution rail tasks.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">left</span><span class="chip">right</span><span class="chip">average</span><span class="chip">crash</span><span class="chip">plan</span></div>
+  <p><strong>Plain answer:</strong> When half of human teachers go left around a post and half go right, predicting the average steering move points straight into the post and causes a crash. Generating one complete short plan from a set of distinct choices lets the robot commit cleanly to left or right.</p>
+  <p><strong>What flips the answer:</strong> If a task only ever has one single valid path, predicting the plain average works cleanly and reacts faster.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Asking a chess coach for one coherent opening plan instead of averaging a kingside attack and a queenside defense into nonsense moves.</p>
+  <p><strong>What the analogy does not preserve:</strong> Chess is turn-based with zero latency pressure, whereas physical robots must replan action chunks fast enough to react to slipping objects.</p>
+  <p><strong>Transfer puzzle:</strong> A robot folding laundry is trained on 500 demos from two operators who fold sleeves in opposite orders. Under plain MSE cloning, the arms freeze in the middle. How does action-chunk flow/diffusion fix it?</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies multimodal mode-averaging under MSE and replaces it with conditional generative action chunks so each rollout commits to one consistent folding order.</li>
+    <li><strong>Partial:</strong> Suggests collecting data from only one operator without explaining multimodal action generation.</li>
+    <li><strong>Misconception:</strong> Thinks training a larger MSE neural network on the same mixed demos will stop the arms from averaging.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Diffusion / Flow Policy</code></td><td>Generating one coherent multi-step motion plan from a multi-choice distribution</td><td>Prevents mode-averaging collisions on multimodal human demonstrations.</td></tr><tr><td><code>Action chunking</code></td><td>Predicting a short sequence of future moves together to stay committed to one choice</td><td>Prevents frame-by-frame mode flipping between left and right trajectories.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/diffusion-policy-multimodal-actions.json" target="_blank" rel="noopener"><code>mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/diffusion-policy-multimodal-actions.json</code></a> — Pins MIT 6.4210 Diffusion Policy analysis.</li><li><a href="https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research/blob/HEAD/analysis/why-ladder/straight-paths-vs-curved-trajectories.json" target="_blank" rel="noopener"><code>mit-6s184-flow-matching-diffusion-concepts-research/analysis/why-ladder/straight-paths-vs-curved-trajectories.json</code></a> — Connects few-step straight flow sampling to real-time robot control frequencies.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in MIT 6.4210 Fall 2026; generative imitation still depends on demonstration coverage and requires low-level compliance during stiff contact.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

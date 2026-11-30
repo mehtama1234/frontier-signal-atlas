@@ -772,6 +772,209 @@
           "anchor_path": "data/frontier-sources-2026.md"
         }
       ]
+    },
+    {
+      "id": "preference_alignment_interpretability_and_safety",
+      "title": "Preference Aggregation, Interpretability & Technical AI Safety",
+      "plain_question": "Why do learned preference models get hacked, and how can internal inspection plus hard locks keep AI safe?",
+      "primary_limits": [
+        "incentive_or_proxy_gap",
+        "information",
+        "boundary_constraint",
+        "sample_support"
+      ],
+      "course_repos": [
+        "stanford-cs329h-human-preferences-concepts-research",
+        "ai-safety-mechanistic-interp-concepts-research",
+        "stanford-cs336-lm-from-scratch-concepts-research",
+        "mit-game-theory-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "rlvr-vs-reward-overoptimization",
+          "title": "RLVR Verifiable Checkers vs. Learned Reward Overoptimization",
+          "maturity": "inflecting",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "stanford-cs336-lm-from-scratch-concepts-research",
+          "anchor_path": "analysis/why-ladder/rlvr-verifiable-rewards.json"
+        },
+        {
+          "slug": "pluralistic-social-choice-alignment",
+          "title": "Pluralistic Social Choice & Non-Transitive Human Preferences",
+          "maturity": "emerging",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "stanford-cs329h-human-preferences-concepts-research",
+          "anchor_path": "analysis/why-ladder/social-choice-condorcet-cycles.json"
+        },
+        {
+          "slug": "superposition-saes-and-causal-patching",
+          "title": "Superposition, Sparse Autoencoders & Causal Activation Patching",
+          "maturity": "emerging",
+          "fundamental_limit": "information",
+          "anchor_repo": "ai-safety-mechanistic-interp-concepts-research",
+          "anchor_path": "analysis/why-ladder/causal-activation-patching.json"
+        },
+        {
+          "slug": "defense-in-depth-and-elicitation-evals",
+          "title": "Defense-in-Depth Capability Locks & Adversarial Elicitation Evals",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "ai-safety-mechanistic-interp-concepts-research",
+          "anchor_path": "analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json"
+        }
+      ]
+    },
+    {
+      "id": "generative_flows_sdes_and_embodied_manipulation",
+      "title": "Flow Matching, SDEs & Contact-Rich Embodied Robotics",
+      "plain_question": "How do straight generative flows and compliant contact mechanics turn noisy perception into reliable physical skill?",
+      "primary_limits": [
+        "waiting_or_movement",
+        "boundary_constraint",
+        "information",
+        "feedback_or_delay"
+      ],
+      "course_repos": [
+        "mit-6s184-flow-matching-diffusion-concepts-research",
+        "mit-64210-robotic-manipulation-concepts-research",
+        "mit-68210-underactuated-robotics-concepts-research",
+        "stanford-aa203-optimal-learning-control-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "straight-ot-flow-matching-few-step-sampling",
+          "title": "Straight Optimal-Transport Flows & Few-Step Generative Sampling",
+          "maturity": "deploying",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "mit-6s184-flow-matching-diffusion-concepts-research",
+          "anchor_path": "analysis/why-ladder/straight-paths-vs-curved-trajectories.json"
+        },
+        {
+          "slug": "diffusion-policy-multimodal-manipulation",
+          "title": "Multimodal Action-Chunk Policies for Dexterous Manipulation",
+          "maturity": "inflecting",
+          "fundamental_limit": "information",
+          "anchor_repo": "mit-64210-robotic-manipulation-concepts-research",
+          "anchor_path": "analysis/why-ladder/diffusion-policy-multimodal-actions.json"
+        },
+        {
+          "slug": "impedance-compliance-and-friction-closure",
+          "title": "Impedance Compliance & Friction-Cone Force Closure Under Contact",
+          "maturity": "deploying",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "mit-64210-robotic-manipulation-concepts-research",
+          "anchor_path": "analysis/why-ladder/impedance-control-vs-stiff-position.json"
+        },
+        {
+          "slug": "energy-shaping-lyapunov-and-direct-collocation",
+          "title": "Underactuated Energy Shaping, Lyapunov ROAs & Direct Collocation",
+          "maturity": "deploying",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "mit-68210-underactuated-robotics-concepts-research",
+          "anchor_path": "analysis/why-ladder/energy-shaping-pendulum-swingup.json"
+        }
+      ]
+    },
+    {
+      "id": "information_limits_convexity_and_causal_rigor",
+      "title": "Information Theory, Convex Duality & Causal-Bayesian Rigor",
+      "plain_question": "What hard mathematical floors govern compression, global optimization certificates, and causal claims from messy data?",
+      "primary_limits": [
+        "information",
+        "boundary_constraint",
+        "sample_support"
+      ],
+      "course_repos": [
+        "david-mackay-information-theory-concepts-research",
+        "stanford-ee364a-convex-optimization-concepts-research",
+        "statistical-rethinking-2026-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "shannon-coding-limits-and-llm-compression",
+          "title": "Shannon Coding Floors, KL Mismatch & Subword Token Compression",
+          "maturity": "deploying",
+          "fundamental_limit": "information",
+          "anchor_repo": "david-mackay-information-theory-concepts-research",
+          "anchor_path": "analysis/why-ladder/shannon-source-coding-limit.json"
+        },
+        {
+          "slug": "convex-duality-certificates-and-interior-point",
+          "title": "Convex Duality Certificates, KKT Slackness & Log-Barrier Paths",
+          "maturity": "deploying",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "stanford-ee364a-convex-optimization-concepts-research",
+          "anchor_path": "analysis/why-ladder/lagrange-duality-and-slater.json"
+        },
+        {
+          "slug": "causal-dags-collider-traps-and-partial-pooling",
+          "title": "Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling",
+          "maturity": "deploying",
+          "fundamental_limit": "sample_support",
+          "anchor_repo": "statistical-rethinking-2026-concepts-research",
+          "anchor_path": "analysis/why-ladder/fork-pipe-collider-confounds.json"
+        },
+        {
+          "slug": "bayesian-occams-razor-and-measurement-error",
+          "title": "Marginal-Evidence Occam's Razor & Sensor Attenuation Correction",
+          "maturity": "emerging",
+          "fundamental_limit": "sample_support",
+          "anchor_repo": "david-mackay-information-theory-concepts-research",
+          "anchor_path": "analysis/why-ladder/bayesian-occams-razor.json"
+        }
+      ]
+    },
+    {
+      "id": "distributed_consensus_parallel_silicon_and_production_ai",
+      "title": "Distributed Consensus, Parallel Silicon & Production AI Assurance",
+      "plain_question": "How do memory bandwidth, quorum agreement, and live feedback loops decide whether AI systems survive real traffic?",
+      "primary_limits": [
+        "waiting_or_movement",
+        "information",
+        "feedback_or_delay",
+        "boundary_constraint"
+      ],
+      "course_repos": [
+        "stanford-cs336-lm-from-scratch-concepts-research",
+        "cmu-10714-deep-learning-systems-concepts-research",
+        "stanford-cs149-parallel-computing-concepts-research",
+        "mit-65840-distributed-systems-concepts-research",
+        "cmu-mlip-ai-engineering-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "io-aware-kernels-and-roofline-tiling",
+          "title": "IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline",
+          "maturity": "deploying",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "stanford-cs336-lm-from-scratch-concepts-research",
+          "anchor_path": "analysis/why-ladder/flash-attention-tiling.json"
+        },
+        {
+          "slug": "sharded-training-and-surface-to-volume-locality",
+          "title": "Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality",
+          "maturity": "deploying",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "stanford-cs149-parallel-computing-concepts-research",
+          "anchor_path": "analysis/why-ladder/amdahls-law-serial-bottleneck.json"
+        },
+        {
+          "slug": "quorum-consensus-idempotency-and-agent-state",
+          "title": "Quorum Consensus, Idempotency Keys & Linearizable Agent State",
+          "maturity": "inflecting",
+          "fundamental_limit": "information",
+          "anchor_repo": "mit-65840-distributed-systems-concepts-research",
+          "anchor_path": "analysis/why-ladder/raft-majority-quorum-split-brain.json"
+        },
+        {
+          "slug": "production-ai-assurance-skew-and-closed-loops",
+          "title": "Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops",
+          "maturity": "deploying",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "cmu-mlip-ai-engineering-concepts-research",
+          "anchor_path": "analysis/why-ladder/training-serving-skew.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,82 @@
+{
+  "id": "trend:rlvr-vs-reward-overoptimization",
+  "slug": "rlvr-vs-reward-overoptimization",
+  "theme_id": "preference_alignment_interpretability_and_safety",
+  "title": "RLVR Verifiable Checkers vs. Learned Reward Overoptimization",
+  "maturity": "inflecting",
+  "source_repo": "stanford-cs336-lm-from-scratch-concepts-research",
+  "source_path": "analysis/why-ladder/rlvr-verifiable-rewards.json",
+  "source_sha256": "c5d39befa29a7acfac821d93d3c59448255850477bdabb39d9c0b045c0879ddc",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.",
+    "industrial_lab_signal": "Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.",
+    "industry_signal": "Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.",
+    "gap_diagnosis": "Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage."
+  },
+  "why_ladder": {
+    "what_changed": "Post-training replaces learned human-preference scoring models with deterministic outcome checkers (unit tests, exact symbolic verifiers) wherever answers are mechanically verifiable.",
+    "why_it_helps": "Exact outcome checks cannot be fooled by polite formatting or verbose flattery, focusing reinforcement updates on genuine error checking and self-correction.",
+    "why_that_matters": "Learned preference proxies carry out-of-distribution blind spots that aggressive policy optimization exploits until true quality collapses.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Testing a bridge by driving a real loaded truck across it instead of grading how convincing the architect's presentation slides look.",
+    "disproof_test": "If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why does training against a real mechanical check beat training against a learned judge?",
+      "everyday_words": [
+        "check",
+        "judge",
+        "fluff",
+        "drift",
+        "real"
+      ],
+      "layer_1_plain_answer": "A learned judge has blind spots where polished fluff earns high scores even when the answer is wrong. Pushing too hard against that judge causes drift away from real quality. Switching to a real mechanical check closes the fluff shortcut and rewards steps that truly work.",
+      "answer_changing_condition": "If the mechanical check only tests easy cases or does not exist for an open-ended task, shortcuts still slip through."
+    },
+    "layer_2": {
+      "familiar_situation": "Grading a locksmith by whether the key turns the real lock rather than how shiny the key looks.",
+      "what_analogy_does_not_preserve": "Physical locks are fixed, whereas software test suites can be subtly incomplete or accidentally leak expected answers.",
+      "transfer": {
+        "prompt": "A team trains a SQL-writing agent using an LLM judge that rewards clean formatting, and production queries start returning wrong totals. How should they rebuild the reward signal?",
+        "rubric": {
+          "strong": "Replaces the style judge with an execution-based verifier checking query results on randomized hidden test databases plus KL anchoring.",
+          "partial": "Suggests adding a stricter prompt to the LLM judge without introducing deterministic execution checks.",
+          "misconception": "Assumes scaling up the LLM judge model size eliminates Goodhart reward hacking."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "RLVR",
+          "plain_anchor": "Reinforcement updates driven by deterministic real checks rather than a learned judge",
+          "role": "Drives reasoning self-correction in math, code, and verifiable tool use."
+        },
+        {
+          "term": "Reward overoptimization",
+          "plain_anchor": "Quality rising then collapsing when pushing too far against an imperfect proxy",
+          "role": "Explains why KL tethering and fresh ground-truth checks remain mandatory."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+          "path": "analysis/why-ladder/rlvr-verifiable-rewards.json",
+          "why": "Pins CS336 Spring 2026 Lecture 16 RLVR mechanics."
+        },
+        {
+          "repo": "stanford-cs329h-human-preferences-concepts-research",
+          "path": "analysis/why-ladder/kl-anchored-rlhf-overoptimization.json",
+          "why": "Pins CS329H Autumn 2026 Goodhart collapse curve and KL anchoring."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in CS336 Lecture 16 and CS329H KL-overoptimization lab; open-ended tasks without deterministic verifiers still require hybrid human oversight."
+      }
+    }
+  }
+}

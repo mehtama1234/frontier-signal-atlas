@@ -1,0 +1,82 @@
+{
+  "id": "trend:causal-dags-collider-traps-and-partial-pooling",
+  "slug": "causal-dags-collider-traps-and-partial-pooling",
+  "theme_id": "information_limits_convexity_and_causal_rigor",
+  "title": "Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling",
+  "maturity": "deploying",
+  "source_repo": "statistical-rethinking-2026-concepts-research",
+  "source_path": "analysis/why-ladder/fork-pipe-collider-confounds.json",
+  "source_sha256": "a074cbcf5f037cef34f396b4071eee259cddccb397c7487545319e77dc810ae7",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically.",
+    "industrial_lab_signal": "Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.",
+    "industry_signal": "Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.",
+    "gap_diagnosis": "Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions."
+  },
+  "why_ladder": {
+    "what_changed": "Causal-Bayesian modeling declares the arrow structure (DAG) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution.",
+    "why_it_helps": "Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.",
+    "why_that_matters": "Observational tables look identical for forks and colliders, and isolated small-group averages are dominated by random luck.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Judging a rookie with 5 at-bats by blending toward the league average—and never judging whether talent causes luck by surveying only Oscar winners.",
+    "disproof_test": "Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why can adding more control columns to a study invent fake patterns, and why do tiny groups always top raw rankings?",
+      "everyday_words": [
+        "cause",
+        "effect",
+        "filter",
+        "small",
+        "blend"
+      ],
+      "layer_1_plain_answer": "Filtering on a shared effect creates a fake link between two totally separate causes, so adding the wrong control column makes answers worse. Meanwhile, small groups hit extreme scores by pure luck. Drawing causal arrows first and blending tiny groups toward the overall average prevents both traps.",
+      "answer_changing_condition": "When a third variable is a shared cause rather than a shared effect, controlling for it removes bias; and when a group has huge data, blending barely moves it."
+    },
+    "layer_2": {
+      "familiar_situation": "Among cars that will not start, a dead battery and an empty gas tank look negatively linked even though they are unrelated on the highway.",
+      "what_analogy_does_not_preserve": "In real business or medical tables, deciding whether a column is a cause or an effect requires domain knowledge outside the spreadsheet.",
+      "transfer": {
+        "prompt": "A hospital ranks 100 clinics by raw surgical survival rate (a tiny clinic with 3 cases scores 100%) and controls for ICU admission when testing a new drug's effect on mortality. Identify both statistical errors.",
+        "rubric": {
+          "strong": "Spots unpooled small-sample noise in the 3-case clinic (fix: hierarchical partial pooling) and collider/mediator bias from controlling for downstream ICU admission (fix: DAG-guided adjustment).",
+          "partial": "Identifies small sample size on the 3-case clinic but misses why controlling for downstream ICU admission biases the drug estimate.",
+          "misconception": "Believes controlling for every available hospital column and ranking by raw percentages is the gold standard."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Collider bias",
+          "plain_anchor": "Fake association invented by filtering or controlling on a shared downstream effect",
+          "role": "Explains why 'control for everything' breaks causal inference."
+        },
+        {
+          "term": "Hierarchical partial pooling",
+          "plain_anchor": "Adaptively blending noisy small-group rates toward the learned population spread",
+          "role": "Cuts estimation MSE across heterogeneous small cohorts."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "statistical-rethinking-2026-concepts-research",
+          "path": "analysis/why-ladder/fork-pipe-collider-confounds.json",
+          "why": "Pins Statistical Rethinking 2026 collider-bias lab (r=0.00 -> r=-0.43 fake link)."
+        },
+        {
+          "repo": "statistical-rethinking-2026-concepts-research",
+          "path": "analysis/why-ladder/partial-pooling-multilevel-shrinkage.json",
+          "why": "Pins partial-pooling MSE reduction lab across 20 small groups."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in Statistical Rethinking 2026; DAG adjustment validity still requires no major unmeasured confounders."
+      }
+    }
+  }
+}

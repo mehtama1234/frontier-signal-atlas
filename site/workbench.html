@@ -9,14 +9,14 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">Frontier Signal Desk v2</a>
-    <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="active">Review Workbench</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">11-Repo Bridge</a></nav>
+    <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="active">Review Workbench</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">27-Repo Portal</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Recall-First Mastery &amp; Human Meaning Review</p>
 <h1>Meaning-Review Workbench &amp; Spaced-Revisit Queue</h1>
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 64</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 80</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -2135,6 +2135,534 @@
     </div>
     <pre class="wb-cli hidden"></pre>
   </div>
+</article><article class="panel wb-card" data-pid="trend:rlvr-vs-reward-overoptimization" data-slug="rlvr-vs-reward-overoptimization">
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · <code>trend:rlvr-vs-reward-overoptimization</code></p>
+  <h3><a href="trends/rlvr-vs-reward-overoptimization.html">RLVR Verifiable Checkers vs. Learned Reward Overoptimization</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does training against a real mechanical check beat training against a learned judge?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team trains a SQL-writing agent using an LLM judge that rewards clean formatting, and production queries start returning wrong totals. How should they rebuild the reward signal?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Replaces the style judge with an execution-based verifier checking query results on randomized hidden test databases plus KL anchoring.</p>
+      <p><strong>Partial:</strong> Suggests adding a stricter prompt to the LLM judge without introducing deterministic execution checks.</p>
+      <p><strong>Misconception:</strong> Assumes scaling up the LLM judge model size eliminates Goodhart reward hacking.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:pluralistic-social-choice-alignment" data-slug="pluralistic-social-choice-alignment">
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · <code>trend:pluralistic-social-choice-alignment</code></p>
+  <h3><a href="trends/pluralistic-social-choice-alignment.html">Pluralistic Social Choice &amp; Non-Transitive Human Preferences</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does blending feedback from different user groups into one single score often leave every group unhappy?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A support platform merges thumbs-up votes from power users (wanting 2-line CLI commands) and beginners (wanting step-by-step guides) into one reward model. Why do both groups rate the updated bot lower?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies preference heterogeneity and scalar-averaging collapse, proposing explicit user-level steering or persona-conditioned policies.</p>
+      <p><strong>Partial:</strong> Notes power users and beginners want different lengths without connecting to social-choice aggregation limits.</p>
+      <p><strong>Misconception:</strong> Thinks collecting 10x more mixed votes will converge to one universally preferred response style.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:superposition-saes-and-causal-patching" data-slug="superposition-saes-and-causal-patching">
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · <code>trend:superposition-saes-and-causal-patching</code></p>
+  <h3><a href="trends/superposition-saes-and-causal-patching.html">Superposition, Sparse Autoencoders &amp; Causal Activation Patching</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can auditors tell whether a pattern spotted inside a model actually drives its decision?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A compliance auditor trains a linear classifier on hidden activations and predicts customer gender with 94% accuracy, then flags the model for illegal bias. What causal test must run before concluding discrimination?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Distinguishes observational probe accuracy from causal effect and runs counterfactual activation patching/ablation on the gender subspace while checking for backup paths.</p>
+      <p><strong>Partial:</strong> Says correlation is not causation without specifying counterfactual internal patching.</p>
+      <p><strong>Misconception:</strong> Treats 94% probe accuracy as proof that the model bases its decision on that attribute.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:defense-in-depth-and-elicitation-evals" data-slug="defense-in-depth-and-elicitation-evals">
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · <code>trend:defense-in-depth-and-elicitation-evals</code></p>
+  <h3><a href="trends/defense-in-depth-and-elicitation-evals.html">Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why must safe AI products rely on hard software locks outside the model instead of polite prompt rules alone?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A finance agent reads vendor PDFs and has write access to wire payments, guarded only by a system prompt saying &#x27;never wire money to new accounts.&#x27; How do you eliminate the prompt-injection risk?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Moves enforcement outside the LLM via deterministic least-privilege API scopes, allowlisted beneficiaries, and mandatory out-of-band human sign-off for new accounts.</p>
+      <p><strong>Partial:</strong> Adds a second LLM classifier to inspect PDFs without enforcing deterministic execution boundaries.</p>
+      <p><strong>Misconception:</strong> Assumes stronger refusal fine-tuning eliminates indirect prompt injection.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:straight-ot-flow-matching-few-step-sampling" data-slug="straight-ot-flow-matching-few-step-sampling">
+  <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · <code>trend:straight-ot-flow-matching-few-step-sampling</code></p>
+  <h3><a href="trends/straight-ot-flow-matching-few-step-sampling.html">Straight Optimal-Transport Flows &amp; Few-Step Generative Sampling</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why do straight noise-to-data paths let modern generators draw sharp results in ten steps instead of a hundred?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A video-generation startup cuts serving cost by switching from 80-step curved diffusion to 12-step straight flow matching in a 16x compressed latent space, but small text on street signs turns garbled. Which stage caused the text blur?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Separates straight-path solver speedup from the latent autoencoder bottleneck—explaining that fine text erased during 16x encoding cannot be recovered by more flow steps.</p>
+      <p><strong>Partial:</strong> Blames compression generally without distinguishing encoder information loss from flow step count.</p>
+      <p><strong>Misconception:</strong> Increases flow sampling back to 80 steps expecting the garbled latent text to sharpen.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:diffusion-policy-multimodal-manipulation" data-slug="diffusion-policy-multimodal-manipulation">
+  <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · <code>trend:diffusion-policy-multimodal-manipulation</code></p>
+  <h3><a href="trends/diffusion-policy-multimodal-manipulation.html">Multimodal Action-Chunk Policies for Dexterous Manipulation</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does teaching a robot from diverse human demonstrations work better when it samples one full plan instead of predicting the average move?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A robot folding laundry is trained on 500 demos from two operators who fold sleeves in opposite orders. Under plain MSE cloning, the arms freeze in the middle. How does action-chunk flow/diffusion fix it?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies multimodal mode-averaging under MSE and replaces it with conditional generative action chunks so each rollout commits to one consistent folding order.</p>
+      <p><strong>Partial:</strong> Suggests collecting data from only one operator without explaining multimodal action generation.</p>
+      <p><strong>Misconception:</strong> Thinks training a larger MSE neural network on the same mixed demos will stop the arms from averaging.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:impedance-compliance-and-friction-closure" data-slug="impedance-compliance-and-friction-closure">
+  <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · <code>trend:impedance-compliance-and-friction-closure</code></p>
+  <h3><a href="trends/impedance-compliance-and-friction-closure.html">Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why must a robot hand act like a soft spring when touching solid objects instead of holding rigid exact coordinates?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A learned vision policy guides a robot arm to plug a USB cable into a server rack, but 2 mm depth-camera jitter snaps connectors. Should the team train a bigger vision model or change the low-level controller?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Changes the low-level controller to compliant impedance/force control (bounding contact force under 2 mm jitter) while keeping vision for coarse alignment.</p>
+      <p><strong>Partial:</strong> Suggests slowing the arm down without introducing compliant stiffness/impedance control.</p>
+      <p><strong>Misconception:</strong> Assumes higher-resolution cameras eliminate physical contact jamming.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:energy-shaping-lyapunov-and-direct-collocation" data-slug="energy-shaping-lyapunov-and-direct-collocation">
+  <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · <code>trend:energy-shaping-lyapunov-and-direct-collocation</code></p>
+  <h3><a href="trends/energy-shaping-lyapunov-and-direct-collocation.html">Underactuated Energy Shaping, Lyapunov ROAs &amp; Direct Collocation</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can agile robots with weak motors move dynamically and prove they will recover from unexpected pushes?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A legged delivery robot burns 3x too much battery walking stiffly and regulators ask for a recovery guarantee against 15 N side shoves. What two underactuated tools address both problems?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Uses dynamic limit-cycle / energy-aware walking to cooperate with gravity and Lyapunov region-of-attraction certificates (or safety filters) to prove recovery from all pushes up to 15 N.</p>
+      <p><strong>Partial:</strong> Suggests lighter legs and running more simulation tests without naming limit-cycle dynamics or Lyapunov certificates.</p>
+      <p><strong>Misconception:</strong> Thinks running 1,000 random simulations formally proves no 15 N shove can tip the robot.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:shannon-coding-limits-and-llm-compression" data-slug="shannon-coding-limits-and-llm-compression">
+  <p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · <code>trend:shannon-coding-limits-and-llm-compression</code></p>
+  <h3><a href="trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, KL Mismatch &amp; Subword Token Compression</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why is training a language model the exact same problem as building the shortest possible lossless code?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A Japanese fintech company switches from an English-heavy tokenizer to a domain-matched tokenizer and sees LLM API latency and bill drop 45% with identical model quality. Why?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that the English-heavy codebook suffered high KL/coding mismatch on Japanese and financial JSON, inflating sequence length and quadratic attention cost.</p>
+      <p><strong>Partial:</strong> Notes the old tokenizer split Japanese words into more pieces without linking to coding mismatch and attention cost.</p>
+      <p><strong>Misconception:</strong> Thinks fewer tokens means the model is throwing away information lossily.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:convex-duality-certificates-and-interior-point" data-slug="convex-duality-certificates-and-interior-point">
+  <p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · <code>trend:convex-duality-certificates-and-interior-point</code></p>
+  <h3><a href="trends/convex-duality-certificates-and-interior-point.html">Convex Duality Certificates, KKT Slackness &amp; Log-Barrier Paths</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> When can an optimizer prove it found the exact best answer on the whole map instead of merely hoping it did not get stuck?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A cloud scheduler allocates GPU bandwidth across 500 jobs using a convex quadratic program, and management asks whether buying extra storage (currently 70% full) will speed up the schedule. What does KKT slackness say?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Cites complementary slackness: a 70%-full (slack) constraint has zero dual shadow price at the optimum, so expanding storage gives zero gain; budget belongs on tight (active) bottlenecks.</p>
+      <p><strong>Partial:</strong> Notes storage is not full without connecting to complementary slackness and dual prices.</p>
+      <p><strong>Misconception:</strong> Assumes adding cheaper storage always improves the global optimal objective.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:causal-dags-collider-traps-and-partial-pooling" data-slug="causal-dags-collider-traps-and-partial-pooling">
+  <p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · <code>trend:causal-dags-collider-traps-and-partial-pooling</code></p>
+  <h3><a href="trends/causal-dags-collider-traps-and-partial-pooling.html">Causal DAGs, Collider Bias Traps &amp; Hierarchical Partial Pooling</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can adding more control columns to a study invent fake patterns, and why do tiny groups always top raw rankings?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A hospital ranks 100 clinics by raw surgical survival rate (a tiny clinic with 3 cases scores 100%) and controls for ICU admission when testing a new drug&#x27;s effect on mortality. Identify both statistical errors.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Spots unpooled small-sample noise in the 3-case clinic (fix: hierarchical partial pooling) and collider/mediator bias from controlling for downstream ICU admission (fix: DAG-guided adjustment).</p>
+      <p><strong>Partial:</strong> Identifies small sample size on the 3-case clinic but misses why controlling for downstream ICU admission biases the drug estimate.</p>
+      <p><strong>Misconception:</strong> Believes controlling for every available hospital column and ranking by raw percentages is the gold standard.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:bayesian-occams-razor-and-measurement-error" data-slug="bayesian-occams-razor-and-measurement-error">
+  <p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · <code>trend:bayesian-occams-razor-and-measurement-error</code></p>
+  <h3><a href="trends/bayesian-occams-razor-and-measurement-error.html">Marginal-Evidence Occam&#x27;s Razor &amp; Sensor Attenuation Correction</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why do noisy measuring tools shrink real trends toward zero even when you collect millions of readings?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A fitness app correlates noisy wrist-sensor calorie estimates against weight loss across 200,000 users and concludes calories barely matter. Why didn&#x27;t 200,000 users average out the sensor noise?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies predictor measurement-error attenuation bias (regression dilution), which does not vanish as N grows, and recommends calibrating sensor error inside a latent measurement model.</p>
+      <p><strong>Partial:</strong> Says the wrist sensor is inaccurate without explaining why N=200,000 fails to remove the downward slope bias.</p>
+      <p><strong>Misconception:</strong> Believes random zero-mean sensor error always averages out in large samples.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:io-aware-kernels-and-roofline-tiling" data-slug="io-aware-kernels-and-roofline-tiling">
+  <p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · <code>trend:io-aware-kernels-and-roofline-tiling</code></p>
+  <h3><a href="trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Kernels, Cache Tiling &amp; Operator Fusion at the Roofline</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An engineer replaces standard attention with a new custom layer that uses 30% fewer FLOPs, yet runtime on an H100 gets 1.8x slower because it writes three extra intermediate tensors to HBM. Explain why.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Cites arithmetic intensity / memory-bound roofline: writing three extra HBM tensors increases slow memory traffic, outweighing the 30% FLOP reduction; fix via kernel fusion / tiling.</p>
+      <p><strong>Partial:</strong> Says memory transfers are slow without connecting to arithmetic intensity or operator fusion.</p>
+      <p><strong>Misconception:</strong> Assumes lower FLOP count always translates to faster wall-clock latency on GPUs.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:sharded-training-and-surface-to-volume-locality" data-slug="sharded-training-and-surface-to-volume-locality">
+  <p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · <code>trend:sharded-training-and-surface-to-volume-locality</code></p>
+  <h3><a href="trends/sharded-training-and-surface-to-volume-locality.html">Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does scaling a job from 8 chips to 1,000 chips often hit a frustrating ceiling?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team scales a training run from 1 GPU to 8 GPUs and only gets a 3.3x speedup because CPU data preprocessing takes 20% of each step. Should they buy 16 more GPUs or parallelize the data loader?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Applies Amdahl&#x27;s law (20% serial caps infinite GPUs at 5x) and parallelizes/prefetches the CPU data loader asynchronously before adding any GPUs.</p>
+      <p><strong>Partial:</strong> Identifies the CPU loader as the bottleneck without computing the 5x Amdahl ceiling.</p>
+      <p><strong>Misconception:</strong> Assumes scaling to 32 GPUs will amortize the CPU loader cost.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:quorum-consensus-idempotency-and-agent-state" data-slug="quorum-consensus-idempotency-and-agent-state">
+  <p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · <code>trend:quorum-consensus-idempotency-and-agent-state</code></p>
+  <h3><a href="trends/quorum-consensus-idempotency-and-agent-state.html">Quorum Consensus, Idempotency Keys &amp; Linearizable Agent State</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An autonomous support agent issues refunds via an HTTP API and retries after a 5-second timeout. During a brief network blip, 14 customers receive double refunds. What protocol change fixes this permanently?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Adds a client-generated idempotency key per refund intent persisted durably in the server&#x27;s deduplication table (atomically with the refund write) to enforce at-most-once execution.</p>
+      <p><strong>Partial:</strong> Suggests increasing the HTTP timeout to 30 seconds without solving the lost-reply ambiguity.</p>
+      <p><strong>Misconception:</strong> Thinks TCP delivery guarantees prevent application-level duplicate execution across timeouts and retries.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:production-ai-assurance-skew-and-closed-loops" data-slug="production-ai-assurance-skew-and-closed-loops">
+  <p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · <code>trend:production-ai-assurance-skew-and-closed-loops</code></p>
+  <h3><a href="trends/production-ai-assurance-skew-and-closed-loops.html">Production AI Assurance: Feature Parity, Sliced Evals &amp; Exploration Loops</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why do models that score 95% in offline testing fail silently in live production without crashing once?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A deployed credit model has 96% offline accuracy, zero HTTP errors, and gets retrained monthly on approved loans. Six months later, defaults spike in one regional branch. Name three MLiP assurance checks that would have caught or prevented this.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Names (1) logged-feature parity replay against training code for skew, (2) sliced regional/subgroup evaluation &amp; drift telemetry, and (3) bounded exploration / external audits to break closed-loop censoring on rejected applicants.</p>
+      <p><strong>Partial:</strong> Suggests retraining more often or monitoring global default rate without sliced evals, parity checks, or censored-feedback fixes.</p>
+      <p><strong>Misconception:</strong> Assumes zero server errors and monthly retraining automatically maintain production accuracy.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
 </article>
 <script>
 (function () {
@@ -2145,7 +2673,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 64</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 80</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

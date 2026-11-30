@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pluralistic Social Choice &amp; Non-Transitive Human Preferences · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Incentive / Proxy Gap · emerging</p>
+<h1>Pluralistic Social Choice &amp; Non-Transitive Human Preferences</h1>
+<p class="lede">Why does blending feedback from different user groups into one single score often leave every group unhappy?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs329h-human-preferences-concepts-research/analysis/why-ladder/social-choice-condorcet-cycles.json</code> (<code>sha256: 94fa69ebdf25…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove that aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow&#x27;s impossibility limits.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Alignment labs are moving beyond single scalar Bradley-Terry reward models toward steerable system prompts, constitutional multi-objective specs, and preference-conditioned policies.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Global enterprise deployments hit friction when one default assistant tone satisfies neither terse developers, cautious legal teams, nor exploratory students.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Most post-training pipelines still assume human comparisons are noisy samples of one universal scalar utility, ignoring social-choice cycles that make a single averaged model unsatisfying to every subgroup.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Alignment design replaces one-size-fits-all scalar preference averaging with steerable, pluralistic, or explicitly policy-scoped preference models.</li>
+    <li><strong>Why it helps:</strong> Separating genuinely conflicting user preferences avoids collapsing distinct valid styles into a bland averaged compromise that loses pairwise votes to specialized alternatives.</li>
+    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Even perfectly rational voters produce cyclic majority loops (A &gt; B &gt; C &gt; A), proving no single scalar ranking can faithfully represent diverse groups.</li>
+    <li><strong>Simple picture:</strong> Three friends voting on dinner where pizza beats sushi, sushi beats tacos, and tacos beat pizza—averaging all three into one blended smoothie pleases nobody.</li>
+    <li><strong>Disproof / plateau test:</strong> When all users share single-peaked preferences along one shared axis (like lower latency), a unique Condorcet winner exists and scalar ranking works cleanly.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">group</span><span class="chip">vote</span><span class="chip">loop</span><span class="chip">blend</span><span class="chip">taste</span></div>
+  <p><strong>Plain answer:</strong> Even when every single person has clear consistent tastes, a group majority vote over three choices can trap itself in a loop. Forcing one single score to blend conflicting tastes creates a mushy middle nobody loves. Letting the system adapt to explicit user rules avoids that trap.</p>
+  <p><strong>What flips the answer:</strong> If everyone agrees on one shared axis—such as faster speed or fewer bugs—no voting loop happens and one shared ranking works cleanly.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Setting one office thermostat temperature by averaging people who want 64 F and people who want 76 F, while ignoring simple personal sweaters or zoned vents.</p>
+  <p><strong>What the analogy does not preserve:</strong> Temperature is one continuous number where a compromise is at least close, whereas value conflicts across tone, risk, and policy can be discrete and cyclic.</p>
+  <p><strong>Transfer puzzle:</strong> A support platform merges thumbs-up votes from power users (wanting 2-line CLI commands) and beginners (wanting step-by-step guides) into one reward model. Why do both groups rate the updated bot lower?</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies preference heterogeneity and scalar-averaging collapse, proposing explicit user-level steering or persona-conditioned policies.</li>
+    <li><strong>Partial:</strong> Notes power users and beginners want different lengths without connecting to social-choice aggregation limits.</li>
+    <li><strong>Misconception:</strong> Thinks collecting 10x more mixed votes will converge to one universally preferred response style.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Condorcet cycle</code></td><td>A majority-vote loop (A beats B, B beats C, C beats A) among consistent voters</td><td>Proves scalar Bradley-Terry models cannot represent all multi-group human preferences.</td></tr><tr><td><code>Pluralistic alignment</code></td><td>Steering outputs to explicit user/policy profiles instead of collapsing values to one average</td><td>Resolves multi-stakeholder preference tension at inference time.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/analysis/why-ladder/social-choice-condorcet-cycles.json" target="_blank" rel="noopener"><code>stanford-cs329h-human-preferences-concepts-research/analysis/why-ladder/social-choice-condorcet-cycles.json</code></a> — Pins CS329H Condorcet cycle and pluralistic alignment analysis.</li><li><a href="https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/analysis/why-ladder/INDEX.md" target="_blank" rel="noopener"><code>mit-game-theory-concepts-research/analysis/why-ladder/INDEX.md</code></a> — Connects social-choice aggregation to MIT 14.12 strategic mechanism design.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in CS329H Condorcet lab and social-choice theory; hard safety boundaries still require non-negotiable policy constraints outside user preference.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove that aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow&#x27;s impossibility limits.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>
