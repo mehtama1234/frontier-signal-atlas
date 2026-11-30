@@ -975,6 +975,47 @@
           "anchor_path": "analysis/why-ladder/training-serving-skew.json"
         }
       ]
+    },
+    {
+      "id": "multimodal_grounding_fusion_and_new_senses",
+      "title": "Multimodal Grounding, Fusion & New-Sense Intelligence",
+      "plain_question": "When do multiple data streams create meaning neither stream holds alone, and how do agents stay grounded across screens, flows, and new physical senses?",
+      "primary_limits": [
+        "information",
+        "waiting_or_movement",
+        "feedback_or_delay"
+      ],
+      "course_repos": [
+        "mit-mmai-concepts-research",
+        "ammi-geometric-deep-learning-2022",
+        "stanford-cs329a-self-improving-ai-agents-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "multimodal-synergy-early-fusion",
+          "title": "Cross-Modal Interaction Decomposition & Native Early Fusion",
+          "maturity": "inflecting",
+          "fundamental_limit": "information",
+          "anchor_repo": "mit-mmai-concepts-research",
+          "anchor_path": "analysis/why-ladder/pid-redundancy-uniqueness-synergy.json"
+        },
+        {
+          "slug": "flow-matching-multimodal-generation",
+          "title": "Rectified Flow Matching & Unified Multimodal Generation",
+          "maturity": "deploying",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "mit-mmai-concepts-research",
+          "anchor_path": "analysis/why-ladder/flow-matching-straight-trajectories.json"
+        },
+        {
+          "slug": "embodied-gui-new-sense-agents",
+          "title": "Constant-Memory GUI/Embodied Agents & New-Sense Grounding",
+          "maturity": "emerging",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "mit-mmai-concepts-research",
+          "anchor_path": "analysis/why-ladder/interactive-gui-memory-mem1.json"
+        }
+      ]
     }
   ]
 }

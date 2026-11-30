@@ -1024,6 +1024,39 @@
       "source_sha256": "6623c69d8c6ddc3f67cb130fe2f49fbc65f941278b1a71cac0ad86a106f3c76e",
       "summary": "Mandred009/Cosmo_Small_WAM (MIT, 52M DiT WAM + 41M VAE + frozen DINOv2-small) achieves 81.4% on 36 LIBERO tasks and ~50% real SO-101 cube stacking at ~100 ms per 8-action chunk (10 DDIM steps, 15 Hz on RTX 3090), while 43 logged ablations confirm that offline action MSE and sharper imagined frames fail to predict real-robot grasping.",
       "falsification_note": "If pure VAE-latent WAMs without pretrained semantic features (DINOv2/JEPA) or offline action-MSE selection consistently match closed-loop real-robot success under lighting/placement shifts, this perception-and-proxy-gap claim is weakened."
+    },
+    {
+      "signal_id": "sig:multimodal-synergy-early-fusion:001",
+      "trend_slug": "multimodal-synergy-early-fusion",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-mmai-concepts-research/analysis/why-ladder/pid-redundancy-uniqueness-synergy.json",
+      "source_sha256": "217bef7b67698ee236fca3bf91590077af29e31d94934df94b90a26b9a2d06fc",
+      "summary": "Baseline mechanism pinned from mit-mmai-concepts-research (information).",
+      "falsification_note": "If a purely additive late-fusion baseline (or EMAP projection of the trained network) matches early-fusion accuracy on a task requiring joint cross-modal logic, or if joint training never underperforms the best single stream under modality dropout, early interaction and rebalancing add no lift."
+    },
+    {
+      "signal_id": "sig:flow-matching-multimodal-generation:001",
+      "trend_slug": "flow-matching-multimodal-generation",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-mmai-concepts-research/analysis/why-ladder/flow-matching-straight-trajectories.json",
+      "source_sha256": "9735ba0f25badd69a465fb4139a0026a807f5f801360f4884e977570cc5fa582",
+      "summary": "Baseline mechanism pinned from mit-mmai-concepts-research (waiting_or_movement).",
+      "falsification_note": "If curved diffusion paths matched straight rectified flow endpoint fidelity at 4 Euler steps, or if raw pixel-space models matched latent flow speed and quality at equal compute, trajectory straightness and latent compression would not be the drivers."
+    },
+    {
+      "signal_id": "sig:embodied-gui-new-sense-agents:001",
+      "trend_slug": "embodied-gui-new-sense-agents",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-mmai-concepts-research/analysis/why-ladder/interactive-gui-memory-mem1.json",
+      "source_sha256": "e268e2e23bdfe720747fd7076a5f601c8cd1e061c6b99246a096a373df4bd1a5",
+      "summary": "Baseline mechanism pinned from mit-mmai-concepts-research (feedback_or_delay).",
+      "falsification_note": "If appending full raw multi-turn HTML and observation logs sustained constant accuracy and memory across 16+ chained objectives without loops or OOD length decay, constant-memory consolidation would not be needed."
     }
   ]
 }

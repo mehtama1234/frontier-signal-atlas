@@ -17,6 +17,7 @@ COURSE_REPOS = [
     "lmu-physics-course-concepts-research",
     "mit-65940-efficient-ai-concepts-research",
     "mit-game-theory-concepts-research",
+    "mit-mmai-concepts-research",
     "rl-first-principles",
     "stanford-aa203-optimal-learning-control-concepts-research",
     "stanford-course-concepts-research",
