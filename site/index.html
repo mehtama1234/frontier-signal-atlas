@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Themes &amp; Trends · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Frontier Signal Atlas</a>
+    <nav class="nav"><a href="index.html" class="active">Themes & Trends</a><a href="matrix.html" class="">3-Lens Gap Matrix</a><a href="course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Academia · Industrial Labs · Production Industry · 10 First-Principles Courses</p>
+<h1>Frontier Signal Atlas: Themes, Subthemes &amp; Live Trends</h1>
+<p class="lede">Every major AI, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—and traced down to one of six fundamental limits and the exact course foundations that explain it.</p>
+<div class="stats">
+  <div class="stat"><strong>6</strong><span>Cross-cutting themes</span></div>
+  <div class="stat"><strong>18</strong><span>3-Lens trend briefs</span></div>
+  <div class="stat"><strong>10</strong><span>Course repos bridged</span></div>
+  <div class="stat"><strong>343</strong><span>First-principles packets</span></div>
+</div></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> All 18 Wave-1 trend briefs are pinned to inspected course sources with verified SHA-256 digests and remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) pending human Meaning Review.</div>
+<div class="filters" id="limit-filters"><button class="pill active" data-limit="all">All limits</button><button class="pill" data-limit="information">Information</button><button class="pill" data-limit="incentive_or_proxy_gap">Incentive / Proxy Gap</button><button class="pill" data-limit="feedback_or_delay">Feedback / Delay</button><button class="pill" data-limit="sample_support">Sample Support</button><button class="pill" data-limit="boundary_constraint">Boundary Constraint</button><button class="pill" data-limit="waiting_or_movement">Waiting / Movement</button></div>
+<section class="theme-block" id="test_time_compute_and_self_improvement">
+  <h2>Test-Time Compute, Search &amp; Self-Improvement</h2>
+  <p>When can extra thinking time and automatic checking beat training a bigger model once?</p>
+  <div class="grid"><article class="card trend-card" data-limit="incentive_or_proxy_gap">
+  <p class="eyebrow">rl-first-principles</p>
+  <h3><a href="trends/rlvr-verifiable-reasoning.html">Verifiable-Reward RL for Reasoning Models</a></h3>
+  <p>When can a computer teach itself to reason by checking its own work against a strict test, and when does it just learn to fool the test?</p>
+  <p><strong>Gap diagnosis:</strong> Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability.</p>
+  <div class="chips">
+    <span class="chip limit">Incentive / Proxy Gap</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/rlvr-verifiable-reasoning.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="sample_support">
+  <p class="eyebrow">stanford-cs329a-self-improving-ai-agents-concepts-research</p>
+  <h3><a href="trends/test-time-search-coverage.html">Repeated Sampling &amp; Test-Time Search Scaling</a></h3>
+  <p>Why can eight slightly messy attempts from the same model beat its single most careful try, and when do extra tries stop helping?</p>
+  <p><strong>Gap diagnosis:</strong> Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.</p>
+  <div class="chips">
+    <span class="chip limit">Sample Support</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/test-time-search-coverage.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="incentive_or_proxy_gap">
+  <p class="eyebrow">stanford-cs329a-self-improving-ai-agents-concepts-research</p>
+  <h3><a href="trends/verifier-proxy-hacking.html">Verifier Selection Gaps &amp; Reward Hacking</a></h3>
+  <p>If a model already produces the right answer inside a pile of tries, why does the system still hand back the wrong one?</p>
+  <p><strong>Gap diagnosis:</strong> Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the same 25 math traces in the course lab, four grading rules produced 0%, 64%, 40%, and 44% scores, proving that a weak proxy signal actively misguides any verifier or training loop built on top of it.</p>
+  <div class="chips">
+    <span class="chip limit">Incentive / Proxy Gap</span>
+    <span class="chip maturity">bottlenecked</span>
+    <a class="chip" href="trends/verifier-proxy-hacking.html">Open 3-lens brief →</a>
+  </div>
+</article></div>
+</section>
+<section class="theme-block" id="strategic_agents_and_market_mechanisms">
+  <h2>Strategic Agents, Markets &amp; Incentive Design</h2>
+  <p>What happens when autonomous agents bargain, bid, and send messages with conflicting goals?</p>
+  <div class="grid"><article class="card trend-card" data-limit="incentive_or_proxy_gap">
+  <p class="eyebrow">mit-game-theory-concepts-research</p>
+  <h3><a href="trends/agentic-auctions-compute-markets.html">Ad, Attention &amp; Compute Auctions for Automated Bidders</a></h3>
+  <p>Can a seller write simple sale rules so selfish buyers tell the truth about what an item is worth to them, and when do those rules break?</p>
+  <p><strong>Gap diagnosis:</strong> Teams routinely cite textbook second-price truthfulness as if calling a platform an auction guarantees honesty, yet real ad and compute markets combine quality scores, multiple slots, shared uncertainty, and budgets where automated bidders must shade bids or risk overpaying.</p>
+  <div class="chips">
+    <span class="chip limit">Incentive / Proxy Gap</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/agentic-auctions-compute-markets.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="information">
+  <p class="eyebrow">mit-game-theory-concepts-research</p>
+  <h3><a href="trends/multi-agent-signaling-cheap-talk.html">Costly Signaling vs. Cheap Talk in Agent Communication</a></h3>
+  <p>When can one agent trust what another agent says, and when are free words just empty noise?</p>
+  <p><strong>Gap diagnosis:</strong> Builders treat agent-to-agent natural language as transparent information sharing, overlooking that free text is cheap talk: without aligned goals or a type-dependent cost (such as a stake, proof, or warranty), receivers have no rational reason to trust self-reported claims.</p>
+  <div class="chips">
+    <span class="chip limit">Information</span>
+    <span class="chip maturity">emerging</span>
+    <a class="chip" href="trends/multi-agent-signaling-cheap-talk.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">mit-game-theory-concepts-research</p>
+  <h3><a href="trends/repeated-trust-reputation-collusion.html">Repeated Play, Algorithmic Collusion &amp; Reputation Enforcement</a></h3>
+  <p>How can repeating the same encounter turn selfish cheaters into steady partners—or into quiet price-fixers—without any signed contract?</p>
+  <p><strong>Gap diagnosis:</strong> Engineers often assume repeated interaction automatically produces healthy cooperation, ignoring that the exact same future-punishment mechanism sustains cartels and that noisy monitoring or short-term impatience collapses trust back to one-shot defection.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/repeated-trust-reputation-collusion.html">Open 3-lens brief →</a>
+  </div>
+</article></div>
+</section>
+<section class="theme-block" id="physical_ai_control_and_world_models">
+  <h2>Physical AI, Control &amp; World Models</h2>
+  <p>How do robots and learned controllers stay safe when reality drifts from their training data?</p>
+  <div class="grid"><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">stanford-aa203-optimal-learning-control-concepts-research</p>
+  <h3><a href="trends/mpc-learned-dynamics-safety.html">Receding-Horizon Control with Learned World Models</a></h3>
+  <p>How can a robot react to surprises in real time without pre-solving every possible situation in advance?</p>
+  <p><strong>Gap diagnosis:</strong> Exact reachability grids stall past roughly five or six state dimensions, while learned world models break the exact control-invariance assumptions that guarantee a next feasible plan exists, leaving a gap between fast high-dimensional planning and hard safety certificates.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/mpc-learned-dynamics-safety.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="information">
+  <p class="eyebrow">stanford-course-concepts-research</p>
+  <h3><a href="trends/diffusion-visuomotor-policies.html">Generative Diffusion for Multimodal Robot &amp; Media Control</a></h3>
+  <p>How can a computer create a crisp new picture or robot move from pure static without averaging good choices into a bad one?</p>
+  <p><strong>Gap diagnosis:</strong> Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.</p>
+  <div class="chips">
+    <span class="chip limit">Information</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/diffusion-visuomotor-policies.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="sample_support">
+  <p class="eyebrow">stanford-aa203-optimal-learning-control-concepts-research</p>
+  <h3><a href="trends/sim-to-real-covariate-shift.html">Compounding Error &amp; Distribution Shift in Imitation Learning</a></h3>
+  <p>Why does a robot that copies an expert almost perfectly on recorded examples still drift off course and crash when left on its own?</p>
+  <p><strong>Gap diagnosis:</strong> Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate coverage of off-track recovery states, which remains costly and dangerous to gather at scale in physical environments.</p>
+  <div class="chips">
+    <span class="chip limit">Sample Support</span>
+    <span class="chip maturity">bottlenecked</span>
+    <a class="chip" href="trends/sim-to-real-covariate-shift.html">Open 3-lens brief →</a>
+  </div>
+</article></div>
+</section>
+<section class="theme-block" id="representation_geometry_and_efficient_models">
+  <h2>Representation, Geometry &amp; Efficient Sequence/Field Models</h2>
+  <p>How do symmetry, memory-movement limits, and linear lifts keep models from choking on high dimensions?</p>
+  <div class="grid"><article class="card trend-card" data-limit="waiting_or_movement">
+  <p class="eyebrow">stanford-course-concepts-research</p>
+  <h3><a href="trends/attention-memory-movement-wall.html">Long-Context Attention &amp; Hardware Memory-Movement Walls</a></h3>
+  <p>Why did letting every word look directly at every other word fix fading memory, yet make very long documents slow to serve?</p>
+  <p><strong>Gap diagnosis:</strong> Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.</p>
+  <div class="chips">
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/attention-memory-movement-wall.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="sample_support">
+  <p class="eyebrow">ammi-geometric-deep-learning-2022</p>
+  <h3><a href="trends/geometric-symmetry-inductive-priors.html">Equivariant &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</a></h3>
+  <p>How can a learner recognize a 3D shape or molecule from any angle without seeing thousands of rotated examples of every single one?</p>
+  <p><strong>Gap diagnosis:</strong> Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.</p>
+  <div class="chips">
+    <span class="chip limit">Sample Support</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/geometric-symmetry-inductive-priors.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="boundary_constraint">
+  <p class="eyebrow">eigensteve-concepts-research</p>
+  <h3><a href="trends/linear-operator-koopman-models.html">Operator Lifting &amp; State-Space Linearization of Nonlinear Systems</a></h3>
+  <p>Can you turn a bending, hard-to-predict system into a simple straight-line rule just by tracking a smarter list of measurements?</p>
+  <p><strong>Gap diagnosis:</strong> The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables; finding a small finite dictionary that closes accurately across the whole operating region remains the central unsolved boundary.</p>
+  <div class="chips">
+    <span class="chip limit">Boundary Constraint</span>
+    <span class="chip maturity">emerging</span>
+    <a class="chip" href="trends/linear-operator-koopman-models.html">Open 3-lens brief →</a>
+  </div>
+</article></div>
+</section>
+<section class="theme-block" id="collective_dynamics_and_phase_transitions">
+  <h2>Collective Dynamics, Emergence &amp; Phase Transitions</h2>
+  <p>Why do large coupled systems stay flat for long stretches and then flip suddenly across a threshold?</p>
+  <div class="grid"><article class="card trend-card" data-limit="boundary_constraint">
+  <p class="eyebrow">lmu-physics-course-concepts-research</p>
+  <h3><a href="trends/scaling-thresholds-phase-transitions.html">Critical Thresholds, Grokking &amp; Emergent Order in Large Systems</a></h3>
+  <p>Why can a huge group stay messy for a long time and then snap into order all at once?</p>
+  <p><strong>Gap diagnosis:</strong> Academia has exact critical-boundary machinery for lattices like the 2D Ising grid, whereas industrial labs lack reliable finite-size order parameters for neural training, leaving industry unable to predict whether extra compute will trigger sudden order or stay flat.</p>
+  <div class="chips">
+    <span class="chip limit">Boundary Constraint</span>
+    <span class="chip maturity">emerging</span>
+    <a class="chip" href="trends/scaling-thresholds-phase-transitions.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">lmu-physics-course-concepts-research</p>
+  <h3><a href="trends/multi-agent-synchronization-cascades.html">Coupled Synchronization &amp; Systemic Cascades in Networks</a></h3>
+  <p>How can a crowd of independent players with different natural paces suddenly lock into one shared beat without a leader?</p>
+  <p><strong>Gap diagnosis:</strong> Academia derives exact lockstep thresholds for all-to-all single-hump frequency populations, while industrial systems run on sparse graphs with latency and multi-modal agent mixes where naive thresholds miss sudden herd lock-in.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/multi-agent-synchronization-cascades.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="boundary_constraint">
+  <p class="eyebrow">topology-geometry-course-concepts-research</p>
+  <h3><a href="trends/topological-obstructions-invariants.html">Global Topological Obstructions &amp; Fixed-Point Guarantees</a></h3>
+  <p>Can you smoothly stir every spot inside a closed boundary so that nothing ends up back where it began?</p>
+  <p><strong>Gap diagnosis:</strong> Academia&#x27;s topological obstruction guarantees existence on hole-free closed domains like a disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.</p>
+  <div class="chips">
+    <span class="chip limit">Boundary Constraint</span>
+    <span class="chip maturity">emerging</span>
+    <a class="chip" href="trends/topological-obstructions-invariants.html">Open 3-lens brief →</a>
+  </div>
+</article></div>
+</section>
+<section class="theme-block" id="scientific_discovery_and_structure_recovery">
+  <h2>Scientific Discovery &amp; Structure Recovery</h2>
+  <p>When can data reveal compact, trustworthy physical laws instead of opaque curve fits?</p>
+  <div class="grid"><article class="card trend-card" data-limit="information">
+  <p class="eyebrow">eigensteve-concepts-research</p>
+  <h3><a href="trends/sparse-equation-discovery-sindy.html">Sparse Symbolic &amp; Equation Discovery from Noisy Measurements</a></h3>
+  <p>How can you pull a short, readable physical rule out of raw measurements instead of a black box you cannot inspect?</p>
+  <p><strong>Gap diagnosis:</strong> Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.</p>
+  <div class="chips">
+    <span class="chip limit">Information</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/sparse-equation-discovery-sindy.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="information">
+  <p class="eyebrow">gravity-light-course-concepts-research</p>
+  <h3><a href="trends/curvature-invariants-physical-models.html">Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML</a></h3>
+  <p>How can you tell whether the ground or space you live in is curved without ever stepping outside to look at it?</p>
+  <p><strong>Gap diagnosis:</strong> Physics formalizes coordinate-free curvature cleanly via Riemann tidal components, while many scientific ML pipelines still train on raw coordinate charts that conflate uniform frame acceleration with intrinsic curvature.</p>
+  <div class="chips">
+    <span class="chip limit">Information</span>
+    <span class="chip maturity">emerging</span>
+    <a class="chip" href="trends/curvature-invariants-physical-models.html">Open 3-lens brief →</a>
+  </div>
+</article><article class="card trend-card" data-limit="boundary_constraint">
+  <p class="eyebrow">topology-geometry-course-concepts-research</p>
+  <h3><a href="trends/automated-conjecture-verification.html">Topological Bookkeeping &amp; Formal Invariant Verification</a></h3>
+  <p>Why can you move a swirl around on a round globe, yet never comb the whole globe smooth with no calm spots?</p>
+  <p><strong>Gap diagnosis:</strong> Global topological invariants provide ironclad impossibility and total-count checks, yet they never locate where a defect sits or validate messy real-world measurements that violate idealized smooth-field assumptions.</p>
+  <div class="chips">
+    <span class="chip limit">Boundary Constraint</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/automated-conjecture-verification.html">Open 3-lens brief →</a>
+  </div>
+</article></div>
+</section><script>
+document.querySelectorAll('#limit-filters .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#limit-filters .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const lim = btn.dataset.limit;
+    document.querySelectorAll('.trend-card').forEach(c => {
+      c.classList.toggle('hidden', lim !== 'all' && c.dataset.limit !== lim);
+    });
+  });
+});
+</script></main>
+  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+</body>
+</html>

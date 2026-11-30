@@ -1,0 +1,83 @@
+{
+  "id": "trend:mpc-learned-dynamics-safety",
+  "slug": "mpc-learned-dynamics-safety",
+  "theme_id": "physical_ai_control_and_world_models",
+  "title": "Receding-Horizon Control with Learned World Models",
+  "maturity": "deploying",
+  "source_repo": "stanford-aa203-optimal-learning-control-concepts-research",
+  "source_path": "analysis/lectures/11.md",
+  "source_sha256": "2dfd4cf2bd1406959d3a32f26db6e3c6acd49d35afb56f492ee2abe6acf00bfd",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Control theory formalizes model predictive control as repeated short-horizon open-loop optimization with terminal costs and control-invariant sets that guarantee persistent feasibility and stability, alongside backward reachable tubes that score the worst safety margin along an entire path rather than only its endpoint.",
+    "industrial_lab_signal": "Frontier robotics and autonomous-driving labs replace hand-written physics equations inside the short-horizon planner with learned neural world models and approximate reachability filters, trying to keep real-time replanning fast enough for high-dimensional state spaces where grid solvers fail.",
+    "industry_signal": "Chemical plants, industrial manipulators, drones, and autonomous vehicle stacks deploy receding-horizon controllers because explicit state and actuator bounds can be enforced directly, yet teams still wrap learned predictors inside conservative fallback controllers whenever solver time or model mismatch spikes.",
+    "gap_diagnosis": "Exact reachability grids stall past roughly five or six state dimensions, while learned world models break the exact control-invariance assumptions that guarantee a next feasible plan exists, leaving a gap between fast high-dimensional planning and hard safety certificates."
+  },
+  "why_ladder": {
+    "what_changed": "Instead of precomputing a full closed-loop policy over every possible state or committing blindly to one open-loop plan, the controller measures the live state, solves a constrained finite-horizon plan over the next N steps, applies only the first action, discards the rest, and replans from the new measurement.",
+    "why_it_helps": "Re-anchoring every short plan to the newly measured state injects fresh real-world feedback at every tick without paying the exponential cost of solving for a global policy across the whole state space, while explicit terminal sets keep the horizon from steering into a state with no legal future move.",
+    "why_that_matters": "Physical systems face disturbances, sensor lag, and tight actuator bounds; closing the loop through frequent replanning bounds how far reality can drift between corrections before a safety margin runs out.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Picture walking through a crowded train station: you look ahead five paces, pick a path around moving people, take only the first step, look up again to see who moved, and immediately plan a fresh five-pace path from where your foot actually landed.",
+    "disproof_test": "If a receding-horizon controller with a learned dynamics model keeps hitting infeasible planning steps or crossing safety boundaries even when the replanning rate is doubled and the terminal set is tightened, then model mismatch or unmodeled disturbances—not feedback delay—is the binding failure."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "How can a robot react to surprises in real time without pre-solving every possible situation in advance?",
+      "everyday_words": [
+        "plan",
+        "step",
+        "measure",
+        "safe",
+        "drift",
+        "buffer"
+      ],
+      "layer_1_plain_answer": "Look a few steps ahead from where you are right now. Pick a short plan that respects every physical limit. Take only the first step and throw the rest away. Measure where you landed, because wind or slip causes drift. Then build a fresh plan from that real spot. To stay safe over time, every short plan must end inside a buffer zone where another legal step always exists.",
+      "answer_changing_condition": "This loop breaks if solving one short plan takes longer than the time before the system drifts past its safe buffer, or if the predictor misjudges where the next step lands."
+    },
+    "layer_2": {
+      "familiar_situation": "Driving on a foggy highway at night: your headlights only show a short stretch of road ahead, so you continuously adjust steering and speed to stay within a stopping buffer rather than trying to memorize every curve of the whole trip beforehand.",
+      "what_analogy_does_not_preserve": "A human driver relies on informal intuition for what counts as a safe stopping distance, whereas model predictive control solves an explicit constrained optimization at every tick and needs a mathematical terminal set so the solver does not become infeasible one step later.",
+      "transfer": {
+        "prompt": "A warehouse forklift uses a short-horizon planner that respects speed and aisle-width limits at every planned step. Today it starts at a legal speed inside the aisle, yet three seconds later the planner reports no valid move exists and triggers an emergency halt. Explain why obeying every limit right now was not enough.",
+        "rubric": {
+          "strong": "Explains that satisfying current limits does not guarantee persistent feasibility: the forklift entered a state outside the control-invariant safe set where braking limits make a future wall violation unavoidable, so the short horizon was too greedy without a proper terminal invariant set.",
+          "partial": "Notes that the planner did not look far enough ahead or that momentum carried the forklift too fast, but misses the distinction between currently legal states and states from which a legal plan continues to exist.",
+          "misconception": "Claims the solver only failed because of a software bug or sensor noise, overlooking that even an exact model can drive into a doomed state if the terminal set is not control invariant."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Model Predictive Control (MPC)",
+          "plain_anchor": "Repeated short-horizon planning that applies only the first step and re-measures",
+          "role": "Turns an open-loop constrained optimization into a closed-loop feedback policy pi(x(t)) by re-solving from the measured state x(t) at every time step."
+        },
+        {
+          "term": "Control-Invariant Set",
+          "plain_anchor": "A safe buffer zone you can always stay inside",
+          "role": "A set C such that from every state in C, some admissible control keeps the next state in C, providing the structural foundation for persistent feasibility."
+        },
+        {
+          "term": "Backward Reachable Tube",
+          "plain_anchor": "The set of starts that never dip into danger at any moment along the path",
+          "role": "Scores a trajectory by the minimum signed distance h(x(tau)) over the entire horizon rather than only the final time, rejecting paths that cut through an avoid set and exit later."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "stanford-aa203-optimal-learning-control-concepts-research",
+          "path": "analysis/lectures/11.md",
+          "why": "Derives backward reachable tubes for two-aircraft collision avoidance, introduces the online MPC loop, and defines persistent feasibility via control-invariant sets."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Anchor lecture 11 covers linear discrete-time MPC formulation, control-invariant set definitions, and low-dimensional grid reachability (up to roughly five or six dimensions), while deferring proofs of terminal-set conditions and learned-model approximations to later lectures."
+      }
+    }
+  }
+}

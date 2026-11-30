@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Long-Context Attention &amp; Hardware Memory-Movement Walls · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Waiting / Movement · deploying</p>
+<h1>Long-Context Attention &amp; Hardware Memory-Movement Walls</h1>
+<p class="lede">Why did letting every word look directly at every other word fix fading memory, yet make very long documents slow to serve?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-course-concepts-research/analysis/lectures/cme295-01.md</code> (<code>sha256: 715a9984f5de…</code>, complete_source_read)</div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every token compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with token count.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention kernels, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Cloud inference providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-token and per-token decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Transformers replaced sequential one-summary-at-a-time recurrent reading with direct all-pairs self-attention using query, key, and value tables, and modern long-context stacks now tile, compress, or share those key-value tables to keep them inside fast on-chip memory.</li>
+    <li><strong>Why it helps:</strong> Direct links let any token pull information from any earlier token in a single hop without fading through dozens of sequential hand-offs, while tiling and key-value sharing cut the number of bytes shuttled between slow main memory and fast compute units.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> Every extra token multiplies the pairwise lookup table and expands the stored history that must be fetched at every generated word, so compute units sit idle waiting on data movement once context grows long.</li>
+    <li><strong>Simple picture:</strong> Picture a librarian answering a question by pulling every single book from a distant warehouse onto a tiny desk for each new sentence: having direct access to every book prevents telephone-game memory loss, but walking back and forth to the warehouse eats all the time.</li>
+    <li><strong>Disproof / plateau test:</strong> If doubling the context length of a decoder model leaves per-token decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">word</span><span class="chip">chain</span><span class="chip">direct</span><span class="chip">lookup</span><span class="chip">carry</span><span class="chip">wait</span></div>
+  <p><strong>Plain answer:</strong> Older readers passed a sentence down a single chain, one word at a time, so early details faded before the end. Direct lookup lets every word check every earlier word in one hop, keeping meaning sharp. The catch is that each new word must check the whole growing pile of earlier words. For long pages, the chip spends most of its time carrying old notes from storage and waiting rather than thinking.</p>
+  <p><strong>What flips the answer:</strong> If a document is short enough for all its notes to fit inside the chip&#x27;s fast local scratchpad, the waiting disappears and direct lookup runs at full speed.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Comparing a relay race (one runner passing a message down a long line, where details get garbled) to an open conference room where everyone can ask anyone directly, until the room holds ten thousand people and everyone spends all day walking between tables.</p>
+  <p><strong>What the analogy does not preserve:</strong> In a human room, people can ignore most attendees by glancing around effortlessly, whereas standard self-attention computes an explicit score between every query and every stored key unless the architecture masks, tiles, or sparsifies the lookup.</p>
+  <p><strong>Transfer puzzle:</strong> An engineering team upgrades its inference GPU to a newer chip with twice the raw math speed, yet generating long 64k-token summaries barely gets faster. Using the direct-lookup mechanism, explain why faster math units did not double speed and what kind of change actually helps.</p>
+  <ul>
+    <li><strong>Strong:</strong> Explains that long-context decoding must repeatedly haul the stored key-value history from main memory for every new token, making the step memory-bandwidth bound; recommends cutting bytes moved via key-value sharing, quantization, or tiled on-chip kernels.</li>
+    <li><strong>Partial:</strong> Identifies that long contexts create large attention tables or caches that slow down generation, without distinguishing memory-movement waiting from raw compute throughput.</li>
+    <li><strong>Misconception:</strong> Assumes the model is simply doing too many sequential recurrent steps or needs even faster math cores, missing that attention is parallelizable yet throttled by memory bandwidth.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Scaled Dot-Product Self-Attention</code></td><td>Direct all-pairs word lookup scored by matching queries to keys</td><td>Computes softmax(Q K^T / sqrt(d_k)) V so every token aggregates values directly from all other tokens in one hop, avoiding recurrent vanishing gradients.</td></tr><tr><td><code>Recurrent Hidden-State Bottleneck</code></td><td>Passing a whole sentence through one running summary chain</td><td>Forces information and gradient corrections through sequential products across all intervening steps, causing early tokens to fade and preventing parallel training.</td></tr><tr><td><code>KV-Cache Memory-Bandwidth Wall</code></td><td>Hauling the growing pile of old notes from slow storage at every new word</td><td>During autoregressive decoding, each generated token attends over all prior keys and values, making step latency proportional to memory bytes transferred rather than FLOPs.</td></tr></tbody></table>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener"><code>stanford-course-concepts-research/analysis/lectures/cme295-01.md</code></a> — Builds tokenization, embeddings, RNN sequential bottlenecks, and the Q/K/V self-attention table formulation from first principles, noting how token length scales model work.</li></ul>
+  <p><strong>Scope limits:</strong> Anchor CME295 Lecture 1 establishes the core RNN-to-Transformer shift, tokenization length costs, and matrix Q/K/V formulation; hardware-specific tiling kernels and KV-cache compression belong to the systems layer built directly on top of that quadratic attention table.</p>
+</section></main>
+  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+</body>
+</html>

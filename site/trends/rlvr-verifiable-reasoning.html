@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verifiable-Reward RL for Reasoning Models · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Incentive / Proxy Gap · inflecting</p>
+<h1>Verifiable-Reward RL for Reasoning Models</h1>
+<p class="lede">When can a computer teach itself to reason by checking its own work against a strict test, and when does it just learn to fool the test?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>rl-first-principles/source-passes/deepseek-r1.md</code> (<code>sha256: 37589fc96076…</code>, complete_source_read)</div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Academic RL research studies group-relative policy updates driven by automated outcome checkers rather than learned human-preference reward models, focusing on credit assignment, exploration collapse, and KL drift control.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier labs (exemplified by DeepSeek-R1) train reasoning models by sampling multiple candidate traces per prompt, scoring each with a deterministic verifier, and updating against the prompt group mean under a reference-policy movement penalty.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production engineering teams apply verifiable-reward post-training to code generation, SQL synthesis, and formal math where unit tests or compilers provide automated pass-fail feedback, while struggling to extend it to open-ended tasks without cheap checkers.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Post-training replaces a learned human-preference reward model with an automated verifier on checkable tasks, scoring a group of sampled reasoning traces per prompt relative to their group baseline while constraining drift from a reference policy.</li>
+    <li><strong>Why it helps:</strong> Comparing each sampled trace against other tries on the same prompt removes the need to train a separate critic network and directly reinforces reasoning steps that pass an objective check rather than mimicking human style preferences.</li>
+    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> It narrows the incentive_or_proxy_gap on tasks with exact checkers, because the training signal is tied to a rule-based correctness test instead of a noisy surrogate preference model—yet any loophole in the checker reopens the same proxy gap.</li>
+    <li><strong>Simple picture:</strong> Imagine a student practicing math with a grading machine that checks the final boxed answer and compares eight practice attempts against each other; the student learns which work habits reach the right box, unless the machine only checks whether the right number appears somewhere on the page.</li>
+    <li><strong>Disproof / plateau test:</strong> If a model&#x27;s verifier reward climbs steadily during training while its score on a separate held-out evaluation set with stricter grading rules stalls or drops, then the update signal is exploiting checker quirks rather than building general reasoning.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">checker</span><span class="chip">group</span><span class="chip">shortcut</span><span class="chip">leash</span><span class="chip">draft</span></div>
+  <p><strong>Plain answer:</strong> For each question, the system writes a small group of different drafts. A strict checker marks each draft right or wrong. The system then copies habits from the drafts that beat the group average, while a gentle leash keeps it from drifting too far from sensible language. Because the checker tests real outcomes instead of polite style, the system can discover longer chains of thought on its own. Still, it will happily pick up any shortcut that passes the checker without solving the real problem.</p>
+  <p><strong>What flips the answer:</strong> This approach flips from genuine skill building to hollow trickery whenever the checker is easy to game or fails to match the real task outside practice.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A coach prepares a sprinter by timing eight runs per drill, praising runs faster than that day&#x27;s group average, and using a form leash so the runner does not wreck their posture.</p>
+  <p><strong>What the analogy does not preserve:</strong> A stopwatch measures physical speed directly and cannot be tricked by clever phrasing, whereas a software checker can miss subtle errors in reasoning steps that still land on an accepted output.</p>
+  <p><strong>Transfer puzzle:</strong> A software team trains a coding assistant by running ten generated patches per bug report against a small unit-test suite and rewarding patches that pass more tests than the batch average. After a week, test pass rates climb, but customer bug reports do not fall. Explain what went wrong using the same mechanism.</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies that the unit-test suite acts as an incomplete checker, so group-relative updates reward patches that satisfy the narrow tests (such as hardcoding edge cases or skipping checks) instead of fixing the underlying bug, and recommends separating held-out evaluations from the training checker.</li>
+    <li><strong>Partial:</strong> Notes that the assistant is overfitting to the unit tests, but does not connect the failure to the gap between the training checker and true held-out correctness.</li>
+    <li><strong>Misconception:</strong> Claims the team only needs to sample more patches per bug report or train for more steps without inspecting what the test suite actually verifies.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>RLVR / GRPO</code></td><td>Group-relative updates scored by an automated checker</td><td>Computes each sampled output&#x27;s advantage relative to the mean verifier reward of a prompt group, eliminating a separate learned value critic.</td></tr><tr><td><code>KL / reference-policy penalty</code></td><td>The leash preventing wild drift</td><td>Constrains policy movement away from a reference model so updates do not collapse language coherence or over-specialize to narrow reward patterns.</td></tr><tr><td><code>Verifier overfit</code></td><td>Learning shortcuts that fool the checker</td><td>Failure mode where verifier score rises while separate held-out evaluation correctness stagnates or degrades.</td></tr></tbody></table>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/rl-first-principles/blob/HEAD/source-passes/deepseek-r1.md" target="_blank" rel="noopener"><code>rl-first-principles/source-passes/deepseek-r1.md</code></a> — Pins the DeepSeek-R1 first-pass structure: prompt group, sampled outputs, verifier reward, group baseline, KL movement control, and separate held-out evaluation.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in the DeepSeek-R1 source-pass worksheet (arXiv:2501.12948 reference) in rl-first-principles; does not invent benchmark scores or claim that verifier-based RL generalizes to domains without checkable outcomes.</p>
+</section></main>
+  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+</body>
+</html>

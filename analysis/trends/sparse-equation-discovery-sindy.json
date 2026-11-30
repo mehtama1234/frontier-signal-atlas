@@ -1,0 +1,82 @@
+{
+  "id": "trend:sparse-equation-discovery-sindy",
+  "slug": "sparse-equation-discovery-sindy",
+  "theme_id": "scientific_discovery_and_structure_recovery",
+  "title": "Sparse Symbolic & Equation Discovery from Noisy Measurements",
+  "maturity": "deploying",
+  "source_repo": "eigensteve-concepts-research",
+  "source_path": "analysis/deep/sindy.json",
+  "source_sha256": "ab9814673dc6f37f3bf0e6095499b1409b149fc6fca0945e8f50fb4d20d69e91",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (SINDy), control extensions (SINDYc), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.",
+    "industrial_lab_signal": "Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs), testing whether integral weak forms and ensembled thresholding can survive sensor noise, slow sampling, and unobserved actuation.",
+    "industry_signal": "Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection, parameter studies, and trajectory optimization.",
+    "gap_diagnosis": "Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit."
+  },
+  "why_ladder": {
+    "what_changed": "Replace dense black-box next-step predictors with sparse regression over a curated menu of candidate basis terms, charging a penalty for every nonzero term kept in the rate-of-change equation.",
+    "why_it_helps": "Penalizing extra candidate terms prevents the fit from absorbing measurement noise into spurious coefficients, leaving only the small set of active terms that actually drive each state's rate of change.",
+    "why_that_matters": "It confronts an information limit: raw trajectories carry finite signal-to-noise information, so estimating rates of change from noisy or slow samples—or omitting the true basis function from the menu—destroys identifiability of the underlying law.",
+    "fundamental_limit": "information",
+    "simple_picture": "Imagine listening to a kitchen recipe only by tasting samples over time: instead of writing a ten-page essay about every crumb, you keep a spice rack of candidate ingredients and charge yourself a fee for each spice until only the three real ingredients remain.",
+    "disproof_test": "If adding realistic sensor noise or omitting a required nonlinear term from the candidate library causes sparse regression to drop true terms or select fake ones—even when training error stays small—then sparse library recovery fails without cleaner rates or a better library."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "How can you pull a short, readable physical rule out of raw measurements instead of a black box you cannot inspect?",
+      "everyday_words": [
+        "menu",
+        "charge",
+        "short",
+        "noise",
+        "rule"
+      ],
+      "layer_1_plain_answer": "First measure how fast each quantity changes over time. Then write a fixed menu of simple building blocks and charge a fee for every block you keep. Because real rules are short, charging for each block strips away noise and leaves the true rule behind.",
+      "answer_changing_condition": "If the true block is missing from your menu, you can never find it. If measurements are too noisy or too slow to judge how fast things change, fake blocks sneak into the rule."
+    },
+    "layer_2": {
+      "familiar_situation": "Diagnosing a mystery soup from a spice rack: you list plausible ingredients and try to match the flavor using as few jars as possible so you do not invent ingredients that are not there.",
+      "what_analogy_does_not_preserve": "Tasting a soup gives a static flavor snapshot, whereas equation discovery matches measured rates of change over time across an evolving trajectory and requires held-out trajectory checks.",
+      "transfer": {
+        "prompt": "A factory engineer records motor temperatures every ten minutes with a noisy sensor and runs sparse equation discovery using only polynomial terms. The fit matches past data closely, yet forecasts blow up on a new operating day. What two failure modes should the engineer check first?",
+        "rubric": {
+          "strong": "Checks (1) noisy/slow rate-of-change estimation (ten-minute noisy samples corrupt finite differences, inviting fake terms) and (2) missing library terms or unmeasured external control inputs (such as a cooling fan or non-polynomial term absent from the menu).",
+          "partial": "Notes that sensor noise or missing variables can hurt out-of-sample forecasts, but does not tie them to rate-of-change estimation error or candidate-library omission.",
+          "misconception": "Assumes a sparse equation that fits past measurements tightly must be the true physical law, or suggests just raising the sparsity penalty without checking sampling rate and library coverage."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "SINDy (Sparse Identification of Nonlinear Dynamics)",
+          "plain_anchor": "menu of blocks with a charge per block",
+          "role": "Matches estimated state derivatives dX/dt to a candidate function library Theta(X) via sparsity-promoting regression (e.g., sequential thresholded least squares or L1 penalty)."
+        },
+        {
+          "term": "Weak-form SINDy",
+          "plain_anchor": "averaging over windows instead of raw noisy slopes",
+          "role": "Replaces pointwise numerical derivatives with integral weak-form calculations so high-frequency measurement noise does not corrupt sparse PDE/ODE recovery."
+        },
+        {
+          "term": "SINDYc (with control)",
+          "plain_anchor": "adding outside nudges to the menu",
+          "role": "Extends the candidate library with external actuation and feedback inputs to test whether omitted forcing explains an apparent autonomous equation."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "eigensteve-concepts-research",
+          "path": "analysis/deep/sindy.json",
+          "why": "Documents the controlled Lorenz trajectory recovery, explicit library/noise/derivative failure modes, weak-form SINDy and SINDYc citations, and the contrast with PINNs."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Anchor demonstrates exact Lorenz recovery on a clean simulated trajectory; real-world discovery remains bounded by library completeness, derivative noise, steady-system assumptions, and mandatory held-out trajectory validation."
+      }
+    }
+  }
+}

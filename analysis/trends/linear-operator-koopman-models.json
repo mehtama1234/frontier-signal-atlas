@@ -1,0 +1,83 @@
+{
+  "id": "trend:linear-operator-koopman-models",
+  "slug": "linear-operator-koopman-models",
+  "theme_id": "representation_geometry_and_efficient_models",
+  "title": "Operator Lifting & State-Space Linearization of Nonlinear Systems",
+  "maturity": "emerging",
+  "source_repo": "eigensteve-concepts-research",
+  "source_path": "analysis/deep/koopman-operator.json",
+  "source_sha256": "cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Koopman operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions, motivating dynamic mode decomposition and learned lifting dictionaries so global linear control tools can replace brittle local tangent approximations.",
+    "industrial_lab_signal": "Control and scientific-ML labs train neural autoencoders and structured state-space lifts to discover compact finite-dimensional coordinates where nonlinear fluid flows, soft robots, and physical simulators advance by fixed linear updates.",
+    "industry_signal": "Real-world adoption remains exploratory in robotics and fluid-control pilots because engineers must verify that a finite dictionary stays closed and stable across operating regimes rather than blowing up when payloads or friction shift.",
+    "gap_diagnosis": "The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables; finding a small finite dictionary that closes accurately across the whole operating region remains the central unsolved boundary."
+  },
+  "why_ladder": {
+    "what_changed": "Instead of linearizing a bending nonlinear system only near one operating point, the model lifts the raw state into a richer list of derived measurements—such as squares, products, or learned features—and fits a fixed linear step-ahead rule on that lifted list.",
+    "why_it_helps": "Tracking derived combinations alongside raw variables absorbs the bending interaction terms into the lifted coordinates, allowing global linear prediction, filtering, and control tools to operate across a wide region rather than failing the moment the state moves away from one point.",
+    "why_that_matters": "Exact closure of the linear operator requires an infinite function space, so any finite computer model faces a hard truncation boundary where missing observables leak approximation error or instability back into long-horizon rollouts.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Picture a curved roller-coaster track painted on a flat sheet of paper: if you lift the sheet into three dimensions and tilt it just right, the curving path can look like a straight ruler line, but only if you added enough extra dimensions to capture every twist.",
+    "disproof_test": "If expanding the lifted coordinate dictionary fails to reduce multi-step rollout error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Can you turn a bending, hard-to-predict system into a simple straight-line rule just by tracking a smarter list of measurements?",
+      "everyday_words": [
+        "bend",
+        "lift",
+        "list",
+        "weight",
+        "close",
+        "cutoff"
+      ],
+      "layer_1_plain_answer": "Most real systems bend, so doubling a push does not double the result. Straight-line rules are much easier because every next value is a fixed weighted sum of current ones. By lifting the problem—tracking extra derived quantities like squares and products alongside raw readings—the bend can get absorbed into the longer list. If every item in that list advances by fixed weights of the others, the list closes and straight-line tools work globally.",
+      "answer_changing_condition": "A real computer must pick a finite cutoff for the list; if the bending rule never closes inside that cutoff, or if the system's mass or friction changes, the straight-line fit drifts."
+    },
+    "layer_2": {
+      "familiar_situation": "Tracking a spinning Ferris wheel car: its height alone bobs up and down along a curved wave, yet tracking both height and sideways position turns the next step into a fixed steady rotation rule.",
+      "what_analogy_does_not_preserve": "A simple circle closes cleanly with just two coordinates, whereas general nonlinear systems like turbulent fluids or slipping robots rarely have an exact small finite-dimensional closed list and require tested approximations.",
+      "transfer": {
+        "prompt": "A soft-robotics team fits a lifted linear predictor using 20 polynomial features of joint angles and velocities. One-step predictions look sharp on the lab bench, but when the arm picks up a heavier bottle, multi-step forecasts drift wildly. Explain what broke and how to diagnose it.",
+        "rubric": {
+          "strong": "Explains that the 20-feature dictionary only approximated closure under the unloaded dynamics; changing the payload altered the underlying physics so the old finite cutoff no longer closes, requiring validation of rollout error and either adaptive/control-aware observables or a wider operating-regime dataset.",
+          "partial": "Notes that the heavier bottle changed the dynamics so the learned linear model stopped matching, without connecting it to finite dictionary closure and the region of validity.",
+          "misconception": "Assumes any nonlinear system can be made exactly linear forever with a fixed 20-term polynomial list once enough bench data is collected, ignoring the infinite-dimensional truncation boundary."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Koopman Operator",
+          "plain_anchor": "A fixed weighted-sum rule acting on measured functions of the state",
+          "role": "Infinite-dimensional linear operator advancing scalar observable functions g(x) forward in time via (K g)(x) = g(F(x)) even when the state map F is nonlinear."
+        },
+        {
+          "term": "Finite-Dimensional Closure Boundary",
+          "plain_anchor": "Whether a finite cutoff list of measurements stays self-contained at the next step",
+          "role": "A finite dictionary spans a Koopman-invariant subspace only when the next-step image of every observable remains a linear combination of the dictionary; otherwise truncation error accumulates."
+        },
+        {
+          "term": "Dynamic Mode Decomposition (DMD)",
+          "plain_anchor": "Fitting a lifted straight-line step rule directly from snapshot data",
+          "role": "Data-driven regression approximating Koopman spectral structure from time-series snapshots, subject to dictionary choice, rank, and sampling limits."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "eigensteve-concepts-research",
+          "path": "analysis/deep/koopman-operator.json",
+          "why": "Contrasts raw linear fits against lifted [x, y, x^2] coordinates (0.0004 vs 0.000000 toy fitting error), explains infinite-dimensional exactness versus finite cutoff limits, and links Koopman lifting to DMD and LQR control."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Anchor koopman-operator.json demonstrates exact finite closure on a controlled toy system ([x, y, x^2], error 0.0004 dropping to 0.000000 in EXP6) and explicitly cautions that real flows and robots require larger approximate dictionaries plus region-of-validity checks."
+      }
+    }
+  }
+}

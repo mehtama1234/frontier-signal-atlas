@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sparse Symbolic &amp; Equation Discovery from Noisy Measurements · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Scientific Discovery &amp; Structure Recovery · Information · deploying</p>
+<h1>Sparse Symbolic &amp; Equation Discovery from Noisy Measurements</h1>
+<p class="lede">How can you pull a short, readable physical rule out of raw measurements instead of a black box you cannot inspect?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>eigensteve-concepts-research/analysis/deep/sindy.json</code> (<code>sha256: ab9814673dc6…</code>, complete_source_read)</div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (SINDy), control extensions (SINDYc), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs), testing whether integral weak forms and ensembled thresholding can survive sensor noise, slow sampling, and unobserved actuation.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection, parameter studies, and trajectory optimization.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Information)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Replace dense black-box next-step predictors with sparse regression over a curated menu of candidate basis terms, charging a penalty for every nonzero term kept in the rate-of-change equation.</li>
+    <li><strong>Why it helps:</strong> Penalizing extra candidate terms prevents the fit from absorbing measurement noise into spurious coefficients, leaving only the small set of active terms that actually drive each state&#x27;s rate of change.</li>
+    <li><strong>Why that matters (information):</strong> It confronts an information limit: raw trajectories carry finite signal-to-noise information, so estimating rates of change from noisy or slow samples—or omitting the true basis function from the menu—destroys identifiability of the underlying law.</li>
+    <li><strong>Simple picture:</strong> Imagine listening to a kitchen recipe only by tasting samples over time: instead of writing a ten-page essay about every crumb, you keep a spice rack of candidate ingredients and charge yourself a fee for each spice until only the three real ingredients remain.</li>
+    <li><strong>Disproof / plateau test:</strong> If adding realistic sensor noise or omitting a required nonlinear term from the candidate library causes sparse regression to drop true terms or select fake ones—even when training error stays small—then sparse library recovery fails without cleaner rates or a better library.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">menu</span><span class="chip">charge</span><span class="chip">short</span><span class="chip">noise</span><span class="chip">rule</span></div>
+  <p><strong>Plain answer:</strong> First measure how fast each quantity changes over time. Then write a fixed menu of simple building blocks and charge a fee for every block you keep. Because real rules are short, charging for each block strips away noise and leaves the true rule behind.</p>
+  <p><strong>What flips the answer:</strong> If the true block is missing from your menu, you can never find it. If measurements are too noisy or too slow to judge how fast things change, fake blocks sneak into the rule.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Diagnosing a mystery soup from a spice rack: you list plausible ingredients and try to match the flavor using as few jars as possible so you do not invent ingredients that are not there.</p>
+  <p><strong>What the analogy does not preserve:</strong> Tasting a soup gives a static flavor snapshot, whereas equation discovery matches measured rates of change over time across an evolving trajectory and requires held-out trajectory checks.</p>
+  <p><strong>Transfer puzzle:</strong> A factory engineer records motor temperatures every ten minutes with a noisy sensor and runs sparse equation discovery using only polynomial terms. The fit matches past data closely, yet forecasts blow up on a new operating day. What two failure modes should the engineer check first?</p>
+  <ul>
+    <li><strong>Strong:</strong> Checks (1) noisy/slow rate-of-change estimation (ten-minute noisy samples corrupt finite differences, inviting fake terms) and (2) missing library terms or unmeasured external control inputs (such as a cooling fan or non-polynomial term absent from the menu).</li>
+    <li><strong>Partial:</strong> Notes that sensor noise or missing variables can hurt out-of-sample forecasts, but does not tie them to rate-of-change estimation error or candidate-library omission.</li>
+    <li><strong>Misconception:</strong> Assumes a sparse equation that fits past measurements tightly must be the true physical law, or suggests just raising the sparsity penalty without checking sampling rate and library coverage.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>SINDy (Sparse Identification of Nonlinear Dynamics)</code></td><td>menu of blocks with a charge per block</td><td>Matches estimated state derivatives dX/dt to a candidate function library Theta(X) via sparsity-promoting regression (e.g., sequential thresholded least squares or L1 penalty).</td></tr><tr><td><code>Weak-form SINDy</code></td><td>averaging over windows instead of raw noisy slopes</td><td>Replaces pointwise numerical derivatives with integral weak-form calculations so high-frequency measurement noise does not corrupt sparse PDE/ODE recovery.</td></tr><tr><td><code>SINDYc (with control)</code></td><td>adding outside nudges to the menu</td><td>Extends the candidate library with external actuation and feedback inputs to test whether omitted forcing explains an apparent autonomous equation.</td></tr></tbody></table>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/deep/sindy.json" target="_blank" rel="noopener"><code>eigensteve-concepts-research/analysis/deep/sindy.json</code></a> — Documents the controlled Lorenz trajectory recovery, explicit library/noise/derivative failure modes, weak-form SINDy and SINDYc citations, and the contrast with PINNs.</li></ul>
+  <p><strong>Scope limits:</strong> Anchor demonstrates exact Lorenz recovery on a clean simulated trajectory; real-world discovery remains bounded by library completeness, derivative noise, steady-system assumptions, and mandatory held-out trajectory validation.</p>
+</section></main>
+  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+</body>
+</html>

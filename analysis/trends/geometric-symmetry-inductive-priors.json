@@ -1,0 +1,83 @@
+{
+  "id": "trend:geometric-symmetry-inductive-priors",
+  "slug": "geometric-symmetry-inductive-priors",
+  "theme_id": "representation_geometry_and_efficient_models",
+  "title": "Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields",
+  "maturity": "inflecting",
+  "source_repo": "ammi-geometric-deep-learning-2022",
+  "source_path": "analysis/lectures/session-03.md",
+  "source_sha256": "805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.",
+    "industrial_lab_signal": "Scientific AI labs debate hard-wired rotational and permutation equivariance against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.",
+    "industry_signal": "Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.",
+    "gap_diagnosis": "Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput."
+  },
+  "why_ladder": {
+    "what_changed": "Instead of letting a neural network search over arbitrary functions and hope data augmentation teaches every rotation or node reordering, designers restrict every hidden layer to commute with the domain's symmetry group before producing an invariant final answer.",
+    "why_it_helps": "Removing candidate functions that violate known domain symmetries shrinks the search space so far fewer labeled examples are needed to pin down the right rule, while keeping intermediate layers equivariant preserves how object parts sit relative to one another.",
+    "why_that_matters": "In high-dimensional domains like 3D molecules and graphs, the number of samples needed to cover every pose and node ordering grows exponentially; without symmetry sharing, even huge datasets leave most orientations unsupported.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Picture teaching a child to recognize a wooden chair: if you build the rule so turning the chair simply turns the mental picture of its legs and back together, one view teaches every angle, whereas throwing away part positions early makes a pile of loose chair parts look like a whole chair.",
+    "disproof_test": "If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "How can a learner recognize a 3D shape or molecule from any angle without seeing thousands of rotated examples of every single one?",
+      "everyday_words": [
+        "turn",
+        "rule",
+        "part",
+        "pose",
+        "shrink",
+        "data"
+      ],
+      "layer_1_plain_answer": "Build the learner so every inner rule respects a known turn or shift of the world. Turning the input first and then running the rule must give the same answer as running the rule first and then turning the output. That choice shrinks the set of allowed rules without throwing away the true one, so much less data is needed. Keeping each part's pose intact inside the middle layers stops a scrambled pile of parts from looking like the real whole.",
+      "answer_changing_condition": "If the true task actually depends on orientation—like telling the letter b from the letter q—baking in full turn-blindness throws away the right answer."
+    },
+    "layer_2": {
+      "familiar_situation": "Cutting paper snowflakes or checking a map with a compass: rotating the map rotates every road and landmark together while keeping their relative layout intact, so you do not need to re-learn the city from scratch every time you face a new direction.",
+      "what_analogy_does_not_preserve": "A paper map is a single flat 2D rotation, whereas geometric deep learning applies one abstract symmetry group across many hidden channel spaces and curved surfaces where local coordinate frames can twist from point to point.",
+      "transfer": {
+        "prompt": "A materials team builds a crystal-property predictor where every hidden layer immediately averages all atom features into a single rotation-blind summary. The model recognizes which elements are present, yet fails to distinguish two isomers with the exact same atoms arranged in different 3D shapes. Explain why and how to fix the middle layers.",
+        "rubric": {
+          "strong": "Explains that making intermediate layers fully invariant throws away the relative pose of atomic parts (just like scrambling facial features); recommends keeping hidden layers equivariant so relative geometry is preserved until the final invariant readout.",
+          "partial": "Notes that averaging too early loses 3D shape or relative positions, without distinguishing middle-layer equivariance from final-layer invariance.",
+          "misconception": "Suggests collecting more rotated copies of both isomers, missing that a rotation-blind middle layer maps both shapes to the same representation regardless of dataset size."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Group Equivariance",
+          "plain_anchor": "Turning the input before the layer equals turning the output after it",
+          "role": "Condition f(rho_0(g) x) = rho_1(g) f(x) ensuring that symmetry transformations pass consistently through intermediate feature representations while preserving relative part pose."
+        },
+        {
+          "term": "Group Representation",
+          "plain_anchor": "How one symmetry rule moves the numbers inside each layer",
+          "role": "A linear action rho(g) mapping each abstract group element to an invertible matrix on a signal space such that rho(gh) = rho(g)rho(h)."
+        },
+        {
+          "term": "Invariance vs. Equivariance",
+          "plain_anchor": "Ignoring a turn at the final answer versus tracking it through the middle",
+          "role": "Invariance is the special case where rho_1(g) = I; useful for final classification labels, but destructive in intermediate layers where relative pose distinguishes wholes from scrambled parts."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "ammi-geometric-deep-learning-2022",
+          "path": "analysis/lectures/session-03.md",
+          "why": "Establishes why symmetry shrinks statistical error without raising approximation error, defines groups, actions, and representations, and proves why middle layers must be equivariant rather than invariant."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Anchor AMMI Session 3 defines the symmetry, group representation, and equivariance conditions while deferring concrete equivariant convolution constructions, scale separation, and empirical comparisons against data augmentation to later sessions."
+      }
+    }
+  }
+}

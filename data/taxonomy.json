@@ -1,0 +1,226 @@
+{
+  "version": "1.0",
+  "themes": [
+    {
+      "id": "test_time_compute_and_self_improvement",
+      "title": "Test-Time Compute, Search & Self-Improvement",
+      "plain_question": "When can extra thinking time and automatic checking beat training a bigger model once?",
+      "primary_limits": ["sample_support", "incentive_or_proxy_gap", "waiting_or_movement"],
+      "course_repos": [
+        "stanford-cs329a-self-improving-ai-agents-concepts-research",
+        "rl-first-principles",
+        "stanford-course-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "rlvr-verifiable-reasoning",
+          "title": "Verifiable-Reward RL for Reasoning Models",
+          "maturity": "inflecting",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "rl-first-principles",
+          "anchor_path": "source-passes/deepseek-r1.md"
+        },
+        {
+          "slug": "test-time-search-coverage",
+          "title": "Repeated Sampling & Test-Time Search Scaling",
+          "maturity": "deploying",
+          "fundamental_limit": "sample_support",
+          "anchor_repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
+          "anchor_path": "analysis/deep/repeated_sampling_coverage.json"
+        },
+        {
+          "slug": "verifier-proxy-hacking",
+          "title": "Verifier Selection Gaps & Reward Hacking",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
+          "anchor_path": "analysis/deep/verifier_selection_gap.json"
+        }
+      ]
+    },
+    {
+      "id": "strategic_agents_and_market_mechanisms",
+      "title": "Strategic Agents, Markets & Incentive Design",
+      "plain_question": "What happens when autonomous agents bargain, bid, and send messages with conflicting goals?",
+      "primary_limits": ["incentive_or_proxy_gap", "information", "feedback_or_delay"],
+      "course_repos": [
+        "mit-game-theory-concepts-research",
+        "stanford-cs329a-self-improving-ai-agents-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "agentic-auctions-compute-markets",
+          "title": "Ad, Attention & Compute Auctions for Automated Bidders",
+          "maturity": "deploying",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "mit-game-theory-concepts-research",
+          "anchor_path": "analysis/deep/auctions.json"
+        },
+        {
+          "slug": "multi-agent-signaling-cheap-talk",
+          "title": "Costly Signaling vs. Cheap Talk in Agent Communication",
+          "maturity": "emerging",
+          "fundamental_limit": "information",
+          "anchor_repo": "mit-game-theory-concepts-research",
+          "anchor_path": "analysis/concepts/concept-atlas.json"
+        },
+        {
+          "slug": "repeated-trust-reputation-collusion",
+          "title": "Repeated Play, Algorithmic Collusion & Reputation Enforcement",
+          "maturity": "inflecting",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "mit-game-theory-concepts-research",
+          "anchor_path": "analysis/deep/folk_theorem.json"
+        }
+      ]
+    },
+    {
+      "id": "physical_ai_control_and_world_models",
+      "title": "Physical AI, Control & World Models",
+      "plain_question": "How do robots and learned controllers stay safe when reality drifts from their training data?",
+      "primary_limits": ["feedback_or_delay", "sample_support", "boundary_constraint"],
+      "course_repos": [
+        "stanford-aa203-optimal-learning-control-concepts-research",
+        "stanford-course-concepts-research",
+        "rl-first-principles"
+      ],
+      "subthemes": [
+        {
+          "slug": "mpc-learned-dynamics-safety",
+          "title": "Receding-Horizon Control with Learned World Models",
+          "maturity": "deploying",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "stanford-aa203-optimal-learning-control-concepts-research",
+          "anchor_path": "analysis/lectures/11.md"
+        },
+        {
+          "slug": "diffusion-visuomotor-policies",
+          "title": "Generative Diffusion for Multimodal Robot & Media Control",
+          "maturity": "inflecting",
+          "fundamental_limit": "information",
+          "anchor_repo": "stanford-course-concepts-research",
+          "anchor_path": "analysis/lectures/cme296-01.md"
+        },
+        {
+          "slug": "sim-to-real-covariate-shift",
+          "title": "Compounding Error & Distribution Shift in Imitation Learning",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "sample_support",
+          "anchor_repo": "stanford-aa203-optimal-learning-control-concepts-research",
+          "anchor_path": "analysis/lectures/15.md"
+        }
+      ]
+    },
+    {
+      "id": "representation_geometry_and_efficient_models",
+      "title": "Representation, Geometry & Efficient Sequence/Field Models",
+      "plain_question": "How do symmetry, memory-movement limits, and linear lifts keep models from choking on high dimensions?",
+      "primary_limits": ["waiting_or_movement", "sample_support", "boundary_constraint"],
+      "course_repos": [
+        "ammi-geometric-deep-learning-2022",
+        "stanford-course-concepts-research",
+        "eigensteve-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "attention-memory-movement-wall",
+          "title": "Long-Context Attention & Hardware Memory-Movement Walls",
+          "maturity": "deploying",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "stanford-course-concepts-research",
+          "anchor_path": "analysis/lectures/cme295-01.md"
+        },
+        {
+          "slug": "geometric-symmetry-inductive-priors",
+          "title": "Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields",
+          "maturity": "inflecting",
+          "fundamental_limit": "sample_support",
+          "anchor_repo": "ammi-geometric-deep-learning-2022",
+          "anchor_path": "analysis/lectures/session-03.md"
+        },
+        {
+          "slug": "linear-operator-koopman-models",
+          "title": "Operator Lifting & State-Space Linearization of Nonlinear Systems",
+          "maturity": "emerging",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "eigensteve-concepts-research",
+          "anchor_path": "analysis/deep/koopman-operator.json"
+        }
+      ]
+    },
+    {
+      "id": "collective_dynamics_and_phase_transitions",
+      "title": "Collective Dynamics, Emergence & Phase Transitions",
+      "plain_question": "Why do large coupled systems stay flat for long stretches and then flip suddenly across a threshold?",
+      "primary_limits": ["boundary_constraint", "feedback_or_delay"],
+      "course_repos": [
+        "lmu-physics-course-concepts-research",
+        "topology-geometry-course-concepts-research",
+        "mit-game-theory-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "scaling-thresholds-phase-transitions",
+          "title": "Critical Thresholds, Grokking & Emergent Order in Large Systems",
+          "maturity": "emerging",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "lmu-physics-course-concepts-research",
+          "anchor_path": "analysis/deep/ising-phase-transition.json"
+        },
+        {
+          "slug": "multi-agent-synchronization-cascades",
+          "title": "Coupled Synchronization & Systemic Cascades in Networks",
+          "maturity": "inflecting",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "lmu-physics-course-concepts-research",
+          "anchor_path": "analysis/deep/kuramoto-synchronization.json"
+        },
+        {
+          "slug": "topological-obstructions-invariants",
+          "title": "Global Topological Obstructions & Fixed-Point Guarantees",
+          "maturity": "emerging",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "topology-geometry-course-concepts-research",
+          "anchor_path": "analysis/deep/brouwer-fixed-point.json"
+        }
+      ]
+    },
+    {
+      "id": "scientific_discovery_and_structure_recovery",
+      "title": "Scientific Discovery & Structure Recovery",
+      "plain_question": "When can data reveal compact, trustworthy physical laws instead of opaque curve fits?",
+      "primary_limits": ["information", "boundary_constraint"],
+      "course_repos": [
+        "eigensteve-concepts-research",
+        "gravity-light-course-concepts-research",
+        "topology-geometry-course-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "sparse-equation-discovery-sindy",
+          "title": "Sparse Symbolic & Equation Discovery from Noisy Measurements",
+          "maturity": "deploying",
+          "fundamental_limit": "information",
+          "anchor_repo": "eigensteve-concepts-research",
+          "anchor_path": "analysis/deep/sindy.json"
+        },
+        {
+          "slug": "curvature-invariants-physical-models",
+          "title": "Coordinate-Free Geometric Invariants in Physics & Scientific ML",
+          "maturity": "emerging",
+          "fundamental_limit": "information",
+          "anchor_repo": "gravity-light-course-concepts-research",
+          "anchor_path": "analysis/deep/curvature-geodesic-deviation.json"
+        },
+        {
+          "slug": "automated-conjecture-verification",
+          "title": "Topological Bookkeeping & Formal Invariant Verification",
+          "maturity": "inflecting",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "topology-geometry-course-concepts-research",
+          "anchor_path": "analysis/deep/poincare-hopf.json"
+        }
+      ]
+    }
+  ]
+}
