@@ -23,6 +23,7 @@ HUB_PAGES = [
     "opportunities.html",
     "digest.html",
     "course-bridge.html",
+    "studio.html",
     "trends/rlvr-verifiable-reasoning.html",
     "trends/agentic-auctions-compute-markets.html",
     "trends/agentic-code-review-understanding-bottleneck.html",
@@ -55,16 +56,21 @@ def main() -> int:
             page = browser.new_page(viewport={"width": 1280, "height": 900})
             page.on("pageerror", lambda exc: errors.append(f"[interactive] pageerror: {exc}"))
 
-            # 1. Zero-GPU Labs: verify all 15 SVGs render and slider interaction updates readout
+            # 1. Zero-GPU Labs: verify all 19 SVGs render and slider interaction updates readout
             page.goto(f"{base}/labs.html", wait_until="networkidle")
             svg_count = page.locator("[data-lab] svg").count()
-            if svg_count != 15:
-                errors.append(f"labs.html: expected 15 rendered SVGs, got {svg_count}")
+            if svg_count != 19:
+                errors.append(f"labs.html: expected 19 rendered SVGs, got {svg_count}")
             before = page.locator("#lab-search-proxy .lab-readout").inner_text()
             page.locator('#lab-search-proxy [data-input="N"]').evaluate("el => { el.value = 48; el.dispatchEvent(new Event('input', {bubbles:true})); }")
             after = page.locator("#lab-search-proxy .lab-readout").inner_text()
             if before == after or "N = 48" not in after:
                 errors.append("labs.html: slider input did not update lab readout")
+            before16 = page.locator("#lab-goodhart-patch .lab-readout").inner_text()
+            page.locator('#lab-goodhart-patch [data-input="d"]').evaluate("el => { el.value = 10.0; el.dispatchEvent(new Event('input', {bubbles:true})); }")
+            after16 = page.locator("#lab-goodhart-patch .lab-readout").inner_text()
+            if before16 == after16 or "COLLAPSED" not in after16:
+                errors.append("labs.html: Lab 16 slider did not update Goodhart collapse readout")
 
             # 2. Meaning-Review Workbench: verify recall-first unlock + save + CLI snippet generation
             page.goto(f"{base}/workbench.html", wait_until="networkidle")
@@ -80,11 +86,22 @@ def main() -> int:
             if "review_ledger.py record" not in cli_txt:
                 errors.append("workbench.html: save did not emit CLI record command")
 
-            # 3. Index limit filter pill
+            # 3. Transfer-Dojo & Meaning-Review Studio
+            page.goto(f"{base}/studio.html", wait_until="networkidle")
+            page.locator("#revealBtn").click()
+            if page.locator("#rubricBox.st-hidden").count():
+                errors.append("studio.html: rubric box did not reveal on click")
+            page.locator('[data-grade="strong"]').click()
+            page.locator('.st-tab[data-tab="explorer"]').click()
+            exp_txt = page.locator("#expCount").inner_text()
+            if "/ 487 packets" not in exp_txt:
+                errors.append(f"studio.html: unexpected explorer count {exp_txt!r}")
+
+            # 4. Index limit filter pill
             page.goto(f"{base}/index.html", wait_until="networkidle")
             page.locator('#limit-filters .pill[data-limit="information"]').click()
             visible_cards = page.locator(".trend-card:not(.hidden)").count()
-            if visible_cards == 0 or visible_cards == 64:
+            if visible_cards == 0 or visible_cards == 80:
                 errors.append(f"index.html: limit filter produced unexpected visible count {visible_cards}")
 
             browser.close()
@@ -95,7 +112,7 @@ def main() -> int:
         for e in errors:
             print(f"E2E ERROR: {e}", file=sys.stderr)
         return 1
-    print(f"e2e_site: {len(HUB_PAGES)} pages verified at desktop+mobile, 15/15 Zero-GPU labs + Workbench + filters interactive (0 errors)")
+    print(f"e2e_site: {len(HUB_PAGES)} pages verified at desktop+mobile, 19/19 Zero-GPU labs + Workbench + Studio + filters interactive (0 errors)")
     return 0
 
 

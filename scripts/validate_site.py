@@ -41,7 +41,7 @@ def main() -> int:
             errors.append(f"placeholder marker found in {hf}")
         for attr in ("href", "src"):
             for ref in re.findall(rf'{attr}="([^"]+)"', text):
-                if ref.startswith(("http://", "https://", "#", "mailto:")):
+                if ref.startswith(("http://", "https://", "#", "mailto:")) or "${" in ref:
                     continue
                 target = (hf.parent / ref.split("#")[0]).resolve()
                 if not target.exists():
