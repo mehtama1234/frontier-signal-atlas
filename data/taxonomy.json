@@ -246,6 +246,51 @@
           "anchor_path": "analysis/deep/poincare-hopf.json"
         }
       ]
+    },
+    {
+      "id": "ai_native_software_engineering",
+      "title": "AI-Native Software Engineering & Agent Harnesses",
+      "plain_question": "When coding agents write diffs faster than humans can read them, what keeps a codebase trustworthy?",
+      "primary_limits": ["information", "feedback_or_delay", "incentive_or_proxy_gap", "waiting_or_movement"],
+      "course_repos": [
+        "stanford-cs146s-modern-software-dev-concepts-research",
+        "stanford-cs329a-self-improving-ai-agents-concepts-research",
+        "mit-game-theory-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "agent-harness-skills-vs-mcp",
+          "title": "Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills",
+          "maturity": "inflecting",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "anchor_path": "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json"
+        },
+        {
+          "slug": "context-engineering-authority-maps",
+          "title": "Context Engineering, Spec-Driven Dev & Authority Maps",
+          "maturity": "deploying",
+          "fundamental_limit": "information",
+          "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "anchor_path": "analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json"
+        },
+        {
+          "slug": "agentic-code-review-understanding-bottleneck",
+          "title": "Agentic Code Review, Security Noise & The Understanding Bottleneck",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "anchor_path": "analysis/why-ladder/ai-security-scanning-false-positive-trap.json"
+        },
+        {
+          "slug": "background-agents-software-factories",
+          "title": "Background Agents, Loop Engineering & Software Factories",
+          "maturity": "emerging",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "anchor_path": "analysis/why-ladder/loop-engineering-feedback-cages.json"
+        }
+      ]
     }
   ]
 }

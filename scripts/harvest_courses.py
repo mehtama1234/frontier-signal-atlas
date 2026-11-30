@@ -18,6 +18,7 @@ COURSE_REPOS = [
     "rl-first-principles",
     "stanford-aa203-optimal-learning-control-concepts-research",
     "stanford-course-concepts-research",
+    "stanford-cs146s-modern-software-dev-concepts-research",
     "stanford-cs329a-self-improving-ai-agents-concepts-research",
     "topology-geometry-course-concepts-research",
     "upenn-cis6280-world-models-concepts-research",

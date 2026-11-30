@@ -9,6 +9,7 @@ THEME_TO_LAB = {
     "representation_geometry_and_efficient_models": "lab-attention-io",
     "collective_dynamics_and_phase_transitions": "lab-kuramoto-phase",
     "scientific_discovery_and_structure_recovery": "lab-sindy-noise",
+    "ai_native_software_engineering": "lab-review-cage",
 }
 
 LAB_META = [
@@ -47,6 +48,12 @@ LAB_META = [
         "scientific_discovery_and_structure_recovery",
         "Lab 6 · Sparse Equation Discovery (SINDy) Under Measurement Noise",
         "Dial measurement noise σ and sparsity threshold λ on true law dx/dt = -0.5x + 0.3x³. See exact recovery in the sweet spot, spurious terms when λ is too low, and dropped true terms when noise overwhelms differentiation.",
+    ),
+    (
+        "lab-review-cage",
+        "ai_native_software_engineering",
+        "Lab 7 · AI PR Volume, Security False-Positive Noise & Verifier-Cage Relief",
+        "Dial AI PR volume multiplier M, AI scanner false-positive rate fp, and deterministic test-cage coverage c. Watch human review queue utilization blow past 100% under the Faros + Semgrep regime until deterministic cages absorb routine checks.",
     ),
 ]
 
@@ -361,6 +368,58 @@ LABS_JS = r"""
     render();
   }
 
+  // Lab 7: AI PR Volume, Security FP Noise & Verifier-Cage Relief
+  function initReviewCage(el) {
+    const ctrls = el.querySelector('.lab-controls');
+    const stage = el.querySelector('.lab-stage');
+    const out = el.querySelector('.lab-readout');
+    ctrls.innerHTML =
+      slider('M', 'AI PR volume ×M', 1.0, 3.0, 0.1, 2.0) +
+      slider('fp', 'Scanner false-pos fp', 0.05, 0.90, 0.05, 0.85) +
+      slider('cov', 'Verifier-cage coverage c', 0.0, 0.90, 0.05, 0.25);
+
+    function render() {
+      const M = +ctrls.querySelector('[data-input="M"]').value;
+      const fp = +ctrls.querySelector('[data-input="fp"]').value;
+      const cov = +ctrls.querySelector('[data-input="cov"]').value;
+      ctrls.querySelector('[data-val-for="M"]').textContent = M.toFixed(1) + '×';
+      ctrls.querySelector('[data-val-for="fp"]').textContent = Math.round(fp * 100) + '%';
+      ctrls.querySelector('[data-val-for="cov"]').textContent = Math.round(cov * 100) + '%';
+
+      const baseUtil = 0.60;
+      const triageFactor = 1.0 + 0.55 * (fp / Math.max(0.15, 1 - 0.65 * fp));
+      const cageRelief = 1.0 - 0.65 * cov;
+      const util = baseUtil * M * triageFactor * cageRelief;
+      const escapeRate = Math.min(0.65, 0.04 + 0.28 * Math.max(0, util - 0.80) + 0.22 * fp * (1 - 0.7 * cov));
+
+      const W = 540, H = 190, pad = 34;
+      const barW = 140;
+      const uCap = Math.min(1.8, util);
+      const uH = (uCap / 1.8) * (H - 2 * pad);
+      const eH = escapeRate * (H - 2 * pad);
+      const threshY = H - pad - (1.0 / 1.8) * (H - 2 * pad);
+      const uFill = util >= 1.0 ? '#a64b2a' : (util >= 0.82 ? '#b87a24' : '#1f5f5b');
+      const inner = `
+        <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#998b7d"/>
+        <line x1="${pad}" y1="${threshY.toFixed(1)}" x2="${W-pad}" y2="${threshY.toFixed(1)}" stroke="#a64b2a" stroke-dasharray="5,4"/>
+        <text x="${W-pad-4}" y="${(threshY-5).toFixed(1)}" text-anchor="end" font-size="10" fill="#a64b2a" font-family="sans-serif">100% review saturation wall</text>
+        <rect x="${pad+50}" y="${(H-pad-uH).toFixed(1)}" width="${barW}" height="${Math.max(4, uH).toFixed(1)}" rx="4" fill="${uFill}"/>
+        <text x="${pad+50+barW/2}" y="${(H-pad-uH-6).toFixed(1)}" text-anchor="middle" font-size="11" fill="#261e1a" font-family="monospace">${Math.round(util*100)}%</text>
+        <text x="${pad+50+barW/2}" y="${H-12}" text-anchor="middle" font-size="11" fill="#261e1a" font-family="sans-serif">Review Queue Load</text>
+        <rect x="${pad+260}" y="${(H-pad-eH).toFixed(1)}" width="${barW}" height="${Math.max(4, eH).toFixed(1)}" rx="4" fill="#6b5b4b"/>
+        <text x="${pad+260+barW/2}" y="${(H-pad-eH-6).toFixed(1)}" text-anchor="middle" font-size="11" fill="#261e1a" font-family="monospace">${Math.round(escapeRate*100)}%</text>
+        <text x="${pad+260+barW/2}" y="${H-12}" text-anchor="middle" font-size="11" fill="#261e1a" font-family="sans-serif">Est. Escaped Defect Risk</text>
+      `;
+      stage.innerHTML = svgEl(W, H, inner);
+      const status = util >= 1.0
+        ? 'CONGESTED — PR queue explodes & reviewers rubber-stamp (Faros + Semgrep trap).'
+        : (util >= 0.82 ? 'STRAINED — raise deterministic test-cage coverage or cut scanner FP.' : 'STABLE — deterministic cages keep human judgment on high-risk diffs.');
+      out.innerHTML = `At <strong>M = ${M.toFixed(1)}×</strong>, <strong>fp = ${Math.round(fp*100)}%</strong>, <strong>c = ${Math.round(cov*100)}%</strong>: queue load = <strong>${Math.round(util*100)}%</strong>, escaped-defect risk ≈ <strong>${Math.round(escapeRate*100)}%</strong>. <strong>${status}</strong>`;
+    }
+    ctrls.addEventListener('input', render);
+    render();
+  }
+
   const INITS = {
     'lab-search-proxy': initSearchProxy,
     'lab-auction-shading': initAuction,
@@ -368,6 +427,7 @@ LABS_JS = r"""
     'lab-attention-io': initAttentionIo,
     'lab-kuramoto-phase': initKuramoto,
     'lab-sindy-noise': initSindy,
+    'lab-review-cage': initReviewCage,
   };
 
   document.addEventListener('DOMContentLoaded', () => {

@@ -15,11 +15,11 @@
 <h1>Frontier Signal Desk v2: Themes, Subthemes &amp; Decision Engine</h1>
 <p class="lede">Every major AI, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
 <div class="stats">
-  <div class="stat"><strong>6 / 21</strong><span>Themes &amp; 3-lens trends</span></div>
-  <div class="stat"><strong>11 / 361</strong><span>Course repos &amp; packets</span></div>
-  <div class="stat"><strong>6</strong><span>Zero-GPU interactive labs</span></div>
-  <div class="stat"><strong>6</strong><span>Collision bet memos</span></div>
-  <div class="stat"><strong>21</strong><span>Pinned ledger signals</span></div>
+  <div class="stat"><strong>7 / 25</strong><span>Themes &amp; 3-lens trends</span></div>
+  <div class="stat"><strong>12 / 376</strong><span>Course repos &amp; packets</span></div>
+  <div class="stat"><strong>7</strong><span>Zero-GPU interactive labs</span></div>
+  <div class="stat"><strong>7</strong><span>Collision bet memos</span></div>
+  <div class="stat"><strong>25</strong><span>Pinned ledger signals</span></div>
 </div></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> All 18 trend briefs and 6 bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>
 <div class="filters" id="limit-filters"><button class="pill active" data-limit="all">All limits</button><button class="pill" data-limit="information">Information</button><button class="pill" data-limit="incentive_or_proxy_gap">Incentive / Proxy Gap</button><button class="pill" data-limit="feedback_or_delay">Feedback / Delay</button><button class="pill" data-limit="sample_support">Sample Support</button><button class="pill" data-limit="boundary_constraint">Boundary Constraint</button><button class="pill" data-limit="waiting_or_movement">Waiting / Movement</button></div>
@@ -260,6 +260,51 @@
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">inflecting</span>
     <a class="chip" href="trends/automated-conjecture-verification.html">Open 3-lens brief + lab →</a>
+  </div>
+</article></div>
+</section>
+<section class="theme-block" id="ai_native_software_engineering">
+  <h2>AI-Native Software Engineering &amp; Agent Harnesses</h2>
+  <p>When coding agents write diffs faster than humans can read them, what keeps a codebase trustworthy?</p>
+  <div class="grid"><article class="card trend-card" data-limit="waiting_or_movement">
+  <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
+  <h3><a href="trends/agent-harness-skills-vs-mcp.html">Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</a></h3>
+  <p>Why does giving a coding helper fewer tools up front make it pick the right tool and finish faster?</p>
+  <p><strong>Gap diagnosis:</strong> Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.</p>
+  <div class="chips">
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/agent-harness-skills-vs-mcp.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="information">
+  <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
+  <h3><a href="trends/context-engineering-authority-maps.html">Context Engineering, Spec-Driven Dev &amp; Authority Maps</a></h3>
+  <p>When two files in a real codebase give opposite rules, why does a coding helper often obey the wrong one?</p>
+  <p><strong>Gap diagnosis:</strong> Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6&#x27;s Switchyard codebase proves the opposite: when AGENTS.md claims &#x27;at-most-once&#x27; and &#x27;API assigns IDs&#x27; while accepted ADR-0009/0008 require &#x27;at-least-once&#x27; and &#x27;router assigns IDs&#x27;, an unranked root file becomes an active context-poisoning vector.</p>
+  <div class="chips">
+    <span class="chip limit">Information</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/context-engineering-authority-maps.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="incentive_or_proxy_gap">
+  <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
+  <h3><a href="trends/agentic-code-review-understanding-bottleneck.html">Agentic Code Review, Security Noise &amp; The Understanding Bottleneck</a></h3>
+  <p>If AI writes clean-looking code twice as fast, why do reviews take nearly twice as long and still miss bugs?</p>
+  <p><strong>Gap diagnosis:</strong> Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation throughput without deterministic verification gates breaks trust.</p>
+  <div class="chips">
+    <span class="chip limit">Incentive / Proxy Gap</span>
+    <span class="chip maturity">bottlenecked</span>
+    <a class="chip" href="trends/agentic-code-review-understanding-bottleneck.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
+  <h3><a href="trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a></h3>
+  <p>What separates a background coding fleet that ships clean pull requests from one that floods your team with broken code?</p>
+  <p><strong>Gap diagnosis:</strong> Autonomy without a locked feedback cage simply generates broken PRs in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">emerging</span>
+    <a class="chip" href="trends/background-agents-software-factories.html">Open 3-lens brief + lab →</a>
   </div>
 </article></div>
 </section><script>

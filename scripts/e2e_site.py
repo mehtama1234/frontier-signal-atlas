@@ -25,6 +25,7 @@ HUB_PAGES = [
     "course-bridge.html",
     "trends/rlvr-verifiable-reasoning.html",
     "trends/agentic-auctions-compute-markets.html",
+    "trends/agentic-code-review-understanding-bottleneck.html",
 ]
 
 
@@ -53,11 +54,11 @@ def main() -> int:
             page = browser.new_page(viewport={"width": 1280, "height": 900})
             page.on("pageerror", lambda exc: errors.append(f"[interactive] pageerror: {exc}"))
 
-            # 1. Zero-GPU Labs: verify all 6 SVGs render and slider interaction updates readout
+            # 1. Zero-GPU Labs: verify all 7 SVGs render and slider interaction updates readout
             page.goto(f"{base}/labs.html", wait_until="networkidle")
             svg_count = page.locator("[data-lab] svg").count()
-            if svg_count != 6:
-                errors.append(f"labs.html: expected 6 rendered SVGs, got {svg_count}")
+            if svg_count != 7:
+                errors.append(f"labs.html: expected 7 rendered SVGs, got {svg_count}")
             before = page.locator("#lab-search-proxy .lab-readout").inner_text()
             page.locator('#lab-search-proxy [data-input="N"]').evaluate("el => { el.value = 48; el.dispatchEvent(new Event('input', {bubbles:true})); }")
             after = page.locator("#lab-search-proxy .lab-readout").inner_text()
@@ -82,7 +83,7 @@ def main() -> int:
             page.goto(f"{base}/index.html", wait_until="networkidle")
             page.locator('#limit-filters .pill[data-limit="information"]').click()
             visible_cards = page.locator(".trend-card:not(.hidden)").count()
-            if visible_cards == 0 or visible_cards == 18:
+            if visible_cards == 0 or visible_cards == 22:
                 errors.append(f"index.html: limit filter produced unexpected visible count {visible_cards}")
 
             browser.close()
@@ -93,7 +94,7 @@ def main() -> int:
         for e in errors:
             print(f"E2E ERROR: {e}", file=sys.stderr)
         return 1
-    print(f"e2e_site: {len(HUB_PAGES)} pages verified at desktop+mobile, 6/6 Zero-GPU labs + Workbench + filters interactive (0 errors)")
+    print(f"e2e_site: {len(HUB_PAGES)} pages verified at desktop+mobile, 7/7 Zero-GPU labs + Workbench + filters interactive (0 errors)")
     return 0
 
 

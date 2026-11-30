@@ -1,0 +1,82 @@
+{
+  "id": "trend:agent-harness-skills-vs-mcp",
+  "slug": "agent-harness-skills-vs-mcp",
+  "theme_id": "ai_native_software_engineering",
+  "title": "Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills",
+  "maturity": "inflecting",
+  "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+  "source_path": "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json",
+  "source_sha256": "0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design—tool schemas, structured error recovery, and context budget—rather than base-model weights alone.",
+    "industrial_lab_signal": "Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn.",
+    "industry_signal": "Production teams wrapping internal APIs via MCP hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.",
+    "gap_diagnosis": "Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment."
+  },
+  "why_ladder": {
+    "what_changed": "Coding agent harnesses shifted from loading dozens of verbose raw-API tool definitions upfront to pairing typed, minimal-output MCP tools with progressive-disclosure Agent Skills (SKILL.md) that stay tiny until triggered.",
+    "why_it_helps": "Keeping unused tool schemas and multi-page checklists out of default context eliminates recurring prompt-token overhead, lowers tool-selection crowding, and injects exact commands plus decision judgment only when a matching task arrives.",
+    "why_that_matters": "It directly relieves the waiting_or_movement limit of finite context windows and attention budgets: every always-loaded schema pays a token latency and confusion tax on every single turn.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A paramedic carries a small pocket index card of emergencies and opens the heavy trauma binder to one exact page only after seeing the specific injury.",
+    "disproof_test": "If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in token latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why does giving a coding helper fewer tools up front make it pick the right tool and finish faster?",
+      "everyday_words": [
+        "space",
+        "crowded",
+        "trigger",
+        "short",
+        "choice"
+      ],
+      "layer_1_plain_answer": "Every tool description you load up front fills limited working space on every turn. When that space gets crowded, the helper slows down and makes the wrong choice. Keeping only a short trigger line visible until a matching job arrives keeps the desk clear.",
+      "answer_changing_condition": "If the short trigger line is written poorly, the helper either misses the right skill or triggers it on near-miss tasks where it does not belong."
+    },
+    "layer_2": {
+      "familiar_situation": "A pilot keeps emergency checklists in a tabbed cockpit binder rather than taping every emergency page across the windshield during normal flight.",
+      "what_analogy_does_not_preserve": "A human pilot pulls a specific tab deliberately by hand, whereas an AI agent matches natural-language prompts against short skill descriptions and therefore requires testing both positive triggers and near-miss negative prompts.",
+      "transfer": {
+        "prompt": "A platform team connects 14 internal MCP servers (110 tools total) to its coding assistant. Response latency doubles and the assistant keeps calling the wrong billing tool. How should they redesign the tool and workflow surface?",
+        "rubric": {
+          "strong": "Separates typed, shaped MCP endpoints from progressive-disclosure SKILL.md workflows so only concise triggers stay in default context, prunes raw JSON outputs, and validates skill descriptions with positive and near-miss trigger tests.",
+          "partial": "Recommends removing unused MCP servers to cut token count, but misses progressive-disclosure skills and structured error/schema ergonomics.",
+          "misconception": "Assumes upgrading to a larger context window eliminates tool-selection crowding and schema token overhead."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Progressive-Disclosure Agent Skill (SKILL.md)",
+          "plain_anchor": "Short trigger line kept visible, full checklist loaded on demand",
+          "role": "Portable agentskills.io format that encodes repeatable decision judgment and exact commands without bloating baseline turns."
+        },
+        {
+          "term": "MCP Agent Ergonomics",
+          "plain_anchor": "Notched input shapes, trimmed replies, and clear error notes",
+          "role": "Using typed Literal constraints, shaped payloads, structured retryable vs. fatal errors, write-tool brakes, and silent OAuth refresh."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "path": "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json",
+          "why": "Pins CS146S Fall 2026 Week 3 skill-authoring rubric and near-miss trigger testing."
+        },
+        {
+          "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+          "path": "analysis/why-ladder/mcp-tool-ergonomics-and-oauth.json",
+          "why": "Pins CS146S Fall 2026 Week 2 MCP ergonomics and silent OAuth lifecycle contract."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in CS146S Fall 2026 Weeks 1–3 assignments and deterministic Lab 2 (22,800 vs. 3,780 tokens at 120 capabilities); real latency savings depend on provider prompt-caching rules."
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agentic Code Review, Security Noise &amp; The Understanding Bottleneck · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI-Native Software Engineering &amp; Agent Harnesses · Incentive / Proxy Gap · bottlenecked</p>
+<h1>Agentic Code Review, Security Noise &amp; The Understanding Bottleneck</h1>
+<p class="lede">If AI writes clean-looking code twice as fast, why do reviews take nearly twice as long and still miss bugs?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/ai-security-scanning-false-positive-trap.json</code> (<code>sha256: 47f2d39a4ff3…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>CS146S Weeks 6–7 and CS329A&#x27;s verifier-selection-gap work show that generating plausible diffs is now cheap while accurate, low-noise verification and human comprehension remain the hard limits.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Tool builders (Semgrep, Cognition, Graphite) pair deterministic SAST/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt&#x27;s explain-diff to filter AI-authored patches before humans read them.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Empirical production data from Faros shows high-AI-adoption teams merged 98% more PRs while PR review time rose 91%, and Semgrep&#x27;s 11-repo study found Claude Code caught 46 real vulnerabilities alongside an 82–86% false-positive rate and non-determinism.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation throughput without deterministic verification gates breaks trust.</p>
+</section>
+
+<section class="panel lab-box" id="lab-review-cage" data-lab="lab-review-cage">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 7 · AI PR Volume, Security False-Positive Noise & Verifier-Cage Relief</h3>
+  <p>Dial AI PR volume multiplier M, AI scanner false-positive rate fp, and deterministic test-cage coverage c. Watch human review queue utilization blow past 100% under the Faros + Semgrep regime until deterministic cages absorb routine checks.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <ol>
+    <li><strong>What changed:</strong> AI-native review pipelines split verification into deterministic low-noise gates (SAST/SCA + locked tests), targeted adversarial AI critique filtered by evidence, and active human comprehension checks (`explain-diff`) instead of raw blocking LLM scanners.</li>
+    <li><strong>Why it helps:</strong> Removing 80%+ false-alarm noise from the blocking path prevents alert fatigue, shrinking diffs relieves human queue congestion, and behavioral walkthrough quizzes expose uncomprehended side effects before merge.</li>
+    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> It confronts the incentive_or_proxy_gap directly: neat AI syntax and noisy proxy scanners create an illusion of safety that collapses under production incidents unless verified by deterministic rules and genuine human ownership.</li>
+    <li><strong>Simple picture:</strong> A smoke alarm that catches real fires early yet screams five times a day over burnt toast gets unplugged by the whole house—and a factory that doubles assembly speed without adding inspectors ends up shipping unchecked boxes.</li>
+    <li><strong>Disproof / plateau test:</strong> If uncalibrated LLM security scanners ran deterministically with under 5% false positives and doubling AI PR volume did not increase human review wait times or escaped defects, verification and understanding would not be the bottleneck.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">queue</span><span class="chip">alarms</span><span class="chip">skim</span><span class="chip">proof</span><span class="chip">trust</span></div>
+  <p><strong>Plain answer:</strong> Sending twice as many changes into the same review queue makes work pile up. Noisy AI security tools raise too many false alarms, which breaks trust and pushes tired people to skim neat diffs. Steady rule checks and short proof quizzes keep real flaws from slipping through.</p>
+  <p><strong>What flips the answer:</strong> If a change is isolated behind complete automated checks that prove every real behavior, humans do not need to read every line by hand.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> An airport security checkpoint doubles the number of bags arriving per minute while setting the X-ray scanner so sensitively that four out of five bags trigger a false beep; lines stall and guards start waving bags through.</p>
+  <p><strong>What the analogy does not preserve:</strong> An X-ray machine beeps consistently on the same object, whereas an LLM reviewer is non-deterministic and can flag different lines on identical code across reruns.</p>
+  <p><strong>Transfer puzzle:</strong> A team adopts coding agents (PR volume doubles) and adds an LLM PR-blocker for security. Within two weeks PR merge time doubles, 80% of security alerts are false positives, and engineers start adding bypass flags. How should they rebuild the gate?</p>
+  <ul>
+    <li><strong>Strong:</strong> Moves deterministic SAST/SCA and locked tests to the blocking CI gate, downgrades non-deterministic LLM review to evidence-gated advisory triage, enforces smaller atomic diffs, and adds an explain-diff comprehension check for high-risk patches.</li>
+    <li><strong>Partial:</strong> Makes the LLM scanner non-blocking to stop bypasses, but misses deterministic baseline gates or review-queue congestion from oversized diffs.</li>
+    <li><strong>Misconception:</strong> Assumes telling the LLM scanner to &#x27;be stricter&#x27; will eliminate non-determinism and false positives.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Faros Review-Time Paradox</code></td><td>Double the changes entering a fixed human review queue</td><td>Empirical finding (+98% merged PRs, +91% PR review time) quantifying human review congestion under high AI adoption.</td></tr><tr><td><code>Semgrep 82–86% AI False-Positive Noise Floor</code></td><td>Four out of five security alarms being false on real code</td><td>11-repo study finding 46 real flaws alongside 82–86% false positives and non-determinism, motivating hybrid deterministic SAST + evidence-gated LLM triage.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/ai-security-scanning-false-positive-trap.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/ai-security-scanning-false-positive-trap.json</code></a> — Pins Semgrep&#x27;s 11-repo study and SAST/SCA vs. LLM triage boundary.</li><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/verifier_selection_gap.json" target="_blank" rel="noopener"><code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/verifier_selection_gap.json</code></a> — Connects noisy code-review proxies to the general verifier selection gap.</li></ul>
+  <p><strong>Scope limits:</strong> Semgrep (11 repos, 46 flaws, 82–86% FP) and Faros (+98% PRs, +91% review time) figures come from CS146S public study citations; queue saturation dynamics are demonstrated in Lab 7.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — CS146S Weeks 6-7 studies: Faros (+98% merged PRs, +91% PR review time) and Semgrep (46 real flaws at 82-86% FP rate &amp; non-determinism across 11 OSS repos).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>
