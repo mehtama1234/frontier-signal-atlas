@@ -104,6 +104,15 @@ def main() -> int:
             if visible_cards == 0 or visible_cards == 80:
                 errors.append(f"index.html: limit filter produced unexpected visible count {visible_cards}")
 
+            # 5. Opportunities Zero-GPU Prototype Benchmarks
+            page.goto(f"{base}/opportunities.html", wait_until="networkidle")
+            bet_svgs = page.locator(".bet-bench svg").count()
+            if bet_svgs < 10:
+                errors.append(f"opportunities.html: expected >= 10 bet benchmark SVGs, got {bet_svgs}")
+            proceed_badges = page.locator(".verdict-PROCEED").count()
+            if proceed_badges < 1:
+                errors.append("opportunities.html: expected at least 1 PROCEED verdict badge")
+
             browser.close()
     finally:
         httpd.shutdown()
@@ -112,7 +121,7 @@ def main() -> int:
         for e in errors:
             print(f"E2E ERROR: {e}", file=sys.stderr)
         return 1
-    print(f"e2e_site: {len(HUB_PAGES)} pages verified at desktop+mobile, 19/19 Zero-GPU labs + Workbench + Studio + filters interactive (0 errors)")
+    print(f"e2e_site: {len(HUB_PAGES)} pages verified at desktop+mobile, 19/19 Zero-GPU labs + 10 bet benchmarks + Workbench + Studio + filters interactive (0 errors)")
     return 0
 
 

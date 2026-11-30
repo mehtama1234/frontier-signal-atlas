@@ -123,6 +123,15 @@ button.btn { border-radius: 6px; }
 .chip { display: inline-block; font-size: 0.74rem; padding: 0.2rem 0.55rem; border-radius: 4px; background: var(--sand); color: var(--ink); }
 .chip.limit { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
 .chip.maturity { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.bet-bench { margin: 0.9rem 0; padding: 0.85rem 1rem; background: #fbf8f3; border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 6px; }
+.bet-bench.verdict-card-WATCH { border-left-color: var(--amber); }
+.bet-bench.verdict-card-KILL { border-left-color: var(--accent); }
+.bet-bench-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.82rem; }
+.verdict-badge { display: inline-block; padding: 0.16rem 0.55rem; border-radius: 4px; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.04em; text-transform: uppercase; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.verdict-PROCEED { background: var(--teal-soft); color: var(--teal); }
+.verdict-WATCH { background: var(--amber-soft); color: var(--amber); }
+.verdict-KILL { background: var(--accent-soft); color: var(--accent); }
+.bet-bench svg { width: 100%; max-width: 640px; height: auto; display: block; margin-top: 0.55rem; }
 .chip.warn { background: var(--amber-soft); color: var(--amber); font-weight: 600; }
 .lens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin: 0.9rem 0; }
 .lens { background: var(--cream); border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem 1rem; }
@@ -466,10 +475,43 @@ document.querySelectorAll('#mat-filters .pill').forEach(btn => {
     return shell("Watchlist & Signal Ledger", "watchlist", hero, main, depth=0)
 
 
-def build_opportunities(bets: list[dict], trends: dict[str, dict]) -> str:
+def _render_bet_svg(bars: list[dict]) -> str:
+    row_h = 30
+    pad_y = 8
+    label_w = 215
+    bar_max = 260
+    height = pad_y * 2 + len(bars) * row_h
+    max_val = max((float(b["value"]) for b in bars), default=1.0) or 1.0
+    parts = [f'<svg viewBox="0 0 640 {height}" role="img" aria-label="Zero-GPU prototype benchmark comparison">']
+    for idx, b in enumerate(bars):
+        y = pad_y + idx * row_h
+        val = max(0.0, float(b["value"]))
+        w = max(6.0, (val / max_val) * bar_max)
+        fill = "#1f5f5b" if b.get("highlight") else "#b54524"
+        parts.append(
+            f'<text x="{label_w - 8}" y="{y + 16}" text-anchor="end" font-size="11.5" '
+            f'font-family="-apple-system,BlinkMacSystemFont,sans-serif" fill="#2c241e">{esc(b["label"])}</text>'
+        )
+        parts.append(
+            f'<rect x="{label_w}" y="{y + 4}" width="{w:.1f}" height="16" rx="3" fill="{fill}" opacity="0.9"/>'
+        )
+        parts.append(
+            f'<text x="{label_w + w + 8:.1f}" y="{y + 16}" font-size="11.5" font-weight="600" '
+            f'font-family="-apple-system,BlinkMacSystemFont,sans-serif" fill="#2c241e">{esc(b["display"])}</text>'
+        )
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: dict | None = None) -> str:
+    bet_results = bet_results or {}
+    by_slug_res = bet_results.get("by_slug", {})
+    verdicts = bet_results.get("verdicts", {})
+    bench_count = bet_results.get("benchmark_count", len(by_slug_res))
+
     hero = f"""<p class="eyebrow">White-Space Collision Radar</p>
 <h1>6×6 Fundamental-Limit Collisions &amp; Bet Memos ({len(bets)} Bets)</h1>
-<p class="lede">Where two fundamental limits collide across your 10 course repos, conventional single-field teams miss the interaction. Each bet memo defines the bounding course theorems, a 2-week prototype, and explicit kill criteria.</p>"""
+<p class="lede">Where two fundamental limits collide across your 27 course repos, conventional single-field teams miss the interaction. Each bet memo defines the bounding course theorems, a 2-week prototype, and explicit kill criteria.</p>"""
 
     lim_keys = list(LIMIT_LABELS.keys())
     pair_map: dict[tuple[str, str], list[dict]] = defaultdict(list)
@@ -492,6 +534,23 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict]) -> str:
                 tds.append('<td style="color:#998b7d">open</td>')
         matrix_rows.append("<tr>" + "".join(tds) + "</tr>")
 
+    scoreboard_html = ""
+    if bench_count:
+        n_proceed = verdicts.get("PROCEED", 0)
+        n_watch = verdicts.get("WATCH", 0)
+        n_kill = verdicts.get("KILL", 0)
+        scoreboard_html = f"""<section class="panel" id="benchmark-scoreboard">
+  <p class="eyebrow">Executable Prototype Verification · <code>experiments/run_bets.py</code></p>
+  <h2>Zero-GPU Prototype Benchmark Scoreboard</h2>
+  <p>Pure-Python deterministic simulations stress-testing {bench_count} of {len(bets)} Collision Bet Memos directly against their stated kill criteria.</p>
+  <div class="chips">
+    <span class="chip"><strong>{bench_count} / {len(bets)}</strong> bets benchmarked</span>
+    <span class="verdict-badge verdict-PROCEED">PROCEED: {n_proceed}</span>
+    <span class="verdict-badge verdict-WATCH">WATCH: {n_watch}</span>
+    <span class="verdict-badge verdict-KILL">KILL: {n_kill}</span>
+  </div>
+</section>"""
+
     bet_cards = []
     for b in bets:
         bounds = "".join(
@@ -503,6 +562,20 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict]) -> str:
             for slug in b["related_trends"]
             if slug in trends
         )
+        res = by_slug_res.get(b["slug"])
+        bench_html = ""
+        if res:
+            v = res["verdict"]
+            svg = _render_bet_svg(res.get("bars", []))
+            bench_html = f"""<div class="bet-bench verdict-card-{esc(v)}">
+    <div class="bet-bench-head">
+      <strong>Zero-GPU Prototype Benchmark</strong>
+      <span class="verdict-badge verdict-{esc(v)}">{esc(v)}</span>
+    </div>
+    <p style="margin:0.25rem 0">{esc(res['summary'])}</p>
+    <p style="margin:0.25rem 0;font-size:0.88rem"><strong>Kill-criteria check:</strong> {esc(res['kill_check'])}</p>
+    {svg}
+  </div>"""
         bet_cards.append(f"""<article class="panel" id="{esc(b['slug'])}">
   <p class="eyebrow">Collision Bet · <code>{esc(b['colliding_limits'][0])}</code> × <code>{esc(b['colliding_limits'][1])}</code> · <code>{esc(b['review_status'])}</code></p>
   <h3>{esc(b['title'])}</h3>
@@ -512,10 +585,11 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict]) -> str:
   <ul>{bounds}</ul>
   <p><strong>2-Week Falsifiable Prototype:</strong> {esc(b['two_week_prototype'])}</p>
   <p><strong>Kill Criteria:</strong> {esc(b['kill_criteria'])}</p>
+  {bench_html}
   <div class="chips">{tlinks}</div>
 </article>""")
 
-    main = f'<h2>6×6 Limit-Collision Matrix</h2><div class="table-wrap"><table><thead>{header}</thead><tbody>{"".join(matrix_rows)}</tbody></table></div><h2>Research &amp; Product Bet Memos</h2>{"".join(bet_cards)}'
+    main = f'{scoreboard_html}<h2>6×6 Limit-Collision Matrix</h2><div class="table-wrap"><table><thead>{header}</thead><tbody>{"".join(matrix_rows)}</tbody></table></div><h2>Research &amp; Product Bet Memos</h2>{"".join(bet_cards)}'
     return shell("Collision Bets", "opportunities", hero, main, depth=0)
 
 
@@ -749,6 +823,8 @@ def main() -> int:
     signal_data = json.loads((ROOT / "data" / "signal-ledger.json").read_text(encoding="utf-8"))
     review_ledger = json.loads((ROOT / "data" / "review-ledger.json").read_text(encoding="utf-8"))
     bets = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(BETS_DIR.glob("*.json"))]
+    bet_results_path = ROOT / "data" / "bet-results.json"
+    bet_results = json.loads(bet_results_path.read_text(encoding="utf-8")) if bet_results_path.exists() else {}
 
     trends: dict[str, dict] = {}
     for theme in taxonomy["themes"]:
@@ -770,7 +846,7 @@ def main() -> int:
     (SITE / "labs.html").write_text(build_labs_page(), encoding="utf-8")
     (SITE / "workbench.html").write_text(build_workbench(taxonomy, trends, review_ledger), encoding="utf-8")
     (SITE / "watchlist.html").write_text(build_watchlist(taxonomy, trends, signal_data), encoding="utf-8")
-    (SITE / "opportunities.html").write_text(build_opportunities(bets, trends), encoding="utf-8")
+    (SITE / "opportunities.html").write_text(build_opportunities(bets, trends, bet_results), encoding="utf-8")
     (SITE / "digest.html").write_text(build_digest(taxonomy, trends, signal_data, review_ledger, bets), encoding="utf-8")
     (SITE / "course-bridge.html").write_text(build_course_bridge(graph), encoding="utf-8")
     (SITE / "studio.html").write_text(build_studio_page(taxonomy, trends, graph, shell), encoding="utf-8")

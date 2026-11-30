@@ -21,6 +21,7 @@ def main() -> int:
         run(["python3", "scripts/review_ledger.py", "validate"])
         run(["python3", "scripts/bet_gate.py", "validate-all"])
         run(["python3", "scripts/bet_gate.py", "render-all"])
+        run(["python3", "experiments/run_bets.py"])
         run(["python3", "scripts/build_site.py"])
         run(["python3", "scripts/validate_site.py"])
     except subprocess.CalledProcessError as exc:

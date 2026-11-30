@@ -95,6 +95,15 @@ button.btn { border-radius: 6px; }
 .chip { display: inline-block; font-size: 0.74rem; padding: 0.2rem 0.55rem; border-radius: 4px; background: var(--sand); color: var(--ink); }
 .chip.limit { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
 .chip.maturity { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.bet-bench { margin: 0.9rem 0; padding: 0.85rem 1rem; background: #fbf8f3; border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 6px; }
+.bet-bench.verdict-card-WATCH { border-left-color: var(--amber); }
+.bet-bench.verdict-card-KILL { border-left-color: var(--accent); }
+.bet-bench-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.82rem; }
+.verdict-badge { display: inline-block; padding: 0.16rem 0.55rem; border-radius: 4px; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.04em; text-transform: uppercase; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.verdict-PROCEED { background: var(--teal-soft); color: var(--teal); }
+.verdict-WATCH { background: var(--amber-soft); color: var(--amber); }
+.verdict-KILL { background: var(--accent-soft); color: var(--accent); }
+.bet-bench svg { width: 100%; max-width: 640px; height: auto; display: block; margin-top: 0.55rem; }
 .chip.warn { background: var(--amber-soft); color: var(--amber); font-weight: 600; }
 .lens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin: 0.9rem 0; }
 .lens { background: var(--cream); border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem 1rem; }

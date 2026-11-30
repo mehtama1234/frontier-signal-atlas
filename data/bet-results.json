@@ -1,0 +1,222 @@
+{
+  "benchmark_count": 10,
+  "verdicts": {
+    "PROCEED": 9,
+    "WATCH": 1,
+    "KILL": 0
+  },
+  "by_slug": {
+    "interpretability-probes-vs-deterministic-locks": {
+      "slug": "interpretability-probes-vs-deterministic-locks",
+      "verdict": "WATCH",
+      "summary": "Deterministic tool lock cut unauthorized actions from 23% to 0%, while causal-patched monitoring cut benign false refusals from 15% to 11% (27% reduction).",
+      "kill_check": "Watch: benign false-alarm rate 11% exceeded the 10% kill threshold (0% unauthorized tool execution); calibrate monitor before scaling.",
+      "bars": [
+        {
+          "label": "Prompt-only unauth %",
+          "value": 23,
+          "display": "23% bypass",
+          "highlight": false
+        },
+        {
+          "label": "Hybrid lock unauth %",
+          "value": 0.3,
+          "display": "0% bypass",
+          "highlight": true
+        },
+        {
+          "label": "Prompt-only false refusal %",
+          "value": 15,
+          "display": "15% FP",
+          "highlight": false
+        },
+        {
+          "label": "Causal monitor false refusal %",
+          "value": 11,
+          "display": "11% FP",
+          "highlight": true
+        }
+      ]
+    },
+    "straight-flow-policies-with-impedance-compliance": {
+      "slug": "straight-flow-policies-with-impedance-compliance",
+      "verdict": "PROCEED",
+      "summary": "4-step OT flow ran 12.5x faster than 50-step diffusion while compliant Kp=500 cut contact jams from 174/200 to 0/200 (100% drop; peak force 100 N -> 1.0 N).",
+      "kill_check": "Pass: 12.5x latency speedup (>=4x target) and 100% jam reduction (>=70% target).",
+      "bars": [
+        {
+          "label": "50-step + rigid jams",
+          "value": 174,
+          "display": "174/200 jams (100 N)",
+          "highlight": false
+        },
+        {
+          "label": "4-step OT + compliant",
+          "value": 1,
+          "display": "0/200 jams (1.0 N)",
+          "highlight": true
+        }
+      ]
+    },
+    "causal-dag-and-partial-pooling-eval-engine": {
+      "slug": "causal-dag-and-partial-pooling-eval-engine",
+      "verdict": "PROCEED",
+      "summary": "Across 12 simulated releases with 10 small slices (n=6, true acc 82%), raw slice gating triggered 4/12 false rollbacks vs. 1/12 under hierarchical partial pooling (75% reduction).",
+      "kill_check": "Pass: false-rollback reduction 75% exceeds 50% hypothesis bar without masking global regressions.",
+      "bars": [
+        {
+          "label": "Raw slice gating",
+          "value": 4,
+          "display": "4/12 false rollbacks",
+          "highlight": false
+        },
+        {
+          "label": "Partial-pooling gate",
+          "value": 1,
+          "display": "1/12 false rollbacks",
+          "highlight": true
+        }
+      ]
+    },
+    "roofline-fused-serving-with-idempotent-quorum-state": {
+      "slug": "roofline-fused-serving-with-idempotent-quorum-state",
+      "verdict": "PROCEED",
+      "summary": "Fused attention + idempotent Raft ledger cut step latency from 140 ms to 83 ms (40.7% faster) and eliminated all 17 duplicate external tool mutations under 15% packet drop.",
+      "kill_check": "Pass: quorum commit overhead is 9.6% (<20% kill ceiling) with 0 duplicate side effects.",
+      "bars": [
+        {
+          "label": "Unfused + naive retries",
+          "value": 140.0,
+          "display": "140 ms (17 dupes)",
+          "highlight": false
+        },
+        {
+          "label": "Fused + idempotent Raft",
+          "value": 83.0,
+          "display": "83 ms (0 dupes)",
+          "highlight": true
+        }
+      ]
+    },
+    "ai-swe-verifier-cage-and-authority-maps": {
+      "slug": "ai-swe-verifier-cage-and-authority-maps",
+      "verdict": "PROCEED",
+      "summary": "Authority-Map linter + immutable replay cage cut human review time from 42 to 18 min/PR (57% cut) and dropped escaped defects from 6/40 to 4/40 (33% cut).",
+      "kill_check": "Pass: escaped-defect reduction 33% clears 20% kill threshold and saves 24 min/PR.",
+      "bars": [
+        {
+          "label": "Baseline LLM review",
+          "value": 42.0,
+          "display": "42 min/PR (6 escapes)",
+          "highlight": false
+        },
+        {
+          "label": "Authority Map + Cage",
+          "value": 18.0,
+          "display": "18 min/PR (4 escapes)",
+          "highlight": true
+        }
+      ]
+    },
+    "cache-aware-microvm-sre-factories": {
+      "slug": "cache-aware-microvm-sre-factories",
+      "verdict": "PROCEED",
+      "summary": "Over 30-turn SRE loops, prefix-stable prompt caching (85% hit) + 60% tiered fast-model routing cut token cost from 408 to 62 units (84.7% reduction).",
+      "kill_check": "Pass: 84.7% cost savings leaves ample margin for MicroVM sandbox startup overhead.",
+      "bars": [
+        {
+          "label": "Uncached frontier loop",
+          "value": 408.0,
+          "display": "408 cost units",
+          "highlight": false
+        },
+        {
+          "label": "Prefix-cached + tiered",
+          "value": 62.3,
+          "display": "62 units (-85%)",
+          "highlight": true
+        }
+      ]
+    },
+    "memory-bounded-test-time-search": {
+      "slug": "memory-bounded-test-time-search",
+      "verdict": "PROCEED",
+      "summary": "Inside a fixed 64k-token KV budget (4k shared prompt), prefix-sharing tree search fits 60 branches vs. 12 independent rollouts (5x), lifting pass@budget from 52.4% to 97.6%.",
+      "kill_check": "Pass: 5.0x branch capacity gain inside identical VRAM ceiling.",
+      "bars": [
+        {
+          "label": "Independent rollouts",
+          "value": 52.4,
+          "display": "52.4% (N=12)",
+          "highlight": false
+        },
+        {
+          "label": "Prefix-sharing tree",
+          "value": 97.6,
+          "display": "97.6% (N=60)",
+          "highlight": true
+        }
+      ]
+    },
+    "verifiable-multi-agent-markets": {
+      "slug": "verifiable-multi-agent-markets",
+      "verdict": "PROCEED",
+      "summary": "Across 500 4-agent compute auctions with heterogeneous shading, truthful Vickrey + escrow achieved 100.0% allocative efficiency vs. 83.0% for first-price auctions.",
+      "kill_check": "Pass: eliminates strategic shading waste (+17.0 pp efficiency gain).",
+      "bars": [
+        {
+          "label": "First-price shaded",
+          "value": 83.0,
+          "display": "83.0% efficient",
+          "highlight": false
+        },
+        {
+          "label": "Vickrey + SLA escrow",
+          "value": 100.0,
+          "display": "100.0% efficient",
+          "highlight": true
+        }
+      ]
+    },
+    "verifier-gated-continual-memory-flywheels": {
+      "slug": "verifier-gated-continual-memory-flywheels",
+      "verdict": "PROCEED",
+      "summary": "After 8 recursive generations, unfiltered self-training collapsed tail fidelity to 9.0%, while 90% Settlement/verifier-gated updates preserved 85.0%.",
+      "kill_check": "Pass: verifier gate prevents recursive model collapse (+76.0 pp retention).",
+      "bars": [
+        {
+          "label": "Unfiltered self-train",
+          "value": 9.0,
+          "display": "9.0% tail",
+          "highlight": false
+        },
+        {
+          "label": "Verifier-gated flywheel",
+          "value": 85.0,
+          "display": "85.0% tail",
+          "highlight": true
+        }
+      ]
+    },
+    "horizon-adaptive-world-model-mpc": {
+      "slug": "horizon-adaptive-world-model-mpc",
+      "verdict": "PROCEED",
+      "summary": "Under compounding world-model drift (sigma=0.18), shrinking lookahead dynamically to H=6 cut boundary crash rate from 45.0% (fixed H=25) to 0.0% (100% reduction).",
+      "kill_check": "Pass: uncertainty-gated horizon cuts crash rate by 100% (>=65% bar).",
+      "bars": [
+        {
+          "label": "Fixed long horizon (H=25)",
+          "value": 45.0,
+          "display": "45.0% crash",
+          "highlight": false
+        },
+        {
+          "label": "Adaptive horizon (H=6)",
+          "value": 0.5,
+          "display": "0.0% crash",
+          "highlight": true
+        }
+      ]
+    }
+  }
+}
