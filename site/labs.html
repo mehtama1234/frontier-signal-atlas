@@ -77,6 +77,62 @@
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
+</section>
+<section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 9 · Quantization Bit-Width vs. HBM Speedup & Outlier Error</h3>
+  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HBM bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+<section class="panel lab-box" id="lab-wm-rollout" data-lab="lab-wm-rollout">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 10 · World-Model Rollout Horizon vs. Physics Anchoring</h3>
+  <p>Dial rollout horizon H and physics-anchor frequency f. Watch unanchored video/world-model trajectories diverge quadratically while periodic real/physics grounding keeps trajectory error bounded.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+<section class="panel lab-box" id="lab-wm-economics" data-lab="lab-wm-economics">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 11 · World-Model Sim Cost vs. Physical Fleet Economics</h3>
+  <p>Dial sim-to-real transfer gap g and GPU sim-hour cost. Compare total validation cost per verified edge-case mile between pure physical fleets and hybrid sim + real verification.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+<section class="panel lab-box" id="lab-agent-trust" data-lab="lab-agent-trust">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 12 · Multi-Step Agent Horizon Reliability & Safety-Gate Recall</h3>
+  <p>Dial task steps K, per-step success p, and deterministic safety-gate recall r. Watch end-to-end reliability decay as p^K while high-recall boundary gates bound catastrophic failure rates.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+<section class="panel lab-box" id="lab-disagg-serving" data-lab="lab-disagg-serving">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 13 · Colocated vs. Disaggregated Prefill/Decode Goodput</h3>
+  <p>Dial prompt length L and interconnect bandwidth B. Watch colocated P99 decode latency stall under long prompts while disaggregated pools (DistServe/Mooncake) stay smooth once B clears KV-transfer cost.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+<section class="panel lab-box" id="lab-wetlab-funnel" data-lab="lab-wetlab-funnel">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 14 · AI Science Generation vs. DFT & Wet-Lab Synthesis Funnel</h3>
+  <p>Dial AI candidate batch N, DFT stability pass rate d, and physical synthesizability s. Watch 10,000 virtual candidates narrow to a handful of verified lab hits—showing why active negative-label filtering dominates.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+<section class="panel lab-box" id="lab-synthetic-collapse" data-lab="lab-synthetic-collapse">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 15 · Recursive Model Collapse vs. Settlement / Verifier-Filtered Flywheel</h3>
+  <p>Dial generation rounds G and external verifier / Settlement gate strength v. Watch unfiltered self-training lose tail fidelity (Shumailov/KAUST TTT drift) while verifier-gated updates preserve real accuracy.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section></main>
   <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
   <script src="labs.js"></script>

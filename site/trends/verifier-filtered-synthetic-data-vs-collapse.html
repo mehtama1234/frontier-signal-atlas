@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory · Sample Support · deploying</p>
+<h1>Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse</h1>
+<p class="lede">Why does training an AI on its own raw answers make it worse over time, while training on checked synthetic answers can make it smarter?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Shumailov et al. (Nature, 2024) proved that recursively training generative models on unfiltered self-generated outputs erases tail diversity and causes model collapse; 2026 follow-ups (TTCS arXiv:2601.22628) show external verification or curriculum filtering is required to sustain self-improvement.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier labs (DeepSeek-R1, GigaChat 4, OpenAI/Anthropic coding/math pipelines) generate massive synthetic reasoning traces, but strictly filter them through executable unit tests, proof checkers, or real-data mixtures.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprises building internal data flywheels from unverified chatbot logs suffer rapid quality decay and tone flattening, whereas teams gating synthetic examples with deterministic verifiers or human-audited anchors see steady domain gains.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Synthetic data is neither magic nor doomed: the decisive boundary is whether an external ground-truth verifier injects fresh information on each cycle—without it, recursive self-training strictly loses tail support.</p>
+</section>
+
+<section class="panel lab-box" id="lab-synthetic-collapse" data-lab="lab-synthetic-collapse">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 15 · Recursive Model Collapse vs. Settlement / Verifier-Filtered Flywheel</h3>
+  <p>Dial generation rounds G and external verifier / Settlement gate strength v. Watch unfiltered self-training lose tail fidelity (Shumailov/KAUST TTT drift) while verifier-gated updates preserve real accuracy.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Sample Support)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Training pipelines shifted from scraping raw web text or naively reusing model outputs to verifier-filtered synthetic flywheels (keeping only synthetic traces that pass compilers, unit tests, math checkers, or real-data anchors).</li>
+    <li><strong>Why it helps:</strong> Unfiltered self-generated outputs drop rare edge cases and amplify errors every generation, whereas an external verifier discards wrong traces and preserves valid hard solutions that enrich the training set.</li>
+    <li><strong>Why that matters (sample_support):</strong> It navigates the sample_support and information limits: a closed loop with no external signal obeys data-processing decay (collapse), while an external verifier injects true correctness information.</li>
+    <li><strong>Simple picture:</strong> Photocopying a photocopy ten times turns text into unreadable gray mush, whereas re-typing each page and checking every word against an original dictionary keeps it crisp.</li>
+    <li><strong>Disproof / plateau test:</strong> If recursively training on 100% unfiltered self-generated text with zero real-data retention or external verifiers preserved tail accuracy over 10 generations, model collapse would not constrain synthetic flywheels.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">copy</span><span class="chip">rare</span><span class="chip">check</span><span class="chip">keep</span><span class="chip">fresh</span></div>
+  <p><strong>Plain answer:</strong> When a model trains on its own raw outputs, it slowly drops rare cases like a copy of a copy fading to gray. Adding a strict outside check that lets you keep only proven right answers—mixed with fresh real data—turns synthetic practice into real skill.</p>
+  <p><strong>What flips the answer:</strong> In open-ended writing or taste tasks with no strict outside check, synthetic loops still drift toward bland, repetitive answers unless anchored by real human examples.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A chess player improves by playing thousands of practice games against themselves because the rules of checkmate give an exact outside verdict, whereas a painter copying only their own sketches grows narrower.</p>
+  <p><strong>What the analogy does not preserve:</strong> Chess has a complete, un-gameable rulebook, whereas real-world software or business verifiers are partial proxies that can still narrow style diversity even when functional checks pass.</p>
+  <p><strong>Transfer puzzle:</strong> A support-automation company fine-tunes its model every quarter on its own previous quarter&#x27;s auto-generated chat replies with no human audit or resolution check. By quarter four, replies become repetitive and miss unusual billing cases. Explain why and how to fix it.</p>
+  <ul>
+    <li><strong>Strong:</strong> Diagnoses recursive model collapse (erasing rare billing tail cases due to zero external ground-truth signal), and recommends anchoring every retrain with fresh human-resolved tickets plus gating synthetic examples on verified customer-resolution outcomes.</li>
+    <li><strong>Partial:</strong> Suggests mixing in more real human tickets, but misses adding an external verification gate on synthetic data.</li>
+    <li><strong>Misconception:</strong> Assumes generating 10× more synthetic chat logs each quarter will restore rare billing-case coverage.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Model Collapse (Shumailov et al., Nature 2024)</code></td><td>Fading rare cases from training on unchecked copies of copies</td><td>Demonstrates inevitable tail-loss when recursive training lacks real data or external verification.</td></tr><tr><td><code>Verifier-Filtered Synthetic Flywheel (RLVR / TTCS)</code></td><td>Keeping only synthetic traces that pass a strict outside check</td><td>Sustains improvement in verifiable domains like code, math, and formal proofs.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins Shumailov et al. (Nature 2024) and TTCS (arXiv:2601.22628, Oct 2026).</li><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/repeated_sampling_coverage.json" target="_blank" rel="noopener"><code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/repeated_sampling_coverage.json</code></a> — Grounds how search + verification converts candidate coverage into training signal.</li></ul>
+  <p><strong>Scope limits:</strong> Verifier-filtered gains are strongest in executable/formal domains; open-ended creative domains still require fresh human data to avoid diversity collapse.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse pinned to data/frontier-sources-2026.md.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

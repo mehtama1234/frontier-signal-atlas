@@ -1,0 +1,82 @@
+{
+  "id": "trend:biomolecular-structure-and-de-novo-protein-design",
+  "slug": "biomolecular-structure-and-de-novo-protein-design",
+  "theme_id": "ai_for_science_bio_and_materials",
+  "title": "Biomolecular Structure Prediction & De Novo Protein Design",
+  "maturity": "inflecting",
+  "source_repo": "frontier-signal-atlas",
+  "source_path": "data/frontier-sources-2026.md",
+  "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+  "inspection_scope": "selected_sections_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Structural-biology models progressed from single-chain folding (AlphaFold 2) to all-atom biomolecular complexes (AlphaFold 3, RoseTTAFold All-Atom, open-source Boltz-1/2), modeling proteins, DNA/RNA, and small-molecule ligands together.",
+    "industrial_lab_signal": "Labs combine diffusion structure generators (RFdiffusion, AlphaFold 3) with inverse-folding models to propose thousands of de novo binders in silico, while open weights (Boltz-1/2) democratize academic and biotech iteration.",
+    "industry_signal": "Pharma and biotech pipelines discover that high in-silico structure confidence does not guarantee real wet-lab binding affinity, solubility, immunogenicity, or clinical safety—keeping physical assays and clinical trials as the true gate.",
+    "gap_diagnosis": "Predicting a static 3D crystal-like pose became cheap, yet real drug discovery lives in dynamic water-filled cells where off-target toxicity, expression yield, and sparse experimental binding data limit transfer."
+  },
+  "why_ladder": {
+    "what_changed": "Computational biology shifted from rigid physics docking and single-protein folding to unified all-atom diffusion models (AlphaFold 3, Boltz-1/2) that jointly predict protein, nucleic-acid, and small-molecule complexes.",
+    "why_it_helps": "Joint all-atom modeling narrows millions of candidate molecules down to a focused shortlist of plausible binders in hours instead of years of blind high-throughput screening.",
+    "why_that_matters": "It addresses the sample_support limit of exploring vast chemical/sequence space, though physical wet-lab assays remain mandatory because training data over-represents crystallized static structures rather than messy living biology.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "A locksmith uses a 3D scanner to design 50 plausible key blanks overnight instead of carving 100,000 by hand, yet still has to walk to the real door and turn each key in the lock.",
+    "disproof_test": "If in-silico structure confidence scores predicted real wet-lab binding affinity, expression, and human toxicity with >95% precision without physical assays, wet-lab screening bottlenecks would disappear."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "If AI can now predict the 3D shape of almost any protein and drug pair, why do new medicines still take years to test in real labs?",
+      "everyday_words": [
+        "shape",
+        "still",
+        "living",
+        "test",
+        "shortlist"
+      ],
+      "layer_1_plain_answer": "AI gives scientists a sharp shortlist by predicting how a drug and protein fit together in a still snapshot. Yet living bodies move, fold, and react in ways still snapshots do not capture. Every promising design still must pass real lab tests for safety and true effect.",
+      "answer_changing_condition": "For narrow, well-characterized binder targets where lab assays run fast in parallel, AI shortlists already cut early discovery from years to months."
+    },
+    "layer_2": {
+      "familiar_situation": "A wind-tunnel CAD drawing shows that a new bicycle frame looks aerodynamic, yet riders still have to test it on rough roads to see if the welds crack or the handling wobbles.",
+      "what_analogy_does_not_preserve": "Bicycle physics obeys simple known equations, whereas living cells involve thousands of interacting proteins, membranes, and immune reactions that are only partially observed in structural databases.",
+      "transfer": {
+        "prompt": "A biotech startup generates 5,000 de novo protein binders with high AlphaFold 3 confidence scores and skips early wet-lab stability assays to jump straight to expensive animal studies. What failure mode are they risking?",
+        "rubric": {
+          "strong": "Explains that static in-silico structure confidence is an incomplete proxy for expression yield, folding stability, real binding affinity, and toxicity in living systems (sample_support bias toward crystallized PDB structures), so fast wet-lab triage assays remain essential.",
+          "partial": "Notes that computer models can be wrong and recommends lab testing first, but misses the static-snapshot vs. dynamic-biology proxy gap.",
+          "misconception": "Assumes high structure-prediction confidence guarantees a safe, effective therapeutic."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "All-Atom Biomolecular Diffusion (AlphaFold 3 / Boltz-1)",
+          "plain_anchor": "Predicting 3D snapshots of proteins, DNA, and drugs together",
+          "role": "Expands computational design from single-protein folding to multi-molecule complexes."
+        },
+        {
+          "term": "In-Silico vs. Wet-Lab Yield Gap",
+          "plain_anchor": "Shortlist looks good on screen yet fails real lab tests",
+          "role": "Reflects sparse negative experimental data and dynamic cellular effects missing from static crystal databases."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "frontier-signal-atlas",
+          "path": "data/frontier-sources-2026.md",
+          "why": "Pins AlphaFold 3, RoseTTAFold All-Atom, and Boltz-1/2 progression."
+        },
+        {
+          "repo": "ammi-geometric-deep-learning-2022",
+          "path": "analysis/lectures/session-03.md",
+          "why": "Grounds 3D SE(3) geometric symmetry priors in molecular models."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Covers structural-biology and binder-design trends; clinical trial success rates remain governed by multi-year human safety and efficacy endpoints."
+      }
+    }
+  }
+}

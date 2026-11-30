@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Continual Learning, Test-Time Training &amp; Episodic Agent Memory · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory · Feedback / Delay · emerging</p>
+<h1>Continual Learning, Test-Time Training &amp; Episodic Agent Memory</h1>
+<p class="lede">Why can letting an AI save every lesson from its own work into permanent memory make it get worse over time?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>KAUST&#x27;s Oct 2026 study (arXiv:2610.05076) proved that retaining self-generated weight updates during Test-Time Training (TTT-E2E at 125M–3B and Adam on Qwen3-4B over 128K streams) worsens real-text prediction by up to 3.01 nats—while validating candidate states on independent real text (&#x27;Settlement&#x27;) cuts damage by &gt;98% (&lt;= 0.07 nats).</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Agent platforms split memory into external structured stores (episodic/procedural memory, skills, AGENTS.md) versus experimental fast-weight Test-Time Training (TTT/TTRL) that updates parameters on the fly.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production teams find unconstrained &#x27;auto-learning agent memory&#x27; quickly fills with stale assumptions and user-specific quirks that poison future sessions, pushing them toward explicit write-gates, TTL decay, and human-reviewed skill promotion.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Both fast-weight TTT and external agent memory hit the exact same Ouroboros feedback trap: writing unverified self-generated states back into persistent memory degrades future generalization unless gated by an independent external check.</p>
+</section>
+
+<section class="panel lab-box" id="lab-synthetic-collapse" data-lab="lab-synthetic-collapse">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 15 · Recursive Model Collapse vs. Settlement / Verifier-Filtered Flywheel</h3>
+  <p>Dial generation rounds G and external verifier / Settlement gate strength v. Watch unfiltered self-training lose tail fidelity (Shumailov/KAUST TTT drift) while verifier-gated updates preserve real accuracy.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Continual agent adaptation introduced explicit write-gates (such as the Settlement validation rule in TTT and review-gated episodic memory stores) instead of blindly persisting every self-generated update into weights or long-term memory.</li>
+    <li><strong>Why it helps:</strong> Testing each candidate weight or memory write against independent ground truth prevents one noisy trajectory from corrupting every subsequent prediction or session.</li>
+    <li><strong>Why that matters (feedback_or_delay):</strong> It resolves the feedback_or_delay and information instability of closed-loop self-writing (W_t -&gt; x_t -&gt; W_{t+1}), where fitting one&#x27;s own output looks like lower loss while actively harming real-world accuracy.</li>
+    <li><strong>Simple picture:</strong> A scientist writes daily scratch notes on a whiteboard and only copies a finding into the permanent lab handbook after an independent experiment confirms it.</li>
+    <li><strong>Disproof / plateau test:</strong> If retaining every self-generated fast-weight or episodic memory write over 128K+ token streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">notes</span><span class="chip">bad</span><span class="chip">loop</span><span class="chip">outside</span><span class="chip">save</span></div>
+  <p><strong>Plain answer:</strong> When a helper writes its own guesses into permanent notes or weights, one bad guess feeds the next turn in a tight loop. Lower error on its own words hides real damage. Checking each update against an outside real test before you save it keeps memory clean.</p>
+  <p><strong>What flips the answer:</strong> If memory only stores verified facts from external tools or human-approved rules, persistent memory stays helpful without self-poisoning.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A student who memorizes their own ungraded practice essays starts repeating the same grammar mistakes with growing confidence until a teacher marks them against a real rubric.</p>
+  <p><strong>What the analogy does not preserve:</strong> In fast-weight Test-Time Training, each retained weight update literally alters the neural parameters generating the very next token chunk, creating nonlinear drift across a single 128K stream.</p>
+  <p><strong>Transfer puzzle:</strong> A coding assistant automatically appends &#x27;lessons learned&#x27; from every chat session into a shared team memory file. After three months, agents start giving broken advice based on old half-baked workarounds. What write-gate rule fixes this?</p>
+  <ul>
+    <li><strong>Strong:</strong> Diagnoses closed-loop self-generated memory poisoning (analogous to TTT Ouroboros drift), and introduces a Settlement-style external write-gate: only persist memories verified by passing tests, independent benchmarks, or human review, with expiration/pruning of stale entries.</li>
+    <li><strong>Partial:</strong> Suggests periodically deleting old memory entries, but omits an external validation gate before writing.</li>
+    <li><strong>Misconception:</strong> Assumes more stored episodic memories automatically make the agent smarter over time.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Self-Generated TTT Feedback Drift (arXiv:2610.05076)</code></td><td>Tight loop where self-written weights degrade real-world accuracy</td><td>Measured up to 3.01 nats endpoint gap over 128K streams across 125M–4B models.</td></tr><tr><td><code>Settlement Validation Write-Gate</code></td><td>Testing a candidate update on an outside real check before saving it</td><td>Reduces TTT endpoint gap to &lt;= 0.07 nats (&gt;98% damage removed) while preserving real adaptation.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins KAUST Oct 2026 TTT feedback study (arXiv:2610.05076) and Settlement rule.</li></ul>
+  <p><strong>Scope limits:</strong> Measured on 125M–4B models over 128K-token streams; production episodic memory systems face the same structural write-gate requirement at the text-store layer.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for Continual Learning, Test-Time Training &amp; Episodic Agent Memory pinned to data/frontier-sources-2026.md.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

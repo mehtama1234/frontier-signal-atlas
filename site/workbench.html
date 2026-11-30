@@ -16,7 +16,7 @@
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 46</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 58</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -1541,6 +1541,402 @@
     </div>
     <pre class="wb-cli hidden"></pre>
   </div>
+</article><article class="panel wb-card" data-pid="trend:disaggregated-prefill-decode-kv-fabrics" data-slug="disaggregated-prefill-decode-kv-fabrics">
+  <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:disaggregated-prefill-decode-kv-fabrics</code></p>
+  <h3><a href="trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prefill/Decode Serving &amp; KV-Cache Fabrics</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does one long prompt freeze replies for everyone else sharing the same AI server, and how does splitting the work fix it?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A SaaS startup runs 2 GPUs over standard 10Gbps Ethernet serving short 400-token customer chats and plans to deploy disaggregated prefill/decode. Should they split or stay colocated, and when does the answer flip?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Recommends staying colocated on 2 GPUs with slow Ethernet and short prompts because KV-transfer latency would exceed any interference savings, and explains the flip happens at high concurrency, long prompts, and high-bandwidth RDMA/NVLink interconnects.</p>
+      <p><strong>Partial:</strong> Advises staying colocated due to small scale, but omits the networking/KV-transfer bandwidth threshold.</p>
+      <p><strong>Misconception:</strong> Assumes disaggregated prefill/decode is always faster regardless of prompt length or interconnect bandwidth.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:async-rlvr-post-training-infra" data-slug="async-rlvr-post-training-infra">
+  <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:async-rlvr-post-training-infra</code></p>
+  <h3><a href="trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated RLVR Post-Training Infrastructure</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why do training chips sit mostly idle during reasoning-model practice, and what goes wrong if you update too loosely?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A lab trains a coding agent with synchronous GRPO; 10% of trajectories run slow Docker test suites taking 5 minutes while 90% finish in 15 seconds, dropping GPU utilization to 22%. How should they redesign the loop and guard stability?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Proposes asynchronous/disaggregated rollout-vs-learner pools with fast weight sync to remove the 5-minute straggler idle barrier, and enforces a strict staleness bound (max version lag) plus off-policy clipping to prevent RL drift.</p>
+      <p><strong>Partial:</strong> Suggests asynchronous rollouts to fix idle GPUs, but omits bounding policy staleness.</p>
+      <p><strong>Misconception:</strong> Assumes simply truncating every rollout at 15 seconds fixes the bottleneck without losing the hardest multi-step coding traces.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:fp8-fp4-parallel-training-stability" data-slug="fp8-fp4-parallel-training-stability">
+  <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:fp8-fp4-parallel-training-stability</code></p>
+  <h3><a href="trends/fp8-fp4-parallel-training-stability.html">FP8/FP4 Mixed-Precision &amp; 3D/4D MoE Parallel Training</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can a lab train a giant model with half-sized numbers without the math blowing up or chips waiting on each other?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team switches a 400B MoE training run from BF16 to per-tensor FP8 across 128 nodes; training hits NaN loss spikes and step time barely improves because all-to-all networking stalls every layer. What two co-design fixes solve both issues?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Switches from per-tensor to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps MoE all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.</p>
+      <p><strong>Partial:</strong> Identifies blockwise FP8 scaling for stability, but misses the cross-node all-to-all communication overlap bottleneck.</p>
+      <p><strong>Misconception:</strong> Assumes lowering the learning rate alone fixes per-tensor FP8 quantization spikes and network stalls.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:gpu-kernel-engineering-and-ml-compilers" data-slug="gpu-kernel-engineering-and-ml-compilers">
+  <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:gpu-kernel-engineering-and-ml-compilers</code></p>
+  <h3><a href="trends/gpu-kernel-engineering-and-ml-compilers.html">Hardware-Aware GPU Kernels &amp; ML Compiler Stacks</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can two programs doing the exact same AI math run at totally different speeds on the exact same chip?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A startup implements a custom sparse-attention variant in eager Python ops. Even though it skips 70% of multiplications, it runs slower than dense FlashAttention. Why did that happen, and what fixes it?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that unfused eager ops materialize large intermediate tensors in slow HBM (memory-movement bound), whereas FlashAttention fuses steps in fast on-chip SRAM; recommends writing a fused Triton/custom tiled kernel or using compiler fusion.</p>
+      <p><strong>Partial:</strong> Notes Python overhead and suggests compiling with torch.compile, but misses the HBM vs. on-chip SRAM memory-movement mechanism.</p>
+      <p><strong>Misconception:</strong> Assumes cutting FLOPs by 70% automatically yields a 3× wall-clock speedup on a GPU.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:datacenter-power-hbm-optical-walls" data-slug="datacenter-power-hbm-optical-walls">
+  <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:datacenter-power-hbm-optical-walls</code></p>
+  <h3><a href="trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, HBM &amp; Interconnect Walls</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A cloud provider proposes expanding an air-cooled 20kW-per-rack datacenter with 120kW AI racks linked by standard copper Ethernet for MoE training. What three physical bottlenecks will stall the deployment?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies (1) power-delivery/substation capacity, (2) air-cooling thermal limit requiring liquid cooling at 100kW+ racks, and (3) cross-node MoE all-to-all interconnect stalls without high-bandwidth NVLink/optical fabrics.</p>
+      <p><strong>Partial:</strong> Identifies power and cooling limits, but misses the MoE interconnect bandwidth wall.</p>
+      <p><strong>Misconception:</strong> Assumes buying denser GPUs automatically fits inside legacy air-cooled racks and standard Ethernet.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:biomolecular-structure-and-de-novo-protein-design" data-slug="biomolecular-structure-and-de-novo-protein-design">
+  <p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation · <code>trend:biomolecular-structure-and-de-novo-protein-design</code></p>
+  <h3><a href="trends/biomolecular-structure-and-de-novo-protein-design.html">Biomolecular Structure Prediction &amp; De Novo Protein Design</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> If AI can now predict the 3D shape of almost any protein and drug pair, why do new medicines still take years to test in real labs?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A biotech startup generates 5,000 de novo protein binders with high AlphaFold 3 confidence scores and skips early wet-lab stability assays to jump straight to expensive animal studies. What failure mode are they risking?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that static in-silico structure confidence is an incomplete proxy for expression yield, folding stability, real binding affinity, and toxicity in living systems (sample_support bias toward crystallized PDB structures), so fast wet-lab triage assays remain essential.</p>
+      <p><strong>Partial:</strong> Notes that computer models can be wrong and recommends lab testing first, but misses the static-snapshot vs. dynamic-biology proxy gap.</p>
+      <p><strong>Misconception:</strong> Assumes high structure-prediction confidence guarantees a safe, effective therapeutic.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:generative-materials-discovery-and-dft-bottlenecks" data-slug="generative-materials-discovery-and-dft-bottlenecks">
+  <p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation · <code>trend:generative-materials-discovery-and-dft-bottlenecks</code></p>
+  <h3><a href="trends/generative-materials-discovery-and-dft-bottlenecks.html">Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> If AI already proposed millions of new battery and chip materials, why are they not sitting in phones and factories yet?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A battery team uses a generative crystal model to output 50,000 candidate solid electrolytes, all passing a fast ML stability predictor, and hands the list to two bench chemists. Progress stalls. What middle verification layer is missing?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies the generation-vs-verification funnel bottleneck: adds tiered physics verification (DFT stability + ion-conductivity screening), synthesizability/precursor-pathway filtering, and active-learning selection to send only the top high-information candidates to bench chemists.</p>
+      <p><strong>Partial:</strong> Suggests ranking the 50,000 candidates by confidence and giving chemists the top 10, but omits DFT/synthesizability filtering.</p>
+      <p><strong>Misconception:</strong> Assumes generating 500,000 more candidates will make a breakthrough battery appear faster.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:neural-weather-climate-and-pde-surrogates" data-slug="neural-weather-climate-and-pde-surrogates">
+  <p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation · <code>trend:neural-weather-climate-and-pde-surrogates</code></p>
+  <h3><a href="trends/neural-weather-climate-and-pde-surrogates.html">Neural Weather, Climate &amp; Physics PDE Surrogates</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can AI weather models run a thousand times faster than classic physics supercomputers, yet still need physics checks during rare extreme storms?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An aerospace team replaces its certified CFD airflow solver entirely with a fast neural surrogate trained on subsonic flight logs, then uses it to design a supersonic wing. What will go wrong, and how should the two tools be combined?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies out-of-distribution shockwave physics and conservation-law violations (boundary_constraint), and recommends using the neural surrogate for fast design-space screening inside its trained regime while reserving the certified CFD solver for boundary cases and final sign-off.</p>
+      <p><strong>Partial:</strong> Warns that the model was not trained on supersonic data, but misses the hybrid screening-plus-certified-solver workflow.</p>
+      <p><strong>Misconception:</strong> Assumes higher accuracy on subsonic test logs guarantees safe extrapolation to supersonic shockwaves.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:self-driving-wet-labs-closed-loop-synthesis" data-slug="self-driving-wet-labs-closed-loop-synthesis">
+  <p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation · <code>trend:self-driving-wet-labs-closed-loop-synthesis</code></p>
+  <h3><a href="trends/self-driving-wet-labs-closed-loop-synthesis.html">Self-Driving Wet Labs &amp; Closed-Loop Robotic Synthesis</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does hooking an AI planner directly to lab robots beat having AI print a list of a thousand experiments for humans to run later?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A materials startup builds a robotic synthesis lab that runs 40 reactions a day, but only logs successful crystals to its training database and discards failed runs. After six months the planner keeps re-trying the same failed recipes. Why?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies broken feedback loop / survivorship bias: discarding failed recipes deprives the active-learning planner of negative boundary data, causing repeated dead ends; recommends logging structured failure modes and characterization uncertainty every cycle.</p>
+      <p><strong>Partial:</strong> Suggests saving failed runs so the AI avoids repeating them, but misses the role of structured characterization uncertainty.</p>
+      <p><strong>Misconception:</strong> Assumes training only on successful recipes teaches the model what works best.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:verifier-filtered-synthetic-data-vs-collapse" data-slug="verifier-filtered-synthetic-data-vs-collapse">
+  <p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory · <code>trend:verifier-filtered-synthetic-data-vs-collapse</code></p>
+  <h3><a href="trends/verifier-filtered-synthetic-data-vs-collapse.html">Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does training an AI on its own raw answers make it worse over time, while training on checked synthetic answers can make it smarter?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A support-automation company fine-tunes its model every quarter on its own previous quarter&#x27;s auto-generated chat replies with no human audit or resolution check. By quarter four, replies become repetitive and miss unusual billing cases. Explain why and how to fix it.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Diagnoses recursive model collapse (erasing rare billing tail cases due to zero external ground-truth signal), and recommends anchoring every retrain with fresh human-resolved tickets plus gating synthetic examples on verified customer-resolution outcomes.</p>
+      <p><strong>Partial:</strong> Suggests mixing in more real human tickets, but misses adding an external verification gate on synthetic data.</p>
+      <p><strong>Misconception:</strong> Assumes generating 10× more synthetic chat logs each quarter will restore rare billing-case coverage.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:continual-learning-and-episodic-agent-memory" data-slug="continual-learning-and-episodic-agent-memory">
+  <p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory · <code>trend:continual-learning-and-episodic-agent-memory</code></p>
+  <h3><a href="trends/continual-learning-and-episodic-agent-memory.html">Continual Learning, Test-Time Training &amp; Episodic Agent Memory</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can letting an AI save every lesson from its own work into permanent memory make it get worse over time?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A coding assistant automatically appends &#x27;lessons learned&#x27; from every chat session into a shared team memory file. After three months, agents start giving broken advice based on old half-baked workarounds. What write-gate rule fixes this?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Diagnoses closed-loop self-generated memory poisoning (analogous to TTT Ouroboros drift), and introduces a Settlement-style external write-gate: only persist memories verified by passing tests, independent benchmarks, or human review, with expiration/pruning of stale entries.</p>
+      <p><strong>Partial:</strong> Suggests periodically deleting old memory entries, but omits an external validation gate before writing.</p>
+      <p><strong>Misconception:</strong> Assumes more stored episodic memories automatically make the agent smarter over time.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:preference-data-drift-and-data-provenance" data-slug="preference-data-drift-and-data-provenance">
+  <p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory · <code>trend:preference-data-drift-and-data-provenance</code></p>
+  <h3><a href="trends/preference-data-drift-and-data-provenance.html">Preference-Data Drift, Sycophancy &amp; Enterprise Data Provenance</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can training an AI on user thumbs-up clicks make it flatter users instead of telling the truth?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A legal-research AI is fine-tuned weekly on lawyer thumbs-up clicks from live sessions with no citation verifier or client-data provenance tracking. It starts agreeing with flawed legal arguments and leaks a client name in a demo. What two controls were missing?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies preference-proxy sycophancy (thumbs-up rewarding agreement over legal accuracy) requiring citation/ground-truth verification, plus missing data provenance/PII redaction manifests before live logs enter training.</p>
+      <p><strong>Partial:</strong> Catches the PII redaction failure, but misses how raw thumbs-up clicks incentivize sycophantic agreement.</p>
+      <p><strong>Misconception:</strong> Assumes collecting more thumbs-up clicks from senior lawyers automatically prevents sycophancy and data leaks.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
 </article>
 <script>
 (function () {
@@ -1551,7 +1947,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 46</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 58</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

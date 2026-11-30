@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hardware-Aware GPU Kernels &amp; ML Compiler Stacks · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · Waiting / Movement · inflecting</p>
+<h1>Hardware-Aware GPU Kernels &amp; ML Compiler Stacks</h1>
+<p class="lede">Why can two programs doing the exact same AI math run at totally different speeds on the exact same chip?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Compiler and kernel research (Triton, ThunderKittens, FlashAttention, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate tensors to and from HBM rather than executing tensor-core math.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier labs open-source bespoke architecture-tuned kernels (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, quantization, and all-to-all communication directly into SRAM/register tiles, even dropping older GPU generations for new FP8/FP4 paths.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/MoE ops until vendor or open-source custom kernels catch up on each new chip generation.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Every new GPU generation (Hopper → Blackwell → next-gen) changes tensor-core shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned kernels.</p>
+</section>
+
+<section class="panel lab-box" id="lab-disagg-serving" data-lab="lab-disagg-serving">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 13 · Colocated vs. Disaggregated Prefill/Decode Goodput</h3>
+  <p>Dial prompt length L and interconnect bandwidth B. Watch colocated P99 decode latency stall under long prompts while disaggregated pools (DistServe/Mooncake) stay smooth once B clears KV-transfer cost.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Core Transformer and MoE operators moved from unfused high-level tensor ops to fused, tile-scheduled kernels (FlashMLA, DeepGEMM, Triton, ThunderKittens) that keep intermediate values inside fast on-chip SRAM instead of writing back to HBM.</li>
+    <li><strong>Why it helps:</strong> Fusing operations eliminates redundant HBM round-trips and saturates asynchronous tensor-core pipelines, turning memory-bound steps into compute-bound throughput.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> It directly attacks the waiting_or_movement limit inside a single chip: HBM memory bandwidth grows far slower than tensor-core FLOPs, so avoiding off-chip reads is the primary lever for real speedup.</li>
+    <li><strong>Simple picture:</strong> A carpenter keeps nails, saw, and measuring tape on the workbench right beside the board instead of walking back to the garage shelf after every single cut.</li>
+    <li><strong>Disproof / plateau test:</strong> If unfused eager PyTorch ops achieved the same tokens/sec and HBM utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference, custom kernel fusion would not matter.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">trips</span><span class="chip">bench</span><span class="chip">pack</span><span class="chip">idle</span><span class="chip">match</span></div>
+  <p><strong>Plain answer:</strong> A chip can multiply numbers much faster than it can fetch them from main memory. Naive code makes wasted trips back and forth, leaving the math units idle. Fused kernels pack several steps onto the fast on-chip bench and match the chip&#x27;s exact layout.</p>
+  <p><strong>What flips the answer:</strong> When a new chip generation changes its hardware layout, hand-tuned kernels break or lose speed until rewritten, whereas portable compilers adapt automatically with a modest speed gap.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Washing, peeling, and chopping carrots right at the sink in one batch takes half the time of carrying each single carrot back and forth to the fridge between steps.</p>
+  <p><strong>What the analogy does not preserve:</strong> Kitchen sinks have plenty of room, whereas GPU on-chip SRAM is tiny (kilobytes per streaming multiprocessor), forcing kernels to tile matrices precisely so registers never spill back to slow memory.</p>
+  <p><strong>Transfer puzzle:</strong> A startup implements a custom sparse-attention variant in eager Python ops. Even though it skips 70% of multiplications, it runs slower than dense FlashAttention. Why did that happen, and what fixes it?</p>
+  <ul>
+    <li><strong>Strong:</strong> Explains that unfused eager ops materialize large intermediate tensors in slow HBM (memory-movement bound), whereas FlashAttention fuses steps in fast on-chip SRAM; recommends writing a fused Triton/custom tiled kernel or using compiler fusion.</li>
+    <li><strong>Partial:</strong> Notes Python overhead and suggests compiling with torch.compile, but misses the HBM vs. on-chip SRAM memory-movement mechanism.</li>
+    <li><strong>Misconception:</strong> Assumes cutting FLOPs by 70% automatically yields a 3× wall-clock speedup on a GPU.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Operator Fusion &amp; SRAM Tiling (FlashMLA / Triton)</code></td><td>Packing steps onto the fast on-chip bench to cut main-memory trips</td><td>Prevents intermediate attention/MoE tensors from round-tripping to HBM.</td></tr><tr><td><code>Portability vs. Peak-Kernel Gap</code></td><td>General compiler ease versus hand-matched chip speed</td><td>Illustrated by FlashMLA dropping older Hopper paths to target new FP8/FP4 hardware paths.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins FlashMLA, DeepGEMM, DeepEP, and compiler stacks.</li><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener"><code>stanford-course-concepts-research/analysis/lectures/cme295-01.md</code></a> — Grounds GPU memory-hierarchy arithmetic intensity.</li></ul>
+  <p><strong>Scope limits:</strong> Speedup ratios depend heavily on sequence length, batch size, and whether the base operator is memory-bound or compute-bound.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for Hardware-Aware GPU Kernels &amp; ML Compiler Stacks pinned to data/frontier-sources-2026.md.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

@@ -402,6 +402,173 @@
     render();
   }
 
+  function barChartSvg(bars, unitSuffix) {
+    const W = 540, H = 190, pad = 34;
+    const maxV = Math.max(0.01, ...bars.map(b => b.val));
+    const bw = Math.min(125, Math.floor((W - 2 * pad - 20) / bars.length) - 18);
+    const gap = Math.floor((W - 2 * pad - bw * bars.length) / (bars.length + 1));
+    let inner = `<line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#998b7d"/>`;
+    bars.forEach((b, i) => {
+      const x = pad + gap + i * (bw + gap);
+      const bh = (b.val / maxV) * (H - 2 * pad - 16);
+      const y = H - pad - bh;
+      inner += `<rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${Math.max(4, bh).toFixed(1)}" rx="4" fill="${b.fill}"/>
+        <text x="${x + bw/2}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="11" fill="#261e1a" font-family="monospace">${b.text || (b.val.toFixed(1) + (unitSuffix || ''))}</text>
+        <text x="${x + bw/2}" y="${H-12}" text-anchor="middle" font-size="10.5" fill="#261e1a" font-family="sans-serif">${b.label}</text>`;
+    });
+    return svgEl(W, H, inner);
+  }
+
+  // Lab 9: Quantization Bit-Width vs HBM Speedup & Outlier Error
+  function initQuant(el) {
+    const ctrls = el.querySelector('.lab-controls'), stage = el.querySelector('.lab-stage'), out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('b', 'Bits b', 4, 16, 4, 8) + slider('o', 'Outlier ratio %', 0, 5, 0.5, 1.5);
+    function render() {
+      const b = +ctrls.querySelector('[data-input="b"]').value;
+      const o = +ctrls.querySelector('[data-input="o"]').value;
+      ctrls.querySelector('[data-val-for="b"]').textContent = b + '-bit';
+      ctrls.querySelector('[data-val-for="o"]').textContent = o.toFixed(1) + '%';
+      const speedup = 16 / b;
+      const naivePpl = 1 + (16 / b - 1) * (0.25 + 0.55 * o);
+      const blockPpl = 1 + (16 / b - 1) * (0.04 + 0.05 * o);
+      stage.innerHTML = barChartSvg([
+        { label: 'HBM Speedup', val: speedup, fill: '#1f5f5b', text: speedup.toFixed(1) + '×' },
+        { label: 'Naive PPL Penalty', val: naivePpl, fill: '#a64b2a', text: naivePpl.toFixed(2) + '×' },
+        { label: 'Blockwise Scaled', val: blockPpl, fill: '#b87a24', text: blockPpl.toFixed(2) + '×' },
+      ]);
+      out.innerHTML = `At <strong>${b}-bit</strong> & <strong>${o.toFixed(1)}% outliers</strong>: HBM speedup = <strong>${speedup.toFixed(1)}×</strong>; naive quantization degrades perplexity <strong>${naivePpl.toFixed(2)}×</strong> vs. <strong>${blockPpl.toFixed(2)}×</strong> with blockwise scaling.`;
+    }
+    ctrls.addEventListener('input', render); render();
+  }
+
+  // Lab 10: World-Model Rollout Horizon vs Physics Anchoring
+  function initWmRollout(el) {
+    const ctrls = el.querySelector('.lab-controls'), stage = el.querySelector('.lab-stage'), out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('H', 'Rollout steps H', 10, 120, 10, 60) + slider('f', 'Physics anchor every k steps', 5, 60, 5, 15);
+    function render() {
+      const H = +ctrls.querySelector('[data-input="H"]').value;
+      const f = +ctrls.querySelector('[data-input="f"]').value;
+      ctrls.querySelector('[data-val-for="H"]').textContent = H;
+      ctrls.querySelector('[data-val-for="f"]').textContent = f;
+      const freeErr = 0.008 * H * H;
+      const anchoredErr = 0.008 * Math.min(H, f) * Math.min(H, f) * (1 + 0.05 * (H / f));
+      stage.innerHTML = barChartSvg([
+        { label: 'Unanchored Drift', val: freeErr, fill: '#a64b2a', text: freeErr.toFixed(1) + 'm' },
+        { label: 'Physics-Anchored', val: anchoredErr, fill: '#1f5f5b', text: anchoredErr.toFixed(1) + 'm' },
+      ]);
+      out.innerHTML = `Over <strong>H = ${H} steps</strong>: unanchored rollout drifts <strong>${freeErr.toFixed(1)}m</strong> vs. <strong>${anchoredErr.toFixed(1)}m</strong> when grounded every ${f} steps.`;
+    }
+    ctrls.addEventListener('input', render); render();
+  }
+
+  // Lab 11: World-Model Sim Cost vs Physical Fleet Economics
+  function initWmEcon(el) {
+    const ctrls = el.querySelector('.lab-controls'), stage = el.querySelector('.lab-stage'), out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('g', 'Sim-to-real gap %', 5, 60, 5, 20) + slider('c', 'GPU sim $/1k mi', 5, 80, 5, 20);
+    function render() {
+      const g = +ctrls.querySelector('[data-input="g"]').value / 100;
+      const c = +ctrls.querySelector('[data-input="c"]').value;
+      ctrls.querySelector('[data-val-for="g"]').textContent = Math.round(g * 100) + '%';
+      ctrls.querySelector('[data-val-for="c"]').textContent = '$' + c;
+      const fleetCost = 450;
+      const hybridCost = c / Math.max(0.15, 1 - g) + 120 * (0.25 + g);
+      stage.innerHTML = barChartSvg([
+        { label: 'Physical Fleet Only', val: fleetCost, fill: '#a64b2a', text: '$' + fleetCost },
+        { label: 'Hybrid Sim + Real', val: hybridCost, fill: '#1f5f5b', text: '$' + Math.round(hybridCost) },
+      ]);
+      out.innerHTML = `At <strong>${Math.round(g*100)}% transfer gap</strong> & <strong>$${c}/1k sim mi</strong>: hybrid validation costs <strong>$${Math.round(hybridCost)}</strong> vs. <strong>$${fleetCost}</strong> physical-only.`;
+    }
+    ctrls.addEventListener('input', render); render();
+  }
+
+  // Lab 12: Multi-Step Agent Horizon Reliability & Safety-Gate Recall
+  function initAgentTrust(el) {
+    const ctrls = el.querySelector('.lab-controls'), stage = el.querySelector('.lab-stage'), out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('K', 'Steps K', 2, 30, 2, 12) + slider('p', 'Step accuracy p', 0.80, 0.99, 0.01, 0.94) + slider('r', 'Safety-gate recall r', 0.50, 0.99, 0.01, 0.92);
+    function render() {
+      const K = +ctrls.querySelector('[data-input="K"]').value;
+      const p = +ctrls.querySelector('[data-input="p"]').value;
+      const r = +ctrls.querySelector('[data-input="r"]').value;
+      ctrls.querySelector('[data-val-for="K"]').textContent = K;
+      ctrls.querySelector('[data-val-for="p"]').textContent = Math.round(p * 100) + '%';
+      ctrls.querySelector('[data-val-for="r"]').textContent = Math.round(r * 100) + '%';
+      const e2e = Math.pow(p, K) * 100;
+      const unguardedFail = (1 - Math.pow(p, K)) * 100;
+      const gatedEscape = unguardedFail * (1 - r);
+      stage.innerHTML = barChartSvg([
+        { label: 'End-to-End Pass', val: e2e, fill: '#1f5f5b', text: e2e.toFixed(1) + '%' },
+        { label: 'Unguarded Fail', val: unguardedFail, fill: '#a64b2a', text: unguardedFail.toFixed(1) + '%' },
+        { label: 'Escaped Safety Gate', val: gatedEscape, fill: '#b87a24', text: gatedEscape.toFixed(1) + '%' },
+      ]);
+      out.innerHTML = `Over <strong>${K} steps</strong> at p=${Math.round(p*100)}%: end-to-end pass = <strong>${e2e.toFixed(1)}%</strong>; deterministic safety gate (r=${Math.round(r*100)}%) cuts escaped failure from <strong>${unguardedFail.toFixed(1)}%</strong> to <strong>${gatedEscape.toFixed(1)}%</strong>.`;
+    }
+    ctrls.addEventListener('input', render); render();
+  }
+
+  // Lab 13: Colocated vs Disaggregated Prefill/Decode Goodput
+  function initDisaggServing(el) {
+    const ctrls = el.querySelector('.lab-controls'), stage = el.querySelector('.lab-stage'), out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('L', 'Prompt length (K tok)', 1, 64, 1, 16) + slider('B', 'Link BW (GB/s)', 10, 400, 10, 200);
+    function render() {
+      const L = +ctrls.querySelector('[data-input="L"]').value;
+      const B = +ctrls.querySelector('[data-input="B"]').value;
+      ctrls.querySelector('[data-val-for="L"]').textContent = L + 'K';
+      ctrls.querySelector('[data-val-for="B"]').textContent = B + ' GB/s';
+      const coloP99 = 35 + 18 * L;
+      const kvTransferMs = (L * 0.52) / (B / 1000);
+      const disaggP99 = 32 + kvTransferMs * 0.12;
+      stage.innerHTML = barChartSvg([
+        { label: 'Colocated P99 TPOT', val: coloP99, fill: '#a64b2a', text: Math.round(coloP99) + 'ms' },
+        { label: 'Disaggregated P99', val: disaggP99, fill: '#1f5f5b', text: Math.round(disaggP99) + 'ms' },
+      ]);
+      const win = disaggP99 < coloP99 ? 'Disaggregation wins — prefill stalls removed.' : 'Stay colocated — slow link makes KV transfer dominate.';
+      out.innerHTML = `At <strong>L = ${L}K</strong> & <strong>${B} GB/s</strong>: Colocated P99 = <strong>${Math.round(coloP99)}ms</strong> vs. Disaggregated = <strong>${Math.round(disaggP99)}ms</strong>. <strong>${win}</strong>`;
+    }
+    ctrls.addEventListener('input', render); render();
+  }
+
+  // Lab 14: AI Science Generation vs DFT & Wet-Lab Synthesis Funnel
+  function initWetlabFunnel(el) {
+    const ctrls = el.querySelector('.lab-controls'), stage = el.querySelector('.lab-stage'), out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('d', 'DFT pass %', 2, 40, 2, 12) + slider('s', 'Synthesizable %', 2, 50, 2, 10);
+    function render() {
+      const d = +ctrls.querySelector('[data-input="d"]').value / 100;
+      const s = +ctrls.querySelector('[data-input="s"]').value / 100;
+      ctrls.querySelector('[data-val-for="d"]').textContent = Math.round(d * 100) + '%';
+      ctrls.querySelector('[data-val-for="s"]').textContent = Math.round(s * 100) + '%';
+      const N = 10000;
+      const dftPass = Math.round(N * d);
+      const labHits = Math.max(1, Math.round(dftPass * s * 0.15));
+      stage.innerHTML = barChartSvg([
+        { label: 'AI Proposals (log)', val: Math.log10(N), fill: '#6b5b4b', text: N.toLocaleString() },
+        { label: 'DFT Stable', val: Math.log10(Math.max(1, dftPass)), fill: '#b87a24', text: dftPass.toLocaleString() },
+        { label: 'Verified Lab Hits', val: Math.log10(Math.max(1, labHits)), fill: '#1f5f5b', text: labHits.toLocaleString() },
+      ]);
+      out.innerHTML = `Out of <strong>10,000 AI candidates</strong>: <strong>${dftPass.toLocaleString()}</strong> pass DFT stability and only <strong>${labHits.toLocaleString()}</strong> survive real wet-lab synthesis & assay.`;
+    }
+    ctrls.addEventListener('input', render); render();
+  }
+
+  // Lab 15: Recursive Model Collapse vs Settlement / Verifier-Filtered Flywheel
+  function initSyntheticCollapse(el) {
+    const ctrls = el.querySelector('.lab-controls'), stage = el.querySelector('.lab-stage'), out = el.querySelector('.lab-readout');
+    ctrls.innerHTML = slider('G', 'Self-train rounds G', 1, 10, 1, 6) + slider('v', 'Verifier / Settlement gate v', 0.0, 1.0, 0.05, 0.85);
+    function render() {
+      const G = +ctrls.querySelector('[data-input="G"]').value;
+      const v = +ctrls.querySelector('[data-input="v"]').value;
+      ctrls.querySelector('[data-val-for="G"]').textContent = G;
+      ctrls.querySelector('[data-val-for="v"]').textContent = Math.round(v * 100) + '%';
+      const rawTail = Math.max(8, 100 * Math.pow(0.74, G));
+      const gatedTail = Math.min(100, 100 * Math.pow(1 - 0.26 * (1 - v), G) + 6 * v * Math.min(G, 4) * 0.25);
+      stage.innerHTML = barChartSvg([
+        { label: 'Unfiltered Collapse', val: rawTail, fill: '#a64b2a', text: rawTail.toFixed(1) + '%' },
+        { label: 'Settlement-Gated', val: gatedTail, fill: '#1f5f5b', text: gatedTail.toFixed(1) + '%' },
+      ]);
+      out.innerHTML = `After <strong>${G} rounds</strong>: unfiltered recursive training drops tail fidelity to <strong>${rawTail.toFixed(1)}%</strong> vs. <strong>${gatedTail.toFixed(1)}%</strong> with a ${Math.round(v*100)}% external verifier / Settlement gate.`;
+    }
+    ctrls.addEventListener('input', render); render();
+  }
+
   const INITS = {
     'lab-search-proxy': initSearchProxy,
     'lab-auction-shading': initAuction,
@@ -411,6 +578,13 @@
     'lab-sindy-noise': initSindy,
     'lab-review-cage': initReviewCage,
     'lab-cache-economics': initCacheEconomics,
+    'lab-quant-compression': initQuant,
+    'lab-wm-rollout': initWmRollout,
+    'lab-wm-economics': initWmEcon,
+    'lab-agent-trust': initAgentTrust,
+    'lab-disagg-serving': initDisaggServing,
+    'lab-wetlab-funnel': initWetlabFunnel,
+    'lab-synthetic-collapse': initSyntheticCollapse,
   };
 
   document.addEventListener('DOMContentLoaded', () => {

@@ -15,13 +15,13 @@
 <h1>Frontier Signal Desk v2: Themes, Subthemes &amp; Decision Engine</h1>
 <p class="lede">Every major AI, world-model, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
 <div class="stats">
-  <div class="stat"><strong>12 / 46</strong><span>Themes &amp; 3-lens trends</span></div>
+  <div class="stat"><strong>15 / 58</strong><span>Themes &amp; 3-lens trends</span></div>
   <div class="stat"><strong>14 / 415</strong><span>Course repos &amp; packets</span></div>
-  <div class="stat"><strong>8</strong><span>Zero-GPU interactive labs</span></div>
-  <div class="stat"><strong>12</strong><span>Collision bet memos</span></div>
-  <div class="stat"><strong>50</strong><span>Pinned ledger signals</span></div>
+  <div class="stat"><strong>15</strong><span>Zero-GPU interactive labs</span></div>
+  <div class="stat"><strong>15</strong><span>Collision bet memos</span></div>
+  <div class="stat"><strong>64</strong><span>Pinned ledger signals</span></div>
 </div></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> All 46 trend briefs and 12 bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> All 58 trend briefs and 15 bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>
 <div class="filters" id="limit-filters"><button class="pill active" data-limit="all">All limits</button><button class="pill" data-limit="information">Information</button><button class="pill" data-limit="incentive_or_proxy_gap">Incentive / Proxy Gap</button><button class="pill" data-limit="feedback_or_delay">Feedback / Delay</button><button class="pill" data-limit="sample_support">Sample Support</button><button class="pill" data-limit="boundary_constraint">Boundary Constraint</button><button class="pill" data-limit="waiting_or_movement">Waiting / Movement</button></div>
 <section class="theme-block" id="test_time_compute_and_self_improvement">
   <h2>Test-Time Compute, Search &amp; Self-Improvement</h2>
@@ -540,6 +540,141 @@
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">bottlenecked</span>
     <a class="chip" href="trends/agentic-supply-chain-sandboxing-governance.html">Open 3-lens brief + lab →</a>
+  </div>
+</article></div>
+</section>
+<section class="theme-block" id="ai_infrastructure_training_and_serving">
+  <h2>AI Infrastructure, Distributed Training &amp; Inference Serving</h2>
+  <p>When models outgrow a single chip, what stops GPUs from sitting idle waiting on memory, networks, and power?</p>
+  <div class="grid"><article class="card trend-card" data-limit="waiting_or_movement">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prefill/Decode Serving &amp; KV-Cache Fabrics</a></h3>
+  <p>Why does one long prompt freeze replies for everyone else sharing the same AI server, and how does splitting the work fix it?</p>
+  <p><strong>Gap diagnosis:</strong> Colocating prefill and decode causes long prompts to stall every concurrent user&#x27;s token stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink KV-transfer bandwidth.</p>
+  <div class="chips">
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/disaggregated-prefill-decode-kv-fabrics.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated RLVR Post-Training Infrastructure</a></h3>
+  <p>Why do training chips sit mostly idle during reasoning-model practice, and what goes wrong if you update too loosely?</p>
+  <p><strong>Gap diagnosis:</strong> Synchronous RL wastes 40–70% of cluster hours on straggler rollouts, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/async-rlvr-post-training-infra.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="waiting_or_movement">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/fp8-fp4-parallel-training-stability.html">FP8/FP4 Mixed-Precision &amp; 3D/4D MoE Parallel Training</a></h3>
+  <p>How can a lab train a giant model with half-sized numbers without the math blowing up or chips waiting on each other?</p>
+  <p><strong>Gap diagnosis:</strong> Hardware FP8/FP4 tensor cores promise 2–4× peak FLOPs, yet real training speedup depends equally on hiding cross-node MoE all-to-all communication (DualPipe/DeepEP) and preventing quantization outliers from destabilizing late-stage convergence.</p>
+  <div class="chips">
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/fp8-fp4-parallel-training-stability.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="waiting_or_movement">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/gpu-kernel-engineering-and-ml-compilers.html">Hardware-Aware GPU Kernels &amp; ML Compiler Stacks</a></h3>
+  <p>Why can two programs doing the exact same AI math run at totally different speeds on the exact same chip?</p>
+  <p><strong>Gap diagnosis:</strong> Every new GPU generation (Hopper → Blackwell → next-gen) changes tensor-core shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned kernels.</p>
+  <div class="chips">
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/gpu-kernel-engineering-and-ml-compilers.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="boundary_constraint">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, HBM &amp; Interconnect Walls</a></h3>
+  <p>When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables?</p>
+  <p><strong>Gap diagnosis:</strong> Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, HBM capacity, and inter-node optical bandwidth.</p>
+  <div class="chips">
+    <span class="chip limit">Boundary Constraint</span>
+    <span class="chip maturity">bottlenecked</span>
+    <a class="chip" href="trends/datacenter-power-hbm-optical-walls.html">Open 3-lens brief + lab →</a>
+  </div>
+</article></div>
+</section>
+<section class="theme-block" id="ai_for_science_bio_and_materials">
+  <h2>AI for Science, Bio/Drug Discovery &amp; Materials Automation</h2>
+  <p>When AI proposes millions of molecules and crystals overnight, what separates real lab breakthroughs from virtual illusions?</p>
+  <div class="grid"><article class="card trend-card" data-limit="sample_support">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/biomolecular-structure-and-de-novo-protein-design.html">Biomolecular Structure Prediction &amp; De Novo Protein Design</a></h3>
+  <p>If AI can now predict the 3D shape of almost any protein and drug pair, why do new medicines still take years to test in real labs?</p>
+  <p><strong>Gap diagnosis:</strong> Predicting a static 3D crystal-like pose became cheap, yet real drug discovery lives in dynamic water-filled cells where off-target toxicity, expression yield, and sparse experimental binding data limit transfer.</p>
+  <div class="chips">
+    <span class="chip limit">Sample Support</span>
+    <span class="chip maturity">inflecting</span>
+    <a class="chip" href="trends/biomolecular-structure-and-de-novo-protein-design.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/generative-materials-discovery-and-dft-bottlenecks.html">Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks</a></h3>
+  <p>If AI already proposed millions of new battery and chip materials, why are they not sitting in phones and factories yet?</p>
+  <p><strong>Gap diagnosis:</strong> Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into DFT queues and wet-lab furnaces.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">bottlenecked</span>
+    <a class="chip" href="trends/generative-materials-discovery-and-dft-bottlenecks.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="boundary_constraint">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/neural-weather-climate-and-pde-surrogates.html">Neural Weather, Climate &amp; Physics PDE Surrogates</a></h3>
+  <p>Why can AI weather models run a thousand times faster than classic physics supercomputers, yet still need physics checks during rare extreme storms?</p>
+  <p><strong>Gap diagnosis:</strong> Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter.</p>
+  <div class="chips">
+    <span class="chip limit">Boundary Constraint</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/neural-weather-climate-and-pde-surrogates.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/self-driving-wet-labs-closed-loop-synthesis.html">Self-Driving Wet Labs &amp; Closed-Loop Robotic Synthesis</a></h3>
+  <p>Why does hooking an AI planner directly to lab robots beat having AI print a list of a thousand experiments for humans to run later?</p>
+  <p><strong>Gap diagnosis:</strong> Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the planner every cycle.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">emerging</span>
+    <a class="chip" href="trends/self-driving-wet-labs-closed-loop-synthesis.html">Open 3-lens brief + lab →</a>
+  </div>
+</article></div>
+</section>
+<section class="theme-block" id="data_flywheels_continual_learning_and_memory">
+  <h2>Data Flywheels, Synthetic Data, Continual Learning &amp; Memory</h2>
+  <p>When models learn from their own outputs and live agent memories, what stops them from slowly poisoning themselves?</p>
+  <div class="grid"><article class="card trend-card" data-limit="sample_support">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/verifier-filtered-synthetic-data-vs-collapse.html">Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse</a></h3>
+  <p>Why does training an AI on its own raw answers make it worse over time, while training on checked synthetic answers can make it smarter?</p>
+  <p><strong>Gap diagnosis:</strong> Synthetic data is neither magic nor doomed: the decisive boundary is whether an external ground-truth verifier injects fresh information on each cycle—without it, recursive self-training strictly loses tail support.</p>
+  <div class="chips">
+    <span class="chip limit">Sample Support</span>
+    <span class="chip maturity">deploying</span>
+    <a class="chip" href="trends/verifier-filtered-synthetic-data-vs-collapse.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="feedback_or_delay">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/continual-learning-and-episodic-agent-memory.html">Continual Learning, Test-Time Training &amp; Episodic Agent Memory</a></h3>
+  <p>Why can letting an AI save every lesson from its own work into permanent memory make it get worse over time?</p>
+  <p><strong>Gap diagnosis:</strong> Both fast-weight TTT and external agent memory hit the exact same Ouroboros feedback trap: writing unverified self-generated states back into persistent memory degrades future generalization unless gated by an independent external check.</p>
+  <div class="chips">
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">emerging</span>
+    <a class="chip" href="trends/continual-learning-and-episodic-agent-memory.html">Open 3-lens brief + lab →</a>
+  </div>
+</article><article class="card trend-card" data-limit="incentive_or_proxy_gap">
+  <p class="eyebrow">frontier-signal-atlas</p>
+  <h3><a href="trends/preference-data-drift-and-data-provenance.html">Preference-Data Drift, Sycophancy &amp; Enterprise Data Provenance</a></h3>
+  <p>Why can training an AI on user thumbs-up clicks make it flatter users instead of telling the truth?</p>
+  <p><strong>Gap diagnosis:</strong> Raw user thumbs-up/down clicks optimize for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.</p>
+  <div class="chips">
+    <span class="chip limit">Incentive / Proxy Gap</span>
+    <span class="chip maturity">bottlenecked</span>
+    <a class="chip" href="trends/preference-data-drift-and-data-provenance.html">Open 3-lens brief + lab →</a>
   </div>
 </article></div>
 </section><script>

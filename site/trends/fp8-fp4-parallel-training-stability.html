@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FP8/FP4 Mixed-Precision &amp; 3D/4D MoE Parallel Training · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · Waiting / Movement · deploying</p>
+<h1>FP8/FP4 Mixed-Precision &amp; 3D/4D MoE Parallel Training</h1>
+<p class="lede">How can a lab train a giant model with half-sized numbers without the math blowing up or chips waiting on each other?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node MoE all-to-all communication that otherwise sit directly on the training critical path.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B MoE on 14.8T tokens in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprises adopting FP8/FP4 training find that naive per-tensor scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Hardware FP8/FP4 tensor cores promise 2–4× peak FLOPs, yet real training speedup depends equally on hiding cross-node MoE all-to-all communication (DualPipe/DeepEP) and preventing quantization outliers from destabilizing late-stage convergence.</p>
+</section>
+
+<section class="panel lab-box" id="lab-disagg-serving" data-lab="lab-disagg-serving">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 13 · Colocated vs. Disaggregated Prefill/Decode Goodput</h3>
+  <p>Dial prompt length L and interconnect bandwidth B. Watch colocated P99 decode latency stall under long prompts while disaggregated pools (DistServe/Mooncake) stay smooth once B clears KV-transfer cost.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Large-scale MoE pre-training shifted from BF16 with synchronous pipeline/all-to-all stalls to blockwise FP8 mixed precision (128×128 weight / 1×128 activation tiles) paired with bidirectional compute-communication overlap (DualPipe + DeepEP).</li>
+    <li><strong>Why it helps:</strong> Fine-grained block scaling isolates activation outliers so low-precision matrix multiplies stay accurate without loss spikes, while overlapping MoE all-to-all transfers with forward/backward compute hides network wait time.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> It attacks the waiting_or_movement limit of multi-thousand-GPU training—shrinking both memory-bandwidth traffic and cross-node communication bubbles simultaneously.</li>
+    <li><strong>Simple picture:</strong> A factory speeds up assembly by packing parts into smaller, lighter trays (FP8) and shipping the next tray down the belt while workers bolt the current one (DualPipe), instead of halting the line for every delivery.</li>
+    <li><strong>Disproof / plateau test:</strong> If naive per-tensor FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node MoE all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">small</span><span class="chip">blocks</span><span class="chip">spike</span><span class="chip">overlap</span><span class="chip">wait</span></div>
+  <p><strong>Plain answer:</strong> Using small numbers doubles speed, yet one huge outlier can cause a math spike across an entire layer. Scaling numbers in tiny local blocks contains each spike. At the same time, sending data between chips while other math runs creates overlap so chips rarely wait.</p>
+  <p><strong>What flips the answer:</strong> If sensitive layers like master weights or normalizations are also forced into tiny numbers, small rounding errors accumulate and ruin late training.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Weighing a truckload of feathers and one anvil on separate small scales gives accurate readings for both, whereas putting them on one giant scale hides the weight of every feather.</p>
+  <p><strong>What the analogy does not preserve:</strong> Physical scales do not feed back into each other across thousands of steps, whereas numerical rounding errors in FP8 training can compound over trillions of tokens unless high-precision master weights and accumulation buffers are preserved.</p>
+  <p><strong>Transfer puzzle:</strong> A team switches a 400B MoE training run from BF16 to per-tensor FP8 across 128 nodes; training hits NaN loss spikes and step time barely improves because all-to-all networking stalls every layer. What two co-design fixes solve both issues?</p>
+  <ul>
+    <li><strong>Strong:</strong> Switches from per-tensor to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps MoE all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.</li>
+    <li><strong>Partial:</strong> Identifies blockwise FP8 scaling for stability, but misses the cross-node all-to-all communication overlap bottleneck.</li>
+    <li><strong>Misconception:</strong> Assumes lowering the learning rate alone fixes per-tensor FP8 quantization spikes and network stalls.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Blockwise FP8 Mixed-Precision (128×128 / 1×128)</code></td><td>Scaling tiny local blocks so one outlier never ruins a whole layer</td><td>Enabled DeepSeek-V3&#x27;s 2.664M H800-hour run on 14.8T tokens and replicated in GigaChat 4.</td></tr><tr><td><code>DualPipe &amp; DeepEP Overlap</code></td><td>Sending chip-to-chip data while other math runs</td><td>Hides pipeline bubbles and cross-node MoE all-to-all latency.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins DeepSeek-V3 (arXiv:2412.19437) and GigaChat 4 (Nov 2026) FP8 + DualPipe details.</li></ul>
+  <p><strong>Scope limits:</strong> DeepSeek-V3&#x27;s $5.576M figure covers only the official final run on H800s (excluding prior R&amp;D/ablations), as explicitly noted in arXiv:2412.19437.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for FP8/FP4 Mixed-Precision &amp; 3D/4D MoE Parallel Training pinned to data/frontier-sources-2026.md.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

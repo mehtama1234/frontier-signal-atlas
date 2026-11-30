@@ -1,0 +1,82 @@
+{
+  "id": "trend:disaggregated-prefill-decode-kv-fabrics",
+  "slug": "disaggregated-prefill-decode-kv-fabrics",
+  "theme_id": "ai_infrastructure_training_and_serving",
+  "title": "Disaggregated Prefill/Decode Serving & KV-Cache Fabrics",
+  "maturity": "deploying",
+  "source_repo": "frontier-signal-atlas",
+  "source_path": "data/frontier-sources-2026.md",
+  "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+  "inspection_scope": "selected_sections_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "DistServe (Zhong et al., 2024) proved that separating compute-bound prefill from memory-bandwidth-bound decode serves up to 7.4× more requests or meets 12.6× tighter SLOs while keeping >90% of requests inside latency targets.",
+    "industrial_lab_signal": "Mooncake (FAST 2025 Best Paper, arXiv:2407.00079) turned KV-cache pooling into a first-class fabric for Kimi, and DeepSeek deployed large-scale PD disaggregation across SGLang and custom transfer engines.",
+    "industry_signal": "By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship disaggregated prefill/decode with Mooncake/LMCache stores—yet small clusters find KV-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.",
+    "gap_diagnosis": "Colocating prefill and decode causes long prompts to stall every concurrent user's token stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink KV-transfer bandwidth."
+  },
+  "why_ladder": {
+    "what_changed": "LLM serving engines split prompt reading (prefill) and token generation (decode) onto dedicated GPU pools connected by a distributed KV-cache transfer fabric (Mooncake, LMCache, NVIDIA Dynamo).",
+    "why_it_helps": "Prefill saturates matrix-multiply compute while decode waits on HBM memory bandwidth; putting them on separate GPUs stops one heavy prompt from freezing the token-generation pace of every active user on the same chip.",
+    "why_that_matters": "It resolves the waiting_or_movement interference wall between two mismatched workloads, lifting tail-latency goodput dramatically once traffic and prompt lengths are large enough to amortize KV transfer.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A busy coffee shop stops making the same barista both roast big bean batches and pour single espressos, putting roasting in the back room and passing warm beans to the front counter.",
+    "disproof_test": "If colocated prefill and decode matched disaggregated pools in P99 time-between-tokens under mixed 32K-prompt and short-chat traffic without stalling active streams, splitting GPU pools would add pure network overhead."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why does one long prompt freeze replies for everyone else sharing the same AI server, and how does splitting the work fix it?",
+      "everyday_words": [
+        "heavy",
+        "quick",
+        "split",
+        "wait",
+        "pipe"
+      ],
+      "layer_1_plain_answer": "Reading a huge prompt is heavy math work, while typing each reply word is quick memory work. Running both on one chip makes quick replies wait behind every heavy read. Splitting them onto separate chips linked by a fast pipe keeps replies smooth.",
+      "answer_changing_condition": "If prompts are short or the network pipe between chips is slow, copying saved memory across the pipe costs more time than keeping both steps on one chip."
+    },
+    "layer_2": {
+      "familiar_situation": "A supermarket opens express lanes for basket shoppers so one customer with three overflowing carts does not freeze the entire checkout line.",
+      "what_analogy_does_not_preserve": "Express checkout customers never hand off half-scanned carts between lanes, whereas disaggregated serving must stream gigabytes of KV-cache state from prefill GPUs to decode GPUs over RDMA/NVLink.",
+      "transfer": {
+        "prompt": "A SaaS startup runs 2 GPUs over standard 10Gbps Ethernet serving short 400-token customer chats and plans to deploy disaggregated prefill/decode. Should they split or stay colocated, and when does the answer flip?",
+        "rubric": {
+          "strong": "Recommends staying colocated on 2 GPUs with slow Ethernet and short prompts because KV-transfer latency would exceed any interference savings, and explains the flip happens at high concurrency, long prompts, and high-bandwidth RDMA/NVLink interconnects.",
+          "partial": "Advises staying colocated due to small scale, but omits the networking/KV-transfer bandwidth threshold.",
+          "misconception": "Assumes disaggregated prefill/decode is always faster regardless of prompt length or interconnect bandwidth."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Prefill-Decode Disaggregation (DistServe / Dynamo)",
+          "plain_anchor": "Splitting heavy prompt reading and quick word typing onto separate chips",
+          "role": "Eliminates TTFT/TPOT interference (up to 7.4× higher goodput in DistServe)."
+        },
+        {
+          "term": "KVCache Transfer Fabric (Mooncake / LMCache)",
+          "plain_anchor": "Fast pipe carrying saved prompt memory between chips",
+          "role": "Streams attention KV tensors across pools and enables cross-request prefix reuse."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "frontier-signal-atlas",
+          "path": "data/frontier-sources-2026.md",
+          "why": "Pins DistServe (7.4× requests / 12.6× tighter SLO) and Mooncake (FAST 2025 Best Paper)."
+        },
+        {
+          "repo": "stanford-course-concepts-research",
+          "path": "analysis/lectures/cme295-01.md",
+          "why": "Grounds prefill compute-bound vs. decode memory-bandwidth-bound physics."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "DistServe 7.4× goodput numbers come from mixed long-prompt SLO benchmarks; benefits vanish on small clusters with slow interconnects."
+      }
+    }
+  }
+}

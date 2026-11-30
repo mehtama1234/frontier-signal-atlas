@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Self-Driving Wet Labs &amp; Closed-Loop Robotic Synthesis · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation · Feedback / Delay · emerging</p>
+<h1>Self-Driving Wet Labs &amp; Closed-Loop Robotic Synthesis</h1>
+<p class="lede">Why does hooking an AI planner directly to lab robots beat having AI print a list of a thousand experiments for humans to run later?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Autonomous-science groups (e.g., Lawrence Berkeley National Lab&#x27;s autonomous materials labs / Genesis Mission) integrate Bayesian/LLM experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining misses.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Real robotic wet labs hit physical friction—powder clumping, contaminated pipettes, ambiguous XRD spectra, and hardware maintenance—making hardware reliability and negative-result logging the true throughput limit.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the planner every cycle.</p>
+</section>
+
+<section class="panel lab-box" id="lab-wetlab-funnel" data-lab="lab-wetlab-funnel">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 14 · AI Science Generation vs. DFT & Wet-Lab Synthesis Funnel</h3>
+  <p>Dial AI candidate batch N, DFT stability pass rate d, and physical synthesizability s. Watch 10,000 virtual candidates narrow to a handful of verified lab hits—showing why active negative-label filtering dominates.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Experimental science connected AI planners directly to robotic synthesis and characterization hardware in a closed physical loop (propose → synthesize → measure → update model).</li>
+    <li><strong>Why it helps:</strong> Logging every real physical success and failure automatically turns slow, sporadic human bench work into continuous active learning grounded in actual lab yields.</li>
+    <li><strong>Why that matters (feedback_or_delay):</strong> It directly attacks the feedback_or_delay limit of physical R&amp;D: without fast physical measurements feeding back into the model, AI planners stay stuck optimizing virtual proxies.</li>
+    <li><strong>Simple picture:</strong> A greenhouse links soil sensors directly to automated drip valves so plants adjust water every hour instead of waiting for a gardener to notice wilted leaves next week.</li>
+    <li><strong>Disproof / plateau test:</strong> If robotic synthesis setups spent more hours clearing jammed hardware and misreading noisy spectra than running valid assays compared with human chemists, closed-loop labs would not accelerate discovery.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">loop</span><span class="chip">real</span><span class="chip">failed</span><span class="chip">next</span><span class="chip">faster</span></div>
+  <p><strong>Plain answer:</strong> A giant static list repeats the same dead ends because the planner never sees what happened at the bench. A closed loop feeds every real win and failed recipe right back into the planner so the next test gets smarter and reaches a working result faster.</p>
+  <p><strong>What flips the answer:</strong> If the lab robots jam often or misread noisy measurements, bad sensor data misleads the planner and slows work below a skilled human chemist.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Adjusting a bow&#x27;s aim after watching where each single arrow lands hits the bullseye far faster than shooting 100 arrows blindfolded and checking the target afterward.</p>
+  <p><strong>What the analogy does not preserve:</strong> An archer sees arrow impact instantly and unambiguously, whereas automated chemical characterization (like X-ray diffraction) can misclassify novel crystal mixtures unless verified by human experts.</p>
+  <p><strong>Transfer puzzle:</strong> A materials startup builds a robotic synthesis lab that runs 40 reactions a day, but only logs successful crystals to its training database and discards failed runs. After six months the planner keeps re-trying the same failed recipes. Why?</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies broken feedback loop / survivorship bias: discarding failed recipes deprives the active-learning planner of negative boundary data, causing repeated dead ends; recommends logging structured failure modes and characterization uncertainty every cycle.</li>
+    <li><strong>Partial:</strong> Suggests saving failed runs so the AI avoids repeating them, but misses the role of structured characterization uncertainty.</li>
+    <li><strong>Misconception:</strong> Assumes training only on successful recipes teaches the model what works best.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Self-Driving Wet Lab (Closed-Loop Active Learning)</code></td><td>Connecting an AI planner directly to lab robots and sensors</td><td>Closes the physical feedback_or_delay loop between virtual proposals and real synthesis yields.</td></tr><tr><td><code>Automated Characterization Bottleneck</code></td><td>Making sure sensors read real lab results accurately</td><td>Prevents noisy XRD/spectroscopy misreads from poisoning closed-loop experiment selection.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins LBNL autonomous materials labs / Genesis Mission closed-loop synthesis.</li></ul>
+  <p><strong>Scope limits:</strong> Current self-driving labs excel on standardized inorganic/liquid protocols; complex multi-step organic synthesis still relies heavily on human chemists.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for Self-Driving Wet Labs &amp; Closed-Loop Robotic Synthesis pinned to data/frontier-sources-2026.md.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

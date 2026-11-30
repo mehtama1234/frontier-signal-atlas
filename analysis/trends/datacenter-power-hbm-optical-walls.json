@@ -1,0 +1,77 @@
+{
+  "id": "trend:datacenter-power-hbm-optical-walls",
+  "slug": "datacenter-power-hbm-optical-walls",
+  "theme_id": "ai_infrastructure_training_and_serving",
+  "title": "Datacenter Power, Cooling, HBM & Interconnect Walls",
+  "maturity": "bottlenecked",
+  "source_repo": "frontier-signal-atlas",
+  "source_path": "data/frontier-sources-2026.md",
+  "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+  "inspection_scope": "selected_sections_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Computer-architecture and systems studies show chip FLOPs scaled far faster than off-chip electrical signaling, HBM packaging yield, and grid-interconnection power capacity.",
+    "industrial_lab_signal": "Labs design architectures explicitly around interconnect domains (keeping MoE expert parallelism inside NVLink domains, compressing KV caches via MLA to cut HBM footprint, and co-locating clusters near dedicated power).",
+    "industry_signal": "Hyperscalers face multi-year electrical transformer/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics.",
+    "gap_diagnosis": "Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, HBM capacity, and inter-node optical bandwidth."
+  },
+  "why_ladder": {
+    "what_changed": "AI scaling shifted from a pure chip-count problem to a co-designed physical infrastructure problem spanning rack power/liquid cooling, HBM capacity, NVLink domain topology, and optical networking.",
+    "why_it_helps": "Designing model architectures (MLA, MoE sparsity, FP8/FP4) directly against rack-power and NVLink boundaries extracts higher tokens-per-watt and avoids cross-node communication cliffs.",
+    "why_that_matters": "It hits a hard physical boundary_constraint: you cannot software-patch a missing electrical substation, an overheated rack, or a saturated copper link.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Buying ten faster sports cars does not speed up your commute when the bridge into town only has two lanes and one gas station.",
+    "disproof_test": "If scaling cluster size by 10× scaled training and serving throughput linearly without rack-power limits, cooling redesigns, or cross-node interconnect stalls, physical datacenter walls would not bind AI scaling."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables?",
+      "everyday_words": [
+        "power",
+        "heat",
+        "cables",
+        "wall",
+        "tokens"
+      ],
+      "layer_1_plain_answer": "Packing faster chips tighter demands far more electrical power, sheds intense heat, and needs faster cables between racks. When the building hits a power or cable wall, extra chips cannot run at full speed. Real progress now tracks useful tokens per watt, not raw chip count.",
+      "answer_changing_condition": "If sparse models, quantization, or local edge hardware cut energy per token sharply, existing power and cooling budgets can serve far more users without new plants."
+    },
+    "layer_2": {
+      "familiar_situation": "Adding three extra commercial ovens to a small restaurant kitchen trips the main circuit breaker and overheats the room until you upgrade both wiring and ventilation.",
+      "what_analogy_does_not_preserve": "Kitchen ovens work independently once powered, whereas AI racks must exchange terabytes of gradients and KV caches over low-latency optical and NVLink fabrics every millisecond.",
+      "transfer": {
+        "prompt": "A cloud provider proposes expanding an air-cooled 20kW-per-rack datacenter with 120kW AI racks linked by standard copper Ethernet for MoE training. What three physical bottlenecks will stall the deployment?",
+        "rubric": {
+          "strong": "Identifies (1) power-delivery/substation capacity, (2) air-cooling thermal limit requiring liquid cooling at 100kW+ racks, and (3) cross-node MoE all-to-all interconnect stalls without high-bandwidth NVLink/optical fabrics.",
+          "partial": "Identifies power and cooling limits, but misses the MoE interconnect bandwidth wall.",
+          "misconception": "Assumes buying denser GPUs automatically fits inside legacy air-cooled racks and standard Ethernet."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Tokens-per-Watt & Thermal Envelope",
+          "plain_anchor": "Useful output per unit of electrical power and heat",
+          "role": "Primary economic and physical efficiency metric under multi-year grid-interconnection queues."
+        },
+        {
+          "term": "NVLink vs. Cross-Node Interconnect Cliff",
+          "plain_anchor": "Sharp slowdown when chips must talk across rack cables",
+          "role": "Explains why MoE expert parallelism is pinned inside NVLink domains whenever possible."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "frontier-signal-atlas",
+          "path": "data/frontier-sources-2026.md",
+          "why": "Pins NVLink-domain EP placement, MLA HBM compression, and rack power/networking boundaries."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Physical rack-power and interconnect constraints vary by datacenter generation and regional grid capacity."
+      }
+    }
+  }
+}

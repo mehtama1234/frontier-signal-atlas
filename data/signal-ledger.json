@@ -551,6 +551,160 @@
       "source_sha256": "6655f055d1b0236c0b9fb0afcc403cefcce5c0a218f2aacdda5b67d73ba32e2c",
       "summary": "Invariant Labs SSH-key exfiltration, Trail of Bits line jumping, OWASP MCP03:2025, MCPTox, and Log-To-Leak (arXiv:2610.36108) expose connect-vs-runtime MCP tool poisoning.",
       "falsification_note": "Pinned to end-to-end-sdlc-multi-lens-survey.md section 6."
+    },
+    {
+      "signal_id": "sig:disaggregated-prefill-decode-kv-fabrics:001",
+      "trend_slug": "disaggregated-prefill-decode-kv-fabrics",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for Disaggregated Prefill/Decode Serving & KV-Cache Fabrics pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:async-rlvr-post-training-infra:001",
+      "trend_slug": "async-rlvr-post-training-infra",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for Asynchronous & Disaggregated RLVR Post-Training Infrastructure pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:fp8-fp4-parallel-training-stability:001",
+      "trend_slug": "fp8-fp4-parallel-training-stability",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:gpu-kernel-engineering-and-ml-compilers:001",
+      "trend_slug": "gpu-kernel-engineering-and-ml-compilers",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for Hardware-Aware GPU Kernels & ML Compiler Stacks pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:datacenter-power-hbm-optical-walls:001",
+      "trend_slug": "datacenter-power-hbm-optical-walls",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for Datacenter Power, Cooling, HBM & Interconnect Walls pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:biomolecular-structure-and-de-novo-protein-design:001",
+      "trend_slug": "biomolecular-structure-and-de-novo-protein-design",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for Biomolecular Structure Prediction & De Novo Protein Design pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:generative-materials-discovery-and-dft-bottlenecks:001",
+      "trend_slug": "generative-materials-discovery-and-dft-bottlenecks",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for Generative Materials Discovery & DFT/Synthesizability Bottlenecks pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:neural-weather-climate-and-pde-surrogates:001",
+      "trend_slug": "neural-weather-climate-and-pde-surrogates",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for Neural Weather, Climate & Physics PDE Surrogates pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:self-driving-wet-labs-closed-loop-synthesis:001",
+      "trend_slug": "self-driving-wet-labs-closed-loop-synthesis",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for Self-Driving Wet Labs & Closed-Loop Robotic Synthesis pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:verifier-filtered-synthetic-data-vs-collapse:001",
+      "trend_slug": "verifier-filtered-synthetic-data-vs-collapse",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:continual-learning-and-episodic-agent-memory:001",
+      "trend_slug": "continual-learning-and-episodic-agent-memory",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for Continual Learning, Test-Time Training & Episodic Agent Memory pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:preference-data-drift-and-data-provenance:001",
+      "trend_slug": "preference-data-drift-and-data-provenance",
+      "date": "2026-11-30",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/frontier-sources-2026.md",
+      "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+      "summary": "Baseline 2024-2026 multi-lens signal for Preference-Data Drift, Sycophancy & Enterprise Data Provenance pinned to data/frontier-sources-2026.md.",
+      "falsification_note": "Anchored to verified 2024-2026 primary sources across Academia, Industrial Labs, and Industry."
+    },
+    {
+      "signal_id": "sig:context-engineering-authority-maps:002",
+      "trend_slug": "context-engineering-authority-maps",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "strengthens",
+      "source": "frontier-signal-atlas/prototypes/authority_map_linter.py",
+      "source_sha256": "00142e7d87fe2a0f341d03373f5a8c77105b0ba5810a6c140a1440ccf5d86631",
+      "summary": "Bet #7 prototype authority_map_linter.py automatically caught 8 real stale-doc conflicts across Switchyard AGENTS.md, CLAUDE.md, and README.md vs. accepted ADR-0009.",
+      "falsification_note": "Deterministic CLI execution against pinned Switchyard week6/app repo."
+    },
+    {
+      "signal_id": "sig:formal-verification-types-neuro-symbolic-code:002",
+      "trend_slug": "formal-verification-types-neuro-symbolic-code",
+      "date": "2026-11-30",
+      "institution_type": "course_anchor",
+      "direction": "strengthens",
+      "source": "frontier-signal-atlas/prototypes/property_oracle_cage.py",
+      "source_sha256": "89f8933137b051a38174c4136a7973a74f3c248629700c2de2d5e5b4e366b11e",
+      "summary": "Bet #8 prototype property_oracle_cage.py caught 174 silent delivery losses & 251 ID violations in Release-1 across 500 traces with 0 false positives on compliant Release-2.2.",
+      "falsification_note": "Zero-false-positive property-based state-machine oracle self-test."
     }
   ]
 }

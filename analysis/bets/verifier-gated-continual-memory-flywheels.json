@@ -1,0 +1,36 @@
+{
+  "id": "bet:verifier-gated-continual-memory-flywheels",
+  "slug": "verifier-gated-continual-memory-flywheels",
+  "title": "Settlement-Gated Episodic Memory & Synthetic Data Flywheel for Production Agents",
+  "colliding_limits": [
+    "sample_support",
+    "incentive_or_proxy_gap"
+  ],
+  "themes_bridged": [
+    "data_flywheels_continual_learning_and_memory",
+    "ai_native_software_engineering"
+  ],
+  "related_trends": [
+    "verifier-filtered-synthetic-data-vs-collapse",
+    "continual-learning-and-episodic-agent-memory",
+    "preference-data-drift-and-data-provenance"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "hypothesis": "Applying a Settlement-style independent validation gate before promoting any agent-generated memory or synthetic trace into shared repo/training stores prevents multi-generation collapse and memory poisoning while sustaining >15% task-accuracy gains.",
+  "why_unexplored_white_space": "Current agent memory frameworks auto-append unverified summaries after every session, repeating the exact self-generated feedback collapse proved in KAUST's Oct 2026 TTT study (arXiv:2610.05076).",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "frontier-signal-atlas",
+      "mechanism": "KAUST arXiv:2610.05076 Settlement rule (3.01 -> <=0.07 nats) & Shumailov Nature 2024 model collapse",
+      "bound": "Retaining self-generated updates without independent real-data validation systematically degrades held-out accuracy."
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "mechanism": "Switchyard stale AGENTS.md conflict",
+      "bound": "Unpruned stale rules in shared agent memory actively sabotage future sessions."
+    }
+  ],
+  "two_week_prototype": "Run a 50-task coding agent benchmark across 5 sequential epochs comparing (A) unconstrained auto-memory append vs. (B) Settlement-gated memory promotion tested against a held-out 10-task regression suite; track accuracy drift and stale-rule count.",
+  "kill_criteria": "Kill the bet if running the held-out Settlement check costs more compute than the accuracy gain it preserves or fails to beat a static human-authored AGENTS.md."
+}

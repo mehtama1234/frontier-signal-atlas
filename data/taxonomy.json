@@ -577,6 +577,153 @@
           "anchor_path": "analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json"
         }
       ]
+    },
+    {
+      "id": "ai_infrastructure_training_and_serving",
+      "title": "AI Infrastructure, Distributed Training & Inference Serving",
+      "plain_question": "When models outgrow a single chip, what stops GPUs from sitting idle waiting on memory, networks, and power?",
+      "primary_limits": [
+        "waiting_or_movement",
+        "boundary_constraint",
+        "feedback_or_delay"
+      ],
+      "course_repos": [
+        "stanford-course-concepts-research",
+        "stanford-cs146s-modern-software-dev-concepts-research",
+        "rl-first-principles"
+      ],
+      "subthemes": [
+        {
+          "slug": "disaggregated-prefill-decode-kv-fabrics",
+          "title": "Disaggregated Prefill/Decode Serving & KV-Cache Fabrics",
+          "maturity": "deploying",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        },
+        {
+          "slug": "async-rlvr-post-training-infra",
+          "title": "Asynchronous & Disaggregated RLVR Post-Training Infrastructure",
+          "maturity": "inflecting",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        },
+        {
+          "slug": "fp8-fp4-parallel-training-stability",
+          "title": "FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training",
+          "maturity": "deploying",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        },
+        {
+          "slug": "gpu-kernel-engineering-and-ml-compilers",
+          "title": "Hardware-Aware GPU Kernels & ML Compiler Stacks",
+          "maturity": "inflecting",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        },
+        {
+          "slug": "datacenter-power-hbm-optical-walls",
+          "title": "Datacenter Power, Cooling, HBM & Interconnect Walls",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        }
+      ]
+    },
+    {
+      "id": "ai_for_science_bio_and_materials",
+      "title": "AI for Science, Bio/Drug Discovery & Materials Automation",
+      "plain_question": "When AI proposes millions of molecules and crystals overnight, what separates real lab breakthroughs from virtual illusions?",
+      "primary_limits": [
+        "feedback_or_delay",
+        "sample_support",
+        "boundary_constraint"
+      ],
+      "course_repos": [
+        "ammi-geometric-deep-learning-2022",
+        "eigensteve-concepts-research",
+        "lmu-physics-course-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "biomolecular-structure-and-de-novo-protein-design",
+          "title": "Biomolecular Structure Prediction & De Novo Protein Design",
+          "maturity": "inflecting",
+          "fundamental_limit": "sample_support",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        },
+        {
+          "slug": "generative-materials-discovery-and-dft-bottlenecks",
+          "title": "Generative Materials Discovery & DFT/Synthesizability Bottlenecks",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        },
+        {
+          "slug": "neural-weather-climate-and-pde-surrogates",
+          "title": "Neural Weather, Climate & Physics PDE Surrogates",
+          "maturity": "deploying",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        },
+        {
+          "slug": "self-driving-wet-labs-closed-loop-synthesis",
+          "title": "Self-Driving Wet Labs & Closed-Loop Robotic Synthesis",
+          "maturity": "emerging",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        }
+      ]
+    },
+    {
+      "id": "data_flywheels_continual_learning_and_memory",
+      "title": "Data Flywheels, Synthetic Data, Continual Learning & Memory",
+      "plain_question": "When models learn from their own outputs and live agent memories, what stops them from slowly poisoning themselves?",
+      "primary_limits": [
+        "sample_support",
+        "incentive_or_proxy_gap",
+        "information"
+      ],
+      "course_repos": [
+        "stanford-cs329a-self-improving-ai-agents-concepts-research",
+        "rl-first-principles",
+        "mit-game-theory-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "verifier-filtered-synthetic-data-vs-collapse",
+          "title": "Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse",
+          "maturity": "deploying",
+          "fundamental_limit": "sample_support",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        },
+        {
+          "slug": "continual-learning-and-episodic-agent-memory",
+          "title": "Continual Learning, Test-Time Training & Episodic Agent Memory",
+          "maturity": "emerging",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        },
+        {
+          "slug": "preference-data-drift-and-data-provenance",
+          "title": "Preference-Data Drift, Sycophancy & Enterprise Data Provenance",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/frontier-sources-2026.md"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation · Feedback / Delay · bottlenecked</p>
+<h1>Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks</h1>
+<p class="lede">If AI already proposed millions of new battery and chip materials, why are they not sitting in phones and factories yet?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (DFT) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Google DeepMind&#x27;s GNoME predicted 2.4 million candidate crystal structures, while target-conditioned diffusion models (MatterGen) generate crystals with desired magnetic, electronic, or mechanical properties.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Battery, semiconductor, and catalyst R&amp;D teams drown in millions of virtual crystal candidates while expensive DFT calculations, synthesis-recipe planning, and physical furnace runs validate only dozens per month.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into DFT queues and wet-lab furnaces.</p>
+</section>
+
+<section class="panel lab-box" id="lab-wetlab-funnel" data-lab="lab-wetlab-funnel">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 14 · AI Science Generation vs. DFT & Wet-Lab Synthesis Funnel</h3>
+  <p>Dial AI candidate batch N, DFT stability pass rate d, and physical synthesizability s. Watch 10,000 virtual candidates narrow to a handful of verified lab hits—showing why active negative-label filtering dominates.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Materials discovery moved from manual element substitution to graph neural networks and crystal diffusion models (GNoME, MatterGen) capable of proposing millions of novel inorganic structures.</li>
+    <li><strong>Why it helps:</strong> Generative and graph surrogates filter vast compositional spaces cheaply before spending expensive quantum-mechanical (DFT) compute or lab furnace time.</li>
+    <li><strong>Why that matters (feedback_or_delay):</strong> It exposes a stark feedback_or_delay bottleneck: virtual generation takes milliseconds, quantum DFT verification takes hours, and proving a real synthesis pathway in a physical furnace takes weeks.</li>
+    <li><strong>Simple picture:</strong> An architect&#x27;s computer draws 10,000 futuristic bridges in an afternoon, while the single materials-testing press in town can only stress-test two steel beams a week.</li>
+    <li><strong>Disproof / plateau test:</strong> If &gt;80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without DFT filtering or recipe iteration, verification and synthesizability would not be the bottleneck.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">ideas</span><span class="chip">cook</span><span class="chip">slow</span><span class="chip">real</span><span class="chip">funnel</span></div>
+  <p><strong>Plain answer:</strong> AI can generate millions of crystal ideas overnight, yet a computer sketch does not tell a chemist how to actually cook that crystal in a real furnace. Checking physics carefully and testing real samples in a lab is a slow funnel that limits how fast ideas become products.</p>
+  <p><strong>What flips the answer:</strong> When generative models are paired directly with synthesis-recipe predictors and automated robotic furnaces, the lab funnel widens significantly.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A cookbook AI invents 5,000 new pastry recipes in one minute, yet a bakery still has to test whether the dough actually rises in a real oven and tastes good.</p>
+  <p><strong>What the analogy does not preserve:</strong> Pastry testing takes an hour in any kitchen, whereas inorganic solid-state synthesis can fail silently into unintended competing phases that require X-ray diffraction to detect.</p>
+  <p><strong>Transfer puzzle:</strong> A battery team uses a generative crystal model to output 50,000 candidate solid electrolytes, all passing a fast ML stability predictor, and hands the list to two bench chemists. Progress stalls. What middle verification layer is missing?</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies the generation-vs-verification funnel bottleneck: adds tiered physics verification (DFT stability + ion-conductivity screening), synthesizability/precursor-pathway filtering, and active-learning selection to send only the top high-information candidates to bench chemists.</li>
+    <li><strong>Partial:</strong> Suggests ranking the 50,000 candidates by confidence and giving chemists the top 10, but omits DFT/synthesizability filtering.</li>
+    <li><strong>Misconception:</strong> Assumes generating 500,000 more candidates will make a breakthrough battery appear faster.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>DFT Convex-Hull Stability Filter</code></td><td>Careful quantum-physics check of whether a crystal holds together</td><td>Necessary computational gate between ML crystal proposals (GNoME/MatterGen) and physical synthesis.</td></tr><tr><td><code>Synthesizability Gap</code></td><td>Knowing a crystal could exist without knowing how to cook it</td><td>Primary bottleneck separating millions of predicted structures from real manufactured materials.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins GNoME (2.4M predicted materials), MatterGen, and DFT/synthesis bottlenecks.</li></ul>
+  <p><strong>Scope limits:</strong> GNoME&#x27;s 2.4M figure reflects computationally predicted structures; only a tiny fraction have been physically synthesized and characterized.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks pinned to data/frontier-sources-2026.md.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

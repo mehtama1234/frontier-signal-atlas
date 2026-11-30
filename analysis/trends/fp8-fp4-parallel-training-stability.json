@@ -1,0 +1,77 @@
+{
+  "id": "trend:fp8-fp4-parallel-training-stability",
+  "slug": "fp8-fp4-parallel-training-stability",
+  "theme_id": "ai_infrastructure_training_and_serving",
+  "title": "FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training",
+  "maturity": "deploying",
+  "source_repo": "frontier-signal-atlas",
+  "source_path": "data/frontier-sources-2026.md",
+  "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+  "inspection_scope": "selected_sections_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node MoE all-to-all communication that otherwise sit directly on the training critical path.",
+    "industrial_lab_signal": "DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B MoE on 14.8T tokens in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.",
+    "industry_signal": "Enterprises adopting FP8/FP4 training find that naive per-tensor scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.",
+    "gap_diagnosis": "Hardware FP8/FP4 tensor cores promise 2–4× peak FLOPs, yet real training speedup depends equally on hiding cross-node MoE all-to-all communication (DualPipe/DeepEP) and preventing quantization outliers from destabilizing late-stage convergence."
+  },
+  "why_ladder": {
+    "what_changed": "Large-scale MoE pre-training shifted from BF16 with synchronous pipeline/all-to-all stalls to blockwise FP8 mixed precision (128×128 weight / 1×128 activation tiles) paired with bidirectional compute-communication overlap (DualPipe + DeepEP).",
+    "why_it_helps": "Fine-grained block scaling isolates activation outliers so low-precision matrix multiplies stay accurate without loss spikes, while overlapping MoE all-to-all transfers with forward/backward compute hides network wait time.",
+    "why_that_matters": "It attacks the waiting_or_movement limit of multi-thousand-GPU training—shrinking both memory-bandwidth traffic and cross-node communication bubbles simultaneously.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A factory speeds up assembly by packing parts into smaller, lighter trays (FP8) and shipping the next tray down the belt while workers bolt the current one (DualPipe), instead of halting the line for every delivery.",
+    "disproof_test": "If naive per-tensor FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node MoE all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "How can a lab train a giant model with half-sized numbers without the math blowing up or chips waiting on each other?",
+      "everyday_words": [
+        "small",
+        "blocks",
+        "spike",
+        "overlap",
+        "wait"
+      ],
+      "layer_1_plain_answer": "Using small numbers doubles speed, yet one huge outlier can cause a math spike across an entire layer. Scaling numbers in tiny local blocks contains each spike. At the same time, sending data between chips while other math runs creates overlap so chips rarely wait.",
+      "answer_changing_condition": "If sensitive layers like master weights or normalizations are also forced into tiny numbers, small rounding errors accumulate and ruin late training."
+    },
+    "layer_2": {
+      "familiar_situation": "Weighing a truckload of feathers and one anvil on separate small scales gives accurate readings for both, whereas putting them on one giant scale hides the weight of every feather.",
+      "what_analogy_does_not_preserve": "Physical scales do not feed back into each other across thousands of steps, whereas numerical rounding errors in FP8 training can compound over trillions of tokens unless high-precision master weights and accumulation buffers are preserved.",
+      "transfer": {
+        "prompt": "A team switches a 400B MoE training run from BF16 to per-tensor FP8 across 128 nodes; training hits NaN loss spikes and step time barely improves because all-to-all networking stalls every layer. What two co-design fixes solve both issues?",
+        "rubric": {
+          "strong": "Switches from per-tensor to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps MoE all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.",
+          "partial": "Identifies blockwise FP8 scaling for stability, but misses the cross-node all-to-all communication overlap bottleneck.",
+          "misconception": "Assumes lowering the learning rate alone fixes per-tensor FP8 quantization spikes and network stalls."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Blockwise FP8 Mixed-Precision (128×128 / 1×128)",
+          "plain_anchor": "Scaling tiny local blocks so one outlier never ruins a whole layer",
+          "role": "Enabled DeepSeek-V3's 2.664M H800-hour run on 14.8T tokens and replicated in GigaChat 4."
+        },
+        {
+          "term": "DualPipe & DeepEP Overlap",
+          "plain_anchor": "Sending chip-to-chip data while other math runs",
+          "role": "Hides pipeline bubbles and cross-node MoE all-to-all latency."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "frontier-signal-atlas",
+          "path": "data/frontier-sources-2026.md",
+          "why": "Pins DeepSeek-V3 (arXiv:2412.19437) and GigaChat 4 (Nov 2026) FP8 + DualPipe details."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "DeepSeek-V3's $5.576M figure covers only the official final run on H800s (excluding prior R&D/ablations), as explicitly noted in arXiv:2412.19437."
+      }
+    }
+  }
+}

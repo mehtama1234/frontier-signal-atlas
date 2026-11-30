@@ -1,0 +1,77 @@
+{
+  "id": "trend:generative-materials-discovery-and-dft-bottlenecks",
+  "slug": "generative-materials-discovery-and-dft-bottlenecks",
+  "theme_id": "ai_for_science_bio_and_materials",
+  "title": "Generative Materials Discovery & DFT/Synthesizability Bottlenecks",
+  "maturity": "bottlenecked",
+  "source_repo": "frontier-signal-atlas",
+  "source_path": "data/frontier-sources-2026.md",
+  "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+  "inspection_scope": "selected_sections_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (DFT) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.",
+    "industrial_lab_signal": "Google DeepMind's GNoME predicted 2.4 million candidate crystal structures, while target-conditioned diffusion models (MatterGen) generate crystals with desired magnetic, electronic, or mechanical properties.",
+    "industry_signal": "Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive DFT calculations, synthesis-recipe planning, and physical furnace runs validate only dozens per month.",
+    "gap_diagnosis": "Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into DFT queues and wet-lab furnaces."
+  },
+  "why_ladder": {
+    "what_changed": "Materials discovery moved from manual element substitution to graph neural networks and crystal diffusion models (GNoME, MatterGen) capable of proposing millions of novel inorganic structures.",
+    "why_it_helps": "Generative and graph surrogates filter vast compositional spaces cheaply before spending expensive quantum-mechanical (DFT) compute or lab furnace time.",
+    "why_that_matters": "It exposes a stark feedback_or_delay bottleneck: virtual generation takes milliseconds, quantum DFT verification takes hours, and proving a real synthesis pathway in a physical furnace takes weeks.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "An architect's computer draws 10,000 futuristic bridges in an afternoon, while the single materials-testing press in town can only stress-test two steel beams a week.",
+    "disproof_test": "If >80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without DFT filtering or recipe iteration, verification and synthesizability would not be the bottleneck."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "If AI already proposed millions of new battery and chip materials, why are they not sitting in phones and factories yet?",
+      "everyday_words": [
+        "ideas",
+        "cook",
+        "slow",
+        "real",
+        "funnel"
+      ],
+      "layer_1_plain_answer": "AI can generate millions of crystal ideas overnight, yet a computer sketch does not tell a chemist how to actually cook that crystal in a real furnace. Checking physics carefully and testing real samples in a lab is a slow funnel that limits how fast ideas become products.",
+      "answer_changing_condition": "When generative models are paired directly with synthesis-recipe predictors and automated robotic furnaces, the lab funnel widens significantly."
+    },
+    "layer_2": {
+      "familiar_situation": "A cookbook AI invents 5,000 new pastry recipes in one minute, yet a bakery still has to test whether the dough actually rises in a real oven and tastes good.",
+      "what_analogy_does_not_preserve": "Pastry testing takes an hour in any kitchen, whereas inorganic solid-state synthesis can fail silently into unintended competing phases that require X-ray diffraction to detect.",
+      "transfer": {
+        "prompt": "A battery team uses a generative crystal model to output 50,000 candidate solid electrolytes, all passing a fast ML stability predictor, and hands the list to two bench chemists. Progress stalls. What middle verification layer is missing?",
+        "rubric": {
+          "strong": "Identifies the generation-vs-verification funnel bottleneck: adds tiered physics verification (DFT stability + ion-conductivity screening), synthesizability/precursor-pathway filtering, and active-learning selection to send only the top high-information candidates to bench chemists.",
+          "partial": "Suggests ranking the 50,000 candidates by confidence and giving chemists the top 10, but omits DFT/synthesizability filtering.",
+          "misconception": "Assumes generating 500,000 more candidates will make a breakthrough battery appear faster."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "DFT Convex-Hull Stability Filter",
+          "plain_anchor": "Careful quantum-physics check of whether a crystal holds together",
+          "role": "Necessary computational gate between ML crystal proposals (GNoME/MatterGen) and physical synthesis."
+        },
+        {
+          "term": "Synthesizability Gap",
+          "plain_anchor": "Knowing a crystal could exist without knowing how to cook it",
+          "role": "Primary bottleneck separating millions of predicted structures from real manufactured materials."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "frontier-signal-atlas",
+          "path": "data/frontier-sources-2026.md",
+          "why": "Pins GNoME (2.4M predicted materials), MatterGen, and DFT/synthesis bottlenecks."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "GNoME's 2.4M figure reflects computationally predicted structures; only a tiny fraction have been physically synthesized and characterized."
+      }
+    }
+  }
+}

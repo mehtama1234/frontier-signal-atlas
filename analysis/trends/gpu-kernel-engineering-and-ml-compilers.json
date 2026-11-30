@@ -1,0 +1,82 @@
+{
+  "id": "trend:gpu-kernel-engineering-and-ml-compilers",
+  "slug": "gpu-kernel-engineering-and-ml-compilers",
+  "theme_id": "ai_infrastructure_training_and_serving",
+  "title": "Hardware-Aware GPU Kernels & ML Compiler Stacks",
+  "maturity": "inflecting",
+  "source_repo": "frontier-signal-atlas",
+  "source_path": "data/frontier-sources-2026.md",
+  "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+  "inspection_scope": "selected_sections_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Compiler and kernel research (Triton, ThunderKittens, FlashAttention, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate tensors to and from HBM rather than executing tensor-core math.",
+    "industrial_lab_signal": "Frontier labs open-source bespoke architecture-tuned kernels (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, quantization, and all-to-all communication directly into SRAM/register tiles, even dropping older GPU generations for new FP8/FP4 paths.",
+    "industry_signal": "Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/MoE ops until vendor or open-source custom kernels catch up on each new chip generation.",
+    "gap_diagnosis": "Every new GPU generation (Hopper → Blackwell → next-gen) changes tensor-core shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned kernels."
+  },
+  "why_ladder": {
+    "what_changed": "Core Transformer and MoE operators moved from unfused high-level tensor ops to fused, tile-scheduled kernels (FlashMLA, DeepGEMM, Triton, ThunderKittens) that keep intermediate values inside fast on-chip SRAM instead of writing back to HBM.",
+    "why_it_helps": "Fusing operations eliminates redundant HBM round-trips and saturates asynchronous tensor-core pipelines, turning memory-bound steps into compute-bound throughput.",
+    "why_that_matters": "It directly attacks the waiting_or_movement limit inside a single chip: HBM memory bandwidth grows far slower than tensor-core FLOPs, so avoiding off-chip reads is the primary lever for real speedup.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A carpenter keeps nails, saw, and measuring tape on the workbench right beside the board instead of walking back to the garage shelf after every single cut.",
+    "disproof_test": "If unfused eager PyTorch ops achieved the same tokens/sec and HBM utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference, custom kernel fusion would not matter."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why can two programs doing the exact same AI math run at totally different speeds on the exact same chip?",
+      "everyday_words": [
+        "trips",
+        "bench",
+        "pack",
+        "idle",
+        "match"
+      ],
+      "layer_1_plain_answer": "A chip can multiply numbers much faster than it can fetch them from main memory. Naive code makes wasted trips back and forth, leaving the math units idle. Fused kernels pack several steps onto the fast on-chip bench and match the chip's exact layout.",
+      "answer_changing_condition": "When a new chip generation changes its hardware layout, hand-tuned kernels break or lose speed until rewritten, whereas portable compilers adapt automatically with a modest speed gap."
+    },
+    "layer_2": {
+      "familiar_situation": "Washing, peeling, and chopping carrots right at the sink in one batch takes half the time of carrying each single carrot back and forth to the fridge between steps.",
+      "what_analogy_does_not_preserve": "Kitchen sinks have plenty of room, whereas GPU on-chip SRAM is tiny (kilobytes per streaming multiprocessor), forcing kernels to tile matrices precisely so registers never spill back to slow memory.",
+      "transfer": {
+        "prompt": "A startup implements a custom sparse-attention variant in eager Python ops. Even though it skips 70% of multiplications, it runs slower than dense FlashAttention. Why did that happen, and what fixes it?",
+        "rubric": {
+          "strong": "Explains that unfused eager ops materialize large intermediate tensors in slow HBM (memory-movement bound), whereas FlashAttention fuses steps in fast on-chip SRAM; recommends writing a fused Triton/custom tiled kernel or using compiler fusion.",
+          "partial": "Notes Python overhead and suggests compiling with torch.compile, but misses the HBM vs. on-chip SRAM memory-movement mechanism.",
+          "misconception": "Assumes cutting FLOPs by 70% automatically yields a 3× wall-clock speedup on a GPU."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Operator Fusion & SRAM Tiling (FlashMLA / Triton)",
+          "plain_anchor": "Packing steps onto the fast on-chip bench to cut main-memory trips",
+          "role": "Prevents intermediate attention/MoE tensors from round-tripping to HBM."
+        },
+        {
+          "term": "Portability vs. Peak-Kernel Gap",
+          "plain_anchor": "General compiler ease versus hand-matched chip speed",
+          "role": "Illustrated by FlashMLA dropping older Hopper paths to target new FP8/FP4 hardware paths."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "frontier-signal-atlas",
+          "path": "data/frontier-sources-2026.md",
+          "why": "Pins FlashMLA, DeepGEMM, DeepEP, and compiler stacks."
+        },
+        {
+          "repo": "stanford-course-concepts-research",
+          "path": "analysis/lectures/cme295-01.md",
+          "why": "Grounds GPU memory-hierarchy arithmetic intensity."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Speedup ratios depend heavily on sequence length, batch size, and whether the base operator is memory-bound or compute-bound."
+      }
+    }
+  }
+}

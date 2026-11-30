@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Datacenter Power, Cooling, HBM &amp; Interconnect Walls · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · Boundary Constraint · bottlenecked</p>
+<h1>Datacenter Power, Cooling, HBM &amp; Interconnect Walls</h1>
+<p class="lede">When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Computer-architecture and systems studies show chip FLOPs scaled far faster than off-chip electrical signaling, HBM packaging yield, and grid-interconnection power capacity.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs design architectures explicitly around interconnect domains (keeping MoE expert parallelism inside NVLink domains, compressing KV caches via MLA to cut HBM footprint, and co-locating clusters near dedicated power).</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Hyperscalers face multi-year electrical transformer/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, HBM capacity, and inter-node optical bandwidth.</p>
+</section>
+
+<section class="panel lab-box" id="lab-disagg-serving" data-lab="lab-disagg-serving">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 13 · Colocated vs. Disaggregated Prefill/Decode Goodput</h3>
+  <p>Dial prompt length L and interconnect bandwidth B. Watch colocated P99 decode latency stall under long prompts while disaggregated pools (DistServe/Mooncake) stay smooth once B clears KV-transfer cost.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
+  <ol>
+    <li><strong>What changed:</strong> AI scaling shifted from a pure chip-count problem to a co-designed physical infrastructure problem spanning rack power/liquid cooling, HBM capacity, NVLink domain topology, and optical networking.</li>
+    <li><strong>Why it helps:</strong> Designing model architectures (MLA, MoE sparsity, FP8/FP4) directly against rack-power and NVLink boundaries extracts higher tokens-per-watt and avoids cross-node communication cliffs.</li>
+    <li><strong>Why that matters (boundary_constraint):</strong> It hits a hard physical boundary_constraint: you cannot software-patch a missing electrical substation, an overheated rack, or a saturated copper link.</li>
+    <li><strong>Simple picture:</strong> Buying ten faster sports cars does not speed up your commute when the bridge into town only has two lanes and one gas station.</li>
+    <li><strong>Disproof / plateau test:</strong> If scaling cluster size by 10× scaled training and serving throughput linearly without rack-power limits, cooling redesigns, or cross-node interconnect stalls, physical datacenter walls would not bind AI scaling.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">power</span><span class="chip">heat</span><span class="chip">cables</span><span class="chip">wall</span><span class="chip">tokens</span></div>
+  <p><strong>Plain answer:</strong> Packing faster chips tighter demands far more electrical power, sheds intense heat, and needs faster cables between racks. When the building hits a power or cable wall, extra chips cannot run at full speed. Real progress now tracks useful tokens per watt, not raw chip count.</p>
+  <p><strong>What flips the answer:</strong> If sparse models, quantization, or local edge hardware cut energy per token sharply, existing power and cooling budgets can serve far more users without new plants.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Adding three extra commercial ovens to a small restaurant kitchen trips the main circuit breaker and overheats the room until you upgrade both wiring and ventilation.</p>
+  <p><strong>What the analogy does not preserve:</strong> Kitchen ovens work independently once powered, whereas AI racks must exchange terabytes of gradients and KV caches over low-latency optical and NVLink fabrics every millisecond.</p>
+  <p><strong>Transfer puzzle:</strong> A cloud provider proposes expanding an air-cooled 20kW-per-rack datacenter with 120kW AI racks linked by standard copper Ethernet for MoE training. What three physical bottlenecks will stall the deployment?</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies (1) power-delivery/substation capacity, (2) air-cooling thermal limit requiring liquid cooling at 100kW+ racks, and (3) cross-node MoE all-to-all interconnect stalls without high-bandwidth NVLink/optical fabrics.</li>
+    <li><strong>Partial:</strong> Identifies power and cooling limits, but misses the MoE interconnect bandwidth wall.</li>
+    <li><strong>Misconception:</strong> Assumes buying denser GPUs automatically fits inside legacy air-cooled racks and standard Ethernet.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Tokens-per-Watt &amp; Thermal Envelope</code></td><td>Useful output per unit of electrical power and heat</td><td>Primary economic and physical efficiency metric under multi-year grid-interconnection queues.</td></tr><tr><td><code>NVLink vs. Cross-Node Interconnect Cliff</code></td><td>Sharp slowdown when chips must talk across rack cables</td><td>Explains why MoE expert parallelism is pinned inside NVLink domains whenever possible.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins NVLink-domain EP placement, MLA HBM compression, and rack power/networking boundaries.</li></ul>
+  <p><strong>Scope limits:</strong> Physical rack-power and interconnect constraints vary by datacenter generation and regional grid capacity.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for Datacenter Power, Cooling, HBM &amp; Interconnect Walls pinned to data/frontier-sources-2026.md.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>
