@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Global Topological Obstructions &amp; Fixed-Point Guarantees · Frontier Signal Atlas</title>
+  <title>Global Topological Obstructions &amp; Fixed-Point Guarantees · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · Boundary Constraint · emerging</p>
 <h1>Global Topological Obstructions &amp; Fixed-Point Guarantees</h1>
 <p class="lede">Can you smoothly stir every spot inside a closed boundary so that nothing ends up back where it began?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>topology-geometry-course-concepts-research/analysis/deep/brouwer-fixed-point.json</code> (<code>sha256: 62b25d127535…</code>, complete_source_read)</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>topology-geometry-course-concepts-research/analysis/deep/brouwer-fixed-point.json</code> (<code>sha256: 62b25d127535…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -25,6 +25,15 @@
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Automated market makers, routing optimizers, and multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable, only to see cycles when domain holes or non-contractive updates appear.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Academia&#x27;s topological obstruction guarantees existence on hole-free closed domains like a disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.</p>
+</section>
+
+<section class="panel lab-box" id="lab-kuramoto-phase" data-lab="lab-kuramoto-phase">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 5 · Coupled Phase Transition & Kuramoto Synchronization</h3>
+  <p>Drag coupling strength K across the critical threshold K_c = 2γ. Below K_c the order parameter stays flat at 0; above K_c oscillators snap into global phase lock-in.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
@@ -55,11 +64,19 @@
     <li><strong>Misconception:</strong> Claims any smooth rule on any bounded region must have a resting point, or blames numerical step size instead of the hole in the domain.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Brouwer fixed-point theorem</code></td><td>no-tear stirring leaves one spot still</td><td>Guarantees that every continuous map f from a closed n-ball (or closed interval/disk) into itself has at least one point x with f(x) = x.</td></tr><tr><td><code>Retraction obstruction</code></td><td>rim trapping the interior</td><td>Proof mechanism: a fixed-point-free self-map on a disk would yield a continuous retraction of the disk onto its boundary circle, which is topologically impossible.</td></tr><tr><td><code>Existence vs. convergence</code></td><td>knowing a spot exists vs. finding it</td><td>Brouwer proves a fixed point exists (e.g., Nash equilibria or cos(x) = x at 0.739085), but iterative solvers need separate contraction or stability assumptions to converge to it.</td></tr></tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Brouwer fixed-point theorem</code></td><td>no-tear stirring leaves one spot still</td><td>Guarantees that every continuous map f from a closed n-ball (or closed interval/disk) into itself has at least one point x with f(x) = x.</td></tr><tr><td><code>Retraction obstruction</code></td><td>rim trapping the interior</td><td>Proof mechanism: a fixed-point-free self-map on a disk would yield a continuous retraction of the disk onto its boundary circle, which is topologically impossible.</td></tr><tr><td><code>Existence vs. convergence</code></td><td>knowing a spot exists vs. finding it</td><td>Brouwer proves a fixed point exists (e.g., Nash equilibria or cos(x) = x at 0.739085), but iterative solvers need separate contraction or stability assumptions to converge to it.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/topology-geometry-course-concepts-research/blob/HEAD/analysis/deep/brouwer-fixed-point.json" target="_blank" rel="noopener"><code>topology-geometry-course-concepts-research/analysis/deep/brouwer-fixed-point.json</code></a> — Demonstrates the retraction contradiction on a disk, contrasts it with a hole-bearing annulus, runs x_{n+1} = cos(x_n) converging to 0.739085, and highlights the Nash equilibrium existence vs. numerical convergence boundary.</li></ul>
   <p><strong>Scope limits:</strong> Brouwer&#x27;s theorem is strictly non-constructive and requires compactness, continuity, and a topological disk/ball domain; it does not imply that gradient descent, best-response dynamics, or RL updates will converge to the guaranteed fixed point.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from topology-geometry-course-concepts-research (boundary_constraint).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
 </body>
 </html>

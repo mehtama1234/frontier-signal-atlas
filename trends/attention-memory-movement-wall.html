@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Long-Context Attention &amp; Hardware Memory-Movement Walls · Frontier Signal Atlas</title>
+  <title>Long-Context Attention &amp; Hardware Memory-Movement Walls · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Waiting / Movement · deploying</p>
 <h1>Long-Context Attention &amp; Hardware Memory-Movement Walls</h1>
 <p class="lede">Why did letting every word look directly at every other word fix fading memory, yet make very long documents slow to serve?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-course-concepts-research/analysis/lectures/cme295-01.md</code> (<code>sha256: 715a9984f5de…</code>, complete_source_read)</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-course-concepts-research/analysis/lectures/cme295-01.md</code> (<code>sha256: 715a9984f5de…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -25,6 +25,15 @@
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Cloud inference providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-token and per-token decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.</p>
+</section>
+
+<section class="panel lab-box" id="lab-attention-io" data-lab="lab-attention-io">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 4 · Long-Context Attention Memory-Movement Wall</h3>
+  <p>Dial sequence length L and model width d. Watch quadratic score/KV memory traffic overtake arithmetic compute and flip the bottleneck from FLOPs to waiting on memory movement.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
@@ -55,11 +64,19 @@
     <li><strong>Misconception:</strong> Assumes the model is simply doing too many sequential recurrent steps or needs even faster math cores, missing that attention is parallelizable yet throttled by memory bandwidth.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Scaled Dot-Product Self-Attention</code></td><td>Direct all-pairs word lookup scored by matching queries to keys</td><td>Computes softmax(Q K^T / sqrt(d_k)) V so every token aggregates values directly from all other tokens in one hop, avoiding recurrent vanishing gradients.</td></tr><tr><td><code>Recurrent Hidden-State Bottleneck</code></td><td>Passing a whole sentence through one running summary chain</td><td>Forces information and gradient corrections through sequential products across all intervening steps, causing early tokens to fade and preventing parallel training.</td></tr><tr><td><code>KV-Cache Memory-Bandwidth Wall</code></td><td>Hauling the growing pile of old notes from slow storage at every new word</td><td>During autoregressive decoding, each generated token attends over all prior keys and values, making step latency proportional to memory bytes transferred rather than FLOPs.</td></tr></tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Scaled Dot-Product Self-Attention</code></td><td>Direct all-pairs word lookup scored by matching queries to keys</td><td>Computes softmax(Q K^T / sqrt(d_k)) V so every token aggregates values directly from all other tokens in one hop, avoiding recurrent vanishing gradients.</td></tr><tr><td><code>Recurrent Hidden-State Bottleneck</code></td><td>Passing a whole sentence through one running summary chain</td><td>Forces information and gradient corrections through sequential products across all intervening steps, causing early tokens to fade and preventing parallel training.</td></tr><tr><td><code>KV-Cache Memory-Bandwidth Wall</code></td><td>Hauling the growing pile of old notes from slow storage at every new word</td><td>During autoregressive decoding, each generated token attends over all prior keys and values, making step latency proportional to memory bytes transferred rather than FLOPs.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener"><code>stanford-course-concepts-research/analysis/lectures/cme295-01.md</code></a> — Builds tokenization, embeddings, RNN sequential bottlenecks, and the Q/K/V self-attention table formulation from first principles, noting how token length scales model work.</li></ul>
   <p><strong>Scope limits:</strong> Anchor CME295 Lecture 1 establishes the core RNN-to-Transformer shift, tokenization length costs, and matrix Q/K/V formulation; hardware-specific tiling kernels and KV-cache compression belong to the systems layer built directly on top of that quadratic attention table.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-course-concepts-research (waiting_or_movement).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
 </body>
 </html>

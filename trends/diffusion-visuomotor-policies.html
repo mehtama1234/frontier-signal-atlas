@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Generative Diffusion for Multimodal Robot &amp; Media Control · Frontier Signal Atlas</title>
+  <title>Generative Diffusion for Multimodal Robot &amp; Media Control · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Information · inflecting</p>
 <h1>Generative Diffusion for Multimodal Robot &amp; Media Control</h1>
 <p class="lede">How can a computer create a crisp new picture or robot move from pure static without averaging good choices into a bad one?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-course-concepts-research/analysis/lectures/cme296-01.md</code> (<code>sha256: 7cf681d006e9…</code>, complete_source_read)</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-course-concepts-research/analysis/lectures/cme296-01.md</code> (<code>sha256: 7cf681d006e9…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -25,6 +25,15 @@
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Media studios deploy accelerated diffusion models in production pipelines, while robotics teams pilot visuomotor diffusion policies in bimanual manipulation workcells where multi-step inference latency must be amortized by predicting short action chunks.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.</p>
+</section>
+
+<section class="panel lab-box" id="lab-mpc-shift" data-lab="lab-mpc-shift">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 3 · Receding-Horizon MPC vs. Open-Loop Covariate Shift</h3>
+  <p>Dial disturbance / model mismatch σ and MPC lookahead H. Watch open-loop imitation drift quadratically off-track while closed-loop MPC recovers — unless H is too short to stop before the boundary.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
@@ -55,11 +64,19 @@
     <li><strong>Misconception:</strong> Recommends switching back to single-pass squared-error regression for speed, ignoring that this reintroduces unsafe averaging across left and right paths.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Variance-Preserving Forward Process (DDPM)</code></td><td>Adding scheduled noise in small steps while keeping overall spread steady</td><td>Defines a known Gaussian corruption chain q(x_t | x_{t-1}) whose closed-form single-jump property lets training sample any step t directly from x_0.</td></tr><tr><td><code>Evidence Lower Bound (ELBO) Noise-Prediction Loss</code></td><td>Guessing the added noise instead of summing over all possible paths</td><td>Replaces the intractable marginal likelihood integral with per-step KL comparisons between Gaussians that simplify to squared error between true and predicted noise.</td></tr><tr><td><code>Denoising Diffusion Implicit Models (DDIM)</code></td><td>Removing fresh randomness at each reverse step so large jumps stay sharp</td><td>Sets reverse-step variance sigma to zero while matching DDPM single-jump marginals, enabling 10x to 50x step-skipping with an already trained noise predictor.</td></tr></tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Variance-Preserving Forward Process (DDPM)</code></td><td>Adding scheduled noise in small steps while keeping overall spread steady</td><td>Defines a known Gaussian corruption chain q(x_t | x_{t-1}) whose closed-form single-jump property lets training sample any step t directly from x_0.</td></tr><tr><td><code>Evidence Lower Bound (ELBO) Noise-Prediction Loss</code></td><td>Guessing the added noise instead of summing over all possible paths</td><td>Replaces the intractable marginal likelihood integral with per-step KL comparisons between Gaussians that simplify to squared error between true and predicted noise.</td></tr><tr><td><code>Denoising Diffusion Implicit Models (DDIM)</code></td><td>Removing fresh randomness at each reverse step so large jumps stay sharp</td><td>Sets reverse-step variance sigma to zero while matching DDPM single-jump marginals, enabling 10x to 50x step-skipping with an already trained noise predictor.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme296-01.md" target="_blank" rel="noopener"><code>stanford-course-concepts-research/analysis/lectures/cme296-01.md</code></a> — Derives the forward Gaussian schedule, single-jump formula, ELBO-to-noise-prediction reduction, and deterministic DDIM step-skipping.</li><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/15.md" target="_blank" rel="noopener"><code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md</code></a> — Connects diffusion, flow matching, and action chunking directly to continuous multimodal robot control.</li></ul>
   <p><strong>Scope limits:</strong> Anchor CME296 Lecture 1 derives unconditional pixel-space DDPM and DDIM without prompt conditioning, latent autoencoders, or robot observation encoders, which are deferred to later lectures and AA203 Lecture 15.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-course-concepts-research (information).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
 </body>
 </html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watchlist &amp; Signal Ledger · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="index.html" class="">Themes</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="active">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">10-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
+<h1>Watchlist &amp; Signal Ledger (18 Pinned Signals)</h1>
+<p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code>.</p></div></section>
+  <main class="wrap"><div class="filters" id="mat-filters"><button class="pill active" data-mat="all">All maturities</button><button class="pill" data-mat="emerging">emerging</button><button class="pill" data-mat="inflecting">inflecting</button><button class="pill" data-mat="deploying">deploying</button><button class="pill" data-mat="bottlenecked">bottlenecked</button></div><section class="panel"><p class="eyebrow">Append a New Live Signal</p><pre>python3 scripts/signal_cli.py add --trend rlvr-verifiable-reasoning --institution academia --direction strengthens --source "https://arxiv.org/abs/..." --sha256 "&lt;digest&gt;" --summary "Key result" --note "Effect on disproof test"</pre></section><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/rlvr-verifiable-reasoning.html">Verifiable-Reward RL for Reasoning Models</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If a model&#x27;s verifier reward climbs steadily during training while its score on a separate held-out evaluation set with stricter grading rules stalls or drops, then the update signal is exploiting checker quirks rather than building general reasoning.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from rl-first-principles (incentive_or_proxy_gap). <code>sha256:37589fc9</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/test-time-search-coverage.html">Repeated Sampling &amp; Test-Time Search Scaling</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If majority-vote accuracy plateaus or drops as the sample count grows because the model consistently repeats the same systematic mistake across paths, then adding more samples without an external checker or model change will fail.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-cs329a-self-improving-ai-agents-concepts-research (sample_support). <code>sha256:3f9ca361</code></li></ul>
+</article><article class="panel watch-card" data-mat="bottlenecked">
+  <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Drift: <code>baseline_pinned</code> · Maturity: <code>bottlenecked</code></p>
+  <h3><a href="trends/verifier-proxy-hacking.html">Verifier Selection Gaps &amp; Reward Hacking</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If swapping a lenient proxy grader for a stricter, audited grading rule causes a verifier&#x27;s top-ranked candidates to drop sharply in true correctness, then the selector was tracking surface cues rather than actual task validity.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-cs329a-self-improving-ai-agents-concepts-research (incentive_or_proxy_gap). <code>sha256:09ce8089</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/agentic-auctions-compute-markets.html">Ad, Attention &amp; Compute Auctions for Automated Bidders</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If bidders share a common uncertain value (like an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner&#x27;s curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from mit-game-theory-concepts-research (incentive_or_proxy_gap). <code>sha256:60cfb440</code></li></ul>
+</article><article class="panel watch-card" data-mat="emerging">
+  <p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · Drift: <code>baseline_pinned</code> · Maturity: <code>emerging</code></p>
+  <h3><a href="trends/multi-agent-signaling-cheap-talk.html">Costly Signaling vs. Cheap Talk in Agent Communication</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If a required costly action (such as a flat fee or certificate) costs low-quality and high-quality agents the exact same amount relative to their gain, both types will pool on paying it and the receiver will fail to separate them.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from mit-game-theory-concepts-research (information). <code>sha256:5ab4d99b</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/repeated-trust-reputation-collusion.html">Repeated Play, Algorithmic Collusion &amp; Reputation Enforcement</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If the discount factor drops below the critical patience threshold (0.50 in the standard Prisoner&#x27;s Dilemma model in folk_theorem.json) or players cannot observe who cheated, cooperation breaks down and defection returns as the dominant response.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from mit-game-theory-concepts-research (feedback_or_delay). <code>sha256:33a5a55d</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/mpc-learned-dynamics-safety.html">Receding-Horizon Control with Learned World Models</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If a receding-horizon controller with a learned dynamics model keeps hitting infeasible planning steps or crossing safety boundaries even when the replanning rate is doubled and the terminal set is tightened, then model mismatch or unmodeled disturbances—not feedback delay—is the binding failure.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-aa203-optimal-learning-control-concepts-research (feedback_or_delay). <code>sha256:2dfd4cf2</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/diffusion-visuomotor-policies.html">Generative Diffusion for Multimodal Robot &amp; Media Control</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If a deterministic few-step sampler collapses distinct valid modes into blurry blends or fails to match full-chain quality even as the step budget increases, then the training noise schedule or conditioning signal lacks the information needed to separate those modes.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-course-concepts-research (information). <code>sha256:7cf681d0</code></li></ul>
+</article><article class="panel watch-card" data-mat="bottlenecked">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · Drift: <code>baseline_pinned</code> · Maturity: <code>bottlenecked</code></p>
+  <h3><a href="trends/sim-to-real-covariate-shift.html">Compounding Error &amp; Distribution Shift in Imitation Learning</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If adding more flawless expert runs reduces long-horizon drift failures just as fast as adding interactive recovery interventions at the learner&#x27;s own drifted states, then state-coverage shift is not the primary bottleneck.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-aa203-optimal-learning-control-concepts-research (sample_support). <code>sha256:2674bf29</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/attention-memory-movement-wall.html">Long-Context Attention &amp; Hardware Memory-Movement Walls</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If doubling the context length of a decoder model leaves per-token decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-course-concepts-research (waiting_or_movement). <code>sha256:715a9984</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/geometric-symmetry-inductive-priors.html">Equivariant &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from ammi-geometric-deep-learning-2022 (sample_support). <code>sha256:805b4054</code></li></ul>
+</article><article class="panel watch-card" data-mat="emerging">
+  <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Drift: <code>baseline_pinned</code> · Maturity: <code>emerging</code></p>
+  <h3><a href="trends/linear-operator-koopman-models.html">Operator Lifting &amp; State-Space Linearization of Nonlinear Systems</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If expanding the lifted coordinate dictionary fails to reduce multi-step rollout error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from eigensteve-concepts-research (boundary_constraint). <code>sha256:cc62eb7e</code></li></ul>
+</article><article class="panel watch-card" data-mat="emerging">
+  <p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · Drift: <code>baseline_pinned</code> · Maturity: <code>emerging</code></p>
+  <h3><a href="trends/scaling-thresholds-phase-transitions.html">Critical Thresholds, Grokking &amp; Emergent Order in Large Systems</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If increasing grid size from 40 by 40 upward fails to sharpen the magnetization drop around T_c = 2.269—or if a 1D chain develops lasting nonzero alignment at positive temperature—then the dimensional and critical-boundary mechanism is falsified.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from lmu-physics-course-concepts-research (boundary_constraint). <code>sha256:ce913bbc</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/multi-agent-synchronization-cascades.html">Coupled Synchronization &amp; Systemic Cascades in Networks</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If raising coupling K past 2/(pi*g(0)) in a dense, single-peaked population fails to lift order parameter r above the 1/sqrt(N) finite-size noise floor—or if r grows linearly from zero instead of jumping above threshold—then the self-consistent feedback loop fails.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from lmu-physics-course-concepts-research (feedback_or_delay). <code>sha256:f6de47f1</code></li></ul>
+</article><article class="panel watch-card" data-mat="emerging">
+  <p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · Drift: <code>baseline_pinned</code> · Maturity: <code>emerging</code></p>
+  <h3><a href="trends/topological-obstructions-invariants.html">Global Topological Obstructions &amp; Fixed-Point Guarantees</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If a continuous self-map on a closed, hole-free disk moves every single point away from its start without tearing—or if cutting a hole in the disk still prevents a rotation from moving every point—then the topological boundary obstruction explanation breaks.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from topology-geometry-course-concepts-research (boundary_constraint). <code>sha256:62b25d12</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">Scientific Discovery &amp; Structure Recovery · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/sparse-equation-discovery-sindy.html">Sparse Symbolic &amp; Equation Discovery from Noisy Measurements</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If adding realistic sensor noise or omitting a required nonlinear term from the candidate library causes sparse regression to drop true terms or select fake ones—even when training error stays small—then sparse library recovery fails without cleaner rates or a better library.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from eigensteve-concepts-research (information). <code>sha256:ab981467</code></li></ul>
+</article><article class="panel watch-card" data-mat="emerging">
+  <p class="eyebrow">Scientific Discovery &amp; Structure Recovery · Drift: <code>baseline_pinned</code> · Maturity: <code>emerging</code></p>
+  <h3><a href="trends/curvature-invariants-physical-models.html">Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If two neighboring straightest paths on a curved sphere keep a constant separation regardless of latitude—or if a uniform field produces nonzero relative convergence between side-by-side falling objects—then the geodesic-deviation measure of curvature is falsified.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from gravity-light-course-concepts-research (information). <code>sha256:21034f6b</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Scientific Discovery &amp; Structure Recovery · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/automated-conjecture-verification.html">Topological Bookkeeping &amp; Formal Invariant Verification</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If a smooth tangent arrow field on a closed sphere has zero stagnation points everywhere—or if the signed winding counts around all isolated zeros sum to any integer other than 2—then the Poincare-Hopf invariant bookkeeping law is refuted.</p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from topology-geometry-course-concepts-research (boundary_constraint). <code>sha256:e7cdb820</code></li></ul>
+</article><script>
+document.querySelectorAll('#mat-filters .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#mat-filters .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const m = btn.dataset.mat;
+    document.querySelectorAll('.watch-card').forEach(c => {
+      c.classList.toggle('hidden', m !== 'all' && c.dataset.mat !== m);
+    });
+  });
+});
+</script></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+</body>
+</html>

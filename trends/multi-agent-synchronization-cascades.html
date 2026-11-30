@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Coupled Synchronization &amp; Systemic Cascades in Networks · Frontier Signal Atlas</title>
+  <title>Coupled Synchronization &amp; Systemic Cascades in Networks · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · Feedback / Delay · inflecting</p>
 <h1>Coupled Synchronization &amp; Systemic Cascades in Networks</h1>
 <p class="lede">How can a crowd of independent players with different natural paces suddenly lock into one shared beat without a leader?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>lmu-physics-course-concepts-research/analysis/deep/kuramoto-synchronization.json</code> (<code>sha256: f6de47f15442…</code>, complete_source_read)</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>lmu-physics-course-concepts-research/analysis/deep/kuramoto-synchronization.json</code> (<code>sha256: f6de47f15442…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -25,6 +25,15 @@
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Cloud infrastructure operators, power-grid engineers, and electronic market venues encounter sudden correlated outages and herd cascades when distributed controllers react to shared telemetry faster than local diversity can damp the loop.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Academia derives exact lockstep thresholds for all-to-all single-hump frequency populations, while industrial systems run on sparse graphs with latency and multi-modal agent mixes where naive thresholds miss sudden herd lock-in.</p>
+</section>
+
+<section class="panel lab-box" id="lab-kuramoto-phase" data-lab="lab-kuramoto-phase">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 5 · Coupled Phase Transition & Kuramoto Synchronization</h3>
+  <p>Drag coupling strength K across the critical threshold K_c = 2γ. Below K_c the order parameter stays flat at 0; above K_c oscillators snap into global phase lock-in.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
@@ -55,11 +64,19 @@
     <li><strong>Misconception:</strong> Blames a single broken worker or assumes synchronization grows smoothly from zero as soon as any shared load meter is turned on.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Order parameter (r)</code></td><td>strength of the shared crowd beat</td><td>Magnitude of the average unit phasor exp(i*theta), ranging from 0 (scattered phases, with finite-N floor ~1/sqrt(N)) to 1 (complete phase lockstep).</td></tr><tr><td><code>Critical coupling (K_c)</code></td><td>pull threshold where the loop takes off</td><td>Exact onset K_c = 2/(pi*g(0)) for all-to-all coupling with unimodal symmetric frequency density g(omega); equals 1.60 for a unit bell curve.</td></tr><tr><td><code>Locked vs. drifting subpopulations</code></td><td>players caught by the crowd vs. those too fast or slow</td><td>Oscillators with |omega_i| &lt;= K*r lock to the mean phase psi, while faster or slower oscillators continue drifting.</td></tr></tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Order parameter (r)</code></td><td>strength of the shared crowd beat</td><td>Magnitude of the average unit phasor exp(i*theta), ranging from 0 (scattered phases, with finite-N floor ~1/sqrt(N)) to 1 (complete phase lockstep).</td></tr><tr><td><code>Critical coupling (K_c)</code></td><td>pull threshold where the loop takes off</td><td>Exact onset K_c = 2/(pi*g(0)) for all-to-all coupling with unimodal symmetric frequency density g(omega); equals 1.60 for a unit bell curve.</td></tr><tr><td><code>Locked vs. drifting subpopulations</code></td><td>players caught by the crowd vs. those too fast or slow</td><td>Oscillators with |omega_i| &lt;= K*r lock to the mean phase psi, while faster or slower oscillators continue drifting.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/HEAD/analysis/deep/kuramoto-synchronization.json" target="_blank" rel="noopener"><code>lmu-physics-course-concepts-research/analysis/deep/kuramoto-synchronization.json</code></a> — Derives the self-consistent mean-field form dtheta_i/dt = omega_i + K*r*sin(psi - theta_i), critical coupling K_c = 1.60, and the 500-oscillator run jumping from r = 0.08 at K = 1.5 to r = 0.75 at K = 2.0.</li></ul>
   <p><strong>Scope limits:</strong> The exact K_c = 2/(pi*g(0)) formula assumes all-to-all equal coupling and a single symmetric frequency peak; sparse network topology, bimodal agent populations, and finite N (~1/sqrt(N) floor) shift or split the transition.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from lmu-physics-course-concepts-research (feedback_or_delay).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
 </body>
 </html>

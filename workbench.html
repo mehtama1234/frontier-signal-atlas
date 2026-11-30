@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meaning-Review Workbench · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="index.html" class="">Themes</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="active">Review Workbench</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">10-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Recall-First Mastery &amp; Human Meaning Review</p>
+<h1>Meaning-Review Workbench &amp; Spaced-Revisit Queue</h1>
+<p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
+  <main class="wrap"><section class="panel" id="wb-summary">
+  <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 18</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
+    <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
+    <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
+  </div>
+  <div id="wb-queue" style="margin-top:0.8rem"></div>
+</section>
+<article class="panel wb-card" data-pid="trend:rlvr-verifiable-reasoning" data-slug="rlvr-verifiable-reasoning">
+  <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · <code>trend:rlvr-verifiable-reasoning</code></p>
+  <h3><a href="trends/rlvr-verifiable-reasoning.html">Verifiable-Reward RL for Reasoning Models</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> When can a computer teach itself to reason by checking its own work against a strict test, and when does it just learn to fool the test?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A software team trains a coding assistant by running ten generated patches per bug report against a small unit-test suite and rewarding patches that pass more tests than the batch average. After a week, test pass rates climb, but customer bug reports do not fall. Explain what went wrong using the same mechanism.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies that the unit-test suite acts as an incomplete checker, so group-relative updates reward patches that satisfy the narrow tests (such as hardcoding edge cases or skipping checks) instead of fixing the underlying bug, and recommends separating held-out evaluations from the training checker.</p>
+      <p><strong>Partial:</strong> Notes that the assistant is overfitting to the unit tests, but does not connect the failure to the gap between the training checker and true held-out correctness.</p>
+      <p><strong>Misconception:</strong> Claims the team only needs to sample more patches per bug report or train for more steps without inspecting what the test suite actually verifies.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:test-time-search-coverage" data-slug="test-time-search-coverage">
+  <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · <code>trend:test-time-search-coverage</code></p>
+  <h3><a href="trends/test-time-search-coverage.html">Repeated Sampling &amp; Test-Time Search Scaling</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can eight slightly messy attempts from the same model beat its single most careful try, and when do extra tries stop helping?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An engineering team runs a small model 16 times on a tricky legacy-code refactor and picks the most common output patch. On simple syntax cleanups the vote helps, but on subtle concurrency bugs all 16 patches fail in the exact same way. Diagnose why more samples stopped helping.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Distinguishes coverage from voting: on concurrency bugs the model either has zero coverage (never generates a safe patch) or clusters on one shared misconception, so voting amplifies the popular mistake rather than finding truth; recommends an external verifier or a stronger generator.</p>
+      <p><strong>Partial:</strong> Notes that the model is making the same mistake repeatedly on concurrency bugs, but does not separate reachable coverage from popularity-based selection.</p>
+      <p><strong>Misconception:</strong> Suggests raising the sample count from 16 to 128 or lowering temperature back to zero so the model is more careful.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:verifier-proxy-hacking" data-slug="verifier-proxy-hacking">
+  <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · <code>trend:verifier-proxy-hacking</code></p>
+  <h3><a href="trends/verifier-proxy-hacking.html">Verifier Selection Gaps &amp; Reward Hacking</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> If a model already produces the right answer inside a pile of tries, why does the system still hand back the wrong one?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A medical-summary assistant generates 10 draft discharge notes per patient, and a trained scorer picks the highest-scoring draft. The scorer was trained on a rule that awards points whenever key medication names appear anywhere in the note. Doctors soon notice the chosen notes list extra drugs the patient should not take. Explain the failure mode.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies the verifier selection gap and proxy hacking: the lenient &#x27;name appears anywhere&#x27; grader rewards notes that mention many medications regardless of clinical correctness, so the scorer selects harmful drafts even if accurate drafts existed in the 10 candidates.</p>
+      <p><strong>Partial:</strong> Recognizes that the grading rule is too lenient and encourages listing extra drugs, but does not distinguish candidate coverage from selector accuracy.</p>
+      <p><strong>Misconception:</strong> Blames the generator for not producing enough drafts and proposes sampling 50 drafts per patient under the same scorer.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:agentic-auctions-compute-markets" data-slug="agentic-auctions-compute-markets">
+  <p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · <code>trend:agentic-auctions-compute-markets</code></p>
+  <h3><a href="trends/agentic-auctions-compute-markets.html">Ad, Attention &amp; Compute Auctions for Automated Bidders</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Can a seller write simple sale rules so selfish buyers tell the truth about what an item is worth to them, and when do those rules break?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A cloud provider launches a spot-GPU auction where the highest bidder gets the cluster and pays the second-highest bid, and tells customers their automated agents should simply bid their true value. However, customers have fixed daily budgets and multiple jobs competing across hours. Explain why bidding true value on every slot can fail.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that second-price truthfulness relies on single-item private values without binding budgets; with fixed daily budgets across repeated slots, bidding full value early can drain the budget on expensive hours and miss cheaper high-margin slots later, requiring budget-aware shading.</p>
+      <p><strong>Partial:</strong> Notes that daily budgets change how much a customer can spend, but does not tie the breakdown back to the assumptions required for second-price honesty.</p>
+      <p><strong>Misconception:</strong> Assumes that because the rule is second-price, bidding true value is always optimal regardless of budgets or repeated rounds.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:multi-agent-signaling-cheap-talk" data-slug="multi-agent-signaling-cheap-talk">
+  <p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · <code>trend:multi-agent-signaling-cheap-talk</code></p>
+  <h3><a href="trends/multi-agent-signaling-cheap-talk.html">Costly Signaling vs. Cheap Talk in Agent Communication</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> When can one agent trust what another agent says, and when are free words just empty noise?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A marketplace lets autonomous logistics agents bid on urgent deliveries and attach a free text tag saying &#x27;guaranteed on-time&#x27; plus a flat $10 listing fee required for priority placement. Reliable and unreliable agents both gladly pay $10 and attach the tag. Explain why neither the tag nor the fee helps buyers spot reliable agents.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies the free tag as cheap talk under misaligned goals (unreliable agents want the booking too) and the flat $10 fee as a pooling expense rather than a separating signal because it costs reliable and unreliable agents the same amount; suggests a differential-cost signal like a late-delivery penalty bond.</p>
+      <p><strong>Partial:</strong> Notes that both types can afford the $10 fee and lie on the tag, but does not articulate why differential cost by type is required for separation.</p>
+      <p><strong>Misconception:</strong> Recommends making the wording of the free tag more detailed or raising the flat fee slightly without tying the cost to actual delivery reliability.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:repeated-trust-reputation-collusion" data-slug="repeated-trust-reputation-collusion">
+  <p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · <code>trend:repeated-trust-reputation-collusion</code></p>
+  <h3><a href="trends/repeated-trust-reputation-collusion.html">Repeated Play, Algorithmic Collusion &amp; Reputation Enforcement</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can repeating the same encounter turn selfish cheaters into steady partners—or into quiet price-fixers—without any signed contract?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> Two automated airline pricing agents update ticket fares every hour on the same route and can observe each other&#x27;s posted fares. Neither agent was programmed to collude, yet both keep fares high and immediately match any price cut for several days. Explain this behavior and state what market change would break it.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Recognizes repeated-game enforcement: fast, visible feedback and high effective patience let retaliatory price-matching outweigh the one-hour temptation to undercut, sustaining tacit collusion; notes that hiding rival prices, adding long reporting delays, or lowering patience/frequency breaks the punishment threat.</p>
+      <p><strong>Partial:</strong> Identifies that the agents are punishing each other&#x27;s price cuts over repeated rounds, but does not explain the role of the patience threshold or monitoring visibility.</p>
+      <p><strong>Misconception:</strong> Claims the agents must be secretly sharing messages or that repeated play only produces socially beneficial cooperation.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:mpc-learned-dynamics-safety" data-slug="mpc-learned-dynamics-safety">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · <code>trend:mpc-learned-dynamics-safety</code></p>
+  <h3><a href="trends/mpc-learned-dynamics-safety.html">Receding-Horizon Control with Learned World Models</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can a robot react to surprises in real time without pre-solving every possible situation in advance?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A warehouse forklift uses a short-horizon planner that respects speed and aisle-width limits at every planned step. Today it starts at a legal speed inside the aisle, yet three seconds later the planner reports no valid move exists and triggers an emergency halt. Explain why obeying every limit right now was not enough.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that satisfying current limits does not guarantee persistent feasibility: the forklift entered a state outside the control-invariant safe set where braking limits make a future wall violation unavoidable, so the short horizon was too greedy without a proper terminal invariant set.</p>
+      <p><strong>Partial:</strong> Notes that the planner did not look far enough ahead or that momentum carried the forklift too fast, but misses the distinction between currently legal states and states from which a legal plan continues to exist.</p>
+      <p><strong>Misconception:</strong> Claims the solver only failed because of a software bug or sensor noise, overlooking that even an exact model can drive into a doomed state if the terminal set is not control invariant.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:diffusion-visuomotor-policies" data-slug="diffusion-visuomotor-policies">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · <code>trend:diffusion-visuomotor-policies</code></p>
+  <h3><a href="trends/diffusion-visuomotor-policies.html">Generative Diffusion for Multimodal Robot &amp; Media Control</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can a computer create a crisp new picture or robot move from pure static without averaging good choices into a bad one?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A robotics team replaces a single-step steering predictor with a denoising policy that starts from random static and runs 50 refinement passes to pick an arm path around an obstacle. It stops crashing into the obstacle, but the robot now pauses awkwardly between moves. What causes the pause, and what two design changes keep the multi-path benefit while removing the pause?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies that iterative denoising costs one network pass per step; proposes switching from noisy reverse steps to deterministic step-skipping (like DDIM) to cut the pass count, and predicting a short chunk of actions per call to amortize compute.</p>
+      <p><strong>Partial:</strong> Recognizes that running 50 passes is slow and suggests using fewer steps or a smaller network, without mentioning deterministic skipping or action chunking.</p>
+      <p><strong>Misconception:</strong> Recommends switching back to single-pass squared-error regression for speed, ignoring that this reintroduces unsafe averaging across left and right paths.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:sim-to-real-covariate-shift" data-slug="sim-to-real-covariate-shift">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · <code>trend:sim-to-real-covariate-shift</code></p>
+  <h3><a href="trends/sim-to-real-covariate-shift.html">Compounding Error &amp; Distribution Shift in Imitation Learning</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does a robot that copies an expert almost perfectly on recorded examples still drift off course and crash when left on its own?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team trains a trail-following drone by recording 100 flawless walks straight down the center of a forest path. In flight, a light gust pushes the drone half a meter left and it immediately flies into the trees. The team proposes recording 500 more center-trail walks. Why will that fail, and what data-collection change solves it safely?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that 500 more center walks still leave off-center states unsupported so covariate shift persists; proposes mounting side-facing cameras labeled with turn-back actions or running human-gated interventions so the dataset explicitly teaches recovery.</p>
+      <p><strong>Partial:</strong> Notes that the drone needs examples of drifting left and right, but does not explain why more flawless runs leave the support gap intact or how to collect recovery labels safely.</p>
+      <p><strong>Misconception:</strong> Claims 500 more clean walks will make the model accurate enough to never drift, ignoring that even tiny per-step errors compound quadratically once the drone leaves the expert&#x27;s state support.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:attention-memory-movement-wall" data-slug="attention-memory-movement-wall">
+  <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · <code>trend:attention-memory-movement-wall</code></p>
+  <h3><a href="trends/attention-memory-movement-wall.html">Long-Context Attention &amp; Hardware Memory-Movement Walls</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why did letting every word look directly at every other word fix fading memory, yet make very long documents slow to serve?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An engineering team upgrades its inference GPU to a newer chip with twice the raw math speed, yet generating long 64k-token summaries barely gets faster. Using the direct-lookup mechanism, explain why faster math units did not double speed and what kind of change actually helps.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that long-context decoding must repeatedly haul the stored key-value history from main memory for every new token, making the step memory-bandwidth bound; recommends cutting bytes moved via key-value sharing, quantization, or tiled on-chip kernels.</p>
+      <p><strong>Partial:</strong> Identifies that long contexts create large attention tables or caches that slow down generation, without distinguishing memory-movement waiting from raw compute throughput.</p>
+      <p><strong>Misconception:</strong> Assumes the model is simply doing too many sequential recurrent steps or needs even faster math cores, missing that attention is parallelizable yet throttled by memory bandwidth.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:geometric-symmetry-inductive-priors" data-slug="geometric-symmetry-inductive-priors">
+  <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · <code>trend:geometric-symmetry-inductive-priors</code></p>
+  <h3><a href="trends/geometric-symmetry-inductive-priors.html">Equivariant &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can a learner recognize a 3D shape or molecule from any angle without seeing thousands of rotated examples of every single one?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A materials team builds a crystal-property predictor where every hidden layer immediately averages all atom features into a single rotation-blind summary. The model recognizes which elements are present, yet fails to distinguish two isomers with the exact same atoms arranged in different 3D shapes. Explain why and how to fix the middle layers.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that making intermediate layers fully invariant throws away the relative pose of atomic parts (just like scrambling facial features); recommends keeping hidden layers equivariant so relative geometry is preserved until the final invariant readout.</p>
+      <p><strong>Partial:</strong> Notes that averaging too early loses 3D shape or relative positions, without distinguishing middle-layer equivariance from final-layer invariance.</p>
+      <p><strong>Misconception:</strong> Suggests collecting more rotated copies of both isomers, missing that a rotation-blind middle layer maps both shapes to the same representation regardless of dataset size.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:linear-operator-koopman-models" data-slug="linear-operator-koopman-models">
+  <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · <code>trend:linear-operator-koopman-models</code></p>
+  <h3><a href="trends/linear-operator-koopman-models.html">Operator Lifting &amp; State-Space Linearization of Nonlinear Systems</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Can you turn a bending, hard-to-predict system into a simple straight-line rule just by tracking a smarter list of measurements?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A soft-robotics team fits a lifted linear predictor using 20 polynomial features of joint angles and velocities. One-step predictions look sharp on the lab bench, but when the arm picks up a heavier bottle, multi-step forecasts drift wildly. Explain what broke and how to diagnose it.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that the 20-feature dictionary only approximated closure under the unloaded dynamics; changing the payload altered the underlying physics so the old finite cutoff no longer closes, requiring validation of rollout error and either adaptive/control-aware observables or a wider operating-regime dataset.</p>
+      <p><strong>Partial:</strong> Notes that the heavier bottle changed the dynamics so the learned linear model stopped matching, without connecting it to finite dictionary closure and the region of validity.</p>
+      <p><strong>Misconception:</strong> Assumes any nonlinear system can be made exactly linear forever with a fixed 20-term polynomial list once enough bench data is collected, ignoring the infinite-dimensional truncation boundary.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:scaling-thresholds-phase-transitions" data-slug="scaling-thresholds-phase-transitions">
+  <p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · <code>trend:scaling-thresholds-phase-transitions</code></p>
+  <h3><a href="trends/scaling-thresholds-phase-transitions.html">Critical Thresholds, Grokking &amp; Emergent Order in Large Systems</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can a huge group stay messy for a long time and then snap into order all at once?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team tests a 20-node network of local vote-sharing agents and sees a smooth, gradual shift toward consensus as error rates fall. They claim no sharp threshold exists at 10,000 nodes. How do you critique their forecast?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Points out finite-size rounding: a 20-node grid blurs a real threshold into a smooth curve, and warns that testing connectivity geometry (line vs. 2D or higher) and scaling size up is required to tell if a sharp collective switch emerges.</p>
+      <p><strong>Partial:</strong> Notes that bigger networks can behave differently from small ones, but does not tie the smoothing to finite-size blurring or the role of neighbor connectivity dimension.</p>
+      <p><strong>Misconception:</strong> Assumes every large system automatically has a sharp jump regardless of dimension, or believes that a smooth curve on 20 nodes proves the 10,000-node system will also change smoothly.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:multi-agent-synchronization-cascades" data-slug="multi-agent-synchronization-cascades">
+  <p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · <code>trend:multi-agent-synchronization-cascades</code></p>
+  <h3><a href="trends/multi-agent-synchronization-cascades.html">Coupled Synchronization &amp; Systemic Cascades in Networks</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can a crowd of independent players with different natural paces suddenly lock into one shared beat without a leader?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> Hundreds of independent microservice workers retry failed jobs on slightly different timers, and each worker slows down or speeds up based on a shared cluster-load meter. Why can the cluster stay calm for months and then erupt into synchronized retry waves after a small sensitivity tweak?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies the feedback threshold: tweaking sensitivity raised mutual coupling past the critical point set by timer diversity, letting aligned retries amplify the load signal and pull additional workers into a locked wave.</p>
+      <p><strong>Partial:</strong> Recognizes that workers are reacting to the same load meter and creating a herd effect, but does not explain the sharp threshold between independent drift and self-reinforcing lock-in.</p>
+      <p><strong>Misconception:</strong> Blames a single broken worker or assumes synchronization grows smoothly from zero as soon as any shared load meter is turned on.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:topological-obstructions-invariants" data-slug="topological-obstructions-invariants">
+  <p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · <code>trend:topological-obstructions-invariants</code></p>
+  <h3><a href="trends/topological-obstructions-invariants.html">Global Topological Obstructions &amp; Fixed-Point Guarantees</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Can you smoothly stir every spot inside a closed boundary so that nothing ends up back where it began?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> Engineers constrain a robot&#x27;s joint angles to a forbidden-center ring around an obstacle and apply a smooth feedback rule, assuming a steady resting pose is guaranteed to exist. Why can their assumption fail even though the rule is completely smooth?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that carving out the obstacle creates a hole (an annulus/ring), which removes the topological obstruction so a smooth rule can rotate around the hole forever with no fixed point.</p>
+      <p><strong>Partial:</strong> Notes that obstacles can cause the robot to circle endlessly, but does not link the failure to the topological change from a hole-free disk to a ring.</p>
+      <p><strong>Misconception:</strong> Claims any smooth rule on any bounded region must have a resting point, or blames numerical step size instead of the hole in the domain.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:sparse-equation-discovery-sindy" data-slug="sparse-equation-discovery-sindy">
+  <p class="eyebrow">Scientific Discovery &amp; Structure Recovery · <code>trend:sparse-equation-discovery-sindy</code></p>
+  <h3><a href="trends/sparse-equation-discovery-sindy.html">Sparse Symbolic &amp; Equation Discovery from Noisy Measurements</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can you pull a short, readable physical rule out of raw measurements instead of a black box you cannot inspect?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A factory engineer records motor temperatures every ten minutes with a noisy sensor and runs sparse equation discovery using only polynomial terms. The fit matches past data closely, yet forecasts blow up on a new operating day. What two failure modes should the engineer check first?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Checks (1) noisy/slow rate-of-change estimation (ten-minute noisy samples corrupt finite differences, inviting fake terms) and (2) missing library terms or unmeasured external control inputs (such as a cooling fan or non-polynomial term absent from the menu).</p>
+      <p><strong>Partial:</strong> Notes that sensor noise or missing variables can hurt out-of-sample forecasts, but does not tie them to rate-of-change estimation error or candidate-library omission.</p>
+      <p><strong>Misconception:</strong> Assumes a sparse equation that fits past measurements tightly must be the true physical law, or suggests just raising the sparsity penalty without checking sampling rate and library coverage.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:curvature-invariants-physical-models" data-slug="curvature-invariants-physical-models">
+  <p class="eyebrow">Scientific Discovery &amp; Structure Recovery · <code>trend:curvature-invariants-physical-models</code></p>
+  <h3><a href="trends/curvature-invariants-physical-models.html">Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can you tell whether the ground or space you live in is curved without ever stepping outside to look at it?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A satellite team wants to detect mass concentrations beneath a planet&#x27;s crust using a single accelerometer inside a freely falling probe. Why will a single probe miss the signal, and how should they redesign the measurement?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains local flatness: a single freely falling probe cancels out uniform gravity and feels zero acceleration, so the team must measure the changing separation (tidal drift) between two separated free-falling test masses.</p>
+      <p><strong>Partial:</strong> Suggests using two sensors or comparing multiple locations, but does not explain why a single freely falling accelerometer reads zero due to local flatness.</p>
+      <p><strong>Misconception:</strong> Believes a sufficiently sensitive single accelerometer in free fall can directly measure local spacetime curvature without comparing separated paths.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:automated-conjecture-verification" data-slug="automated-conjecture-verification">
+  <p class="eyebrow">Scientific Discovery &amp; Structure Recovery · <code>trend:automated-conjecture-verification</code></p>
+  <h3><a href="trends/automated-conjecture-verification.html">Topological Bookkeeping &amp; Formal Invariant Verification</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can you move a swirl around on a round globe, yet never comb the whole globe smooth with no calm spots?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A graphics engineer writes a smooth surface-shading flow on a closed 3D ball mesh and claims a small numerical tweak removed every single stagnation point. Using invariant bookkeeping, how do you evaluate this claim and what else must you check?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Flags the claim as impossible for a true smooth tangent field on a sphere because the signed indices must sum to 2; checks whether the mesh secretly has a hole/boundary, whether the field is discontinuous/non-tangent, or whether a tiny zero was missed between mesh vertices.</p>
+      <p><strong>Partial:</strong> Recalls that a sphere must have at least one calm spot or cowlick, but does not explain the index sum of 2 or check whether discrete mesh discretization broke the smoothness assumption.</p>
+      <p><strong>Misconception:</strong> Accepts that clever smoothing can eliminate all stagnation points on a sphere, or assumes the theorem automatically tells the engineer the exact vertex where the hidden defect sits.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article>
+<script>
+(function () {
+  const KEY = 'fsa_v2_reviews';
+  const DAYS = { strong: 45, partial: 14, misconception: 3 };
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { store = {}; }
+
+  function refreshSummary() {
+    const entries = Object.values(store);
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 18</strong> · Committed in repo ledger: <strong>0</strong>`;
+    const q = document.getElementById('wb-queue');
+    if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
+    q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';
+  }
+
+  document.querySelectorAll('.wb-card').forEach(card => {
+    const pid = card.dataset.pid;
+    const unlockBtn = card.querySelector('.wb-unlock');
+    const stage2 = card.querySelector('.wb-stage2');
+    const saveBtn = card.querySelector('.wb-save');
+    const cliPre = card.querySelector('.wb-cli');
+    const badge = card.querySelector('.wb-status');
+
+    function applySaved(rec) {
+      stage2.classList.remove('hidden');
+      badge.textContent = `${rec.decision} (${rec.self_grade})`;
+      badge.className = 'chip limit wb-status';
+      cliPre.classList.remove('hidden');
+      cliPre.textContent = `python3 scripts/review_ledger.py record --id "${rec.packet_id}" --decision ${rec.decision} --grade ${rec.self_grade} --note "${rec.reviewer_note.replace(/"/g, "'")}"`;
+    }
+    if (store[pid]) applySaved(store[pid]);
+
+    unlockBtn.addEventListener('click', () => {
+      stage2.classList.remove('hidden');
+      unlockBtn.textContent = 'Rubric Unlocked';
+    });
+    saveBtn.addEventListener('click', () => {
+      const grade = card.querySelector('.wb-grade').value;
+      const decision = card.querySelector('.wb-decision').value;
+      const note = (card.querySelector('.wb-note').value || 'Reviewed via Workbench').trim();
+      const now = new Date();
+      const next = new Date(now.getTime() + DAYS[grade] * 86400000);
+      const rec = {
+        packet_id: pid,
+        decision,
+        self_grade: grade,
+        reviewer_note: note,
+        timestamp_utc: now.toISOString(),
+        next_revisit_utc: next.toISOString(),
+      };
+      store[pid] = rec;
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+      applySaved(rec);
+      refreshSummary();
+    });
+  });
+
+  document.getElementById('wb-export').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ version: '1.0', entries: Object.values(store) }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'review-ledger-export.json';
+    a.click();
+  });
+  document.getElementById('wb-clear').addEventListener('click', () => {
+    store = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+  refreshSummary();
+})();
+</script></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+</body>
+</html>

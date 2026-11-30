@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Operator Lifting &amp; State-Space Linearization of Nonlinear Systems · Frontier Signal Atlas</title>
+  <title>Operator Lifting &amp; State-Space Linearization of Nonlinear Systems · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes & Trends</a><a href="../matrix.html" class="">3-Lens Gap Matrix</a><a href="../course-bridge.html" class="">10-Repo Course Bridge</a></nav>
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">10-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Boundary Constraint · emerging</p>
 <h1>Operator Lifting &amp; State-Space Linearization of Nonlinear Systems</h1>
 <p class="lede">Can you turn a bending, hard-to-predict system into a simple straight-line rule just by tracking a smarter list of measurements?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>eigensteve-concepts-research/analysis/deep/koopman-operator.json</code> (<code>sha256: cc62eb7ebcab…</code>, complete_source_read)</div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>eigensteve-concepts-research/analysis/deep/koopman-operator.json</code> (<code>sha256: cc62eb7ebcab…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -25,6 +25,15 @@
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Real-world adoption remains exploratory in robotics and fluid-control pilots because engineers must verify that a finite dictionary stays closed and stable across operating regimes rather than blowing up when payloads or friction shift.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables; finding a small finite dictionary that closes accurately across the whole operating region remains the central unsolved boundary.</p>
+</section>
+
+<section class="panel lab-box" id="lab-attention-io" data-lab="lab-attention-io">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 4 · Long-Context Attention Memory-Movement Wall</h3>
+  <p>Dial sequence length L and model width d. Watch quadratic score/KV memory traffic overtake arithmetic compute and flip the bottleneck from FLOPs to waiting on memory movement.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
@@ -55,11 +64,19 @@
     <li><strong>Misconception:</strong> Assumes any nonlinear system can be made exactly linear forever with a fixed 20-term polynomial list once enough bench data is collected, ignoring the infinite-dimensional truncation boundary.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Koopman Operator</code></td><td>A fixed weighted-sum rule acting on measured functions of the state</td><td>Infinite-dimensional linear operator advancing scalar observable functions g(x) forward in time via (K g)(x) = g(F(x)) even when the state map F is nonlinear.</td></tr><tr><td><code>Finite-Dimensional Closure Boundary</code></td><td>Whether a finite cutoff list of measurements stays self-contained at the next step</td><td>A finite dictionary spans a Koopman-invariant subspace only when the next-step image of every observable remains a linear combination of the dictionary; otherwise truncation error accumulates.</td></tr><tr><td><code>Dynamic Mode Decomposition (DMD)</code></td><td>Fitting a lifted straight-line step rule directly from snapshot data</td><td>Data-driven regression approximating Koopman spectral structure from time-series snapshots, subject to dictionary choice, rank, and sampling limits.</td></tr></tbody></table>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Koopman Operator</code></td><td>A fixed weighted-sum rule acting on measured functions of the state</td><td>Infinite-dimensional linear operator advancing scalar observable functions g(x) forward in time via (K g)(x) = g(F(x)) even when the state map F is nonlinear.</td></tr><tr><td><code>Finite-Dimensional Closure Boundary</code></td><td>Whether a finite cutoff list of measurements stays self-contained at the next step</td><td>A finite dictionary spans a Koopman-invariant subspace only when the next-step image of every observable remains a linear combination of the dictionary; otherwise truncation error accumulates.</td></tr><tr><td><code>Dynamic Mode Decomposition (DMD)</code></td><td>Fitting a lifted straight-line step rule directly from snapshot data</td><td>Data-driven regression approximating Koopman spectral structure from time-series snapshots, subject to dictionary choice, rank, and sampling limits.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/deep/koopman-operator.json" target="_blank" rel="noopener"><code>eigensteve-concepts-research/analysis/deep/koopman-operator.json</code></a> — Contrasts raw linear fits against lifted [x, y, x^2] coordinates (0.0004 vs 0.000000 toy fitting error), explains infinite-dimensional exactness versus finite cutoff limits, and links Koopman lifting to DMD and LQR control.</li></ul>
   <p><strong>Scope limits:</strong> Anchor koopman-operator.json demonstrates exact finite closure on a controlled toy system ([x, y, x^2], error 0.0004 dropping to 0.000000 in EXP6) and explicitly cautions that real flows and robots require larger approximate dictionaries plus region-of-validity checks.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from eigensteve-concepts-research (boundary_constraint).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · 3-Lens Triangulation (Academia · Industrial Lab · Industry) + 5-Rung Why-Ladder + 3-Layer MML · Drafts await human Meaning Review.</footer>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
 </body>
 </html>
