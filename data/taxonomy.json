@@ -246,6 +246,81 @@
           "anchor_path": "analysis/deep/poincare-hopf.json"
         }
       ]
+    },
+    {
+      "id": "world_models_industrial_verticals",
+      "title": "World Models in Production: Driving, Scientific & Digital Simulators",
+      "plain_question": "Where do learned simulators already replace or augment physical testing, weather supercomputers, and software sandboxes?",
+      "primary_limits": ["sample_support", "boundary_constraint", "incentive_or_proxy_gap"],
+      "course_repos": [
+        "upenn-cis6280-world-models-concepts-research",
+        "stanford-aa203-optimal-learning-control-concepts-research",
+        "eigensteve-concepts-research",
+        "stanford-cs329a-self-improving-ai-agents-concepts-research"
+      ],
+      "subthemes": [
+        {
+          "slug": "autonomous-driving-neural-world-simulators",
+          "title": "Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing",
+          "maturity": "deploying",
+          "fundamental_limit": "sample_support",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/sources/world-models/waymo-world-model-2026.txt"
+        },
+        {
+          "slug": "scientific-multiscale-world-simulators",
+          "title": "Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators)",
+          "maturity": "deploying",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/sources/world-models/deepmind-gencast-2312.15796.txt"
+        },
+        {
+          "slug": "digital-code-and-agentic-world-models",
+          "title": "Digital, Code & Executable World Models for Reasoning Agents",
+          "maturity": "emerging",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "upenn-cis6280-world-models-concepts-research",
+          "anchor_path": "analysis/why-ladder/l19-llms-code-executable-world-models.json"
+        }
+      ]
+    },
+    {
+      "id": "world_model_evaluation_and_economics",
+      "title": "World-Model Evaluation, Physics Verification & Deployment Economics",
+      "plain_question": "Why do sharp generated videos still fail real physics tests, and what data or compute walls bound interactive world models?",
+      "primary_limits": ["incentive_or_proxy_gap", "information", "waiting_or_movement"],
+      "course_repos": [
+        "upenn-cis6280-world-models-concepts-research",
+        "stanford-course-concepts-research",
+        "rl-first-principles"
+      ],
+      "subthemes": [
+        {
+          "slug": "physics-and-counterfactual-wm-evaluation",
+          "title": "Physics Adherence, Control-Systems Probing & Counterfactual Evaluation",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/sources/world-models/worldmark-2604.21686.txt"
+        },
+        {
+          "slug": "exact-likelihood-normalizing-flow-world-models",
+          "title": "Exact-Likelihood Normalizing Flows as Probabilistic World Models",
+          "maturity": "emerging",
+          "fundamental_limit": "information",
+          "anchor_repo": "upenn-cis6280-world-models-concepts-research",
+          "anchor_path": "analysis/why-ladder/st-normalizing-flows-world-models.json"
+        },
+        {
+          "slug": "world-foundation-model-data-compute-flywheels",
+          "title": "World Foundation Model Data Flywheels, Video Curation & Compute Walls",
+          "maturity": "inflecting",
+          "fundamental_limit": "waiting_or_movement",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt"
+        }
+      ]
     }
   ]
 }

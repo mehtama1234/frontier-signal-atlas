@@ -1,0 +1,36 @@
+{
+  "id": "bet:07-counterfactual-physics-eval-vs-latency",
+  "slug": "bet-07-counterfactual-physics-eval-vs-latency",
+  "title": "Asynchronous Physics-Conservation Probes for Real-Time World-Action Models",
+  "colliding_limits": [
+    "incentive_or_proxy_gap",
+    "waiting_or_movement"
+  ],
+  "themes_bridged": [
+    "world_model_evaluation_and_economics",
+    "physical_ai_control_and_world_models"
+  ],
+  "related_trends": [
+    "physics-and-counterfactual-wm-evaluation",
+    "spatial-4d-and-world-action-models",
+    "autoregressive-video-rollout-forcing"
+  ],
+  "hypothesis": "Pairing a direct-action World-Action Model (running under 200 ms) with an asynchronous lightweight physics-conservation and exact-likelihood verifier (checking object permanence, mass consistency, and out-of-distribution drift on sampled keyframes) will catch hallucinated contact plans before execution without re-introducing 800 ms synchronous video-imagination lag.",
+  "why_unexplored_white_space": "Robotics labs optimize fast direct-action WAM decoding (Fast-WAM, LingBot-VA) while evaluation researchers build offline post-hoc physics suites (Physics-IQ Verified, WorldModelBench, WorldMark); almost nobody wires lightweight control-systems and conservation probes directly into the live WAM safety loop asynchronously.",
+  "course_theorems_bounding_it": [
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "mechanism": "Training-vs-Deployment Latency Split (L18 Fast-WAM 190 ms vs 810 ms) & Self Forcing (L14)",
+      "bound": "Synchronous full-frame imagination violates real-time robot control clocks, so physical verification must run asynchronously or on compressed 3D/latent state."
+    },
+    {
+      "repo": "stanford-aa203-optimal-learning-control-concepts-research",
+      "mechanism": "Control-Invariant Safe Sets & Receding-Horizon Fallback (L11)",
+      "bound": "An asynchronous verifier only guarantees safety if the fast inner controller remains inside a control-invariant buffer long enough for the slower probe to trigger a safe fallback."
+    }
+  ],
+  "two_week_prototype": "Run a PushT / simulated tabletop gripper with a fast 190 ms action policy plus an asynchronous 2 Hz latent/3D conservation probe (checking object area/mass constancy and exact flow likelihood); inject synthetic visual distractors and contact-hallucination perturbations and measure unsafe-grasp interception rate vs. end-to-end latency.",
+  "kill_criteria": "Kill if the asynchronous probe catches fewer than 70% of injected contact/permanence violations before collision, or if false-positive fallback triggers degrade nominal task throughput by more than 15%.",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

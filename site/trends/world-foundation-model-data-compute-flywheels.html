@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · Waiting / Movement · inflecting</p>
+<h1>World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</h1>
+<p class="lede">Why are physical-AI teams shifting from building tiny custom simulators to adapting giant shared video world models?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt</code> (<code>sha256: a4be98c9b07a…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and KV-cache memory-movement walls.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>NVIDIA&#x27;s Cosmos platform (Cosmos-Predict1 -&gt; Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch, so the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and GPU budgets.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation, yet raw video volume alone hits a hard ceiling without action-aligned telemetry, 3D geometry, and memory-bounded inference architectures.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Instead of every robotics or driving team training a brittle visual simulator from scratch on tiny in-house logs, World Foundation Model platforms curate hundreds of millions of filtered video clips into a shared flow-based pretrained backbone (2B–14B) and pair it with compressed Sim2Real transfer models (3.5x smaller) and RL post-training.</li>
+    <li><strong>Why it helps:</strong> Centralizing video curation and broad physical pretraining amortizes the steep compute cost across downstream domains, while smaller specialized transfer models cut inference memory traffic and wall-clock latency during synthetic data generation and policy testing.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> Video world models face twin bottlenecks of data-curation cost and inference memory movement: uncurated web video wastes training flops on cuts and camera shake, while oversized unpruned models stall real-time simulation loops.</li>
+    <li><strong>Simple picture:</strong> Picture building a commercial kitchen: instead of every chef smelting their own steel and forging pans from ore, one foundry stamps durable base cookware and each chef seasons it for their own menu so meals leave the stove on time.</li>
+    <li><strong>Disproof / plateau test:</strong> If small domain-specific simulators trained solely on in-house robot or driving logs match the physical generalization and synthetic-data value of 200M-clip pretrained World Foundation Models at lower total compute cost, then general WFM pretraining is not paying off.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">filter</span><span class="chip">clips</span><span class="chip">base</span><span class="chip">adapt</span><span class="chip">speed</span><span class="chip">cost</span></div>
+  <p><strong>Plain answer:</strong> Training a strong video simulator from scratch takes huge compute cost and hundreds of millions of carefully filtered clips. Raw internet video is full of quick scene cuts and shaky zooms that teach bad physics, so a strict filter has to clean it first. Few robotics teams can pay that bill alone. Instead, labs release one shared base world model and smaller fast transfer tools so each team can adapt the base to its own robots while keeping live speed high.</p>
+  <p><strong>What flips the answer:</strong> A shared video base hits a ceiling when the task depends on exact touch forces, rare machine quirks, or action logs that passive video clips never show.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Game studios licensing a shared physics and rendering engine and customizing assets for their own game, rather than spending five years writing a graphics engine from scratch before building level one.</p>
+  <p><strong>What the analogy does not preserve:</strong> A traditional game engine executes exact hand-coded equations with predictable frame budgets, whereas a neural World Foundation Model inherits biases from its 200M-clip curation filter and still requires careful RL post-training and latency compression.</p>
+  <p><strong>Transfer puzzle:</strong> An agricultural-robotics startup has 50 hours of tractor camera footage and wants a world simulator to test crop-row navigation across mud, dust, and rain. One engineer wants to train a video world model from scratch on the 50 hours; another wants to post-train an open-weight World Foundation Model plus a lightweight Sim2Real translator. Compare both paths on data support and compute/latency cost.</p>
+  <ul>
+    <li><strong>Strong:</strong> Explains that 50 hours cannot cover rare mud/dust/rain physics from scratch, whereas post-training an open-weight WFM amortizes 200M-clip pretraining and using a compressed transfer model (like Cosmos-Transfer2.5) keeps inference speed and GPU cost practical—while still requiring action-conditioned telemetry to ground tractor dynamics.</li>
+    <li><strong>Partial:</strong> Correctly recommends adapting a pretrained WFM over training from scratch on 50 hours, but overlooks either inference compression/latency budgets or the need for action-aligned tractor data.</li>
+    <li><strong>Misconception:</strong> Assumes training from scratch on 50 hours of clean tractor video will be cheaper and more physically faithful than adapting a curated WFM.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>World Foundation Model (WFM) Platform (NVIDIA Cosmos)</code></td><td>One shared curated base world model that robotics teams adapt instead of starting from scratch</td><td>Cosmos-Predict2.5 unifies Text2World/Image2World/Video2World in a flow-based architecture (2B/14B) trained on 200M curated clips with RL post-training.</td></tr><tr><td><code>Compressed Sim2Real / Real2Real Transfer (Cosmos-Transfer2.5)</code></td><td>A smaller fast translator that adapts simulator views to real-world lighting and textures</td><td>Control-net style world translation that is 3.5x smaller than Transfer1 while sustaining long-horizon fidelity.</td></tr><tr><td><code>Passive-Video Data Ceiling</code></td><td>What passive clips never show: exact actions, forces, and rare counterfactuals</td><td>Bounds what scraped web video alone can teach without action conditioning, 3D geometry, and verified physical ground truth.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l12-video-diffusion-dit-guidance.json" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l12-video-diffusion-dit-guidance.json</code></a> — Analyzes full O(T&#x27;^2 S^2) vs. factorized space-time video attention scaling and latent compression.</li><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener"><code>stanford-course-concepts-research/analysis/lectures/cme295-01.md</code></a> — Connects long-context KV-cache memory movement to hardware latency walls.</li></ul>
+  <p><strong>Scope limits:</strong> Pinned NVIDIA Cosmos abstracts (arXiv:2501.03575 and arXiv:2511.00062) verify the 200M curated clips, 2B/14B scales, RL post-training, and 3.5x Transfer2.5 size reduction, while independent downstream robot-control ROI benchmarks remain domain-dependent.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from frontier-signal-atlas (waiting_or_movement).</li><li><code>2025-10-15</code> · <strong>weakens</strong> (academia) — WorldScore (arXiv:2504.00983, ICCV 2025) evaluates 19 open and closed world generation models across 3,000 static and dynamic scenes, exposing persistent controllability and dynamics gaps.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

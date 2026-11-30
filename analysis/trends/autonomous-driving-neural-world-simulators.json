@@ -1,0 +1,88 @@
+{
+  "id": "trend:autonomous-driving-neural-world-simulators",
+  "slug": "autonomous-driving-neural-world-simulators",
+  "theme_id": "world_models_industrial_verticals",
+  "title": "Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing",
+  "maturity": "deploying",
+  "source_repo": "frontier-signal-atlas",
+  "source_path": "data/sources/world-models/waymo-world-model-2026.txt",
+  "source_sha256": "5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Autonomous-driving surveys organize neural world models into future physical-world generation (image, BEV, occupancy, point-cloud), behavior planning, and coupled prediction-planning, showing that open-loop log replay fails whenever a new planner deviates from the recorded ego trajectory.",
+    "industrial_lab_signal": "Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators: the Waymo World Model (Feb 2026) adapts Google DeepMind's Genie 3 to generate synchronized camera and 3D LiDAR outputs with driving-action, scene-layout, and language control, alongside Wayve GAIA-4, Waabi UniSim, and NVIDIA Cosmos-Drive.",
+    "industry_signal": "Robotaxi and trucking fleets log hundreds of millions of real miles yet still cannot collect enough real-world crashes, wrong-way drivers, or extreme weather events on public roads, making controllable closed-loop counterfactual simulation a core pillar of safety validation before expanding to new cities.",
+    "gap_diagnosis": "Transferring 2D internet video pretraining into 3D multi-sensor driving simulators dramatically widens long-tail scenario coverage, yet certifying that a generated rare event obeys exact sensor physics, occlusion, and multi-agent reaction rules remains an unsolved validation boundary."
+  },
+  "why_ladder": {
+    "what_changed": "Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data, AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and LiDAR) rollouts controlled by driving actions, road layouts, and language prompts.",
+    "why_it_helps": "Broad pretraining supplies visual and physical priors for rare hazards never captured by the fleet, while action and layout conditioning lets the simulator react dynamically when the planner takes a different steering or braking path than the original recording.",
+    "why_that_matters": "Rare road hazards occur too infrequently in physical fleet logs to test every safety-critical reaction on public streets, creating a severe sample-support gap in the tail of real-world driving.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Picture a flight simulator for pilots: you cannot wait for real engine fires or rare crosswinds to happen on passenger flights, so you build a responsive virtual cockpit that lets pilots rehearse rare emergencies thousands of times safely.",
+    "disproof_test": "If a planner validated on synthetic rare-event rollouts fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "How can a self-driving car practice rare road emergencies that almost never happen during normal fleet driving?",
+      "everyday_words": [
+        "rare",
+        "replay",
+        "steer",
+        "react",
+        "sensor",
+        "practice"
+      ],
+      "layer_1_plain_answer": "Normal road logs hold millions of routine trips but very few rare hazards like wrong-way cars or sudden storms. Plain replay breaks the moment a car chooses to steer differently, because the recorded street cannot react to the new path. A learned driving simulator fixes this by generating fresh camera and depth sensor views that react live to every turn or brake. Starting from broad video knowledge lets engineers stage rare events for safe practice before the car ever faces them on public roads.",
+      "answer_changing_condition": "This virtual practice stops protecting real riders if the generated street reacts unrealistically to sudden brakes or fakes depth sensor readings that no real car would see."
+    },
+    "layer_2": {
+      "familiar_situation": "Rehearsing a fire drill in a responsive theater simulator where smoke and exits change as you open doors, rather than watching a fixed training video that never responds to where you walk.",
+      "what_analogy_does_not_preserve": "A fire-drill simulator runs on hand-authored rules for smoke and doors, whereas a neural driving world model learns sensor rendering and traffic reactions from data and can quietly hallucinate physically impossible reflections or disappearing pedestrians.",
+      "transfer": {
+        "prompt": "A surgical-robotics team wants to test a new suturing controller on rare arterial-bleeding events. They have thousands of hours of routine surgeries recorded on video, so they replay those clips to score the new controller. Explain why log replay fails and what properties a learned surgical world simulator needs to test the rare event safely.",
+        "rubric": {
+          "strong": "Explains that fixed log replay cannot react when the new controller moves differently from the recorded surgeon, and routine logs lack rare bleeding coverage (sample_support); a useful simulator must condition on live tool actions and stage counterfactual bleeding events while preserving physically faithful tissue and camera feedback.",
+          "partial": "Notes that routine recordings lack rare bleeding cases and that static playback is not interactive, but misses checking whether synthetic tissue reactions match real physical laws.",
+          "misconception": "Assumes recording more routine surgeries or replaying existing videos at higher resolution will eventually test how the controller handles rare emergencies."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Counterfactual Closed-Loop Simulation",
+          "plain_anchor": "Testing what happens when the car steers differently than in the original recording",
+          "role": "Conditions future multi-sensor observations on live ego actions rather than replaying recorded open-loop logs."
+        },
+        {
+          "term": "Multi-Sensor World Model (Camera + LiDAR)",
+          "plain_anchor": "Generating matching camera views and depth sensor sweeps together",
+          "role": "Post-trains a general video world model (e.g., Genie 3 in the Waymo World Model) to output synchronized RGB and 3D LiDAR sweeps."
+        },
+        {
+          "term": "Long-Tail Scenario Conditioning",
+          "plain_anchor": "Using layout and text controls to stage rare emergencies on demand",
+          "role": "Combines driving-action, scene-layout, and language prompts to synthesize hazards underrepresented in fleet data."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "upenn-cis6280-world-models-concepts-research",
+          "path": "analysis/why-ladder/l03-environments-simulators-rollouts.json",
+          "why": "Diagnoses simulator interfaces and the five sources of the sim-to-real gap in contact and sensing."
+        },
+        {
+          "repo": "stanford-aa203-optimal-learning-control-concepts-research",
+          "path": "analysis/lectures/15.md",
+          "why": "Formalizes distribution shift and closed-loop compounding error when deployed policies diverge from recorded trajectories."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Pinned Waymo World Model blog (Feb 2026) and arXiv:2501.11260 survey establish controllability mechanisms and multi-sensor transfer from Genie 3, while independent third-party safety certification metrics for neural sensor simulators remain unpublished."
+      }
+    }
+  }
+}

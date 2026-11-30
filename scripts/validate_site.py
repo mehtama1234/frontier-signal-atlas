@@ -18,6 +18,7 @@ def main() -> int:
         SITE / "style.css",
         SITE / "labs.js",
         SITE / "index.html",
+        SITE / "world-models.html",
         SITE / "matrix.html",
         SITE / "labs.html",
         SITE / "workbench.html",

@@ -1,0 +1,88 @@
+{
+  "id": "trend:digital-code-and-agentic-world-models",
+  "slug": "digital-code-and-agentic-world-models",
+  "theme_id": "world_models_industrial_verticals",
+  "title": "Digital, Code & Executable World Models for Reasoning Agents",
+  "maturity": "emerging",
+  "source_repo": "upenn-cis6280-world-models-concepts-research",
+  "source_path": "analysis/why-ladder/l19-llms-code-executable-world-models.json",
+  "source_sha256": "81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Recent LLM-agent research decomposes language models across four world-model roles—state inference, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).",
+    "industrial_lab_signal": "Labs train execution-trace models (such as CWM 32B) and code-synthesizing world models that write explicit Python transition simulators, revise them on observed counterexamples, and run tree search inside deterministic sandboxes before touching real software or robot APIs.",
+    "industry_signal": "Coding, browser, and enterprise workflow agents achieve high reliability in reversible, test-verifiable software sandboxes (git repos, containers, unit tests), yet break down in open-ended enterprise workflows where internal state transitions are undocumented and self-judging agents hallucinate task completion.",
+    "gap_diagnosis": "Asking an LLM to simulate complex state transitions purely in prose turns every rollout into an unchecked proxy guess, whereas compiling the agent's beliefs into executable code exposes exact counterexamples—but only in domains whose rules can be cleanly formalized."
+  },
+  "why_ladder": {
+    "what_changed": "Instead of letting a language agent hallucinate future environment outcomes in free-form text or grade its own plans, executable world-model systems synthesize explicit code transitions (or train on execution traces) and revise the model whenever real environment feedback produces a counterexample.",
+    "why_it_helps": "Running an explicit code transition inside a deterministic interpreter catches logical contradictions, state-tracking slips, and invalid actions immediately rather than letting plausible-sounding prose hide a broken mental model.",
+    "why_that_matters": "Self-evaluation in natural language creates a severe proxy gap: fluent explanations sound convincing even when the predicted next state violates the true rules of the environment.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Picture checking a tax return by writing a small spreadsheet formula instead of eyeballing a paragraph of math: the moment a real receipt disagrees with the formula, you see the exact bug and fix the rule.",
+    "disproof_test": "If an agent that compiles and revises executable world-model code fails to catch state-transition bugs more often than a pure prose chain-of-thought planner on multi-step puzzle or software tasks, then executable grounding is not closing the self-evaluation gap."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why do language agents often talk themselves into wrong plans, and how does turning their beliefs into runnable code fix it?",
+      "everyday_words": [
+        "story",
+        "code",
+        "check",
+        "bug",
+        "rule",
+        "plan"
+      ],
+      "layer_1_plain_answer": "When a language agent predicts what will happen next as a plain text story, a smooth sentence can hide a broken rule. Worse, if the same agent grades its own story, it rarely spots its own mistake. Writing its mental model down as runnable code changes the game. Every step of a plan can be tested against strict rules before acting in the real world. Whenever real feedback disagrees with the code, the mismatch pinpoints the exact bug so the agent can repair its rule.",
+      "answer_changing_condition": "This code check stops helping when the real world is messy and unwritten, like human office politics or soft fabrics that cannot be captured in clean rules."
+    },
+    "layer_2": {
+      "familiar_situation": "Debugging a board-game strategy by playing it out on an actual board with rule checks, instead of arguing in your head about whether a five-move combo is legal.",
+      "what_analogy_does_not_preserve": "A board game has a fixed, complete rulebook known upfront, whereas an executable code world model like WorldCoder must infer missing rules iteratively from sparse counterexamples while still risking an incomplete model.",
+      "transfer": {
+        "prompt": "An enterprise IT agent manages cloud billing permissions. Currently it drafts a step-by-step text explanation of what each API call will change and asks a second prompt to approve the plan, yet it still causes silent permission lockouts. Propose a world-model upgrade that closes this self-approval gap.",
+        "rubric": {
+          "strong": "Diagnoses the natural-language self-evaluation proxy gap and proposes an executable state-transition model (a local policy/permission sandbox or synthesized state-machine code) that simulates exact permission diffs before live execution and revises its rules on any dry-run counterexample.",
+          "partial": "Suggests adding a dry-run test or stricter prompt rubric, but does not connect fluent text self-approval to the structural proxy gap of unexecuted transition models.",
+          "misconception": "Recommends simply prompting the same language model to double-check its text reasoning more carefully without external executable verification."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Executable Code World Model (WorldCoder)",
+          "plain_anchor": "Writing environment rules as runnable code and fixing bugs on counterexamples",
+          "role": "Synthesizes Python transition/reward programs from interaction data and refines them whenever predicted states disagree with observed outcomes."
+        },
+        {
+          "term": "Execution-Trace World Modeling (CWM)",
+          "plain_anchor": "Training a model on real step-by-step program runs rather than static text",
+          "role": "Grounds code and state-transition prediction in observed interpreter traces so reasoning aligns with real execution semantics."
+        },
+        {
+          "term": "Self-Evaluation Proxy Gap",
+          "plain_anchor": "A fluent text story hiding a broken rule when the agent grades itself",
+          "role": "Failure mode where LLM reward or transition judges reward plausibility rather than true environment validity."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "upenn-cis6280-world-models-concepts-research",
+          "path": "analysis/why-ladder/l19-llms-code-executable-world-models.json",
+          "why": "Analyzes LLMs across four world-model roles (state, policy, transition, evaluation), CWM 32B, WorldCoder, and reward-proxy failures."
+        },
+        {
+          "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
+          "path": "analysis/deep/verifier_selection_gap.json",
+          "why": "Quantifies how imperfect proxy verifiers degrade test-time search and self-improvement."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Anchor CIS 6280 Lecture 19 grounds executable code world models in discrete/programmatic domains (WorldCoder, CWM 32B, General Game Playing), noting that continuous unstructured physical environments still require learned perceptual simulators."
+      }
+    }
+  }
+}

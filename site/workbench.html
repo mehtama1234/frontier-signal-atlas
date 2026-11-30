@@ -9,14 +9,14 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">Frontier Signal Desk v2</a>
-    <nav class="nav"><a href="index.html" class="">Themes</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="active">Review Workbench</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">10-Repo Bridge</a></nav>
+    <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="active">Review Workbench</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">11-Repo Bridge</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Recall-First Mastery &amp; Human Meaning Review</p>
 <h1>Meaning-Review Workbench &amp; Spaced-Revisit Queue</h1>
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 21</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 27</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -716,6 +716,204 @@
     </div>
     <pre class="wb-cli hidden"></pre>
   </div>
+</article><article class="panel wb-card" data-pid="trend:autonomous-driving-neural-world-simulators" data-slug="autonomous-driving-neural-world-simulators">
+  <p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · <code>trend:autonomous-driving-neural-world-simulators</code></p>
+  <h3><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can a self-driving car practice rare road emergencies that almost never happen during normal fleet driving?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A surgical-robotics team wants to test a new suturing controller on rare arterial-bleeding events. They have thousands of hours of routine surgeries recorded on video, so they replay those clips to score the new controller. Explain why log replay fails and what properties a learned surgical world simulator needs to test the rare event safely.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that fixed log replay cannot react when the new controller moves differently from the recorded surgeon, and routine logs lack rare bleeding coverage (sample_support); a useful simulator must condition on live tool actions and stage counterfactual bleeding events while preserving physically faithful tissue and camera feedback.</p>
+      <p><strong>Partial:</strong> Notes that routine recordings lack rare bleeding cases and that static playback is not interactive, but misses checking whether synthetic tissue reactions match real physical laws.</p>
+      <p><strong>Misconception:</strong> Assumes recording more routine surgeries or replaying existing videos at higher resolution will eventually test how the controller handles rare emergencies.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:scientific-multiscale-world-simulators" data-slug="scientific-multiscale-world-simulators">
+  <p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · <code>trend:scientific-multiscale-world-simulators</code></p>
+  <h3><a href="trends/scientific-multiscale-world-simulators.html">Scientific &amp; Multi-Scale World Models (Weather, Climate &amp; Cellular Simulators)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can a learned weather or cell simulator run in minutes without blurring away rare extreme storms?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A power-grid operator replaces a slow physics wind-farm simulator with a fast deterministic neural forecaster trained with squared error. Average daily error drops, yet during sudden cold fronts the grid suffers blackouts because peak wind ramps were underestimated. Explain why average error dropped while blackout risk rose, and what modeling change fixes it.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that a deterministic squared-error forecaster averages across uncertain weather branches, blurring sharp extreme wind ramps (losing tail risk) even when mean error looks low; switching to probabilistic ensemble generation (like GenCast) plus physical conservation checks preserves sharp tail scenarios.</p>
+      <p><strong>Partial:</strong> Notes that average error hides extreme events and suggests collecting more cold-front data, but misses the structural blurring caused by deterministic mean prediction.</p>
+      <p><strong>Misconception:</strong> Claims the neural model simply needs more parameters or higher grid resolution while keeping the same deterministic average-output objective.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:digital-code-and-agentic-world-models" data-slug="digital-code-and-agentic-world-models">
+  <p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · <code>trend:digital-code-and-agentic-world-models</code></p>
+  <h3><a href="trends/digital-code-and-agentic-world-models.html">Digital, Code &amp; Executable World Models for Reasoning Agents</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why do language agents often talk themselves into wrong plans, and how does turning their beliefs into runnable code fix it?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An enterprise IT agent manages cloud billing permissions. Currently it drafts a step-by-step text explanation of what each API call will change and asks a second prompt to approve the plan, yet it still causes silent permission lockouts. Propose a world-model upgrade that closes this self-approval gap.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Diagnoses the natural-language self-evaluation proxy gap and proposes an executable state-transition model (a local policy/permission sandbox or synthesized state-machine code) that simulates exact permission diffs before live execution and revises its rules on any dry-run counterexample.</p>
+      <p><strong>Partial:</strong> Suggests adding a dry-run test or stricter prompt rubric, but does not connect fluent text self-approval to the structural proxy gap of unexecuted transition models.</p>
+      <p><strong>Misconception:</strong> Recommends simply prompting the same language model to double-check its text reasoning more carefully without external executable verification.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:physics-and-counterfactual-wm-evaluation" data-slug="physics-and-counterfactual-wm-evaluation">
+  <p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · <code>trend:physics-and-counterfactual-wm-evaluation</code></p>
+  <h3><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; Counterfactual Evaluation</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can a video simulator win every beauty contest yet still fail simple real-world physics tests?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A robotics startup chooses between two candidate video world models to evaluate warehouse grasping policies. Model A scores highest on a public video-aesthetics leaderboard; Model B looks slightly grainier but passes controlled mass-conservation, command-switch latency, and 3D object-permanence checks. Explain why selecting Model A risks broken warehouse deployment.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies the visual-quality proxy gap: aesthetic scores do not measure physical conservation, command responsiveness, or object permanence, so Model A can hallucinate impossible grasps or disappear occluded boxes while looking sharp; Model B&#x27;s physics and control-systems probes directly test what closed-loop policy evaluation requires.</p>
+      <p><strong>Partial:</strong> Correctly selects Model B for better physics checks, but does not articulate why visual-quality metrics systematically diverge from physical and control competence.</p>
+      <p><strong>Misconception:</strong> Assumes the sharper-looking video model must have learned better underlying physics because photorealistic frames look physically plausible.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:exact-likelihood-normalizing-flow-world-models" data-slug="exact-likelihood-normalizing-flow-world-models">
+  <p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · <code>trend:exact-likelihood-normalizing-flow-world-models</code></p>
+  <h3><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Probabilistic World Models</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does being able to score how believable a predicted future is—not just draw one—matter for safe planning?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A robotic manipulation planner uses a learned simulator to search for push trajectories. Sometimes the search finds a bizarre action sequence where the simulator hallucinates the block teleporting into the goal. Explain how an exact-likelihood reversible world model helps catch this exploit compared to a sample-only generator.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that sample-only generators cannot cheaply evaluate the exact density of a candidate state transition, allowing optimizers to exploit unsupported hallucinations; an invertible normalizing-flow world model computes exact transition likelihoods in one pass so low-density teleportation states are flagged and rejected.</p>
+      <p><strong>Partial:</strong> Notes that reversible models give an exact score for how plausible a state is, but does not connect that score to preventing planner model-exploitation.</p>
+      <p><strong>Misconception:</strong> Claims any generative model with lower visual FID will automatically stop planners from exploiting physically impossible transitions.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:world-foundation-model-data-compute-flywheels" data-slug="world-foundation-model-data-compute-flywheels">
+  <p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · <code>trend:world-foundation-model-data-compute-flywheels</code></p>
+  <h3><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why are physical-AI teams shifting from building tiny custom simulators to adapting giant shared video world models?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An agricultural-robotics startup has 50 hours of tractor camera footage and wants a world simulator to test crop-row navigation across mud, dust, and rain. One engineer wants to train a video world model from scratch on the 50 hours; another wants to post-train an open-weight World Foundation Model plus a lightweight Sim2Real translator. Compare both paths on data support and compute/latency cost.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Explains that 50 hours cannot cover rare mud/dust/rain physics from scratch, whereas post-training an open-weight WFM amortizes 200M-clip pretraining and using a compressed transfer model (like Cosmos-Transfer2.5) keeps inference speed and GPU cost practical—while still requiring action-conditioned telemetry to ground tractor dynamics.</p>
+      <p><strong>Partial:</strong> Correctly recommends adapting a pretrained WFM over training from scratch on 50 hours, but overlooks either inference compression/latency budgets or the need for action-aligned tractor data.</p>
+      <p><strong>Misconception:</strong> Assumes training from scratch on 50 hours of clean tractor video will be cheaper and more physically faithful than adapting a curated WFM.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
 </article>
 <script>
 (function () {
@@ -726,7 +924,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 21</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 27</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

@@ -1,0 +1,83 @@
+[
+  {
+    "slug": "nvidia-cosmos-wfm-2501.03575",
+    "title": "NVIDIA Cosmos World Foundation Model Platform (arXiv:2501.03575)",
+    "url": "https://arxiv.org/abs/2501.03575",
+    "path": "data/sources/world-models/nvidia-cosmos-wfm-2501.03575.txt",
+    "sha256": "a28f9f36ed0c818b8034a989fe30673b9f0fa67a3060d96688763e8509a0626d",
+    "chars": 5682,
+    "status": "ok"
+  },
+  {
+    "slug": "nvidia-cosmos-predict25-2511.00062",
+    "title": "NVIDIA Cosmos-Predict2.5 World Simulation (arXiv:2511.00062)",
+    "url": "https://arxiv.org/abs/2511.00062",
+    "path": "data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt",
+    "sha256": "a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe",
+    "chars": 6469,
+    "status": "ok"
+  },
+  {
+    "slug": "waymo-world-model-2026",
+    "title": "The Waymo World Model: Autonomous Driving Simulation (Feb 2026)",
+    "url": "https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/",
+    "path": "data/sources/world-models/waymo-world-model-2026.txt",
+    "sha256": "5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5",
+    "chars": 13892,
+    "status": "ok"
+  },
+  {
+    "slug": "ad-world-models-survey-2501.11260",
+    "title": "A Survey of World Models for Autonomous Driving (arXiv:2501.11260)",
+    "url": "https://arxiv.org/abs/2501.11260",
+    "path": "data/sources/world-models/ad-world-models-survey-2501.11260.txt",
+    "sha256": "7ae36b4e34179fecf5b96f81c319eb5af5115d2e75d6c0df1940806b2636acf6",
+    "chars": 5417,
+    "status": "ok"
+  },
+  {
+    "slug": "deepmind-gencast-2312.15796",
+    "title": "GenCast: Diffusion-based Ensemble Forecasting for Medium-Range Weather (arXiv:2312.15796)",
+    "url": "https://arxiv.org/abs/2312.15796",
+    "path": "data/sources/world-models/deepmind-gencast-2312.15796.txt",
+    "sha256": "3ed64ec9cdd29f83bec182ed9ac207f1ad30d050e761e2dd33447c29e82d9531",
+    "chars": 5148,
+    "status": "ok"
+  },
+  {
+    "slug": "worldscore-2504.00983",
+    "title": "WorldScore: A Unified Evaluation Benchmark for World Generation (arXiv:2504.00983)",
+    "url": "https://arxiv.org/abs/2504.00983",
+    "path": "data/sources/world-models/worldscore-2504.00983.txt",
+    "sha256": "25e072d4d0c2f2b1297307e140024c27117e2d5a82c4754f46eb7a0a74fb2f40",
+    "chars": 4737,
+    "status": "ok"
+  },
+  {
+    "slug": "worldmodelbench-2502.20694",
+    "title": "WorldModelBench: Judging Video Generation Models As World Models (arXiv:2502.20694)",
+    "url": "https://arxiv.org/abs/2502.20694",
+    "path": "data/sources/world-models/worldmodelbench-2502.20694.txt",
+    "sha256": "4b96afa4e3fd4b6e6add3b26f64e1540106e9dbc28977401a83b2a17550bc75a",
+    "chars": 5206,
+    "status": "ok"
+  },
+  {
+    "slug": "physics-iq-verified-2606.18943",
+    "title": "Physics-IQ Verified (arXiv:2606.18943)",
+    "url": "https://arxiv.org/abs/2606.18943",
+    "path": "data/sources/world-models/physics-iq-verified-2606.18943.txt",
+    "sha256": "77b511c44e406c2dcb71d985606fb7e27d65f454ec5ab19815dcfd3b555b0f5d",
+    "chars": 4689,
+    "status": "ok"
+  },
+  {
+    "slug": "worldmark-2604.21686",
+    "title": "WorldMark: A Unified Benchmark Suite for Interactive Video World Models (arXiv:2604.21686)",
+    "url": "https://arxiv.org/abs/2604.21686",
+    "path": "data/sources/world-models/worldmark-2604.21686.txt",
+    "sha256": "7e12f9cb3e2ff54c89c610a42d4875c00246b7727d904579c9baac324bca8803",
+    "chars": 5580,
+    "status": "ok"
+  }
+]

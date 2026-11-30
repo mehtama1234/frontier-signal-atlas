@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Physics Adherence, Control-Systems Probing &amp; Counterfactual Evaluation · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · Incentive / Proxy Gap · bottlenecked</p>
+<h1>Physics Adherence, Control-Systems Probing &amp; Counterfactual Evaluation</h1>
+<p class="lede">Why can a video simulator win every beauty contest yet still fail simple real-world physics tests?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/sources/world-models/worldmark-2604.21686.txt</code> (<code>sha256: 7e12f9cb3e2f…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>New 2025–2026 evaluation suites expose a sharp split between visual realism and physical understanding: WorldModelBench (67K human labels across 14 models) flags mass-conservation violations missed by video-quality scores, WorldScore (3,000 test cases) unifies 3D/4D/video controllability, Physics-IQ Verified (refining 57.6% of samples) shifts model rankings (Kendall&#x27;s tau = 0.46), and WorldMark (500 standardized cases across 10 models) probes interactive response latency, direction purity, and world memory through a control-systems lens.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs still market video world models primarily with cherry-picked visual demos and aesthetic leaderboards, yet internal safety and robotics teams increasingly rely on closed-loop downstream task success and bespoke controlled physical-experiment recordings to choose backbones.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Autonomous-driving and robotics engineering teams cannot deploy a simulator into safety sign-off or policy training based on visual polish alone, because a single unphysical teleporting object or delayed response to a command switch invalidates closed-loop testing.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Visual fidelity scores act as a weak and easily gamed proxy for world-model competence, while building standardized, action-adapted, human-verified physical benchmarks remains expensive and slow to keep pace with heterogeneous model interfaces.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Instead of ranking world models by visual sharpness or single collapsed path errors, new evaluation suites map heterogeneous models into a shared action vocabulary (WorldMark) and test physical conservation, per-axis command response latency, direction purity, and world memory against controlled real-world recordings (Physics-IQ Verified, WorldModelBench, WorldScore).</li>
+    <li><strong>Why it helps:</strong> Separating action responsiveness, object persistence, and physical conservation from visual polish reveals exact failure modes—such as shrinking objects, sluggish command switches, or forgotten rooms—that aesthetic video scores hide.</li>
+    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Optimizing models against visual-quality proxies creates a classic proxy gap where generators look photorealistic to human eyes while violating basic physical laws required for planning and control.</li>
+    <li><strong>Simple picture:</strong> Picture buying a bridge by judging how glossy the paint looks in a brochure instead of driving a heavy truck across it and measuring how much the deck sags.</li>
+    <li><strong>Disproof / plateau test:</strong> If models ranked highest on visual-realism leaderboards consistently rank highest on controlled real-world physics tests, per-axis command purity, and closed-loop robot success without bespoke physics benchmarks, then the visual-proxy gap is overstated.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">pretty</span><span class="chip">score</span><span class="chip">obey</span><span class="chip">command</span><span class="chip">memory</span><span class="chip">test</span></div>
+  <p><strong>Plain answer:</strong> Most video tests grade how pretty and smooth a clip looks, not whether objects obey real physical rules. A model can earn a top pretty score while a rolling ball quietly shrinks or a hidden chair vanishes when the camera turns back. New world-model tests replace beauty grades with hands-on checks. They send the same steering command to every model, time how fast the scene reacts, check whether shapes keep their size, and test memory when you revisit a room.</p>
+  <p><strong>What flips the answer:</strong> Even strict physics tests stop telling the full story if every model cheats on fixed public test clips instead of facing fresh unseen physical setups.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Testing a flight simulator by checking whether the plane actually stalls when you pull the nose up too steep, rather than only admiring how crisp the clouds look out the window.</p>
+  <p><strong>What the analogy does not preserve:</strong> Every flight simulator shares standard cockpit controls (yoke, throttle, rudder), whereas interactive neural world models use incompatible control formats (text captions, camera poses, discrete keys, continuous torques) requiring per-model adapters like WorldMark.</p>
+  <p><strong>Transfer puzzle:</strong> A robotics startup chooses between two candidate video world models to evaluate warehouse grasping policies. Model A scores highest on a public video-aesthetics leaderboard; Model B looks slightly grainier but passes controlled mass-conservation, command-switch latency, and 3D object-permanence checks. Explain why selecting Model A risks broken warehouse deployment.</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies the visual-quality proxy gap: aesthetic scores do not measure physical conservation, command responsiveness, or object permanence, so Model A can hallucinate impossible grasps or disappear occluded boxes while looking sharp; Model B&#x27;s physics and control-systems probes directly test what closed-loop policy evaluation requires.</li>
+    <li><strong>Partial:</strong> Correctly selects Model B for better physics checks, but does not articulate why visual-quality metrics systematically diverge from physical and control competence.</li>
+    <li><strong>Misconception:</strong> Assumes the sharper-looking video model must have learned better underlying physics because photorealistic frames look physically plausible.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Control-Systems World-Model Probing (WorldMark)</code></td><td>Sending the same steering command to every model and timing how cleanly the scene reacts</td><td>Uses per-model adapters across 500 standardized cases to score direction accuracy, direction purity, response latency, motion stability, and world memory.</td></tr><tr><td><code>Controlled Physical-Experiment Ground Truth (Physics-IQ Verified)</code></td><td>Comparing generated clips against real filmed physics experiments instead of beauty scores</td><td>Refines 57.6% of samples and 34.8% of prompts in Physics-IQ, exposing Kendall&#x27;s tau = 0.46 ranking shifts when confounding factors are removed.</td></tr><tr><td><code>Conservation-Violation Auditing (WorldModelBench &amp; WorldScore)</code></td><td>Catching shrinking objects and broken layout rules across thousands of test scenes</td><td>WorldModelBench (67K human labels) flags mass-conservation errors while WorldScore (3,000 scenes) unifies 3D, 4D, and video controllability.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/survey/syllabus-and-resources-survey.md" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research/analysis/survey/syllabus-and-resources-survey.md</code></a> — Highlights CIS 6280&#x27;s TBD capstone topic (Evaluating World Models: Utility, Robustness, and Open Problems) as the field&#x27;s central proxy gap.</li><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/verifier_selection_gap.json" target="_blank" rel="noopener"><code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/verifier_selection_gap.json</code></a> — Formalizes how proxy-metric selection gaps invert true rankings once systems optimize hard against imperfect judges.</li></ul>
+  <p><strong>Scope limits:</strong> Pinned abstracts of WorldMark (arXiv:2604.21686), Physics-IQ Verified (arXiv:2606.18943), WorldModelBench (arXiv:2502.20694), and WorldScore (arXiv:2504.00983) verify benchmark sizes and ranking-shift findings, while full long-horizon closed-loop robot transfer correlation remains an active research frontier.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from frontier-signal-atlas (incentive_or_proxy_gap).</li><li><code>2026-06-20</code> · <strong>strengthens</strong> (academia) — Physics-IQ Verified (arXiv:2606.18943) refines 57.6% of samples and 34.8% of prompts, causing Kendall&#x27;s tau = 0.46 ranking shifts across 6 video models.</li><li><code>2025-12-01</code> · <strong>strengthens</strong> (academia) — WorldModelBench (arXiv:2502.20694, NeurIPS 2025) crowdsources 67K human labels across 14 frontier models, exposing mass-conservation violations missed by aesthetic benchmarks.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

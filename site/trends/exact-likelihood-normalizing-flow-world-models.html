@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exact-Likelihood Normalizing Flows as Probabilistic World Models · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · Information · emerging</p>
+<h1>Exact-Likelihood Normalizing Flows as Probabilistic World Models</h1>
+<p class="lede">Why does being able to score how believable a predicted future is—not just draw one—matter for safe planning?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/st-normalizing-flows-world-models.json</code> (<code>sha256: 717427433a29…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Recent autoregressive Transformer normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>While most frontier labs default to latent diffusion or flow matching for video generation, specialized research groups are testing scalable Transformer flows (STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production robotics and safety-critical planning teams need calibrated uncertainty—knowing when an imagined state is impossible or out-of-distribution—yet normalizing flows still face adoption hurdles around invertible-block compute overhead and mature tooling compared to diffusion DiTs.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Transformer normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.</p>
+</section>
+
+
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Information)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Instead of approximating log-likelihood with variational bounds (VAEs) or giving up exact densities altogether (diffusion/GANs), Transformer normalizing-flow world models stack invertible autoregressive blocks with triangular Jacobians and inverse-dynamics geometry shaping so every continuous state maps reversibly to a simple base noise space with an exact probability density.</li>
+    <li><strong>Why it helps:</strong> Exact invertibility lets the world model both sample sharp multimodal future branches and compute the exact likelihood of any candidate next state in one pass, flagging out-of-distribution hallucinations and preserving distinct physical branches without mode averaging.</li>
+    <li><strong>Why that matters (information):</strong> Planning under uncertainty requires knowing how much information supports a predicted branch versus whether a planner has wandered into an unsupported hallucination.</li>
+    <li><strong>Simple picture:</strong> Picture a two-way translator who not only writes fluent sentences in a new language, but can also translate any sentence back word-for-word to prove whether it matches a real fact or was made up.</li>
+    <li><strong>Disproof / plateau test:</strong> If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution rollout failures or scoring multimodal branching outcomes, then exact density tractability does not translate into a planning advantage.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">draw</span><span class="chip">score</span><span class="chip">reverse</span><span class="chip">real</span><span class="chip">branch</span><span class="chip">check</span></div>
+  <p><strong>Plain answer:</strong> Most video models can draw a crisp next frame, but they cannot easily score how believable a given future state really is. That blind spot lets a planner chase fake dream states that look neat yet could never happen. A reversible flow model solves this by linking every scene and simple random noise through a clean two-way map. Because every step can run in reverse, the model can both draw distinct branch futures and compute an exact belief score to check whether a planned state stays real.</p>
+  <p><strong>What flips the answer:</strong> Exact scoring stops helping if the reversible layers are too rigid to represent sharp contact jumps or too slow to run inside a tight real-time control loop.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A bank-note inspector who can both print a security pattern and run any bill back through the exact optical scanner to verify it is genuine, rather than an artist who can only sketch bills by eye.</p>
+  <p><strong>What the analogy does not preserve:</strong> A bank-note scanner checks against one fixed template, whereas a normalizing flow learns a continuous density over high-dimensional multimodal futures whose exact log-likelihood still depends on training-data coverage and noise augmentation.</p>
+  <p><strong>Transfer puzzle:</strong> A robotic manipulation planner uses a learned simulator to search for push trajectories. Sometimes the search finds a bizarre action sequence where the simulator hallucinates the block teleporting into the goal. Explain how an exact-likelihood reversible world model helps catch this exploit compared to a sample-only generator.</p>
+  <ul>
+    <li><strong>Strong:</strong> Explains that sample-only generators cannot cheaply evaluate the exact density of a candidate state transition, allowing optimizers to exploit unsupported hallucinations; an invertible normalizing-flow world model computes exact transition likelihoods in one pass so low-density teleportation states are flagged and rejected.</li>
+    <li><strong>Partial:</strong> Notes that reversible models give an exact score for how plausible a state is, but does not connect that score to preventing planner model-exploitation.</li>
+    <li><strong>Misconception:</strong> Claims any generative model with lower visual FID will automatically stop planners from exploiting physically impossible transitions.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Normalizing Flow (Exact Change of Variables)</code></td><td>A clean two-way map that can both draw futures and compute an exact belief score</td><td>Uses invertible transformations with tractable triangular Jacobians (TARFlow, STARFlow, STARFlow-V) to compute exact continuous log-likelihoods.</td></tr><tr><td><code>Noise-Augmented Likelihood &amp; Tweedie Denoising</code></td><td>Adding tiny blur during training and cleaning it cleanly at output so exact scoring works on real images</td><td>Stabilizes continuous flow training on high-dimensional visual manifolds, achieving FID 2.40 (STARFlow) and VBench 78.67/79.70 (STARFlow-V).</td></tr><tr><td><code>Normalizing Flow World Model (NFWM)</code></td><td>Shaping the reversible map with action rules so planning avoids fake states</td><td>Adds inverse-dynamics geometry shaping, raising Push-T success from 34% to 86% and Flappy Bird 6-step collision readout to 0.97 vs. 0.05–0.07.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/st-normalizing-flows-world-models.json" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/st-normalizing-flows-world-models.json</code></a> — Covers the full 90-slide CIS 6280 special topic on TARFlow, STARFlow, STARFlow-V, STARFlow2, and NFWM benchmarks.</li></ul>
+  <p><strong>Scope limits:</strong> Anchor CIS 6280 Special Topic slides ground STARFlow (FID 2.40), STARFlow-V (VBench 78.67/79.70), and NFWM (Push-T 34%-&gt;86%, Flappy Bird 0.97) numbers, while large-scale 3D/4D and physical-robot deployment of normalizing flows remains early.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (information).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

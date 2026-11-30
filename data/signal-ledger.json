@@ -232,6 +232,116 @@
       "source_sha256": "e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a",
       "summary": "Baseline mechanism pinned from topology-geometry-course-concepts-research (boundary_constraint).",
       "falsification_note": "If a smooth tangent arrow field on a closed sphere has zero stagnation points everywhere—or if the signed winding counts around all isolated zeros sum to any integer other than 2—then the Poincare-Hopf invariant bookkeeping law is refuted."
+    },
+    {
+      "signal_id": "sig:autonomous-driving-neural-world-simulators:001",
+      "trend_slug": "autonomous-driving-neural-world-simulators",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/sources/world-models/waymo-world-model-2026.txt",
+      "source_sha256": "5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5",
+      "summary": "Baseline mechanism pinned from frontier-signal-atlas (sample_support).",
+      "falsification_note": "If a planner validated on synthetic rare-event rollouts fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap."
+    },
+    {
+      "signal_id": "sig:scientific-multiscale-world-simulators:001",
+      "trend_slug": "scientific-multiscale-world-simulators",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/sources/world-models/deepmind-gencast-2312.15796.txt",
+      "source_sha256": "3ed64ec9cdd29f83bec182ed9ac207f1ad30d050e761e2dd33447c29e82d9531",
+      "summary": "Baseline mechanism pinned from frontier-signal-atlas (boundary_constraint).",
+      "falsification_note": "If a learned weather or cellular world model drifts into unphysical energy/mass violations over multi-week rollouts or scores worse than a numerical physics solver on unprecedented out-of-distribution climate regimes, then learned data transitions cannot replace explicit conservation constraints alone."
+    },
+    {
+      "signal_id": "sig:digital-code-and-agentic-world-models:001",
+      "trend_slug": "digital-code-and-agentic-world-models",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l19-llms-code-executable-world-models.json",
+      "source_sha256": "81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3",
+      "summary": "Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (incentive_or_proxy_gap).",
+      "falsification_note": "If an agent that compiles and revises executable world-model code fails to catch state-transition bugs more often than a pure prose chain-of-thought planner on multi-step puzzle or software tasks, then executable grounding is not closing the self-evaluation gap."
+    },
+    {
+      "signal_id": "sig:physics-and-counterfactual-wm-evaluation:001",
+      "trend_slug": "physics-and-counterfactual-wm-evaluation",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/sources/world-models/worldmark-2604.21686.txt",
+      "source_sha256": "7e12f9cb3e2ff54c89c610a42d4875c00246b7727d904579c9baac324bca8803",
+      "summary": "Baseline mechanism pinned from frontier-signal-atlas (incentive_or_proxy_gap).",
+      "falsification_note": "If models ranked highest on visual-realism leaderboards consistently rank highest on controlled real-world physics tests, per-axis command purity, and closed-loop robot success without bespoke physics benchmarks, then the visual-proxy gap is overstated."
+    },
+    {
+      "signal_id": "sig:exact-likelihood-normalizing-flow-world-models:001",
+      "trend_slug": "exact-likelihood-normalizing-flow-world-models",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "upenn-cis6280-world-models-concepts-research/analysis/why-ladder/st-normalizing-flows-world-models.json",
+      "source_sha256": "717427433a29a52c9f9d3fee139045672a1dcf1dc00bbe980cf4ffd3d196f145",
+      "summary": "Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (information).",
+      "falsification_note": "If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution rollout failures or scoring multimodal branching outcomes, then exact density tractability does not translate into a planning advantage."
+    },
+    {
+      "signal_id": "sig:world-foundation-model-data-compute-flywheels:001",
+      "trend_slug": "world-foundation-model-data-compute-flywheels",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt",
+      "source_sha256": "a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe",
+      "summary": "Baseline mechanism pinned from frontier-signal-atlas (waiting_or_movement).",
+      "falsification_note": "If small domain-specific simulators trained solely on in-house robot or driving logs match the physical generalization and synthetic-data value of 200M-clip pretrained World Foundation Models at lower total compute cost, then general WFM pretraining is not paying off."
+    },
+    {
+      "signal_id": "sig:physics-and-counterfactual-wm-evaluation:002",
+      "trend_slug": "physics-and-counterfactual-wm-evaluation",
+      "date": "2026-06-20",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "frontier-signal-atlas/data/sources/world-models/physics-iq-verified-2606.18943.txt",
+      "source_sha256": "77b511c44e406c2dcb71d985606fb7e27d65f454ec5ab19815dcfd3b555b0f5d",
+      "summary": "Physics-IQ Verified (arXiv:2606.18943) refines 57.6% of samples and 34.8% of prompts, causing Kendall's tau = 0.46 ranking shifts across 6 video models.",
+      "falsification_note": "Confirms that unverified video physics benchmarks suffer confounding factors and visual-proxy distortion."
+    },
+    {
+      "signal_id": "sig:physics-and-counterfactual-wm-evaluation:003",
+      "trend_slug": "physics-and-counterfactual-wm-evaluation",
+      "date": "2025-12-01",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "frontier-signal-atlas/data/sources/world-models/worldmodelbench-2502.20694.txt",
+      "source_sha256": "4b96afa4e3fd4b6e6add3b26f64e1540106e9dbc28977401a83b2a17550bc75a",
+      "summary": "WorldModelBench (arXiv:2502.20694, NeurIPS 2025) crowdsources 67K human labels across 14 frontier models, exposing mass-conservation violations missed by aesthetic benchmarks.",
+      "falsification_note": "Reinforces that physical-conservation auditing requires dedicated human-verified rubrics rather than visual FID/VBench."
+    },
+    {
+      "signal_id": "sig:autonomous-driving-neural-world-simulators:002",
+      "trend_slug": "autonomous-driving-neural-world-simulators",
+      "date": "2026-02-24",
+      "institution_type": "industrial_lab",
+      "direction": "strengthens",
+      "source": "frontier-signal-atlas/data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt",
+      "source_sha256": "a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe",
+      "summary": "NVIDIA Cosmos-Predict2.5 (arXiv:2511.00062) scales flow-based WFM pretraining to 200M curated clips with RL post-training and 3.5x smaller Cosmos-Transfer2.5 for Sim2Real driving and robotics.",
+      "falsification_note": "Strengthens the open-weight World Foundation Model flywheel for synthetic driving data and closed-loop simulation."
+    },
+    {
+      "signal_id": "sig:world-foundation-model-data-compute-flywheels:002",
+      "trend_slug": "world-foundation-model-data-compute-flywheels",
+      "date": "2025-10-15",
+      "institution_type": "academia",
+      "direction": "weakens",
+      "source": "frontier-signal-atlas/data/sources/world-models/worldscore-2504.00983.txt",
+      "source_sha256": "25e072d4d0c2f2b1297307e140024c27117e2d5a82c4754f46eb7a0a74fb2f40",
+      "summary": "WorldScore (arXiv:2504.00983, ICCV 2025) evaluates 19 open and closed world generation models across 3,000 static and dynamic scenes, exposing persistent controllability and dynamics gaps.",
+      "falsification_note": "Weakens the assumption that scaling passive video pretraining alone delivers reliable multi-view 3D/4D controllability."
     }
   ]
 }

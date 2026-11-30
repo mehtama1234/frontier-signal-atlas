@@ -156,13 +156,14 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
     prefix = "../" * depth
     nav_items = [
         ("index", f"{prefix}index.html", "Themes"),
+        ("world_models", f"{prefix}world-models.html", "World Models Radar"),
         ("matrix", f"{prefix}matrix.html", "3-Lens Matrix"),
         ("labs", f"{prefix}labs.html", "Zero-GPU Labs"),
         ("workbench", f"{prefix}workbench.html", "Review Workbench"),
         ("watchlist", f"{prefix}watchlist.html", "Watchlist"),
         ("opportunities", f"{prefix}opportunities.html", "Collision Bets"),
         ("digest", f"{prefix}digest.html", "Digest"),
-        ("bridge", f"{prefix}course-bridge.html", "10-Repo Bridge"),
+        ("bridge", f"{prefix}course-bridge.html", "11-Repo Bridge"),
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
@@ -191,9 +192,9 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
 
 
 def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list[dict], signals: list[dict]) -> str:
-    hero = f"""<p class="eyebrow">Academia · Industrial Labs · Industry · 10 First-Principles Courses</p>
+    hero = f"""<p class="eyebrow">Academia · Industrial Labs · Industry · {graph['repo_count']} First-Principles Courses</p>
 <h1>Frontier Signal Desk v2: Themes, Subthemes &amp; Decision Engine</h1>
-<p class="lede">Every major AI, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
+<p class="lede">Every major AI, world-model, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
 <div class="stats">
   <div class="stat"><strong>{len(taxonomy['themes'])} / {len(trends)}</strong><span>Themes &amp; 3-lens trends</span></div>
   <div class="stat"><strong>{graph['repo_count']} / {graph['total_packets']}</strong><span>Course repos &amp; packets</span></div>
@@ -206,7 +207,7 @@ def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list
         f'<button class="pill" data-limit="{k}">{esc(v)}</button>' for k, v in LIMIT_LABELS.items()
     ]
     sections = [
-        '<div class="banner"><strong>Review Gate:</strong> All 18 trend briefs and 6 bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>',
+        f'<div class="banner"><strong>Review Gate:</strong> All {len(trends)} trend briefs and {len(bets)} bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>',
         f'<div class="filters" id="limit-filters">{"".join(filter_pills)}</div>',
     ]
 
@@ -658,6 +659,88 @@ def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:
     return shell(t["title"], "index", hero, main, depth=1, extra_js="labs.js")
 
 
+def build_world_models_radar(
+    taxonomy: dict,
+    trends: dict[str, dict],
+    bets: list[dict],
+    by_slug_sigs: dict[str, list[dict]],
+) -> str:
+    wm_theme_ids = {
+        "physical_ai_control_and_world_models",
+        "world_models_industrial_verticals",
+        "world_model_evaluation_and_economics",
+    }
+    wm_themes = [th for th in taxonomy["themes"] if th["id"] in wm_theme_ids]
+    wm_slugs = [sub["slug"] for th in wm_themes for sub in th["subthemes"]]
+    wm_bets = [b for b in bets if any(tid in wm_theme_ids for tid in b.get("themes_bridged", []))]
+    wm_sigs = sum(len(by_slug_sigs[s]) for s in wm_slugs)
+
+    hero = f"""<p class="eyebrow">End-to-End World Models Radar · Academia · Industrial Labs · Industry</p>
+<h1>World Models End-to-End: Mechanisms, Production Verticals &amp; Evaluation</h1>
+<p class="lede">Unifies core world-model mechanisms (UPenn CIS 6280, AA203, RL), industrial-lab &amp; production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore) into one living 3-lens radar.</p>
+<div class="stats">
+  <div class="stat"><strong>{len(wm_themes)}</strong><span>World-Model Themes</span></div>
+  <div class="stat"><strong>{len(wm_slugs)}</strong><span>End-to-End 3-Lens Trends</span></div>
+  <div class="stat"><strong>{wm_sigs}</strong><span>Pinned Signals</span></div>
+  <div class="stat"><strong>{len(wm_bets)}</strong><span>World-Model Bet Memos</span></div>
+</div>"""
+
+    sections = [
+        '<div class="banner"><strong>Two-Repo Architecture:</strong> First-principles lecture derivations &amp; 35 syllabus resources live in <a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research</code></a>; this Radar tracks cross-ecosystem Academia · Industrial Lab · Industry signals and falsification tests.</div>'
+    ]
+    for th in wm_themes:
+        rows = []
+        for sub in th["subthemes"]:
+            slug = sub["slug"]
+            t = trends[slug]
+            tl = t["three_lenses"]
+            lim = t["why_ladder"]["fundamental_limit"]
+            n_sig = len(by_slug_sigs[slug])
+            rows.append(f"""<tr>
+  <td>
+    <strong><a href="trends/{esc(slug)}.html">{esc(t['title'])}</a></strong><br/>
+    <span class="chip limit">{esc(LIMIT_LABELS.get(lim, lim))}</span>
+    <span class="chip maturity">{esc(t['maturity'])}</span>
+    <span class="chip">{n_sig} signals</span>
+  </td>
+  <td>{esc(tl['academia_signal'])}</td>
+  <td>{esc(tl['industrial_lab_signal'])}</td>
+  <td>{esc(tl['industry_signal'])}</td>
+  <td><strong>{esc(tl['gap_diagnosis'])}</strong></td>
+</tr>""")
+        sections.append(f"""<section class="theme-block">
+  <div class="theme-head">
+    <h2>{esc(th['title'])}</h2>
+    <p>{esc(th['plain_question'])}</p>
+  </div>
+  <div class="table-wrap">
+    <table class="matrix">
+      <thead><tr><th>Subtheme / Trend</th><th>Academia</th><th>Industrial Lab</th><th>Industry</th><th>Gap Diagnosis</th></tr></thead>
+      <tbody>{"".join(rows)}</tbody>
+    </table>
+  </div>
+</section>""")
+
+    bet_cards = []
+    for b in wm_bets:
+        bet_cards.append(f"""<article class="card">
+  <p class="eyebrow">{esc(b['colliding_limits'][0])} × {esc(b['colliding_limits'][1])}</p>
+  <h3>{esc(b['title'])}</h3>
+  <p>{esc(b['hypothesis'])}</p>
+  <p><strong>Kill criteria:</strong> {esc(b['kill_criteria'])}</p>
+  <p><a class="chip" href="opportunities.html">Open Collision Bets →</a></p>
+</article>""")
+    sections.append(f"""<section class="theme-block">
+  <div class="theme-head">
+    <h2>World-Model White-Space Collision Bets</h2>
+    <p>Where two fundamental limits collide across mechanisms, verticals, and evaluation.</p>
+  </div>
+  <div class="grid">{"".join(bet_cards)}</div>
+</section>""")
+
+    return shell("World Models Radar", "world_models", hero, "\n".join(sections))
+
+
 def main() -> int:
     taxonomy = json.loads((ROOT / "data" / "taxonomy.json").read_text(encoding="utf-8"))
     graph = json.loads((ROOT / "data" / "course-graph.json").read_text(encoding="utf-8"))
@@ -680,6 +763,7 @@ def main() -> int:
     (SITE / "style.css").write_text(STYLE_CSS, encoding="utf-8")
     (SITE / "labs.js").write_text(LABS_JS, encoding="utf-8")
     (SITE / "index.html").write_text(build_index(taxonomy, trends, graph, bets, signal_data["signals"]), encoding="utf-8")
+    (SITE / "world-models.html").write_text(build_world_models_radar(taxonomy, trends, bets, by_slug_sigs), encoding="utf-8")
     (SITE / "matrix.html").write_text(build_matrix(taxonomy, trends), encoding="utf-8")
     (SITE / "labs.html").write_text(build_labs_page(), encoding="utf-8")
     (SITE / "workbench.html").write_text(build_workbench(taxonomy, trends, review_ledger), encoding="utf-8")
@@ -693,7 +777,7 @@ def main() -> int:
             (SITE / "trends" / f"{slug}.html").write_text(
                 build_trend_page(theme, trends[slug], by_slug_sigs[slug]), encoding="utf-8"
             )
-    print(f"built Signal Desk v2 site -> {SITE} (8 hub pages + {len(trends)} trend pages + 6 Zero-GPU labs)")
+    print(f"built Signal Desk v2 site -> {SITE} (9 hub pages + {len(trends)} trend pages + 6 Zero-GPU labs)")
     return 0
 
 

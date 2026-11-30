@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>World Models Radar · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="active">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">11-Repo Bridge</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">End-to-End World Models Radar · Academia · Industrial Labs · Industry</p>
+<h1>World Models End-to-End: Mechanisms, Production Verticals &amp; Evaluation</h1>
+<p class="lede">Unifies core world-model mechanisms (UPenn CIS 6280, AA203, RL), industrial-lab &amp; production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore) into one living 3-lens radar.</p>
+<div class="stats">
+  <div class="stat"><strong>3</strong><span>World-Model Themes</span></div>
+  <div class="stat"><strong>12</strong><span>End-to-End 3-Lens Trends</span></div>
+  <div class="stat"><strong>16</strong><span>Pinned Signals</span></div>
+  <div class="stat"><strong>4</strong><span>World-Model Bet Memos</span></div>
+</div></div></section>
+  <main class="wrap"><div class="banner"><strong>Two-Repo Architecture:</strong> First-principles lecture derivations &amp; 35 syllabus resources live in <a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research</code></a>; this Radar tracks cross-ecosystem Academia · Industrial Lab · Industry signals and falsification tests.</div>
+<section class="theme-block">
+  <div class="theme-head">
+    <h2>Physical AI, Control &amp; World Models</h2>
+    <p>How do robots and learned controllers stay safe when reality drifts from their training data?</p>
+  </div>
+  <div class="table-wrap">
+    <table class="matrix">
+      <thead><tr><th>Subtheme / Trend</th><th>Academia</th><th>Industrial Lab</th><th>Industry</th><th>Gap Diagnosis</th></tr></thead>
+      <tbody><tr>
+  <td>
+    <strong><a href="trends/mpc-learned-dynamics-safety.html">Receding-Horizon Control with Learned World Models</a></strong><br/>
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">deploying</span>
+    <span class="chip">1 signals</span>
+  </td>
+  <td>Control theory formalizes model predictive control as repeated short-horizon open-loop optimization with terminal costs and control-invariant sets that guarantee persistent feasibility and stability, alongside backward reachable tubes that score the worst safety margin along an entire path rather than only its endpoint.</td>
+  <td>Frontier robotics and autonomous-driving labs replace hand-written physics equations inside the short-horizon planner with learned neural world models and approximate reachability filters, trying to keep real-time replanning fast enough for high-dimensional state spaces where grid solvers fail.</td>
+  <td>Chemical plants, industrial manipulators, drones, and autonomous vehicle stacks deploy receding-horizon controllers because explicit state and actuator bounds can be enforced directly, yet teams still wrap learned predictors inside conservative fallback controllers whenever solver time or model mismatch spikes.</td>
+  <td><strong>Exact reachability grids stall past roughly five or six state dimensions, while learned world models break the exact control-invariance assumptions that guarantee a next feasible plan exists, leaving a gap between fast high-dimensional planning and hard safety certificates.</strong></td>
+</tr><tr>
+  <td>
+    <strong><a href="trends/diffusion-visuomotor-policies.html">Generative Diffusion for Multimodal Robot &amp; Media Control</a></strong><br/>
+    <span class="chip limit">Information</span>
+    <span class="chip maturity">inflecting</span>
+    <span class="chip">1 signals</span>
+  </td>
+  <td>Generative modeling theory shows that corrupting clean samples with scheduled Gaussian noise allows a single-jump closed-form forward step, reducing an intractable path-sum likelihood bound into a simple squared-error noise-prediction objective and deterministic step-skipping samplers like DDIM.</td>
+  <td>Vision and robotics labs extend iterative denoising and flow matching from images to continuous action chunks, letting a single policy represent multi-peaked human demonstrations without collapsing onto unsafe averages while cutting sampling passes via deterministic solvers.</td>
+  <td>Media studios deploy accelerated diffusion models in production pipelines, while robotics teams pilot visuomotor diffusion policies in bimanual manipulation workcells where multi-step inference latency must be amortized by predicting short action chunks.</td>
+  <td><strong>Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.</strong></td>
+</tr><tr>
+  <td>
+    <strong><a href="trends/sim-to-real-covariate-shift.html">Compounding Error &amp; Distribution Shift in Imitation Learning</a></strong><br/>
+    <span class="chip limit">Sample Support</span>
+    <span class="chip maturity">bottlenecked</span>
+    <span class="chip">1 signals</span>
+  </td>
+  <td>Imitation-learning theory proves that plain behavior cloning violates independent-data assumptions because each small action error shifts the next visited state off the expert manifold, causing cumulative errors to grow quadratically with horizon length unless interactive corrective labeling like DAgger supplies on-policy recovery data.</td>
+  <td>Robot-learning labs pair multimodal generative policies and action chunking with human-gated interventions, off-center multi-camera augmentation, and goal-conditioned relabeling to populate recovery states without crashing expensive hardware.</td>
+  <td>Warehouse and autonomous-driving deployments hit a stubborn long-tail bottleneck where collecting more flawless teleoperation runs barely reduces rare drift failures, forcing fleets to invest heavily in human-in-the-loop takeover logging and corrective shadow testing.</td>
+  <td><strong>Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate coverage of off-track recovery states, which remains costly and dangerous to gather at scale in physical environments.</strong></td>
+</tr><tr>
+  <td>
+    <strong><a href="trends/latent-jepa-vs-pixel-world-models.html">Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models</a></strong><br/>
+    <span class="chip limit">Incentive / Proxy Gap</span>
+    <span class="chip maturity">inflecting</span>
+    <span class="chip">1 signals</span>
+  </td>
+  <td>Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-embedding predictive architectures (JEPA) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.</td>
+  <td>Frontier labs split between pixel-generative video simulators and latent-space predictors such as V-JEPA 2, DINO-WM, and LeWorldModel, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.</td>
+  <td>Embodied-AI and robotics teams favor compact latent predictors for fast receding-horizon planning on edge hardware, yet still need pixel-level or 3D renderers when human operators must inspect imagined rollouts or verify subtle object contacts visually.</td>
+  <td><strong>Latent prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth latent vector.</strong></td>
+</tr><tr>
+  <td>
+    <strong><a href="trends/autoregressive-video-rollout-forcing.html">Autoregressive Video World Models: Self Forcing &amp; Fast Flow Sampling</a></strong><br/>
+    <span class="chip limit">Feedback / Delay</span>
+    <span class="chip maturity">inflecting</span>
+    <span class="chip">1 signals</span>
+  </td>
+  <td>Formal analysis of autoregressive video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy rollout errors) and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching distillation (DMD/Drifting).</td>
+  <td>Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-rollout supervision so generated worlds respond to user or robot actions in real time over long horizons.</td>
+  <td>Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production rollouts still degrade in fine physics, memory persistence, and rare corner cases once the rollout exceeds the training horizon.</td>
+  <td><strong>Self Forcing and few-step flow distillation narrow the training-test rollout gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</strong></td>
+</tr><tr>
+  <td>
+    <strong><a href="trends/spatial-4d-and-world-action-models.html">3D/4D Spatial Worlds &amp; Real-Time World-Action Models (WAMs)</a></strong><br/>
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">emerging</span>
+    <span class="chip">1 signals</span>
+  </td>
+  <td>Spatial world modeling separates explicit 3D/4D physical state (pointmaps, 3D Gaussian splats, persistent point tracks as in PointWorld) from 2D rendering, while robotics research distinguishes Vision-Language-Action (VLA) policies from joint World-Action Models (WAMs) that co-train future visual/spatial prediction with motor actions—highlighting the sharp training-vs-deployment latency split (e.g., Fast-WAM 190 ms direct action vs. 810 ms imagine-then-act).</td>
+  <td>Labs are rapidly converging on joint World-Action Models (DreamZero, UWM, DreamDojo, Fast-WAM, LingBot-VA) and native 3D spatial generators (World Labs Marble, PointWorld) so robots learn physics from abundant video while still emitting closed-loop actions at 7 Hz or faster.</td>
+  <td>Warehouse and manipulation teams hit a hard deployment wall when multi-step video imagination adds hundreds of milliseconds of control lag, pushing production stacks toward joint world-action training with overlapped or direct action decoding at runtime.</td>
+  <td><strong>Joint world-action pretraining transfers rich physical dynamics from unlabeled video, but imagining full high-resolution future frames inside the live robot control loop violates real-time latency budgets unless visual imagination is decoupled, overlapped, or compressed into lightweight 3D point flows.</strong></td>
+</tr></tbody>
+    </table>
+  </div>
+</section>
+<section class="theme-block">
+  <div class="theme-head">
+    <h2>World Models in Production: Driving, Scientific &amp; Digital Simulators</h2>
+    <p>Where do learned simulators already replace or augment physical testing, weather supercomputers, and software sandboxes?</p>
+  </div>
+  <div class="table-wrap">
+    <table class="matrix">
+      <thead><tr><th>Subtheme / Trend</th><th>Academia</th><th>Industrial Lab</th><th>Industry</th><th>Gap Diagnosis</th></tr></thead>
+      <tbody><tr>
+  <td>
+    <strong><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a></strong><br/>
+    <span class="chip limit">Sample Support</span>
+    <span class="chip maturity">deploying</span>
+    <span class="chip">2 signals</span>
+  </td>
+  <td>Autonomous-driving surveys organize neural world models into future physical-world generation (image, BEV, occupancy, point-cloud), behavior planning, and coupled prediction-planning, showing that open-loop log replay fails whenever a new planner deviates from the recorded ego trajectory.</td>
+  <td>Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators: the Waymo World Model (Feb 2026) adapts Google DeepMind&#x27;s Genie 3 to generate synchronized camera and 3D LiDAR outputs with driving-action, scene-layout, and language control, alongside Wayve GAIA-4, Waabi UniSim, and NVIDIA Cosmos-Drive.</td>
+  <td>Robotaxi and trucking fleets log hundreds of millions of real miles yet still cannot collect enough real-world crashes, wrong-way drivers, or extreme weather events on public roads, making controllable closed-loop counterfactual simulation a core pillar of safety validation before expanding to new cities.</td>
+  <td><strong>Transferring 2D internet video pretraining into 3D multi-sensor driving simulators dramatically widens long-tail scenario coverage, yet certifying that a generated rare event obeys exact sensor physics, occlusion, and multi-agent reaction rules remains an unsolved validation boundary.</strong></td>
+</tr><tr>
+  <td>
+    <strong><a href="trends/scientific-multiscale-world-simulators.html">Scientific &amp; Multi-Scale World Models (Weather, Climate &amp; Cellular Simulators)</a></strong><br/>
+    <span class="chip limit">Boundary Constraint</span>
+    <span class="chip maturity">deploying</span>
+    <span class="chip">1 signals</span>
+  </td>
+  <td>Computational physics and scientific ML formalize learned PDE and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error rollouts blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.</td>
+  <td>Google DeepMind&#x27;s GraphCast and diffusion-based GenCast generate 15-day global ensemble forecasts (0.25-degree resolution, &gt;80 variables) in 8 minutes—beating ECMWF ENS on 97.4% of 1,320 evaluated targets—while GenBio AI&#x27;s AIDO Cell Simulator extends multi-scale world modeling to cellular perturbation dynamics.</td>
+  <td>National meteorological agencies, renewable-grid operators, insurers, and biotech R&amp;D teams adopt learned scientific world models for orders-of-magnitude faster ensemble risk sweeps, yet keep traditional physics solvers and wet-lab assays as ground-truth anchors whenever regimes drift outside historical reanalysis or assay distributions.</td>
+  <td><strong>Data-driven scientific simulators slash inference time from supercomputer hours to minutes, but because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations.</strong></td>
+</tr><tr>
+  <td>
+    <strong><a href="trends/digital-code-and-agentic-world-models.html">Digital, Code &amp; Executable World Models for Reasoning Agents</a></strong><br/>
+    <span class="chip limit">Incentive / Proxy Gap</span>
+    <span class="chip maturity">emerging</span>
+    <span class="chip">1 signals</span>
+  </td>
+  <td>Recent LLM-agent research decomposes language models across four world-model roles—state inference, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).</td>
+  <td>Labs train execution-trace models (such as CWM 32B) and code-synthesizing world models that write explicit Python transition simulators, revise them on observed counterexamples, and run tree search inside deterministic sandboxes before touching real software or robot APIs.</td>
+  <td>Coding, browser, and enterprise workflow agents achieve high reliability in reversible, test-verifiable software sandboxes (git repos, containers, unit tests), yet break down in open-ended enterprise workflows where internal state transitions are undocumented and self-judging agents hallucinate task completion.</td>
+  <td><strong>Asking an LLM to simulate complex state transitions purely in prose turns every rollout into an unchecked proxy guess, whereas compiling the agent&#x27;s beliefs into executable code exposes exact counterexamples—but only in domains whose rules can be cleanly formalized.</strong></td>
+</tr></tbody>
+    </table>
+  </div>
+</section>
+<section class="theme-block">
+  <div class="theme-head">
+    <h2>World-Model Evaluation, Physics Verification &amp; Deployment Economics</h2>
+    <p>Why do sharp generated videos still fail real physics tests, and what data or compute walls bound interactive world models?</p>
+  </div>
+  <div class="table-wrap">
+    <table class="matrix">
+      <thead><tr><th>Subtheme / Trend</th><th>Academia</th><th>Industrial Lab</th><th>Industry</th><th>Gap Diagnosis</th></tr></thead>
+      <tbody><tr>
+  <td>
+    <strong><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; Counterfactual Evaluation</a></strong><br/>
+    <span class="chip limit">Incentive / Proxy Gap</span>
+    <span class="chip maturity">bottlenecked</span>
+    <span class="chip">3 signals</span>
+  </td>
+  <td>New 2025–2026 evaluation suites expose a sharp split between visual realism and physical understanding: WorldModelBench (67K human labels across 14 models) flags mass-conservation violations missed by video-quality scores, WorldScore (3,000 test cases) unifies 3D/4D/video controllability, Physics-IQ Verified (refining 57.6% of samples) shifts model rankings (Kendall&#x27;s tau = 0.46), and WorldMark (500 standardized cases across 10 models) probes interactive response latency, direction purity, and world memory through a control-systems lens.</td>
+  <td>Labs still market video world models primarily with cherry-picked visual demos and aesthetic leaderboards, yet internal safety and robotics teams increasingly rely on closed-loop downstream task success and bespoke controlled physical-experiment recordings to choose backbones.</td>
+  <td>Autonomous-driving and robotics engineering teams cannot deploy a simulator into safety sign-off or policy training based on visual polish alone, because a single unphysical teleporting object or delayed response to a command switch invalidates closed-loop testing.</td>
+  <td><strong>Visual fidelity scores act as a weak and easily gamed proxy for world-model competence, while building standardized, action-adapted, human-verified physical benchmarks remains expensive and slow to keep pace with heterogeneous model interfaces.</strong></td>
+</tr><tr>
+  <td>
+    <strong><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Probabilistic World Models</a></strong><br/>
+    <span class="chip limit">Information</span>
+    <span class="chip maturity">emerging</span>
+    <span class="chip">1 signals</span>
+  </td>
+  <td>Recent autoregressive Transformer normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.</td>
+  <td>While most frontier labs default to latent diffusion or flow matching for video generation, specialized research groups are testing scalable Transformer flows (STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.</td>
+  <td>Production robotics and safety-critical planning teams need calibrated uncertainty—knowing when an imagined state is impossible or out-of-distribution—yet normalizing flows still face adoption hurdles around invertible-block compute overhead and mature tooling compared to diffusion DiTs.</td>
+  <td><strong>Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Transformer normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.</strong></td>
+</tr><tr>
+  <td>
+    <strong><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</a></strong><br/>
+    <span class="chip limit">Waiting / Movement</span>
+    <span class="chip maturity">inflecting</span>
+    <span class="chip">2 signals</span>
+  </td>
+  <td>Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and KV-cache memory-movement walls.</td>
+  <td>NVIDIA&#x27;s Cosmos platform (Cosmos-Predict1 -&gt; Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation.</td>
+  <td>Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch, so the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and GPU budgets.</td>
+  <td><strong>Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation, yet raw video volume alone hits a hard ceiling without action-aligned telemetry, 3D geometry, and memory-bounded inference architectures.</strong></td>
+</tr></tbody>
+    </table>
+  </div>
+</section>
+<section class="theme-block">
+  <div class="theme-head">
+    <h2>World-Model White-Space Collision Bets</h2>
+    <p>Where two fundamental limits collide across mechanisms, verticals, and evaluation.</p>
+  </div>
+  <div class="grid"><article class="card">
+  <p class="eyebrow">incentive_or_proxy_gap × waiting_or_movement</p>
+  <h3>Asynchronous Physics-Conservation Probes for Real-Time World-Action Models</h3>
+  <p>Pairing a direct-action World-Action Model (running under 200 ms) with an asynchronous lightweight physics-conservation and exact-likelihood verifier (checking object permanence, mass consistency, and out-of-distribution drift on sampled keyframes) will catch hallucinated contact plans before execution without re-introducing 800 ms synchronous video-imagination lag.</p>
+  <p><strong>Kill criteria:</strong> Kill if the asynchronous probe catches fewer than 70% of injected contact/permanence violations before collision, or if false-positive fallback triggers degrade nominal task throughput by more than 15%.</p>
+  <p><a class="chip" href="opportunities.html">Open Collision Bets →</a></p>
+</article><article class="card">
+  <p class="eyebrow">sample_support × boundary_constraint</p>
+  <h3>3D Persistent Point-Anchor Hybridization Inside Generative Multi-Sensor Driving Simulators</h3>
+  <p>Anchoring a generative driving world model (Genie/Cosmos-style camera + LiDAR synthesis) to an explicit persistent 3D point/Gaussian scene scaffold will preserve rare long-tail visual diversity while enforcing geometric loop closure and LiDAR-camera occlusion consistency across 30+ second counterfactual maneuvers.</p>
+  <p><strong>Kill criteria:</strong> Kill if adding the 3D point scaffold fails to cut 30-second loop-closure and LiDAR-RGB mismatch by at least 3x, or if enforcing 3D anchors collapses rare-event diversity to static log-replay quality.</p>
+  <p><a class="chip" href="opportunities.html">Open Collision Bets →</a></p>
+</article><article class="card">
+  <p class="eyebrow">feedback_or_delay × sample_support</p>
+  <h3>Uncertainty-Gated Receding-Horizon Control Over Learned Diffusion World Models</h3>
+  <p>Dynamically shortening the MPC rollout horizon and falling back to a conservative invariant safe set whenever ensemble disagreement rises prevents learned world models from hallucinating unsafe actions out of distribution.</p>
+  <p><strong>Kill criteria:</strong> Kill the bet if adaptive horizon gating either triggers overly conservative stops (&gt;40% timeouts) or fails to cut off-distribution collisions by at least half compared to fixed-horizon MPC.</p>
+  <p><a class="chip" href="opportunities.html">Open Collision Bets →</a></p>
+</article><article class="card">
+  <p class="eyebrow">sample_support × boundary_constraint</p>
+  <h3>Equivariant Koopman Lifting for Sample-Lean Nonlinear Control</h3>
+  <p>Constraining learned Koopman observable dictionaries to respect the physical system&#x27;s known rotation/translation symmetries shrinks the data needed for accurate linear-operator prediction and keeps rollouts inside invariant manifolds.</p>
+  <p><strong>Kill criteria:</strong> Kill the bet if equivariant observables show no multi-step rollout advantage over standard data-augmented Koopman models once training trajectories exceed 200 episodes.</p>
+  <p><a class="chip" href="opportunities.html">Open Collision Bets →</a></p>
+</article></div>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+</body>
+</html>
