@@ -1,0 +1,128 @@
+{
+  "root_folder_id": "1QJhgTUV1xJFXwEN8HOiIeI6eON80WCmu",
+  "subfolder_id": "17Tl-dY9mECKoig6UshWmvQ_GBr4vgq6D",
+  "files": {
+    "ai-native-software-factories-and-vericoding-clean-writeup.md": {
+      "id": "134EY-PcnnkGQeUXAGxBw_4mennZ5xhPHdKjapfgLjfI",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:02+00:00"
+    },
+    "ai-native-software-factories-and-vericoding-notebooklm-source.md": {
+      "id": "1mxHzTB1QpEXrqlFOzxuV55hUSbmJexdIWK75mk0Uuvo",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:04+00:00"
+    },
+    "alignment-interpretability-and-tool-safety-clean-writeup.md": {
+      "id": "16_4YUOewyeO1W9-FhhW6fB3Opt42ONpCXoO2y7WURKw",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:06+00:00"
+    },
+    "alignment-interpretability-and-tool-safety-notebooklm-source.md": {
+      "id": "1HMSfj_iF57yvvfNDCC0u__Km9lOdJcC9XuvOwcfcm5Y",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:08+00:00"
+    },
+    "geometry-invariants-and-scientific-discovery-clean-writeup.md": {
+      "id": "1tv7EhbTLPZo_2613jHn0eA3V6KVS5Q81WTyn1Sy_sZM",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:11+00:00"
+    },
+    "geometry-invariants-and-scientific-discovery-notebooklm-source.md": {
+      "id": "1u4pUJ1Mjb-lXGF97h6bi-P-qK7Ma9IQZI_MSqu6Y5Nw",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:13+00:00"
+    },
+    "information-convexity-causality-and-quorum-ops-clean-writeup.md": {
+      "id": "1SQM1yHgEv64q2Yrz2bom2phtuHwrAUoWPyTxHqBt9HY",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:16+00:00"
+    },
+    "information-convexity-causality-and-quorum-ops-notebooklm-source.md": {
+      "id": "12hieb_dAupbZRmOcaigNV51imt-Hbetgmblu3w7TgIs",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:17+00:00"
+    },
+    "memory-bandwidth-serving-and-hardware-codesign-clean-writeup.md": {
+      "id": "1CM2T_J3wwwoqMHTZZM2TD2idlZNuXDmbi-P98CjzGLQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:20+00:00"
+    },
+    "memory-bandwidth-serving-and-hardware-codesign-notebooklm-source.md": {
+      "id": "1Afhs_S7BTBrmTvez5NeCAPLqxq0zFs9Iw1PGiPrJCJA",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:21+00:00"
+    },
+    "strategic-agents-markets-and-collective-cascades-clean-writeup.md": {
+      "id": "1neYsjm8jvaStIxpX7T_pYR7uiujBrUrPXiC-flsX31s",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:23+00:00"
+    },
+    "strategic-agents-markets-and-collective-cascades-notebooklm-source.md": {
+      "id": "1qfAHLpqTQyTcZ5A6IFaRsw19Sq3GZAhaPDmkybMYfmM",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:26+00:00"
+    },
+    "verifiable-reasoning-and-data-flywheels-clean-writeup.md": {
+      "id": "1aj4pJ5u9NcY7cpwwC6vbnXneO4BBljZJuJkF87XMqKQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:29+00:00"
+    },
+    "verifiable-reasoning-and-data-flywheels-notebooklm-source.md": {
+      "id": "1uBU5jE6bpZWg2m0YqWmaotRmq_XCxThkpInP7CKRz68",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:31+00:00"
+    },
+    "world-models-and-embodied-physical-control-clean-writeup.md": {
+      "id": "1-5U7rG98DU3hM_iyC_689roe6DH8ueHacRlMpkKNACU",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:34+00:00"
+    },
+    "world-models-and-embodied-physical-control-notebooklm-source.md": {
+      "id": "1Y96BL1ndNH_GZj_jtc3and49ZiyfDjbpStBhvESt53s",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T02:41:37+00:00"
+    },
+    "ai-native-software-factories-and-vericoding-podcast-prompt.txt": {
+      "id": "1XHup8wvWsXhW2a97wPsPYa1I2X5ViCNT",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:41:38+00:00"
+    },
+    "alignment-interpretability-and-tool-safety-podcast-prompt.txt": {
+      "id": "1Hhhp8B4v3HPsc-PD180rtk6YrMvKWA0f",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:41:39+00:00"
+    },
+    "geometry-invariants-and-scientific-discovery-podcast-prompt.txt": {
+      "id": "1-CkieNNwLrO6qwj6_mtp2ttQmvGYnevH",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:41:40+00:00"
+    },
+    "information-convexity-causality-and-quorum-ops-podcast-prompt.txt": {
+      "id": "1BUnzCitD2m-5JVpm_qp5-BholxKiX2k9",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:41:40+00:00"
+    },
+    "memory-bandwidth-serving-and-hardware-codesign-podcast-prompt.txt": {
+      "id": "1h16KXLTK3lRaXbzcXn4QatktTc28GwrM",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:41:41+00:00"
+    },
+    "strategic-agents-markets-and-collective-cascades-podcast-prompt.txt": {
+      "id": "18EwK3F8DFAOjfeQsn8gQR7eXFq4dl2S5",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:41:42+00:00"
+    },
+    "verifiable-reasoning-and-data-flywheels-podcast-prompt.txt": {
+      "id": "1z4OAyQmdK0p79j26VsplenVJZ_tXCq7o",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:41:43+00:00"
+    },
+    "world-models-and-embodied-physical-control-podcast-prompt.txt": {
+      "id": "1mB8d2_d40dioemC8Z5r444yByu89FPew",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T02:41:44+00:00"
+    }
+  },
+  "subfolder_url": "https://drive.google.com/drive/folders/17Tl-dY9mECKoig6UshWmvQ_GBr4vgq6D",
+  "updated_at": "2026-12-01T02:41:44+00:00"
+}
