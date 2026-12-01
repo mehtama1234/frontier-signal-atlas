@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:world-models-and-embodied-physical-control",
+  "kind": "domain_synthesis",
+  "domain_id": "frontier-signal-atlas",
+  "title": "Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
+  "question_and_purpose": "Why do stiff robots jam and long imaginary plans crash when a tiny bump happens in the real world?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "spring",
+    "bump",
+    "steps",
+    "drift",
+    "horizon"
+  ],
+  "layer_1_plain_answer": "A stiff arm turns a tiny position mismatch into a huge crash force, while a soft spring absorbs the bump. In the same way, planning too many steps ahead with a slightly imperfect mental model lets tiny errors pile up into huge drift. Pairing soft contact with a short, fast horizon keeps control steady.",
+  "why_ladder": {
+    "what_changed": "Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons.",
+    "why_it_helps": "Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.",
+    "why_that_matters": "It respects the feedback_or_delay limit where latency, stiffness, and compounding rollout error destabilize closed-loop physical action.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash, whereas looking two car-lengths ahead with relaxed hands keeps you in the lane.",
+    "disproof_test": "If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind."
+  },
+  "familiar_situation": {
+    "example": "Inserting a house key into a lock by feeling gentle resistance with your wrist instead of ramming it straight with a locked arm.",
+    "what_analogy_does_not_preserve": "Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack."
+  },
+  "concepts": [
+    {
+      "word": "spring",
+      "meaning": "A soft force law that yields smoothly when contact occurs."
+    },
+    {
+      "word": "bump",
+      "meaning": "A small unexpected contact or position offset in the physical world."
+    },
+    {
+      "word": "steps",
+      "meaning": "How many sequential solver passes a policy needs before acting."
+    },
+    {
+      "word": "drift",
+      "meaning": "Prediction error that compounds across consecutive imagined future frames."
+    },
+    {
+      "word": "horizon",
+      "meaning": "How far into the future a controller plans before replanning."
+    }
+  ],
+  "relationships": [
+    "Higher stiffness multiplies small sensing errors into large jamming forces.",
+    "Longer planning horizons amplify single-step world-model errors into boundary crashes."
+  ],
+  "mechanism": [
+    "Straighten generative action trajectories with optimal-transport flow matching so action generation finishes in a few steps.",
+    "Command compliant impedance targets so millimeter contact jitter produces safe, bounded forces.",
+    "Shrink planning lookahead dynamically whenever world-model uncertainty rises and anchor 3D scene geometry across turns."
+  ],
+  "boundary": "Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.",
+  "precise_terms": [
+    {
+      "term": "Optimal-Transport Flow Matching",
+      "plain_anchor": "Straightening the path from noise to action so only a few steps are needed."
+    },
+    {
+      "term": "Impedance Compliance",
+      "plain_anchor": "Acting like a tuned spring on contact instead of an immovable steel rod."
+    },
+    {
+      "term": "Horizon-Adaptive MPC",
+      "plain_anchor": "Shortening how far ahead you plan whenever your mental map gets blurry."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/world-models-and-embodied-physical-control.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Zero-GPU peg-in-hole and rollout-drift simulations do not capture actuator backlash, cable friction, or full deformable-object dynamics.",
+    "source_sha256": "19360e50a5c3691ed8d2f0145f3a4fa329e30772afe428ec61177e3da53605e4"
+  },
+  "challenge": "What if a world model becomes extremely sharp? Check whether rare contact events still cause quadratic error growth beyond a short horizon.",
+  "transfer": {
+    "scenario": "A drone flying through gusty wind switches from a 20-step trajectory planner with stiff motor gains to a 5-step planner with gentle attitude damping.",
+    "question": "Why does the drone survive more gusts, and what happens if the wind dies down in a cluttered maze?"
+  },
+  "rubric": {
+    "strong": "Explains that shorter horizon curbs compounding wind-prediction drift and gentle damping avoids overcorrection, while noting a cluttered maze may need longer planning once uncertainty drops.",
+    "partial": "Says the 5-step planner reacts faster without explaining compounding model drift.",
+    "misconception": "Assumes planning further ahead is always safer regardless of model uncertainty."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

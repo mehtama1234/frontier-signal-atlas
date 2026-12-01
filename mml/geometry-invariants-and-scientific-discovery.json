@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:geometry-invariants-and-scientific-discovery",
+  "kind": "domain_synthesis",
+  "domain_id": "frontier-signal-atlas",
+  "title": "Why Baking Physical Laws Into Models Beats Blindly Scraping More Data",
+  "question_and_purpose": "Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "shape",
+    "turn",
+    "law",
+    "failed",
+    "furnace"
+  ],
+  "layer_1_plain_answer": "A physical law does not change just because you turn a camera sideways or relabel coordinates. Models that ignore that shape must waste huge amounts of data relearning the same rule from every angle. Recording failed lab runs alongside symmetries focuses sparse experiments on real physical hits.",
+  "why_ladder": {
+    "what_changed": "Scientific AI pipelines build rotational equivariance, topological invariants, and negative wet-lab outcomes directly into model structure and active-learning filters.",
+    "why_it_helps": "Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.",
+    "why_that_matters": "It overcomes the sample_support limit where real physical experiments and rare out-of-angle states are too costly to cover by brute-force sampling.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds.",
+    "disproof_test": "If unconstrained black-box models trained only on positive hits match equivariant, failure-aware filters in rotated rollouts and physical furnace hit rate at small sample sizes, this limit does not bind."
+  },
+  "familiar_situation": {
+    "example": "A mapmaker who knows distances stay the same when you rotate a map, so one compass measurement works in every direction.",
+    "what_analogy_does_not_preserve": "Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction."
+  },
+  "concepts": [
+    {
+      "word": "shape",
+      "meaning": "The underlying geometric symmetry preserved by a physical system."
+    },
+    {
+      "word": "turn",
+      "meaning": "A rotation or coordinate shift that leaves physical laws unchanged."
+    },
+    {
+      "word": "law",
+      "meaning": "A compact governing rule linking state changes to forces or structure."
+    },
+    {
+      "word": "failed",
+      "meaning": "A candidate material or hypothesis that did not synthesize in the real lab."
+    },
+    {
+      "word": "furnace",
+      "meaning": "A costly physical experiment that limits how many guesses you can test."
+    }
+  ],
+  "relationships": [
+    "Baking symmetry into model structure reduces the number of samples needed to cover rotated states.",
+    "Recording failed furnace trials prevents active learners from repeatedly proposing unsynthesizable candidates."
+  ],
+  "mechanism": [
+    "Constrain model features or sparse equation candidates to obey frame invariance and topological conservation.",
+    "Score candidate molecules or materials with a fast computational filter before physical synthesis.",
+    "Log both successful and failed lab outcomes to update the synthesizability model after every batch."
+  ],
+  "boundary": "Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent.",
+  "precise_terms": [
+    {
+      "term": "SE(2)/SE(3) Equivariance",
+      "plain_anchor": "Guaranteeing outputs rotate cleanly whenever the input turns."
+    },
+    {
+      "term": "Weak-Form / Invariant SINDy",
+      "plain_anchor": "Finding compact governing equations that stay valid under coordinate changes and noise."
+    },
+    {
+      "term": "Negative-Label Active Learning",
+      "plain_anchor": "Learning from failed furnace runs so you stop testing dead-end recipes."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Toy rigid-body and simulated 100-furnace-run funnels do not capture specific chemical kinetic barriers in novel crystal families.",
+    "source_sha256": "05e1c3685eb2ae60512f820a5dea76b42e93f0025b538f31571f608611cdc320"
+  },
+  "challenge": "Does equivariance still matter once you have massive data? Check whether sample-lean advantage persists past 200 episodes or fades as data augmentation saturates.",
+  "transfer": {
+    "scenario": "A chemistry lab trains a predictor only on published successful reactions and ignores all 80% of failed bench trials in its lab notebooks.",
+    "question": "Why will the predictor keep recommending dead-end recipes, and what simple data habit fixes it?"
+  },
+  "rubric": {
+    "strong": "Explains that omitting failed trials creates severe sample-support bias where the model never sees failure boundaries, and recommends logging pass and fail outcomes in every active batch.",
+    "partial": "Notes that more balanced data is needed without connecting failure logging to pruning dead precursor families.",
+    "misconception": "Assumes training only on clean, successful examples produces a cleaner predictor."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

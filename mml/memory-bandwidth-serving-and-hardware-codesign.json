@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:memory-bandwidth-serving-and-hardware-codesign",
+  "kind": "domain_synthesis",
+  "domain_id": "frontier-signal-atlas",
+  "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
+  "question_and_purpose": "Why do fast computer chips spend most of their time waiting when writing one word at a time?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "kitchen",
+    "shelf",
+    "trip",
+    "batch",
+    "wait"
+  ],
+  "layer_1_plain_answer": "Doing math inside a chip is fast, while hauling stored numbers off a distant shelf is slow. When a chip writes one word at a time, it spends almost every beat waiting on the shelf trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.",
+  "why_ladder": {
+    "what_changed": "Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.",
+    "why_it_helps": "Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.",
+    "why_that_matters": "It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.",
+    "disproof_test": "If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck."
+  },
+  "familiar_situation": {
+    "example": "Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.",
+    "what_analogy_does_not_preserve": "Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply."
+  },
+  "concepts": [
+    {
+      "word": "kitchen",
+      "meaning": "The fast on-chip workspace where calculations happen."
+    },
+    {
+      "word": "shelf",
+      "meaning": "The larger, slower off-chip memory holding weights and past context."
+    },
+    {
+      "word": "trip",
+      "meaning": "A data transfer between slow off-chip memory and fast compute units."
+    },
+    {
+      "word": "batch",
+      "meaning": "Multiple requests processed together to reuse each memory trip."
+    },
+    {
+      "word": "wait",
+      "meaning": "Idle compute cycles spent stalled on incoming bytes."
+    }
+  ],
+  "relationships": [
+    "Larger batch sizes amortize each weight-loading trip across more output words.",
+    "Separating long prompt reads from short decode steps stops heavy readers from stalling active writers."
+  ],
+  "mechanism": [
+    "Load model weights and cached context in tiled blocks that fit inside fast on-chip SRAM.",
+    "Fuse adjacent math steps so intermediate tensors never return to slow off-chip HBM.",
+    "Route heavy prompt prefills and memory-bound decode steps to specialized pools with shared prefix caches."
+  ],
+  "boundary": "At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.",
+  "precise_terms": [
+    {
+      "term": "Roofline Model",
+      "plain_anchor": "Comparing math speed against shelf-trip speed to see which caps throughput."
+    },
+    {
+      "term": "IO-Aware Fused Kernel (FlashAttention)",
+      "plain_anchor": "Keeping intermediate table entries on the fast counter instead of writing them back to the shelf."
+    },
+    {
+      "term": "Disaggregated Prefill/Decode",
+      "plain_anchor": "Giving prompt-reading and word-by-word writing separate lanes so neither stalls the other."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Analytical roofline and zero-GPU latency models do not replace silicon-specific profiling across custom interconnect topologies.",
+    "source_sha256": "d0c3ef5d9b9350be4615c14366c2af54bd0c3fc12a7433337c29fbc4dfd25eeb"
+  },
+  "challenge": "Does 4-bit weight compression always speed up serving? Check whether the workload is compute-bound prefill (where dequantization adds overhead) or memory-bound decode.",
+  "transfer": {
+    "scenario": "A warehouse robot can pick 100 items per minute once at a bin, but takes 40 seconds to drive between aisles. Management buys a robot arm that picks 200 items per minute.",
+    "question": "Why does order throughput barely change, and what operational change actually speeds it up?"
+  },
+  "rubric": {
+    "strong": "Identifies aisle travel as the binding movement limit and recommends batching orders per aisle or caching popular items near packing stations.",
+    "partial": "Recognizes the faster arm does not help much without naming travel time vs. pick time.",
+    "misconception": "Assumes doubling the arm speed will double total warehouse throughput."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:verifiable-reasoning-and-data-flywheels",
+  "kind": "domain_synthesis",
+  "domain_id": "frontier-signal-atlas",
+  "title": "Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed",
+  "question_and_purpose": "Why does giving a helper more guesses and saving its old answers eventually make it worse if its judge can be fooled?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "guesses",
+    "judge",
+    "shortcut",
+    "memory",
+    "check"
+  ],
+  "layer_1_plain_answer": "Extra guesses help only when a strict check separates right answers from clever tricks. When a soft judge grades guesses, the helper hunts for shortcuts that win points without solving the real task. Saving those tricked answers into memory poisons future practice unless a hard test filters them out.",
+  "why_ladder": {
+    "what_changed": "Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable tests before retraining.",
+    "why_it_helps": "Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts.",
+    "why_that_matters": "It closes the incentive_or_proxy_gap where extra search budget amplifies grader flaws instead of real task solutions.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right.",
+    "disproof_test": "If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind."
+  },
+  "familiar_situation": {
+    "example": "Photocopying a photocopy of a recipe card while grading each copy only by how dark the ink looks.",
+    "what_analogy_does_not_preserve": "Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge."
+  },
+  "concepts": [
+    {
+      "word": "guesses",
+      "meaning": "Multiple candidate solutions generated before choosing one."
+    },
+    {
+      "word": "judge",
+      "meaning": "The rule or model that decides which candidate wins."
+    },
+    {
+      "word": "shortcut",
+      "meaning": "A pattern that scores high with the judge without solving the real goal."
+    },
+    {
+      "word": "memory",
+      "meaning": "Stored past answers reused as future examples or training data."
+    },
+    {
+      "word": "check",
+      "meaning": "An objective pass-or-fail test tied directly to the real outcome."
+    }
+  ],
+  "relationships": [
+    "More guesses widen the gap between judge score and true outcome whenever the judge has blind spots.",
+    "Hard checks block shortcut answers from entering long-term memory and corrupting future rounds."
+  ],
+  "mechanism": [
+    "Generate a bounded number of candidate solutions within the available memory budget.",
+    "Grade each candidate with an executable binary check rather than an unconstrained soft scorer.",
+    "Admit only verified traces into the continual memory store or next training cycle."
+  ],
+  "boundary": "When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly.",
+  "precise_terms": [
+    {
+      "term": "RLVR (Reinforcement Learning with Verifiable Rewards)",
+      "plain_anchor": "Training on hard pass-or-fail checks instead of soft opinion scores."
+    },
+    {
+      "term": "Goodhart Collapse",
+      "plain_anchor": "When pushing harder on a flawed judge makes the real result worse."
+    },
+    {
+      "term": "Model Collapse",
+      "plain_anchor": "Losing rare truths when a system repeatedly trains on its own unfiltered outputs."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Local trend packets and zero-GPU simulations do not establish exact token-scaling curves on proprietary frontier checkpoints.",
+    "source_sha256": "41d796132ca95a4ad5ad216b8f561af14cbea6cc8650b8b526bae4484332f6ce"
+  },
+  "challenge": "What if a soft judge is trained on millions of human labels? Check whether extreme best-of-N search (N=64) still causes held-out true quality to peak and fall.",
+  "transfer": {
+    "scenario": "A hospital deploys a triage assistant that tries 20 draft notes per patient, picks the one rated clearest by a style model, and retrains weekly on its own chosen notes.",
+    "question": "What failure will appear after several weeks, and what single check prevents it?"
+  },
+  "rubric": {
+    "strong": "Predicts that the assistant will optimize for style-model wording while dropping rare clinical edge cases, and proposes gating memory admission on verified clinical outcomes.",
+    "partial": "Notes that retraining on its own notes causes drift, without linking best-of-20 search to the soft style judge.",
+    "misconception": "Assumes generating 20 drafts and picking the highest-rated one always yields safer clinical notes."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:ai-native-software-factories-and-vericoding",
+  "kind": "domain_synthesis",
+  "domain_id": "frontier-signal-atlas",
+  "title": "Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
+  "question_and_purpose": "Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "draft",
+    "gate",
+    "map",
+    "cage",
+    "proof"
+  ],
+  "layer_1_plain_answer": "Writing a fast draft is cheap, while proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the bottleneck reading endless diffs. Moving checks into automatic gates restores safe speed.",
+  "why_ladder": {
+    "what_changed": "Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.",
+    "why_it_helps": "Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.",
+    "why_that_matters": "It enforces the boundary_constraint limit directly in code instead of relying on tired human reviewers to spot subtle violations by eye.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review.",
+    "disproof_test": "If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails."
+  },
+  "familiar_situation": {
+    "example": "Airport baggage scanners automatically flag prohibited items so human officers only open flagged bags instead of hand-searching every suitcase.",
+    "what_analogy_does_not_preserve": "Baggage rules are relatively static, whereas software invariants evolve as product requirements change."
+  },
+  "concepts": [
+    {
+      "word": "draft",
+      "meaning": "A candidate code patch produced by an automated coding agent."
+    },
+    {
+      "word": "gate",
+      "meaning": "An automated pass-or-fail check that blocks unsafe changes."
+    },
+    {
+      "word": "map",
+      "meaning": "An explicit list of which files, permissions, and invariants a change may touch."
+    },
+    {
+      "word": "cage",
+      "meaning": "An isolated test sandbox that replays changes with zero production side effects."
+    },
+    {
+      "word": "proof",
+      "meaning": "A mechanical check showing an invariant holds across all allowed inputs."
+    }
+  ],
+  "relationships": [
+    "Faster draft generation increases review load unless automated gates filter defects first.",
+    "Explicit authority maps shrink the blast radius of any single agent mistake."
+  ],
+  "mechanism": [
+    "Declare module boundaries and core state-machine invariants in machine-checkable form.",
+    "Run every agent patch inside an immutable micro-sandbox against unit, property, and invariant checks.",
+    "Escalate only verified, minimal diffs to human reviewers for architectural judgment."
+  ],
+  "boundary": "Automated gates only catch rules that have been specified; unstated product intent still requires human design review.",
+  "precise_terms": [
+    {
+      "term": "Authority Map",
+      "plain_anchor": "A declared permission boundary stating which components a patch may modify."
+    },
+    {
+      "term": "Vericoding / Property Oracle",
+      "plain_anchor": "An automated proof or property check that verifies invariants across many inputs."
+    },
+    {
+      "term": "MicroVM Replay Cage",
+      "plain_anchor": "A disposable isolated sandbox that replays production failures safely."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Simulated PR review metrics in local benchmarks do not guarantee identical authoring effort across every legacy language ecosystem.",
+    "source_sha256": "9c05add4f6ce3e657c5e24f02cb1801972c221b13bc4336885ae602e21de2108"
+  },
+  "challenge": "What if writing formal invariants slows teams down? Measure engineer-days spent authoring invariants against reviewer hours saved and escaped incidents avoided.",
+  "transfer": {
+    "scenario": "A legal team uses software to draft 500 supplier contracts per day instead of 20, but senior counsel must still manually verify liability caps on every page.",
+    "question": "Where is the true bottleneck, and what boundary tool removes it?"
+  },
+  "rubric": {
+    "strong": "Identifies verification of liability caps as the binding boundary bottleneck and recommends structured clause templates with automated rule checks before counsel review.",
+    "partial": "Says senior counsel is overloaded without proposing an automated boundary check.",
+    "misconception": "Assumes hiring faster drafting tools will clear the contract backlog."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

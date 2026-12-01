@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:information-convexity-causality-and-quorum-ops",
+  "kind": "domain_synthesis",
+  "domain_id": "frontier-signal-atlas",
+  "title": "Why Pooling Noisy Slices and Locking Shared State Stop False Alarms",
+  "question_and_purpose": "Why do small noisy test slices trigger false alarms and retries cause double charges in live systems?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "slice",
+    "pool",
+    "vote",
+    "receipt",
+    "noise"
+  ],
+  "layer_1_plain_answer": "A tiny test slice swings wildly from pure chance, so reacting to every dip causes false rollbacks. Pooling information across related slices separates real drops from noise. In the same way, stamping every action with a unique receipt and a quorum vote stops network retries from running the same change twice.",
+  "why_ladder": {
+    "what_changed": "Production assurance stacks combine hierarchical partial pooling, causal DAG checks, convex duality certificates, and idempotent quorum ledgers.",
+    "why_it_helps": "Partial pooling shrinks noisy small-slice estimates toward the group average without hiding real global drops, while idempotent quorum receipts ensure retries never duplicate external side effects.",
+    "why_that_matters": "It obeys the information limit by extracting every bit of real signal from sparse slices while preserving exact state identity across lossy networks.",
+    "fundamental_limit": "information",
+    "simple_picture": "A baseball scout does not cut a batter after one 0-for-4 game; they blend that game with the player's season record, and a cashier stamps each bill PAID so a dropped card reader never charges twice.",
+    "disproof_test": "If raw unpooled slice gating triggers as few false rollbacks as partial pooling on n=6 slices, or naive retries cause zero duplicate writes under 15% packet drop, these guards are unnecessary."
+  },
+  "familiar_situation": {
+    "example": "A bank wire transfer using a unique transaction ID so clicking Submit twice during bad Wi-Fi sends the money only once.",
+    "what_analogy_does_not_preserve": "Bank transfers check exact equality of an ID, whereas causal partial pooling must also guard against confounding variables when blending statistical groups."
+  },
+  "concepts": [
+    {
+      "word": "slice",
+      "meaning": "A small subgroup of users or tasks measured during a release."
+    },
+    {
+      "word": "pool",
+      "meaning": "Sharing statistical strength across related slices to calm random swings."
+    },
+    {
+      "word": "vote",
+      "meaning": "A majority agreement among servers before committing a state change."
+    },
+    {
+      "word": "receipt",
+      "meaning": "A unique action key proving whether a request already ran."
+    },
+    {
+      "word": "noise",
+      "meaning": "Random sample-to-sample fluctuation unrelated to a real defect."
+    }
+  ],
+  "relationships": [
+    "Smaller sample slices carry higher random noise, increasing false rollback alarms under hard thresholds.",
+    "Unique receipts paired with quorum votes guarantee at-most-once side effects across network drops."
+  ],
+  "mechanism": [
+    "Draw the causal DAG to exclude collider traps before computing release metrics.",
+    "Apply hierarchical partial pooling across small evaluation slices to cut false rollbacks while catching real regressions.",
+    "Commit external agent state transitions through an idempotent quorum ledger so dropped packets never duplicate mutations."
+  ],
+  "boundary": "Excessive pooling across truly unrelated populations can mask a sharp localized outage if group variance is forced too small.",
+  "precise_terms": [
+    {
+      "term": "Hierarchical Partial Pooling",
+      "plain_anchor": "Blending a noisy small slice with the overall group average proportional to sample size."
+    },
+    {
+      "term": "Causal DAG & Collider Bias",
+      "plain_anchor": "Mapping cause-and-effect arrows so conditioning on an outcome does not invent fake links."
+    },
+    {
+      "term": "Idempotent Raft Quorum",
+      "plain_anchor": "Requiring a server majority vote plus a unique receipt so retries never double-execute."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/information-convexity-causality-and-quorum-ops.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Simulated 12-release partial pooling and 15%-drop Raft tests do not substitute for chaos testing on live multi-region clusters.",
+    "source_sha256": "4c58efb3967c8d1674e907a52d3aad6921e20b384ddca4a158dade03bab063e8"
+  },
+  "challenge": "Could partial pooling delay catching a real bug in a single tiny enterprise tenant? Monitor both pooled posterior probability and hard catastrophic-error alarms.",
+  "transfer": {
+    "scenario": "An automated deployment gate rolls back a release whenever any of 15 tiny country slices (5 orders each) dips below 80% success, while a retry worker re-sends failed webhooks without tracking keys.",
+    "question": "What two operational failures will occur, and what two mechanisms fix them?"
+  },
+  "rubric": {
+    "strong": "Predicts frequent false rollbacks from small-sample noise and duplicate customer webhooks from unkeyed retries; prescribes hierarchical partial pooling and idempotent quorum receipts.",
+    "partial": "Spots either the small-slice noise or the duplicate webhooks, but misses the second failure mode.",
+    "misconception": "Assumes stricter per-slice cutoffs and aggressive automatic retries always increase reliability."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

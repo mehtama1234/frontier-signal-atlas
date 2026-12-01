@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:alignment-interpretability-and-tool-safety",
+  "kind": "domain_synthesis",
+  "domain_id": "frontier-signal-atlas",
+  "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
+  "question_and_purpose": "Why is locking a tool permission safer than trying to read an AI model's hidden thoughts?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "lock",
+    "alarm",
+    "key",
+    "mind",
+    "guard"
+  ],
+  "layer_1_plain_answer": "Reading hidden patterns inside a model is like watching a smoke alarm: useful for spotting weird behavior, yet still prone to false alarms and misses. A hard permission lock acts like a physical key that blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects real systems without blocking normal work.",
+  "why_ladder": {
+    "what_changed": "Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using causal activation monitors only as secondary alerts.",
+    "why_it_helps": "Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while causal monitors flag suspicious internal shifts without sole authority to break permissions.",
+    "why_that_matters": "It enforces the boundary_constraint limit at the tool interface instead of gambling on probabilistic mind-reading.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "A bank does not replace steel vault doors with a polygraph at the lobby desk; it keeps the steel lock and uses cameras to spot suspicious behavior early.",
+    "disproof_test": "If an activation probe alone blocks 100% of adversarial prompt injections with under 5% benign false refusals across unseen attacks, hard tool locks would be redundant."
+  },
+  "familiar_situation": {
+    "example": "Using a dedicated read-only database password for a reporting script instead of asking the script politely not to delete tables.",
+    "what_analogy_does_not_preserve": "Database permissions cannot judge subtle semantic misuse inside allowed read queries, where monitoring probes still add value."
+  },
+  "concepts": [
+    {
+      "word": "lock",
+      "meaning": "A hard permission rule enforced outside the model before any tool runs."
+    },
+    {
+      "word": "alarm",
+      "meaning": "A soft warning triggered when internal model patterns look unusual."
+    },
+    {
+      "word": "key",
+      "meaning": "Scoped credentials granted only for the exact action approved."
+    },
+    {
+      "word": "mind",
+      "meaning": "Internal neural activations that mix many overlapping features together."
+    },
+    {
+      "word": "guard",
+      "meaning": "Layered checks combining hard boundaries with behavioral monitoring."
+    }
+  ],
+  "relationships": [
+    "Hard locks guarantee zero unauthorized tool execution even when prompts fool the model.",
+    "Uncalibrated alarms raise benign false refusals unless tested against realistic edge cases."
+  ],
+  "mechanism": [
+    "Wrap every external tool behind deterministic least-privilege scopes and explicit approval gates.",
+    "Use sparse feature monitors and causal patching offline to audit failure modes and calibrate alerts.",
+    "Track benign false-refusal rates against a strict kill threshold before enabling blocking monitors."
+  ],
+  "boundary": "Least-privilege locks prevent unauthorized actions, but cannot decide which of two conflicting human preferences an allowed answer should favor.",
+  "precise_terms": [
+    {
+      "term": "Least-Privilege Tool Sandbox",
+      "plain_anchor": "Giving an agent only the exact key it needs and nothing more."
+    },
+    {
+      "term": "Superposition & Sparse Autoencoders (SAEs)",
+      "plain_anchor": "Untangling overlapping thoughts packed into the same neural wires."
+    },
+    {
+      "term": "Causal Patching",
+      "plain_anchor": "Swapping one internal wire at a time to test whether it truly causes an output."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/alignment-interpretability-and-tool-safety.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Our zero-GPU benchmark returned WATCH (11% benign false refusal vs. 10% threshold), showing that probe calibration remains an open engineering gap.",
+    "source_sha256": "6cde99c799e15f48404460edac7ee5afad4ca71e332d3b4e78811bfa69f7f622"
+  },
+  "challenge": "What if a user needs an agent to run flexible shell commands? Scope credentials to a disposable container with no production secrets and require explicit sign-off on egress.",
+  "transfer": {
+    "scenario": "A company gives its support bot admin refund keys and relies on a prompt-injection detector model to stop fraudulent refunds.",
+    "question": "Why will attackers eventually steal funds, and what boundary change stops them?"
+  },
+  "rubric": {
+    "strong": "Explains that probabilistic detectors have non-zero bypass rates under adversarial inputs, and recommends enforcing hard refund caps and signed approval locks outside the model.",
+    "partial": "Suggests retraining the detector on more attacks without removing admin keys from the bot.",
+    "misconception": "Assumes a 95% accurate detector is safe enough to guard unlimited financial keys."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "domain_id": "frontier-signal-atlas",
+  "source_type": "repo",
+  "drive_subfolder": "frontier-signal-atlas",
+  "include_roots": [
+    "analysis",
+    "data",
+    "research"
+  ],
+  "wave_size": 4,
+  "watch_urls": []
+}

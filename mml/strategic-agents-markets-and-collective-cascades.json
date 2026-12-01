@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:strategic-agents-markets-and-collective-cascades",
+  "kind": "domain_synthesis",
+  "domain_id": "frontier-signal-atlas",
+  "title": "Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades",
+  "question_and_purpose": "Why can smart agents copying each other suddenly lock a whole market into a bad outcome?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "buyers",
+    "copy",
+    "rule",
+    "herd",
+    "warning"
+  ],
+  "layer_1_plain_answer": "When every agent adjusts its price or choice by watching its neighbors, small random jiggles echo back and forth until the whole crowd snaps into one herd. Cheap promises cannot hold trust when cutting corners pays more. Truthful auction rules and early-warning slowdown monitors break the cascade before lock-in.",
+  "why_ladder": {
+    "what_changed": "Modern multi-agent systems replace cheap-talk negotiation with incentive-compatible clearing rules, verifiable settlement, and critical-slowing-down cascade monitors.",
+    "why_it_helps": "Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.",
+    "why_that_matters": "It addresses the incentive_or_proxy_gap where individually rational agents trigger collective failure or silent collusion.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "If every driver checks the same traffic app and swerves onto the same side street at once, the shortcut turns into a gridlock worse than the highway.",
+    "disproof_test": "If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind."
+  },
+  "familiar_situation": {
+    "example": "A suspension bridge swaying in step with pedestrians who all adjust their stride to match the deck wobble.",
+    "what_analogy_does_not_preserve": "Pedestrians synchronize unintentionally, whereas strategic agents can also deliberately exploit loopholes in pricing or reputation rules."
+  },
+  "concepts": [
+    {
+      "word": "buyers",
+      "meaning": "Autonomous agents competing for shared compute, tools, or slots."
+    },
+    {
+      "word": "copy",
+      "meaning": "Updating one agent's behavior directly from neighbors' recent moves."
+    },
+    {
+      "word": "rule",
+      "meaning": "The market clearing mechanism that maps bids to allocations and payments."
+    },
+    {
+      "word": "herd",
+      "meaning": "A synchronized collective state where diversity collapses into one move."
+    },
+    {
+      "word": "warning",
+      "meaning": "A measurable slowdown in recovery from tiny shocks before a sudden flip."
+    }
+  ],
+  "relationships": [
+    "Stronger cross-agent copying raises system autocorrelation before a sudden cascade hits.",
+    "Incentive-compatible clearing rules remove the payoff for misreporting true resource needs."
+  ],
+  "mechanism": [
+    "Clear multi-agent resource requests through truthful auction rules backed by verifiable delivery checks.",
+    "Track lag-1 autocorrelation and order-parameter variance across coupled agent loops.",
+    "Inject damping or rate limits when early-warning variance rises past the critical threshold."
+  ],
+  "boundary": "Early-warning indicators can misfire during sudden external demand shocks that did not build up through internal coupling.",
+  "precise_terms": [
+    {
+      "term": "VCG / Truthful Mechanism Design",
+      "plain_anchor": "A market rule where telling the truth is every buyer's best move."
+    },
+    {
+      "term": "Critical Slowing Down",
+      "plain_anchor": "A system taking longer to bounce back from small nudges right before it flips."
+    },
+    {
+      "term": "Cheap Talk",
+      "plain_anchor": "Costless promises between agents that carry no penalty if broken."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/strategic-agents-markets-and-collective-cascades.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Simulated 100-agent coupled loops do not model every regulatory or liquidity shock in live financial exchanges.",
+    "source_sha256": "bc233cdad9be7375e69d073947818cbb3f82940ad42834ddcdb5630f9c7f9338"
+  },
+  "challenge": "Could early-warning monitors trigger too many false alarms during normal demand spikes? Measure false-alarm rate under exogenous shocks alongside cascade lead time.",
+  "transfer": {
+    "scenario": "Fifty automated ad-bidding bots adjust bids every minute based on competitors' winning prices, and recovery time after small traffic dips triples over an hour.",
+    "question": "What does the slower recovery signal, and what design change prevents a runaway bidding war?"
+  },
+  "rubric": {
+    "strong": "Recognizes rising recovery time as critical slowing down ahead of a synchronized bid cascade and recommends damping imitation coupling plus truthful second-price clearing.",
+    "partial": "Predicts a bidding war without identifying slower recovery as the leading statistical warning.",
+    "misconception": "Assumes each bot maximizing its own short-term return keeps market prices stable."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
