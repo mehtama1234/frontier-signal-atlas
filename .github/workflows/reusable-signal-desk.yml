@@ -1,0 +1,76 @@
+name: Reusable Signal-Desk Autonomous Engine
+
+on:
+  workflow_call:
+    inputs:
+      auto_commit:
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  signal-desk-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout caller repository
+        uses: actions/checkout@v4
+        with:
+          path: target
+
+      - name: Checkout canonical Signal-Desk Engine
+        uses: actions/checkout@v4
+        with:
+          repository: mehtama1234/frontier-signal-atlas
+          ref: main
+          sparse-checkout: engine
+          path: engine-hub
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pypdf for PDF ingestion
+        run: pip install -q pypdf
+
+      - name: Poll watch_urls in signal-desk.json (if configured)
+        run: python3 engine-hub/engine/auto_ingest_urls.py --target target
+
+      - name: Validate all MML packets (5-Rung Why-Ladder + Plain-Language Gate)
+        run: |
+          if ls target/mml/*.json >/dev/null 2>&1; then
+            for f in target/mml/*.json; do
+              python3 engine-hub/engine/why_ladder.py validate "$f"
+            done
+          else
+            echo "No mml/*.json packets yet."
+          fi
+
+      - name: Run Zero-GPU Verification Labs (if present)
+        run: |
+          if [ -f target/labs/run_all_labs.py ]; then
+            python3 target/labs/run_all_labs.py
+          fi
+
+      - name: Refresh Card-Once Backfill Queue & Compiled NotebookLM Collections
+        run: python3 engine-hub/engine/backfill_content.py --target target --export-notebooklm-sources
+
+      - name: Build Standalone NotebookLM Packs & Active Learning Workbench
+        run: python3 engine-hub/engine/build_repo_pack.py --target target
+
+      - name: Auto-commit refreshed outputs (scheduled/dispatch runs only)
+        if: inputs.auto_commit
+        working-directory: target
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raw-material/auto-ingested data/exports data/state site/learn.html 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(signal-desk): autonomous ingest, backfill queue & NotebookLM pack refresh"
+            git push
+          else
+            echo "No new changes to commit."
+          fi
