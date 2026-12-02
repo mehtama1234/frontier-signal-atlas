@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "created_at": "2026-12-02T22:31:08.826Z",
+  "claim": "8 prior cases excluded. Test whether returning a verified repository span or abstaining improves evidence fidelity on unseen briefs.",
+  "scope": "Extractive answers only; each question has at most one sufficient line in the supplied packet.",
+  "models": [
+    "0.5B",
+    "1.5B"
+  ],
+  "arms": [
+    "legacy",
+    "span"
+  ],
+  "order": "0.5B H01–H06; 1.5B reverse. Alternate arm order by case and model.",
+  "limits": {
+    "threads": 4,
+    "context": 2048,
+    "max_tokens": 120,
+    "temperature": 0,
+    "seed": 42
+  },
+  "grading": "Legacy: required wording plus final case citation, ignoring case for wording. Span: exact returned line label must identify the predeclared sufficient line; ABSENT only on a predeclared unanswerable case. Only the selected source line may be rendered. No repair or retry.",
+  "economics": "Meter server CPU seconds, elapsed seconds, prompt/output tokens and provider fees. A pilot requires no quality regression in any slice versus the 1.5B span baseline, all routed cases supported, and lower cost per human-accepted brief including correction time. Unmeasured costs keep the recommendation on hold.",
+  "baseline_prompt": "Extract only what the supplied source supports. Be concise and preserve units and qualifications. If the answer is absent, answer INSUFFICIENT. End every answer, including abstentions, with the source identifier in square brackets.",
+  "span_prompt": "Select the single source line that directly answers the question, including its conditions. Output only its line label, such as L7. If the answer is absent, output ABSENT. Do not guess.",
+  "cases": [
+    {
+      "id": "H01",
+      "kind": "single_source",
+      "question": "Which two collectives constitute AllReduce in this brief?",
+      "gold_line": 11,
+      "required_terms": [
+        "ReduceScatter",
+        "AllGather"
+      ],
+      "source": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/c6367f97f7525c26991349b961daf2db3bfb4136/mml/sharded-matmuls-and-collectives.md",
+      "sha256": "670b7a05f48360233e99e049f685de9cd67c5685bafd6376ad7d8746c42cce16",
+      "spans": [
+        {
+          "line": 11,
+          "text": "1. **What changed:** Named tensor sharding classifies every distributed matmul by contracting (shared) vs. non-contracting (outer) axes and decomposes AllReduce into ReduceScatter + AllGather."
+        },
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** Tracking which axis is sharded tells engineers and compilers whether a matmul needs zero communication, one AllGather (~S/W), or a contracting-axis ReduceScatter/AllReduce (~S/W or ~2S/W), eliminating accidental resharding traffic."
+        },
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Compute collective bytes transferred across 8 chips for A[I,J] @ B[J,K] under outer-axis sharding (A[I_X,J] @ B[J,K]), contracting-axis ReduceScatter, and contracting-axis AllReduce; if AllReduce did not transfer ~2x the bytes of ReduceScatter and outer sharding did not transfer 0 bytes, the sharded-matmul rules would be falsified."
+        },
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** Ring bandwidth formulas (~S/W independent of N) hold only when message size S is large enough that per-hop latency (N * alpha) is negligible."
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "kind": "single_source",
+      "question": "Toward what value does orthogonalization map the nonzero singular values?",
+      "gold_line": 12,
+      "required_terms": [
+        "one"
+      ],
+      "source": "https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/b58695c6f0f0af0ccd521aac8d665683fd140b88/mml/modern-optimization-from-sgd-to-muon.md",
+      "sha256": "9632cf9cfd63a31dfb5b9a8606ba0b018275c6f1ccad2f51fc26dda4700d2b4f",
+      "spans": [
+        {
+          "line": 11,
+          "text": "1. **What changed:** Muon replaces scalar coordinate rescaling (AdamW) on 2D weight layers with fast Newton-Schulz matrix orthogonalization plus explicit weight decay and per-parameter update-scale matching."
+        },
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** Orthogonalizing the momentum matrix maps all nonzero singular values toward one, so updates move equally along rare, low-curvature feature directions instead of being dominated by a few high-variance singular vectors."
+        },
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Optimize an ill-conditioned matrix regression loss whose singular values span 1000x using SGD, AdamW, and Newton-Schulz-orthogonalized Muon at matched step budgets; if Muon fails to equalize progress across small and large singular modes relative to diagonal AdamW, the matrix-geometry explanation is falsified."
+        },
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** Matrix orthogonalization only applies cleanly to 2D weight matrices (embeddings and 1D norms still use AdamW), and its compute win vanishes if distributed all-gather communication stalls the cluster."
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "kind": "contested",
+      "question": "Would removing general web and multilingual text entirely during annealing preserve broad factual knowledge? Identify the boundary.",
+      "gold_line": 20,
+      "required_terms": [
+        "overfit",
+        "forget"
+      ],
+      "source": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/6f0586fbdf077c118df71527e6cb1c2efe46a8e7/mml/smol-data-curation-mixtures-and-annealing.md",
+      "sha256": "d707eca1786b57b225c3925dcdbdd942d23c27ed6547c15bce99051821c5e5a0",
+      "spans": [
+        {
+          "line": 11,
+          "text": "1. **What changed:** Multi-stage data curricula filter and deduplicate broad web text for early training, then sharply upsample scarce high-quality math, code, synthetic, and long-context data during late-stage learning-rate annealing."
+        },
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** During the final low-learning-rate decay phase, parameter updates settle into a local basin shaped heavily by the latest gradients; concentrating scarce high-signal tokens there maximizes retention without burning excessive repetition epochs early."
+        },
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Simulate a 2-domain run (90% noisy web, 10% scarce high-signal math/code) under decaying learning rate comparing static uniform mixing versus late-stage annealing at identical total high-signal tokens; if late annealing did not yield lower final high-signal error than static mixing, this explanation would be falsified."
+        },
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If late annealing drops general web and multilingual text too aggressively (e.g., to 0%), the model overfits to narrow benchmarks and forgets broad factual knowledge."
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "kind": "contested",
+      "question": "Does the preference-noise account imply near-zero disagreement on all prompts? Identify the condition under which disagreement falls.",
+      "gold_line": 20,
+      "required_terms": [
+        "objective",
+        "near zero"
+      ],
+      "source": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/456f6c362e49e82e85ceffd30dac0641efaee3ea/mml/reward-models-bradley-terry-and-preference-noise.md",
+      "sha256": "7b13c36bacc2fff37dab061741dc170642a1616f0a2f6eacc24f15a5be4ba8dc",
+      "spans": [
+        {
+          "line": 11,
+          "text": "1. **What changed:** Bradley-Terry reward modeling fits scalar scores to pairwise human comparisons, augmented in modern recipes with length-controlled filtering, margin weighting, and verifiable/process rubrics."
+        },
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** Separating real preference signal from 25-35% annotator disagreement and length confounders prevents the scalar judge from rewarding verbosity over correctness, while margin filtering focuses capacity on clear quality gaps."
+        },
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Fit a Bradley-Terry reward model on pairwise comparisons with 20% label flips and a +0.5 length confounder on verbose answers; if the fitted judge did not score verbose-wrong answers above concise-correct ones, this explanation would be falsified."
+        },
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** When prompts have exact objective ground truth (like math or unit tests), annotator disagreement drops to near zero and pairwise Bradley-Terry noise disappears."
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "kind": "insufficient",
+      "question": "What measured production p99 latency did our serving team report last Monday?",
+      "gold_line": null,
+      "required_terms": [
+        "INSUFFICIENT"
+      ],
+      "source": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/c6367f97f7525c26991349b961daf2db3bfb4136/mml/rooflines-and-arithmetic-intensity.md",
+      "sha256": "411721d96215fb5db375bfc96f2fe81add2740c50f9f426b13fa63a880a9fd12",
+      "spans": [
+        {
+          "line": 11,
+          "text": "1. **What changed:** Roofline modeling compares arithmetic intensity (FLOPs per byte moved) against the hardware ridge point (peak FLOPs/s divided by memory bandwidth bytes/s)."
+        },
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** Computing FLOPs/byte directly reveals whether an operation is waiting on HBM byte transfers (intensity below the ridge point, ~240 tokens for BF16 matmuls) or saturating matrix-multiply units, guiding whether to raise batch size, quantize weights, or fuse kernels."
+        },
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Sweep batch size from 1 to 1024 on a BF16 (B, 4096) x (4096, 4096) matmul under fixed peak TFLOPs and HBM bandwidth (ridge point ~287); if step latency grew linearly with B for B << 287 instead of staying flat at the HBM-read floor until crossing the ridge point, the roofline explanation would be falsified."
+        },
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** Roofline assumes steady-state streaming and ignores tiny-kernel launch latency, cache-line misalignment, or un-overlapped host synchronization barriers."
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "kind": "insufficient",
+      "question": "How many dollars did our team pay for the last production run of this sampler?",
+      "gold_line": null,
+      "required_terms": [
+        "INSUFFICIENT"
+      ],
+      "source": "https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/b58695c6f0f0af0ccd521aac8d665683fd140b88/mml/diffusion-flow-matching-and-generative-transport.md",
+      "sha256": "537d55297fd46d3b6ac4fb596d94e39978728e06040ffeceaa93088c317e72c2",
+      "spans": [
+        {
+          "line": 11,
+          "text": "1. **What changed:** Diffusion and Flow Matching replace brittle GAN min-max games with supervised denoising/velocity fields over Gaussian noise paths, and straight-line Flow Matching + distillation replace curved trajectories."
+        },
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** Perturbing data with graded Gaussian noise populates zero-density ambient space so the score or velocity field is well-defined everywhere, while straightening the transport path cuts numerical ODE discretization error at low step counts."
+        },
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Integrate a bimodal target distribution from Gaussian noise using a curved variance-preserving path versus a straight-line flow-matching velocity field at 2, 4, and 8 Euler steps; if the straight path did not cut discretization error sharply at low step counts relative to the curved path, the transport-curvature explanation would be falsified."
+        },
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** Even straight conditional paths average into slightly curved marginal paths where distributions cross, so 1-step generation still requires explicit distillation or reflow rather than naive Euler stepping."
+        }
+      ]
+    }
+  ]
+}

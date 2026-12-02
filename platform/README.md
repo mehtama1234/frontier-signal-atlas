@@ -1,0 +1,45 @@
+# Signal-Desk Studio
+
+Signal-Desk Studio connects a source-indexed research catalog, deterministic simulation labs and verifier-gated department runs.
+
+## Review an extraction policy
+
+Open the Decision desk at `/`. The paper card links to the versioned FrugalGPT abstract. The local question is whether routine extraction can move to a cheaper model while contested claims and missing evidence still receive deep review.
+
+Run the worked example with single-source routing, then repeat with the all-cases stress test. Each run freezes the tested outputs, source notes, criteria, routing scope and reviewer rate. Inspect a case to compare both outputs against its source. Flag unsupported outputs even when their wording passes the automatic check. Before approving a scoped pilot, the reviewer must inspect every pair and record a rationale and a reopening condition. Signed reviews can be revisited in Decision history.
+
+For a deployment review, select **Team traces**, download the example format and paste a paired JSON dataset containing the team’s measured outputs. Each case supplies its source note, expected citation, required qualifiers and one output for each model. Charges include all attempts, and review time is in minutes. Cost per accepted brief includes spend on rejected outputs. The example uses authored traces and illustrative costs. Its signed result is a rehearsal. Recording a pilot leaves rollout to the accountable team.
+
+The catalog counts and flywheel remain accessible from **Overview** at `/overview`.
+
+## Start locally
+
+Keep the research checkouts beside `frontier-signal-atlas`, or set `REPOS_ROOT` to their common parent. From `platform/backend`, use Python 3.11 or newer.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+uvicorn app.main:app --port 8000
+```
+
+On Windows, activate the environment with `.venv\Scripts\Activate.ps1`. The backend creates SQLite tables and seeds an empty database on startup. Run `python -m app.db.seed_from_repos` to refresh it after changing the research checkout. Existing watchlist decisions are preserved.
+
+In a second terminal, from `platform/frontend`, run `npm install` followed by `npm run dev`. Open [the studio](http://localhost:3000). The [API reference](http://localhost:8000/docs) exposes the request contracts. Set `API_ORIGIN` before building for a different backend host.
+
+## Docker
+
+From `platform`, run `make dev` (or `docker compose up --build`). The stack includes PostgreSQL 16 with a named data volume, Redis, FastAPI and Next.js. Source checkouts are mounted read-only. Set `POSTGRES_PASSWORD` before initializing a shared installation. PostgreSQL credentials in URLs must be URL-safe.
+
+## Verification
+
+Run `pytest -v` under `backend` and `npm run build` under `frontend`. Each integration test uses its own temporary SQLite database. The Atlas checkout supplies the minimum real-data fixture. SALP adds the 2027 watchlist and audited claims.
+
+## Model and runtime scope
+
+- The phase grid uses SALP lab09's equations, seeded random path order and threshold units. Matrix rows correspond to y and columns to x. HPMA returns a probability and Kelly returns a percentage.
+- The roofline is an analytic 70B-model scenario derived from the Atlas bandwidth lab. It assumes 80 layers at width 8192, 8× GQA or 28× MLA KV compression, and three accepted tokens per speculative verification step. TTFT includes a decode step of queue interference in the colocated scenario.
+- KL steps are distances `d = sqrt(KL)`. The CS329H lab04 gold curve uses `d × (1 − β × log(1+d))`. Optional noise subtracts a linear penalty. The brake marks the first sampled distance at or beyond the analytic peak.
+- Departments run deterministic local tasks. The PR blueprint verifies a built-in arithmetic contract with pytest and a syntax-tree check. The token meter compares per-node routing budgets. It estimates spend without calling a model provider.
+- Lab scripts execute local Python with the current OS account. Seed only trusted checkouts. The five-second lab execution timeout starts when the isolated interpreter is ready.
+

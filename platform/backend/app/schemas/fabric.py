@@ -1,0 +1,18 @@
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+
+class Workload(BaseModel):
+    batch_size: int = Field(default=8, ge=1, le=8192)
+    seq_len: int = Field(default=2048, ge=1, le=262144)
+    kv_compression: Literal["mha", "gqa", "mla"] = "gqa"
+    precision: Literal["bf16", "fp8"] = "bf16"
+    disaggregate: bool = True
+    eagle3_enabled: bool = True
+
+
+class KL(BaseModel):
+    beta: float = Field(default=0.55, ge=0.05, le=5)
+    kl_steps: list[float] = Field(min_length=1, max_length=1000)
+    reward_noise: float = Field(default=0, ge=0, le=1)

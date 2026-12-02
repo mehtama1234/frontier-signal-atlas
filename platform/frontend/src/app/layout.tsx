@@ -1,0 +1,15 @@
+import Shell from "../components/Shell";
+import "./style.css";
+export const metadata = {
+  title: "Signal-Desk Studio",
+  description: "Frontier research and systems workbench",
+};
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <Shell>{children}</Shell>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,114 @@
+from datetime import datetime, timezone
+
+from sqlalchemy import JSON, ForeignKey, Text
+from sqlalchemy.orm import Mapped, mapped_column
+
+from .session import Base
+
+
+class RepoSource(Base):
+    __tablename__ = "repo_sources"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    title: Mapped[str]
+    source_type: Mapped[str | None]
+    repo_url: Mapped[str]
+    theme_count: Mapped[int]
+    lab_count: Mapped[int]
+    mml_count: Mapped[int]
+
+
+class ThemeRecord(Base):
+    __tablename__ = "themes"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    repo_id: Mapped[str] = mapped_column(ForeignKey("repo_sources.id"))
+    slug: Mapped[str]
+    title: Mapped[str]
+    wave: Mapped[int | None]
+    fundamental_limit: Mapped[str | None]
+    academia_signal: Mapped[str | None] = mapped_column(Text)
+    industrial_lab_signal: Mapped[str | None] = mapped_column(Text)
+    industry_signal: Mapped[str | None] = mapped_column(Text)
+    gap_diagnosis: Mapped[str | None] = mapped_column(Text)
+    mml_json: Mapped[dict | None] = mapped_column(JSON)
+    deep_survey_md: Mapped[str | None] = mapped_column(Text)
+
+
+class PaperFinding(Base):
+    __tablename__ = "paper_findings"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    repo_id: Mapped[str]
+    title: Mapped[str]
+    lens: Mapped[str | None]
+    source_url: Mapped[str | None]
+    source_sha256: Mapped[str]
+    theme_slug: Mapped[str | None]
+    fundamental_limit: Mapped[str | None]
+    quantitative_finding: Mapped[str | None] = mapped_column(Text)
+
+
+class ClaimAudit(Base):
+    __tablename__ = "claim_audits"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    repo_id: Mapped[str]
+    claim_text: Mapped[str]
+    page_anchor: Mapped[str | None]
+    hidden_assumptions: Mapped[str]
+    supporting_evidence: Mapped[str]
+    counter_evidence: Mapped[str]
+    flip_condition: Mapped[str]
+    watchlist_signal_id: Mapped[str | None]
+
+
+class WatchlistSignal(Base):
+    __tablename__ = "watchlist_signals"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    theme_slug: Mapped[str]
+    kpi: Mapped[str]
+    baseline_dec_2026: Mapped[str]
+    bull_confirmation_2027: Mapped[str]
+    bear_disproof_2027: Mapped[str]
+    cadence: Mapped[str]
+    status: Mapped[str] = mapped_column(default="watch")
+
+
+class LabDefinition(Base):
+    __tablename__ = "lab_definitions"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    repo_id: Mapped[str]
+    lab_id: Mapped[str]
+    file_path: Mapped[str]
+    topic: Mapped[str | None]
+    fundamental_limit: Mapped[str | None]
+    last_metrics_json: Mapped[dict | None] = mapped_column(JSON)
+    last_takeaway: Mapped[str | None]
+
+
+class DepartmentRun(Base):
+    __tablename__ = "department_runs"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    name: Mapped[str]
+    blueprint_id: Mapped[str]
+    status: Mapped[str]
+    total_tokens_used: Mapped[int] = mapped_column(default=0)
+    tokens_saved_by_routing: Mapped[int] = mapped_column(default=0)
+    created_at: Mapped[datetime] = mapped_column(
+        default=lambda: datetime.now(timezone.utc)
+    )
+    events: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class WorkNodeRecord(Base):
+    __tablename__ = "work_nodes"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"))
+    step_order: Mapped[int]
+    role: Mapped[str]
+    reasoning_mode: Mapped[str]
+    depends_on_json: Mapped[list] = mapped_column(JSON)
+    gate_type: Mapped[str]
+    gate_spec: Mapped[str]
+    status: Mapped[str]
+    retries: Mapped[int] = mapped_column(default=0)
+    max_retries: Mapped[int] = mapped_column(default=1)
+    output_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    gate_log: Mapped[str] = mapped_column(default="")

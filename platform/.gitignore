@@ -1,0 +1,13 @@
+node_modules/
+.next/
+*.tsbuildinfo
+*.egg-info/
+*.db
+__pycache__/
+.pytest_cache/
+
+
+.venv/
+*.gguf
+raw-trials.json
+decision-review.html
