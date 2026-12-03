@@ -1,28 +1,22 @@
 """Re-grade the published outputs against the frozen questions and compare every summary."""
 import argparse
-import hashlib
 import json
 import math
 from pathlib import Path
 
-from score import ARMS, HERE, PLAN_HASH, grade, score_rows
+from score import ARMS, HERE, frozen_plan, grade, score_rows
 
 
-def verify(result):
-    plan_bytes = (HERE / "preregistration.json").read_bytes()
-    if hashlib.sha256(plan_bytes).hexdigest() != PLAN_HASH:
-        raise ValueError("Preregistration digest mismatch")
-    plan = json.loads(plan_bytes)
-    rows = result["rows"]
+def verify_rows(plan, sizes, rows):
     expected = {}
     for brief in plan["corpus"]:
         labels = [span["label"] for span in brief["packet"]]
         for q in brief["questions"]:
-            for size in plan["models"]:
+            for size in sizes:
                 for prompt, mode in (ARMS if size != "7B" else [("P0", "free")]):
                     expected[q["id"], size, prompt, mode] = (q, labels)
     models = {}
-    for size in plan["models"]:
+    for size in sizes:
         directory = HERE if size == "7B" else HERE.parent / "extraction-span-v1"
         models[size] = json.loads((directory / (size + ".json")).read_bytes())
     for row in rows:
@@ -38,7 +32,16 @@ def verify(result):
         digest = row["trial_sha256"]
         if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
             raise ValueError(f"Malformed raw trial digest for {key}")
-    if expected or score_rows(plan, rows, models) != result:
+    if expected:
+        raise ValueError("Missing trials from the declared model set")
+    return models
+
+
+def verify(result):
+    plan = frozen_plan()
+    rows = result["rows"]
+    models = verify_rows(plan, plan["models"], rows)
+    if score_rows(plan, rows, models) != result:
         raise ValueError("Incomplete trials or inconsistent published results")
 
 

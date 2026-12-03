@@ -130,21 +130,30 @@ def read_trial(path, packet, q, plan, size, prompt, mode):
                 trial_sha256=hashlib.sha256(data).hexdigest(), **metering), rec["model"]
 
 
-def score(trials):
+def frozen_plan():
     plan_bytes = (HERE/"preregistration.json").read_bytes()
     if hashlib.sha256(plan_bytes).hexdigest() != PLAN_HASH:
         raise ValueError("Changed preregistration")
-    plan = json.loads(plan_bytes)
+    return json.loads(plan_bytes)
+
+
+def load_trials(trials, plan, sizes):
     rows, models = [], {}
     for c in plan["corpus"]:
         for q in c["questions"]:
-            for size in plan["models"]:
+            for size in sizes:
                 for prompt, mode in (ARMS if size != "7B" else [("P0","free")]):
                     path = trials/f"{size}-{q['id']}-{prompt}-{mode}.json"
                     row, model = read_trial(path, c["packet"], q, plan, size, prompt, mode)
                     if models.setdefault(size, model) != model:
                         raise ValueError(f"Inconsistent model revision: {path.name}")
                     rows.append(row)
+    return rows, models
+
+
+def score(trials):
+    plan = frozen_plan()
+    rows, models = load_trials(trials, plan, plan["models"])
     if len(rows) != 540 or len(list(trials.glob("*.json"))) != len(rows):
         raise ValueError("Expected exactly 540 trials")
     return score_rows(plan, rows, models)

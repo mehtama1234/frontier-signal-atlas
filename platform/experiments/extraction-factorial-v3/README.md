@@ -14,6 +14,12 @@ python export_replay.py results.json desk-replay.json
 
 The scorer requires all 540 responses. It checks request text and decoding settings, reports each slice separately and groups paired gains and losses by source brief. The replay selects the revised instruction and constrained decoding as specified before inference. Import its JSON body using the studio endpoint `POST /api/v1/decisions/extraction/runs`.
 
+## Inspect the two deployment models
+
+The 480 normalized measurements in `deployment-calls.jsonl` were published before the 7B reference finished. Each line contains the output, frozen case and arm, grade, CPU and elapsed seconds, token counts, provider charge, and original trial digest.
+
+Run `python deployment_calls.py deployment-calls.jsonl` to re-grade both models on every question and reproduce the primary policy totals. Add `--capture-from TRIAL_DIRECTORY` to reproduce the file from original calls, or `--compare-with results.json` to verify that the final report preserves every measurement. The 7B control and human economics are evaluated separately.
+
 ## Collect human timing
 
 Give a reviewer the studio URL `/blind?run=RUN_ID`. Each session randomly assigns one policy output per question, balances the two policies within each slice, and shuffles the review order. The reviewer sees the question, packet and extractor selection. The masked API omits model, route, machine verdict, answer key and cost.
