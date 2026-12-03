@@ -22,6 +22,7 @@ export default function BlindReview() {
   const [view, setView] = useState<Item>();
   const [choice, setChoice] = useState("");
   const [phase, setPhase] = useState<Phase>("verify");
+  const [fallback, setFallback] = useState("");
   const [live, setLive] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -55,6 +56,7 @@ export default function BlindReview() {
     activePhase.current = "verify";
     setLive(false);
     setChoice(item.selection || "");
+    setFallback("");
     setView(item);
     pending.current = null;
   }
@@ -88,7 +90,8 @@ export default function BlindReview() {
     pending.current ??= {
       item: view.item, final_selection: choice || "ABSENT", resolution,
       verify_seconds: elapsed.current.verify, correct_seconds: elapsed.current.correct,
-      escalate_seconds: elapsed.current.escalate
+      escalate_seconds: elapsed.current.escalate,
+      fallback_cost_usd: fallback.trim() === "" ? null : Number(fallback)
     };
     try {
       const next = await request<Item>(endpoint + "/blind/" + view.session_id, "POST", pending.current);
@@ -116,6 +119,8 @@ export default function BlindReview() {
           <button onClick={()=>begin("correct")}>Start correction</button>
         </>}
         {phase !== "escalate" && <button onClick={()=>begin("escalate")}>Start escalation</button>}
+        {phase === "escalate" && <label>Measured fallback charge in USD (leave blank if unknown)
+          <input type="number" min="0" step="any" value={fallback} onChange={e=>setFallback(e.target.value)}/></label>}
         {phase !== "verify" && <><label>Final selection<select value={choice} onChange={e=>setChoice(e.target.value)}>
           <option value="">Select a line</option>{[...Object.keys(view.lines || {}),"ABSENT"].map(x=><option key={x}>{x}</option>)}
         </select></label><button disabled={busy || ![...Object.keys(view.lines || {}),"ABSENT"].includes(choice)}

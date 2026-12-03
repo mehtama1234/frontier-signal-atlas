@@ -6,7 +6,7 @@ from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field
-from sqlalchemy import ForeignKey, JSON, select, update
+from sqlalchemy import ForeignKey, JSON, update
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..db.session import Base, session
@@ -36,6 +36,7 @@ class Judgment(Strict):
     verify_seconds: float = Field(gt=0, le=86400)
     correct_seconds: float = Field(ge=0, le=86400)
     escalate_seconds: float = Field(ge=0, le=86400)
+    fallback_cost_usd: float | None = Field(default=None, ge=0)
 
 
 def masked(s, db):
@@ -92,7 +93,7 @@ def record(sid: str, body: Judgment, db=Depends(session)):
     entry = body.model_dump()
     for previous in s.answers:
         if previous["item"] == body.item:
-            if all(previous[k] == v for k,v in entry.items()):
+            if all(previous.get(k) == v for k,v in entry.items()):
                 return masked(s,db)
             raise HTTPException(409, "This item already has a different judgment.")
     view = masked(s,db)

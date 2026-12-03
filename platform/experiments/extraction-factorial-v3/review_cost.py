@@ -28,11 +28,13 @@ def calculate(run, receipt, hourly_wage, cpu_hour_price):
         compute=fees + cpu*cpu_hour_price/3600 if cpu_hour_price is not None else None
         # The review UI records human escalation. A separate model fallback has
         # no automatic meter in this protocol; do not assume its cost is zero.
-        fallback_unknown=any(j["resolution"]=="escalated" for j in selected)
-        cost=(labor+compute if labor is not None and compute is not None and not fallback_unknown else None)
+        escalations=[j for j in selected if j["escalate_seconds"]>0]
+        fallback_unknown=any(j.get("fallback_cost_usd") is None for j in escalations)
+        fallback=None if fallback_unknown else sum(j["fallback_cost_usd"] for j in escalations)
+        cost=(labor+compute+fallback if labor is not None and compute is not None and fallback is not None else None)
         totals[policy]=dict(items=len(selected),human_seconds=seconds,
                             human_accepted_answerable=accepted,provider_fees=fees,cpu_seconds=cpu,
-                            labor_usd=labor,compute_usd=compute,unmetered_escalation=fallback_unknown,
+                            labor_usd=labor,compute_usd=compute,unmetered_escalation=fallback_unknown,fallback_usd=fallback,
                             total_usd=cost,cost_per_accepted_answerable=cost/accepted if accepted and cost is not None else None)
     return dict(reviewer=receipt["reviewer"],run_id=run["id"],session_id=receipt["session_id"],
                 hourly_wage_usd=hourly_wage,cpu_hour_usd=cpu_hour_price,policies=totals)

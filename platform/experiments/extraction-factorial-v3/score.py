@@ -101,6 +101,9 @@ def contrasts(rows, plan):
 def read_trial(path, packet, q, plan, size, prompt, mode):
     data = path.read_bytes()
     rec = json.loads(data)
+    manifest = (HERE/"7B.json" if size == "7B" else HERE.parent/"extraction-span-v1"/(size+".json"))
+    if rec["model"] != json.loads(manifest.read_bytes()):
+        raise ValueError(f"{path.name}: model differs from verified manifest")
     for key, expected in dict(case=q["id"], prompt_id=prompt, mode=mode, size=size,
                               plan_sha256=PLAN_HASH, runtime_sha256=RUNTIME_HASH).items():
         if rec[key] != expected:

@@ -24,3 +24,22 @@ def test_masked_assignment_retry_persistence_and_unblinding(client):
     assert len({r["case"] for r in receipt["judgments"]})==6
     assert sum(r["policy"]=="candidate" for r in receipt["judgments"])==3
     assert sum(r["accepted_answerable"] for r in receipt["judgments"])==0
+
+
+def test_factorial_uses_frozen_floors_and_keeps_machine_cost_unknown(client):
+    fixture = Path(__file__).resolve().parents[2]/"experiments/extraction-span-v2/desk-replay.json"
+    body=json.loads(fixture.read_bytes())
+    cases=[]
+    for i in range(10):
+        for row in body["cases"]:
+            cases.append({**row,"id":f"{row['id']}-{i}"})
+    body.update(cases=cases,factorial_control=dict(plan_sha256="0"*64,results_sha256="1"*64,
+                reference_model="fixture reference",reference_sufficient=33))
+    result=client.post("/api/v1/decisions/extraction/runs",json=body)
+    assert result.status_code==201
+    evidence=result.json()["evidence"]
+    assert evidence["quality_gates"]["missing_accuracy"]
+    assert not evidence["quality_gates"]["reference_valid"]
+    assert not evidence["quality_gates"]["routine_sufficient"]
+    assert evidence["assessment"]["action"]=="reject"
+    assert not evidence["summary"]["eligible"]
