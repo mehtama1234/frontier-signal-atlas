@@ -2,12 +2,15 @@
 
 from datetime import datetime, timezone
 from hashlib import sha256
+import os
+from pathlib import Path
 from typing import Annotated, Literal
-from uuid import uuid4
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from sqlalchemy import JSON, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..db.session import Base, session
@@ -44,14 +47,17 @@ class Output(Strict):
 
 class SpanKey(Strict):
     lines: dict[str, Label]
+    source_lines: dict[str, Annotated[int, Field(gt=0)]] | None = None
     sufficient_line: str | None
 
     @model_validator(mode="after")
     def valid_key(self):
         if not self.lines or any(
-            not (k.startswith("L") and k[1:].isdigit()) for k in self.lines
+            not (k.startswith(("L", "S")) and k[1:].isdigit()) for k in self.lines
         ):
             raise ValueError("Source lines need line-number labels.")
+        if self.source_lines is not None and self.source_lines.keys() != self.lines.keys():
+            raise ValueError("Every span needs its pinned source line number.")
         if self.sufficient_line is not None and self.sufficient_line not in self.lines:
             raise ValueError("The sufficient line must be in the source packet.")
         return self
@@ -85,6 +91,14 @@ class Case(Strict):
         return self
 
 
+class FactorialControl(Strict):
+    plan_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    results_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    reference_model: Label
+    reference_sufficient: int = Field(ge=0, le=40)
+    reference_answerable: Literal[40] = 40
+
+
 class Replay(Strict):
     origin: Literal["example", "team"] = "example"
     scope: Literal["routine", "all"] = "routine"
@@ -93,10 +107,18 @@ class Replay(Strict):
     baseline_model: Label | None = None
     cheaper_model: Label | None = None
     dataset: Label | None = None
+    factorial_control: FactorialControl | None = None
     cases: list[Case] | None = Field(default=None, min_length=3, max_length=100)
 
     @model_validator(mode="after")
     def paired(self):
+        if self.factorial_control and (
+            self.origin != "team" or self.scope != "routine" or not self.cases
+            or not all(c.span_key for c in self.cases)
+            or any(sum(c.kind == k for c in self.cases) != 20
+                   for k in ("single_source", "contested", "insufficient"))
+        ):
+            raise ValueError("The factorial protocol requires twenty pinned cases in each slice and routine routing.")
         if (self.origin == "team") != (self.cases is not None):
             raise ValueError(
                 "Team runs require paired traces. Example runs use the bundled cases."
@@ -118,7 +140,15 @@ class Replay(Strict):
         return self
 
 
+class CostReview(Strict):
+    session_id: Label
+    hourly_wage_usd: float | None = Field(default=None, ge=0)
+    cpu_hour_usd: float | None = Field(default=None, ge=0)
+    rate_source: Label
+
+
 class Review(Strict):
+    cost_review: CostReview | None = None
     reviewer: Label
     rationale: Label
     reopen_when: Label
@@ -315,10 +345,58 @@ def routing_assessment(rows, cost_scope):
     return dict(action=action, reason=reason, case_id=counter["id"] if counter else None)
 
 
+def factorial_checks(rows, control, vetoes=()):
+    def sufficient(row, policy):
+        return row[policy]["passed"] and f"{row['id']}:{policy}" not in vetoes
+
+    answerable = [r for r in rows if r["kind"] != "insufficient"]
+    routine = [r for r in rows if r["kind"] == "single_source"]
+    missing = [r for r in rows if r["kind"] == "insufficient"]
+    return {
+        "reference_valid": control["reference_sufficient"] >= 34,
+        "baseline_valid": sum(sufficient(r,"baseline") for r in answerable) >= 34,
+        "routine_sufficient": sum(sufficient(r,"candidate") for r in routine) >= 18,
+        "routine_false_abstention": sum(r["candidate"]["text"] == "ABSENT" for r in routine) <= 1,
+        "missing_accuracy": sum(sufficient(r,"candidate") for r in missing) >= 18,
+    }
+
+
 def packet(run):
     return dict(
         id=run.id, created_at=run.created_at, evidence=run.evidence, review=run.review
     )
+
+
+def published_comparison():
+    experiments = Path(os.environ.get("EXPERIMENTS_ROOT", Path(__file__).resolve().parents[3] / "experiments"))
+    for directory, title in (("extraction-factorial-v3", "60-question factorial comparison"),
+                             ("extraction-span-v2", "6-question held-out comparison")):
+        path = experiments / directory / "desk-replay.json"
+        if path.is_file():
+            data = path.read_bytes()
+            digest = sha256(data).hexdigest()
+            run_id = str(uuid5(NAMESPACE_URL, f"signal-desk/published/{directory}/{digest}"))
+            return dict(id=run_id, title=title), data
+    return None, None
+
+
+@router.post("/published")
+def open_published(db=Depends(session)):
+    info, data = published_comparison()
+    if info is None:
+        raise HTTPException(404, "No published comparison is installed.")
+    run_id = info["id"]
+    saved = db.get(DecisionRun, run_id)
+    if saved:
+        return packet(saved)
+    try:
+        return store_replay(Replay.model_validate_json(data), db, run_id)
+    except IntegrityError:
+        db.rollback()
+        saved = db.get(DecisionRun, run_id)
+        if saved is None:
+            raise
+        return packet(saved)
 
 
 @router.get("")
@@ -336,6 +414,7 @@ def desk(db=Depends(session)):
     return dict(
         claim=CLAIM,
         rules=RULES,
+        published=published_comparison()[0],
         template=[c.model_dump() for c in example_cases()],
         latest=packet(runs[0]) if runs else None,
         history=[
@@ -355,6 +434,10 @@ def desk(db=Depends(session)):
 
 @router.post("/runs", status_code=201)
 def replay(body: Replay, db=Depends(session)):
+    return store_replay(body, db, str(uuid4()))
+
+
+def store_replay(body, db, run_id):
     rows = []
     for case in body.cases or example_cases():
         cheap = body.scope == "all" or case.kind == "single_source"
@@ -395,8 +478,27 @@ def replay(body: Replay, db=Depends(session)):
         assessment=routing_assessment(rows, body.cost_scope),
         summary=summarize(rows, cost_scope=body.cost_scope),
     )
+    if body.factorial_control:
+        control = body.factorial_control.model_dump()
+        checks = factorial_checks(rows,control)
+        failed = [name.replace("_"," ") for name, passed in checks.items() if not passed]
+        assessment = evidence["assessment"]
+        assessment["action"] = "reject" if failed else "hold"
+        assessment["reason"] = (
+            "Failed preregistered checks: " + ", ".join(failed) + "."
+            if failed else "The quality checks passed. Review the blinded cost evidence before a pilot."
+        )
+        evidence["factorial_control"] = control
+        evidence["quality_gates"] = checks
+        evidence["rules"] = [
+            "Both reference and baseline must answer at least 34 of 40 answerable questions.",
+            "The routine route must answer at least 18 of 20 routine questions and falsely abstain at most once.",
+            "Correctly abstain on at least 18 of 20 missing-evidence questions.",
+            "Demonstrate lower total cost per human-accepted answerable brief with blinded correction timing.",
+        ]
+        evidence["summary"]["eligible"] = False
     run = DecisionRun(
-        id=str(uuid4()),
+        id=run_id,
         created_at=datetime.now(timezone.utc).isoformat(),
         evidence=evidence,
     )
@@ -411,6 +513,29 @@ def get_run(id: str, db=Depends(session)):
     if not run:
         raise HTTPException(404, "Unknown comparison")
     return packet(run)
+
+
+def priced_review(run, inputs, db):
+    from .blind_review import receipt
+    from ..services.review_economics import calculate
+
+    audit = receipt(inputs.session_id, db)
+    if audit["run_id"] != run.id:
+        raise HTTPException(422, "Blinded session belongs to another comparison.")
+    result = calculate(packet(run), audit, inputs.hourly_wage_usd, inputs.cpu_hour_usd)
+    result["rate_source"] = inputs.rate_source
+    a = result["policies"]["baseline"]["cost_per_accepted_answerable"]
+    b = result["policies"]["candidate"]["cost_per_accepted_answerable"]
+    result["lower_cost"] = a is not None and b is not None and b < a
+    return result
+
+
+@router.post("/runs/{id}/cost-preview")
+def cost_preview(id: str, body: CostReview, db=Depends(session)):
+    run = db.get(DecisionRun,id)
+    if not run:
+        raise HTTPException(404, "Unknown comparison")
+    return priced_review(run, body, db)
 
 
 @router.post("/runs/{id}/review")
@@ -436,6 +561,11 @@ def review(id: str, body: Review, db=Depends(session)):
     summary = summarize(
         rows, body.vetoes, run.evidence.get("cost_scope", "reported_total")
     )
+    if body.cost_review:
+        summary["human_economics"] = priced_review(run, body.cost_review, db)
+    if run.evidence.get("factorial_control"):
+        summary["quality_gates"] = factorial_checks(rows,run.evidence["factorial_control"],body.vetoes)
+        summary["eligible"] = all(summary["quality_gates"].values()) and summary.get("human_economics",{}).get("lower_cost",False)
     if body.action == "pilot" and not summary["eligible"]:
         raise HTTPException(
             422, "This comparison fails the slice coverage or cost criteria."
@@ -457,3 +587,26 @@ def review(id: str, body: Review, db=Depends(session)):
     db.commit()
     db.refresh(run)
     return packet(run)
+
+
+@router.get("/runs/{id}/review-receipt")
+def review_receipt(id: str, db=Depends(session)):
+    from .blind_review import receipt
+
+    run = db.get(DecisionRun, id)
+    if run is None:
+        raise HTTPException(404, "Unknown comparison")
+    if not run.review:
+        raise HTTPException(409, "A signed decision is required.")
+    bundle = {"format": "signal-desk-review-v1", "run": packet(run)}
+    timing = run.review.get("cost_review")
+    if timing:
+        audit = receipt(timing["session_id"], db)
+        if audit["run_id"] != run.id:
+            raise HTTPException(409, "Timing and decision refer to different runs.")
+        # The per-item submission tokens have no role in an exported audit.
+        bundle["blinded_review"] = {**audit, "judgments": [
+            {k: v for k, v in judgment.items() if k != "item"}
+            for judgment in audit["judgments"]
+        ]}
+    return bundle

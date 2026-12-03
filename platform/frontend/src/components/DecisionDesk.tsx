@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { BookOpen, GitBranch, Play, Scale } from "lucide-react";
 import { request } from "../lib/api";
 import "./decision.css";
+import { CostPreview, CostReceipt, CostTable, ReviewCosts } from "./ReviewCosts";
 import DecisionOutcomes from "./DecisionOutcomes";
 type Policy = "baseline" | "candidate";
 type Trace = {
@@ -20,7 +21,7 @@ type Trace = {
   total_usd: number;
 };
 type Row = {
-  span_key?: { sufficient_line: string | null } | null;
+  span_key?: { sufficient_line: string | null; source_lines?: Record<string, number> | null } | null;
   id: string;
   kind: string;
   question: string;
@@ -39,6 +40,8 @@ type Claim = {
   boundary: string;
 };
 type Evidence = {
+  factorial_control?: {reference_model:string; reference_sufficient:number; reference_answerable:number; plan_sha256:string; results_sha256:string};
+  quality_gates?: Record<string, boolean>;
   assessment?: {action:string;reason:string;case_id:string|null} | null;
   cost_scope?: string;
   dataset?: string;
@@ -52,6 +55,7 @@ type Evidence = {
   rows: Row[];
 };
 type Review = {
+  summary?: {human_economics?: CostReceipt};
   action: string;
   reviewer: string;
   rationale: string;
@@ -72,6 +76,7 @@ type Desk = {
   rules: string[];
   template: unknown[];
   latest: Run | null;
+  published?: { id: string; title: string } | null;
   history: {
     id: string;
     created_at: string;
@@ -104,6 +109,12 @@ const reference = (s: string) =>
     s
   );
 
+function sourceSelection(row: Row, selection: string) {
+  const line = row.span_key?.source_lines?.[selection];
+  if (!line || !row.source.startsWith("https://github.com/")) return selection;
+  return <a href={row.source.split("#")[0] + "#L" + line} target="_blank" rel="noreferrer">{selection} · line {line}</a>;
+}
+
 export default function DecisionDesk() {
   const [desk, D] = useState<Desk>(),
     [run, R] = useState<Run | null>(null),
@@ -122,8 +133,10 @@ export default function DecisionDesk() {
     [threshold, setThreshold] = useState(""),
     [action, A] = useState("hold"),
     [veto, V] = useState<string[]>([]);
+  const [costPreview, setCostPreview] = useState<CostPreview | null>(null);
   const [inspected, mark] = useState<string[]>([]);
   function select(r: Run | null) {
+    setCostPreview(null);
     mark(r?.review?.inspected_cases || []);
     R(r);
     V(r?.review?.vetoes || []);
@@ -174,7 +187,11 @@ export default function DecisionDesk() {
   const answerable = e?.rows.filter(r => r.kind !== "insufficient") ?? [];
   const baseline = score("baseline"),
     candidate = score("candidate"),
-    eligible =
+    eligible = e?.factorial_control ? (
+      !!costPreview?.receipt.lower_cost && !!e.quality_gates?.reference_valid &&
+      baseline.n - baseline.count("insufficient") >= 34 && candidate.count("single_source") >= 18 &&
+      candidate.count("insufficient") >= 18 && !!e.quality_gates?.routine_false_abstention
+    ) :
       (!e?.rows.every(r => r.span_key) || (answerable.length > 0 && (baseline.n - baseline.count("insufficient")) / answerable.length >= 0.80)) &&
       e?.cost_scope !== "provider_fees_only" &&
       (e?.rows ?? []).every(
@@ -207,16 +224,29 @@ export default function DecisionDesk() {
         less per accepted brief while preserving the qualifications in each
         source.
       </p>
+      {desk?.published && desk.published.id !== run?.id && (
+        <button disabled={busy} onClick={()=>perform(async()=>{
+          const opened = await request<Run>(url + "/published", "POST", {});
+          await load(); select(opened);
+        })}>Open published {desk.published.title}</button>
+      )}
       {e?.assessment && (
         <section className="panel">
           <div className="eyebrow">Experiment recommendation</div>
+          {run && <a href={"/blind?run=" + encodeURIComponent(run.id)}>Open blinded reviewer session</a>}
           <h2>{e.assessment.action === "reject" ? "Reject this routing configuration" : e.assessment.action === "hold" ? "Hold this routing configuration" : "Review a scoped pilot"}</h2>
           <p>{e.assessment.reason}</p>
+          {e.factorial_control && <details><summary>Preregistered controls and evidence</summary>
+            <p>Reference control · {e.factorial_control.reference_sufficient}/{e.factorial_control.reference_answerable} answerable questions · {e.factorial_control.reference_model}</p>
+            <ul>{Object.entries(e.quality_gates || {}).map(([key,passed])=><li key={key}>{key.replaceAll("_"," ")} · {passed ? "Pass" : "Fail"}</li>)}</ul>
+            <p>Plan SHA-256 · {e.factorial_control.plan_sha256}</p>
+            <p>Results SHA-256 · {e.factorial_control.results_sha256}</p>
+          </details>}
           <p>Answerable: {candidate.n - candidate.count("insufficient")}/{answerable.length} passed · Correct abstentions: {candidate.count("insufficient")}/{e.rows.length - answerable.length}</p>
           {answerable.length > 0 && answerable.every(r => r.baseline.text === "ABSENT") && <strong>Abstention collapse warning: the baseline abstained on every answerable question.</strong>}
           {counter && <details><summary>Inspect the counterexample · {counter.id}</summary>
             <p>{counter.question}</p>
-            <p>Candidate selected {counter.candidate.text}. The frozen answer is {counter.span_key?.sufficient_line ?? "ABSENT"}.</p>
+            <p>Candidate selected {sourceSelection(counter, counter.candidate.text)}. The frozen answer is {sourceSelection(counter, counter.span_key?.sufficient_line ?? "ABSENT")}.</p>
             <pre>{counter.passage}</pre>
             <p>{reference(counter.source)}</p>
           </details>}
@@ -501,7 +531,7 @@ export default function DecisionDesk() {
                         <span className="eyebrow">
                           {p} · {o.route}
                         </span>
-                        <p>{o.text}</p>
+                        <p>{sourceSelection(row, o.text)}</p>
                         {o.verified_quote && (
                           <blockquote>{o.verified_quote}</blockquote>
                         )}
@@ -576,6 +606,8 @@ export default function DecisionDesk() {
                 ? "This example records a rehearsal decision. Use observed team traces for a deployment review."
                 : "This record captures the team’s review. Rollout is a separate operational action."}
             </p>
+            {e.factorial_control && !review && <ReviewCosts key={run.id} runId={run.id} preview={costPreview} setPreview={setCostPreview}/>}
+            {review?.summary?.human_economics && <CostTable value={review.summary.human_economics}/>}
             {review ? (
               <dl>
                 <dt>Signed by</dt>
@@ -584,6 +616,8 @@ export default function DecisionDesk() {
                 </dd>
                 <dt>Decision rationale</dt>
                 <dd>{review.rationale}</dd>
+                <dt>Review evidence</dt>
+                <dd><a href={"/api/v1" + url + "/runs/" + run.id + "/review-receipt"} download="decision-receipt.json">Download signed review and evidence</a></dd>
                 <dt>Reopen when</dt>
                 <dd>{review.reopen_when}</dd>
               </dl>
@@ -604,6 +638,7 @@ export default function DecisionDesk() {
                           threshold === "" ? null : Number(threshold),
                         vetoes: veto,
                         inspected_cases: inspected,
+                        cost_review: costPreview?.inputs ?? null,
                       },
                     );
                     select(r);

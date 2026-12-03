@@ -6,7 +6,7 @@ from sqlalchemy import select
 from .db.models import RepoSource
 from .db.seed_from_repos import seed_all
 from .db.session import ROOT, Base, Session, engine
-from .routers import agents, atlas, decisions, fabric, health, labs, outcomes
+from .routers import agents, atlas, blind_review, decisions, fabric, health, labs, outcomes
 
 
 @asynccontextmanager
@@ -19,5 +19,5 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Signal-Desk Studio", lifespan=lifespan)
-for module in (health, atlas, labs, agents, fabric, decisions, outcomes):
+for module in (health, atlas, labs, agents, fabric, decisions, outcomes, blind_review):
     app.include_router(module.router, prefix="/api/v1")
