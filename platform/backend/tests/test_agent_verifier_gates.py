@@ -113,6 +113,19 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client):
     budget = run["events"][0]["budget"]
     assert budget["max_verifier_steps"] == 5
     assert budget["provider_calls"] == budget["external_writes"] == 0
+    contracts = next(e for e in run["events"] if e.get("event_type") == "platform_contracts")
+    experiment, receipt = contracts["experiment_run"], contracts["decision_receipt"]
+    schema = json.loads((Path(__file__).resolve().parents[3] / "contracts/platform/v1/schema.json").read_text())
+    from jsonschema import Draft202012Validator
+    validator = Draft202012Validator(schema)
+    validator.validate(experiment)
+    validator.validate(receipt)
+    assert experiment["status"] == "passed"
+    assert experiment["environment"]["mode"] == "sandbox"
+    assert experiment["extensions"]["agentos"]["execution_scope"] == "contract_verification_only"
+    assert all(o["evidence_class"] == "unavailable" and o["value"] is None for o in experiment["observations"])
+    assert receipt["decision"] == "hold" and receipt["gate_status"] == "incomplete"
+    assert receipt["claims_allowed"] is False and receipt["approvals"] == []
 
 
 def test_roofline_plan_review_rejects_digest_mismatch_and_records_failure(client):
@@ -127,6 +140,11 @@ def test_roofline_plan_review_rejects_digest_mismatch_and_records_failure(client
     assert "evidence digests do not match" in run["nodes"][1]["gate_log"]
     assert run["nodes"][1]["output_json"]["plan_bundle"]["extensions"]["rooflineos"]["evidence_bundle_sha256"]["fixture:evidence:one"] == "0" * 64
     assert run["nodes"][2]["status"] == "pending"
+    contracts = next(e for e in run["events"] if e.get("event_type") == "platform_contracts")
+    assert contracts["experiment_run"]["status"] == "failed"
+    assert contracts["decision_receipt"]["decision"] == "hold"
+    assert contracts["decision_receipt"]["gate_status"] == "failed"
+    assert contracts["decision_receipt"]["claims_allowed"] is False
 
 
 def test_roofline_plan_review_budget_and_input_limits(client):
@@ -136,7 +154,10 @@ def test_roofline_plan_review_budget_and_input_limits(client):
     run = client.get(f"/api/v1/departments/runs/{capped.json()['id']}").json()
     assert run["status"] == "halted"
     assert run["nodes"][-1]["status"] == "skipped"
-    assert run["events"][-1]["status"] == "skipped"
+    assert any(event.get("status") == "skipped" for event in run["events"])
+    budget_contracts = next(e for e in run["events"] if e.get("event_type") == "platform_contracts")
+    assert budget_contracts["experiment_run"]["status"] == "escalated"
+    assert budget_contracts["decision_receipt"]["gate_status"] == "incomplete"
 
     too_large = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "roofline-plan-review", "input_contract": {"padding": "x" * (1024 * 1024)},

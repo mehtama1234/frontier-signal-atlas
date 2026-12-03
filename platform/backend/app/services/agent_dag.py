@@ -79,6 +79,56 @@ def _canonical_digest(value: dict) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def _record_plan_review_contracts(db, run, run_nodes):
+    """Append shared contracts once imported MissionSpec and PlanBundle are valid."""
+    if any(e.get("event_type") == "platform_contracts" for e in (run.events or [])):
+        return
+    imported = next((n.output_json for n in run_nodes if n.role == "import_plan" and n.status == "passed"), None)
+    if not isinstance(imported, dict):
+        return
+    mission, plan = imported["mission_spec"], imported["plan_bundle"]
+    created = run.created_at
+    if created.tzinfo is None:
+        created = created.replace(tzinfo=timezone.utc)
+    created_at = created.isoformat()
+    run_id = f"agentos:experiment:{run.id}"
+    decision_id = f"agentos:decision:{run.id}"
+    failures = [n for n in run_nodes if n.status == "escalated" and "budget" not in (n.gate_log or "").lower()]
+    incomplete = any(n.status in {"escalated", "skipped"} for n in run_nodes)
+    terminal_status = "failed" if failures else ("escalated" if incomplete else "passed")
+    summary = next((n.output_json for n in reversed(run_nodes) if n.role == "record_plan_verification" and n.status == "passed"), None)
+    verifier_records = []
+    for node in run_nodes:
+        status = "passed" if node.status == "passed" else "failed" if node.status == "escalated" else "skipped" if node.status == "skipped" else "needs_human" if node.status == "verifying" else "skipped"
+        verifier_records.append({"name": node.role, "status": status, "result_ref": node.id})
+    artifact_value = summary or {"run_id": run.id, "status": run.status, "verifiers": verifier_records}
+    artifacts = [{"artifact_id": f"agentos:verification-summary:{run.id}", "sha256": _canonical_digest(artifact_value), "media_type": "application/json"}]
+    unavailable = lambda metric, unit: {"metric": metric, "unit": unit, "availability": "unavailable", "value": None, "unavailable_reason": "AgentOS reviewed contracts and policy only; no task evaluation or target telemetry was run.", "evidence_class": "unavailable"}
+    experiment = {
+        "contract_type": "ExperimentRun", "contract_version": "1.0.0", "id": run_id, "created_at": created_at,
+        "producer": {"system": "agentos", "version": "1.0.0", "repository": "frontier-signal-atlas", "revision": "unknown"},
+        "mission_ref": mission["id"], "plan_ref": plan["id"], "status": terminal_status,
+        "environment": {"mode": "sandbox", "host": None},
+        "budgets": {"wall_time_seconds": max(0.001, time.monotonic() - getattr(run, "_platform_started_monotonic", time.monotonic())), "tokens": 0, "tool_calls": 0, "cost_usd": 0},
+        "verifiers": verifier_records, "artifacts": artifacts,
+        "observations": [unavailable("task_quality", "score"), unavailable("ttft", "ms"), unavailable("tpot", "ms"), unavailable("goodput", "requests/s"), unavailable("target_hardware_telemetry", "record")],
+        "attempt": 1,
+        "extensions": {"agentos": {"execution_scope": "contract_verification_only", "provider_calls": 0, "external_writes": 0, "summary": "No target execution, task evaluation, deployment, or performance measurement occurred."}},
+    }
+    failed = terminal_status == "failed"
+    receipt = {
+        "contract_type": "DecisionReceipt", "contract_version": "1.0.0", "id": decision_id, "created_at": created_at,
+        "producer": experiment["producer"], "mission_ref": mission["id"], "plan_ref": plan["id"], "run_refs": [run_id],
+        "decision": "hold", "rationale": "Plan contract verifiers failed; human review is required." if failed else "Plan contract review is incomplete or passed; hold pending human review, task evaluation, and supported target telemetry.",
+        "gate_status": "failed" if failed else "incomplete", "approvals": [], "claims_allowed": False,
+        "extensions": {"agentos": {"execution_authorized": False, "atlas_promotion_authorized": False}},
+    }
+    _validate_platform_contract(experiment)
+    _validate_platform_contract(receipt)
+    run.events = [*(run.events or []), {"event_type": "platform_contracts", "experiment_run": experiment, "decision_receipt": receipt}]
+    db.commit()
+
+
 def nodes(db, id):
     return list(
         db.scalars(
@@ -432,6 +482,8 @@ def advance(id, inject=None, source_text=None, router_mode="local_replay", input
             if source_text is not None else {}
         )
         advance_started = time.monotonic()
+        if is_plan_review:
+            r._platform_started_monotonic = advance_started
         completed_verifier_steps = 0
         for n in nodes(db, id):
             if n.status == "passed":
@@ -442,11 +494,14 @@ def advance(id, inject=None, source_text=None, router_mode="local_replay", input
             if is_plan_review and completed_verifier_steps >= max_verifier_steps:
                 r.status = "halted"
                 event(db, r, n, "skipped", "Verifier-step budget exhausted before this node")
+                _record_plan_review_contracts(db, r, nodes(db, id))
                 return
             if is_plan_review and time.monotonic() - advance_started >= 10:
                 r.status = "halted"
                 event(db, r, n, "escalated", "10-second per-advance wall-time budget exceeded")
                 _emit_flywheel_alert(db, r, n, "10-second per-advance wall-time budget exceeded")
+                if is_plan_review:
+                    _record_plan_review_contracts(db, r, nodes(db, id))
                 return
             if n.gate_type == "human":
                 r.status = "halted"
@@ -505,10 +560,14 @@ def advance(id, inject=None, source_text=None, router_mode="local_replay", input
                         r.status = "halted"
                         event(db, r, n, "escalated", str(exc))
                         _emit_flywheel_alert(db, r, n, str(exc))
+                        if is_plan_review:
+                            _record_plan_review_contracts(db, r, nodes(db, id))
                         return
                     n.retries += 1
                     event(db, r, n, "retrying", str(exc))
         r.status = "completed"
+        if is_plan_review:
+            _record_plan_review_contracts(db, r, nodes(db, id))
         if r.blueprint_id == "2027-watchlist-audit":
             signals = list(
                 db.scalars(select(WatchlistSignal).order_by(WatchlistSignal.id))
