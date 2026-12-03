@@ -10,7 +10,6 @@ THEME_TO_LAB = {
     "collective_dynamics_and_phase_transitions": "lab-kuramoto-phase",
     "scientific_discovery_and_structure_recovery": "lab-sindy-noise",
     "ai_native_software_engineering": "lab-review-cage",
-<<<<<<< HEAD
     "autonomous_software_factories_and_ops": "lab-cache-economics",
     "efficient_ai_systems_and_hardware_codesign": "lab-quant-compression",
     "world_models_industrial_verticals": "lab-wm-rollout",
@@ -23,9 +22,7 @@ THEME_TO_LAB = {
     "generative_flows_sdes_and_embodied_manipulation": "lab-flow-impedance",
     "information_limits_convexity_and_causal_rigor": "lab-collider-pooling",
     "distributed_consensus_parallel_silicon_and_production_ai": "lab-roofline-raft",
-=======
     "multimodal_grounding_fusion_and_new_senses": "lab-multimodal-pid",
->>>>>>> 3098c9c (Integrate MIT MMAI Spring 2026 (mit-mmai-concepts-research): 14-repo graph (415 packets), Theme 9, 3 trend briefs, 3 signals, Lab 8)
 }
 
 LAB_META = [
@@ -72,7 +69,6 @@ LAB_META = [
         "Dial AI PR volume multiplier M, AI scanner false-positive rate fp, and deterministic test-cage coverage c. Watch human review queue utilization blow past 100% under the Faros + Semgrep regime until deterministic cages absorb routine checks.",
     ),
     (
-<<<<<<< HEAD
         "lab-cache-economics",
         "autonomous_software_factories_and_ops",
         "Lab 8 · Multi-Turn Agent Loop Cost: Prompt-Cache Prefix Stability & Tiered Routing",
@@ -143,12 +139,12 @@ LAB_META = [
         "distributed_consensus_parallel_silicon_and_production_ai",
         "Lab 19 · Amdahl's Serial Ceiling & Idempotent Retries Under Network Reply Loss",
         "Dial serial code fraction s and network reply drop rate p. Watch even a 10% serial step cap 1,000 cores under 10x speedup, and see naive retry loops double-charge requests that idempotency keys execute exactly once.",
-=======
+    ),
+    (
         "lab-multimodal-pid",
         "multimodal_grounding_fusion_and_new_senses",
-        "Lab 8 · Multimodal Interaction Ceiling (Late vs. Early Fusion) & Modality Starvation",
+        "Lab 20 · Multimodal Interaction Ceiling (Late vs. Early Fusion) & Modality Starvation",
         "Dial joint-only interaction share S, fast-modality dominance ratio R, and adaptive masking rate m. Watch late additive fusion hit a hard ceiling at 1 - 0.5·S while unbalanced training starves the slow modality unless adaptive masking is active.",
->>>>>>> 3098c9c (Integrate MIT MMAI Spring 2026 (mit-mmai-concepts-research): 14-repo graph (415 packets), Theme 9, 3 trend briefs, 3 signals, Lab 8)
     ),
 ]
 
@@ -565,54 +561,11 @@ LABS_JS = r"""
       stage.innerHTML = svgEl(W, H, inner);
       const pct = Math.round((1 - costRouted / Math.max(0.001, costUncached)) * 100);
       out.innerHTML = `At <strong>T = ${T} turns</strong>: uncached frontier = <strong>$${costUncached.toFixed(2)}</strong> vs. cached = <strong>$${costCached.toFixed(2)}</strong> vs. cached + routed = <strong>$${costRouted.toFixed(2)}</strong> (<strong>${pct}% savings</strong>).`;
-=======
-  // Lab 8: Multimodal Interaction Ceiling & Modality Starvation
-  function initMultimodalPid(el) {
-    const ctrls = el.querySelector('.lab-controls');
-    const stage = el.querySelector('.lab-stage');
-    const out = el.querySelector('.lab-readout');
-    ctrls.innerHTML = slider('S', 'Joint-only share S', 0.0, 1.0, 0.05, 0.60)
-      + slider('R', 'Fast/slow speed ratio R', 1.0, 8.0, 0.5, 4.0)
-      + slider('m', 'Adaptive mask rate m', 0.0, 0.6, 0.05, 0.35);
-    function render() {
-      const S = +ctrls.querySelector('[data-input="S"]').value;
-      const R = +ctrls.querySelector('[data-input="R"]').value;
-      const m = +ctrls.querySelector('[data-input="m"]').value;
-      ctrls.querySelector('[data-val-for="S"]').textContent = S.toFixed(2);
-      ctrls.querySelector('[data-val-for="R"]').textContent = R.toFixed(1) + 'x';
-      ctrls.querySelector('[data-val-for="m"]').textContent = (m * 100).toFixed(0) + '%';
-
-      const lateAcc = 1.0 - 0.5 * S;
-      const earlyNaive = Math.max(0.5, 1.0 - 0.06 * Math.max(0, R - 1.5) * (1 - 0.4 * S));
-      const earlyRebal = Math.min(0.99, earlyNaive + m * 0.45 * Math.max(0, 1 - earlyNaive) * 3.0);
-      const slowDropoutAcc = Math.min(0.96, 0.50 + 0.45 * Math.min(1, (1 / R) + m * 1.4));
-
-      const W = 540, H = 200;
-      const items = [
-        { label: 'Late Additive', val: lateAcc, fill: '#a64b2a' },
-        { label: 'Early (Unbalanced)', val: earlyNaive, fill: '#8c6d46' },
-        { label: 'Early + Masking', val: earlyRebal, fill: '#1f5f5b' },
-        { label: 'Slow-Stream Alone', val: slowDropoutAcc, fill: '#3a6ea5' },
-      ];
-      let bars = `<line x1="36" y1="158" x2="${W-24}" y2="158" stroke="#998b7d"/>`;
-      items.forEach((it, idx) => {
-        const x = 52 + idx * 118;
-        const bw = 82;
-        const h = Math.max(4, it.val * 124);
-        const y = 158 - h;
-        bars += `<rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="4" fill="${it.fill}"/>
-          <text x="${x + bw/2}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="11" fill="#261e1a" font-family="monospace">${(it.val*100).toFixed(1)}%</text>
-          <text x="${x + bw/2}" y="176" text-anchor="middle" font-size="10.5" fill="#261e1a" font-family="sans-serif">${it.label}</text>`;
-      });
-      stage.innerHTML = svgEl(W, H, bars);
-      out.innerHTML = `At <strong>S = ${S.toFixed(2)}</strong>, late additive fusion hits a hard ceiling of <code>${(lateAcc*100).toFixed(1)}%</code>. With fast/slow ratio <strong>${R.toFixed(1)}x</strong> and masking <strong>${(m*100).toFixed(0)}%</strong>, early rebalanced fusion reaches <code>${(earlyRebal*100).toFixed(1)}%</code> and slow-stream dropout accuracy holds at <code>${(slowDropoutAcc*100).toFixed(1)}%</code>.`;
->>>>>>> 3098c9c (Integrate MIT MMAI Spring 2026 (mit-mmai-concepts-research): 14-repo graph (415 packets), Theme 9, 3 trend briefs, 3 signals, Lab 8)
     }
     ctrls.addEventListener('input', render);
     render();
   }
 
-<<<<<<< HEAD
   function barChartSvg(bars, unitSuffix) {
     const W = 540, H = 190, pad = 34;
     const maxV = Math.max(0.01, ...bars.map(b => b.val));
