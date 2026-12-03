@@ -37,10 +37,11 @@ def test_watchlist_audit_records_summary_event(client):
                 WatchlistSignal(
                     id="SIG-CI-01",
                     theme_slug="ci-fallback-theme",
-                    metric="test_metric",
+                    kpi="test_kpi",
                     baseline_dec_2026="10%",
                     bull_confirmation_2027=">= 20%",
                     bear_disproof_2027="< 10%",
+                    cadence="monthly",
                     status="watching",
                 )
             )
