@@ -147,6 +147,10 @@ def score(trials):
                     rows.append(row)
     if len(rows) != 540 or len(list(trials.glob("*.json"))) != len(rows):
         raise ValueError("Expected exactly 540 trials")
+    return score_rows(plan, rows, models)
+
+
+def score_rows(plan, rows, models):
     summaries = {}
     for prompt, mode in ARMS:
         conditions = [r for r in rows if r["prompt_id"]==prompt and r["mode"]==mode]

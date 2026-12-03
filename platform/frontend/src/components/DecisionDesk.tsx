@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { BookOpen, GitBranch, Play, Scale } from "lucide-react";
 import { request } from "../lib/api";
 import "./decision.css";
+import { CostPreview, CostReceipt, CostTable, ReviewCosts } from "./ReviewCosts";
 import DecisionOutcomes from "./DecisionOutcomes";
 type Policy = "baseline" | "candidate";
 type Trace = {
@@ -54,6 +55,7 @@ type Evidence = {
   rows: Row[];
 };
 type Review = {
+  summary?: {human_economics?: CostReceipt};
   action: string;
   reviewer: string;
   rationale: string;
@@ -124,8 +126,10 @@ export default function DecisionDesk() {
     [threshold, setThreshold] = useState(""),
     [action, A] = useState("hold"),
     [veto, V] = useState<string[]>([]);
+  const [costPreview, setCostPreview] = useState<CostPreview | null>(null);
   const [inspected, mark] = useState<string[]>([]);
   function select(r: Run | null) {
+    setCostPreview(null);
     mark(r?.review?.inspected_cases || []);
     R(r);
     V(r?.review?.vetoes || []);
@@ -176,8 +180,11 @@ export default function DecisionDesk() {
   const answerable = e?.rows.filter(r => r.kind !== "insufficient") ?? [];
   const baseline = score("baseline"),
     candidate = score("candidate"),
-    eligible =
-      !e?.factorial_control &&
+    eligible = e?.factorial_control ? (
+      !!costPreview?.receipt.lower_cost && !!e.quality_gates?.reference_valid &&
+      baseline.n - baseline.count("insufficient") >= 34 && candidate.count("single_source") >= 18 &&
+      candidate.count("insufficient") >= 18 && !!e.quality_gates?.routine_false_abstention
+    ) :
       (!e?.rows.every(r => r.span_key) || (answerable.length > 0 && (baseline.n - baseline.count("insufficient")) / answerable.length >= 0.80)) &&
       e?.cost_scope !== "provider_fees_only" &&
       (e?.rows ?? []).every(
@@ -586,6 +593,8 @@ export default function DecisionDesk() {
                 ? "This example records a rehearsal decision. Use observed team traces for a deployment review."
                 : "This record captures the team’s review. Rollout is a separate operational action."}
             </p>
+            {e.factorial_control && !review && <ReviewCosts key={run.id} runId={run.id} preview={costPreview} setPreview={setCostPreview}/>}
+            {review?.summary?.human_economics && <CostTable value={review.summary.human_economics}/>}
             {review ? (
               <dl>
                 <dt>Signed by</dt>
@@ -614,6 +623,7 @@ export default function DecisionDesk() {
                           threshold === "" ? null : Number(threshold),
                         vetoes: veto,
                         inspected_cases: inspected,
+                        cost_review: costPreview?.inputs ?? null,
                       },
                     );
                     select(r);

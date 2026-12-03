@@ -134,7 +134,15 @@ class Replay(Strict):
         return self
 
 
+class CostReview(Strict):
+    session_id: Label
+    hourly_wage_usd: float | None = Field(default=None, ge=0)
+    cpu_hour_usd: float | None = Field(default=None, ge=0)
+    rate_source: Label
+
+
 class Review(Strict):
+    cost_review: CostReview | None = None
     reviewer: Label
     rationale: Label
     reopen_when: Label
@@ -464,6 +472,29 @@ def get_run(id: str, db=Depends(session)):
     return packet(run)
 
 
+def priced_review(run, inputs, db):
+    from .blind_review import receipt
+    from ..services.review_economics import calculate
+
+    audit = receipt(inputs.session_id, db)
+    if audit["run_id"] != run.id:
+        raise HTTPException(422, "Blinded session belongs to another comparison.")
+    result = calculate(packet(run), audit, inputs.hourly_wage_usd, inputs.cpu_hour_usd)
+    result["rate_source"] = inputs.rate_source
+    a = result["policies"]["baseline"]["cost_per_accepted_answerable"]
+    b = result["policies"]["candidate"]["cost_per_accepted_answerable"]
+    result["lower_cost"] = a is not None and b is not None and b < a
+    return result
+
+
+@router.post("/runs/{id}/cost-preview")
+def cost_preview(id: str, body: CostReview, db=Depends(session)):
+    run = db.get(DecisionRun,id)
+    if not run:
+        raise HTTPException(404, "Unknown comparison")
+    return priced_review(run, body, db)
+
+
 @router.post("/runs/{id}/review")
 def review(id: str, body: Review, db=Depends(session)):
     run = db.get(DecisionRun, id)
@@ -487,10 +518,11 @@ def review(id: str, body: Review, db=Depends(session)):
     summary = summarize(
         rows, body.vetoes, run.evidence.get("cost_scope", "reported_total")
     )
+    if body.cost_review:
+        summary["human_economics"] = priced_review(run, body.cost_review, db)
     if run.evidence.get("factorial_control"):
         summary["quality_gates"] = factorial_checks(rows,run.evidence["factorial_control"],body.vetoes)
-        # A machine-only factorial import has no completed cost adjudication.
-        summary["eligible"] = False
+        summary["eligible"] = all(summary["quality_gates"].values()) and summary.get("human_economics",{}).get("lower_cost",False)
     if body.action == "pilot" and not summary["eligible"]:
         raise HTTPException(
             422, "This comparison fails the slice coverage or cost criteria."

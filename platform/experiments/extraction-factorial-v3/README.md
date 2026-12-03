@@ -25,3 +25,5 @@ python review_cost.py run.json receipt.json --hourly-wage DOCUMENTED_USD_PER_HOU
 ```
 
 The denominator counts distinct human-accepted answerable items with a sufficient final selection. Time spent on missing-evidence cases and unresolved items still enters the numerator. Missing rates, absent accepted answers, and unmetered fallback work leave total unit cost unknown. A browser test signature or synthetic timing sample is never evidence of human review for deployment.
+
+Run `python verify_results.py path/to/results.json` to re-grade all 540 published outputs and recalculate the policy metrics, paired contrasts and decision gates from the frozen corpus. To verify measured timings and recorded prompts against original trial files, run `score.py` on the checkpoint directory.

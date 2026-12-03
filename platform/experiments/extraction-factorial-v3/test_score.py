@@ -42,3 +42,38 @@ def test_total_cost_counts_failed_work_and_requires_measured_fallback():
     result = calculate(run,receipt,36,3.6)["policies"]
     assert abs(result["candidate"]["cost_per_accepted_answerable"] - 0.25)<1e-10
     assert result["baseline"]["cost_per_accepted_answerable"] is None
+
+
+def test_published_results_are_regraded_and_complete():
+    import json
+    import pytest
+    from score import HERE, ARMS, score_rows
+    from report import render
+    from verify_results import verify
+
+    plan = json.loads((HERE / "preregistration.json").read_bytes())
+    models = {}
+    rows = []
+    for size in plan["models"]:
+        folder = HERE if size == "7B" else HERE.parent / "extraction-span-v1"
+        models[size] = json.loads((folder / (size + ".json")).read_bytes())
+        for brief in plan["corpus"]:
+            for q in brief["questions"]:
+                for prompt, mode in ARMS if size != "7B" else [("P0", "free")]:
+                    rows.append(dict(case=q["id"], kind=q["kind"], size=size,
+                                     prompt_id=prompt, mode=mode, output="ABSENT",
+                                     outcome="false_abstention" if q["sufficient_labels"] else "correct_abstention",
+                                     trial_sha256="a"*64, cpu_s=2, elapsed_s=1,
+                                     provider_charge_usd=0, prompt_tokens=25, output_tokens=1))
+    result = score_rows(plan, rows, models)
+    assert "F01-1" in render(result)
+    result["quality_gates"]["reference_valid"] = True
+    with pytest.raises(ValueError):
+        verify(result)
+    result["quality_gates"]["reference_valid"] = False
+    rows[0]["outcome"] = "sufficient"
+    with pytest.raises(ValueError):
+        verify(result)
+    rows.pop(0)
+    with pytest.raises(ValueError):
+        verify(result)

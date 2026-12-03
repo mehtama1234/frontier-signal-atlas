@@ -108,7 +108,8 @@ export default function BlindReview() {
       <button disabled={busy || !name.trim()}>Start review</button>
     </form>}
     {view && !view.item && <><h2>Review complete</h2><p>{view.completed} judgments recorded.</p>
-      <a href={"/api/v1"+endpoint+"/blind/"+view.session_id+"/receipt"}>Open review receipt</a></>}
+      <p>Use session ID <code>{view.session_id}</code> to attach the timed judgments to this comparison.</p>
+      <a href={"/api/v1"+endpoint+"/blind/"+view.session_id+"/receipt"}>Open review receipt</a> · <a href="/">Return to decision desk</a></>}
     {view?.item && <><p>Question {view.completed + 1} of {view.total}</p>
       {!live && <button disabled={busy || !!pending.current} onClick={()=>begin(phase)}>Resume timed {phase === "verify" ? "verification" : phase === "correct" ? "correction" : "escalation"}</button>}
       {live && <><button onClick={pause}>Pause timer</button><h2>{view.question}</h2>
