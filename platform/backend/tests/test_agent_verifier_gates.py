@@ -113,8 +113,11 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client):
     budget = run["events"][0]["budget"]
     assert budget["max_verifier_steps"] == 5
     assert budget["provider_calls"] == budget["external_writes"] == 0
-    contracts = next(e for e in run["events"] if e.get("event_type") == "platform_contracts")
-    experiment, receipt = contracts["experiment_run"], contracts["decision_receipt"]
+    contract_records = {c["contract_type"]: c for c in run["platform_contracts"]}
+    assert set(contract_records) == {"ExperimentRun", "DecisionReceipt"}
+    assert all(len(c["sha256"]) == 64 for c in contract_records.values())
+    assert all(c["sha256"] == hashlib.sha256(json.dumps(c["contract"], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest() for c in contract_records.values())
+    experiment, receipt = contract_records["ExperimentRun"]["contract"], contract_records["DecisionReceipt"]["contract"]
     schema = json.loads((Path(__file__).resolve().parents[3] / "contracts/platform/v1/schema.json").read_text())
     from jsonschema import Draft202012Validator
     validator = Draft202012Validator(schema)
@@ -140,11 +143,11 @@ def test_roofline_plan_review_rejects_digest_mismatch_and_records_failure(client
     assert "evidence digests do not match" in run["nodes"][1]["gate_log"]
     assert run["nodes"][1]["output_json"]["plan_bundle"]["extensions"]["rooflineos"]["evidence_bundle_sha256"]["fixture:evidence:one"] == "0" * 64
     assert run["nodes"][2]["status"] == "pending"
-    contracts = next(e for e in run["events"] if e.get("event_type") == "platform_contracts")
-    assert contracts["experiment_run"]["status"] == "failed"
-    assert contracts["decision_receipt"]["decision"] == "hold"
-    assert contracts["decision_receipt"]["gate_status"] == "failed"
-    assert contracts["decision_receipt"]["claims_allowed"] is False
+    contract_records = {c["contract_type"]: c["contract"] for c in run["platform_contracts"]}
+    assert contract_records["ExperimentRun"]["status"] == "failed"
+    assert contract_records["DecisionReceipt"]["decision"] == "hold"
+    assert contract_records["DecisionReceipt"]["gate_status"] == "failed"
+    assert contract_records["DecisionReceipt"]["claims_allowed"] is False
 
 
 def test_roofline_plan_review_budget_and_input_limits(client):
@@ -155,11 +158,45 @@ def test_roofline_plan_review_budget_and_input_limits(client):
     assert run["status"] == "halted"
     assert run["nodes"][-1]["status"] == "skipped"
     assert any(event.get("status") == "skipped" for event in run["events"])
-    budget_contracts = next(e for e in run["events"] if e.get("event_type") == "platform_contracts")
-    assert budget_contracts["experiment_run"]["status"] == "escalated"
-    assert budget_contracts["decision_receipt"]["gate_status"] == "incomplete"
+    budget_contracts = {c["contract_type"]: c["contract"] for c in run["platform_contracts"]}
+    assert budget_contracts["ExperimentRun"]["status"] == "escalated"
+    assert budget_contracts["DecisionReceipt"]["gate_status"] == "incomplete"
 
     too_large = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "roofline-plan-review", "input_contract": {"padding": "x" * (1024 * 1024)},
     })
     assert too_large.status_code == 413
+
+
+def test_platform_contract_read_detects_tampering(client):
+    launched = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review", "input_contract": _roofline_plan_input(),
+    })
+    run_id = launched.json()["id"]
+    from sqlalchemy import update
+    from app.db.models import PlatformContractRecord
+    with client.sessions() as db:
+        record = db.get(PlatformContractRecord, f"agentos:experiment:{run_id}")
+        changed = {**record.contract_json, "status": "failed"}
+        db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == record.id).values(contract_json=changed))
+        db.commit()
+    assert client.get(f"/api/v1/departments/runs/{run_id}").status_code == 500
+
+
+def test_platform_contract_orm_rows_are_append_only(client):
+    launched = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review", "input_contract": _roofline_plan_input(),
+    })
+    run_id = launched.json()["id"]
+    from app.db.models import PlatformContractRecord
+    with client.sessions() as db:
+        contract = db.get(PlatformContractRecord, f"agentos:experiment:{run_id}")
+        contract.contract_json = {**contract.contract_json, "status": "failed"}
+        try:
+            db.commit()
+        except ValueError as exc:
+            assert "append-only" in str(exc)
+            db.rollback()
+        else:
+            raise AssertionError("ORM update unexpectedly changed an append-only contract")
+    assert client.get(f"/api/v1/departments/runs/{run_id}").status_code == 200

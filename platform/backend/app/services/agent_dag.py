@@ -17,6 +17,7 @@ from sqlalchemy import select
 from ..db.models import (
     DepartmentRun,
     LabDefinition,
+    PlatformContractRecord,
     ThemeRecord,
     WatchlistSignal,
     WorkNodeRecord,
@@ -81,7 +82,7 @@ def _canonical_digest(value: dict) -> str:
 
 def _record_plan_review_contracts(db, run, run_nodes):
     """Append shared contracts once imported MissionSpec and PlanBundle are valid."""
-    if any(e.get("event_type") == "platform_contracts" for e in (run.events or [])):
+    if any(e.get("event_type") == "platform_contracts_recorded" for e in (run.events or [])):
         return
     imported = next((n.output_json for n in run_nodes if n.role == "import_plan" and n.status == "passed"), None)
     if not isinstance(imported, dict):
@@ -125,7 +126,16 @@ def _record_plan_review_contracts(db, run, run_nodes):
     }
     _validate_platform_contract(experiment)
     _validate_platform_contract(receipt)
-    run.events = [*(run.events or []), {"event_type": "platform_contracts", "experiment_run": experiment, "decision_receipt": receipt}]
+    for contract in (experiment, receipt):
+        db.add(PlatformContractRecord(
+            id=contract["id"], run_id=run.id, contract_type=contract["contract_type"],
+            sha256=_canonical_digest(contract), contract_json=contract,
+        ))
+    run.events = [*(run.events or []), {
+        "event_type": "platform_contracts_recorded",
+        "contract_refs": [run_id, decision_id],
+        "contract_sha256": {run_id: _canonical_digest(experiment), decision_id: _canonical_digest(receipt)},
+    }]
     db.commit()
 
 

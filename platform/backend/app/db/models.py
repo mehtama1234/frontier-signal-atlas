@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, ForeignKey, Text
+from sqlalchemy import JSON, ForeignKey, Text, event
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .session import Base
@@ -95,6 +95,27 @@ class DepartmentRun(Base):
         default=lambda: datetime.now(timezone.utc)
     )
     events: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class PlatformContractRecord(Base):
+    """Insert-only versioned contract artifact emitted by an AgentOS run."""
+    __tablename__ = "platform_contract_records"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
+    contract_type: Mapped[str]
+    sha256: Mapped[str]
+    contract_json: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(PlatformContractRecord, "before_update")
+def _reject_platform_contract_update(_mapper, _connection, _target):
+    raise ValueError("Platform contract records are append-only")
+
+
+@event.listens_for(PlatformContractRecord, "before_delete")
+def _reject_platform_contract_delete(_mapper, _connection, _target):
+    raise ValueError("Platform contract records are append-only")
 
 
 class WorkNodeRecord(Base):

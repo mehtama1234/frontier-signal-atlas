@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import json
 from uuid import uuid4
 
@@ -8,6 +9,7 @@ from sse_starlette.sse import EventSourceResponse
 
 from ..db.models import (
     DepartmentRun,
+    PlatformContractRecord,
     WorkNodeRecord,
 )
 from ..db.session import Session, session
@@ -157,12 +159,23 @@ def detail(id: str, db=Depends(session)):
     )
     flywheel_alerts = [e for e in events if e.get("event_type") == "flywheel_alert"]
     watchlist_audits = [e for e in events if e.get("event_type") == "watchlist_audit"]
+    platform_contracts = list(db.scalars(
+        select(PlatformContractRecord).where(PlatformContractRecord.run_id == id).order_by(PlatformContractRecord.created_at, PlatformContractRecord.id)
+    ))
+    contract_payloads = []
+    for c in platform_contracts:
+        canonical = json.dumps(c.contract_json, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        observed_digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        if observed_digest != c.sha256:
+            raise HTTPException(500, f"Platform contract integrity check failed for {c.id}")
+        contract_payloads.append({"id": c.id, "contract_type": c.contract_type, "sha256": c.sha256, "contract": c.contract_json})
     return {
         **record(r, ("events",)),
         "fabric_ms_saved": fabric_ms_saved,
         "flywheel_alerts": flywheel_alerts,
         "watchlist_audits": watchlist_audits,
         "events": events,
+        "platform_contracts": contract_payloads,
         "nodes": [record(n) for n in nodes(db, id)],
     }
 
