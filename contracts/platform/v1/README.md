@@ -1,0 +1,28 @@
+# Shared AI platform contracts, version 1
+
+`schema.json` is the canonical wire contract for AtlasOS, FabricOS/RooflineOS, and AgentOS. It is owned here because Frontier Signal Atlas is the cross-plane integration workspace; each application may keep its internal database and API models, but adapters must map to this shared version at their boundaries.
+
+## Contract chain
+
+1. **EvidenceBundle** — source identity, revision, SHA-256, inspection scope, claims, counterevidence, fundamental limits, disproof tests, and review gate.
+2. **MissionSpec** — user outcome, supported workload family, evaluation context, evidence links, and explicit constraints.
+3. **PlanBundle** — one or more candidate plans, assumptions, evidence-classified metrics, and verification steps. Keep alternatives visible.
+4. **ExperimentRun** — immutable links to mission and plan, execution mode, budget, verifier results, output hashes, and observations.
+5. **DecisionReceipt** — what was decided, why, which gates and human approvals apply, and which Atlas candidates can be reviewed next. It always sets `claims_allowed` to `false`; a receipt cannot approve research claims.
+
+All objects require `contract_type`, exact `contract_version`, stable `id`, UTC `created_at`, and `producer` repository/revision. A change that changes meaning or removes a field requires a new major contract version. Additive optional fields are introduced only in a published minor version. Consumers must reject unsupported major/minor versions. Patch releases may clarify or correct validation without changing the accepted data model. Experimental application data belongs under a namespaced `extensions` key.
+
+The schema is deliberately stricter than internal models. Adapters must not infer missing evidence, invent measurements, or copy private source text into public artifacts. For each metric, `evidence_class` distinguishes analytical, simulated, in-process, operator-supplied, measured, and unavailable. A measured metric requires evidence references; an unavailable value must have `value: null`, an explanation, and `evidence_class: unavailable`.
+
+## Fixtures and compatibility tests
+
+`examples/` contains synthetic schema fixtures only. They are not Atlas claims, mission results, benchmark results, or evidence. The Atlas backend tests validate every fixture and reject invalid provenance. RooflineOS tests in the sibling `mit-65940-efficient-ai-concepts-research` checkout load this same schema and fixture set, so both applications validate one source of truth. CI must check out the Atlas revision pinned by the consuming repository before running its compatibility test.
+
+To validate the schema and fixtures locally:
+
+```bash
+python -m pip install jsonschema
+python -m pytest -q platform/backend/tests/test_platform_contracts_v1.py
+```
+
+Contract updates require compatibility tests in both repositories, a reviewed version change, and explicit pin updates in consuming workflows.

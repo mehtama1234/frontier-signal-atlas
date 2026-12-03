@@ -1,0 +1,9 @@
+{
+  "contract_type": "EvidenceBundle",
+  "contract_version": "1.0.0",
+  "id": "fixture:evidence:one",
+  "created_at": "2026-12-03T00:00:00Z",
+  "producer": {"system": "atlas", "version": "fixture-1", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": "fixture-revision"},
+  "sources": [{"source_id": "fixture:source:one", "repository": "fixture", "revision": "fixture-revision", "source_ref": "fixture://schema-only/source-one", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "inspection_scope": "synthetic_fixture", "access_class": "synthetic", "location": null, "observed_at": null}],
+  "claims": [{"claim_id": "fixture:claim:one", "text": "Synthetic schema fixture; this is not a research claim.", "support_source_ids": ["fixture:source:one"], "counter_source_ids": [], "fundamental_limits": ["sample_support"], "disproof_test": "Replace the fixture with a real reviewed source and independently check the stated claim.", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}]
+}

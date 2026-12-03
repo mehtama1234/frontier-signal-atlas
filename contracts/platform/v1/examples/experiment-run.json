@@ -1,0 +1,16 @@
+{
+  "contract_type": "ExperimentRun",
+  "contract_version": "1.0.0",
+  "id": "fixture:run:one",
+  "created_at": "2026-12-03T00:00:00Z",
+  "producer": {"system": "agentos", "version": "fixture-1", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": "fixture-revision"},
+  "mission_ref": "fixture:mission:one",
+  "plan_ref": "fixture:plan:one",
+  "status": "passed",
+  "environment": {"mode": "deterministic_simulation", "host": null},
+  "budgets": {"wall_time_seconds": 1, "tokens": 0, "tool_calls": 0, "cost_usd": 0},
+  "verifiers": [{"name": "contract fixture parse", "status": "passed", "result_ref": "fixture:test"}],
+  "artifacts": [{"artifact_id": "fixture:artifact:one", "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "media_type": "application/json"}],
+  "observations": [{"metric": "latency", "unit": "ms", "availability": "unavailable", "value": null, "lower_bound": null, "upper_bound": null, "evidence_class": "unavailable", "evidence_refs": [], "unavailable_reason": "No AI workload was executed; this run validates schema transport only."}],
+  "attempt": 1
+}

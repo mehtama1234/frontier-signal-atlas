@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:signal-desk:platform-contracts:1.0.0",
+  "title": "Signal-Desk cross-plane contracts",
+  "description": "Versioned interchange records for evidence-grounded AI system missions. This schema defines data shape, not truth, authorization, or measured performance.",
+  "oneOf": [
+    { "$ref": "#/$defs/EvidenceBundle" },
+    { "$ref": "#/$defs/MissionSpec" },
+    { "$ref": "#/$defs/PlanBundle" },
+    { "$ref": "#/$defs/ExperimentRun" },
+    { "$ref": "#/$defs/DecisionReceipt" }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "revision": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "version", "repository", "revision"],
+      "properties": {
+        "system": { "type": "string", "enum": ["atlas", "fabric", "rooflineos", "agentos", "signal_desk", "external"] },
+        "version": { "$ref": "#/$defs/revision" },
+        "repository": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "revision": { "$ref": "#/$defs/revision" }
+      }
+    },
+    "base": {
+      "type": "object",
+      "required": ["contract_type", "contract_version", "id", "created_at", "producer"],
+      "properties": {
+        "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt"] },
+        "contract_version": { "const": "1.0.0" },
+        "id": { "$ref": "#/$defs/id" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "producer": { "$ref": "#/$defs/producer" },
+        "extensions": { "type": "object", "description": "Namespaced additive data. Consumers must ignore unknown extension namespaces.", "additionalProperties": { "type": "object" } }
+      }
+    },
+    "evidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "repository", "revision", "source_ref", "sha256", "inspection_scope", "access_class"],
+      "properties": {
+        "source_id": { "$ref": "#/$defs/id" },
+        "repository": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "revision": { "$ref": "#/$defs/revision" },
+        "source_ref": { "type": "string", "minLength": 1, "maxLength": 2000, "description": "Repository path, URL, or explicitly named fixture reference." },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "inspection_scope": { "enum": ["complete_source_read", "selected_sections_read", "metadata_only", "synthetic_fixture"] },
+        "access_class": { "enum": ["public", "private", "restricted", "synthetic"] },
+        "location": { "type": ["string", "null"], "maxLength": 1000 },
+        "observed_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "fundamentalLimit": {
+      "enum": ["information", "waiting_or_movement", "feedback_or_delay", "sample_support", "boundary_constraint", "incentive_or_proxy_gap"]
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim_id", "text", "support_source_ids", "counter_source_ids", "fundamental_limits", "disproof_test", "review_status", "claims_allowed"],
+      "properties": {
+        "claim_id": { "$ref": "#/$defs/id" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "support_source_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "counter_source_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "fundamental_limits": { "type": "array", "items": { "$ref": "#/$defs/fundamentalLimit" }, "minItems": 1, "uniqueItems": true },
+        "disproof_test": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "review_status": { "enum": ["draft_awaiting_meaning_review", "revise", "accepted", "rejected"] },
+        "claims_allowed": { "type": "boolean" },
+        "review_ref": { "type": ["string", "null"], "maxLength": 300 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "review_status": { "not": { "const": "accepted" } } }, "required": ["review_status"] },
+          "then": { "properties": { "claims_allowed": { "const": false } } }
+        },
+        {
+          "if": { "properties": { "review_status": { "const": "accepted" } }, "required": ["review_status"] },
+          "then": { "properties": { "claims_allowed": { "const": true }, "review_ref": { "type": "string", "minLength": 1 } }, "required": ["review_ref"] }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "operator", "value", "unit"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "operator": { "enum": ["eq", "lt", "lte", "gt", "gte", "between", "maximize", "minimize"] },
+        "value": { "type": ["number", "string", "array"] },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "hard_limit": { "type": "boolean", "default": true }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric", "unit", "availability", "evidence_class"],
+      "properties": {
+        "metric": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "availability": { "enum": ["available", "unavailable"] },
+        "value": { "type": ["number", "null"] },
+        "lower_bound": { "type": ["number", "null"] },
+        "upper_bound": { "type": ["number", "null"] },
+        "evidence_class": { "enum": ["analytical", "simulated", "in_process", "operator_supplied", "measured", "unavailable"] },
+        "evidence_refs": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "unavailable_reason": { "type": ["string", "null"], "maxLength": 1000 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "availability": { "const": "available" } }, "required": ["availability"] },
+          "then": { "required": ["value"], "properties": { "value": { "type": "number" }, "unavailable_reason": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "availability": { "const": "unavailable" } }, "required": ["availability"] },
+          "then": { "required": ["value", "unavailable_reason"], "properties": { "value": { "type": "null" }, "unavailable_reason": { "type": "string", "minLength": 1 }, "evidence_class": { "const": "unavailable" } }, "required": ["evidence_class"] }
+        },
+        {
+          "if": { "properties": { "evidence_class": { "const": "measured" } }, "required": ["evidence_class"] },
+          "then": { "required": ["evidence_refs"], "properties": { "evidence_refs": { "minItems": 1 } } }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approver", "scope", "approved_at", "reference"],
+      "properties": {
+        "approver": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "scope": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "approved_at": { "type": "string", "format": "date-time" },
+        "reference": { "type": "string", "minLength": 1, "maxLength": 500 }
+      }
+    },
+    "EvidenceBundle": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "sources", "claims"],
+          "properties": {
+            "contract_type": { "const": "EvidenceBundle" },
+            "sources": { "type": "array", "items": { "$ref": "#/$defs/evidenceRef" }, "minItems": 1 },
+            "claims": { "type": "array", "items": { "$ref": "#/$defs/claim" }, "minItems": 1 }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "MissionSpec": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "title", "outcome", "workload", "constraints", "evidence_bundle_refs"],
+          "properties": {
+            "contract_type": { "const": "MissionSpec" },
+            "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+            "outcome": { "type": "string", "minLength": 1, "maxLength": 4000 },
+            "decision_owner": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "workload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["family", "profile"],
+              "properties": {
+                "family": { "enum": ["serving", "precision", "edge_robotics", "visual_video", "training_adaptation"] },
+                "profile": { "type": "object", "description": "Versioned workload dimensions in the family-specific namespace.", "additionalProperties": true },
+                "task_evaluation_ref": { "type": ["string", "null"], "maxLength": 500 }
+              }
+            },
+            "constraints": { "type": "array", "items": { "$ref": "#/$defs/constraint" }, "minItems": 1 },
+            "evidence_bundle_refs": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+            "risk_class": { "enum": ["analysis", "sandbox_experiment", "staged_operation", "production_operation"] }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "PlanBundle": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "mission_ref", "mission_sha256", "candidates"],
+          "properties": {
+            "contract_type": { "const": "PlanBundle" },
+            "mission_ref": { "$ref": "#/$defs/id" },
+            "mission_sha256": { "$ref": "#/$defs/sha256" },
+            "candidates": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["candidate_id", "components", "assumptions", "metrics", "verification_plan"],
+                "properties": {
+                  "candidate_id": { "$ref": "#/$defs/id" },
+                  "components": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+                  "assumptions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                  "metrics": { "type": "array", "items": { "$ref": "#/$defs/measurement" } },
+                  "verification_plan": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+                  "deployment_ref": { "type": ["string", "null"], "maxLength": 1000 }
+                }
+              }
+            },
+            "selected_candidate_id": { "type": ["string", "null"], "maxLength": 160 },
+            "approval_required": { "type": "boolean", "default": true }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "ExperimentRun": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "mission_ref", "plan_ref", "status", "environment", "budgets", "verifiers", "artifacts", "observations"],
+          "properties": {
+            "contract_type": { "const": "ExperimentRun" },
+            "mission_ref": { "$ref": "#/$defs/id" },
+            "plan_ref": { "$ref": "#/$defs/id" },
+            "status": { "enum": ["queued", "running", "passed", "failed", "aborted", "escalated"] },
+            "environment": { "type": "object", "required": ["mode"], "properties": { "mode": { "enum": ["deterministic_simulation", "replay", "sandbox", "external_observation", "staged_operation"] }, "host": { "type": ["object", "null"], "additionalProperties": true } }, "additionalProperties": false },
+            "budgets": { "type": "object", "required": ["wall_time_seconds"], "properties": { "wall_time_seconds": { "type": "number", "exclusiveMinimum": 0 }, "tokens": { "type": ["integer", "null"], "minimum": 0 }, "tool_calls": { "type": ["integer", "null"], "minimum": 0 }, "cost_usd": { "type": ["number", "null"], "minimum": 0 } }, "additionalProperties": false },
+            "verifiers": { "type": "array", "items": { "type": "object", "required": ["name", "status"], "properties": { "name": { "type": "string", "minLength": 1 }, "status": { "enum": ["passed", "failed", "skipped", "needs_human"] }, "result_ref": { "type": ["string", "null"] } }, "additionalProperties": false } },
+            "artifacts": { "type": "array", "items": { "type": "object", "required": ["artifact_id", "sha256"], "properties": { "artifact_id": { "$ref": "#/$defs/id" }, "sha256": { "$ref": "#/$defs/sha256" }, "media_type": { "type": ["string", "null"] } }, "additionalProperties": false } },
+            "observations": { "type": "array", "items": { "$ref": "#/$defs/measurement" } },
+            "attempt": { "type": "integer", "minimum": 1 }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "DecisionReceipt": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "mission_ref", "plan_ref", "run_refs", "decision", "rationale", "gate_status", "approvals", "claims_allowed"],
+          "properties": {
+            "contract_type": { "const": "DecisionReceipt" },
+            "mission_ref": { "$ref": "#/$defs/id" },
+            "plan_ref": { "$ref": "#/$defs/id" },
+            "run_refs": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "uniqueItems": true },
+            "decision": { "enum": ["proceed", "hold", "reject", "rollback", "reopen_review"] },
+            "rationale": { "type": "string", "minLength": 1, "maxLength": 4000 },
+            "gate_status": { "enum": ["passed", "failed", "incomplete", "human_review_required"] },
+            "approvals": { "type": "array", "items": { "$ref": "#/$defs/approval" } },
+            "claims_allowed": { "const": false },
+            "atlas_candidate_refs": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+            "rollback_ref": { "type": ["string", "null"], "maxLength": 1000 }
+          },
+          "allOf": [
+            { "if": { "properties": { "decision": { "const": "proceed" } }, "required": ["decision"] }, "then": { "properties": { "approvals": { "minItems": 1 } } } }
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

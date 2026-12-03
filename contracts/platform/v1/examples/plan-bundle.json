@@ -1,0 +1,12 @@
+{
+  "contract_type": "PlanBundle",
+  "contract_version": "1.0.0",
+  "id": "fixture:plan:one",
+  "created_at": "2026-12-03T00:00:00Z",
+  "producer": {"system": "rooflineos", "version": "fixture-1", "repository": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research", "revision": "fixture-revision"},
+  "mission_ref": "fixture:mission:one",
+  "mission_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "candidates": [{"candidate_id": "fixture:candidate:one", "components": [], "assumptions": ["Schema-only fixture; no system plan was calculated."], "metrics": [{"metric": "latency", "unit": "ms", "availability": "unavailable", "value": null, "lower_bound": null, "upper_bound": null, "evidence_class": "unavailable", "evidence_refs": [], "unavailable_reason": "No workload was executed."}], "verification_plan": ["Run a named workload on a supported environment before making a performance claim."], "deployment_ref": null}],
+  "selected_candidate_id": null,
+  "approval_required": true
+}

@@ -1,0 +1,17 @@
+{
+  "contract_type": "DecisionReceipt",
+  "contract_version": "1.0.0",
+  "id": "fixture:receipt:one",
+  "created_at": "2026-12-03T00:00:00Z",
+  "producer": {"system": "signal_desk", "version": "fixture-1", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": "fixture-revision"},
+  "mission_ref": "fixture:mission:one",
+  "plan_ref": "fixture:plan:one",
+  "run_refs": ["fixture:run:one"],
+  "decision": "hold",
+  "rationale": "Synthetic contract fixture; no deployment or research decision was made.",
+  "gate_status": "incomplete",
+  "approvals": [],
+  "claims_allowed": false,
+  "atlas_candidate_refs": [],
+  "rollback_ref": null
+}

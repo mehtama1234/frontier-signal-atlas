@@ -1,0 +1,72 @@
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+from jsonschema import Draft202012Validator, FormatChecker, ValidationError
+
+
+ROOT = Path(__file__).resolve().parents[3]
+CONTRACTS = ROOT / "contracts" / "platform" / "v1"
+SCHEMA = json.loads((CONTRACTS / "schema.json").read_text(encoding="utf-8"))
+VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+
+
+def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> None:
+    Draft202012Validator.check_schema(SCHEMA)
+    fixtures = sorted((CONTRACTS / "examples").glob("*.json"))
+    documents = [json.loads(path.read_text(encoding="utf-8")) for path in fixtures]
+    assert {document["contract_type"] for document in documents} == {
+        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt"
+    }
+    for document in documents:
+        VALIDATOR.validate(document)
+
+
+def test_unreviewed_claim_cannot_be_promoted_by_contract_payload() -> None:
+    evidence = json.loads((CONTRACTS / "examples" / "evidence-bundle.json").read_text())
+    evidence["claims"][0]["claims_allowed"] = True
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(evidence)
+
+
+def test_measured_metric_requires_pinned_evidence_and_unknown_metric_is_explicit() -> None:
+    plan = json.loads((CONTRACTS / "examples" / "plan-bundle.json").read_text())
+    metric = plan["candidates"][0]["metrics"][0]
+    measured_without_pin = copy.deepcopy(plan)
+    measured_without_pin["candidates"][0]["metrics"][0] = {
+        **metric,
+        "availability": "available",
+        "value": 12.5,
+        "evidence_class": "measured",
+        "evidence_refs": [],
+        "unavailable_reason": None,
+    }
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(measured_without_pin)
+
+    unknown = copy.deepcopy(metric)
+    unknown["value"] = None
+    unknown["evidence_class"] = "unavailable"
+    unknown["unavailable_reason"] = "No target workload was run."
+    assert not list(VALIDATOR.iter_errors({**plan, "candidates": [{**plan["candidates"][0], "metrics": [unknown]}]}))
+
+
+def test_proceed_receipt_requires_human_approval_and_cannot_publish_claim() -> None:
+    receipt = json.loads((CONTRACTS / "examples" / "decision-receipt.json").read_text())
+    receipt["decision"] = "proceed"
+    receipt["gate_status"] = "passed"
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(receipt)
+
+    receipt["approvals"] = [{
+        "approver": "human-reviewer",
+        "scope": "staged test operation",
+        "approved_at": "2026-12-03T01:00:00Z",
+        "reference": "review:fixture:one",
+    }]
+    receipt["claims_allowed"] = True
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(receipt)

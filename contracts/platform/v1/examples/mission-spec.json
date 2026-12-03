@@ -1,0 +1,14 @@
+{
+  "contract_type": "MissionSpec",
+  "contract_version": "1.0.0",
+  "id": "fixture:mission:one",
+  "created_at": "2026-12-03T00:00:00Z",
+  "producer": {"system": "signal_desk", "version": "fixture-1", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": "fixture-revision"},
+  "title": "Schema fixture mission",
+  "outcome": "Validate contract transport only; do not run an AI workload.",
+  "decision_owner": "fixture-reviewer",
+  "workload": {"family": "serving", "profile": {"fixture": true}, "task_evaluation_ref": null},
+  "constraints": [{"name": "requests", "operator": "eq", "value": 0, "unit": "requests", "hard_limit": true}],
+  "evidence_bundle_refs": ["fixture:evidence:one"],
+  "risk_class": "analysis"
+}

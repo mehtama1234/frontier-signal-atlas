@@ -67,6 +67,7 @@ The implementation may evolve the data model, but it must preserve these rules:
 **Outcome:** Each review and evaluation has stable identity, a complete history, and a reproducible export.
 
 - Define canonical IDs and revision/hash fields for claims, watchlist signals, observations, Meaning Reviews, evaluations, DAG runs, Fabric plans, and artifacts.
+- Maintain the versioned cross-plane interchange contracts in `contracts/platform/v1/`: `EvidenceBundle`, `MissionSpec`, `PlanBundle`, `ExperimentRun`, and `DecisionReceipt`. Atlas owns the canonical JSON Schema; application models stay local and are checked against this contract in both repositories.
 - Add database migrations and explicit transaction boundaries; keep SQLite as a supported local/test option if useful, while validating the production storage path separately.
 - Store append-only review/evaluation events. Derive current status from history so corrections do not erase prior decisions.
 - Export a deterministic ledger with schema/version metadata, source hashes, review provenance, and validation errors. Detect drift between DB state and repository state.
