@@ -21,7 +21,7 @@ type Trace = {
   total_usd: number;
 };
 type Row = {
-  span_key?: { sufficient_line: string | null } | null;
+  span_key?: { sufficient_line: string | null; source_lines?: Record<string, number> | null } | null;
   id: string;
   kind: string;
   question: string;
@@ -76,6 +76,7 @@ type Desk = {
   rules: string[];
   template: unknown[];
   latest: Run | null;
+  published?: { id: string; title: string } | null;
   history: {
     id: string;
     created_at: string;
@@ -107,6 +108,12 @@ const reference = (s: string) =>
   ) : (
     s
   );
+
+function sourceSelection(row: Row, selection: string) {
+  const line = row.span_key?.source_lines?.[selection];
+  if (!line || !row.source.startsWith("https://github.com/")) return selection;
+  return <a href={row.source.split("#")[0] + "#L" + line} target="_blank" rel="noreferrer">{selection} · line {line}</a>;
+}
 
 export default function DecisionDesk() {
   const [desk, D] = useState<Desk>(),
@@ -217,6 +224,12 @@ export default function DecisionDesk() {
         less per accepted brief while preserving the qualifications in each
         source.
       </p>
+      {desk?.published && desk.published.id !== run?.id && (
+        <button disabled={busy} onClick={()=>perform(async()=>{
+          const opened = await request<Run>(url + "/published", "POST", {});
+          await load(); select(opened);
+        })}>Open published {desk.published.title}</button>
+      )}
       {e?.assessment && (
         <section className="panel">
           <div className="eyebrow">Experiment recommendation</div>
@@ -233,7 +246,7 @@ export default function DecisionDesk() {
           {answerable.length > 0 && answerable.every(r => r.baseline.text === "ABSENT") && <strong>Abstention collapse warning: the baseline abstained on every answerable question.</strong>}
           {counter && <details><summary>Inspect the counterexample · {counter.id}</summary>
             <p>{counter.question}</p>
-            <p>Candidate selected {counter.candidate.text}. The frozen answer is {counter.span_key?.sufficient_line ?? "ABSENT"}.</p>
+            <p>Candidate selected {sourceSelection(counter, counter.candidate.text)}. The frozen answer is {sourceSelection(counter, counter.span_key?.sufficient_line ?? "ABSENT")}.</p>
             <pre>{counter.passage}</pre>
             <p>{reference(counter.source)}</p>
           </details>}
@@ -518,7 +531,7 @@ export default function DecisionDesk() {
                         <span className="eyebrow">
                           {p} · {o.route}
                         </span>
-                        <p>{o.text}</p>
+                        <p>{sourceSelection(row, o.text)}</p>
                         {o.verified_quote && (
                           <blockquote>{o.verified_quote}</blockquote>
                         )}

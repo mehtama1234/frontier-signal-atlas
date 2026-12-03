@@ -6,6 +6,8 @@ Signal-Desk Studio connects a source-indexed research catalog, deterministic sim
 
 Open the Decision desk at `/`. The paper card links to the versioned FrugalGPT abstract. The local question is whether routine extraction can move to a cheaper model while contested claims and missing evidence still receive deep review.
 
+Select **Open published** to load the latest measured comparison into the local decision history. Opening it again retrieves the same run and any signed review. For a blinded review, give the reviewer the **Open blinded reviewer session** link before showing them the outcomes. After they finish, use their session ID and documented labor and compute rates to attach the timed receipt. Interrupted time is excluded from labor.
+
 Run the worked example with single-source routing, then repeat with the all-cases stress test. Each run freezes the tested outputs, source notes, criteria, routing scope and reviewer rate. Inspect a case to compare both outputs against its source. Flag unsupported outputs even when their wording passes the automatic check. Before approving a scoped pilot, the reviewer must inspect every pair and record a rationale and a reopening condition. Signed reviews can be revisited in Decision history.
 
 For a deployment review, select **Team traces**, download the example format and paste a paired JSON dataset containing the team’s measured outputs. Each case supplies its source note, expected citation, required qualifiers and one output for each model. Charges include all attempts, and review time is in minutes. Cost per accepted brief includes spend on rejected outputs. The example uses authored traces and illustrative costs. Its signed result is a rehearsal. Recording a pilot leaves rollout to the accountable team.

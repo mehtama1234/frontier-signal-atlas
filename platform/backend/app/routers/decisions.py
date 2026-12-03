@@ -2,12 +2,15 @@
 
 from datetime import datetime, timezone
 from hashlib import sha256
+import os
+from pathlib import Path
 from typing import Annotated, Literal
-from uuid import uuid4
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from sqlalchemy import JSON, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..db.session import Base, session
@@ -44,6 +47,7 @@ class Output(Strict):
 
 class SpanKey(Strict):
     lines: dict[str, Label]
+    source_lines: dict[str, Annotated[int, Field(gt=0)]] | None = None
     sufficient_line: str | None
 
     @model_validator(mode="after")
@@ -52,6 +56,8 @@ class SpanKey(Strict):
             not (k.startswith(("L", "S")) and k[1:].isdigit()) for k in self.lines
         ):
             raise ValueError("Source lines need line-number labels.")
+        if self.source_lines is not None and self.source_lines.keys() != self.lines.keys():
+            raise ValueError("Every span needs its pinned source line number.")
         if self.sufficient_line is not None and self.sufficient_line not in self.lines:
             raise ValueError("The sufficient line must be in the source packet.")
         return self
@@ -361,6 +367,38 @@ def packet(run):
     )
 
 
+def published_comparison():
+    experiments = Path(os.environ.get("EXPERIMENTS_ROOT", Path(__file__).resolve().parents[3] / "experiments"))
+    for directory, title in (("extraction-factorial-v3", "60-question factorial comparison"),
+                             ("extraction-span-v2", "6-question held-out comparison")):
+        path = experiments / directory / "desk-replay.json"
+        if path.is_file():
+            data = path.read_bytes()
+            digest = sha256(data).hexdigest()
+            run_id = str(uuid5(NAMESPACE_URL, f"signal-desk/published/{directory}/{digest}"))
+            return dict(id=run_id, title=title), data
+    return None, None
+
+
+@router.post("/published")
+def open_published(db=Depends(session)):
+    info, data = published_comparison()
+    if info is None:
+        raise HTTPException(404, "No published comparison is installed.")
+    run_id = info["id"]
+    saved = db.get(DecisionRun, run_id)
+    if saved:
+        return packet(saved)
+    try:
+        return store_replay(Replay.model_validate_json(data), db, run_id)
+    except IntegrityError:
+        db.rollback()
+        saved = db.get(DecisionRun, run_id)
+        if saved is None:
+            raise
+        return packet(saved)
+
+
 @router.get("")
 def desk(db=Depends(session)):
     from .outcomes import OutcomeRecord
@@ -376,6 +414,7 @@ def desk(db=Depends(session)):
     return dict(
         claim=CLAIM,
         rules=RULES,
+        published=published_comparison()[0],
         template=[c.model_dump() for c in example_cases()],
         latest=packet(runs[0]) if runs else None,
         history=[
@@ -395,6 +434,10 @@ def desk(db=Depends(session)):
 
 @router.post("/runs", status_code=201)
 def replay(body: Replay, db=Depends(session)):
+    return store_replay(body, db, str(uuid4()))
+
+
+def store_replay(body, db, run_id):
     rows = []
     for case in body.cases or example_cases():
         cheap = body.scope == "all" or case.kind == "single_source"
@@ -455,7 +498,7 @@ def replay(body: Replay, db=Depends(session)):
         ]
         evidence["summary"]["eligible"] = False
     run = DecisionRun(
-        id=str(uuid4()),
+        id=run_id,
         created_at=datetime.now(timezone.utc).isoformat(),
         evidence=evidence,
     )

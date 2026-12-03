@@ -23,7 +23,8 @@ def export(results, results_sha256):
             case = dict(id=q["id"],kind={"routine":"single_source","qualified":"contested",
                         "missing":"insufficient"}[q["kind"]],question=q["question"],
                         source=brief["source"],passage="\n".join(k+" "+v for k,v in lines.items()),
-                        span_key=dict(lines=lines,sufficient_line=gold[0] if gold else None),
+                        span_key=dict(lines=lines, source_lines={s["label"]:s["line"] for s in brief["packet"]},
+                                      sufficient_line=gold[0] if gold else None),
                         required_terms=gold or ["ABSENT"])
             for size, key in [("0.5B","cheap"),("1.5B","deep")]:
                 r=measurements[q["id"],size]
