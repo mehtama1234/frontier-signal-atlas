@@ -126,6 +126,37 @@ def attach_error_listeners(page: Page) -> tuple[list[str], list[str], list[str]]
     return console_errors, page_errors, http_errors
 
 
+def seed_watchlist_fallback(db_path: Path) -> None:
+    """Keep the Atlas E2E usable when CI cannot check out private watchlist data."""
+    sys.path.insert(0, str(BACKEND_DIR))
+    from sqlalchemy import create_engine, func, select
+    from sqlalchemy.orm import Session
+
+    from app.db.models import WatchlistSignal
+    from app.db.session import Base
+
+    engine = create_engine(f"sqlite:///{db_path}", connect_args={"check_same_thread": False})
+    try:
+        Base.metadata.create_all(engine)
+        with Session(engine) as db:
+            if db.scalar(select(func.count()).select_from(WatchlistSignal)) == 0:
+                db.add(
+                    WatchlistSignal(
+                        id="SIG-CI-01",
+                        theme_slug="ci-fallback-theme",
+                        kpi="test_kpi",
+                        baseline_dec_2026="10%",
+                        bull_confirmation_2027=">= 20%",
+                        bear_disproof_2027="< 10%",
+                        cadence="monthly",
+                        status="watching",
+                    )
+                )
+                db.commit()
+    finally:
+        engine.dispose()
+
+
 def test_decision_desk(page: Page) -> None:
     print("-> [1/5] Testing / (Decision Desk)...")
     page.goto(f"{FRONTEND_URL}/", wait_until="networkidle")
@@ -298,6 +329,7 @@ def main() -> int:
         fwd_stop: threading.Event | None = None
 
         try:
+            seed_watchlist_fallback(db_path)
             print(f"Starting uvicorn on {BACKEND_URL} with temp DB {db_path}...")
             with backend_log.open("w") as blog, frontend_log.open("w") as flog:
                 backend_proc = subprocess.Popen(

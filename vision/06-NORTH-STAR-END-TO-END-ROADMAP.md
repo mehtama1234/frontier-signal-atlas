@@ -1,0 +1,156 @@
+# Signal-Desk OS: North Star Review and End-to-End Roadmap
+
+> **Purpose:** Turn the three North Star documents into a buildable, evidence-led sequence for AtlasOS ↔ FabricOS ↔ AgentOS. This is an execution plan, not a claim that the future capabilities or targets below already exist.
+
+## Executive direction
+
+Build Signal-Desk as a **reviewable decision and execution loop** whose durable outputs remain inspectable in Git:
+
+1. **AtlasOS** keeps evidence, claims, watchlist observations, and human decisions linked to source revisions and hashes.
+2. **FabricOS** estimates resource plans and reports what assumptions produced them. Its plans are advisory until measured against a named runtime and hardware profile.
+3. **AgentOS** executes bounded work against an immutable input snapshot, verifies artifacts, and records model, budget, tool, and evidence provenance.
+4. The loop proposes changes back to AtlasOS. A person reviews consequential claim promotions and repository changes before they become published knowledge.
+
+The governing rule is: **simulation, replay, and hardware measurement are separate evidence classes**. A result cannot silently move from one class to another. A green test suite proves software behavior under the test setup; it does not prove a production SLO, hardware speedup, forecast, or investment outcome.
+
+## Review of the current North Star
+
+The existing vision has a coherent product shape: a falsifiable knowledge atlas, a resource planning fabric, and verifier-gated agent workflows share one feedback loop. The repository already contains useful vertical slices across all three systems, including source-pinned trend packets, deterministic lab simulations, review records, watchlist evaluations, cluster planning, model routing, DAG gates, and telemetry.
+
+The current gap is **operational closure and evidence maturity**, not a missing fourth product. Several documents describe future services and numerical outcome targets as if they were near-term specifications. Before pursuing those targets, the platform needs to prove that it can safely persist, replay, audit, and publish a complete decision cycle. The sequence below makes those boundaries explicit.
+
+### Implemented baseline observed in this repository
+
+- Atlas has seeded research records, watchlist evaluation, Meaning Review records, and a review-ledger export endpoint.
+- Fabric has deterministic roofline, speculative, KL-guard, and cluster-plan calculations. The cluster response includes an AgentOS budget recommendation.
+- AgentOS has persistent-in-database DAG runs, verifier gates, a model router, a human meaning-review gate, and telemetry including watchlist audit events and shadow outcome records.
+- The studio exposes `/atlas`, `/fabric`, and `/agents`, with local E2E coverage intended to exercise the main workflows.
+- Static site generation and validation produce a reviewable GitHub Pages artifact from repository data.
+
+These are useful foundations. They do **not** yet establish that review exports reach Git through a safe PR workflow, that FabricOS budgets govern live AgentOS work, that automatic watchlist changes are based on observed real-world KPIs, or that model results were measured on physical hardware. Re-check these statements against code and tests when each phase starts; this document records the current handoff baseline, not a permanent certification.
+
+## Product contract and invariants
+
+Every end-to-end run should carry an immutable `RunManifest` (or equivalent) that records:
+
+- input repository revision(s), source paths, and content hashes;
+- Atlas claim/watchlist snapshot IDs and human review state;
+- Fabric plan inputs, assumptions, chosen budget, and simulator or hardware evidence class;
+- AgentOS blueprint revision, model/provider identity, prompts or prompt-template revision, tool versions, verifier results, retry counts, and final artifact hashes;
+- any human approvals, edits, and publication commit or pull request identifiers.
+
+The implementation may evolve the data model, but it must preserve these rules:
+
+- Unreviewed claims stay `draft_awaiting_meaning_review` with `claims_allowed: false`.
+- A numeric claim must point to evidence and state its scope; missing evidence is `unknown`, not a guessed value.
+- A simulation/replay result is labeled as such in storage, API responses, and UI. Hardware results include enough environment metadata to reproduce or qualify them.
+- No agent can grant its own human approval. Automated outputs may recommend changes; explicitly authorized people approve promotions and publication.
+- Retrying or replaying a run is idempotent with respect to durable ledger writes. The system records new attempts rather than overwriting history.
+- External execution has bounded time, token, and tool budgets; a verifier failure stops or escalates work instead of silently bypassing the gate.
+- Private source material remains outside public repositories. Public artifacts contain only permitted derived claims with provenance and review status.
+
+## Delivery sequence
+
+### Phase 0 — Establish a trustworthy baseline
+
+**Outcome:** A reproducible checkout and CI baseline with the current demo paths passing.
+
+- Keep backend, frontend, static-site, and browser E2E checks in CI, each reporting its own result.
+- Make E2E fixtures independent of private repositories. Seed the isolated test database with a clearly labeled fallback only when the watchlist is empty.
+- Ensure clean-checkout setup, seed behavior, and generated-file changes are documented. Test fixtures must not be mistaken for real Atlas evidence.
+- Fix failures exposed by the baseline rather than weakening assertions.
+
+**Acceptance:** A fresh public checkout can install dependencies, seed local data without private files, run the documented validators and tests, build the frontend, and execute the browser flow. CI logs identify any unavailable optional/private data explicitly.
+
+### Phase 1 — Make the evidence loop durable and auditable
+
+**Outcome:** Each review and evaluation has stable identity, a complete history, and a reproducible export.
+
+- Define canonical IDs and revision/hash fields for claims, watchlist signals, observations, Meaning Reviews, evaluations, DAG runs, Fabric plans, and artifacts.
+- Add database migrations and explicit transaction boundaries; keep SQLite as a supported local/test option if useful, while validating the production storage path separately.
+- Store append-only review/evaluation events. Derive current status from history so corrections do not erase prior decisions.
+- Export a deterministic ledger with schema/version metadata, source hashes, review provenance, and validation errors. Detect drift between DB state and repository state.
+- Add an outbox or equivalent durable queue for publication requests so a process restart cannot lose an accepted export.
+
+**Acceptance:** Replaying an export yields the same serialized artifact for the same input revision; conflicting changes are surfaced; histories preserve who/what changed a status and why; validators reject missing or mismatched evidence pins.
+
+### Phase 2 — Publish through Git with a human merge gate
+
+**Outcome:** Accepted reviews and watchlist updates can create a reviewable repository change and regenerated static site.
+
+- Turn `export-ledger` into a **proposal** workflow: produce a branch or patch, run ledger validation and site generation, and open or update a pull request. Do not write directly to `main` or auto-merge.
+- Record the source database snapshot, target base commit, generated file hashes, CI status, and PR URL with the publication request.
+- Make requests idempotent; repeated requests for the same snapshot update the existing proposal rather than create duplicate history.
+- Treat watchlist evaluation as an observation with a timestamp, source, unit, and evidence attachment. Status changes create a proposed data change and are reviewable in the same way.
+- Define conflict behavior for a stale base branch and for concurrent human edits. Never silently overwrite a newer repository revision.
+
+**Acceptance:** An authorized human decision can produce a validated PR; the PR diff contains only the intended ledger/watchlist and regenerated site changes; required validators run; merge remains a human action; the resulting commit is traceable from the original review/evaluation.
+
+### Phase 3 — Close the AtlasOS ↔ FabricOS ↔ AgentOS control loop
+
+**Outcome:** Atlas context and Fabric resource budgets shape bounded AgentOS runs, and run outcomes produce reviewable Atlas candidates.
+
+- Define a versioned `ExecutionPlan` contract: Atlas input snapshot, selected workflow, Fabric estimate, hard token/time/tool ceilings, model/provider constraints, and stop/escalation conditions.
+- Connect the Fabric plan response to ModelRouter through that contract. The router must enforce the returned limits, report the plan version, and stop on unavailable or invalid budgets according to an explicit policy.
+- Keep actual observed resource use separate from estimates. Record variance and failed/aborted attempts; do not feed estimates back as measurements.
+- Have `2027-watchlist-audit` produce evidence-linked **candidate** observations. Promotion to confirmed/falsified status requires a configured deterministic rule or human review; an agent summary alone cannot change truth status.
+- Link reopened DecisionOutcomes to the originating observation and record what additional evidence would resolve the reopening.
+- Add replay tooling that reruns a workflow from a recorded input snapshot and compares outputs, gate results, and resource use.
+
+**Acceptance:** Integration tests prove the plan budget reaches and constrains the router; an exhausted budget halts/escalates; a synthetic drift creates a candidate and traceable outcome reopening without silently promoting a public claim; replay preserves the original event history.
+
+### Phase 4 — Measure real model and hardware behavior
+
+**Outcome:** A reproducible measurement lane distinguishes actual GGUF/model behavior from deterministic simulation.
+
+- Add a hardware-run manifest containing host/device model, memory, driver/runtime versions, power/thermal context when available, model file hashes and quantization, llama.cpp revision/build flags, workload/corpus revision, and command line.
+- Run the same fixed workload for relevant models and baselines with warmup, repeated measurements, acceptance-quality checks, and raw output retention. Report variance and failure cases; do not select only favorable runs.
+- For Cascade/speculative comparisons, compare accepted answer quality and end-to-end latency/cost on matched examples. A token/s result alone is insufficient evidence of useful speedup.
+- Build a blinded timing workflow that records reviewer identity privately, randomized presentation, inclusion/exclusion rules, and completion state. Publish unit economics only after the protocol and sample are reviewed.
+- Mark all existing CPU estimates and simulated values according to their evidence class until reproduced on physical hardware.
+
+**Acceptance:** Another operator can identify the exact artifacts and commands behind every reported measurement; the result is reproducible within the stated measurement limits; missing hardware or reviewer data remains `unknown` rather than filled with a proxy.
+
+### Phase 5 — Operate, secure, and scale the product
+
+**Outcome:** The system can safely support real users and long-running work without assuming a local demo environment.
+
+- Define authentication, role-based permissions, secret handling, tenant/data isolation, retention, and deletion policies before connecting external providers or public write access.
+- Isolate arbitrary labs, model tools, and generated code; apply network, filesystem, CPU, memory, and time limits. Audit every external tool invocation.
+- Add durable job execution, cancellation, leases/recovery, bounded concurrency, backpressure, and observable failure handling for long-running DAGs.
+- Add operational metrics for queue age, success/escalation, verifier failures, budget overruns, publication failures, provenance completeness, and data freshness. Establish SLOs only after collecting a representative baseline.
+- Provide an operator workflow for rollback, data repair, provider outage, and suspected evidence-integrity incidents.
+
+**Acceptance:** Failure injection demonstrates restart recovery and safe cancellation; authorization tests prevent cross-user reads/writes; sandbox tests cover the supported execution boundary; operational dashboards distinguish product outcomes from model estimates.
+
+## Work sequencing and decision gates
+
+1. Finish Phase 0 before using CI status as a release signal.
+2. Complete the event/data contracts in Phase 1 before adding Git writes.
+3. Ship Phase 2 as PR creation only; direct `main` mutation and auto-merge are out of scope until an explicit governance decision.
+4. Do not connect Fabric budgets to live external model spend until Phase 3 has hard enforcement, cancellation, and audit coverage.
+5. Do not publish hardware speedup or reviewer unit-economics claims until Phase 4 has reproducible artifacts and reviewed protocols.
+6. Do not call the platform production-ready until Phase 5 has an agreed threat model, operational owner, and measured service objectives.
+
+## Deferred claims and explicit non-goals
+
+- Existing aspirational percentages in the North Star documents are hypotheses or project goals unless tied to a named, reproducible measurement. This roadmap does not re-endorse them as achieved facts.
+- This plan does not promise that one architecture dominates every agent framework, GPU provider, investment strategy, or training recipe.
+- Automatic collection of arbitrary web, PDF, GitHub, or market data requires source-specific rights, parsing quality checks, and provenance before it can enter a decision record.
+- Automated portfolio recommendations, financial execution, auto-merging code/data, unrestricted shell access, and unattended publication are outside the safe initial product contract.
+- Private `salp-letter-5` source text/PDFs must not be copied into public repos. Public derived artifacts require a review and disclosure check.
+
+## End-to-end definition of done
+
+A complete closed-loop release can be demonstrated from a fresh checkout:
+
+1. An evidence source is ingested and hash-pinned; the generated Atlas claim remains a draft.
+2. A named human reviews it; the review decision and rationale are appended to the audit history.
+3. Atlas emits a candidate signal/evaluation tied to a source and timestamp.
+4. Fabric creates a versioned plan from explicit assumptions and labels whether the values are estimates, replay, or measurements.
+5. AgentOS executes a bounded DAG using that plan, records each verifier and any human gate, and produces hashed artifacts.
+6. Telemetry/outcome evidence creates a traceable candidate update or reopening without silently promoting a claim.
+7. A deterministic export creates a validated PR and regenerated site; a human reviews and merges it.
+8. The final repository commit links back to the original inputs, reviews, plan, run, artifacts, and CI checks.
+
+The loop is complete when every transition is inspectable and reversible through a new event, and every published factual claim can be traced to reviewed evidence. The loop is **not** complete merely because an agent run succeeded or an API returned HTTP 200.
