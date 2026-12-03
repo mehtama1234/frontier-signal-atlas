@@ -49,12 +49,34 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         raise HTTPException(422, "Invalid blueprint or failure target")
     if w.router_mode not in SUPPORTED_MODES:
         raise HTTPException(422, "Invalid router_mode")
+    max_verifier_steps = None
+    if w.blueprint_id == "roofline-plan-review":
+        if not isinstance(w.input_contract, dict) or w.source_text is not None:
+            raise HTTPException(422, "roofline-plan-review requires input_contract and does not accept source_text")
+        try:
+            payload_bytes = json.dumps(w.input_contract, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(422, "input_contract must be JSON serializable") from exc
+        if len(payload_bytes) > 1024 * 1024:
+            raise HTTPException(413, "input_contract exceeds the 1 MiB plan-review budget")
+        max_verifier_steps = w.max_verifier_steps or len(plan)
+    elif w.input_contract is not None or w.max_verifier_steps is not None:
+        raise HTTPException(422, "input_contract and max_verifier_steps are only supported by roofline-plan-review")
     id = str(uuid4())
-    db.add(
-        DepartmentRun(
-            id=id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running"
-        )
-    )
+    run = DepartmentRun(id=id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running")
+    if w.blueprint_id == "roofline-plan-review":
+        run.events = [{
+            "event_type": "budget_configured",
+            "budget": {
+                "max_verifier_steps": max_verifier_steps,
+                "max_wall_time_seconds_per_advance": 10,
+                "max_input_bytes": 1024 * 1024,
+                "provider_calls": 0,
+                "external_writes": 0,
+            },
+            "budget_mode": "deterministic_local_verifiers",
+        }]
+    db.add(run)
     db.flush()
     for i, (role, mode, gate) in enumerate(plan):
         db.add(
@@ -77,8 +99,10 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         w.inject_failure_on_node,
         source_text=w.source_text,
         router_mode=w.router_mode,
+        input_contract=w.input_contract,
+        max_verifier_steps=max_verifier_steps,
     )
-    return {"id": id, "status": "running"}
+    return {"id": id, "status": "running", "execution_authorized": False}
 
 
 @router.get("/telemetry")

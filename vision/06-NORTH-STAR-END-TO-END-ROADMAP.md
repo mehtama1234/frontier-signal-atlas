@@ -24,10 +24,11 @@ The current gap is **operational closure and evidence maturity**, not a missing 
 - Atlas has seeded research records, watchlist evaluation, Meaning Review records, and a review-ledger export endpoint.
 - Fabric has deterministic roofline, speculative, KL-guard, and cluster-plan calculations. The cluster response includes an AgentOS budget recommendation.
 - AgentOS has persistent-in-database DAG runs, verifier gates, a model router, a human meaning-review gate, and telemetry including watchlist audit events and shadow outcome records.
+- AgentOS now has a `roofline-plan-review` blueprint that accepts a MissionSpec, source-pinned EvidenceBundles, and a RooflineOS PlanBundle. Independent local verifiers recompute canonical digests, check candidate bounds, and require the plan to remain simulated, unselected, and non-executable. The path caps payload size at 1 MiB, verifier steps at five, active advance time at ten seconds, provider calls at zero, and external writes at zero. Verifier failures after launch retain the supplied payload in run history for inspection.
 - The studio exposes `/atlas`, `/fabric`, and `/agents`, with local E2E coverage intended to exercise the main workflows.
 - Static site generation and validation produce a reviewable GitHub Pages artifact from repository data.
 
-These are useful foundations. They do **not** yet establish that review exports reach Git through a safe PR workflow, that FabricOS budgets govern live AgentOS work, that automatic watchlist changes are based on observed real-world KPIs, or that model results were measured on physical hardware. Re-check these statements against code and tests when each phase starts; this document records the current handoff baseline, not a permanent certification.
+These are useful foundations. The new plan-review blueprint verifies a handoff; it does not yet enforce FabricOS resource budgets through the AgentOS model router, authorize deployment, or certify human identity. The repositories do **not** yet establish that review exports reach Git through a safe PR workflow, that automatic watchlist changes are based on observed real-world KPIs, or that model results were measured on physical hardware. Re-check these statements against code and tests when each phase starts; this document records the current handoff baseline, not a permanent certification.
 
 ## Product contract and invariants
 

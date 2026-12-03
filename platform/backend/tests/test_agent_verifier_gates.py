@@ -1,3 +1,48 @@
+import copy
+import hashlib
+import json
+from pathlib import Path
+
+
+def _roofline_plan_input():
+    root = Path(__file__).resolve().parents[3]
+    contracts = root / "contracts/platform/v1"
+    mission = json.loads((contracts / "examples/mission-spec.json").read_text())
+    evidence = json.loads((contracts / "examples/evidence-bundle.json").read_text())
+    mission["workload"] = {
+        "family": "serving",
+        "profile": {"profile_version": "rooflineos.serving.v1", "modality": "llm", "hardware_id": "h100_sxm_80gb", "model_params_b": 70, "num_devices": 8},
+        "task_evaluation_ref": "eval-suite:agent-task-v1",
+    }
+    mission["constraints"] = [
+        {"name": "ttft_ms", "operator": "lte", "value": 500, "unit": "ms"},
+        {"name": "tpot_ms", "operator": "lte", "value": 35, "unit": "ms"},
+    ]
+
+    def digest(value):
+        raw = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+    plan = json.loads((contracts / "examples/plan-bundle.json").read_text())
+    plan["mission_sha256"] = digest(mission)
+    plan["candidates"] = [
+        {
+            "candidate_id": f"candidate-{hid}",
+            "components": [{"kind": "simulated_serving_plan", "hardware_id": hid, "simulated_feasible": True}],
+            "assumptions": ["Synthetic workflow test; no hardware was run."],
+            "metrics": [{"metric": "hourly_fleet_cost", "unit": "USD/hour", "availability": "available", "value": 10.0, "evidence_class": "simulated", "unavailable_reason": None}],
+            "verification_plan": ["Run the declared task evaluation on an explicitly supported target."],
+            "deployment_ref": None,
+        }
+        for hid in ("h100_sxm_80gb", "b200_192gb")
+    ]
+    plan["extensions"] = {"rooflineos": {
+        "telemetry_mode": "simulated_physics_kernel", "claims_allowed": False,
+        "evidence_bundle_sha256": {evidence["id"]: digest(evidence)},
+    }}
+    return {"mission_spec": mission, "evidence_bundles": [evidence], "plan_bundle": plan}
+
+
 def test_retry_and_stream(client):
     path = "/api/v1/departments/runs"
     rid = client.post(
@@ -47,3 +92,53 @@ def test_failed_verifier_exhausts_local_retries(client, monkeypatch):
         "pending",
     ]
     assert state["nodes"][1]["retries"] == 1
+
+
+def test_roofline_plan_review_runs_independent_bounded_verifiers(client):
+    payload = _roofline_plan_input()
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review", "input_contract": payload,
+    })
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "completed"
+    assert run["total_tokens_used"] == run["tokens_saved_by_routing"] == 0
+    assert [node["gate_type"] for node in run["nodes"]] == [
+        "json_schema", "content_hashes", "resource_bounds", "safety_policy", "json_schema"
+    ]
+    summary = run["nodes"][-1]["output_json"]
+    assert summary["plan_review_state"] == "verifiers_passed_pending_human_decision"
+    assert summary["claims_allowed"] is False
+    assert summary["execution_authorized"] is False
+    budget = run["events"][0]["budget"]
+    assert budget["max_verifier_steps"] == 5
+    assert budget["provider_calls"] == budget["external_writes"] == 0
+
+
+def test_roofline_plan_review_rejects_digest_mismatch_and_records_failure(client):
+    payload = _roofline_plan_input()
+    payload["plan_bundle"]["extensions"]["rooflineos"]["evidence_bundle_sha256"]["fixture:evidence:one"] = "0" * 64
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review", "input_contract": payload,
+    })
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    assert run["nodes"][1]["status"] == "escalated"
+    assert "evidence digests do not match" in run["nodes"][1]["gate_log"]
+    assert run["nodes"][1]["output_json"]["plan_bundle"]["extensions"]["rooflineos"]["evidence_bundle_sha256"]["fixture:evidence:one"] == "0" * 64
+    assert run["nodes"][2]["status"] == "pending"
+
+
+def test_roofline_plan_review_budget_and_input_limits(client):
+    capped = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review", "input_contract": _roofline_plan_input(), "max_verifier_steps": 4,
+    })
+    run = client.get(f"/api/v1/departments/runs/{capped.json()['id']}").json()
+    assert run["status"] == "halted"
+    assert run["nodes"][-1]["status"] == "skipped"
+    assert run["events"][-1]["status"] == "skipped"
+
+    too_large = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review", "input_contract": {"padding": "x" * (1024 * 1024)},
+    })
+    assert too_large.status_code == 413

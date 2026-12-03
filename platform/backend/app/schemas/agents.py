@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Launch(BaseModel):
@@ -6,3 +6,5 @@ class Launch(BaseModel):
     inject_failure_on_node: str | None = None
     source_text: str | None = None
     router_mode: str = "local_replay"
+    input_contract: dict | None = None
+    max_verifier_steps: int | None = Field(default=None, ge=1, le=5)

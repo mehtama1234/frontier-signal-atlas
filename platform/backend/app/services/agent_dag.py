@@ -1,11 +1,16 @@
 import ast
+import json
 from datetime import datetime, timezone
+from functools import lru_cache
 import hashlib
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
+
+from jsonschema import Draft202012Validator, FormatChecker
 
 from sqlalchemy import select
 
@@ -47,7 +52,31 @@ PLANS = {
         ("pytest", "no_think", "shell_exit_0"),
         ("security_lint", "no_think", "ast_check"),
     ],
+    "roofline-plan-review": [
+        ("import_plan", "no_think", "json_schema"),
+        ("verify_plan_provenance", "no_think", "content_hashes"),
+        ("verify_plan_bounds", "no_think", "resource_bounds"),
+        ("verify_plan_policy", "no_think", "safety_policy"),
+        ("record_plan_verification", "no_think", "json_schema"),
+    ],
 }
+
+
+@lru_cache(maxsize=1)
+def _platform_contract_validator():
+    schema_path = Path(__file__).resolve().parents[4] / "contracts/platform/v1/schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema, format_checker=FormatChecker())
+
+
+def _validate_platform_contract(value: dict) -> None:
+    _platform_contract_validator().validate(value)
+
+
+def _canonical_digest(value: dict) -> str:
+    canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def nodes(db, id):
@@ -77,6 +106,101 @@ def event(db, r, n, status, log, **extra):
 
 
 def produce(db, role, prior):
+    if role == "import_plan":
+        payload = prior.get("_platform_input")
+        if not isinstance(payload, dict) or set(payload) != {"mission_spec", "evidence_bundles", "plan_bundle"}:
+            raise ValueError("Expected MissionSpec, EvidenceBundle list, and PlanBundle inputs")
+        mission = payload["mission_spec"]
+        evidence_bundles = payload["evidence_bundles"]
+        plan = payload["plan_bundle"]
+        if not isinstance(evidence_bundles, list) or not evidence_bundles:
+            raise ValueError("At least one EvidenceBundle is required")
+        for contract in [mission, *evidence_bundles, plan]:
+            if not isinstance(contract, dict):
+                raise ValueError("Every cross-repository input must be a contract object")
+            _validate_platform_contract(contract)
+        if mission["contract_type"] != "MissionSpec" or plan["contract_type"] != "PlanBundle":
+            raise ValueError("Expected MissionSpec and PlanBundle contract types")
+        if plan["producer"]["system"] not in {"rooflineos", "fabric"}:
+            raise ValueError("PlanBundle producer is not an allowed FabricOS/RooflineOS system")
+        bundles = {bundle["id"]: bundle for bundle in evidence_bundles}
+        if len(bundles) != len(evidence_bundles) or set(mission["evidence_bundle_refs"]) != set(bundles):
+            raise ValueError("EvidenceBundle IDs must uniquely and exactly match MissionSpec references")
+        return {
+            "mission_spec": mission,
+            "evidence_bundles": evidence_bundles,
+            "plan_bundle": plan,
+            "mission_sha256": _canonical_digest(mission),
+            "evidence_bundle_sha256": {key: _canonical_digest(bundles[key]) for key in sorted(bundles)},
+            "plan_sha256": _canonical_digest(plan),
+        }
+    if role == "verify_plan_provenance":
+        plan = prior.get("plan_bundle", {})
+        extension = (plan.get("extensions") or {}).get("rooflineos", {})
+        if plan.get("mission_ref") != prior.get("mission_spec", {}).get("id"):
+            raise ValueError("PlanBundle mission_ref does not match the supplied MissionSpec")
+        if plan.get("mission_sha256") != prior.get("mission_sha256"):
+            raise ValueError("PlanBundle MissionSpec digest does not match the supplied MissionSpec")
+        if extension.get("evidence_bundle_sha256") != prior.get("evidence_bundle_sha256"):
+            raise ValueError("PlanBundle evidence digests do not match the supplied EvidenceBundles")
+        return {**prior, "provenance_verifier": {"status": "passed", "method": "independent_canonical_sha256_recomputation"}}
+    if role == "verify_plan_bounds":
+        mission = prior.get("mission_spec", {})
+        plan = prior.get("plan_bundle", {})
+        candidates = plan.get("candidates", [])
+        profile = mission.get("workload", {}).get("profile", {})
+        if not 2 <= len(candidates) <= 10:
+            raise ValueError("PlanBundle must carry between 2 and 10 candidate plans")
+        if profile.get("num_devices", 1) > 512:
+            raise ValueError("MissionSpec exceeds the supported device-count bound of 512")
+        feasible = [
+            candidate for candidate in candidates
+            if any(component.get("simulated_feasible") is True for component in candidate.get("components", []))
+        ]
+        if len(feasible) < 2:
+            raise ValueError("At least two candidates must pass the declared simulated resource-fit gate")
+        for candidate in candidates:
+            for metric in candidate.get("metrics", []):
+                if metric.get("evidence_class") not in {"analytical", "simulated"}:
+                    raise ValueError("Plan verifier only accepts analytical or simulated candidate metrics")
+        return {**prior, "bounds_verifier": {"status": "passed", "candidate_count": len(candidates), "simulated_feasible_count": len(feasible)}}
+    if role == "verify_plan_policy":
+        mission = prior.get("mission_spec", {})
+        plan = prior.get("plan_bundle", {})
+        extension = (plan.get("extensions") or {}).get("rooflineos", {})
+        if mission.get("risk_class", "analysis") not in {"analysis", "sandbox_experiment"}:
+            raise ValueError("AgentOS review path only accepts analysis or sandbox plans")
+        if plan.get("selected_candidate_id") is not None or plan.get("approval_required") is not True:
+            raise ValueError("PlanBundle must remain unselected and require approval")
+        if extension.get("telemetry_mode") != "simulated_physics_kernel" or extension.get("claims_allowed") is not False:
+            raise ValueError("Simulated plans must remain explicitly simulated with claims_allowed=false")
+        if any(candidate.get("deployment_ref") is not None for candidate in plan.get("candidates", [])):
+            raise ValueError("This AgentOS workflow does not accept a deployable execution reference")
+        if mission.get("risk_class") == "sandbox_experiment" and not any(
+            claim.get("claims_allowed") is True
+            for bundle in prior.get("evidence_bundles", []) for claim in bundle.get("claims", [])
+        ):
+            raise ValueError("Sandbox plan review requires at least one reviewed evidence claim")
+        return {**prior, "policy_verifier": {"status": "passed", "execution_authorized": False, "claims_allowed": False}}
+    if role == "record_plan_verification":
+        return {
+            "mission_ref": prior["mission_spec"]["id"],
+            "plan_ref": prior["plan_bundle"]["id"],
+            "mission_sha256": prior["mission_sha256"],
+            "plan_sha256": prior["plan_sha256"],
+            "evidence_bundle_sha256": prior["evidence_bundle_sha256"],
+            "candidate_count": prior["bounds_verifier"]["candidate_count"],
+            "simulated_feasible_count": prior["bounds_verifier"]["simulated_feasible_count"],
+            "verifier_results": {
+                "provenance": prior["provenance_verifier"],
+                "bounds": prior["bounds_verifier"],
+                "policy": prior["policy_verifier"],
+            },
+            "plan_review_state": "verifiers_passed_pending_human_decision",
+            "claims_allowed": False,
+            "execution_authorized": False,
+            "telemetry_mode": "contract_validation_only",
+        }
     if role == "ingest":
         if prior.get("_live_source_text") is not None:
             source_text = str(prior["_live_source_text"])
@@ -296,18 +420,34 @@ def _emit_flywheel_alert(db, r, n, reason):
     db.commit()
 
 
-def advance(id, inject=None, source_text=None, router_mode="local_replay"):
+def advance(id, inject=None, source_text=None, router_mode="local_replay", input_contract=None, max_verifier_steps=None):
     with Session() as db:
         r = db.get(DepartmentRun, id)
-        prior = (
+        is_plan_review = r.blueprint_id == "roofline-plan-review"
+        if is_plan_review and max_verifier_steps is None:
+            budget_event = next((e for e in (r.events or []) if e.get("event_type") == "budget_configured"), {})
+            max_verifier_steps = budget_event.get("budget", {}).get("max_verifier_steps", len(PLANS[r.blueprint_id]))
+        prior = {"_platform_input": input_contract} if input_contract is not None else (
             {"_live_source_text": source_text, "_router_mode": router_mode}
-            if source_text is not None
-            else {}
+            if source_text is not None else {}
         )
+        advance_started = time.monotonic()
+        completed_verifier_steps = 0
         for n in nodes(db, id):
             if n.status == "passed":
                 prior = n.output_json
+                if is_plan_review:
+                    completed_verifier_steps += 1
                 continue
+            if is_plan_review and completed_verifier_steps >= max_verifier_steps:
+                r.status = "halted"
+                event(db, r, n, "skipped", "Verifier-step budget exhausted before this node")
+                return
+            if is_plan_review and time.monotonic() - advance_started >= 10:
+                r.status = "halted"
+                event(db, r, n, "escalated", "10-second per-advance wall-time budget exceeded")
+                _emit_flywheel_alert(db, r, n, "10-second per-advance wall-time budget exceeded")
+                return
             if n.gate_type == "human":
                 r.status = "halted"
                 n.output_json = prior
@@ -322,23 +462,30 @@ def advance(id, inject=None, source_text=None, router_mode="local_replay"):
                     output = produce(db, n.role, prior)
                     if not isinstance(output, dict) or not output:
                         raise ValueError("Expected a populated artifact")
+                    if is_plan_review and time.monotonic() - advance_started >= 10:
+                        raise ValueError("10-second per-advance wall-time budget exceeded")
                     # Deterministic routing budget estimates, not provider billing.
-                    cost = 256 if n.reasoning_mode == "think" else 64
+                    cost = 0 if is_plan_review else (256 if n.reasoning_mode == "think" else 64)
                     r.total_tokens_used += cost
-                    r.tokens_saved_by_routing += 256 - cost
-                    sim = speculative_simulate(
-                        SpeculativeWorkload(
-                            draft_model="0.5B",
-                            target_model="7B",
-                            output_tokens=cost,
-                            kv_prefix_share=0.5,
-                            precision="q4_k_m",
+                    r.tokens_saved_by_routing += 0 if is_plan_review else 256 - cost
+                    if is_plan_review:
+                        fabric_metrics = {"fabric_ms_saved": 0.0, "fabric_baseline_ms": 0.0, "fabric_speculative_ms": 0.0, "fabric_speedup": 1.0}
+                    else:
+                        sim = speculative_simulate(
+                            SpeculativeWorkload(
+                                draft_model="0.5B",
+                                target_model="7B",
+                                output_tokens=cost,
+                                kv_prefix_share=0.5,
+                                precision="q4_k_m",
+                            )
                         )
-                    )
-                    fabric_ms_saved = round(
-                        max(0.0, sim["baseline_total_ms"] - sim["speculative_total_ms"]),
-                        2,
-                    )
+                        fabric_metrics = {
+                            "fabric_ms_saved": round(max(0.0, sim["baseline_total_ms"] - sim["speculative_total_ms"]), 2),
+                            "fabric_baseline_ms": sim["baseline_total_ms"],
+                            "fabric_speculative_ms": sim["speculative_total_ms"],
+                            "fabric_speedup": sim["total_speedup"],
+                        }
                     n.output_json = prior = output
                     event(
                         db,
@@ -346,13 +493,14 @@ def advance(id, inject=None, source_text=None, router_mode="local_replay"):
                         n,
                         "passed",
                         "Artifact verified",
-                        fabric_ms_saved=fabric_ms_saved,
-                        fabric_baseline_ms=sim["baseline_total_ms"],
-                        fabric_speculative_ms=sim["speculative_total_ms"],
-                        fabric_speedup=sim["total_speedup"],
+                        **fabric_metrics,
                     )
+                    if is_plan_review:
+                        completed_verifier_steps += 1
                     break
                 except Exception as exc:
+                    if is_plan_review and not n.output_json:
+                        n.output_json = prior
                     if n.retries >= n.max_retries:
                         r.status = "halted"
                         event(db, r, n, "escalated", str(exc))
