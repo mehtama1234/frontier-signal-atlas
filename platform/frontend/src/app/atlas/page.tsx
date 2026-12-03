@@ -23,6 +23,16 @@ type Detail = Theme & {
   labs: Lab[];
 };
 type Row = Record<string, string>;
+type EvalResult = Row & {
+  evaluation?: {
+    signal_id: string;
+    previous_status: string;
+    status: string;
+    observed_metric: string;
+    evidence: string;
+    evaluated_at: string;
+  };
+};
 function Fields({ items }: { items: [string, string | undefined][] }) {
   return (
     <dl>
@@ -83,7 +93,16 @@ export default function Atlas() {
     [q, Q] = useState(""),
     [open, O] = useState(""),
     [edited, E] = useState<Record<string, string>>({}),
-    [err, F] = useState("");
+    [err, F] = useState(""),
+    [watchlistOverride, setWatchlistOverride] = useState<Row[] | null>(null),
+    [evalSignalId, setEvalSignalId] = useState(""),
+    [evalStatus, setEvalStatus] = useState<
+      "watching" | "confirmed" | "falsified" | "inconclusive"
+    >("watching"),
+    [observedMetric, setObservedMetric] = useState(""),
+    [evidence, setEvidence] = useState(""),
+    [evalBusy, setEvalBusy] = useState(false),
+    [lastEval, setLastEval] = useState<EvalResult["evaluation"] | null>(null);
   const all = useData<Theme[]>("/atlas/themes"),
     theme = useData<Theme[]>(
       "/atlas/themes?" + new URLSearchParams({ repo_id: repo, limit, q }),
@@ -95,6 +114,8 @@ export default function Atlas() {
           ? "?" + new URLSearchParams({ repo_id: repo, limit })
           : ""),
     );
+  const displayRows =
+    tab === "watchlist" && watchlistOverride ? watchlistOverride : rows.data;
   const names = [
     "Themes & 3-lens matrix",
     "Paper findings",
@@ -159,6 +180,132 @@ export default function Atlas() {
           </div>
         </section>
       )}
+      {tab === "watchlist" && (
+        <section className="panel">
+          <div className="row">
+            <h2>Watchlist signal evaluator</h2>
+            {lastEval && (
+              <span className="tag">
+                {lastEval.signal_id}: {words(lastEval.previous_status)} →{" "}
+                {words(lastEval.status)}
+              </span>
+            )}
+          </div>
+          <form
+            onSubmit={async (ev) => {
+              ev.preventDefault();
+              const targetId = evalSignalId || displayRows?.[0]?.id || "";
+              if (!targetId) return;
+              setEvalBusy(true);
+              F("");
+              try {
+                await request<EvalResult>("/atlas/watchlist/evaluate", "POST", {
+                  signal_id: targetId,
+                  status: evalStatus,
+                  observed_metric: observedMetric,
+                  evidence,
+                });
+                const refreshed = await request<Row[]>("/atlas/watchlist");
+                setWatchlistOverride(refreshed);
+                E((old) => {
+                  const next = { ...old };
+                  delete next[targetId];
+                  return next;
+                });
+                setLastEval({
+                  signal_id: targetId,
+                  previous_status:
+                    displayRows?.find((r) => r.id === targetId)?.status || "",
+                  status: evalStatus,
+                  observed_metric: observedMetric,
+                  evidence,
+                  evaluated_at: new Date().toISOString(),
+                });
+                setObservedMetric("");
+                setEvidence("");
+              } catch (e) {
+                F(String(e));
+              } finally {
+                setEvalBusy(false);
+              }
+            }}
+          >
+            <div className="columns">
+              <div>
+                <label>
+                  Signal
+                  <select
+                    aria-label="Evaluate signal"
+                    value={evalSignalId || displayRows?.[0]?.id || ""}
+                    onChange={(e) => setEvalSignalId(e.target.value)}
+                  >
+                    {(displayRows || []).map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.id} · {s.kpi || s.title || s.status}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Evaluation status
+                  <select
+                    aria-label="Evaluation status"
+                    value={evalStatus}
+                    onChange={(e) =>
+                      setEvalStatus(
+                        e.target.value as
+                          | "watching"
+                          | "confirmed"
+                          | "falsified"
+                          | "inconclusive",
+                      )
+                    }
+                  >
+                    {(
+                      [
+                        "watching",
+                        "confirmed",
+                        "falsified",
+                        "inconclusive",
+                      ] as const
+                    ).map((st) => (
+                      <option key={st} value={st}>
+                        {words(st)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <div>
+                <label>
+                  Observed metric
+                  <input
+                    aria-label="Observed metric"
+                    placeholder="e.g. 2.77 tok/step, 14.2% pass rate"
+                    value={observedMetric}
+                    onChange={(e) => setObservedMetric(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Evidence / citation
+                  <input
+                    aria-label="Evidence"
+                    placeholder="Source URL, run ID, or measurement note"
+                    value={evidence}
+                    onChange={(e) => setEvidence(e.target.value)}
+                  />
+                </label>
+              </div>
+            </div>
+            <button
+              className="primary"
+              disabled={evalBusy || !(evalSignalId || displayRows?.[0]?.id)}
+            >
+              {evalBusy ? "Evaluating…" : "Evaluate signal"}
+            </button>
+          </form>
+        </section>
+      )}
       <p className="error">{err || rows.error || theme.error}</p>
       <div className="grid">
         {tab === "themes"
@@ -182,7 +329,7 @@ export default function Atlas() {
                 <small>{t.repo_id}</small>
               </button>
             ))
-          : rows.data?.map((r) => (
+          : displayRows?.map((r) => (
               <section className="card" key={r.id}>
                 <div className="eyebrow">{r.lens || r.id}</div>
                 <h2>{r.title || r.kpi || r.claim_text}</h2>
@@ -238,6 +385,10 @@ export default function Atlas() {
                         "on_track",
                         "bull_confirmed",
                         "bear_disproved",
+                        "watching",
+                        "confirmed",
+                        "falsified",
+                        "inconclusive",
                       ].map((v) => (
                         <option key={v} value={v}>
                           {words(v)}
@@ -249,7 +400,7 @@ export default function Atlas() {
               </section>
             ))}
       </div>
-      {(tab === "themes" ? theme.data : rows.data)?.length === 0 && (
+      {(tab === "themes" ? theme.data : displayRows)?.length === 0 && (
         <p className="empty">No matching records.</p>
       )}
       {open && <PaperDrawer id={open} close={() => O("")} />}

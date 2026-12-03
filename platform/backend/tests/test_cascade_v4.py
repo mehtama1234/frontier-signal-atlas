@@ -126,3 +126,68 @@ def test_desk_replay_validates_and_replays(client):
         "insufficient": 19,
     }
     assert evidence["assessment"]["case_id"] == "F16-3"
+
+
+def test_published_v4_endpoint_idempotent(client):
+    first = client.post("/api/v1/decisions/extraction/published-v4")
+    assert first.status_code == 200
+    second = client.post("/api/v1/decisions/extraction/published-v4")
+    assert second.status_code == 200
+    body1 = first.json()
+    body2 = second.json()
+    assert body1["id"] == body2["id"]
+    assert body1["evidence"]["summary"]["policies"]["candidate"]["accepted"] == 59
+    assert body1["evidence"]["summary"]["policies"]["baseline"]["accepted"] == 57
+
+
+def test_heldout_corpus_and_adversarial_verifier_gate():
+    heldout_spec = importlib.util.spec_from_file_location(
+        "heldout_eval_v4", CASCADE_DIR / "heldout_eval.py"
+    )
+    heldout_mod = importlib.util.module_from_spec(heldout_spec)
+    assert heldout_spec.loader is not None
+    heldout_spec.loader.exec_module(heldout_mod)
+
+    corpus_data = heldout_mod.load_heldout_corpus()
+    v3_plan = json.loads(
+        (CASCADE_DIR.parent / "extraction-factorial-v3" / "preregistration.json").read_text(
+            encoding="utf8"
+        )
+    )
+    v3_files = {b["source"].split("/mml/")[-1] for b in v3_plan["corpus"]}
+    heldout_files = {b["source"].split("/mml/")[-1] for b in corpus_data["corpus"]}
+    assert len(heldout_files) == 4
+    assert v3_files.isdisjoint(heldout_files)
+    assert {b["repo"] for b in corpus_data["corpus"]} == {
+        "d2l-dive-into-deep-learning-concepts-research",
+        "jax-ml-scaling-book-concepts-research",
+        "stanford-cs329h-human-preferences-concepts-research",
+        "stanford-cs336-lm-from-scratch-concepts-research",
+    }
+
+    summary = heldout_mod.evaluate_heldout()
+    assert summary["briefs"] == 4
+    assert summary["total_cases"] == 12
+    assert summary["gold_escalations"] == 0
+
+    mod = _load_run_cascade()
+    gate = mod.VerifierGate
+    cs329h_brief = next(
+        b
+        for b in corpus_data["corpus"]
+        if b["repo"] == "stanford-cs329h-human-preferences-concepts-research"
+    )
+    pkt = {s["label"]: s["text"] for s in cs329h_brief["packet"]}
+    q_ans = cs329h_brief["questions"][0]["question"]
+    q_miss = cs329h_brief["questions"][2]["question"]
+
+    assert gate.evaluate(q_ans, "S99", pkt)[:2] == (True, "invalid_format")
+    assert gate.evaluate(q_ans, "ABSENT", pkt)[:2] == (True, "implausible_abstention")
+    assert gate.evaluate(q_ans, "S2", pkt)[:2] == (True, "zero_lexical_support")
+    assert gate.evaluate(q_ans, "S3", pkt)[:2] == (
+        True,
+        "stronger_alternative_in_packet",
+    )
+    assert gate.evaluate(q_ans, "S7", pkt)[:2] == (False, "supported_citation")
+    assert gate.evaluate(q_miss, "ABSENT", pkt)[:2] == (False, "abstention_plausible")
+

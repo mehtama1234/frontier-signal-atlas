@@ -71,12 +71,33 @@ def event(db, r, n, status, log):
 
 def produce(db, role, prior):
     if role == "ingest":
+        lab_keys = {
+            (lab.repo_id, lab.topic)
+            for lab in db.scalars(select(LabDefinition))
+        }
+        def _valid_theme(t):
+            mml = t.mml_json or {}
+            ev = mml.get("evidence") or {}
+            wl = mml.get("why_ladder") or {}
+            if not (ev.get("source_sha256") and ev.get("source") and t.deep_survey_md and wl.get("disproof_test")):
+                return False
+            if (t.repo_id, t.slug) not in lab_keys and (t.repo_id, t.title) not in lab_keys:
+                return False
+            root = (ROOT / t.repo_id).resolve()
+            path = (root / ev["source"]).resolve()
+            if not path.is_file() or not path.is_relative_to(root):
+                return False
+            data = path.read_bytes()
+            return ev["source_sha256"] in {
+                hashlib.sha256(b).hexdigest()
+                for b in (data, data.replace(b"\r\n", b"\n"))
+            }
+
         t = next(
             (
                 t
                 for t in db.scalars(select(ThemeRecord).order_by(ThemeRecord.id))
-                if (t.mml_json or {}).get("evidence", {}).get("source_sha256")
-                and t.deep_survey_md
+                if _valid_theme(t)
             ),
             None,
         )

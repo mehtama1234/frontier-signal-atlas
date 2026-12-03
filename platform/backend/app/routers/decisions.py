@@ -367,22 +367,27 @@ def packet(run):
     )
 
 
-def published_comparison():
+def _published_from_dir(directory: str, title: str):
     experiments = Path(os.environ.get("EXPERIMENTS_ROOT", Path(__file__).resolve().parents[3] / "experiments"))
-    for directory, title in (("extraction-factorial-v3", "60-question factorial comparison"),
-                             ("extraction-span-v2", "6-question held-out comparison")):
-        path = experiments / directory / "desk-replay.json"
-        if path.is_file():
-            data = path.read_bytes()
-            digest = sha256(data).hexdigest()
-            run_id = str(uuid5(NAMESPACE_URL, f"signal-desk/published/{directory}/{digest}"))
-            return dict(id=run_id, title=title), data
+    path = experiments / directory / "desk-replay.json"
+    if path.is_file():
+        data = path.read_bytes()
+        digest = sha256(data).hexdigest()
+        run_id = str(uuid5(NAMESPACE_URL, f"signal-desk/published/{directory}/{digest}"))
+        return dict(id=run_id, title=title), data
     return None, None
 
 
-@router.post("/published")
-def open_published(db=Depends(session)):
-    info, data = published_comparison()
+def published_comparison():
+    for directory, title in (("extraction-factorial-v3", "60-question factorial comparison"),
+                             ("extraction-span-v2", "6-question held-out comparison")):
+        info, data = _published_from_dir(directory, title)
+        if info is not None:
+            return info, data
+    return None, None
+
+
+def _open_published_replay(info, data, db):
     if info is None:
         raise HTTPException(404, "No published comparison is installed.")
     run_id = info["id"]
@@ -397,6 +402,20 @@ def open_published(db=Depends(session)):
         if saved is None:
             raise
         return packet(saved)
+
+
+@router.post("/published")
+def open_published(db=Depends(session)):
+    info, data = published_comparison()
+    return _open_published_replay(info, data, db)
+
+
+@router.post("/published-v4")
+def open_published_v4(db=Depends(session)):
+    info, data = _published_from_dir(
+        "extraction-cascade-v4", "60-question verified cascade v4 comparison"
+    )
+    return _open_published_replay(info, data, db)
 
 
 @router.get("")

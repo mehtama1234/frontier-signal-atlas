@@ -1,0 +1,295 @@
+{
+  "version": 4,
+  "kind": "heldout_fresh_corpus",
+  "description": "12 fresh held-out cases across 4 unused commit-pinned concept briefs (4 routine, 4 qualified, 4 missing).",
+  "corpus": [
+    {
+      "repo": "d2l-dive-into-deep-learning-concepts-research",
+      "commit": "b58695c6f0f0af0ccd521aac8d665683fd140b88",
+      "source": "https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/b58695c6f0f0af0ccd521aac8d665683fd140b88/mml/attention-kv-cache-and-transformers.md",
+      "file_sha256": "801e9ac78a5768f01ea672ffbdd33d9c418818bd78f4cb031dab164d726c2c45",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 15,
+          "text": "5. **What would disprove it:** Profile autoregressive decode latency across context lengths from 512 to 32768 tokens under MHA, GQA, and MLA on fixed HBM bandwidth; if cutting KV-cache bytes moved per token did not raise decode tokens/sec proportionally in the memory-bound regime, this explanation would be falsified."
+        },
+        {
+          "label": "S2",
+          "line": 11,
+          "text": "1. **What changed:** FlashAttention-3/4 tiles attention inside fast on-chip SRAM with asynchronous pipelining, while Multi-head Latent Attention (MLA) and sparse MoE shrink KV-cache bytes and active weights per token."
+        },
+        {
+          "label": "S3",
+          "line": 12,
+          "text": "2. **Why it helps:** Keeping score tiles on-chip eliminates writing and re-reading quadratic attention matrices from slow HBM, while compressing keys and values into a low-rank latent vector and activating only a small subset of experts (37B of 671B in DeepSeek-V3) cuts the bytes moved per generated token."
+        },
+        {
+          "label": "S4",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** Once KV-cache compression and batching push arithmetic intensity above the GPU roofline ridge point, compute FLOPs—not memory movement—becomes the bottleneck again."
+        },
+        {
+          "label": "S5",
+          "line": 13,
+          "text": "3. **Why that matters:** It directly relieves the memory-bandwidth waiting wall that leaves GPU tensor cores idle during long-context training and autoregressive decoding."
+        },
+        {
+          "label": "S6",
+          "line": 18,
+          "text": "- **Familiar situation:** A legal clerk drafting one sentence at a time who must wheel every prior binder from the basement archive up a single elevator for each new sentence, unless the binders are condensed into a slim index."
+        },
+        {
+          "label": "S7",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Unlike paper binders, GPU hardware can overlap data fetching with arithmetic asynchronously across warp groups, and low-rank latent projections can be mathematically absorbed into query weight matrices."
+        },
+        {
+          "label": "S8",
+          "line": 8,
+          "text": "Every time a model writes one new word, it must re-read its saved notes for every earlier word from a distant shelf. Hauling those notes down a narrow hallway takes far longer than doing the math on the desk. Shrinking notes into a compact bundle or keeping work on the desk speeds up replies, unless the conversation is tiny and math dominates."
+        }
+      ],
+      "questions": [
+        {
+          "id": "H01-1",
+          "kind": "routine",
+          "question": "How many active experts out of total parameters does DeepSeek-V3 activate per token?",
+          "sufficient_labels": [
+            "S3"
+          ]
+        },
+        {
+          "id": "H01-2",
+          "kind": "qualified",
+          "question": "When does compute FLOPs rather than memory movement become the bottleneck again?",
+          "sufficient_labels": [
+            "S4"
+          ]
+        },
+        {
+          "id": "H01-3",
+          "kind": "missing",
+          "question": "What exact HBM bandwidth in TB/s did our internal cluster achieve during decode profiling?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "repo": "jax-ml-scaling-book-concepts-research",
+      "commit": "c6367f97f7525c26991349b961daf2db3bfb4136",
+      "source": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/c6367f97f7525c26991349b961daf2db3bfb4136/mml/gpu-5d-parallelism-and-expert-routing.md",
+      "file_sha256": "904880cafe28e11d607e0f90eaa3d1dea69538cf8a5415829da3fc8eea4c4319",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 12,
+          "text": "2. **Why it helps:** Keeping whole experts intact on separate GPUs preserves wide Tensor Core matmuls while AllToAll routes only active tokens across fast intra-node NVLink lanes, and explicit load balancing prevents one overloaded GPU from dictating the entire synchronous step time."
+        },
+        {
+          "label": "S2",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Unlike fixed human clinics, MoE routers are learned neural layers whose routing bias can be nudged every step without changing token semantics or dropping active experts."
+        },
+        {
+          "label": "S3",
+          "line": 8,
+          "text": "In a sparse model, each GPU hosts a different specialist and a fast mailroom ships every token to its chosen specialist. If a sudden crowd floods one popular specialist, every other GPU finishes early and must wait at the finish line. Keeping routing in balance prevents stalls, unless the crowd fits inside a single fast node."
+        },
+        {
+          "label": "S4",
+          "line": 15,
+          "text": "5. **What would disprove it:** Simulate an 8-GPU Expert Parallel layer routing 8,192 tokens under balanced load (1,024/GPU) versus skewed load (one hot expert receiving 3,584 tokens); if synchronous step time tracked average tokens per GPU rather than the hottest GPU plus AllToAll transfer time, this explanation would be falsified."
+        },
+        {
+          "label": "S5",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If an MoE model has very few total experts or runs on a single node with abundant HBM, replicating experts avoids AllToAll traffic altogether."
+        },
+        {
+          "label": "S6",
+          "line": 11,
+          "text": "1. **What changed:** 5D parallelism adds Expert Parallelism (EP) via AllToAll dispatch/combine collectives paired with load-balancing penalties or auxiliary-loss-free bias routing (DeepSeek-V3)."
+        },
+        {
+          "label": "S7",
+          "line": 18,
+          "text": "- **Familiar situation:** A hospital triage desk that routes 60% of patients to one clinic room while seven other rooms sit idle, forcing the whole ambulance crew to wait for the single overloaded room."
+        },
+        {
+          "label": "S8",
+          "line": 13,
+          "text": "3. **Why that matters:** It removes the MoE straggler and AllToAll dispatch bottleneck that otherwise erases the theoretical FLOP savings of sparse models."
+        }
+      ],
+      "questions": [
+        {
+          "id": "H02-1",
+          "kind": "routine",
+          "question": "Which two routing mechanisms does 5D parallelism pair with Expert Parallelism AllToAll collectives?",
+          "sufficient_labels": [
+            "S6"
+          ]
+        },
+        {
+          "id": "H02-2",
+          "kind": "qualified",
+          "question": "Under what deployment condition does replicating experts avoid AllToAll traffic altogether?",
+          "sufficient_labels": [
+            "S5"
+          ]
+        },
+        {
+          "id": "H02-3",
+          "kind": "missing",
+          "question": "How many seconds of step-time jitter did our production MoE job experience last Tuesday?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "repo": "stanford-cs329h-human-preferences-concepts-research",
+      "commit": "456f6c362e49e82e85ceffd30dac0641efaee3ea",
+      "source": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/456f6c362e49e82e85ceffd30dac0641efaee3ea/mml/direct-alignment-dpo-vs-online-rl.md",
+      "file_sha256": "6cfe24ac1f7c5800f2d17c083b3d78cfc84d63c1474f5c6cd39a7b57847a0a07",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 11,
+          "text": "1. **What changed:** Online RL (PPO/GRPO) and iterative Rejection Sampling generate fresh on-policy rollouts each round, whereas offline DPO optimizes a fixed dataset of pre-collected winner/loser pairs."
+        },
+        {
+          "label": "S2",
+          "line": 18,
+          "text": "- **Familiar situation:** A spam filter trained only on last year's saved spam emails easily beats old examples while missing new scam templates that spammers invent after the filter deploys."
+        },
+        {
+          "label": "S3",
+          "line": 13,
+          "text": "3. **Why that matters:** It overcomes the finite-sample offline support limit where optimizing margins on old data leaks probability mass onto unpenalized out-of-distribution errors."
+        },
+        {
+          "label": "S4",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** When the KL budget is very tight (tiny step away from the reference model) and the saved dataset was sampled from the exact same checkpoint, offline DPO stays nearly on-policy and performs close to online RL."
+        },
+        {
+          "label": "S5",
+          "line": 8,
+          "text": "Offline preference training only scores old saved answer pairs, so a model can widen the margin between them while pushing both downward and letting probability drift onto unseen mistakes. Generating fresh answers from the updated model and scoring them immediately gives live feedback on whatever errors appear today. Offline training works well only when the model barely moves away from the saved dataset."
+        },
+        {
+          "label": "S6",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** In spam filtering an external adversary invents new scams, whereas in offline DPO the model's own gradient updates shift probability mass onto unpenalized tokens (likelihood displacement)."
+        },
+        {
+          "label": "S7",
+          "line": 12,
+          "text": "2. **Why it helps:** Scoring fresh samples from the current policy directly penalizes newly invented failure modes (closing the off-support likelihood-displacement leak), whereas fixed offline pairs only constrain relative margins on stale completions."
+        },
+        {
+          "label": "S8",
+          "line": 15,
+          "text": "5. **What would disprove it:** Track winner-vs-loser log-probability margin alongside probability mass on an unseen off-support garbage action under pure offline DPO versus on-policy feedback; if offline DPO could not raise the winner-loser margin while leaking probability onto unseen garbage, this explanation would be falsified."
+        }
+      ],
+      "questions": [
+        {
+          "id": "H03-1",
+          "kind": "routine",
+          "question": "What is the off-support failure mode where scoring fresh samples from the current policy helps?",
+          "sufficient_labels": [
+            "S7"
+          ]
+        },
+        {
+          "id": "H03-2",
+          "kind": "qualified",
+          "question": "When does offline DPO stay nearly on-policy and perform close to online RL?",
+          "sufficient_labels": [
+            "S4"
+          ]
+        },
+        {
+          "id": "H03-3",
+          "kind": "missing",
+          "question": "What KL penalty coefficient beta gave the lowest win-rate variance in our internal DPO sweep?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
+      "commit": "6f0586fbdf077c118df71527e6cb1c2efe46a8e7",
+      "source": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/6f0586fbdf077c118df71527e6cb1c2efe46a8e7/mml/smol-ablation-first-design-and-eval-signal.md",
+      "file_sha256": "6e4bf5e374d0709e47df2d699ba434c4038dbc4e55d421d196f9a99f71dcf53a",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 13,
+          "text": "3. **Why that matters:** It prevents false-positive or false-negative engineering bets before spending millions of GPU-hours on a flagship training marathon."
+        },
+        {
+          "label": "S2",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** Some emergent capabilities (like long-horizon tool use) only appear at larger scale, so small-pilot loss cannot replace full-scale validation of post-training behaviors."
+        },
+        {
+          "label": "S3",
+          "line": 11,
+          "text": "1. **What changed:** Ablation-first pretraining tests one variable at a time on a 1B/30B-100B proxy run using continuous held-out log-loss / bits-per-byte and early-emerging tasks instead of noisy chance-level benchmarks."
+        },
+        {
+          "label": "S4",
+          "line": 18,
+          "text": "- **Familiar situation:** A bakery testing two yeast recipes by measuring exact dough rise in millimeters instead of only checking whether loaves win first prize at a state fair."
+        },
+        {
+          "label": "S5",
+          "line": 12,
+          "text": "2. **Why it helps:** Continuous negative log-likelihood extracts smooth signal from every token instead of binary coin-flip pass/fail jumps near 25% chance, slashing measurement variance so genuine 1-2% data or architecture gains stand out cleanly."
+        },
+        {
+          "label": "S6",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Dough rise maps monotonically to loaf volume, whereas lower validation cross-entropy on one domain can occasionally trade off against another domain unless stratified across web, code, and math slices."
+        },
+        {
+          "label": "S7",
+          "line": 8,
+          "text": "On a hard multiple-choice quiz, a small pilot model mostly has to guess, so random luck drowns out real gains in noise. Tracking smooth prediction error across clean held-out text against one frozen baseline reveals true progress early. Hard quizzes only become reliable once the model grows well past random guessing."
+        },
+        {
+          "label": "S8",
+          "line": 15,
+          "text": "5. **What would disprove it:** Compare statistical power (t-statistic) to detect a true 2% quality improvement across 500 questions near 25% chance versus continuous cross-entropy loss across 500 held-out passages; if the discrete chance-level quiz had higher power than continuous log-loss, this explanation would be falsified."
+        }
+      ],
+      "questions": [
+        {
+          "id": "H04-1",
+          "kind": "routine",
+          "question": "Why does continuous negative log-likelihood slash measurement variance compared to binary pass/fail jumps?",
+          "sufficient_labels": [
+            "S5"
+          ]
+        },
+        {
+          "id": "H04-2",
+          "kind": "qualified",
+          "question": "Which emergent capabilities cannot be replaced by small-pilot loss alone?",
+          "sufficient_labels": [
+            "S2"
+          ]
+        },
+        {
+          "id": "H04-3",
+          "kind": "missing",
+          "question": "How many GPU-hours did our team budget for the 1B proxy ablation suite in Q3?",
+          "sufficient_labels": []
+        }
+      ]
+    }
+  ]
+}

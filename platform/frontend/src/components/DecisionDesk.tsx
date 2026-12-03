@@ -224,12 +224,26 @@ export default function DecisionDesk() {
         less per accepted brief while preserving the qualifications in each
         source.
       </p>
-      {desk?.published && desk.published.id !== run?.id && (
-        <button disabled={busy} onClick={()=>perform(async()=>{
-          const opened = await request<Run>(url + "/published", "POST", {});
-          await load(); select(opened);
-        })}>Open published {desk.published.title}</button>
-      )}
+      <div className="row" style={{ gap: "10px", flexWrap: "wrap", justifyContent: "flex-start", marginBottom: "14px" }}>
+        {desk?.published && desk.published.id !== run?.id && (
+          <button disabled={busy} onClick={()=>perform(async()=>{
+            const opened = await request<Run>(url + "/published", "POST", {});
+            await load(); select(opened);
+          })}>Open published {desk.published.title}</button>
+        )}
+        <button
+          disabled={busy}
+          onClick={() =>
+            perform(async () => {
+              const opened = await request<Run>(url + "/published-v4", "POST", {});
+              await load();
+              select(opened);
+            })
+          }
+        >
+          Load Cascade v4
+        </button>
+      </div>
       {e?.assessment && (
         <section className="panel">
           <div className="eyebrow">Experiment recommendation</div>

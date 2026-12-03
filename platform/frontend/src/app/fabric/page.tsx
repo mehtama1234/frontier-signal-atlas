@@ -19,6 +19,28 @@ type Curve = {
   trigger_stop_d: number | null;
   status: string;
 };
+type SpecSim = {
+  simulation_mode: string;
+  hardware_execution: boolean;
+  draft_model: "0.5B" | "1.5B";
+  target_model: "7B";
+  draft_k: number;
+  acceptance_alpha: number;
+  prompt_tokens: number;
+  output_tokens: number;
+  kv_prefix_share: number;
+  precision: string;
+  expected_tokens_per_step: number;
+  speculative_rounds: number;
+  baseline_total_ms: number;
+  speculative_prefill_ms: number;
+  speculative_decode_ms: number;
+  speculative_total_ms: number;
+  total_speedup: number;
+  decode_speedup: number;
+  effective_tokens_per_sec: number;
+  regime: string;
+};
 function Range({
   label,
   v,
@@ -149,7 +171,13 @@ export default function Fabric() {
     [eagle, E] = useState(true),
     [beta, B] = useState(0.55),
     [distance, T] = useState(6),
-    [noise, N] = useState(0);
+    [noise, N] = useState(0),
+    [draftModel, setDraftModel] = useState<"0.5B" | "1.5B">("0.5B"),
+    [draftK, setDraftK] = useState(4),
+    [acceptanceRate, setAcceptanceRate] = useState(0.7),
+    [promptTokens, setPromptTokens] = useState(508),
+    [outputTokens, setOutputTokens] = useState(128),
+    [kvPrefixShare, setKvPrefixShare] = useState(0.5);
   const roof = useData<Roof>("/fabric/roofline/simulate", {
       batch_size: batch,
       seq_len: seq,
@@ -162,8 +190,28 @@ export default function Fabric() {
       beta,
       kl_steps: Array.from({ length: 61 }, (_, i) => (distance * i) / 60),
       reward_noise: noise,
+    }),
+    spec = useData<SpecSim>("/fabric/speculative/simulate", {
+      draft_model: draftModel,
+      target_model: "7B",
+      draft_k: draftK,
+      acceptance_alpha: acceptanceRate,
+      prompt_tokens: promptTokens,
+      output_tokens: outputTokens,
+      kv_prefix_share: kvPrefixShare,
+    }),
+    specAlt = useData<SpecSim>("/fabric/speculative/simulate", {
+      draft_model: draftModel === "0.5B" ? "1.5B" : "0.5B",
+      target_model: "7B",
+      draft_k: draftK,
+      acceptance_alpha: acceptanceRate,
+      prompt_tokens: promptTokens,
+      output_tokens: outputTokens,
+      kv_prefix_share: kvPrefixShare,
     });
   const r = roof.data;
+  const sp = spec.data;
+  const spAlt = specAlt.data;
   return (
     <>
       <div className="eyebrow">FabricOS</div>
@@ -296,7 +344,96 @@ export default function Fabric() {
           </div>
         </div>
       </section>
-      <p className="error">{roof.error || curve.error}</p>
+      <section className="panel">
+        <div className="row">
+          <h2>Speculative decoding (0.5B→7B vs 1.5B→7B)</h2>
+          <span className="tag">{words(sp?.regime || "Calculating")}</span>
+        </div>
+        <div className="columns">
+          <div>
+            <div className="pills">
+              <small>Draft model</small>
+              {(["0.5B", "1.5B"] as const).map((m) => (
+                <button
+                  key={m}
+                  onClick={() => setDraftModel(m)}
+                  className={draftModel === m ? "sel" : ""}
+                >
+                  {m}→7B
+                </button>
+              ))}
+            </div>
+            <Range
+              label="Draft steps k"
+              v={draftK}
+              set={setDraftK}
+              min={1}
+              max={16}
+              step={1}
+            />
+            <Range
+              label="Acceptance rate α"
+              v={acceptanceRate}
+              set={setAcceptanceRate}
+              min={0}
+              max={0.95}
+              step={0.05}
+            />
+            <Range
+              label="Prompt tokens"
+              v={promptTokens}
+              set={setPromptTokens}
+              min={64}
+              max={8192}
+              step={64}
+            />
+            <Range
+              label="Output tokens"
+              v={outputTokens}
+              set={setOutputTokens}
+              min={1}
+              max={1024}
+              step={1}
+            />
+            <Range
+              label="KV prefix share"
+              v={kvPrefixShare}
+              set={setKvPrefixShare}
+              min={0}
+              max={0.95}
+              step={0.05}
+            />
+          </div>
+          <div style={{ flex: 1.4 }}>
+            <div className="kpis">
+              {(
+                [
+                  ["Decode speedup", sp ? `${sp.decode_speedup.toFixed(2)}×` : "—"],
+                  ["Total speedup", sp ? `${sp.total_speedup.toFixed(2)}×` : "—"],
+                  [
+                    "Expected tokens / step",
+                    sp ? sp.expected_tokens_per_step.toFixed(2) : "—",
+                  ],
+                  ["Total (ms)", sp ? sp.speculative_total_ms.toFixed(1) : "—"],
+                ] as const
+              ).map(([k, v]) => (
+                <div className="card" key={k}>
+                  <small>{k}</small>
+                  <div className="metric">{v}</div>
+                </div>
+              ))}
+            </div>
+            <small>
+              {sp && spAlt
+                ? `${draftModel}→7B: ${sp.total_speedup.toFixed(2)}× (${sp.speculative_total_ms.toFixed(1)} ms) vs ${spAlt.draft_model}→7B: ${spAlt.total_speedup.toFixed(2)}× (${spAlt.speculative_total_ms.toFixed(1)} ms) · baseline 7B: ${sp.baseline_total_ms.toFixed(1)} ms · deterministic v3-calibrated`
+                : "Deterministic v3-calibrated speculative decoding simulator"}
+            </small>
+          </div>
+        </div>
+      </section>
+      <p className="error">
+        {roof.error || curve.error || spec.error || specAlt.error}
+      </p>
     </>
   );
 }
