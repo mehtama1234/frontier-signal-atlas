@@ -327,14 +327,13 @@ def export_review_ledger(
     write_disk: bool = False,
     db=Depends(session),
 ):
-    effective_output_path = (
-        body.output_path
-        if body is not None and body.output_path is not None
-        else output_path
-    )
-    effective_write_disk = (
-        body.write_disk if body is not None else False
-    ) or write_disk
+    requested_path = body.output_path if body is not None and body.output_path is not None else output_path
+    requested_write = (body.write_disk if body is not None else False) or write_disk
+    if requested_path is not None or requested_write:
+        raise HTTPException(
+            409,
+            "HTTP ledger export is read-only; materialize a reviewed proposal through the local Git workflow.",
+        )
 
     rows = db.scalars(
         select(MeaningReviewRecord).order_by(MeaningReviewRecord.created_at.asc())
@@ -367,18 +366,6 @@ def export_review_ledger(
     errors = _validate_ledger_payload(payload)
     if errors:
         raise HTTPException(422, f"Invalid review ledger export: {'; '.join(errors)}")
-
-    if effective_write_disk:
-        if not effective_output_path or not effective_output_path.strip():
-            raise HTTPException(
-                400, "Explicit output_path is required when write_disk=True."
-            )
-        target = Path(effective_output_path)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(
-            json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
 
     return payload
 

@@ -53,7 +53,7 @@ def _write_synthetic_theme_repo(root: Path) -> str:
     return "synthetic-ledger-repo:synthetic-ledger-theme"
 
 
-def test_export_ledger_serializes_validates_and_writes_only_explicit_path(
+def test_export_ledger_returns_deterministic_proposal_without_api_filesystem_writes(
     client, tmp_path, monkeypatch
 ):
     tracked_ledger = REPO_ROOT / "data" / "review-ledger.json"
@@ -85,6 +85,7 @@ def test_export_ledger_serializes_validates_and_writes_only_explicit_path(
     res_default = client.post("/api/v1/atlas/reviews/export-ledger")
     assert res_default.status_code == 200
     payload = res_default.json()
+    assert client.post("/api/v1/atlas/reviews/export-ledger").json() == payload
     assert payload["version"] == "1.0"
     assert payload["policy"]["revisit_days"] == {
         "strong": 45,
@@ -95,29 +96,31 @@ def test_export_ledger_serializes_validates_and_writes_only_explicit_path(
     assert [e["decision"] for e in payload["entries"]] == ["accept", "revise", "reject"]
     assert tracked_ledger.read_text(encoding="utf-8") == tracked_before
 
-    # write_disk=True without explicit output_path is rejected
+    # The API process never writes arbitrary paths, even when explicitly asked.
     res_missing_path = client.post(
         "/api/v1/atlas/reviews/export-ledger",
         json={"write_disk": True},
     )
-    assert res_missing_path.status_code == 400
+    assert res_missing_path.status_code == 409
 
-    # output_path without write_disk=True does not write to disk
+    # Supplying a path is also rejected to keep file writes in the local Git workflow.
     out_file = tmp_path / "exports" / "review-ledger.json"
     res_no_write = client.post(
         "/api/v1/atlas/reviews/export-ledger",
         json={"output_path": str(out_file), "write_disk": False},
     )
-    assert res_no_write.status_code == 200
+    assert res_no_write.status_code == 409
     assert not out_file.exists()
 
-    # write_disk=True + explicit tmp_path writes and passes scripts/review_ledger.py validate
+    # A local operator can materialize the returned proposal, then run the repository validator.
+    assert res_default.status_code == 200
     res_write = client.post(
         "/api/v1/atlas/reviews/export-ledger",
         json={"output_path": str(out_file), "write_disk": True},
     )
-    assert res_write.status_code == 200
-    assert out_file.exists()
+    assert res_write.status_code == 409
+    out_file.parent.mkdir(parents=True)
+    out_file.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     assert json.loads(out_file.read_text(encoding="utf-8")) == payload
     assert tracked_ledger.read_text(encoding="utf-8") == tracked_before
 
