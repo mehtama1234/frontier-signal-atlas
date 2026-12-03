@@ -4,7 +4,7 @@
 
 ## Contract chain
 
-1. **EvidenceBundle** — source identity, revision, SHA-256, inspection scope, claims, counterevidence, fundamental limits, disproof tests, and review gate.
+1. **EvidenceBundle** — source identity, revision plus optional `revision_kind` (`git_commit`, `tag`, `content_hash`, `worktree`, or `unknown`), SHA-256, inspection scope, claims, counterevidence, fundamental limits, disproof tests, and review gate. `revision_kind: unknown` must stay explicit when the ingest commit was not retained; the content hash proves byte identity only.
 2. **MissionSpec** — user outcome, supported workload family, evaluation context, evidence links, and explicit constraints.
 3. **PlanBundle** — one or more candidate plans, assumptions, evidence-classified metrics, and verification steps. Keep alternatives visible.
 4. **ExperimentRun** — immutable links to mission and plan, execution mode, budget, verifier results, output hashes, and observations.

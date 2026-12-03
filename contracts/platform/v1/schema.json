@@ -50,6 +50,7 @@
         "source_id": { "$ref": "#/$defs/id" },
         "repository": { "type": "string", "minLength": 1, "maxLength": 300 },
         "revision": { "$ref": "#/$defs/revision" },
+        "revision_kind": { "enum": ["git_commit", "tag", "content_hash", "worktree", "unknown"] },
         "source_ref": { "type": "string", "minLength": 1, "maxLength": 2000, "description": "Repository path, URL, or explicitly named fixture reference." },
         "sha256": { "$ref": "#/$defs/sha256" },
         "inspection_scope": { "enum": ["complete_source_read", "selected_sections_read", "metadata_only", "synthetic_fixture"] },
@@ -122,7 +123,7 @@
         },
         {
           "if": { "properties": { "availability": { "const": "unavailable" } }, "required": ["availability"] },
-          "then": { "required": ["value", "unavailable_reason"], "properties": { "value": { "type": "null" }, "unavailable_reason": { "type": "string", "minLength": 1 }, "evidence_class": { "const": "unavailable" } }, "required": ["evidence_class"] }
+          "then": { "required": ["value", "unavailable_reason", "evidence_class"], "properties": { "value": { "type": "null" }, "unavailable_reason": { "type": "string", "minLength": 1 }, "evidence_class": { "const": "unavailable" } } }
         },
         {
           "if": { "properties": { "evidence_class": { "const": "measured" } }, "required": ["evidence_class"] },
@@ -231,7 +232,7 @@
             "mission_ref": { "$ref": "#/$defs/id" },
             "plan_ref": { "$ref": "#/$defs/id" },
             "status": { "enum": ["queued", "running", "passed", "failed", "aborted", "escalated"] },
-            "environment": { "type": "object", "required": ["mode"], "properties": { "mode": { "enum": ["deterministic_simulation", "replay", "sandbox", "external_observation", "staged_operation"] }, "host": { "type": ["object", "null"], "additionalProperties": true } }, "additionalProperties": false },
+            "environment": { "type": "object", "required": ["mode"], "properties": { "mode": { "enum": ["deterministic_simulation", "in_process_proxy", "replay", "sandbox", "external_observation", "staged_operation"] }, "host": { "type": ["object", "null"], "additionalProperties": true } }, "additionalProperties": false },
             "budgets": { "type": "object", "required": ["wall_time_seconds"], "properties": { "wall_time_seconds": { "type": "number", "exclusiveMinimum": 0 }, "tokens": { "type": ["integer", "null"], "minimum": 0 }, "tool_calls": { "type": ["integer", "null"], "minimum": 0 }, "cost_usd": { "type": ["number", "null"], "minimum": 0 } }, "additionalProperties": false },
             "verifiers": { "type": "array", "items": { "type": "object", "required": ["name", "status"], "properties": { "name": { "type": "string", "minLength": 1 }, "status": { "enum": ["passed", "failed", "skipped", "needs_human"] }, "result_ref": { "type": ["string", "null"] } }, "additionalProperties": false } },
             "artifacts": { "type": "array", "items": { "type": "object", "required": ["artifact_id", "sha256"], "properties": { "artifact_id": { "$ref": "#/$defs/id" }, "sha256": { "$ref": "#/$defs/sha256" }, "media_type": { "type": ["string", "null"] } }, "additionalProperties": false } },

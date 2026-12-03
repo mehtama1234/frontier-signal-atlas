@@ -53,6 +53,16 @@ def test_measured_metric_requires_pinned_evidence_and_unknown_metric_is_explicit
     unknown["unavailable_reason"] = "No target workload was run."
     assert not list(VALIDATOR.iter_errors({**plan, "candidates": [{**plan["candidates"][0], "metrics": [unknown]}]}))
 
+    malformed_unknown = copy.deepcopy(unknown)
+    del malformed_unknown["evidence_class"]
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate({**plan, "candidates": [{**plan["candidates"][0], "metrics": [malformed_unknown]}]})
+
+    missing_value = copy.deepcopy(unknown)
+    del missing_value["value"]
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate({**plan, "candidates": [{**plan["candidates"][0], "metrics": [missing_value]}]})
+
 
 def test_proceed_receipt_requires_human_approval_and_cannot_publish_claim() -> None:
     receipt = json.loads((CONTRACTS / "examples" / "decision-receipt.json").read_text())

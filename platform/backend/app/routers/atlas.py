@@ -1,9 +1,11 @@
+import hashlib
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from uuid import uuid4
 
 from fastapi import APIRouter, Body, Depends, HTTPException
+from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 from pydantic import BaseModel
 from sqlalchemy import func, select
 
@@ -16,11 +18,87 @@ from ..db.models import (
     ThemeRecord,
     WatchlistSignal,
 )
-from ..db.session import session
+from ..db.session import ROOT, session
 from ..schemas.atlas import MeaningReviewInput, Update, WatchlistEvaluate
 from ..services.atlas_service import record
 
 router = APIRouter(prefix="/atlas")
+
+
+def _contract_schema() -> dict:
+    path = Path(__file__).resolve().parents[4] / "contracts/platform/v1/schema.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@router.get("/contracts/evidence-bundles/{theme_id}")
+def evidence_bundle(theme_id: str, db=Depends(session)):
+    """Export a source-pinned Atlas packet through the shared read-only contract."""
+    theme = db.get(ThemeRecord, theme_id)
+    if not theme:
+        raise HTTPException(404, "Unknown theme")
+    source_path = (ROOT / theme.repo_id / "mml" / f"{theme.slug}.json").resolve()
+    if not source_path.is_relative_to(ROOT.resolve()):
+        raise HTTPException(409, "MML source path escapes the configured repository root")
+    try:
+        source_bytes = source_path.read_bytes()
+    except OSError as exc:
+        raise HTTPException(409, "Pinned MML source is unavailable; refusing to export unpinned evidence") from exc
+    try:
+        source = json.loads(source_bytes)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise HTTPException(409, "Pinned MML source is not valid JSON") from exc
+
+    source_id = "source:" + hashlib.sha256(str(source_path).encode()).hexdigest()[:24]
+    claim_text = str(source.get("layer_1_plain_answer") or source.get("title") or "").strip()
+    disproof = str(source.get("why_ladder", {}).get("disproof_test") or "").strip()
+    limit = source.get("why_ladder", {}).get("fundamental_limit") or theme.fundamental_limit
+    valid_limits = {"information", "waiting_or_movement", "feedback_or_delay", "sample_support", "boundary_constraint", "incentive_or_proxy_gap"}
+    if not claim_text or not disproof or limit not in valid_limits:
+        raise HTTPException(409, "MML packet lacks a claim, valid fundamental limit, or concrete disproof test")
+
+    reviewed_packet = dict(theme.mml_json or {})
+    reviewed_packet.pop("review_status", None)
+    reviewed_packet.pop("claims_allowed", None)
+    source_matches_reviewed_packet = bool(theme.mml_json) and source == reviewed_packet
+    accepted_review = db.scalar(
+        select(MeaningReviewRecord)
+        .where(MeaningReviewRecord.theme_id == theme.id, MeaningReviewRecord.decision == "accept", MeaningReviewRecord.claims_allowed.is_(True))
+        .order_by(MeaningReviewRecord.created_at.desc())
+    )
+    reviewed = (
+        source_matches_reviewed_packet
+        and accepted_review is not None
+        and theme.mml_json.get("claims_allowed") is True
+    )
+    now = datetime.now(timezone.utc).isoformat()
+    repo_source = db.get(RepoSource, theme.repo_id)
+    if repo_source is None:
+        raise HTTPException(409, "Source repository metadata is unavailable")
+    repository = repo_source.repo_url
+    bundle = {
+        "contract_type": "EvidenceBundle", "contract_version": "1.0.0",
+        "id": "evidence:" + hashlib.sha256((theme.id + hashlib.sha256(source_bytes).hexdigest()).encode()).hexdigest()[:32],
+        "created_at": now,
+        "producer": {"system": "atlas", "version": "1.0.0", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": "unknown"},
+        "sources": [{
+            "source_id": source_id, "repository": repository, "revision": "unknown", "revision_kind": "unknown",
+            "source_ref": f"{theme.repo_id}/mml/{theme.slug}.json", "sha256": hashlib.sha256(source_bytes).hexdigest(),
+            "inspection_scope": "complete_source_read", "access_class": "public", "location": None, "observed_at": now,
+        }],
+        "claims": [{
+            "claim_id": "claim:" + hashlib.sha256(theme.id.encode()).hexdigest()[:24],
+            "text": claim_text, "support_source_ids": [source_id], "counter_source_ids": [],
+            "fundamental_limits": [limit], "disproof_test": disproof,
+            "review_status": "accepted" if reviewed else "draft_awaiting_meaning_review",
+            "claims_allowed": bool(reviewed),
+            "review_ref": accepted_review.id if reviewed else None,
+        }],
+    }
+    try:
+        Draft202012Validator(_contract_schema(), format_checker=FormatChecker()).validate(bundle)
+    except ValidationError as exc:
+        raise HTTPException(409, f"Atlas packet does not satisfy shared EvidenceBundle contract: {exc.message}") from exc
+    return bundle
 
 
 @router.get("/overview")

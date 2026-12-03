@@ -27,3 +27,66 @@ def test_atlas_and_reseed(client):
     assert counts == client.get(url + "/overview").json()
     if signals:
         assert client.get(url + "/watchlist").json()[0]["status"] == "on_track"
+
+
+def test_evidence_bundle_is_source_pinned_and_unreviewed_by_default(client):
+    url = "/api/v1/atlas"
+    theme = client.get(url + "/themes").json()[0]
+    response = client.get(url + "/contracts/evidence-bundles/" + theme["id"])
+    assert response.status_code == 200, response.text
+    bundle = response.json()
+    assert bundle["contract_type"] == "EvidenceBundle"
+    assert bundle["sources"][0]["inspection_scope"] == "complete_source_read"
+    assert len(bundle["sources"][0]["sha256"]) == 64
+    assert bundle["sources"][0]["revision_kind"] == "unknown"
+    assert bundle["claims"][0]["claims_allowed"] is False
+    assert bundle["claims"][0]["review_status"] == "draft_awaiting_meaning_review"
+
+
+def test_evidence_bundle_refuses_missing_source(client, monkeypatch):
+    from app.routers import atlas
+
+    theme = client.get("/api/v1/atlas/themes").json()[0]
+    monkeypatch.setattr(atlas, "ROOT", ROOT / "missing-evidence-root")
+    response = client.get("/api/v1/atlas/contracts/evidence-bundles/" + theme["id"])
+    assert response.status_code == 409
+
+
+def test_only_explicit_human_acceptance_changes_evidence_bundle_review_state(client):
+    url = "/api/v1/atlas"
+    theme = client.get(url + "/themes").json()[0]
+    review = client.post(url + "/reviews", json={
+        "theme_id": theme["id"], "decision": "accept", "reviewer": "test-reviewer",
+        "rationale": "Accepted for adapter contract test.", "disproof_verified": True,
+    })
+    assert review.status_code == 200, review.text
+    bundle = client.get(url + "/contracts/evidence-bundles/" + theme["id"]).json()
+    assert bundle["claims"][0]["review_status"] == "accepted"
+    assert bundle["claims"][0]["claims_allowed"] is True
+    assert bundle["claims"][0]["review_ref"] == review.json()["id"]
+
+
+def test_source_changed_after_review_stays_draft(client, tmp_path, monkeypatch):
+    import json
+    from app.routers import atlas
+
+    url = "/api/v1/atlas"
+    theme = client.get(url + "/themes").json()[0]
+    review = client.post(url + "/reviews", json={
+        "theme_id": theme["id"], "decision": "accept", "reviewer": "test-reviewer",
+        "rationale": "Accept original source only.", "disproof_verified": True,
+    })
+    assert review.status_code == 200
+    source = ROOT / theme["repo_id"] / "mml" / f"{theme['slug']}.json"
+    changed_root = tmp_path / "changed-root"
+    changed_source = changed_root / theme["repo_id"] / "mml" / f"{theme['slug']}.json"
+    changed_source.parent.mkdir(parents=True)
+    changed_packet = json.loads(source.read_text())
+    changed_packet["layer_1_plain_answer"] += " Changed after review."
+    changed_source.write_text(json.dumps(changed_packet))
+    monkeypatch.setattr(atlas, "ROOT", changed_root)
+
+    bundle = client.get(url + "/contracts/evidence-bundles/" + theme["id"]).json()
+    assert bundle["claims"][0]["claims_allowed"] is False
+    assert bundle["claims"][0]["review_status"] == "draft_awaiting_meaning_review"
+    assert bundle["claims"][0]["review_ref"] is None
