@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cross-Modal Alignment, Representation Fission &amp; Compositional Binding · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Search</a><a href="../studio.html" class="">Studio</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence · Information · bottlenecked</p>
+<h1>Cross-Modal Alignment, Representation Fission &amp; Compositional Binding</h1>
+<p class="lede">Why do picture-and-text matching models excel at broad search yet miss swapped words and subtle details visible only in the picture?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-mmai-concepts-research/analysis/why-ladder/contrastive-infonce-redundancy-trap.json</code> (<code>sha256: 080245ff1abf…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Information-theoretic analysis proves InfoNCE maximizes only shared mutual information across views, exposing the Multi-View Redundancy Trap; Factorized Contrastive Learning (FactorCL) splits shared from modality-unique slots, while the Platonic Representation Hypothesis tracks emergent kernel alignment across scaled unimodal models.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs deploy CLIP, SigLIP, and SigLIP2 as universal multimodal retrieval and vision-encoder backbones, yet the September 2026 Auto-Comp evaluation (arXiv:2602.02043v2) across 25+ VLMs up to 122B parameters shows universal Swap-vs-Confusion compositional binding gaps even in frontier MLLMs.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprise search, e-commerce, and medical imaging teams rely on contrastive dual-encoders for fast vector retrieval, but hit silent failures when queries depend on attribute binding (&#x27;red cube left of blue sphere&#x27;) or subtle single-stream visual cues absent from brief captions.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Labs treat large-scale contrastive pretraining as solved grounding, while both InfoNCE theory and 2026 Auto-Comp benchmarks confirm that pure shared-view matching discards modality-unique signal and leaves compositional binding vulnerable to low-entropy distractors.</p>
+</section>
+
+<section class="panel lab-box" id="lab-multimodal-pid" data-lab="lab-multimodal-pid">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 20 · Multimodal Interaction Ceiling (Late vs. Early Fusion) & Modality Starvation</h3>
+  <p>Dial joint-only interaction share S, fast-modality dominance ratio R, and adaptive masking rate m. Watch late additive fusion hit a hard ceiling at 1 - 0.5·S while unbalanced training starves the slow modality unless adaptive masking is active.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Information)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Augment pure cross-modal contrastive alignment (InfoNCE) with Representation Fission (separate shared and modality-unique factors via FactorCL) and hard compositional swap/confusion negatives.</li>
+    <li><strong>Why it helps:</strong> Within-modality self-contrastive factors retain single-stream details (such as texture or fine visual features) that cross-modal matching discards, while compositional hard negatives force the encoder to bind attributes to exact objects instead of matching loose word bags.</li>
+    <li><strong>Why that matters (information):</strong> Removes the information ceiling where pure shared-view alignment erases modality-unique task evidence and collapses relational order into bag-of-words similarity.</li>
+    <li><strong>Simple picture:</strong> Matching books to short cover titles teaches you broad genres, but throws away the plot twist inside the chapters and confuses &#x27;dog bites man&#x27; with &#x27;man bites dog&#x27; unless you keep private chapter notes and test swapped sentences.</li>
+    <li><strong>Disproof / plateau test:</strong> If standard CLIP or SigLIP dual-encoders trained without fission or hard compositional negatives closed Swap-vs-Confusion binding gaps and retained single-stream diagnostic cues never mentioned in captions, the multi-view redundancy trap would be refuted.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">match</span><span class="chip">shared</span><span class="chip">private</span><span class="chip">order</span><span class="chip">detail</span></div>
+  <p><strong>Plain answer:</strong> Matching a picture to a short caption only rewards clues shared by both sides. Any subtle detail visible only in the picture gets dropped. Easy wrong pairs also let the model treat sentences as loose word bags, ignoring exact order. Splitting each stream into a shared part and a private part—and testing swapped word order—keeps both broad search and fine detail alive.</p>
+  <p><strong>What flips the answer:</strong> If the task only needs broad topic labels that appear identically in both picture and caption, plain shared matching works without private slots.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A museum guide matching paintings to one-line wall plaques learns the subject fast, but misses subtle brush damage that no plaque mentions.</p>
+  <p><strong>What the analogy does not preserve:</strong> A human guide can look closer on demand, whereas a frozen contrastive encoder has already compressed away unmentioned visual details before retrieval runs.</p>
+  <p><strong>Transfer puzzle:</strong> A retail search engine embeds product photos and short titles with a contrastive dual-encoder. Shoppers searching for &#x27;blue collar white shirt&#x27; keep seeing &#x27;white collar blue shirt&#x27;, and fabric defects never surface in similarity search. Diagnose both failures.</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies bag-of-words attribute binding collapse on swapped modifiers and multi-view redundancy discarding unmentioned visual fabric defects, prescribing compositional hard negatives plus representation fission (private visual factors).</li>
+    <li><strong>Partial:</strong> Notes that captions are too short for defects or that word order is ignored, without connecting both to InfoNCE&#x27;s shared-view objective.</li>
+    <li><strong>Misconception:</strong> Assumes scaling the same dual-encoder to more noisy web image-title pairs will automatically preserve unmentioned fabric defects.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Multi-View Redundancy Trap</code></td><td>Dropping any private detail not repeated in both streams</td><td>Information-theoretic consequence of InfoNCE maximizing only mutual information I(X_A; X_B) between paired views.</td></tr><tr><td><code>Representation Fission (FactorCL)</code></td><td>Splitting each stream into shared and private parts</td><td>Combines cross-modal contrastive alignment with within-modality self-contrastive learning so unique cues survive.</td></tr><tr><td><code>Compositional Swap-vs-Confusion Gap</code></td><td>Failing when exact word order and object links are flipped</td><td>Empirical binding failure documented across 25+ VLMs up to 122B parameters in Auto-Comp (arXiv:2602.02043v2).</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/analysis/why-ladder/contrastive-infonce-redundancy-trap.json" target="_blank" rel="noopener"><code>mit-mmai-concepts-research/analysis/why-ladder/contrastive-infonce-redundancy-trap.json</code></a> — Pins MIT MMAI Lecture 4.2 on CLIP, InfoNCE MI bounds, multi-view redundancy failure, and verified bag-of-words collapse.</li><li><a href="https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/analysis/why-ladder/representation-fission-factorization.json" target="_blank" rel="noopener"><code>mit-mmai-concepts-research/analysis/why-ladder/representation-fission-factorization.json</code></a> — Pins FactorCL (NeurIPS 2023) and Optimal Transport / Platonic alignment boundaries.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in MIT MMAI Spring 2026 Lecture 4.2 and Auto-Comp (arXiv:2602.02043v2, Sep 2026); does not claim hard-negative training eliminates all multi-object confusion in cluttered scenes.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from mit-mmai-concepts-research (information).</li><li><code>2026-09-25</code> · <strong>strengthens</strong> (academia) — Auto-Comp (arXiv:2602.02043v2) evaluated 25+ VLMs (CLIP, SigLIP, SigLIP2, frontier MLLMs up to 122B) and found universal Swap-vs-Confusion compositional binding gaps even when simple Swap errors shrink.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "id": "trend:native-multimodal-moe-rebalancing",
+  "slug": "native-multimodal-moe-rebalancing",
+  "theme_id": "multimodal_grounding_fusion_and_new_senses",
+  "title": "Native Multimodal Scaling, Modality-Agnostic MoE & Optimization Rebalancing",
+  "maturity": "inflecting",
+  "source_repo": "mit-mmai-concepts-research",
+  "source_path": "analysis/why-ladder/native-multimodal-early-fusion-scaling.json",
+  "source_sha256": "a50fd163829fd1740f2f6dbee87fa2e2c8f67228318ca1460fcb0d81c46610da",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Scaling-law studies (Shukor et al., ICCV 2025 Oral, arXiv:2504.07951; Multimodal Data Mixtures, arXiv:2610.14423) establish that native early-fusion models follow text-like power laws (L proportional to C^-0.049) and modality-agnostic MoE outperforms modality-aware MoE, while OGR theory explains why faster modalities starve slower ones.",
+    "industrial_lab_signal": "Frontier labs (Meta Llama 4 herd, Apple MLR, Chameleon, MoMa) are moving from bolted-on frozen vision encoders toward native early-fusion sparse MoE transformers paired with low-bit quantization and chunked linear attention for long-context multimodal serving.",
+    "industry_signal": "Mid-size enterprise teams still overwhelmingly ship adapter-bolted frozen LLMs (LoRA + CLIP/SigLIP) because training native early-fusion models from scratch demands massive balanced multimodal mixtures and specialized MoE serving infrastructure.",
+    "gap_diagnosis": "Labs prove native early fusion eliminates separate image encoders at massive pretraining budgets, while production teams with modest data budgets still see severe modality starvation and serving memory bottlenecks unless they use adapters, quantization, or adaptive rebalancing."
+  },
+  "why_ladder": {
+    "what_changed": "Replace dense frozen-encoder late adapters with native early-fusion patch projection into sparse modality-agnostic Mixture-of-Experts, paired with LoRA/quantization/linear-attention serving and OGR modality rebalancing.",
+    "why_it_helps": "Activating only k shared experts per token keeps per-token compute and weight movement sub-linear in total parameters, modality-agnostic routing prevents stranded expert capacity across shifting data mixtures, and adaptive masking prevents fast modalities from starving slower ones.",
+    "why_that_matters": "Removes the waiting_or_movement compute/memory wall of dense multimodal scaling while preventing modality-starvation collapse during joint training.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Instead of hiring two separate teams who wait at the door to swap memos, you cross-train one flexible team of specialists and call only two specialists per ticket while pausing the fastest talker so quieter specialists get practice.",
+    "disproof_test": "If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active FLOPs, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "When can a single sparse model drop separate image readers altogether, and why do smaller teams still stick with bolted-on adapters?",
+      "everyday_words": [
+        "patch",
+        "team",
+        "active",
+        "small",
+        "scale"
+      ],
+      "layer_1_plain_answer": "At huge scale, feeding raw image patches directly into one shared model matches separate image readers. Calling only a few active specialists from one shared team keeps running cost low as data mixes shift. Yet with small datasets, training from raw patches starves slower streams and loses to pretrained readers. So giant labs go native while smaller teams still attach light adapters.",
+      "answer_changing_condition": "If open native early-fusion checkpoints become cheap to adapt with small patches, even small teams can drop separate vision encoders."
+    },
+    "layer_2": {
+      "familiar_situation": "A large hospital cross-trains one flexible float pool of nurses across emergency and outpatient care, while a tiny clinic still hires a visiting specialist once a week.",
+      "what_analogy_does_not_preserve": "Human float pools coordinate by schedule, whereas sparse neural routers require explicit load-balancing losses to keep all tokens from piling onto the same two experts.",
+      "transfer": {
+        "prompt": "A startup with 50,000 paired medical scans and notes wants to build a multimodal assistant on two GPUs and asks whether to train a native early-fusion MoE from scratch or bolt a lightweight adapter onto a pretrained vision-language backbone. What should they choose and why?",
+        "rubric": {
+          "strong": "Recommends adapting a pretrained backbone with lightweight LoRA/prefix adapters plus modality rebalancing, explaining that native early-fusion scaling parity only emerges at massive pretraining budgets and would starve/overfit on 50k examples.",
+          "partial": "Picks adapters to save GPU cost, without linking the choice to the native scaling-law data regime or modality starvation risk.",
+          "misconception": "Assumes native early-fusion from scratch is always superior at every dataset size because it matches encoders at frontier scale."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Native Multimodal Scaling Laws",
+          "plain_anchor": "How early-fusion models grow smoothly at huge scale",
+          "role": "Empirical laws (arXiv:2504.07951, ICCV 2025 Oral) showing L proportional to C^-0.049 and parity between encoder-free early fusion and late fusion at large scale."
+        },
+        {
+          "term": "Modality-Agnostic Sparse MoE",
+          "plain_anchor": "One shared team of specialists called selectively per token",
+          "role": "Routes text and visual tokens into a unified expert pool, outperforming siloed modality-aware experts at equal active compute."
+        },
+        {
+          "term": "Adaptive Modality Masking / OGR",
+          "plain_anchor": "Pausing the fast stream so slow streams learn",
+          "role": "Tracks per-modality overfitting-to-generalization ratios and masks dominant streams during training to prevent modality starvation."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "mit-mmai-concepts-research",
+          "path": "analysis/why-ladder/native-multimodal-early-fusion-scaling.json",
+          "why": "Pins MIT MMAI Lectures 5.1, 5.2, and 14.1 on Native Multimodal Scaling Laws, modality-agnostic MoE, and MMOE routing."
+        },
+        {
+          "repo": "mit-mmai-concepts-research",
+          "path": "analysis/why-ladder/efficient-lmm-adaptation-lora-quantization.json",
+          "why": "Pins LoRA, 1.58-bit quantization, and chunked linear attention serving tradeoffs."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in MIT MMAI Spring 2026 Lectures 5.1 & 14.1 and Shukor et al. (ICCV 2025, arXiv:2504.07951); does not claim sparse MoE eliminates memory-capacity requirements for storing inactive experts."
+      }
+    }
+  }
+}

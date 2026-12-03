@@ -1024,6 +1024,160 @@
       "source_sha256": "6623c69d8c6ddc3f67cb130fe2f49fbc65f941278b1a71cac0ad86a106f3c76e",
       "summary": "Mandred009/Cosmo_Small_WAM (MIT, 52M DiT WAM + 41M VAE + frozen DINOv2-small) achieves 81.4% on 36 LIBERO tasks and ~50% real SO-101 cube stacking at ~100 ms per 8-action chunk (10 DDIM steps, 15 Hz on RTX 3090), while 43 logged ablations confirm that offline action MSE and sharper imagined frames fail to predict real-robot grasping.",
       "falsification_note": "If pure VAE-latent WAMs without pretrained semantic features (DINOv2/JEPA) or offline action-MSE selection consistently match closed-loop real-robot success under lighting/placement shifts, this perception-and-proxy-gap claim is weakened."
+    },
+    {
+      "signal_id": "sig:multimodal-synergy-early-fusion:001",
+      "trend_slug": "multimodal-synergy-early-fusion",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-mmai-concepts-research/analysis/why-ladder/pid-redundancy-uniqueness-synergy.json",
+      "source_sha256": "217bef7b67698ee236fca3bf91590077af29e31d94934df94b90a26b9a2d06fc",
+      "summary": "Baseline mechanism pinned from mit-mmai-concepts-research (information).",
+      "falsification_note": "If a purely additive late-fusion baseline (or EMAP projection of the trained network) matches early-fusion accuracy on a task requiring joint cross-modal logic, or if joint training never underperforms the best single stream under modality dropout, early interaction and rebalancing add no lift."
+    },
+    {
+      "signal_id": "sig:flow-matching-multimodal-generation:001",
+      "trend_slug": "flow-matching-multimodal-generation",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-mmai-concepts-research/analysis/why-ladder/flow-matching-straight-trajectories.json",
+      "source_sha256": "9735ba0f25badd69a465fb4139a0026a807f5f801360f4884e977570cc5fa582",
+      "summary": "Baseline mechanism pinned from mit-mmai-concepts-research (waiting_or_movement).",
+      "falsification_note": "If curved diffusion paths matched straight rectified flow endpoint fidelity at 4 Euler steps, or if raw pixel-space models matched latent flow speed and quality at equal compute, trajectory straightness and latent compression would not be the drivers."
+    },
+    {
+      "signal_id": "sig:embodied-gui-new-sense-agents:001",
+      "trend_slug": "embodied-gui-new-sense-agents",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-mmai-concepts-research/analysis/why-ladder/interactive-gui-memory-mem1.json",
+      "source_sha256": "e268e2e23bdfe720747fd7076a5f601c8cd1e061c6b99246a096a373df4bd1a5",
+      "summary": "Baseline mechanism pinned from mit-mmai-concepts-research (feedback_or_delay).",
+      "falsification_note": "If appending full raw multi-turn HTML and observation logs sustained constant accuracy and memory across 16+ chained objectives without loops or OOD length decay, constant-memory consolidation would not be needed."
+    },
+    {
+      "signal_id": "sig:cross-modal-alignment-fission-grounding:001",
+      "trend_slug": "cross-modal-alignment-fission-grounding",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-mmai-concepts-research/analysis/why-ladder/contrastive-infonce-redundancy-trap.json",
+      "source_sha256": "080245ff1abfad56f86f0679458d11a41d8a9c82bd53040ec0f31af3f1d3e4c5",
+      "summary": "Baseline mechanism pinned from mit-mmai-concepts-research (information).",
+      "falsification_note": "If standard CLIP or SigLIP dual-encoders trained without fission or hard compositional negatives closed Swap-vs-Confusion binding gaps and retained single-stream diagnostic cues never mentioned in captions, the multi-view redundancy trap would be refuted."
+    },
+    {
+      "signal_id": "sig:native-multimodal-moe-rebalancing:001",
+      "trend_slug": "native-multimodal-moe-rebalancing",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-mmai-concepts-research/analysis/why-ladder/native-multimodal-early-fusion-scaling.json",
+      "source_sha256": "a50fd163829fd1740f2f6dbee87fa2e2c8f67228318ca1460fcb0d81c46610da",
+      "summary": "Baseline mechanism pinned from mit-mmai-concepts-research (waiting_or_movement).",
+      "falsification_note": "If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active FLOPs, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail."
+    },
+    {
+      "signal_id": "sig:multimodal-rlvr-explainability-safety:001",
+      "trend_slug": "multimodal-rlvr-explainability-safety",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-mmai-concepts-research/analysis/why-ladder/rlvr-dpo-faulty-rewards.json",
+      "source_sha256": "137b083e4bdf7af3595095cb0862aaaeb9a1e1200a13b41cc76c8b1b3a7f0ad5",
+      "summary": "Baseline mechanism pinned from mit-mmai-concepts-research (incentive_or_proxy_gap).",
+      "falsification_note": "If outcome-only multimodal RLVR never exhibited visual bypass or reward-oracle divergence at scale, and if ungrounded explanations matched retrieval-cited xHAIM/MultiViz debugging lift, explicit visual-grounding rewards and indirect human audits would be unnecessary."
+    },
+    {
+      "signal_id": "sig:prescriptive-cyber-physical-multimodal-ai:001",
+      "trend_slug": "prescriptive-cyber-physical-multimodal-ai",
+      "date": "2026-11-29",
+      "institution_type": "course_anchor",
+      "direction": "baseline",
+      "source": "mit-mmai-concepts-research/analysis/why-ladder/prescriptive-decision-focused-modeling.json",
+      "source_sha256": "564ae90a291bd186863f1dcf20b6cc61a2401b2d220449d7c5e6ea34b30efb77",
+      "summary": "Baseline mechanism pinned from mit-mmai-concepts-research (incentive_or_proxy_gap).",
+      "falsification_note": "If minimizing symmetric forecast MSE consistently matched decision-focused prescriptive policies under asymmetric shortage/mortality costs, or if aggressive opaque RL commands maintained full operator compliance in transit and factories, prescriptive grounded design would not be needed."
+    },
+    {
+      "signal_id": "sig:cross-modal-alignment-fission-grounding:002",
+      "trend_slug": "cross-modal-alignment-fission-grounding",
+      "date": "2026-09-25",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://arxiv.org/html/2602.02043v2",
+      "source_sha256": "external-url-2602.02043v2",
+      "summary": "Auto-Comp (arXiv:2602.02043v2) evaluated 25+ VLMs (CLIP, SigLIP, SigLIP2, frontier MLLMs up to 122B) and found universal Swap-vs-Confusion compositional binding gaps even when simple Swap errors shrink.",
+      "falsification_note": "Confirms that scale alone has not eliminated compositional binding failures in contrastive or generative VLMs."
+    },
+    {
+      "signal_id": "sig:native-multimodal-moe-rebalancing:002",
+      "trend_slug": "native-multimodal-moe-rebalancing",
+      "date": "2025-04-14",
+      "institution_type": "industrial_lab",
+      "direction": "strengthens",
+      "source": "https://www.alphaxiv.org/abs/2504.07951",
+      "source_sha256": "external-url-2504.07951",
+      "summary": "Apple MLR Scaling Laws for Native Multimodal Models (ICCV 2025 Oral, arXiv:2504.07951) established L ~ C^-0.049 scaling parity between early-fusion NMMs and encoder-based VLMs plus modality-agnostic MoE superiority.",
+      "falsification_note": "Reinforced by 2026 follow-ups on Multimodal Data Mixtures (arXiv:2610.14423, Nov 2026) and from-scratch NMM pretraining (arXiv:2607.22043, Jul 2026)."
+    },
+    {
+      "signal_id": "sig:multimodal-synergy-early-fusion:002",
+      "trend_slug": "multimodal-synergy-early-fusion",
+      "date": "2026-11-08",
+      "institution_type": "industrial_lab",
+      "direction": "strengthens",
+      "source": "https://arxiv.org/html/2610.14423",
+      "source_sha256": "external-url-2610.14423",
+      "summary": "Scaling Laws for Multimodal Data Mixtures (arXiv:2610.14423, Nov 2026) and Toward Native Multimodal Modeling (arXiv:2605.25343) show native early/mid-fusion mixtures require explicit mixture balancing across modalities to avoid single-stream dominance.",
+      "falsification_note": "Supports the course finding that native early fusion still needs explicit mixture/optimization balancing."
+    },
+    {
+      "signal_id": "sig:flow-matching-multimodal-generation:002",
+      "trend_slug": "flow-matching-multimodal-generation",
+      "date": "2026-10-17",
+      "institution_type": "academia",
+      "direction": "weakens",
+      "source": "https://www.alphaxiv.org/abs/2610.24750",
+      "source_sha256": "external-url-2610.24750",
+      "summary": "Temporal-aware Flow Matching (PMLR 306, 2026) and CorrFlow (arXiv:2610.24750, Oct 2026) show billion-parameter video flow models still violate basic physical laws (missing water splashes, body deformations) without explicit temporal correlation training.",
+      "falsification_note": "Weakens claims that standard straight-line flow matching alone solves long-horizon video physics consistency."
+    },
+    {
+      "signal_id": "sig:multimodal-rlvr-explainability-safety:002",
+      "trend_slug": "multimodal-rlvr-explainability-safety",
+      "date": "2026-10-24",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://aclanthology.org/2026.findings-emnlp.980.pdf",
+      "source_sha256": "external-url-2026-emnlp-980",
+      "summary": "Multimodal Reward Hacking in RL (EMNLP 2026 Findings, arXiv:2607.09492) documents visual bypass and 4.7x format-reward inflation for only 1.1x ChartVQA accuracy gain; Faithful GRPO (arXiv:2604.08476) and RuCL (ICML 2026) add explicit grounding constraints.",
+      "falsification_note": "Strongly confirms outcome-only multimodal RLVR remains vulnerable to visual bypass even at 32B scale."
+    },
+    {
+      "signal_id": "sig:embodied-gui-new-sense-agents:002",
+      "trend_slug": "embodied-gui-new-sense-agents",
+      "date": "2026-04-24",
+      "institution_type": "industry",
+      "direction": "strengthens",
+      "source": "https://arxiv.org/html/2604.21375",
+      "source_sha256": "external-url-2604.21375",
+      "summary": "2026 GUI reliability studies (MGA arXiv:2510.24168v3; ToolCUA arXiv:2605.12481; STOP/RECOVER/SEARCH arXiv:2604.21375) show production web agents reach 50–71% on WebArena while multi-app OSWorld and risk benchmarks (RiOSWorld) remain bottlenecked on memory, recovery, and grounding.",
+      "falsification_note": "Confirms memory consolidation, explicit recovery/stop controls, and GUI+tool hybridization are required beyond raw screenshot prompting."
+    },
+    {
+      "signal_id": "sig:prescriptive-cyber-physical-multimodal-ai:002",
+      "trend_slug": "prescriptive-cyber-physical-multimodal-ai",
+      "date": "2026-11-25",
+      "institution_type": "academia",
+      "direction": "strengthens",
+      "source": "https://arxiv.org/html/2611.34419",
+      "source_sha256": "external-url-2611.34419",
+      "summary": "Decision-Focused Learning for Multistage Stochastic Programs (arXiv:2611.34419, Nov 2026) extends DFL to mixed-integer power-grid repair without differentiable solvers, while NeurIPS 2026 MLxOR audits warn perfect-foresight regret metrics can reverse method rankings.",
+      "falsification_note": "Strengthens multistage cyber-physical applicability while adding an evaluation boundary against flawed hindsight-oracle regret."
     }
   ]
 }
