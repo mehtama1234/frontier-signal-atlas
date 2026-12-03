@@ -1,6 +1,8 @@
-# Platform Visionary: The Closed-Loop First-Principles AI Platform
+# Platform Vision: The Closed-Loop First-Principles AI Platform
 
-> **Core Thesis:** Across 50+ primary sources (`d2l.ai`, `jax-ml/scaling-book`, Hugging Face `Ultra-Scale` & `Smol` Playbooks, `The RLHF Book`, `SALP Letter 5`, and 25+ frontier arXiv papers), every real-world AI breakthrough and every production failure reduces to **one of six fundamental physical/information limits**. The winning platform does not build isolated wrappers—it unites **three mutually reinforcing North Star products** on a single first-principles backbone.
+> **Shared end-to-end platform north star:** [The Closed-Loop AI Systems Operating Platform](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/vision/platform-north-star.md). That document is the umbrella vision across AtlasOS, FabricOS/RooflineOS, and AgentOS: mission contracts, evidence-grounded planning, verified execution, measured outcomes, and reviewed learning. This repository owns AtlasOS evidence and decision workflows; it does not own Fabric deployment controls or AgentOS runtime authority.
+
+> **Core Thesis:** The platform uses six recurring physical, information, feedback, sample-support, boundary, and incentive limits as a disciplined analysis framework. They help explain why a proposed system succeeds or fails; they are not asserted to exhaust every possible cause. The platform connects three cooperating North Star products through versioned evidence, mission, plan, experiment, and decision records.
 
 ---
 
