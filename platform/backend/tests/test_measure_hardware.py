@@ -50,6 +50,11 @@ def test_hardware_harness_records_raw_provenance_without_claiming_hardware(
     )
 
     module = _module()
+    telemetry_samples = iter([
+        {"status": "ok", "devices": ["0, 51, 72.4, 250.0"]},
+        {"status": "ok", "devices": ["0, 52, 73.1, 250.0"]},
+    ] * 6)
+    monkeypatch.setattr(module, "gpu_telemetry", lambda: next(telemetry_samples))
     assert module.main() == 0
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     measurements = json.loads((output / "measurements.json").read_text(encoding="utf-8"))
@@ -62,6 +67,8 @@ def test_hardware_harness_records_raw_provenance_without_claiming_hardware(
     for run in measurements["runs"]:
         assert len(run["stdout_sha256"]) == 64
         assert (output / run["stdout_path"]).is_file()
+        assert run["gpu_telemetry_before"]["status"] == "ok"
+        assert run["gpu_telemetry_after"]["status"] == "ok"
     artifact_index = json.loads((output / "artifact-index.json").read_text(encoding="utf-8"))
     assert artifact_index["manifest_run_id"] == manifest["run_id"]
     for relative_path, artifact in artifact_index["artifacts"].items():

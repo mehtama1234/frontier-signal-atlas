@@ -56,6 +56,27 @@ def gpu_inventory() -> dict:
         return {"tool": binary, "devices": [], "status": f"error:{type(exc).__name__}"}
 
 
+def gpu_telemetry() -> dict:
+    """Take an untimed point sample; missing sensors stay explicitly unknown."""
+    binary = shutil.which("nvidia-smi")
+    sample = {"sampled_at_utc": datetime.now(timezone.utc).isoformat(),
+              "tool": binary, "status": "unavailable", "devices": []}
+    if not binary:
+        return sample
+    try:
+        result = subprocess.run(
+            [binary, "--query-gpu=index,temperature.gpu,power.draw,power.limit",
+             "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, timeout=10,
+        )
+        sample.update({"status": "ok" if result.returncode == 0 else "error",
+                       "devices": [line.strip() for line in result.stdout.splitlines() if line.strip()],
+                       "stderr": result.stderr.strip()[:1000] or None})
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        sample["status"] = f"error:{type(exc).__name__}"
+    return sample
+
+
 def repository_provenance(script_path: Path) -> dict:
     """Capture the code revision before creating run outputs in the worktree."""
     result = {
@@ -106,6 +127,7 @@ def run_once(condition: str, argv: list[str], index: int, phase: str,
     raw_dir.mkdir(parents=True, exist_ok=True)
     stdout_path = raw_dir / f"{phase}-{condition}-{index:03d}.stdout.txt"
     stderr_path = raw_dir / f"{phase}-{condition}-{index:03d}.stderr.txt"
+    telemetry_before = gpu_telemetry()
     started = time.perf_counter()
     status = "ok"
     returncode = None
@@ -126,6 +148,7 @@ def run_once(condition: str, argv: list[str], index: int, phase: str,
         stderr = f"{type(exc).__name__}: {exc}"
         status = "launch_error"
     elapsed = time.perf_counter() - started
+    telemetry_after = gpu_telemetry()
     stdout_path.write_text(stdout, encoding="utf-8")
     stderr_path.write_text(stderr, encoding="utf-8")
     return {
@@ -133,6 +156,8 @@ def run_once(condition: str, argv: list[str], index: int, phase: str,
         "status": status, "returncode": returncode,
         "elapsed_s": round(elapsed, 6),
         "quality_check": (expected in stdout) if expected else None,
+        "gpu_telemetry_before": telemetry_before,
+        "gpu_telemetry_after": telemetry_after,
         "argv": argv,
         "stdout_path": str(stdout_path.relative_to(output_dir)),
         "stderr_path": str(stderr_path.relative_to(output_dir)),
