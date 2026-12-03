@@ -616,6 +616,8 @@ export default function DecisionDesk() {
                 </dd>
                 <dt>Decision rationale</dt>
                 <dd>{review.rationale}</dd>
+                <dt>Review evidence</dt>
+                <dd><a href={"/api/v1" + url + "/runs/" + run.id + "/review-receipt"} download="decision-receipt.json">Download signed review and evidence</a></dd>
                 <dt>Reopen when</dt>
                 <dd>{review.reopen_when}</dd>
               </dl>

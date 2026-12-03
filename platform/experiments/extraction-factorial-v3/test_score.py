@@ -44,12 +44,9 @@ def test_total_cost_counts_failed_work_and_requires_measured_fallback():
     assert result["baseline"]["cost_per_accepted_answerable"] is None
 
 
-def test_published_results_are_regraded_and_complete():
+def abstention_fixture():
     import json
-    import pytest
     from score import HERE, ARMS, score_rows
-    from report import render
-    from verify_results import verify
 
     plan = json.loads((HERE / "preregistration.json").read_bytes())
     models = {}
@@ -65,7 +62,16 @@ def test_published_results_are_regraded_and_complete():
                                      outcome="false_abstention" if q["sufficient_labels"] else "correct_abstention",
                                      trial_sha256="a"*64, cpu_s=2, elapsed_s=1,
                                      provider_charge_usd=0, prompt_tokens=25, output_tokens=1))
-    result = score_rows(plan, rows, models)
+    return score_rows(plan, rows, models)
+
+
+def test_published_results_are_regraded_and_complete():
+    import pytest
+    from report import render
+    from verify_results import verify
+
+    result = abstention_fixture()
+    rows = result["rows"]
     assert "F01-1" in render(result)
     result["quality_gates"]["reference_valid"] = True
     with pytest.raises(ValueError):

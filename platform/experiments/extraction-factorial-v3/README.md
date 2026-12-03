@@ -29,3 +29,5 @@ The denominator counts distinct human-accepted answerable items with a sufficien
 Run `python verify_results.py path/to/results.json` to re-grade all 540 published outputs and recalculate the policy metrics, paired contrasts and decision gates from the frozen corpus. To verify measured timings and recorded prompts against original trial files, run `score.py` on the checkpoint directory.
 
 Run `python server_starts.py TRIAL_DIRECTORY server-starts.json` to extract each server startup and count completed server responses per session. Model load-to-ready seconds are reported separately from the warm call totals. Run `python report.py results.json decision.md` to render the policy comparison and each failed question with its pinned evidence.
+
+After the decision is signed, select **Download signed review and evidence**. With the backend dependencies installed, run `python verify_review.py results.json decision-receipt.json` to replay the recorded judgments, unit costs and signoff in a temporary in-memory database. Reviewer names and event times are recorded attribution.

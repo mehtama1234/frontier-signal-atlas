@@ -587,3 +587,26 @@ def review(id: str, body: Review, db=Depends(session)):
     db.commit()
     db.refresh(run)
     return packet(run)
+
+
+@router.get("/runs/{id}/review-receipt")
+def review_receipt(id: str, db=Depends(session)):
+    from .blind_review import receipt
+
+    run = db.get(DecisionRun, id)
+    if run is None:
+        raise HTTPException(404, "Unknown comparison")
+    if not run.review:
+        raise HTTPException(409, "A signed decision is required.")
+    bundle = {"format": "signal-desk-review-v1", "run": packet(run)}
+    timing = run.review.get("cost_review")
+    if timing:
+        audit = receipt(timing["session_id"], db)
+        if audit["run_id"] != run.id:
+            raise HTTPException(409, "Timing and decision refer to different runs.")
+        # The per-item submission tokens have no role in an exported audit.
+        bundle["blinded_review"] = {**audit, "judgments": [
+            {k: v for k, v in judgment.items() if k != "item"}
+            for judgment in audit["judgments"]
+        ]}
+    return bundle

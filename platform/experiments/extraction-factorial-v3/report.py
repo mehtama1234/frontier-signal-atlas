@@ -41,6 +41,18 @@ def render(result):
         counts = m["counts"]
         lines.append(f"| {name} | {counts.get('sufficient', 0)} | {counts.get('false_abstention', 0)} | "
                      f"{counts.get('correct_abstention', 0)} | {m['cpu_s']:.1f} | {m['elapsed_s']:.1f} |")
+    lines.extend(["", "## What changed on routine questions?", "",
+        "All four rows use the same 20 routine questions and the same smaller model. "
+        "P1 changes both the wording and the example. The experiment estimates their combined effect.",
+        "",
+        "| Instruction | Decoding | Sufficient / 20 | False abstentions / 20 | Insufficient selections / 20 | Invalid outputs / 20 |",
+        "| --- | --- | ---: | ---: | ---: | ---: |"])
+    for prompt in ("P0", "P1"):
+        for mode in ("free", "grammar"):
+            counts = policies[f"{prompt}/{mode}/0.5B"]["slices"]["routine"]["counts"]
+            lines.append(f"| {prompt} | {mode} | {counts.get('sufficient', 0)} | "
+                         f"{counts.get('false_abstention', 0)} | {counts.get('insufficient_citation', 0)} | "
+                         f"{counts.get('invalid_output', 0)} |")
     lines.extend(["", "## Paired effects on the routed policy", "",
         "| Change | Failed to passed | Passed to failed | Briefs with any changed result / 20 |",
         "| --- | ---: | ---: | ---: |"])

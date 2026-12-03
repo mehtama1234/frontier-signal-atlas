@@ -62,6 +62,7 @@ def test_pilot_requires_passing_quality_and_priced_completed_session(client):
     run_path=base+"/runs/"+run["id"]
     sign=dict(action="pilot",reviewer="Synthetic reviewer",rationale="Test fixture",
               reopen_when="Test condition",inspected_cases=[c["id"] for c in cases])
+    assert client.get(run_path+"/review-receipt").status_code==409
     assert client.post(run_path+"/review",json=sign).status_code==422
     view=client.post(run_path+"/blind",json={"reviewer":"Synthetic timer"}).json()
     sid=view["session_id"]
@@ -81,3 +82,9 @@ def test_pilot_requires_passing_quality_and_priced_completed_session(client):
     signed=client.post(run_path+"/review",json={**sign,"cost_review":cost}).json()
     assert signed["review"]["summary"]["human_economics"]==price
     assert client.get(run_path).json()["review"]==signed["review"]
+    receipt=client.get(run_path+"/review-receipt").json()
+    assert receipt["run"]==signed
+    assert receipt["blinded_review"]["run_id"]==run["id"]
+    assert receipt["blinded_review"]["reviewer"]=="Synthetic timer"
+    assert len(receipt["blinded_review"]["judgments"])==60
+    assert all("item" not in row for row in receipt["blinded_review"]["judgments"])
