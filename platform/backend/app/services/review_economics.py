@@ -30,6 +30,8 @@ def calculate(run, receipt, hourly_wage, cpu_hour_price):
         fallback=None if fallback_unknown else sum(j["fallback_cost_usd"] for j in escalations)
         cost=(labor+compute+fallback if labor is not None and compute is not None and fallback is not None else None)
         totals[policy]=dict(items=len(selected),human_seconds=seconds,
+                            interruptions=sum(j.get("interruptions",0) for j in selected),
+                            paused_seconds=sum(j.get("paused_seconds",0) for j in selected),
                             human_accepted_answerable=accepted,provider_fees=fees,cpu_seconds=cpu,
                             labor_usd=labor,compute_usd=compute,unmetered_escalation=fallback_unknown,fallback_usd=fallback,
                             total_usd=cost,cost_per_accepted_answerable=cost/accepted if accepted and cost is not None else None)

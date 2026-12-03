@@ -11,6 +11,8 @@ export type CostInputs = {
 type Amount = {
   items: number;
   human_accepted_answerable: number;
+  interruptions?: number;
+  paused_seconds?: number;
   human_seconds: { verify: number; correct: number; escalate: number };
   cost_per_accepted_answerable: number | null;
 };
@@ -24,12 +26,12 @@ export type CostReceipt = {
 export function CostTable({ value }: { value: CostReceipt }) {
   return <section>
     <p>Timed by {value.reviewer} · {value.rate_source}</p>
-    <table><thead><tr><th>Policy</th><th>Accepted answerable</th><th>Verification s</th><th>Correction s</th><th>Escalation s</th><th>USD per accepted answerable</th></tr></thead>
+    <table><thead><tr><th>Policy</th><th>Accepted answerable</th><th>Verification s</th><th>Correction s</th><th>Escalation s</th><th>Pauses</th><th>Paused s (excluded)</th><th>USD per accepted answerable</th></tr></thead>
       <tbody>{(["baseline","candidate"] as const).map(policy=>{
         const row=value.policies[policy];
         return <tr key={policy}><td>{policy}</td><td>{row.human_accepted_answerable}</td>
           <td>{row.human_seconds.verify.toFixed(1)}</td><td>{row.human_seconds.correct.toFixed(1)}</td>
-          <td>{row.human_seconds.escalate.toFixed(1)}</td><td>{row.cost_per_accepted_answerable?.toFixed(4) ?? "Unknown"}</td></tr>;
+          <td>{row.human_seconds.escalate.toFixed(1)}</td><td>{row.interruptions ?? "Unknown"}</td><td>{row.paused_seconds?.toFixed(1) ?? "Unknown"}</td><td>{row.cost_per_accepted_answerable?.toFixed(4) ?? "Unknown"}</td></tr>;
       })}</tbody></table>
   </section>;
 }

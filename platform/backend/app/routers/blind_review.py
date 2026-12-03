@@ -36,6 +36,8 @@ class Judgment(Strict):
     verify_seconds: float = Field(gt=0, le=86400)
     correct_seconds: float = Field(ge=0, le=86400)
     escalate_seconds: float = Field(ge=0, le=86400)
+    interruptions: int = Field(default=0, ge=0)
+    paused_seconds: float = Field(default=0, ge=0, allow_inf_nan=False)
     fallback_cost_usd: float | None = Field(default=None, ge=0)
 
 
@@ -93,7 +95,8 @@ def record(sid: str, body: Judgment, db=Depends(session)):
     entry = body.model_dump()
     for previous in s.answers:
         if previous["item"] == body.item:
-            if all(previous.get(k) == v for k,v in entry.items()):
+            if all(previous.get(k, 0 if k in {"interruptions", "paused_seconds"} else None) == v
+                   for k,v in entry.items()):
                 return masked(s,db)
             raise HTTPException(409, "This item already has a different judgment.")
     view = masked(s,db)

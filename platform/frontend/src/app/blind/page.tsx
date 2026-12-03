@@ -32,16 +32,31 @@ export default function BlindReview() {
   const itemId = useRef("");
   const pending = useRef<Record<string, unknown> | null>(null);
 
-  function pause() {
+  const interruption = useRef({ count: 0, seconds: 0, since: 0 });
+
+  function stopClock() {
     if (stamp.current !== null) {
       elapsed.current[activePhase.current] += (performance.now() - stamp.current) / 1000;
       stamp.current = null;
-      sessionStorage.setItem("blind-clock:" + itemId.current, JSON.stringify(elapsed.current));
+
     }
     setLive(false);
   }
+  function pause() {
+    if (stamp.current === null) return;
+    stopClock();
+    interruption.current.count += 1;
+    interruption.current.since = Date.now();
+    sessionStorage.setItem("blind-clock:" + itemId.current, JSON.stringify({
+      elapsed: elapsed.current, phase: activePhase.current, interruption: interruption.current
+    }));
+  }
   function begin(next: Phase) {
-    pause();
+    stopClock();
+    if (interruption.current.since) {
+      interruption.current.seconds += Math.max(0, Date.now() - interruption.current.since) / 1000;
+      interruption.current.since = 0;
+    }
     activePhase.current = next;
     setPhase(next);
     stamp.current = performance.now();
@@ -51,9 +66,11 @@ export default function BlindReview() {
     stamp.current = null;
     itemId.current = item.item || "";
     const saved = sessionStorage.getItem("blind-clock:" + itemId.current);
-    elapsed.current = saved ? JSON.parse(saved) : empty();
-    setPhase("verify");
-    activePhase.current = "verify";
+    const snapshot = saved ? JSON.parse(saved) : null;
+    elapsed.current = snapshot?.elapsed ?? snapshot ?? empty();
+    interruption.current = snapshot?.interruption ?? { count: 0, seconds: 0, since: 0 };
+    activePhase.current = snapshot?.phase ?? "verify";
+    setPhase(activePhase.current);
     setLive(false);
     setChoice(item.selection || "");
     setFallback("");
@@ -86,9 +103,10 @@ export default function BlindReview() {
   }
   async function submit(resolution: string) {
     if (!view?.item) return;
-    pause(); setBusy(true); setError("");
+    stopClock(); setBusy(true); setError("");
     pending.current ??= {
       item: view.item, final_selection: choice || "ABSENT", resolution,
+      interruptions: interruption.current.count, paused_seconds: interruption.current.seconds,
       verify_seconds: elapsed.current.verify, correct_seconds: elapsed.current.correct,
       escalate_seconds: elapsed.current.escalate,
       fallback_cost_usd: fallback.trim() === "" ? null : Number(fallback)
