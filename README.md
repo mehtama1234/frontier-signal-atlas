@@ -21,3 +21,19 @@ python3 scripts/e2e_site.py                 # Playwright desktop+mobile interact
 python3 scripts/review_ledger.py status     # Check human Meaning Review progress
 python3 scripts/signal_cli.py add ...       # Append a new pinned evidence signal
 ```
+
+### Propose Meaning Review ledger changes
+
+The Atlas API keeps ledger export read-only. Create a durable proposal with `POST /api/v1/atlas/reviews/proposals`, then save the proposal response from `GET /api/v1/atlas/reviews/proposals/{id}` as JSON. Validate it in an isolated detached worktree first:
+
+```sh
+python3 scripts/publish_review_ledger_proposal.py /path/to/proposal.json
+```
+
+The default run is a dry run: it verifies proposal hashes, validates the ledger, regenerates and validates the static site, and refuses changes outside `data/review-ledger.json` and `site/`. To push the deterministic proposal branch and open or reuse a PR, run:
+
+```sh
+python3 scripts/publish_review_ledger_proposal.py /path/to/proposal.json --publish
+```
+
+Publication requires `origin` to still point at the proposal’s recorded base revision and an authenticated `gh` CLI. A stale base or an existing proposal branch with different content stops the publisher. It never pushes to `main` or merges a pull request.

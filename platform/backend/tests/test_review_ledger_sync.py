@@ -156,6 +156,13 @@ def test_review_ledger_proposal_outbox_is_durable_and_idempotent(client, tmp_pat
     proposal = created.json()
     assert proposal["status"] == "queued_for_local_pr"
     assert len(proposal["record_sha256"]) == 64
+    publisher_spec = importlib.util.spec_from_file_location(
+        "review_ledger_publisher", REPO_ROOT / "scripts" / "publish_review_ledger_proposal.py"
+    )
+    publisher = importlib.util.module_from_spec(publisher_spec)
+    assert publisher_spec.loader is not None
+    publisher_spec.loader.exec_module(publisher)
+    publisher.verify_proposal(proposal)
     expected_base = subprocess.run(
         ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, check=True,
         capture_output=True, text=True,

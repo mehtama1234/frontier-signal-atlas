@@ -450,7 +450,7 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
         "base_revision": row.base_revision,
         "source_review_ids": row.review_ids,
         "status": row.status,
-        "created_at": row.created_at.isoformat() if row.created_at else None,
+        "created_at": created_at.isoformat() if created_at else None,
         "payload": row.payload_json,
     }
 
