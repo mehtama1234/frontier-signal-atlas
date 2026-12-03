@@ -14,6 +14,8 @@ All objects require `contract_type`, exact `contract_version`, stable `id`, UTC 
 
 The schema is deliberately stricter than internal models. Adapters must not infer missing evidence, invent measurements, or copy private source text into public artifacts. For each metric, `evidence_class` distinguishes analytical, simulated, in-process, operator-supplied, measured, and unavailable. A measured metric requires evidence references; an unavailable value must have `value: null`, an explanation, and `evidence_class: unavailable`.
 
+`MissionSpec.workload.profile` is a family-specific namespace. The initial RooflineOS serving adapter accepts `profile_version: "rooflineos.serving.v1"` with `modality`, `hardware_id`, `model_params_b`, `num_devices`, and optional `outlier_magnitude_x`, `target_bits`, and `context_tokens`. It requires one `ttft_ms` and one `tpot_ms` constraint using `operator: "lte"` and `unit: "ms"`, plus a non-empty `task_evaluation_ref`. Other workload families need their own named profile versions and adapters before they are supported.
+
 ## Fixtures and compatibility tests
 
 `examples/` contains synthetic schema fixtures only. They are not Atlas claims, mission results, benchmark results, or evidence. The Atlas backend tests validate every fixture and reject invalid provenance. RooflineOS tests in the sibling `mit-65940-efficient-ai-concepts-research` checkout load this same schema and fixture set, so both applications validate one source of truth. CI must check out the Atlas revision pinned by the consuming repository before running its compatibility test.
