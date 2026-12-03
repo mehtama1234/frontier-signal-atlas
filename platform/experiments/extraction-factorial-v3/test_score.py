@@ -77,3 +77,17 @@ def test_published_results_are_regraded_and_complete():
     rows.pop(0)
     with pytest.raises(ValueError):
         verify(result)
+
+
+def test_runtime_sessions_separate_loads_and_finished_calls():
+    from server_starts import summarize_server_log
+    log = [
+        "0.04.127.406 I srv load_model: loading model 'local'",
+        "0.24.825.482 I srv server_on_li: listening on loopback",
+        "0.42.500.000 I slot release: id  0 | task 1 | stop processing: n_tokens = 22",
+        "0.00.320.725 I srv load_model: loading model 'local'",
+        "0.02.493.583 I srv server_on_li: listening on loopback",
+    ]
+    sessions = summarize_server_log(log)
+    assert [s["responses"] for s in sessions] == [1, 0]
+    assert [s["load_to_ready_s"] for s in sessions] == [20.698076, 2.172858]

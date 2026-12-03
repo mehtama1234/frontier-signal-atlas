@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "extraction-span-v2"))
-from run import call, cpu_seconds, digest, PINS  # resolved below when invoked as a script
+from run import call, cpu_seconds, digest  # resolved below when invoked as a script
 
 PLAN_HASH = "095711a53c4964b606e12eca4513496d5ec052b01bab7bf0fc65dc188ffe66c4"
 RUNTIME_HASH = "835b31cc8db0ef451e2bd697539da20288fb9de06cc917452b75a2a5e31a2aab"
@@ -27,12 +27,13 @@ def main(models, output, sizes):
     questions = [(c, q) for c in plan["corpus"] for q in c["questions"]]
     for size in sizes:
         model = json.loads((models / (size + ".json")).read_bytes())
+        manifests = HERE if size == "7B" else HERE.parent / "extraction-span-v1"
+        if model != json.loads((manifests / (size + ".json")).read_bytes()):
+            raise ValueError(f"Unexpected {size} model manifest")
         parts = model.get("parts") or [model]
         for part in parts:
             if digest(models / part["file"]) != part["sha256"]:
                 raise ValueError("Model part digest mismatch")
-        if size in PINS and model["sha256"] != PINS[size]:
-            raise ValueError("Unexpected model revision")
         jobs = []
         ordered = list(reversed(questions)) if size == "1.5B" else questions
         for idx, (c, q) in enumerate(ordered):
