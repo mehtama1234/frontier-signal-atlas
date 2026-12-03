@@ -34,6 +34,45 @@ def _contract_schema() -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _file_revision(path: Path, contents: bytes, repo_root: Path) -> tuple[str, str]:
+    """Identify the commit containing these exact bytes, or pin a dirty worktree snapshot."""
+    try:
+        relative = path.resolve().relative_to(repo_root.resolve()).as_posix()
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=all", "--", relative],
+            cwd=repo_root,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=2,
+        ).stdout.strip()
+        digest = hashlib.sha256(contents).hexdigest()
+        if dirty:
+            return f"worktree:{digest}", "worktree"
+        commit = subprocess.run(
+            ["git", "log", "-1", "--format=%H", "--", relative],
+            cwd=repo_root,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=2,
+        ).stdout.strip().lower()
+        if len(commit) not in {40, 64} or any(char not in "0123456789abcdef" for char in commit):
+            return "unknown", "unknown"
+        committed = subprocess.run(
+            ["git", "show", f"{commit}:{relative}"],
+            cwd=repo_root,
+            check=True,
+            capture_output=True,
+            timeout=2,
+        ).stdout
+        if hashlib.sha256(committed).hexdigest() != digest:
+            return f"worktree:{digest}", "worktree"
+        return commit, "git_commit"
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return "unknown", "unknown"
+
+
 @router.get("/contracts/evidence-bundles/{theme_id}")
 def evidence_bundle(theme_id: str, db=Depends(session)):
     """Export a source-pinned Atlas packet through the shared read-only contract."""
@@ -52,6 +91,10 @@ def evidence_bundle(theme_id: str, db=Depends(session)):
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise HTTPException(409, "Pinned MML source is not valid JSON") from exc
 
+    source_sha256 = hashlib.sha256(source_bytes).hexdigest()
+    source_revision, source_revision_kind = _file_revision(source_path, source_bytes, source_path.parent.parent)
+    producer_path = Path(__file__).resolve()
+    producer_revision, _ = _file_revision(producer_path, producer_path.read_bytes(), producer_path.parents[4])
     source_id = "source:" + hashlib.sha256(str(source_path).encode()).hexdigest()[:24]
     claim_text = str(source.get("layer_1_plain_answer") or source.get("title") or "").strip()
     disproof = str(source.get("why_ladder", {}).get("disproof_test") or "").strip()
@@ -81,12 +124,12 @@ def evidence_bundle(theme_id: str, db=Depends(session)):
     repository = repo_source.repo_url
     bundle = {
         "contract_type": "EvidenceBundle", "contract_version": "1.0.0",
-        "id": "evidence:" + hashlib.sha256((theme.id + hashlib.sha256(source_bytes).hexdigest()).encode()).hexdigest()[:32],
+        "id": "evidence:" + hashlib.sha256((theme.id + source_sha256).encode()).hexdigest()[:32],
         "created_at": now,
-        "producer": {"system": "atlas", "version": "1.0.0", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": "unknown"},
+        "producer": {"system": "atlas", "version": "1.0.0", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": producer_revision},
         "sources": [{
-            "source_id": source_id, "repository": repository, "revision": "unknown", "revision_kind": "unknown",
-            "source_ref": f"{theme.repo_id}/mml/{theme.slug}.json", "sha256": hashlib.sha256(source_bytes).hexdigest(),
+            "source_id": source_id, "repository": repository, "revision": source_revision, "revision_kind": source_revision_kind,
+            "source_ref": f"{theme.repo_id}/mml/{theme.slug}.json", "sha256": source_sha256,
             "inspection_scope": "complete_source_read", "access_class": "public", "location": None, "observed_at": now,
         }],
         "claims": [{

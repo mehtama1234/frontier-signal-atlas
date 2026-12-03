@@ -38,9 +38,47 @@ def test_evidence_bundle_is_source_pinned_and_unreviewed_by_default(client):
     assert bundle["contract_type"] == "EvidenceBundle"
     assert bundle["sources"][0]["inspection_scope"] == "complete_source_read"
     assert len(bundle["sources"][0]["sha256"]) == 64
-    assert bundle["sources"][0]["revision_kind"] == "unknown"
+    source = ROOT / theme["repo_id"] / "mml" / f"{theme['slug']}.json"
+    source_bytes = source.read_bytes()
+    assert bundle["sources"][0]["sha256"] == __import__("hashlib").sha256(source_bytes).hexdigest()
+    assert bundle["sources"][0]["revision_kind"] in {"git_commit", "worktree", "unknown"}
+    if bundle["sources"][0]["revision_kind"] == "worktree":
+        assert bundle["sources"][0]["revision"] == "worktree:" + __import__("hashlib").sha256(source_bytes).hexdigest()
+    if bundle["sources"][0]["revision_kind"] == "git_commit":
+        assert len(bundle["sources"][0]["revision"]) in {40, 64}
+    assert bundle["producer"]["revision"] != "unknown"
     assert bundle["claims"][0]["claims_allowed"] is False
     assert bundle["claims"][0]["review_status"] == "draft_awaiting_meaning_review"
+
+
+def test_file_revision_pins_commit_worktree_and_unknown(tmp_path):
+    import hashlib
+    import subprocess
+
+    from app.routers.atlas import _file_revision
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.name", "Test"], cwd=repo, check=True)
+    path = repo / "packet.json"
+    committed_bytes = b'{"claim":"pinned"}\n'
+    path.write_bytes(committed_bytes)
+    subprocess.run(["git", "add", "packet.json"], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "Add packet"], cwd=repo, check=True)
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+    assert _file_revision(path, committed_bytes, repo) == (commit, "git_commit")
+
+    changed_bytes = b'{"claim":"changed"}\n'
+    assert _file_revision(path, changed_bytes, repo) == (
+        f"worktree:{hashlib.sha256(changed_bytes).hexdigest()}", "worktree"
+    )
+    no_git = tmp_path / "no-git"
+    no_git.mkdir()
+    unknown_path = no_git / "packet.json"
+    unknown_path.write_bytes(committed_bytes)
+    assert _file_revision(unknown_path, committed_bytes, no_git) == ("unknown", "unknown")
 
 
 def test_evidence_bundle_refuses_missing_source(client, monkeypatch):
