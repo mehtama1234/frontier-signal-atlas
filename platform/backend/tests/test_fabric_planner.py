@@ -111,7 +111,7 @@ def test_fabric_plan_pareto_non_dominance(client):
                     assert not _dominates(a, b)
 
 
-def test_fabric_plan_agent_os_budget_and_kl_guard(client):
+def test_fabric_plan_agent_os_context_is_estimate_not_enforced_budget(client):
     url = "/api/v1/fabric/plan"
     clean = client.post(url, json={"reward_noise": 0.0}).json()
     noisy = client.post(url, json={"reward_noise": 0.5}).json()
@@ -119,11 +119,19 @@ def test_fabric_plan_agent_os_budget_and_kl_guard(client):
     assert clean["kl_safe_max_d"] > 0
     assert noisy["kl_safe_max_d"] < clean["kl_safe_max_d"]
 
-    budget = clean["agent_os_budget"]
-    assert isinstance(budget["max_tokens_per_step"], int)
-    assert budget["max_tokens_per_step"] > 0
-    assert budget["recommended_draft_model"] in ("none", "0.5B", "1.5B")
-    assert budget["recommended_draft_model"] == clean["recommended"]["draft_model"]
+    context = clean["agent_os_planning_context"]
+    assert clean["telemetry_mode"] == "simulated_physics_kernel"
+    assert clean["claims_allowed"] is False
+    assert context["purpose"] == "rl_rollout_planning_only"
+    assert context["enforceable"] is False
+    assert context["throughput_tokens_per_second_estimate"] == clean["recommended"]["tokens_per_sec"]
+    assert context["rollout_throughput_tokens_per_second_estimate"] == round(
+        clean["recommended"]["tokens_per_sec"] * clean["request"]["rl_rollout_fraction"], 4
+    )
+    assert set(context["not_a_budget_for"]) == {"provider_tokens", "provider_calls", "wall_time", "spend"}
+    assert context["recommended_draft_model"] in ("none", "0.5B", "1.5B")
+    assert context["recommended_draft_model"] == clean["recommended"]["draft_model"]
+    assert "agent_os_budget" not in clean
 
     # Validation checks
     assert client.post(url, json={"batch_size": 0}).status_code == 422

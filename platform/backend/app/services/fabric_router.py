@@ -301,6 +301,8 @@ def plan_cluster(req: ClusterPlanRequest):
             pareto_frontier.append(c)
 
     return {
+        "telemetry_mode": "simulated_physics_kernel",
+        "claims_allowed": False,
         "request": req.model_dump(),
         "recommended": recommended,
         "sla_met": recommended["sla_met"],
@@ -308,16 +310,20 @@ def plan_cluster(req: ClusterPlanRequest):
         "total_candidates_evaluated": len(candidates),
         "sla_passing_count": len(passing),
         "kl_safe_max_d": recommended["kl_safe_max_d"],
-        "agent_os_budget": {
-            "max_tokens_per_step": max(1, int(round(recommended["tokens_per_sec"]))),
-            "rollout_tokens_per_step": int(
-                round(recommended["tokens_per_sec"] * req.rl_rollout_fraction)
+        "agent_os_planning_context": {
+            "purpose": "rl_rollout_planning_only",
+            "enforceable": False,
+            "throughput_tokens_per_second_estimate": round(recommended["tokens_per_sec"], 4),
+            "rollout_throughput_tokens_per_second_estimate": round(
+                recommended["tokens_per_sec"] * req.rl_rollout_fraction, 4
             ),
+            "rollout_fraction": req.rl_rollout_fraction,
             "recommended_draft_model": recommended["draft_model"],
             "kl_safe_max_d": recommended["kl_safe_max_d"],
             "ttft_sla_ms": req.ttft_sla_ms,
             "tpot_sla_ms": req.tpot_sla_ms,
             "kv_gb_per_step": recommended["kv_gb_per_step"],
+            "not_a_budget_for": ["provider_tokens", "provider_calls", "wall_time", "spend"],
         },
     }
 

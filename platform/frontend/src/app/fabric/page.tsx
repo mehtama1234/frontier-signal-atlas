@@ -65,14 +65,18 @@ type ClusterPlan = {
   total_candidates_evaluated: number;
   sla_passing_count: number;
   kl_safe_max_d: number;
-  agent_os_budget: {
-    max_tokens_per_step: number;
-    rollout_tokens_per_step: number;
+  agent_os_planning_context: {
+    purpose: string;
+    enforceable: false;
+    throughput_tokens_per_second_estimate: number;
+    rollout_throughput_tokens_per_second_estimate: number;
+    rollout_fraction: number;
     recommended_draft_model: string;
     kl_safe_max_d: number;
     ttft_sla_ms: number;
     tpot_sla_ms: number;
     kv_gb_per_step: number;
+    not_a_budget_for: string[];
   };
 };
 function Range({
@@ -612,17 +616,15 @@ export default function Fabric() {
             {cp && (
               <div style={{ marginTop: 14 }}>
                 <div className="row">
-                  <small>AgentOS budget export</small>
+                  <small>Simulated RL rollout planning context (not an execution budget)</small>
                   <button
                     onClick={() => {
-                      navigator.clipboard?.writeText(
-                        JSON.stringify(cp.agent_os_budget, null, 2),
-                      );
+                      navigator.clipboard?.writeText(JSON.stringify(cp.agent_os_planning_context, null, 2));
                       setCopiedBudget(true);
                       setTimeout(() => setCopiedBudget(false), 1500);
                     }}
                   >
-                    {copiedBudget ? "Copied JSON" : "Copy AgentOS Budget"}
+                    {copiedBudget ? "Copied JSON" : "Copy planning context"}
                   </button>
                 </div>
                 <pre
@@ -635,7 +637,7 @@ export default function Fabric() {
                     overflowX: "auto",
                   }}
                 >
-                  {JSON.stringify(cp.agent_os_budget, null, 2)}
+                  {JSON.stringify(cp.agent_os_planning_context, null, 2)}
                 </pre>
               </div>
             )}

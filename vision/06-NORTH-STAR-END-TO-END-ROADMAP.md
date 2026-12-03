@@ -22,7 +22,7 @@ The current gap is **operational closure and evidence maturity**, not a missing 
 ### Implemented baseline observed in this repository
 
 - Atlas has seeded research records, watchlist evaluation, Meaning Review records, and a review-ledger export endpoint.
-- Fabric has deterministic roofline, speculative, KL-guard, and cluster-plan calculations. The cluster response includes an AgentOS budget recommendation.
+- Fabric has deterministic roofline, speculative, KL-guard, and cluster-plan calculations. The cluster response exposes simulated RL rollout planning context with explicit units; it is not an AgentOS execution budget and does not bound provider calls, tokens, wall time, or spend.
 - AgentOS has persistent-in-database DAG runs, verifier gates, a model router, a human meaning-review gate, and telemetry including watchlist audit events and shadow outcome records.
 - AgentOS now has a `roofline-plan-review` blueprint that accepts a MissionSpec, source-pinned EvidenceBundles, and a RooflineOS PlanBundle. Independent local verifiers recompute canonical digests, check candidate bounds, and require the plan to remain simulated, unselected, and non-executable. The path caps payload size at 1 MiB, verifier steps at five, active advance time at ten seconds, provider calls at zero, and external writes at zero. Verifier failures after launch retain the supplied payload in run history for inspection.
 - AgentOS plan-review runs persist schema-validated `ExperimentRun` and `DecisionReceipt` records in dedicated application-level append-only contract rows, with content hashes checked on read. HTTP review-ledger export is now a read-only proposal response; repository-file materialization stays outside the API process.
