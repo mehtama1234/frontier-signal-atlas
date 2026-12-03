@@ -2,6 +2,10 @@
 import argparse
 import hashlib
 import json
+import os
+import sqlite3
+import tempfile
+from contextlib import closing
 import sys
 from pathlib import Path
 
@@ -14,10 +18,10 @@ from sqlalchemy.orm import Session
 
 from app.db.session import Base
 from app.routers.blind_review import BlindSession, Judgment, record
-from app.routers.decisions import Replay, Review, review, review_receipt, store_replay
+from app.routers.decisions import DecisionRun, Replay, Review, review, review_receipt, store_replay
 
 
-def verify_signed(results_bytes, bundle):
+def verify_signed(results_bytes, bundle, restore_new=None):
     if bundle.get("format") != "signal-desk-review-v1":
         raise ValueError("Unsupported receipt format")
     results = json.loads(results_bytes)
@@ -59,13 +63,25 @@ def verify_signed(results_bytes, bundle):
                 record(timing["session_id"], Judgment(item=str(i), **fields), db)
             fields = {k: v for k, v in signed.items() if k in Review.model_fields}
             review(saved["id"], Review.model_validate(fields), db)
-            replayed = review_receipt(saved["id"], db)
-            replayed["run"]["created_at"] = saved["created_at"]
-            replayed["run"]["review"]["at"] = signed["at"]
-            for original, generated in zip(judgments, replayed["blinded_review"]["judgments"], strict=True):
-                generated["at"] = original["at"]
-            if replayed != bundle:
+            # Event times come from the historical receipt. Keep the recalculated
+            # judgments and costs, including the original human attribution.
+            stored = db.get(DecisionRun, saved["id"])
+            stored.created_at = saved["created_at"]
+            stored.review = {**stored.review, "at": signed["at"]}
+            session = db.get(BlindSession, timing["session_id"])
+            session.answers = [{**answer, "at": original["at"]} for answer, original
+                               in zip(session.answers, judgments, strict=True)]
+            db.commit()
+            if review_receipt(saved["id"], db) != bundle:
                 raise ValueError("Judgments, costs or signed disposition do not reproduce")
+        if restore_new is not None:
+            # Publish the verified database only after a complete backup. A hard
+            # link fails atomically if another process has created the destination.
+            with tempfile.TemporaryDirectory(dir=restore_new.parent) as directory:
+                staged = Path(directory) / "verified.db"
+                with engine.connect() as src, closing(sqlite3.connect(staged)) as dst:
+                    src.connection.driver_connection.backup(dst)
+                os.link(staged, restore_new)
     finally:
         engine.dispose()
 
@@ -74,6 +90,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
     parser.add_argument("receipt", type=Path)
+    parser.add_argument("--restore-new", type=Path, metavar="NEW_SQLITE_FILE",
+                        help="Save the verified original review in a new studio database.")
     args = parser.parse_args()
-    verify_signed(args.results.read_bytes(), json.loads(args.receipt.read_bytes()))
+    verify_signed(args.results.read_bytes(), json.loads(args.receipt.read_bytes()), args.restore_new)
     print("Verified model evidence, judgments, cost accounting and recorded disposition.")

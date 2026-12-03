@@ -11,9 +11,10 @@ from sqlalchemy.orm import Session
 from app.db.session import Base
 from app.routers.blind_review import Judgment, Start, record, start
 from app.routers.decisions import Replay, Review, review, review_receipt, store_replay
+from app.routers.outcomes import Outcome, observe, outcomes
 
 
-def test_review_bundle_replays_and_rejects_changed_acceptance():
+def test_review_bundle_replays_and_rejects_changed_acceptance(tmp_path):
     results = abstention_fixture()
     raw = json.dumps(results).encode("utf8")
     payload = export(results, hashlib.sha256(raw).hexdigest())
@@ -33,7 +34,21 @@ def test_review_bundle_replays_and_rejects_changed_acceptance():
         review(run["id"], sign, db)
         bundle = review_receipt(run["id"], db)
     engine.dispose()
-    verify_signed(raw, bundle)
+    restored = tmp_path / "historical.db"
+    verify_signed(raw, bundle, restored)
+    historical = create_engine("sqlite:///" + str(restored))
+    with Session(historical) as db:
+        assert review_receipt(run["id"], db) == bundle
+        shadow = Outcome(sample_id="645b88a9-97c8-42c1-a8da-5a35dfcd6693", source="Test packet",
+                         observer="Fixture observer", environment="shadow", audited=1, unsupported=1,
+                         condition_observed=True, note="Synthetic reopening check")
+        assert observe(run["id"], shadow, db)["reopen"]
+    with Session(historical) as db:
+        assert outcomes(run["id"], db)["needs_review"]
+        assert review_receipt(run["id"], db) == bundle
+    historical.dispose()
+    with pytest.raises(FileExistsError):
+        verify_signed(raw, bundle, restored)
     bundle["blinded_review"]["judgments"][0]["accepted_answerable"] = True
     with pytest.raises(ValueError, match="do not reproduce"):
         verify_signed(raw, bundle)

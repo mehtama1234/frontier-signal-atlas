@@ -31,3 +31,5 @@ Run `python verify_results.py path/to/results.json` to re-grade all 540 publishe
 Run `python server_starts.py TRIAL_DIRECTORY server-starts.json` to extract each server startup and count completed server responses per session. Model load-to-ready seconds are reported separately from the warm call totals. Run `python report.py results.json decision.md` to render the policy comparison and each failed question with its pinned evidence.
 
 After the decision is signed, select **Download signed review and evidence**. With the backend dependencies installed, run `python verify_review.py results.json decision-receipt.json` to replay the recorded judgments, unit costs and signoff in a temporary in-memory database. Reviewer names and event times are recorded attribution.
+
+To reopen the signed decision on a fresh installation, add `--restore-new path/to/review.db` to the verification command, then start the backend with `DATABASE_URL` pointing to that SQLite file. Decision history retains the original reviewer, timestamps and frozen evidence. The destination must be a new file.
