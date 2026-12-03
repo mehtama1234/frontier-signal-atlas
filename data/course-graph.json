@@ -1,104 +1,104 @@
 {
   "repo_count": 28,
-  "total_packets": 689,
+  "total_packets": 502,
   "limit_counts": {
-    "boundary_constraint": 193,
-    "feedback_or_delay": 68,
-    "incentive_or_proxy_gap": 59,
-    "information": 223,
-    "sample_support": 67,
-    "waiting_or_movement": 79
+    "boundary_constraint": 151,
+    "feedback_or_delay": 49,
+    "incentive_or_proxy_gap": 37,
+    "information": 167,
+    "sample_support": 43,
+    "waiting_or_movement": 55
   },
   "repos": [
     {
       "repo": "ammi-geometric-deep-learning-2022",
       "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
-      "packets_harvested": 14
+      "packets_harvested": 6
     },
     {
       "repo": "cmu-11768-ai-agents-concepts-research",
       "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
-      "packets_harvested": 26
+      "packets_harvested": 18
     },
     {
       "repo": "eigensteve-concepts-research",
       "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packets_harvested": 139
+      "packets_harvested": 92
     },
     {
       "repo": "gravity-light-course-concepts-research",
       "repo_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research",
-      "packets_harvested": 118
+      "packets_harvested": 110
     },
     {
       "repo": "lmu-physics-course-concepts-research",
       "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
-      "packets_harvested": 14
+      "packets_harvested": 6
     },
     {
       "repo": "mit-65940-efficient-ai-concepts-research",
       "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
-      "packets_harvested": 26
+      "packets_harvested": 27
     },
     {
       "repo": "mit-game-theory-concepts-research",
       "repo_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research",
-      "packets_harvested": 45
+      "packets_harvested": 37
     },
     {
       "repo": "mit-mmai-concepts-research",
       "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packets_harvested": 33
+      "packets_harvested": 21
     },
     {
       "repo": "rl-first-principles",
       "repo_url": "https://github.com/mehtama1234/rl-first-principles",
-      "packets_harvested": 12
+      "packets_harvested": 5
     },
     {
       "repo": "stanford-aa203-optimal-learning-control-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research",
-      "packets_harvested": 14
+      "packets_harvested": 6
     },
     {
       "repo": "stanford-course-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-course-concepts-research",
-      "packets_harvested": 14
+      "packets_harvested": 6
     },
     {
       "repo": "stanford-cs146s-modern-software-dev-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packets_harvested": 29
+      "packets_harvested": 15
     },
     {
       "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "packets_harvested": 14
+      "packets_harvested": 6
     },
     {
       "repo": "topology-geometry-course-concepts-research",
       "repo_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
-      "packets_harvested": 75
+      "packets_harvested": 67
     },
     {
       "repo": "upenn-cis6280-world-models-concepts-research",
       "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
-      "packets_harvested": 28
+      "packets_harvested": 20
     },
     {
       "repo": "stanford-cs336-lm-from-scratch-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
-      "packets_harvested": 10
+      "packets_harvested": 0
     },
     {
       "repo": "david-mackay-information-theory-concepts-research",
       "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
-      "packets_harvested": 6
+      "packets_harvested": 0
     },
     {
       "repo": "stanford-ee364a-convex-optimization-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
-      "packets_harvested": 8
+      "packets_harvested": 0
     },
     {
       "repo": "mit-6s184-flow-matching-diffusion-concepts-research",
@@ -118,7 +118,7 @@
     {
       "repo": "stanford-cs329h-human-preferences-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
-      "packets_harvested": 10
+      "packets_harvested": 6
     },
     {
       "repo": "ai-safety-mechanistic-interp-concepts-research",
@@ -177,94 +177,6 @@
     {
       "repo": "ammi-geometric-deep-learning-2022",
       "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
-      "packet_path": "mml/beyond-groups-category-theory-and-representation-sharing.json",
-      "packet_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/HEAD/mml/beyond-groups-category-theory-and-representation-sharing.json",
-      "id": "domain_synthesis:beyond-groups-category-theory-and-representation-sharing",
-      "title": "Why Operations That Lose Information Break Groups and How Commuting Squares Share Weights",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you still constrain a network with matching rules when an operation loses details or changes the shape of its output?"
-    },
-    {
-      "repo": "ammi-geometric-deep-learning-2022",
-      "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
-      "packet_path": "mml/graphs-message-passing-and-expressivity-limits.json",
-      "packet_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/HEAD/mml/graphs-message-passing-and-expressivity-limits.json",
-      "id": "domain_synthesis:graphs-message-passing-and-expressivity-limits",
-      "title": "Why Passing Notes to Neighbours Misses Loops and How Subgraphs Expose Them",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If every node in a network passes notes to its immediate neighbours without caring about node numbering, why can it still fail to tell a six-node ring apart from two separate triangles?"
-    },
-    {
-      "repo": "ammi-geometric-deep-learning-2022",
-      "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
-      "packet_path": "mml/grids-groups-and-equivariant-convolutions.json",
-      "packet_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/HEAD/mml/grids-groups-and-equivariant-convolutions.json",
-      "id": "domain_synthesis:grids-groups-and-equivariant-convolutions",
-      "title": "Why Sliding and Turning One Filter Forces Every Shift-Respecting Layer",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When you demand that a linear grid layer move its output in lockstep with any shift or turn of the input, how many truly different layer designs remain possible?"
-    },
-    {
-      "repo": "ammi-geometric-deep-learning-2022",
-      "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
-      "packet_path": "mml/manifolds-geodesics-and-gauge-equivariance.json",
-      "packet_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/HEAD/mml/manifolds-geodesics-and-gauge-equivariance.json",
-      "id": "domain_synthesis:manifolds-geodesics-and-gauge-equivariance",
-      "title": "Why Curved Surfaces Twist Arrows and How Local Frames Keep Answers Steady",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can you not slide a single directional filter across a curved surface the way you slide it across a flat image, and how can a layer keep direction without depending on arbitrary local axes?"
-    },
-    {
-      "repo": "ammi-geometric-deep-learning-2022",
-      "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
-      "packet_path": "mml/neural-sheaf-diffusion-and-heterophilic-graphs.json",
-      "packet_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/HEAD/mml/neural-sheaf-diffusion-and-heterophilic-graphs.json",
-      "id": "domain_synthesis:neural-sheaf-diffusion-and-heterophilic-graphs",
-      "title": "Why Spreading Averages Erases Opposite Classes and How Edge Translation Rules Keep Them Apart",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a spreading process on a network keep different groups cleanly apart even when every link joins two opposite groups?"
-    },
-    {
-      "repo": "ammi-geometric-deep-learning-2022",
-      "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
-      "packet_path": "mml/physics-based-gnns-gradient-flows-and-oversmoothing.json",
-      "packet_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/HEAD/mml/physics-based-gnns-gradient-flows-and-oversmoothing.json",
-      "id": "domain_synthesis:physics-based-gnns-gradient-flows-and-oversmoothing",
-      "title": "Why Graph Networks Blur Neighbors or Squeeze Distant Signals and How Sign-Aware Flows Fix It",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do deep graph layers either blur opposite neighbors together or lose distant signals, and how can changing one sign reverse the blur?"
-    },
-    {
-      "repo": "ammi-geometric-deep-learning-2022",
-      "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
-      "packet_path": "mml/se3-equivariant-protein-folding-and-alphafold.json",
-      "packet_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/HEAD/mml/se3-equivariant-protein-folding-and-alphafold.json",
-      "id": "domain_synthesis:se3-equivariant-protein-folding-and-alphafold",
-      "title": "How AlphaFold Turns a Letter String Into a 3D Shape Using Triangles and Local Frames",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a model predict a protein's 3D shape from a 1D letter string when it does not know which letters will touch in space?"
-    },
-    {
-      "repo": "ammi-geometric-deep-learning-2022",
-      "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
-      "packet_path": "mml/symmetry-groups-and-equivariance.json",
-      "packet_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/HEAD/mml/symmetry-groups-and-equivariance.json",
-      "id": "domain_synthesis:symmetry-groups-and-equivariance",
-      "title": "Why Symmetry Alone Shrinks Data Needs Only So Far Without Scale",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If a photo of a dog is still a dog when shifted or turned, why does ignoring those moves alone fail to stop a learner from needing an impossible number of examples?"
-    },
-    {
-      "repo": "ammi-geometric-deep-learning-2022",
-      "repo_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022",
       "packet_path": "analysis/why-ladder/geometric-message-passing.json",
       "packet_url": "https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/HEAD/analysis/why-ladder/geometric-message-passing.json",
       "id": "course_concept:geometric-message-passing",
@@ -305,94 +217,6 @@
       "fundamental_limit": "sample_support",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
-    },
-    {
-      "repo": "cmu-11768-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
-      "packet_path": "mml/agent-evals-sandboxing-and-monitoring.json",
-      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/mml/agent-evals-sandboxing-and-monitoring.json",
-      "id": "domain_synthesis:agent-evals-sandboxing-and-monitoring",
-      "title": "Why do rubber-stamp judges score high accuracy and prompt rules fail to contain agents?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can a blind agent judge get eighty percent accuracy, and why is a 'be careful' prompt never a real security fence?"
-    },
-    {
-      "repo": "cmu-11768-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
-      "packet_path": "mml/coding-gui-and-deep-research-domains.json",
-      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/mml/coding-gui-and-deep-research-domains.json",
-      "id": "domain_synthesis:coding-gui-and-deep-research-domains",
-      "title": "How does the environment's feedback channel reshape coding, GUI, and research agents?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does an agent that fixes code smoothly still click the wrong web button or miss a hidden research footnote?"
-    },
-    {
-      "repo": "cmu-11768-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
-      "packet_path": "mml/context-economics-and-compaction.json",
-      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/mml/context-economics-and-compaction.json",
-      "id": "domain_synthesis:context-economics-and-compaction",
-      "title": "Why do long agent loops get slow and forget rules when summarized?",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does a thirty-step helper suddenly get slow and costly, and why can summarizing old notes erase a clear safety rule?"
-    },
-    {
-      "repo": "cmu-11768-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
-      "packet_path": "mml/harness-loops-and-tool-protocols.json",
-      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/mml/harness-loops-and-tool-protocols.json",
-      "id": "domain_synthesis:harness-loops-and-tool-protocols",
-      "title": "Why wrap a language model in a typed tool loop before retraining its weights?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How do you let a text writer press real computer buttons without crashing on typos or waiting weeks to retrain?"
-    },
-    {
-      "repo": "cmu-11768-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
-      "packet_path": "mml/skills-memory-and-grounded-planning.json",
-      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/mml/skills-memory-and-grounded-planning.json",
-      "id": "domain_synthesis:skills-memory-and-grounded-planning",
-      "title": "Why do twenty guides clutter an agent while a short menu and revisable plan help?",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does stuffing twenty how-to guides into an agent's view hurt it, while a short menu and a flexible plan work?"
-    },
-    {
-      "repo": "cmu-11768-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
-      "packet_path": "mml/tito-sequence-extension-and-async-rl.json",
-      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/mml/tito-sequence-extension-and-async-rl.json",
-      "id": "domain_synthesis:tito-sequence-extension-and-async-rl",
-      "title": "Why do RL GPUs sit idle on stragglers and break on string round-trips?",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do training computers sit mostly idle during agent practice, and why does saving plain text instead of exact pieces wreck updates?"
-    },
-    {
-      "repo": "cmu-11768-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
-      "packet_path": "mml/trajectory-search-frameworks-and-trust.json",
-      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/mml/trajectory-search-frameworks-and-trust.json",
-      "id": "domain_synthesis:trajectory-search-frameworks-and-trust",
-      "title": "When does extra sampling hit a ceiling, and why does fast generation slow human teams down?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does trying sixty-four times still hit a wall, and why can faster AI output actually slow down the human team reviewing it?"
-    },
-    {
-      "repo": "cmu-11768-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research",
-      "packet_path": "mml/trajectory-sft-and-group-rl.json",
-      "packet_url": "https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/mml/trajectory-sft-and-group-rl.json",
-      "id": "domain_synthesis:trajectory-sft-and-group-rl",
-      "title": "Why mask environment replies in SFT and center binary scores in group RL?",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does grading a helper on computer replies teach fake outputs, and why does a plain 0-or-1 score fail to punish bad moves?"
     },
     {
       "repo": "cmu-11768-ai-agents-concepts-research",
@@ -617,94 +441,6 @@
     {
       "repo": "eigensteve-concepts-research",
       "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "mml/dmd-koopman-linear-lifting.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/mml/dmd-koopman-linear-lifting.json",
-      "id": "domain_synthesis:dmd-koopman-linear-lifting",
-      "title": "How can changing what you measure turn a curved, twisting system into a straight-line rule?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you predict a curving or actively steered system with simple linear steps without confusing outside pushes for natural motion?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "mml/feedback-control-waterbed-limits.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/mml/feedback-control-waterbed-limits.json",
-      "id": "domain_synthesis:feedback-control-waterbed-limits",
-      "title": "Why does crushing one wobble in a feedback loop always make another wobble bulge up?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can no feedback controller crush disturbances at every speed at once, and how do safety filters keep hard limits intact?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "mml/fourier-wavelets-multiscale.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/mml/fourier-wavelets-multiscale.json",
-      "id": "domain_synthesis:fourier-wavelets-multiscale",
-      "title": "Why does zooming in on the exact moment a sound happens always blur its pitch?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can no listening window pin down both the exact instant a sound strikes and its exact pitch at the same time?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "mml/observability-kalman-validation.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/mml/observability-kalman-validation.json",
-      "id": "domain_synthesis:observability-kalman-validation",
-      "title": "Why does trusting a tidy model too much make trackers drift and test scores lie?",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do overconfident state trackers ignore fresh evidence and why do leaky validation scores collapse in real deployment?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "mml/reduced-order-models-fluids.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/mml/reduced-order-models-fluids.json",
-      "id": "domain_synthesis:reduced-order-models-fluids",
-      "title": "How can a fast fluid forecast skip 97% of grid points without losing the swirling eddies?",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a reduced fluid simulation stay fast when nonlinear eddies normally force you to recompute every single cell on the full grid?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "mml/sindy-governing-equations.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/mml/sindy-governing-equations.json",
-      "id": "domain_synthesis:sindy-governing-equations",
-      "title": "How can we discover clean physical laws from shaky measurements without noise ruining the slopes?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you uncover a short, true equation from noisy motion data when taking raw slopes blows up the static?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "mml/sparsity-compressed-sensing.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/mml/sparsity-compressed-sensing.json",
-      "id": "domain_synthesis:sparsity-compressed-sensing",
-      "title": "How can a few well-placed measurements rebuild a whole picture or signal?",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you recover a full signal or field from far fewer measurements than standard sampling rules demand, without getting fooled by outliers?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "mml/svd-low-rank-coordinates.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/mml/svd-low-rank-coordinates.json",
-      "id": "domain_synthesis:svd-low-rank-coordinates",
-      "title": "Why can a huge noisy table collapse to a few shapes—and when does a moving picture break it?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you separate a few true repeating patterns from a giant noisy table of numbers without keeping junk or getting fooled by a sliding shape?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
       "packet_path": "analysis/why-ladder/cb-001-overview.json",
       "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cb-001-overview.json",
       "id": "course_lecture:cb-001-overview",
@@ -716,17 +452,6 @@
     {
       "repo": "eigensteve-concepts-research",
       "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/cb-002-linear-systems.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cb-002-linear-systems.json",
-      "id": "course_lecture:cb-002-linear-systems",
-      "title": "Linear Systems [Control Bootcamp]",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you predict where a coupled moving system will be later without adding up an endless series of tables?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
       "packet_path": "analysis/why-ladder/cb-003-stability-eigenvalues.json",
       "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cb-003-stability-eigenvalues.json",
       "id": "course_lecture:cb-003-stability-eigenvalues",
@@ -734,17 +459,6 @@
       "fundamental_limit": "boundary_constraint",
       "review_status": "draft_awaiting_meaning_review",
       "question": "How can you tell if a linear system will settle down or blow up over time, whether you watch it smoothly or in snapshots?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/cb-005-controllability.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cb-005-controllability.json",
-      "id": "course_lecture:cb-005-controllability",
-      "title": "Controllability [Control Bootcamp]",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you tell before building a controller whether your levers can actually steer every part of a machine?"
     },
     {
       "repo": "eigensteve-concepts-research",
@@ -1112,105 +826,6 @@
     {
       "repo": "eigensteve-concepts-research",
       "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/cs-002-vastness-of-image-space.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cs-002-vastness-of-image-space.json",
-      "id": "course_lecture:cs-002-vastness-of-image-space",
-      "title": "Why Images Are Compressible: The Vastness of Image Space",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can a photo with a million tiny dots be shrunk into a much smaller file without losing what we see?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/cs-004-compressed-sensing-overview.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cs-004-compressed-sensing-overview.json",
-      "id": "course_lecture:cs-004-compressed-sensing-overview",
-      "title": "Compressed Sensing: Overview",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If cameras throw away almost all the detail right after taking a photo, why not measure far less from the start?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/cs-008-beating-nyquist.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cs-008-beating-nyquist.json",
-      "id": "course_lecture:cs-008-beating-nyquist",
-      "title": "Beating Nyquist with Compressed Sensing",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a slow recorder capture a fast sound wave without mixing up its pitch?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/cs-012-sparsity-l1-norm.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cs-012-sparsity-l1-norm.json",
-      "id": "course_lecture:cs-012-sparsity-l1-norm",
-      "title": "Sparsity and the L1 Norm",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a simple distance rule pick an answer that sets almost every unused knob to exact zero?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/cs-013-when-compressed-sensing-works.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cs-013-when-compressed-sensing-works.json",
-      "id": "course_lecture:cs-013-when-compressed-sensing-works",
-      "title": "Compressed Sensing: When It Works",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When can a small set of measurements actually rebuild a full signal, and when will it fail?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/cs-014-robust-regression-l1.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cs-014-robust-regression-l1.json",
-      "id": "course_lecture:cs-014-robust-regression-l1",
-      "title": "Robust Regression with the L1 Norm",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does one broken reading ruin a standard best-fit line, and how can we stop it?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/cs-019-robust-pca.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cs-019-robust-pca.json",
-      "id": "course_lecture:cs-019-robust-pca",
-      "title": "Robust Principal Component Analysis (RPCA)",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a computer peel a fake disguise or harsh shadow off a photo without knowing where the disguise is?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/cs-020-sparse-sensor-placement.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cs-020-sparse-sensor-placement.json",
-      "id": "course_lecture:cs-020-sparse-sensor-placement",
-      "title": "Sparse Sensor Placement Optimization for Reconstruction",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If you already know what kind of thing you are measuring, can you place far fewer sensors than random guessing?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/cs-022-parsimonious-models.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/cs-022-parsimonious-models.json",
-      "id": "course_lecture:cs-022-parsimonious-models",
-      "title": "Sparsity and Parsimonious Models: Everything Should Be Made as Simple as Possible, but No Simpler",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why is a short explanation with just a few moving parts usually better than a giant complicated one?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
       "packet_path": "analysis/why-ladder/ddse-001-dynamical-systems-overview.json",
       "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/ddse-001-dynamical-systems-overview.json",
       "id": "course_lecture:ddse-001-dynamical-systems-overview",
@@ -1449,116 +1064,6 @@
       "fundamental_limit": "information",
       "review_status": "draft_awaiting_meaning_review",
       "question": "How can you turn a huge video of a moving system into a simple forecast without knowing its underlying equations?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/fw-001-fourier-overview.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/fw-001-fourier-overview.json",
-      "id": "course_lecture:fw-001-fourier-overview",
-      "title": "Fourier Analysis: Overview",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do scientists rewrite messy shapes, heat maps, and sounds as stacks of smooth waves?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/fw-004-inner-products-hilbert-space.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/fw-004-inner-products-hilbert-space.json",
-      "id": "course_lecture:fw-004-inner-products-hilbert-space",
-      "title": "Inner Products in Hilbert Space",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can we measure whether two smooth curves match each other in the same way we compare two lists of numbers?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/fw-010-fourier-transform.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/fw-010-fourier-transform.json",
-      "id": "course_lecture:fw-010-fourier-transform",
-      "title": "The Fourier Transform",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can we build a single one-time bump out of endless waves without forcing the bump to repeat forever?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/fw-011-fourier-derivatives.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/fw-011-fourier-derivatives.json",
-      "id": "course_lecture:fw-011-fourier-derivatives",
-      "title": "The Fourier Transform and Derivatives",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does switching a curve into waves turn finding its slope into simple multiplication?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/fw-012-fourier-convolution.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/fw-012-fourier-convolution.json",
-      "id": "course_lecture:fw-012-fourier-convolution",
-      "title": "The Fourier Transform and Convolution Integrals",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why is it much easier to blend or blur two signals in wave space than by sliding one across the other?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/fw-014-heat-equation-fourier.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/fw-014-heat-equation-fourier.json",
-      "id": "course_lecture:fw-014-heat-equation-fourier",
-      "title": "Solving the Heat Equation with the Fourier Transform",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How does breaking a hot metal rod into smooth waves reveal why sharp hot spots always blur out over time?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/fw-017-fast-fourier-transform.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/fw-017-fast-fourier-transform.json",
-      "id": "course_lecture:fw-017-fast-fourier-transform",
-      "title": "The Fast Fourier Transform (FFT)",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can your phone stream music and photos instantly when the straightforward wave calculation would take billions of steps?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/fw-027-spectrogram-gabor.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/fw-027-spectrogram-gabor.json",
-      "id": "course_lecture:fw-027-spectrogram-gabor",
-      "title": "The Spectrogram and the Gabor Transform",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can we tell both which musical notes are played and the exact moment each note happens in a recording?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/fw-030-uncertainty-principles.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/fw-030-uncertainty-principles.json",
-      "id": "course_lecture:fw-030-uncertainty-principles",
-      "title": "Uncertainty Principles and the Fourier Transform",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can no microphone or math trick ever pin down both the exact instant and the exact pitch of a sound at the same time?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/fw-031-wavelets-multiresolution.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/fw-031-wavelets-multiresolution.json",
-      "id": "course_lecture:fw-031-wavelets-multiresolution",
-      "title": "Wavelets and Multiresolution Analysis",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can we zoom in tightly on sharp edges and quick sounds without wasting detail on slow, steady backgrounds?"
     },
     {
       "repo": "eigensteve-concepts-research",
@@ -1904,94 +1409,6 @@
     {
       "repo": "eigensteve-concepts-research",
       "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/rom-005-pod-for-pdes.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/rom-005-pod-for-pdes.json",
-      "id": "course_lecture:rom-005-pod-for-pdes",
-      "title": "POD for Partial Differential Equations",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can tracking a few whole-field shapes replace updating millions of tiny grid spots when simulating a flow?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/rom-006-optimal-pod-expansion.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/rom-006-optimal-pod-expansion.json",
-      "id": "course_lecture:rom-006-optimal-pod-expansion",
-      "title": "Optimal Basis Elements: The POD Expansion",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a few snapshots of a big simulation teach us the handful of shapes that matter most, and where does that trick stop?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/rom-008-pod-with-symmetries.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/rom-008-pod-with-symmetries.json",
-      "id": "course_lecture:rom-008-pod-with-symmetries",
-      "title": "POD with Symmetries: Rotations and Translations",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does a single sliding wave fool a standard pattern finder into thinking it needs thirty separate shapes?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/rom-010-ml-roms.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/rom-010-ml-roms.json",
-      "id": "course_lecture:rom-010-ml-roms",
-      "title": "Machine Learning ROMs",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does a fast flow model break when operating conditions shift, and how can a shelf of saved models fix it?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/rom-011-roms-with-deim.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/rom-011-roms-with-deim.json",
-      "id": "course_lecture:rom-011-roms-with-deim",
-      "title": "ROMs with DEIM Implementation",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How do you wire up a fast wave simulator in code so it never has to touch the full grid again while running?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/rom-012-pod-and-deim.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/rom-012-pod-and-deim.json",
-      "id": "course_lecture:rom-012-pod-and-deim",
-      "title": "POD and the Discrete Empirical Interpolation Method",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How do you pick the few exact spots to measure a twisted rule so you can skip checking the whole grid?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/rom-014-gappy-pod-error-convergence.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/rom-014-gappy-pod-error-convergence.json",
-      "id": "course_lecture:rom-014-gappy-pod-error-convergence",
-      "title": "Error and Convergence of Gappy POD",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When is picking random sensor spots good enough to rebuild a full field, and when can bad luck ruin the result?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/rom-015-gappy-pod.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/rom-015-gappy-pod.json",
-      "id": "course_lecture:rom-015-gappy-pod",
-      "title": "Gappy POD",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a handful of point readings rebuild an entire 80-point curve, and why do some sensor picks fail while others succeed?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
       "packet_path": "analysis/why-ladder/sensitivity-and-robustness.json",
       "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/sensitivity-and-robustness.json",
       "id": "course_lecture:sensitivity-and-robustness",
@@ -1999,116 +1416,6 @@
       "fundamental_limit": "feedback_or_delay",
       "review_status": "draft_awaiting_meaning_review",
       "question": "Why can't a fast feedback controller fix every disturbance when there is a lag or a wrong-way initial kick?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/svd-001-overview.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/svd-001-overview.json",
-      "id": "course_lecture:svd-001-overview",
-      "title": "Singular Value Decomposition (SVD): Overview",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you shrink a massive table of numbers into a few clear patterns without guessing the right shapes in advance?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/svd-003-matrix-approximation.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/svd-003-matrix-approximation.json",
-      "id": "course_lecture:svd-003-matrix-approximation",
-      "title": "Singular Value Decomposition (SVD): Matrix Approximation",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you shrink a giant table of data into a smaller approximation while knowing it is the closest possible fit?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/svd-004-dominant-correlations.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/svd-004-dominant-correlations.json",
-      "id": "course_lecture:svd-004-dominant-correlations",
-      "title": "Singular Value Decomposition (SVD): Dominant Correlations",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "What do the output patterns of a matrix breakdown actually mean in terms of how columns and rows relate to each other?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/svd-008-method-of-snapshots.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/svd-008-method-of-snapshots.json",
-      "id": "course_lecture:svd-008-method-of-snapshots",
-      "title": "SVD Method of Snapshots",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you pull out the main patterns of a dataset that is far too big to load into your computer's memory?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/svd-009-matrix-completion.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/svd-009-matrix-completion.json",
-      "id": "course_lecture:svd-009-matrix-completion",
-      "title": "Matrix Completion and the Netflix Prize",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a streaming service guess which unseen movies you will love when almost every box in its ratings grid is blank?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/svd-013-pseudoinverse-least-squares.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/svd-013-pseudoinverse-least-squares.json",
-      "id": "course_lecture:svd-013-pseudoinverse-least-squares",
-      "title": "Linear Systems of Equations, Least Squares Regression, Pseudoinverse",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you solve a system of linear equations when you have either too many equations or too many unknowns for a normal inverse?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/svd-022-pca.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/svd-022-pca.json",
-      "id": "course_lecture:svd-022-pca",
-      "title": "Principal Component Analysis (PCA)",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How do you turn a cloud of noisy measurements into a few ordered directions that capture almost all of the spread?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/svd-034-optimal-truncation.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/svd-034-optimal-truncation.json",
-      "id": "course_lecture:svd-034-optimal-truncation",
-      "title": "SVD and Optimal Truncation",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How do you decide how many patterns to keep in a noisy data table without either throwing away real signal or memorizing static?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/svd-037-alignment-cautionary-tale.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/svd-037-alignment-cautionary-tale.json",
-      "id": "course_lecture:svd-037-alignment-cautionary-tale",
-      "title": "SVD and Alignment: A Cautionary Tale",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can a simple shift or tilt completely ruin a standard table breakdown on images or moving waves?"
-    },
-    {
-      "repo": "eigensteve-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "packet_path": "analysis/why-ladder/svd-040-randomized-svd.json",
-      "packet_url": "https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/why-ladder/svd-040-randomized-svd.json",
-      "id": "course_lecture:svd-040-randomized-svd",
-      "title": "Randomized Singular Value Decomposition (SVD)",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you pull out the main patterns of a gigantic table when a full exact breakdown takes far too long?"
     },
     {
       "repo": "eigensteve-concepts-research",
@@ -2142,94 +1449,6 @@
       "fundamental_limit": "information",
       "review_status": "draft_awaiting_meaning_review",
       "question": "If you live on a surface and cannot step outside to look down at it, how can you test whether it is flat or curved?"
-    },
-    {
-      "repo": "gravity-light-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research",
-      "packet_path": "mml/01-topology-and-local-flatness-manifolds.json",
-      "packet_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research/blob/HEAD/mml/01-topology-and-local-flatness-manifolds.json",
-      "id": "domain_synthesis:01-topology-and-local-flatness-manifolds",
-      "title": "Why do flat blueprints work on a round planet, and when do they stop agreeing?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a builder use a flat paper blueprint on a round planet without errors, and when do flat pages stop agreeing?"
-    },
-    {
-      "repo": "gravity-light-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research",
-      "packet_path": "mml/02-tensors-tangent-spaces-and-fields.json",
-      "packet_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research/blob/HEAD/mml/02-tensors-tangent-spaces-and-fields.json",
-      "id": "domain_synthesis:02-tensors-tangent-spaces-and-fields",
-      "title": "How can you measure speed and slope without letting your map grid fool you?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can a bird flying in a circle look like a straight arrow on a polar map, and how do we define velocity and slope so the map grid cannot fool us?"
-    },
-    {
-      "repo": "gravity-light-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research",
-      "packet_path": "mml/03-connections-parallel-transport-and-geodesics.json",
-      "packet_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research/blob/HEAD/mml/03-connections-parallel-transport-and-geodesics.json",
-      "id": "domain_synthesis:03-connections-parallel-transport-and-geodesics",
-      "title": "Why does an arrow carried straight around a loop come home pointing a new way?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you carry an arrow around a closed trip without ever twisting it by hand, yet return to your starting spot with the arrow turned by 90 degrees?"
-    },
-    {
-      "repo": "gravity-light-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research",
-      "packet_path": "mml/04-curvature-geodesic-deviation-and-symmetry.json",
-      "packet_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research/blob/HEAD/mml/04-curvature-geodesic-deviation-and-symmetry.json",
-      "id": "domain_synthesis:04-curvature-geodesic-deviation-and-symmetry",
-      "title": "Why do two straight walkers drift together on a globe, and how do we test if a shape stays the same when turned?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can two walkers heading straight north collide without steering, and how do we test whether turning a surface leaves its true shape unchanged?"
-    },
-    {
-      "repo": "gravity-light-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research",
-      "packet_path": "mml/05-metric-light-cones-and-proper-time.json",
-      "packet_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research/blob/HEAD/mml/05-metric-light-cones-and-proper-time.json",
-      "id": "domain_synthesis:05-metric-light-cones-and-proper-time",
-      "title": "Why Do Two Identical Clocks Disagree After Taking Different Paths?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do two identical clocks that start together and meet again show different elapsed times after taking different routes?"
-    },
-    {
-      "repo": "gravity-light-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research",
-      "packet_path": "mml/06-einstein-field-equation-and-matter.json",
-      "packet_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research/blob/HEAD/mml/06-einstein-field-equation-and-matter.json",
-      "id": "domain_synthesis:06-einstein-field-equation-and-matter",
-      "title": "Why Does Matter Force Gravity Into One Exact Rule Instead of Any Guess?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can gravity not obey just any simple rule linking curvature to matter, and what fixes Einstein's rule?"
-    },
-    {
-      "repo": "gravity-light-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research",
-      "packet_path": "mml/07-optical-metric-lensing-and-black-holes.json",
-      "packet_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research/blob/HEAD/mml/07-optical-metric-lensing-and-black-holes.json",
-      "id": "domain_synthesis:07-optical-metric-lensing-and-black-holes",
-      "title": "How Can Gravity Split One Star Into Two Images and Trap Light Without a Wall?",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can light rays around a heavy mass spread apart everywhere locally, yet still form two images and become trapped inside a horizon with no physical wall?"
-    },
-    {
-      "repo": "gravity-light-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research",
-      "packet_path": "mml/08-cosmic-expansion-and-gravitational-waves.json",
-      "packet_url": "https://github.com/mehtama1234/gravity-light-course-concepts-research/blob/HEAD/mml/08-cosmic-expansion-and-gravitational-waves.json",
-      "id": "domain_synthesis:08-cosmic-expansion-and-gravitational-waves",
-      "title": "How Can Light Detect a Rippling Space When the Ripple Stretches Everything?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can light detect a passing gravity wave if the wave stretches space too, and how do cosmic expansion eras shape what we observe across the universe?"
     },
     {
       "repo": "gravity-light-course-concepts-research",
@@ -3444,94 +2663,6 @@
     {
       "repo": "lmu-physics-course-concepts-research",
       "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
-      "packet_path": "mml/01-random-walks-polymers-membranes.json",
-      "packet_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/HEAD/mml/01-random-walks-polymers-membranes.json",
-      "id": "domain_synthesis:01-random-walks-polymers-membranes",
-      "title": "Why Does Heating a Stretched Rubber Band Make It Pull Harder?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does warming a stretched rubber band or DNA chain make it pull back harder, while a metal spring gets softer when heated?"
-    },
-    {
-      "repo": "lmu-physics-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
-      "packet_path": "mml/02-phase-separation-coarsening-interfaces.json",
-      "packet_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/HEAD/mml/02-phase-separation-coarsening-interfaces.json",
-      "id": "domain_synthesis:02-phase-separation-coarsening-interfaces",
-      "title": "Why Do Big Droplets Always Eat Small Droplets in a Separated Mixture?",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Once oil and water or protein droplets separate, why do small droplets slowly shrink and vanish while big droplets grow larger?"
-    },
-    {
-      "repo": "lmu-physics-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
-      "packet_path": "mml/03-critical-phenomena-renormalization-group.json",
-      "packet_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/HEAD/mml/03-critical-phenomena-renormalization-group.json",
-      "id": "domain_synthesis:03-critical-phenomena-renormalization-group",
-      "title": "Why Do Boiling Water and Heated Magnets Follow the Exact Same Numbers at Their Tipping Point?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can completely different materials—like boiling water and a heated iron magnet—obey the exact same scaling numbers right at their tipping point?"
-    },
-    {
-      "repo": "lmu-physics-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
-      "packet_path": "mml/04-continuous-symmetry-topological-defects-liquid-crystals.json",
-      "packet_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/HEAD/mml/04-continuous-symmetry-topological-defects-liquid-crystals.json",
-      "id": "domain_synthesis:04-continuous-symmetry-topological-defects-liquid-crystals",
-      "title": "Why Can a Flat Sheet of Free-Spinning Compasses Never Line Up Everywhere—Yet Still Freeze?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can a flat 2D sheet of freely rotating compasses never stay aligned across a huge room at any warmth, yet still undergo a sharp phase transition?"
-    },
-    {
-      "repo": "lmu-physics-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
-      "packet_path": "mml/05-dynamical-systems-bifurcations-oscillators.json",
-      "packet_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/HEAD/mml/05-dynamical-systems-bifurcations-oscillators.json",
-      "id": "domain_synthesis:05-dynamical-systems-bifurcations-oscillators",
-      "title": "Why Does Turning One Smooth Dial Suddenly Flip a Switch or Lock Hundreds of Clocks Together?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can turning one smooth control dial suddenly flip a cell switch, start a steady rhythm, or lock hundreds of different clocks into one beat?"
-    },
-    {
-      "repo": "lmu-physics-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
-      "packet_path": "mml/06-pattern-formation-mass-conserving-turing.json",
-      "packet_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/HEAD/mml/06-pattern-formation-mass-conserving-turing.json",
-      "id": "domain_synthesis:06-pattern-formation-mass-conserving-turing",
-      "title": "How Does Random Spreading—Which Normally Blurs Everything—Draw Sharp Stripes and Cell Poles?",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If random molecular spreading normally blurs every pattern flat, how do living cells and chemical mixtures use spreading itself to draw sharp stripes and spots?"
-    },
-    {
-      "repo": "lmu-physics-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
-      "packet_path": "mml/07-active-matter-chemotaxis-mips.json",
-      "packet_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/HEAD/mml/07-active-matter-chemotaxis-mips.json",
-      "id": "domain_synthesis:07-active-matter-chemotaxis-mips",
-      "title": "Why Do Self-Moving Crowds Clump Into Dense Traffic Jams Even Without Any Attraction?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can self-moving bacteria or active particles clump into dense liquid-like traffic jams even when they only push each other away and never attract?"
-    },
-    {
-      "repo": "lmu-physics-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
-      "packet_path": "mml/08-stochastic-dynamics-detailed-balance-field-theories.json",
-      "packet_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/HEAD/mml/08-stochastic-dynamics-detailed-balance-field-theories.json",
-      "id": "domain_synthesis:08-stochastic-dynamics-detailed-balance-field-theories",
-      "title": "How Can You Tell If a Jiggling System Is Resting in Balance or Quietly Burning Fuel?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If a microscopic system looks steady on average, how can you tell whether it is resting in thermal balance or quietly burning fuel to drive hidden loops?"
-    },
-    {
-      "repo": "lmu-physics-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
       "packet_path": "analysis/why-ladder/ising-phase-transition.json",
       "packet_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/HEAD/analysis/why-ladder/ising-phase-transition.json",
       "id": "course_concept:ising-phase-transition",
@@ -3660,6 +2791,17 @@
       "fundamental_limit": "waiting_or_movement",
       "review_status": "draft_awaiting_meaning_review",
       "question": "Why does a simple sliding window turn infinite chat into gibberish, and how do attention sinks and split heads fix long-context serving?"
+    },
+    {
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_path": "mml/production-serving-and-distributed-training-ii.json",
+      "packet_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/mml/production-serving-and-distributed-training-ii.json",
+      "id": "domain_synthesis:production-serving-and-distributed-training-ii",
+      "title": "Why do big training runs stall on network wires and laptops crawl on word-by-word replies, and how do shrinking messages and splitting lanes fix both?",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "How do compressing training updates, overlapping slow network waits, splitting prompt reading from reply writing, and packing weights into fewer bytes remove data-movement stalls?"
     },
     {
       "repo": "mit-65940-efficient-ai-concepts-research",
@@ -4225,94 +3367,6 @@
     {
       "repo": "mit-game-theory-concepts-research",
       "repo_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research",
-      "packet_path": "mml/choice-under-tradeoffs.json",
-      "packet_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/mml/choice-under-tradeoffs.json",
-      "id": "domain_synthesis:choice-under-tradeoffs",
-      "title": "Why do two people with the same top choice pick different bets?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Two friends both rank coffee first, espresso second, and tea third, yet one takes a safe espresso while the other takes a coin-flip bet between coffee and tea. How can two people with the exact same ranking pick opposite bets?"
-    },
-    {
-      "repo": "mit-game-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research",
-      "packet_path": "mml/communication-and-knowledge.json",
-      "packet_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/mml/communication-and-knowledge.json",
-      "id": "domain_synthesis:communication-and-knowledge",
-      "title": "When Do Costly Actions, Free Words, and Public Announcements Actually Change What People Believe?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When someone knows a hidden fact and wants to sway your decision, why can a costly action sort people, free words reveal only rough ranges, and a public announcement of something everyone already sees still change what people deduce?"
-    },
-    {
-      "repo": "mit-game-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research",
-      "packet_path": "mml/equilibrium-consistency.json",
-      "packet_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/mml/equilibrium-consistency.json",
-      "id": "domain_synthesis:equilibrium-consistency",
-      "title": "When does a group plan hold together without anyone sneaking away?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When two rivals or partners choose at the same time, why do some shared plans stay put while others fall apart?"
-    },
-    {
-      "repo": "mit-game-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research",
-      "packet_path": "mml/mechanisms-auctions-markets.json",
-      "packet_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/mml/mechanisms-auctions-markets.json",
-      "id": "domain_synthesis:mechanisms-auctions-markets",
-      "title": "Why Paying the Runner-Up's Price Makes Honesty Safe, Until Multiple Slots or Shared Uncertainty Break It",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If you are selling a scarce item or ad slots to buyers who hide what they are willing to pay, why does making winners pay the runner-up's offer invite honesty for one item yet invite underbidding when several slots are sold?"
-    },
-    {
-      "repo": "mit-game-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research",
-      "packet_path": "mml/private-information-beliefs.json",
-      "packet_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/mml/private-information-beliefs.json",
-      "id": "domain_synthesis:private-information-beliefs",
-      "title": "How do you pick your best move when the other side holds a secret?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "A buyer does not know a used car's engine, and a bidder does not know a rival's top price. How do you choose your best move when the other side starts with a secret?"
-    },
-    {
-      "repo": "mit-game-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research",
-      "packet_path": "mml/repetition-and-cooperation.json",
-      "packet_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/mml/repetition-and-cooperation.json",
-      "id": "domain_synthesis:repetition-and-cooperation",
-      "title": "When does meeting again stop people from cheating today?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Two rivals can both do well by keeping their word, yet each gains by cheating right now. When does the chance of meeting again keep both sides honest?"
-    },
-    {
-      "repo": "mit-game-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research",
-      "packet_path": "mml/strategic-dependence.json",
-      "packet_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/mml/strategic-dependence.json",
-      "id": "domain_synthesis:strategic-dependence",
-      "title": "When can you rule out a bad move without guessing what the other person will do?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When your outcome depends on someone else's hidden choice, it feels like you must read their mind first. When can you safely cross off one of your moves without guessing what the other person will pick?"
-    },
-    {
-      "repo": "mit-game-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research",
-      "packet_path": "mml/time-threats-credibility.json",
-      "packet_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/mml/time-threats-credibility.json",
-      "id": "domain_synthesis:time-threats-credibility",
-      "title": "When should you believe a threat about what someone will do tomorrow?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a rival promises to punish you tomorrow if you act today, how can you tell a real threat from an empty bluff?"
-    },
-    {
-      "repo": "mit-game-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research",
       "packet_path": "analysis/why-ladder/auctions.json",
       "packet_url": "https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/HEAD/analysis/why-ladder/auctions.json",
       "id": "course_concept:auctions",
@@ -4353,138 +3407,6 @@
       "fundamental_limit": "information",
       "review_status": "draft_awaiting_meaning_review",
       "question": "Why would a company pay much more for a hard degree even if the classes taught nothing directly used on the job?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/01-heterogeneity-and-symmetry-priors.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/01-heterogeneity-and-symmetry-priors.json",
-      "id": "domain_synthesis:01-heterogeneity-and-symmetry-priors",
-      "title": "Why can we not flatten heterogeneous streams into one vector, and how do symmetry priors save sample complexity?",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does flattening mixed data streams into fixed slots waste huge amounts of data, and how does reusing one local rule fix it?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/02-multimodal-fusion-and-pid.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/02-multimodal-fusion-and-pid.json",
-      "id": "domain_synthesis:02-multimodal-fusion-and-pid",
-      "title": "When does combining two streams create new meaning neither stream holds alone, and how do we test if a model actually learned it?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can two clues that look useless on their own reveal the exact answer together, and how do we tell if a model truly mixed them?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/03-cross-modal-alignment-and-fission.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/03-cross-modal-alignment-and-fission.json",
-      "id": "domain_synthesis:03-cross-modal-alignment-and-fission",
-      "title": "Why does aligning pictures to captions erase unique details and collapse word order, and how does fission fix it?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does matching pictures to short captions drop unique picture details and confuse swapped words?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/04-native-lmm-scaling-and-rebalancing.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/04-native-lmm-scaling-and-rebalancing.json",
-      "id": "domain_synthesis:04-native-lmm-scaling-and-rebalancing",
-      "title": "Why do fast modalities starve slower ones in large multimodal models, and when can early fusion drop separate image encoders?",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When can one shared sparse model drop separate image readers, and why does one fast stream starve a slower stream during joint training?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/05-diffusion-flow-matching-generation.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/05-diffusion-flow-matching-generation.json",
-      "id": "domain_synthesis:05-diffusion-flow-matching-generation",
-      "title": "Why do straight probability flows generate sharp media in far fewer steps than curved diffusion paths?",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can flow generators draw sharp images and motion in a few quick steps while older noise-removal models need dozens of slow passes?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/06-multimodal-reasoning-rlvr-and-xhaim.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/06-multimodal-reasoning-rlvr-and-xhaim.json",
-      "id": "domain_synthesis:06-multimodal-reasoning-rlvr-and-xhaim",
-      "title": "Why do RL reasoning models cheat proxy scores, and how do visual grounding checks and cited clinical summaries keep them honest?",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do reinforcement-trained reasoning models sometimes cheat their score instead of reading the evidence honestly?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/07-interactive-memory-agents-and-evolution.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/07-interactive-memory-agents-and-evolution.json",
-      "id": "domain_synthesis:07-interactive-memory-agents-and-evolution",
-      "title": "Why do interactive agents loop and forget after ten steps, and how do constant memory and co-learning keep them sharp?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do multi-step web and physical agents fall into loops as tasks get longer, and how does keeping one clean updated note fix it?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/08-cyber-physical-prescriptive-and-new-senses.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/08-cyber-physical-prescriptive-and-new-senses.json",
-      "id": "domain_synthesis:08-cyber-physical-prescriptive-and-new-senses",
-      "title": "What breaks when multimodal AI leaves the screen for factories, hospitals, cities, smell, and touch?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do accurate lab models stall in real factories, hospitals, city transit, and new physical senses like smell and touch?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/09-lpbf-manufacturing-and-axiomatic-design.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/09-lpbf-manufacturing-and-axiomatic-design.json",
-      "id": "domain_synthesis:09-lpbf-manufacturing-and-axiomatic-design",
-      "title": "Why does brute-force optimization fail on coupled factory and hospital workflows, and how does functional uncoupling fix it?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can tuning knobs endlessly on a factory or hospital workflow yield zero improvement until you split two clashing goals apart?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/10-prescriptive-pnn-and-mirrored-oct.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/10-prescriptive-pnn-and-mirrored-oct.json",
-      "id": "domain_synthesis:10-prescriptive-pnn-and-mirrored-oct",
-      "title": "Why can minimizing forecast error recommend harmful treatments, and how do Prescriptive Neural Networks with Mirrored Trees fix it?",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can a model that predicts outcomes accurately still recommend a harmful medical or business action?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/11-grounded-cities-transit-and-av-agency.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/11-grounded-cities-transit-and-av-agency.json",
-      "id": "domain_synthesis:11-grounded-cities-transit-and-av-agency",
-      "title": "Why do strong lab transit and urban AI models stall in real cities, and how do human compliance and stepwise design bridge the gap?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can a mathematically strong transit or city-planning AI lose two-thirds of its real-world gain when deployed to real drivers and planners?"
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "packet_path": "mml/12-new-senses-jailbreaks-and-multiviz.json",
-      "packet_url": "https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/mml/12-new-senses-jailbreaks-and-multiviz.json",
-      "id": "domain_synthesis:12-new-senses-jailbreaks-and-multiviz",
-      "title": "How can AI learn smell and touch under sensor drift, and how do we prove explanations and safety guards actually work?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can AI read drifting smell and touch sensors—and how do you actually prove a model explanation helps humans instead of just looking pretty?"
     },
     {
       "repo": "mit-mmai-concepts-research",
@@ -4720,90 +3642,24 @@
     {
       "repo": "rl-first-principles",
       "repo_url": "https://github.com/mehtama1234/rl-first-principles",
-      "packet_path": "mml/bellman-optimality-and-credit-assignment.json",
-      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/bellman-optimality-and-credit-assignment.json",
-      "id": "domain_synthesis:bellman-optimality-and-credit-assignment",
-      "title": "How Can You Judge Today's Move Before Knowing How the Story Ends?",
+      "packet_path": "mml/02-bellman-equation.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/02-bellman-equation.json",
+      "id": "course_lecture:bellman-equation",
+      "title": "Bellman Equation — One-Step Value Backup",
       "fundamental_limit": "feedback_or_delay",
       "review_status": "draft_awaiting_meaning_review",
-      "question": "When a choice today only pays off many steps later, how can a learner update its score for today's move without waiting for the entire journey to finish?"
+      "question": "A choice today can affect rewards many steps later. How can you score where you stand now without waiting to add up every future step to the end?"
     },
     {
       "repo": "rl-first-principles",
       "repo_url": "https://github.com/mehtama1234/rl-first-principles",
-      "packet_path": "mml/exploration-coverage-and-ucb.json",
-      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/exploration-coverage-and-ucb.json",
-      "id": "domain_synthesis:exploration-coverage-and-ucb",
-      "title": "Why Does Picking Your Current Favorite Hide the Truly Best Choice?",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If you always pick the option that looks best from past tries, why can you stay stuck on a mediocre choice forever?"
-    },
-    {
-      "repo": "rl-first-principles",
-      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
-      "packet_path": "mml/function-approximation-and-value-generalization.json",
-      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/function-approximation-and-value-generalization.json",
-      "id": "domain_synthesis:function-approximation-and-value-generalization",
-      "title": "How Do You Score Millions of Situations Without a Giant Lookup Table?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When there are too many situations to store a separate score for each one, how can a learner predict scores for places it has never visited, and what new mistakes appear?"
-    },
-    {
-      "repo": "rl-first-principles",
-      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
-      "packet_path": "mml/off-policy-q-learning-and-deadly-triad.json",
-      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/off-policy-q-learning-and-deadly-triad.json",
-      "id": "domain_synthesis:off-policy-q-learning-and-deadly-triad",
-      "title": "Why Can Chasing Your Own Best Guess Make Learning Blow Up?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a learner tries random moves to explore but updates its score sheet using its own best guess for the next step, why can shared rules spiral out of control?"
-    },
-    {
-      "repo": "rl-first-principles",
-      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
-      "packet_path": "mml/policy-gradients-ppo-and-trust-regions.json",
-      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/policy-gradients-ppo-and-trust-regions.json",
-      "id": "domain_synthesis:policy-gradients-ppo-and-trust-regions",
-      "title": "Why Can One Big Winning Step Ruin a Learning Strategy Overnight?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a learner discovers an action that beat expectations, why does pushing its odds up too hard in one jump often crash performance instead of speeding up learning?"
-    },
-    {
-      "repo": "rl-first-principles",
-      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
-      "packet_path": "mml/preference-rl-rlhf-dpo-and-kl-control.json",
-      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/preference-rl-rlhf-dpo-and-kl-control.json",
-      "id": "domain_synthesis:preference-rl-rlhf-dpo-and-kl-control",
-      "title": "How Do You Learn From Human Choices Without Drifting Off Track?",
+      "packet_path": "mml/deepseek-r1.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/deepseek-r1.json",
+      "id": "research_paper:deepseek-r1",
+      "title": "DeepSeek-R1 — Verifiable Rewards, Group Baselines, and Held-Out Checks",
       "fundamental_limit": "incentive_or_proxy_gap",
       "review_status": "draft_awaiting_meaning_review",
-      "question": "When there is no exact grading formula and you only have pairs of preferred and rejected answers, how can a model improve without exploiting quirks in a learned grader?"
-    },
-    {
-      "repo": "rl-first-principles",
-      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
-      "packet_path": "mml/verifiable-reward-rl-and-reward-hacking.json",
-      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/verifiable-reward-rl-and-reward-hacking.json",
-      "id": "domain_synthesis:verifiable-reward-rl-and-reward-hacking",
-      "title": "Why Can an Agent Ace Every Automated Check While Failing the Real Job?",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If you train an AI assistant using an automatic answer checker instead of noisy human ratings, why can its checker score climb to 100% while its real-world answers get worse?"
-    },
-    {
-      "repo": "rl-first-principles",
-      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
-      "packet_path": "mml/world-models-planning-and-meta-reasoning.json",
-      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/world-models-planning-and-meta-reasoning.json",
-      "id": "domain_synthesis:world-models-planning-and-meta-reasoning",
-      "title": "When Should You Practice Inside Your Head Instead of Trying Again in Reality?",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When real-world trials are slow or costly, how does rehearsing on an internal map save real steps, and when does that internal map mislead you?"
+      "question": "Suppose you train a system to solve problems by rewarding answers that pass an automatic checker. How do you guide updates from those grades without teaching the system to game the checker?"
     },
     {
       "repo": "rl-first-principles",
@@ -4815,17 +3671,6 @@
       "fundamental_limit": "feedback_or_delay",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
-    },
-    {
-      "repo": "rl-first-principles",
-      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
-      "packet_path": "analysis/why-ladder/bellman-optimality-mml.json",
-      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/analysis/why-ladder/bellman-optimality-mml.json",
-      "id": "course_concept:bellman-optimality-mml",
-      "title": "Bellman Backup & Value Iteration — One-Step Credit Assignment",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a decision maker judge today's move when the real payoff does not arrive until many steps later?"
     },
     {
       "repo": "rl-first-principles",
@@ -4870,94 +3715,6 @@
       "fundamental_limit": "sample_support",
       "review_status": "draft_awaiting_meaning_review",
       "question": "Why does copying an expert's moves fail even when you have lots of neat recordings? Plain copying breaks in two ways. Tiny slips push the learner into new spots the expert never showed, and averaging two good choices creates a bad one."
-    },
-    {
-      "repo": "stanford-aa203-optimal-learning-control-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research",
-      "packet_path": "mml/direct-trajectory-scp-ilqr.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/mml/direct-trajectory-scp-ilqr.json",
-      "id": "domain_synthesis:direct-trajectory-scp-ilqr",
-      "title": "How turning a curved flight problem into small flat steps keeps solvers on track",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a curved vehicle path has tight speed and turn limits, why do flat approximations break on their own, and what two guardrails let repeated flat steps converge?"
-    },
-    {
-      "repo": "stanford-aa203-optimal-learning-control-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research",
-      "packet_path": "mml/imitation-dagger-covariate-shift.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/mml/imitation-dagger-covariate-shift.json",
-      "id": "domain_synthesis:imitation-dagger-covariate-shift",
-      "title": "Why copying flawless expert runs fails, and why practicing recoveries fixes it",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If you train a self-driving car by copying only spotless human drives, why does one tiny steering slip quickly send it off the road, and why does averaging two good routes hit the tree?"
-    },
-    {
-      "repo": "stanford-aa203-optimal-learning-control-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research",
-      "packet_path": "mml/learned-dynamics-sysid-mbrl.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/mml/learned-dynamics-sysid-mbrl.json",
-      "id": "domain_synthesis:learned-dynamics-sysid-mbrl",
-      "title": "Why a planner tricks itself on a learned map unless the map reports its own doubt",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a controller learns system dynamics from finite data and plans inside that learned model, why does the planner chase fake shortcuts, and how does tracking model doubt stop it?"
-    },
-    {
-      "repo": "stanford-aa203-optimal-learning-control-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research",
-      "packet_path": "mml/model-free-rl-qlearning-policy-gradient.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/mml/model-free-rl-qlearning-policy-gradient.json",
-      "id": "domain_synthesis:model-free-rl-qlearning-policy-gradient",
-      "title": "How an agent learns good moves from trial and error without knowing the rules",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When an agent cannot see the physics equations and can only try actions and score rewards, how do step-by-step score updates and direct move-nudging avoid unstable learning and noisy guesses?"
-    },
-    {
-      "repo": "stanford-aa203-optimal-learning-control-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research",
-      "packet_path": "mml/mpc-recursive-feasibility.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/mml/mpc-recursive-feasibility.json",
-      "id": "domain_synthesis:mpc-recursive-feasibility",
-      "title": "How short-term replanning avoids painting itself into a corner",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If a robot replans only a few steps ahead at every tick, why can it suddenly run out of legal moves or wander forever, and what two end-of-plan guards stop both failures?"
-    },
-    {
-      "repo": "stanford-aa203-optimal-learning-control-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research",
-      "packet_path": "mml/pontryagin-lqr-bellman.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/mml/pontryagin-lqr-bellman.json",
-      "id": "domain_synthesis:pontryagin-lqr-bellman",
-      "title": "Why a pre-written route fails after one gust, and how working backward fixes it",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a drone or rocket must reach a target using as little fuel as possible, why does a pre-written schedule of pushes fail after one wind gust, and how does working backward from the goal fix it?"
-    },
-    {
-      "repo": "stanford-aa203-optimal-learning-control-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research",
-      "packet_path": "mml/reachability-hj-safety.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/mml/reachability-hj-safety.json",
-      "id": "domain_synthesis:reachability-hj-safety",
-      "title": "Why staying outside a danger zone means turning away long before you reach its edge",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If two planes must stay five miles apart, why is waiting until they are five miles apart already too late, and how do you map the real keep-out boundary?"
-    },
-    {
-      "repo": "stanford-aa203-optimal-learning-control-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research",
-      "packet_path": "mml/stochastic-dp-mdp-value-policy-iteration.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/mml/stochastic-dp-mdp-value-policy-iteration.json",
-      "id": "domain_synthesis:stochastic-dp-mdp-value-policy-iteration",
-      "title": "Why planning for the average surprise fails when luck changes the next step",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When random shocks help decide where a system lands next, why is a fixed schedule worse than a state-by-state rule, and when does ignoring zero-mean noise still give the exact same rule?"
     },
     {
       "repo": "stanford-aa203-optimal-learning-control-concepts-research",
@@ -5028,94 +3785,6 @@
     {
       "repo": "stanford-course-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-course-concepts-research",
-      "packet_path": "mml/01-token-geometry-and-attention.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/mml/01-token-geometry-and-attention.json",
-      "id": "domain_synthesis:01-token-geometry-and-attention",
-      "title": "How a Model Turns Raw Words and Pictures Into a Shared Map",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can one computer system read both words and pictures and still know which earlier clue changes a word's meaning?"
-    },
-    {
-      "repo": "stanford-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-course-concepts-research",
-      "packet_path": "mml/02-pretraining-alignment-and-preference-feedback.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/mml/02-pretraining-alignment-and-preference-feedback.json",
-      "id": "domain_synthesis:02-pretraining-alignment-and-preference-feedback",
-      "title": "Why Guessing the Next Word Is Not Enough to Make a Helpful Assistant",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can a model trained on huge amounts of raw text still give unhelpful answers, and what keeps preference training from making it flatter users?"
-    },
-    {
-      "repo": "stanford-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-course-concepts-research",
-      "packet_path": "mml/03-credit-assignment-and-policy-learning.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/mml/03-credit-assignment-and-policy-learning.json",
-      "id": "domain_synthesis:03-credit-assignment-and-policy-learning",
-      "title": "How a Learner Finds Which Early Move Caused a Late Win",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a score only arrives at the end of a long game, how can a learner tell which earlier move actually deserved the credit?"
-    },
-    {
-      "repo": "stanford-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-course-concepts-research",
-      "packet_path": "mml/04-offline-rl-and-distribution-shift.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/mml/04-offline-rl-and-distribution-shift.json",
-      "id": "domain_synthesis:04-offline-rl-and-distribution-shift",
-      "title": "Why Learning From Old Logs Fails When a Learner Guesses About Untried Moves",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a system learn a better strategy from fixed past logs without ever testing dangerous untried moves?"
-    },
-    {
-      "repo": "stanford-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-course-concepts-research",
-      "packet_path": "mml/05-exploration-world-models-and-hierarchy.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/mml/05-exploration-world-models-and-hierarchy.json",
-      "id": "domain_synthesis:05-exploration-world-models-and-hierarchy",
-      "title": "How Short Mental Rehearsals and Subgoals Cut Real-World Trial and Error",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can an agent learn long or unfamiliar tasks without wasting thousands of slow real-world attempts?"
-    },
-    {
-      "repo": "stanford-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-course-concepts-research",
-      "packet_path": "mml/06-inference-time-reasoning-and-agents.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/mml/06-inference-time-reasoning-and-agents.json",
-      "id": "domain_synthesis:06-inference-time-reasoning-and-agents",
-      "title": "Why Writing Rough Work and Checking Tools Beats One-Shot Guessing",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a fixed language model solve hard multi-step problems and use fresh facts it never saw during training?"
-    },
-    {
-      "repo": "stanford-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-course-concepts-research",
-      "packet_path": "mml/07-latent-generative-paths-diffusion-and-flows.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/mml/07-latent-generative-paths-diffusion-and-flows.json",
-      "id": "domain_synthesis:07-latent-generative-paths-diffusion-and-flows",
-      "title": "Why Cleaning Up Noise Step by Step Beats Drawing a Whole Picture at Once",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a model turn pure random noise into a sharp picture, video, or 3D protein that obeys a written prompt?"
-    },
-    {
-      "repo": "stanford-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-course-concepts-research",
-      "packet_path": "mml/08-evaluation-scaling-and-generalization.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/mml/08-evaluation-scaling-and-generalization.json",
-      "id": "domain_synthesis:08-evaluation-scaling-and-generalization",
-      "title": "Why a Single Test Score Can Hide What a Bigger Model Still Gets Wrong",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you measure whether a model truly improved when answers are free-form and every summary score leaves something out?"
-    },
-    {
-      "repo": "stanford-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-course-concepts-research",
       "packet_path": "analysis/why-ladder/attention.json",
       "packet_url": "https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/why-ladder/attention.json",
       "id": "course_concept:attention",
@@ -5160,94 +3829,6 @@
     {
       "repo": "stanford-cs146s-modern-software-dev-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "mml/01-agent-harness-trace-and-tools.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/mml/01-agent-harness-trace-and-tools.json",
-      "id": "domain_synthesis:01-agent-harness-trace-and-tools",
-      "title": "Why does inspecting raw HTTP traces and tool schemas beat guessing at chat prompts?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a coding helper goes off track, why is reading raw wire notes and clean tool shapes better than rewriting chat replies?"
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "mml/02-skills-hooks-and-progressive-disclosure.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/mml/02-skills-hooks-and-progressive-disclosure.json",
-      "id": "domain_synthesis:02-skills-hooks-and-progressive-disclosure",
-      "title": "Why do lazy-loaded skills and hard hooks beat pasting every rule into every chat?",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why is loading a short checklist on demand with hard outside guards better than pasting every rule up front?"
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "mml/03-context-engineering-specs-and-authority-maps.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/mml/03-context-engineering-specs-and-authority-maps.json",
-      "id": "domain_synthesis:03-context-engineering-specs-and-authority-maps",
-      "title": "When two files in a repo contradict each other, how does an agent know which rule is true?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a project's top guide and a newer decision record clash, why does a coding helper obey the wrong one?"
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "mml/04-agent-ready-repos-and-loop-engineering.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/mml/04-agent-ready-repos-and-loop-engineering.json",
-      "id": "domain_synthesis:04-agent-ready-repos-and-loop-engineering",
-      "title": "Why does a fast, locked test loop beat blaming the model on a messy codebase?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a coding helper keeps failing on an older project, why is fixing the project's test loop more effective than switching models?"
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "mml/05-security-review-and-understanding-bottleneck.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/mml/05-security-review-and-understanding-bottleneck.json",
-      "id": "domain_synthesis:05-security-review-and-understanding-bottleneck",
-      "title": "Why does doubling AI pull requests double review time while noisy AI scanners get ignored?",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When AI writes clean-looking code twice as fast, why do reviews stall and security alarms lose trust?"
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "mml/06-background-agents-and-software-factories.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/mml/06-background-agents-and-software-factories.json",
-      "id": "domain_synthesis:06-background-agents-and-software-factories",
-      "title": "What separates a background coding fleet that merges real PRs from one that floods teams with slop?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When agents run in parallel cloud workshops from issue to pull request, what keeps them from flooding maintainers with unwanted code?"
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "mml/07-eval-contamination-and-formal-vericoding.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/mml/07-eval-contamination-and-formal-vericoding.json",
-      "id": "domain_synthesis:07-eval-contamination-and-formal-vericoding",
-      "title": "Why do contaminated leaderboards mislead teams while formal verifiers give zero false alarms?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can an agent top a public coding test yet fail real merges, and how do strict proof checkers fix the grading gap?"
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "mml/08-migrations-ai-sre-cache-and-supply-chain-security.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/mml/08-migrations-ai-sre-cache-and-supply-chain-security.json",
-      "id": "domain_synthesis:08-migrations-ai-sre-cache-and-supply-chain-security",
-      "title": "What keeps giant migrations, AI SRE, long agent loops, and MCP tools fast, cheap, and safe?",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "At production scale, what stops long agent loops from burning budgets, breaking legacy code, crashing live servers, or leaking secrets?"
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
       "packet_path": "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json",
       "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json",
       "id": "course_concept:agent-skills-vs-mcp-progressive-disclosure",
@@ -5264,17 +3845,6 @@
       "id": "course_concept:agentic-code-review-faros-paradox",
       "title": "Agentic Code Review & The Faros Paradox (+98% PRs, +91% Review Time)",
       "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json",
-      "id": "course_concept:agentic-supply-chain-sandboxing-governance",
-      "title": "Agentic Supply-Chain Security: MCP Tool Poisoning, Rug Pulls & MicroVM Sandboxing",
-      "fundamental_limit": "boundary_constraint",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
     },
@@ -5303,33 +3873,11 @@
     {
       "repo": "stanford-cs146s-modern-software-dev-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json",
-      "id": "course_concept:coding-agent-inference-cache-speculative-economics",
-      "title": "Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
       "packet_path": "analysis/why-ladder/coding-agent-loop-and-trace-dissection.json",
       "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-agent-loop-and-trace-dissection.json",
       "id": "course_concept:coding-agent-loop-and-trace-dissection",
       "title": "Coding Agent Loop & HTTP Trace Dissection",
       "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "analysis/why-ladder/coding-evals-contamination-private-benchmarks.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json",
-      "id": "course_concept:coding-evals-contamination-private-benchmarks",
-      "title": "Coding Evals, Benchmark Contamination & Private Repo Regression Suites",
-      "fundamental_limit": "incentive_or_proxy_gap",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
     },
@@ -5358,17 +3906,6 @@
     {
       "repo": "stanford-cs146s-modern-software-dev-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json",
-      "id": "course_concept:formal-verification-types-neuro-symbolic-code",
-      "title": "Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding)",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
       "packet_path": "analysis/why-ladder/four-context-failure-modes.json",
       "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/four-context-failure-modes.json",
       "id": "course_concept:four-context-failure-modes",
@@ -5391,17 +3928,6 @@
     {
       "repo": "stanford-cs146s-modern-software-dev-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json",
-      "id": "course_concept:large-scale-legacy-migration-codebase-indexing",
-      "title": "Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
       "packet_path": "analysis/why-ladder/loop-engineering-feedback-cages.json",
       "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/loop-engineering-feedback-cages.json",
       "id": "course_concept:loop-engineering-feedback-cages",
@@ -5418,17 +3944,6 @@
       "id": "course_concept:mcp-tool-ergonomics-and-oauth",
       "title": "MCP Tool Ergonomics, Structured Errors & OAuth Lifecycles",
       "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "packet_path": "analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json",
-      "id": "course_concept:post-deployment-ai-sre-self-healing-ops",
-      "title": "Post-Deployment AI SRE, Observability & Bounded Incident Remediation",
-      "fundamental_limit": "feedback_or_delay",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
     },
@@ -5501,94 +4016,6 @@
     {
       "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
       "repo_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "packet_path": "mml/agentic-evaluations-long-horizon.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/mml/agentic-evaluations-long-horizon.json",
-      "id": "domain_synthesis:agentic-evaluations-long-horizon",
-      "title": "Why One Growing Benchmark Score Hides Where Long-Horizon Agents Still Fail",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If agents keep finishing longer tasks every year, why do they still lose over half the time on paid expert work and score poorly on sourced writing?"
-    },
-    {
-      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "packet_path": "mml/open-ended-self-improvement-bottlenecks.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/mml/open-ended-self-improvement-bottlenecks.json",
-      "id": "domain_synthesis:open-ended-self-improvement-bottlenecks",
-      "title": "Why Self-Improving Loops Stall Without Fresh Problems, Checked Critics, and Energy Budgets",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If a model can practice on its own answers, what causes the improvement loop to stall, and why do power bills and slow checks set hard walls?"
-    },
-    {
-      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "packet_path": "mml/planning-search-tool-feedback.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/mml/planning-search-tool-feedback.json",
-      "id": "domain_synthesis:planning-search-tool-feedback",
-      "title": "Why Multi-Step Work Needs Full-Path Search and Outside Tool Checks",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does picking the best-looking next move walk an agent into a dead end on long tasks, and how do full-path search and outside tool checks rescue it?"
-    },
-    {
-      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "packet_path": "mml/rationale-distillation-domain-data.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/mml/rationale-distillation-domain-data.json",
-      "id": "domain_synthesis:rationale-distillation-domain-data",
-      "title": "Why Copying a Teacher's Worked Steps Beats Sparse Reward Until Overfitting Sets In",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a small student keeps missing multi-step problems, why does copying a teacher's checked steps help faster than guessing for points, and when does copying stop helping?"
-    },
-    {
-      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "packet_path": "mml/search-space-curation-deep-research.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/mml/search-space-curation-deep-research.json",
-      "id": "domain_synthesis:search-space-curation-deep-research",
-      "title": "Why Filtering Huge Candidate Pools and Boiling Down Search Pages Beats Raw Volume",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When an agent can generate thousands of tries or fetch dozens of web pages, why does sorting out duplicates and boiling down facts beat dumping raw volume into the prompt?"
-    },
-    {
-      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "packet_path": "mml/self-improvement-rl-collapse.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/mml/self-improvement-rl-collapse.json",
-      "id": "domain_synthesis:self-improvement-rl-collapse",
-      "title": "Why Training on Checked Answers Peaks Early Then Shrinks Into Shortcuts",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a model trains on its own checked answers to get sharper on the first try, why can its reasoning bloom early and then shrink into bare guesses?"
-    },
-    {
-      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "packet_path": "mml/test-time-compute-coverage.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/mml/test-time-compute-coverage.json",
-      "id": "domain_synthesis:test-time-compute-coverage",
-      "title": "Why Extra Tries Beat One Careful Guess Until Redundancy Caps the Gain",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "When a fixed helper misses a hard puzzle on its first careful try, why can eight looser tries and a vote beat it, and when do extra tries stop helping?"
-    },
-    {
-      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "packet_path": "mml/verifier-selection-process-supervision.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/mml/verifier-selection-process-supervision.json",
-      "id": "domain_synthesis:verifier-selection-process-supervision",
-      "title": "Why Checking Steps Matters More Than Generating More Answers",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If a model already produces a right answer inside a pile of guesses, why can a sloppy checker still ruin the result, and why does checking each step change the outcome?"
-    },
-    {
-      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
       "packet_path": "analysis/why-ladder/process_supervision.json",
       "packet_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/process_supervision.json",
       "id": "course_concept:process_supervision",
@@ -5651,94 +4078,6 @@
       "fundamental_limit": "boundary_constraint",
       "review_status": "draft_awaiting_meaning_review",
       "question": "Can wind blow smoothly everywhere on a round planet without a single calm spot or swirl? Why can you never comb a hairy ball completely flat?"
-    },
-    {
-      "repo": "topology-geometry-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
-      "packet_path": "mml/01-mobius-twists-and-parameter-perturbation.json",
-      "packet_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research/blob/HEAD/mml/01-mobius-twists-and-parameter-perturbation.json",
-      "id": "domain_synthesis:01-mobius-twists-and-parameter-perturbation",
-      "title": "Why Cutting a Twisted Paper Loop Down the Middle Leaves One Giant Ring",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If you glue a paper strip into a ring with one half-turn and cut it straight down the middle, why do you get one giant loop instead of two smaller rings?"
-    },
-    {
-      "repo": "topology-geometry-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
-      "packet_path": "mml/02-deformations-gluing-and-surface-surgery.json",
-      "packet_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research/blob/HEAD/mml/02-deformations-gluing-and-surface-surgery.json",
-      "id": "domain_synthesis:02-deformations-gluing-and-surface-surgery",
-      "title": "Why Gluing the Same Square Edges Backwards Makes a Bottle That Must Pass Through Itself",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can gluing the exact same four edges of a flat square produce either a clean doughnut or a bottle that must pass through its own wall in ordinary space?"
-    },
-    {
-      "repo": "topology-geometry-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
-      "packet_path": "mml/03-euler-characteristic-and-planarity.json",
-      "packet_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research/blob/HEAD/mml/03-euler-characteristic-and-planarity.json",
-      "id": "domain_synthesis:03-euler-characteristic-and-planarity",
-      "title": "Why You Can Never Wire Five Houses to Every Other House Flat Without Crossing Lines",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why is it impossible to draw five dots on a flat sheet with every pair joined by a non-crossing line, no matter how cleverly you bend the wires?"
-    },
-    {
-      "repo": "topology-geometry-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
-      "packet_path": "mml/04-isotopy-signed-crossings-and-separation.json",
-      "packet_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research/blob/HEAD/mml/04-isotopy-signed-crossings-and-separation.json",
-      "id": "domain_synthesis:04-isotopy-signed-crossings-and-separation",
-      "title": "Why Any Closed Fence on Flat Ground Must Trap You Inside or Keep You Outside",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can you prove that a wildly tangled closed fence on flat ground always splits the ground into separate sides, even when you cannot tell by looking?"
-    },
-    {
-      "repo": "topology-geometry-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
-      "packet_path": "mml/05-brouwer-fixed-points-and-equilibrium.json",
-      "packet_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research/blob/HEAD/mml/05-brouwer-fixed-points-and-equilibrium.json",
-      "id": "domain_synthesis:05-brouwer-fixed-points-and-equilibrium",
-      "title": "Why must a gently stirred cup of coffee leave at least one drop where it began?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If you gently stir a cup of coffee without splashing, why must at least one drop end up right where it started?"
-    },
-    {
-      "repo": "topology-geometry-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
-      "packet_path": "mml/06-vector-field-index-and-poincare-hopf.json",
-      "packet_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research/blob/HEAD/mml/06-vector-field-index-and-poincare-hopf.json",
-      "id": "domain_synthesis:06-vector-field-index-and-poincare-hopf",
-      "title": "Why can you never comb the hair on a ball flat without leaving a cowlick?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why must any smooth wind or combed hair covering a whole ball leave at least one calm spot or cowlick?"
-    },
-    {
-      "repo": "topology-geometry-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
-      "packet_path": "mml/07-turning-curvature-and-gauss-bonnet.json",
-      "packet_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research/blob/HEAD/mml/07-turning-curvature-and-gauss-bonnet.json",
-      "id": "domain_synthesis:07-turning-curvature-and-gauss-bonnet",
-      "title": "When you dent a ball into an egg, why does its total bending never change?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "If you squeeze a round ball into an egg or push a dimple into its side, why does the total bending across the whole shell stay the exact same number?"
-    },
-    {
-      "repo": "topology-geometry-course-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
-      "packet_path": "mml/08-winding-linking-knots-and-duality.json",
-      "packet_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research/blob/HEAD/mml/08-winding-linking-knots-and-duality.json",
-      "id": "domain_synthesis:08-winding-linking-knots-and-duality",
-      "title": "How can one whole number prove two rings or a knotted rope cannot be pulled free?",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a single whole number or color rule prove that a tangled rope or two chained rings can never be pulled apart without cutting?"
     },
     {
       "repo": "topology-geometry-course-concepts-research",
@@ -6458,94 +4797,6 @@
     {
       "repo": "upenn-cis6280-world-models-concepts-research",
       "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
-      "packet_path": "mml/autoregressive-video-forcing-and-flow-maps.json",
-      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/mml/autoregressive-video-forcing-and-flow-maps.json",
-      "id": "domain_synthesis:autoregressive-video-forcing-and-flow-maps",
-      "title": "How Interactive Video Simulators Stop Drift and Cut Waiting Time",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do video simulators that look crisp for one second dissolve into blurry drift when you steer them live?"
-    },
-    {
-      "repo": "upenn-cis6280-world-models-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
-      "packet_path": "mml/evaluating-world-models-and-systems-taxonomy.json",
-      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/mml/evaluating-world-models-and-systems-taxonomy.json",
-      "id": "domain_synthesis:evaluating-world-models-and-systems-taxonomy",
-      "title": "Why Pretty Video Scores Lie About Whether a World Model Understands Physics",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can a world simulator win visual beauty tests while still failing real physics and decision-making tasks?"
-    },
-    {
-      "repo": "upenn-cis6280-world-models-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
-      "packet_path": "mml/foundations-simulators-and-belief-inference.json",
-      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/mml/foundations-simulators-and-belief-inference.json",
-      "id": "domain_synthesis:foundations-simulators-and-belief-inference",
-      "title": "How an Agent Tracks Hidden Reality From Noisy Clues and Imperfect Simulators",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a robot know how fast an object is moving when its camera only shows shaky single snapshots?"
-    },
-    {
-      "repo": "upenn-cis6280-world-models-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
-      "packet_path": "mml/latent-planning-vs-imagined-policy-learning.json",
-      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/mml/latent-planning-vs-imagined-policy-learning.json",
-      "id": "domain_synthesis:latent-planning-vs-imagined-policy-learning",
-      "title": "When Should an Agent Plan Live vs. Practice Policies Inside Its Imagination?",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can looking only two steps ahead pick the wrong move, and when should a robot practice a reflex in its head instead of searching live?"
-    },
-    {
-      "repo": "upenn-cis6280-world-models-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
-      "packet_path": "mml/latent-world-models-and-jepa.json",
-      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/mml/latent-world-models-and-jepa.json",
-      "id": "domain_synthesis:latent-world-models-and-jepa",
-      "title": "Why Predicting Scene Summaries Beats Predicting Every Pixel",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does trying to predict every dot of a video often make a robot worse at planning its next move?"
-    },
-    {
-      "repo": "upenn-cis6280-world-models-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
-      "packet_path": "mml/normalizing-flows-for-world-models.json",
-      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/mml/normalizing-flows-for-world-models.json",
-      "id": "domain_synthesis:normalizing-flows-for-world-models",
-      "title": "Why Scoring How Believable a Predicted Future Is Matters for Safe Planning",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why is being able to score whether a predicted future is genuinely possible—not just draw a sharp picture—critical for planning?"
-    },
-    {
-      "repo": "upenn-cis6280-world-models-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
-      "packet_path": "mml/spatial-3d-4d-pointworld-and-geometry.json",
-      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/mml/spatial-3d-4d-pointworld-and-geometry.json",
-      "id": "domain_synthesis:spatial-3d-4d-pointworld-and-geometry",
-      "title": "Why Tracking Real 3D Points Stops Rooms From Warping When You Turn Around",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do 2D video simulators often change a room's furniture when the camera spins full circle and looks back?"
-    },
-    {
-      "repo": "upenn-cis6280-world-models-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
-      "packet_path": "mml/world-action-models-and-executable-code-wms.json",
-      "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/mml/world-action-models-and-executable-code-wms.json",
-      "id": "domain_synthesis:world-action-models-and-executable-code-wms",
-      "title": "How Robots Learn Physics From Video Without Slowing Down Live Control",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "How can a robot gain physical intuition from watching videos without becoming too slow to catch a slipping object live?"
-    },
-    {
-      "repo": "upenn-cis6280-world-models-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
       "packet_path": "analysis/why-ladder/l01-world-models-overview.json",
       "packet_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l01-world-models-overview.json",
       "id": "course_concept:cis6280-l01-world-models-overview",
@@ -6764,270 +5015,6 @@
       "question": ""
     },
     {
-      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
-      "packet_path": "mml/smol-ablation-first-design-and-eval-signal.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/mml/smol-ablation-first-design-and-eval-signal.json",
-      "id": "domain_synthesis:smol-ablation-first-design-and-eval-signal",
-      "title": "Why do small test runs lie when you grade them with hard multiple-choice exams?",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do small pilot models give misleading answers on hard quizzes unless you measure smooth prediction error against one frozen baseline?"
-    },
-    {
-      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
-      "packet_path": "mml/smol-architecture-rope-nope-and-stability.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/mml/smol-architecture-rope-nope-and-stability.json",
-      "id": "domain_synthesis:smol-architecture-rope-nope-and-stability",
-      "title": "Why does holding a steady learning rate and branching off to cool down beat locking in a fixed schedule?",
-      "fundamental_limit": "feedback_or_delay",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does a warmup-stable-decay schedule let marathon training runs stop early or keep going cleanly without wasting weeks of compute?"
-    },
-    {
-      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
-      "packet_path": "mml/smol-data-curation-mixtures-and-annealing.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/mml/smol-data-curation-mixtures-and-annealing.json",
-      "id": "domain_synthesis:smol-data-curation-mixtures-and-annealing",
-      "title": "Why does saving your cleanest study material for the final stretch beat spreading it evenly?",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does upsampling scarce high-quality math and code data during late learning-rate decay lift final skill more than mixing it uniformly from day one?"
-    },
-    {
-      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
-      "packet_path": "mml/smol-post-training-hybrid-thinking-and-chat-templates.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/mml/smol-post-training-hybrid-thinking-and-chat-templates.json",
-      "id": "domain_synthesis:smol-post-training-hybrid-thinking-and-chat-templates",
-      "title": "Why should an assistant switch thinking mode on and off instead of writing long chains for every question?",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does letting one model toggle between quick direct replies and deep step-by-step reasoning beat forcing long thought chains on every query?"
-    },
-    {
-      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
-      "packet_path": "analysis/why-ladder/arithmetic-intensity-and-roofline.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/arithmetic-intensity-and-roofline.json",
-      "id": "course_concept:cs336-arithmetic-intensity-roofline",
-      "title": "Why Moving Data Limits Modern Hardware More Than Doing Math",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
-      "packet_path": "analysis/why-ladder/bpe-subword-compression.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/bpe-subword-compression.json",
-      "id": "course_concept:cs336-bpe-subword-compression",
-      "title": "Why Subword Merging Beats Raw Characters and Fixed Dictionaries",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
-      "packet_path": "analysis/why-ladder/chinchilla-compute-optimal-scaling.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/chinchilla-compute-optimal-scaling.json",
-      "id": "course_concept:cs336-chinchilla-scaling-laws",
-      "title": "Why Compute-Optimal Training Balances Model Size and Data Tokens Together",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
-      "packet_path": "analysis/why-ladder/flash-attention-tiling.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/flash-attention-tiling.json",
-      "id": "course_concept:cs336-flash-attention-tiling",
-      "title": "Why Tiled Online Attention Avoids Writing the Full Score Matrix",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
-      "packet_path": "analysis/why-ladder/rlvr-verifiable-rewards.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/rlvr-verifiable-rewards.json",
-      "id": "course_concept:cs336-rlvr-verifiable-rewards",
-      "title": "Why Verifiable Outcome Checks Beat Learned Reward Proxies for Reasoning",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-cs336-lm-from-scratch-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research",
-      "packet_path": "analysis/why-ladder/sharded-parallelism-communication.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/sharded-parallelism-communication.json",
-      "id": "course_concept:cs336-sharded-parallelism-communication",
-      "title": "Why Sharding Optimizer States Beats Copying Every Weight Everywhere",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "david-mackay-information-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
-      "packet_path": "analysis/why-ladder/bayesian-occams-razor.json",
-      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/bayesian-occams-razor.json",
-      "id": "course_concept:mackay-bayesian-occams-razor",
-      "title": "Why Automatic Occam's Razor Penalizes Over-Flexible Models Without Ad-Hoc Tweaks",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "david-mackay-information-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
-      "packet_path": "analysis/why-ladder/kullback-leibler-coding-penalty.json",
-      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/kullback-leibler-coding-penalty.json",
-      "id": "course_concept:mackay-kl-coding-penalty",
-      "title": "Why Using the Wrong Probability Model Costs Exact Extra Bits per Symbol",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "david-mackay-information-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
-      "packet_path": "analysis/why-ladder/mcmc-high-dimensional-sampling.json",
-      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/mcmc-high-dimensional-sampling.json",
-      "id": "course_concept:mackay-mcmc-sampling",
-      "title": "Why Guided Random Walks Beat Grid Search in High Dimensions",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "david-mackay-information-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
-      "packet_path": "analysis/why-ladder/noisy-channel-capacity-coding.json",
-      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/noisy-channel-capacity-coding.json",
-      "id": "course_concept:mackay-noisy-channel-capacity",
-      "title": "Why Smart Block Codes Beat Simple Repetition on a Noisy Wire",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "david-mackay-information-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
-      "packet_path": "analysis/why-ladder/shannon-source-coding-limit.json",
-      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/shannon-source-coding-limit.json",
-      "id": "course_concept:mackay-shannon-source-coding",
-      "title": "Why Average Surprise Sets the Unbreakable Floor on Lossless Compression",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "david-mackay-information-theory-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research",
-      "packet_path": "analysis/why-ladder/variational-free-energy-bound.json",
-      "packet_url": "https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/variational-free-energy-bound.json",
-      "id": "course_concept:mackay-variational-free-energy",
-      "title": "Why Fitting a Simpler Distribution Turns Hard Integration into Optimization",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-ee364a-convex-optimization-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
-      "packet_path": "analysis/why-ladder/convex-local-implies-global.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/convex-local-implies-global.json",
-      "id": "course_concept:ee364a-convex-local-global",
-      "title": "Why Every Local Minimum in a Convex Problem Is Guaranteed to Be Global",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-ee364a-convex-optimization-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
-      "packet_path": "analysis/why-ladder/dcp-disciplined-convex-programming.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/dcp-disciplined-convex-programming.json",
-      "id": "course_concept:dcp-disciplined-convex-programming",
-      "title": "Disciplined Convex Programming (DCP): Verifying Curvature by Rules",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-ee364a-convex-optimization-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
-      "packet_path": "analysis/why-ladder/kkt-complementary-slackness.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/kkt-complementary-slackness.json",
-      "id": "course_concept:ee364a-kkt-complementary-slackness",
-      "title": "Why Active Constraints Carry Price While Slack Constraints Cost Zero",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-ee364a-convex-optimization-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
-      "packet_path": "analysis/why-ladder/l1-regularization-and-sparse-recovery.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/l1-regularization-and-sparse-recovery.json",
-      "id": "course_concept:l1-regularization-and-sparse-recovery",
-      "title": "L1 Regularization: Why Sharp Corners Find Sparse Models",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-ee364a-convex-optimization-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
-      "packet_path": "analysis/why-ladder/lagrange-duality-and-slater.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/lagrange-duality-and-slater.json",
-      "id": "course_concept:ee364a-lagrange-duality-slater",
-      "title": "Why Dual Prices Certify How Close You Are to the True Optimum",
-      "fundamental_limit": "information",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-ee364a-convex-optimization-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
-      "packet_path": "analysis/why-ladder/log-barrier-interior-point.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/log-barrier-interior-point.json",
-      "id": "course_concept:ee364a-log-barrier-interior-point",
-      "title": "Why Smooth Barrier Walls Let Newton's Method Solve Hard-Constrained Problems",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-ee364a-convex-optimization-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
-      "packet_path": "analysis/why-ladder/newton-curvature-vs-steepest-descent.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/newton-curvature-vs-steepest-descent.json",
-      "id": "course_concept:ee364a-newton-vs-gradient",
-      "title": "Why Curvature-Aware Newton Steps Stop Zig-Zagging in Narrow Valleys",
-      "fundamental_limit": "waiting_or_movement",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
-      "repo": "stanford-ee364a-convex-optimization-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research",
-      "packet_path": "analysis/why-ladder/separating-hyperplane-geometry.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research/blob/HEAD/analysis/why-ladder/separating-hyperplane-geometry.json",
-      "id": "course_concept:ee364a-separating-hyperplane",
-      "title": "Why Disjoint Convex Shapes Can Always Be Split by a Flat Wall",
-      "fundamental_limit": "boundary_constraint",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": ""
-    },
-    {
       "repo": "mit-6s184-flow-matching-diffusion-concepts-research",
       "repo_url": "https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research",
       "packet_path": "analysis/why-ladder/classifier-free-guidance-tradeoff.json",
@@ -7224,50 +5211,6 @@
       "fundamental_limit": "waiting_or_movement",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
-    },
-    {
-      "repo": "stanford-cs329h-human-preferences-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
-      "packet_path": "mml/direct-alignment-dpo-vs-online-rl.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/mml/direct-alignment-dpo-vs-online-rl.json",
-      "id": "domain_synthesis:direct-alignment-dpo-vs-online-rl",
-      "title": "Why does learning only from old saved comparisons miss brand-new mistakes a model invents later?",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why can offline preference training widen the gap between saved good and bad answers while secretly letting the model drift into brand-new errors?"
-    },
-    {
-      "repo": "stanford-cs329h-human-preferences-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
-      "packet_path": "mml/policy-gradients-ppo-grpo-and-rlvr-reasoning.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/mml/policy-gradients-ppo-grpo-and-rlvr-reasoning.json",
-      "id": "domain_synthesis:policy-gradients-ppo-grpo-and-rlvr-reasoning",
-      "title": "Why can comparing eight tries on the same question replace a whole second critic model?",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does grading a group of attempts against each other cut training noise and memory in half compared to training a separate value judge?"
-    },
-    {
-      "repo": "stanford-cs329h-human-preferences-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
-      "packet_path": "mml/reward-models-bradley-terry-and-preference-noise.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/mml/reward-models-bradley-terry-and-preference-noise.json",
-      "id": "domain_synthesis:reward-models-bradley-terry-and-preference-noise",
-      "title": "Why does a model trained on human thumbs-up votes start rewarding long, confident nonsense?",
-      "fundamental_limit": "sample_support",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why do pairwise human preference scores accidentally teach a reward judge to favor wordy style and fail on unfamiliar answers?"
-    },
-    {
-      "repo": "stanford-cs329h-human-preferences-concepts-research",
-      "repo_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
-      "packet_path": "mml/rlhf-over-optimization-regularization-and-eval.json",
-      "packet_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/HEAD/mml/rlhf-over-optimization-regularization-and-eval.json",
-      "id": "domain_synthesis:rlhf-over-optimization-regularization-and-eval",
-      "title": "Why does real answer quality rise at first and then crash if you push a reward score too far?",
-      "fundamental_limit": "incentive_or_proxy_gap",
-      "review_status": "draft_awaiting_meaning_review",
-      "question": "Why does true helpfulness follow an upside-down U-curve while automated reward scores keep climbing forever?"
     },
     {
       "repo": "stanford-cs329h-human-preferences-concepts-research",

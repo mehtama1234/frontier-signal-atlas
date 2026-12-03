@@ -3,7 +3,7 @@
   "mode": "deterministic_audit",
   "summary": {
     "total_trends": 87,
-    "total_signals": 107,
+    "total_signals": 108,
     "unreviewed_drafts": 87,
     "stale_trend_count": 0,
     "single_signal_bottlenecks": 12,
