@@ -293,10 +293,10 @@
                 "additionalProperties": false,
                 "required": ["resource", "unit", "value", "scope", "classification", "provenance", "enforcement_point"],
                 "properties": {
-                  "resource": { "enum": ["input_size", "verifier_steps", "wall_time", "provider_calls", "external_writes"] },
-                  "unit": { "enum": ["bytes", "steps", "seconds", "calls", "writes"] },
+                  "resource": { "enum": ["input_size", "input_tokens", "output_tokens", "verifier_steps", "wall_time", "provider_calls", "tool_calls", "external_writes", "spend", "requests", "throughput", "ttft", "tpot", "memory", "energy"] },
+                  "unit": { "enum": ["bytes", "tokens", "steps", "seconds", "calls", "writes", "USD", "requests", "requests_per_second", "tokens_per_second", "milliseconds", "GiB", "joules"] },
                   "value": { "type": "number", "minimum": 0 },
-                  "scope": { "enum": ["per_run", "per_advance"] },
+                  "scope": { "enum": ["per_run", "per_advance", "per_request", "per_second", "per_process", "per_canary"] },
                   "classification": { "enum": ["hard_ceiling", "planning_estimate"] },
                   "provenance": { "enum": ["operator_policy", "workflow_policy", "fabric_estimate", "adapter_measurement"] },
                   "enforcement_point": { "enum": ["launch", "advance", "adapter"] }
@@ -309,6 +309,65 @@
                   {
                     "if": { "properties": { "classification": { "const": "planning_estimate" } }, "required": ["classification"] },
                     "then": { "properties": { "provenance": { "enum": ["fabric_estimate", "adapter_measurement"] } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "enum": ["input_size"] } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "const": "bytes" } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "enum": ["input_tokens", "output_tokens"] } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "const": "tokens" } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "enum": ["provider_calls", "tool_calls"] } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "const": "calls" } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "const": "verifier_steps" } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "const": "steps" } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "const": "wall_time" } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "const": "seconds" } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "const": "external_writes" } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "const": "writes" } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "const": "spend" } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "const": "USD" } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "const": "requests" } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "const": "requests" } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "const": "throughput" } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "enum": ["requests_per_second", "tokens_per_second"] } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "enum": ["ttft", "tpot"] } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "const": "milliseconds" } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "const": "memory" } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "const": "GiB" } } }
+                  },
+                  {
+                    "if": { "properties": { "resource": { "const": "energy" } }, "required": ["resource"] },
+                    "then": { "properties": { "unit": { "const": "joules" } } }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "classification": { "const": "planning_estimate" },
+                        "provenance": { "const": "fabric_estimate" },
+                        "resource": { "enum": ["input_size", "input_tokens", "output_tokens", "provider_calls", "tool_calls", "external_writes", "spend", "requests", "verifier_steps", "wall_time"] }
+                      },
+                      "required": ["classification", "provenance", "resource"]
+                    },
+                    "then": false
                   }
                 ]
               }

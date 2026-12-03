@@ -85,9 +85,9 @@ def test_proceed_receipt_requires_human_approval_and_cannot_publish_claim() -> N
 def test_execution_plan_keeps_estimates_distinct_from_hard_ceilings() -> None:
     plan = json.loads((CONTRACTS / "examples" / "execution-plan.json").read_text())
     planning_estimate = {
-        "resource": "provider_calls",
-        "unit": "calls",
-        "value": 12,
+        "resource": "throughput",
+        "unit": "tokens_per_second",
+        "value": 12.5,
         "scope": "per_run",
         "classification": "planning_estimate",
         "provenance": "fabric_estimate",
@@ -101,5 +101,29 @@ def test_execution_plan_keeps_estimates_distinct_from_hard_ceilings() -> None:
     VALIDATOR.validate(plan)
 
     planning_estimate["classification"] = "hard_ceiling"
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(plan)
+
+    plan = json.loads((CONTRACTS / "examples" / "execution-plan.json").read_text())
+    plan["budgets"][0]["unit"] = "tokens"
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(plan)
+
+    plan = json.loads((CONTRACTS / "examples" / "execution-plan.json").read_text())
+    plan["budgets"][0].update({
+        "classification": "planning_estimate",
+        "provenance": "fabric_estimate",
+        "unit": "bytes",
+    })
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(plan)
+
+    plan = json.loads((CONTRACTS / "examples" / "execution-plan.json").read_text())
+    plan["budgets"][0].update({
+        "resource": "provider_calls",
+        "unit": "calls",
+        "classification": "planning_estimate",
+        "provenance": "fabric_estimate",
+    })
     with pytest.raises(ValidationError):
         VALIDATOR.validate(plan)
