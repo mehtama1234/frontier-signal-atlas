@@ -1,10 +1,60 @@
-.PHONY: dev seed test build
-dev:
-	docker compose up --build
-seed:
-	docker compose run --rm backend python -m app.db.seed_from_repos
-test:
-	docker compose run --rm backend pytest -v
-build:
-	docker compose build
+ROOT := $(abspath $(CURDIR)/..)
+REPOS_ROOT ?= $(abspath $(CURDIR)/../..)
+BACKEND_DIR := $(CURDIR)/backend
+FRONTEND_DIR := $(CURDIR)/frontend
+E2E_SCRIPT := $(CURDIR)/e2e/test_studio_v4_e2e.py
+DATABASE_URL ?= sqlite:///$(BACKEND_DIR)/signal_desk.db
+PYTHON ?= python3
+NPM ?= npm
 
+.PHONY: help install dev dev-docker seed test build e2e validate clean
+
+help:
+	@echo "Signal-Desk Studio targets:"
+	@echo "  install     Install backend (editable) and frontend dependencies"
+	@echo "  dev         Launch local backend (:8000) + frontend (:3000) together"
+	@echo "  dev-docker  Launch full stack (Postgres, Redis, backend, frontend) via Docker Compose"
+	@echo "  seed        Seed database from $(REPOS_ROOT) via Docker Compose"
+	@echo "  test        Run backend and experiment pytest suites"
+	@echo "  build       Build production Next.js frontend"
+	@echo "  e2e         Build frontend and run live Playwright full-stack E2E suite"
+	@echo "  validate    Validate CI workflow and Docker Compose YAML syntax"
+	@echo "  clean       Remove build and test caches"
+
+install:
+	$(PYTHON) -m pip install -e "$(BACKEND_DIR)"
+	$(NPM) --prefix "$(FRONTEND_DIR)" ci
+
+dev:
+	@echo "Starting Signal-Desk Studio (REPOS_ROOT=$(REPOS_ROOT), DATABASE_URL=$(DATABASE_URL))..."
+	@bash -c ' \
+		set -euo pipefail; \
+		trap "kill 0" EXIT INT TERM; \
+		PYTHONPATH="$(BACKEND_DIR)" REPOS_ROOT="$(REPOS_ROOT)" DATABASE_URL="$(DATABASE_URL)" \
+			$(PYTHON) -m uvicorn app.main:app --app-dir "$(BACKEND_DIR)" --reload --host 127.0.0.1 --port 8000 & \
+		API_ORIGIN="http://127.0.0.1:8000" $(NPM) --prefix "$(FRONTEND_DIR)" run dev & \
+		wait \
+	'
+
+dev-docker:
+	REPOS_ROOT="$(REPOS_ROOT)" docker compose -f "$(CURDIR)/docker-compose.yml" up --build
+
+seed:
+	REPOS_ROOT="$(REPOS_ROOT)" docker compose -f "$(CURDIR)/docker-compose.yml" run --rm backend $(PYTHON) -m app.db.seed_from_repos
+
+test:
+	PYTHONPATH="$(BACKEND_DIR)" REPOS_ROOT="$(REPOS_ROOT)" \
+		$(PYTHON) -m pytest -q "$(BACKEND_DIR)/tests" "$(CURDIR)/experiments/extraction-factorial-v3"
+
+build:
+	$(NPM) --prefix "$(FRONTEND_DIR)" run build
+
+e2e: build
+	REPOS_ROOT="$(REPOS_ROOT)" $(PYTHON) "$(E2E_SCRIPT)"
+
+validate:
+	$(PYTHON) -c 'import yaml; yaml.safe_load(open("$(ROOT)/.github/workflows/studio.yml")); yaml.safe_load(open("$(CURDIR)/docker-compose.yml")); print("YAML syntax valid")'
+
+clean:
+	rm -rf "$(FRONTEND_DIR)/.next" "$(BACKEND_DIR)/.pytest_cache" "$(CURDIR)/.pytest_cache"
+	find "$(BACKEND_DIR)" -name "__pycache__" -type d -exec rm -rf {} +

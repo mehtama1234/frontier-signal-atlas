@@ -12,10 +12,18 @@ services:
       interval: 3s
       timeout: 3s
       retries: 30
+
   redis:
     image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   backend:
-    build: ./backend
+    build:
+      context: ./backend
     environment:
       DATABASE_URL: postgresql+psycopg://studio:${POSTGRES_PASSWORD:-studio}@postgres/signal_desk
       REPOS_ROOT: /repos
@@ -25,16 +33,36 @@ services:
       - ./experiments:/experiments:ro
     ports:
       - "127.0.0.1:8000:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
     depends_on:
       postgres:
         condition: service_healthy
+      redis:
+        condition: service_healthy
+
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        API_ORIGIN: http://backend:8000
     environment:
       API_ORIGIN: http://backend:8000
     ports:
       - "127.0.0.1:3000:3000"
-    depends_on: [backend]
+    depends_on:
+      backend:
+        condition: service_healthy
+
 volumes:
   pgdata:
-

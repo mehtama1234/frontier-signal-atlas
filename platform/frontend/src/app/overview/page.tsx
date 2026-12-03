@@ -1,8 +1,31 @@
 "use client";
 import Link from "next/link";
 import { useData, Overview, limits, colors, words } from "../../lib/api";
+type FlywheelTelemetry = {
+  runs_count: number;
+  completed_runs: number;
+  halted_runs: number;
+  total_tokens_used: number;
+  total_tokens_saved: number;
+  total_fabric_ms_saved: number;
+  flywheel_alerts: {
+    run_id: string;
+    blueprint_id: string;
+    role: string;
+    gate_type: string;
+    reason: string;
+    decision_run_id?: string | null;
+  }[];
+  watchlist_audits: {
+    run_id: string;
+    watchlist_count: number;
+    watchlist_signal_ids: string[];
+    fabric_ms_saved: number;
+  }[];
+};
 export default function Home() {
   const { data: d, error } = useData<Overview>("/atlas/overview");
+  const { data: fw } = useData<FlywheelTelemetry>("/departments/telemetry");
   return (
     <>
       <div className="eyebrow">Signal-Desk Studio</div>
@@ -110,6 +133,60 @@ export default function Home() {
           ))}
         </section>
       </div>
+      <section className="panel" style={{ marginTop: "1rem" }}>
+        <div className="row">
+          <h2>Live flywheel telemetry</h2>
+          <span className="tag">
+            {fw ? `${fw.completed_runs}/${fw.runs_count} runs completed` : "—"}
+          </span>
+        </div>
+        <div className="kpis" style={{ marginTop: "0.75rem" }}>
+          <div className="card">
+            <div className="muted">Tokens saved</div>
+            <div className="big">{fw?.total_tokens_saved ?? "—"}</div>
+          </div>
+          <div className="card">
+            <div className="muted">FabricOS ms saved</div>
+            <div className="big">
+              {fw ? fw.total_fabric_ms_saved.toFixed(1) : "—"}
+            </div>
+          </div>
+          <div className="card">
+            <div className="muted">Decision alerts</div>
+            <div className="big">{fw?.flywheel_alerts.length ?? "—"}</div>
+          </div>
+          <div className="card">
+            <div className="muted">Watchlist audits</div>
+            <div className="big">{fw?.watchlist_audits.length ?? "—"}</div>
+          </div>
+        </div>
+        {fw && fw.flywheel_alerts.length > 0 && (
+          <div style={{ marginTop: "0.75rem" }}>
+            <div className="muted">Recent halted verifier escalations</div>
+            {fw.flywheel_alerts.slice(0, 3).map((a, i) => (
+              <div key={i} className="mono" style={{ marginTop: "0.25rem" }}>
+                {a.blueprint_id} · {a.role} ({a.gate_type}): {a.reason}
+                {a.decision_run_id ? ` · shadow -> ${a.decision_run_id}` : ""}
+              </div>
+            ))}
+          </div>
+        )}
+        {fw && fw.watchlist_audits.length > 0 && (
+          <div style={{ marginTop: "0.75rem" }}>
+            <div className="muted">Latest 2027 watchlist audit</div>
+            <div className="mono" style={{ marginTop: "0.25rem" }}>
+              {fw.watchlist_audits[0].watchlist_count} signals linked (
+              {fw.watchlist_audits[0].watchlist_signal_ids
+                .slice(0, 3)
+                .join(", ")}
+              {fw.watchlist_audits[0].watchlist_signal_ids.length > 3
+                ? ", …"
+                : ""}
+              )
+            </div>
+          </div>
+        )}
+      </section>
       <Link className="action" href="/labs">
         Explore phase-transition labs →
       </Link>

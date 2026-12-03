@@ -1,9 +1,11 @@
 import ast
+from datetime import datetime, timezone
 import hashlib
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from uuid import NAMESPACE_URL, uuid5
 
 from sqlalchemy import select
 
@@ -15,7 +17,11 @@ from ..db.models import (
     WorkNodeRecord,
 )
 from ..db.session import ROOT, Session
+from ..routers.decisions import DecisionRun
+from ..routers.outcomes import OutcomeRecord
+from ..schemas.fabric import SpeculativeWorkload
 from ..services.atlas_service import record
+from ..services.fabric_router import speculative_simulate
 from ..services.lab_runner import execute
 from ..services.phase_reference import _survival_rate
 
@@ -53,19 +59,19 @@ def nodes(db, id):
     )
 
 
-def event(db, r, n, status, log):
+def event(db, r, n, status, log, **extra):
     n.status = status
     n.gate_log += log + "\n"
-    r.events = [
-        *r.events,
-        dict(
-            node_id=n.id,
-            status=status,
-            retries=n.retries,
-            gate_log=log,
-            tokens_used=r.total_tokens_used,
-        ),
-    ]
+    entry = dict(
+        node_id=n.id,
+        status=status,
+        retries=n.retries,
+        gate_log=log,
+        tokens_used=r.total_tokens_used,
+    )
+    if extra:
+        entry.update(extra)
+    r.events = [*r.events, entry]
     db.commit()
 
 
@@ -187,6 +193,53 @@ def produce(db, role, prior):
     return {**prior, "lint": "passed"}
 
 
+def _emit_flywheel_alert(db, r, n, reason):
+    sample_id = str(uuid5(NAMESPACE_URL, f"flywheel:{r.id}:{n.id}:{n.retries}"))
+    observation = {
+        "sample_id": sample_id,
+        "source": "agent_os_verifier_gate",
+        "observer": f"agent_dag:{n.role}",
+        "environment": "shadow",
+        "audited": 1,
+        "unsupported": 1,
+        "condition_observed": True,
+        "note": f"Halted verifier gate on {n.role} ({n.gate_type}): {reason[:200]}",
+    }
+    decision_run = db.scalar(
+        select(DecisionRun).order_by(DecisionRun.created_at.desc())
+    )
+    decision_run_id = None
+    if decision_run is not None:
+        decision_run_id = decision_run.id
+        existing = db.get(OutcomeRecord, (decision_run.id, sample_id))
+        if existing is None:
+            db.add(
+                OutcomeRecord(
+                    run_id=decision_run.id,
+                    sample_id=sample_id,
+                    recorded_at=datetime.now(timezone.utc).isoformat(),
+                    payload=observation,
+                    reopen=True,
+                )
+            )
+    r.events = [
+        *r.events,
+        {
+            "event_type": "flywheel_alert",
+            "node_id": n.id,
+            "role": n.role,
+            "gate_type": n.gate_type,
+            "status": "halted",
+            "reason": reason,
+            "decision_run_id": decision_run_id,
+            "shadow_observation": observation,
+            "tokens_used": r.total_tokens_used,
+            "tokens_saved": r.tokens_saved_by_routing,
+        },
+    ]
+    db.commit()
+
+
 def advance(id, inject=None):
     with Session() as db:
         r = db.get(DepartmentRun, id)
@@ -213,15 +266,73 @@ def advance(id, inject=None):
                     cost = 256 if n.reasoning_mode == "think" else 64
                     r.total_tokens_used += cost
                     r.tokens_saved_by_routing += 256 - cost
+                    sim = speculative_simulate(
+                        SpeculativeWorkload(
+                            draft_model="0.5B",
+                            target_model="7B",
+                            output_tokens=cost,
+                            kv_prefix_share=0.5,
+                            precision="q4_k_m",
+                        )
+                    )
+                    fabric_ms_saved = round(
+                        max(0.0, sim["baseline_total_ms"] - sim["speculative_total_ms"]),
+                        2,
+                    )
                     n.output_json = prior = output
-                    event(db, r, n, "passed", "Artifact verified")
+                    event(
+                        db,
+                        r,
+                        n,
+                        "passed",
+                        "Artifact verified",
+                        fabric_ms_saved=fabric_ms_saved,
+                        fabric_baseline_ms=sim["baseline_total_ms"],
+                        fabric_speculative_ms=sim["speculative_total_ms"],
+                        fabric_speedup=sim["total_speedup"],
+                    )
                     break
                 except Exception as exc:
                     if n.retries >= n.max_retries:
                         r.status = "halted"
                         event(db, r, n, "escalated", str(exc))
+                        _emit_flywheel_alert(db, r, n, str(exc))
                         return
                     n.retries += 1
                     event(db, r, n, "retrying", str(exc))
         r.status = "completed"
+        if r.blueprint_id == "2027-watchlist-audit":
+            signals = list(
+                db.scalars(select(WatchlistSignal).order_by(WatchlistSignal.id))
+            )
+            total_fabric_ms_saved = round(
+                sum(
+                    float(e.get("fabric_ms_saved", 0.0))
+                    for e in (r.events or [])
+                    if e.get("status") == "passed"
+                ),
+                2,
+            )
+            r.events = [
+                *r.events,
+                {
+                    "event_type": "watchlist_audit",
+                    "blueprint_id": r.blueprint_id,
+                    "status": "completed",
+                    "watchlist_signal_ids": [s.id for s in signals],
+                    "watchlist_count": len(signals),
+                    "signals": [
+                        {
+                            "id": s.id,
+                            "theme_slug": s.theme_slug,
+                            "kpi": s.kpi,
+                            "status": s.status,
+                        }
+                        for s in signals
+                    ],
+                    "fabric_ms_saved": total_fabric_ms_saved,
+                    "tokens_used": r.total_tokens_used,
+                    "tokens_saved": r.tokens_saved_by_routing,
+                },
+            ]
         db.commit()

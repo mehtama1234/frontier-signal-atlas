@@ -15,3 +15,12 @@ class WatchlistEvaluate(BaseModel):
     evaluator: str | None = None
     source_url: str | None = None
     notes: str | None = None
+
+
+class MeaningReviewInput(BaseModel):
+    theme_id: str
+    decision: Literal["accept", "revise", "reject"]
+    reviewer: str
+    rationale: str
+    disproof_verified: bool = False
+

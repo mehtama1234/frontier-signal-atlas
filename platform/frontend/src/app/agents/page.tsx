@@ -10,12 +10,26 @@ type Node = {
   gate_log: string;
   retries: number;
 };
+type FlywheelAlert = {
+  role: string;
+  gate_type: string;
+  reason: string;
+  decision_run_id?: string | null;
+};
+type WatchlistAudit = {
+  watchlist_count: number;
+  watchlist_signal_ids: string[];
+  fabric_ms_saved: number;
+};
 type Run = {
   id: string;
   status: string;
   nodes: Node[];
   tokens_saved_by_routing: number;
   total_tokens_used: number;
+  fabric_ms_saved?: number;
+  flywheel_alerts?: FlywheelAlert[];
+  watchlist_audits?: WatchlistAudit[];
 };
 type Plan = {
   id: string;
@@ -117,17 +131,35 @@ export default function Agents() {
         (old) =>
           old && {
             ...old,
-            total_tokens_used: msg.tokens_used,
-            nodes: old.nodes.map((n) =>
-              n.id === msg.node_id
-                ? {
-                    ...n,
-                    status: msg.status,
-                    retries: msg.retries,
-                    gate_log: n.gate_log + "\n" + msg.gate_log,
-                  }
-                : n,
-            ),
+            total_tokens_used: msg.tokens_used ?? old.total_tokens_used,
+            fabric_ms_saved:
+              msg.status === "passed" && msg.fabric_ms_saved
+                ? Number(
+                    ((old.fabric_ms_saved || 0) + msg.fabric_ms_saved).toFixed(
+                      2,
+                    ),
+                  )
+                : old.fabric_ms_saved,
+            flywheel_alerts:
+              msg.event_type === "flywheel_alert"
+                ? [...(old.flywheel_alerts || []), msg]
+                : old.flywheel_alerts,
+            watchlist_audits:
+              msg.event_type === "watchlist_audit"
+                ? [...(old.watchlist_audits || []), msg]
+                : old.watchlist_audits,
+            nodes: msg.node_id
+              ? old.nodes.map((n) =>
+                  n.id === msg.node_id
+                    ? {
+                        ...n,
+                        status: msg.status,
+                        retries: msg.retries,
+                        gate_log: n.gate_log + "\n" + msg.gate_log,
+                      }
+                    : n,
+                )
+              : old.nodes,
           },
       );
     };
@@ -264,8 +296,8 @@ export default function Agents() {
           )}
         </section>
         <section className="panel">
-          <h2>Routing budget</h2>
-          <div className="metric">{savings.toFixed(1)}% saved</div>
+          <h2>Flywheel &amp; routing telemetry</h2>
+          <div className="metric">{savings.toFixed(1)}% tokens saved</div>
           <div className="bar">
             <i style={{ width: savings + "%" }} />
           </div>
@@ -273,6 +305,33 @@ export default function Agents() {
             Estimated tokens · {run?.total_tokens_used || 0} routed ·{" "}
             {run?.tokens_saved_by_routing || 0} saved against always /think
           </small>
+          <div className="row" style={{ marginTop: "1rem" }}>
+            <span className="muted">FabricOS speculative savings</span>
+            <b>{(run?.fabric_ms_saved ?? 0).toFixed(2)} ms</b>
+          </div>
+          {run?.flywheel_alerts && run.flywheel_alerts.length > 0 && (
+            <div style={{ marginTop: "0.75rem" }}>
+              <div className="muted">Decision outcome alerts</div>
+              {run.flywheel_alerts.map((a, idx) => (
+                <div key={idx} className="mono" style={{ marginTop: "0.25rem" }}>
+                  [{a.role}/{a.gate_type}] {a.reason}
+                  {a.decision_run_id ? ` · shadow -> ${a.decision_run_id}` : ""}
+                </div>
+              ))}
+            </div>
+          )}
+          {run?.watchlist_audits && run.watchlist_audits.length > 0 && (
+            <div style={{ marginTop: "0.75rem" }}>
+              <div className="muted">2027 Watchlist audit</div>
+              {run.watchlist_audits.map((w, idx) => (
+                <div key={idx} className="mono" style={{ marginTop: "0.25rem" }}>
+                  Linked {w.watchlist_count} signals (
+                  {w.watchlist_signal_ids.slice(0, 3).join(", ")}
+                  {w.watchlist_signal_ids.length > 3 ? ", …" : ""})
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       </div>
     </>

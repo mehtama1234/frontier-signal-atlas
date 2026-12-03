@@ -18,9 +18,30 @@ type Detail = Theme & {
     why_ladder?: Record<string, string>;
     familiar_situation?: { what_analogy_does_not_preserve?: string };
     evidence?: { source_sha256?: string };
+    review_status?: string;
+    claims_allowed?: boolean;
   } | null;
   deep_survey_md?: string;
   labs: Lab[];
+};
+type MeaningReview = {
+  id: string;
+  theme_id: string;
+  decision: "accept" | "revise" | "reject";
+  reviewer: string;
+  rationale: string;
+  disproof_verified: boolean;
+  review_status: string;
+  claims_allowed: boolean;
+  created_at: string;
+  review_ledger_entry?: {
+    packet_id: string;
+    decision: string;
+    self_grade: string;
+    reviewer_note: string;
+    timestamp_utc: string;
+    next_revisit_utc: string;
+  };
 };
 type Row = Record<string, string>;
 type EvalResult = Row & {
@@ -45,6 +66,185 @@ function Fields({ items }: { items: [string, string | undefined][] }) {
           </div>
         ))}
     </dl>
+  );
+}
+function MeaningReviewPanel({
+  themes,
+  selectedId,
+  onSelectId,
+  onError,
+}: {
+  themes: Theme[];
+  selectedId: string;
+  onSelectId: (id: string) => void;
+  onError: (msg: string) => void;
+}) {
+  const activeId = themes.some((t) => t.id === selectedId)
+    ? selectedId
+    : themes[0].id;
+  const { data: fetchedDetail, error } = useData<Detail>(
+    "/atlas/themes/" + encodeURIComponent(activeId),
+  );
+  const [detailOverride, setDetailOverride] = useState<Detail | null>(null);
+  const [decision, setDecision] = useState<"accept" | "revise" | "reject">(
+    "accept",
+  );
+  const [reviewer, setReviewer] = useState("");
+  const [rationale, setRationale] = useState("");
+  const [disproofVerified, setDisproofVerified] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [lastReview, setLastReview] = useState<MeaningReview | null>(null);
+
+  const detail =
+    detailOverride && detailOverride.id === activeId
+      ? detailOverride
+      : fetchedDetail;
+  const m = detail?.mml_json;
+  const claimsAllowed = Boolean(m?.claims_allowed);
+  const why = m?.why_ladder || {};
+
+  return (
+    <section className="panel" aria-label="Meaning Review">
+      <div className="row">
+        <div>
+          <div className="eyebrow">Human Gate</div>
+          <h2>Meaning Review</h2>
+        </div>
+        <div className="row">
+          <span
+            className="tag"
+            style={{
+              borderColor: claimsAllowed ? "#6ed4b2" : "#eebc72",
+              color: claimsAllowed ? "#6ed4b2" : "#eebc72",
+            }}
+          >
+            {claimsAllowed ? "Claims allowed" : "Claims blocked"}
+          </span>
+          {m?.review_status && (
+            <span className="tag">{words(m.review_status)}</span>
+          )}
+        </div>
+      </div>
+      {error && <p className="error">{error}</p>}
+      <label>
+        Theme to review
+        <select
+          aria-label="Review theme"
+          value={activeId}
+          onChange={(e) => {
+            onSelectId(e.target.value);
+            setDetailOverride(null);
+            setLastReview(null);
+          }}
+        >
+          {themes.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.title} ({t.repo_id})
+            </option>
+          ))}
+        </select>
+      </label>
+      <Fields
+        items={[
+          ["Layer 1 plain answer", m?.layer_1_plain_answer],
+          [
+            "Layer 2 analogy break",
+            m?.familiar_situation?.what_analogy_does_not_preserve,
+          ],
+          ["What changed (Rung 1)", why.what_changed],
+          ["Why it helps (Rung 2)", why.why_it_helps],
+          ["Why that matters (Rung 3)", why.why_that_matters],
+          ["Fundamental limit", why.fundamental_limit],
+          ["Simple picture (Rung 4)", why.simple_picture],
+          ["Disproof test (Rung 5)", why.disproof_test],
+        ]}
+      />
+      <form
+        onSubmit={async (ev) => {
+          ev.preventDefault();
+          setBusy(true);
+          onError("");
+          try {
+            const saved = await request<MeaningReview>("/atlas/reviews", "POST", {
+              theme_id: activeId,
+              decision,
+              reviewer: reviewer.trim() || "atlas-reviewer",
+              rationale: rationale.trim() || `${decision} via AtlasOS`,
+              disproof_verified: disproofVerified,
+            });
+            setLastReview(saved);
+            const refreshed = await request<Detail>(
+              "/atlas/themes/" + encodeURIComponent(activeId),
+            );
+            setDetailOverride(refreshed);
+            setRationale("");
+          } catch (e) {
+            onError(String(e));
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        <div className="columns">
+          <div>
+            <label>
+              Decision
+              <select
+                aria-label="Meaning review decision"
+                value={decision}
+                onChange={(e) =>
+                  setDecision(e.target.value as "accept" | "revise" | "reject")
+                }
+              >
+                <option value="accept">Accept (allow claims)</option>
+                <option value="revise">Revise (needs revision)</option>
+                <option value="reject">Reject (block claims)</option>
+              </select>
+            </label>
+            <label>
+              Reviewer
+              <input
+                aria-label="Reviewer"
+                placeholder="Your name or handle"
+                value={reviewer}
+                onChange={(e) => setReviewer(e.target.value)}
+              />
+            </label>
+          </div>
+          <div>
+            <label>
+              Rationale
+              <input
+                aria-label="Review rationale"
+                placeholder="Plain-language check & boundary note"
+                value={rationale}
+                onChange={(e) => setRationale(e.target.value)}
+              />
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={disproofVerified}
+                onChange={(e) => setDisproofVerified(e.target.checked)}
+              />{" "}
+              Disproof test verified against source
+            </label>
+          </div>
+        </div>
+        <div className="row">
+          <button className="primary" disabled={busy}>
+            {busy ? "Recording…" : "Submit meaning review"}
+          </button>
+          {lastReview?.review_ledger_entry && (
+            <span className="tag">
+              Ledger: {lastReview.review_ledger_entry.decision} (
+              {lastReview.review_ledger_entry.self_grade}) · revisit{" "}
+              {lastReview.review_ledger_entry.next_revisit_utc.slice(0, 10)}
+            </span>
+          )}
+        </div>
+      </form>
+    </section>
   );
 }
 function PaperDrawer({ id, close }: { id: string; close: () => void }) {
@@ -102,7 +302,8 @@ export default function Atlas() {
     [observedMetric, setObservedMetric] = useState(""),
     [evidence, setEvidence] = useState(""),
     [evalBusy, setEvalBusy] = useState(false),
-    [lastEval, setLastEval] = useState<EvalResult["evaluation"] | null>(null);
+    [lastEval, setLastEval] = useState<EvalResult["evaluation"] | null>(null),
+    [reviewThemeId, setReviewThemeId] = useState("");
   const all = useData<Theme[]>("/atlas/themes"),
     theme = useData<Theme[]>(
       "/atlas/themes?" + new URLSearchParams({ repo_id: repo, limit, q }),
@@ -179,6 +380,14 @@ export default function Atlas() {
             ))}
           </div>
         </section>
+      )}
+      {tab === "themes" && theme.data && theme.data.length > 0 && (
+        <MeaningReviewPanel
+          themes={theme.data}
+          selectedId={reviewThemeId}
+          onSelectId={setReviewThemeId}
+          onError={F}
+        />
       )}
       {tab === "watchlist" && (
         <section className="panel">
@@ -310,7 +519,14 @@ export default function Atlas() {
       <div className="grid">
         {tab === "themes"
           ? theme.data?.map((t) => (
-              <button className="card click" key={t.id} onClick={() => O(t.id)}>
+              <button
+                className="card click"
+                key={t.id}
+                onClick={() => {
+                  O(t.id);
+                  setReviewThemeId(t.id);
+                }}
+              >
                 <span
                   className="eyebrow"
                   style={{ color: colors[limits.indexOf(t.fundamental_limit)] }}

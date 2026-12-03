@@ -112,3 +112,20 @@ class WorkNodeRecord(Base):
     max_retries: Mapped[int] = mapped_column(default=1)
     output_json: Mapped[dict] = mapped_column(JSON, default=dict)
     gate_log: Mapped[str] = mapped_column(default="")
+
+
+class MeaningReviewRecord(Base):
+    __tablename__ = "meaning_reviews"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    theme_id: Mapped[str] = mapped_column(ForeignKey("themes.id"))
+    decision: Mapped[str]
+    reviewer: Mapped[str]
+    rationale: Mapped[str] = mapped_column(Text)
+    disproof_verified: Mapped[bool] = mapped_column(default=False)
+    review_status: Mapped[str]
+    claims_allowed: Mapped[bool] = mapped_column(default=False)
+    review_ledger_entry_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(
+        default=lambda: datetime.now(timezone.utc)
+    )
+

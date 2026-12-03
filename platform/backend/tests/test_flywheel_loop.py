@@ -1,0 +1,94 @@
+from datetime import datetime, timezone
+
+from app.routers.decisions import DecisionRun
+
+
+def test_fabric_telemetry_on_research_paper_to_mml(client):
+    path = "/api/v1/departments/runs"
+    rid = client.post(path, json={"blueprint_id": "research-paper-to-mml"}).json()["id"]
+    halted = client.get(f"{path}/{rid}").json()
+    assert halted["status"] == "halted"
+    assert halted["fabric_ms_saved"] > 0
+
+    assert client.post(f"{path}/{rid}/gates/meaning_review/approve").status_code == 200
+    completed = client.get(f"{path}/{rid}").json()
+    assert completed["status"] == "completed"
+    assert completed["tokens_saved_by_routing"] > 0
+    assert completed["fabric_ms_saved"] > halted["fabric_ms_saved"]
+
+    passed_events = [e for e in completed["events"] if e.get("status") == "passed"]
+    # 5 automated nodes + 1 human approval event
+    automated_passed = [e for e in passed_events if "fabric_ms_saved" in e]
+    assert len(automated_passed) == 5
+    assert all(e["fabric_ms_saved"] > 0 for e in automated_passed)
+    assert round(sum(e["fabric_ms_saved"] for e in automated_passed), 2) == completed["fabric_ms_saved"]
+
+    telem = client.get("/api/v1/departments/telemetry").json()
+    assert telem["completed_runs"] >= 1
+    assert telem["total_tokens_saved"] >= completed["tokens_saved_by_routing"]
+    assert telem["total_fabric_ms_saved"] >= completed["fabric_ms_saved"]
+
+
+def test_watchlist_audit_records_summary_event(client):
+    path = "/api/v1/departments/runs"
+    rid = client.post(path, json={"blueprint_id": "2027-watchlist-audit"}).json()["id"]
+    run = client.get(f"{path}/{rid}").json()
+    assert run["status"] == "completed"
+    assert run["fabric_ms_saved"] > 0
+    assert len(run["watchlist_audits"]) == 1
+
+    audit = run["watchlist_audits"][0]
+    assert audit["event_type"] == "watchlist_audit"
+    assert audit["watchlist_count"] > 0
+    assert len(audit["watchlist_signal_ids"]) == audit["watchlist_count"]
+    assert audit["fabric_ms_saved"] == run["fabric_ms_saved"]
+
+    telem = client.get("/api/v1/departments/telemetry").json()
+    assert len(telem["watchlist_audits"]) >= 1
+    assert telem["watchlist_audits"][0]["run_id"] == rid
+
+
+def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, monkeypatch):
+    from app.services import agent_dag as agents
+
+    original = agents.produce
+
+    def fail_implement(db, role, prior):
+        if role == "implement":
+            raise ValueError("Invalid artifact")
+        return original(db, role, prior)
+
+    monkeypatch.setattr(agents, "produce", fail_implement)
+
+    # Seed a DecisionRun so the halted verifier appends a deterministic shadow observation.
+    dec_id = "dec-flywheel-shadow-1"
+    with client.sessions() as db:
+        db.add(
+            DecisionRun(
+                id=dec_id,
+                created_at=datetime.now(timezone.utc).isoformat(),
+                evidence={"origin": "team", "rows": []},
+                review={"action": "pilot", "max_unsupported_pct": 5},
+            )
+        )
+        db.commit()
+
+    path = "/api/v1/departments/runs"
+    rid = client.post(path, json={"blueprint_id": "code-pr-verifier-dept"}).json()["id"]
+    run = client.get(f"{path}/{rid}").json()
+    assert run["status"] == "halted"
+    assert len(run["flywheel_alerts"]) == 1
+
+    alert = run["flywheel_alerts"][0]
+    assert alert["event_type"] == "flywheel_alert"
+    assert alert["role"] == "implement"
+    assert alert["status"] == "halted"
+    assert alert["decision_run_id"] == dec_id
+    assert alert["shadow_observation"]["environment"] == "shadow"
+    assert alert["shadow_observation"]["condition_observed"] is True
+
+    outcomes = client.get(f"/api/v1/decisions/extraction/runs/{dec_id}/outcomes").json()
+    assert outcomes["needs_review"] is True
+    assert len(outcomes["observations"]) == 1
+    assert outcomes["observations"][0]["sample_id"] == alert["shadow_observation"]["sample_id"]
+    assert outcomes["observations"][0]["reopen"] is True

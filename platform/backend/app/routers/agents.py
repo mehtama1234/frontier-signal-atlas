@@ -3,7 +3,7 @@ import json
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
-from sqlalchemy import update
+from sqlalchemy import select, update
 from sse_starlette.sse import EventSourceResponse
 
 from ..db.models import (
@@ -72,12 +72,66 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
     return {"id": id, "status": "running"}
 
 
+@router.get("/telemetry")
+def telemetry(db=Depends(session)):
+    runs = list(
+        db.scalars(select(DepartmentRun).order_by(DepartmentRun.created_at.desc()))
+    )
+    total_tokens_used = sum(r.total_tokens_used for r in runs)
+    total_tokens_saved = sum(r.tokens_saved_by_routing for r in runs)
+    total_fabric_ms_saved = 0.0
+    alerts = []
+    watchlist_audits = []
+    for r in runs:
+        events = r.events or []
+        total_fabric_ms_saved += sum(
+            float(e.get("fabric_ms_saved", 0.0))
+            for e in events
+            if e.get("status") == "passed"
+        )
+        for e in events:
+            if e.get("event_type") == "flywheel_alert":
+                alerts.append({"run_id": r.id, "blueprint_id": r.blueprint_id, **e})
+            elif e.get("event_type") == "watchlist_audit":
+                watchlist_audits.append(
+                    {"run_id": r.id, "blueprint_id": r.blueprint_id, **e}
+                )
+    return {
+        "runs_count": len(runs),
+        "completed_runs": sum(1 for r in runs if r.status == "completed"),
+        "halted_runs": sum(1 for r in runs if r.status == "halted"),
+        "total_tokens_used": total_tokens_used,
+        "total_tokens_saved": total_tokens_saved,
+        "total_fabric_ms_saved": round(total_fabric_ms_saved, 2),
+        "flywheel_alerts": alerts[:10],
+        "watchlist_audits": watchlist_audits[:5],
+    }
+
+
 @router.get("/runs/{id}")
 def detail(id: str, db=Depends(session)):
     r = db.get(DepartmentRun, id)
     if not r:
         raise HTTPException(404, "Unknown run")
-    return {**record(r, ("events",)), "nodes": [record(n) for n in nodes(db, id)]}
+    events = r.events or []
+    fabric_ms_saved = round(
+        sum(
+            float(e.get("fabric_ms_saved", 0.0))
+            for e in events
+            if e.get("status") == "passed"
+        ),
+        2,
+    )
+    flywheel_alerts = [e for e in events if e.get("event_type") == "flywheel_alert"]
+    watchlist_audits = [e for e in events if e.get("event_type") == "watchlist_audit"]
+    return {
+        **record(r, ("events",)),
+        "fabric_ms_saved": fabric_ms_saved,
+        "flywheel_alerts": flywheel_alerts,
+        "watchlist_audits": watchlist_audits,
+        "events": events,
+        "nodes": [record(n) for n in nodes(db, id)],
+    }
 
 
 @router.post("/runs/{id}/gates/{node_id}/approve")
