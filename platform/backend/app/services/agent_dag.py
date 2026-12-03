@@ -29,7 +29,7 @@ from ..schemas.fabric import SpeculativeWorkload
 from ..services.atlas_service import record
 from ..services.fabric_router import speculative_simulate
 from ..services.lab_runner import execute
-from ..services.model_router import ModelRouter
+from ..services.model_router import EXTRACTION_QUESTION, ModelRouter
 from ..services.phase_reference import _survival_rate
 
 PLANS = {
@@ -314,7 +314,7 @@ def produce(db, role, prior):
             if role == "extract":
                 router = ModelRouter()
                 res = router.route_extraction(
-                    question="What is the primary technical finding, mechanism, or limit?",
+                    question=EXTRACTION_QUESTION,
                     packet_lines=prior["packet_lines"],
                     mode=prior.get("router_mode", "local_replay"),
                 )

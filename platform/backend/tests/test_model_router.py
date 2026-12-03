@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from app.services.model_router import ModelRouter
+from app.services.model_router import ModelRouter, ProviderCallBudgetExceeded
 
 
 def test_model_router_escalates_on_weak_or_invalid_15b_responses():
@@ -97,6 +97,7 @@ def test_model_router_openai_compat_payload_formatting_and_fallback():
     assert req["json"]["messages"][1]["role"] == "user"
     assert res["escalated"] is False
     assert res["answer"] == "S2"
+    assert res["provider_calls"] == 1
 
     # Clean timeout fallback without raising
     def failing_post(url, json=None, headers=None, timeout=None):
@@ -111,6 +112,27 @@ def test_model_router_openai_compat_payload_formatting_and_fallback():
     assert res_fallback["escalated"] is True
     assert res_fallback["answer"] == "S2"
     assert res_fallback["escalation_reason"].endswith("_fallback")
+
+
+def test_model_router_stops_when_escalation_would_exceed_provider_call_budget():
+    captured = []
+
+    def fake_post(url, json=None, headers=None, timeout=None):
+        captured.append(url)
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"choices": [{"message": {"content": "S1"}}]})
+
+    router = ModelRouter(openai_base_url="https://mock.local/v1", timeout_s=1)
+    try:
+        router.route_extraction(
+            question="Which sentence explains the verified model cascade?",
+            packet_lines={"S1": "Unrelated placeholder.", "S2": "The verified model cascade routes weak drafts to a larger model."},
+            mode="openai_compat", http_post=fake_post, max_provider_calls=1,
+        )
+    except ProviderCallBudgetExceeded:
+        pass
+    else:
+        raise AssertionError("Router exceeded the explicit provider-call budget")
+    assert len(captured) == 1
 
 
 def test_research_paper_to_mml_live_source_text_halts_at_meaning_review(client):

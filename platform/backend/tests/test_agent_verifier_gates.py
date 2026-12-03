@@ -168,6 +168,50 @@ def test_roofline_plan_review_budget_and_input_limits(client):
     assert too_large.status_code == 413
 
 
+def test_external_provider_route_requires_explicit_bounded_source(client):
+    path = "/api/v1/departments/runs"
+    wrong_blueprint = client.post(path, json={"blueprint_id": "code-pr-verifier-dept", "router_mode": "openai_compat"})
+    assert wrong_blueprint.status_code == 422
+    missing_source = client.post(path, json={"blueprint_id": "research-paper-to-mml", "router_mode": "llamacpp_http"})
+    assert missing_source.status_code == 422
+    oversized = client.post(path, json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat", "source_text": "x" * (16 * 1024 + 1),
+    })
+    assert oversized.status_code == 413
+    many_lines = client.post(path, json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat", "source_text": "x\n" * (8 * 1024),
+    })
+    assert many_lines.status_code == 413
+    plan_review = client.post(path, json={
+        "blueprint_id": "roofline-plan-review", "router_mode": "openai_compat", "input_contract": _roofline_plan_input(),
+    })
+    assert plan_review.status_code == 422
+
+
+def test_external_provider_run_persists_budget_and_observed_call_count(client, monkeypatch):
+    from app.services import agent_dag
+
+    class FakeRouter:
+        def route_extraction(self, **kwargs):
+            assert kwargs["mode"] == "openai_compat"
+            return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.",
+    })
+    assert response.status_code == 201
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    budget = next(event["budget"] for event in run["events"] if event.get("event_type") == "budget_configured")
+    assert budget["max_source_bytes"] == 16 * 1024
+    assert budget["max_prompt_chars"] == 32 * 1024
+    assert budget["max_provider_calls_per_extraction_attempt"] == 2
+    assert budget["max_provider_calls_per_run"] == 4
+    assert budget["max_provider_wall_seconds_per_run"] == 40
+    assert run["nodes"][1]["output_json"]["extraction"]["provider_calls"] == 1
+
+
 def test_platform_contract_read_detects_tampering(client):
     launched = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "roofline-plan-review", "input_contract": _roofline_plan_input(),

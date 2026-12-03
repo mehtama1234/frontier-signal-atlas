@@ -55,6 +55,13 @@ STOPWORDS = frozenset(
 SMALL_CPU_S = 0.42
 LARGE_CPU_S = 1.85
 SUPPORTED_MODES = ("local_replay", "llamacpp_http", "openai_compat")
+MAX_PROVIDER_CALLS_PER_EXTRACTION = 2
+MAX_EXTERNAL_PROMPT_CHARS = 32 * 1024
+EXTRACTION_QUESTION = "What is the primary technical finding, mechanism, or limit?"
+
+
+class ProviderCallBudgetExceeded(RuntimeError):
+    """Raised when verification would require a provider call beyond the cap."""
 
 
 def content_tokens(text: str) -> set[str]:
@@ -129,6 +136,10 @@ def _build_prompt(question: str, packet_lines: dict[str, str]) -> str:
         "or reply ABSENT if none answers the question. Reply with only the label.\n\n"
         f"Question: {question}\n\nPacket:\n{lines}"
     )
+
+
+def prompt_char_count(question: str, packet_lines: dict[str, str]) -> int:
+    return len(_build_prompt(question, packet_lines))
 
 
 def _deterministic_small_guess(
@@ -291,9 +302,27 @@ class ModelRouter:
         small_response: str | None = None,
         large_response: str | None = None,
         http_post: Callable[..., Any] | None = None,
+        max_provider_calls: int = MAX_PROVIDER_CALLS_PER_EXTRACTION,
     ) -> dict[str, Any]:
         if mode not in SUPPORTED_MODES:
             raise ValueError(f"Unsupported router mode: {mode}")
+        if not 0 <= max_provider_calls <= MAX_PROVIDER_CALLS_PER_EXTRACTION:
+            raise ValueError(f"max_provider_calls must be between 0 and {MAX_PROVIDER_CALLS_PER_EXTRACTION}")
+        prompt_chars = prompt_char_count(question, packet_lines)
+        if mode != "local_replay" and prompt_chars > MAX_EXTERNAL_PROMPT_CHARS:
+            raise ValueError(f"External model prompt exceeds the {MAX_EXTERNAL_PROMPT_CHARS}-character budget")
+
+        provider_calls = 0
+        budget_exhausted = False
+        post = http_post or httpx.post
+
+        def bounded_post(*args, **kwargs):
+            nonlocal provider_calls, budget_exhausted
+            if provider_calls >= max_provider_calls:
+                budget_exhausted = True
+                raise ProviderCallBudgetExceeded("provider-call budget exhausted")
+            provider_calls += 1
+            return post(*args, **kwargs)
 
         small_out, small_fallback = self._infer(
             self.small_model,
@@ -302,8 +331,10 @@ class ModelRouter:
             packet_lines=packet_lines,
             mode=mode,
             override_response=small_response,
-            http_post=http_post,
+            http_post=bounded_post,
         )
+        if budget_exhausted:
+            raise ProviderCallBudgetExceeded("provider-call budget exhausted before large-model escalation")
 
         escalated, reason, gate_meta = VerifierGate.evaluate(
             question, small_out, packet_lines
@@ -319,6 +350,8 @@ class ModelRouter:
                 "estimated_cpu_s": SMALL_CPU_S,
                 "gate_meta": gate_meta,
                 "mode": mode,
+                "provider_calls": provider_calls,
+                "prompt_chars": prompt_chars,
             }
 
         large_out, large_fallback = self._infer(
@@ -328,8 +361,10 @@ class ModelRouter:
             packet_lines=packet_lines,
             mode=mode,
             override_response=large_response,
-            http_post=http_post,
+            http_post=bounded_post,
         )
+        if budget_exhausted:
+            raise ProviderCallBudgetExceeded("provider-call budget exhausted during large-model escalation")
         final_reason = (
             f"{reason}_fallback" if (small_fallback or large_fallback) else reason
         )
@@ -341,6 +376,8 @@ class ModelRouter:
             "estimated_cpu_s": round(SMALL_CPU_S + LARGE_CPU_S, 4),
             "gate_meta": gate_meta,
             "mode": mode,
+            "provider_calls": provider_calls,
+            "prompt_chars": prompt_chars,
         }
 
 

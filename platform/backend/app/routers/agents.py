@@ -16,9 +16,15 @@ from ..db.session import Session, session
 from ..schemas.agents import Launch
 from ..services.agent_dag import PLANS, advance, event, nodes
 from ..services.atlas_service import record
-from ..services.model_router import SUPPORTED_MODES
+from ..services.model_router import (
+    EXTRACTION_QUESTION,
+    MAX_EXTERNAL_PROMPT_CHARS,
+    SUPPORTED_MODES,
+    prompt_char_count,
+)
 
 router = APIRouter(prefix="/departments")
+MAX_EXTERNAL_SOURCE_BYTES = 16 * 1024
 
 
 # Each node consumes the verified output of its predecessor.
@@ -51,8 +57,20 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         raise HTTPException(422, "Invalid blueprint or failure target")
     if w.router_mode not in SUPPORTED_MODES:
         raise HTTPException(422, "Invalid router_mode")
+    external_provider_mode = w.router_mode in {"llamacpp_http", "openai_compat"}
+    if external_provider_mode:
+        if w.blueprint_id != "research-paper-to-mml" or not w.source_text:
+            raise HTTPException(422, "External model routing requires explicit source_text on research-paper-to-mml")
+        if len(w.source_text.encode("utf-8")) > MAX_EXTERNAL_SOURCE_BYTES:
+            raise HTTPException(413, f"External model source exceeds the {MAX_EXTERNAL_SOURCE_BYTES}-byte budget")
+        source_lines = [line.strip() for line in w.source_text.splitlines() if line.strip()]
+        packet_lines = {f"S{i + 1}": line for i, line in enumerate(source_lines)}
+        if prompt_char_count(EXTRACTION_QUESTION, packet_lines) > MAX_EXTERNAL_PROMPT_CHARS:
+            raise HTTPException(413, f"External model prompt exceeds the {MAX_EXTERNAL_PROMPT_CHARS}-character budget")
     max_verifier_steps = None
     if w.blueprint_id == "roofline-plan-review":
+        if w.router_mode != "local_replay":
+            raise HTTPException(422, "roofline-plan-review only uses local deterministic verifiers")
         if not isinstance(w.input_contract, dict) or w.source_text is not None:
             raise HTTPException(422, "roofline-plan-review requires input_contract and does not accept source_text")
         try:
@@ -77,6 +95,21 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
                 "external_writes": 0,
             },
             "budget_mode": "deterministic_local_verifiers",
+        }]
+    elif external_provider_mode:
+        run.events = [{
+            "event_type": "budget_configured",
+            "budget": {
+                "max_source_bytes": MAX_EXTERNAL_SOURCE_BYTES,
+                "max_prompt_chars": MAX_EXTERNAL_PROMPT_CHARS,
+                "max_provider_calls_per_extraction_attempt": 2,
+                "max_provider_calls_per_run": 4,
+                "provider_attempts": 2,
+                "max_provider_timeout_seconds": 10,
+                "max_provider_wall_seconds_per_run": 40,
+                "external_writes": 0,
+            },
+            "budget_mode": "bounded_explicit_source_only",
         }]
     db.add(run)
     db.flush()
