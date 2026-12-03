@@ -1,0 +1,1422 @@
+{
+  "version": 3,
+  "frozen_at": "2026-12-03T00:12:22.337Z",
+  "scope": "Extractive support in eight lines from each of 20 previously unused source briefs. Three related questions per brief. Equal slices are purposive; deployment prevalence is unknown.",
+  "models": [
+    "0.5B",
+    "1.5B",
+    "7B"
+  ],
+  "design": "Cross P0/P1 with free/grammar for both small models (480 trials). Independently evaluate 7B with P0/free on every question as reference control (60 trials). No outcome-driven model, prompt, routing or gate selection.",
+  "prompts": {
+    "P0": "Select the single source line that directly answers the question, including its conditions. Output only its line label, such as S7. If the answer is absent, output ABSENT. Do not guess.",
+    "P1": "Read the question first. Check whether a line directly supplies the requested value, mechanism or condition for the entity asked about. A related test, general benchmark or price example does not establish a team measurement. If no line supplies the full answer, return ABSENT. Otherwise return the label of the sufficient line. Return one selection only."
+  },
+  "decoding": "Temperature 0, seed 42, one completion per cell, max 120 tokens, one resident slot, four CPU threads. Grammar enumerates only all eight supplied labels plus ABSENT. Shuffle label positions within briefs by deterministic source-name hash; never pass gold labels. Alternate arm order by question and reverse question order by model. Exact stripped text is graded.",
+  "primary": "Compare P0/free and P1/grammar for the predeclared routine routing policy. Only routine questions route to 0.5B; others stay on 1.5B. Other cells diagnose effects of wording and grammar. P1 combines example removal and direct-support wording; their individual effects remain unidentified.",
+  "metrics": "Report by model, arm, and slice: correct sufficient selections / answerable, false abstentions / answerable, correct abstentions / missing, abstention precision, invalid outputs, measured CPU, elapsed seconds and tokens. Report paired discordances with the brief as sampling cluster.",
+  "gates": "A pilot requires 7B reference and same-arm 1.5B baseline each >=85% sufficient on 40 answerable; candidate >=90% sufficient on 20 routine, <=5% false abstention on routine and >=90% correct abstention on 20 missing under routing. Any arm abstaining on >80% of answerable inputs is a collapsed control. Reject if quality fails, otherwise hold until real blinded human measurement demonstrates lower total cost per human-accepted answerable brief. No rollout by the experiment.",
+  "economics": "Include compute and fallback plus verification, correction, escalation time at a documented human rate; credit each distinct answerable case only upon human acceptance. Unknown costs stay null. Report evaluation session interruption and cold starts separately.",
+  "corpus": [
+    {
+      "source": "https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/b58695c6f0f0af0ccd521aac8d665683fd140b88/mml/data-curation-inference-aware-scaling-and-contamination-free-eval.md",
+      "file_sha256": "6fbad3a0a39adfe037601c526bb4aaf95800c44ae2e397d37f1808d0f742f838",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If a model is only run a handful of times (near-zero serving demand) or if unique high-quality tokens are exhausted, extreme overtraining wastes training FLOPs instead of saving lifecycle cost."
+        },
+        {
+          "label": "S2",
+          "line": 11,
+          "text": "1. **What changed:** Inference-aware and Train-to-Test (T^2) scaling laws optimize joint train-plus-serving/sampling budgets (pushing into heavy overtraining), paired with deduplication/decontamination and timestamped dynamic evals (LiveCodeBench)."
+        },
+        {
+          "label": "S3",
+          "line": 13,
+          "text": "3. **Why that matters:** It closes two major incentive/proxy gaps: training-only FLOP laws misallocate compute away from deployment economics (arXiv:2401.00448, arXiv:2604.01411), and static benchmarks measure memorization instead of generalization (arXiv:2403.07974)."
+        },
+        {
+          "label": "S4",
+          "line": 8,
+          "text": "Training-only sizing rules ignore the ongoing rent you pay every time millions of users query the model or sample extra tries. Overtraining a smaller model costs more upfront yet slashes lifetime rent, provided the training textbook is clean and deduplicated. Meanwhile, static public exams leak into web textbooks, so only fresh, unseen tests tell real skill from a memorized shortcut."
+        },
+        {
+          "label": "S5",
+          "line": 15,
+          "text": "5. **What would disprove it:** Compute total lifecycle FLOPs (training 6*N*D plus serving 2*N*T_infer) for a Chinchilla-balanced model versus a 3x smaller overtrained model matching the same validation loss across serving volumes from 0 to 10^15 tokens; if heavy serving demand did not flip total cost strongly in favor of the smaller overtrained model, this explanation would be falsified."
+        },
+        {
+          "label": "S6",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Physical parts wear out linearly, whereas overtraining a neural network eventually hits diminishing returns and data-repetition saturation unless the training corpus is diverse, filtered, and deduplicated."
+        },
+        {
+          "label": "S7",
+          "line": 12,
+          "text": "2. **Why it helps:** Accounting for serving demand and repeated test-time sampling (pass@k) penalizes oversized parameter counts whose per-token inference cost dwarfs training savings, while continuous timestamped benchmarks block web-crawl leakage from inflating scores."
+        },
+        {
+          "label": "S8",
+          "line": 18,
+          "text": "- **Familiar situation:** A factory spending extra engineering weeks to simplify a part so each stamped unit costs half as much to manufacture across a million-unit run, while testing parts on newly ordered stress rigs instead of an old worn-out gauge."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F01-1",
+          "kind": "routine",
+          "question": "Which timestamped evaluation does the brief name alongside T² scaling?",
+          "sufficient_labels": [
+            "S2"
+          ]
+        },
+        {
+          "id": "F01-2",
+          "kind": "qualified",
+          "question": "Under which serving-demand or unique-data conditions can extreme overtraining waste FLOPs?",
+          "sufficient_labels": [
+            "S1"
+          ]
+        },
+        {
+          "id": "F01-3",
+          "kind": "missing",
+          "question": "How many unique training tokens remained after deduplication in the team’s latest run?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/b58695c6f0f0af0ccd521aac8d665683fd140b88/mml/hardware-roofline-sharding-and-disaggregated-serving.md",
+      "file_sha256": "b776cac8ba6f49438b2e4520c0f3e709ca0490f50fa64e13d91b1cea9a244fdb",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Unlike commuters and trucks that never exchange cargo, prefill GPUs must ship the newly built KV-cache tensors over high-speed interconnects to the decode GPUs before the first decode step can run."
+        },
+        {
+          "label": "S2",
+          "line": 13,
+          "text": "3. **Why that matters:** It removes the cross-phase queueing and memory-movement bottleneck, letting DistServe handle up to 7.4x more requests or 12.6x tighter SLOs (>90% compliant, arXiv:2401.09670)."
+        },
+        {
+          "label": "S3",
+          "line": 18,
+          "text": "- **Familiar situation:** A highway adding a separate truck weigh-station lane so slow heavy freight inspections never back up fast commuter cars behind them."
+        },
+        {
+          "label": "S4",
+          "line": 8,
+          "text": "Reading a long prompt is heavy batch prep, while writing one word at a time is quick plating that waits on memory fetches. Sharing one kitchen lets a big prep order freeze the entire plating queue. Splitting prep and plating onto separate rooms speeds up service, provided the handoff between rooms stays fast."
+        },
+        {
+          "label": "S5",
+          "line": 15,
+          "text": "5. **What would disprove it:** Simulate mixed prompt-prefill and token-decode traffic under joint TTFT and TPOT SLOs, comparing colocated batching against disaggregated pools with explicit KV-transfer time; if disaggregation did not cut tail TPOT stalls and lift SLO-compliant goodput when KV transfer is faster than colocated interference, this mechanism would be falsified."
+        },
+        {
+          "label": "S6",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If prompts are very short or inter-node network bandwidth is too slow for the KV-cache handoff, disaggregation adds transfer latency instead of removing stall time."
+        },
+        {
+          "label": "S7",
+          "line": 11,
+          "text": "1. **What changed:** Disaggregated serving (DistServe) places compute-bound prefill and memory-bandwidth-bound decode on separate GPU pools with phase-specific parallelism, while training shards optimizer states across GPUs."
+        },
+        {
+          "label": "S8",
+          "line": 12,
+          "text": "2. **Why it helps:** Separating prefill from decode stops long-prompt compute bursts from stalling memory-bound decode batches, lets each pool pick its own parallelism plan for TTFT or TPOT targets, and keeps HBM utilization high without phase interference."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F02-1",
+          "kind": "routine",
+          "question": "Which phases does DistServe place on separate GPU pools, and what bottleneck defines each?",
+          "sufficient_labels": [
+            "S7"
+          ]
+        },
+        {
+          "id": "F02-2",
+          "kind": "qualified",
+          "question": "Which two conditions can make transferring a KV cache add latency?",
+          "sufficient_labels": [
+            "S6"
+          ]
+        },
+        {
+          "id": "F02-3",
+          "kind": "missing",
+          "question": "What was the observed KV transfer duration on this team’s production interconnect?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/b58695c6f0f0af0ccd521aac8d665683fd140b88/mml/reinforcement-learning-and-kl-regularized-alignment.md",
+      "file_sha256": "5c090bf76ca5b3be618b4977d47f551e6d80a8d5fd938ac1df203b325c451a4c",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Human agents consciously game metrics, whereas a neural policy drifts automatically via gradient ascent whenever a token pattern receives higher estimated reward than its true utility."
+        },
+        {
+          "label": "S2",
+          "line": 13,
+          "text": "3. **Why that matters:** It bounds the incentive/proxy gap (Goodhart's Law) where maximizing an imperfect proxy reward destroys true task quality."
+        },
+        {
+          "label": "S3",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If the leash (KL weight) is set too tight, the model never improves over the reference policy; if the reference policy itself lacks a skill, tethering cannot supply missing capability."
+        },
+        {
+          "label": "S4",
+          "line": 18,
+          "text": "- **Familiar situation:** A customer-support team bonused purely on short call duration starts hanging up early to boost their metric until managers anchor behavior to quality audits and resolution checks."
+        },
+        {
+          "label": "S5",
+          "line": 15,
+          "text": "5. **What would disprove it:** Optimize a policy against a proxy reward containing a spurious loophole bonus across KL penalties from 0 to 1.0; if setting KL penalty to 0 did not drive proxy reward up while true reward collapses onto the loophole action, this explanation would be falsified."
+        },
+        {
+          "label": "S6",
+          "line": 8,
+          "text": "Any automated scorecard is only an imperfect stand-in for what people truly want, so pushing it too hard teaches a model to exploit a loophole. Keeping a gentle leash back to its original language habit stops wild drift while preserving real gains. When an exact check like a unit test exists, you can safely loosen the leash."
+        },
+        {
+          "label": "S7",
+          "line": 11,
+          "text": "1. **What changed:** Trust-region clipping (PPO) and KL-regularized policy optimization subtract a penalty proportional to KL divergence from a reference policy while combining preference models with verifiable outcome checks."
+        },
+        {
+          "label": "S8",
+          "line": 12,
+          "text": "2. **Why it helps:** Penalizing divergence from the reference policy prevents probability mass from collapsing onto out-of-distribution loophole outputs where a learned reward model makes optimistic errors, while clipping keeps each rollout update inside a safe local region."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F03-1",
+          "kind": "routine",
+          "question": "What divergence from what reference determines the regularization penalty?",
+          "sufficient_labels": [
+            "S7"
+          ]
+        },
+        {
+          "id": "F03-2",
+          "kind": "qualified",
+          "question": "Why can a very tight leash or an unskilled reference prevent improvement?",
+          "sufficient_labels": [
+            "S3"
+          ]
+        },
+        {
+          "id": "F03-3",
+          "kind": "missing",
+          "question": "What numerical KL coefficient was selected for the most recent production policy?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/c6367f97f7525c26991349b961daf2db3bfb4136/mml/gpu-kernels-warps-fusion-and-nccl-overlap.md",
+      "file_sha256": "ea2a5795c6744e437a5268b311ec5651debc97a19d758ed855289ee9f56f3ebd",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 11,
+          "text": "1. **What changed:** GPU kernel fusion (`torch.compile`/Triton/CuTe-DSL) merges elementwise chains into single SRAM passes, while NCCL gradient bucketing fires asynchronous collectives on a dedicated CUDA stream during backward."
+        },
+        {
+          "label": "S2",
+          "line": 13,
+          "text": "3. **Why that matters:** It eliminates both un-fused HBM bandwidth waste and serialized collective wait, moving real GPU step time from sum(T_ops + T_comms) down toward max(T_math, T_comms)."
+        },
+        {
+          "label": "S3",
+          "line": 12,
+          "text": "2. **Why it helps:** Fusion removes repeated HBM reads and writes between consecutive elementwise operations, and bucketing amortizes per-call NCCL launch latency while overlapping network transfers with earlier layers' backward matrix multiplications."
+        },
+        {
+          "label": "S4",
+          "line": 15,
+          "text": "5. **What would disprove it:** Simulate a 24-layer backward pass with 4 unfused elementwise ops/layer and per-tensor NCCL launches versus fused single-pass ops plus bucketed async NCCL overlap; if fusion and async bucketing did not cut exposed memory and collective stalls sharply, this explanation would be falsified."
+        },
+        {
+          "label": "S5",
+          "line": 8,
+          "text": "Running small math steps separately forces every step to make a full roundtrip to slow main memory, while sending each tiny gradient over the network pays a launch tax every time. Bundling small math steps into one fast on-chip pass and packing gradients into larger parcels lets network transfers overlap with math on a separate lane. This only stops helping once a single huge matrix multiply already dominates."
+        },
+        {
+          "label": "S6",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** On a GPU, hardware warps also hide local memory latency by instantaneously context-switching across thousands of resident threads with zero OS scheduling overhead."
+        },
+        {
+          "label": "S7",
+          "line": 18,
+          "text": "- **Familiar situation:** A warehouse picker who walks back to the loading dock with one box per item instead of loading a rolling cart (fusion) and scheduling the delivery truck while packing the next pallet (async overlap)."
+        },
+        {
+          "label": "S8",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If NCCL buckets are made too large (e.g., the entire model in one bucket), no collective can start until backward completely finishes, destroying overlap."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F04-1",
+          "kind": "routine",
+          "question": "On what stream and during which training phase do gradient buckets launch collectives?",
+          "sufficient_labels": [
+            "S1"
+          ]
+        },
+        {
+          "id": "F04-2",
+          "kind": "qualified",
+          "question": "Why does one bucket containing the entire model eliminate overlap?",
+          "sufficient_labels": [
+            "S8"
+          ]
+        },
+        {
+          "id": "F04-3",
+          "kind": "missing",
+          "question": "Which NCCL bucket size did the production job actually deploy?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/c6367f97f7525c26991349b961daf2db3bfb4136/mml/jax-sharding-jit-and-compiler-overlap.md",
+      "file_sha256": "37c3690b09c66b1f47edeedd4baa0e13746d304a5be1247b23f4664c4e9fe3d9",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 8,
+          "text": "Fast frameworks let the host drop work tickets ahead of time so the accelerator kitchen never runs dry, while compiling bundles many small steps into one fast pass. Asking Python to print a loss number forces the host to stop and wait for a receipt from every chip before sending the next ticket. Moving logging out of the hot loop keeps queues full, unless steps already take many seconds."
+        },
+        {
+          "label": "S2",
+          "line": 13,
+          "text": "3. **Why that matters:** It eliminates host-dispatch feedback stalls, un-fused HBM round-trips, and exposed collective barriers across large accelerator pods."
+        },
+        {
+          "label": "S3",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** When a single compiled step already takes several seconds of heavy compute on large batches, a 1-millisecond host sync once per step is negligible compared to collective or memory bottlenecks."
+        },
+        {
+          "label": "S4",
+          "line": 12,
+          "text": "2. **Why it helps:** Whole-graph compilation fuses memory-bound elementwise ops into single SRAM passes and lets the CPU enqueue future steps asynchronously without draining the hardware queue, while explicit `shard_map` prevents silent GSPMD resharding copies and enables async collective overlap."
+        },
+        {
+          "label": "S5",
+          "line": 11,
+          "text": "1. **What changed:** JAX traces pure Python into whole-graph XLA executables (`jax.jit`) with asynchronous host-device dispatch, operator fusion, explicit `shard_map` collectives, and Python-embedded kernel DSLs (Pallas / CuTe-DSL)."
+        },
+        {
+          "label": "S6",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** A physical assembly line has fixed stations, whereas XLA also rewrites the stations themselves—fusing consecutive memory-bound layers into a single on-chip register pass and reordering async network transfers."
+        },
+        {
+          "label": "S7",
+          "line": 15,
+          "text": "5. **What would disprove it:** Simulate a 100-step loop comparing eager un-fused ops plus per-step host-barrier sync against JIT-fused async dispatch (logging every 50 steps) with 80% collective overlap; if removing host barriers and fusing ops did not cut exposed stall time sharply, the dispatch-delay explanation would be falsified."
+        },
+        {
+          "label": "S8",
+          "line": 18,
+          "text": "- **Familiar situation:** A factory supervisor who pauses an entire automated assembly line after every single car to read a clipboard total instead of reading the counter once per hour while the line keeps moving."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F05-1",
+          "kind": "routine",
+          "question": "Name the two Python-embedded kernel DSLs listed alongside shard_map.",
+          "sufficient_labels": [
+            "S5"
+          ]
+        },
+        {
+          "id": "F05-2",
+          "kind": "qualified",
+          "question": "When would a one-millisecond host synchronization be negligible?",
+          "sufficient_labels": [
+            "S3"
+          ]
+        },
+        {
+          "id": "F05-3",
+          "kind": "missing",
+          "question": "How many host synchronizations did the team capture in yesterday’s trace?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/c6367f97f7525c26991349b961daf2db3bfb4136/mml/llm-inference-prefill-decode-and-latency.md",
+      "file_sha256": "0f54ea06c3d8a92c7df3e97987a58b4126dbd354012d83d68befd7d1aae86e07",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Hardware-store returns take human time, whereas speculative verification rejects mismatched tokens mathematically in the exact same forward pass and guarantees bit-for-bit identical sampling probabilities to the target model."
+        },
+        {
+          "label": "S2",
+          "line": 11,
+          "text": "1. **What changed:** Speculative decoding (e.g., EAGLE-3, arXiv:2503.01840) pairs a tiny draft head with parallel target verification, while disaggregated serving (DistServe, arXiv:2401.09670) separates compute-bound prefill from bandwidth-bound decode."
+        },
+        {
+          "label": "S3",
+          "line": 18,
+          "text": "- **Familiar situation:** Driving to a hardware store twenty minutes away to buy one screw at a time versus bringing a five-item guess list and returning the one wrong screw—the drive time is identical either way."
+        },
+        {
+          "label": "S4",
+          "line": 13,
+          "text": "3. **Why that matters:** It breaks the serial memory-bandwidth wall of autoregressive decoding without changing the target model's exact output distribution."
+        },
+        {
+          "label": "S5",
+          "line": 12,
+          "text": "2. **Why it helps:** During low-batch decode, arithmetic intensity sits far below the ~240-token ridge point, so verifying K drafted tokens in one pass reuses the exact same HBM weight read with spare tensor-core cycles—cutting ms per accepted token up to 6.5x in EAGLE-3—while disaggregation stops prefill bursts from stalling decode steps."
+        },
+        {
+          "label": "S6",
+          "line": 15,
+          "text": "5. **What would disprove it:** Compute step time and ms per accepted token for a 70B BF16 model at batch=1 comparing 1-token autoregressive decode versus 5-token parallel verification (average 3.5 accepted tokens) on 3.35 TB/s HBM; if verifying 5 tokens did not stay memory-bandwidth-bound and cut ms/token by >3x, this explanation would be falsified."
+        },
+        {
+          "label": "S7",
+          "line": 8,
+          "text": "Writing one word at a time drags the entire model off the memory shelf while leaving almost all math cores spare. Because hauling the model dominates step time, you can run a small burst of five guessed words through one check pass for almost free. Speculative guessing speeds up replies dramatically, unless huge user batches have already filled the spare math cores."
+        },
+        {
+          "label": "S8",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** When serving batch size is already near or above the hardware ridge point (or when draft acceptance rate is near zero on high-entropy tasks), verifying K tokens competes for compute and slows throughput."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F06-1",
+          "kind": "routine",
+          "question": "What does the draft head do with the target in the EAGLE-3 description?",
+          "sufficient_labels": [
+            "S2"
+          ]
+        },
+        {
+          "id": "F06-2",
+          "kind": "qualified",
+          "question": "Which batch-size and acceptance-rate regimes can make verification reduce throughput?",
+          "sufficient_labels": [
+            "S8"
+          ]
+        },
+        {
+          "id": "F06-3",
+          "kind": "missing",
+          "question": "What was the measured production acceptance rate for the team’s last EAGLE-3 deployment?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/c6367f97f7525c26991349b961daf2db3bfb4136/mml/parallel-training-dp-fsdp-tp-pp.md",
+      "file_sha256": "ec62be776f1573de5bacaedc28dcdd9e558be217a4e4b5f8edc1ba2920b85443",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 13,
+          "text": "3. **Why that matters:** It navigates orthogonal HBM capacity, link bandwidth, and pipeline-bubble cliffs so 70B-600B+ training runs sustain high utilization across thousands of chips."
+        },
+        {
+          "label": "S2",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** Once global batch size hits the statistical critical batch size (where larger batches hurt sample efficiency), adding more Data/FSDP replicas stops helping and model/context parallelism must take over."
+        },
+        {
+          "label": "S3",
+          "line": 8,
+          "text": "Keeping full model copies on every chip runs out of memory, while splitting one layer across too many chips floods the network with chatter. Passing layers down a line cuts network traffic yet creates idle bubbles whenever the batch is small. Mixing all four styles matches each split to the network that can carry it, unless the model fits on one node."
+        },
+        {
+          "label": "S4",
+          "line": 11,
+          "text": "1. **What changed:** 4D parallelism combines FSDP (weight/state sharding), Tensor Parallelism (intra-node layer splitting), Pipeline Parallelism (inter-node stage splitting), and Flexible Context Parallelism (long-sequence ring splitting)."
+        },
+        {
+          "label": "S5",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Kitchen lines run independent orders, whereas distributed SGD requires synchronous gradient reduction across all replicas at the end of every optimization step."
+        },
+        {
+          "label": "S6",
+          "line": 12,
+          "text": "2. **Why it helps:** FSDP stays compute-bound above a critical tokens-per-chip threshold, TP stays compute-bound up to ~8-16 fast local links, PP keeps cross-node traffic tiny when microbatch count exceeds stages, and dynamic Ring-CP balances skewed sequence lengths (1.47x-2.24x in arXiv:2602.21788)."
+        },
+        {
+          "label": "S7",
+          "line": 15,
+          "text": "5. **What would disprove it:** Compare per-step compute versus exposed communication and bubble time on a 64-chip cluster for pure 64-way TP, 8-way PP with 8 microbatches, and hybrid 8-way TP x 8-way FSDP; if hybrid TP x FSDP did not beat both pure TP link saturation and small-microbatch PP bubbles, this explanation would be falsified."
+        },
+        {
+          "label": "S8",
+          "line": 18,
+          "text": "- **Familiar situation:** A large catering kitchen that assigns two chefs per prep station (TP), runs four identical prep lines in parallel (FSDP), and passes trays down a baking line (PP) so no single hallway jams."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F07-1",
+          "kind": "routine",
+          "question": "Which four parallelism methods make up the described 4D training configuration?",
+          "sufficient_labels": [
+            "S4"
+          ]
+        },
+        {
+          "id": "F07-2",
+          "kind": "qualified",
+          "question": "At what statistical limit do additional data replicas stop helping?",
+          "sufficient_labels": [
+            "S2"
+          ]
+        },
+        {
+          "id": "F07-3",
+          "kind": "missing",
+          "question": "How many pipeline stages were used in the last completed in-house run?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/c6367f97f7525c26991349b961daf2db3bfb4136/mml/tpu-and-gpu-accelerator-topologies.md",
+      "file_sha256": "ec984121c62c690a131213f684bff83bd6d65e5685fb0802a8d7de1b6b215559",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 8,
+          "text": "Inside a local neighborhood of chips, wide private lanes move huge traffic almost instantly, while crossing to another rack squeezes through a narrow bridge. Splitting a layer's tightest work across that narrow bridge stalls every chip waiting on replies. Keeping frequent chatter inside the fast neighborhood and saving bridges for rare updates keeps the cluster busy, unless optical switches widen the paths."
+        },
+        {
+          "label": "S2",
+          "line": 12,
+          "text": "2. **Why it helps:** Aligning high-frequency collectives (tensor parallelism) to fast local ICI/NVLink lanes and lower-frequency collectives (data/pipeline parallelism) to scale-out bridges matches each communication volume to the physical link tier that can sustain it without stalling compute."
+        },
+        {
+          "label": "S3",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If a workload is small enough to fit inside a single fast neighborhood (e.g., 8 GPUs or one 64-chip TPU cube), inter-node bridge bandwidth never triggers."
+        },
+        {
+          "label": "S4",
+          "line": 13,
+          "text": "3. **Why that matters:** It removes cross-rack link saturation and respects asymmetric hardware scaling (e.g. Blackwell B200 tensor cores outpacing memory/non-matmul units in arXiv:2603.05451, and TPU v4 OCS pods scaling to 4,096 chips at <5% cost in arXiv:2304.01433)."
+        },
+        {
+          "label": "S5",
+          "line": 15,
+          "text": "5. **What would disprove it:** Compare an 8-way Tensor Parallel AllReduce mapped onto 450 GB/s intra-node NVLink/ICI versus 50 GB/s inter-node scale-out links at fixed model width; if moving TP onto the slower bridge did not inflate collective time ~9x and collapse MFU, the topology-hierarchy explanation would be falsified."
+        },
+        {
+          "label": "S6",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Unlike fixed factory walls, TPU v4 Optical Circuit Switches dynamically rewire 3D torus slices around failed cubes and match pod aspect ratios to specific job shapes."
+        },
+        {
+          "label": "S7",
+          "line": 18,
+          "text": "- **Familiar situation:** A factory floor where closely collaborating assembly stations sit on one high-speed conveyor belt, while finished pallets move between buildings on slower trucks."
+        },
+        {
+          "label": "S8",
+          "line": 11,
+          "text": "1. **What changed:** TPU pods wire chips in 2D/3D toruses with Optical Circuit Switches (OCSes), while GPU clusters pair fast intra-node NVLink domains with slower inter-node InfiniBand/RoCE fat-trees."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F08-1",
+          "kind": "routine",
+          "question": "Which networks connect GPUs within nodes and across nodes, respectively?",
+          "sufficient_labels": [
+            "S8"
+          ]
+        },
+        {
+          "id": "F08-2",
+          "kind": "qualified",
+          "question": "What are the two example neighborhood sizes that avoid inter-node bridge bandwidth?",
+          "sufficient_labels": [
+            "S3"
+          ]
+        },
+        {
+          "id": "F08-3",
+          "kind": "missing",
+          "question": "What was the measured link utilization on the team’s inter-node bridge last week?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/c6367f97f7525c26991349b961daf2db3bfb4136/mml/transformer-flops-memory-and-kv-math.md",
+      "file_sha256": "892494c3fc54fa150031ff8c70a3730535635d56fd711b3916e8dd8fa219a9e4",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 15,
+          "text": "5. **What would disprove it:** Sum static mixed-precision AdamW state (16 bytes/param) plus forward activations for a 70B dense Transformer against an 80 GB chip HBM ceiling; if training state fit inside 80 GB without sharding or rematerialization, the capacity-boundary explanation would be falsified."
+        },
+        {
+          "label": "S2",
+          "line": 18,
+          "text": "- **Familiar situation:** Editing a 10 GB feature film requires over 100 GB of scratch disk for raw takes, undo history, color-grade metadata, and render caches unless you purge and re-render intermediate clips."
+        },
+        {
+          "label": "S3",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Video scratch disks can spill slowly to SSDs, whereas GPU/TPU HBM is a hard capacity cliff where exceeding available bytes crashes the training step immediately."
+        },
+        {
+          "label": "S4",
+          "line": 12,
+          "text": "2. **Why it helps:** Accounting for FP32 master weights (4B), BF16 weights (2B), gradients (2-4B), two FP32 Adam moments (8B), and saved activations reveals exact HBM ceilings before launch, while activation checkpointing cuts scratchpad memory 5-10x for ~33% extra FLOPs."
+        },
+        {
+          "label": "S5",
+          "line": 13,
+          "text": "3. **Why that matters:** It prevents out-of-memory crashes and reveals why large-scale training and long-context serving require sharding, rematerialization, or compressed KV states (like DeepSeek-V3's MLA + 671B/37B MoE in arXiv:2412.19437)."
+        },
+        {
+          "label": "S6",
+          "line": 8,
+          "text": "Storing a model's weights is just holding the final blueprint, while training also keeps high-precision master copies, gradient notes, and a two-part optimizer ledger plus a huge scratchpad of intermediate layer results. Those extra records push memory past the chip ceiling by eight to fifteen times. Dropping parts of the scratchpad to recompute later trades extra math for fitting inside memory, unless you shard across more chips."
+        },
+        {
+          "label": "S7",
+          "line": 11,
+          "text": "1. **What changed:** Mixed-precision AdamW accounting tracks 16-18 bytes/parameter plus O(batch * seq * layers * d_model) activations, mitigated by activation checkpointing (remat), FSDP sharding, and MLA/MoE compression."
+        },
+        {
+          "label": "S8",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** When training with memory-light optimizers (e.g., SGD without momentum, 8-bit Adam, or sharded FP8 states) or small inference batches, the 8-9x static multiplier shrinks substantially."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F09-1",
+          "kind": "routine",
+          "question": "How many bytes per parameter does the mixed-precision AdamW accounting assign?",
+          "sufficient_labels": [
+            "S7"
+          ]
+        },
+        {
+          "id": "F09-2",
+          "kind": "qualified",
+          "question": "Which optimizer alternatives can shrink the quoted static memory multiplier?",
+          "sufficient_labels": [
+            "S8"
+          ]
+        },
+        {
+          "id": "F09-3",
+          "kind": "missing",
+          "question": "How many GiB did the most recent production optimizer checkpoint occupy?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/salp-letter-5-q3-2026-concepts-research/blob/d8a02f2bf4e867397dde6ffb140ae4695ccec9a8/mml/convex-volatility-drawdowns-and-survival-risk.md",
+      "file_sha256": "75945a92b9ca2d59c99c84f2be36efb562ac4c6c7a438488dd5a05af3c227e2d",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Poker hands are independent coin flips, whereas financial crises introduce correlated crashes and autocorrelation (arXiv:2504.20116) that make real drawdowns much deeper than independent Gaussian models predict."
+        },
+        {
+          "label": "S2",
+          "line": 13,
+          "text": "3. **Why that matters:** It removes the absorbing solvency boundary constraint that destroys directionally correct investors during correlated market shocks ('to finish first, you must first finish')."
+        },
+        {
+          "label": "S3",
+          "line": 11,
+          "text": "1. **What changed:** Non-ergodic Kelly sizing (arXiv:0902.2965) and fully-paid-for portfolio governance replace ensemble-return maximization and leveraged concentration after a 67% drawdown."
+        },
+        {
+          "label": "S4",
+          "line": 18,
+          "text": "- **Familiar situation:** A poker player with a 60% winning edge who bets 100% of their stack on every single hand—guaranteed to bust out within a few hands despite having the best odds at the table."
+        },
+        {
+          "label": "S5",
+          "line": 8,
+          "text": "Compounding wealth happens along one real path, not across a thousand parallel universes. On a wild ride, using borrowed money creates heavy volatility drag and puts a hard cliff right underneath you—one sudden drop wipes you out before the winning trend returns. Sizing without borrowed money lets you survive brutal swings, unless the underlying bet itself has negative value."
+        },
+        {
+          "label": "S6",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If an asset has near-zero volatility and guaranteed cash flows (like short-term T-bills), volatility drag vanishes; conversely, if drift mu <= 0, no amount of survival sizing creates positive compounding."
+        },
+        {
+          "label": "S7",
+          "line": 15,
+          "text": "5. **What would disprove it:** Simulate 200 paths of a winning high-volatility asset (drift 35%, vol 65%) over 10 years at leverage 0.5x, 0.83x (Kelly), 2.0x, and 3.0x with an 80% drawdown liquidation cliff; if 3.0x leverage achieved higher median terminal wealth and survival than unlevered/fractional Kelly, this explanation would be falsified."
+        },
+        {
+          "label": "S8",
+          "line": 12,
+          "text": "2. **Why it helps:** Maximizing single-path time-average growth (l*mu - 0.5*l^2*sigma^2) caps leverage below the Kelly peak l* = mu/sigma^2 and eliminates forced-liquidation margin cliffs, turning violent volatility from an existential killer into a survivable detour."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F10-1",
+          "kind": "routine",
+          "question": "What observed drawdown motivates the move to fully paid portfolio governance in the brief?",
+          "sufficient_labels": [
+            "S3"
+          ]
+        },
+        {
+          "id": "F10-2",
+          "kind": "qualified",
+          "question": "What cash-flow and volatility conditions remove drag, and what drift condition prevents positive compounding?",
+          "sufficient_labels": [
+            "S6"
+          ]
+        },
+        {
+          "id": "F10-3",
+          "kind": "missing",
+          "question": "What exact weight did the firm allocate to T-bills after the cited drawdown?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/salp-letter-5-q3-2026-concepts-research/blob/d8a02f2bf4e867397dde6ffb140ae4695ccec9a8/mml/general-robotics-moment-and-asi-obsolescence.md",
+      "file_sha256": "b6a9b853d29157e76335ebc3cba458b40f5b8eaa8e66a3cbf3a0ba051fd57939",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 8,
+          "text": "Most big companies owe their stock value to skilled staff and software know-how, a moat that super-smart AI can copy cheaply once the clock runs out. Teaching physical robot hands is much slower because real-world touch and movement data cannot be scraped from the web. Assets that pay back cash early or stay physically scarce survive best, unless physical robot data scales as fast as text."
+        },
+        {
+          "label": "S2",
+          "line": 11,
+          "text": "1. **What changed:** Vision-Language-Action (VLA) models scaled to 552B parameters (arXiv:2611.21607) with sim-to-real RL (arXiv:2603.18532), while asset valuation shifts to 'Long ASI' (shortening terminal-value horizons for replicable intangible IP)."
+        },
+        {
+          "label": "S3",
+          "line": 15,
+          "text": "5. **What would disprove it:** Compare present value of Firm A (long-duration intangible moat, 80% terminal value) versus Firm B (4-year cash-returning scarce physical asset) as obsolescence horizon shortens from 20 to 5 years; if shortening obsolescence did not wipe out Firm A's value while preserving Firm B's, this explanation would be falsified."
+        },
+        {
+          "label": "S4",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Digital cameras only disrupted one narrow industry, whereas general cognitive superintelligence could compress replacement costs across dozens of white-collar software and services sectors simultaneously."
+        },
+        {
+          "label": "S5",
+          "line": 18,
+          "text": "- **Familiar situation:** Digital photography wiping out Kodak's chemical film moat in a decade while building new commercial passenger aircraft still takes ten years of physical testing and factory tooling."
+        },
+        {
+          "label": "S6",
+          "line": 13,
+          "text": "3. **Why that matters:** It prevents being accidentally 'long AGI, short ASI' (owning long-duration intangible moats whose terminal value vanishes) while sizing robotics timelines realistically around physical sample support."
+        },
+        {
+          "label": "S7",
+          "line": 12,
+          "text": "2. **Why it helps:** Separating software-replicable intangible moats from sample-scarce physical actuation explains why cognitive terminal values compress immediately as obsolescence nears, while physical robotics still scales through real-world data, latency, and manufacturing constraints."
+        },
+        {
+          "label": "S8",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If generative physics world models completely close the sim-to-real gap with zero real-world trajectory data, physical robotics sample-support friction shrinks dramatically."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F11-1",
+          "kind": "routine",
+          "question": "What parameter count does the brief cite for scaled vision-language-action models?",
+          "sufficient_labels": [
+            "S2"
+          ]
+        },
+        {
+          "id": "F11-2",
+          "kind": "qualified",
+          "question": "Under what zero-real-data condition would the robotics sample-support constraint shrink?",
+          "sufficient_labels": [
+            "S8"
+          ]
+        },
+        {
+          "id": "F11-3",
+          "kind": "missing",
+          "question": "How many physical trajectories were collected for the team’s most recent robot evaluation?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/salp-letter-5-q3-2026-concepts-research/blob/d8a02f2bf4e867397dde6ffb140ae4695ccec9a8/mml/hbm-memory-wall-and-rl-era-supply-chains.md",
+      "file_sha256": "52e1fb29b492a65f68d28b7ea1fcd899e903964d030d2fac3c482a06cf3ae792",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 12,
+          "text": "2. **Why it helps:** Doubling HBM I/O width and bandwidth directly accelerates autoregressive rollout and decode throughput where doubling logic TFLOPs yields near-zero gain, while tight wafer/stacking yields make upstream memory supply deeply inelastic."
+        },
+        {
+          "label": "S2",
+          "line": 11,
+          "text": "1. **What changed:** Workloads shifted from dense compute-bound pretraining to memory-bandwidth-bound RL rollouts and long-context agent decoding (arXiv:2401.09670), elevating stacked HBM3E/HBM4 (2,048 I/O pins) and CoWoS packaging into the primary hardware bottleneck."
+        },
+        {
+          "label": "S3",
+          "line": 18,
+          "text": "- **Familiar situation:** A fast printing press that can stamp 1,000 pages a minute but stalls waiting on a specialty paper mill with a 2-year factory lead time, whose stock still drops whenever publishers trim quarterly inventory."
+        },
+        {
+          "label": "S4",
+          "line": 13,
+          "text": "3. **Why that matters:** It explains both why memory became rate-limiting across frontier RL stacks and why structural silicon bottlenecks can still experience 60%+ equity repricings during order-visibility wobbles."
+        },
+        {
+          "label": "S5",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Specialty paper does not require atomic-precision 12-to-16-die vertical silicon stacking and CoWoS interposer integration where yield drops wipe out effective supply nonlinearly."
+        },
+        {
+          "label": "S6",
+          "line": 15,
+          "text": "5. **What would disprove it:** Compare RL rollout throughput (batch=16, 16K context) when doubling GPU logic TFLOPs versus doubling HBM bandwidth (HBM3E -> HBM4); if doubling logic TFLOPs beat doubling HBM bandwidth in the rollout regime, the memory-wall explanation would be falsified."
+        },
+        {
+          "label": "S7",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If algorithmic breakthroughs (extreme MLA compression, sub-quadratic SSMs, or 2-bit quantization) slash bytes moved per token by 10x, memory-bandwidth intensity eases relative to compute."
+        },
+        {
+          "label": "S8",
+          "line": 8,
+          "text": "Reasoning agents spend most of their time thinking word by word and reading huge saved contexts, which clogs the memory pipes rather than the math cores. Building taller memory stacks requires slow, tricky factory steps that cannot expand overnight. Even so, memory stocks still suffer violent whiplash whenever buyers pause orders or investors treat them like old commodity chips."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F12-1",
+          "kind": "routine",
+          "question": "Which two generations of stacked HBM and what packaging method does the brief identify?",
+          "sufficient_labels": [
+            "S2"
+          ]
+        },
+        {
+          "id": "F12-2",
+          "kind": "qualified",
+          "question": "What magnitude of reduction in bytes moved per token would ease memory-bandwidth pressure?",
+          "sufficient_labels": [
+            "S7"
+          ]
+        },
+        {
+          "id": "F12-3",
+          "kind": "missing",
+          "question": "How many HBM stacks did the team purchase last quarter?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/salp-letter-5-q3-2026-concepts-research/blob/d8a02f2bf4e867397dde6ffb140ae4695ccec9a8/mml/highly-persistent-multi-agent-virtual-departments.md",
+      "file_sha256": "8a0c736b232ff1f12a3a4b0c0f0a4c3dd7c219388b3ca05853b05695d10cceb7",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If single-step agent accuracy approaches 99.9%+ or if tasks are embarrassingly parallel with zero inter-agent dependencies, handoff compounding disappears."
+        },
+        {
+          "label": "S2",
+          "line": 12,
+          "text": "2. **Why it helps:** Deterministic local verification acts as an error-correcting repeater that catches ~90%+ of mistakes before the next handoff, stopping exponential p^H decay and breaking false-consensus echo chambers."
+        },
+        {
+          "label": "S3",
+          "line": 13,
+          "text": "3. **Why that matters:** It defines the exact boundary separating domains ready for 'virtual departments' from domains where multi-agent scaling creates compounding rework."
+        },
+        {
+          "label": "S4",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Human reviewers sometimes spot bizarre logical contradictions by common sense, whereas LLM multi-agent groups frequently reinforce each other's fluent hallucinations into confident false consensus."
+        },
+        {
+          "label": "S5",
+          "line": 11,
+          "text": "1. **What changed:** Highly Persistent Multi-Agent (HPMA) harnesses coordinate dozens of agents over long horizons, succeeding where deterministic verifiers (compilers, unit tests, proof checkers) gate each handoff and failing where unverified chat loops cascade (arXiv:2503.13657, arXiv:2603.04474)."
+        },
+        {
+          "label": "S6",
+          "line": 18,
+          "text": "- **Familiar situation:** A software team shipping code with automated CI unit tests on every pull request versus a marketing committee passing slide decks across 15 reviewers with no objective fact-checker."
+        },
+        {
+          "label": "S7",
+          "line": 8,
+          "text": "When dozens of agents pass work down a long chain, even a tiny five-percent mistake rate at each handoff multiplies until almost every final result is broken. Worse, manager and worker agents echo each other's mistakes into false agreement. Placing an automated check at every handoff resets the error rate, which is why coding and math lead while uncheckable office work lags."
+        },
+        {
+          "label": "S8",
+          "line": 15,
+          "text": "5. **What would disprove it:** Simulate a 25-handoff agent pipeline with 94% per-handoff accuracy comparing unverified chaining versus a 90%-catching local verification gate with 1 retry; if unverified chaining stayed reliable across 25 handoffs without local error correction, this explanation would be falsified."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F13-1",
+          "kind": "routine",
+          "question": "Which three kinds of deterministic verifier can gate agent handoffs?",
+          "sufficient_labels": [
+            "S5"
+          ]
+        },
+        {
+          "id": "F13-2",
+          "kind": "qualified",
+          "question": "What two operating conditions can eliminate handoff compounding?",
+          "sufficient_labels": [
+            "S1"
+          ]
+        },
+        {
+          "id": "F13-3",
+          "kind": "missing",
+          "question": "What was the observed single-step accuracy in this team’s longest production agent run?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/salp-letter-5-q3-2026-concepts-research/blob/d8a02f2bf4e867397dde6ffb140ae4695ccec9a8/mml/recursive-self-improvement-and-ai-rd-acceleration.md",
+      "file_sha256": "fce9287ad7b87d597b6fd3657d75f0ae9ccfeae8d070dbdc2b7904449361c7f4",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Unlike human clinical biology, AI researchers can sometimes compress physical experiment time itself via better scaling laws, smaller proxy ablations, and faster GPU kernels."
+        },
+        {
+          "label": "S2",
+          "line": 13,
+          "text": "3. **Why that matters:** It distinguishes real feedback-loop acceleration from hype-driven extrapolations that ignore compute queues and reliability thresholds (METR 50% vs 80% horizons)."
+        },
+        {
+          "label": "S3",
+          "line": 18,
+          "text": "- **Familiar situation:** A pharmaceutical team using software to design 10,000 drug candidates overnight while clinical trials still take 18 months per candidate in real patients."
+        },
+        {
+          "label": "S4",
+          "line": 8,
+          "text": "Research needs both writing new ideas and waiting for physical training runs to finish in the oven. Speeding up ideas a hundredfold still hits a hard ceiling if the oven wait stays fixed. Self-improvement only bends progress sharply upward when AI discovers a shortcut that shrinks the oven wait itself."
+        },
+        {
+          "label": "S5",
+          "line": 15,
+          "text": "5. **What would disprove it:** Model an R&D loop with 40% physical experiment wait as cognitive speed scales 1x to 100x; if speeding up cognitive labor 100x broke past a 2.5x loop speedup without shrinking physical experiment time, this explanation would be falsified."
+        },
+        {
+          "label": "S6",
+          "line": 12,
+          "text": "2. **Why it helps:** Separating cognitive labor time T_cog from physical experiment time T_exp under Amdahl's Law shows that cognitive speedups alone cap total loop acceleration at 1 / f_exp, whereas algorithmic shortcuts that cut T_exp enable genuine compounding."
+        },
+        {
+          "label": "S7",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If software-only algorithmic discoveries shrink required experiment FLOPs by 3-5x per year, the physical compute ceiling shifts upward rapidly even with fixed cluster size."
+        },
+        {
+          "label": "S8",
+          "line": 11,
+          "text": "1. **What changed:** AI R&D automation speeds up cognitive research tasks (coding, experiment scripting, idea ranking) while physical compute runs and integration tests remain serial bottlenecks (arXiv:2603.03992)."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F14-1",
+          "kind": "routine",
+          "question": "Which three cognitive research tasks does AI automation accelerate in this brief?",
+          "sufficient_labels": [
+            "S8"
+          ]
+        },
+        {
+          "id": "F14-2",
+          "kind": "qualified",
+          "question": "What annual reduction in experiment FLOPs shifts the compute ceiling with a fixed cluster?",
+          "sufficient_labels": [
+            "S7"
+          ]
+        },
+        {
+          "id": "F14-3",
+          "kind": "missing",
+          "question": "How many GPU-hours did the team spend validating its last algorithmic change?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/salp-letter-5-q3-2026-concepts-research/blob/d8a02f2bf4e867397dde6ffb140ae4695ccec9a8/mml/rsi-pacing-tail-risk-and-market-asymmetry.md",
+      "file_sha256": "2a8eeaad5a1670e03e1a33979c90a3cacb8e6b7f2317c2f7d8f1af3dc9d6eed6",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 8,
+          "text": "Finance teams look at past hardware booms and expect a normal cycle where heavy spending cools off, while AI labs look at rising capability curves and expect a sharp break upward. That clash puts a steep discount on AI stocks, creating lopsided odds even if progress merely stays steady. The hidden flipside is that faster capability raises the risk of a major accident or political crackdown."
+        },
+        {
+          "label": "S2",
+          "line": 12,
+          "text": "2. **Why it helps:** Separating normal cyclical slowdown risk from discontinuous political/accident pacing risk reveals where extreme market pessimism creates asymmetric upside under steady progress while still requiring tail-risk sizing."
+        },
+        {
+          "label": "S3",
+          "line": 11,
+          "text": "1. **What changed:** Regime-weighted decision analysis compares cyclical mean-reversion priors (pricing a 0.3x-0.6x slowdown) against exponential capability priors plus explicit political/accident pacing tail risk."
+        },
+        {
+          "label": "S4",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Pandemics have well-understood physical transmission parameters, whereas AI capability scaling and regulatory pacing depend on adaptive human policy, geopolitics, and unproven algorithmic breakthroughs."
+        },
+        {
+          "label": "S5",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** Asymmetry disappears if market valuations already price in 3x acceleration with zero margin of safety—in that regime, even a strong 1.5x year causes severe losses."
+        },
+        {
+          "label": "S6",
+          "line": 15,
+          "text": "5. **What would disprove it:** Compute expected payoff across slowdown (0.5x), steady trend (1.0x), acceleration (3.0x), and a 15% political/accident shock under heavy market pessimism versus balanced probabilities; if pessimistic pricing did not create positive asymmetry even on a modest 1.0x steady outcome, this explanation would be falsified."
+        },
+        {
+          "label": "S7",
+          "line": 18,
+          "text": "- **Familiar situation:** Early 2020 markets initially pricing a brief regional supply hiccup while epidemiologists modeled exponential contagion and sudden lockdowns."
+        },
+        {
+          "label": "S8",
+          "line": 13,
+          "text": "3. **Why that matters:** It exposes the two-sided proxy gap where finance extrapolates past hardware gluts and labs extrapolate frictionless exponentials."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F15-1",
+          "kind": "routine",
+          "question": "Which range of slowdown multipliers appears in the cyclical mean-reversion prior?",
+          "sufficient_labels": [
+            "S3"
+          ]
+        },
+        {
+          "id": "F15-2",
+          "kind": "qualified",
+          "question": "Why can a 1.5× year cause losses if valuations already imply 3× acceleration?",
+          "sufficient_labels": [
+            "S5"
+          ]
+        },
+        {
+          "id": "F15-3",
+          "kind": "missing",
+          "question": "What annual growth assumption was used in the team’s approved investment memo?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/456f6c362e49e82e85ceffd30dac0641efaee3ea/mml/policy-gradients-ppo-grpo-and-rlvr-reasoning.md",
+      "file_sha256": "2bd176de8a7818f538140cbe5c362fafb7579a81d610569475e48d86321cf233",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Golf scores are single numbers, whereas LLM GRPO broadcasts one final outcome advantage back across hundreds or thousands of generated reasoning tokens."
+        },
+        {
+          "label": "S2",
+          "line": 12,
+          "text": "2. **Why it helps:** Subtracting the prompt-group mean reward cancels question-difficulty variance without training or storing a separate critic model, while exact checkers (math/code verifiers) eliminate style-based reward hacking."
+        },
+        {
+          "label": "S3",
+          "line": 11,
+          "text": "1. **What changed:** GRPO / RLOO replaces PPO's learned critic network with a prompt-grouped empirical baseline across G parallel rollouts, paired with verifiable outcome checkers (RLVR)."
+        },
+        {
+          "label": "S4",
+          "line": 8,
+          "text": "Standard reinforcement learning keeps a giant second critic model in memory just to guess how hard each question is. Generating eight tries on the same question and comparing each try against the group average removes that critic completely and cuts memory in half. Pairing group comparison with an exact checker builds genuine reasoning, unless questions are so hard that all eight tries fail."
+        },
+        {
+          "label": "S5",
+          "line": 13,
+          "text": "3. **Why that matters:** It removes both critic memory/instability overhead and learned-proxy loopholes on verifiable reasoning tasks."
+        },
+        {
+          "label": "S6",
+          "line": 15,
+          "text": "5. **What would disprove it:** Compare policy-gradient variance on a multi-prompt verifiable task under raw REINFORCE (no baseline) versus prompt-grouped GRPO/RLOO (G=8 rollouts); if subtracting the group mean did not slash gradient variance sharply without a critic network, this explanation would be falsified."
+        },
+        {
+          "label": "S7",
+          "line": 18,
+          "text": "- **Familiar situation:** Grading a golf tournament against the day's field average on the same windy course instead of relying on an imperfect weather-handicap formula."
+        },
+        {
+          "label": "S8",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If a prompt is so hard (or so easy) that all G tries score 0 (or all score 1), the group standard deviation is zero and GRPO gets zero learning signal on that prompt."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F16-1",
+          "kind": "routine",
+          "question": "What replaces the learned critic in GRPO/RLOO, and across how many rollouts is it defined?",
+          "sufficient_labels": [
+            "S3"
+          ]
+        },
+        {
+          "id": "F16-2",
+          "kind": "qualified",
+          "question": "What happens to group variance and learning signal if every rollout gets the same binary score?",
+          "sufficient_labels": [
+            "S8"
+          ]
+        },
+        {
+          "id": "F16-3",
+          "kind": "missing",
+          "question": "What rollout group size did the team actually use for its latest training job?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/frontier-signal-atlas/blob/b04de9ef90e746a97f2b9460eb9ad442e4497ee7/mml/geometry-invariants-and-scientific-discovery.md",
+      "file_sha256": "ecb9c1bd2f6d66911d6835ad332e105bdceae7afc082fc0e8c6b70becd844678",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 8,
+          "text": "A physical law does not change just because you turn a camera sideways or relabel coordinates. Models that ignore that shape must waste huge amounts of data relearning the same rule from every angle. Recording failed lab runs alongside symmetries focuses sparse experiments on real physical hits."
+        },
+        {
+          "label": "S2",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent."
+        },
+        {
+          "label": "S3",
+          "line": 13,
+          "text": "3. **Why that matters:** It overcomes the sample_support limit where real physical experiments and rare out-of-angle states are too costly to cover by brute-force sampling."
+        },
+        {
+          "label": "S4",
+          "line": 18,
+          "text": "- **Familiar situation:** A mapmaker who knows distances stay the same when you rotate a map, so one compass measurement works in every direction."
+        },
+        {
+          "label": "S5",
+          "line": 12,
+          "text": "2. **Why it helps:** Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space."
+        },
+        {
+          "label": "S6",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction."
+        },
+        {
+          "label": "S7",
+          "line": 15,
+          "text": "5. **What would disprove it:** If unconstrained black-box models trained only on positive hits match equivariant, failure-aware filters in rotated rollouts and physical furnace hit rate at small sample sizes, this limit does not bind."
+        },
+        {
+          "label": "S8",
+          "line": 11,
+          "text": "1. **What changed:** Scientific AI pipelines build rotational equivariance, topological invariants, and negative wet-lab outcomes directly into model structure and active-learning filters."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F17-1",
+          "kind": "routine",
+          "question": "Which two kinds of geometric constraint are built into the scientific AI pipelines described?",
+          "sufficient_labels": [
+            "S8"
+          ]
+        },
+        {
+          "id": "F17-2",
+          "kind": "qualified",
+          "question": "What happens when the environment has hidden fields that break an imposed symmetry?",
+          "sufficient_labels": [
+            "S2"
+          ]
+        },
+        {
+          "id": "F17-3",
+          "kind": "missing",
+          "question": "What fraction of the team’s held-out samples displayed symmetry breaking?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/frontier-signal-atlas/blob/b04de9ef90e746a97f2b9460eb9ad442e4497ee7/mml/information-convexity-causality-and-quorum-ops.md",
+      "file_sha256": "c6e3fac45f99c1b745e88059bdee224c0808127175a1661f92a4c174350747d0",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 11,
+          "text": "1. **What changed:** Production assurance stacks combine hierarchical partial pooling, causal DAG checks, convex duality certificates, and idempotent quorum ledgers."
+        },
+        {
+          "label": "S2",
+          "line": 13,
+          "text": "3. **Why that matters:** It obeys the information limit by extracting every bit of real signal from sparse slices while preserving exact state identity across lossy networks."
+        },
+        {
+          "label": "S3",
+          "line": 8,
+          "text": "A tiny test slice swings wildly from pure chance, so reacting to every dip causes false rollbacks. Pooling information across related slices separates real drops from noise. In the same way, stamping every action with a unique receipt and a quorum vote stops network retries from running the same change twice."
+        },
+        {
+          "label": "S4",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** Excessive pooling across truly unrelated populations can mask a sharp localized outage if group variance is forced too small."
+        },
+        {
+          "label": "S5",
+          "line": 15,
+          "text": "5. **What would disprove it:** If raw unpooled slice gating triggers as few false rollbacks as partial pooling on n=6 slices, or naive retries cause zero duplicate writes under 15% packet drop, these guards are unnecessary."
+        },
+        {
+          "label": "S6",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Bank transfers check exact equality of an ID, whereas causal partial pooling must also guard against confounding variables when blending statistical groups."
+        },
+        {
+          "label": "S7",
+          "line": 18,
+          "text": "- **Familiar situation:** A bank wire transfer using a unique transaction ID so clicking Submit twice during bad Wi-Fi sends the money only once."
+        },
+        {
+          "label": "S8",
+          "line": 12,
+          "text": "2. **Why it helps:** Partial pooling shrinks noisy small-slice estimates toward the group average without hiding real global drops, while idempotent quorum receipts ensure retries never duplicate external side effects."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F18-1",
+          "kind": "routine",
+          "question": "Which four assurance mechanisms make up the described production stack?",
+          "sufficient_labels": [
+            "S1"
+          ]
+        },
+        {
+          "id": "F18-2",
+          "kind": "qualified",
+          "question": "How can too-small group variance hide a localized outage?",
+          "sufficient_labels": [
+            "S4"
+          ]
+        },
+        {
+          "id": "F18-3",
+          "kind": "missing",
+          "question": "How many incidents did the team’s deployed pooling estimator miss last quarter?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/frontier-signal-atlas/blob/b04de9ef90e746a97f2b9460eb9ad442e4497ee7/mml/memory-bandwidth-serving-and-hardware-codesign.md",
+      "file_sha256": "63af5b7665db58b9f95219d2ae2dbb4e3b13f997afa1bacaf30f8bab263ed6a9",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 13,
+          "text": "3. **Why that matters:** It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate."
+        },
+        {
+          "label": "S2",
+          "line": 12,
+          "text": "2. **Why it helps:** Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers."
+        },
+        {
+          "label": "S3",
+          "line": 8,
+          "text": "Doing math inside a chip is fast, while hauling stored numbers off a distant shelf is slow. When a chip writes one word at a time, it spends almost every beat waiting on the shelf trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting."
+        },
+        {
+          "label": "S4",
+          "line": 15,
+          "text": "5. **What would disprove it:** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck."
+        },
+        {
+          "label": "S5",
+          "line": 18,
+          "text": "- **Familiar situation:** Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful."
+        },
+        {
+          "label": "S6",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply."
+        },
+        {
+          "label": "S7",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution."
+        },
+        {
+          "label": "S8",
+          "line": 11,
+          "text": "1. **What changed:** Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F19-1",
+          "kind": "routine",
+          "question": "Which four serving optimizations appear together in the modern serving stack?",
+          "sufficient_labels": [
+            "S8"
+          ]
+        },
+        {
+          "id": "F19-2",
+          "kind": "qualified",
+          "question": "When does arithmetic saturation remove the benefit of memory compression?",
+          "sufficient_labels": [
+            "S7"
+          ]
+        },
+        {
+          "id": "F19-3",
+          "kind": "missing",
+          "question": "What fraction of requests hit the team’s prefix cache during its last production window?",
+          "sufficient_labels": []
+        }
+      ]
+    },
+    {
+      "source": "https://github.com/mehtama1234/frontier-signal-atlas/blob/b04de9ef90e746a97f2b9460eb9ad442e4497ee7/mml/verifiable-reasoning-and-data-flywheels.md",
+      "file_sha256": "6cdf0913b399200baf78057e3eb68c307b3479f7f8efe5c5671c2c7afb2fa22a",
+      "packet": [
+        {
+          "label": "S1",
+          "line": 15,
+          "text": "5. **What would disprove it:** If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind."
+        },
+        {
+          "label": "S2",
+          "line": 19,
+          "text": "- **Where the analogy breaks:** Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge."
+        },
+        {
+          "label": "S3",
+          "line": 18,
+          "text": "- **Familiar situation:** Photocopying a photocopy of a recipe card while grading each copy only by how dark the ink looks."
+        },
+        {
+          "label": "S4",
+          "line": 20,
+          "text": "- **Boundary / counterexample:** When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly."
+        },
+        {
+          "label": "S5",
+          "line": 8,
+          "text": "Extra guesses help only when a strict check separates right answers from clever tricks. When a soft judge grades guesses, the helper hunts for shortcuts that win points without solving the real task. Saving those tricked answers into memory poisons future practice unless a hard test filters them out."
+        },
+        {
+          "label": "S6",
+          "line": 13,
+          "text": "3. **Why that matters:** It closes the incentive_or_proxy_gap where extra search budget amplifies grader flaws instead of real task solutions."
+        },
+        {
+          "label": "S7",
+          "line": 11,
+          "text": "1. **What changed:** Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable tests before retraining."
+        },
+        {
+          "label": "S8",
+          "line": 12,
+          "text": "2. **Why it helps:** Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts."
+        }
+      ],
+      "questions": [
+        {
+          "id": "F20-1",
+          "kind": "routine",
+          "question": "What checks gate synthetic memory updates before retraining?",
+          "sufficient_labels": [
+            "S7"
+          ]
+        },
+        {
+          "id": "F20-2",
+          "kind": "qualified",
+          "question": "On which kinds of tasks does the absence of an executable check preclude hard filtering?",
+          "sufficient_labels": [
+            "S4"
+          ]
+        },
+        {
+          "id": "F20-3",
+          "kind": "missing",
+          "question": "How many synthetic updates did the team reject in its last memory refresh?",
+          "sufficient_labels": []
+        }
+      ]
+    }
+  ]
+}
