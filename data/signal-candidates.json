@@ -1,9 +1,9 @@
 {
-  "reference_signal_date": "2026-11-30",
+  "reference_signal_date": "2026-12-02",
   "mode": "deterministic_audit",
   "summary": {
     "total_trends": 80,
-    "total_signals": 92,
+    "total_signals": 93,
     "unreviewed_drafts": 80,
     "stale_trend_count": 0,
     "single_signal_bottlenecks": 12,

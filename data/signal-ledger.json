@@ -77,7 +77,7 @@
       "source": "stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/11.md",
       "source_sha256": "2dfd4cf2bd1406959d3a32f26db6e3c6acd49d35afb56f492ee2abe6acf00bfd",
       "summary": "Baseline mechanism pinned from stanford-aa203-optimal-learning-control-concepts-research (feedback_or_delay).",
-      "falsification_note": "If a receding-horizon controller with a learned dynamics model keeps hitting infeasible planning steps or crossing safety boundaries even when the replanning rate is doubled and the terminal set is tightened, then model mismatch or unmodeled disturbances—not feedback delay—is the binding failure."
+      "falsification_note": "If a receding-horizon controller with a learned dynamics model keeps hitting infeasible planning steps or crossing safety boundaries even when the replanning rate is doubled and the terminal set is tightened, then model mismatch or unmodeled disturbances\u2014not feedback delay\u2014is the binding failure."
     },
     {
       "signal_id": "sig:diffusion-visuomotor-policies:001",
@@ -176,7 +176,7 @@
       "source": "lmu-physics-course-concepts-research/analysis/deep/ising-phase-transition.json",
       "source_sha256": "ce913bbc587856c0c75c8664f8c01ed6dbc3f3d731326541c6c4d2d6a683088a",
       "summary": "Baseline mechanism pinned from lmu-physics-course-concepts-research (boundary_constraint).",
-      "falsification_note": "If increasing grid size from 40 by 40 upward fails to sharpen the magnetization drop around T_c = 2.269—or if a 1D chain develops lasting nonzero alignment at positive temperature—then the dimensional and critical-boundary mechanism is falsified."
+      "falsification_note": "If increasing grid size from 40 by 40 upward fails to sharpen the magnetization drop around T_c = 2.269\u2014or if a 1D chain develops lasting nonzero alignment at positive temperature\u2014then the dimensional and critical-boundary mechanism is falsified."
     },
     {
       "signal_id": "sig:multi-agent-synchronization-cascades:001",
@@ -187,7 +187,7 @@
       "source": "lmu-physics-course-concepts-research/analysis/deep/kuramoto-synchronization.json",
       "source_sha256": "f6de47f1544241f68c2c22982406ed095cc94ca2b8be476515c2a4f41b791607",
       "summary": "Baseline mechanism pinned from lmu-physics-course-concepts-research (feedback_or_delay).",
-      "falsification_note": "If raising coupling K past 2/(pi*g(0)) in a dense, single-peaked population fails to lift order parameter r above the 1/sqrt(N) finite-size noise floor—or if r grows linearly from zero instead of jumping above threshold—then the self-consistent feedback loop fails."
+      "falsification_note": "If raising coupling K past 2/(pi*g(0)) in a dense, single-peaked population fails to lift order parameter r above the 1/sqrt(N) finite-size noise floor\u2014or if r grows linearly from zero instead of jumping above threshold\u2014then the self-consistent feedback loop fails."
     },
     {
       "signal_id": "sig:topological-obstructions-invariants:001",
@@ -198,7 +198,7 @@
       "source": "topology-geometry-course-concepts-research/analysis/deep/brouwer-fixed-point.json",
       "source_sha256": "62b25d127535469ece9fbdfe91138938f857a454574ac541f697fb7fbaa4875c",
       "summary": "Baseline mechanism pinned from topology-geometry-course-concepts-research (boundary_constraint).",
-      "falsification_note": "If a continuous self-map on a closed, hole-free disk moves every single point away from its start without tearing—or if cutting a hole in the disk still prevents a rotation from moving every point—then the topological boundary obstruction explanation breaks."
+      "falsification_note": "If a continuous self-map on a closed, hole-free disk moves every single point away from its start without tearing\u2014or if cutting a hole in the disk still prevents a rotation from moving every point\u2014then the topological boundary obstruction explanation breaks."
     },
     {
       "signal_id": "sig:sparse-equation-discovery-sindy:001",
@@ -209,7 +209,7 @@
       "source": "eigensteve-concepts-research/analysis/deep/sindy.json",
       "source_sha256": "ab9814673dc6f37f3bf0e6095499b1409b149fc6fca0945e8f50fb4d20d69e91",
       "summary": "Baseline mechanism pinned from eigensteve-concepts-research (information).",
-      "falsification_note": "If adding realistic sensor noise or omitting a required nonlinear term from the candidate library causes sparse regression to drop true terms or select fake ones—even when training error stays small—then sparse library recovery fails without cleaner rates or a better library."
+      "falsification_note": "If adding realistic sensor noise or omitting a required nonlinear term from the candidate library causes sparse regression to drop true terms or select fake ones\u2014even when training error stays small\u2014then sparse library recovery fails without cleaner rates or a better library."
     },
     {
       "signal_id": "sig:curvature-invariants-physical-models:001",
@@ -220,7 +220,7 @@
       "source": "gravity-light-course-concepts-research/analysis/deep/curvature-geodesic-deviation.json",
       "source_sha256": "21034f6b72b0935fec5d5319653bdd41da60093b737aa150ca965c88b812f4ed",
       "summary": "Baseline mechanism pinned from gravity-light-course-concepts-research (information).",
-      "falsification_note": "If two neighboring straightest paths on a curved sphere keep a constant separation regardless of latitude—or if a uniform field produces nonzero relative convergence between side-by-side falling objects—then the geodesic-deviation measure of curvature is falsified."
+      "falsification_note": "If two neighboring straightest paths on a curved sphere keep a constant separation regardless of latitude\u2014or if a uniform field produces nonzero relative convergence between side-by-side falling objects\u2014then the geodesic-deviation measure of curvature is falsified."
     },
     {
       "signal_id": "sig:automated-conjecture-verification:001",
@@ -231,7 +231,7 @@
       "source": "topology-geometry-course-concepts-research/analysis/deep/poincare-hopf.json",
       "source_sha256": "e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a",
       "summary": "Baseline mechanism pinned from topology-geometry-course-concepts-research (boundary_constraint).",
-      "falsification_note": "If a smooth tangent arrow field on a closed sphere has zero stagnation points everywhere—or if the signed winding counts around all isolated zeros sum to any integer other than 2—then the Poincare-Hopf invariant bookkeeping law is refuted."
+      "falsification_note": "If a smooth tangent arrow field on a closed sphere has zero stagnation points everywhere\u2014or if the signed winding counts around all isolated zeros sum to any integer other than 2\u2014then the Poincare-Hopf invariant bookkeeping law is refuted."
     },
     {
       "signal_id": "sig:agent-harness-skills-vs-mcp:001",
@@ -319,7 +319,7 @@
       "source": "frontier-signal-atlas/data/sources/world-models/waymo-world-model-2026.txt",
       "source_sha256": "5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5",
       "summary": "Baseline mechanism pinned from frontier-signal-atlas (sample_support).",
-      "falsification_note": "If a planner validated on synthetic rare-event rollouts fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap."
+      "falsification_note": "If a planner validated on synthetic rare-event rollouts fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay\u2014or if generated LiDAR returns contradict physical occlusion geometry\u2014then the neural simulator is not closing the long-tail validation gap."
     },
     {
       "signal_id": "sig:scientific-multiscale-world-simulators:001",
@@ -978,7 +978,7 @@
       "direction": "strengthens",
       "source": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/flash-attention-tiling.json",
       "source_sha256": "d1dae4cc4f0a1a77a310b8c1bd6711b400a49365427e2768ad252658fbe6a290",
-      "summary": "Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.",
+      "summary": "Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity\u2014not peak FLOPs\u2014governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.",
       "falsification_note": "If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup."
     },
     {
@@ -1000,7 +1000,7 @@
       "direction": "strengthens",
       "source": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/raft-majority-quorum-split-brain.json",
       "source_sha256": "311e8eda33b8d503a6f8b1353175e097ce853729184398e6a421452d1544ff1b",
-      "summary": "MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.",
+      "summary": "MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies\u2014requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.",
       "falsification_note": "If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time."
     },
     {
@@ -1011,8 +1011,19 @@
       "direction": "strengthens",
       "source": "https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/training-serving-skew.json",
       "source_sha256": "a5030de55604d54dbd5846c6649f75e26578ad81d2ef87a35bd31b6646217de5",
-      "summary": "CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.",
+      "summary": "CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes\u2014requiring system-level deterministic guardrails and bounded exploration.",
       "falsification_note": "Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees."
+    },
+    {
+      "signal_id": "sig:spatial-4d-and-world-action-models:cosmo-small-wam-2026",
+      "trend_slug": "spatial-4d-and-world-action-models",
+      "date": "2026-12-02",
+      "institution_type": "industry",
+      "direction": "strengthens",
+      "source": "data/sources/world-models/cosmo-small-wam-2026.txt",
+      "source_sha256": "6623c69d8c6ddc3f67cb130fe2f49fbc65f941278b1a71cac0ad86a106f3c76e",
+      "summary": "Mandred009/Cosmo_Small_WAM (MIT, 52M DiT WAM + 41M VAE + frozen DINOv2-small) achieves 81.4% on 36 LIBERO tasks and ~50% real SO-101 cube stacking at ~100 ms per 8-action chunk (10 DDIM steps, 15 Hz on RTX 3090), while 43 logged ablations confirm that offline action MSE and sharper imagined frames fail to predict real-robot grasping.",
+      "falsification_note": "If pure VAE-latent WAMs without pretrained semantic features (DINOv2/JEPA) or offline action-MSE selection consistently match closed-loop real-robot success under lighting/placement shifts, this perception-and-proxy-gap claim is weakened."
     }
   ]
 }
