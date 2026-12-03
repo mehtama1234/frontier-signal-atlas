@@ -122,6 +122,8 @@ The implementation may evolve the data model, but it must preserve these rules:
 - Build a blinded timing workflow that records reviewer identity privately, randomized presentation, inclusion/exclusion rules, and completion state. Publish unit economics only after the protocol and sample are reviewed.
 - Mark all existing CPU estimates and simulated values according to their evidence class until reproduced on physical hardware.
 
+**Implemented increment:** `platform/experiments/extraction-speculative-v4/measure_hardware.py` now defines a paired baseline/speculative lane with alternating run order, warmups, repetitions, command timeouts, raw output retention, model/prompt/binary hashes, host/runtime inventory, quality smoke checks, and variance summaries. Hardware evidence remains `unknown` by default; only an explicit operator attestation selects `hardware_measurement`. This cloud workspace has neither `nvidia-smi` nor the llama.cpp executables and GGUF files, so no physical result can be claimed here. Corpus-level quality review, thermal/power capture, and a real device run remain open.
+
 **Acceptance:** Another operator can identify the exact artifacts and commands behind every reported measurement; the result is reproducible within the stated measurement limits; missing hardware or reviewer data remains `unknown` rather than filled with a proxy.
 
 ### Phase 5 — Operate, secure, and scale the product
@@ -133,6 +135,8 @@ The implementation may evolve the data model, but it must preserve these rules:
 - Add durable job execution, cancellation, leases/recovery, bounded concurrency, backpressure, and observable failure handling for long-running DAGs.
 - Add operational metrics for queue age, success/escalation, verifier failures, budget overruns, publication failures, provenance completeness, and data freshness. Establish SLOs only after collecting a representative baseline.
 - Provide an operator workflow for rollback, data repair, provider outage, and suspected evidence-integrity incidents.
+
+**Implemented increment:** `platform/SECURITY-OPERATIONS.md` records the current access-control and execution-isolation gaps, the safe deployment boundary, credential handling, and incident-response steps. Code inspection found no application-level authentication or role checks, and the lab subprocess lacks OS-level CPU, memory, filesystem, and network isolation. This document is an operational handoff, not a substitute for implementing those controls. Production readiness remains blocked on identity/tenant/retention decisions and the missing enforcement and failure-recovery evidence.
 
 **Acceptance:** Failure injection demonstrates restart recovery and safe cancellation; authorization tests prevent cross-user reads/writes; sandbox tests cover the supported execution boundary; operational dashboards distinguish product outcomes from model estimates.
 

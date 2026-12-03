@@ -1,0 +1,61 @@
+import importlib.util
+import json
+import os
+import sys
+from pathlib import Path
+
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+SCRIPT = REPO_ROOT / "platform" / "experiments" / "extraction-speculative-v4" / "measure_hardware.py"
+
+
+def _module():
+    spec = importlib.util.spec_from_file_location("measure_hardware", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_hardware_harness_records_raw_provenance_without_claiming_hardware(
+    tmp_path, monkeypatch
+):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for name in ("llama-cli", "llama-speculative"):
+        binary = bin_dir / name
+        binary.write_text(
+            "#!/usr/bin/env python3\n"
+            "import sys\n"
+            "print('fixture llama.cpp') if '--version' in sys.argv else print('S2 fixture answer')\n",
+            encoding="utf-8",
+        )
+        binary.chmod(0o755)
+    target = tmp_path / "target.gguf"
+    draft = tmp_path / "draft.gguf"
+    prompt = tmp_path / "prompt.txt"
+    target.write_bytes(b"synthetic target file")
+    draft.write_bytes(b"synthetic draft file")
+    prompt.write_text("Synthetic prompt", encoding="utf-8")
+    output = tmp_path / "output"
+    monkeypatch.setenv("PATH", f"{bin_dir}:{os.environ['PATH']}")
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            str(SCRIPT), "--target-gguf", str(target), "--draft-gguf", str(draft),
+            "--prompt-file", str(prompt), "--expected-output", "S2",
+            "--output-dir", str(output), "--warmups", "0", "--repeats", "2",
+        ],
+    )
+
+    assert _module().main() == 0
+    manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+    measurements = json.loads((output / "measurements.json").read_text(encoding="utf-8"))
+    assert manifest["evidence_class"] == "unknown"
+    assert len(manifest["models"]["target"]["sha256"]) == 64
+    assert measurements["summary"]["baseline"]["quality_passes"] == 2
+    assert measurements["summary"]["speculative"]["successes"] == 2
+    for run in measurements["runs"]:
+        assert len(run["stdout_sha256"]) == 64
+        assert (output / run["stdout_path"]).is_file()
