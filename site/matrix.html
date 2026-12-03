@@ -40,6 +40,13 @@
   <td>Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the same 25 math traces in the course lab, four grading rules produced 0%, 64%, 40%, and 44% scores, proving that a weak proxy signal actively misguides any verifier or training loop built on top of it.</td>
   <td>If swapping a lenient proxy grader for a stricter, audited grading rule causes a verifier&#x27;s top-ranked candidates to drop sharply in true correctness, then the selector was tracking surface cues rather than actual task validity.</td>
 </tr><tr>
+  <td><strong><a href="trends/inference-aware-and-test-time-scaling-laws.html">Inference-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</a></strong><br/><span class="chip limit">Boundary Constraint</span> <span class="chip maturity">inflecting</span></td>
+  <td>Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla&#x27;s 20-tokens-per-parameter rule optimizes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 tokens per parameter.</td>
+  <td>T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly optimize model size N, tokens D, and repeated test-time samples k across &gt;100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.</td>
+  <td>Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving FLOPs thousands of times per weight, making smaller overtrained models far cheaper over the full deployment lifecycle.</td>
+  <td>Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test-time sampling cost blows past serving budgets.</td>
+  <td>If total inference demand is tiny (fewer than a few million tokens served) or repeated sampling k=1 is fixed with zero search, Chinchilla&#x27;s 20N training-optimal sizing remains cheaper than heavy overtraining.</td>
+</tr><tr>
   <td><strong><a href="trends/agentic-auctions-compute-markets.html">Ad, Attention &amp; Compute Auctions for Automated Bidders</a></strong><br/><span class="chip limit">Incentive / Proxy Gap</span> <span class="chip maturity">deploying</span></td>
   <td>Academic mechanism design studies how payment rules shape strategic bidding, showing that single-item private-value second-price rules make truthful bidding weakly dominant while common values, budgets, and multi-slot scoring break simple truthfulness.</td>
   <td>Economics and AI research groups build automated bidding agents and auction simulators to test how learning bidders behave under first-price, second-price, and quality-weighted ranking rules with repeated budget constraints.</td>
@@ -264,6 +271,13 @@
   <td>Compressing spatial tokens 64x and skipping distant attention pairs unlock real-time video synthesis, yet aggressive compression still risks blurring small text and fine geometric consistency.</td>
   <td>If 32x-64x latent compression or Radial Attention visibly degrades small text legibility and multi-second object permanence compared to dense 8x latent baselines, then too much spatial information was discarded.</td>
 </tr><tr>
+  <td><strong><a href="trends/matrix-orthogonalized-optimization-muon.html">Matrix-Orthogonalized Optimization (Muon &amp; Spectral Steepest Descent)</a></strong><br/><span class="chip limit">Boundary Constraint</span> <span class="chip maturity">inflecting</span></td>
+  <td>D2L modern optimization synthesis and spectral steepest-descent theory show diagonal preconditioners (AdamW) miss off-diagonal curvature in 2D weight tables, whereas orthogonalizing the momentum matrix equalizes singular-value progress.</td>
+  <td>Moonlight (3B/16B MoE trained to 5.7T tokens, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training FLOP savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.</td>
+  <td>Production pretraining stacks adopting Muon still keep AdamW for 1D norms/embeddings and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.</td>
+  <td>Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul FLOPs and collective traffic for half the total training steps.</td>
+  <td>Optimize an ill-conditioned matrix regression loss whose singular values span 1000x using AdamW and Newton-Schulz Muon at matched step budgets; if Muon fails to equalize progress across small singular modes, the explanation is falsified.</td>
+</tr><tr>
   <td><strong><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a></strong><br/><span class="chip limit">Sample Support</span> <span class="chip maturity">deploying</span></td>
   <td>Autonomous-driving surveys organize neural world models into future physical-world generation (image, BEV, occupancy, point-cloud), behavior planning, and coupled prediction-planning, showing that open-loop log replay fails whenever a new planner deviates from the recorded ego trajectory.</td>
   <td>Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators: the Waymo World Model (Feb 2026) adapts Google DeepMind&#x27;s Genie 3 to generate synchronized camera and 3D LiDAR outputs with driving-action, scene-layout, and language control, alongside Wayve GAIA-4, Waabi UniSim, and NVIDIA Cosmos-Drive.</td>
@@ -417,6 +431,13 @@
   <td>Hyperscalers face multi-year electrical transformer/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics.</td>
   <td>Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, HBM capacity, and inter-node optical bandwidth.</td>
   <td>If scaling cluster size by 10× scaled training and serving throughput linearly without rack-power limits, cooling redesigns, or cross-node interconnect stalls, physical datacenter walls would not bind AI scaling.</td>
+</tr><tr>
+  <td><strong><a href="trends/async-host-dispatch-and-shard-map-overlap.html">Async Host Dispatch, XLA Fusion &amp; Explicit Shard-Map Collective Overlap</a></strong><br/><span class="chip limit">Feedback / Delay</span> <span class="chip maturity">deploying</span></td>
+  <td>JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single SRAM passes.</td>
+  <td>Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded kernel DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).</td>
+  <td>Teams debugging low MFU on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps.</td>
+  <td>Engineers profile individual kernel FLOPs while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.</td>
+  <td>Simulate a 100-step loop comparing eager un-fused ops plus per-step host sync against JIT-fused async dispatch (logging every 50 steps) with 80% collective overlap; if stall time does not drop sharply, the dispatch-delay explanation is falsified.</td>
 </tr><tr>
   <td><strong><a href="trends/biomolecular-structure-and-de-novo-protein-design.html">Biomolecular Structure Prediction &amp; De Novo Protein Design</a></strong><br/><span class="chip limit">Sample Support</span> <span class="chip maturity">inflecting</span></td>
   <td>Structural-biology models progressed from single-chain folding (AlphaFold 2) to all-atom biomolecular complexes (AlphaFold 3, RoseTTAFold All-Atom, open-source Boltz-1/2), modeling proteins, DNA/RNA, and small-molecule ligands together.</td>

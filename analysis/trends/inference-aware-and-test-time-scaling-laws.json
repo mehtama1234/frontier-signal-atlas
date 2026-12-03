@@ -1,0 +1,77 @@
+{
+  "id": "trend:inference-aware-and-test-time-scaling-laws",
+  "slug": "inference-aware-and-test-time-scaling-laws",
+  "theme_id": "test_time_compute_and_self_improvement",
+  "title": "Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2)",
+  "maturity": "inflecting",
+  "source_repo": "berkeley-ee290-scalable-ai-concepts-research",
+  "source_path": "raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md",
+  "source_sha256": "146c76d0fdd8d5ba59b78404a4b694dbefce643dcd7b00e227ad09036bf334fa",
+  "inspection_scope": "selected_sections_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla's 20-tokens-per-parameter rule optimizes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 tokens per parameter.",
+    "industrial_lab_signal": "T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly optimize model size N, tokens D, and repeated test-time samples k across >100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.",
+    "industry_signal": "Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving FLOPs thousands of times per weight, making smaller overtrained models far cheaper over the full deployment lifecycle.",
+    "gap_diagnosis": "Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test-time sampling cost blows past serving budgets."
+  },
+  "why_ladder": {
+    "what_changed": "Scaling-law optimization moved from minimizing pretraining loss at fixed training FLOPs (D = 20N) to jointly minimizing total lifecycle error across model size N, pretraining tokens D, and repeated test-time samples k.",
+    "why_it_helps": "Packing more training experience into a smaller model shrinks the per-token cost of every future inference pass and allows more test-time tries within the same fixed serving compute budget.",
+    "why_that_matters": "Every real deployment faces a hard combined compute budget across training and serving, so over-sizing weights starves repeated test-time search.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Hiring a compact, deeply practiced sprinter who can run ten fast heats on race day instead of a giant heavy runner who burns the entire travel budget getting to the stadium.",
+    "disproof_test": "If total inference demand is tiny (fewer than a few million tokens served) or repeated sampling k=1 is fixed with zero search, Chinchilla's 20N training-optimal sizing remains cheaper than heavy overtraining."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why does a smaller model trained much longer beat a bigger model when you pay to run it millions of times?",
+      "everyday_words": [
+        "budget",
+        "study",
+        "size",
+        "tries",
+        "cost"
+      ],
+      "layer_1_plain_answer": "Training once is only half the bill. Every time a model answers a user or takes extra tries to check its work, you pay its running cost again. Keeping the size smaller and giving it far more study time cuts the cost per answer so your total budget buys more tries.",
+      "answer_changing_condition": "If you only run a model a handful of times after training, a bigger size trained briefly still wins."
+    },
+    "layer_2": {
+      "familiar_situation": "Printing a pocket field guide versus a ten-volume encyclopedia: spending extra months editing the pocket guide costs more upfront, but carrying and consulting it on a thousand hikes saves weight and time every single trip.",
+      "what_analogy_does_not_preserve": "A printed pocket guide hits a fixed page cap, whereas neural models also face diminishing returns when naive low-token scaling laws are extrapolated past 10,000 tokens per parameter.",
+      "transfer": {
+        "prompt": "A team has a fixed combined budget for training and serving 2 billion agent reasoning traces. Should they train a 70B model at 20 tokens per parameter or an 8B model trained on 15 trillion tokens with k=16 test-time tries?",
+        "rubric": {
+          "strong": "Chooses the overtrained 8B model because 2B serving traces dominate lifecycle FLOPs and smaller weights allow k=16 test-time search within the fixed budget.",
+          "partial": "Picks the 8B model for cheaper serving without linking smaller per-sample cost to higher pass@k test-time coverage.",
+          "misconception": "Picks the 70B Chinchilla-optimal model assuming lowest pretraining validation loss guarantees lowest total system cost."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Chinchilla Compute-Optimal Ratio (D = 20N)",
+          "plain_anchor": "balancing model size and study tokens only for a single training run",
+          "role": "Baseline training-only optimum that ignores post-training serving FLOPs."
+        },
+        {
+          "term": "T2 Joint Scaling (N, D, k)",
+          "plain_anchor": "picking size, study length, and test-time tries together under one total budget",
+          "role": "Extends inference-aware overtraining to test-time pass@k search."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "berkeley-ee290-scalable-ai-concepts-research",
+          "path": "raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md",
+          "why": "Pins Sardana et al. 10,000 tokens/param validation runs and T2 Scaling (arXiv:2604.01411v1)."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Grounded in Berkeley EE290 Frontier Source 03 (selected_sections_read); extreme overtraining (>10,000 tokens/param) saturates faster than naive power-law extrapolation predicts."
+      }
+    }
+  }
+}

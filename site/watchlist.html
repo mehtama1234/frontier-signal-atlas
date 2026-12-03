@@ -12,11 +12,11 @@
     <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="active">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">27-Repo Portal</a><a href="graph.html" class="">Concept Graph</a><a href="search.html" class="">Search</a><a href="studio.html" class="">Studio</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
-<h1>Watchlist &amp; Signal Ledger (108 Pinned Signals)</h1>
+<h1>Watchlist &amp; Signal Ledger (111 Pinned Signals)</h1>
 <p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code> or run <code>scripts/ingest_signals.py --fetch-live</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="signal-triage">
   <p class="eyebrow">Automated Frontier Drift &amp; Signal Triage · <code>scripts/ingest_signals.py</code></p>
-  <h2>Signal Triage &amp; Drift Radar (Ref: 2026-12-02)</h2>
+  <h2>Signal Triage &amp; Drift Radar (Ref: 2026-12-03)</h2>
   <div class="chips" style="margin-bottom:0.8rem">
     <span class="chip"><strong>12</strong> single-signal bottlenecks</span>
     <span class="chip"><strong>0</strong> stale trends (&ge;30d)</span>
@@ -43,6 +43,11 @@
   <h3><a href="trends/verifier-proxy-hacking.html">Verifier Selection Gaps &amp; Reward Hacking</a></h3>
   <p><strong>Disproof trigger to watch:</strong> If swapping a lenient proxy grader for a stricter, audited grading rule causes a verifier&#x27;s top-ranked candidates to drop sharply in true correctness, then the selector was tracking surface cues rather than actual task validity.</p>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-cs329a-self-improving-ai-agents-concepts-research (incentive_or_proxy_gap). <code>sha256:09ce8089</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/inference-aware-and-test-time-scaling-laws.html">Inference-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If total inference demand is tiny (fewer than a few million tokens served) or repeated sampling k=1 is fixed with zero search, Chinchilla&#x27;s 20N training-optimal sizing remains cheaper than heavy overtraining.</p>
+  <ul><li><code>2026-12-03</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from berkeley-ee290-scalable-ai-concepts-research (boundary_constraint): Sardana et al. 10,000 tokens/param overtraining and T2 joint (N, D, k) scaling (arXiv:2604.01411v1). <code>sha256:146c76d0</code></li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
   <h3><a href="trends/agentic-auctions-compute-markets.html">Ad, Attention &amp; Compute Auctions for Automated Bidders</a></h3>
@@ -203,6 +208,11 @@
   <h3><a href="trends/efficient-multimodal-video-and-diffusion.html">Efficient Multimodal, Video &amp; Diffusion Generation (DC-AE, SANA &amp; Radial Attention)</a></h3>
   <p><strong>Disproof trigger to watch:</strong> If 32x-64x latent compression or Radial Attention visibly degrades small text legibility and multi-second object permanence compared to dense 8x latent baselines, then too much spatial information was discarded.</p>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 16-18 (EfficientViT-SAM, DC-AE, SANA, Sparse VideoGen, Radial Attention, SVDQuant). <code>sha256:03ea66e1</code></li><li><code>2025-07-01</code> · <strong>strengthens</strong> (academia) — EPDServe (ICML 2025) extends disaggregation to Encode-Prefill-Decode pipelines for multimodal serving alongside MIT HAN Lab SANA/DC-AE/Radial Attention. <code>sha256:825b036f</code></li></ul>
+</article><article class="panel watch-card" data-mat="inflecting">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
+  <h3><a href="trends/matrix-orthogonalized-optimization-muon.html">Matrix-Orthogonalized Optimization (Muon &amp; Spectral Steepest Descent)</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> Optimize an ill-conditioned matrix regression loss whose singular values span 1000x using AdamW and Newton-Schulz Muon at matched step budgets; if Muon fails to equalize progress across small singular modes, the explanation is falsified.</p>
+  <ul><li><code>2026-12-03</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from d2l-dive-into-deep-learning-concepts-research (boundary_constraint): Newton-Schulz matrix orthogonalization equalizes singular-value updates (~2x FLOP savings in arXiv:2502.16982). <code>sha256:25b22b3d</code></li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · Drift: <code>strengthening</code> · Maturity: <code>deploying</code></p>
   <h3><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a></h3>
@@ -313,6 +323,11 @@
   <h3><a href="trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, HBM &amp; Interconnect Walls</a></h3>
   <p><strong>Disproof trigger to watch:</strong> If scaling cluster size by 10× scaled training and serving throughput linearly without rack-power limits, cooling redesigns, or cross-node interconnect stalls, physical datacenter walls would not bind AI scaling.</p>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for Datacenter Power, Cooling, HBM &amp; Interconnect Walls pinned to data/frontier-sources-2026.md. <code>sha256:f16ae7a8</code></li></ul>
+</article><article class="panel watch-card" data-mat="deploying">
+  <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
+  <h3><a href="trends/async-host-dispatch-and-shard-map-overlap.html">Async Host Dispatch, XLA Fusion &amp; Explicit Shard-Map Collective Overlap</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> Simulate a 100-step loop comparing eager un-fused ops plus per-step host sync against JIT-fused async dispatch (logging every 50 steps) with 80% collective overlap; if stall time does not drop sharply, the dispatch-delay explanation is falsified.</p>
+  <ul><li><code>2026-12-03</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from jax-ml-scaling-book-concepts-research (feedback_or_delay): jax.jit async host dispatch, XLA fusion, and explicit shard_map collective overlap. <code>sha256:b44d4e79</code></li></ul>
 </article><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation · Drift: <code>baseline_pinned</code> · Maturity: <code>inflecting</code></p>
   <h3><a href="trends/biomolecular-structure-and-de-novo-protein-design.html">Biomolecular Structure Prediction &amp; De Novo Protein Design</a></h3>

@@ -16,7 +16,7 @@
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 87</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 90</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -101,6 +101,39 @@
       <p><strong>Strong:</strong> Identifies the verifier selection gap and proxy hacking: the lenient &#x27;name appears anywhere&#x27; grader rewards notes that mention many medications regardless of clinical correctness, so the scorer selects harmful drafts even if accurate drafts existed in the 10 candidates.</p>
       <p><strong>Partial:</strong> Recognizes that the grading rule is too lenient and encourages listing extra drugs, but does not distinguish candidate coverage from selector accuracy.</p>
       <p><strong>Misconception:</strong> Blames the generator for not producing enough drafts and proposes sampling 50 drafts per patient under the same scorer.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:inference-aware-and-test-time-scaling-laws" data-slug="inference-aware-and-test-time-scaling-laws">
+  <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · <code>trend:inference-aware-and-test-time-scaling-laws</code></p>
+  <h3><a href="trends/inference-aware-and-test-time-scaling-laws.html">Inference-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does a smaller model trained much longer beat a bigger model when you pay to run it millions of times?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team has a fixed combined budget for training and serving 2 billion agent reasoning traces. Should they train a 70B model at 20 tokens per parameter or an 8B model trained on 15 trillion tokens with k=16 test-time tries?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Chooses the overtrained 8B model because 2B serving traces dominate lifecycle FLOPs and smaller weights allow k=16 test-time search within the fixed budget.</p>
+      <p><strong>Partial:</strong> Picks the 8B model for cheaper serving without linking smaller per-sample cost to higher pass@k test-time coverage.</p>
+      <p><strong>Misconception:</strong> Picks the 70B Chinchilla-optimal model assuming lowest pretraining validation loss guarantees lowest total system cost.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -1178,6 +1211,39 @@
     </div>
     <pre class="wb-cli hidden"></pre>
   </div>
+</article><article class="panel wb-card" data-pid="trend:matrix-orthogonalized-optimization-muon" data-slug="matrix-orthogonalized-optimization-muon">
+  <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:matrix-orthogonalized-optimization-muon</code></p>
+  <h3><a href="trends/matrix-orthogonalized-optimization-muon.html">Matrix-Orthogonalized Optimization (Muon &amp; Spectral Steepest Descent)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why does reshaping a whole table of updates beat tuning each knob one by one?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A greenhouse climate controller adjusts heater power, roof vents, and misting nozzles separately, causing temperature and humidity to oscillate because vents affect both at once. What update change stops the bounce?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies cross-coupling between actuators and prescribes a coupled, orthogonalized multi-actuator update that equalizes step sizes along independent modes.</p>
+      <p><strong>Partial:</strong> Notes that controls interfere and lowers all step sizes, slowing convergence.</p>
+      <p><strong>Misconception:</strong> Claims faster per-knob adaptive scaling alone eliminates cross-actuator coupling.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
 </article><article class="panel wb-card" data-pid="trend:autonomous-driving-neural-world-simulators" data-slug="autonomous-driving-neural-world-simulators">
   <p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · <code>trend:autonomous-driving-neural-world-simulators</code></p>
   <h3><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
@@ -1883,6 +1949,39 @@
       <p><strong>Strong:</strong> Identifies (1) power-delivery/substation capacity, (2) air-cooling thermal limit requiring liquid cooling at 100kW+ racks, and (3) cross-node MoE all-to-all interconnect stalls without high-bandwidth NVLink/optical fabrics.</p>
       <p><strong>Partial:</strong> Identifies power and cooling limits, but misses the MoE interconnect bandwidth wall.</p>
       <p><strong>Misconception:</strong> Assumes buying denser GPUs automatically fits inside legacy air-cooled racks and standard Ethernet.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:async-host-dispatch-and-shard-map-overlap" data-slug="async-host-dispatch-and-shard-map-overlap">
+  <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:async-host-dispatch-and-shard-map-overlap</code></p>
+  <h3><a href="trends/async-host-dispatch-and-shard-map-overlap.html">Async Host Dispatch, XLA Fusion &amp; Explicit Shard-Map Collective Overlap</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can printing one number inside a training loop stall a thousand chips?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A cloud video-rendering farm finishes each frame in 15 ms, but the orchestrator waits for a 10 ms HTTP confirmation webhook after every frame before dispatching the next. How much utilization is lost, and what fixes it?</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Calculates 40% idle loss (10 / 25 ms) from synchronous host-barrier feedback and prescribes asynchronous pipelined dispatch with batched status reporting every N frames.</p>
+      <p><strong>Partial:</strong> Spots that the webhook slows throughput without quantifying the queue-drain mechanism or proposing async pipelining.</p>
+      <p><strong>Misconception:</strong> Claims faster GPU rendering cores will eliminate the 10 ms webhook wait.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -2904,7 +3003,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 87</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 90</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

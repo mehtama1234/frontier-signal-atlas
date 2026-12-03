@@ -42,6 +42,10 @@ COURSE_REPOS = [
     "stanford-cs149-parallel-computing-concepts-research",
     "mit-64210-robotic-manipulation-concepts-research",
     "mit-68210-underactuated-robotics-concepts-research",
+    # Wave 5
+    "berkeley-ee290-scalable-ai-concepts-research",
+    "d2l-dive-into-deep-learning-concepts-research",
+    "jax-ml-scaling-book-concepts-research",
 ]
 
 

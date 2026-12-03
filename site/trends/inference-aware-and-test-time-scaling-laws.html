@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inference-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2) · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Search</a><a href="../studio.html" class="">Studio</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Boundary Constraint · inflecting</p>
+<h1>Inference-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</h1>
+<p class="lede">Why does a smaller model trained much longer beat a bigger model when you pay to run it millions of times?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>berkeley-ee290-scalable-ai-concepts-research/raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md</code> (<code>sha256: 146c76d0fdd8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla&#x27;s 20-tokens-per-parameter rule optimizes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 tokens per parameter.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly optimize model size N, tokens D, and repeated test-time samples k across &gt;100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving FLOPs thousands of times per weight, making smaller overtrained models far cheaper over the full deployment lifecycle.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test-time sampling cost blows past serving budgets.</p>
+</section>
+
+<section class="panel lab-box" id="lab-search-proxy" data-lab="lab-search-proxy">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 1 · Test-Time Search Coverage vs. Verifier Proxy Hacking</h3>
+  <p>Dial sampling budget N, single-try solve rate p, and verifier false-positive rate ε. Watch true pass@N rise monotonically while imperfect-verifier best-of-N peaks and collapses under proxy hacking.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Scaling-law optimization moved from minimizing pretraining loss at fixed training FLOPs (D = 20N) to jointly minimizing total lifecycle error across model size N, pretraining tokens D, and repeated test-time samples k.</li>
+    <li><strong>Why it helps:</strong> Packing more training experience into a smaller model shrinks the per-token cost of every future inference pass and allows more test-time tries within the same fixed serving compute budget.</li>
+    <li><strong>Why that matters (boundary_constraint):</strong> Every real deployment faces a hard combined compute budget across training and serving, so over-sizing weights starves repeated test-time search.</li>
+    <li><strong>Simple picture:</strong> Hiring a compact, deeply practiced sprinter who can run ten fast heats on race day instead of a giant heavy runner who burns the entire travel budget getting to the stadium.</li>
+    <li><strong>Disproof / plateau test:</strong> If total inference demand is tiny (fewer than a few million tokens served) or repeated sampling k=1 is fixed with zero search, Chinchilla&#x27;s 20N training-optimal sizing remains cheaper than heavy overtraining.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">budget</span><span class="chip">study</span><span class="chip">size</span><span class="chip">tries</span><span class="chip">cost</span></div>
+  <p><strong>Plain answer:</strong> Training once is only half the bill. Every time a model answers a user or takes extra tries to check its work, you pay its running cost again. Keeping the size smaller and giving it far more study time cuts the cost per answer so your total budget buys more tries.</p>
+  <p><strong>What flips the answer:</strong> If you only run a model a handful of times after training, a bigger size trained briefly still wins.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> Printing a pocket field guide versus a ten-volume encyclopedia: spending extra months editing the pocket guide costs more upfront, but carrying and consulting it on a thousand hikes saves weight and time every single trip.</p>
+  <p><strong>What the analogy does not preserve:</strong> A printed pocket guide hits a fixed page cap, whereas neural models also face diminishing returns when naive low-token scaling laws are extrapolated past 10,000 tokens per parameter.</p>
+  <p><strong>Transfer puzzle:</strong> A team has a fixed combined budget for training and serving 2 billion agent reasoning traces. Should they train a 70B model at 20 tokens per parameter or an 8B model trained on 15 trillion tokens with k=16 test-time tries?</p>
+  <ul>
+    <li><strong>Strong:</strong> Chooses the overtrained 8B model because 2B serving traces dominate lifecycle FLOPs and smaller weights allow k=16 test-time search within the fixed budget.</li>
+    <li><strong>Partial:</strong> Picks the 8B model for cheaper serving without linking smaller per-sample cost to higher pass@k test-time coverage.</li>
+    <li><strong>Misconception:</strong> Picks the 70B Chinchilla-optimal model assuming lowest pretraining validation loss guarantees lowest total system cost.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Chinchilla Compute-Optimal Ratio (D = 20N)</code></td><td>balancing model size and study tokens only for a single training run</td><td>Baseline training-only optimum that ignores post-training serving FLOPs.</td></tr><tr><td><code>T2 Joint Scaling (N, D, k)</code></td><td>picking size, study length, and test-time tries together under one total budget</td><td>Extends inference-aware overtraining to test-time pass@k search.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/berkeley-ee290-scalable-ai-concepts-research/blob/HEAD/raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md" target="_blank" rel="noopener"><code>berkeley-ee290-scalable-ai-concepts-research/raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md</code></a> — Pins Sardana et al. 10,000 tokens/param validation runs and T2 Scaling (arXiv:2604.01411v1).</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in Berkeley EE290 Frontier Source 03 (selected_sections_read); extreme overtraining (&gt;10,000 tokens/param) saturates faster than naive power-law extrapolation predicts.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-12-03</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from berkeley-ee290-scalable-ai-concepts-research (boundary_constraint): Sardana et al. 10,000 tokens/param overtraining and T2 joint (N, D, k) scaling (arXiv:2604.01411v1).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

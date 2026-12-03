@@ -14,7 +14,8 @@
         "stanford-cs329a-self-improving-ai-agents-concepts-research",
         "rl-first-principles",
         "stanford-course-concepts-research",
-        "cmu-11768-ai-agents-concepts-research"
+        "cmu-11768-ai-agents-concepts-research",
+        "berkeley-ee290-scalable-ai-concepts-research"
       ],
       "subthemes": [
         {
@@ -40,6 +41,14 @@
           "fundamental_limit": "incentive_or_proxy_gap",
           "anchor_repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
           "anchor_path": "analysis/deep/verifier_selection_gap.json"
+        },
+        {
+          "slug": "inference-aware-and-test-time-scaling-laws",
+          "title": "Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2)",
+          "maturity": "inflecting",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "berkeley-ee290-scalable-ai-concepts-research",
+          "anchor_path": "raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md"
         }
       ]
     },
@@ -340,7 +349,8 @@
       ],
       "course_repos": [
         "mit-65940-efficient-ai-concepts-research",
-        "stanford-course-concepts-research"
+        "stanford-course-concepts-research",
+        "d2l-dive-into-deep-learning-concepts-research"
       ],
       "subthemes": [
         {
@@ -414,6 +424,14 @@
           "fundamental_limit": "information",
           "anchor_repo": "mit-65940-efficient-ai-concepts-research",
           "anchor_path": "analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json"
+        },
+        {
+          "slug": "matrix-orthogonalized-optimization-muon",
+          "title": "Matrix-Orthogonalized Optimization (Muon & Spectral Steepest Descent)",
+          "maturity": "inflecting",
+          "fundamental_limit": "boundary_constraint",
+          "anchor_repo": "d2l-dive-into-deep-learning-concepts-research",
+          "anchor_path": "mml/modern-optimization-from-sgd-to-muon.json"
         }
       ]
     },
@@ -638,7 +656,8 @@
       "course_repos": [
         "stanford-course-concepts-research",
         "stanford-cs146s-modern-software-dev-concepts-research",
-        "rl-first-principles"
+        "rl-first-principles",
+        "jax-ml-scaling-book-concepts-research"
       ],
       "subthemes": [
         {
@@ -680,6 +699,14 @@
           "fundamental_limit": "boundary_constraint",
           "anchor_repo": "frontier-signal-atlas",
           "anchor_path": "data/frontier-sources-2026.md"
+        },
+        {
+          "slug": "async-host-dispatch-and-shard-map-overlap",
+          "title": "Async Host Dispatch, XLA Fusion & Explicit Shard-Map Collective Overlap",
+          "maturity": "deploying",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "jax-ml-scaling-book-concepts-research",
+          "anchor_path": "mml/jax-sharding-jit-and-compiler-overlap.json"
         }
       ]
     },
