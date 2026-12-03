@@ -39,6 +39,8 @@ type Claim = {
   boundary: string;
 };
 type Evidence = {
+  factorial_control?: {reference_model:string; reference_sufficient:number; reference_answerable:number; plan_sha256:string; results_sha256:string};
+  quality_gates?: Record<string, boolean>;
   assessment?: {action:string;reason:string;case_id:string|null} | null;
   cost_scope?: string;
   dataset?: string;
@@ -175,6 +177,7 @@ export default function DecisionDesk() {
   const baseline = score("baseline"),
     candidate = score("candidate"),
     eligible =
+      !e?.factorial_control &&
       (!e?.rows.every(r => r.span_key) || (answerable.length > 0 && (baseline.n - baseline.count("insufficient")) / answerable.length >= 0.80)) &&
       e?.cost_scope !== "provider_fees_only" &&
       (e?.rows ?? []).every(
@@ -210,8 +213,15 @@ export default function DecisionDesk() {
       {e?.assessment && (
         <section className="panel">
           <div className="eyebrow">Experiment recommendation</div>
+          {run && <a href={"/blind?run=" + encodeURIComponent(run.id)}>Open blinded reviewer session</a>}
           <h2>{e.assessment.action === "reject" ? "Reject this routing configuration" : e.assessment.action === "hold" ? "Hold this routing configuration" : "Review a scoped pilot"}</h2>
           <p>{e.assessment.reason}</p>
+          {e.factorial_control && <details><summary>Preregistered controls and evidence</summary>
+            <p>Reference control · {e.factorial_control.reference_sufficient}/{e.factorial_control.reference_answerable} answerable questions · {e.factorial_control.reference_model}</p>
+            <ul>{Object.entries(e.quality_gates || {}).map(([key,passed])=><li key={key}>{key.replaceAll("_"," ")} · {passed ? "Pass" : "Fail"}</li>)}</ul>
+            <p>Plan SHA-256 · {e.factorial_control.plan_sha256}</p>
+            <p>Results SHA-256 · {e.factorial_control.results_sha256}</p>
+          </details>}
           <p>Answerable: {candidate.n - candidate.count("insufficient")}/{answerable.length} passed · Correct abstentions: {candidate.count("insufficient")}/{e.rows.length - answerable.length}</p>
           {answerable.length > 0 && answerable.every(r => r.baseline.text === "ABSENT") && <strong>Abstention collapse warning: the baseline abstained on every answerable question.</strong>}
           {counter && <details><summary>Inspect the counterexample · {counter.id}</summary>

@@ -49,7 +49,7 @@ class SpanKey(Strict):
     @model_validator(mode="after")
     def valid_key(self):
         if not self.lines or any(
-            not (k.startswith("L") and k[1:].isdigit()) for k in self.lines
+            not (k.startswith(("L", "S")) and k[1:].isdigit()) for k in self.lines
         ):
             raise ValueError("Source lines need line-number labels.")
         if self.sufficient_line is not None and self.sufficient_line not in self.lines:
@@ -85,6 +85,14 @@ class Case(Strict):
         return self
 
 
+class FactorialControl(Strict):
+    plan_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    results_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    reference_model: Label
+    reference_sufficient: int = Field(ge=0, le=40)
+    reference_answerable: Literal[40] = 40
+
+
 class Replay(Strict):
     origin: Literal["example", "team"] = "example"
     scope: Literal["routine", "all"] = "routine"
@@ -93,10 +101,18 @@ class Replay(Strict):
     baseline_model: Label | None = None
     cheaper_model: Label | None = None
     dataset: Label | None = None
+    factorial_control: FactorialControl | None = None
     cases: list[Case] | None = Field(default=None, min_length=3, max_length=100)
 
     @model_validator(mode="after")
     def paired(self):
+        if self.factorial_control and (
+            self.origin != "team" or self.scope != "routine" or not self.cases
+            or not all(c.span_key for c in self.cases)
+            or any(sum(c.kind == k for c in self.cases) != 20
+                   for k in ("single_source", "contested", "insufficient"))
+        ):
+            raise ValueError("The factorial protocol requires twenty pinned cases in each slice and routine routing.")
         if (self.origin == "team") != (self.cases is not None):
             raise ValueError(
                 "Team runs require paired traces. Example runs use the bundled cases."
@@ -315,6 +331,22 @@ def routing_assessment(rows, cost_scope):
     return dict(action=action, reason=reason, case_id=counter["id"] if counter else None)
 
 
+def factorial_checks(rows, control, vetoes=()):
+    def sufficient(row, policy):
+        return row[policy]["passed"] and f"{row['id']}:{policy}" not in vetoes
+
+    answerable = [r for r in rows if r["kind"] != "insufficient"]
+    routine = [r for r in rows if r["kind"] == "single_source"]
+    missing = [r for r in rows if r["kind"] == "insufficient"]
+    return {
+        "reference_valid": control["reference_sufficient"] >= 34,
+        "baseline_valid": sum(sufficient(r,"baseline") for r in answerable) >= 34,
+        "routine_sufficient": sum(sufficient(r,"candidate") for r in routine) >= 18,
+        "routine_false_abstention": sum(r["candidate"]["text"] == "ABSENT" for r in routine) <= 1,
+        "missing_accuracy": sum(sufficient(r,"candidate") for r in missing) >= 18,
+    }
+
+
 def packet(run):
     return dict(
         id=run.id, created_at=run.created_at, evidence=run.evidence, review=run.review
@@ -395,6 +427,25 @@ def replay(body: Replay, db=Depends(session)):
         assessment=routing_assessment(rows, body.cost_scope),
         summary=summarize(rows, cost_scope=body.cost_scope),
     )
+    if body.factorial_control:
+        control = body.factorial_control.model_dump()
+        checks = factorial_checks(rows,control)
+        failed = [name.replace("_"," ") for name, passed in checks.items() if not passed]
+        assessment = evidence["assessment"]
+        assessment["action"] = "reject" if failed else "hold"
+        assessment["reason"] = (
+            "Failed preregistered checks: " + ", ".join(failed) + "."
+            if failed else "The quality checks passed. Review the blinded cost evidence before a pilot."
+        )
+        evidence["factorial_control"] = control
+        evidence["quality_gates"] = checks
+        evidence["rules"] = [
+            "Both reference and baseline must answer at least 34 of 40 answerable questions.",
+            "The routine route must answer at least 18 of 20 routine questions and falsely abstain at most once.",
+            "Correctly abstain on at least 18 of 20 missing-evidence questions.",
+            "Demonstrate lower total cost per human-accepted answerable brief with blinded correction timing.",
+        ]
+        evidence["summary"]["eligible"] = False
     run = DecisionRun(
         id=str(uuid4()),
         created_at=datetime.now(timezone.utc).isoformat(),
@@ -436,6 +487,10 @@ def review(id: str, body: Review, db=Depends(session)):
     summary = summarize(
         rows, body.vetoes, run.evidence.get("cost_scope", "reported_total")
     )
+    if run.evidence.get("factorial_control"):
+        summary["quality_gates"] = factorial_checks(rows,run.evidence["factorial_control"],body.vetoes)
+        # A machine-only factorial import has no completed cost adjudication.
+        summary["eligible"] = False
     if body.action == "pilot" and not summary["eligible"]:
         raise HTTPException(
             422, "This comparison fails the slice coverage or cost criteria."
