@@ -25,6 +25,7 @@ The current gap is **operational closure and evidence maturity**, not a missing 
 - Fabric has deterministic roofline, speculative, KL-guard, and cluster-plan calculations. The cluster response includes an AgentOS budget recommendation.
 - AgentOS has persistent-in-database DAG runs, verifier gates, a model router, a human meaning-review gate, and telemetry including watchlist audit events and shadow outcome records.
 - AgentOS now has a `roofline-plan-review` blueprint that accepts a MissionSpec, source-pinned EvidenceBundles, and a RooflineOS PlanBundle. Independent local verifiers recompute canonical digests, check candidate bounds, and require the plan to remain simulated, unselected, and non-executable. The path caps payload size at 1 MiB, verifier steps at five, active advance time at ten seconds, provider calls at zero, and external writes at zero. Verifier failures after launch retain the supplied payload in run history for inspection.
+- RooflineOS's `platform/e2e/verify_cross_repo_plan_review.py` launches both applications against temporary databases over local HTTP, obtains an actual source-hashed Atlas bundle, compiles a PlanBundle, and runs the Atlas verifier DAG. It asserts the final state remains pending human decision with claims and execution disabled.
 - The studio exposes `/atlas`, `/fabric`, and `/agents`, with local E2E coverage intended to exercise the main workflows.
 - Static site generation and validation produce a reviewable GitHub Pages artifact from repository data.
 
