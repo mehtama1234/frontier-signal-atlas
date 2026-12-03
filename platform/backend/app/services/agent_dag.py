@@ -92,8 +92,28 @@ def _record_plan_review_contracts(db, run, run_nodes):
     if created.tzinfo is None:
         created = created.replace(tzinfo=timezone.utc)
     created_at = created.isoformat()
+    execution_id = f"agentos:execution-plan:{run.id}"
     run_id = f"agentos:experiment:{run.id}"
     decision_id = f"agentos:decision:{run.id}"
+    budget_event = next((e for e in (run.events or []) if e.get("event_type") == "budget_configured"), {})
+    configured = budget_event.get("budget", {})
+    execution_plan = {
+        "contract_type": "ExecutionPlan", "contract_version": "1.0.0", "id": execution_id, "created_at": created_at,
+        "producer": {"system": "agentos", "version": "1.0.0", "repository": "frontier-signal-atlas", "revision": "unknown"},
+        "mission_ref": mission["id"], "mission_sha256": _canonical_digest(mission),
+        "plan_ref": plan["id"], "plan_sha256": _canonical_digest(plan),
+        "workflow_id": "roofline-plan-review", "workflow_revision": "1.0.0",
+        "scope": "contract_verification_only",
+        "budgets": [
+            {"resource": "input_size", "unit": "bytes", "value": configured.get("max_input_bytes", 1024 * 1024), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
+            {"resource": "verifier_steps", "unit": "steps", "value": configured.get("max_verifier_steps", len(PLANS["roofline-plan-review"])), "scope": "per_advance", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
+            {"resource": "wall_time", "unit": "seconds", "value": configured.get("max_wall_time_seconds_per_advance", 10), "scope": "per_advance", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
+            {"resource": "provider_calls", "unit": "calls", "value": configured.get("provider_calls", 0), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
+            {"resource": "external_writes", "unit": "writes", "value": configured.get("external_writes", 0), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
+        ],
+        "stop_conditions": ["Any verifier fails or escalates.", "Any configured hard ceiling is exhausted.", "A human decision is required before any execution or Atlas promotion."],
+        "provider_policy": "no_provider", "approval_required": True, "execution_authorized": False,
+    }
     failures = [n for n in run_nodes if n.status == "escalated" and "budget" not in (n.gate_log or "").lower()]
     incomplete = any(n.status in {"escalated", "skipped"} for n in run_nodes)
     terminal_status = "failed" if failures else ("escalated" if incomplete else "passed")
@@ -114,7 +134,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
         "verifiers": verifier_records, "artifacts": artifacts,
         "observations": [unavailable("task_quality", "score"), unavailable("ttft", "ms"), unavailable("tpot", "ms"), unavailable("goodput", "requests/s"), unavailable("target_hardware_telemetry", "record")],
         "attempt": 1,
-        "extensions": {"agentos": {"execution_scope": "contract_verification_only", "provider_calls": 0, "external_writes": 0, "summary": "No target execution, task evaluation, deployment, or performance measurement occurred."}},
+        "extensions": {"agentos": {"execution_scope": "contract_verification_only", "execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "provider_calls": 0, "external_writes": 0, "summary": "No target execution, task evaluation, deployment, or performance measurement occurred."}},
     }
     failed = terminal_status == "failed"
     receipt = {
@@ -122,19 +142,20 @@ def _record_plan_review_contracts(db, run, run_nodes):
         "producer": experiment["producer"], "mission_ref": mission["id"], "plan_ref": plan["id"], "run_refs": [run_id],
         "decision": "hold", "rationale": "Plan contract verifiers failed; human review is required." if failed else "Plan contract review is incomplete or passed; hold pending human review, task evaluation, and supported target telemetry.",
         "gate_status": "failed" if failed else "incomplete", "approvals": [], "claims_allowed": False,
-        "extensions": {"agentos": {"execution_authorized": False, "atlas_promotion_authorized": False}},
+        "extensions": {"agentos": {"execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "execution_authorized": False, "atlas_promotion_authorized": False}},
     }
+    _validate_platform_contract(execution_plan)
     _validate_platform_contract(experiment)
     _validate_platform_contract(receipt)
-    for contract in (experiment, receipt):
+    for contract in (execution_plan, experiment, receipt):
         db.add(PlatformContractRecord(
             id=contract["id"], run_id=run.id, contract_type=contract["contract_type"],
             sha256=_canonical_digest(contract), contract_json=contract,
         ))
     run.events = [*(run.events or []), {
         "event_type": "platform_contracts_recorded",
-        "contract_refs": [run_id, decision_id],
-        "contract_sha256": {run_id: _canonical_digest(experiment), decision_id: _canonical_digest(receipt)},
+        "contract_refs": [execution_id, run_id, decision_id],
+        "contract_sha256": {execution_id: _canonical_digest(execution_plan), run_id: _canonical_digest(experiment), decision_id: _canonical_digest(receipt)},
     }]
     db.commit()
 

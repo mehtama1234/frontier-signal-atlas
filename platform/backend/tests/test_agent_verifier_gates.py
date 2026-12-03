@@ -114,7 +114,19 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client):
     assert budget["max_verifier_steps"] == 5
     assert budget["provider_calls"] == budget["external_writes"] == 0
     contract_records = {c["contract_type"]: c for c in run["platform_contracts"]}
-    assert set(contract_records) == {"ExperimentRun", "DecisionReceipt"}
+    assert set(contract_records) == {"ExecutionPlan", "ExperimentRun", "DecisionReceipt"}
+    execution_plan = contract_records["ExecutionPlan"]["contract"]
+    assert execution_plan["mission_ref"] == contract_records["ExperimentRun"]["contract"]["mission_ref"]
+    assert execution_plan["plan_ref"] == contract_records["ExperimentRun"]["contract"]["plan_ref"]
+    assert execution_plan["scope"] == "contract_verification_only"
+    assert execution_plan["provider_policy"] == "no_provider"
+    assert execution_plan["approval_required"] is True
+    assert execution_plan["execution_authorized"] is False
+    budgets = {item["resource"]: item for item in execution_plan["budgets"]}
+    assert budgets["verifier_steps"]["value"] == 5
+    assert budgets["wall_time"]["value"] == 10
+    assert budgets["provider_calls"]["value"] == budgets["external_writes"]["value"] == 0
+    assert all(item["classification"] == "hard_ceiling" and item["provenance"] == "workflow_policy" for item in budgets.values())
     assert all(len(c["sha256"]) == 64 for c in contract_records.values())
     assert all(c["sha256"] == hashlib.sha256(json.dumps(c["contract"], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest() for c in contract_records.values())
     experiment, receipt = contract_records["ExperimentRun"]["contract"], contract_records["DecisionReceipt"]["contract"]
@@ -123,6 +135,7 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client):
     validator = Draft202012Validator(schema)
     validator.validate(experiment)
     validator.validate(receipt)
+    validator.validate(execution_plan)
     assert experiment["status"] == "passed"
     assert experiment["environment"]["mode"] == "sandbox"
     assert experiment["extensions"]["agentos"]["execution_scope"] == "contract_verification_only"
@@ -192,6 +205,8 @@ def test_roofline_plan_review_budget_and_input_limits(client):
     assert run["nodes"][-1]["status"] == "skipped"
     assert any(event.get("status") == "skipped" for event in run["events"])
     budget_contracts = {c["contract_type"]: c["contract"] for c in run["platform_contracts"]}
+    execution_budgets = {item["resource"]: item for item in budget_contracts["ExecutionPlan"]["budgets"]}
+    assert execution_budgets["verifier_steps"]["value"] == 4
     assert budget_contracts["ExperimentRun"]["status"] == "escalated"
     assert budget_contracts["DecisionReceipt"]["gate_status"] == "incomplete"
 

@@ -7,8 +7,9 @@
 1. **EvidenceBundle** — source identity, revision plus optional `revision_kind` (`git_commit`, `tag`, `content_hash`, `worktree`, or `unknown`), SHA-256, inspection scope, claims, counterevidence, fundamental limits, disproof tests, and review gate. `revision_kind: unknown` must stay explicit when the ingest commit was not retained; the content hash proves byte identity only.
 2. **MissionSpec** — user outcome, supported workload family, evaluation context, evidence links, and explicit constraints.
 3. **PlanBundle** — one or more candidate plans, assumptions, evidence-classified metrics, and verification steps. Keep alternatives visible.
-4. **ExperimentRun** — immutable links to mission and plan, execution mode, budget, verifier results, output hashes, and observations.
-5. **DecisionReceipt** — what was decided, why, which gates and human approvals apply, and which Atlas candidates can be reviewed next. It always sets `claims_allowed` to `false`; a receipt cannot approve research claims.
+4. **ExecutionPlan** — immutable mission/plan digests, selected workflow, scope, provider policy, stop conditions, approval requirement, and per-resource budget limits. Each limit states its unit, scope, hard-ceiling or planning-estimate class, provenance, and enforcement point; a Fabric estimate cannot be relabeled as an enforced ceiling.
+5. **ExperimentRun** — immutable links to mission and plan, execution mode, actual budget use, verifier results, output hashes, and observations.
+6. **DecisionReceipt** — what was decided, why, which gates and human approvals apply, and which Atlas candidates can be reviewed next. It always sets `claims_allowed` to `false`; a receipt cannot approve research claims.
 
 All objects require `contract_type`, exact `contract_version`, stable `id`, UTC `created_at`, and `producer` repository/revision. A change that changes meaning or removes a field requires a new major contract version. Additive optional fields are introduced only in a published minor version. Consumers must reject unsupported major/minor versions. Patch releases may clarify or correct validation without changing the accepted data model. Experimental application data belongs under a namespaced `extensions` key.
 

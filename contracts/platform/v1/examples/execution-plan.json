@@ -1,0 +1,25 @@
+{
+  "contract_type": "ExecutionPlan",
+  "contract_version": "1.0.0",
+  "id": "fixture:execution-plan:one",
+  "created_at": "2026-12-03T00:00:00Z",
+  "producer": {"system": "agentos", "version": "fixture-1", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": "fixture-revision"},
+  "mission_ref": "fixture:mission:one",
+  "mission_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "plan_ref": "fixture:plan:one",
+  "plan_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "workflow_id": "roofline-plan-review",
+  "workflow_revision": "1.0.0",
+  "scope": "contract_verification_only",
+  "budgets": [
+    {"resource": "input_size", "unit": "bytes", "value": 1048576, "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
+    {"resource": "verifier_steps", "unit": "steps", "value": 5, "scope": "per_advance", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
+    {"resource": "wall_time", "unit": "seconds", "value": 10, "scope": "per_advance", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
+    {"resource": "provider_calls", "unit": "calls", "value": 0, "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
+    {"resource": "external_writes", "unit": "writes", "value": 0, "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"}
+  ],
+  "stop_conditions": ["Any verifier fails or escalates.", "Any configured hard ceiling is exhausted.", "A human decision is required before any execution or Atlas promotion."],
+  "provider_policy": "no_provider",
+  "approval_required": true,
+  "execution_authorized": false
+}

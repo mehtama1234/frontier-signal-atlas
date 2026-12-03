@@ -19,7 +19,7 @@ def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> Non
     fixtures = sorted((CONTRACTS / "examples").glob("*.json"))
     documents = [json.loads(path.read_text(encoding="utf-8")) for path in fixtures]
     assert {document["contract_type"] for document in documents} == {
-        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt"
+        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan"
     }
     for document in documents:
         VALIDATOR.validate(document)
@@ -80,3 +80,26 @@ def test_proceed_receipt_requires_human_approval_and_cannot_publish_claim() -> N
     receipt["claims_allowed"] = True
     with pytest.raises(ValidationError):
         VALIDATOR.validate(receipt)
+
+
+def test_execution_plan_keeps_estimates_distinct_from_hard_ceilings() -> None:
+    plan = json.loads((CONTRACTS / "examples" / "execution-plan.json").read_text())
+    planning_estimate = {
+        "resource": "provider_calls",
+        "unit": "calls",
+        "value": 12,
+        "scope": "per_run",
+        "classification": "planning_estimate",
+        "provenance": "fabric_estimate",
+        "enforcement_point": "adapter",
+    }
+    plan["scope"] = "sandbox_experiment"
+    plan["provider_policy"] = "approved_provider"
+    plan["approval_required"] = True
+    plan["execution_authorized"] = False
+    plan["budgets"].append(planning_estimate)
+    VALIDATOR.validate(plan)
+
+    planning_estimate["classification"] = "hard_ceiling"
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(plan)
