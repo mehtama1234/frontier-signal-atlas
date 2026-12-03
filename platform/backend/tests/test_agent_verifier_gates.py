@@ -94,7 +94,9 @@ def test_failed_verifier_exhausts_local_retries(client, monkeypatch):
     assert state["nodes"][1]["retries"] == 1
 
 
-def test_roofline_plan_review_runs_independent_bounded_verifiers(client):
+def test_roofline_plan_review_runs_independent_bounded_verifiers(client, monkeypatch):
+    pinned_build_revision = "b" * 40
+    monkeypatch.setenv("ATLASOS_BUILD_REVISION", pinned_build_revision)
     payload = _roofline_plan_input()
     response = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "roofline-plan-review", "input_contract": payload,
@@ -116,6 +118,10 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client):
     contract_records = {c["contract_type"]: c for c in run["platform_contracts"]}
     assert set(contract_records) == {"ExecutionPlan", "ExperimentRun", "DecisionReceipt"}
     execution_plan = contract_records["ExecutionPlan"]["contract"]
+    producer_revisions = {record["contract"]["producer"]["revision"] for record in contract_records.values()}
+    assert len(producer_revisions) == 1
+    producer_revision = producer_revisions.pop()
+    assert producer_revision == pinned_build_revision
     assert execution_plan["mission_ref"] == contract_records["ExperimentRun"]["contract"]["mission_ref"]
     assert execution_plan["plan_ref"] == contract_records["ExperimentRun"]["contract"]["plan_ref"]
     assert execution_plan["scope"] == "contract_verification_only"
@@ -142,6 +148,14 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client):
     assert all(o["evidence_class"] == "unavailable" and o["value"] is None for o in experiment["observations"])
     assert receipt["decision"] == "hold" and receipt["gate_status"] == "incomplete"
     assert receipt["claims_allowed"] is False and receipt["approvals"] == []
+
+
+def test_agentos_build_revision_uses_pinned_build_commit(monkeypatch):
+    from app.services.agent_dag import _producer_revision
+
+    pinned = "a" * 40
+    monkeypatch.setenv("ATLASOS_BUILD_REVISION", pinned)
+    assert _producer_revision() == pinned
 
 
 def test_roofline_plan_review_replay_uses_frozen_inputs_and_preserves_history(client):

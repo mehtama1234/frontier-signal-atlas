@@ -1,5 +1,6 @@
 import ast
 import json
+import os
 from datetime import datetime, timezone
 from functools import lru_cache
 import hashlib
@@ -80,6 +81,35 @@ def _canonical_digest(value: dict) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def _producer_revision() -> str:
+    """Return a pinned build commit, or explicitly mark local/unknown provenance."""
+    configured = os.environ.get("ATLASOS_BUILD_REVISION", "").strip().lower()
+    if len(configured) in {40, 64} and all(char in "0123456789abcdef" for char in configured):
+        return configured
+    try:
+        revision = subprocess.run(
+            ["git", "rev-parse", "--verify", "HEAD^{commit}"],
+            cwd=Path(__file__).resolve().parents[4],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=2,
+        ).stdout.strip().lower()
+        if len(revision) not in {40, 64} or any(char not in "0123456789abcdef" for char in revision):
+            return "unknown"
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=all"],
+            cwd=Path(__file__).resolve().parents[4],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=2,
+        ).stdout.strip()
+        return f"worktree:{revision}" if dirty else revision
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
 def _record_plan_review_contracts(db, run, run_nodes):
     """Append shared contracts once imported MissionSpec and PlanBundle are valid."""
     if any(e.get("event_type") == "platform_contracts_recorded" for e in (run.events or [])):
@@ -97,9 +127,14 @@ def _record_plan_review_contracts(db, run, run_nodes):
     decision_id = f"agentos:decision:{run.id}"
     budget_event = next((e for e in (run.events or []) if e.get("event_type") == "budget_configured"), {})
     configured = budget_event.get("budget", {})
+    producer = {
+        "system": "agentos", "version": "1.0.0",
+        "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+        "revision": _producer_revision(),
+    }
     execution_plan = {
         "contract_type": "ExecutionPlan", "contract_version": "1.0.0", "id": execution_id, "created_at": created_at,
-        "producer": {"system": "agentos", "version": "1.0.0", "repository": "frontier-signal-atlas", "revision": "unknown"},
+        "producer": producer,
         "mission_ref": mission["id"], "mission_sha256": _canonical_digest(mission),
         "plan_ref": plan["id"], "plan_sha256": _canonical_digest(plan),
         "workflow_id": "roofline-plan-review", "workflow_revision": "1.0.0",
@@ -127,7 +162,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
     unavailable = lambda metric, unit: {"metric": metric, "unit": unit, "availability": "unavailable", "value": None, "unavailable_reason": "AgentOS reviewed contracts and policy only; no task evaluation or target telemetry was run.", "evidence_class": "unavailable"}
     experiment = {
         "contract_type": "ExperimentRun", "contract_version": "1.0.0", "id": run_id, "created_at": created_at,
-        "producer": {"system": "agentos", "version": "1.0.0", "repository": "frontier-signal-atlas", "revision": "unknown"},
+        "producer": producer,
         "mission_ref": mission["id"], "plan_ref": plan["id"], "status": terminal_status,
         "environment": {"mode": "sandbox", "host": None},
         "budgets": {"wall_time_seconds": max(0.001, time.monotonic() - getattr(run, "_platform_started_monotonic", time.monotonic())), "tokens": 0, "tool_calls": 0, "cost_usd": 0},
@@ -139,7 +174,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
     failed = terminal_status == "failed"
     receipt = {
         "contract_type": "DecisionReceipt", "contract_version": "1.0.0", "id": decision_id, "created_at": created_at,
-        "producer": experiment["producer"], "mission_ref": mission["id"], "plan_ref": plan["id"], "run_refs": [run_id],
+        "producer": producer, "mission_ref": mission["id"], "plan_ref": plan["id"], "run_refs": [run_id],
         "decision": "hold", "rationale": "Plan contract verifiers failed; human review is required." if failed else "Plan contract review is incomplete or passed; hold pending human review, task evaluation, and supported target telemetry.",
         "gate_status": "failed" if failed else "incomplete", "approvals": [], "claims_allowed": False,
         "extensions": {"agentos": {"execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "execution_authorized": False, "atlas_promotion_authorized": False}},
