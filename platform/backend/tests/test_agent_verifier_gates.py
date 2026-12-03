@@ -131,6 +131,39 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client):
     assert receipt["claims_allowed"] is False and receipt["approvals"] == []
 
 
+def test_roofline_plan_review_replay_uses_frozen_inputs_and_preserves_history(client):
+    path = "/api/v1/departments/runs"
+    created = client.post(path, json={
+        "blueprint_id": "roofline-plan-review", "input_contract": _roofline_plan_input(),
+    })
+    original_id = created.json()["id"]
+    original = client.get(f"{path}/{original_id}").json()
+    original_events = copy.deepcopy(original["events"])
+    original_summary = original["nodes"][-1]["output_json"]
+
+    replay = client.post(f"{path}/{original_id}/replay")
+    assert replay.status_code == 201, replay.text
+    replay_id = replay.json()["id"]
+    repeated = client.get(f"{path}/{replay_id}").json()
+    assert repeated["status"] == "completed"
+    replay_link = next(event for event in repeated["events"] if event.get("event_type") == "replay_of")
+    assert replay_link["source_run_id"] == original_id
+    assert replay_link["input_sha256"] == replay.json()["input_sha256"]
+    assert repeated["nodes"][-1]["output_json"] == original_summary
+    assert client.get(f"{path}/{original_id}").json()["events"] == original_events
+    assert replay.json()["input_sha256"] == client.post(f"{path}/{original_id}/replay").json()["input_sha256"]
+
+
+def test_roofline_plan_review_replay_requires_validated_input_snapshot(client):
+    payload = _roofline_plan_input()
+    payload["mission_spec"]["contract_type"] = "PlanBundle"
+    created = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review", "input_contract": payload,
+    })
+    original_id = created.json()["id"]
+    assert client.post(f"/api/v1/departments/runs/{original_id}/replay").status_code == 409
+
+
 def test_roofline_plan_review_rejects_digest_mismatch_and_records_failure(client):
     payload = _roofline_plan_input()
     payload["plan_bundle"]["extensions"]["rooflineos"]["evidence_bundle_sha256"]["fixture:evidence:one"] = "0" * 64

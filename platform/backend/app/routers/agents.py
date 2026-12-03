@@ -213,6 +213,52 @@ def detail(id: str, db=Depends(session)):
     }
 
 
+@router.post("/runs/{id}/replay", status_code=201)
+def replay_plan_review(id: str, tasks: BackgroundTasks, db=Depends(session)):
+    original = db.get(DepartmentRun, id)
+    if not original:
+        raise HTTPException(404, "Unknown run")
+    if original.blueprint_id != "roofline-plan-review":
+        raise HTTPException(409, "Replay is currently supported only for local roofline-plan-review runs")
+    imported = next(
+        (node for node in nodes(db, id) if node.role == "import_plan" and node.status == "passed"),
+        None,
+    )
+    if imported is None:
+        raise HTTPException(409, "Run has no validated MissionSpec, EvidenceBundle, and PlanBundle snapshot to replay")
+    saved = imported.output_json
+    input_contract = {
+        "mission_spec": saved["mission_spec"],
+        "evidence_bundles": saved["evidence_bundles"],
+        "plan_bundle": saved["plan_bundle"],
+    }
+    canonical = json.dumps(input_contract, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    input_sha256 = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    original_budget = next(
+        (event.get("budget", {}) for event in (original.events or []) if event.get("event_type") == "budget_configured"),
+        {},
+    )
+    result = launch(
+        Launch(
+            blueprint_id="roofline-plan-review",
+            router_mode="local_replay",
+            input_contract=input_contract,
+            max_verifier_steps=original_budget.get("max_verifier_steps", 5),
+        ),
+        tasks,
+        db,
+    )
+    replayed = db.get(DepartmentRun, result["id"])
+    replayed.events = [*(replayed.events or []), {
+        "event_type": "replay_of",
+        "source_run_id": original.id,
+        "input_sha256": input_sha256,
+        "source_artifact_refs": [saved["mission_spec"]["id"], saved["plan_bundle"]["id"], *[bundle["id"] for bundle in saved["evidence_bundles"]]],
+    }]
+    db.commit()
+    return {**result, "replay_of": original.id, "input_sha256": input_sha256}
+
+
 @router.post("/runs/{id}/gates/{node_id}/approve")
 def approve(id: str, node_id: str, tasks: BackgroundTasks, db=Depends(session)):
     key = node_id if node_id.startswith(id + ":") else id + ":" + node_id
