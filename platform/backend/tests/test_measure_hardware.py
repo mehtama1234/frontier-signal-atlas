@@ -49,13 +49,28 @@ def test_hardware_harness_records_raw_provenance_without_claiming_hardware(
         ],
     )
 
-    assert _module().main() == 0
+    module = _module()
+    assert module.main() == 0
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     measurements = json.loads((output / "measurements.json").read_text(encoding="utf-8"))
     assert manifest["evidence_class"] == "unknown"
+    assert manifest["runtime"]["source_code"]["script_sha256"]
+    assert manifest["runtime"]["source_code"]["status"] == "ok"
     assert len(manifest["models"]["target"]["sha256"]) == 64
     assert measurements["summary"]["baseline"]["quality_passes"] == 2
     assert measurements["summary"]["speculative"]["successes"] == 2
     for run in measurements["runs"]:
         assert len(run["stdout_sha256"]) == 64
         assert (output / run["stdout_path"]).is_file()
+    artifact_index = json.loads((output / "artifact-index.json").read_text(encoding="utf-8"))
+    assert artifact_index["manifest_run_id"] == manifest["run_id"]
+    for relative_path, artifact in artifact_index["artifacts"].items():
+        assert module.sha256_file(output / relative_path) == artifact["sha256"]
+
+
+def test_hardware_classification_requires_clean_revision_pinned_code():
+    classify = _module().classify_evidence
+    assert classify("physical", True) == "hardware_measurement"
+    assert classify("physical", False) == "unknown"
+    assert classify("physical", None) == "unknown"
+    assert classify("virtual", True) == "unknown"

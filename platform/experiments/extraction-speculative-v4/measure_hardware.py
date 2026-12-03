@@ -56,6 +56,50 @@ def gpu_inventory() -> dict:
         return {"tool": binary, "devices": [], "status": f"error:{type(exc).__name__}"}
 
 
+def repository_provenance(script_path: Path) -> dict:
+    """Capture the code revision before creating run outputs in the worktree."""
+    result = {
+        "script_sha256": sha256_file(script_path),
+        "repository_root": None,
+        "repository_revision": None,
+        "repository_clean": None,
+        "tracked_diff_sha256": None,
+        "status": "unavailable",
+    }
+    try:
+        root = subprocess.run(
+            ["git", "-C", str(script_path.parent), "rev-parse", "--show-toplevel"],
+            capture_output=True, text=True, check=True, timeout=5,
+        ).stdout.strip()
+        revision = subprocess.run(
+            ["git", "-C", root, "rev-parse", "HEAD"],
+            capture_output=True, text=True, check=True, timeout=5,
+        ).stdout.strip()
+        status = subprocess.run(
+            ["git", "-C", root, "status", "--porcelain"],
+            capture_output=True, text=True, check=True, timeout=5,
+        ).stdout
+        diff = subprocess.run(
+            ["git", "-C", root, "diff", "HEAD", "--binary"],
+            capture_output=True, check=True, timeout=10,
+        ).stdout
+        result.update({
+            "repository_root": root,
+            "repository_revision": revision,
+            "repository_clean": not status.strip(),
+            "tracked_diff_sha256": hashlib.sha256(diff).hexdigest(),
+            "status": "ok",
+        })
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return result
+
+
+def classify_evidence(host_attestation: str, repository_clean: bool | None) -> str:
+    # A typed host attestation alone cannot establish which code was measured.
+    return "hardware_measurement" if host_attestation == "physical" and repository_clean is True else "unknown"
+
+
 def run_once(condition: str, argv: list[str], index: int, phase: str,
              output_dir: Path, prompt: str, expected: str | None, timeout_s: int) -> dict:
     raw_dir = output_dir / "raw"
@@ -132,6 +176,7 @@ def main() -> int:
     baseline_bin, candidate_bin = shutil.which(args.llama_cli), shutil.which(args.llama_speculative)
     if not baseline_bin or not candidate_bin:
         parser.error("both llama-cli and llama-speculative binaries must be installed")
+    code_provenance = repository_provenance(Path(__file__).resolve())
     prompt = prompt_path.read_text(encoding="utf-8")
     candidate_argv = [candidate_bin, "-m", str(target), "-md", str(draft),
                       "--draft-max", str(args.draft_max), "--draft-p-min", str(args.draft_p_min),
@@ -153,24 +198,24 @@ def main() -> int:
         for condition in order:
             runs.append(run_once(condition, commands[condition], i + 1, "measured", output_dir,
                                  prompt, args.expected_output, args.timeout))
-    revision = None
-    try:
-        revision = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
-                                  text=True, check=True, timeout=5).stdout.strip()
-    except (OSError, subprocess.SubprocessError):
-        pass
     binary_paths = {"llama_cli": Path(baseline_bin), "llama_speculative": Path(candidate_bin)}
+    evidence_class = classify_evidence(args.host_kind, code_provenance["repository_clean"])
     manifest = {
         "schema_version": "signal-desk-hardware-run-v1",
         "run_id": str(uuid4()),
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
-        "evidence_class": "hardware_measurement" if args.host_kind == "physical" else "unknown",
+        "evidence_class": evidence_class,
         "host_attestation": args.host_kind,
+        "evidence_classification_reason": (
+            "physical host attested and source worktree clean"
+            if evidence_class == "hardware_measurement"
+            else "requires both a physical host attestation and a clean, revision-pinned source worktree"
+        ),
         "host": {"hostname": platform.node(), "platform": platform.platform(),
                  "machine": platform.machine(), "processor": platform.processor(),
                  "cpu_count": os.cpu_count(), "gpu_inventory": gpu_inventory()},
         "runtime": {
-            "repository_revision": revision,
+            "source_code": code_provenance,
             "llama_cpp": {name: {"path": str(path), "version": command_version(str(path)),
                                   "sha256": sha256_file(path)} for name, path in binary_paths.items()},
         },
@@ -208,7 +253,25 @@ def main() -> int:
         json.dumps({"manifest_run_id": manifest["run_id"], "summary": summary, "runs": runs}, indent=2) + "\n",
         encoding="utf-8",
     )
+    artifact_paths = [output_dir / "manifest.json", output_dir / "measurements.json"]
+    artifact_paths.extend(sorted((output_dir / "raw").glob("*")))
+    artifact_index = {
+        "schema_version": "signal-desk-artifact-index-v1",
+        "manifest_run_id": manifest["run_id"],
+        "evidence_class": evidence_class,
+        "artifacts": {
+            str(path.relative_to(output_dir)): {
+                "sha256": sha256_file(path),
+                "bytes": path.stat().st_size,
+            }
+            for path in artifact_paths
+        },
+    }
+    (output_dir / "artifact-index.json").write_text(
+        json.dumps(artifact_index, indent=2) + "\n", encoding="utf-8"
+    )
     print(json.dumps({"output_dir": str(output_dir), "evidence_class": manifest["evidence_class"],
+                      "artifact_index": str(output_dir / "artifact-index.json"),
                       "summary": summary}, indent=2))
     runs_complete = all(v["successes"] == args.repeats for v in summary.values())
     quality_complete = (
