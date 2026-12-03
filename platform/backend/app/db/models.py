@@ -71,6 +71,23 @@ class WatchlistSignal(Base):
     status: Mapped[str] = mapped_column(default="watch")
 
 
+class WatchlistObservationRecord(Base):
+    """Append-only operator observation; it never promotes a signal on write."""
+    __tablename__ = "watchlist_observations"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    signal_id: Mapped[str] = mapped_column(ForeignKey("watchlist_signals.id"), index=True)
+    proposed_status: Mapped[str]
+    observed_value: Mapped[float]
+    unit: Mapped[str]
+    evidence: Mapped[str] = mapped_column(Text)
+    evaluator: Mapped[str | None]
+    source_url: Mapped[str | None] = mapped_column(Text)
+    notes: Mapped[str | None] = mapped_column(Text)
+    review_status: Mapped[str] = mapped_column(default="candidate_unverified")
+    evidence_class: Mapped[str] = mapped_column(default="operator_supplied")
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
 class LabDefinition(Base):
     __tablename__ = "lab_definitions"
     id: Mapped[str] = mapped_column(primary_key=True)
@@ -116,6 +133,16 @@ def _reject_platform_contract_update(_mapper, _connection, _target):
 @event.listens_for(PlatformContractRecord, "before_delete")
 def _reject_platform_contract_delete(_mapper, _connection, _target):
     raise ValueError("Platform contract records are append-only")
+
+
+@event.listens_for(WatchlistObservationRecord, "before_update")
+def _reject_watchlist_observation_update(_mapper, _connection, _target):
+    raise ValueError("Watchlist observations are append-only")
+
+
+@event.listens_for(WatchlistObservationRecord, "before_delete")
+def _reject_watchlist_observation_delete(_mapper, _connection, _target):
+    raise ValueError("Watchlist observations are append-only")
 
 
 class WorkNodeRecord(Base):

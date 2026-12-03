@@ -48,11 +48,27 @@ type EvalResult = Row & {
   evaluation?: {
     signal_id: string;
     previous_status: string;
-    status: string;
-    observed_metric: string;
+    proposed_status: string;
+    review_status: string;
+    observed_value: number;
+    unit: string;
     evidence: string;
-    evaluated_at: string;
+    source_url: string;
+    evaluator: string;
+    created_at: string;
   };
+};
+type WatchlistObservation = {
+  id: string;
+  signal_id: string;
+  proposed_status: string;
+  observed_value: number;
+  unit: string;
+  evidence: string;
+  evaluator: string | null;
+  source_url: string | null;
+  review_status: string;
+  created_at: string;
 };
 function Fields({ items }: { items: [string, string | undefined][] }) {
   return (
@@ -300,8 +316,12 @@ export default function Atlas() {
       "watching" | "confirmed" | "falsified" | "inconclusive"
     >("watching"),
     [observedMetric, setObservedMetric] = useState(""),
+    [observedUnit, setObservedUnit] = useState(""),
     [evidence, setEvidence] = useState(""),
+    [sourceUrl, setSourceUrl] = useState(""),
+    [evaluator, setEvaluator] = useState(""),
     [evalBusy, setEvalBusy] = useState(false),
+    [observationRevision, setObservationRevision] = useState(0),
     [lastEval, setLastEval] = useState<EvalResult["evaluation"] | null>(null),
     [reviewThemeId, setReviewThemeId] = useState("");
   const all = useData<Theme[]>("/atlas/themes"),
@@ -317,6 +337,14 @@ export default function Atlas() {
     );
   const displayRows =
     tab === "watchlist" && watchlistOverride ? watchlistOverride : rows.data;
+  const selectedSignalId = evalSignalId || displayRows?.[0]?.id || "";
+  const observationParams = new URLSearchParams({
+    refresh: String(observationRevision),
+  });
+  if (selectedSignalId) observationParams.set("signal_id", selectedSignalId);
+  const observations = useData<WatchlistObservation[]>(
+    "/atlas/watchlist/observations?" + observationParams,
+  );
   const names = [
     "Themes & 3-lens matrix",
     "Paper findings",
@@ -395,11 +423,35 @@ export default function Atlas() {
             <h2>Watchlist signal evaluator</h2>
             {lastEval && (
               <span className="tag">
-                {lastEval.signal_id}: {words(lastEval.previous_status)} →{" "}
-                {words(lastEval.status)}
+                {lastEval.signal_id}: candidate {words(lastEval.proposed_status)} ·{" "}
+                {words(lastEval.review_status)}
               </span>
             )}
           </div>
+          {tab === "watchlist" && (observations.data || []).length > 0 && (
+            <section aria-label="Recent candidate observations">
+              <h3>Recent candidate observations</h3>
+              {(observations.data || []).map((observation) => (
+                <div className="card" key={observation.id}>
+                  <strong>Candidate {words(observation.proposed_status)}</strong>{" "}
+                  <span className="tag">{words(observation.review_status)}</span>
+                  <Fields
+                    items={[
+                      ["Observed value", `${observation.observed_value} ${observation.unit}`],
+                      ["Evidence note", observation.evidence],
+                      ["Evaluator", observation.evaluator || "operator supplied"],
+                      ["Recorded at", observation.created_at],
+                    ]}
+                  />
+                  {observation.source_url && (
+                    <a href={observation.source_url} target="_blank" rel="noreferrer">
+                      Open evidence source ↗
+                    </a>
+                  )}
+                </div>
+              ))}
+            </section>
+          )}
           <form
             onSubmit={async (ev) => {
               ev.preventDefault();
@@ -408,11 +460,14 @@ export default function Atlas() {
               setEvalBusy(true);
               F("");
               try {
-                await request<EvalResult>("/atlas/watchlist/evaluate", "POST", {
+                const result = await request<EvalResult>("/atlas/watchlist/evaluate", "POST", {
                   signal_id: targetId,
                   status: evalStatus,
-                  observed_metric: observedMetric,
+                  observed_value: Number(observedMetric),
+                  unit: observedUnit,
                   evidence,
+                  source_url: sourceUrl,
+                  evaluator,
                 });
                 const refreshed = await request<Row[]>("/atlas/watchlist");
                 setWatchlistOverride(refreshed);
@@ -421,17 +476,13 @@ export default function Atlas() {
                   delete next[targetId];
                   return next;
                 });
-                setLastEval({
-                  signal_id: targetId,
-                  previous_status:
-                    displayRows?.find((r) => r.id === targetId)?.status || "",
-                  status: evalStatus,
-                  observed_metric: observedMetric,
-                  evidence,
-                  evaluated_at: new Date().toISOString(),
-                });
+                setLastEval(result.evaluation || null);
+                setObservationRevision((revision) => revision + 1);
                 setObservedMetric("");
+                setObservedUnit("");
                 setEvidence("");
+                setSourceUrl("");
+                setEvaluator("");
               } catch (e) {
                 F(String(e));
               } finally {
@@ -456,7 +507,7 @@ export default function Atlas() {
                   </select>
                 </label>
                 <label>
-                  Evaluation status
+                  Proposed outcome
                   <select
                     aria-label="Evaluation status"
                     value={evalStatus}
@@ -487,30 +538,69 @@ export default function Atlas() {
               </div>
               <div>
                 <label>
-                  Observed metric
+                  Observed value
                   <input
-                    aria-label="Observed metric"
+                    aria-label="Observed value"
+                    required
+                    type="number"
+                    step="any"
                     placeholder="e.g. 2.77 tok/step, 14.2% pass rate"
                     value={observedMetric}
                     onChange={(e) => setObservedMetric(e.target.value)}
                   />
                 </label>
                 <label>
+                  Unit
+                  <input
+                    aria-label="Observed unit"
+                    required
+                    placeholder="e.g. tok/step, %, ms"
+                    value={observedUnit}
+                    onChange={(e) => setObservedUnit(e.target.value)}
+                  />
+                </label>
+                <label>
                   Evidence / citation
                   <input
                     aria-label="Evidence"
+                    required
                     placeholder="Source URL, run ID, or measurement note"
                     value={evidence}
                     onChange={(e) => setEvidence(e.target.value)}
                   />
                 </label>
+                <label>
+                  Evidence source URL
+                  <input
+                    aria-label="Evidence source URL"
+                    type="url"
+                    required
+                    placeholder="https://…"
+                    value={sourceUrl}
+                    onChange={(e) => setSourceUrl(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Evaluator name (operator supplied)
+                  <input
+                    aria-label="Evaluator name"
+                    required
+                    value={evaluator}
+                    onChange={(e) => setEvaluator(e.target.value)}
+                  />
+                </label>
               </div>
             </div>
+            <p className="muted">
+              This stores an operator-supplied candidate observation. It does not
+              change the signal’s published status; a reviewed promotion path is
+              not yet available.
+            </p>
             <button
               className="primary"
               disabled={evalBusy || !(evalSignalId || displayRows?.[0]?.id)}
             >
-              {evalBusy ? "Evaluating…" : "Evaluate signal"}
+              {evalBusy ? "Recording…" : "Record candidate observation"}
             </button>
           </form>
         </section>
@@ -596,16 +686,12 @@ export default function Atlas() {
                         }
                       }}
                     >
-                      {[
-                        "watch",
-                        "on_track",
-                        "bull_confirmed",
-                        "bear_disproved",
-                        "watching",
-                        "confirmed",
-                        "falsified",
-                        "inconclusive",
-                      ].map((v) => (
+                      {!(["watch", "on_track"] as string[]).includes(r.status) && (
+                        <option value={r.status} disabled>
+                          {words(r.status)} · legacy state
+                        </option>
+                      )}
+                      {["watch", "on_track"].map((v) => (
                         <option key={v} value={v}>
                           {words(v)}
                         </option>

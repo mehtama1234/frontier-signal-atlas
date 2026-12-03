@@ -16,6 +16,7 @@ from ..db.models import (
     PaperFinding,
     RepoSource,
     ThemeRecord,
+    WatchlistObservationRecord,
     WatchlistSignal,
 )
 from ..db.session import ROOT, session
@@ -195,27 +196,74 @@ def update(id: str, body: Update, db=Depends(session)):
     return record(signal)
 
 
+def _serialize_watchlist_observation(row: WatchlistObservationRecord) -> dict:
+    return {
+        "id": row.id,
+        "signal_id": row.signal_id,
+        "proposed_status": row.proposed_status,
+        "observed_value": row.observed_value,
+        "unit": row.unit,
+        "observed_metric": f"{row.observed_value:g} {row.unit}",
+        "evidence": row.evidence,
+        "evaluator": row.evaluator,
+        "source_url": row.source_url,
+        "notes": row.notes,
+        "review_status": row.review_status,
+        "evidence_class": row.evidence_class,
+        "created_at": row.created_at.isoformat() if row.created_at else None,
+    }
+
+
+@router.get("/watchlist/{id}/observations")
+def list_watchlist_observations(id: str, db=Depends(session)):
+    if not db.get(WatchlistSignal, id):
+        raise HTTPException(404, "Unknown signal")
+    query = (
+        select(WatchlistObservationRecord)
+        .where(WatchlistObservationRecord.signal_id == id)
+        .order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc())
+    )
+    return [_serialize_watchlist_observation(row) for row in db.scalars(query)]
+
+
+@router.get("/watchlist/observations")
+def list_recent_watchlist_observations(signal_id: str | None = None, db=Depends(session)):
+    query = select(WatchlistObservationRecord)
+    if signal_id is not None:
+        if not db.get(WatchlistSignal, signal_id):
+            raise HTTPException(404, "Unknown signal")
+        query = query.where(WatchlistObservationRecord.signal_id == signal_id)
+    query = query.order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc()).limit(100)
+    return [_serialize_watchlist_observation(row) for row in db.scalars(query)]
+
+
 @router.post("/watchlist/evaluate")
 def evaluate_watchlist(body: WatchlistEvaluate, db=Depends(session)):
     signal = db.get(WatchlistSignal, body.signal_id)
     if not signal:
         raise HTTPException(404, "Unknown signal")
     previous_status = signal.status
-    signal.status = body.status
+    observation = WatchlistObservationRecord(
+        id=f"obs-{uuid4().hex}",
+        signal_id=signal.id,
+        proposed_status=body.status,
+        observed_value=body.observed_value,
+        unit=body.unit,
+        evidence=body.evidence,
+        evaluator=body.evaluator,
+        source_url=str(body.source_url),
+        notes=body.notes,
+        review_status="candidate_unverified",
+        evidence_class="operator_supplied",
+    )
+    db.add(observation)
     db.commit()
-    db.refresh(signal)
+    db.refresh(observation)
     return {
         **record(signal),
         "evaluation": {
-            "signal_id": signal.id,
+            **_serialize_watchlist_observation(observation),
             "previous_status": previous_status,
-            "status": signal.status,
-            "observed_metric": body.observed_metric,
-            "evidence": body.evidence,
-            "evaluator": body.evaluator,
-            "source_url": body.source_url,
-            "notes": body.notes,
-            "evaluated_at": datetime.now(timezone.utc).isoformat(),
         },
     }
 

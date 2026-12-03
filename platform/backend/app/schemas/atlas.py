@@ -1,19 +1,20 @@
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, HttpUrl
 
 
 class Update(BaseModel):
-    status: Literal["on_track", "watch", "bull_confirmed", "bear_disproved"]
+    status: Literal["on_track", "watch"]
 
 
 class WatchlistEvaluate(BaseModel):
     signal_id: str
     status: Literal["watching", "confirmed", "falsified", "inconclusive"]
-    observed_metric: str = ""
-    evidence: str = ""
-    evaluator: str | None = None
-    source_url: str | None = None
+    observed_value: float = Field(allow_inf_nan=False)
+    unit: str = Field(min_length=1, max_length=80)
+    evidence: str = Field(min_length=1, max_length=4000)
+    evaluator: str = Field(min_length=1, max_length=200)
+    source_url: HttpUrl
     notes: str | None = None
 
 

@@ -95,24 +95,30 @@ def test_watchlist_seeding_and_evaluate(client, tmp_path):
     assert watchlist["TEST-SIG-01"]["status"] == "watch"
     assert watchlist["TEST-SIG-03"]["theme_slug"] == "synthetic-theme-2"
 
-    # Evaluate TEST-SIG-01 -> confirmed
+    # Evaluation records an operator-supplied candidate without promoting the signal.
     res_confirmed = client.post(
         "/api/v1/atlas/watchlist/evaluate",
         json={
             "signal_id": "TEST-SIG-01",
             "status": "confirmed",
-            "observed_metric": "240 units/s",
+            "observed_value": 240,
+            "unit": "units/s",
             "evidence": "Q1 benchmark report exceeded >= 200 units/s threshold",
             "evaluator": "atlas-ci",
+            "source_url": "https://example.test/benchmark/q1",
         },
     )
     assert res_confirmed.status_code == 200
     body_confirmed = res_confirmed.json()
-    assert body_confirmed["status"] == "confirmed"
+    assert body_confirmed["status"] == "watch"
     assert body_confirmed["evaluation"]["previous_status"] == "watch"
-    assert body_confirmed["evaluation"]["status"] == "confirmed"
+    assert body_confirmed["evaluation"]["proposed_status"] == "confirmed"
+    assert body_confirmed["evaluation"]["review_status"] == "candidate_unverified"
+    assert body_confirmed["evaluation"]["evidence_class"] == "operator_supplied"
     assert body_confirmed["evaluation"]["observed_metric"] == "240 units/s"
-    assert "evaluated_at" in body_confirmed["evaluation"]
+    assert "created_at" in body_confirmed["evaluation"]
+    assert client.get("/api/v1/atlas/watchlist/TEST-SIG-01/observations").json()[0]["source_url"] == "https://example.test/benchmark/q1"
+    assert client.get("/api/v1/atlas/watchlist/observations?signal_id=TEST-SIG-01").json()[0]["review_status"] == "candidate_unverified"
 
     # Evaluate TEST-SIG-02 -> falsified
     res_falsified = client.post(
@@ -120,14 +126,18 @@ def test_watchlist_seeding_and_evaluate(client, tmp_path):
         json={
             "signal_id": "TEST-SIG-02",
             "status": "falsified",
-            "observed_metric": "12.4%",
+            "observed_value": 12.4,
+            "unit": "%",
             "evidence": "Error rate rose above 10.0% bear threshold",
+            "evaluator": "operator-2",
+            "source_url": "https://example.test/error-report",
         },
     )
     assert res_falsified.status_code == 200
     body_falsified = res_falsified.json()
-    assert body_falsified["status"] == "falsified"
-    assert body_falsified["evaluation"]["status"] == "falsified"
+    assert body_falsified["status"] == "watch"
+    assert body_falsified["evaluation"]["proposed_status"] == "falsified"
+    assert body_falsified["evaluation"]["review_status"] == "candidate_unverified"
 
     # Evaluate TEST-SIG-03 -> watching / inconclusive, and invalid -> 422
     assert (
@@ -136,8 +146,11 @@ def test_watchlist_seeding_and_evaluate(client, tmp_path):
             json={
                 "signal_id": "TEST-SIG-03",
                 "status": "inconclusive",
-                "observed_metric": "48ms",
+                "observed_value": 48,
+                "unit": "ms",
                 "evidence": "Within noise band",
+                "evaluator": "operator-3",
+                "source_url": "https://example.test/latency-report",
             },
         ).status_code
         == 200
@@ -153,13 +166,14 @@ def test_watchlist_seeding_and_evaluate(client, tmp_path):
         == 422
     )
 
-    # Reseeding preserves evaluated statuses
+    # Reseeding preserves signal state; observations remain separately available.
     with client.sessions() as db:
         seed_all(db, repos_root)
     after_reseed = {row["id"]: row for row in client.get("/api/v1/atlas/watchlist").json()}
-    assert after_reseed["TEST-SIG-01"]["status"] == "confirmed"
-    assert after_reseed["TEST-SIG-02"]["status"] == "falsified"
-    assert after_reseed["TEST-SIG-03"]["status"] == "inconclusive"
+    assert after_reseed["TEST-SIG-01"]["status"] == "watch"
+    assert after_reseed["TEST-SIG-02"]["status"] == "watch"
+    assert after_reseed["TEST-SIG-03"]["status"] == "watch"
+    assert client.patch("/api/v1/atlas/watchlist/TEST-SIG-01", json={"status": "bull_confirmed"}).status_code == 422
 
 
 def test_watchlist_evaluate_unknown_signal_returns_404(client):
@@ -168,9 +182,43 @@ def test_watchlist_evaluate_unknown_signal_returns_404(client):
         json={
             "signal_id": "UNKNOWN-SIG-999",
             "status": "confirmed",
-            "observed_metric": "N/A",
+            "observed_value": 1.0,
+            "unit": "unit",
             "evidence": "Should not exist",
+            "evaluator": "operator",
+            "source_url": "https://example.test/missing",
         },
     )
     assert res.status_code == 404
     assert res.json()["detail"] == "Unknown signal"
+
+
+def test_watchlist_observations_are_append_only(client, tmp_path):
+    repos_root = tmp_path / "repos"
+    _write_synthetic_watchlist_repos(repos_root)
+    with client.sessions() as db:
+        seed_all(db, repos_root)
+    signal_id = client.get("/api/v1/atlas/watchlist").json()[0]["id"]
+    response = client.post("/api/v1/atlas/watchlist/evaluate", json={
+        "signal_id": signal_id,
+        "status": "confirmed",
+        "observed_value": 1.4,
+        "unit": "units/s",
+        "evidence": "Synthetic fixture observation",
+        "evaluator": "test operator",
+        "source_url": "https://example.test/fixture",
+    })
+    observation_id = response.json()["evaluation"]["id"]
+    from app.db.models import WatchlistObservationRecord
+    with client.sessions() as db:
+        observation = db.get(WatchlistObservationRecord, observation_id)
+        observation.review_status = "accepted"
+        try:
+            db.commit()
+        except ValueError as exc:
+            assert "append-only" in str(exc)
+            db.rollback()
+        else:
+            raise AssertionError("ORM update unexpectedly changed an append-only observation")
+    history = client.get(f"/api/v1/atlas/watchlist/{signal_id}/observations").json()
+    assert history[0]["review_status"] == "candidate_unverified"
