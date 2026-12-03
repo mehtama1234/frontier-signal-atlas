@@ -41,6 +41,40 @@ type SpecSim = {
   effective_tokens_per_sec: number;
   regime: string;
 };
+type PlanCandidate = {
+  precision: string;
+  kv_compression: string;
+  disaggregate: boolean;
+  draft_model: string;
+  kl_beta: number;
+  kl_safe_max_d: number;
+  regime: string;
+  ttft_ms: number;
+  tpot_ms: number;
+  total_ms: number;
+  tokens_per_sec: number;
+  kv_gb_per_step: number;
+  decode_speedup: number;
+  expected_tokens_per_step: number;
+  sla_met: boolean;
+};
+type ClusterPlan = {
+  recommended: PlanCandidate;
+  sla_met: boolean;
+  pareto_frontier: PlanCandidate[];
+  total_candidates_evaluated: number;
+  sla_passing_count: number;
+  kl_safe_max_d: number;
+  agent_os_budget: {
+    max_tokens_per_step: number;
+    rollout_tokens_per_step: number;
+    recommended_draft_model: string;
+    kl_safe_max_d: number;
+    ttft_sla_ms: number;
+    tpot_sla_ms: number;
+    kv_gb_per_step: number;
+  };
+};
 function Range({
   label,
   v,
@@ -177,7 +211,11 @@ export default function Fabric() {
     [acceptanceRate, setAcceptanceRate] = useState(0.7),
     [promptTokens, setPromptTokens] = useState(508),
     [outputTokens, setOutputTokens] = useState(128),
-    [kvPrefixShare, setKvPrefixShare] = useState(0.5);
+    [kvPrefixShare, setKvPrefixShare] = useState(0.5),
+    [ttftSlaMs, setTtftSlaMs] = useState(3000),
+    [tpotSlaMs, setTpotSlaMs] = useState(50),
+    [rlRolloutFraction, setRlRolloutFraction] = useState(0.25),
+    [copiedBudget, setCopiedBudget] = useState(false);
   const roof = useData<Roof>("/fabric/roofline/simulate", {
       batch_size: batch,
       seq_len: seq,
@@ -208,10 +246,20 @@ export default function Fabric() {
       prompt_tokens: promptTokens,
       output_tokens: outputTokens,
       kv_prefix_share: kvPrefixShare,
+    }),
+    plan = useData<ClusterPlan>("/fabric/plan", {
+      seq_len: seq,
+      batch_size: batch,
+      output_tokens: outputTokens,
+      ttft_sla_ms: ttftSlaMs,
+      tpot_sla_ms: tpotSlaMs,
+      rl_rollout_fraction: rlRolloutFraction,
+      reward_noise: noise,
     });
   const r = roof.data;
   const sp = spec.data;
   const spAlt = specAlt.data;
+  const cp = plan.data;
   return (
     <>
       <div className="eyebrow">FabricOS</div>
@@ -431,8 +479,171 @@ export default function Fabric() {
           </div>
         </div>
       </section>
+      <section className="panel">
+        <div className="row">
+          <h2>Unified Pareto Cluster &amp; Serving Planner</h2>
+          <span
+            className="tag"
+            style={{
+              background: cp
+                ? cp.sla_met
+                  ? "rgba(110, 212, 178, 0.18)"
+                  : "rgba(251, 152, 146, 0.18)"
+                : undefined,
+              color: cp ? (cp.sla_met ? "#78e4c1" : "#fb9892") : undefined,
+            }}
+          >
+            {cp ? (cp.sla_met ? "SLA PASS" : "SLA FAIL") : "Calculating"}
+          </span>
+        </div>
+        <div className="columns">
+          <div>
+            <Range
+              label="TTFT SLA (ms)"
+              v={ttftSlaMs}
+              set={setTtftSlaMs}
+              min={50}
+              max={5000}
+              step={50}
+            />
+            <Range
+              label="TPOT SLA (ms)"
+              v={tpotSlaMs}
+              set={setTpotSlaMs}
+              min={1}
+              max={200}
+              step={1}
+            />
+            <Range
+              label="RL rollout fraction"
+              v={rlRolloutFraction}
+              set={setRlRolloutFraction}
+              min={0}
+              max={1}
+              step={0.05}
+            />
+            {cp && (
+              <div style={{ marginTop: 12 }}>
+                <small>Recommended stack</small>
+                <div className="kpis" style={{ marginTop: 6 }}>
+                  {(
+                    [
+                      ["Precision", cp.recommended.precision.toUpperCase()],
+                      ["KV cache", cp.recommended.kv_compression.toUpperCase()],
+                      [
+                        "Disaggregate",
+                        cp.recommended.disaggregate ? "DistServe" : "Colocated",
+                      ],
+                      ["Draft model", cp.recommended.draft_model],
+                    ] as const
+                  ).map(([k, v]) => (
+                    <div className="card" key={k}>
+                      <small>{k}</small>
+                      <div className="metric" style={{ fontSize: "1.1rem" }}>
+                        {v}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <small>
+                  {cp.sla_passing_count}/{cp.total_candidates_evaluated} configs
+                  meet SLA · KL safe max d: {cp.kl_safe_max_d.toFixed(2)}
+                </small>
+              </div>
+            )}
+          </div>
+          <div style={{ flex: 1.6 }}>
+            <small>Pareto frontier (total ms vs tokens/sec vs KV GB/step)</small>
+            {cp && (
+              <div style={{ overflowX: "auto", marginTop: 6 }}>
+                <table
+                  style={{
+                    width: "100%",
+                    borderCollapse: "collapse",
+                    fontSize: "0.85rem",
+                  }}
+                >
+                  <thead>
+                    <tr style={{ textAlign: "left", borderBottom: "1px solid #334252" }}>
+                      <th style={{ padding: "6px 8px" }}>Prec</th>
+                      <th style={{ padding: "6px 8px" }}>KV</th>
+                      <th style={{ padding: "6px 8px" }}>Disagg</th>
+                      <th style={{ padding: "6px 8px" }}>Draft</th>
+                      <th style={{ padding: "6px 8px" }}>Total ms</th>
+                      <th style={{ padding: "6px 8px" }}>Tok/s</th>
+                      <th style={{ padding: "6px 8px" }}>KV GB</th>
+                      <th style={{ padding: "6px 8px" }}>SLA</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {cp.pareto_frontier.map((row, idx) => (
+                      <tr
+                        key={`${row.precision}-${row.kv_compression}-${row.disaggregate}-${row.draft_model}-${idx}`}
+                        style={{ borderBottom: "1px solid #24303c" }}
+                      >
+                        <td style={{ padding: "6px 8px" }}>
+                          {row.precision.toUpperCase()}
+                        </td>
+                        <td style={{ padding: "6px 8px" }}>
+                          {row.kv_compression.toUpperCase()}
+                        </td>
+                        <td style={{ padding: "6px 8px" }}>
+                          {row.disaggregate ? "Yes" : "No"}
+                        </td>
+                        <td style={{ padding: "6px 8px" }}>{row.draft_model}</td>
+                        <td style={{ padding: "6px 8px" }}>
+                          {row.total_ms.toFixed(1)}
+                        </td>
+                        <td style={{ padding: "6px 8px" }}>
+                          {row.tokens_per_sec.toFixed(1)}
+                        </td>
+                        <td style={{ padding: "6px 8px" }}>
+                          {row.kv_gb_per_step.toFixed(2)}
+                        </td>
+                        <td style={{ padding: "6px 8px" }}>
+                          {row.sla_met ? "PASS" : "FAIL"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {cp && (
+              <div style={{ marginTop: 14 }}>
+                <div className="row">
+                  <small>AgentOS budget export</small>
+                  <button
+                    onClick={() => {
+                      navigator.clipboard?.writeText(
+                        JSON.stringify(cp.agent_os_budget, null, 2),
+                      );
+                      setCopiedBudget(true);
+                      setTimeout(() => setCopiedBudget(false), 1500);
+                    }}
+                  >
+                    {copiedBudget ? "Copied JSON" : "Copy AgentOS Budget"}
+                  </button>
+                </div>
+                <pre
+                  style={{
+                    marginTop: 6,
+                    padding: 10,
+                    background: "#0f1720",
+                    borderRadius: 6,
+                    fontSize: "0.78rem",
+                    overflowX: "auto",
+                  }}
+                >
+                  {JSON.stringify(cp.agent_os_budget, null, 2)}
+                </pre>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
       <p className="error">
-        {roof.error || curve.error || spec.error || specAlt.error}
+        {roof.error || curve.error || spec.error || specAlt.error || plan.error}
       </p>
     </>
   );

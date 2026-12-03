@@ -4,13 +4,13 @@ from datetime import datetime, timezone
 from typing import Literal
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, HTTPException
 from pydantic import Field
 from sqlalchemy import ForeignKey, JSON, update
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..db.session import Base, session
-from .decisions import DecisionRun, Label, Strict
+from .decisions import DecisionRun, Label, Strict, open_published_v4
 
 router = APIRouter(prefix="/decisions/extraction")
 
@@ -75,6 +75,17 @@ def start(run_id: str, body: Start, db=Depends(session)):
     db.add(s)
     db.commit()
     return masked(s, db)
+
+
+@router.post("/blind/cascade-v4", status_code=201)
+def start_cascade_v4(
+    body: Start | None = Body(default=None),
+    db=Depends(session),
+):
+    run = open_published_v4(db)
+    effective_body = body if body is not None else Start(reviewer="Human reviewer")
+    view = start(run["id"], effective_body, db)
+    return {**view, "run_id": run["id"]}
 
 
 def lookup(db, sid):

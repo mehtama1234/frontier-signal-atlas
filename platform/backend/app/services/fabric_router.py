@@ -1,6 +1,6 @@
 import math
 
-from ..schemas.fabric import KL, SpeculativeWorkload, Workload
+from ..schemas.fabric import KL, ClusterPlanRequest, SpeculativeWorkload, Workload
 
 
 def roofline(w: Workload):
@@ -168,4 +168,156 @@ def speculative_simulate(w: SpeculativeWorkload):
         regime="prefill_dominated" if spec_prefill_s > spec_decode_s else "decode_dominated",
         v3_calibration_anchor=_V3_P0_FREE_BASELINES,
     )
+
+
+def _dominates(a: dict, b: dict) -> bool:
+    no_worse = (
+        a["total_ms"] <= b["total_ms"]
+        and a["tokens_per_sec"] >= b["tokens_per_sec"]
+        and a["kv_gb_per_step"] <= b["kv_gb_per_step"]
+    )
+    strictly_better = (
+        a["total_ms"] < b["total_ms"]
+        or a["tokens_per_sec"] > b["tokens_per_sec"]
+        or a["kv_gb_per_step"] < b["kv_gb_per_step"]
+    )
+    return no_worse and strictly_better
+
+
+def plan_cluster(req: ClusterPlanRequest):
+    kl_by_beta = {
+        beta: round(
+            guard(KL(beta=beta, kl_steps=[1.0], reward_noise=req.reward_noise))["peak_d"],
+            4,
+        )
+        for beta in (0.02, 0.05)
+    }
+
+    candidates = []
+    for precision in ("bf16", "fp8"):
+        for kv_compression in ("mha", "gqa", "mla"):
+            for disaggregate in (False, True):
+                roof = roofline(
+                    Workload(
+                        batch_size=req.batch_size,
+                        seq_len=req.seq_len,
+                        kv_compression=kv_compression,
+                        precision=precision,
+                        disaggregate=disaggregate,
+                        eagle3_enabled=False,
+                    )
+                )
+                ttft_ms = roof["ttft_ms"]
+                kv_gb_per_step = roof["kv_gb_per_step"]
+                regime = roof["regime"]
+
+                for draft_model in ("none", "0.5B", "1.5B"):
+                    if draft_model == "none":
+                        decode_speedup = 1.0
+                        expected_tokens_per_step = 1.0
+                    else:
+                        spec = speculative_simulate(
+                            SpeculativeWorkload(
+                                draft_model=draft_model,
+                                target_model="7B",
+                                prompt_tokens=req.seq_len,
+                                output_tokens=req.output_tokens,
+                                precision=precision,
+                            )
+                        )
+                        if regime == "memory_bound":
+                            decode_speedup = max(1.0, spec["decode_speedup"])
+                            expected_tokens_per_step = spec["expected_tokens_per_step"]
+                        else:
+                            decode_speedup = 1.0
+                            expected_tokens_per_step = 1.0
+
+                    tpot_ms = roof["tpot_ms"] / decode_speedup
+                    tokens_per_sec = req.batch_size / max(tpot_ms / 1000.0, 1e-9)
+                    total_ms = ttft_ms + tpot_ms * req.output_tokens
+                    sla_met = (
+                        ttft_ms <= req.ttft_sla_ms and tpot_ms <= req.tpot_sla_ms
+                    )
+
+                    for kl_beta in (0.02, 0.05):
+                        candidates.append(
+                            {
+                                "precision": precision,
+                                "kv_compression": kv_compression,
+                                "disaggregate": disaggregate,
+                                "draft_model": draft_model,
+                                "kl_beta": kl_beta,
+                                "kl_safe_max_d": kl_by_beta[kl_beta],
+                                "regime": regime,
+                                "ttft_ms": round(ttft_ms, 4),
+                                "tpot_ms": round(tpot_ms, 4),
+                                "total_ms": round(total_ms, 4),
+                                "tokens_per_sec": round(tokens_per_sec, 4),
+                                "kv_gb_per_step": round(kv_gb_per_step, 4),
+                                "decode_speedup": round(decode_speedup, 4),
+                                "expected_tokens_per_step": round(
+                                    expected_tokens_per_step, 4
+                                ),
+                                "sla_met": sla_met,
+                            }
+                        )
+
+    passing = [c for c in candidates if c["sla_met"]]
+    if passing:
+        recommended = max(
+            passing,
+            key=lambda c: (
+                c["tokens_per_sec"],
+                -c["total_ms"],
+                -c["kv_gb_per_step"],
+                c["kl_safe_max_d"],
+            ),
+        )
+    else:
+        recommended = min(
+            candidates,
+            key=lambda c: (
+                c["total_ms"],
+                -c["tokens_per_sec"],
+                c["kv_gb_per_step"],
+                -c["kl_safe_max_d"],
+            ),
+        )
+
+    non_dominated = [
+        c
+        for c in candidates
+        if not any(_dominates(other, c) for other in candidates)
+    ]
+    seen_objectives = set()
+    pareto_frontier = []
+    for c in sorted(
+        non_dominated,
+        key=lambda x: (x["total_ms"], -x["tokens_per_sec"], x["kv_gb_per_step"], -x["kl_safe_max_d"]),
+    ):
+        obj_key = (c["total_ms"], c["tokens_per_sec"], c["kv_gb_per_step"])
+        if obj_key not in seen_objectives:
+            seen_objectives.add(obj_key)
+            pareto_frontier.append(c)
+
+    return {
+        "request": req.model_dump(),
+        "recommended": recommended,
+        "sla_met": recommended["sla_met"],
+        "pareto_frontier": pareto_frontier,
+        "total_candidates_evaluated": len(candidates),
+        "sla_passing_count": len(passing),
+        "kl_safe_max_d": recommended["kl_safe_max_d"],
+        "agent_os_budget": {
+            "max_tokens_per_step": max(1, int(round(recommended["tokens_per_sec"]))),
+            "rollout_tokens_per_step": int(
+                round(recommended["tokens_per_sec"] * req.rl_rollout_fraction)
+            ),
+            "recommended_draft_model": recommended["draft_model"],
+            "kl_safe_max_d": recommended["kl_safe_max_d"],
+            "ttft_sla_ms": req.ttft_sla_ms,
+            "tpot_sla_ms": req.tpot_sla_ms,
+            "kv_gb_per_step": recommended["kv_gb_per_step"],
+        },
+    }
 

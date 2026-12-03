@@ -1,7 +1,10 @@
+import json
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, HTTPException
+from pydantic import BaseModel
 from sqlalchemy import func, select
 
 from ..db.models import (
@@ -203,4 +206,102 @@ def create_review(body: MeaningReviewInput, db=Depends(session)):
     db.commit()
     db.refresh(review)
     return _serialize_review(review)
+
+
+_LEDGER_POLICY = {
+    "revisit_days": {
+        "strong": 45,
+        "partial": 14,
+        "misconception": 3,
+    },
+    "promotion_rule": "Only an explicit human 'accept' entry sets claims_allowed=true on a packet.",
+}
+
+_VALID_DECISIONS = {"accept", "revise", "reject"}
+_VALID_GRADES = {"strong", "partial", "misconception"}
+
+
+class ExportLedgerRequest(BaseModel):
+    output_path: str | None = None
+    write_disk: bool = False
+
+
+def _validate_ledger_payload(payload: dict) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(payload.get("entries"), list):
+        errors.append("entries must be a list")
+        return errors
+    for i, e in enumerate(payload["entries"]):
+        if e.get("decision") not in _VALID_DECISIONS:
+            errors.append(f"entries[{i}].decision invalid: {e.get('decision')}")
+        if e.get("self_grade") not in _VALID_GRADES:
+            errors.append(f"entries[{i}].self_grade invalid: {e.get('self_grade')}")
+        for req in ["packet_id", "reviewer_note", "timestamp_utc", "next_revisit_utc"]:
+            if not str(e.get(req, "")).strip():
+                errors.append(f"entries[{i}].{req} required")
+    return errors
+
+
+@router.post("/reviews/export-ledger")
+def export_review_ledger(
+    body: ExportLedgerRequest | None = Body(default=None),
+    output_path: str | None = None,
+    write_disk: bool = False,
+    db=Depends(session),
+):
+    effective_output_path = (
+        body.output_path
+        if body is not None and body.output_path is not None
+        else output_path
+    )
+    effective_write_disk = (
+        body.write_disk if body is not None else False
+    ) or write_disk
+
+    rows = db.scalars(
+        select(MeaningReviewRecord).order_by(MeaningReviewRecord.created_at.asc())
+    ).all()
+    entries = []
+    for row in rows:
+        if row.review_ledger_entry_json:
+            entries.append(dict(row.review_ledger_entry_json))
+        else:
+            _, self_grade, revisit_days = _DECISION_META[row.decision]
+            created = row.created_at or datetime.now(timezone.utc)
+            revisit = created + timedelta(days=revisit_days)
+            entries.append(
+                {
+                    "packet_id": row.theme_id,
+                    "decision": row.decision,
+                    "self_grade": self_grade,
+                    "reviewer_note": row.rationale.strip()
+                    or f"Reviewed by {row.reviewer.strip() or 'reviewer'}",
+                    "timestamp_utc": created.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "next_revisit_utc": revisit.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                }
+            )
+
+    payload = {
+        "version": "1.0",
+        "policy": _LEDGER_POLICY,
+        "entries": entries,
+    }
+    errors = _validate_ledger_payload(payload)
+    if errors:
+        raise HTTPException(422, f"Invalid review ledger export: {'; '.join(errors)}")
+
+    if effective_write_disk:
+        if not effective_output_path or not effective_output_path.strip():
+            raise HTTPException(
+                400, "Explicit output_path is required when write_disk=True."
+            )
+        target = Path(effective_output_path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
+    return payload
+
 

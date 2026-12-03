@@ -13,7 +13,7 @@ class Workload(BaseModel):
 
 
 class KL(BaseModel):
-    beta: float = Field(default=0.55, ge=0.05, le=5)
+    beta: float = Field(default=0.55, ge=0.01, le=5)
     kl_steps: list[float] = Field(min_length=1, max_length=1000)
     reward_noise: float = Field(default=0, ge=0, le=1)
 
@@ -28,3 +28,12 @@ class SpeculativeWorkload(BaseModel):
     kv_prefix_share: float = Field(default=0.5, ge=0.0, le=0.95)
     precision: Literal["q4_k_m", "bf16", "fp8"] = "q4_k_m"
 
+
+class ClusterPlanRequest(BaseModel):
+    seq_len: int = Field(default=2048, ge=1, le=262144)
+    batch_size: int = Field(default=8, ge=1, le=8192)
+    output_tokens: int = Field(default=128, ge=1, le=32768)
+    ttft_sla_ms: float = Field(default=3000.0, gt=0)
+    tpot_sla_ms: float = Field(default=50.0, gt=0)
+    rl_rollout_fraction: float = Field(default=0.25, ge=0.0, le=1.0)
+    reward_noise: float = Field(default=0.0, ge=0.0, le=1.0)

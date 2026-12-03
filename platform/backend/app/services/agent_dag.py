@@ -23,6 +23,7 @@ from ..schemas.fabric import SpeculativeWorkload
 from ..services.atlas_service import record
 from ..services.fabric_router import speculative_simulate
 from ..services.lab_runner import execute
+from ..services.model_router import ModelRouter
 from ..services.phase_reference import _survival_rate
 
 PLANS = {
@@ -77,6 +78,20 @@ def event(db, r, n, status, log, **extra):
 
 def produce(db, role, prior):
     if role == "ingest":
+        if prior.get("_live_source_text") is not None:
+            source_text = str(prior["_live_source_text"])
+            lines = [ln.strip() for ln in source_text.splitlines() if ln.strip()]
+            if not lines:
+                raise ValueError("Empty live source_text")
+            packet_lines = {f"S{i + 1}": line for i, line in enumerate(lines)}
+            source_sha256 = hashlib.sha256(source_text.encode("utf-8")).hexdigest()
+            return {
+                "live_source": True,
+                "source_text": source_text,
+                "source_sha256": source_sha256,
+                "packet_lines": packet_lines,
+                "router_mode": prior.get("_router_mode", "local_replay"),
+            }
         lab_keys = {
             (lab.repo_id, lab.topic)
             for lab in db.scalars(select(LabDefinition))
@@ -111,6 +126,47 @@ def produce(db, role, prior):
             raise ValueError("No evidence-pinned MML source available")
         return {"theme_id": t.id}
     if role in ("extract", "why_ladder", "lab_check"):
+        if prior.get("live_source"):
+            if role == "extract":
+                router = ModelRouter()
+                res = router.route_extraction(
+                    question="What is the primary technical finding, mechanism, or limit?",
+                    packet_lines=prior["packet_lines"],
+                    mode=prior.get("router_mode", "local_replay"),
+                )
+                ans = res["answer"]
+                if ans != "ABSENT" and ans not in prior["packet_lines"]:
+                    raise ValueError("Citation outside live source packet")
+                cited_span = prior["packet_lines"].get(ans, "ABSENT")
+                return {
+                    **prior,
+                    "sha256": prior["source_sha256"],
+                    "extraction": res,
+                    "cited_span": cited_span,
+                }
+            if role == "why_ladder":
+                cited = prior.get("cited_span") or ""
+                if not cited:
+                    raise ValueError("Missing extracted span for why_ladder")
+                ladder = {
+                    "what_changed": cited,
+                    "why_it_helps": "Routes extraction through a deterministic verifier gate before invoking larger models.",
+                    "why_that_matters": "Reduces wasted compute while preserving citation grounding.",
+                    "fundamental_limit": "information",
+                    "simple_picture": "A junior clerk checks the index first and only calls a specialist when the citation lacks keyword support.",
+                    "disproof_test": "If escalated 7B citations fail to improve grounded span overlap over unverified 1.5B outputs.",
+                }
+                return {**prior, "why_ladder": ladder}
+            if not prior.get("why_ladder", {}).get("disproof_test"):
+                raise ValueError("Missing disproof test in live source why_ladder")
+            return {
+                **prior,
+                "metrics": {
+                    "live_source_verified": 1,
+                    "estimated_cpu_s": prior["extraction"]["estimated_cpu_s"],
+                    "escalated": int(bool(prior["extraction"]["escalated"])),
+                },
+            }
         t = db.get(ThemeRecord, prior["theme_id"])
         if role == "extract":
             evidence = t.mml_json["evidence"]
@@ -240,10 +296,14 @@ def _emit_flywheel_alert(db, r, n, reason):
     db.commit()
 
 
-def advance(id, inject=None):
+def advance(id, inject=None, source_text=None, router_mode="local_replay"):
     with Session() as db:
         r = db.get(DepartmentRun, id)
-        prior = {}
+        prior = (
+            {"_live_source_text": source_text, "_router_mode": router_mode}
+            if source_text is not None
+            else {}
+        )
         for n in nodes(db, id):
             if n.status == "passed":
                 prior = n.output_json

@@ -1,0 +1,198 @@
+import argparse
+import importlib.util
+import json
+from pathlib import Path
+
+from app.db.seed_from_repos import seed_all
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+def _load_review_ledger_module():
+    spec = importlib.util.spec_from_file_location(
+        "review_ledger_cli", REPO_ROOT / "scripts" / "review_ledger.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _write_synthetic_theme_repo(root: Path) -> str:
+    repo = root / "synthetic-ledger-repo"
+    (repo / "analysis/survey").mkdir(parents=True)
+    (repo / "labs").mkdir(parents=True)
+    (repo / "mml").mkdir(parents=True)
+    (repo / "analysis/survey/taxonomy.json").write_text(
+        json.dumps(
+            {
+                "course_title": "Synthetic Ledger Repo",
+                "source_type": "research",
+                "themes": [
+                    {
+                        "slug": "synthetic-ledger-theme",
+                        "title": "Synthetic Ledger Theme",
+                        "fundamental_limit": "information",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (repo / "mml/synthetic-ledger-theme.json").write_text(
+        json.dumps(
+            {
+                "id": "course_concept:synthetic-ledger-theme",
+                "title": "Synthetic Ledger Theme",
+                "review_status": "draft_awaiting_meaning_review",
+                "claims_allowed": False,
+            }
+        ),
+        encoding="utf-8",
+    )
+    return "synthetic-ledger-repo:synthetic-ledger-theme"
+
+
+def test_export_ledger_serializes_validates_and_writes_only_explicit_path(
+    client, tmp_path, monkeypatch
+):
+    tracked_ledger = REPO_ROOT / "data" / "review-ledger.json"
+    tracked_before = tracked_ledger.read_text(encoding="utf-8")
+
+    repos_root = tmp_path / "repos"
+    theme_id = _write_synthetic_theme_repo(repos_root)
+    with client.sessions() as db:
+        seed_all(db, repos_root)
+
+    for decision, reviewer, rationale, disproof in [
+        ("accept", "alice", "Verified layer 1 and disproof test.", True),
+        ("revise", "bob", "Sharpen analogy break point.", False),
+        ("reject", "carol", "Source span does not support claim.", False),
+    ]:
+        res = client.post(
+            "/api/v1/atlas/reviews",
+            json={
+                "theme_id": theme_id,
+                "decision": decision,
+                "reviewer": reviewer,
+                "rationale": rationale,
+                "disproof_verified": disproof,
+            },
+        )
+        assert res.status_code == 200
+
+    # Default call returns payload without mutating disk
+    res_default = client.post("/api/v1/atlas/reviews/export-ledger")
+    assert res_default.status_code == 200
+    payload = res_default.json()
+    assert payload["version"] == "1.0"
+    assert payload["policy"]["revisit_days"] == {
+        "strong": 45,
+        "partial": 14,
+        "misconception": 3,
+    }
+    assert len(payload["entries"]) == 3
+    assert [e["decision"] for e in payload["entries"]] == ["accept", "revise", "reject"]
+    assert tracked_ledger.read_text(encoding="utf-8") == tracked_before
+
+    # write_disk=True without explicit output_path is rejected
+    res_missing_path = client.post(
+        "/api/v1/atlas/reviews/export-ledger",
+        json={"write_disk": True},
+    )
+    assert res_missing_path.status_code == 400
+
+    # output_path without write_disk=True does not write to disk
+    out_file = tmp_path / "exports" / "review-ledger.json"
+    res_no_write = client.post(
+        "/api/v1/atlas/reviews/export-ledger",
+        json={"output_path": str(out_file), "write_disk": False},
+    )
+    assert res_no_write.status_code == 200
+    assert not out_file.exists()
+
+    # write_disk=True + explicit tmp_path writes and passes scripts/review_ledger.py validate
+    res_write = client.post(
+        "/api/v1/atlas/reviews/export-ledger",
+        json={"output_path": str(out_file), "write_disk": True},
+    )
+    assert res_write.status_code == 200
+    assert out_file.exists()
+    assert json.loads(out_file.read_text(encoding="utf-8")) == payload
+    assert tracked_ledger.read_text(encoding="utf-8") == tracked_before
+
+    review_ledger_mod = _load_review_ledger_module()
+    monkeypatch.setattr(review_ledger_mod, "LEDGER_PATH", out_file)
+    assert review_ledger_mod.cmd_validate(argparse.Namespace()) == 0
+
+
+def test_published_v4_to_blind_session_and_cost_preview(client):
+    base = "/api/v1/decisions/extraction"
+
+    # 1. Direct helper endpoint starts a blinded Cascade v4 session in one call
+    helper_res = client.post(
+        f"{base}/blind/cascade-v4",
+        json={"reviewer": "Cascade v4 helper reviewer"},
+    )
+    assert helper_res.status_code == 201
+    helper_view = helper_res.json()
+    assert helper_view["total"] == 60
+    assert helper_view["completed"] == 0
+    assert helper_view["run_id"]
+    assert set(helper_view) == {
+        "session_id",
+        "completed",
+        "total",
+        "item",
+        "question",
+        "lines",
+        "selection",
+        "run_id",
+    }
+
+    # 2. Frontend two-step flow: POST /published-v4 -> POST /runs/{run_id}/blind
+    pub_res = client.post(f"{base}/published-v4")
+    assert pub_res.status_code == 200
+    run_id = pub_res.json()["id"]
+    assert run_id == helper_view["run_id"]
+
+    view = client.post(
+        f"{base}/runs/{run_id}/blind",
+        json={"reviewer": "Cascade v4 timed reviewer"},
+    ).json()
+    sid = view["session_id"]
+    assert view["total"] == 60
+
+    while view.get("item"):
+        view = client.post(
+            f"{base}/blind/{sid}",
+            json={
+                "item": view["item"],
+                "final_selection": view["selection"],
+                "resolution": "accept",
+                "verify_seconds": 1.5,
+                "correct_seconds": 0,
+                "escalate_seconds": 0,
+            },
+        ).json()
+
+    assert view["completed"] == 60
+    receipt = client.get(f"{base}/blind/{sid}/receipt").json()
+    assert len(receipt["judgments"]) == 60
+
+    cost_res = client.post(
+        f"{base}/runs/{run_id}/cost-preview",
+        json={
+            "session_id": sid,
+            "rate_source": "Fixture rates",
+            "hourly_wage_usd": 30,
+            "cpu_hour_usd": 2,
+        },
+    )
+    assert cost_res.status_code == 200
+    cost_data = cost_res.json()
+    for policy_name in ("baseline", "candidate"):
+        policy = cost_data["policies"][policy_name]
+        assert policy["human_accepted_answerable"] > 0
+        assert policy["cost_per_accepted_answerable"] is not None
+        assert policy["cost_per_accepted_answerable"] > 0

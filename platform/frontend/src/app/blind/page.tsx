@@ -101,6 +101,20 @@ export default function BlindReview() {
       display(item);
     } catch (e) { setError(String(e)); } finally { setBusy(false); }
   }
+  async function startCascadeV4() {
+    setBusy(true); setError("");
+    try {
+      const published = await request<{ id: string }>(endpoint + "/published-v4", "POST");
+      setRun(published.id);
+      const item = await request<Item>(
+        endpoint + "/runs/" + encodeURIComponent(published.id) + "/blind",
+        "POST",
+        { reviewer: name.trim() || "Human reviewer" }
+      );
+      localStorage.setItem("blind-session:" + published.id, item.session_id);
+      display(item);
+    } catch (e) { setError(String(e)); } finally { setBusy(false); }
+  }
   async function submit(resolution: string) {
     if (!view?.item) return;
     stopClock(); setBusy(true); setError("");
@@ -120,11 +134,18 @@ export default function BlindReview() {
   return <main className="panel">
     <h1>Blinded extraction review</h1>
     {error && <p role="alert">{error}</p>}
-    {!view && <form onSubmit={ev => { ev.preventDefault(); void start(); }}>
-      <label>Comparison ID<input value={run} required onChange={e=>setRun(e.target.value)}/></label>
-      <label>Reviewer name<input value={name} required onChange={e=>setName(e.target.value)}/></label>
-      <button disabled={busy || !name.trim()}>Start review</button>
-    </form>}
+    {!view && <>
+      <form onSubmit={ev => { ev.preventDefault(); void start(); }}>
+        <label>Comparison ID<input value={run} required onChange={e=>setRun(e.target.value)}/></label>
+        <label>Reviewer name<input value={name} required onChange={e=>setName(e.target.value)}/></label>
+        <button disabled={busy || !name.trim()}>Start review</button>
+      </form>
+      <div style={{ marginTop: "0.75rem" }}>
+        <button type="button" disabled={busy} onClick={() => void startCascadeV4()}>
+          Start Blinded Cascade v4 Session
+        </button>
+      </div>
+    </>}
     {view && !view.item && <><h2>Review complete</h2><p>{view.completed} judgments recorded.</p>
       <p>Use session ID <code>{view.session_id}</code> to attach the timed judgments to this comparison.</p>
       <a href={"/api/v1"+endpoint+"/blind/"+view.session_id+"/receipt"}>Open review receipt</a> · <a href="/">Return to decision desk</a></>}

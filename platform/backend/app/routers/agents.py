@@ -14,6 +14,7 @@ from ..db.session import Session, session
 from ..schemas.agents import Launch
 from ..services.agent_dag import PLANS, advance, event, nodes
 from ..services.atlas_service import record
+from ..services.model_router import SUPPORTED_MODES
 
 router = APIRouter(prefix="/departments")
 
@@ -46,6 +47,8 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         and w.inject_failure_on_node not in [n for n, _, g in plan if g != "human"]
     ):
         raise HTTPException(422, "Invalid blueprint or failure target")
+    if w.router_mode not in SUPPORTED_MODES:
+        raise HTTPException(422, "Invalid router_mode")
     id = str(uuid4())
     db.add(
         DepartmentRun(
@@ -68,7 +71,13 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             )
         )
     db.commit()
-    tasks.add_task(advance, id, w.inject_failure_on_node)
+    tasks.add_task(
+        advance,
+        id,
+        w.inject_failure_on_node,
+        source_text=w.source_text,
+        router_mode=w.router_mode,
+    )
     return {"id": id, "status": "running"}
 
 

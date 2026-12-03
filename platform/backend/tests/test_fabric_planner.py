@@ -1,0 +1,131 @@
+import pytest
+
+
+def _dominates(a: dict, b: dict) -> bool:
+    no_worse = (
+        a["total_ms"] <= b["total_ms"]
+        and a["tokens_per_sec"] >= b["tokens_per_sec"]
+        and a["kv_gb_per_step"] <= b["kv_gb_per_step"]
+    )
+    strictly_better = (
+        a["total_ms"] < b["total_ms"]
+        or a["tokens_per_sec"] > b["tokens_per_sec"]
+        or a["kv_gb_per_step"] < b["kv_gb_per_step"]
+    )
+    return no_worse and strictly_better
+
+
+def test_fabric_plan_sla_filtering_and_fallback(client):
+    url = "/api/v1/fabric/plan"
+
+    # Generous SLA: should pass and select fastest SLA-meeting config
+    ok = client.post(
+        url,
+        json={
+            "seq_len": 2048,
+            "batch_size": 8,
+            "output_tokens": 128,
+            "ttft_sla_ms": 3000.0,
+            "tpot_sla_ms": 50.0,
+            "rl_rollout_fraction": 0.25,
+            "reward_noise": 0.0,
+        },
+    )
+    assert ok.status_code == 200
+    data = ok.json()
+    assert data["total_candidates_evaluated"] == 72
+    assert data["sla_met"] is True
+    assert data["recommended"]["sla_met"] is True
+    assert data["sla_passing_count"] > 0
+    assert data["recommended"]["ttft_ms"] <= 3000.0
+    assert data["recommended"]["tpot_ms"] <= 50.0
+    assert data["recommended"]["precision"] in ("bf16", "fp8")
+    assert data["recommended"]["kv_compression"] in ("mha", "gqa", "mla")
+    assert data["recommended"]["draft_model"] in ("none", "0.5B", "1.5B")
+
+    # Selective SLA: filters out slower configs while keeping faster ones
+    selective = client.post(
+        url,
+        json={
+            "seq_len": 2048,
+            "batch_size": 8,
+            "output_tokens": 128,
+            "ttft_sla_ms": 2500.0,
+            "tpot_sla_ms": 15.0,
+            "rl_rollout_fraction": 0.25,
+            "reward_noise": 0.0,
+        },
+    )
+    assert selective.status_code == 200
+    sel_data = selective.json()
+    assert sel_data["sla_met"] is True
+    assert 0 < sel_data["sla_passing_count"] < sel_data["total_candidates_evaluated"]
+    assert sel_data["recommended"]["ttft_ms"] <= 2500.0
+    assert sel_data["recommended"]["tpot_ms"] <= 15.0
+
+    # Impossible SLA: should fail SLA and fall back to fastest overall config
+    tight = client.post(
+        url,
+        json={
+            "seq_len": 2048,
+            "batch_size": 8,
+            "output_tokens": 128,
+            "ttft_sla_ms": 0.01,
+            "tpot_sla_ms": 0.01,
+            "rl_rollout_fraction": 0.25,
+            "reward_noise": 0.0,
+        },
+    )
+    assert tight.status_code == 200
+    tight_data = tight.json()
+    assert tight_data["sla_met"] is False
+    assert tight_data["recommended"]["sla_met"] is False
+    assert tight_data["sla_passing_count"] == 0
+    assert tight_data["recommended"]["total_ms"] == min(
+        c["total_ms"] for c in tight_data["pareto_frontier"]
+    )
+
+
+def test_fabric_plan_pareto_non_dominance(client):
+    url = "/api/v1/fabric/plan"
+    for batch_size in (8, 512):
+        res = client.post(
+            url,
+            json={
+                "seq_len": 2048,
+                "batch_size": batch_size,
+                "output_tokens": 128,
+                "ttft_sla_ms": 1000.0,
+                "tpot_sla_ms": 100.0,
+            },
+        ).json()
+        frontier = res["pareto_frontier"]
+        assert len(frontier) >= 1
+        # Sorted by total_ms ascending
+        totals = [c["total_ms"] for c in frontier]
+        assert totals == sorted(totals)
+        # No point on the frontier dominates any other point on the frontier
+        for i, a in enumerate(frontier):
+            for j, b in enumerate(frontier):
+                if i != j:
+                    assert not _dominates(a, b)
+
+
+def test_fabric_plan_agent_os_budget_and_kl_guard(client):
+    url = "/api/v1/fabric/plan"
+    clean = client.post(url, json={"reward_noise": 0.0}).json()
+    noisy = client.post(url, json={"reward_noise": 0.5}).json()
+
+    assert clean["kl_safe_max_d"] > 0
+    assert noisy["kl_safe_max_d"] < clean["kl_safe_max_d"]
+
+    budget = clean["agent_os_budget"]
+    assert isinstance(budget["max_tokens_per_step"], int)
+    assert budget["max_tokens_per_step"] > 0
+    assert budget["recommended_draft_model"] in ("none", "0.5B", "1.5B")
+    assert budget["recommended_draft_model"] == clean["recommended"]["draft_model"]
+
+    # Validation checks
+    assert client.post(url, json={"batch_size": 0}).status_code == 422
+    assert client.post(url, json={"ttft_sla_ms": 0}).status_code == 422
+    assert client.post(url, json={"rl_rollout_fraction": 1.5}).status_code == 422
