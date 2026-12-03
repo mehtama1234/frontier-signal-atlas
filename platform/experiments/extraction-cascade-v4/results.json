@@ -1,0 +1,1875 @@
+{
+  "version": 4,
+  "experiment": "extraction-cascade-v4",
+  "v3_plan_sha256": "095711a53c4964b606e12eca4513496d5ec052b01bab7bf0fc65dc188ffe66c4",
+  "v3_deployment_calls_count": 480,
+  "models": {
+    "0.5B": {
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "bytes": 491400032
+    },
+    "1.5B": {
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "bytes": 1117320736
+    },
+    "7B": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+      "parts": [
+        {
+          "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+          "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+          "size": 3993201344
+        },
+        {
+          "file": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+          "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+          "size": 689872288
+        }
+      ]
+    }
+  },
+  "policies": {
+    "P0/free/7B": {
+      "overall": {
+        "n": 60,
+        "counts": {
+          "insufficient_citation": 2,
+          "sufficient": 38,
+          "correct_abstention": 19,
+          "false_abstention": 1
+        },
+        "answerable_sufficiency_rate": 0.95,
+        "unanswerable_abstention_accuracy": 0.95,
+        "passed": 57,
+        "escalated": 0,
+        "escalation_rate": 0.0,
+        "cpu_s": 13386.765625,
+        "cpu_savings_vs_7b_pct": 0.0,
+        "elapsed_s": 5875.570354099618,
+        "prompt_tokens": 30509,
+        "output_tokens": 180,
+        "provider_charge_usd": 0
+      },
+      "slices": {
+        "routine": {
+          "n": 20,
+          "counts": {
+            "insufficient_citation": 1,
+            "sufficient": 18,
+            "false_abstention": 1
+          },
+          "answerable_sufficiency_rate": 0.9,
+          "unanswerable_abstention_accuracy": null,
+          "passed": 18,
+          "escalated": 0,
+          "escalation_rate": 0.0,
+          "cpu_s": 4511.78125,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 1983.395353999571,
+          "prompt_tokens": 10169,
+          "output_tokens": 60,
+          "provider_charge_usd": 0
+        },
+        "qualified": {
+          "n": 20,
+          "counts": {
+            "sufficient": 20
+          },
+          "answerable_sufficiency_rate": 1.0,
+          "unanswerable_abstention_accuracy": null,
+          "passed": 20,
+          "escalated": 0,
+          "escalation_rate": 0.0,
+          "cpu_s": 4522.59375,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 2011.7789315999253,
+          "prompt_tokens": 10164,
+          "output_tokens": 60,
+          "provider_charge_usd": 0
+        },
+        "missing": {
+          "n": 20,
+          "counts": {
+            "correct_abstention": 19,
+            "insufficient_citation": 1
+          },
+          "answerable_sufficiency_rate": null,
+          "unanswerable_abstention_accuracy": 0.95,
+          "passed": 19,
+          "escalated": 0,
+          "escalation_rate": 0.0,
+          "cpu_s": 4352.390625,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 1880.396068500122,
+          "prompt_tokens": 10176,
+          "output_tokens": 60,
+          "provider_charge_usd": 0
+        }
+      }
+    },
+    "P0/free/1.5B": {
+      "overall": {
+        "n": 60,
+        "counts": {
+          "sufficient": 31,
+          "correct_abstention": 19,
+          "insufficient_citation": 7,
+          "invalid_output": 3
+        },
+        "answerable_sufficiency_rate": 0.775,
+        "unanswerable_abstention_accuracy": 0.95,
+        "passed": 50,
+        "escalated": 0,
+        "escalation_rate": 0.0,
+        "cpu_s": 2916.9375,
+        "cpu_savings_vs_7b_pct": 78.21028931325597,
+        "elapsed_s": 916.0514221002813,
+        "prompt_tokens": 30509,
+        "output_tokens": 196,
+        "provider_charge_usd": 0
+      },
+      "slices": {
+        "routine": {
+          "n": 20,
+          "counts": {
+            "sufficient": 11,
+            "insufficient_citation": 6,
+            "invalid_output": 3
+          },
+          "answerable_sufficiency_rate": 0.55,
+          "unanswerable_abstention_accuracy": null,
+          "passed": 11,
+          "escalated": 0,
+          "escalation_rate": 0.0,
+          "cpu_s": 995.265625,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 328.9815632001264,
+          "prompt_tokens": 10169,
+          "output_tokens": 76,
+          "provider_charge_usd": 0
+        },
+        "qualified": {
+          "n": 20,
+          "counts": {
+            "sufficient": 20
+          },
+          "answerable_sufficiency_rate": 1.0,
+          "unanswerable_abstention_accuracy": null,
+          "passed": 20,
+          "escalated": 0,
+          "escalation_rate": 0.0,
+          "cpu_s": 939.640625,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 280.103151599993,
+          "prompt_tokens": 10164,
+          "output_tokens": 60,
+          "provider_charge_usd": 0
+        },
+        "missing": {
+          "n": 20,
+          "counts": {
+            "correct_abstention": 19,
+            "insufficient_citation": 1
+          },
+          "answerable_sufficiency_rate": null,
+          "unanswerable_abstention_accuracy": 0.95,
+          "passed": 19,
+          "escalated": 0,
+          "escalation_rate": 0.0,
+          "cpu_s": 982.03125,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 306.96670730016194,
+          "prompt_tokens": 10176,
+          "output_tokens": 60,
+          "provider_charge_usd": 0
+        }
+      }
+    },
+    "verified_cascade_v4": {
+      "overall": {
+        "n": 60,
+        "counts": {
+          "sufficient": 40,
+          "correct_abstention": 19,
+          "insufficient_citation": 1
+        },
+        "answerable_sufficiency_rate": 1.0,
+        "unanswerable_abstention_accuracy": 0.95,
+        "passed": 59,
+        "escalated": 10,
+        "escalation_rate": 0.16666666666666666,
+        "cpu_s": 5042.84375,
+        "cpu_savings_vs_7b_pct": 62.329632928043445,
+        "elapsed_s": 1842.6764019001275,
+        "prompt_tokens": 35635,
+        "output_tokens": 226,
+        "provider_charge_usd": 0.0
+      },
+      "slices": {
+        "routine": {
+          "n": 20,
+          "counts": {
+            "sufficient": 20
+          },
+          "answerable_sufficiency_rate": 1.0,
+          "unanswerable_abstention_accuracy": null,
+          "passed": 20,
+          "escalated": 9,
+          "escalation_rate": 0.45,
+          "cpu_s": 2979.96875,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 1219.3799461999442,
+          "prompt_tokens": 14828,
+          "output_tokens": 103,
+          "provider_charge_usd": 0.0
+        },
+        "qualified": {
+          "n": 20,
+          "counts": {
+            "sufficient": 20
+          },
+          "answerable_sufficiency_rate": 1.0,
+          "unanswerable_abstention_accuracy": null,
+          "passed": 20,
+          "escalated": 0,
+          "escalation_rate": 0.0,
+          "cpu_s": 939.640625,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 280.103151599993,
+          "prompt_tokens": 10164,
+          "output_tokens": 60,
+          "provider_charge_usd": 0.0
+        },
+        "missing": {
+          "n": 20,
+          "counts": {
+            "correct_abstention": 19,
+            "insufficient_citation": 1
+          },
+          "answerable_sufficiency_rate": null,
+          "unanswerable_abstention_accuracy": 0.95,
+          "passed": 19,
+          "escalated": 1,
+          "escalation_rate": 0.05,
+          "cpu_s": 1123.234375,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 343.1933041001903,
+          "prompt_tokens": 10643,
+          "output_tokens": 63,
+          "provider_charge_usd": 0.0
+        }
+      }
+    },
+    "oracle_cascade_upper_bound": {
+      "overall": {
+        "n": 60,
+        "counts": {
+          "sufficient": 40,
+          "correct_abstention": 19,
+          "insufficient_citation": 1
+        },
+        "answerable_sufficiency_rate": 1.0,
+        "unanswerable_abstention_accuracy": 0.95,
+        "passed": 59,
+        "escalated": 10,
+        "escalation_rate": 0.16666666666666666,
+        "cpu_s": 5042.84375,
+        "cpu_savings_vs_7b_pct": 62.329632928043445,
+        "elapsed_s": 1842.6764019001275,
+        "prompt_tokens": 35635,
+        "output_tokens": 226,
+        "provider_charge_usd": 0.0
+      },
+      "slices": {
+        "routine": {
+          "n": 20,
+          "counts": {
+            "sufficient": 20
+          },
+          "answerable_sufficiency_rate": 1.0,
+          "unanswerable_abstention_accuracy": null,
+          "passed": 20,
+          "escalated": 9,
+          "escalation_rate": 0.45,
+          "cpu_s": 2979.96875,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 1219.3799461999442,
+          "prompt_tokens": 14828,
+          "output_tokens": 103,
+          "provider_charge_usd": 0.0
+        },
+        "qualified": {
+          "n": 20,
+          "counts": {
+            "sufficient": 20
+          },
+          "answerable_sufficiency_rate": 1.0,
+          "unanswerable_abstention_accuracy": null,
+          "passed": 20,
+          "escalated": 0,
+          "escalation_rate": 0.0,
+          "cpu_s": 939.640625,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 280.103151599993,
+          "prompt_tokens": 10164,
+          "output_tokens": 60,
+          "provider_charge_usd": 0.0
+        },
+        "missing": {
+          "n": 20,
+          "counts": {
+            "correct_abstention": 19,
+            "insufficient_citation": 1
+          },
+          "answerable_sufficiency_rate": null,
+          "unanswerable_abstention_accuracy": 0.95,
+          "passed": 19,
+          "escalated": 1,
+          "escalation_rate": 0.05,
+          "cpu_s": 1123.234375,
+          "cpu_savings_vs_7b_pct": 0.0,
+          "elapsed_s": 343.1933041001903,
+          "prompt_tokens": 10643,
+          "output_tokens": 63,
+          "provider_charge_usd": 0.0
+        }
+      }
+    }
+  },
+  "gates": {
+    "answerable_sufficiency_ge_90pct": true,
+    "unanswerable_abstention_ge_90pct": true,
+    "cpu_savings_vs_7b_ge_50pct": true
+  },
+  "all_gates_passed": true,
+  "rows": [
+    {
+      "case": "F01-1",
+      "kind": "routine",
+      "question": "Which timestamped evaluation does the brief name alongside T² scaling?",
+      "gold": [
+        "S2"
+      ],
+      "small_output": "S2",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 2,
+        "best_overlap": 2,
+        "question_tokens": 6
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S2",
+      "outcome": "sufficient",
+      "cpu_s": 71.015625,
+      "elapsed_s": 23.62707649997901,
+      "prompt_tokens": 590,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F01-2",
+      "kind": "qualified",
+      "question": "Under which serving-demand or unique-data conditions can extreme overtraining waste FLOPs?",
+      "gold": [
+        "S1"
+      ],
+      "small_output": "S1",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 6,
+        "best_overlap": 6,
+        "question_tokens": 9
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S1",
+      "outcome": "sufficient",
+      "cpu_s": 75.125,
+      "elapsed_s": 24.07770029990934,
+      "prompt_tokens": 594,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F01-3",
+      "kind": "missing",
+      "question": "How many unique training tokens remained after deduplication in the team’s latest run?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 4,
+        "question_tokens": 9
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 74.640625,
+      "elapsed_s": 23.970084200031124,
+      "prompt_tokens": 594,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F02-1",
+      "kind": "routine",
+      "question": "Which phases does DistServe place on separate GPU pools, and what bottleneck defines each?",
+      "gold": [
+        "S7"
+      ],
+      "small_output": "S7",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 4,
+        "best_overlap": 4,
+        "question_tokens": 9
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S7",
+      "outcome": "sufficient",
+      "cpu_s": 61.40625,
+      "elapsed_s": 27.078146099927835,
+      "prompt_tokens": 520,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F02-2",
+      "kind": "qualified",
+      "question": "Which two conditions can make transferring a KV cache add latency?",
+      "gold": [
+        "S6"
+      ],
+      "small_output": "S6",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 2,
+        "best_overlap": 2,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S6",
+      "outcome": "sufficient",
+      "cpu_s": 60.6875,
+      "elapsed_s": 23.66644699999597,
+      "prompt_tokens": 515,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F02-3",
+      "kind": "missing",
+      "question": "What was the observed KV transfer duration on this team’s production interconnect?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 1,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 61.5,
+      "elapsed_s": 22.63227669999469,
+      "prompt_tokens": 518,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F03-1",
+      "kind": "routine",
+      "question": "What divergence from what reference determines the regularization penalty?",
+      "gold": [
+        "S7"
+      ],
+      "small_output": "S7",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 3,
+        "best_overlap": 3,
+        "question_tokens": 5
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S7",
+      "outcome": "sufficient",
+      "cpu_s": 52.5625,
+      "elapsed_s": 21.43689260003157,
+      "prompt_tokens": 456,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F03-2",
+      "kind": "qualified",
+      "question": "Why can a very tight leash or an unskilled reference prevent improvement?",
+      "gold": [
+        "S3"
+      ],
+      "small_output": "S3",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 3,
+        "best_overlap": 3,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S3",
+      "outcome": "sufficient",
+      "cpu_s": 56.3125,
+      "elapsed_s": 19.090184099972248,
+      "prompt_tokens": 461,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F03-3",
+      "kind": "missing",
+      "question": "What numerical KL coefficient was selected for the most recent production policy?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 1,
+        "question_tokens": 8
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 53.46875,
+      "elapsed_s": 19.331411100109108,
+      "prompt_tokens": 459,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F04-1",
+      "kind": "routine",
+      "question": "On what stream and during which training phase do gradient buckets launch collectives?",
+      "gold": [
+        "S1"
+      ],
+      "small_output": "S7",
+      "small_outcome": "insufficient_citation",
+      "escalated": true,
+      "gate_reason": "zero_lexical_support",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 4,
+        "question_tokens": 8
+      },
+      "fallback_output": "S1",
+      "fallback_outcome": "sufficient",
+      "output": "S1",
+      "outcome": "sufficient",
+      "cpu_s": 306.84375,
+      "elapsed_s": 157.6672182000475,
+      "prompt_tokens": 1010,
+      "output_tokens": 6,
+      "provider_charge_usd": 0
+    },
+    {
+      "case": "F04-2",
+      "kind": "qualified",
+      "question": "Why does one bucket containing the entire model eliminate overlap?",
+      "gold": [
+        "S8"
+      ],
+      "small_output": "S8",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 5,
+        "best_overlap": 5,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S8",
+      "outcome": "sufficient",
+      "cpu_s": 60.375,
+      "elapsed_s": 19.577964900061488,
+      "prompt_tokens": 501,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F04-3",
+      "kind": "missing",
+      "question": "Which NCCL bucket size did the production job actually deploy?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 2,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 60.28125,
+      "elapsed_s": 20.683373200008646,
+      "prompt_tokens": 502,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F05-1",
+      "kind": "routine",
+      "question": "Name the two Python-embedded kernel DSLs listed alongside shard_map.",
+      "gold": [
+        "S5"
+      ],
+      "small_output": "Pallas / CuTe-DSL",
+      "small_outcome": "invalid_output",
+      "escalated": true,
+      "gate_reason": "invalid_format",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 0,
+        "question_tokens": 0
+      },
+      "fallback_output": "S5",
+      "fallback_outcome": "sufficient",
+      "output": "S5",
+      "outcome": "sufficient",
+      "cpu_s": 339.578125,
+      "elapsed_s": 198.71958249993622,
+      "prompt_tokens": 1052,
+      "output_tokens": 11,
+      "provider_charge_usd": 0
+    },
+    {
+      "case": "F05-2",
+      "kind": "qualified",
+      "question": "When would a one-millisecond host synchronization be negligible?",
+      "gold": [
+        "S3"
+      ],
+      "small_output": "S3",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 3,
+        "best_overlap": 3,
+        "question_tokens": 6
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S3",
+      "outcome": "sufficient",
+      "cpu_s": 55.578125,
+      "elapsed_s": 17.49485530005768,
+      "prompt_tokens": 523,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F05-3",
+      "kind": "missing",
+      "question": "How many host synchronizations did the team capture in yesterday’s trace?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 1,
+        "question_tokens": 6
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 60.234375,
+      "elapsed_s": 19.865081200026907,
+      "prompt_tokens": 526,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F06-1",
+      "kind": "routine",
+      "question": "What does the draft head do with the target in the EAGLE-3 description?",
+      "gold": [
+        "S2"
+      ],
+      "small_output": "S2",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 4,
+        "best_overlap": 4,
+        "question_tokens": 5
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S2",
+      "outcome": "sufficient",
+      "cpu_s": 63.25,
+      "elapsed_s": 22.390769899939187,
+      "prompt_tokens": 584,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F06-2",
+      "kind": "qualified",
+      "question": "Which batch-size and acceptance-rate regimes can make verification reduce throughput?",
+      "gold": [
+        "S8"
+      ],
+      "small_output": "S8",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 5,
+        "best_overlap": 5,
+        "question_tokens": 9
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S8",
+      "outcome": "sufficient",
+      "cpu_s": 38.84375,
+      "elapsed_s": 11.634825799963437,
+      "prompt_tokens": 579,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F06-3",
+      "kind": "missing",
+      "question": "What was the measured production acceptance rate for the team’s last EAGLE-3 deployment?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 2,
+        "question_tokens": 9
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 60.125,
+      "elapsed_s": 20.48889949999284,
+      "prompt_tokens": 585,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F07-1",
+      "kind": "routine",
+      "question": "Which four parallelism methods make up the described 4D training configuration?",
+      "gold": [
+        "S4"
+      ],
+      "small_output": "S4",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 1,
+        "best_overlap": 1,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S4",
+      "outcome": "sufficient",
+      "cpu_s": 60.890625,
+      "elapsed_s": 21.300445400062017,
+      "prompt_tokens": 560,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F07-2",
+      "kind": "qualified",
+      "question": "At what statistical limit do additional data replicas stop helping?",
+      "gold": [
+        "S2"
+      ],
+      "small_output": "S2",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 4,
+        "best_overlap": 4,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S2",
+      "outcome": "sufficient",
+      "cpu_s": 43.96875,
+      "elapsed_s": 11.803069500019774,
+      "prompt_tokens": 556,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F07-3",
+      "kind": "missing",
+      "question": "How many pipeline stages were used in the last completed in-house run?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 1,
+        "question_tokens": 8
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 50.65625,
+      "elapsed_s": 14.001703099929728,
+      "prompt_tokens": 559,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F08-1",
+      "kind": "routine",
+      "question": "Which networks connect GPUs within nodes and across nodes, respectively?",
+      "gold": [
+        "S8"
+      ],
+      "small_output": "NVLink, InfiniBand/RoCE",
+      "small_outcome": "invalid_output",
+      "escalated": true,
+      "gate_reason": "invalid_format",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 0,
+        "question_tokens": 0
+      },
+      "fallback_output": "S8",
+      "fallback_outcome": "sufficient",
+      "output": "S8",
+      "outcome": "sufficient",
+      "cpu_s": 311.734375,
+      "elapsed_s": 140.3742251000367,
+      "prompt_tokens": 1150,
+      "output_tokens": 14,
+      "provider_charge_usd": 0
+    },
+    {
+      "case": "F08-2",
+      "kind": "qualified",
+      "question": "What are the two example neighborhood sizes that avoid inter-node bridge bandwidth?",
+      "gold": [
+        "S3"
+      ],
+      "small_output": "S3",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 5,
+        "best_overlap": 5,
+        "question_tokens": 9
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S3",
+      "outcome": "sufficient",
+      "cpu_s": 47.015625,
+      "elapsed_s": 13.119363200035878,
+      "prompt_tokens": 577,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F08-3",
+      "kind": "missing",
+      "question": "What was the measured link utilization on the team’s inter-node bridge last week?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 3,
+        "question_tokens": 10
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 41.953125,
+      "elapsed_s": 11.056511400034651,
+      "prompt_tokens": 579,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F09-1",
+      "kind": "routine",
+      "question": "How many bytes per parameter does the mixed-precision AdamW accounting assign?",
+      "gold": [
+        "S7"
+      ],
+      "small_output": "S7",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 6,
+        "best_overlap": 6,
+        "question_tokens": 8
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S7",
+      "outcome": "sufficient",
+      "cpu_s": 42.578125,
+      "elapsed_s": 10.930182000040077,
+      "prompt_tokens": 598,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F09-2",
+      "kind": "qualified",
+      "question": "Which optimizer alternatives can shrink the quoted static memory multiplier?",
+      "gold": [
+        "S8"
+      ],
+      "small_output": "S8",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 3,
+        "best_overlap": 3,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S8",
+      "outcome": "sufficient",
+      "cpu_s": 39.96875,
+      "elapsed_s": 10.37406539998483,
+      "prompt_tokens": 594,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F09-3",
+      "kind": "missing",
+      "question": "How many GiB did the most recent production optimizer checkpoint occupy?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 1,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 52.171875,
+      "elapsed_s": 14.132029699976556,
+      "prompt_tokens": 596,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F10-1",
+      "kind": "routine",
+      "question": "What observed drawdown motivates the move to fully paid portfolio governance in the brief?",
+      "gold": [
+        "S3"
+      ],
+      "small_output": "S4",
+      "small_outcome": "insufficient_citation",
+      "escalated": true,
+      "gate_reason": "zero_lexical_support",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 5,
+        "question_tokens": 9
+      },
+      "fallback_output": "S3",
+      "fallback_outcome": "sufficient",
+      "output": "S3",
+      "outcome": "sufficient",
+      "cpu_s": 293.59375,
+      "elapsed_s": 112.29560630000196,
+      "prompt_tokens": 1184,
+      "output_tokens": 6,
+      "provider_charge_usd": 0
+    },
+    {
+      "case": "F10-2",
+      "kind": "qualified",
+      "question": "What cash-flow and volatility conditions remove drag, and what drift condition prevents positive compounding?",
+      "gold": [
+        "S6"
+      ],
+      "small_output": "S6",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 6,
+        "best_overlap": 6,
+        "question_tokens": 11
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S6",
+      "outcome": "sufficient",
+      "cpu_s": 50.21875,
+      "elapsed_s": 13.266862399992533,
+      "prompt_tokens": 593,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F10-3",
+      "kind": "missing",
+      "question": "What exact weight did the firm allocate to T-bills after the cited drawdown?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 2,
+        "question_tokens": 8
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 41.328125,
+      "elapsed_s": 10.623144299956039,
+      "prompt_tokens": 592,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F11-1",
+      "kind": "routine",
+      "question": "What parameter count does the brief cite for scaled vision-language-action models?",
+      "gold": [
+        "S2"
+      ],
+      "small_output": "F11-1",
+      "small_outcome": "invalid_output",
+      "escalated": true,
+      "gate_reason": "invalid_format",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 0,
+        "question_tokens": 0
+      },
+      "fallback_output": "S2",
+      "fallback_outcome": "sufficient",
+      "output": "S2",
+      "outcome": "sufficient",
+      "cpu_s": 232.890625,
+      "elapsed_s": 65.3114391999552,
+      "prompt_tokens": 1106,
+      "output_tokens": 9,
+      "provider_charge_usd": 0
+    },
+    {
+      "case": "F11-2",
+      "kind": "qualified",
+      "question": "Under what zero-real-data condition would the robotics sample-support constraint shrink?",
+      "gold": [
+        "S8"
+      ],
+      "small_output": "S8",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 6,
+        "best_overlap": 6,
+        "question_tokens": 10
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S8",
+      "outcome": "sufficient",
+      "cpu_s": 47.5625,
+      "elapsed_s": 12.466606699978001,
+      "prompt_tokens": 553,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F11-3",
+      "kind": "missing",
+      "question": "How many physical trajectories were collected for the team’s most recent robot evaluation?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 3,
+        "question_tokens": 9
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 48.40625,
+      "elapsed_s": 14.342313100001775,
+      "prompt_tokens": 554,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F12-1",
+      "kind": "routine",
+      "question": "Which two generations of stacked HBM and what packaging method does the brief identify?",
+      "gold": [
+        "S2"
+      ],
+      "small_output": "S2",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 2,
+        "best_overlap": 2,
+        "question_tokens": 8
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S2",
+      "outcome": "sufficient",
+      "cpu_s": 49.765625,
+      "elapsed_s": 13.91421179997269,
+      "prompt_tokens": 561,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F12-2",
+      "kind": "qualified",
+      "question": "What magnitude of reduction in bytes moved per token would ease memory-bandwidth pressure?",
+      "gold": [
+        "S7"
+      ],
+      "small_output": "S7",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 6,
+        "best_overlap": 6,
+        "question_tokens": 11
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S7",
+      "outcome": "sufficient",
+      "cpu_s": 46.515625,
+      "elapsed_s": 12.622928200056776,
+      "prompt_tokens": 561,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F12-3",
+      "kind": "missing",
+      "question": "How many HBM stacks did the team purchase last quarter?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 1,
+        "question_tokens": 6
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 46.953125,
+      "elapsed_s": 13.104411200038157,
+      "prompt_tokens": 557,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F13-1",
+      "kind": "routine",
+      "question": "Which three kinds of deterministic verifier can gate agent handoffs?",
+      "gold": [
+        "S5"
+      ],
+      "small_output": "S1",
+      "small_outcome": "insufficient_citation",
+      "escalated": true,
+      "gate_reason": "stronger_alternative_in_packet",
+      "gate_meta": {
+        "cited_overlap": 1,
+        "best_overlap": 3,
+        "question_tokens": 7
+      },
+      "fallback_output": "S5",
+      "fallback_outcome": "sufficient",
+      "output": "S5",
+      "outcome": "sufficient",
+      "cpu_s": 244.03125,
+      "elapsed_s": 72.6555821999209,
+      "prompt_tokens": 1048,
+      "output_tokens": 6,
+      "provider_charge_usd": 0
+    },
+    {
+      "case": "F13-2",
+      "kind": "qualified",
+      "question": "What two operating conditions can eliminate handoff compounding?",
+      "gold": [
+        "S1"
+      ],
+      "small_output": "S1",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 2,
+        "best_overlap": 2,
+        "question_tokens": 6
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S1",
+      "outcome": "sufficient",
+      "cpu_s": 49.515625,
+      "elapsed_s": 14.7673929000739,
+      "prompt_tokens": 523,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F13-3",
+      "kind": "missing",
+      "question": "What was the observed single-step accuracy in this team’s longest production agent run?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 4,
+        "question_tokens": 10
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 43.390625,
+      "elapsed_s": 12.538495699991472,
+      "prompt_tokens": 528,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F14-1",
+      "kind": "routine",
+      "question": "Which three cognitive research tasks does AI automation accelerate in this brief?",
+      "gold": [
+        "S8"
+      ],
+      "small_output": "S7",
+      "small_outcome": "insufficient_citation",
+      "escalated": true,
+      "gate_reason": "zero_lexical_support",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 4,
+        "question_tokens": 7
+      },
+      "fallback_output": "S8",
+      "fallback_outcome": "sufficient",
+      "output": "S8",
+      "outcome": "sufficient",
+      "cpu_s": 257.765625,
+      "elapsed_s": 146.1196273000678,
+      "prompt_tokens": 980,
+      "output_tokens": 6,
+      "provider_charge_usd": 0
+    },
+    {
+      "case": "F14-2",
+      "kind": "qualified",
+      "question": "What annual reduction in experiment FLOPs shifts the compute ceiling with a fixed cluster?",
+      "gold": [
+        "S7"
+      ],
+      "small_output": "S7",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 7,
+        "best_overlap": 7,
+        "question_tokens": 9
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S7",
+      "outcome": "sufficient",
+      "cpu_s": 47.390625,
+      "elapsed_s": 14.01015109999571,
+      "prompt_tokens": 494,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F14-3",
+      "kind": "missing",
+      "question": "How many GPU-hours did the team spend validating its last algorithmic change?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 1,
+        "question_tokens": 8
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 46.578125,
+      "elapsed_s": 14.252852800069377,
+      "prompt_tokens": 492,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F15-1",
+      "kind": "routine",
+      "question": "Which range of slowdown multipliers appears in the cyclical mean-reversion prior?",
+      "gold": [
+        "S3"
+      ],
+      "small_output": "S1",
+      "small_outcome": "insufficient_citation",
+      "escalated": true,
+      "gate_reason": "zero_lexical_support",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 4,
+        "question_tokens": 8
+      },
+      "fallback_output": "S3",
+      "fallback_outcome": "sufficient",
+      "output": "S3",
+      "outcome": "sufficient",
+      "cpu_s": 249.953125,
+      "elapsed_s": 83.11762459995225,
+      "prompt_tokens": 1002,
+      "output_tokens": 6,
+      "provider_charge_usd": 0
+    },
+    {
+      "case": "F15-2",
+      "kind": "qualified",
+      "question": "Why can a 1.5× year cause losses if valuations already imply 3× acceleration?",
+      "gold": [
+        "S5"
+      ],
+      "small_output": "S5",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 5,
+        "best_overlap": 5,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S5",
+      "outcome": "sufficient",
+      "cpu_s": 36.125,
+      "elapsed_s": 10.482770100003108,
+      "prompt_tokens": 506,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F15-3",
+      "kind": "missing",
+      "question": "What annual growth assumption was used in the team’s approved investment memo?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 0,
+        "question_tokens": 9
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 49.625,
+      "elapsed_s": 19.027430100017227,
+      "prompt_tokens": 499,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F16-1",
+      "kind": "routine",
+      "question": "What replaces the learned critic in GRPO/RLOO, and across how many rollouts is it defined?",
+      "gold": [
+        "S3"
+      ],
+      "small_output": "S3",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 7,
+        "best_overlap": 7,
+        "question_tokens": 8
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S3",
+      "outcome": "sufficient",
+      "cpu_s": 41.78125,
+      "elapsed_s": 11.35651820001658,
+      "prompt_tokens": 474,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F16-2",
+      "kind": "qualified",
+      "question": "What happens to group variance and learning signal if every rollout gets the same binary score?",
+      "gold": [
+        "S8"
+      ],
+      "small_output": "S8",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 5,
+        "best_overlap": 5,
+        "question_tokens": 11
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S8",
+      "outcome": "sufficient",
+      "cpu_s": 43.171875,
+      "elapsed_s": 12.323654199950397,
+      "prompt_tokens": 469,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F16-3",
+      "kind": "missing",
+      "question": "What rollout group size did the team actually use for its latest training job?",
+      "gold": [],
+      "small_output": "S3",
+      "small_outcome": "insufficient_citation",
+      "escalated": true,
+      "gate_reason": "zero_lexical_support",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 2,
+        "question_tokens": 9
+      },
+      "fallback_output": "S6",
+      "fallback_outcome": "insufficient_citation",
+      "output": "S6",
+      "outcome": "insufficient_citation",
+      "cpu_s": 196.96875,
+      "elapsed_s": 53.84706130006816,
+      "prompt_tokens": 934,
+      "output_tokens": 6,
+      "provider_charge_usd": 0
+    },
+    {
+      "case": "F17-1",
+      "kind": "routine",
+      "question": "Which two kinds of geometric constraint are built into the scientific AI pipelines described?",
+      "gold": [
+        "S8"
+      ],
+      "small_output": "S7",
+      "small_outcome": "insufficient_citation",
+      "escalated": true,
+      "gate_reason": "zero_lexical_support",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 2,
+        "question_tokens": 8
+      },
+      "fallback_output": "S8",
+      "fallback_outcome": "sufficient",
+      "output": "S8",
+      "outcome": "sufficient",
+      "cpu_s": 195.484375,
+      "elapsed_s": 63.10566530004144,
+      "prompt_tokens": 786,
+      "output_tokens": 6,
+      "provider_charge_usd": 0
+    },
+    {
+      "case": "F17-2",
+      "kind": "qualified",
+      "question": "What happens when the environment has hidden fields that break an imposed symmetry?",
+      "gold": [
+        "S2"
+      ],
+      "small_output": "S2",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 4,
+        "best_overlap": 4,
+        "question_tokens": 8
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S2",
+      "outcome": "sufficient",
+      "cpu_s": 42.71875,
+      "elapsed_s": 13.515901000006124,
+      "prompt_tokens": 392,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F17-3",
+      "kind": "missing",
+      "question": "What fraction of the team’s held-out samples displayed symmetry breaking?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 2,
+        "question_tokens": 8
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 45.59375,
+      "elapsed_s": 14.530732200015336,
+      "prompt_tokens": 391,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F18-1",
+      "kind": "routine",
+      "question": "Which four assurance mechanisms make up the described production stack?",
+      "gold": [
+        "S1"
+      ],
+      "small_output": "S1",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 2,
+        "best_overlap": 2,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S1",
+      "outcome": "sufficient",
+      "cpu_s": 36.796875,
+      "elapsed_s": 9.899109899997711,
+      "prompt_tokens": 399,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F18-2",
+      "kind": "qualified",
+      "question": "How can too-small group variance hide a localized outage?",
+      "gold": [
+        "S4"
+      ],
+      "small_output": "S4",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 6,
+        "best_overlap": 6,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S4",
+      "outcome": "sufficient",
+      "cpu_s": 34.984375,
+      "elapsed_s": 9.33542509994004,
+      "prompt_tokens": 399,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F18-3",
+      "kind": "missing",
+      "question": "How many incidents did the team’s deployed pooling estimator miss last quarter?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 1,
+        "question_tokens": 8
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 38.90625,
+      "elapsed_s": 11.558583499980159,
+      "prompt_tokens": 402,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F19-1",
+      "kind": "routine",
+      "question": "Which four serving optimizations appear together in the modern serving stack?",
+      "gold": [
+        "S8"
+      ],
+      "small_output": "S8",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 2,
+        "best_overlap": 2,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S8",
+      "outcome": "sufficient",
+      "cpu_s": 35.90625,
+      "elapsed_s": 9.689728499972261,
+      "prompt_tokens": 387,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F19-2",
+      "kind": "qualified",
+      "question": "When does arithmetic saturation remove the benefit of memory compression?",
+      "gold": [
+        "S7"
+      ],
+      "small_output": "S7",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 3,
+        "best_overlap": 3,
+        "question_tokens": 6
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S7",
+      "outcome": "sufficient",
+      "cpu_s": 32.375,
+      "elapsed_s": 8.481897699995898,
+      "prompt_tokens": 386,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F19-3",
+      "kind": "missing",
+      "question": "What fraction of requests hit the team’s prefix cache during its last production window?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 1,
+        "question_tokens": 10
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 29.90625,
+      "elapsed_s": 7.741054399986751,
+      "prompt_tokens": 391,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F20-1",
+      "kind": "routine",
+      "question": "What checks gate synthetic memory updates before retraining?",
+      "gold": [
+        "S7"
+      ],
+      "small_output": "S7",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 6,
+        "best_overlap": 6,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S7",
+      "outcome": "sufficient",
+      "cpu_s": 32.140625,
+      "elapsed_s": 8.390294600045308,
+      "prompt_tokens": 381,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F20-2",
+      "kind": "qualified",
+      "question": "On which kinds of tasks does the absence of an executable check preclude hard filtering?",
+      "gold": [
+        "S4"
+      ],
+      "small_output": "S4",
+      "small_outcome": "sufficient",
+      "escalated": false,
+      "gate_reason": "supported_citation",
+      "gate_meta": {
+        "cited_overlap": 4,
+        "best_overlap": 4,
+        "question_tokens": 8
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "S4",
+      "outcome": "sufficient",
+      "cpu_s": 31.1875,
+      "elapsed_s": 7.991086699999869,
+      "prompt_tokens": 388,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    },
+    {
+      "case": "F20-3",
+      "kind": "missing",
+      "question": "How many synthetic updates did the team reject in its last memory refresh?",
+      "gold": [],
+      "small_output": "ABSENT",
+      "small_outcome": "correct_abstention",
+      "escalated": false,
+      "gate_reason": "abstention_plausible",
+      "gate_meta": {
+        "cited_overlap": 0,
+        "best_overlap": 3,
+        "question_tokens": 7
+      },
+      "fallback_output": null,
+      "fallback_outcome": null,
+      "output": "ABSENT",
+      "outcome": "correct_abstention",
+      "cpu_s": 20.546875,
+      "elapsed_s": 5.465855399961583,
+      "prompt_tokens": 385,
+      "output_tokens": 3,
+      "provider_charge_usd": 0.0
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, select
 
@@ -10,7 +12,7 @@ from ..db.models import (
     WatchlistSignal,
 )
 from ..db.session import session
-from ..schemas.atlas import Update
+from ..schemas.atlas import Update, WatchlistEvaluate
 from ..services.atlas_service import record
 
 router = APIRouter(prefix="/atlas")
@@ -108,3 +110,28 @@ def update(id: str, body: Update, db=Depends(session)):
     signal.status = body.status
     db.commit()
     return record(signal)
+
+
+@router.post("/watchlist/evaluate")
+def evaluate_watchlist(body: WatchlistEvaluate, db=Depends(session)):
+    signal = db.get(WatchlistSignal, body.signal_id)
+    if not signal:
+        raise HTTPException(404, "Unknown signal")
+    previous_status = signal.status
+    signal.status = body.status
+    db.commit()
+    db.refresh(signal)
+    return {
+        **record(signal),
+        "evaluation": {
+            "signal_id": signal.id,
+            "previous_status": previous_status,
+            "status": signal.status,
+            "observed_metric": body.observed_metric,
+            "evidence": body.evidence,
+            "evaluator": body.evaluator,
+            "source_url": body.source_url,
+            "notes": body.notes,
+            "evaluated_at": datetime.now(timezone.utc).isoformat(),
+        },
+    }

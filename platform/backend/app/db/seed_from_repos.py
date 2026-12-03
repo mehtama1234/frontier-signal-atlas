@@ -25,7 +25,7 @@ def seed_all(db, repos_root: Path):
         packets = {p.stem: read(p, {}) for p in (repo / "mml").glob("*.json")}
         if not taxonomy and not packets:
             continue
-        themes = {t["slug"]: t for t in taxonomy.get("themes", [])}
+        themes = {(t.get("slug") or t.get("id")): t for t in taxonomy.get("themes", []) if t.get("slug") or t.get("id")}
         labs = sorted((repo / "labs").glob("lab*.py"))
         rid = repo.name
         db.merge(
@@ -140,23 +140,41 @@ def seed_all(db, repos_root: Path):
                 )
             )
         audit = repo / "analysis/deep-audit"
-        for s in read(audit / "2027-falsifiable-watchlist.json", {}).get("signals", []):
-            db.merge(
-                WatchlistSignal(
-                    theme_slug=s["theme"],
-                    **{
-                        k: s[k]
-                        for k in (
-                            "id",
-                            "kpi",
-                            "baseline_dec_2026",
-                            "bull_confirmation_2027",
-                            "bear_disproof_2027",
-                            "cadence",
-                        )
-                    },
+        watchlist_candidates = (
+            audit / "2027-falsifiable-watchlist.json",
+            audit / "watchlist.json",
+            repo / "2027-falsifiable-watchlist.json",
+            repo / "watchlist.json",
+            repo / "data/watchlist.json",
+        )
+        for wf_path in watchlist_candidates:
+            if not wf_path.is_file():
+                continue
+            raw_wf = read(wf_path, {})
+            signals = raw_wf if isinstance(raw_wf, list) else raw_wf.get("signals", [])
+            for s in signals:
+                sid = s.get("id")
+                if not sid:
+                    continue
+                existing = db.get(WatchlistSignal, sid)
+                kwargs = dict(
+                    id=sid,
+                    theme_slug=s.get("theme_slug") or s.get("theme") or "",
+                    kpi=s.get("kpi") or "",
+                    baseline_dec_2026=s.get("baseline_dec_2026")
+                    or s.get("baseline")
+                    or "",
+                    bull_confirmation_2027=s.get("bull_confirmation_2027")
+                    or s.get("bull_confirmation")
+                    or "",
+                    bear_disproof_2027=s.get("bear_disproof_2027")
+                    or s.get("bear_disproof")
+                    or "",
+                    cadence=s.get("cadence") or "quarterly",
                 )
-            )
+                if existing is None and s.get("status"):
+                    kwargs["status"] = s["status"]
+                db.merge(WatchlistSignal(**kwargs))
         table = audit / "claim-by-claim-red-team-audit.md"
         if table.exists():
             for line in table.read_text(encoding="utf-8").splitlines():

@@ -1,0 +1,63 @@
+{
+  "version": 4,
+  "experiment": "extraction-cascade-v4",
+  "title": "Verified Cascade v4: P0/free/1.5B -> AgentOS VerifierGate -> P0/free/7B",
+  "preregistered_from_v3_plan_sha256": "095711a53c4964b606e12eca4513496d5ec052b01bab7bf0fc65dc188ffe66c4",
+  "dataset": {
+    "v3_deployment_calls": "platform/experiments/extraction-factorial-v3/deployment-calls.jsonl",
+    "v3_deployment_calls_count": 480,
+    "v3_results": "platform/experiments/extraction-factorial-v3/results.json",
+    "v3_preregistration": "platform/experiments/extraction-factorial-v3/preregistration.json",
+    "cases_total": 60,
+    "slices": {
+      "routine": 20,
+      "qualified": 20,
+      "missing": 20
+    }
+  },
+  "cascade": {
+    "primary_arm": {
+      "prompt_id": "P0",
+      "mode": "free",
+      "cheap_model": "1.5B",
+      "fallback_model": "7B"
+    },
+    "baselines": [
+      "P0/free/7B",
+      "P0/free/1.5B"
+    ],
+    "oracle_upper_bound": "P0/free/1.5B -> Oracle -> P0/free/7B"
+  },
+  "verifier_gate": {
+    "zero_gold_label_peeking": true,
+    "deterministic": true,
+    "rules": [
+      {
+        "id": "invalid_format",
+        "condition": "Stripped output is neither 'ABSENT' nor a valid line label in the supplied packet.",
+        "action": "escalate"
+      },
+      {
+        "id": "implausible_abstention",
+        "condition": "Output is 'ABSENT' while a packet line shares >= 4 content tokens AND >= 75% of question content tokens.",
+        "action": "escalate"
+      },
+      {
+        "id": "zero_lexical_support",
+        "condition": "Output is a valid packet label whose line shares 0 content tokens with a non-empty question token set.",
+        "action": "escalate"
+      },
+      {
+        "id": "stronger_alternative_in_packet",
+        "condition": "Output is a valid packet label, and another line in the packet has at least +2 more overlapping content tokens with the question.",
+        "action": "escalate"
+      }
+    ],
+    "tokenization": "Lowercase alphanumeric tokens of length >= 3 excluding standard English function stopwords."
+  },
+  "gates": {
+    "answerable_sufficiency_min": 0.90,
+    "unanswerable_abstention_min": 0.90,
+    "cpu_savings_vs_7b_min_pct": 50.0
+  }
+}
