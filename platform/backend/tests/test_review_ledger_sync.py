@@ -1,6 +1,8 @@
 import argparse
+import hashlib
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 
 from app.db.seed_from_repos import seed_all
@@ -127,6 +129,92 @@ def test_export_ledger_returns_deterministic_proposal_without_api_filesystem_wri
     review_ledger_mod = _load_review_ledger_module()
     monkeypatch.setattr(review_ledger_mod, "LEDGER_PATH", out_file)
     assert review_ledger_mod.cmd_validate(argparse.Namespace()) == 0
+
+
+def test_review_ledger_proposal_outbox_is_durable_and_idempotent(client, tmp_path):
+    repos_root = tmp_path / "repos"
+    theme_id = _write_synthetic_theme_repo(repos_root)
+    with client.sessions() as db:
+        seed_all(db, repos_root)
+
+    path = "/api/v1/atlas/reviews/proposals"
+    assert client.post(path).status_code == 409
+    tracked_ledger = REPO_ROOT / "data" / "review-ledger.json"
+    tracked_before = tracked_ledger.read_text(encoding="utf-8")
+    first_review = client.post("/api/v1/atlas/reviews", json={
+        "theme_id": theme_id,
+        "decision": "accept",
+        "reviewer": "operator A",
+        "rationale": "Evidence and disproof were inspected.",
+        "disproof_verified": True,
+    })
+    assert first_review.status_code == 200
+
+    created = client.post(path, json={"idempotency_key": "ledger-export-1"})
+    assert client.post(path, json={"idempotency_key": " "}).status_code == 422
+    assert created.status_code == 200
+    proposal = created.json()
+    assert proposal["status"] == "queued_for_local_pr"
+    assert len(proposal["record_sha256"]) == 64
+    expected_base = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, check=True,
+        capture_output=True, text=True,
+    ).stdout.strip()
+    assert proposal["base_revision"] == expected_base
+    assert proposal["source_review_ids"] == [first_review.json()["id"]]
+    assert proposal["payload"] == client.post("/api/v1/atlas/reviews/export-ledger").json()
+    assert proposal["payload_sha256"] == hashlib.sha256(
+        json.dumps(proposal["payload"], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    ).hexdigest()
+
+    repeated = client.post(path, json={"idempotency_key": "ledger-export-1"}).json()
+    assert repeated["id"] == proposal["id"]
+    assert len(client.get(path).json()) == 1
+    assert client.get(path + "/" + proposal["id"]).json() == proposal
+
+    second_review = client.post("/api/v1/atlas/reviews", json={
+        "theme_id": theme_id,
+        "decision": "revise",
+        "reviewer": "operator B",
+        "rationale": "Added a counterexample to the review notes.",
+    })
+    assert second_review.status_code == 200
+    assert client.post(path, json={"idempotency_key": "ledger-export-1"}).status_code == 409
+    next_proposal = client.post(path).json()
+    assert next_proposal["id"] != proposal["id"]
+    assert len(client.get(path).json()) == 2
+    assert tracked_ledger.read_text(encoding="utf-8") == tracked_before
+
+
+def test_review_ledger_proposal_rejects_mutation_and_detects_tampering(client, tmp_path):
+    repos_root = tmp_path / "repos"
+    theme_id = _write_synthetic_theme_repo(repos_root)
+    with client.sessions() as db:
+        seed_all(db, repos_root)
+    client.post("/api/v1/atlas/reviews", json={
+        "theme_id": theme_id,
+        "decision": "accept",
+        "reviewer": "operator",
+        "rationale": "Test proposal integrity.",
+        "disproof_verified": True,
+    })
+    proposal = client.post("/api/v1/atlas/reviews/proposals").json()
+
+    from sqlalchemy import update
+    from app.db.models import PublicationOutboxRecord
+    with client.sessions() as db:
+        record = db.get(PublicationOutboxRecord, proposal["id"])
+        record.status = "published"
+        try:
+            db.commit()
+        except ValueError as exc:
+            assert "append-only" in str(exc)
+            db.rollback()
+        else:
+            raise AssertionError("ORM update unexpectedly changed an append-only proposal")
+        db.execute(update(PublicationOutboxRecord).where(PublicationOutboxRecord.id == proposal["id"]).values(status="published"))
+        db.commit()
+    assert client.get("/api/v1/atlas/reviews/proposals/" + proposal["id"]).status_code == 500
 
 
 def test_published_v4_to_blind_session_and_cost_preview(client):

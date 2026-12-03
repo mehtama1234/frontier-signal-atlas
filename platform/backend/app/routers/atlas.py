@@ -1,19 +1,22 @@
 import hashlib
 import json
+import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from uuid import uuid4
 
 from fastapi import APIRouter, Body, Depends, HTTPException
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 
 from ..db.models import (
     ClaimAudit,
     LabDefinition,
     MeaningReviewRecord,
     PaperFinding,
+    PublicationOutboxRecord,
     RepoSource,
     ThemeRecord,
     WatchlistObservationRecord,
@@ -352,6 +355,10 @@ class ExportLedgerRequest(BaseModel):
     write_disk: bool = False
 
 
+class LedgerProposalRequest(BaseModel):
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=200)
+
+
 def _validate_ledger_payload(payload: dict) -> list[str]:
     errors: list[str] = []
     if not isinstance(payload.get("entries"), list):
@@ -366,6 +373,86 @@ def _validate_ledger_payload(payload: dict) -> list[str]:
             if not str(e.get(req, "")).strip():
                 errors.append(f"entries[{i}].{req} required")
     return errors
+
+
+def _canonical_json(value: dict) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def _review_ledger_snapshot(db):
+    rows = db.scalars(
+        select(MeaningReviewRecord).order_by(MeaningReviewRecord.created_at.asc(), MeaningReviewRecord.id.asc())
+    ).all()
+    entries = []
+    for row in rows:
+        if row.review_ledger_entry_json:
+            entries.append(dict(row.review_ledger_entry_json))
+        else:
+            _, self_grade, revisit_days = _DECISION_META[row.decision]
+            created = row.created_at or datetime.now(timezone.utc)
+            revisit = created + timedelta(days=revisit_days)
+            entries.append({
+                "packet_id": row.theme_id,
+                "decision": row.decision,
+                "self_grade": self_grade,
+                "reviewer_note": row.rationale.strip() or f"Reviewed by {row.reviewer.strip() or 'reviewer'}",
+                "timestamp_utc": created.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "next_revisit_utc": revisit.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            })
+    return {"version": "1.0", "policy": _LEDGER_POLICY, "entries": entries}, rows
+
+
+def _current_atlas_revision() -> str:
+    repo_root = Path(__file__).resolve().parents[4]
+    try:
+        revision = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=repo_root, capture_output=True,
+            check=True, text=True, timeout=3,
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise HTTPException(409, "Cannot create a publication proposal without a known Git base revision") from exc
+    if len(revision) not in {40, 64} or any(char not in "0123456789abcdef" for char in revision):
+        raise HTTPException(409, "Git returned an invalid base revision")
+    return revision
+
+
+def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
+    payload_sha256 = hashlib.sha256(_canonical_json(row.payload_json).encode("utf-8")).hexdigest()
+    snapshot = {"base_revision": row.base_revision, "review_ids": row.review_ids, "payload": row.payload_json}
+    snapshot_sha256 = hashlib.sha256(_canonical_json(snapshot).encode("utf-8")).hexdigest()
+    created_at = row.created_at
+    if created_at and created_at.tzinfo is None:
+        created_at = created_at.replace(tzinfo=timezone.utc)
+    record = {
+        "id": row.id,
+        "request_key": row.request_key,
+        "snapshot_sha256": row.snapshot_sha256,
+        "payload_sha256": row.payload_sha256,
+        "base_revision": row.base_revision,
+        "review_ids": row.review_ids,
+        "payload": row.payload_json,
+        "status": row.status,
+        "created_at": created_at.isoformat() if created_at else None,
+    }
+    record_sha256 = hashlib.sha256(_canonical_json(record).encode("utf-8")).hexdigest()
+    if (
+        payload_sha256 != row.payload_sha256
+        or snapshot_sha256 != row.snapshot_sha256
+        or record_sha256 != row.record_sha256
+    ):
+        raise HTTPException(500, f"Publication proposal integrity check failed for {row.id}")
+    return {
+        "id": row.id,
+        "request_key": row.request_key,
+        "snapshot_sha256": row.snapshot_sha256,
+        "payload_sha256": row.payload_sha256,
+        "record_sha256": row.record_sha256,
+        "base_revision": row.base_revision,
+        "source_review_ids": row.review_ids,
+        "status": row.status,
+        "created_at": row.created_at.isoformat() if row.created_at else None,
+        "payload": row.payload_json,
+    }
 
 
 @router.post("/reviews/export-ledger")
@@ -383,38 +470,96 @@ def export_review_ledger(
             "HTTP ledger export is read-only; materialize a reviewed proposal through the local Git workflow.",
         )
 
-    rows = db.scalars(
-        select(MeaningReviewRecord).order_by(MeaningReviewRecord.created_at.asc())
-    ).all()
-    entries = []
-    for row in rows:
-        if row.review_ledger_entry_json:
-            entries.append(dict(row.review_ledger_entry_json))
-        else:
-            _, self_grade, revisit_days = _DECISION_META[row.decision]
-            created = row.created_at or datetime.now(timezone.utc)
-            revisit = created + timedelta(days=revisit_days)
-            entries.append(
-                {
-                    "packet_id": row.theme_id,
-                    "decision": row.decision,
-                    "self_grade": self_grade,
-                    "reviewer_note": row.rationale.strip()
-                    or f"Reviewed by {row.reviewer.strip() or 'reviewer'}",
-                    "timestamp_utc": created.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "next_revisit_utc": revisit.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                }
-            )
-
-    payload = {
-        "version": "1.0",
-        "policy": _LEDGER_POLICY,
-        "entries": entries,
-    }
+    payload, _rows = _review_ledger_snapshot(db)
     errors = _validate_ledger_payload(payload)
     if errors:
         raise HTTPException(422, f"Invalid review ledger export: {'; '.join(errors)}")
 
     return payload
+
+
+@router.post("/reviews/proposals")
+def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(default=None), db=Depends(session)):
+    payload, reviews = _review_ledger_snapshot(db)
+    errors = _validate_ledger_payload(payload)
+    if errors:
+        raise HTTPException(422, f"Invalid review ledger proposal: {'; '.join(errors)}")
+    if not reviews:
+        raise HTTPException(409, "No review entries are available for a publication proposal")
+
+    base_revision = _current_atlas_revision()
+    review_ids = [row.id for row in reviews]
+    payload_sha256 = hashlib.sha256(_canonical_json(payload).encode("utf-8")).hexdigest()
+    snapshot = {"base_revision": base_revision, "review_ids": review_ids, "payload": payload}
+    snapshot_sha256 = hashlib.sha256(_canonical_json(snapshot).encode("utf-8")).hexdigest()
+    supplied_key = body.idempotency_key.strip() if body and body.idempotency_key else None
+    if body and body.idempotency_key is not None and not supplied_key:
+        raise HTTPException(422, "idempotency_key must contain a non-whitespace character")
+    request_key = supplied_key or f"review-ledger:{snapshot_sha256}"
+
+    existing_key = db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.request_key == request_key))
+    if existing_key:
+        if existing_key.snapshot_sha256 != snapshot_sha256:
+            raise HTTPException(409, "Idempotency key was already used for a different review snapshot")
+        return _serialize_publication_proposal(existing_key)
+    existing_snapshot = db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.snapshot_sha256 == snapshot_sha256))
+    if existing_snapshot:
+        return _serialize_publication_proposal(existing_snapshot)
+
+    proposal_id = f"pub-{uuid4().hex}"
+    created_at = datetime.now(timezone.utc)
+    record_material = {
+        "id": proposal_id,
+        "request_key": request_key,
+        "snapshot_sha256": snapshot_sha256,
+        "payload_sha256": payload_sha256,
+        "base_revision": base_revision,
+        "review_ids": review_ids,
+        "payload": payload,
+        "status": "queued_for_local_pr",
+        "created_at": created_at.isoformat(),
+    }
+    proposal = PublicationOutboxRecord(
+        id=proposal_id,
+        request_key=request_key,
+        snapshot_sha256=snapshot_sha256,
+        payload_sha256=payload_sha256,
+        record_sha256=hashlib.sha256(_canonical_json(record_material).encode("utf-8")).hexdigest(),
+        base_revision=base_revision,
+        review_ids=review_ids,
+        payload_json=payload,
+        status="queued_for_local_pr",
+        created_at=created_at,
+    )
+    db.add(proposal)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        existing_key = db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.request_key == request_key))
+        if existing_key and existing_key.snapshot_sha256 != snapshot_sha256:
+            raise HTTPException(409, "Idempotency key was already used for a different review snapshot")
+        existing = existing_key or db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.snapshot_sha256 == snapshot_sha256))
+        if existing:
+            return _serialize_publication_proposal(existing)
+        raise HTTPException(409, "Concurrent publication proposal conflict")
+    db.refresh(proposal)
+    return _serialize_publication_proposal(proposal)
+
+
+@router.get("/reviews/proposals")
+def list_review_ledger_proposals(limit: int = 20, db=Depends(session)):
+    if not 1 <= limit <= 100:
+        raise HTTPException(422, "limit must be between 1 and 100")
+    query = select(PublicationOutboxRecord).order_by(PublicationOutboxRecord.created_at.desc()).limit(limit)
+    return [_serialize_publication_proposal(row) for row in db.scalars(query)]
+
+
+@router.get("/reviews/proposals/{proposal_id}")
+def get_review_ledger_proposal(proposal_id: str, db=Depends(session)):
+    proposal = db.get(PublicationOutboxRecord, proposal_id)
+    if not proposal:
+        raise HTTPException(404, "Unknown publication proposal")
+    return _serialize_publication_proposal(proposal)
 
 
