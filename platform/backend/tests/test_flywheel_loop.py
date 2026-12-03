@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 
+from app.db.models import WatchlistSignal
 from app.routers.decisions import DecisionRun
 
 
@@ -30,6 +31,20 @@ def test_fabric_telemetry_on_research_paper_to_mml(client):
 
 
 def test_watchlist_audit_records_summary_event(client):
+    with client.sessions() as db:
+        if not db.query(WatchlistSignal).first():
+            db.add(
+                WatchlistSignal(
+                    id="SIG-CI-01",
+                    theme_slug="ci-fallback-theme",
+                    metric="test_metric",
+                    baseline_dec_2026="10%",
+                    bull_confirmation_2027=">= 20%",
+                    bear_disproof_2027="< 10%",
+                    status="watching",
+                )
+            )
+            db.commit()
     path = "/api/v1/departments/runs"
     rid = client.post(path, json={"blueprint_id": "2027-watchlist-audit"}).json()["id"]
     run = client.get(f"{path}/{rid}").json()
