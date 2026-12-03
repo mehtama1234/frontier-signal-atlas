@@ -1,0 +1,206 @@
+import ast
+import hashlib
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from sqlalchemy import select
+
+from ..db.models import (
+    DepartmentRun,
+    LabDefinition,
+    ThemeRecord,
+    WatchlistSignal,
+    WorkNodeRecord,
+)
+from ..db.session import ROOT, Session
+from ..services.atlas_service import record
+from ..services.lab_runner import execute
+from ..services.phase_reference import _survival_rate
+
+PLANS = {
+    "research-paper-to-mml": [
+        ("ingest", "no_think", "json_schema"),
+        ("extract", "no_think", "citation_pin"),
+        ("why_ladder", "think", "json_schema"),
+        ("lab_check", "no_think", "shell_exit_0"),
+        ("meaning_review", "think", "human"),
+        ("publish", "no_think", "json_schema"),
+    ],
+    "2027-watchlist-audit": [
+        ("fetch_kpi", "no_think", "json_schema"),
+        ("red_team", "think", "json_schema"),
+        ("threshold_check", "no_think", "json_schema"),
+        ("kelly_survival", "think", "deterministic_sim"),
+    ],
+    "code-pr-verifier-dept": [
+        ("spec", "think", "json_schema"),
+        ("implement", "think", "json_schema"),
+        ("pytest", "no_think", "shell_exit_0"),
+        ("security_lint", "no_think", "ast_check"),
+    ],
+}
+
+
+def nodes(db, id):
+    return list(
+        db.scalars(
+            select(WorkNodeRecord)
+            .where(WorkNodeRecord.run_id == id)
+            .order_by(WorkNodeRecord.step_order)
+        )
+    )
+
+
+def event(db, r, n, status, log):
+    n.status = status
+    n.gate_log += log + "\n"
+    r.events = [
+        *r.events,
+        dict(
+            node_id=n.id,
+            status=status,
+            retries=n.retries,
+            gate_log=log,
+            tokens_used=r.total_tokens_used,
+        ),
+    ]
+    db.commit()
+
+
+def produce(db, role, prior):
+    if role == "ingest":
+        t = next(
+            (
+                t
+                for t in db.scalars(select(ThemeRecord).order_by(ThemeRecord.id))
+                if (t.mml_json or {}).get("evidence", {}).get("source_sha256")
+                and t.deep_survey_md
+            ),
+            None,
+        )
+        if not t:
+            raise ValueError("No evidence-pinned MML source available")
+        return {"theme_id": t.id}
+    if role in ("extract", "why_ladder", "lab_check"):
+        t = db.get(ThemeRecord, prior["theme_id"])
+        if role == "extract":
+            evidence = t.mml_json["evidence"]
+            root = (ROOT / t.repo_id).resolve()
+            path = (root / evidence["source"]).resolve()
+            if not path.is_relative_to(root):
+                raise ValueError("Citation outside repository")
+            data = path.read_bytes()
+            if evidence["source_sha256"] not in {
+                hashlib.sha256(b).hexdigest()
+                for b in (data, data.replace(b"\r\n", b"\n"))
+            }:
+                raise ValueError("Citation digest mismatch")
+            return {**prior, "sha256": evidence["source_sha256"]}
+        if role == "why_ladder":
+            ladder = t.mml_json["why_ladder"]
+            if not ladder.get("disproof_test"):
+                raise ValueError("Missing disproof test")
+            return {**prior, "why_ladder": ladder}
+        lab = db.scalar(
+            select(LabDefinition).where(
+                LabDefinition.repo_id == t.repo_id,
+                LabDefinition.topic.in_([t.slug, t.title]),
+            )
+        )
+        if not lab:
+            raise ValueError("No matching verified lab")
+        return {**prior, "metrics": execute(Path(lab.file_path))["metrics"]}
+    if role == "publish":
+        return {**prior, "review_status": "accepted"}
+    if role == "fetch_kpi":
+        s = db.scalar(select(WatchlistSignal).order_by(WatchlistSignal.id))
+        if not s:
+            raise ValueError("No watchlist source available")
+        return record(s)
+    if role in ("red_team", "threshold_check"):
+        if not all(
+            prior.get(k)
+            for k in (
+                "bear_disproof_2027",
+                "bull_confirmation_2027",
+                "baseline_dec_2026",
+            )
+        ):
+            raise ValueError("Incomplete disproof thresholds")
+        return {**prior, "reviewed": True}
+    if role == "kelly_survival":
+        return {**prior, "survival_pct": _survival_rate(1.0, 0.65)}
+    if role == "spec":
+        return {
+            "contract": "Clamp probabilities to [0, 1]",
+            "examples": [[-1, 0], [0.4, 0.4], [2, 1]],
+        }
+    if role == "implement":
+        return {**prior, "source": "def clamp(p):\n    return max(0, min(1, p))\n"}
+    if role == "pytest":
+        with tempfile.TemporaryDirectory() as tmp:
+            test = Path(tmp) / "test_contract.py"
+            test.write_text(
+                prior["source"]
+                + "\ndef test_contract():\n    for x,y in "
+                + repr(prior["examples"])
+                + ":\n        assert clamp(x) == y\n"
+            )
+            proc = subprocess.run(
+                [sys.executable, "-I", "-m", "pytest", "-q", str(test)],
+                cwd=tmp,
+                capture_output=True,
+                timeout=120,
+            )
+            if proc.returncode:
+                raise ValueError(proc.stdout.decode(errors="replace")[-1200:])
+        return {**prior, "pytest": "passed"}
+    tree = ast.parse(prior["source"])
+    if any(
+        isinstance(n, (ast.Import, ast.ImportFrom, ast.Attribute))
+        for n in ast.walk(tree)
+    ):
+        raise ValueError("Source exceeds permitted arithmetic subset")
+    return {**prior, "lint": "passed"}
+
+
+def advance(id, inject=None):
+    with Session() as db:
+        r = db.get(DepartmentRun, id)
+        prior = {}
+        for n in nodes(db, id):
+            if n.status == "passed":
+                prior = n.output_json
+                continue
+            if n.gate_type == "human":
+                r.status = "halted"
+                n.output_json = prior
+                event(db, r, n, "verifying", "Awaiting meaning review")
+                return
+            while True:
+                event(db, r, n, "running", "Started " + n.role)
+                try:
+                    event(db, r, n, "verifying", "Checking " + n.gate_type)
+                    if inject == n.role and n.retries == 0:
+                        raise ValueError("Injected gate failure")
+                    output = produce(db, n.role, prior)
+                    if not isinstance(output, dict) or not output:
+                        raise ValueError("Expected a populated artifact")
+                    # Deterministic routing budget estimates, not provider billing.
+                    cost = 256 if n.reasoning_mode == "think" else 64
+                    r.total_tokens_used += cost
+                    r.tokens_saved_by_routing += 256 - cost
+                    n.output_json = prior = output
+                    event(db, r, n, "passed", "Artifact verified")
+                    break
+                except Exception as exc:
+                    if n.retries >= n.max_retries:
+                        r.status = "halted"
+                        event(db, r, n, "escalated", str(exc))
+                        return
+                    n.retries += 1
+                    event(db, r, n, "retrying", str(exc))
+        r.status = "completed"
+        db.commit()

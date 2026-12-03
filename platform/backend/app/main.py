@@ -1,0 +1,23 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from sqlalchemy import select
+
+from .db.models import RepoSource
+from .db.seed_from_repos import seed_all
+from .db.session import ROOT, Base, Session, engine
+from .routers import agents, atlas, decisions, fabric, health, labs, outcomes
+
+
+@asynccontextmanager
+async def lifespan(app):
+    Base.metadata.create_all(engine)
+    with Session() as db:
+        if db.scalar(select(RepoSource.id).limit(1)) is None:
+            seed_all(db, ROOT)
+    yield
+
+
+app = FastAPI(title="Signal-Desk Studio", lifespan=lifespan)
+for module in (health, atlas, labs, agents, fabric, decisions, outcomes):
+    app.include_router(module.router, prefix="/api/v1")

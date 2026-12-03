@@ -1,0 +1,205 @@
+{
+  "version": 2,
+  "created_at": "2026-12-02T23:01:51.915Z",
+  "prior_run": "50f9b68e-f569-4acf-9e99-89f5c347d4a1",
+  "claim": "A constrained selector can reduce unsupported extractions and retain enough quality on routine questions to justify cheaper routing.",
+  "models": [
+    "0.5B",
+    "1.5B"
+  ],
+  "arms": [
+    "previous",
+    "revised"
+  ],
+  "limits": {
+    "threads": 4,
+    "context": 2048,
+    "max_tokens": 120,
+    "temperature": 0,
+    "seed": 42
+  },
+  "order": "0.5B H01–H06; 1.5B reverse. Alternate arm order by case and model.",
+  "control_prompt": "Select the single source line that directly answers the question, including its conditions. Output only its line label, such as L7. If the answer is absent, output ABSENT. Do not guess.",
+  "revised_prompt": "Read the question first. Check whether a line directly supplies the requested value, mechanism or condition for the entity asked about. A related test, general benchmark or price example does not establish a team measurement. If no line supplies the full answer, return ABSENT. Otherwise return the label of the sufficient line. Return one selection only.",
+  "constraint": "Revised arm uses a grammar enumerating every supplied line label plus ABSENT. No retries, gold labels unavailable to the selector.",
+  "grading": "Exact stripped label or ABSENT against the frozen key. Report all raw selections including valid but insufficient lines. Two per slice, one run per cell. Small purposive sample.",
+  "policy": "1.5B baseline on all cases. Candidate 0.5B on both single_source, otherwise same 1.5B output. Compare previous and revised formats separately. Always-cheap is diagnostic.",
+  "gates": "Reject if any cheaply routed case fails or candidate loses to revised 1.5B in any slice. Otherwise hold unless total cost per human-accepted brief including measured correction time falls. Rejection or hold authorizes no rollout.",
+  "cost": "Measure process CPU, elapsed request time, token counts and provider fees. Human correction time, hardware and energy remain unknown unless separately measured.",
+  "cases": [
+    {
+      "id": "N01",
+      "source": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/c6367f97f7525c26991349b961daf2db3bfb4136/mml/gpu-context-parallelism-and-ring-attention.md",
+      "sha256": "6c1b205d45ff91158c9372a9b93701570cc84f0c0a191fa1f98d7fdcda48a297",
+      "kind": "single_source",
+      "question": "Which sequence chunks are paired on four GPUs in the example mapping?",
+      "gold_line": 11,
+      "required_terms": [
+        "L11"
+      ],
+      "spans": [
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Count exact causal attention pairs per GPU across 4 GPUs on a 4,096-token sequence under contiguous straight sharding versus Zig-Zag symmetric pairing; if Zig-Zag did not equalize per-GPU causal FLOPs and slash worst-GPU step time sharply, this explanation would be falsified."
+        },
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** For bidirectional (non-causal) encoder attention where every token attends to all tokens, straight contiguous sharding is already perfectly balanced and Zig-Zag pairing is unnecessary."
+        },
+        {
+          "line": 11,
+          "text": "1. **What changed:** Zig-Zag Ring Attention pairs early and late sequence chunks symmetrically on every GPU (e.g., [0,7], [1,6], [2,5], [3,4]) while rotating KV blocks asynchronously around a ring."
+        },
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** Because causal attention work grows linearly with token position (forming a lower triangle), symmetric pairing makes the sum of past context lengths identical on every GPU, eliminating causal straggler wait while overlapping KV ring transfers with local FlashAttention."
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "source": "https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/6f0586fbdf077c118df71527e6cb1c2efe46a8e7/mml/smol-architecture-rope-nope-and-stability.md",
+      "sha256": "1ebf05888759f5286b1c377f9c8ebc79038c275431eea4e37c989e6f545fd70e",
+      "kind": "single_source",
+      "question": "What fraction of training is used for the branching annealing decay?",
+      "gold_line": 12,
+      "required_terms": [
+        "L12"
+      ],
+      "spans": [
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** Holding a constant plateau learning rate decouples exploration length from final basin convergence, allowing any checkpoint to branch into a 10-15% annealing decay without retraining, while QK-Norm/z-loss and deterministic checkpoint resume prevent delayed attention-logit spikes from derailing weeks of work."
+        },
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Optimize a noisy objective with an unknown stopping horizon (step 50 or step 150) using a cosine schedule fixed to step 100 versus WSD branching into a 15-step decay at either horizon; if WSD did not beat misaligned cosine at both unexpected horizons, this explanation would be falsified."
+        },
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If the exact total token budget is strictly fixed forever and you only ever need one final checkpoint, a tuned cosine schedule achieves nearly identical final loss to WSD."
+        },
+        {
+          "line": 11,
+          "text": "1. **What changed:** Warmup-Stable-Decay (WSD) replaces fixed-horizon cosine schedules while GQA, RoPE/NoPE hybrids, and gradient-norm / z-loss monitoring guard multi-million-step marathons."
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "source": "https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/b58695c6f0f0af0ccd521aac8d665683fd140b88/mml/gradient-flow-and-inductive-bias.md",
+      "sha256": "702523558b7b7379cec908753ad7ae52b4e11fa3b1f06bac2e6b66a4db46c9a1",
+      "kind": "contested",
+      "question": "What two limits prevent identity shortcuts and normalization from preserving useful learning?",
+      "gold_line": 20,
+      "required_terms": [
+        "L20"
+      ],
+      "spans": [
+        {
+          "line": 11,
+          "text": "1. **What changed:** Residual blocks add an identity shortcut around each layer while normalization layers recenter and rescale activations before the next step."
+        },
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** Adding the input directly to the branch output puts an identity path into the backward chain, so error feedback reaches early weights without being multiplied by dozens of shrinking or growing factors, while rescaling bounds activation variance at every stage."
+        },
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** Shortcuts and normalization keep gradients alive, but they cannot invent signal when labels are pure noise or when low-precision arithmetic overflows inside extreme outliers."
+        },
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Train a 30-layer plain network with slightly off-unit initialization (0.85x or 1.15x per layer) against an identical residual plus normalization stack; if early-layer gradient norms did not shrink or blow up exponentially with depth in the plain stack, this mechanism would be disproved."
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "source": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research/blob/456f6c362e49e82e85ceffd30dac0641efaee3ea/mml/rlhf-over-optimization-regularization-and-eval.md",
+      "sha256": "0b35290d41d3bc853e1e552d4e2040b2be03d95bcc738703df994772bb6461c8",
+      "kind": "contested",
+      "question": "Under precisely what reward condition does the over-optimization cliff disappear?",
+      "gold_line": 20,
+      "required_terms": [
+        "L20"
+      ],
+      "spans": [
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Evaluate proxy reward R_proxy(d) = alpha*d against true gold utility R_gold(d) = d*(alpha - beta*log(1+d)) across KL distance d in [0, 20]; if unbounded distance maximization did not pass the gold peak and crash true utility while KL regularization holds near the peak, this explanation would be falsified."
+        },
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** When the reward signal is an exact, un-hackable ground-truth verifier (with no formatting loopholes), the over-optimization cliff disappears and models can safely move much farther from the reference policy."
+        },
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** Bounding KL distance from the reference policy stops the optimizer before proxy-reward errors overtake true utility (the inverted-U peak R_gold(d) = d*(alpha - beta*log(d))), while independent verifiable evals catch style-biased judge inflation."
+        },
+        {
+          "line": 11,
+          "text": "1. **What changed:** RLHF regularization monitors KL distance sqrt(D_KL) against the Gao et al. over-optimization curve, applying KL penalties, early stopping, and length-controlled/verifiable evaluations."
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "source": "https://github.com/mehtama1234/salp-letter-5-q3-2026-concepts-research/blob/d8a02f2bf4e867397dde6ffb140ae4695ccec9a8/mml/spot-compute-microeconomics-and-token-yield.md",
+      "sha256": "41d4524fab4670bd67ca9d8cd45f1ba97cdb5a48c9af075ba5e84a7a81b30474",
+      "kind": "insufficient",
+      "question": "What hourly rental rate appears on our team’s most recent paid GPU invoice?",
+      "gold_line": null,
+      "required_terms": [
+        "ABSENT"
+      ],
+      "spans": [
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** If frontier models remain strictly proprietary and capacity-constrained inside 2-3 labs, those labs capture the $100/hr value via API pricing even if raw third-party GPU rentals stay cheap."
+        },
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** Distinguishing demand-side value creation ($100/hr labor output) from supply-side replacement cost (Blackwell/Rubin upgrades pushing H100 spot down from $4.70 to $1-2.39/hr) pinpoints exactly which layer captures scarcity rent."
+        },
+        {
+          "line": 11,
+          "text": "1. **What changed:** Microeconomic analysis separates marginal labor value produced per kW of compute from competitive hardware rental equilibrium under elastic replacement supply versus inelastic power/HBM ceilings."
+        },
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Simulate a compute market with $100/hr marginal labor value and 5x/yr demand growth under elastic supply (6x/yr) versus an inelastic power/HBM wall (1.8x/yr); if spot rent did not stay near replacement cost under elastic supply while surging toward labor value under the inelastic wall, this explanation would be falsified."
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "source": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/c6367f97f7525c26991349b961daf2db3bfb4136/mml/profiling-mfu-and-systems-diagnostics.md",
+      "sha256": "35eced25d8660d24ffcce424ad6d95f097ed9d68b41e6c9feeaa7642c8b220b5",
+      "kind": "insufficient",
+      "question": "What MFU did our team measure on yesterday’s production training step?",
+      "gold_line": null,
+      "required_terms": [
+        "ABSENT"
+      ],
+      "spans": [
+        {
+          "line": 15,
+          "text": "5. **What would disprove it:** Compare two plans on a profiled step (50% matmul, 35% exposed collective, 10% dataloader stall, 5% norm kernel): Plan A speeds up the norm kernel 5x and adds remat raising HFU; Plan B overlaps 80% of the collective and prefetches data; if Plan A yielded higher end-to-end MFU than Plan B, this explanation would be falsified."
+        },
+        {
+          "line": 11,
+          "text": "1. **What changed:** Bottleneck-first profiling measures Model FLOPs Utilization (MFU = useful 6ND FLOPs / peak step FLOPs) against analytical roofline bounds and XProf/Nsight traces instead of raw Hardware FLOPs Utilization (HFU)."
+        },
+        {
+          "line": 20,
+          "text": "- **Boundary / counterexample:** When MFU is already near the roofline limit (~55-65% on dense LLMs after accounting for real-world clock throttling and software overhead), further kernel tuning yields diminishing returns compared to architectural or precision changes."
+        },
+        {
+          "line": 12,
+          "text": "2. **Why it helps:** Separating useful model FLOPs (MFU) from total silicon FLOPs (HFU) exposes hidden activation-recomputation and padding overhead, while trace timelines pinpoint the largest wall-clock stall (input starvation, exposed collectives, or host syncs) under Amdahl's Law."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+experiments/**/preregistration.json -text
+experiments/**/desk-replay.json -text
+experiments/**/results.json -text

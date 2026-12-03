@@ -1,0 +1,129 @@
+.decision {
+  max-width: 1120px;
+}
+.decision h1 {
+  max-width: 830px;
+  margin: 20px 0 12px;
+}
+.decision h2 {
+  margin: 10px 0;
+}
+.decision h3 {
+  margin-top: 24px;
+}
+.decision .intro {
+  max-width: 750px;
+}
+.decision .eyebrow,
+.decision .primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.decision .panel {
+  padding: clamp(17px, 2.2vw, 28px);
+}
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.decision .source {
+  background: linear-gradient(120deg, #163131, #141e29);
+  border-color: #34514e;
+}
+.decision p {
+  margin: 8px 0 14px;
+}
+.decision .source a,
+.case a {
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+.decision ol {
+  list-style: decimal;
+  padding-left: 21px;
+}
+.decision li {
+  padding: 3px 0;
+}
+.decision .state {
+  border: 1px solid #7e6742;
+  background: #322c21;
+  color: #f1cd92;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.decision .controls {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.decision label {
+  display: block;
+}
+.decision label :is(select, textarea, input:not([type="checkbox"])) {
+  display: block;
+  margin: 5px 0;
+  width: 100%;
+}
+.decision textarea {
+  padding: 10px;
+  background: #111822;
+  border: 1px solid #354355;
+  border-radius: 6px;
+  color: inherit;
+}
+.decision .note,
+.decision small {
+  color: #a8bac9;
+}
+.decision .primary {
+  background: #93e8c8;
+  color: #0d3028;
+  border: 0;
+  font-weight: 650;
+  margin-top: 15px;
+}
+.decision .primary:hover {
+  background: #b5f8dc;
+  color: #0d3028;
+}
+.decision .result {
+  background: #101823;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 15px;
+  overflow-wrap: anywhere;
+}
+.decision .case {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  margin: 0;
+}
+.decision .history {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  margin: 6px 0;
+}
+.decision .scroll {
+  margin: 12px 0;
+}
+.decision form small {
+  display: block;
+}
+@media (max-width: 730px) {
+  .decision-grid {
+    grid-template-columns: 1fr;
+  }
+  .decision .controls label {
+    width: 100%;
+  }
+  .decision .history {
+    flex-direction: column;
+  }
+}
