@@ -45,10 +45,11 @@ uvicorn.run("app.main:app", host="127.0.0.1", port=int(os.environ["PORT"]))
 '''
 
 
-def roofline_plan_input() -> dict:
+def roofline_plan_input(evidence_bundle: dict | None = None) -> dict:
     contracts = ROOT / "contracts" / "platform" / "v1"
     mission = json.loads((contracts / "examples/mission-spec.json").read_text())
-    evidence = json.loads((contracts / "examples/evidence-bundle.json").read_text())
+    evidence = evidence_bundle or json.loads((contracts / "examples/evidence-bundle.json").read_text())
+    mission["evidence_bundle_refs"] = [evidence["id"]]
     mission["workload"] = {
         "family": "serving",
         "profile": {

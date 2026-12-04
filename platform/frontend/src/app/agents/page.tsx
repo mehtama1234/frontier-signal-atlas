@@ -35,6 +35,17 @@ type Plan = {
   id: string;
   nodes: { id: string; gate_type: string; reasoning_mode: string }[];
 };
+type AtlasTheme = { id: string; repo_id: string; title: string };
+type EvidenceBundle = {
+  id: string;
+  sources: { source_ref: string; sha256: string; revision: string; revision_kind: string }[];
+  claims: {
+    text: string;
+    disproof_test: string;
+    review_status: string;
+    claims_allowed: boolean;
+  }[];
+};
 const palette: Record<string, string> = {
   passed: "#7bdfba",
   pending: "#8190a4",
@@ -102,9 +113,14 @@ function DagCanvas({
 }
 export default function Agents() {
   const plans = useData<Plan[]>("/departments/blueprints"),
+    atlasThemes = useData<AtlasTheme[]>("/atlas/themes"),
     [plan, P] = useState("research-paper-to-mml"),
     [inject, I] = useState(false),
     [inputContractJson, C] = useState(""),
+    [atlasThemeId, AT] = useState(""),
+    [atlasEvidence, AE] = useState<EvidenceBundle>(),
+    [evidenceLoading, EL] = useState(false),
+    [evidenceError, EE] = useState(""),
     [id, ID] = useState(""),
     [rev, V] = useState(0),
     [run, R] = useState<Run>(),
@@ -113,6 +129,27 @@ export default function Agents() {
     [busy, B] = useState(false);
   const bp = plans.data?.find((p) => p.id === plan);
   const isPlanReview = plan === "roofline-plan-review";
+  useEffect(() => {
+    if (!isPlanReview || !atlasThemeId) {
+      AE(undefined);
+      EL(false);
+      EE("");
+      return;
+    }
+    const controller = new AbortController();
+    EL(true);
+    AE(undefined);
+    EE("");
+    request<EvidenceBundle>(
+      "/atlas/contracts/evidence-bundles/" + encodeURIComponent(atlasThemeId),
+      "GET", undefined, controller.signal,
+    ).then(AE).catch((e) => {
+      if (!controller.signal.aborted) EE(String(e));
+    }).finally(() => {
+      if (!controller.signal.aborted) EL(false);
+    });
+    return () => controller.abort();
+  }, [atlasThemeId, isPlanReview]);
   useEffect(() => {
     if (!id) return;
     let live = true;
@@ -232,7 +269,7 @@ export default function Agents() {
           className="action"
           disabled={
             !bp || busy || run?.status === "running" ||
-            (isPlanReview && !inputContractJson.trim())
+            (isPlanReview && (!inputContractJson.trim() || !atlasEvidence || evidenceLoading))
           }
           onClick={async () => {
             B(true);
@@ -251,7 +288,23 @@ export default function Agents() {
                 ) {
                   throw Error("Provide a MissionSpec, PlanBundle, and EvidenceBundle list.");
                 }
-                launchBody.input_contract = parsed;
+                const contract = parsed as Record<string, unknown>;
+                const evidenceBundles = contract.evidence_bundles as EvidenceBundle[];
+                if (!atlasEvidence) throw Error("Select a source-pinned Atlas evidence bundle first.");
+                if (!evidenceBundles.some((bundle) => bundle.id === atlasEvidence.id)) {
+                  throw Error("The contract must reference the selected Atlas evidence bundle ID.");
+                }
+                const mission = contract.mission_spec as Record<string, unknown>;
+                if (
+                  !Array.isArray(mission.evidence_bundle_refs) ||
+                  !mission.evidence_bundle_refs.includes(atlasEvidence.id)
+                ) {
+                  throw Error("MissionSpec evidence_bundle_refs must include the selected Atlas bundle.");
+                }
+                launchBody.input_contract = {
+                  ...contract,
+                  evidence_bundles: [atlasEvidence],
+                };
                 delete launchBody.inject_failure_on_node;
               }
               const r = await request<{ id: string }>(
@@ -273,27 +326,71 @@ export default function Agents() {
         </button>
       </section>
       {isPlanReview && (
-        <section className="panel" style={{ marginTop: "1rem" }}>
-          <label htmlFor="plan-review-input-contract">
-            Mission review input (JSON)
-          </label>
-          <textarea
-            id="plan-review-input-contract"
-            aria-label="Mission review input JSON"
-            rows={12}
-            value={inputContractJson}
-            onChange={(e) => C(e.target.value)}
-            placeholder={'{"mission_spec": {}, "evidence_bundles": [], "plan_bundle": {}}'}
-            spellCheck={false}
-            style={{
-              display: "block", width: "100%", marginTop: "0.5rem", padding: "0.75rem",
-              color: "#e6edf5", background: "#0b0f17", border: "1px solid #293341",
-              borderRadius: "7px", font: "12px/1.5 ui-monospace, Consolas, monospace",
-            }}
-          />
-          <small>
-            Supply a source-pinned EvidenceBundle with its MissionSpec and PlanBundle. This local, read-only review checks the handoff and ends in a hold for human decision; it does not call a provider or deploy a plan.
-          </small>
+        <section className="panel columns" style={{ marginTop: "1rem" }}>
+          <div>
+            <h2>Atlas evidence</h2>
+            <label>
+              Select a source packet
+              <select
+                aria-label="Atlas evidence source"
+                value={atlasThemeId}
+                onChange={(e) => AT(e.target.value)}
+              >
+                <option value="">Choose a reviewed or draft packet</option>
+                {atlasThemes.data?.map((theme) => (
+                  <option value={theme.id} key={theme.id}>
+                    {theme.title} ({theme.repo_id})
+                  </option>
+                ))}
+              </select>
+            </label>
+            {atlasThemes.error && <p className="error">{atlasThemes.error}</p>}
+            <p className="muted">
+              Atlas reads the packet bytes and exports their source hash, revision, review state, and disproof test.
+            </p>
+            {evidenceLoading && <p>Loading source-pinned bundle…</p>}
+            {evidenceError && <p className="error">{evidenceError}</p>}
+            {atlasEvidence && (
+              <div className="mono" aria-label="Selected Atlas evidence bundle">
+                <div>Bundle: {atlasEvidence.id}</div>
+                {atlasEvidence.sources.map((source) => (
+                  <div key={source.source_ref}>
+                    {source.source_ref} · {source.revision_kind} · {source.revision}
+                    <br />SHA-256: {source.sha256}
+                  </div>
+                ))}
+                {atlasEvidence.claims.map((claim, index) => (
+                  <div key={index} style={{ marginTop: "0.75rem" }}>
+                    <div>{claim.review_status}; claims {claim.claims_allowed ? "allowed" : "blocked"}</div>
+                    <div>Claim: {claim.text}</div>
+                    <div>Disproof test: {claim.disproof_test}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          <div>
+            <label htmlFor="plan-review-input-contract">
+              Mission review input (JSON)
+            </label>
+            <textarea
+              id="plan-review-input-contract"
+              aria-label="Mission review input JSON"
+              rows={12}
+              value={inputContractJson}
+              onChange={(e) => C(e.target.value)}
+              placeholder={'{"mission_spec": {}, "evidence_bundles": [], "plan_bundle": {}}'}
+              spellCheck={false}
+              style={{
+                display: "block", width: "100%", marginTop: "0.5rem", padding: "0.75rem",
+                color: "#e6edf5", background: "#0b0f17", border: "1px solid #293341",
+                borderRadius: "7px", font: "12px/1.5 ui-monospace, Consolas, monospace",
+              }}
+            />
+            <small>
+              MissionSpec and PlanBundle must reference the selected bundle. This local, read-only review checks the handoff and ends in a hold for human decision; it does not call a provider or deploy a plan.
+            </small>
+          </div>
         </section>
       )}
       <p className="error">{err || plans.error}</p>

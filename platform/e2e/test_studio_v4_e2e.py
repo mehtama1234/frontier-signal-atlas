@@ -301,6 +301,12 @@ def test_agents(page: Page) -> None:
     page.goto(f"{FRONTEND_URL}/agents", wait_until="networkidle")
     page.get_by_role("heading", name="Virtual departments").wait_for()
 
+    theme_response = page.request.get(
+        f"{BACKEND_URL}/api/v1/atlas/themes?repo_id=frontier-signal-atlas"
+    )
+    assert theme_response.status == 200, theme_response.text()
+    atlas_theme = theme_response.json()[0]
+
     blueprint_select = page.locator("select").first
     blueprint_select.select_option("research-paper-to-mml")
 
@@ -328,7 +334,15 @@ def test_agents(page: Page) -> None:
     print("   PASS: /agents launched research-paper-to-mml, approved meaning_review gate, and completed")
 
     blueprint_select.select_option("roofline-plan-review")
-    page.get_by_label("Mission review input JSON").fill(json.dumps(roofline_plan_input()))
+    with page.expect_response(
+        lambda r: "/atlas/contracts/evidence-bundles/" in r.url and r.request.method == "GET"
+    ) as evidence_resp:
+        page.get_by_label("Atlas evidence source").select_option(atlas_theme["id"])
+    atlas_bundle = evidence_resp.value.json()
+    page.get_by_text(atlas_bundle["sources"][0]["sha256"], exact=False).wait_for()
+    page.get_by_label("Mission review input JSON").fill(
+        json.dumps(roofline_plan_input(atlas_bundle))
+    )
     with page.expect_response(
         lambda r: "/api/v1/departments/runs" in r.url and r.request.method == "POST"
     ) as review_resp:
@@ -337,6 +351,7 @@ def test_agents(page: Page) -> None:
     review_request = json.loads(review_resp.value.request.post_data or "{}")
     assert review_request.get("blueprint_id") == "roofline-plan-review"
     assert review_request.get("input_contract", {}).get("mission_spec")
+    assert review_request["input_contract"]["evidence_bundles"] == [atlas_bundle]
     review_run_id = review_resp.value.json()["id"]
     dag_panel.locator("span.tag", has_text="completed").wait_for(timeout=30000)
     detail_response = page.request.get(
