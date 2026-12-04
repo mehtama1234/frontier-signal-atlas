@@ -1,3 +1,5 @@
+import os
+
 import pytest
 
 
@@ -28,3 +30,95 @@ def test_live_lab(client):
     actual = response.json()
     assert actual["metrics"] == lab["last_metrics_json"]
     assert client.post("/api/v1/labs/no/missing/run").status_code == 404
+
+
+def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeypatch):
+    from app.services import lab_runner
+
+    source = tmp_path / "safe_fixture.py"
+    source.write_text(
+        f"host_network_namespace = {os.stat('/proc/self/ns/net').st_ino}\n"
+        f"host_mount_namespace = {os.stat('/proc/self/ns/mnt').st_ino}\n"
+        "def simulate():\n"
+        "    import os\n"
+        "    import socket\n"
+        "    from pathlib import Path\n"
+        "    probe = socket.socket()\n"
+        "    probe.settimeout(0.25)\n"
+        "    try:\n"
+        "        probe.connect(('1.1.1.1', 53))\n"
+        "        network_isolated = False\n"
+        "    except OSError:\n"
+        "        network_isolated = True\n"
+        "    finally:\n"
+        "        probe.close()\n"
+        "    try:\n"
+        "        Path('/usr/sandbox-write-probe').write_text('bad')\n"
+        "        filesystem_read_only = False\n"
+        "    except OSError:\n"
+        "        filesystem_read_only = True\n"
+        "    return {'metrics': {'provider_secret': os.getenv('OPENAI_COMPAT_API_KEY'),\n"
+        "        'network_isolated': network_isolated,\n"
+        "        'network_namespace_isolated': os.stat('/proc/self/ns/net').st_ino != host_network_namespace,\n"
+        "        'mount_namespace_isolated': os.stat('/proc/self/ns/mnt').st_ino != host_mount_namespace,\n"
+        "        'filesystem_read_only': filesystem_read_only and bool(os.statvfs('/usr').f_flag & os.ST_RDONLY),\n"
+        "        'workspace_source_hidden': not Path('/workspace/frontier-signal-atlas').exists(),\n"
+        "        'home_hidden': not Path('/home/agent').exists()}}\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("OPENAI_COMPAT_API_KEY", "fixture-secret-must-not-cross")
+    calls = []
+    original_prlimit = lab_runner.resource.prlimit
+
+    def capture(pid, limit, values=None):
+        calls.append((limit, values))
+        return original_prlimit(pid, limit, values)
+
+    monkeypatch.setattr(lab_runner.resource, "prlimit", capture)
+    result = lab_runner.execute(source)
+    assert result["metrics"]["provider_secret"] is None
+    assert result["metrics"]["network_isolated"] is True
+    assert result["metrics"]["network_namespace_isolated"] is True
+    assert result["metrics"]["mount_namespace_isolated"] is True
+    assert result["metrics"]["filesystem_read_only"] is True
+    assert result["metrics"]["workspace_source_hidden"] is True
+    assert result["metrics"]["home_hidden"] is True
+    assert {limit for limit, _ in calls} == {
+        lab_runner.resource.RLIMIT_CPU,
+        lab_runner.resource.RLIMIT_AS,
+        lab_runner.resource.RLIMIT_FSIZE,
+        lab_runner.resource.RLIMIT_NOFILE,
+        lab_runner.resource.RLIMIT_CORE,
+    }
+
+
+def test_lab_worker_fails_closed_without_bubblewrap(tmp_path, monkeypatch):
+    from fastapi import HTTPException
+    from app.services import lab_runner
+
+    source = tmp_path / "fixture.py"
+    source.write_text("def simulate(): return {'metrics': {}}\n", encoding="utf-8")
+    monkeypatch.setattr(lab_runner.shutil, "which", lambda _: None)
+    with pytest.raises(HTTPException) as error:
+        lab_runner.execute(source)
+    assert error.value.status_code == 503
+
+
+def test_lab_worker_reports_unavailable_sandbox_namespaces(tmp_path, monkeypatch):
+    from fastapi import HTTPException
+    from app.services import lab_runner
+
+    source = tmp_path / "fixture.py"
+    source.write_text("def simulate(): return {'metrics': {}}\n", encoding="utf-8")
+    fake_bwrap = tmp_path / "bwrap"
+    fake_bwrap.write_text("#!/bin/sh\necho 'namespace unavailable' >&2\nexit 1\n", encoding="utf-8")
+    fake_bwrap.chmod(0o755)
+    original_which = lab_runner.shutil.which
+    monkeypatch.setattr(
+        lab_runner.shutil,
+        "which",
+        lambda name: str(fake_bwrap) if name == "bwrap" else original_which(name),
+    )
+    with pytest.raises(HTTPException) as error:
+        lab_runner.execute(source)
+    assert error.value.status_code == 503
