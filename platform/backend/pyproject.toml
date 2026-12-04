@@ -5,7 +5,21 @@ build-backend="setuptools.build_meta"
 name="signal-desk"
 version="0.1.0"
 requires-python=">=3.11"
-dependencies=["fastapi>=0.115,<1","uvicorn","sqlalchemy>=2,<3","alembic>=1.13,<2","pydantic>=2,<3","pydantic-settings","psycopg[binary]>=3","sse-starlette>=2,<4","pytest","httpx","jsonschema>=4.22,<5"]
+dependencies = [
+  "fastapi>=0.115,<1",
+  # FastAPI's telemetry adapter still calls the pre-1.46 positional get_logger API.
+  "opentelemetry-api>=1.44,<1.46",
+  "uvicorn",
+  "sqlalchemy>=2,<3",
+  "alembic>=1.13,<2",
+  "pydantic>=2,<3",
+  "pydantic-settings",
+  "psycopg[binary]>=3",
+  "sse-starlette>=2,<4",
+  "pytest",
+  "httpx",
+  "jsonschema>=4.22,<5",
+]
 [tool.pytest.ini_options]
 pythonpath=["."]
 
