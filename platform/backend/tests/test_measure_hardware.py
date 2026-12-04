@@ -104,6 +104,23 @@ def test_selection_protocol_requires_provenance_for_reviewed_corpora():
         raise AssertionError("reviewed corpus without a review record was accepted")
 
 
+def test_ground_truth_provenance_requires_source_pin_or_synthetic_method():
+    validate = _module().validate_ground_truth
+    source_ground_truth = {
+        "kind": "source_verified", "source_ref": "dataset:contract-17",
+        "source_sha256": "b" * 64, "locator": "page:4, paragraph:2",
+    }
+    assert validate(source_ground_truth)["source_sha256"] == "b" * 64
+    assert validate({"kind": "synthetic", "generation_method": "authored fixture"})["kind"] == "synthetic"
+    source_ground_truth["source_sha256"] = None
+    try:
+        validate(source_ground_truth)
+    except ValueError as exc:
+        assert "source_sha256" in str(exc)
+    else:
+        raise AssertionError("source-verified answer without a source pin was accepted")
+
+
 def test_hardware_harness_runs_paired_quality_corpus(tmp_path, monkeypatch):
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
@@ -121,7 +138,7 @@ def test_hardware_harness_runs_paired_quality_corpus(tmp_path, monkeypatch):
     draft.write_bytes(b"draft")
     corpus = tmp_path / "corpus.json"
     corpus.write_text(json.dumps({
-        "schema_version": "signal-desk-quality-corpus-v1",
+        "schema_version": "signal-desk-quality-corpus-v2",
         "selection_protocol": {
             "selection_method": "deterministic fixture selection",
             "inclusion_criteria": ["examples test literal output checking"],
@@ -132,8 +149,10 @@ def test_hardware_harness_runs_paired_quality_corpus(tmp_path, monkeypatch):
             "review_record_sha256": None,
         },
         "examples": [
-            {"id": "alpha", "prompt": "ask alpha", "expected_output": "alpha"},
-            {"id": "beta", "prompt": "ask beta", "expected_output": "beta"},
+            {"id": "alpha", "prompt": "ask alpha", "expected_output": "alpha",
+             "ground_truth": {"kind": "synthetic", "generation_method": "authored fixture"}},
+            {"id": "beta", "prompt": "ask beta", "expected_output": "beta",
+             "ground_truth": {"kind": "synthetic", "generation_method": "authored fixture"}},
         ],
     }), encoding="utf-8")
     output = tmp_path / "output"
@@ -153,6 +172,10 @@ def test_hardware_harness_runs_paired_quality_corpus(tmp_path, monkeypatch):
     assert manifest["workload"]["selection_protocol"]["inclusion_criteria"] == [
         "examples test literal output checking"
     ]
+    assert all(
+        example["ground_truth"]["kind"] == "synthetic"
+        for example in manifest["workload"]["examples"]
+    )
     assert measurements["quality_assessment"]["review_status"] == "unreviewed"
     assert "independently reviewed" in measurements["quality_assessment"]["note"]
     assert manifest["workload"]["example_count"] == 2

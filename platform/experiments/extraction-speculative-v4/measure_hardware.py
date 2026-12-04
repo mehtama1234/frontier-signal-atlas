@@ -21,6 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
+QUALITY_CORPUS_SCHEMA = "signal-desk-quality-corpus-v2"
+
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -169,6 +171,39 @@ def validate_selection_protocol(value: object) -> dict:
     }
 
 
+def validate_ground_truth(value: object) -> dict:
+    if not isinstance(value, dict):
+        raise ValueError("ground_truth must be an object")
+    kind = value.get("kind")
+    if kind == "source_verified":
+        source_ref = value.get("source_ref")
+        source_hash = value.get("source_sha256")
+        locator = value.get("locator")
+        if not isinstance(source_ref, str) or not source_ref.strip() or len(source_ref) > 256:
+            raise ValueError("source_verified ground truth requires an opaque source_ref")
+        if not isinstance(source_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", source_hash):
+            raise ValueError("source_verified ground truth requires lowercase source_sha256")
+        if not isinstance(locator, str) or not locator.strip() or len(locator) > 500:
+            raise ValueError("source_verified ground truth requires a source locator")
+        return {
+            "kind": kind, "source_ref": source_ref.strip(),
+            "source_sha256": source_hash, "locator": locator.strip(),
+            "generation_method": None, "seed": None,
+        }
+    if kind == "synthetic":
+        method = value.get("generation_method")
+        seed = value.get("seed")
+        if not isinstance(method, str) or not method.strip() or len(method) > 500:
+            raise ValueError("synthetic ground truth requires generation_method")
+        if seed is not None and (not isinstance(seed, str) or len(seed) > 128):
+            raise ValueError("synthetic ground truth seed must be a string of at most 128 characters")
+        return {
+            "kind": kind, "source_ref": None, "source_sha256": None,
+            "locator": None, "generation_method": method.strip(), "seed": seed,
+        }
+    raise ValueError("ground_truth kind must be 'source_verified' or 'synthetic'")
+
+
 def run_once(condition: str, argv: list[str], index: int, phase: str,
              output_dir: Path, prompt: str, expected: str | None, timeout_s: int,
              example_id: str = "primary", prompt_ref: str | None = None) -> dict:
@@ -271,7 +306,7 @@ def main() -> int:
         try:
             corpus_bytes = corpus_path.read_bytes()
             corpus = json.loads(corpus_bytes)
-            if not isinstance(corpus, dict) or corpus.get("schema_version") != "signal-desk-quality-corpus-v1":
+            if not isinstance(corpus, dict) or corpus.get("schema_version") != QUALITY_CORPUS_SCHEMA:
                 raise ValueError("unsupported or missing schema_version")
             selection_protocol = validate_selection_protocol(corpus.get("selection_protocol"))
             examples = corpus.get("examples")
@@ -294,6 +329,10 @@ def main() -> int:
                     raise ValueError(f"{example_id}: prompt must be a non-empty string")
                 if not isinstance(example.get("expected_output"), str) or not example["expected_output"]:
                     raise ValueError(f"{example_id}: expected_output must be a non-empty string")
+                try:
+                    example["ground_truth"] = validate_ground_truth(example.get("ground_truth"))
+                except ValueError as exc:
+                    raise ValueError(f"{example_id}: {exc}") from exc
             workload_examples = examples
             workload_sha256 = hashlib.sha256(corpus_bytes).hexdigest()
             repository_root = code_provenance.get("repository_root")
@@ -385,7 +424,8 @@ def main() -> int:
                      "example_count": len(workload_examples),
                      "examples": [{"id": item["id"], "prompt_sha256": item["prompt_sha256"],
                                    "expected_output_sha256": hashlib.sha256(item["expected_output"].encode()).hexdigest()
-                                   if item.get("expected_output") else None} for item in workload_examples],
+                                   if item.get("expected_output") else None,
+                                   "ground_truth": item.get("ground_truth")} for item in workload_examples],
                      "context": args.context, "max_output_tokens": args.tokens,
                      "threads": args.threads, "draft_max": args.draft_max,
                      "draft_p_min": args.draft_p_min,

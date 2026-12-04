@@ -16,7 +16,7 @@ exclusion, and acceptance rules before treating quality results as meaningful.
 
 ```json
 {
-  "schema_version": "signal-desk-quality-corpus-v1",
+  "schema_version": "signal-desk-quality-corpus-v2",
   "selection_protocol": {
     "selection_method": "criterion-based sample",
     "inclusion_criteria": ["Each example has a verifiable expected fact"],
@@ -30,12 +30,20 @@ exclusion, and acceptance rules before treating quality results as meaningful.
     {
       "id": "extract-date-001",
       "prompt": "Extract the date from: The agreement was signed on 2026-11-30.",
-      "expected_output": "2026-11-30"
+      "expected_output": "2026-11-30",
+      "ground_truth": {
+        "kind": "synthetic",
+        "generation_method": "authored deterministic example"
+      }
     },
     {
       "id": "extract-party-001",
       "prompt": "Extract the buyer from: Northwind LLC acquired the division.",
-      "expected_output": "Northwind LLC"
+      "expected_output": "Northwind LLC",
+      "ground_truth": {
+        "kind": "synthetic",
+        "generation_method": "authored deterministic example"
+      }
     }
   ]
 }
@@ -50,6 +58,12 @@ hash; unreviewed status remains visible in the artifact and marks literal
 quality counts descriptive only until the selection is independently reviewed.
 A recorded review remains an attestation; verify the retained review record and
 reviewer independence before making quality claims.
+
+Schema v2 also records each expected answer's basis. Use `source_verified` with
+an opaque source reference, source SHA-256, and locator, or use `synthetic` with
+the generation method (and seed when applicable). The manifest includes these
+references and answer hashes, never source text. Older v1 corpora must be
+updated before the harness accepts them.
 
 Run it with:
 
