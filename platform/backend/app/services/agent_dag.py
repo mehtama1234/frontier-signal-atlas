@@ -148,7 +148,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
         "scope": "contract_verification_only",
         "budgets": [
             {"resource": "input_size", "unit": "bytes", "value": configured.get("max_input_bytes", 1024 * 1024), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
-            {"resource": "verifier_steps", "unit": "steps", "value": configured.get("max_verifier_steps", len(PLANS["roofline-plan-review"])), "scope": "per_advance", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
+            {"resource": "verifier_steps", "unit": "steps", "value": configured.get("max_verifier_steps", len(PLANS["roofline-plan-review"])), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
             {"resource": "wall_time", "unit": "seconds", "value": configured.get("max_wall_time_seconds_per_advance", 10), "scope": "per_advance", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
             {"resource": "provider_calls", "unit": "calls", "value": configured.get("provider_calls", 0), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
             {"resource": "external_writes", "unit": "writes", "value": configured.get("external_writes", 0), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
@@ -623,14 +623,16 @@ def advance(
 
         if is_plan_review:
             r._platform_started_monotonic = advance_started
-        completed_verifier_steps = 0
+        verifier_step_nodes = {node.id for node in nodes(db, id)}
+        verifier_steps_used = sum(
+            1 for entry in (r.events or [])
+            if entry.get("status") == "verifying" and entry.get("node_id") in verifier_step_nodes
+        )
         for n in nodes(db, id):
             if n.status == "passed":
                 prior = n.output_json
-                if is_plan_review:
-                    completed_verifier_steps += 1
                 continue
-            if is_plan_review and completed_verifier_steps >= max_verifier_steps:
+            if is_plan_review and verifier_steps_used >= max_verifier_steps:
                 r.status = "halted"
                 event(db, r, n, "skipped", "Verifier-step budget exhausted before this node")
                 _record_plan_review_contracts(db, r, nodes(db, id))
@@ -648,6 +650,13 @@ def advance(
                 event(db, r, n, "verifying", "Awaiting meaning review")
                 return
             while True:
+                if is_plan_review and verifier_steps_used >= max_verifier_steps:
+                    r.status = "halted"
+                    event(db, r, n, "escalated", "Verifier-step budget exhausted before retry")
+                    _record_plan_review_contracts(db, r, nodes(db, id))
+                    return
+                if is_plan_review:
+                    verifier_steps_used += 1
                 event(db, r, n, "running", "Started " + n.role)
                 try:
                     event(db, r, n, "verifying", "Checking " + n.gate_type)
@@ -702,8 +711,6 @@ def advance(
                         "Artifact verified",
                         **fabric_metrics,
                     )
-                    if is_plan_review:
-                        completed_verifier_steps += 1
                     break
                 except ProviderCallBudgetExceeded as exc:
                     if not external_provider_mode:

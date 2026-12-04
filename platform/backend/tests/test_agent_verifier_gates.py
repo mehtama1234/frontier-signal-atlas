@@ -230,6 +230,29 @@ def test_roofline_plan_review_budget_and_input_limits(client):
     assert too_large.status_code == 413
 
 
+def test_roofline_plan_review_step_budget_counts_retries(client):
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review",
+        "input_contract": _roofline_plan_input(),
+        "max_verifier_steps": 2,
+        "inject_failure_on_node": "verify_plan_provenance",
+    })
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    attempts = [
+        event for event in run["events"]
+        if event.get("node_id", "").endswith((":import_plan", ":verify_plan_provenance"))
+        and event.get("status") == "verifying"
+    ]
+    assert len(attempts) == 2  # import_plan and one allowed provenance-verifier attempt
+    retry_node = run["nodes"][1]
+    assert retry_node["retries"] == 1 and retry_node["status"] == "escalated"
+    assert "budget exhausted before retry" in retry_node["gate_log"].lower()
+    contracts = {item["contract_type"]: item["contract"] for item in run["platform_contracts"]}
+    assert contracts["DecisionReceipt"]["gate_status"] == "incomplete"
+
+
 def test_external_provider_route_requires_explicit_bounded_source(client):
     path = "/api/v1/departments/runs"
     wrong_blueprint = client.post(path, json={"blueprint_id": "code-pr-verifier-dept", "router_mode": "openai_compat"})
