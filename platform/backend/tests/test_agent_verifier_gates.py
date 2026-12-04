@@ -1,8 +1,12 @@
 import copy
 import hashlib
 import json
+import time
 from pathlib import Path
 
+import jwt
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
 from app.main import app
 
@@ -104,6 +108,35 @@ def _operator_task_evaluation_run(payload, passed_cases=9, case_error=False, inc
             "operator_report": report,
         }},
     }
+
+
+def _attest_roofline_task_report(payload, monkeypatch, *, wrong_report_sha256=False, wrong_key_id=False):
+    private = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    private_pem = private.private_bytes(
+        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption(),
+    ).decode()
+    public_pem = private.public_key().public_bytes(
+        serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo,
+    ).decode()
+    issuer, audience = "https://rooflineos-reports.test", "atlas-agentos-report-test"
+    monkeypatch.setenv("ROOFLINEOS_REPORT_ISSUER", issuer)
+    monkeypatch.setenv("ROOFLINEOS_REPORT_AUDIENCE", audience)
+    monkeypatch.setenv("ROOFLINEOS_REPORT_PUBLIC_KEYS_JSON", json.dumps({"test-report-key-1": public_pem}))
+    report_run = payload["task_evaluation_run"]
+    extension = report_run["extensions"]["rooflineos"]
+    report = extension["operator_report"]
+    report_sha256 = hashlib.sha256(json.dumps(
+        report, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+    ).encode()).hexdigest()
+    claims = {
+        "iss": issuer, "aud": audience, "sub": "service:rooflineos-task-evaluator", "iat": int(time.time()),
+        "report_sha256": ("0" * 64 if wrong_report_sha256 else report_sha256),
+        "mission_ref": report_run["mission_ref"], "plan_ref": report_run["plan_ref"],
+        "run_ref": report_run["id"], "candidate_id": report["candidate_id"],
+        "report_origin": extension["report_origin"],
+    }
+    kid = "unknown-report-key" if wrong_key_id else "test-report-key-1"
+    extension["report_attestation"] = jwt.encode(claims, private_pem, algorithm="RS256", headers={"kid": kid})
 
 
 def test_retry_and_stream(client):
@@ -322,6 +355,57 @@ def test_roofline_plan_review_records_declared_runtime_origin_without_verifying_
     assert latency["evidence_class"] == "operator_supplied"
     assert verifier["client_latency_summary"]["source_evidence_class"] == "measured"
     assert verifier["client_latency_summary"]["evidence_class"] == "operator_supplied"
+
+
+def test_roofline_plan_review_verifies_signed_report_origin_without_promoting_quality(client, monkeypatch):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_roofline_task_report(payload, monkeypatch)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "completed"
+    summary = run["nodes"][-1]["output_json"]
+    verifier = summary["task_evaluation_verifier"]
+    assert verifier["report_origin_verified"] is True
+    assert verifier["target_identity_verified"] is False
+    assert verifier["evidence_class"] == "operator_supplied"
+    experiment = next(item["contract"] for item in run["platform_contracts"] if item["contract_type"] == "ExperimentRun")
+    assert experiment["extensions"]["agentos"]["task_report_origin_verified"] is True
+    assert experiment["extensions"]["agentos"]["target_identity_verified"] is False
+    assert next(item for item in experiment["observations"] if item["metric"] == "task_quality")["evidence_class"] == "operator_supplied"
+
+
+def test_roofline_plan_review_rejects_attestation_for_a_different_report(client, monkeypatch):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_roofline_task_report(payload, monkeypatch, wrong_report_sha256=True)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
+    assert integrity["status"] == "escalated"
+    assert "does not match the pinned report" in integrity["gate_log"]
+
+
+def test_roofline_plan_review_rejects_unknown_report_signing_key_id(client, monkeypatch):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_roofline_task_report(payload, monkeypatch, wrong_key_id=True)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
+    assert integrity["status"] == "escalated"
+    assert "key ID is missing or unknown" in integrity["gate_log"]
 
 
 def test_roofline_plan_review_rejects_disagreeing_declared_report_origin(client):

@@ -5,6 +5,7 @@ import os
 from datetime import datetime, timezone
 from functools import lru_cache
 import hashlib
+import jwt
 import subprocess
 import sys
 import tempfile
@@ -88,6 +89,60 @@ def _validate_platform_contract(value: dict) -> None:
 def _canonical_digest(value: dict) -> str:
     canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _verify_roofline_report_attestation(
+    extension: dict, *, mission_ref: str, plan_ref: str, run_ref: str,
+    candidate_id: str, report_origin: str, report_sha256: str,
+) -> bool:
+    """Verify RooflineOS signed report provenance without promoting report quality."""
+    token = extension.get("report_attestation")
+    if token is None:
+        return False
+    if not isinstance(token, str) or not token or len(token) > 8192:
+        raise ValueError("RooflineOS report attestation must be a bounded signed token")
+    issuer = os.environ.get("ROOFLINEOS_REPORT_ISSUER")
+    audience = os.environ.get("ROOFLINEOS_REPORT_AUDIENCE")
+    key_set_raw = os.environ.get("ROOFLINEOS_REPORT_PUBLIC_KEYS_JSON")
+    public_key = os.environ.get("ROOFLINEOS_REPORT_PUBLIC_KEY_PEM")
+    key_set = None
+    if key_set_raw:
+        try:
+            parsed = json.loads(key_set_raw)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("RooflineOS report verification key set is invalid") from exc
+        if (not isinstance(parsed, dict) or not parsed
+                or any(not isinstance(kid, str) or not kid.strip() or len(kid) > 128 for kid in parsed)
+                or any(not isinstance(pem, str) or not pem.strip() for pem in parsed.values())):
+            raise ValueError("RooflineOS report verification key set is invalid")
+        key_set = parsed
+    if not issuer or not audience or (key_set is None and not public_key):
+        raise ValueError("RooflineOS report attestation was supplied but verification is not configured")
+    if key_set is not None:
+        try:
+            kid = jwt.get_unverified_header(token).get("kid")
+        except jwt.PyJWTError as exc:
+            raise ValueError("RooflineOS report attestation signature or claims are invalid") from exc
+        if not isinstance(kid, str) or kid not in key_set:
+            raise ValueError("RooflineOS report attestation key ID is missing or unknown")
+        verify_key = key_set[kid]
+    else:
+        verify_key = public_key
+    try:
+        claims = jwt.decode(
+            token, verify_key, algorithms=["RS256"], issuer=issuer, audience=audience,
+            options={"require": ["iss", "aud", "sub", "iat", "report_sha256", "mission_ref", "plan_ref", "run_ref", "candidate_id", "report_origin"]},
+        )
+    except (jwt.PyJWTError, TypeError, ValueError) as exc:
+        raise ValueError("RooflineOS report attestation signature or claims are invalid") from exc
+    expected = {
+        "sub": "service:rooflineos-task-evaluator", "report_sha256": report_sha256,
+        "mission_ref": mission_ref, "plan_ref": plan_ref, "run_ref": run_ref,
+        "candidate_id": candidate_id, "report_origin": report_origin,
+    }
+    if any(claims.get(name) != value for name, value in expected.items()):
+        raise ValueError("RooflineOS report attestation does not match the pinned report and mission")
+    return True
 
 
 _TASK_EVALUATOR_LATENCY_SCOPE = (
@@ -222,7 +277,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
             "operator_task_evaluation_run_ref": task_report_verification["run_ref"],
             "operator_task_report_sha256": task_report_verification["report_sha256"],
             "declared_task_report_origin": task_report_verification["report_origin"],
-            "task_report_origin_verified": False,
+            "task_report_origin_verified": task_report_verification.get("report_origin_verified") is True,
             "target_identity_verified": False,
             "client_latency_summary": task_report_verification.get("client_latency_summary"),
         })
@@ -457,6 +512,10 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
         if not isinstance(report.get("target_id"), str) or not report["target_id"].strip() or not isinstance(report.get("evaluator_revision"), str) or not report["evaluator_revision"].strip():
             raise ValueError("Operator report must retain its asserted target and evaluator identifiers")
         report_sha256 = _canonical_digest(report)
+        report_origin_verified = _verify_roofline_report_attestation(
+            extension, mission_ref=mission["id"], plan_ref=plan["id"], run_ref=report_run["id"],
+            candidate_id=report["candidate_id"], report_origin=report_origin, report_sha256=report_sha256,
+        )
         artifacts = report_run.get("artifacts", [])
         matching_artifacts = [artifact for artifact in artifacts if artifact.get("artifact_id") in {ref for observation in report_run.get("observations", []) for ref in observation.get("evidence_refs", [])}]
         if len(matching_artifacts) != 1 or matching_artifacts[0].get("sha256") != report_sha256:
@@ -513,7 +572,7 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             "status": "verified", "run_ref": report_run["id"], "candidate_id": report["candidate_id"],
             "report_sha256": report_sha256, "score": score, "quality_floor": float(floor),
             "quality_passed": quality_passed, "evaluation_complete": evaluation_complete, "evidence_class": "operator_supplied",
-            "report_origin": report_origin, "report_origin_verified": False,
+            "report_origin": report_origin, "report_origin_verified": report_origin_verified,
             "target_identity_verified": False, "report_artifact": artifact, "client_latency_summary": latency_result,
         }}
     if role == "verify_task_quality":
