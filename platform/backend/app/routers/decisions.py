@@ -535,7 +535,7 @@ def get_run(id: str, db=Depends(session)):
     return packet(run)
 
 
-def priced_review(run, inputs, db, reviewer: str):
+def priced_review(run, inputs, db, reviewer: str | None):
     from .blind_review import _receipt
     from ..services.review_economics import calculate
 
@@ -559,7 +559,14 @@ def cost_preview(id: str, body: CostReview, reviewer: str = Depends(authenticate
 
 
 @router.post("/runs/{id}/review")
-def review(id: str, body: Review, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+def review_endpoint(id: str, body: Review, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    return review(id, body, db, reviewer)
+
+
+def review(id: str, body: Review, db, reviewer: str | None = None):
+    authenticated = reviewer is not None
+    if reviewer is None:
+        reviewer = body.reviewer
     run = db.get(DecisionRun, id)
     if not run:
         raise HTTPException(404, "Unknown comparison")
@@ -582,7 +589,7 @@ def review(id: str, body: Review, reviewer: str = Depends(authenticated_reviewer
         rows, body.vetoes, run.evidence.get("cost_scope", "reported_total")
     )
     if body.cost_review:
-        summary["human_economics"] = priced_review(run, body.cost_review, db, reviewer)
+        summary["human_economics"] = priced_review(run, body.cost_review, db, reviewer if authenticated else None)
     if run.evidence.get("factorial_control"):
         summary["quality_gates"] = factorial_checks(rows,run.evidence["factorial_control"],body.vetoes)
         summary["eligible"] = all(summary["quality_gates"].values()) and summary.get("human_economics",{}).get("lower_cost",False)
@@ -611,7 +618,11 @@ def review(id: str, body: Review, reviewer: str = Depends(authenticated_reviewer
 
 
 @router.get("/runs/{id}/review-receipt")
-def review_receipt(id: str, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+def review_receipt_endpoint(id: str, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    return review_receipt(id, db, reviewer)
+
+
+def review_receipt(id: str, db, reviewer: str | None = None):
     from .blind_review import _receipt
 
     run = db.get(DecisionRun, id)

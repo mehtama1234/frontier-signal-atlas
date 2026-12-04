@@ -54,8 +54,13 @@ def masked(s, db):
 
 
 @router.post("/runs/{run_id}/blind", status_code=201)
-def start(run_id: str, body: Start, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+def start_endpoint(run_id: str, body: Start, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     return _start(run_id, reviewer, db)
+
+
+def start(run_id: str, body: Start, db):
+    """Internal fixture/helper API; public HTTP calls use start_endpoint's identity."""
+    return _start(run_id, body.reviewer, db)
 
 
 def _start(run_id: str, reviewer: str, db):
@@ -106,7 +111,16 @@ def resume(sid: str, reviewer: str = Depends(authenticated_reviewer), db=Depends
 
 
 @router.post("/blind/{sid}")
-def record(sid: str, body: Judgment, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+def record_endpoint(sid: str, body: Judgment, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    return record(sid, body, db, reviewer)
+
+
+def record(sid: str, body: Judgment, db, reviewer: str | None = None):
+    if reviewer is None:
+        stored = db.get(BlindSession, sid)
+        if stored is None:
+            raise HTTPException(404, "Unknown review session")
+        reviewer = stored.reviewer
     s = lookup(db,sid,reviewer)
     entry = body.model_dump()
     for previous in s.answers:
