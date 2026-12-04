@@ -95,6 +95,8 @@ The implementation may evolve the data model, but it must preserve these rules:
 - Treat watchlist evaluation as an observation with a timestamp, source, unit, and evidence attachment. Status changes create a proposed data change and are reviewable in the same way.
 - Define conflict behavior for a stale base branch and for concurrent human edits. Never silently overwrite a newer repository revision.
 
+**Implemented increment:** Meaning Reviews and watchlist observations can be frozen into idempotent, hash-checked database outbox proposals tied to a Git base revision. Watchlist candidate exports contain source links, units, timestamps, evaluator labels, and evidence hashes while leaving raw evidence text and notes in the database. The static watchlist labels merged observations as candidates and says they do not change canonical status. `scripts/publish_review_ledger_proposal.py` validates a frozen proposal in a detached worktree, validates the ledger and generated site, restricts staged changes to the selected Atlas artifact plus `site/`, and only pushes/opens a PR with explicit `--publish`; it never merges. Stale-base checks reject publication. A local watchlist proposal dry run has passed; no externally published watchlist candidate PR has been created. Per-file artifact manifests and persisted publication/CI results in the outbox remain open.
+
 **Acceptance:** An authorized human decision can produce a validated PR; the PR diff contains only the intended ledger/watchlist and regenerated site changes; required validators run; merge remains a human action; the resulting commit is traceable from the original review/evaluation.
 
 ### Phase 3 — Close the AtlasOS ↔ FabricOS ↔ AgentOS control loop
