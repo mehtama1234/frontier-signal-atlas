@@ -7,5 +7,5 @@ class Launch(BaseModel):
     source_text: str | None = None
     router_mode: str = "local_replay"
     input_contract: dict | None = None
-    max_verifier_steps: int | None = Field(default=None, ge=1, le=5)
+    max_verifier_steps: int | None = Field(default=None, ge=1, le=7)
     max_provider_calls_per_run: int | None = Field(default=None, ge=1, le=4)

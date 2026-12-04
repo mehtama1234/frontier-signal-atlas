@@ -11,10 +11,11 @@ def _roofline_plan_input():
     evidence = json.loads((contracts / "examples/evidence-bundle.json").read_text())
     mission["workload"] = {
         "family": "serving",
-        "profile": {"profile_version": "rooflineos.serving.v1", "modality": "llm", "hardware_id": "h100_sxm_80gb", "model_params_b": 70, "num_devices": 8},
+        "profile": {"profile_version": "rooflineos.serving.v1", "modality": "llm", "hardware_id": "h100_sxm_80gb", "model_params_b": 70, "num_devices": 8, "task_evaluation_sha256": "a" * 64, "task_evaluation_case_count": 10},
         "task_evaluation_ref": "eval-suite:agent-task-v1",
     }
     mission["constraints"] = [
+        {"name": "task_quality", "operator": "gte", "value": 0.8, "unit": "ratio"},
         {"name": "ttft_ms", "operator": "lte", "value": 500, "unit": "ms"},
         {"name": "tpot_ms", "operator": "lte", "value": 35, "unit": "ms"},
     ]
@@ -41,6 +42,41 @@ def _roofline_plan_input():
         "evidence_bundle_sha256": {evidence["id"]: digest(evidence)},
     }}
     return {"mission_spec": mission, "evidence_bundles": [evidence], "plan_bundle": plan}
+
+
+def _operator_task_evaluation_run(payload, passed_cases=9):
+    mission, plan = payload["mission_spec"], payload["plan_bundle"]
+    report = {
+        "candidate_id": plan["candidates"][0]["candidate_id"],
+        "task_evaluation_ref": mission["workload"]["task_evaluation_ref"],
+        "suite_sha256": mission["workload"]["profile"]["task_evaluation_sha256"],
+        "target_id": "operator-asserted-target",
+        "evaluator_revision": "operator-evaluator@r1",
+        "results": [{"case_id": f"case-{i}", "passed": i < passed_cases} for i in range(10)],
+    }
+    digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    artifact_id = "task-eval-report:fixture"
+    score = passed_cases / 10
+    return {
+        "contract_type": "ExperimentRun", "contract_version": "1.0.0", "id": "run:roofline:task-eval-fixture",
+        "created_at": "2026-12-04T00:00:00Z",
+        "producer": {"system": "rooflineos", "version": "0.3.0", "repository": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research", "revision": "a" * 40},
+        "mission_ref": mission["id"], "plan_ref": plan["id"], "status": "passed" if score >= 0.8 else "failed",
+        "environment": {"mode": "external_observation", "host": {"target_id": report["target_id"]}},
+        "budgets": {"wall_time_seconds": 0.001, "tokens": None, "tool_calls": 0, "cost_usd": None},
+        "verifiers": [{"name": "task_quality_floor", "status": "passed" if score >= 0.8 else "failed", "result_ref": None}],
+        "artifacts": [{"artifact_id": artifact_id, "sha256": digest(report), "media_type": "application/json"}],
+        "observations": [{"metric": "task_quality", "unit": "ratio", "availability": "available", "value": score, "evidence_class": "operator_supplied", "evidence_refs": [artifact_id], "unavailable_reason": None}],
+        "attempt": 1,
+        "extensions": {"rooflineos": {
+            "candidate_id": report["candidate_id"], "task_evaluation_ref": report["task_evaluation_ref"],
+            "suite_sha256": report["suite_sha256"], "evaluator_revision": report["evaluator_revision"],
+            "operator_supplied_report": True, "target_identity_verified": False, "quality_floor": 0.8,
+            "case_count": 10, "idempotency_key_sha256": "b" * 64,
+            "telemetry_mode": "operator_supplied_task_report", "wall_time_scope": "report_validation_and_record_construction_only",
+            "operator_report": report,
+        }},
+    }
 
 
 def test_retry_and_stream(client):
@@ -106,7 +142,7 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client, monkeyp
     assert run["status"] == "completed"
     assert run["total_tokens_used"] == run["tokens_saved_by_routing"] == 0
     assert [node["gate_type"] for node in run["nodes"]] == [
-        "json_schema", "content_hashes", "resource_bounds", "safety_policy", "json_schema"
+        "json_schema", "content_hashes", "resource_bounds", "safety_policy", "content_hashes", "resource_bounds", "json_schema"
     ]
     summary = run["nodes"][-1]["output_json"]
     assert summary["plan_review_state"] == "verifiers_passed_pending_human_decision"
@@ -153,6 +189,60 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client, monkeyp
     assert all(o["evidence_class"] == "unavailable" and o["value"] is None for o in experiment["observations"])
     assert receipt["decision"] == "hold" and receipt["gate_status"] == "incomplete"
     assert receipt["claims_allowed"] is False and receipt["approvals"] == []
+
+
+def test_roofline_plan_review_independently_verifies_operator_task_report(client):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(payload)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "completed"
+    summary = run["nodes"][-1]["output_json"]
+    assert summary["task_evaluation_verifier"]["status"] == "verified"
+    assert summary["task_evaluation_verifier"]["quality_passed"] is True
+    assert summary["verifier_results"]["task_quality"]["status"] == "passed"
+    records = {item["contract_type"]: item["contract"] for item in run["platform_contracts"]}
+    experiment, receipt = records["ExperimentRun"], records["DecisionReceipt"]
+    task_quality = next(item for item in experiment["observations"] if item["metric"] == "task_quality")
+    assert task_quality["value"] == 0.9 and task_quality["evidence_class"] == "operator_supplied", json.dumps({"nodes": run["nodes"][-3:], "experiment": experiment}, indent=2)
+    assert experiment["extensions"]["agentos"]["target_identity_verified"] is False
+    assert receipt["decision"] == "hold" and receipt["gate_status"] == "human_review_required"
+    assert receipt["claims_allowed"] is False
+
+
+def test_roofline_plan_review_records_failed_operator_quality_without_promoting_it(client):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(payload, passed_cases=5)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    records = {item["contract_type"]: item["contract"] for item in run["platform_contracts"]}
+    experiment, receipt = records["ExperimentRun"], records["DecisionReceipt"]
+    task_quality = next(item for item in experiment["observations"] if item["metric"] == "task_quality")
+    assert task_quality["value"] == 0.5 and task_quality["evidence_class"] == "operator_supplied"
+    assert experiment["status"] == "failed"
+    assert receipt["decision"] == "hold" and receipt["gate_status"] == "failed"
+    assert receipt["claims_allowed"] is False
+
+
+def test_roofline_plan_review_halts_when_operator_report_hash_is_tampered(client):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(payload)
+    payload["task_evaluation_run"]["extensions"]["rooflineos"]["operator_report"]["results"][0]["passed"] = False
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
+    assert integrity["status"] == "escalated"
+    assert "artifact pin" in integrity["gate_log"]
+    records = {item["contract_type"]: item["contract"] for item in run["platform_contracts"]}
+    experiment, receipt = records["ExperimentRun"], records["DecisionReceipt"]
+    task_quality = next(item for item in experiment["observations"] if item["metric"] == "task_quality")
+    assert task_quality["availability"] == "unavailable" and task_quality["evidence_class"] == "unavailable"
+    assert receipt["decision"] == "hold" and receipt["claims_allowed"] is False
 
 
 def test_agentos_build_revision_uses_pinned_build_commit(monkeypatch):
@@ -221,7 +311,7 @@ def test_roofline_plan_review_budget_and_input_limits(client):
     })
     run = client.get(f"/api/v1/departments/runs/{capped.json()['id']}").json()
     assert run["status"] == "halted"
-    assert run["nodes"][-1]["status"] == "skipped"
+    assert run["nodes"][6]["status"] == "skipped"
     assert any(event.get("status") == "skipped" for event in run["events"])
     budget_contracts = {c["contract_type"]: c["contract"] for c in run["platform_contracts"]}
     execution_budgets = {item["resource"]: item for item in budget_contracts["ExecutionPlan"]["budgets"]}

@@ -84,7 +84,8 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             raise HTTPException(422, "input_contract must be JSON serializable") from exc
         if len(payload_bytes) > 1024 * 1024:
             raise HTTPException(413, "input_contract exceeds the 1 MiB plan-review budget")
-        max_verifier_steps = w.max_verifier_steps or len(plan)
+        configured_steps = 7 if w.input_contract.get("task_evaluation_run") is not None else 5
+        max_verifier_steps = w.max_verifier_steps or configured_steps
     elif w.input_contract is not None or w.max_verifier_steps is not None:
         raise HTTPException(422, "input_contract and max_verifier_steps are only supported by roofline-plan-review")
     id = str(uuid4())
@@ -240,6 +241,8 @@ def replay_plan_review(id: str, tasks: BackgroundTasks, db=Depends(session)):
         "evidence_bundles": saved["evidence_bundles"],
         "plan_bundle": saved["plan_bundle"],
     }
+    if saved.get("task_evaluation_run") is not None:
+        input_contract["task_evaluation_run"] = saved["task_evaluation_run"]
     canonical = json.dumps(input_contract, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     input_sha256 = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     original_budget = next(
@@ -261,7 +264,7 @@ def replay_plan_review(id: str, tasks: BackgroundTasks, db=Depends(session)):
         "event_type": "replay_of",
         "source_run_id": original.id,
         "input_sha256": input_sha256,
-        "source_artifact_refs": [saved["mission_spec"]["id"], saved["plan_bundle"]["id"], *[bundle["id"] for bundle in saved["evidence_bundles"]]],
+        "source_artifact_refs": [saved["mission_spec"]["id"], saved["plan_bundle"]["id"], *[bundle["id"] for bundle in saved["evidence_bundles"]], *([saved["task_evaluation_run"]["id"]] if saved.get("task_evaluation_run") else [])],
     }]
     db.commit()
     return {**result, "replay_of": original.id, "input_sha256": input_sha256}

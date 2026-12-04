@@ -1,5 +1,6 @@
 import ast
 import json
+import math
 import os
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -65,6 +66,8 @@ PLANS = {
         ("verify_plan_provenance", "no_think", "content_hashes"),
         ("verify_plan_bounds", "no_think", "resource_bounds"),
         ("verify_plan_policy", "no_think", "safety_policy"),
+        ("verify_task_report_integrity", "no_think", "content_hashes"),
+        ("verify_task_quality", "no_think", "resource_bounds"),
         ("record_plan_verification", "no_think", "json_schema"),
     ],
 }
@@ -143,7 +146,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
         "producer": producer,
         "mission_ref": mission["id"], "mission_sha256": _canonical_digest(mission),
         "plan_ref": plan["id"], "plan_sha256": _canonical_digest(plan),
-        "workflow_id": "roofline-plan-review", "workflow_revision": "1.0.0",
+        "workflow_id": "roofline-plan-review", "workflow_revision": "1.1.0",
         "scope": "contract_verification_only",
         "budgets": [
             {"resource": "input_size", "unit": "bytes", "value": configured.get("max_input_bytes", 1024 * 1024), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
@@ -163,13 +166,32 @@ def _record_plan_review_contracts(db, run, run_nodes):
     incomplete = any(n.status in {"escalated", "skipped"} for n in run_nodes)
     terminal_status = "failed" if failures else ("escalated" if incomplete else "passed")
     summary = next((n.output_json for n in reversed(run_nodes) if n.role == "record_plan_verification" and n.status == "passed"), None)
+    task_report_verification = next((
+        n.output_json["task_evaluation_verifier"] for n in run_nodes
+        if n.role == "verify_task_report_integrity" and n.status == "passed"
+        and n.output_json.get("task_evaluation_verifier", {}).get("status") == "verified"
+    ), None)
     verifier_records = []
     for node in run_nodes:
         status = "passed" if node.status == "passed" else "failed" if node.status == "escalated" else "skipped" if node.status == "skipped" else "needs_human" if node.status == "verifying" else "skipped"
         verifier_records.append({"name": node.role, "status": status, "result_ref": node.id})
-    artifact_value = summary or {"run_id": run.id, "status": run.status, "verifiers": verifier_records}
+    artifact_value = summary or {"run_id": run.id, "status": run.status, "verifiers": verifier_records, "task_report_verification": task_report_verification}
     artifacts = [{"artifact_id": f"agentos:verification-summary:{run.id}", "sha256": _canonical_digest(artifact_value), "media_type": "application/json"}]
-    unavailable = lambda metric, unit: {"metric": metric, "unit": unit, "availability": "unavailable", "value": None, "unavailable_reason": "AgentOS reviewed contracts and policy only; no task evaluation or target telemetry was run.", "evidence_class": "unavailable"}
+    if task_report_verification is not None:
+        report_artifact = task_report_verification["report_artifact"]
+        artifacts.append(report_artifact)
+    unavailable = lambda metric, unit: {"metric": metric, "unit": unit, "availability": "unavailable", "value": None, "unavailable_reason": "AgentOS did not execute or independently measure this task or target metric.", "evidence_class": "unavailable"}
+    task_quality_observation = unavailable("task_quality", "score")
+    if task_report_verification is not None:
+        task_quality_observation = {
+            "metric": "task_quality", "unit": "ratio", "availability": "available",
+            "value": task_report_verification["score"], "evidence_class": "operator_supplied",
+            "evidence_refs": [task_report_verification["report_artifact"]["artifact_id"]], "unavailable_reason": None,
+        }
+    observations = [task_quality_observation, unavailable("ttft", "ms"), unavailable("tpot", "ms"), unavailable("goodput", "requests/s"), unavailable("target_hardware_telemetry", "record")]
+    agentos_extension = {"execution_scope": "contract_verification_only", "execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "provider_calls": 0, "external_writes": 0, "summary": "AgentOS did not execute the target or task suite, deploy, or measure performance; any imported task result remains operator supplied."}
+    if task_report_verification is not None:
+        agentos_extension.update({"operator_task_evaluation_run_ref": task_report_verification["run_ref"], "operator_task_report_sha256": task_report_verification["report_sha256"], "target_identity_verified": False})
     experiment = {
         "contract_type": "ExperimentRun", "contract_version": "1.0.0", "id": run_id, "created_at": created_at,
         "producer": producer,
@@ -177,16 +199,16 @@ def _record_plan_review_contracts(db, run, run_nodes):
         "environment": {"mode": "sandbox", "host": None},
         "budgets": {"wall_time_seconds": max(0.001, time.monotonic() - getattr(run, "_platform_started_monotonic", time.monotonic())), "tokens": 0, "tool_calls": 0, "cost_usd": 0},
         "verifiers": verifier_records, "artifacts": artifacts,
-        "observations": [unavailable("task_quality", "score"), unavailable("ttft", "ms"), unavailable("tpot", "ms"), unavailable("goodput", "requests/s"), unavailable("target_hardware_telemetry", "record")],
+        "observations": observations,
         "attempt": 1,
-        "extensions": {"agentos": {"execution_scope": "contract_verification_only", "execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "provider_calls": 0, "external_writes": 0, "summary": "No target execution, task evaluation, deployment, or performance measurement occurred."}},
+        "extensions": {"agentos": agentos_extension},
     }
     failed = terminal_status == "failed"
     receipt = {
         "contract_type": "DecisionReceipt", "contract_version": "1.0.0", "id": decision_id, "created_at": created_at,
         "producer": producer, "mission_ref": mission["id"], "plan_ref": plan["id"], "run_refs": [run_id],
-        "decision": "hold", "rationale": "Plan contract verifiers failed; human review is required." if failed else "Plan contract review is incomplete or passed; hold pending human review, task evaluation, and supported target telemetry.",
-        "gate_status": "failed" if failed else "incomplete", "approvals": [], "claims_allowed": False,
+        "decision": "hold", "rationale": "Plan or task-quality verification failed; preserve the supplied evidence and require review." if failed else ("The operator-supplied task report passed consistency and quality-floor checks, but evaluator and target identity remain unverified; hold for human review and supported target telemetry." if task_report_verification is not None else "Plan contract review is incomplete or passed; hold pending human review, task evaluation, and supported target telemetry."),
+        "gate_status": "failed" if failed else ("human_review_required" if task_report_verification is not None else "incomplete"), "approvals": [], "claims_allowed": False,
         "extensions": {"agentos": {"execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "execution_authorized": False, "atlas_promotion_authorized": False}},
     }
     _validate_platform_contract(execution_plan)
@@ -234,14 +256,17 @@ def event(db, r, n, status, log, **extra):
 def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=None):
     if role == "import_plan":
         payload = prior.get("_platform_input")
-        if not isinstance(payload, dict) or set(payload) != {"mission_spec", "evidence_bundles", "plan_bundle"}:
-            raise ValueError("Expected MissionSpec, EvidenceBundle list, and PlanBundle inputs")
+        required_keys = {"mission_spec", "evidence_bundles", "plan_bundle"}
+        if not isinstance(payload, dict) or not required_keys.issubset(payload) or set(payload).difference(required_keys | {"task_evaluation_run"}):
+            raise ValueError("Expected MissionSpec, EvidenceBundle list, PlanBundle, and optional task-evaluation ExperimentRun inputs")
         mission = payload["mission_spec"]
         evidence_bundles = payload["evidence_bundles"]
         plan = payload["plan_bundle"]
         if not isinstance(evidence_bundles, list) or not evidence_bundles:
             raise ValueError("At least one EvidenceBundle is required")
-        for contract in [mission, *evidence_bundles, plan]:
+        task_evaluation_run = payload.get("task_evaluation_run")
+        contracts = [mission, *evidence_bundles, plan] + ([task_evaluation_run] if task_evaluation_run is not None else [])
+        for contract in contracts:
             if not isinstance(contract, dict):
                 raise ValueError("Every cross-repository input must be a contract object")
             _validate_platform_contract(contract)
@@ -256,6 +281,7 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             "mission_spec": mission,
             "evidence_bundles": evidence_bundles,
             "plan_bundle": plan,
+            "task_evaluation_run": task_evaluation_run,
             "mission_sha256": _canonical_digest(mission),
             "evidence_bundle_sha256": {key: _canonical_digest(bundles[key]) for key in sorted(bundles)},
             "plan_sha256": _canonical_digest(plan),
@@ -308,6 +334,75 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
         ):
             raise ValueError("Sandbox plan review requires at least one reviewed evidence claim")
         return {**prior, "policy_verifier": {"status": "passed", "execution_authorized": False, "claims_allowed": False}}
+    if role == "verify_task_report_integrity":
+        report_run = prior.get("task_evaluation_run")
+        if report_run is None:
+            return {**prior, "task_evaluation_verifier": {"status": "not_provided", "claims_allowed": False}}
+        mission, plan = prior["mission_spec"], prior["plan_bundle"]
+        workload, profile = mission.get("workload", {}), mission.get("workload", {}).get("profile", {})
+        extension = (report_run.get("extensions") or {}).get("rooflineos", {})
+        report = extension.get("operator_report")
+        if report_run.get("contract_type") != "ExperimentRun" or report_run.get("mission_ref") != mission.get("id") or report_run.get("plan_ref") != plan.get("id"):
+            raise ValueError("Task-evaluation ExperimentRun must reference the supplied MissionSpec and PlanBundle")
+        if report_run.get("producer", {}).get("system") != "rooflineos" or report_run.get("environment", {}).get("mode") != "external_observation":
+            raise ValueError("Task-evaluation report must be a RooflineOS external-observation record")
+        if extension.get("operator_supplied_report") is not True or extension.get("target_identity_verified") is not False:
+            raise ValueError("Task-evaluation report must remain explicitly operator supplied and unverified")
+        if not isinstance(report, dict) or report.get("task_evaluation_ref") != workload.get("task_evaluation_ref"):
+            raise ValueError("Operator report task-evaluation reference does not match the MissionSpec")
+        if report.get("suite_sha256") != profile.get("task_evaluation_sha256") or extension.get("suite_sha256") != profile.get("task_evaluation_sha256") or extension.get("task_evaluation_ref") != workload.get("task_evaluation_ref"):
+            raise ValueError("Operator report suite hash does not match the MissionSpec pin")
+        expected_count = profile.get("task_evaluation_case_count")
+        results = report.get("results")
+        if not isinstance(expected_count, int) or isinstance(expected_count, bool) or not isinstance(results, list) or len(results) != expected_count or extension.get("case_count") != expected_count:
+            raise ValueError("Operator report does not cover the MissionSpec-pinned case count")
+        case_ids = [case.get("case_id") for case in results if isinstance(case, dict)]
+        if len(case_ids) != len(results) or any(not isinstance(case_id, str) or not case_id for case_id in case_ids) or len(set(case_ids)) != expected_count:
+            raise ValueError("Operator report case identifiers must be unique and complete")
+        if any(not isinstance(case.get("passed"), bool) for case in results):
+            raise ValueError("Operator report cases require boolean pass results")
+        if report.get("candidate_id") != extension.get("candidate_id") or report.get("candidate_id") not in {candidate.get("candidate_id") for candidate in plan.get("candidates", [])}:
+            raise ValueError("Operator report candidate does not match a PlanBundle candidate")
+        if not isinstance(report.get("target_id"), str) or not report["target_id"].strip() or not isinstance(report.get("evaluator_revision"), str) or not report["evaluator_revision"].strip():
+            raise ValueError("Operator report must retain its asserted target and evaluator identifiers")
+        report_sha256 = _canonical_digest(report)
+        artifacts = report_run.get("artifacts", [])
+        matching_artifacts = [artifact for artifact in artifacts if artifact.get("artifact_id") in {ref for observation in report_run.get("observations", []) for ref in observation.get("evidence_refs", [])}]
+        if len(matching_artifacts) != 1 or matching_artifacts[0].get("sha256") != report_sha256:
+            raise ValueError("Operator report digest does not match its ExperimentRun artifact pin")
+        observations = [item for item in report_run.get("observations", []) if item.get("metric") == "task_quality"]
+        score = sum(case["passed"] for case in results) / expected_count
+        observed_score = observations[0].get("value") if len(observations) == 1 else None
+        if len(observations) != 1 or observations[0].get("availability") != "available" or observations[0].get("evidence_class") != "operator_supplied" or isinstance(observed_score, bool) or not isinstance(observed_score, (int, float)) or not math.isclose(observed_score, score, rel_tol=0, abs_tol=1e-12):
+            raise ValueError("Task-quality observation does not match the pinned per-case report")
+        if observations[0].get("evidence_refs") != [matching_artifacts[0]["artifact_id"]]:
+            raise ValueError("Task-quality observation must reference the pinned report artifact")
+        constraints = [item for item in mission.get("constraints", []) if item.get("name", "").strip().lower() == "task_quality"]
+        if len(constraints) != 1 or constraints[0].get("operator") != "gte" or constraints[0].get("unit", "").lower() != "ratio":
+            raise ValueError("MissionSpec must declare one task_quality gte ratio constraint")
+        floor = constraints[0].get("value")
+        if not isinstance(floor, (int, float)) or isinstance(floor, bool) or not 0 <= floor <= 1:
+            raise ValueError("MissionSpec task_quality floor must be a ratio from 0 through 1")
+        if isinstance(extension.get("quality_floor"), bool) or not isinstance(extension.get("quality_floor"), (int, float)) or not math.isclose(extension["quality_floor"], floor, rel_tol=0, abs_tol=1e-12):
+            raise ValueError("Operator report quality floor does not match the MissionSpec")
+        if report_run.get("status") != ("passed" if score >= floor else "failed"):
+            raise ValueError("Operator task-evaluation ExperimentRun status does not match its pinned score and floor")
+        artifact = {"artifact_id": matching_artifacts[0]["artifact_id"], "sha256": report_sha256, "media_type": matching_artifacts[0].get("media_type")}
+        return {**prior, "task_evaluation_verifier": {
+            "status": "verified", "run_ref": report_run["id"], "candidate_id": report["candidate_id"],
+            "report_sha256": report_sha256, "score": score, "quality_floor": float(floor),
+            "quality_passed": score >= floor, "evidence_class": "operator_supplied",
+            "target_identity_verified": False, "report_artifact": artifact,
+        }}
+    if role == "verify_task_quality":
+        verification = prior.get("task_evaluation_verifier", {})
+        if verification.get("status") == "not_provided":
+            return {**prior, "task_quality_gate": {"status": "not_provided"}}
+        if verification.get("status") != "verified":
+            raise ValueError("Task-evaluation report did not pass integrity verification")
+        if not verification.get("quality_passed"):
+            raise ValueError("Operator-supplied task-quality score is below the MissionSpec floor")
+        return {**prior, "task_quality_gate": {"status": "passed", "score": verification["score"], "floor": verification["quality_floor"]}}
     if role == "record_plan_verification":
         return {
             "mission_ref": prior["mission_spec"]["id"],
@@ -321,7 +416,10 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
                 "provenance": prior["provenance_verifier"],
                 "bounds": prior["bounds_verifier"],
                 "policy": prior["policy_verifier"],
+                "task_evaluation": prior.get("task_evaluation_verifier", {"status": "not_provided"}),
+                "task_quality": prior.get("task_quality_gate", {"status": "not_provided"}),
             },
+            "task_evaluation_verifier": prior.get("task_evaluation_verifier", {"status": "not_provided"}),
             "plan_review_state": "verifiers_passed_pending_human_decision",
             "claims_allowed": False,
             "execution_authorized": False,
@@ -561,6 +659,8 @@ def advance(
         if is_plan_review and max_verifier_steps is None:
             budget_event = next((e for e in (r.events or []) if e.get("event_type") == "budget_configured"), {})
             max_verifier_steps = budget_event.get("budget", {}).get("max_verifier_steps", len(PLANS[r.blueprint_id]))
+        task_report_supplied = bool((input_contract or {}).get("task_evaluation_run"))
+        optional_task_verifiers = {"verify_task_report_integrity", "verify_task_quality"}
         prior = {"_platform_input": input_contract} if input_contract is not None else (
             {"_live_source_text": source_text, "_router_mode": router_mode}
             if source_text is not None else {}
@@ -607,10 +707,11 @@ def advance(
         for n in nodes(db, id):
             if n.status == "passed":
                 prior = n.output_json
-                if is_plan_review:
+                if is_plan_review and (task_report_supplied or n.role not in optional_task_verifiers):
                     completed_verifier_steps += 1
                 continue
-            if is_plan_review and completed_verifier_steps >= max_verifier_steps:
+            optional_without_report = is_plan_review and not task_report_supplied and n.role in optional_task_verifiers
+            if is_plan_review and completed_verifier_steps >= max_verifier_steps and not optional_without_report:
                 r.status = "halted"
                 event(db, r, n, "skipped", "Verifier-step budget exhausted before this node")
                 _record_plan_review_contracts(db, r, nodes(db, id))
@@ -682,7 +783,7 @@ def advance(
                         "Artifact verified",
                         **fabric_metrics,
                     )
-                    if is_plan_review:
+                    if is_plan_review and (task_report_supplied or n.role not in optional_task_verifiers):
                         completed_verifier_steps += 1
                     break
                 except ProviderCallBudgetExceeded as exc:
