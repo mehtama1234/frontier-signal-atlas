@@ -75,6 +75,8 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "    return {'metrics': {'provider_secret': os.getenv('OPENAI_COMPAT_API_KEY'),\n"
         "        'worker_uid': os.getuid(),\n"
         "        'process_limit_enforced': process_limit_enforced,\n"
+        "        'host_configuration_hidden': not Path('/etc/passwd').exists(),\n"
+        "        'host_state_hidden': not Path('/var/lib').exists(),\n"
         "        'network_isolated': network_isolated,\n"
         "        'network_namespace_isolated': os.stat('/proc/self/ns/net').st_ino != host_network_namespace,\n"
         "        'mount_namespace_isolated': os.stat('/proc/self/ns/mnt').st_ino != host_mount_namespace,\n"
@@ -97,6 +99,8 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
     assert result["metrics"]["provider_secret"] is None
     assert result["metrics"]["worker_uid"] == 65534
     assert result["metrics"]["process_limit_enforced"] is True
+    assert result["metrics"]["host_configuration_hidden"] is True
+    assert result["metrics"]["host_state_hidden"] is True
     assert result["metrics"]["network_isolated"] is True
     assert result["metrics"]["network_namespace_isolated"] is True
     assert result["metrics"]["mount_namespace_isolated"] is True

@@ -1,11 +1,13 @@
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from functools import lru_cache
 from time import monotonic
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as StartupTimeout
@@ -45,8 +47,30 @@ def _kill_worker_group(proc: subprocess.Popen) -> None:
     proc.wait()
 
 
+@lru_cache(maxsize=1)
+def _python_runtime_mounts(python: str, python_prefix: str) -> tuple[tuple[str, str], ...]:
+    ldd = shutil.which("ldd")
+    if not ldd:
+        raise RuntimeError("ldd is required to construct the isolated Python runtime")
+    runtime_objects = [python, *Path(python_prefix).glob("lib/python*/lib-dynload/*.so")]
+    mounts = {python_prefix: python_prefix}
+    for runtime_object in runtime_objects:
+        result = subprocess.run(
+            [ldd, str(runtime_object)], capture_output=True, text=True, timeout=5
+        )
+        output = result.stdout + result.stderr
+        for library in re.findall(
+            r"(?:=>\s+|^\s*)(/\S+?)\s+\(", output, re.MULTILINE
+        ):
+            destination = os.path.normpath(library)
+            if os.path.commonpath([python_prefix, destination]) == python_prefix:
+                continue
+            mounts[destination] = os.path.realpath(destination)
+    return tuple(sorted(mounts.items()))
+
+
 def _sandbox_command(path, cwd: str) -> list[str]:
-    """Build a fail-closed bwrap command with one private writable scratch dir."""
+    """Build a fail-closed bwrap command with a minimal runtime and scratch dir."""
     bwrap = shutil.which("bwrap")
     if not bwrap:
         raise RuntimeError("bubblewrap (bwrap) is required for isolated lab execution")
@@ -55,30 +79,31 @@ def _sandbox_command(path, cwd: str) -> list[str]:
         raise RuntimeError("Lab source file is unavailable")
     python = os.path.realpath(getattr(sys, "_base_executable", sys.executable))
     python_prefix = os.path.dirname(os.path.dirname(python))
+    runtime_mounts = _python_runtime_mounts(python, python_prefix)
     command = [
         bwrap, "--die-with-parent", "--unshare-user", "--uid", "65534", "--gid", "65534",
-        "--unshare-net", "--unshare-pid",
-        "--unshare-ipc", "--unshare-uts", "--ro-bind", "/", "/",
-        "--dev", "/dev", "--proc", "/proc",
+        "--unshare-net", "--unshare-pid", "--unshare-ipc", "--unshare-uts",
+        "--tmpfs", "/", "--dir", "/dev", "--dir", "/usr", "--dev", "/dev",
+        "--dir", "/proc", "--proc", "/proc",
     ]
-    for hidden in (
-        "/tmp", "/workspace", "/home", "/root", "/run", "/mnt",
-        "/media", "/srv", "/app", "/repo", "/repos", "/experiments", "/data",
-    ):
-        if os.path.isdir(hidden):
-            command.extend(["--tmpfs", hidden])
-    if python_prefix.startswith("/opt/"):
-        command.extend(["--tmpfs", "/opt"])
-        parts = python_prefix.strip("/").split("/")
-        current = ""
-        for part in parts:
-            current += "/" + part
-            command.extend(["--dir", current])
-    command.extend(["--ro-bind", python_prefix, python_prefix])
+    directories = set()
+    for destination, _ in runtime_mounts:
+        parent = os.path.dirname(destination)
+        while parent and parent != "/":
+            directories.add(parent)
+            parent = os.path.dirname(parent)
+    for directory in sorted(directories, key=lambda item: (item.count("/"), item)):
+        command.extend(["--dir", directory])
+    for destination, mount_source in runtime_mounts:
+        command.extend(["--ro-bind", mount_source, destination])
     command.extend([
+        "--dir", "/tmp",
+        "--tmpfs", "/tmp",
         "--dir", "/tmp/lab-work",
+        "--remount-ro", "/tmp",
         "--bind", cwd, "/tmp/lab-work",
         "--ro-bind", source, "/tmp/lab-work/lab.py",
+        "--remount-ro", "/",
         "--chdir", "/tmp/lab-work",
         "--setenv", "HOME", "/tmp/lab-work",
         "--setenv", "PATH", "/usr/bin:/bin",
