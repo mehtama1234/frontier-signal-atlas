@@ -71,6 +71,8 @@ def test_intake_persists_verified_bundle_and_independent_review(client):
     assert record["claims_allowed"] is False
     assert record["idempotent_replay"] is False
     assert len(record["bundle_sha256"]) == len(record["verification_report_sha256"]) == 64
+    report_bytes = json.dumps(record["verification_report"], sort_keys=True, separators=(",", ":")).encode()
+    assert hashlib.sha256(report_bytes).hexdigest() == record["verification_report_sha256"]
 
     with client.sessions() as db:
         stored = db.get(HardwareEvidenceBundleRecord, record["id"])
@@ -170,3 +172,20 @@ def test_review_requires_exact_stored_bundle_and_report_digests(client):
     assert mismatch.status_code == 409
     with client.sessions() as db:
         assert db.query(HardwareEvidenceReviewRecord).count() == 0
+
+
+def test_archive_download_checks_persisted_bytes_against_digest(client):
+    response = client.post(
+        "/api/v1/atlas/hardware-evidence",
+        content=_valid_bundle_zip(),
+        headers={"Content-Type": "application/zip"},
+    )
+    record = response.json()
+    with client.sessions() as db:
+        db.query(HardwareEvidenceBundleRecord).filter_by(id=record["id"]).update(
+            {HardwareEvidenceBundleRecord.archive_bytes: b"corrupt"}
+        )
+        db.commit()
+
+    download = client.get(f"/api/v1/atlas/hardware-evidence/{record['id']}/archive")
+    assert download.status_code == 500

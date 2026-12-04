@@ -114,6 +114,15 @@ def _report_digest(report: dict) -> tuple[str, bytes]:
 
 
 def _bundle_response(row: HardwareEvidenceBundleRecord, db) -> dict:
+    report_bytes = json.dumps(
+        row.verification_report_json, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    if hashlib.sha256(report_bytes).hexdigest() != row.verification_report_sha256:
+        raise HTTPException(500, "Stored hardware verification report digest mismatch")
+    if row.verification_report_json.get("bundle_sha256") != row.bundle_sha256:
+        raise HTTPException(500, "Stored hardware bundle digest mismatch")
+    if row.verification_report_json.get("evidence_claim") != row.evidence_class:
+        raise HTTPException(500, "Stored hardware evidence class mismatch")
     reviews = db.scalars(
         select(HardwareEvidenceReviewRecord)
         .where(HardwareEvidenceReviewRecord.bundle_id == row.id)
@@ -233,6 +242,8 @@ def download_bundle(bundle_id: str, reviewer: str = Depends(authenticated_review
     row = db.get(HardwareEvidenceBundleRecord, bundle_id)
     if row is None:
         raise HTTPException(404, "Unknown hardware evidence bundle")
+    if hashlib.sha256(row.archive_bytes).hexdigest() != row.archive_sha256:
+        raise HTTPException(500, "Stored hardware bundle archive digest mismatch")
     return Response(
         content=row.archive_bytes,
         media_type="application/zip",
