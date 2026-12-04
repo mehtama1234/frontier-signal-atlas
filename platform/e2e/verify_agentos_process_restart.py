@@ -163,19 +163,20 @@ def main() -> int:
                 raise AssertionError("the injected process crash did not occur") from exc
             assert first.returncode == 73, f"expected injected crash, got {first.returncode}"
 
-            # The worker lease is normally 30 seconds. Mark its persisted lease
-            # expired so this process-level proof stays quick and deterministic.
+            # Keep the stored worker lease intact and wait for its real expiry.
             with sqlite3.connect(db_path) as db:
                 row = db.execute(
-                    "SELECT status, events FROM department_runs WHERE id=?", (run_id,)
+                    "SELECT status, events, worker_lease_expires_at_epoch FROM department_runs WHERE id=?",
+                    (run_id,),
                 ).fetchone()
                 assert row and row[0] == "running"
                 events = json.loads(row[1])
                 assert any(e.get("status") == "passed" for e in events)
-                db.execute(
-                    "UPDATE department_runs SET worker_lease_expires_at_epoch=? WHERE id=?",
-                    (time.time() - 1, run_id),
-                )
+                lease_expires_at = row[2]
+                assert isinstance(lease_expires_at, (int, float))
+            natural_expiry_wait = max(0, lease_expires_at - time.time()) + 0.1
+            print(f"Waiting {natural_expiry_wait:.1f}s for the persisted worker lease to expire...")
+            time.sleep(natural_expiry_wait)
 
             second = start_server(db_path, port, second_log, crash=False)
             wait_for_server(f"http://127.0.0.1:{port}", second, second_log)
@@ -206,7 +207,7 @@ def main() -> int:
                 "receipt": receipt["decision"],
                 "claims_allowed": receipt["claims_allowed"],
                 "execution_authorized": final_output["execution_authorized"],
-                "lease_expiry": "advanced in SQLite to avoid waiting for the configured 30-second lease",
+                "lease_expiry": "natural persisted 30-second lease expiry",
             }, indent=2))
             return 0
         finally:
