@@ -37,6 +37,7 @@ def agent_auth(monkeypatch, agent_test_signer):
     monkeypatch.setenv("PLATFORM_AUTH_AUDIENCE", audience)
     monkeypatch.delenv("PLATFORM_AUTH_PUBLIC_KEYS_JSON", raising=False)
     monkeypatch.setenv("PLATFORM_AUTH_PUBLIC_KEY_PEM", public_pem)
+    monkeypatch.delenv("PLATFORM_AUTH_JWKS_URL", raising=False)
 
     def issue(*, subject="user:test-operator", tenant="tenant:test", roles=None, scopes=None, **overrides):
         claims = {
