@@ -30,7 +30,7 @@ The target trust map is operator-provisioned and separate from RooflineOS report
 
 ## Versioned contract follow-up
 
-The target response is now explicitly `attestation_type=signal-desk.target-response`, `attestation_version=1`. Both repositories carry byte-identical schema and valid/invalid fixtures under `contracts/target-response-attestation/v1/`; the paired verifier rejects missing or differing copies. The verifier rejects unsupported versions and unexpected JWT claims. This versions the synthetic endpoint protocol; it does not authenticate model weights or hardware.
+The target response is explicitly `attestation_type=signal-desk.target-response`, `attestation_version=1`. Both repositories carry byte-identical schema and valid/invalid fixtures under `contracts/target-response-attestation/v1/`; the paired verifier rejects missing or differing copies. The verifier rejects unsupported versions and unexpected JWT claims. This versions the synthetic endpoint protocol; it does not authenticate model weights or hardware.
 
 - Atlas contract and verifier: `241a15bd1b16147b49b83a7bd846cc3ab17027e2`.
 - Shared schema SHA-256: `a0e371efa97d95b355f68e1c1f12caf9fc23d6730d892a0840865ba763d8c8af`.
@@ -57,3 +57,15 @@ Atlas AgentOS tests fail closed for a bad request/completion digest, signed targ
 - Focused verifier-gate suite: 55 passed; full Atlas backend suite: 147 passed.
 - Atlas validation [47305673317](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47305673317) and CI & Pages [47305673336](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47305673336) passed on failure-matrix revision `e582f81efdbba3d14e204af62c420595c8eee5a9`. Studio/Playwright [47305673310](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47305673310) had an initial AgentOS approval-button timeout; retry attempt 2 passed the full five-surface suite on the same SHA. The paired Root CI pin remains `799af94`, the exact Atlas runtime implementation; this follow-up adds tests and acceptance documentation only.
 - Root checks on acceptance head `d8a3abd88630a684b4ce26fcd9f47a4d629eebf4` passed: Research [47305885975](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/actions/runs/47305885975), Platform [47305886011](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/actions/runs/47305886011), and RooflineOS/Signal-Desk [47305886130](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/actions/runs/47305886130).
+
+## Adaptive routing attestation v3
+
+V3 signs each challenge-bound response with the router ID, selected candidate ID, route-plan SHA-256, and that candidate's model/runtime manifest. Atlas requires an exact per-key candidate/route-plan allowlist entry for every response, one route-plan hash for the run, and a stable manifest for each candidate. It does not prove that the route policy executed or that active weights match a digest.
+
+- Atlas implementation: `20c5e89411fa9f388727027c8412a5cf58d8fe74`.
+- RooflineOS paired implementation: `012ba6a59173db61d9d3b1c255c97afb8f3b9d53`.
+- Both checked out fresh at `/workspace/fresh-pair-v3-012ba6a`; paired workflow verified byte-identical v1/v2/v3 contract files.
+- Atlas schema and AgentOS verifier suites: 65 passed, including mixed-candidate acceptance, route-plan drift rejection, and the existing v1/v2 regression cases.
+- RooflineOS task-evaluator suite: 3 passed.
+- Fresh paired HTTP journey: five simulated plans, ten synthetic cases, two allowlisted candidates under one route-plan hash, seven AgentOS verifiers, deterministic replay, and a held DecisionReceipt. `claims_allowed=false` and `execution_authorized=false` remained intact.
+- Synthetic quality stayed `operator_supplied`; model identity and hardware attestation stayed false. Hosted checks and measured workload acceptance remain open.
