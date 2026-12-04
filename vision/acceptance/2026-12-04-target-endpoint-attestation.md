@@ -72,3 +72,9 @@ V3 signs each challenge-bound response with the router ID, selected candidate ID
 - Hosted Atlas checks on acceptance head `a9fa728cf62b97ad20e7d14a443ccc39efd98db5` passed: validation [47331885662](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47331885662), CI & GitHub Pages [47331885572](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47331885572), and Studio/Playwright [47331885554](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47331885554).
 - Hosted RooflineOS checks on `118f312e2ba1d37cbbf19bd8b10a134b33d01815` passed: paired integration, platform suite, and browser suite; the paired CI workflow pinned Atlas implementation `20c5e89411fa9f388727027c8412a5cf58d8fe74`.
 - Measured workload quality/SLOs, active model-weight identity, hardware attestation, and production acceptance remain open.
+
+## Tenant-scoped target-key authorization
+
+Target-response trust entries now require an explicit `allowed_tenant_ids` list. The verifier gets the tenant from the authenticated Atlas `DepartmentRun` owner and includes that tenant and trust basis in the result. It does not accept tenant scope from the imported experiment report. Tests show that the same valid target-key signature accepted for the configured tenant is rejected for a different tenant; the cross-tenant run stays held with claims disabled.
+
+Fresh paired-checkout revisions and hosted checks for this addition will follow after the commit is made.

@@ -349,7 +349,7 @@ def event(db, r, n, status, log, **extra):
     db.commit()
 
 
-def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=None):
+def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=None, tenant_id=None):
     if role == "import_plan":
         payload = prior.get("_platform_input")
         required_keys = {"mission_spec", "evidence_bundles", "plan_bundle"}
@@ -530,6 +530,7 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             raise ValueError("Operator report must retain its asserted target and evaluator identifiers")
         target_endpoint_attestation = verify_target_response_attestations(
             report, run_ref=report_run["id"], run_created_at=report_run.get("created_at", ""),
+            tenant_id=tenant_id,
         )
         report_sha256 = _canonical_digest(report)
         report_origin_verified = _verify_roofline_report_attestation(
@@ -1038,9 +1039,10 @@ def _advance_body(
                                 remaining_provider_calls,
                             ),
                             before_provider_call=record_provider_call_attempt,
+                            tenant_id=r.owner_tenant_id,
                         )
                     else:
-                        output = produce(db, n.role, prior)
+                        output = produce(db, n.role, prior, tenant_id=r.owner_tenant_id)
                     if not isinstance(output, dict) or not output:
                         raise ValueError("Expected a populated artifact")
                     if is_plan_review and time.monotonic() - advance_started >= 10:

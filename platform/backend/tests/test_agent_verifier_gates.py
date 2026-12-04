@@ -162,6 +162,7 @@ def _attest_target_responses(
     trust = {kid: {
         "public_key_pem": public_pem, "target_id": target_id,
         "allowed_origins": [origin], "allowed_model_ids": [model_id],
+        "allowed_tenant_ids": ["tenant:test"],
         "not_before": issued_at - 3600, "not_after": issued_at + 3600,
     }}
     manifest = {
@@ -367,10 +368,10 @@ def test_failed_verifier_exhausts_local_retries(client, monkeypatch):
 
     original = agents.produce
 
-    def fail(db, role, prior):
+    def fail(db, role, prior, **kwargs):
         if role == "implement":
             raise ValueError("Invalid artifact")
-        return original(db, role, prior)
+        return original(db, role, prior, **kwargs)
 
     monkeypatch.setattr(agents, "produce", fail)
     url = "/api/v1/departments/runs"
@@ -587,6 +588,8 @@ def test_roofline_plan_review_verifies_v3_multi_candidate_route_without_promotin
     assert run["status"] == "completed", [(node["role"], node.get("gate_log")) for node in run["nodes"]]
     target = run["nodes"][-1]["output_json"]["task_evaluation_verifier"]["target_endpoint_attestation"]
     assert target["verified"] is True and target["protocol_version"] == 3
+    assert target["trust_tenant_id"] == "tenant:test"
+    assert "authenticated Atlas DepartmentRun tenant" in target["trust_scope"]
     assert target["model_manifest_attestation"]["verified"] is True
     assert len(target["candidate_manifests"]) == 2
     assert target["route_plan_sha256"] == "4" * 64
@@ -606,6 +609,27 @@ def test_roofline_plan_review_halts_when_v3_route_plan_changes_mid_run(client, m
     assert run["status"] == "halted"
     integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
     assert "Target route plan changed during the evaluation run" in integrity["gate_log"]
+
+
+def test_roofline_plan_review_rejects_target_key_from_another_tenant(client, monkeypatch, agent_auth):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_target_responses(payload, monkeypatch, protocol_version=3)
+    other_tenant = agent_auth(subject="user:other-operator", tenant="tenant:other")
+    response = client.post(
+        "/api/v1/departments/runs",
+        json={"blueprint_id": "roofline-plan-review", "input_contract": payload},
+        headers={"Authorization": f"Bearer {other_tenant}"},
+    )
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}", headers={"Authorization": f"Bearer {other_tenant}"}).json()
+    assert run["status"] == "halted"
+    integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
+    assert "configured tenant and target key policy" in integrity["gate_log"]
+    receipt = next(item["contract"] for item in run["platform_contracts"] if item["contract_type"] == "DecisionReceipt")
+    assert receipt["decision"] == "hold" and receipt["claims_allowed"] is False
 
 
 def test_roofline_plan_review_halts_when_v2_manifest_is_not_allowlisted(client, monkeypatch):
@@ -645,8 +669,8 @@ def test_roofline_plan_review_accepts_target_key_overlap_during_rotation(client,
     ({"wrong_model": True}, "does not match its report case"),
     ({"wrong_target": True}, "signature or claims are invalid"),
     ({"wrong_report_target": True}, "target label must match its ExperimentRun environment"),
-    ({"wrong_report_origin": True}, "configured target key policy"),
-    ({"wrong_report_model": True}, "configured target key policy"),
+    ({"wrong_report_origin": True}, "configured tenant and target key policy"),
+    ({"wrong_report_model": True}, "configured tenant and target key policy"),
     ({"expired": True}, "time window is invalid"),
     ({"malformed_token": True}, "token header is invalid"),
     ({"bad_signature": True}, "signature or claims are invalid"),

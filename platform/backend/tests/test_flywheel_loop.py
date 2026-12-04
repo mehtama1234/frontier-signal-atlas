@@ -73,10 +73,10 @@ def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, mon
 
     original = agents.produce
 
-    def fail_implement(db, role, prior):
+    def fail_implement(db, role, prior, **kwargs):
         if role == "implement":
             raise ValueError("Invalid artifact")
-        return original(db, role, prior)
+        return original(db, role, prior, **kwargs)
 
     monkeypatch.setattr(agents, "produce", fail_implement)
 

@@ -63,6 +63,8 @@ def _load_trust() -> dict[str, dict[str, Any]]:
                 or any(not isinstance(origin, str) or not origin.strip() for origin in entry["allowed_origins"])
                 or not isinstance(entry.get("allowed_model_ids"), list) or not entry["allowed_model_ids"]
                 or any(not isinstance(model, str) or not model.strip() for model in entry["allowed_model_ids"])
+                or not isinstance(entry.get("allowed_tenant_ids"), list) or not entry["allowed_tenant_ids"]
+                or any(not isinstance(tenant, str) or not tenant.strip() for tenant in entry["allowed_tenant_ids"])
                 or isinstance(entry.get("not_before"), bool) or not isinstance(entry.get("not_before"), int)
                 or isinstance(entry.get("not_after"), bool) or not isinstance(entry.get("not_after"), int)
                 or entry["not_after"] <= entry["not_before"]
@@ -109,7 +111,9 @@ def _manifest_result(*, verified: bool, reason: str | None = None, **claims: Any
     return result
 
 
-def verify_target_response_attestations(report: dict, *, run_ref: str, run_created_at: str) -> dict[str, Any]:
+def verify_target_response_attestations(
+    report: dict, *, run_ref: str, run_created_at: str, tenant_id: str | None,
+) -> dict[str, Any]:
     """Verify all signed per-case responses or return an explicit unattested result.
 
     V1 verifies endpoint-key possession for target/model labels. V2 can additionally
@@ -129,6 +133,8 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
             "reason": "Target runtime supplied no signed per-case attestations.",
             "model_manifest_attestation": _manifest_result(verified=False, reason="No signed target manifest claim was supplied."),
         }
+    if not isinstance(tenant_id, str) or not tenant_id.strip():
+        raise TargetAttestationError("A trusted Atlas tenant context is required for target-attestation verification")
     if any(not isinstance(token, str) or not token for token in tokens):
         raise TargetAttestationError("Target attestations must be present for every result when any are supplied")
     versions = {_claim_version(token) for token in tokens}
@@ -171,9 +177,10 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
         if header.get("alg") != "RS256" or not isinstance(kid, str) or kid not in trust:
             raise TargetAttestationError("Target attestation algorithm or key ID is unsupported")
         entry = trust[kid]
-        if (entry["target_id"] != target_id or target_origin not in entry["allowed_origins"]
+        if (tenant_id not in entry["allowed_tenant_ids"]
+                or entry["target_id"] != target_id or target_origin not in entry["allowed_origins"]
                 or model_id not in entry["allowed_model_ids"]):
-            raise TargetAttestationError("Target report does not match the configured target key policy")
+            raise TargetAttestationError("Target report does not match the configured tenant and target key policy")
         try:
             claims = jwt.decode(
                 token, entry["public_key_pem"], algorithms=["RS256"],
@@ -243,6 +250,8 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
     result = {
         "verified": True,
         "protocol_version": version,
+        "trust_tenant_id": tenant_id,
+        "trust_scope": "operator-managed target key policy for the authenticated Atlas DepartmentRun tenant",
         "target_id": target_id,
         "target_origin": target_origin,
         "model_id": model_id,
