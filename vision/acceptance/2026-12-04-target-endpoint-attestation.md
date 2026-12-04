@@ -68,4 +68,7 @@ V3 signs each challenge-bound response with the router ID, selected candidate ID
 - Atlas schema and AgentOS verifier suites: 65 passed, including mixed-candidate acceptance, route-plan drift rejection, and the existing v1/v2 regression cases.
 - RooflineOS task-evaluator suite: 3 passed.
 - Fresh paired HTTP journey: five simulated plans, ten synthetic cases, two allowlisted candidates under one route-plan hash, seven AgentOS verifiers, deterministic replay, and a held DecisionReceipt. `claims_allowed=false` and `execution_authorized=false` remained intact.
-- Synthetic quality stayed `operator_supplied`; model identity and hardware attestation stayed false. Hosted checks and measured workload acceptance remain open.
+- Synthetic quality stayed `operator_supplied`; model identity and hardware attestation stayed false. Hosted checks passed, while measured workload acceptance remains open.
+- Hosted Atlas checks on acceptance head `a9fa728cf62b97ad20e7d14a443ccc39efd98db5` passed: validation [47331885662](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47331885662), CI & GitHub Pages [47331885572](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47331885572), and Studio/Playwright [47331885554](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47331885554).
+- Hosted RooflineOS checks on `118f312e2ba1d37cbbf19bd8b10a134b33d01815` passed: paired integration, platform suite, and browser suite; the paired CI workflow pinned Atlas implementation `20c5e89411fa9f388727027c8412a5cf58d8fe74`.
+- Measured workload quality/SLOs, active model-weight identity, hardware attestation, and production acceptance remain open.
