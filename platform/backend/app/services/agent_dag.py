@@ -40,6 +40,7 @@ from ..services.model_router import (
     ProviderCallBudgetExceeded,
 )
 from ..services.phase_reference import _survival_rate
+from .target_attestation import verify_target_response_attestations
 
 PLANS = {
     "research-paper-to-mml": [
@@ -278,6 +279,8 @@ def _record_plan_review_contracts(db, run, run_nodes):
             "operator_task_report_sha256": task_report_verification["report_sha256"],
             "declared_task_report_origin": task_report_verification["report_origin"],
             "task_report_origin_verified": task_report_verification.get("report_origin_verified") is True,
+            "target_endpoint_attested": task_report_verification.get("target_endpoint_attestation", {}).get("verified") is True,
+            "target_endpoint_attestation": task_report_verification.get("target_endpoint_attestation"),
             "target_identity_verified": False,
             "client_latency_summary": task_report_verification.get("client_latency_summary"),
         })
@@ -442,6 +445,11 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
         run_target_id = ((report_run.get("environment") or {}).get("host") or {}).get("target_id")
         if not isinstance(run_target_id, str) or report.get("target_id") != run_target_id:
             raise ValueError("Task-evaluation report target label must match its ExperimentRun environment")
+        for label in ("target_origin", "model_id"):
+            run_label = extension.get(label)
+            report_label = report.get(label)
+            if run_label is not None and run_label != report_label:
+                raise ValueError(f"Task-evaluation report {label} must match its ExperimentRun extension")
         if extension.get("target_identity_verified") is not False:
             raise ValueError("Task-evaluation target identity must remain explicitly unverified")
         report_origin = extension.get("report_origin", report.get("report_origin"))
@@ -516,6 +524,9 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             raise ValueError("Operator report candidate does not match a PlanBundle candidate")
         if not isinstance(report.get("target_id"), str) or not report["target_id"].strip() or not isinstance(report.get("evaluator_revision"), str) or not report["evaluator_revision"].strip():
             raise ValueError("Operator report must retain its asserted target and evaluator identifiers")
+        target_endpoint_attestation = verify_target_response_attestations(
+            report, run_ref=report_run["id"], run_created_at=report_run.get("created_at", ""),
+        )
         report_sha256 = _canonical_digest(report)
         report_origin_verified = _verify_roofline_report_attestation(
             extension, mission_ref=mission["id"], plan_ref=plan["id"], run_ref=report_run["id"],
@@ -578,6 +589,7 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             "report_sha256": report_sha256, "score": score, "quality_floor": float(floor),
             "quality_passed": quality_passed, "evaluation_complete": evaluation_complete, "evidence_class": "operator_supplied",
             "report_origin": report_origin, "report_origin_verified": report_origin_verified,
+            "target_endpoint_attestation": target_endpoint_attestation,
             "target_identity_verified": False, "report_artifact": artifact, "client_latency_summary": latency_result,
         }}
     if role == "verify_task_quality":

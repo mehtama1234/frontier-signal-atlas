@@ -2,9 +2,11 @@ import copy
 import hashlib
 import json
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import jwt
+import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
@@ -137,6 +139,49 @@ def _attest_roofline_task_report(payload, monkeypatch, *, wrong_report_sha256=Fa
     }
     kid = "unknown-report-key" if wrong_key_id else "test-report-key-1"
     extension["report_attestation"] = jwt.encode(claims, private_pem, algorithm="RS256", headers={"kid": kid})
+
+
+def _attest_target_responses(payload, monkeypatch, *, tamper_completion=False, unknown_key=False, replay_challenge=False, replay_run=False):
+    private = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    private_pem = private.private_bytes(
+        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption(),
+    ).decode()
+    public_pem = private.public_key().public_bytes(
+        serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo,
+    ).decode()
+    kid, target_id = "target-test-k1", "operator-asserted-target"
+    origin, model_id = "https://target.test", "test-model"
+    monkeypatch.setenv("ATLAS_TARGET_ATTESTATION_TRUST_JSON", json.dumps({kid: {
+        "public_key_pem": public_pem, "target_id": target_id,
+        "allowed_origins": [origin], "allowed_model_ids": [model_id],
+    }}))
+    run = payload["task_evaluation_run"]
+    report = run["extensions"]["rooflineos"]["operator_report"]
+    issued_at = int(time.time())
+    run["created_at"] = datetime.fromtimestamp(issued_at, timezone.utc).isoformat()
+    report.update({"target_origin": origin, "model_id": model_id, "target_challenge": "c" * 43})
+    extension = run["extensions"]["rooflineos"]
+    extension.update({"target_origin": origin, "model_id": model_id})
+    for result in report["results"]:
+        result["request_sha256"] = hashlib.sha256(f"request:{result['case_id']}".encode()).hexdigest()
+        result["output_sha256"] = hashlib.sha256(f"completion:{result['case_id']}".encode()).hexdigest()
+        claims = {
+            "iss": target_id, "sub": target_id, "aud": "signal-desk-target-response-v1",
+            "iat": issued_at, "exp": issued_at + 120, "challenge": report["target_challenge"],
+            "case_id": result["case_id"], "request_sha256": result["request_sha256"],
+            "completion_sha256": ("0" * 64 if tamper_completion else result["output_sha256"]),
+            "run_ref": "task-eval-run:replay" if replay_run else run["id"],
+            "target_origin": origin, "model_id": model_id,
+        }
+        result["target_attestation"] = jwt.encode(
+            claims, private_pem, algorithm="RS256",
+            headers={"kid": "unknown-target-kid" if unknown_key else kid},
+        )
+    if replay_challenge:
+        report["target_challenge"] = "d" * 43
+    digest = hashlib.sha256(json.dumps(report, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    run["artifacts"][0]["sha256"] = digest
+    _attest_roofline_task_report(payload, monkeypatch)
 
 
 def test_retry_and_stream(client):
@@ -370,12 +415,60 @@ def test_roofline_plan_review_verifies_signed_report_origin_without_promoting_qu
     summary = run["nodes"][-1]["output_json"]
     verifier = summary["task_evaluation_verifier"]
     assert verifier["report_origin_verified"] is True
+    assert verifier["target_endpoint_attestation"]["verified"] is False
     assert verifier["target_identity_verified"] is False
     assert verifier["evidence_class"] == "operator_supplied"
     experiment = next(item["contract"] for item in run["platform_contracts"] if item["contract_type"] == "ExperimentRun")
     assert experiment["extensions"]["agentos"]["task_report_origin_verified"] is True
     assert experiment["extensions"]["agentos"]["target_identity_verified"] is False
     assert next(item for item in experiment["observations"] if item["metric"] == "task_quality")["evidence_class"] == "operator_supplied"
+
+
+def test_roofline_plan_review_verifies_separate_target_endpoint_attestations(client, monkeypatch):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_target_responses(payload, monkeypatch)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "completed"
+    summary = run["nodes"][-1]["output_json"]
+    verifier = summary["task_evaluation_verifier"]
+    assert verifier["report_origin_verified"] is True
+    assert verifier["target_endpoint_attestation"]["verified"] is True
+    assert verifier["target_endpoint_attestation"]["case_count"] == 10
+    assert verifier["target_identity_verified"] is False
+    assert verifier["evidence_class"] == "operator_supplied"
+    records = {item["contract_type"]: item["contract"] for item in run["platform_contracts"]}
+    experiment, receipt = records["ExperimentRun"], records["DecisionReceipt"]
+    agentos = experiment["extensions"]["agentos"]
+    assert agentos["target_endpoint_attested"] is True
+    assert agentos["target_identity_verified"] is False
+    assert receipt["decision"] == "hold" and receipt["claims_allowed"] is False
+    assert next(item for item in experiment["observations"] if item["metric"] == "task_quality")["evidence_class"] == "operator_supplied"
+
+
+@pytest.mark.parametrize("target_options, expected_error", [
+    ({"tamper_completion": True}, "does not match its report case"),
+    ({"unknown_key": True}, "key ID is unsupported"),
+    ({"replay_challenge": True}, "does not match its report case"),
+    ({"replay_run": True}, "does not match its report case"),
+])
+def test_roofline_plan_review_halts_on_invalid_target_attestation(client, monkeypatch, target_options, expected_error):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_target_responses(payload, monkeypatch, **target_options)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
+    assert integrity["status"] == "escalated"
+    assert expected_error in integrity["gate_log"]
 
 
 def test_roofline_plan_review_rejects_attestation_for_a_different_report(client, monkeypatch):
