@@ -55,9 +55,9 @@ def _is_scoped_atlas_write(path: str, method: str) -> bool:
         return True
     return bool(
         method == "POST"
-        and re.fullmatch(
-            r"/api/v1/atlas/hardware-evidence/[^/]+/(?:reviews|watchlist-candidates)",
-            path,
+        and (
+            re.fullmatch(r"/api/v1/atlas/hardware-evidence/[^/]+/(?:reviews|watchlist-candidates)", path)
+            or re.fullmatch(r"/api/v1/atlas/publication/[^/]+/[^/]+/events", path)
         )
     )
 

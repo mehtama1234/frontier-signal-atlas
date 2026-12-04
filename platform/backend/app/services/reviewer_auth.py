@@ -16,6 +16,7 @@ _ATLAS_CAPABILITIES = frozenset(
     {
         "api.mutate",
         "evidence.read",
+        "candidate.read",
         "evidence.submit",
         "evidence.review",
         "candidate.author",
@@ -24,8 +25,8 @@ _ATLAS_CAPABILITIES = frozenset(
 )
 
 
-def _access_policy() -> dict[str, dict] | None:
-    """Parse the explicit v1 principal/capability policy, failing closed."""
+def _access_policy() -> tuple[int, dict[str, dict]] | None:
+    """Parse the explicit principal/capability policy, failing closed."""
     raw_policy = settings.atlas_access_policy_json
     if not raw_policy:
         return None
@@ -36,7 +37,7 @@ def _access_policy() -> dict[str, dict] | None:
         principals = policy["principals"]
         if (
             type(policy["version"]) is not int
-            or policy["version"] != 1
+            or policy["version"] not in {1, 2}
             or not isinstance(principals, dict)
             or not principals
             or len(principals) > 256
@@ -48,18 +49,19 @@ def _access_policy() -> dict[str, dict] | None:
                 not isinstance(principal_id, str)
                 or not _REVIEWER_ID.fullmatch(principal_id)
                 or not isinstance(entry, dict)
-                or set(entry) != {"token", "capabilities"}
+                or set(entry) != ({"token", "capabilities"} if policy["version"] == 1 else {"token", "capabilities", "tenant_id"})
                 or not isinstance(entry["token"], str)
                 or not _ACCESS_TOKEN.fullmatch(entry["token"])
                 or not isinstance(entry["capabilities"], list)
                 or not entry["capabilities"]
                 or any(capability not in _ATLAS_CAPABILITIES for capability in entry["capabilities"])
                 or len(set(entry["capabilities"])) != len(entry["capabilities"])
+                or (policy["version"] == 2 and (not isinstance(entry["tenant_id"], str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,62}", entry["tenant_id"])))
                 or entry["token"] in tokens
             ):
                 raise ValueError("invalid Atlas principal entry")
             tokens.add(entry["token"])
-        return principals
+        return policy["version"], principals
     except (TypeError, ValueError, json.JSONDecodeError) as exc:
         raise HTTPException(503, "Atlas authorization policy is invalid") from exc
 
@@ -77,8 +79,22 @@ def atlas_principal_capabilities(principal_id: str) -> frozenset[str] | None:
     principals = _access_policy()
     if principals is None:
         return None
-    entry = principals.get(principal_id)
+    entry = principals[1].get(principal_id)
     return frozenset(entry["capabilities"]) if entry else frozenset()
+
+
+def atlas_principal_tenant(principal_id: str) -> str:
+    """Return the configured tenant; v1 credentials belong to legacy."""
+    if settings.allow_unauthenticated_reviewer_actions:
+        return "legacy"
+    policy = _access_policy()
+    if policy is None:
+        return "legacy"
+    version, principals = policy
+    entry = principals.get(principal_id)
+    if entry is None:
+        raise HTTPException(403, "The authenticated principal has no Atlas tenant")
+    return entry.get("tenant_id", "legacy") if version == 2 else "legacy"
 
 
 def authenticated_reviewer(authorization: str | None = Header(default=None)) -> str:
@@ -96,7 +112,7 @@ def authenticated_reviewer(authorization: str | None = Header(default=None)) -> 
         if not separator or scheme.lower() != "bearer" or not supplied.strip():
             raise HTTPException(401, "A reviewer bearer token is required", headers={"WWW-Authenticate": "Bearer"})
         supplied = supplied.strip()
-        actor = _authenticate_policy_token(supplied, principals)
+        actor = _authenticate_policy_token(supplied, principals[1])
         if actor is None:
             raise HTTPException(401, "Reviewer bearer token is invalid", headers={"WWW-Authenticate": "Bearer"})
         return actor
@@ -157,11 +173,13 @@ def require_atlas_capability(capability: str) -> Callable:
         if principals is None:
             request.state.authorization = {"decision": "deny", "capability": capability}
             raise HTTPException(503, "Atlas capability authorization is not configured")
-        entry = principals.get(actor)
+        version, principal_entries = principals
+        entry = principal_entries.get(actor)
         if entry is None or capability not in entry["capabilities"]:
             request.state.authorization = {"decision": "deny", "capability": capability}
             raise HTTPException(403, "The authenticated principal lacks the required Atlas capability")
         request.state.authorization = {"decision": "allow", "capability": capability}
+        request.state.tenant_id = entry.get("tenant_id", "legacy") if version == 2 else "legacy"
         return actor
 
     return dependency

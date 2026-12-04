@@ -86,6 +86,8 @@ class WatchlistObservationRecord(Base):
     """Append-only operator observation; it never promotes a signal on write."""
     __tablename__ = "watchlist_observations"
     id: Mapped[str] = mapped_column(primary_key=True)
+    # NULL marks a shared/public operator observation; private tenant candidates are bound here.
+    tenant_id: Mapped[str | None] = mapped_column(nullable=True, index=True)
     signal_id: Mapped[str] = mapped_column(ForeignKey("watchlist_signals.id"), index=True)
     proposed_status: Mapped[str]
     observed_value: Mapped[float]
@@ -296,8 +298,10 @@ class MeaningReviewRecord(Base):
 class HardwareEvidenceBundleRecord(Base):
     """Immutable verified measurement package and exact verifier report."""
     __tablename__ = "hardware_evidence_bundles"
+    __table_args__ = (UniqueConstraint("tenant_id", "bundle_sha256", name="uq_hw_bundle_tenant_digest"),)
     id: Mapped[str] = mapped_column(primary_key=True)
-    bundle_sha256: Mapped[str] = mapped_column(unique=True, index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    bundle_sha256: Mapped[str]
     archive_sha256: Mapped[str]
     verification_report_sha256: Mapped[str]
     verification_report_json: Mapped[dict] = mapped_column(JSON)
@@ -322,6 +326,7 @@ class HardwareEvidenceReviewRecord(Base):
     """Append-only, authenticated review tied to exact bundle/report digests."""
     __tablename__ = "hardware_evidence_reviews"
     id: Mapped[str] = mapped_column(primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
     bundle_id: Mapped[str] = mapped_column(ForeignKey("hardware_evidence_bundles.id"), index=True)
     bundle_sha256: Mapped[str]
     verification_report_sha256: Mapped[str]
@@ -344,14 +349,16 @@ def _reject_hardware_evidence_review_delete(_mapper, _connection, _target):
 class HardwareEvidenceCandidateLinkRecord(Base):
     """Immutable link from a watchlist candidate to reviewed bundle digests."""
     __tablename__ = "hardware_evidence_candidate_links"
+    __table_args__ = (UniqueConstraint("tenant_id", "request_key", name="uq_hw_candidate_tenant_request"),)
     observation_id: Mapped[str] = mapped_column(ForeignKey("watchlist_observations.id"), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
     bundle_id: Mapped[str] = mapped_column(ForeignKey("hardware_evidence_bundles.id"), index=True)
     review_id: Mapped[str] = mapped_column(ForeignKey("hardware_evidence_reviews.id"), index=True)
     bundle_sha256: Mapped[str]
     verification_report_sha256: Mapped[str]
     evidence_class: Mapped[str]
     linked_by: Mapped[str]
-    request_key: Mapped[str] = mapped_column(unique=True, index=True)
+    request_key: Mapped[str]
     request_sha256: Mapped[str]
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
 
@@ -394,9 +401,14 @@ def _reject_publication_outbox_delete(_mapper, _connection, _target):
 class WatchlistPublicationOutboxRecord(Base):
     """Frozen, append-only watchlist candidate batch awaiting a Git PR."""
     __tablename__ = "watchlist_publication_outbox"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "request_key", name="uq_watchlist_outbox_tenant_request"),
+        UniqueConstraint("tenant_id", "snapshot_sha256", name="uq_watchlist_outbox_tenant_snapshot"),
+    )
     id: Mapped[str] = mapped_column(primary_key=True)
-    request_key: Mapped[str] = mapped_column(unique=True, index=True)
-    snapshot_sha256: Mapped[str] = mapped_column(unique=True, index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    request_key: Mapped[str]
+    snapshot_sha256: Mapped[str]
     payload_sha256: Mapped[str]
     record_sha256: Mapped[str]
     base_revision: Mapped[str]
@@ -419,10 +431,12 @@ def _reject_watchlist_publication_outbox_delete(_mapper, _connection, _target):
 class PublicationDeliveryEventRecord(Base):
     """Append-only publisher and CI observations tied to an immutable proposal."""
     __tablename__ = "publication_delivery_events"
+    __table_args__ = (UniqueConstraint("tenant_id", "report_key", name="uq_delivery_tenant_report"),)
     id: Mapped[str] = mapped_column(primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
     proposal_type: Mapped[str] = mapped_column(index=True)
     proposal_id: Mapped[str] = mapped_column(index=True)
-    report_key: Mapped[str] = mapped_column(unique=True, index=True)
+    report_key: Mapped[str]
     event_sha256: Mapped[str]
     event_json: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))

@@ -67,13 +67,15 @@ and calls `GET /api/v1/reviewer/identity` to validate it; a page reload clears
 the token. External identity-provider integration is not included.
 
 For the Atlas hardware-evidence lifecycle, configure versioned
-`ATLAS_ACCESS_POLICY_JSON` principals with explicit capabilities. V1 supports
-`evidence.read`, `evidence.submit`, `evidence.review`, `candidate.author`,
-`candidate.publish`, and `api.mutate`; when configured, scoped routes enforce
-their specific capability and other API writes require `api.mutate`. See
-`platform/SECURITY-OPERATIONS.md` for the schema and migration behavior. The
-mapped principal ID is a configured label, not proof of natural-person identity
-or tenant isolation.
+`ATLAS_ACCESS_POLICY_JSON` principals with explicit capabilities. V2 binds each
+principal to a configured tenant and scopes hardware evidence, derived
+observations, watchlist proposals, and delivery events; V1 remains compatible
+and maps principals to the `legacy` tenant. Capabilities include
+`evidence.read`, `evidence.submit`, `evidence.review`, `candidate.read`,
+`candidate.author`, `candidate.publish`, and `api.mutate`. See
+`platform/SECURITY-OPERATIONS.md` for the schema and migration behavior. Tenant
+labels are configuration values, not proof of organizational or personal
+identity, and other platform domains remain outside this tenant boundary.
 
 Handled API responses include an `X-Request-ID`. Mutations and server errors emit
 structured `api_request` logs with the request ID, route, status, duration, and
