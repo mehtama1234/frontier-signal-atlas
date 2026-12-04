@@ -19,7 +19,7 @@ def test_fresh_database_upgrade_is_complete_and_idempotent(tmp_path):
         assert "alembic_version" in tables
         assert NEW_TABLES <= tables
         assert set(Base.metadata.tables) <= tables
-        with pytest.raises(RuntimeError, match="append-only|audit records"):
+        with pytest.raises(RuntimeError, match="append-only|audit records|operational history"):
             command.downgrade(_config(engine), "base")
         assert NEW_TABLES <= set(inspect(engine).get_table_names())
     finally:
@@ -35,6 +35,7 @@ def test_existing_baseline_is_verified_stamped_and_upgraded_without_losing_rows(
             connection.execute(text("INSERT INTO repo_sources (id, title, repo_url, theme_count, lab_count, mml_count) VALUES ('kept', 'Kept row', 'https://example.invalid', 0, 0, 0)"))
         stamp_existing_baseline(engine)
         assert inspect(engine).has_table("provider_call_attempts")
+        assert inspect(engine).has_table("agent_run_jobs")
         with engine.connect() as connection:
             assert connection.scalar(text("SELECT title FROM repo_sources WHERE id = 'kept'")) == "Kept row"
     finally:

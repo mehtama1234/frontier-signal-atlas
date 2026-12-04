@@ -541,6 +541,49 @@ def test_external_provider_run_halts_when_operator_budget_is_exhausted(client, m
     assert "budget exhausted" in run["nodes"][1]["gate_log"].lower()
 
 
+def test_recovery_escalates_uncertain_provider_call_without_retry(client, monkeypatch):
+    import time
+    from app.db.models import AgentRunJobRecord, DepartmentRun, WorkNodeRecord
+    from app.services import agent_dag
+    from app.services.agent_jobs import execute_agent_job
+
+    calls = []
+
+    class FakeRouter:
+        def route_extraction(self, **kwargs):
+            calls.append("called")
+            kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
+            return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
+    run_id = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml",
+        "router_mode": "openai_compat",
+        "max_provider_calls_per_run": 2,
+        "source_text": "A source paragraph for restart safety.",
+    }).json()["id"]
+    assert len(calls) == 1
+    with client.sessions() as db:
+        extract = db.get(WorkNodeRecord, f"{run_id}:extract")
+        run = db.get(DepartmentRun, run_id)
+        job = db.get(AgentRunJobRecord, run_id)
+        assert extract.status == "passed"
+        extract.status = "verifying"
+        run.status = "running"
+        job.status = "running"
+        job.lease_expires_at = time.time() - 1
+        db.commit()
+
+    assert execute_agent_job(run_id, client.sessions)
+    state = client.get(f"/api/v1/departments/runs/{run_id}").json()
+    assert state["status"] == "halted"
+    assert state["agent_job"]["status"] == "completed"
+    assert len(calls) == 1
+    recovery_event = next(event for event in state["events"] if event.get("event_type") == "provider_call_recovery_escalated")
+    assert recovery_event["reason"].endswith("no retry issued")
+
+
 def test_agent_run_cancellation_is_authenticated_durable_and_cooperative(client, monkeypatch):
     from app.config import settings
     from app.db.models import AgentRunCancellationRecord, DepartmentRun
@@ -552,7 +595,7 @@ def test_agent_run_cancellation_is_authenticated_durable_and_cooperative(client,
     assert unavailable.status_code == 503
 
     monkeypatch.setattr(settings, "agentos_operator_token", "operator-test-token")
-    monkeypatch.setattr(agents_router, "advance", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(agents_router, "execute_agent_job", lambda *_args, **_kwargs: None)
     launched = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "research-paper-to-mml",
         "router_mode": "local_replay",

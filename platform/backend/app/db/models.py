@@ -114,6 +114,19 @@ class DepartmentRun(Base):
     events: Mapped[list] = mapped_column(JSON, default=list)
 
 
+class AgentRunJobRecord(Base):
+    """Mutable queue state for a persisted AgentOS execution request."""
+    __tablename__ = "agent_run_jobs"
+    run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), primary_key=True)
+    status: Mapped[str] = mapped_column(default="queued")
+    execution_context_json: Mapped[dict] = mapped_column(JSON)
+    context_sha256: Mapped[str]
+    attempts: Mapped[int] = mapped_column(default=0)
+    lease_expires_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    updated_at: Mapped[float] = mapped_column(Float, default=lambda: datetime.now(timezone.utc).timestamp())
+    last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
 class AgentRunCancellationRecord(Base):
     """Durable, insert-only cooperative cancellation signal for an AgentOS run."""
     __tablename__ = "agent_run_cancellation_requests"

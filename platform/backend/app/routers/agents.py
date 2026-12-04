@@ -14,6 +14,7 @@ from sse_starlette.sse import EventSourceResponse
 
 from ..db.models import (
     AgentRunCancellationRecord,
+    AgentRunJobRecord,
     DepartmentRun,
     PlatformContractRecord,
     ProviderCallAttemptRecord,
@@ -29,9 +30,14 @@ from ..services.agent_dag import (
     _canonical_digest,
     _producer_revision,
     _validate_platform_contract,
-    advance,
     event,
     nodes,
+)
+from ..services.agent_jobs import (
+    enqueue_agent_job,
+    execute_agent_job,
+    requeue_approved_run,
+    set_replay_comparison_context,
 )
 from ..services.fabric_budget_signing import ensure_budget_signing_configured, verify_budget_digest
 from ..services.atlas_service import record
@@ -46,69 +52,6 @@ from .decisions import DecisionRun
 
 router = APIRouter(prefix="/departments")
 MAX_EXTERNAL_SOURCE_BYTES = 16 * 1024
-
-
-def _compare_replay_runs(source_run_id: str, replay_run_id: str, input_sha256: str) -> None:
-    """Persist replay comparison after its queued advance task completes."""
-    with Session() as db:
-        source_run = db.get(DepartmentRun, source_run_id)
-        replay_run = db.get(DepartmentRun, replay_run_id)
-        if source_run is None or replay_run is None:
-            return
-        source_nodes = nodes(db, source_run_id)
-        replay_nodes = nodes(db, replay_run_id)
-        source_by_role = {node.role: node for node in source_nodes}
-        replay_by_role = {node.role: node for node in replay_nodes}
-
-        def output_digest(node):
-            if node.output_json is None:
-                return None
-            canonical = json.dumps(node.output_json, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-            return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-
-        node_comparisons = []
-        for role in sorted(set(source_by_role) | set(replay_by_role)):
-            source_node, replay_node = source_by_role.get(role), replay_by_role.get(role)
-            source_digest = output_digest(source_node) if source_node else None
-            replay_digest = output_digest(replay_node) if replay_node else None
-            node_comparisons.append({
-                "role": role,
-                "source_gate_status": source_node.status if source_node else None,
-                "replay_gate_status": replay_node.status if replay_node else None,
-                "source_output_sha256": source_digest,
-                "replay_output_sha256": replay_digest,
-                "outputs_match": source_digest == replay_digest,
-                "gate_status_matches": bool(source_node and replay_node and source_node.status == replay_node.status),
-            })
-        source_budget = next((e.get("budget", {}) for e in (source_run.events or []) if e.get("event_type") == "budget_configured"), {})
-        replay_budget = next((e.get("budget", {}) for e in (replay_run.events or []) if e.get("event_type") == "budget_configured"), {})
-        source_events, replay_events = source_run.events or [], replay_run.events or []
-        comparison = {
-            "event_type": "replay_comparison",
-            "source_run_id": source_run_id,
-            "input_sha256": input_sha256,
-            "outputs_match": all(item["outputs_match"] for item in node_comparisons),
-            "gate_results_match": all(item["gate_status_matches"] for item in node_comparisons),
-            "nodes": node_comparisons,
-            "resource_use": {
-                "source_verifier_steps_used": sum(1 for item in source_events if item.get("status") == "verifying" and item.get("node_id")),
-                "replay_verifier_steps_used": sum(1 for item in replay_events if item.get("status") == "verifying" and item.get("node_id")),
-                "source_provider_calls_used": sum(1 for item in source_events if item.get("event_type") == "provider_call_attempt"),
-                "replay_provider_calls_used": sum(1 for item in replay_events if item.get("event_type") == "provider_call_attempt"),
-                "source_external_writes_used": sum(1 for item in source_events if item.get("event_type") == "external_write_attempt"),
-                "replay_external_writes_used": sum(1 for item in replay_events if item.get("event_type") == "external_write_attempt"),
-                "source_verifier_steps_budget": source_budget.get("max_verifier_steps"),
-                "replay_verifier_steps_budget": replay_budget.get("max_verifier_steps"),
-                "source_provider_calls_budget": source_budget.get("provider_calls", source_budget.get("max_provider_calls_per_run")),
-                "replay_provider_calls_budget": replay_budget.get("provider_calls", replay_budget.get("max_provider_calls_per_run")),
-                "source_external_writes_budget": source_budget.get("external_writes"),
-                "replay_external_writes_budget": replay_budget.get("external_writes"),
-                "wall_time": "unavailable",
-            },
-            "comparison_policy": "canonical_node_output_hash_gate_status_and_recorded_local_budgets_v1",
-        }
-        replay_run.events = [*(replay_run.events or []), comparison]
-        db.commit()
 
 
 # Each node consumes the verified output of its predecessor.
@@ -362,16 +305,21 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
                 status="pending",
             )
         )
+    execution_context = {
+        "inject": w.inject_failure_on_node,
+        "source_text": w.source_text,
+        "router_mode": w.router_mode,
+        "input_contract": w.input_contract,
+        "max_verifier_steps": max_verifier_steps,
+    }
+    job = enqueue_agent_job(db, id, execution_context)
+    run.events = [*(run.events or []), {
+        "event_type": "agent_job_queued",
+        "job_attempt": 0,
+        "execution_context_sha256": job.context_sha256,
+    }]
     db.commit()
-    tasks.add_task(
-        advance,
-        id,
-        w.inject_failure_on_node,
-        source_text=w.source_text,
-        router_mode=w.router_mode,
-        input_contract=w.input_contract,
-        max_verifier_steps=max_verifier_steps,
-    )
+    tasks.add_task(execute_agent_job, id, Session)
     return {"id": id, "status": "running", "execution_authorized": False}
 
 
@@ -388,6 +336,12 @@ def telemetry(db=Depends(session)):
     provider_attempt_records = list(db.scalars(select(ProviderCallAttemptRecord)))
     provider_result_records = list(db.scalars(select(ProviderCallResultRecord)))
     cancellation_requests = list(db.scalars(select(AgentRunCancellationRecord)))
+    agent_jobs = list(db.scalars(select(AgentRunJobRecord)))
+    now_epoch = datetime.now(timezone.utc).timestamp()
+    oldest_queued_age_seconds = max(
+        (now_epoch - job.updated_at for job in agent_jobs if job.status == "queued"),
+        default=0.0,
+    )
     for r in runs:
         events = r.events or []
         total_fabric_ms_saved += sum(
@@ -408,6 +362,14 @@ def telemetry(db=Depends(session)):
         "halted_runs": sum(1 for r in runs if r.status == "halted"),
         "aborted_runs": sum(1 for r in runs if r.status == "aborted"),
         "cancellation_requests": len(cancellation_requests),
+        "agent_jobs_queued": sum(1 for job in agent_jobs if job.status == "queued"),
+        "agent_jobs_running": sum(1 for job in agent_jobs if job.status == "running"),
+        "agent_jobs_failed": sum(1 for job in agent_jobs if job.status == "failed"),
+        "agent_jobs_with_expired_lease": sum(
+            1 for job in agent_jobs
+            if job.status == "running" and job.lease_expires_at is not None and job.lease_expires_at <= now_epoch
+        ),
+        "agent_jobs_oldest_queued_age_seconds": round(oldest_queued_age_seconds, 3),
         "total_tokens_used": total_tokens_used,
         "total_tokens_saved": total_tokens_saved,
         "total_fabric_ms_saved": round(total_fabric_ms_saved, 2),
@@ -426,6 +388,7 @@ def detail(id: str, db=Depends(session)):
     if not r:
         raise HTTPException(404, "Unknown run")
     cancellation = db.get(AgentRunCancellationRecord, id)
+    agent_job = db.get(AgentRunJobRecord, id)
     events = r.events or []
     fabric_ms_saved = round(
         sum(
@@ -455,6 +418,13 @@ def detail(id: str, db=Depends(session)):
         "events": events,
         "cancellation_requested": cancellation is not None,
         "cancellation_requested_at": cancellation.requested_at if cancellation else None,
+        "agent_job": ({
+            "status": agent_job.status,
+            "attempts": agent_job.attempts,
+            "context_sha256": agent_job.context_sha256,
+            "lease_expires_at": agent_job.lease_expires_at,
+            "last_error": agent_job.last_error,
+        } if agent_job else None),
         "platform_contracts": contract_payloads,
         "nodes": [record(n) for n in nodes(db, id)],
     }
@@ -544,7 +514,12 @@ def replay_plan_review(id: str, tasks: BackgroundTasks, db=Depends(session)):
         "source_artifact_refs": [saved["mission_spec"]["id"], saved["plan_bundle"]["id"], *[bundle["id"] for bundle in saved["evidence_bundles"]]],
     }]
     db.commit()
-    tasks.add_task(_compare_replay_runs, original.id, replayed.id, input_sha256)
+    try:
+        set_replay_comparison_context(db, replayed.id, original.id, input_sha256)
+        db.commit()
+    except ValueError as exc:
+        db.rollback()
+        raise HTTPException(409, str(exc)) from exc
     return {**result, "replay_of": original.id, "input_sha256": input_sha256}
 
 
@@ -565,8 +540,13 @@ def approve(id: str, node_id: str, tasks: BackgroundTasks, db=Depends(session)):
         raise HTTPException(409, "Gate is not awaiting approval")
     r = db.get(DepartmentRun, id)
     r.status = "running"
+    try:
+        requeue_approved_run(db, id)
+    except ValueError as exc:
+        db.rollback()
+        raise HTTPException(409, str(exc)) from exc
     event(db, r, db.get(WorkNodeRecord, key), "passed", "Approved by reviewer")
-    tasks.add_task(advance, id)
+    tasks.add_task(execute_agent_job, id, Session)
     return {"approved": True}
 
 

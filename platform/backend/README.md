@@ -53,6 +53,28 @@ secret, not individual identity or role-based access control. Keep the API on a
 trusted network or behind authenticated ingress as described in
 `platform/SECURITY-OPERATIONS.md`.
 
+## Durable AgentOS execution
+
+Run launches persist a hash-checked execution context and queue row in
+`agent_run_jobs` before dispatch. A database lease elects one worker; each API
+process runs one active job and a recovery poller that reclaims queued jobs older
+than 2 seconds and running jobs after their 90-second lease expires. The response
+path still dispatches the job immediately, while the poller covers process loss. Job claim,
+completion, and recovery outcomes are recorded in the run event stream and the
+telemetry endpoint reports queued/running/failed jobs and lease age.
+
+On recovery, deterministic DAG steps resume from persisted node checkpoints.
+If an external provider call was reserved but its output was not checkpointed,
+AgentOS halts with a `provider_call_recovery_escalated` event instead of
+retrying a potentially completed call. Replay comparisons share the durable job
+context and are idempotent. Legacy running rows without a durable job are
+quarantined as halted because their original request context cannot be
+verified. The lease and queue live in the application database; this is not a
+broker-backed worker service, and global capacity, PostgreSQL deployment,
+in-flight HTTP cancellation, and process-kill testing remain open. Job contexts
+contain the caller-supplied input needed to resume and follow the database's
+access and retention controls.
+
 ## Passing a Fabric call ceiling into AgentOS
 
 `POST /api/v1/fabric/plan` can take an explicit `agent_os_budget_policy` for
