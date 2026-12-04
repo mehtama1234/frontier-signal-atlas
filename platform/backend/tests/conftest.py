@@ -49,7 +49,7 @@ def agent_auth(monkeypatch, agent_test_signer):
                 "watchlist:read", "watchlist:observe",
                 "watchlist:review",
                 "atlas:meaning-review:record", "atlas:meaning-review:read",
-                "atlas:meaning-review:propose",
+                "atlas:meaning-review:propose", "atlas:feedback:propose", "atlas:feedback:read",
             ],
             "iat": datetime.now(timezone.utc), "exp": datetime.now(timezone.utc) + timedelta(minutes=5),
         }

@@ -1347,3 +1347,85 @@ def test_platform_contract_orm_rows_are_append_only(client):
         else:
             raise AssertionError("ORM update unexpectedly changed an append-only contract")
     assert client.get(f"/api/v1/departments/runs/{run_id}").status_code == 200
+
+
+def test_atlas_feedback_proposal_is_held_immutable_and_tenant_scoped(client, agent_auth, monkeypatch):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_roofline_task_report(payload, monkeypatch)
+    launched = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review",
+        "input_contract": payload,
+        "max_verifier_steps": 7,
+    })
+    assert launched.status_code == 201, launched.text
+    run_id = launched.json()["id"]
+    run = client.get(f"/api/v1/departments/runs/{run_id}").json()
+    assert run["status"] == "completed"
+    receipt = next(item["contract"] for item in run["platform_contracts"] if item["contract_type"] == "DecisionReceipt")
+    assert receipt["decision"] == "hold" and receipt["claims_allowed"] is False
+
+    path = f"/api/v1/platform/feedback/runs/{run_id}/proposals"
+    read_only = agent_auth(roles=["operator"], scopes=["atlas:feedback:read"])
+    assert client.post(path, headers={"Authorization": f"Bearer {read_only}"}).status_code == 403
+
+    service_subject = "service:rooflineos-feedback-test"
+    monkeypatch.setenv("PLATFORM_AUTH_SERVICE_POLICIES_JSON", json.dumps({
+        service_subject: {
+            "roles": ["agent_service"],
+            "scopes": ["atlas:feedback:propose", "atlas:feedback:read"],
+        },
+    }))
+    service_token = agent_auth(
+        subject=service_subject,
+        roles=["reviewer", "agent_service"],
+        scopes=["atlas:feedback:propose", "atlas:feedback:read"],
+    )
+    headers = {"Authorization": f"Bearer {service_token}"}
+    created = client.post(path, headers=headers)
+    assert created.status_code == 201, created.text
+    view = created.json()
+    proposal = view["proposal"]
+    assert proposal["status"] == "draft_awaiting_meaning_review"
+    assert proposal["review_required"] is True and proposal["reviewed_by"] is None
+    assert proposal["claims_allowed"] is False and proposal["atlas_promotion_authorized"] is False
+    assert proposal["source"]["agentos_run_id"] == run_id
+    assert proposal["source"]["contracts"]["DecisionReceipt"]["sha256"]
+    assert proposal["task_quality"]["evidence_class"] == "operator_supplied"
+    repeated = client.post(path, headers=headers)
+    assert repeated.status_code == 201 and repeated.json() == view
+
+    read_token = agent_auth(
+        subject=service_subject,
+        roles=["agent_service"],
+        scopes=["atlas:feedback:read"],
+    )
+    read_headers = {"Authorization": f"Bearer {read_token}"}
+    fetched = client.get(
+        f"/api/v1/platform/feedback/proposals/{view['id']}", headers=read_headers,
+    )
+    assert fetched.status_code == 200 and fetched.json() == view
+
+    other_tenant = agent_auth(
+        subject="user:other-curator", tenant="tenant:other",
+        roles=["atlas_curator"], scopes=["atlas:feedback:read"],
+    )
+    hidden = client.get(
+        f"/api/v1/platform/feedback/proposals/{view['id']}",
+        headers={"Authorization": f"Bearer {other_tenant}"},
+    )
+    assert hidden.status_code == 404
+
+    from app.db.models import AtlasFeedbackProposalRecord
+    with client.sessions() as db:
+        row = db.get(AtlasFeedbackProposalRecord, view["id"])
+        row.proposal_json = {**row.proposal_json, "claims_allowed": True}
+        try:
+            db.commit()
+        except ValueError as exc:
+            assert "append-only" in str(exc)
+            db.rollback()
+        else:
+            raise AssertionError("ORM update unexpectedly changed an append-only Atlas proposal")

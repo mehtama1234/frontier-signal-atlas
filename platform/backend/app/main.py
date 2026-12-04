@@ -16,7 +16,7 @@ from .db.schema_migrations import (
     migrate_watchlist_observation_identity,
 )
 from .db.session import ROOT, Base, Session, engine
-from .routers import agents, atlas, blind_review, decisions, fabric, health, labs, outcomes
+from .routers import agents, atlas, blind_review, decisions, fabric, health, labs, outcomes, platform_feedback
 from .services.plan_review_recovery import recovery_loop
 
 
@@ -45,5 +45,5 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Signal-Desk Studio", lifespan=lifespan)
-for module in (health, atlas, labs, agents, fabric, decisions, outcomes, blind_review):
+for module in (health, atlas, labs, agents, fabric, decisions, outcomes, blind_review, platform_feedback):
     app.include_router(module.router, prefix="/api/v1")
