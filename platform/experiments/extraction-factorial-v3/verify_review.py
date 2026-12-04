@@ -17,6 +17,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from app.db.session import Base
+from app.services.identity import Principal
 from app.routers.blind_review import BlindSession, Judgment, record
 from app.routers.decisions import DecisionRun, Replay, Review, review, review_receipt, store_replay
 
@@ -36,7 +37,9 @@ def verify_signed(results_bytes, bundle, restore_new=None):
     try:
         Base.metadata.create_all(engine)
         with Session(engine, expire_on_commit=False) as db:
-            rebuilt = store_replay(Replay.model_validate(body), db, saved["id"])
+            principal = Principal("local-fixture", "local-fixture", "local-only", "agentos-local",
+                                  ("operator", "reviewer"), ("decision:run",))
+            rebuilt = store_replay(Replay.model_validate(body), db, saved["id"], principal)
             if rebuilt["evidence"] != saved["evidence"]:
                 raise ValueError("Receipt evidence differs from the frozen model results")
             cases = {r["id"]: i for i, r in enumerate(rebuilt["evidence"]["rows"])}
@@ -60,9 +63,9 @@ def verify_signed(results_bytes, bundle, restore_new=None):
             db.commit()
             for i, j in enumerate(judgments):
                 fields = {k: v for k, v in j.items() if k in Judgment.model_fields}
-                record(timing["session_id"], Judgment(item=str(i), **fields), db)
+                record(timing["session_id"], Judgment(item=str(i), **fields), authorization=None, db=db)
             fields = {k: v for k, v in signed.items() if k in Review.model_fields}
-            review(saved["id"], Review.model_validate(fields), db)
+            review(saved["id"], Review.model_validate(fields), authorization=None, db=db)
             # Event times come from the historical receipt. Keep the recalculated
             # judgments and costs, including the original human attribution.
             stored = db.get(DecisionRun, saved["id"])
@@ -72,7 +75,7 @@ def verify_signed(results_bytes, bundle, restore_new=None):
             session.answers = [{**answer, "at": original["at"]} for answer, original
                                in zip(session.answers, judgments, strict=True)]
             db.commit()
-            if review_receipt(saved["id"], db) != bundle:
+            if review_receipt(saved["id"], authorization=None, db=db) != bundle:
                 raise ValueError("Judgments, costs or signed disposition do not reproduce")
         if restore_new is not None:
             # Publish the verified database only after a complete backup. A hard
