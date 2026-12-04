@@ -73,6 +73,8 @@ The implementation may evolve the data model, but it must preserve these rules:
 
 **Acceptance:** A fresh public checkout can install dependencies, seed local data without private files, run the documented validators and tests, build the frontend, and execute the browser flow. CI logs identify any unavailable optional/private data explicitly.
 
+**Implemented increment:** The public GitHub Actions checkout at commit `60cb7d05b798a4a861d74443d30876d0b419b9ad` passed the repository validator, Studio backend and measurement checks, frontend build, and full-stack Playwright E2E. The [Studio workflow](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47264697662), [repository validation](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47264697717), and [Pages workflow](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47264697751) provide the current clean-checkout baseline. These checks establish software behavior in CI; hardware performance and production readiness remain separate evidence requirements.
+
 ### Phase 1 — Make the evidence loop durable and auditable
 
 **Outcome:** Each review and evaluation has stable identity, a complete history, and a reproducible export.
