@@ -143,7 +143,7 @@ For sensitive raw artifacts, acceptance also requires authenticated artifact own
 
 - Define authentication, role-based permissions, secret handling, tenant/data isolation, retention, and deletion policies before connecting external providers or public write access.
 - Isolate arbitrary labs, model tools, and generated code; apply network, filesystem, CPU, memory, and time limits. Audit every external tool invocation.
-- Add durable job execution, cancellation, leases/recovery, bounded concurrency, backpressure, and observable failure handling for long-running DAGs.
+- Generalize durable execution, cancellation, leases/recovery, bounded concurrency, backpressure, and observable failure handling across long-running DAGs. The deterministic read-only `roofline-plan-review` path now has persisted recovery snapshots, database leases, a startup recovery scanner, separate-process crash recovery, and cooperative cancellation. Its proof is limited to this local workflow and does not provide a shared durable queue, worker heartbeats/lease renewal, distributed-worker coordination, or provider-backed recovery; see the [AgentOS recovery acceptance](acceptance/2026-12-04-agentos-plan-review-recovery.md).
 - Add operational metrics for queue age, success/escalation, verifier failures, budget overruns, publication failures, provenance completeness, and data freshness. Establish SLOs only after collecting a representative baseline.
 - Provide an operator workflow for rollback, data repair, provider outage, and suspected evidence-integrity incidents.
 
