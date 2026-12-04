@@ -11,6 +11,13 @@ from typing import Any
 import jwt
 
 TARGET_ATTESTATION_AUDIENCE = "signal-desk-target-response-v1"
+TARGET_ATTESTATION_TYPE = "signal-desk.target-response"
+TARGET_ATTESTATION_VERSION = 1
+TARGET_ATTESTATION_CLAIM_KEYS = frozenset({
+    "attestation_type", "attestation_version", "iss", "sub", "aud", "iat", "exp",
+    "challenge", "case_id", "request_sha256", "completion_sha256", "run_ref",
+    "target_origin", "model_id",
+})
 MAX_TOKEN_LENGTH = 8192
 MAX_CLOCK_SKEW_SECONDS = 60
 MAX_ATTESTATION_LIFETIME_SECONDS = 300
@@ -103,10 +110,13 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
                 options={"require": [
                     "iss", "aud", "sub", "iat", "exp", "challenge", "case_id",
                     "request_sha256", "completion_sha256", "run_ref", "target_origin", "model_id",
+                    "attestation_type", "attestation_version",
                 ], "verify_exp": False, "verify_iat": False},
             )
         except (jwt.PyJWTError, TypeError, ValueError) as exc:
             raise TargetAttestationError("Target attestation signature or claims are invalid") from exc
+        if set(claims) != TARGET_ATTESTATION_CLAIM_KEYS:
+            raise TargetAttestationError("Target attestation claims do not match the v1 contract")
         issued_at, expires_at = claims.get("iat"), claims.get("exp")
         if (isinstance(issued_at, bool) or not isinstance(issued_at, (int, float))
                 or isinstance(expires_at, bool) or not isinstance(expires_at, (int, float))
@@ -115,6 +125,8 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
                 or expires_at <= issued_at or expires_at - issued_at > MAX_ATTESTATION_LIFETIME_SECONDS):
             raise TargetAttestationError("Target attestation time window is invalid for this ExperimentRun")
         expected = {
+            "attestation_type": TARGET_ATTESTATION_TYPE,
+            "attestation_version": TARGET_ATTESTATION_VERSION,
             "iss": target_id, "sub": target_id, "challenge": challenge,
             "run_ref": run_ref,
             "case_id": result.get("case_id"), "request_sha256": result["request_sha256"],

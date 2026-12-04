@@ -141,7 +141,7 @@ def _attest_roofline_task_report(payload, monkeypatch, *, wrong_report_sha256=Fa
     extension["report_attestation"] = jwt.encode(claims, private_pem, algorithm="RS256", headers={"kid": kid})
 
 
-def _attest_target_responses(payload, monkeypatch, *, tamper_completion=False, unknown_key=False, replay_challenge=False, replay_run=False):
+def _attest_target_responses(payload, monkeypatch, *, tamper_completion=False, unknown_key=False, replay_challenge=False, replay_run=False, wrong_version=False):
     private = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     private_pem = private.private_bytes(
         serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption(),
@@ -166,6 +166,8 @@ def _attest_target_responses(payload, monkeypatch, *, tamper_completion=False, u
         result["request_sha256"] = hashlib.sha256(f"request:{result['case_id']}".encode()).hexdigest()
         result["output_sha256"] = hashlib.sha256(f"completion:{result['case_id']}".encode()).hexdigest()
         claims = {
+            "attestation_type": "signal-desk.target-response",
+            "attestation_version": 2 if wrong_version else 1,
             "iss": target_id, "sub": target_id, "aud": "signal-desk-target-response-v1",
             "iat": issued_at, "exp": issued_at + 120, "challenge": report["target_challenge"],
             "case_id": result["case_id"], "request_sha256": result["request_sha256"],
@@ -455,6 +457,7 @@ def test_roofline_plan_review_verifies_separate_target_endpoint_attestations(cli
     ({"unknown_key": True}, "key ID is unsupported"),
     ({"replay_challenge": True}, "does not match its report case"),
     ({"replay_run": True}, "does not match its report case"),
+    ({"wrong_version": True}, "does not match its report case"),
 ])
 def test_roofline_plan_review_halts_on_invalid_target_attestation(client, monkeypatch, target_options, expected_error):
     payload = _roofline_plan_input()

@@ -1,6 +1,6 @@
 # Target runtime attestation contract — design gate — 2026-12-04
 
-**Status: partially implemented against a synthetic target; not evidence of real model or hardware identity.** The current code verifies challenge-bound endpoint key possession for a paired local test double. It is not a supported deployment adapter. Keep `target_identity_verified=false`, task quality `operator_supplied`, and the decision receipt on hold until a named runtime and the remaining acceptance gates are independently verified.
+**Status: versioned v1 partially implemented against a synthetic target; not evidence of real model or hardware identity.** Both repositories carry an identical JSON Schema and shared valid/invalid claims fixtures. The paired journey checks byte-for-byte parity. The current code verifies challenge-bound endpoint key possession for a paired local test double. It is not a supported deployment adapter. Keep `target_identity_verified=false`, task quality `operator_supplied`, and the decision receipt on hold until a named runtime and the remaining acceptance gates are independently verified.
 
 ## Separate identity claims
 
@@ -21,7 +21,7 @@ The existing RooflineOS RS256 signature remains the **report-origin** claim only
 
 1. The evaluator creates a cryptographically random, per-run challenge before sending any workload request. It records the challenge digest, immutable run ID, mission/plan IDs, candidate ID, declared target ID, and exact allowlisted origin.
 2. For each case, the evaluator sends the challenge, immutable RooflineOS ExperimentRun ID, case ID, and a hash of the canonical request payload to the selected target adapter. The adapter does not send bearer credentials across service boundaries.
-3. A supported target runtime returns its response and a signed attestation over the challenge, run ID, case ID, request hash, completion hash, target ID, canonical target origin, model ID, and issue time. The signed claims include an explicit issuer, audience, and `kid`.
+3. A supported target runtime returns its response and a signed attestation over the challenge, run ID, case ID, request hash, completion hash, target ID, canonical target origin, model ID, and issue time. The signed claims include `attestation_type=signal-desk.target-response`, `attestation_version=1`, an explicit issuer and audience, and a JWT `kid`. The v1 schema is `contracts/target-response-attestation/v1/schema.json` in both repositories.
 4. RooflineOS stores the challenge-bound attestations and response hashes in the immutable task report. Its report signature binds the complete report digest as it does today; it does not replace target signature verification.
 5. AgentOS independently verifies the RooflineOS report signature and each target attestation. The operator-managed `ATLAS_TARGET_ATTESTATION_TRUST_JSON` map ties each `kid` to a public key, expected target ID, allowed origins, and allowed model labels; request data cannot add or change that trust map.
 6. AgentOS records separate results: `report_origin_verified`, `target_endpoint_attested`, `model_manifest_verified`, and `hardware_attested`. Each stays false or unavailable unless its own evidence and verifier pass. Endpoint attestation alone does not promote task quality to independently measured or authorize execution.
@@ -34,12 +34,12 @@ Completed against the synthetic target:
 
 - RooflineOS carries fresh per-run challenges, immutable run IDs, case IDs, request hashes, completion hashes, and signed target tokens.
 - AgentOS independently verifies RS256 target signatures using a trust map separate from RooflineOS report-signing keys. The map binds key IDs to target ID, exact origins, and allowed model labels.
+- Both repositories validate the shared v1 schema and valid/unsupported-version fixture; the paired journey fails if the schema, README, or either fixture differs between checkouts.
 - Unknown `kid`, mismatched challenge or run ID, and mismatched completion hashes fail closed. Missing attestations stay unverified.
 - A fresh paired checkout reached `target_endpoint_attested=true` while retaining `target_identity_verified=false`, task quality `operator_supplied`, `claims_allowed=false`, `execution_authorized=false`, and `DecisionReceipt=hold`.
 
 Remaining before enabling target-backed claims:
 
-- Version a standalone target-attestation wire contract and validate it in both repositories against shared fixtures.
 - Add overlap/rotation policy for target keys and publish named supported runtime adapters.
 - Cover tampered request hashes, wrong origin/model/target, expiry, duplicate cases, malformed keys, and missing signatures in the failure matrix.
 - Exercise a named supported runtime and independently inspect its signed bytes. Synthetic protocol integration is not real model or hardware measurement.
@@ -47,4 +47,4 @@ Remaining before enabling target-backed claims:
 
 ## Current boundary
 
-Atlas AgentOS verifies an optional RooflineOS report-origin attestation and, when present, separate per-case target signatures against an operator-managed trust map. It checks that target claims cannot self-assert verification or contradict the parent target label. The synthetic integration proves only that the configured endpoint key signed challenge-bound response hashes. It does not verify evaluator build identity, model digest, or hardware attestation. See [target endpoint attestation acceptance](2026-12-04-target-endpoint-attestation.md), [task-report origin acceptance](2026-12-04-task-report-origin.md), and [target identity self-assertion acceptance](2026-12-04-target-identity-self-assertion.md).
+Atlas AgentOS verifies an optional RooflineOS report-origin attestation and, when present, separate per-case target signatures against an operator-managed trust map and the explicit v1 claim contract. It checks that target claims cannot self-assert verification or contradict the parent target label. The synthetic integration proves only that the configured endpoint key signed challenge-bound response hashes. It does not verify evaluator build identity, model digest, or hardware attestation. See [target endpoint attestation acceptance](2026-12-04-target-endpoint-attestation.md), [task-report origin acceptance](2026-12-04-task-report-origin.md), and [target identity self-assertion acceptance](2026-12-04-target-identity-self-assertion.md).
