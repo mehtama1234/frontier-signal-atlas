@@ -2,6 +2,8 @@
 
 Atlas AgentOS now accepts `PLATFORM_AUTH_JWKS_URL` as one of three mutually exclusive API principal key sources. The endpoint must be an operator-configured HTTPS URL; the verifier rejects redirects, disables environment-derived proxies, bounds the response to 64 KiB and three seconds, accepts at most 32 public RSA RS256 keys with unique `kid` values and 2048–8192-bit moduli, and caches the result for 30–3600 seconds. The default cache duration is 300 seconds. Unknown IDs fail against a current cache without a fetch; additions become visible on cache refresh. Static PEM and operator-managed PEM-set modes remain supported.
 
+Service subjects prefixed `service:` now also require an exact receiver-side `PLATFORM_AUTH_SERVICE_POLICIES_JSON` mapping. Its roles replace token-supplied roles and its scopes are intersected with token scopes. The policy refuses `reviewer` and `atlas_curator` roles for service subjects, so a service cannot approve itself or promote Atlas claims. Missing policy configuration fails closed; an unlisted workload is denied.
+
 The implementation is paired with RooflineOS at source revisions:
 
 - RooflineOS / FabricOS: [`49e377bc6e4b0448c0844bf42ad8df23d6bf3c4b`](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/commit/49e377bc6e4b0448c0844bf42ad8df23d6bf3c4b)
