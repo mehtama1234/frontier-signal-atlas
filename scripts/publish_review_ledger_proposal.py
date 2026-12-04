@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import shutil
 import subprocess
 import sys
@@ -61,20 +62,38 @@ def verify_proposal(proposal: dict) -> None:
     if artifact_type == "watchlist_observation_candidates":
         if proposal["observation_ids"] != source_ids:
             raise ValueError("watchlist source IDs do not match outbox snapshot IDs")
+        if payload["version"] != "1.0" or not isinstance(payload["policy"], dict):
+            raise ValueError("watchlist candidate payload has an unsupported version or policy")
         expected_entry_keys = {
             "observation_id", "signal_id", "proposed_status", "observed_value", "unit",
             "source_url", "evidence_sha256", "evaluator", "recorded_at", "review_status", "evidence_class",
         }
+        entry_ids = []
         for entry in payload["entries"]:
             if not isinstance(entry, dict) or set(entry) != expected_entry_keys:
                 raise ValueError("watchlist candidate entry has unexpected or missing fields")
             if entry["review_status"] != "candidate_for_human_review":
                 raise ValueError("watchlist entries must remain candidates for human review")
+            entry_ids.append(entry["observation_id"])
+            if entry["proposed_status"] not in {"watching", "confirmed", "falsified", "inconclusive"}:
+                raise ValueError("watchlist candidate has an invalid proposed status")
+            if (
+                not isinstance(entry["observed_value"], (int, float))
+                or isinstance(entry["observed_value"], bool)
+                or not math.isfinite(entry["observed_value"])
+            ):
+                raise ValueError("watchlist observed_value must be a finite number")
+            if not isinstance(entry["unit"], str) or not entry["unit"].strip():
+                raise ValueError("watchlist candidate must identify its measurement unit")
+            if not isinstance(entry["source_url"], str) or not entry["source_url"].startswith("https://"):
+                raise ValueError("watchlist candidate must cite an HTTPS evidence source")
             digest = entry["evidence_sha256"]
             if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
                 raise ValueError("watchlist evidence_sha256 must be a lowercase SHA-256 digest")
             if "evidence" in entry or "notes" in entry:
                 raise ValueError("raw evidence text and operator notes cannot be published")
+        if len(entry_ids) != len(source_ids) or set(entry_ids) != set(source_ids):
+            raise ValueError("watchlist entries do not match the selected observation IDs")
     if sha256(payload) != proposal["payload_sha256"]:
         raise ValueError("proposal payload SHA-256 mismatch")
     snapshot = {
