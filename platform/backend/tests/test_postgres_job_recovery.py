@@ -11,7 +11,15 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from app import main
-from app.db.models import AgentRunJobRecord, DepartmentRun, WatchlistSignal
+from app.db.models import (
+    AgentRunJobRecord,
+    DepartmentRun,
+    PlatformContractRecord,
+    ProviderCallAttemptRecord,
+    ProviderCallResultRecord,
+    WatchlistSignal,
+    WorkNodeRecord,
+)
 from app.routers import agents
 
 
@@ -115,3 +123,99 @@ agent_jobs.execute_agent_job(sys.argv[1], Session)
     assert detail["agent_job"]["status"] == "completed"
     assert detail["agent_job"]["attempts"] == 2
     assert [node["status"] for node in detail["nodes"]] == ["passed"] * 4
+
+
+def test_provider_call_process_kill_escalates_without_retry(monkeypatch, tmp_path):
+    """An uncheckpointed provider reservation must not be repeated after a kill."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    execute = agents.execute_agent_job
+    monkeypatch.setattr(agents, "execute_agent_job", lambda *_args, **_kwargs: False)
+    with TestClient(main.app) as client:
+        response = client.post("/api/v1/departments/runs", json={
+            "blueprint_id": "research-paper-to-mml",
+            "router_mode": "openai_compat",
+            "max_provider_calls_per_run": 2,
+            "source_text": "A pinned test source paragraph for provider recovery.",
+        })
+        assert response.status_code == 201, response.text
+        run_id = response.json()["id"]
+
+    monkeypatch.setattr(agents, "execute_agent_job", execute)
+    marker = tmp_path / "provider-call-reserved"
+    worker_code = """
+import sys, time
+from pathlib import Path
+from uuid import uuid4
+from app.db.session import Session
+from app.db.models import DepartmentRun, PlatformContractRecord, ProviderCallAttemptRecord, WorkNodeRecord
+from app.services import agent_jobs
+def block_after_provider_reservation(run_id, **_kwargs):
+    with Session() as db:
+        run = db.get(DepartmentRun, run_id)
+        extract = db.get(WorkNodeRecord, f'{run_id}:extract')
+        contract = db.query(PlatformContractRecord).filter_by(
+            run_id=run_id, contract_type='AgentProviderBudget'
+        ).one()
+        extract.status = 'verifying'
+        db.add(ProviderCallAttemptRecord(
+            id=str(uuid4()), run_id=run_id,
+            budget_contract_sha256=contract.sha256, attempt_index=1,
+        ))
+        db.commit()
+    Path(sys.argv[2]).write_text('reserved', encoding='utf-8')
+    time.sleep(60)
+agent_jobs.advance = block_after_provider_reservation
+agent_jobs.execute_agent_job(sys.argv[1], Session)
+"""
+    worker = subprocess.Popen(
+        [sys.executable, "-c", worker_code, run_id, str(marker)],
+        cwd=Path(__file__).resolve().parents[1],
+        env=os.environ.copy(),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not marker.exists():
+            if worker.poll() is not None:
+                pytest.fail(f"worker exited before reserving provider call: {worker.stderr.read()}")
+            time.sleep(0.05)
+        assert marker.exists(), "worker did not persist its provider attempt reservation"
+        worker.kill()
+        worker.wait(timeout=5)
+    finally:
+        if worker.poll() is None:
+            worker.kill()
+            worker.wait(timeout=5)
+
+    with main.Session() as db:
+        job = db.get(AgentRunJobRecord, run_id)
+        run = db.get(DepartmentRun, run_id)
+        job.lease_expires_at = time.time() - 1
+        job.updated_at = time.time() - 2
+        run.status = "running"
+        db.commit()
+
+    recovered = False
+    deadline = time.monotonic() + 12
+    with TestClient(main.app) as client:
+        while time.monotonic() < deadline:
+            detail = client.get(f"/api/v1/departments/runs/{run_id}").json()
+            if detail["status"] in {"completed", "halted"}:
+                recovered = True
+                break
+            time.sleep(0.1)
+
+    assert recovered, "recovery worker did not inspect the interrupted provider attempt"
+    assert detail["status"] == "halted"
+    assert detail["agent_job"]["status"] == "completed"
+    assert detail["nodes"][1]["status"] == "escalated"
+    assert any(event.get("event_type") == "provider_call_recovery_escalated" for event in detail["events"])
+    with main.Session() as db:
+        attempts = list(db.query(ProviderCallAttemptRecord).filter_by(run_id=run_id))
+        results = list(db.query(ProviderCallResultRecord).filter_by(run_id=run_id))
+    assert len(attempts) == 1
+    assert results == []
