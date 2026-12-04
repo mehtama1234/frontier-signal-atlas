@@ -20,7 +20,7 @@ from .services.agent_jobs import (
     quarantine_untracked_running_runs,
     recovery_worker,
 )
-from .services.reviewer_auth import authenticated_reviewer
+from .services.reviewer_auth import atlas_principal_capabilities, authenticated_reviewer
 
 
 @asynccontextmanager
@@ -45,6 +45,21 @@ async def lifespan(app):
 app = FastAPI(title="Signal-Desk Studio", lifespan=lifespan)
 api_logger = logging.getLogger("signal_desk.api")
 api_logger.setLevel(logging.INFO)
+
+
+def _is_scoped_atlas_write(path: str, method: str) -> bool:
+    if method == "POST" and path in {
+        "/api/v1/atlas/hardware-evidence",
+        "/api/v1/atlas/watchlist/observations/proposals",
+    }:
+        return True
+    return bool(
+        method == "POST"
+        and re.fullmatch(
+            r"/api/v1/atlas/hardware-evidence/[^/]+/(?:reviews|watchlist-candidates)",
+            path,
+        )
+    )
 
 
 @app.middleware("http")
@@ -79,11 +94,38 @@ async def authenticate_api_mutations(request: Request, call_next):
                     content={"detail": exc.detail},
                     headers=exc.headers,
                 )
+            if response is None:
+                is_capability_scoped = _is_scoped_atlas_write(path, request.method)
+                if not is_capability_scoped:
+                    try:
+                        capabilities = atlas_principal_capabilities(actor)
+                    except HTTPException as exc:
+                        request.state.authorization_actor = actor
+                        request.state.authorization = {"decision": "deny", "capability": "api.mutate"}
+                        response = JSONResponse(
+                            status_code=exc.status_code,
+                            content={"detail": exc.detail},
+                            headers=exc.headers,
+                        )
+                    else:
+                        if capabilities is not None:
+                            request.state.authorization_actor = actor
+                            allowed = "api.mutate" in capabilities
+                            request.state.authorization = {
+                                "decision": "allow" if allowed else "deny",
+                                "capability": "api.mutate",
+                            }
+                            if not allowed:
+                                response = JSONResponse(
+                                    status_code=403,
+                                    content={"detail": "The authenticated principal lacks the required Atlas capability"},
+                                )
     if response is None:
         response = await call_next(request)
     if is_api:
         response.headers["X-Request-ID"] = request_id
-        if request.method in {"POST", "PUT", "PATCH", "DELETE"} or response.status_code >= 500:
+        authorization = getattr(request.state, "authorization", None)
+        if request.method in {"POST", "PUT", "PATCH", "DELETE"} or response.status_code >= 500 or authorization:
             route = request.scope.get("route")
             route_path = getattr(route, "path", request.url.path)
             entry = {
@@ -93,8 +135,10 @@ async def authenticate_api_mutations(request: Request, call_next):
                 "route": route_path,
                 "status": response.status_code,
                 "duration_ms": round((time.perf_counter() - started) * 1000, 3),
-                "actor": actor,
+                "actor": getattr(request.state, "authorization_actor", actor),
             }
+            if authorization:
+                entry["authorization"] = authorization
             api_logger.info(json.dumps(entry, separators=(",", ":"), sort_keys=True))
     return response
 

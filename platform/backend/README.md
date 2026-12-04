@@ -66,6 +66,15 @@ demos and ephemeral E2E servers. The Studio shell accepts the token in memory
 and calls `GET /api/v1/reviewer/identity` to validate it; a page reload clears
 the token. External identity-provider integration is not included.
 
+For the Atlas hardware-evidence lifecycle, configure versioned
+`ATLAS_ACCESS_POLICY_JSON` principals with explicit capabilities. V1 supports
+`evidence.read`, `evidence.submit`, `evidence.review`, `candidate.author`,
+`candidate.publish`, and `api.mutate`; when configured, scoped routes enforce
+their specific capability and other API writes require `api.mutate`. See
+`platform/SECURITY-OPERATIONS.md` for the schema and migration behavior. The
+mapped principal ID is a configured label, not proof of natural-person identity
+or tenant isolation.
+
 Handled API responses include an `X-Request-ID`. Mutations and server errors emit
 structured `api_request` logs with the request ID, route, status, duration, and
 actor label; request bodies and credentials are excluded. Configure protected

@@ -45,7 +45,7 @@ from ..schemas.atlas import (
     WatchlistProposalRequest,
 )
 from ..services.atlas_service import record
-from ..services.reviewer_auth import authenticated_reviewer
+from ..services.reviewer_auth import authenticated_reviewer, require_atlas_capability
 
 router = APIRouter(prefix="/atlas")
 
@@ -1174,7 +1174,9 @@ def get_review_ledger_proposal(proposal_id: str, db=Depends(session)):
 
 @router.post("/watchlist/observations/proposals")
 def create_watchlist_observation_proposal(
-    body: WatchlistProposalRequest, db=Depends(session)
+    body: WatchlistProposalRequest,
+    _publisher: str = Depends(require_atlas_capability("candidate.publish")),
+    db=Depends(session),
 ):
     requested_ids = body.observation_ids
     if len(set(requested_ids)) != len(requested_ids):
