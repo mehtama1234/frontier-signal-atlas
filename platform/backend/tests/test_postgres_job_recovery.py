@@ -1,6 +1,9 @@
 """Optional integration check for database-backed restart recovery."""
 
 import os
+import subprocess
+import sys
+from pathlib import Path
 import time
 
 import pytest
@@ -33,8 +36,8 @@ def _ensure_signal(session_factory):
             db.commit()
 
 
-def test_expired_agent_job_lease_recovers_after_app_restart(monkeypatch):
-    """Persist an interrupted lease in one app lifecycle and recover it in the next."""
+def test_expired_agent_job_lease_recovers_after_worker_process_kill(monkeypatch, tmp_path):
+    """Kill a worker after lease claim, then recover its PostgreSQL job."""
     if not main.engine.url.drivername.startswith("postgresql"):
         pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
 
@@ -49,18 +52,54 @@ def test_expired_agent_job_lease_recovers_after_app_restart(monkeypatch):
         assert response.status_code == 201, response.text
         run_id = response.json()["id"]
 
-        # Persist an abandoned lease before opening a fresh app lifecycle.
-        with main.Session() as db:
-            job = db.get(AgentRunJobRecord, run_id)
-            run = db.get(DepartmentRun, run_id)
-            job.status = "running"
-            job.attempts = 1
-            job.lease_expires_at = time.time() - 1
-            job.updated_at = time.time() - 2
-            run.status = "running"
-            db.commit()
-
     monkeypatch.setattr(agents, "execute_agent_job", execute)
+
+    marker = tmp_path / "worker-entered-advance"
+    worker_code = """
+import sys, time
+from pathlib import Path
+from app.db.session import Session
+from app.services import agent_jobs
+def block_advance(*_args, **_kwargs):
+    Path(sys.argv[2]).write_text('entered', encoding='utf-8')
+    time.sleep(60)
+agent_jobs.advance = block_advance
+agent_jobs.execute_agent_job(sys.argv[1], Session)
+"""
+    env = os.environ.copy()
+    worker = subprocess.Popen(
+        [sys.executable, "-c", worker_code, run_id, str(marker)],
+        cwd=Path(__file__).resolve().parents[1],
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not marker.exists():
+            if worker.poll() is not None:
+                pytest.fail(f"worker exited before acquiring the job lease: {worker.stderr.read()}")
+            time.sleep(0.05)
+        assert marker.exists(), "worker did not enter DAG advancement after claiming its lease"
+        worker.kill()
+        worker.wait(timeout=5)
+    finally:
+        if worker.poll() is None:
+            worker.kill()
+            worker.wait(timeout=5)
+
+    # The worker process is gone. Expire its lease to exercise the restart path
+    # without waiting for the production 90-second lease duration.
+    with main.Session() as db:
+        job = db.get(AgentRunJobRecord, run_id)
+        run = db.get(DepartmentRun, run_id)
+        assert job.status == "running"
+        job.lease_expires_at = time.time() - 1
+        job.updated_at = time.time() - 2
+        run.status = "running"
+        db.commit()
+
     recovered = False
     deadline = time.monotonic() + 12
     with TestClient(main.app) as client:
