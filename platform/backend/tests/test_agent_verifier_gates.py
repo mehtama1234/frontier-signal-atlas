@@ -1102,6 +1102,9 @@ def test_roofline_plan_review_cancellation_is_tenant_scoped_cooperative_and_non_
     assert contracts["DecisionReceipt"]["extensions"]["agentos"]["execution_authorized"] is False
     telemetry = client.get("/api/v1/departments/telemetry").json()
     assert telemetry["cancelled_runs"] == 1
+    settled = client.get(f"/api/v1/departments/runs/{run_id}/stream").text
+    assert "event: settled" in settled
+    assert "data: cancelled" in settled
 
     repeated = client.post(f"/api/v1/departments/runs/{run_id}/cancel", headers=headers)
     assert repeated.status_code == 409

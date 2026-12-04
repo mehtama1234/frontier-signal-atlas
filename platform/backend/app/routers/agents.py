@@ -471,7 +471,7 @@ async def stream(id: str, request: Request, authorization: str | None = Header(d
             for entry in batch:
                 cursor += 1
                 yield {"id": str(cursor), "data": json.dumps(entry)}
-            if status in ("completed", "halted"):
+            if status in ("completed", "halted", "cancelled"):
                 yield {"event": "settled", "data": status}
                 break
             await asyncio.sleep(0.08)
