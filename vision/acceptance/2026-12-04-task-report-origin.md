@@ -14,7 +14,7 @@ Task-quality observations remain `operator_supplied`; evaluator-host timings are
 - The paired service journey passed with a fresh detached checkout pair and ephemeral RSA report key. It verified `kid` selection and signature binding, then ran ten synthetic cases (score 0.9), seven verifiers, and replay. AgentOS recorded `task_report_origin_verified=true`, kept task quality `operator_supplied` and target identity false, and produced a hold receipt with claims/execution disabled.
 - The source was Atlas evidence SHA-256 `49a7113dabd49d93838607e5b0325383707d058c2a973cc616b39091c0e3d05b`; the local synthetic target and its result do not establish a real model or hardware measurement.
 
-Both implementation checkouts were clean detached worktrees. Hosted CI will be added after the paired branches are pushed.
+Both implementation checkouts were clean detached worktrees. Hosted checks passed for Atlas PR head `69f34a9e91910e22b080d4a6fcca5596c6e5c8e2`: [Validate Frontier Signal Atlas 47295841364](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47295841364), [Atlas CI & GitHub Pages 47295841581](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47295841581), and [Signal-Desk Studio including Playwright E2E 47295841412](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47295841412).
 
 ## Revisions and verification
 
