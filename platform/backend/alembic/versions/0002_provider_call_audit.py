@@ -43,7 +43,4 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_provider_call_results_run_id", table_name="provider_call_results")
-    op.drop_table("provider_call_results")
-    op.drop_index("ix_provider_call_attempts_run_id", table_name="provider_call_attempts")
-    op.drop_table("provider_call_attempts")
+    raise RuntimeError("Provider call audit history is append-only; restore a backup instead of downgrading.")

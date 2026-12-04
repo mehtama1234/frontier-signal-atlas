@@ -19,6 +19,10 @@ baseline, stamps revision `52064225bfd4`, then applies later migrations. It
 preserves existing rows. If verification fails, do not manually stamp; reconcile
 the schema or prepare a reviewed migration first.
 
+Released migrations refuse downgrades that would delete audit, review, or
+outcome history. Restore a verified database backup to roll back an application
+deployment.
+
 ## Authoring migrations
 
 Add a new revision under `alembic/versions/`, inspect generated operations, and

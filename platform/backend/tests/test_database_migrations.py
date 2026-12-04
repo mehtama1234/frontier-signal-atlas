@@ -1,5 +1,8 @@
+import pytest
+from alembic import command
 from sqlalchemy import create_engine, inspect, text
-from app.db.migrations import NEW_TABLES, stamp_existing_baseline, upgrade_database
+
+from app.db.migrations import NEW_TABLES, _config, stamp_existing_baseline, upgrade_database
 from app.db.models import Base
 
 
@@ -16,6 +19,9 @@ def test_fresh_database_upgrade_is_complete_and_idempotent(tmp_path):
         assert "alembic_version" in tables
         assert NEW_TABLES <= tables
         assert set(Base.metadata.tables) <= tables
+        with pytest.raises(RuntimeError, match="append-only"):
+            command.downgrade(_config(engine), "base")
+        assert NEW_TABLES <= set(inspect(engine).get_table_names())
     finally:
         engine.dispose()
 
