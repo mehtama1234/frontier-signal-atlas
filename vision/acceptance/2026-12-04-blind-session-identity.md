@@ -1,0 +1,22 @@
+# Atlas blind-session verified identity — 2026-12-04
+
+## Outcome
+
+Blinded extraction review sessions now store `owner_tenant_id` and `created_by_subject` from the verified `decision:review` reviewer principal. Only that same signed subject in that tenant can resume the session, submit judgments, or retrieve its receipt. Every judgment records the authenticated subject and tenant alongside its timing and selection.
+
+The caller-supplied reviewer string remains a pseudonymous display alias. The review receipt now includes the signed reviewer subject and tenant separately. The Studio labels the field as a blind-review alias and explains that identity comes from the signed session.
+
+A startup migration adds nullable owner/creator columns and a compound index. Legacy sessions remain unowned and protected routes return not found for them.
+
+## Verification
+
+- Focused blind-review, identity, and migration tests: 10 passed before the final legacy-session assertion was added; the corresponding full-suite run below covers the final test set.
+- Repository-wide validation: all 90 trend packets and 23 bet memos passed; review, signal, lab generation, and site validation completed.
+- Next.js production build passed, including TypeScript checks.
+- Full backend suite in an isolated project virtual environment: 94 passed, one Starlette/httpx deprecation warning. The host interpreter’s earlier run could not discover pytest under `-I`; installing the project into a venv resolved that environment issue.
+
+## Limits
+
+The authenticated subject is still a signed token claim, not proof of a natural person. This is subject-level session isolation within one tenant; it does not enforce reviewer/creator separation for an extraction run or make the database tamper-proof. Review alias remains user-supplied by design but is not used as authenticated identity.
+
+Fresh paired-checkout revisions and hosted CI results will be added after independent verification.

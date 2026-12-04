@@ -34,6 +34,22 @@ def migrate_extraction_run_identity(engine: Engine) -> None:
         ))
 
 
+def migrate_blind_session_identity(engine: Engine) -> None:
+    inspector = inspect(engine)
+    if "extraction_blind_sessions" not in inspector.get_table_names():
+        return
+    columns = {column["name"] for column in inspector.get_columns("extraction_blind_sessions")}
+    with engine.begin() as connection:
+        if "owner_tenant_id" not in columns:
+            connection.execute(text("ALTER TABLE extraction_blind_sessions ADD COLUMN owner_tenant_id VARCHAR(200)"))
+        if "created_by_subject" not in columns:
+            connection.execute(text("ALTER TABLE extraction_blind_sessions ADD COLUMN created_by_subject VARCHAR(200)"))
+        connection.execute(text(
+            "CREATE INDEX IF NOT EXISTS ix_extraction_blind_sessions_owner_creator "
+            "ON extraction_blind_sessions (owner_tenant_id, created_by_subject)"
+        ))
+
+
 def migrate_watchlist_observation_identity(engine: Engine) -> None:
     inspector = inspect(engine)
     if "watchlist_observations" not in inspector.get_table_names():

@@ -20,6 +20,8 @@ class BlindSession(Base):
     id: Mapped[str] = mapped_column(primary_key=True)
     run_id: Mapped[str] = mapped_column(ForeignKey("extraction_decision_runs.id"))
     reviewer: Mapped[str]
+    owner_tenant_id: Mapped[str | None] = mapped_column(nullable=True)
+    created_by_subject: Mapped[str | None] = mapped_column(nullable=True)
     items: Mapped[list] = mapped_column(JSON)
     answers: Mapped[list] = mapped_column(JSON)
     cursor: Mapped[int]
@@ -70,6 +72,7 @@ def start(run_id: str, body: Start, authorization: str | None = Header(default=N
                               token=secrets.token_urlsafe(16)))
     rng.shuffle(items)
     s = BlindSession(id=str(uuid4()), run_id=run_id, reviewer=body.reviewer,
+                     owner_tenant_id=principal.tenant_id, created_by_subject=principal.subject,
                      items=items, answers=[], cursor=0)
     db.add(s)
     db.commit()
@@ -92,6 +95,8 @@ def lookup(db, sid, principal):
     s = db.get(BlindSession, sid)
     if s is None:
         raise HTTPException(404, "Unknown review session")
+    if s.owner_tenant_id != principal.tenant_id or s.created_by_subject != principal.subject:
+        raise HTTPException(404, "Unknown review session")
     owned_run(db, s.run_id, principal)
     return s
 
@@ -107,6 +112,8 @@ def record(sid: str, body: Judgment, authorization: str | None = Header(default=
     principal = decision_principal(authorization, "decision:review", ("reviewer",))
     s = lookup(db, sid, principal)
     entry = body.model_dump()
+    entry["reviewed_by_subject"] = principal.subject
+    entry["reviewed_by_tenant_id"] = principal.tenant_id
     for previous in s.answers:
         if previous["item"] == body.item:
             if all(previous.get(k, 0 if k in {"interruptions", "paused_seconds"} else None) == v
@@ -148,4 +155,5 @@ def receipt(sid: str, authorization: str | None = Header(default=None), db=Depen
         items.append({**answer, "case": row["id"], "policy": assignment["policy"],
                       "accepted_answerable": bool(expected and answer["resolution"] != "unresolved"
                                                   and answer["final_selection"] == expected)})
-    return dict(run_id=s.run_id, reviewer=s.reviewer, session_id=s.id, judgments=items)
+    return dict(run_id=s.run_id, reviewer=s.reviewer, reviewer_subject=s.created_by_subject,
+                reviewer_tenant_id=s.owner_tenant_id, session_id=s.id, judgments=items)

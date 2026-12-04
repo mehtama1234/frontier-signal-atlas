@@ -1,6 +1,10 @@
 from sqlalchemy import create_engine, inspect, text
 
-from app.db.schema_migrations import migrate_department_run_identity, migrate_extraction_run_identity
+from app.db.schema_migrations import (
+    migrate_blind_session_identity,
+    migrate_department_run_identity,
+    migrate_extraction_run_identity,
+)
 
 
 def test_department_run_identity_migration_adds_and_indexes_tenant_owner(tmp_path):
@@ -32,4 +36,32 @@ def test_extraction_run_identity_migration_adds_and_indexes_tenant_owner(tmp_pat
     assert "owner_tenant_id" in columns
     assert "created_by_subject" in columns
     assert "ix_extraction_decision_runs_owner_tenant_id" in indexes
+    engine.dispose()
+
+
+def test_blind_session_identity_migration_hides_legacy_sessions(tmp_path):
+    engine = create_engine("sqlite:///" + str(tmp_path / "legacy-blind.db"))
+    with engine.begin() as connection:
+        connection.execute(text("""
+            CREATE TABLE extraction_blind_sessions (
+                id VARCHAR PRIMARY KEY, run_id VARCHAR NOT NULL, reviewer VARCHAR NOT NULL,
+                items JSON NOT NULL, answers JSON NOT NULL, cursor INTEGER NOT NULL
+            )
+        """))
+        connection.execute(text(
+            "INSERT INTO extraction_blind_sessions (id, run_id, reviewer, items, answers, cursor) "
+            "VALUES ('legacy-session', 'legacy-run', 'Legacy label', '[]', '[]', 0)"
+        ))
+
+    migrate_blind_session_identity(engine)
+    migrate_blind_session_identity(engine)
+
+    columns = {column["name"] for column in inspect(engine).get_columns("extraction_blind_sessions")}
+    indexes = {index["name"] for index in inspect(engine).get_indexes("extraction_blind_sessions")}
+    assert {"owner_tenant_id", "created_by_subject"} <= columns
+    assert "ix_extraction_blind_sessions_owner_creator" in indexes
+    with engine.connect() as connection:
+        assert connection.execute(text(
+            "SELECT owner_tenant_id, created_by_subject FROM extraction_blind_sessions WHERE id='legacy-session'"
+        )).one() == (None, None)
     engine.dispose()

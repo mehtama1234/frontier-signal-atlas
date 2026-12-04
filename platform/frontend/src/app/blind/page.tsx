@@ -137,7 +137,8 @@ export default function BlindReview() {
     {!view && <>
       <form onSubmit={ev => { ev.preventDefault(); void start(); }}>
         <label>Comparison ID<input value={run} required onChange={e=>setRun(e.target.value)}/></label>
-        <label>Reviewer name<input value={name} required onChange={e=>setName(e.target.value)}/></label>
+        <label>Blind-review alias<input value={name} required onChange={e=>setName(e.target.value)}/></label>
+        <p>Your signed account identity is recorded separately for audit.</p>
         <button disabled={busy || !name.trim()}>Start review</button>
       </form>
       <div style={{ marginTop: "0.75rem" }}>
