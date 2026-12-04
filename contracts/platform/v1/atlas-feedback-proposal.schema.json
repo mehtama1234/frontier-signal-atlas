@@ -15,7 +15,7 @@
     "atlas_promotion_authorized": { "const": false },
     "source": {
       "type": "object",
-      "required": ["agentos_run_id", "tenant_id", "submitted_by_subject", "contracts", "mission_ref", "mission_sha256", "plan_ref", "plan_sha256", "evidence_bundles"],
+      "required": ["agentos_run_id", "tenant_id", "submitted_by_subject", "contracts", "mission_ref", "mission_sha256", "plan_ref", "plan_sha256", "evidence_bundles", "source_refs"],
       "properties": {
         "agentos_run_id": { "type": "string", "minLength": 1, "maxLength": 160 },
         "tenant_id": { "type": "string", "minLength": 1, "maxLength": 200 },
@@ -34,7 +34,27 @@
         "mission_sha256": { "$ref": "#/$defs/sha256" },
         "plan_ref": { "type": "string", "minLength": 1, "maxLength": 160 },
         "plan_sha256": { "$ref": "#/$defs/sha256" },
-        "evidence_bundles": { "type": "array", "items": { "$ref": "#/$defs/contractRef" }, "minItems": 1 }
+        "evidence_bundles": { "type": "array", "items": { "$ref": "#/$defs/contractRef" }, "minItems": 1 },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["evidence_bundle_id", "source_id", "repository", "revision", "revision_kind", "source_ref", "source_sha256", "inspection_scope", "access_class"],
+            "properties": {
+              "evidence_bundle_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+              "source_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+              "repository": { "type": "string", "format": "uri" },
+              "revision": { "type": "string", "minLength": 1, "maxLength": 160 },
+              "revision_kind": { "type": "string", "enum": ["git_commit", "tag", "content_hash", "worktree", "unknown"] },
+              "source_ref": { "type": "string", "minLength": 1, "maxLength": 1024 },
+              "source_sha256": { "$ref": "#/$defs/sha256" },
+              "inspection_scope": { "type": "string", "minLength": 1, "maxLength": 200 },
+              "access_class": { "type": "string", "enum": ["public", "private", "restricted", "synthetic"] }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
       },
       "additionalProperties": false
     },

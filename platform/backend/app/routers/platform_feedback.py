@@ -163,6 +163,24 @@ def create_from_run(run_id: str, authorization: str | None, db) -> dict:
         or set(mission.get("evidence_bundle_refs", [])) != set(expected_evidence_hashes)
     ):
         raise HTTPException(409, "Validated source snapshot digests do not match the immutable run contracts")
+    source_refs = []
+    for bundle in evidence_bundles:
+        for source in bundle.get("sources", []):
+            if not isinstance(source, dict):
+                raise HTTPException(409, "EvidenceBundle contains an invalid source reference")
+            source_refs.append({
+                "evidence_bundle_id": bundle["id"],
+                "source_id": source.get("source_id"),
+                "repository": source.get("repository"),
+                "revision": source.get("revision"),
+                "revision_kind": source.get("revision_kind"),
+                "source_ref": source.get("source_ref"),
+                "source_sha256": source.get("sha256"),
+                "inspection_scope": source.get("inspection_scope"),
+                "access_class": source.get("access_class"),
+            })
+    if not source_refs:
+        raise HTTPException(409, "EvidenceBundle has no inspectable source references")
     task_quality = next(
         (item for item in experiment.get("observations", []) if item.get("metric") == "task_quality"),
         None,
@@ -190,6 +208,7 @@ def create_from_run(run_id: str, authorization: str | None, db) -> dict:
                 {"id": bundle.get("id"), "sha256": _sha256(bundle)}
                 for bundle in evidence_bundles if isinstance(bundle, dict)
             ],
+            "source_refs": source_refs,
         },
         "decision": {
             "value": receipt["decision"],
