@@ -37,12 +37,12 @@ Completed against the synthetic target:
 - Atlas trust-map entries require bounded Unix-second `not_before` and `not_after` values, with a maximum one-year interval. The verifier requires the signed `iat` through `exp` interval to fit inside the key window. Multiple trusted `kid`s may overlap during operator-managed rotation; removing a `kid` is the immediate revocation path.
 - Both repositories validate the shared v1 schema and valid/unsupported-version fixture; the paired journey fails if the schema, README, or either fixture differs between checkouts.
 - Unknown `kid`, mismatched challenge or run ID, and mismatched completion hashes fail closed. Missing attestations stay unverified.
+- The integration failure matrix also covers tampered request/completion hashes, wrong signed target/origin/model, wrong report target/origin/model policy, expired tokens, malformed JWTs and keys, signature corruption, unsupported algorithms, duplicate case IDs, unsupported protocol version, invalid target-key windows, replayed challenges/runs, and the no-attestation unverified path.
 - A fresh paired checkout reached `target_endpoint_attested=true` while retaining `target_identity_verified=false`, task quality `operator_supplied`, `claims_allowed=false`, `execution_authorized=false`, and `DecisionReceipt=hold`.
 
 Remaining before enabling target-backed claims:
 
 - Automate trusted-key distribution and scheduled rotation, and publish named supported runtime adapters. Current target-key overlap and emergency revocation are operator-managed.
-- Cover tampered request hashes, wrong origin/model/target, expiry, duplicate cases, malformed keys, and missing signatures in the failure matrix.
 - Exercise a named supported runtime and independently inspect its signed bytes. Synthetic protocol integration is not real model or hardware measurement.
 - Keep `claims_allowed=false` and `execution_authorized=false`. Preserve `DecisionReceipt=hold` until a separately named deployment lane produces workload-matched quality and operational SLO evidence on an identified supported target.
 

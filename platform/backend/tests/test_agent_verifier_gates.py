@@ -141,7 +141,14 @@ def _attest_roofline_task_report(payload, monkeypatch, *, wrong_report_sha256=Fa
     extension["report_attestation"] = jwt.encode(claims, private_pem, algorithm="RS256", headers={"kid": kid})
 
 
-def _attest_target_responses(payload, monkeypatch, *, tamper_completion=False, unknown_key=False, replay_challenge=False, replay_run=False, wrong_version=False, overlap_keys=False, invalid_key_window=None):
+def _attest_target_responses(
+    payload, monkeypatch, *, tamper_completion=False, tamper_request=False, unknown_key=False,
+    replay_challenge=False, replay_run=False, wrong_version=False, wrong_origin=False,
+    wrong_model=False, wrong_target=False, wrong_report_target=False, wrong_report_origin=False,
+    wrong_report_model=False, expired=False, malformed_token=False, bad_signature=False,
+    wrong_algorithm=False, malformed_key=False, malformed_hash=False, duplicate_case=False,
+    overlap_keys=False, invalid_key_window=None,
+):
     private = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     private_pem = private.private_bytes(
         serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption(),
@@ -174,6 +181,8 @@ def _attest_target_responses(payload, monkeypatch, *, tamper_completion=False, u
         trust[kid]["not_after"] = issued_at + 60
     elif invalid_key_window == "too_long":
         trust[kid]["not_before"] = issued_at - 366 * 24 * 3600
+    if malformed_key:
+        trust[kid]["public_key_pem"] = "not a public key"
     monkeypatch.setenv("ATLAS_TARGET_ATTESTATION_TRUST_JSON", json.dumps(trust))
     run = payload["task_evaluation_run"]
     report = run["extensions"]["rooflineos"]["operator_report"]
@@ -181,25 +190,53 @@ def _attest_target_responses(payload, monkeypatch, *, tamper_completion=False, u
     report.update({"target_origin": origin, "model_id": model_id, "target_challenge": "c" * 43})
     extension = run["extensions"]["rooflineos"]
     extension.update({"target_origin": origin, "model_id": model_id})
+    if wrong_report_target:
+        report["target_id"] = "different-target-label"
+    if wrong_report_origin:
+        report["target_origin"] = extension["target_origin"] = "https://wrong.test"
+    if wrong_report_model:
+        report["model_id"] = extension["model_id"] = "wrong-model"
+    if duplicate_case:
+        report["results"][1]["case_id"] = report["results"][0]["case_id"]
     for result in report["results"]:
         result["request_sha256"] = hashlib.sha256(f"request:{result['case_id']}".encode()).hexdigest()
         result["output_sha256"] = hashlib.sha256(f"completion:{result['case_id']}".encode()).hexdigest()
         claims = {
             "attestation_type": "signal-desk.target-response",
             "attestation_version": 2 if wrong_version else 1,
-            "iss": target_id, "sub": target_id, "aud": "signal-desk-target-response-v1",
-            "iat": issued_at, "exp": issued_at + 120, "challenge": report["target_challenge"],
+            "iss": "unexpected-target" if wrong_target else target_id,
+            "sub": "unexpected-target" if wrong_target else target_id,
+            "aud": "signal-desk-target-response-v1",
+            "iat": issued_at, "exp": issued_at - 1 if expired else issued_at + 120,
+            "challenge": report["target_challenge"],
             "case_id": result["case_id"], "request_sha256": result["request_sha256"],
             "completion_sha256": ("0" * 64 if tamper_completion else result["output_sha256"]),
             "run_ref": "task-eval-run:replay" if replay_run else run["id"],
-            "target_origin": origin, "model_id": model_id,
+            "target_origin": "https://wrong.test" if wrong_origin else origin,
+            "model_id": "wrong-model" if wrong_model else model_id,
         }
+        if tamper_request:
+            claims["request_sha256"] = "0" * 64
         selected_kid = second_kid if overlap_keys and int(result["case_id"].rsplit("-", 1)[-1]) % 2 else kid
         selected_private_pem = second_private_pem if selected_kid == second_kid else private_pem
-        result["target_attestation"] = jwt.encode(
-            claims, selected_private_pem, algorithm="RS256",
-            headers={"kid": "unknown-target-kid" if unknown_key else selected_kid},
-        )
+        if malformed_token:
+            result["target_attestation"] = "not.a.valid.jwt"
+        elif wrong_algorithm:
+            result["target_attestation"] = jwt.encode(
+                claims, "attacker-controlled-secret-is-over-32-bytes", algorithm="HS256",
+                headers={"kid": selected_kid},
+            )
+        else:
+            result["target_attestation"] = jwt.encode(
+                claims, selected_private_pem, algorithm="RS256",
+                headers={"kid": "unknown-target-kid" if unknown_key else selected_kid},
+            )
+            if bad_signature:
+                token = result["target_attestation"]
+                header, body, signature = token.split(".")
+                result["target_attestation"] = ".".join((header, body, ("A" if signature[0] != "A" else "B") + signature[1:]))
+    if malformed_hash:
+        report["results"][0]["request_sha256"] = "not-a-sha256"
     if replay_challenge:
         report["target_challenge"] = "d" * 43
     digest = hashlib.sha256(json.dumps(report, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
@@ -489,7 +526,21 @@ def test_roofline_plan_review_accepts_target_key_overlap_during_rotation(client,
 
 @pytest.mark.parametrize("target_options, expected_error", [
     ({"tamper_completion": True}, "does not match its report case"),
+    ({"tamper_request": True}, "does not match its report case"),
     ({"unknown_key": True}, "key ID is unsupported"),
+    ({"wrong_origin": True}, "does not match its report case"),
+    ({"wrong_model": True}, "does not match its report case"),
+    ({"wrong_target": True}, "signature or claims are invalid"),
+    ({"wrong_report_target": True}, "target label must match its ExperimentRun environment"),
+    ({"wrong_report_origin": True}, "configured target key policy"),
+    ({"wrong_report_model": True}, "configured target key policy"),
+    ({"expired": True}, "time window is invalid"),
+    ({"malformed_token": True}, "token header is invalid"),
+    ({"bad_signature": True}, "signature or claims are invalid"),
+    ({"wrong_algorithm": True}, "algorithm or key ID is unsupported"),
+    ({"malformed_key": True}, "signature or claims are invalid"),
+    ({"malformed_hash": True}, "requires request and output SHA-256 values"),
+    ({"duplicate_case": True}, "case identifiers must be unique and complete"),
     ({"replay_challenge": True}, "does not match its report case"),
     ({"replay_run": True}, "does not match its report case"),
     ({"wrong_version": True}, "does not match its report case"),
