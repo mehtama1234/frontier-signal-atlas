@@ -87,8 +87,14 @@ class PublicationChecksReportedEvent(BaseModel):
         return _require_github_pull_request(url)
 
 
+class GitHubChecksVerifiedEvent(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    event_type: Literal["github_checks_verified"]
+    idempotency_key: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+
+
 PublicationOutboxEventInput = Annotated[
-    Union[PublicationReportedEvent, PublicationChecksReportedEvent],
+    Union[PublicationReportedEvent, PublicationChecksReportedEvent, GitHubChecksVerifiedEvent],
     Field(discriminator="event_type"),
 ]
 

@@ -26,13 +26,16 @@ from ..db.models import (
 )
 from ..db.session import ROOT, session
 from ..schemas.atlas import (
+    GitHubChecksVerifiedEvent,
     MeaningReviewInput,
+    PublicationChecksReportedEvent,
     PublicationOutboxEventInput,
     PublicationReportedEvent,
     Update,
     WatchlistEvaluate,
 )
 from ..services.atlas_service import record
+from ..services.github_checks import GitHubChecksUnavailable, fetch_verified_pull_request_checks, repository_from_origin
 from ..services.identity import Principal, require_principal
 
 router = APIRouter(prefix="/atlas")
@@ -743,6 +746,7 @@ def report_review_ledger_publication_event(
         raise HTTPException(404, "Unknown publication proposal")
 
     details = body.model_dump(mode="json", exclude={"idempotency_key"})
+    evidence_class = "operator_reported"
     if isinstance(body, PublicationReportedEvent):
         if body.base_revision != proposal.base_revision:
             raise HTTPException(409, "Reported publication base does not match the frozen proposal")
@@ -766,7 +770,7 @@ def report_review_ledger_publication_event(
         ]
         if unexpected:
             raise HTTPException(422, "Reported changes include paths outside the ledger and generated site")
-    else:
+    elif isinstance(body, PublicationChecksReportedEvent):
         publication = db.scalar(
             select(PublicationOutboxEvent)
             .where(
@@ -793,6 +797,57 @@ def report_review_ledger_publication_event(
             raise HTTPException(422, "Pending check summary must include a pending check")
         if body.conclusion == "pending" and "failure" in conclusions:
             raise HTTPException(422, "A pending check summary cannot hide a failed check")
+    else:
+        existing = db.scalar(
+            select(PublicationOutboxEvent).where(
+                PublicationOutboxEvent.proposal_id == proposal_id,
+                PublicationOutboxEvent.idempotency_key == body.idempotency_key,
+            )
+        )
+        if existing is not None:
+            if (
+                existing.event_type != body.event_type
+                or existing.actor_subject != principal.subject
+                or existing.actor_tenant_id != principal.tenant_id
+            ):
+                raise HTTPException(409, "Publication event idempotency key was used for different content")
+            return _serialize_publication_event(existing)
+        publication = db.scalar(
+            select(PublicationOutboxEvent)
+            .where(
+                PublicationOutboxEvent.proposal_id == proposal_id,
+                PublicationOutboxEvent.event_type == "publication_reported",
+            )
+            .order_by(PublicationOutboxEvent.created_at.desc(), PublicationOutboxEvent.id.desc())
+        )
+        if publication is None:
+            raise HTTPException(409, "Record the validated publication before verifying its GitHub checks")
+        publication = _serialize_publication_event(publication)
+        reported = publication["details"]
+        if not reported.get("published") or not reported.get("pull_request_url"):
+            raise HTTPException(409, "Publication event does not contain an opened pull request")
+        try:
+            repo_root = Path(__file__).resolve().parents[4]
+            origin = subprocess.run(
+                ["git", "remote", "get-url", "origin"], cwd=repo_root,
+                capture_output=True, check=True, text=True, timeout=2,
+            ).stdout.strip()
+            expected_repository = repository_from_origin(origin)
+            details = fetch_verified_pull_request_checks(
+                pull_request_url=reported["pull_request_url"],
+                expected_repository=expected_repository,
+                expected_base_sha=reported["base_revision"],
+                expected_head_sha=reported["commit"],
+                expected_branch=reported["branch"],
+            )
+        except GitHubChecksUnavailable as exc:
+            raise HTTPException(503, str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise HTTPException(503, "Cannot resolve Atlas GitHub origin for check verification") from exc
+        details["event_type"] = body.event_type
+        evidence_class = "github_api_verified"
 
     existing = db.scalar(
         select(PublicationOutboxEvent).where(
@@ -815,7 +870,7 @@ def report_review_ledger_publication_event(
         id=f"pubevt-{uuid4().hex}", proposal_id=proposal_id,
         idempotency_key=body.idempotency_key, event_type=body.event_type,
         actor_tenant_id=principal.tenant_id, actor_subject=principal.subject,
-        evidence_class="operator_reported", details_json=details, created_at=now,
+        evidence_class=evidence_class, details_json=details, created_at=now,
         event_sha256="",
     )
     event_row.event_sha256 = hashlib.sha256(

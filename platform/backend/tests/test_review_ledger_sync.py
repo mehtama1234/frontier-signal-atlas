@@ -334,9 +334,49 @@ def test_publication_outbox_events_are_typed_signed_append_only_and_idempotent(c
                                  {"name": "Studio", "conclusion": "pending"}]}
     assert client.post(events_path, json=hidden_failure).status_code == 422
 
+    from app.routers import atlas
+    verified_inputs = {}
+
+    def verified_github_snapshot(**kwargs):
+        verified_inputs.update(kwargs)
+        return {
+            "source": "https://api.github.com",
+            "pull_request_url": pr_url,
+            "repository": "mehtama1234/frontier-signal-atlas",
+            "pull_request_number": 123,
+            "pull_request_state": "open",
+            "base_ref": "main",
+            "base_sha": proposal["base_revision"],
+            "head_ref": "proposals/review-ledger-" + proposal["snapshot_sha256"][:12],
+            "head_sha": "a" * 40,
+            "conclusion": "success",
+            "check_count": 1,
+            "checks": [{"kind": "check_run", "name": "Atlas CI", "conclusion": "success"}],
+            "checked_at": "2026-12-04T00:00:00+00:00",
+        }
+
+    monkeypatch.setattr(atlas, "fetch_verified_pull_request_checks", verified_github_snapshot)
+    verification_request = {"event_type": "github_checks_verified", "idempotency_key": "verified-a"}
+    verified = client.post(events_path, json=verification_request)
+    assert verified.status_code == 200, verified.text
+    github_event = verified.json()
+    assert github_event["evidence_class"] == "github_api_verified"
+    assert github_event["actor_subject"] == "user:test-operator"
+    assert github_event["details"]["source"] == "https://api.github.com"
+    assert github_event["details"]["head_sha"] == "a" * 40
+    assert verified_inputs["expected_repository"] == "mehtama1234/frontier-signal-atlas"
+    assert verified_inputs["expected_base_sha"] == proposal["base_revision"]
+    assert verified_inputs["expected_head_sha"] == "a" * 40
+
+    def unexpected_github_query(**_kwargs):
+        raise AssertionError("idempotent replay queried GitHub")
+
+    monkeypatch.setattr(atlas, "fetch_verified_pull_request_checks", unexpected_github_query)
+    assert client.post(events_path, json=verification_request).json()["id"] == github_event["id"]
+
     history = client.get(events_path)
     assert history.status_code == 200
-    assert [event["id"] for event in history.json()] == [published["id"], checked.json()["id"]]
+    assert {event["id"] for event in history.json()} == {published["id"], checked.json()["id"], github_event["id"]}
     no_scope = agent_auth(roles=["operator"], scopes=["atlas:meaning-review:read"])
     assert client.post(events_path, json=request_payload, headers={"Authorization": f"Bearer {no_scope}"}).status_code == 403
     assert client.get(events_path, headers={"Authorization": ""}).status_code == 401
