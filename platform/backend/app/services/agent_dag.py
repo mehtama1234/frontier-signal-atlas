@@ -236,7 +236,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
     }
     failures = [n for n in run_nodes if n.status == "escalated" and "budget" not in (n.gate_log or "").lower()]
     incomplete = any(n.status in {"escalated", "skipped"} for n in run_nodes)
-    terminal_status = "failed" if failures else ("escalated" if incomplete else "passed")
+    terminal_status = "aborted" if run.status == "cancelled" else ("failed" if failures else ("escalated" if incomplete else "passed"))
     summary = next((n.output_json for n in reversed(run_nodes) if n.role == "record_plan_verification" and n.status == "passed"), None)
     task_report_verification = next((
         n.output_json["task_evaluation_verifier"] for n in run_nodes
@@ -303,7 +303,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
     receipt = {
         "contract_type": "DecisionReceipt", "contract_version": "1.0.0", "id": decision_id, "created_at": created_at,
         "producer": producer, "mission_ref": mission["id"], "plan_ref": plan["id"], "run_refs": [run_id],
-        "decision": "hold", "rationale": "Plan or task-quality verification failed; preserve the supplied evidence and require review." if failed else ("The operator-supplied task report passed consistency and quality-floor checks, but evaluator and target identity remain unverified; hold for human review and supported target telemetry." if task_report_verification is not None else "Plan contract review is incomplete or passed; hold pending human review, task evaluation, and supported target telemetry."),
+        "decision": "hold", "rationale": "The deterministic plan review was cooperatively cancelled; preserve completed verifier outputs and require review before any next step." if run.status == "cancelled" else ("Plan or task-quality verification failed; preserve the supplied evidence and require review." if failed else ("The operator-supplied task report passed consistency and quality-floor checks, but evaluator and target identity remain unverified; hold for human review and supported target telemetry." if task_report_verification is not None else "Plan contract review is incomplete or passed; hold pending human review, task evaluation, and supported target telemetry.")),
         "gate_status": "failed" if failed else ("human_review_required" if task_report_verification is not None else "incomplete"), "approvals": [], "claims_allowed": False,
         "extensions": {"agentos": {"execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "execution_authorized": False, "atlas_promotion_authorized": False}},
     }
@@ -998,7 +998,42 @@ def _advance_body(
         if is_plan_review:
             r._platform_started_monotonic = advance_started
         completed_verifier_steps = 0
+        def honor_plan_review_cancellation() -> bool:
+            if not is_plan_review:
+                return False
+            db.refresh(r, attribute_names=[
+                "cancellation_requested", "cancellation_requested_by_subject",
+                "cancellation_requested_at_epoch", "status", "events",
+            ])
+            if not r.cancellation_requested or r.status != "running":
+                return False
+            r.status = "cancelled"
+            if not any(e.get("event_type") == "cancellation_requested" for e in (r.events or [])):
+                r.events = [*(r.events or []), {
+                    "event_type": "cancellation_requested",
+                    "requested_by_subject": r.cancellation_requested_by_subject,
+                    "requested_for_tenant": r.owner_tenant_id,
+                    "requested_at_epoch": r.cancellation_requested_at_epoch,
+                    "execution_scope": "local_deterministic_read_only_plan_review",
+                    "provider_calls": 0,
+                    "external_writes": 0,
+                }]
+            for pending in nodes(db, id):
+                if pending.status in {"pending", "running", "verifying", "retrying"}:
+                    event(db, r, pending, "skipped", "Cooperative cancellation stopped the remaining local verification work")
+            r.events = [*(r.events or []), {
+                "event_type": "cancellation_observed",
+                "execution_scope": "local_deterministic_read_only_plan_review",
+                "provider_calls": 0,
+                "external_writes": 0,
+            }]
+            _record_plan_review_contracts(db, r, nodes(db, id))
+            db.commit()
+            return True
+
         for n in nodes(db, id):
+            if honor_plan_review_cancellation():
+                return
             if n.status == "passed":
                 prior = n.output_json
                 if is_plan_review and (task_report_supplied or n.role not in optional_task_verifiers):
@@ -1108,7 +1143,26 @@ def _advance_body(
                         return
                     n.retries += 1
                     event(db, r, n, "retrying", str(exc))
-        r.status = "completed"
+        if is_plan_review:
+            finalized = db.execute(
+                update(DepartmentRun)
+                .where(
+                    DepartmentRun.id == id,
+                    DepartmentRun.status == "running",
+                    DepartmentRun.cancellation_requested.is_(False),
+                )
+                .values(status="completed")
+                .execution_options(synchronize_session=False)
+            )
+            if finalized.rowcount != 1:
+                db.rollback()
+                db.refresh(r, attribute_names=["cancellation_requested", "status"])
+                if r.cancellation_requested and r.status == "running":
+                    honor_plan_review_cancellation()
+                return
+            r.status = "completed"
+        else:
+            r.status = "completed"
         if is_plan_review:
             _record_plan_review_contracts(db, r, nodes(db, id))
         if r.blueprint_id == "2027-watchlist-audit":

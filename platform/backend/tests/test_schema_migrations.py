@@ -3,6 +3,7 @@ from sqlalchemy import create_engine, inspect, text
 from app.db.schema_migrations import (
     migrate_blind_session_identity,
     migrate_department_run_identity,
+    migrate_department_run_cancellation,
     migrate_department_run_recovery,
     migrate_extraction_run_identity,
 )
@@ -83,5 +84,32 @@ def test_department_run_recovery_migration_adds_columns_to_existing_table():
             "recovery_input_json", "recovery_input_sha256", "worker_lease_token",
             "worker_lease_expires_at_epoch",
         } <= columns
+    finally:
+        engine.dispose()
+
+
+def test_department_run_cancellation_migration_adds_false_by_default_and_is_idempotent():
+    engine = create_engine("sqlite://")
+    try:
+        with engine.begin() as connection:
+            connection.execute(text(
+                "CREATE TABLE department_runs (id VARCHAR PRIMARY KEY, name VARCHAR NOT NULL, "
+                "blueprint_id VARCHAR NOT NULL, status VARCHAR NOT NULL)"
+            ))
+            connection.execute(text(
+                "INSERT INTO department_runs (id, name, blueprint_id, status) "
+                "VALUES ('legacy', 'legacy', 'roofline-plan-review', 'running')"
+            ))
+        migrate_department_run_cancellation(engine)
+        migrate_department_run_cancellation(engine)
+        columns = {column["name"] for column in inspect(engine).get_columns("department_runs")}
+        assert {
+            "cancellation_requested", "cancellation_requested_by_subject",
+            "cancellation_requested_at_epoch",
+        } <= columns
+        with engine.connect() as connection:
+            assert connection.execute(text(
+                "SELECT cancellation_requested FROM department_runs WHERE id='legacy'"
+            )).scalar_one() in (False, 0)
     finally:
         engine.dispose()

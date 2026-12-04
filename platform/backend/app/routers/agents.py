@@ -199,6 +199,7 @@ def telemetry(authorization: str | None = Header(default=None), db=Depends(sessi
         "runs_count": len(runs),
         "completed_runs": sum(1 for r in runs if r.status == "completed"),
         "halted_runs": sum(1 for r in runs if r.status == "halted"),
+        "cancelled_runs": sum(1 for r in runs if r.status == "cancelled"),
         "total_tokens_used": total_tokens_used,
         "total_tokens_saved": total_tokens_saved,
         "total_fabric_ms_saved": round(total_fabric_ms_saved, 2),
@@ -215,7 +216,19 @@ def detail(id: str, authorization: str | None = Header(default=None), db=Depends
     ))
     if not r:
         raise HTTPException(404, "Unknown run")
-    events = r.events or []
+    events = list(r.events or [])
+    if r.cancellation_requested and not any(entry.get("event_type") == "cancellation_requested" for entry in events):
+        requested_event = {
+            "event_type": "cancellation_requested",
+            "requested_by_subject": r.cancellation_requested_by_subject,
+            "requested_for_tenant": r.owner_tenant_id,
+            "requested_at_epoch": r.cancellation_requested_at_epoch,
+            "execution_scope": "local_deterministic_read_only_plan_review",
+            "provider_calls": 0,
+            "external_writes": 0,
+        }
+        observed_index = next((i for i, entry in enumerate(events) if entry.get("event_type") == "cancellation_observed"), len(events))
+        events.insert(observed_index, requested_event)
     fabric_ms_saved = round(
         sum(
             float(e.get("fabric_ms_saved", 0.0))
@@ -245,6 +258,48 @@ def detail(id: str, authorization: str | None = Header(default=None), db=Depends
         "platform_contracts": contract_payloads,
         "nodes": [record(n) for n in nodes(db, id)],
     }
+
+
+@router.post("/runs/{id}/cancel", status_code=202)
+def cancel_plan_review(
+    id: str,
+    db=Depends(session),
+    authorization: str | None = Header(default=None),
+):
+    principal = require_principal(authorization, "agent:run", allowed_roles=("operator", "agent_service"))
+    run = db.scalar(select(DepartmentRun).where(
+        DepartmentRun.id == id, DepartmentRun.owner_tenant_id == principal.tenant_id,
+    ))
+    if run is None:
+        raise HTTPException(404, "Unknown run")
+    if run.blueprint_id != "roofline-plan-review":
+        raise HTTPException(409, "Cooperative cancellation is currently supported only for local roofline-plan-review runs")
+    if run.status != "running":
+        raise HTTPException(409, "Only a running plan review can be cancelled")
+    if not run.cancellation_requested:
+        result = db.execute(
+            update(DepartmentRun)
+            .where(
+                DepartmentRun.id == id,
+                DepartmentRun.owner_tenant_id == principal.tenant_id,
+                DepartmentRun.status == "running",
+                DepartmentRun.cancellation_requested.is_(False),
+            )
+            .values(
+                cancellation_requested=True,
+                cancellation_requested_by_subject=principal.subject,
+                cancellation_requested_at_epoch=time.time(),
+            )
+            .execution_options(synchronize_session=False)
+        )
+        db.commit()
+        if result.rowcount != 1:
+            db.refresh(run)
+            if run.status != "running":
+                raise HTTPException(409, "Only a running plan review can be cancelled")
+            if not run.cancellation_requested:
+                raise HTTPException(409, "Cancellation request could not be recorded")
+    return {"id": id, "status": "cancellation_requested"}
 
 
 @router.post("/runs/{id}/recover", status_code=202)

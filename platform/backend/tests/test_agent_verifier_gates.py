@@ -1054,6 +1054,92 @@ def test_roofline_plan_review_recovery_rejects_live_lease_and_tampered_snapshot(
     assert "integrity check" in corrupted.text
 
 
+def test_roofline_plan_review_cancellation_is_tenant_scoped_cooperative_and_non_authorizing(
+    client, monkeypatch, agent_auth,
+):
+    from app.db.models import DepartmentRun
+    from app.services import agent_dag
+
+    run_id = _leave_plan_review_interrupted(client, monkeypatch, checkpoint=True)
+    headers = {"Authorization": f"Bearer {agent_auth()}"}
+    foreign = client.post(
+        f"/api/v1/departments/runs/{run_id}/cancel",
+        headers={"Authorization": f"Bearer {agent_auth(tenant='tenant:other')}"},
+    )
+    assert foreign.status_code == 404
+
+    real_produce = agent_dag.produce
+    requested = False
+
+    def request_cancel_during_node(db, role, prior, **kwargs):
+        nonlocal requested
+        if role == "verify_plan_provenance" and not requested:
+            response = client.post(f"/api/v1/departments/runs/{run_id}/cancel", headers=headers)
+            assert response.status_code == 202, response.text
+            requested = True
+        return real_produce(db, role, prior, **kwargs)
+
+    monkeypatch.setattr(agent_dag, "produce", request_cancel_during_node)
+    with client.sessions() as db:
+        stored = db.get(DepartmentRun, run_id)
+        input_contract = stored.recovery_input_json
+    agent_dag.advance(run_id, router_mode="local_replay", input_contract=input_contract)
+    assert requested
+
+    detail = client.get(f"/api/v1/departments/runs/{run_id}").json()
+    assert detail["status"] == "cancelled"
+    assert detail["cancellation_requested"] is True
+    assert sum(entry.get("event_type") == "cancellation_requested" for entry in detail["events"]) == 1
+    assert sum(entry.get("event_type") == "cancellation_observed" for entry in detail["events"]) == 1
+    assert detail["nodes"][0]["status"] == "passed"
+    assert detail["nodes"][1]["status"] == "passed"
+    assert all(node["status"] == "skipped" for node in detail["nodes"][2:])
+    contracts = {entry["contract_type"]: entry["contract"] for entry in detail["platform_contracts"]}
+    assert contracts["ExperimentRun"]["status"] == "aborted"
+    assert contracts["DecisionReceipt"]["decision"] == "hold"
+    assert contracts["DecisionReceipt"]["gate_status"] == "incomplete"
+    assert contracts["DecisionReceipt"]["claims_allowed"] is False
+    assert contracts["DecisionReceipt"]["extensions"]["agentos"]["execution_authorized"] is False
+
+    repeated = client.post(f"/api/v1/departments/runs/{run_id}/cancel", headers=headers)
+    assert repeated.status_code == 409
+    assert "running" in repeated.text
+
+
+def test_roofline_plan_review_cancellation_wins_race_with_completion(client, monkeypatch, agent_auth):
+    from app.db.models import DepartmentRun
+    from app.services import agent_dag
+
+    run_id = _leave_plan_review_interrupted(client, monkeypatch, checkpoint=True)
+    real_produce = agent_dag.produce
+    requested = False
+
+    def request_cancel_during_final_node(db, role, prior, **kwargs):
+        nonlocal requested
+        if role == "record_plan_verification" and not requested:
+            response = client.post(
+                f"/api/v1/departments/runs/{run_id}/cancel",
+                headers={"Authorization": f"Bearer {agent_auth()}"},
+            )
+            assert response.status_code == 202, response.text
+            requested = True
+        return real_produce(db, role, prior, **kwargs)
+
+    monkeypatch.setattr(agent_dag, "produce", request_cancel_during_final_node)
+    with client.sessions() as db:
+        input_contract = db.get(DepartmentRun, run_id).recovery_input_json
+    agent_dag.advance(run_id, router_mode="local_replay", input_contract=input_contract)
+    assert requested
+
+    detail = client.get(f"/api/v1/departments/runs/{run_id}").json()
+    assert detail["status"] == "cancelled"
+    assert all(node["status"] == "passed" for node in detail["nodes"])
+    contracts = {entry["contract_type"]: entry["contract"] for entry in detail["platform_contracts"]}
+    assert contracts["ExperimentRun"]["status"] == "aborted"
+    assert contracts["DecisionReceipt"]["decision"] == "hold"
+    assert contracts["DecisionReceipt"]["claims_allowed"] is False
+
+
 def test_roofline_plan_review_rejects_digest_mismatch_and_records_failure(client):
     payload = _roofline_plan_input()
     payload["plan_bundle"]["extensions"]["rooflineos"]["evidence_bundle_sha256"]["fixture:evidence:one"] = "0" * 64

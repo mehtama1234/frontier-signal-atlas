@@ -8,6 +8,7 @@ from .db.models import RepoSource
 from .db.seed_from_repos import seed_all
 from .db.schema_migrations import (
     migrate_department_run_identity,
+    migrate_department_run_cancellation,
     migrate_department_run_recovery,
     migrate_blind_session_identity,
     migrate_extraction_run_identity,
@@ -24,6 +25,7 @@ async def lifespan(app):
     Base.metadata.create_all(engine)
     migrate_department_run_identity(engine)
     migrate_department_run_recovery(engine)
+    migrate_department_run_cancellation(engine)
     migrate_extraction_run_identity(engine)
     migrate_blind_session_identity(engine)
     migrate_watchlist_observation_identity(engine)

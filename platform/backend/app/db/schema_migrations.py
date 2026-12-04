@@ -34,6 +34,26 @@ def migrate_department_run_recovery(engine: Engine) -> None:
             connection.execute(text("ALTER TABLE department_runs ADD COLUMN worker_lease_expires_at_epoch FLOAT"))
 
 
+def migrate_department_run_cancellation(engine: Engine) -> None:
+    inspector = inspect(engine)
+    if "department_runs" not in inspector.get_table_names():
+        return
+    columns = {column["name"] for column in inspector.get_columns("department_runs")}
+    with engine.begin() as connection:
+        if "cancellation_requested" not in columns:
+            connection.execute(text(
+                "ALTER TABLE department_runs ADD COLUMN cancellation_requested BOOLEAN NOT NULL DEFAULT 0"
+            ))
+        if "cancellation_requested_by_subject" not in columns:
+            connection.execute(text(
+                "ALTER TABLE department_runs ADD COLUMN cancellation_requested_by_subject VARCHAR(200)"
+            ))
+        if "cancellation_requested_at_epoch" not in columns:
+            connection.execute(text(
+                "ALTER TABLE department_runs ADD COLUMN cancellation_requested_at_epoch FLOAT"
+            ))
+
+
 def migrate_extraction_run_identity(engine: Engine) -> None:
     inspector = inspect(engine)
     if "extraction_decision_runs" not in inspector.get_table_names():
