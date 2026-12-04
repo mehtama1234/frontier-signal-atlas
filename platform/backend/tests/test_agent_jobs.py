@@ -1,7 +1,8 @@
 import time
 
 from app.db.models import AgentRunJobRecord, DepartmentRun, WatchlistSignal
-from app.services.agent_jobs import execute_agent_job, quarantine_untracked_running_runs
+from app.services.agent_jobs import _claim_fair_queue_job, execute_agent_job, quarantine_untracked_running_runs
+from app.services.agent_jobs import _canonical_digest
 
 
 def _ensure_watchlist_fixture(client):
@@ -80,6 +81,7 @@ def test_untracked_legacy_running_rows_are_quarantined(client):
     with client.sessions() as db:
         db.add(DepartmentRun(
             id=run_id,
+            tenant_id="legacy",
             name="legacy",
             blueprint_id="2027-watchlist-audit",
             status="running",
@@ -92,3 +94,78 @@ def test_untracked_legacy_running_rows_are_quarantined(client):
     assert state["status"] == "halted"
     assert state["agent_job"] is None
     assert state["events"][-1]["event_type"] == "agent_job_missing_context"
+
+
+def test_fair_dispatch_rotates_tenants_and_preserves_each_tenants_fifo(client):
+    now = time.time() - 20
+    with client.sessions() as db:
+        for tenant, run_ids in {
+            "alpha": ["alpha-01", "alpha-02", "alpha-03"],
+            "beta": ["beta-01", "beta-02"],
+        }.items():
+            for index, run_id in enumerate(run_ids):
+                db.add(DepartmentRun(
+                    id=run_id, tenant_id=tenant, name="fixture", blueprint_id="2027-watchlist-audit",
+                    status="running", events=[],
+                ))
+                db.flush()
+                context = {"inject": None, "source_text": None, "router_mode": "local_replay"}
+                db.add(AgentRunJobRecord(
+                    run_id=run_id, tenant_id=tenant, status="queued", execution_context_json=context,
+                    context_sha256=_canonical_digest(context), attempts=0, lease_expires_at=None,
+                    updated_at=now + index, last_error=None,
+                ))
+        db.commit()
+
+    dispatched = [_claim_fair_queue_job(client.sessions) for _ in range(5)]
+    assert dispatched == ["alpha-01", "beta-01", "alpha-02", "beta-02", "alpha-03"]
+
+
+def test_agent_runs_and_cancellation_are_tenant_scoped(client, monkeypatch):
+    import json
+
+    from app.config import settings
+    from app.routers import agents as agents_router
+    from app.services.reviewer_auth import authenticated_reviewer
+
+    tokens = {
+        "alpha": "agent-tenant-alpha-token-is-long-and-unique-000000000",
+        "beta": "agent-tenant-beta-token-is-long-and-unique-0000000000",
+    }
+    policy = {"version": 2, "principals": {
+        tenant: {
+            "token": token, "tenant_id": tenant,
+            "capabilities": ["agent.run", "agent.read", "agent.cancel"],
+        }
+        for tenant, token in tokens.items()
+    }}
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    monkeypatch.setattr(settings, "agentos_operator_token", None)
+    monkeypatch.setattr(agents_router, "execute_next_fair_agent_job", lambda *_args, **_kwargs: False)
+    client.app.dependency_overrides.pop(authenticated_reviewer, None)
+
+    def headers(tenant):
+        return {"Authorization": f"Bearer {tokens[tenant]}"}
+
+    runs = {}
+    for tenant in ("alpha", "beta"):
+        response = client.post(
+            "/api/v1/departments/runs",
+            json={"blueprint_id": "2027-watchlist-audit"},
+            headers=headers(tenant),
+        )
+        assert response.status_code == 201, response.text
+        runs[tenant] = response.json()["id"]
+
+    assert client.get(f"/api/v1/departments/runs/{runs['alpha']}", headers=headers("beta")).status_code == 404
+    assert client.post(f"/api/v1/departments/runs/{runs['alpha']}/replay", headers=headers("beta")).status_code == 404
+    assert client.post(f"/api/v1/departments/runs/{runs['alpha']}/cancel", headers=headers("beta")).status_code == 404
+    assert client.get("/api/v1/departments/telemetry", headers=headers("alpha")).json()["runs_count"] == 1
+    assert client.get("/api/v1/departments/telemetry", headers=headers("beta")).json()["runs_count"] == 1
+    assert client.post(f"/api/v1/departments/runs/{runs['alpha']}/cancel", headers=headers("alpha")).status_code == 202
+
+    with client.sessions() as db:
+        run = db.get(DepartmentRun, runs["alpha"])
+        job = db.get(AgentRunJobRecord, runs["alpha"])
+        assert run.tenant_id == job.tenant_id == "alpha"

@@ -21,6 +21,10 @@ _ATLAS_CAPABILITIES = frozenset(
         "evidence.review",
         "candidate.author",
         "candidate.publish",
+        "agent.read",
+        "agent.run",
+        "agent.approve",
+        "agent.cancel",
     }
 )
 
@@ -171,11 +175,21 @@ def require_atlas_capability(capability: str) -> Callable:
             request.state.authorization = {"decision": "deny", "capability": capability}
             raise
         if principals is None:
+            if capability.startswith("agent."):
+                request.state.tenant_id = "legacy"
+                request.state.authorization = {"decision": "allow", "capability": capability}
+                return actor
             request.state.authorization = {"decision": "deny", "capability": capability}
             raise HTTPException(503, "Atlas capability authorization is not configured")
         version, principal_entries = principals
         entry = principal_entries.get(actor)
-        if entry is None or capability not in entry["capabilities"]:
+        compatible_v1_agent_access = (
+            version == 1
+            and capability in {"agent.read", "agent.run", "agent.approve"}
+            and entry is not None
+            and "api.mutate" in entry["capabilities"]
+        )
+        if entry is None or (capability not in entry["capabilities"] and not compatible_v1_agent_access):
             request.state.authorization = {"decision": "deny", "capability": capability}
             raise HTTPException(403, "The authenticated principal lacks the required Atlas capability")
         request.state.authorization = {"decision": "allow", "capability": capability}

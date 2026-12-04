@@ -595,7 +595,7 @@ def test_agent_run_cancellation_is_authenticated_durable_and_cooperative(client,
     assert unavailable.status_code == 503
 
     monkeypatch.setattr(settings, "agentos_operator_token", "operator-test-token")
-    monkeypatch.setattr(agents_router, "execute_agent_job", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(agents_router, "execute_next_fair_agent_job", lambda *_args, **_kwargs: None)
     launched = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "research-paper-to-mml",
         "router_mode": "local_replay",

@@ -166,7 +166,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
     _validate_platform_contract(receipt)
     for contract in (execution_plan, experiment, receipt):
         db.add(PlatformContractRecord(
-            id=contract["id"], run_id=run.id, contract_type=contract["contract_type"],
+            id=contract["id"], run_id=run.id, tenant_id=run.tenant_id, contract_type=contract["contract_type"],
             sha256=_canonical_digest(contract), contract_json=contract,
         ))
     run.events = [*(run.events or []), {
@@ -177,11 +177,14 @@ def _record_plan_review_contracts(db, run, run_nodes):
     db.commit()
 
 
-def nodes(db, id):
+def nodes(db, id, tenant_id: str | None = None):
+    filters = [WorkNodeRecord.run_id == id]
+    if tenant_id is not None:
+        filters.append(WorkNodeRecord.tenant_id == tenant_id)
     return list(
         db.scalars(
             select(WorkNodeRecord)
-            .where(WorkNodeRecord.run_id == id)
+            .where(*filters)
             .order_by(WorkNodeRecord.step_order)
         )
     )
@@ -633,7 +636,10 @@ def advance(
                 db.commit()
                 return
             provider_calls_used = len(list(db.scalars(
-                select(ProviderCallAttemptRecord).where(ProviderCallAttemptRecord.run_id == id)
+                select(ProviderCallAttemptRecord).where(
+                    ProviderCallAttemptRecord.run_id == id,
+                    ProviderCallAttemptRecord.tenant_id == r.tenant_id,
+                )
             )))
 
         def record_provider_call_attempt():
@@ -650,6 +656,7 @@ def advance(
             db.add(ProviderCallAttemptRecord(
                 id=attempt_id,
                 run_id=id,
+                tenant_id=r.tenant_id,
                 budget_contract_sha256=provider_budget_sha256,
                 attempt_index=provider_calls_used,
             ))
@@ -682,6 +689,7 @@ def advance(
         def record_provider_call_result(duration_seconds: float, status: str):
             attempt = db.scalar(select(ProviderCallAttemptRecord).where(
                 ProviderCallAttemptRecord.run_id == id,
+                ProviderCallAttemptRecord.tenant_id == r.tenant_id,
                 ProviderCallAttemptRecord.attempt_index == provider_calls_used,
             ))
             if attempt is None or attempt.budget_contract_sha256 != provider_budget_sha256:
@@ -689,6 +697,7 @@ def advance(
             db.add(ProviderCallResultRecord(
                 attempt_id=attempt.id,
                 run_id=id,
+                tenant_id=r.tenant_id,
                 status=status,
                 duration_seconds=round(duration_seconds, 6),
                 duration_source="client_monotonic_clock",
@@ -717,12 +726,12 @@ def advance(
 
         if is_plan_review:
             r._platform_started_monotonic = advance_started
-        verifier_step_nodes = {node.id for node in nodes(db, id)}
+        verifier_step_nodes = {node.id for node in nodes(db, id, r.tenant_id)}
         verifier_steps_used = sum(
             1 for entry in (r.events or [])
             if entry.get("status") == "verifying" and entry.get("node_id") in verifier_step_nodes
         )
-        for n in nodes(db, id):
+        for n in nodes(db, id, r.tenant_id):
             if _apply_cancellation_if_requested(db, r):
                 return
             if n.status == "passed":
@@ -731,14 +740,14 @@ def advance(
             if is_plan_review and verifier_steps_used >= max_verifier_steps:
                 r.status = "halted"
                 event(db, r, n, "skipped", "Verifier-step budget exhausted before this node")
-                _record_plan_review_contracts(db, r, nodes(db, id))
+                _record_plan_review_contracts(db, r, nodes(db, id, r.tenant_id))
                 return
             if is_plan_review and time.monotonic() - advance_started >= 10:
                 r.status = "halted"
                 event(db, r, n, "escalated", "10-second per-advance wall-time budget exceeded")
                 _emit_flywheel_alert(db, r, n, "10-second per-advance wall-time budget exceeded")
                 if is_plan_review:
-                    _record_plan_review_contracts(db, r, nodes(db, id))
+                    _record_plan_review_contracts(db, r, nodes(db, id, r.tenant_id))
                 return
             if n.gate_type == "human":
                 r.status = "halted"
@@ -751,7 +760,7 @@ def advance(
                 if is_plan_review and verifier_steps_used >= max_verifier_steps:
                     r.status = "halted"
                     event(db, r, n, "escalated", "Verifier-step budget exhausted before retry")
-                    _record_plan_review_contracts(db, r, nodes(db, id))
+                    _record_plan_review_contracts(db, r, nodes(db, id, r.tenant_id))
                     return
                 if is_plan_review:
                     verifier_steps_used += 1
@@ -848,7 +857,7 @@ def advance(
                         event(db, r, n, "escalated", str(exc))
                         _emit_flywheel_alert(db, r, n, str(exc))
                         if is_plan_review:
-                            _record_plan_review_contracts(db, r, nodes(db, id))
+                            _record_plan_review_contracts(db, r, nodes(db, id, r.tenant_id))
                         return
                     n.retries += 1
                     event(db, r, n, "retrying", str(exc))
@@ -856,7 +865,7 @@ def advance(
             return
         r.status = "completed"
         if is_plan_review:
-            _record_plan_review_contracts(db, r, nodes(db, id))
+            _record_plan_review_contracts(db, r, nodes(db, id, r.tenant_id))
         if r.blueprint_id == "2027-watchlist-audit":
             signals = list(
                 db.scalars(select(WatchlistSignal).order_by(WatchlistSignal.id))

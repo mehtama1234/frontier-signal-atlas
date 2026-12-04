@@ -35,11 +35,16 @@ from ..services.agent_dag import (
 )
 from ..services.agent_jobs import (
     enqueue_agent_job,
-    execute_agent_job,
+    execute_next_fair_agent_job,
     requeue_approved_run,
     set_replay_comparison_context,
 )
-from ..services.reviewer_auth import authenticated_reviewer
+from ..services.reviewer_auth import (
+    atlas_principal_capabilities,
+    atlas_principal_tenant,
+    authenticated_reviewer,
+    require_atlas_capability,
+)
 from ..services.fabric_budget_signing import ensure_budget_signing_configured, verify_budget_digest
 from ..services.atlas_service import record
 from ..services.model_router import (
@@ -76,7 +81,13 @@ def blueprints():
 
 
 @router.post("/runs", status_code=201)
-def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
+def launch(
+    w: Launch,
+    tasks: BackgroundTasks,
+    db=Depends(session),
+    reviewer: str = Depends(require_atlas_capability("agent.run")),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
     plan = PLANS.get(w.blueprint_id)
     if not plan or (
         w.inject_failure_on_node
@@ -162,7 +173,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         raise HTTPException(422, "input_contract and max_verifier_steps are only supported by roofline-plan-review")
     id = str(uuid4())
     created_at = datetime.now(timezone.utc)
-    run = DepartmentRun(id=id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running", created_at=created_at)
+    run = DepartmentRun(id=id, tenant_id=tenant_id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running", created_at=created_at)
     provider_budget_contract = None
     provider_budget_sha256 = None
     if w.blueprint_id == "roofline-plan-review":
@@ -288,6 +299,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         db.add(PlatformContractRecord(
             id=provider_budget_contract["id"],
             run_id=id,
+            tenant_id=tenant_id,
             contract_type=provider_budget_contract["contract_type"],
             sha256=provider_budget_sha256,
             contract_json=provider_budget_contract,
@@ -297,6 +309,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             WorkNodeRecord(
                 id=id + ":" + role,
                 run_id=id,
+                tenant_id=tenant_id,
                 step_order=i,
                 role=role,
                 reasoning_mode=mode,
@@ -320,24 +333,25 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         "execution_context_sha256": job.context_sha256,
     }]
     db.commit()
-    tasks.add_task(execute_agent_job, id, Session)
+    tasks.add_task(execute_next_fair_agent_job, Session)
     return {"id": id, "status": "running", "execution_authorized": False}
 
 
 @router.get("/telemetry")
-def telemetry(db=Depends(session)):
+def telemetry(reviewer: str = Depends(require_atlas_capability("agent.read")), db=Depends(session)):
+    tenant_id = atlas_principal_tenant(reviewer)
     runs = list(
-        db.scalars(select(DepartmentRun).order_by(DepartmentRun.created_at.desc()))
+        db.scalars(select(DepartmentRun).where(DepartmentRun.tenant_id == tenant_id).order_by(DepartmentRun.created_at.desc()))
     )
     total_tokens_used = sum(r.total_tokens_used for r in runs)
     total_tokens_saved = sum(r.tokens_saved_by_routing for r in runs)
     total_fabric_ms_saved = 0.0
     alerts = []
     watchlist_audits = []
-    provider_attempt_records = list(db.scalars(select(ProviderCallAttemptRecord)))
-    provider_result_records = list(db.scalars(select(ProviderCallResultRecord)))
-    cancellation_requests = list(db.scalars(select(AgentRunCancellationRecord)))
-    agent_jobs = list(db.scalars(select(AgentRunJobRecord)))
+    provider_attempt_records = list(db.scalars(select(ProviderCallAttemptRecord).where(ProviderCallAttemptRecord.tenant_id == tenant_id)))
+    provider_result_records = list(db.scalars(select(ProviderCallResultRecord).where(ProviderCallResultRecord.tenant_id == tenant_id)))
+    cancellation_requests = list(db.scalars(select(AgentRunCancellationRecord).where(AgentRunCancellationRecord.tenant_id == tenant_id)))
+    agent_jobs = list(db.scalars(select(AgentRunJobRecord).where(AgentRunJobRecord.tenant_id == tenant_id)))
     now_epoch = datetime.now(timezone.utc).timestamp()
     oldest_queued_age_seconds = max(
         (now_epoch - job.updated_at for job in agent_jobs if job.status == "queued"),
@@ -375,7 +389,7 @@ def telemetry(db=Depends(session)):
         "agent_jobs_global_concurrency_scope": (
             "postgresql_database" if db.get_bind().dialect.name == "postgresql" else "current_process"
         ),
-        "agent_jobs_queue_policy": "oldest_queued_first_then_run_id",
+        "agent_jobs_queue_policy": "tenant_round_robin_then_fifo_then_run_id",
         "total_tokens_used": total_tokens_used,
         "total_tokens_saved": total_tokens_saved,
         "total_fabric_ms_saved": round(total_fabric_ms_saved, 2),
@@ -389,12 +403,17 @@ def telemetry(db=Depends(session)):
 
 
 @router.get("/runs/{id}")
-def detail(id: str, db=Depends(session)):
-    r = db.get(DepartmentRun, id)
+def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read")), db=Depends(session)):
+    tenant_id = atlas_principal_tenant(reviewer)
+    r = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
     if not r:
         raise HTTPException(404, "Unknown run")
-    cancellation = db.get(AgentRunCancellationRecord, id)
-    agent_job = db.get(AgentRunJobRecord, id)
+    cancellation = db.scalar(select(AgentRunCancellationRecord).where(
+        AgentRunCancellationRecord.run_id == id, AgentRunCancellationRecord.tenant_id == tenant_id,
+    ))
+    agent_job = db.scalar(select(AgentRunJobRecord).where(
+        AgentRunJobRecord.run_id == id, AgentRunJobRecord.tenant_id == tenant_id,
+    ))
     events = r.events or []
     fabric_ms_saved = round(
         sum(
@@ -407,7 +426,9 @@ def detail(id: str, db=Depends(session)):
     flywheel_alerts = [e for e in events if e.get("event_type") == "flywheel_alert"]
     watchlist_audits = [e for e in events if e.get("event_type") == "watchlist_audit"]
     platform_contracts = list(db.scalars(
-        select(PlatformContractRecord).where(PlatformContractRecord.run_id == id).order_by(PlatformContractRecord.created_at, PlatformContractRecord.id)
+        select(PlatformContractRecord).where(
+            PlatformContractRecord.run_id == id, PlatformContractRecord.tenant_id == tenant_id,
+        ).order_by(PlatformContractRecord.created_at, PlatformContractRecord.id)
     ))
     contract_payloads = []
     for c in platform_contracts:
@@ -432,23 +453,37 @@ def detail(id: str, db=Depends(session)):
             "last_error": agent_job.last_error,
         } if agent_job else None),
         "platform_contracts": contract_payloads,
-        "nodes": [record(n) for n in nodes(db, id)],
+        "nodes": [record(n) for n in nodes(db, id, tenant_id)],
     }
 
 
 @router.post("/runs/{id}/cancel", status_code=202)
 def request_run_cancellation(id: str, request: Request, db=Depends(session)):
     configured_token = settings.agentos_operator_token
-    if not configured_token:
-        raise HTTPException(503, "AgentOS operator cancellation is not configured")
     authorization = request.headers.get("authorization", "")
+    if not configured_token and not authorization:
+        raise HTTPException(503, "AgentOS operator cancellation is not configured")
     scheme, _, supplied_token = authorization.partition(" ")
-    if scheme.lower() != "bearer" or not hmac.compare_digest(supplied_token, configured_token):
-        raise HTTPException(401, "Valid operator bearer token required")
-    run = db.get(DepartmentRun, id)
+    actor = None
+    if scheme.lower() == "bearer" and configured_token is not None and hmac.compare_digest(supplied_token, configured_token):
+        tenant_id = "legacy"
+        actor = "agentos_operator"
+    else:
+        if configured_token is not None and settings.allow_unauthenticated_reviewer_actions:
+            raise HTTPException(401, "Valid operator or tenant-bound reviewer bearer token required")
+        actor = authenticated_reviewer(authorization)
+        capabilities = atlas_principal_capabilities(actor)
+        if capabilities is None or "agent.cancel" not in capabilities:
+            if not configured_token:
+                raise HTTPException(503, "AgentOS operator cancellation is not configured")
+            raise HTTPException(403, "The authenticated principal lacks the required AgentOS capability")
+        tenant_id = atlas_principal_tenant(actor)
+    run = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
     if run is None:
         raise HTTPException(404, "Unknown run")
-    existing = db.get(AgentRunCancellationRecord, id)
+    existing = db.scalar(select(AgentRunCancellationRecord).where(
+        AgentRunCancellationRecord.run_id == id, AgentRunCancellationRecord.tenant_id == tenant_id,
+    ))
     if existing is not None:
         return {
             "cancel_requested": True,
@@ -457,14 +492,16 @@ def request_run_cancellation(id: str, request: Request, db=Depends(session)):
         }
     if run.status != "running":
         raise HTTPException(409, f"Run is {run.status}; only running jobs can be cancelled")
-    cancellation = AgentRunCancellationRecord(run_id=id)
+    cancellation = AgentRunCancellationRecord(run_id=id, tenant_id=tenant_id)
     duplicate = False
     db.add(cancellation)
     try:
         db.commit()
     except IntegrityError:
         db.rollback()
-        existing = db.get(AgentRunCancellationRecord, id)
+        existing = db.scalar(select(AgentRunCancellationRecord).where(
+            AgentRunCancellationRecord.run_id == id, AgentRunCancellationRecord.tenant_id == tenant_id,
+        ))
         if existing is None:
             raise HTTPException(409, "Concurrent cancellation request conflict")
         cancellation = existing
@@ -478,8 +515,12 @@ def request_run_cancellation(id: str, request: Request, db=Depends(session)):
 
 
 @router.post("/runs/{id}/replay", status_code=201)
-def replay_plan_review(id: str, tasks: BackgroundTasks, db=Depends(session)):
-    original = db.get(DepartmentRun, id)
+def replay_plan_review(
+    id: str, tasks: BackgroundTasks,
+    reviewer: str = Depends(require_atlas_capability("agent.run")), db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    original = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
     if not original:
         raise HTTPException(404, "Unknown run")
     if original.blueprint_id != "roofline-plan-review":
@@ -511,6 +552,7 @@ def replay_plan_review(id: str, tasks: BackgroundTasks, db=Depends(session)):
         ),
         tasks,
         db,
+        reviewer=reviewer,
     )
     replayed = db.get(DepartmentRun, result["id"])
     replayed.events = [*(replayed.events or []), {
@@ -534,14 +576,19 @@ def approve(
     id: str,
     node_id: str,
     tasks: BackgroundTasks,
-    reviewer: str = Depends(authenticated_reviewer),
+    reviewer: str = Depends(require_atlas_capability("agent.approve")),
     db=Depends(session),
 ):
     key = node_id if node_id.startswith(id + ":") else id + ":" + node_id
+    tenant_id = atlas_principal_tenant(reviewer)
+    run = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
+    if run is None:
+        raise HTTPException(404, "Unknown run")
     changed = db.execute(
         update(WorkNodeRecord)
         .where(
             WorkNodeRecord.run_id == id,
+            WorkNodeRecord.tenant_id == tenant_id,
             WorkNodeRecord.id == key,
             WorkNodeRecord.gate_type == "human",
             WorkNodeRecord.status == "verifying",
@@ -550,7 +597,7 @@ def approve(
     )
     if not changed.rowcount:
         raise HTTPException(409, "Gate is not awaiting approval")
-    r = db.get(DepartmentRun, id)
+    r = run
     r.status = "running"
     try:
         requeue_approved_run(db, id)
@@ -558,14 +605,15 @@ def approve(
         db.rollback()
         raise HTTPException(409, str(exc)) from exc
     event(db, r, db.get(WorkNodeRecord, key), "passed", f"Approved by authenticated reviewer {reviewer}")
-    tasks.add_task(execute_agent_job, id, Session)
+    tasks.add_task(execute_next_fair_agent_job, Session)
     return {"approved": True}
 
 
 @router.get("/runs/{id}/stream")
-async def stream(id: str, request: Request):
+async def stream(id: str, request: Request, reviewer: str = Depends(require_atlas_capability("agent.read"))):
+    tenant_id = atlas_principal_tenant(reviewer)
     with Session() as db:
-        if not db.get(DepartmentRun, id):
+        if not db.scalar(select(DepartmentRun.id).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id)):
             raise HTTPException(404, "Unknown run")
     try:
         cursor = max(0, int(request.headers.get("last-event-id", "0")))
@@ -576,7 +624,7 @@ async def stream(id: str, request: Request):
         nonlocal cursor
         while not await request.is_disconnected():
             with Session() as db:
-                r = db.get(DepartmentRun, id)
+                r = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
                 batch = r.events[cursor:]
                 status = r.status
             for entry in batch:

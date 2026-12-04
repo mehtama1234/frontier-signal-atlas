@@ -13,7 +13,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from ..db.models import DepartmentRun, WatchlistObservationRecord
 from ..db.session import Base, session
 from ..services.outcome_provenance import agent_verifier_origin_snapshot
-from ..services.reviewer_auth import authenticated_reviewer
+from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer
 from .decisions import DecisionRun, Label, Strict
 
 router = APIRouter(prefix="/decisions/extraction/runs")
@@ -69,7 +69,7 @@ def snapshot(row):
     return {**row.payload, "recorded_at": row.recorded_at, "reopen": row.reopen}
 
 
-def _resolve_origin(db, run: DecisionRun, origin: OutcomeOrigin | None) -> dict | None:
+def _resolve_origin(db, run: DecisionRun, origin: OutcomeOrigin | None, tenant_id: str) -> dict | None:
     if origin is None:
         return None
     if origin.kind == "decision_case":
@@ -82,7 +82,7 @@ def _resolve_origin(db, run: DecisionRun, origin: OutcomeOrigin | None) -> dict 
         material = {"kind": origin.kind, "id": origin.id, "case": case}
     elif origin.kind == "watchlist_observation":
         observation = db.get(WatchlistObservationRecord, origin.id)
-        if observation is None:
+        if observation is None or (observation.tenant_id is not None and observation.tenant_id != tenant_id):
             raise HTTPException(422, "origin_observation does not identify a stored watchlist observation")
         material = {
             "kind": origin.kind,
@@ -98,6 +98,8 @@ def _resolve_origin(db, run: DecisionRun, origin: OutcomeOrigin | None) -> dict 
     else:
         agent_run_id = origin.id.split(":node:", 1)[0].removeprefix("agent-run:")
         agent_run = db.get(DepartmentRun, agent_run_id)
+        if agent_run is not None and agent_run.tenant_id != tenant_id:
+            agent_run = None
         agent_events = agent_run.events or [] if agent_run is not None else []
         alert = next(
             (
@@ -174,7 +176,8 @@ def observe(run_id: str, body: Outcome, db, reviewer: str | None = None):
     reopens = body.condition_observed or (
         cap is not None and 100 * body.unsupported > cap * body.audited
     )
-    origin = _resolve_origin(db, run, body.origin_observation)
+    tenant_id = atlas_principal_tenant(reviewer) if reviewer else "legacy"
+    origin = _resolve_origin(db, run, body.origin_observation, tenant_id)
     if reopens and origin is None:
         raise HTTPException(422, "A reopened outcome must identify its originating observation")
     if reopens and body.additional_evidence_required is None:

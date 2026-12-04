@@ -101,10 +101,13 @@ quarantined as halted because their original request context cannot be
 verified. The lease and queue live in the application database. PostgreSQL workers hold a lockable coordinator slot for the full job, enforcing
 a shared-database limit across API processes. Set
 `AGENTOS_GLOBAL_CONCURRENCY_LIMIT` to an integer from 1 to 64; it defaults to
-1. SQLite applies the same configured cap within one process. The queue selects
-the oldest queued job first and uses run ID for stable ties. Telemetry reports
-the limit, scope, and policy. Broker-backed dispatch, fair scheduling across
-tenants, and safe live limit reductions remain open. In-flight HTTP cancellation remains open. Job contexts
+1. SQLite applies the same configured cap within one process. Dispatch rotates
+among eligible tenants in sorted round-robin order and selects each tenant's
+oldest queued job, using run ID for stable ties. PostgreSQL serializes scheduler
+cursor updates and lease claims through a state-row lock; SQLite uses a
+process-local selector lock. Telemetry reports the limit, scope, and policy.
+Broker-backed dispatch, tenant quotas, and safe live limit reductions remain
+open. In-flight HTTP cancellation remains open. Job contexts
 contain the caller-supplied input needed to resume and follow the database's
 access and retention controls.
 

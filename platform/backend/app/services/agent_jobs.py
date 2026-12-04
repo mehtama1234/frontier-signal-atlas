@@ -14,6 +14,7 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from ..db.models import (
     AgentJobCoordinatorRecord,
     AgentRunJobRecord,
+    AgentSchedulerStateRecord,
     DepartmentRun,
     ProviderCallAttemptRecord,
     WorkNodeRecord,
@@ -26,6 +27,7 @@ JOB_LEASE_SECONDS = 90
 QUEUED_RECOVERY_AGE_SECONDS = 2
 WORKER_POLL_SECONDS = 2
 _JOB_EXECUTION_SLOTS = threading.BoundedSemaphore(settings.agentos_global_concurrency_limit)
+_FAIR_SCHEDULER_LOCK = threading.Lock()
 
 
 def ensure_agent_job_coordinator_slots(engine) -> None:
@@ -45,6 +47,10 @@ def ensure_agent_job_coordinator_slots(engine) -> None:
                     index_elements=[AgentJobCoordinatorRecord.lock_id]
                 )
             )
+        state_insert = postgres_insert(AgentSchedulerStateRecord) if dialect == "postgresql" else sqlite_insert(AgentSchedulerStateRecord)
+        connection.execute(state_insert.values(id=1, last_tenant_id=None, updated_at=0.0).on_conflict_do_nothing(
+            index_elements=[AgentSchedulerStateRecord.id]
+        ))
 
 
 def _canonical_digest(value: object) -> str:
@@ -56,6 +62,7 @@ def enqueue_agent_job(db, run_id: str, execution_context: dict) -> AgentRunJobRe
     now = time.time()
     job = AgentRunJobRecord(
         run_id=run_id,
+        tenant_id=db.get(DepartmentRun, run_id).tenant_id,
         status="queued",
         execution_context_json=execution_context,
         context_sha256=_canonical_digest(execution_context),
@@ -143,48 +150,55 @@ def _halt_uncertain_provider_execution(session_factory, run_id: str) -> bool:
         return True
 
 
-def _execute_agent_job_with_lease(run_id: str, session_factory) -> bool:
+def _execute_agent_job_with_lease(run_id: str, session_factory, *, preclaimed: bool = False) -> bool:
     now = time.time()
     lease_until = now + JOB_LEASE_SECONDS
     with session_factory() as db:
-        eligible = or_(
-            AgentRunJobRecord.status == "queued",
-            and_(
-                AgentRunJobRecord.status == "running",
-                AgentRunJobRecord.lease_expires_at.is_not(None),
-                AgentRunJobRecord.lease_expires_at <= now,
-            ),
-        )
-        result = db.execute(
-            update(AgentRunJobRecord)
-            .where(AgentRunJobRecord.run_id == run_id, eligible)
-            .values(
-                status="running",
-                attempts=AgentRunJobRecord.attempts + 1,
-                lease_expires_at=lease_until,
-                updated_at=now,
-                last_error=None,
+        if not preclaimed:
+            eligible = or_(
+                AgentRunJobRecord.status == "queued",
+                and_(
+                    AgentRunJobRecord.status == "running",
+                    AgentRunJobRecord.lease_expires_at.is_not(None),
+                    AgentRunJobRecord.lease_expires_at <= now,
+                ),
             )
-        )
-        if not result.rowcount:
-            db.rollback()
-            return False
+            result = db.execute(
+                update(AgentRunJobRecord)
+                .where(AgentRunJobRecord.run_id == run_id, eligible)
+                .values(
+                    status="running",
+                    attempts=AgentRunJobRecord.attempts + 1,
+                    lease_expires_at=lease_until,
+                    updated_at=now,
+                    last_error=None,
+                )
+            )
+            if not result.rowcount:
+                db.rollback()
+                return False
         job = db.get(AgentRunJobRecord, run_id)
         run = db.get(DepartmentRun, run_id)
         if job is None or run is None:
+            db.rollback()
+            return False
+        if preclaimed and (job.status != "running" or job.lease_expires_at is None or job.lease_expires_at <= now):
             db.rollback()
             return False
         context = job.execution_context_json
         context_sha256 = job.context_sha256
         job_attempt = job.attempts
         blueprint_id = run.blueprint_id
-        _append_run_event(run, {
-            "event_type": "agent_job_claimed",
-            "job_attempt": job_attempt,
-            "lease_expires_at": lease_until,
-            "execution_context_sha256": context_sha256,
-        })
-        db.commit()
+        if not preclaimed:
+            _append_run_event(run, {
+                "event_type": "agent_job_claimed",
+                "job_attempt": job_attempt,
+                "lease_expires_at": lease_until,
+                "execution_context_sha256": context_sha256,
+            })
+            db.commit()
+        else:
+            db.rollback()
 
     try:
         if not isinstance(context, dict) or _canonical_digest(context) != context_sha256:
@@ -272,6 +286,105 @@ def execute_agent_job(run_id: str, session_factory) -> bool:
         _JOB_EXECUTION_SLOTS.release()
 
 
+def _claim_fair_queue_job(session_factory, *, queued_before: float | None = None) -> str | None:
+    """Atomically rotate tenants, keep FIFO within each tenant, and lease one job."""
+    now = time.time()
+    lease_until = now + JOB_LEASE_SECONDS
+    with session_factory() as db:
+        state_query = select(AgentSchedulerStateRecord).where(AgentSchedulerStateRecord.id == 1)
+        if db.get_bind().dialect.name == "postgresql":
+            state_query = state_query.with_for_update()
+        state = db.scalar(state_query)
+        if state is None:
+            raise RuntimeError("AgentOS fair scheduler state is not initialized")
+        eligible = or_(
+            and_(
+                AgentRunJobRecord.status == "queued",
+                True if queued_before is None else AgentRunJobRecord.updated_at <= queued_before,
+            ),
+            and_(
+                AgentRunJobRecord.status == "running",
+                AgentRunJobRecord.lease_expires_at.is_not(None),
+                AgentRunJobRecord.lease_expires_at <= now,
+            ),
+        )
+        jobs = list(db.execute(
+            select(AgentRunJobRecord, DepartmentRun.tenant_id)
+            .join(DepartmentRun, DepartmentRun.id == AgentRunJobRecord.run_id)
+            .where(eligible, AgentRunJobRecord.tenant_id == DepartmentRun.tenant_id)
+            .order_by(AgentRunJobRecord.updated_at, AgentRunJobRecord.run_id)
+        ))
+        if not jobs:
+            db.rollback()
+            return None
+        tenants = sorted({tenant_id for _job, tenant_id in jobs})
+        next_tenant = next(
+            (tenant for tenant in tenants if state.last_tenant_id is None or tenant > state.last_tenant_id),
+            tenants[0],
+        )
+        job = next(job for job, tenant_id in jobs if tenant_id == next_tenant)
+        run = db.get(DepartmentRun, job.run_id)
+        job.status = "running"
+        job.attempts += 1
+        job.lease_expires_at = lease_until
+        job.updated_at = now
+        job.last_error = None
+        state.last_tenant_id = next_tenant
+        state.updated_at = now
+        _append_run_event(run, {
+            "event_type": "agent_job_claimed",
+            "job_attempt": job.attempts,
+            "lease_expires_at": lease_until,
+            "execution_context_sha256": job.context_sha256,
+            "scheduler_policy": "tenant_round_robin_fifo_v1",
+        })
+        run_id = job.run_id
+        db.commit()
+        return run_id
+
+
+def execute_next_fair_agent_job(session_factory, *, queued_before: float | None = None) -> bool:
+    """Claim and execute one tenant-fair job under the shared concurrency gate."""
+    if not _JOB_EXECUTION_SLOTS.acquire(blocking=False):
+        return False
+    coordinator = None
+    claim_lock = None
+    try:
+        coordinator = session_factory()
+        dialect_name = coordinator.get_bind().dialect.name
+        if dialect_name == "sqlite":
+            claim_lock = _FAIR_SCHEDULER_LOCK
+        if dialect_name == "postgresql":
+            lock_row = coordinator.scalar(
+                select(AgentJobCoordinatorRecord.lock_id)
+                .where(AgentJobCoordinatorRecord.lock_id <= settings.agentos_global_concurrency_limit)
+                .order_by(AgentJobCoordinatorRecord.lock_id)
+                .limit(1)
+                .with_for_update(skip_locked=True)
+            )
+            if lock_row is None:
+                coordinator.rollback()
+                return False
+        else:
+            coordinator.close()
+            coordinator = None
+        if claim_lock is not None:
+            claim_lock.acquire()
+        try:
+            run_id = _claim_fair_queue_job(session_factory, queued_before=queued_before)
+        finally:
+            if claim_lock is not None:
+                claim_lock.release()
+        if run_id is None:
+            return False
+        return _execute_agent_job_with_lease(run_id, session_factory, preclaimed=True)
+    finally:
+        if coordinator is not None:
+            coordinator.rollback()
+            coordinator.close()
+        _JOB_EXECUTION_SLOTS.release()
+
+
 def requeue_approved_run(db, run_id: str) -> AgentRunJobRecord:
     job = db.get(AgentRunJobRecord, run_id)
     if job is None:
@@ -313,6 +426,8 @@ def compare_replay_runs(source_run_id: str, replay_run_id: str, input_sha256: st
         replay_run = db.get(DepartmentRun, replay_run_id)
         if source_run is None or replay_run is None:
             raise ValueError("replay comparison source or replay run is missing")
+        if source_run.tenant_id != replay_run.tenant_id:
+            raise ValueError("replay comparison source and replay run belong to different tenants")
         existing = next((
             event for event in (replay_run.events or [])
             if event.get("event_type") == "replay_comparison"
@@ -321,8 +436,8 @@ def compare_replay_runs(source_run_id: str, replay_run_id: str, input_sha256: st
         ), None)
         if existing:
             return
-        source_nodes = nodes(db, source_run_id)
-        replay_nodes = nodes(db, replay_run_id)
+        source_nodes = nodes(db, source_run_id, source_run.tenant_id)
+        replay_nodes = nodes(db, replay_run_id, replay_run.tenant_id)
         source_by_role = {node.role: node for node in source_nodes}
         replay_by_role = {node.role: node for node in replay_nodes}
 
@@ -382,24 +497,11 @@ async def recovery_worker(session_factory) -> None:
         try:
             now = time.time()
             queued_cutoff = now - QUEUED_RECOVERY_AGE_SECONDS
-            with session_factory() as db:
-                run_id = db.scalar(
-                    select(AgentRunJobRecord.run_id)
-                    .where(or_(
-                        and_(AgentRunJobRecord.status == "queued", AgentRunJobRecord.updated_at <= queued_cutoff),
-                        and_(
-                            AgentRunJobRecord.status == "running",
-                            AgentRunJobRecord.lease_expires_at.is_not(None),
-                            AgentRunJobRecord.lease_expires_at <= now,
-                        ),
-                    ))
-                    .order_by(AgentRunJobRecord.updated_at, AgentRunJobRecord.run_id)
-                    .limit(1)
-                )
-            if run_id:
-                processed = await asyncio.to_thread(execute_agent_job, run_id, session_factory)
-                if processed:
-                    continue
+            processed = await asyncio.to_thread(
+                execute_next_fair_agent_job, session_factory, queued_before=queued_cutoff
+            )
+            if processed:
+                continue
         except asyncio.CancelledError:
             raise
         except Exception:

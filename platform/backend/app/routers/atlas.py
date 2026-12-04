@@ -356,12 +356,17 @@ def list_recent_watchlist_observations(signal_id: str | None = None, reviewer: s
 
 
 def _verified_agent_run_link(
-    db, run_id: str, replay_run_id: str | None, meaning_review_id: str | None, signal: WatchlistSignal
+    db, run_id: str, replay_run_id: str | None, meaning_review_id: str | None, signal: WatchlistSignal,
+    tenant_id: str,
 ) -> dict:
-    run = db.get(DepartmentRun, run_id)
+    run = db.scalar(select(DepartmentRun).where(
+        DepartmentRun.id == run_id, DepartmentRun.tenant_id == tenant_id,
+    ))
     if not run or run.status != "completed" or run.blueprint_id != "roofline-plan-review":
         raise HTTPException(422, "AgentOS link requires a completed roofline-plan-review run")
-    nodes = list(db.scalars(select(WorkNodeRecord).where(WorkNodeRecord.run_id == run_id)))
+    nodes = list(db.scalars(select(WorkNodeRecord).where(
+        WorkNodeRecord.run_id == run_id, WorkNodeRecord.tenant_id == tenant_id,
+    )))
     summary = next((node.output_json for node in nodes if node.role == "record_plan_verification" and node.status == "passed"), None)
     if (
         not summary
@@ -420,7 +425,9 @@ def _verified_agent_run_link(
             raise HTTPException(409, "Meaning Review source SHA-256 changed after review")
         review_link = {"meaning_review_id": review.id, "source_sha256": source_sha256}
 
-    contracts = list(db.scalars(select(PlatformContractRecord).where(PlatformContractRecord.run_id == run_id)))
+    contracts = list(db.scalars(select(PlatformContractRecord).where(
+        PlatformContractRecord.run_id == run_id, PlatformContractRecord.tenant_id == tenant_id,
+    )))
     by_type = {contract.contract_type: contract for contract in contracts}
     execution = by_type.get("ExecutionPlan")
     receipt = by_type.get("DecisionReceipt")
@@ -441,7 +448,9 @@ def _verified_agent_run_link(
     replay_input_sha256 = None
     replay_comparison_sha256 = None
     if replay_run_id:
-        replay = db.get(DepartmentRun, replay_run_id)
+        replay = db.scalar(select(DepartmentRun).where(
+            DepartmentRun.id == replay_run_id, DepartmentRun.tenant_id == tenant_id,
+        ))
         if not replay or replay.status != "completed" or replay.blueprint_id != run.blueprint_id:
             raise HTTPException(422, "AgentOS replay link requires a completed replay of the source workflow")
         replay_events = replay.events or []
@@ -473,6 +482,7 @@ def _watchlist_evidence_class(source_url: str) -> str:
 
 @router.post("/watchlist/evaluate")
 def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    tenant_id = atlas_principal_tenant(reviewer)
     signal = db.get(WatchlistSignal, body.signal_id)
     if not signal:
         raise HTTPException(404, "Unknown signal")
@@ -481,11 +491,12 @@ def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenti
     if body.meaning_review_id and not body.agent_run_id:
         raise HTTPException(422, "agent_run_id is required when linking a reviewed source claim")
     run_link = _verified_agent_run_link(
-        db, body.agent_run_id, body.agent_replay_run_id, body.meaning_review_id, signal
+        db, body.agent_run_id, body.agent_replay_run_id, body.meaning_review_id, signal, tenant_id
     ) if body.agent_run_id else None
     previous_status = signal.status
     observation = WatchlistObservationRecord(
         id=f"obs-{uuid4().hex}",
+        tenant_id=tenant_id if run_link else None,
         signal_id=signal.id,
         proposed_status=body.status,
         observed_value=body.observed_value,
