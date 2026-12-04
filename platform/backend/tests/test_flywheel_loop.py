@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from app.db.models import WatchlistSignal
+from app.db.models import DepartmentRun, WatchlistSignal
 from app.routers.decisions import DecisionRun
 
 
@@ -118,10 +118,9 @@ def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, mon
     assert outcomes["observations"][0]["reopen"] is True
     assert outcomes["observations"][0]["origin_observation"] == alert["origin_observation"]
     assert outcomes["observations"][0]["additional_evidence_required"] == alert["additional_evidence_required"]
+    assert len(alert["origin_observation"]["sha256"]) == 64
 
-    resolved_origin = client.post(
-        f"/api/v1/decisions/extraction/runs/{dec_id}/outcomes",
-        json={
+    review_body = {
             "sample_id": str(uuid4()),
             "source": "AgentOS verifier receipt",
             "observer": "Reviewer",
@@ -135,7 +134,9 @@ def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, mon
             },
             "additional_evidence_required": "Run the verifier independently against the pinned artifact.",
             "note": "The verifier attempt remains unresolved pending independent evidence.",
-        },
+        }
+    resolved_origin = client.post(
+        f"/api/v1/decisions/extraction/runs/{dec_id}/outcomes", json=review_body
     )
     assert resolved_origin.status_code == 200, resolved_origin.text
     linked_outcomes = client.get(f"/api/v1/decisions/extraction/runs/{dec_id}/outcomes").json()
@@ -147,6 +148,22 @@ def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, mon
     assert resolved["reopen"] is True
     assert resolved["origin_observation"]["kind"] == "agent_verifier_event"
     assert len(resolved["origin_observation"]["sha256"]) == 64
+    assert resolved["origin_observation"]["sha256"] == alert["origin_observation"]["sha256"]
+
+    with client.sessions() as db:
+        agent_run = db.get(DepartmentRun, rid)
+        agent_run.events = [
+            {**event, "reason": "tampered after recording"}
+            if event.get("event_type") == "flywheel_alert"
+            else event
+            for event in agent_run.events
+        ]
+        db.commit()
+    review_body["sample_id"] = str(uuid4())
+    tampered = client.post(
+        f"/api/v1/decisions/extraction/runs/{dec_id}/outcomes", json=review_body
+    )
+    assert tampered.status_code == 409
 
 
 def test_agent_failure_does_not_attach_to_unrelated_latest_decision(client, monkeypatch):

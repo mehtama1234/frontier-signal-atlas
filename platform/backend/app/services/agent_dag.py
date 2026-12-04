@@ -26,6 +26,7 @@ from ..db.models import (
 from ..db.session import ROOT, Session
 from ..routers.decisions import DecisionRun
 from ..routers.outcomes import OutcomeRecord
+from ..services.outcome_provenance import agent_verifier_origin_snapshot
 from ..schemas.fabric import SpeculativeWorkload
 from ..services.atlas_service import record
 from ..services.fabric_router import speculative_simulate
@@ -509,6 +510,28 @@ def _emit_flywheel_alert(db, r, n, reason):
         "node_id": n.id,
         "attempt": n.retries,
     }
+    link = next(
+        (e for e in (r.events or []) if e.get("event_type") == "decision_run_link"),
+        None,
+    )
+    decision_run_id = link.get("decision_run_id") if link else None
+    decision_run = db.get(DecisionRun, decision_run_id) if decision_run_id else None
+    if decision_run is None or not decision_run.review:
+        decision_run_id = None
+    alert = {
+        "event_type": "flywheel_alert",
+        "node_id": n.id,
+        "role": n.role,
+        "gate_type": n.gate_type,
+        "status": "halted",
+        "reason": reason,
+        "decision_run_id": decision_run_id,
+        "origin_observation": origin_observation,
+        "additional_evidence_required": None,
+    }
+    if decision_run_id is not None:
+        origin_observation = agent_verifier_origin_snapshot(alert, decision_run_id)
+        alert["origin_observation"] = origin_observation
     additional_evidence_required = (
         "Provide the revision-pinned input and verifier artifact for this attempt, "
         "then show an independent passing verifier result before closing the reopening."
@@ -525,14 +548,7 @@ def _emit_flywheel_alert(db, r, n, reason):
         "origin_observation": origin_observation,
         "additional_evidence_required": additional_evidence_required,
     }
-    link = next(
-        (e for e in (r.events or []) if e.get("event_type") == "decision_run_link"),
-        None,
-    )
-    decision_run_id = link.get("decision_run_id") if link else None
-    decision_run = db.get(DecisionRun, decision_run_id) if decision_run_id else None
     if decision_run is not None and decision_run.review:
-        decision_run_id = decision_run.id
         existing = db.get(OutcomeRecord, (decision_run.id, sample_id))
         if existing is None:
             db.add(
@@ -544,22 +560,13 @@ def _emit_flywheel_alert(db, r, n, reason):
                     reopen=True,
                 )
             )
+    alert["additional_evidence_required"] = additional_evidence_required
+    alert["shadow_observation"] = observation
+    alert["tokens_used"] = r.total_tokens_used
+    alert["tokens_saved"] = r.tokens_saved_by_routing
     r.events = [
         *r.events,
-        {
-            "event_type": "flywheel_alert",
-            "node_id": n.id,
-            "role": n.role,
-            "gate_type": n.gate_type,
-            "status": "halted",
-            "reason": reason,
-            "decision_run_id": decision_run_id,
-            "origin_observation": origin_observation,
-            "additional_evidence_required": additional_evidence_required,
-            "shadow_observation": observation,
-            "tokens_used": r.total_tokens_used,
-            "tokens_saved": r.tokens_saved_by_routing,
-        },
+        alert,
     ]
     db.commit()
 

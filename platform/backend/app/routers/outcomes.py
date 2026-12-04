@@ -12,6 +12,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from ..db.models import DepartmentRun, WatchlistObservationRecord
 from ..db.session import Base, session
+from ..services.outcome_provenance import agent_verifier_origin_snapshot
 from .decisions import DecisionRun, Label, Strict
 
 router = APIRouter(prefix="/decisions/extraction/runs")
@@ -116,13 +117,22 @@ def _resolve_origin(db, run: DecisionRun, origin: OutcomeOrigin | None) -> dict 
                 422,
                 "origin_observation does not identify a verifier alert explicitly linked to this DecisionRun",
             )
-        material = {
-            "kind": origin.kind,
-            "id": origin.id,
-            "decision_run_id": run.id,
-            "agent_run_id": agent_run.id,
-            "alert": alert,
-        }
+        resolved = agent_verifier_origin_snapshot(alert, run.id)
+        original = next(
+            (
+                row
+                for row in db.scalars(
+                    select(OutcomeRecord).where(OutcomeRecord.run_id == run.id)
+                )
+                if (row.payload.get("origin_observation") or {}).get("id") == origin.id
+            ),
+            None,
+        )
+        if original is None:
+            raise HTTPException(422, "No stored DecisionOutcome matches this AgentOS verifier event")
+        if (original.payload.get("origin_observation") or {}).get("sha256") != resolved["sha256"]:
+            raise HTTPException(409, "AgentOS verifier evidence changed since the original outcome was recorded")
+        return resolved
     digest = hashlib.sha256(
         json.dumps(material, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     ).hexdigest()
