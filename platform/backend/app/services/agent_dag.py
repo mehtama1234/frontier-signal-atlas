@@ -670,13 +670,16 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
         with tempfile.TemporaryDirectory() as tmp:
             test = Path(tmp) / "test_contract.py"
             test.write_text(
-                prior["source"]
-                + "\ndef test_contract():\n    for x,y in "
+                "import unittest\n"
+                + prior["source"]
+                + "\nclass ContractTest(unittest.TestCase):\n"
+                + "    def test_contract(self):\n"
+                + "        for x,y in "
                 + repr(prior["examples"])
-                + ":\n        assert clamp(x) == y\n"
+                + ":\n            self.assertEqual(clamp(x), y)\n"
             )
             proc = subprocess.run(
-                [sys.executable, "-I", "-m", "pytest", "-q", str(test)],
+                [sys.executable, "-I", str(test)],
                 cwd=tmp,
                 capture_output=True,
                 timeout=120,
