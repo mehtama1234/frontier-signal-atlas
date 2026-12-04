@@ -1,6 +1,6 @@
 """Bind AgentOS execution records to tenants and add fair queue state.
 
-Revision ID: 0011_agentos_tenants_fair_dispatch
+Revision ID: 0011_agentos_tenant_fair
 Revises: 0010_atlas_tenant_isolation
 """
 from typing import Sequence, Union
@@ -8,7 +8,7 @@ from typing import Sequence, Union
 from alembic import op
 import sqlalchemy as sa
 
-revision: str = "0011_agentos_tenants_fair_dispatch"
+revision: str = "0011_agentos_tenant_fair"
 down_revision: Union[str, None] = "0010_atlas_tenant_isolation"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
