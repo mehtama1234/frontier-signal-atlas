@@ -29,6 +29,13 @@ class SpeculativeWorkload(BaseModel):
     precision: Literal["q4_k_m", "bf16", "fp8"] = "q4_k_m"
 
 
+class AgentOSBudgetPolicyRequest(BaseModel):
+    """Explicit operator policy; Fabric simulation values do not set these limits."""
+    workflow_ref: Literal["research-paper-to-mml"]
+    router_mode: Literal["llamacpp_http", "openai_compat"]
+    max_provider_calls_per_run: int = Field(ge=1, le=4)
+
+
 class ClusterPlanRequest(BaseModel):
     seq_len: int = Field(default=2048, ge=1, le=262144)
     batch_size: int = Field(default=8, ge=1, le=8192)
@@ -37,3 +44,4 @@ class ClusterPlanRequest(BaseModel):
     tpot_sla_ms: float = Field(default=50.0, gt=0)
     rl_rollout_fraction: float = Field(default=0.25, ge=0.0, le=1.0)
     reward_noise: float = Field(default=0.0, ge=0.0, le=1.0)
+    agent_os_budget_policy: AgentOSBudgetPolicyRequest | None = None

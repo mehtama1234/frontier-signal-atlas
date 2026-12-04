@@ -6,6 +6,8 @@ from datetime import datetime, timezone
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
+from jsonschema.exceptions import ValidationError as JSONSchemaValidationError
+from pydantic import ValidationError as PydanticValidationError
 from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sse_starlette.sse import EventSourceResponse
@@ -21,6 +23,7 @@ from ..db.models import (
 from ..config import settings
 from ..db.session import Session, session
 from ..schemas.agents import Launch
+from ..schemas.fabric import ClusterPlanRequest
 from ..services.agent_dag import (
     PLANS,
     _canonical_digest,
@@ -145,8 +148,42 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         if not linked_decision.review:
             raise HTTPException(409, "A signed DecisionRun review is required before linking outcomes")
     external_provider_mode = w.router_mode in {"llamacpp_http", "openai_compat"}
+    fabric_budget_contract = None
+    fabric_budget_sha256 = None
+    provider_budget_provenance = None
     if w.max_provider_calls_per_run is not None and not external_provider_mode:
         raise HTTPException(422, "max_provider_calls_per_run only applies to external provider runs")
+    if w.fabric_agent_budget is not None:
+        if not external_provider_mode:
+            raise HTTPException(422, "fabric_agent_budget only applies to external provider runs")
+        if w.max_provider_calls_per_run is not None:
+            raise HTTPException(422, "Choose either fabric_agent_budget or max_provider_calls_per_run")
+        if not isinstance(w.fabric_agent_budget, dict) or set(w.fabric_agent_budget) != {"contract", "sha256"}:
+            raise HTTPException(422, "fabric_agent_budget must contain a contract and sha256")
+        fabric_budget_contract = w.fabric_agent_budget["contract"]
+        fabric_budget_sha256 = w.fabric_agent_budget["sha256"]
+        try:
+            _validate_platform_contract(fabric_budget_contract)
+            supplied_digest = _canonical_digest(fabric_budget_contract)
+            plan_request = ClusterPlanRequest.model_validate(fabric_budget_contract["plan_request"])
+            observed_plan_digest = _canonical_digest(plan_request.model_dump(mode="json", exclude_none=True))
+        except (JSONSchemaValidationError, PydanticValidationError, KeyError, TypeError, ValueError) as exc:
+            raise HTTPException(422, "fabric_agent_budget contract or plan request is invalid") from exc
+        policy = plan_request.agent_os_budget_policy
+        if (
+            supplied_digest != fabric_budget_sha256
+            or observed_plan_digest != fabric_budget_contract["plan_request_sha256"]
+            or policy is None
+            or policy.workflow_ref != w.blueprint_id
+            or policy.router_mode != w.router_mode
+            or policy.max_provider_calls_per_run != fabric_budget_contract["provider_calls"]["value"]
+        ):
+            raise HTTPException(422, "fabric_agent_budget digest, policy, or run settings do not match")
+        provider_budget_provenance = "fabric_operator_policy"
+    elif external_provider_mode:
+        provider_budget_provenance = (
+            "caller_supplied" if w.max_provider_calls_per_run is not None else "workflow_policy_default"
+        )
     if external_provider_mode:
         if w.blueprint_id != "research-paper-to-mml" or not w.source_text:
             raise HTTPException(422, "External model routing requires explicit source_text on research-paper-to-mml")
@@ -190,10 +227,14 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             "budget_mode": "deterministic_local_verifiers",
         }]
     elif external_provider_mode:
-        max_provider_calls_per_run = w.max_provider_calls_per_run or MAX_PROVIDER_CALLS_PER_RUN
+        max_provider_calls_per_run = (
+            fabric_budget_contract["provider_calls"]["value"]
+            if fabric_budget_contract is not None
+            else w.max_provider_calls_per_run or MAX_PROVIDER_CALLS_PER_RUN
+        )
         provider_budget_contract = {
             "contract_type": "AgentProviderBudget",
-            "contract_version": "1.0.0",
+            "contract_version": "1.1.0" if fabric_budget_contract is not None else "1.0.0",
             "id": f"agentos:provider-budget:{id}",
             "created_at": created_at.isoformat(),
             "producer": {
@@ -211,7 +252,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
                 "unit": "calls",
                 "scope": "per_run",
                 "classification": "hard_ceiling",
-                "provenance": "caller_supplied" if w.max_provider_calls_per_run is not None else "workflow_policy_default",
+                "provenance": provider_budget_provenance,
                 "enforcement_point": "before_provider_call",
             },
             "request_limits": {
@@ -224,6 +265,15 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             },
             "unbounded_resources": ["provider_tokens", "total_run_wall_time", "spend"],
         }
+        if fabric_budget_contract is not None:
+            provider_budget_contract["extensions"] = {
+                "fabricos": {
+                    "source_contract": fabric_budget_contract,
+                    "source_sha256": fabric_budget_sha256,
+                    "verification": "schema_and_plan_request_hash_checked",
+                    "authenticity": "unsigned_caller_transported",
+                }
+            }
         _validate_platform_contract(provider_budget_contract)
         provider_budget_sha256 = _canonical_digest(provider_budget_contract)
         run.events = [{
@@ -231,6 +281,9 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             "policy_version": "research-paper-to-mml.external-provider.v1",
             "contract_ref": provider_budget_contract["id"],
             "contract_sha256": provider_budget_sha256,
+            "budget_source": provider_budget_provenance,
+            "fabric_budget_ref": fabric_budget_contract["id"] if fabric_budget_contract else None,
+            "fabric_budget_sha256": fabric_budget_sha256,
             "budget": {
                 "max_source_bytes": MAX_EXTERNAL_SOURCE_BYTES,
                 "max_prompt_chars": MAX_EXTERNAL_PROMPT_CHARS,
@@ -242,7 +295,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
                     "unit": "calls",
                     "scope": "per_run",
                     "classification": "hard_ceiling",
-                    "provenance": "caller_supplied" if w.max_provider_calls_per_run is not None else "workflow_policy_default",
+                    "provenance": provider_budget_provenance,
                     "enforcement_point": "before_provider_call",
                 },
                 "max_extraction_attempts_per_run": 2,

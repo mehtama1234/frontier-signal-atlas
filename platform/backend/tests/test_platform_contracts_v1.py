@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -19,10 +20,31 @@ def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> Non
     fixtures = sorted((CONTRACTS / "examples").glob("*.json"))
     documents = [json.loads(path.read_text(encoding="utf-8")) for path in fixtures]
     assert {document["contract_type"] for document in documents} == {
-        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "AgentProviderBudget"
+        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget"
     }
     for document in documents:
         VALIDATOR.validate(document)
+
+
+def test_fabric_agent_budget_pins_explicit_policy_without_promoting_estimates() -> None:
+    budget = json.loads((CONTRACTS / "examples" / "fabric-agent-budget.json").read_text())
+    request = json.dumps(budget["plan_request"], sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    assert hashlib.sha256(request.encode("utf-8")).hexdigest() == budget["plan_request_sha256"]
+    assert budget["derived_from_simulation"] is False
+    assert budget["provider_calls"]["classification"] == "hard_ceiling"
+    assert budget["provider_calls"]["provenance"] == "operator_supplied_policy"
+    assert set(budget["unbounded_resources"]) == {"provider_tokens", "total_run_wall_time", "spend"}
+    legacy_version = copy.deepcopy(budget)
+    legacy_version["contract_version"] = "1.0.0"
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(legacy_version)
+
+    agent_budget = json.loads((CONTRACTS / "examples" / "agent-provider-budget.json").read_text())
+    agent_budget["provider_calls"]["provenance"] = "fabric_operator_policy"
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(agent_budget)
+    agent_budget["contract_version"] = "1.1.0"
+    VALIDATOR.validate(agent_budget)
 
 
 def test_unreviewed_claim_cannot_be_promoted_by_contract_payload() -> None:

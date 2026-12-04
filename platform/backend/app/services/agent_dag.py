@@ -1,6 +1,5 @@
 import ast
 import json
-import os
 from datetime import datetime, timezone
 from functools import lru_cache
 import hashlib
@@ -43,6 +42,7 @@ from ..services.model_router import (
     ProviderCallBudgetExceeded,
 )
 from ..services.phase_reference import _survival_rate
+from ..services.provenance import producer_revision as _producer_revision
 
 PLANS = {
     "research-paper-to-mml": [
@@ -90,35 +90,6 @@ def _validate_platform_contract(value: dict) -> None:
 def _canonical_digest(value: dict) -> str:
     canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-
-
-def _producer_revision() -> str:
-    """Return a pinned build commit, or explicitly mark local/unknown provenance."""
-    configured = os.environ.get("ATLASOS_BUILD_REVISION", "").strip().lower()
-    if len(configured) in {40, 64} and all(char in "0123456789abcdef" for char in configured):
-        return configured
-    try:
-        revision = subprocess.run(
-            ["git", "rev-parse", "--verify", "HEAD^{commit}"],
-            cwd=Path(__file__).resolve().parents[4],
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=2,
-        ).stdout.strip().lower()
-        if len(revision) not in {40, 64} or any(char not in "0123456789abcdef" for char in revision):
-            return "unknown"
-        dirty = subprocess.run(
-            ["git", "status", "--porcelain", "--untracked-files=all"],
-            cwd=Path(__file__).resolve().parents[4],
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=2,
-        ).stdout.strip()
-        return f"worktree:{revision}" if dirty else revision
-    except (OSError, subprocess.SubprocessError):
-        return "unknown"
 
 
 def _record_plan_review_contracts(db, run, run_nodes):
@@ -684,9 +655,18 @@ def advance(
                     "event_type": "provider_call_attempt",
                     "attempt": provider_calls_used,
                     "budget": provider_budget,
-                    "budget_mode": "bounded_explicit_source_only",
+                    "budget_mode": (
+                        "bounded_explicit_source_with_fabric_operator_policy"
+                        if budget_event.get("budget_source") == "fabric_operator_policy"
+                        else "bounded_explicit_source_only"
+                    ),
                     "attempt_record_id": attempt_id,
                     "budget_contract_sha256": provider_budget_sha256,
+                    "budget_source": budget_event.get(
+                        "budget_source", provider_budget_contract["provider_calls"]["provenance"]
+                    ),
+                    "fabric_budget_ref": budget_event.get("fabric_budget_ref"),
+                    "fabric_budget_sha256": budget_event.get("fabric_budget_sha256"),
                 },
             ]
             try:
@@ -718,6 +698,11 @@ def advance(
                     "duration_source": "client_monotonic_clock",
                     "status": status,
                     "attempt_record_id": attempt.id,
+                    "budget_source": budget_event.get(
+                        "budget_source", provider_budget_contract["provider_calls"]["provenance"]
+                    ),
+                    "fabric_budget_ref": budget_event.get("fabric_budget_ref"),
+                    "fabric_budget_sha256": budget_event.get("fabric_budget_sha256"),
                 },
             ]
             try:

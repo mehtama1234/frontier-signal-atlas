@@ -353,6 +353,80 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
     assert telemetry["provider_call_elapsed_seconds"] == 0.001
 
 
+def test_fabric_budget_offer_is_validated_persisted_and_enforced_by_agentos(client, monkeypatch):
+    from app.services import agent_dag
+
+    pinned_fabric_revision = "c" * 40
+    monkeypatch.setenv("ATLASOS_BUILD_REVISION", pinned_fabric_revision)
+
+    class FakeRouter:
+        def route_extraction(self, **kwargs):
+            kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
+            return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
+    planned = client.post("/api/v1/fabric/plan", json={
+        "agent_os_budget_policy": {
+            "workflow_ref": "research-paper-to-mml",
+            "router_mode": "openai_compat",
+            "max_provider_calls_per_run": 1,
+        },
+    })
+    offer = planned.json()["agent_os_budget"]
+    assert offer["contract"]["producer"]["revision"] == pinned_fabric_revision
+    tampered = copy.deepcopy(offer)
+    tampered["contract"]["provider_calls"]["value"] = 2
+    tampered["sha256"] = hashlib.sha256(
+        json.dumps(tampered["contract"], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    ).hexdigest()
+    rejected = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.", "fabric_agent_budget": tampered,
+    })
+    assert rejected.status_code == 422
+
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.", "fabric_agent_budget": offer,
+    })
+    assert response.status_code == 201
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    budget_event = next(event for event in run["events"] if event.get("event_type") == "budget_configured")
+    assert budget_event["budget_source"] == "fabric_operator_policy"
+    assert budget_event["fabric_budget_ref"] == offer["contract"]["id"]
+    assert budget_event["fabric_budget_sha256"] == offer["sha256"]
+    assert budget_event["budget"]["provider_call_budget"]["value"] == 1
+    assert budget_event["budget"]["provider_call_budget"]["provenance"] == "fabric_operator_policy"
+    provider_budget = next(item for item in run["platform_contracts"] if item["contract_type"] == "AgentProviderBudget")
+    fabric_source = provider_budget["contract"]["extensions"]["fabricos"]
+    assert fabric_source["source_contract"] == offer["contract"]
+    assert fabric_source["source_sha256"] == offer["sha256"]
+    assert fabric_source["authenticity"] == "unsigned_caller_transported"
+    attempts = [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"]
+    assert len(attempts) == 1 and attempts[0]["budget"] == 1
+    assert attempts[0]["budget_source"] == "fabric_operator_policy"
+    assert attempts[0]["fabric_budget_ref"] == offer["contract"]["id"]
+    assert attempts[0]["fabric_budget_sha256"] == offer["sha256"]
+
+    class ExhaustingRouter:
+        def route_extraction(self, **kwargs):
+            kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
+            kwargs["before_provider_call"]()
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", ExhaustingRouter)
+    exhausted = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.", "fabric_agent_budget": offer,
+    })
+    assert exhausted.status_code == 201
+    exhausted_run = client.get(f"/api/v1/departments/runs/{exhausted.json()['id']}").json()
+    exhausted_attempts = [event for event in exhausted_run["events"] if event.get("event_type") == "provider_call_attempt"]
+    assert exhausted_run["status"] == "halted"
+    assert len(exhausted_attempts) == 1 and exhausted_attempts[0]["budget"] == 1
+
+
 def test_external_provider_run_labels_default_budget_provenance(client, monkeypatch):
     from app.services import agent_dag
 

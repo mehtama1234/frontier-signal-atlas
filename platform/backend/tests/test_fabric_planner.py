@@ -1,3 +1,6 @@
+import hashlib
+import json
+
 import pytest
 
 
@@ -137,3 +140,26 @@ def test_fabric_plan_agent_os_context_is_estimate_not_enforced_budget(client):
     assert client.post(url, json={"batch_size": 0}).status_code == 422
     assert client.post(url, json={"ttft_sla_ms": 0}).status_code == 422
     assert client.post(url, json={"rl_rollout_fraction": 1.5}).status_code == 422
+
+
+def test_fabric_agent_budget_is_explicit_policy_and_hash_pinned(client):
+    response = client.post("/api/v1/fabric/plan", json={
+        "agent_os_budget_policy": {
+            "workflow_ref": "research-paper-to-mml",
+            "router_mode": "openai_compat",
+            "max_provider_calls_per_run": 1,
+        },
+    })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["agent_os_planning_context"]["enforceable"] is False
+    offer = result["agent_os_budget"]
+    contract = offer["contract"]
+    canonical_contract = json.dumps(contract, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    canonical_request = json.dumps(contract["plan_request"], sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    assert hashlib.sha256(canonical_contract.encode()).hexdigest() == offer["sha256"]
+    assert hashlib.sha256(canonical_request.encode()).hexdigest() == contract["plan_request_sha256"]
+    assert contract["provider_calls"]["value"] == 1
+    assert contract["provider_calls"]["provenance"] == "operator_supplied_policy"
+    assert contract["derived_from_simulation"] is False
+    assert set(contract["unbounded_resources"]) == {"provider_tokens", "total_run_wall_time", "spend"}
