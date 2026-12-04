@@ -1,0 +1,28 @@
+# Signal-Desk backend database migrations
+
+The API applies Alembic migrations at startup. Fresh databases are upgraded to
+the current revision before repository seed data is loaded. A database that has
+tables but no `alembic_version` is rejected at startup; the application does not
+guess whether an unknown schema is safe to upgrade.
+
+## Existing local database
+
+Back up the database first. From `platform/backend`, with `DATABASE_URL` set to
+the intended database, run:
+
+```sh
+python -m app.db.migrations stamp-existing
+```
+
+The command verifies that the existing table and column names match the frozen
+baseline, stamps revision `52064225bfd4`, then applies later migrations. It
+preserves existing rows. If verification fails, do not manually stamp; reconcile
+the schema or prepare a reviewed migration first.
+
+## Authoring migrations
+
+Add a new revision under `alembic/versions/`, inspect generated operations, and
+test both a fresh upgrade and an upgrade from the prior revision. Treat released
+revisions as immutable. SQLite is used for local/test operation; production
+PostgreSQL migration and backup/restore procedures still need deployment-lane
+validation.

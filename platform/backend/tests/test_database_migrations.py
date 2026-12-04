@@ -1,0 +1,49 @@
+from sqlalchemy import create_engine, inspect, text
+from app.db.migrations import NEW_TABLES, stamp_existing_baseline, upgrade_database
+from app.db.models import Base
+
+
+def _engine(path):
+    return create_engine("sqlite:///" + str(path), connect_args={"check_same_thread": False})
+
+
+def test_fresh_database_upgrade_is_complete_and_idempotent(tmp_path):
+    engine = _engine(tmp_path / "fresh.db")
+    try:
+        upgrade_database(engine)
+        upgrade_database(engine)
+        tables = set(inspect(engine).get_table_names())
+        assert "alembic_version" in tables
+        assert NEW_TABLES <= tables
+        assert set(Base.metadata.tables) <= tables
+    finally:
+        engine.dispose()
+
+
+def test_existing_baseline_is_verified_stamped_and_upgraded_without_losing_rows(tmp_path):
+    engine = _engine(tmp_path / "existing.db")
+    baseline_tables = [table for name, table in Base.metadata.tables.items() if name not in NEW_TABLES]
+    try:
+        Base.metadata.create_all(engine, tables=baseline_tables)
+        with engine.begin() as connection:
+            connection.execute(text("INSERT INTO repo_sources (id, title, repo_url, theme_count, lab_count, mml_count) VALUES ('kept', 'Kept row', 'https://example.invalid', 0, 0, 0)"))
+        stamp_existing_baseline(engine)
+        assert inspect(engine).has_table("provider_call_attempts")
+        with engine.connect() as connection:
+            assert connection.scalar(text("SELECT title FROM repo_sources WHERE id = 'kept'")) == "Kept row"
+    finally:
+        engine.dispose()
+
+
+def test_existing_baseline_refuses_a_column_mismatch(tmp_path):
+    engine = _engine(tmp_path / "mismatch.db")
+    try:
+        Base.metadata.create_all(engine, tables=[Base.metadata.tables["repo_sources"]])
+        try:
+            stamp_existing_baseline(engine)
+        except RuntimeError as exc:
+            assert "table set does not match baseline" in str(exc)
+        else:
+            raise AssertionError("partial legacy database was unexpectedly stamped")
+    finally:
+        engine.dispose()

@@ -7,7 +7,8 @@ from sqlalchemy.orm import sessionmaker
 
 from app import main
 from app.db.seed_from_repos import seed_all
-from app.db.session import ROOT, Base, session
+from app.db.migrations import upgrade_database
+from app.db.session import ROOT, session
 from app.routers import agents
 from app.services import agent_dag
 
@@ -16,7 +17,7 @@ from app.services import agent_dag
 def seeded_db(tmp_path_factory):
     path = tmp_path_factory.mktemp("catalog") / "seed.db"
     engine = create_engine("sqlite:///" + str(path))
-    Base.metadata.create_all(engine)
+    upgrade_database(engine)
     with sessionmaker(engine)() as db:
         seed_all(db, ROOT)
     engine.dispose()
