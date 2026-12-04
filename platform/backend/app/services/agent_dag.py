@@ -9,7 +9,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from uuid import NAMESPACE_URL, uuid5
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -19,6 +19,8 @@ from ..db.models import (
     DepartmentRun,
     LabDefinition,
     PlatformContractRecord,
+    ProviderCallAttemptRecord,
+    ProviderCallResultRecord,
     ThemeRecord,
     WatchlistSignal,
     WorkNodeRecord,
@@ -593,16 +595,43 @@ def advance(
             (event for event in (r.events or []) if event.get("event_type") == "budget_configured"),
             {},
         )
-        provider_budget = (
-            budget_event.get("budget", {}).get(
-                "max_provider_calls_per_run", MAX_PROVIDER_CALLS_PER_RUN
-            )
-            if external_provider_mode else None
-        )
-        provider_calls_used = sum(
-            1 for event in (r.events or [])
-            if event.get("event_type") == "provider_call_attempt"
-        )
+        provider_budget_contract = None
+        provider_budget_sha256 = None
+        provider_budget = None
+        provider_calls_used = 0
+        if external_provider_mode:
+            contract_row = db.get(PlatformContractRecord, f"agentos:provider-budget:{id}")
+            try:
+                if contract_row is None or contract_row.run_id != id or contract_row.contract_type != "AgentProviderBudget":
+                    raise ValueError("missing or mismatched persisted AgentProviderBudget contract")
+                provider_budget_contract = contract_row.contract_json
+                provider_budget_sha256 = _canonical_digest(provider_budget_contract)
+                if provider_budget_sha256 != contract_row.sha256:
+                    raise ValueError("persisted AgentProviderBudget digest mismatch")
+                _validate_platform_contract(provider_budget_contract)
+                if (
+                    provider_budget_contract.get("run_ref") != id
+                    or provider_budget_contract.get("workflow_ref") != r.blueprint_id
+                    or provider_budget_contract.get("router_mode") != router_mode
+                    or budget_event.get("contract_ref") != contract_row.id
+                    or budget_event.get("contract_sha256") != contract_row.sha256
+                    or budget_event.get("policy_version") != "research-paper-to-mml.external-provider.v1"
+                    or budget_event.get("budget", {}).get("provider_call_budget") != provider_budget_contract.get("provider_calls")
+                    or budget_event.get("budget", {}).get("max_provider_calls_per_run") != provider_budget_contract.get("provider_calls", {}).get("value")
+                ):
+                    raise ValueError("run configuration does not match persisted AgentProviderBudget contract")
+                provider_budget = int(provider_budget_contract["provider_calls"]["value"])
+            except Exception as exc:
+                r.status = "halted"
+                r.events = [
+                    *(r.events or []),
+                    {"event_type": "provider_budget_contract_invalid", "reason": str(exc)},
+                ]
+                db.commit()
+                return
+            provider_calls_used = len(list(db.scalars(
+                select(ProviderCallAttemptRecord).where(ProviderCallAttemptRecord.run_id == id)
+            )))
 
         def record_provider_call_attempt():
             nonlocal provider_calls_used
@@ -612,6 +641,13 @@ def advance(
                     provider_calls=0,
                 )
             provider_calls_used += 1
+            attempt_id = str(uuid4())
+            db.add(ProviderCallAttemptRecord(
+                id=attempt_id,
+                run_id=id,
+                budget_contract_sha256=provider_budget_sha256,
+                attempt_index=provider_calls_used,
+            ))
             r.events = [
                 *(r.events or []),
                 {
@@ -619,6 +655,8 @@ def advance(
                     "attempt": provider_calls_used,
                     "budget": provider_budget,
                     "budget_mode": "bounded_explicit_source_only",
+                    "attempt_record_id": attempt_id,
+                    "budget_contract_sha256": provider_budget_sha256,
                 },
             ]
             try:
@@ -628,6 +666,19 @@ def advance(
                 raise
 
         def record_provider_call_result(duration_seconds: float, status: str):
+            attempt = db.scalar(select(ProviderCallAttemptRecord).where(
+                ProviderCallAttemptRecord.run_id == id,
+                ProviderCallAttemptRecord.attempt_index == provider_calls_used,
+            ))
+            if attempt is None or attempt.budget_contract_sha256 != provider_budget_sha256:
+                raise ValueError("provider call result has no matching persisted attempt reservation")
+            db.add(ProviderCallResultRecord(
+                attempt_id=attempt.id,
+                run_id=id,
+                status=status,
+                duration_seconds=round(duration_seconds, 6),
+                duration_source="client_monotonic_clock",
+            ))
             r.events = [
                 *(r.events or []),
                 {
@@ -636,6 +687,7 @@ def advance(
                     "duration_seconds": round(duration_seconds, 6),
                     "duration_source": "client_monotonic_clock",
                     "status": status,
+                    "attempt_record_id": attempt.id,
                 },
             ]
             try:

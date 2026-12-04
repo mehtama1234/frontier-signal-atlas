@@ -327,13 +327,20 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
         "provenance": "caller_supplied",
         "enforcement_point": "before_provider_call",
     }
+    provider_budget_records = [record for record in run["platform_contracts"] if record["contract_type"] == "AgentProviderBudget"]
+    assert len(provider_budget_records) == 1
+    provider_budget_record = provider_budget_records[0]
+    assert provider_budget_record["contract"]["provider_calls"] == budget["provider_call_budget"]
+    assert provider_budget_record["sha256"] == hashlib.sha256(
+        json.dumps(provider_budget_record["contract"], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    ).hexdigest()
     assert run["nodes"][1]["output_json"]["extraction"]["provider_calls"] == 1
-    assert [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"] == [{
-        "event_type": "provider_call_attempt",
-        "attempt": 1,
-        "budget": 1,
-        "budget_mode": "bounded_explicit_source_only",
-    }]
+    attempt_events = [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"]
+    assert len(attempt_events) == 1
+    assert attempt_events[0]["attempt"] == 1
+    assert attempt_events[0]["budget"] == 1
+    assert attempt_events[0]["budget_mode"] == "bounded_explicit_source_only"
+    assert attempt_events[0]["budget_contract_sha256"] == provider_budget_record["sha256"]
     completion = next(event for event in run["events"] if event.get("event_type") == "provider_call_completed")
     assert completion["attempt"] == 1
     assert completion["duration_seconds"] == 0.001
@@ -368,7 +375,55 @@ def test_external_provider_run_labels_default_budget_provenance(client, monkeypa
     assert budget_event["budget"]["provider_call_budget"]["provenance"] == "workflow_policy_default"
 
 
+def test_external_provider_execution_rejects_tampered_budget_contract(client, monkeypatch):
+    from sqlalchemy import update
+
+    from app.db.models import DepartmentRun, PlatformContractRecord, ProviderCallAttemptRecord
+    from app.services import agent_dag
+
+    calls = []
+
+    class FakeRouter:
+        def route_extraction(self, **kwargs):
+            calls.append(1)
+            kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
+            return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml",
+        "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.",
+    })
+    assert response.status_code == 201
+    run_id = response.json()["id"]
+    contract_id = f"agentos:provider-budget:{run_id}"
+    with client.sessions() as db:
+        row = db.get(PlatformContractRecord, contract_id)
+        contract = copy.deepcopy(row.contract_json)
+        contract["provider_calls"]["value"] = 1
+        db.execute(update(PlatformContractRecord).where(
+            PlatformContractRecord.id == contract_id
+        ).values(contract_json=contract))
+        db.commit()
+        attempts_before = db.query(ProviderCallAttemptRecord).filter_by(run_id=run_id).count()
+    assert attempts_before == 1 and len(calls) == 1
+
+    agent_dag.advance(
+        run_id,
+        source_text="A short operator-supplied source paragraph.",
+        router_mode="openai_compat",
+    )
+    with client.sessions() as db:
+        state = db.get(DepartmentRun, run_id)
+        assert state.status == "halted"
+        assert state.events[-1]["event_type"] == "provider_budget_contract_invalid"
+    assert len(calls) == 1
+
+
 def test_external_provider_run_halts_when_operator_budget_is_exhausted(client, monkeypatch):
+    from app.db.models import ProviderCallAttemptRecord, ProviderCallResultRecord
     from app.services import agent_dag
 
     class ExhaustingRouter:
@@ -390,6 +445,11 @@ def test_external_provider_run_halts_when_operator_budget_is_exhausted(client, m
     assert run["nodes"][1]["retries"] == 0
     attempts = [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"]
     assert len(attempts) == 1 and attempts[0]["budget"] == 1
+    with client.sessions() as db:
+        attempt_rows = db.query(ProviderCallAttemptRecord).filter_by(run_id=run["id"]).all()
+        result_rows = db.query(ProviderCallResultRecord).filter_by(run_id=run["id"]).all()
+        assert len(attempt_rows) == 1 and len(result_rows) == 1
+        assert result_rows[0].attempt_id == attempt_rows[0].id
     assert "budget exhausted" in run["nodes"][1]["gate_log"].lower()
 
 

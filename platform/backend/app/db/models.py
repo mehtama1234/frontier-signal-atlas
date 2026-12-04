@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, ForeignKey, Text, event
+from sqlalchemy import JSON, Float, ForeignKey, Text, UniqueConstraint, event
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .session import Base
@@ -123,6 +123,48 @@ class PlatformContractRecord(Base):
     sha256: Mapped[str]
     contract_json: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+class ProviderCallAttemptRecord(Base):
+    """Immutable reservation for one provider call, committed before network I/O."""
+    __tablename__ = "provider_call_attempts"
+    __table_args__ = (UniqueConstraint("run_id", "attempt_index", name="uq_provider_attempt_run_index"),)
+    id: Mapped[str] = mapped_column(primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
+    budget_contract_sha256: Mapped[str]
+    attempt_index: Mapped[int]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(ProviderCallAttemptRecord, "before_update")
+def _reject_provider_call_attempt_update(_mapper, _connection, _target):
+    raise ValueError("Provider call attempt reservations are append-only")
+
+
+@event.listens_for(ProviderCallAttemptRecord, "before_delete")
+def _reject_provider_call_attempt_delete(_mapper, _connection, _target):
+    raise ValueError("Provider call attempt reservations are append-only")
+
+
+class ProviderCallResultRecord(Base):
+    """Immutable measured outcome for a reserved provider call."""
+    __tablename__ = "provider_call_results"
+    attempt_id: Mapped[str] = mapped_column(ForeignKey("provider_call_attempts.id"), primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
+    status: Mapped[str]
+    duration_seconds: Mapped[float] = mapped_column(Float)
+    duration_source: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(ProviderCallResultRecord, "before_update")
+def _reject_provider_call_result_update(_mapper, _connection, _target):
+    raise ValueError("Provider call results are append-only")
+
+
+@event.listens_for(ProviderCallResultRecord, "before_delete")
+def _reject_provider_call_result_delete(_mapper, _connection, _target):
+    raise ValueError("Provider call results are append-only")
 
 
 @event.listens_for(PlatformContractRecord, "before_update")

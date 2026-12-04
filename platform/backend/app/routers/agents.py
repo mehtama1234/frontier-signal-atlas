@@ -1,6 +1,7 @@
 import asyncio
 import hashlib
 import json
+from datetime import datetime, timezone
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
@@ -10,11 +11,21 @@ from sse_starlette.sse import EventSourceResponse
 from ..db.models import (
     DepartmentRun,
     PlatformContractRecord,
+    ProviderCallAttemptRecord,
+    ProviderCallResultRecord,
     WorkNodeRecord,
 )
 from ..db.session import Session, session
 from ..schemas.agents import Launch
-from ..services.agent_dag import PLANS, advance, event, nodes
+from ..services.agent_dag import (
+    PLANS,
+    _canonical_digest,
+    _producer_revision,
+    _validate_platform_contract,
+    advance,
+    event,
+    nodes,
+)
 from ..services.atlas_service import record
 from ..services.model_router import (
     EXTRACTION_QUESTION,
@@ -158,7 +169,10 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
     elif w.input_contract is not None or w.max_verifier_steps is not None:
         raise HTTPException(422, "input_contract and max_verifier_steps are only supported by roofline-plan-review")
     id = str(uuid4())
-    run = DepartmentRun(id=id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running")
+    created_at = datetime.now(timezone.utc)
+    run = DepartmentRun(id=id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running", created_at=created_at)
+    provider_budget_contract = None
+    provider_budget_sha256 = None
     if w.blueprint_id == "roofline-plan-review":
         run.events = [{
             "event_type": "budget_configured",
@@ -173,9 +187,46 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         }]
     elif external_provider_mode:
         max_provider_calls_per_run = w.max_provider_calls_per_run or MAX_PROVIDER_CALLS_PER_RUN
+        provider_budget_contract = {
+            "contract_type": "AgentProviderBudget",
+            "contract_version": "1.0.0",
+            "id": f"agentos:provider-budget:{id}",
+            "created_at": created_at.isoformat(),
+            "producer": {
+                "system": "agentos",
+                "version": "1.0.0",
+                "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+                "revision": _producer_revision(),
+            },
+            "run_ref": id,
+            "workflow_ref": w.blueprint_id,
+            "router_mode": w.router_mode,
+            "provider_calls": {
+                "resource": "provider_calls",
+                "value": max_provider_calls_per_run,
+                "unit": "calls",
+                "scope": "per_run",
+                "classification": "hard_ceiling",
+                "provenance": "caller_supplied" if w.max_provider_calls_per_run is not None else "workflow_policy_default",
+                "enforcement_point": "before_provider_call",
+            },
+            "request_limits": {
+                "source_bytes": MAX_EXTERNAL_SOURCE_BYTES,
+                "prompt_chars": MAX_EXTERNAL_PROMPT_CHARS,
+                "calls_per_extraction_attempt": 2,
+                "extraction_attempts_per_run": 2,
+                "request_timeout_seconds": 10,
+                "timeout_scope": "per_request",
+            },
+            "unbounded_resources": ["provider_tokens", "total_run_wall_time", "spend"],
+        }
+        _validate_platform_contract(provider_budget_contract)
+        provider_budget_sha256 = _canonical_digest(provider_budget_contract)
         run.events = [{
             "event_type": "budget_configured",
             "policy_version": "research-paper-to-mml.external-provider.v1",
+            "contract_ref": provider_budget_contract["id"],
+            "contract_sha256": provider_budget_sha256,
             "budget": {
                 "max_source_bytes": MAX_EXTERNAL_SOURCE_BYTES,
                 "max_prompt_chars": MAX_EXTERNAL_PROMPT_CHARS,
@@ -219,6 +270,14 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         ]
     db.add(run)
     db.flush()
+    if provider_budget_contract is not None:
+        db.add(PlatformContractRecord(
+            id=provider_budget_contract["id"],
+            run_id=id,
+            contract_type=provider_budget_contract["contract_type"],
+            sha256=provider_budget_sha256,
+            contract_json=provider_budget_contract,
+        ))
     for i, (role, mode, gate) in enumerate(plan):
         db.add(
             WorkNodeRecord(
@@ -256,8 +315,8 @@ def telemetry(db=Depends(session)):
     total_fabric_ms_saved = 0.0
     alerts = []
     watchlist_audits = []
-    provider_attempt_events = []
-    provider_completion_events = []
+    provider_attempt_records = list(db.scalars(select(ProviderCallAttemptRecord)))
+    provider_result_records = list(db.scalars(select(ProviderCallResultRecord)))
     for r in runs:
         events = r.events or []
         total_fabric_ms_saved += sum(
@@ -272,10 +331,6 @@ def telemetry(db=Depends(session)):
                 watchlist_audits.append(
                     {"run_id": r.id, "blueprint_id": r.blueprint_id, **e}
                 )
-            elif e.get("event_type") == "provider_call_attempt":
-                provider_attempt_events.append(e)
-            elif e.get("event_type") == "provider_call_completed":
-                provider_completion_events.append(e)
     return {
         "runs_count": len(runs),
         "completed_runs": sum(1 for r in runs if r.status == "completed"),
@@ -283,10 +338,10 @@ def telemetry(db=Depends(session)):
         "total_tokens_used": total_tokens_used,
         "total_tokens_saved": total_tokens_saved,
         "total_fabric_ms_saved": round(total_fabric_ms_saved, 2),
-        "provider_calls_attempted": len(provider_attempt_events),
-        "provider_calls_returned": sum(1 for e in provider_completion_events if e.get("status") == "returned"),
-        "provider_calls_raised": sum(1 for e in provider_completion_events if e.get("status") == "raised"),
-        "provider_call_elapsed_seconds": round(sum(float(e.get("duration_seconds", 0)) for e in provider_completion_events), 6),
+        "provider_calls_attempted": len(provider_attempt_records),
+        "provider_calls_returned": sum(1 for row in provider_result_records if row.status == "returned"),
+        "provider_calls_raised": sum(1 for row in provider_result_records if row.status == "raised"),
+        "provider_call_elapsed_seconds": round(sum(row.duration_seconds for row in provider_result_records), 6),
         "flywheel_alerts": alerts[:10],
         "watchlist_audits": watchlist_audits[:5],
     }
