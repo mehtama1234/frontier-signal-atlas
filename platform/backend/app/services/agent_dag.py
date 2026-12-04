@@ -203,7 +203,10 @@ def event(db, r, n, status, log, **extra):
     db.commit()
 
 
-def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=None, after_provider_call=None):
+def produce(
+    db, role, prior, *, max_provider_calls=None, provider_timeout_seconds=10,
+    before_provider_call=None, after_provider_call=None,
+):
     if role == "import_plan":
         payload = prior.get("_platform_input")
         if not isinstance(payload, dict) or set(payload) != {"mission_spec", "evidence_bundles", "plan_bundle"}:
@@ -351,6 +354,7 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
         if prior.get("live_source"):
             if role == "extract":
                 router = ModelRouter()
+                router.timeout_s = provider_timeout_seconds
                 res = router.route_extraction(
                     question=EXTRACTION_QUESTION,
                     packet_lines=prior["packet_lines"],
@@ -765,6 +769,9 @@ def advance(
                             max_provider_calls=min(
                                 MAX_PROVIDER_CALLS_PER_EXTRACTION,
                                 remaining_provider_calls,
+                            ),
+                            provider_timeout_seconds=(
+                                provider_budget_contract["request_limits"]["request_timeout_seconds"]
                             ),
                             before_provider_call=record_provider_call_attempt,
                             after_provider_call=record_provider_call_result,

@@ -148,6 +148,7 @@ def test_fabric_agent_budget_is_explicit_policy_and_hash_pinned(client):
             "workflow_ref": "research-paper-to-mml",
             "router_mode": "openai_compat",
             "max_provider_calls_per_run": 1,
+            "provider_request_timeout_seconds": 2,
         },
     })
     assert response.status_code == 200
@@ -161,5 +162,6 @@ def test_fabric_agent_budget_is_explicit_policy_and_hash_pinned(client):
     assert hashlib.sha256(canonical_request.encode()).hexdigest() == contract["plan_request_sha256"]
     assert contract["provider_calls"]["value"] == 1
     assert contract["provider_calls"]["provenance"] == "operator_supplied_policy"
+    assert contract["request_limits"]["request_timeout_seconds"] == 2
     assert contract["derived_from_simulation"] is False
     assert set(contract["unbounded_resources"]) == {"provider_tokens", "total_run_wall_time", "spend"}

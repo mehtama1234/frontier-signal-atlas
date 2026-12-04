@@ -34,6 +34,7 @@ class AgentOSBudgetPolicyRequest(BaseModel):
     workflow_ref: Literal["research-paper-to-mml"]
     router_mode: Literal["llamacpp_http", "openai_compat"]
     max_provider_calls_per_run: int = Field(ge=1, le=4)
+    provider_request_timeout_seconds: int = Field(default=10, ge=1, le=10)
 
 
 class ClusterPlanRequest(BaseModel):

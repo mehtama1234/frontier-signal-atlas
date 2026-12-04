@@ -361,6 +361,7 @@ def test_fabric_budget_offer_is_validated_persisted_and_enforced_by_agentos(clie
 
     class FakeRouter:
         def route_extraction(self, **kwargs):
+            assert self.timeout_s == 2
             kwargs["before_provider_call"]()
             kwargs["after_provider_call"](0.001, "returned")
             return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
@@ -371,6 +372,7 @@ def test_fabric_budget_offer_is_validated_persisted_and_enforced_by_agentos(clie
             "workflow_ref": "research-paper-to-mml",
             "router_mode": "openai_compat",
             "max_provider_calls_per_run": 1,
+            "provider_request_timeout_seconds": 2,
         },
     })
     offer = planned.json()["agent_os_budget"]
@@ -398,8 +400,10 @@ def test_fabric_budget_offer_is_validated_persisted_and_enforced_by_agentos(clie
     assert budget_event["fabric_budget_sha256"] == offer["sha256"]
     assert budget_event["budget"]["provider_call_budget"]["value"] == 1
     assert budget_event["budget"]["provider_call_budget"]["provenance"] == "fabric_operator_policy"
+    assert budget_event["budget"]["provider_request_timeout_seconds"] == 2
     provider_budget = next(item for item in run["platform_contracts"] if item["contract_type"] == "AgentProviderBudget")
     fabric_source = provider_budget["contract"]["extensions"]["fabricos"]
+    assert provider_budget["contract"]["request_limits"]["request_timeout_seconds"] == 2
     assert fabric_source["source_contract"] == offer["contract"]
     assert fabric_source["source_sha256"] == offer["sha256"]
     assert fabric_source["authenticity"] == "unsigned_caller_transported"

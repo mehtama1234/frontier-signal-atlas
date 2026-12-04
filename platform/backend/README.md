@@ -56,12 +56,14 @@ trusted network or behind authenticated ingress as described in
 ## Passing a Fabric call ceiling into AgentOS
 
 `POST /api/v1/fabric/plan` can take an explicit `agent_os_budget_policy` for
-`research-paper-to-mml`, an external router mode, and a provider-call ceiling
-from one through four. Pass the response's `agent_os_budget` object as
+`research-paper-to-mml`, an external router mode, a provider-call ceiling
+from one through four, and a per-request timeout from one through ten seconds.
+Both values are explicit operator policy. Pass the response's `agent_os_budget` object as
 `fabric_agent_budget` to `POST /api/v1/departments/runs`. AgentOS verifies the
 versioned contract, its digest, the embedded plan-request digest, workflow,
 router mode, and ceiling before saving its own enforced `AgentProviderBudget`.
 The ceiling is operator policy attached to the Fabric request; simulated
 throughput and latency do not determine it. The offer is unsigned and does not
-authenticate Fabric or the caller. It bounds provider calls only; provider
-tokens, aggregate run time, and spend remain unbounded.
+authenticate Fabric or the caller. AgentOS enforces the provider-call ceiling
+and applies the per-request HTTP timeout; provider tokens, aggregate run time,
+and spend remain unbounded. This timeout is not a Fabric latency SLA.

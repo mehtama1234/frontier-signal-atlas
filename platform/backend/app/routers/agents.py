@@ -177,6 +177,8 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             or policy.workflow_ref != w.blueprint_id
             or policy.router_mode != w.router_mode
             or policy.max_provider_calls_per_run != fabric_budget_contract["provider_calls"]["value"]
+            or policy.provider_request_timeout_seconds
+            != fabric_budget_contract["request_limits"]["request_timeout_seconds"]
         ):
             raise HTTPException(422, "fabric_agent_budget digest, policy, or run settings do not match")
         provider_budget_provenance = "fabric_operator_policy"
@@ -232,6 +234,11 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             if fabric_budget_contract is not None
             else w.max_provider_calls_per_run or MAX_PROVIDER_CALLS_PER_RUN
         )
+        provider_request_timeout_seconds = (
+            fabric_budget_contract["request_limits"]["request_timeout_seconds"]
+            if fabric_budget_contract is not None
+            else 10
+        )
         provider_budget_contract = {
             "contract_type": "AgentProviderBudget",
             "contract_version": "1.1.0" if fabric_budget_contract is not None else "1.0.0",
@@ -260,7 +267,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
                 "prompt_chars": MAX_EXTERNAL_PROMPT_CHARS,
                 "calls_per_extraction_attempt": 2,
                 "extraction_attempts_per_run": 2,
-                "request_timeout_seconds": 10,
+                "request_timeout_seconds": provider_request_timeout_seconds,
                 "timeout_scope": "per_request",
             },
             "unbounded_resources": ["provider_tokens", "total_run_wall_time", "spend"],
@@ -289,6 +296,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
                 "max_prompt_chars": MAX_EXTERNAL_PROMPT_CHARS,
                 "max_provider_calls_per_extraction_attempt": 2,
                 "max_provider_calls_per_run": max_provider_calls_per_run,
+                "provider_request_timeout_seconds": provider_request_timeout_seconds,
                 "provider_call_budget": {
                     "resource": "provider_calls",
                     "value": max_provider_calls_per_run,
@@ -299,7 +307,6 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
                     "enforcement_point": "before_provider_call",
                 },
                 "max_extraction_attempts_per_run": 2,
-                "provider_request_timeout_seconds": 10,
                 "provider_request_timeout_scope": "per_request",
                 "provider_elapsed_measurement": "client_monotonic_clock",
                 "external_writes": 0,
