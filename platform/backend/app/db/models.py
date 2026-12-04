@@ -202,3 +202,28 @@ def _reject_publication_outbox_update(_mapper, _connection, _target):
 def _reject_publication_outbox_delete(_mapper, _connection, _target):
     raise ValueError("Publication outbox records are append-only")
 
+
+class WatchlistPublicationOutboxRecord(Base):
+    """Frozen, append-only watchlist candidate batch awaiting a Git PR."""
+    __tablename__ = "watchlist_publication_outbox"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    request_key: Mapped[str] = mapped_column(unique=True, index=True)
+    snapshot_sha256: Mapped[str] = mapped_column(unique=True, index=True)
+    payload_sha256: Mapped[str]
+    record_sha256: Mapped[str]
+    base_revision: Mapped[str]
+    observation_ids: Mapped[list] = mapped_column(JSON)
+    payload_json: Mapped[dict] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(default="queued_for_local_pr")
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(WatchlistPublicationOutboxRecord, "before_update")
+def _reject_watchlist_publication_outbox_update(_mapper, _connection, _target):
+    raise ValueError("Watchlist publication outbox records are append-only")
+
+
+@event.listens_for(WatchlistPublicationOutboxRecord, "before_delete")
+def _reject_watchlist_publication_outbox_delete(_mapper, _connection, _target):
+    raise ValueError("Watchlist publication outbox records are append-only")
+

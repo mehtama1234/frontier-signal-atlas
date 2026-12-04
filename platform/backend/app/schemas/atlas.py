@@ -18,6 +18,11 @@ class WatchlistEvaluate(BaseModel):
     notes: str | None = None
 
 
+class WatchlistProposalRequest(BaseModel):
+    observation_ids: list[str] = Field(min_length=1, max_length=200)
+    idempotency_key: str | None = Field(default=None, max_length=200)
+
+
 class MeaningReviewInput(BaseModel):
     theme_id: str
     decision: Literal["accept", "revise", "reject"]

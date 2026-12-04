@@ -18,7 +18,10 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED_PATHS = {"data/review-ledger.json"}
+ARTIFACT_PATHS = {
+    "review_ledger": "data/review-ledger.json",
+    "watchlist_observation_candidates": "data/watchlist-observation-candidates.json",
+}
 
 
 def canonical(value: dict) -> bytes:
@@ -30,28 +33,53 @@ def sha256(value: dict) -> str:
 
 
 def verify_proposal(proposal: dict) -> None:
+    artifact_type = proposal.get("artifact_type", "review_ledger")
+    if artifact_type not in ARTIFACT_PATHS:
+        raise ValueError("unsupported proposal artifact_type")
+    source_key = "source_review_ids" if artifact_type == "review_ledger" else "source_observation_ids"
+    record_ids_key = "review_ids" if artifact_type == "review_ledger" else "observation_ids"
     required = {
         "id", "request_key", "snapshot_sha256", "payload_sha256", "record_sha256",
-        "base_revision", "source_review_ids", "status", "created_at", "payload",
+        "base_revision", source_key, "status", "created_at", "payload",
     }
+    if artifact_type == "watchlist_observation_candidates":
+        required |= {"artifact_type", "observation_ids"}
     if set(proposal) != required:
         raise ValueError("proposal fields do not match the publication outbox contract")
     payload = proposal["payload"]
     if not isinstance(payload, dict) or set(payload) != {"version", "policy", "entries"}:
-        raise ValueError("proposal payload does not match the review-ledger export shape")
+        raise ValueError("proposal payload does not match its versioned artifact shape")
     if not isinstance(payload.get("entries"), list):
-        raise ValueError("proposal payload must contain a review-ledger entries list")
+        raise ValueError("proposal payload must contain an entries list")
     if proposal["status"] != "queued_for_local_pr":
         raise ValueError("proposal is not queued for local PR publication")
-    if not isinstance(proposal["source_review_ids"], list) or not proposal["source_review_ids"]:
-        raise ValueError("proposal has no source review IDs")
-    if len(proposal["source_review_ids"]) != len(payload["entries"]) or len(set(proposal["source_review_ids"])) != len(proposal["source_review_ids"]):
-        raise ValueError("source review IDs must uniquely correspond to every ledger entry")
+    source_ids = proposal[source_key]
+    if not isinstance(source_ids, list) or not source_ids:
+        raise ValueError("proposal has no source record IDs")
+    if len(source_ids) != len(payload["entries"]) or len(set(source_ids)) != len(source_ids):
+        raise ValueError("source record IDs must uniquely correspond to every entry")
+    if artifact_type == "watchlist_observation_candidates":
+        if proposal["observation_ids"] != source_ids:
+            raise ValueError("watchlist source IDs do not match outbox snapshot IDs")
+        expected_entry_keys = {
+            "observation_id", "signal_id", "proposed_status", "observed_value", "unit",
+            "source_url", "evidence_sha256", "evaluator", "recorded_at", "review_status", "evidence_class",
+        }
+        for entry in payload["entries"]:
+            if not isinstance(entry, dict) or set(entry) != expected_entry_keys:
+                raise ValueError("watchlist candidate entry has unexpected or missing fields")
+            if entry["review_status"] != "candidate_for_human_review":
+                raise ValueError("watchlist entries must remain candidates for human review")
+            digest = entry["evidence_sha256"]
+            if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+                raise ValueError("watchlist evidence_sha256 must be a lowercase SHA-256 digest")
+            if "evidence" in entry or "notes" in entry:
+                raise ValueError("raw evidence text and operator notes cannot be published")
     if sha256(payload) != proposal["payload_sha256"]:
         raise ValueError("proposal payload SHA-256 mismatch")
     snapshot = {
         "base_revision": proposal["base_revision"],
-        "review_ids": proposal["source_review_ids"],
+        record_ids_key: source_ids,
         "payload": payload,
     }
     if sha256(snapshot) != proposal["snapshot_sha256"]:
@@ -62,7 +90,7 @@ def verify_proposal(proposal: dict) -> None:
         "snapshot_sha256": proposal["snapshot_sha256"],
         "payload_sha256": proposal["payload_sha256"],
         "base_revision": proposal["base_revision"],
-        "review_ids": proposal["source_review_ids"],
+        record_ids_key: source_ids,
         "payload": payload,
         "status": proposal["status"],
         "created_at": proposal["created_at"],
@@ -91,27 +119,33 @@ def _changed_paths(worktree: Path) -> list[str]:
     return sorted(set(paths))
 
 
-def _validate_changed_paths(paths: list[str]) -> None:
-    unexpected = [path for path in paths if path not in ALLOWED_PATHS and not path.startswith("site/")]
+def _validate_changed_paths(paths: list[str], target_path: str) -> None:
+    unexpected = [path for path in paths if path != target_path and not path.startswith("site/")]
     if unexpected:
         raise ValueError("proposal generated changes outside ledger and site outputs: " + ", ".join(unexpected))
 
 
 def _pr_body(proposal: dict) -> str:
-    review_ids = "\n".join(f"- `{review_id}`" for review_id in proposal["source_review_ids"])
+    artifact_type = proposal.get("artifact_type", "review_ledger")
+    ids = proposal.get("source_review_ids", proposal.get("source_observation_ids", []))
+    source_ids = "\n".join(f"- `{source_id}`" for source_id in ids)
+    label = "watchlist observation candidate" if artifact_type == "watchlist_observation_candidates" else "Meaning Review ledger"
     return (
-        "Validated Meaning Review ledger proposal. This change was generated from a frozen outbox snapshot.\n\n"
+        f"Validated {label} proposal. This change was generated from a frozen outbox snapshot.\n\n"
         f"- Proposal: `{proposal['id']}`\n"
         f"- Snapshot SHA-256: `{proposal['snapshot_sha256']}`\n"
         f"- Payload SHA-256: `{proposal['payload_sha256']}`\n"
         f"- Target base: `{proposal['base_revision']}`\n"
-        "- Source review IDs:\n" + review_ids + "\n\n"
-        "CI must validate the ledger and regenerated site. Merge remains a human action."
+        "- Source record IDs:\n" + source_ids + "\n\n"
+        "CI must validate the artifact and regenerated site. Merge remains a human action; watchlist candidates do not promote canonical status."
     )
 
 
 def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: str) -> dict:
-    branch = f"proposals/review-ledger-{proposal['snapshot_sha256'][:12]}"
+    artifact_type = proposal.get("artifact_type", "review_ledger")
+    target_path = ARTIFACT_PATHS[artifact_type]
+    slug = "watchlist-candidates" if artifact_type == "watchlist_observation_candidates" else "review-ledger"
+    branch = f"proposals/{slug}-{proposal['snapshot_sha256'][:12]}"
     def check_fresh_base() -> None:
         remote = run(["git", "ls-remote", "origin", f"refs/heads/{base_branch}"], repo, capture=True).stdout.strip()
         remote_revision = remote.split()[0] if remote else ""
@@ -129,7 +163,7 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
     try:
         run(["git", "worktree", "add", "--detach", str(worktree), proposal["base_revision"]], repo)
         added = True
-        target = worktree / "data/review-ledger.json"
+        target = worktree / target_path
         target.write_text(json.dumps(proposal["payload"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
         commands = [
@@ -143,17 +177,17 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
         for command in commands:
             run(command, worktree)
         paths = _changed_paths(worktree)
-        _validate_changed_paths(paths)
-        if "data/review-ledger.json" not in paths:
-            raise ValueError("proposal produces no ledger change")
+        _validate_changed_paths(paths, target_path)
+        if target_path not in paths:
+            raise ValueError("proposal produces no artifact change")
 
-        run(["git", "add", "--", "data/review-ledger.json", "site"], worktree)
+        run(["git", "add", "--", target_path, "site"], worktree)
         staged = run(["git", "diff", "--cached", "--name-only"], worktree, capture=True).stdout.splitlines()
-        _validate_changed_paths(staged)
+        _validate_changed_paths(staged, target_path)
         run([
             "git", "-c", "user.name=AtlasOS Proposal Publisher",
             "-c", "user.email=atlas-proposals@users.noreply.github.com",
-            "commit", "-m", f"Publish reviewed ledger proposal {proposal['id']}",
+            "commit", "-m", f"Publish {slug} proposal {proposal['id']}",
         ], worktree)
         commit = run(["git", "rev-parse", "HEAD"], worktree, capture=True).stdout.strip()
         pr_url = None
@@ -179,7 +213,7 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
             else:
                 pr_url = run([
                     "gh", "pr", "create", "--base", base_branch, "--head", branch,
-                    "--title", f"Publish reviewed ledger proposal {proposal['id']}",
+                    "--title", f"Publish {slug} proposal {proposal['id']}",
                     "--body", _pr_body(proposal),
                 ], worktree, capture=True).stdout.strip()
         return {
@@ -200,7 +234,11 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("proposal", type=Path, help="JSON response from GET /api/v1/atlas/reviews/proposals/{id}")
+    parser.add_argument(
+        "proposal",
+        type=Path,
+        help="JSON response from an Atlas review-ledger or watchlist-observation proposal endpoint",
+    )
     parser.add_argument("--repo-root", type=Path, default=ROOT)
     parser.add_argument("--base-branch", default="main")
     parser.add_argument("--publish", action="store_true", help="push the proposal branch and create or reuse a pull request")

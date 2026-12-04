@@ -70,6 +70,13 @@ type WatchlistObservation = {
   review_status: string;
   created_at: string;
 };
+type WatchlistProposal = {
+  id: string;
+  status: string;
+  snapshot_sha256: string;
+  base_revision: string;
+  source_observation_ids: string[];
+};
 function Fields({ items }: { items: [string, string | undefined][] }) {
   return (
     <dl>
@@ -322,6 +329,9 @@ export default function Atlas() {
     [evaluator, setEvaluator] = useState(""),
     [evalBusy, setEvalBusy] = useState(false),
     [observationRevision, setObservationRevision] = useState(0),
+    [proposalBusy, setProposalBusy] = useState(false),
+    [watchlistProposal, setWatchlistProposal] = useState<WatchlistProposal | null>(null),
+    [proposalDownload, setProposalDownload] = useState(""),
     [lastEval, setLastEval] = useState<EvalResult["evaluation"] | null>(null),
     [reviewThemeId, setReviewThemeId] = useState("");
   const all = useData<Theme[]>("/atlas/themes"),
@@ -452,6 +462,57 @@ export default function Atlas() {
               ))}
             </section>
           )}
+          <section aria-label="Watchlist proposal publication">
+            <p>
+              Create a frozen Git proposal for the visible observations. The public artifact contains
+              evidence hashes, source links, and candidate statuses; raw evidence text and notes stay
+              in the database. Candidates never change canonical signal status.
+            </p>
+            <button
+              type="button"
+              disabled={proposalBusy || !(observations.data || []).length}
+              onClick={async () => {
+                const observationIds = (observations.data || []).map((item) => item.id);
+                if (!observationIds.length) return;
+                setProposalBusy(true);
+                F("");
+                try {
+                  const proposal = await request<WatchlistProposal & Record<string, unknown>>(
+                    "/atlas/watchlist/observations/proposals",
+                    "POST",
+                    { observation_ids: observationIds },
+                  );
+                  setWatchlistProposal(proposal);
+                  setProposalDownload(
+                    "data:application/json;charset=utf-8," +
+                      encodeURIComponent(JSON.stringify(proposal, null, 2)),
+                  );
+                } catch (e) {
+                  F(e instanceof Error ? e.message : "Proposal creation failed");
+                } finally {
+                  setProposalBusy(false);
+                }
+              }}
+            >
+              {proposalBusy
+                ? "Freezing proposal…"
+                : `Prepare PR proposal for ${(observations.data || []).length} observations`}
+            </button>
+            {watchlistProposal && proposalDownload && (
+              <p aria-live="polite">
+                Frozen proposal <code>{watchlistProposal.id}</code> at base{" "}
+                <code>{watchlistProposal.base_revision}</code>.{" "}
+                <a
+                  href={proposalDownload}
+                  download={`watchlist-proposal-${watchlistProposal.id}.json`}
+                >
+                  Download proposal JSON
+                </a>
+                {" "}then run <code>python3 scripts/publish_review_ledger_proposal.py proposal.json --publish</code>.
+                The script opens or reuses a PR and never merges it.
+              </p>
+            )}
+          </section>
           <form
             onSubmit={async (ev) => {
               ev.preventDefault();

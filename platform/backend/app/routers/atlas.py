@@ -20,10 +20,11 @@ from ..db.models import (
     RepoSource,
     ThemeRecord,
     WatchlistObservationRecord,
+    WatchlistPublicationOutboxRecord,
     WatchlistSignal,
 )
 from ..db.session import ROOT, session
-from ..schemas.atlas import MeaningReviewInput, Update, WatchlistEvaluate
+from ..schemas.atlas import MeaningReviewInput, Update, WatchlistEvaluate, WatchlistProposalRequest
 from ..services.atlas_service import record
 
 router = APIRouter(prefix="/atlas")
@@ -498,6 +499,75 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
     }
 
 
+def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord]) -> dict:
+    entries = []
+    for row in rows:
+        if not row.source_url or not row.source_url.startswith("https://"):
+            raise HTTPException(422, f"Observation {row.id} needs an HTTPS source URL before publication")
+        created_at = row.created_at
+        if created_at and created_at.tzinfo is None:
+            created_at = created_at.replace(tzinfo=timezone.utc)
+        entries.append({
+            "observation_id": row.id,
+            "signal_id": row.signal_id,
+            "proposed_status": row.proposed_status,
+            "observed_value": row.observed_value,
+            "unit": row.unit,
+            "source_url": row.source_url,
+            "evidence_sha256": hashlib.sha256(row.evidence.encode("utf-8")).hexdigest(),
+            "evaluator": row.evaluator,
+            "recorded_at": created_at.isoformat() if created_at else None,
+            "review_status": "candidate_for_human_review",
+            "evidence_class": row.evidence_class,
+        })
+    return {
+        "version": "1.0",
+        "policy": {
+            "promotion": "Candidates do not change canonical watchlist truth status; a human must review and merge any data change.",
+            "raw_evidence": "Evidence text and operator notes remain in the database; only SHA-256 digests are exported.",
+            "attribution": "Evaluator labels are operator-supplied and are not authenticated identity.",
+        },
+        "entries": entries,
+    }
+
+
+def _serialize_watchlist_proposal(row: WatchlistPublicationOutboxRecord) -> dict:
+    payload_sha256 = hashlib.sha256(_canonical_json(row.payload_json).encode("utf-8")).hexdigest()
+    snapshot = {
+        "base_revision": row.base_revision,
+        "observation_ids": row.observation_ids,
+        "payload": row.payload_json,
+    }
+    snapshot_sha256 = hashlib.sha256(_canonical_json(snapshot).encode("utf-8")).hexdigest()
+    created_at = row.created_at
+    if created_at and created_at.tzinfo is None:
+        created_at = created_at.replace(tzinfo=timezone.utc)
+    record_material = {
+        "id": row.id,
+        "request_key": row.request_key,
+        "snapshot_sha256": row.snapshot_sha256,
+        "payload_sha256": row.payload_sha256,
+        "base_revision": row.base_revision,
+        "observation_ids": row.observation_ids,
+        "payload": row.payload_json,
+        "status": row.status,
+        "created_at": created_at.isoformat() if created_at else None,
+    }
+    record_sha256 = hashlib.sha256(_canonical_json(record_material).encode("utf-8")).hexdigest()
+    if (
+        payload_sha256 != row.payload_sha256
+        or snapshot_sha256 != row.snapshot_sha256
+        or record_sha256 != row.record_sha256
+    ):
+        raise HTTPException(500, f"Watchlist publication proposal integrity check failed for {row.id}")
+    return {
+        **record_material,
+        "artifact_type": "watchlist_observation_candidates",
+        "source_observation_ids": row.observation_ids,
+        "record_sha256": row.record_sha256,
+    }
+
+
 @router.post("/reviews/export-ledger")
 def export_review_ledger(
     body: ExportLedgerRequest | None = Body(default=None),
@@ -604,5 +674,114 @@ def get_review_ledger_proposal(proposal_id: str, db=Depends(session)):
     if not proposal:
         raise HTTPException(404, "Unknown publication proposal")
     return _serialize_publication_proposal(proposal)
+
+
+@router.post("/watchlist/observations/proposals")
+def create_watchlist_observation_proposal(
+    body: WatchlistProposalRequest, db=Depends(session)
+):
+    requested_ids = body.observation_ids
+    if len(set(requested_ids)) != len(requested_ids):
+        raise HTTPException(422, "observation_ids must be unique")
+    observation_ids = sorted(requested_ids)
+    rows = list(db.scalars(
+        select(WatchlistObservationRecord)
+        .where(WatchlistObservationRecord.id.in_(observation_ids))
+        .order_by(WatchlistObservationRecord.created_at, WatchlistObservationRecord.id)
+    ))
+    if len(rows) != len(observation_ids):
+        known = {row.id for row in rows}
+        missing = sorted(set(observation_ids) - known)
+        raise HTTPException(404, f"Unknown watchlist observations: {', '.join(missing)}")
+
+    base_revision = _current_atlas_revision()
+    payload = _watchlist_proposal_payload(rows)
+    payload_sha256 = hashlib.sha256(_canonical_json(payload).encode("utf-8")).hexdigest()
+    snapshot = {
+        "base_revision": base_revision,
+        "observation_ids": observation_ids,
+        "payload": payload,
+    }
+    snapshot_sha256 = hashlib.sha256(_canonical_json(snapshot).encode("utf-8")).hexdigest()
+    supplied_key = body.idempotency_key.strip() if body.idempotency_key else None
+    if body.idempotency_key is not None and not supplied_key:
+        raise HTTPException(422, "idempotency_key must contain a non-whitespace character")
+    request_key = supplied_key or f"watchlist-candidates:{snapshot_sha256}"
+
+    existing_key = db.scalar(select(WatchlistPublicationOutboxRecord).where(
+        WatchlistPublicationOutboxRecord.request_key == request_key
+    ))
+    if existing_key:
+        if existing_key.snapshot_sha256 != snapshot_sha256:
+            raise HTTPException(409, "Idempotency key was already used for a different observation snapshot")
+        return _serialize_watchlist_proposal(existing_key)
+    existing_snapshot = db.scalar(select(WatchlistPublicationOutboxRecord).where(
+        WatchlistPublicationOutboxRecord.snapshot_sha256 == snapshot_sha256
+    ))
+    if existing_snapshot:
+        return _serialize_watchlist_proposal(existing_snapshot)
+
+    proposal_id = f"wpub-{uuid4().hex}"
+    created_at = datetime.now(timezone.utc)
+    record_material = {
+        "id": proposal_id,
+        "request_key": request_key,
+        "snapshot_sha256": snapshot_sha256,
+        "payload_sha256": payload_sha256,
+        "base_revision": base_revision,
+        "observation_ids": observation_ids,
+        "payload": payload,
+        "status": "queued_for_local_pr",
+        "created_at": created_at.isoformat(),
+    }
+    proposal = WatchlistPublicationOutboxRecord(
+        id=proposal_id,
+        request_key=request_key,
+        snapshot_sha256=snapshot_sha256,
+        payload_sha256=payload_sha256,
+        record_sha256=hashlib.sha256(_canonical_json(record_material).encode("utf-8")).hexdigest(),
+        base_revision=base_revision,
+        observation_ids=observation_ids,
+        payload_json=payload,
+        status="queued_for_local_pr",
+        created_at=created_at,
+    )
+    db.add(proposal)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        existing_key = db.scalar(select(WatchlistPublicationOutboxRecord).where(
+            WatchlistPublicationOutboxRecord.request_key == request_key
+        ))
+        if existing_key and existing_key.snapshot_sha256 != snapshot_sha256:
+            raise HTTPException(409, "Idempotency key was already used for a different observation snapshot")
+        existing = existing_key or db.scalar(select(WatchlistPublicationOutboxRecord).where(
+            WatchlistPublicationOutboxRecord.snapshot_sha256 == snapshot_sha256
+        ))
+        if existing:
+            return _serialize_watchlist_proposal(existing)
+        raise HTTPException(409, "Concurrent watchlist proposal conflict")
+    db.refresh(proposal)
+    return _serialize_watchlist_proposal(proposal)
+
+
+@router.get("/watchlist/observations/proposals")
+def list_watchlist_observation_proposals(limit: int = 20, db=Depends(session)):
+    if not 1 <= limit <= 100:
+        raise HTTPException(422, "limit must be between 1 and 100")
+    query = select(WatchlistPublicationOutboxRecord).order_by(
+        WatchlistPublicationOutboxRecord.created_at.desc(),
+        WatchlistPublicationOutboxRecord.id.desc(),
+    ).limit(limit)
+    return [_serialize_watchlist_proposal(row) for row in db.scalars(query)]
+
+
+@router.get("/watchlist/observations/proposals/{proposal_id}")
+def get_watchlist_observation_proposal(proposal_id: str, db=Depends(session)):
+    proposal = db.get(WatchlistPublicationOutboxRecord, proposal_id)
+    if not proposal:
+        raise HTTPException(404, "Unknown watchlist publication proposal")
+    return _serialize_watchlist_proposal(proposal)
 
 
