@@ -195,6 +195,56 @@ def test_watchlist_evaluate_unknown_signal_returns_404(client):
     assert res.json()["detail"] == "Unknown signal"
 
 
+def test_shared_watchlist_status_needs_signed_reviewer_and_records_history(client, agent_auth, tmp_path):
+    repos_root = tmp_path / "repos"
+    _write_synthetic_watchlist_repos(repos_root)
+    with client.sessions() as db:
+        seed_all(db, repos_root)
+    path = "/api/v1/atlas/watchlist/TEST-SIG-01"
+    assert client.patch(path, json={"status": "on_track", "rationale": "Reviewed"}, headers={"Authorization": ""}).status_code == 401
+
+    operator = agent_auth(roles=["operator"], scopes=["watchlist:review"])
+    assert client.patch(
+        path, json={"status": "on_track", "rationale": "Reviewed the latest signal"},
+        headers={"Authorization": f"Bearer {operator}"},
+    ).status_code == 403
+
+    reviewer = agent_auth(subject="reviewer:atlas", tenant="tenant:curators", roles=["reviewer"], scopes=["watchlist:review"])
+    response = client.patch(
+        path, json={"status": "on_track", "rationale": "Reviewed the latest signal"},
+        headers={"Authorization": f"Bearer {reviewer}"},
+    )
+    assert response.status_code == 200
+    assert response.json()["status"] == "on_track"
+    history = client.get(
+        path + "/status-history", headers={"Authorization": f"Bearer {reviewer}"},
+    ).json()
+    assert len(history) == 1
+    assert history[0]["previous_status"] == "watch"
+    assert history[0]["status"] == "on_track"
+    assert history[0]["reviewer_subject"] == "reviewer:atlas"
+    assert history[0]["rationale"] == "Reviewed the latest signal"
+    assert client.patch(
+        path, json={"status": "on_track", "rationale": "Duplicate"},
+        headers={"Authorization": f"Bearer {reviewer}"},
+    ).json()["status"] == "on_track"
+    assert len(client.get(
+        path + "/status-history", headers={"Authorization": f"Bearer {reviewer}"},
+    ).json()) == 1
+
+    from app.db.models import WatchlistStatusReviewRecord
+    with client.sessions() as db:
+        event = db.query(WatchlistStatusReviewRecord).one()
+        event.rationale = "rewritten"
+        try:
+            db.commit()
+        except ValueError as exc:
+            assert "append-only" in str(exc)
+            db.rollback()
+        else:
+            raise AssertionError("ORM update unexpectedly changed an append-only status review")
+
+
 def test_watchlist_observations_are_append_only(client, tmp_path):
     repos_root = tmp_path / "repos"
     _write_synthetic_watchlist_repos(repos_root)

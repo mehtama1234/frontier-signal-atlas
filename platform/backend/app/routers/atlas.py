@@ -21,6 +21,7 @@ from ..db.models import (
     ThemeRecord,
     WatchlistObservationRecord,
     WatchlistSignal,
+    WatchlistStatusReviewRecord,
 )
 from ..db.session import ROOT, session
 from ..schemas.atlas import MeaningReviewInput, Update, WatchlistEvaluate
@@ -238,13 +239,60 @@ def watchlist(db=Depends(session)):
 
 
 @router.patch("/watchlist/{id}")
-def update(id: str, body: Update, db=Depends(session)):
+def update(
+    id: str,
+    body: Update,
+    authorization: str | None = Header(default=None),
+    db=Depends(session),
+):
+    principal = _watchlist_principal(authorization, "watchlist:review", ("reviewer",))
     signal = db.get(WatchlistSignal, id)
     if not signal:
         raise HTTPException(404, "Unknown signal")
+    previous_status = signal.status
+    if previous_status == body.status:
+        return record(signal)
+    review = WatchlistStatusReviewRecord(
+        id=f"status-{uuid4().hex}",
+        signal_id=signal.id,
+        previous_status=previous_status,
+        proposed_status=body.status,
+        rationale=body.rationale,
+        owner_tenant_id=principal.tenant_id,
+        created_by_subject=principal.subject,
+    )
     signal.status = body.status
+    db.add(review)
     db.commit()
     return record(signal)
+
+
+@router.get("/watchlist/{id}/status-history")
+def list_watchlist_status_history(
+    id: str,
+    authorization: str | None = Header(default=None),
+    db=Depends(session),
+):
+    _watchlist_principal(authorization, "watchlist:review", ("reviewer",))
+    if not db.get(WatchlistSignal, id):
+        raise HTTPException(404, "Unknown signal")
+    rows = db.scalars(
+        select(WatchlistStatusReviewRecord)
+        .where(WatchlistStatusReviewRecord.signal_id == id)
+        .order_by(WatchlistStatusReviewRecord.created_at, WatchlistStatusReviewRecord.id)
+    )
+    return [
+        {
+            "id": row.id,
+            "signal_id": row.signal_id,
+            "previous_status": row.previous_status,
+            "status": row.proposed_status,
+            "rationale": row.rationale,
+            "reviewer_subject": row.created_by_subject,
+            "created_at": row.created_at.isoformat() if row.created_at else None,
+        }
+        for row in rows
+    ]
 
 
 def _serialize_watchlist_observation(row: WatchlistObservationRecord) -> dict:

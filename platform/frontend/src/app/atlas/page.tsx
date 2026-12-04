@@ -675,9 +675,17 @@ export default function Atlas() {
                       value={edited[r.id] || r.status}
                       onChange={async (e) => {
                         const status = e.target.value;
+                        const rationale = window.prompt(
+                          "Why should this shared watchlist status change?",
+                        );
+                        if (!rationale?.trim()) {
+                          E((old) => ({ ...old, [r.id]: r.status }));
+                          return;
+                        }
                         try {
                           await request("/atlas/watchlist/" + r.id, "PATCH", {
                             status,
+                            rationale,
                           });
                           E((old) => ({ ...old, [r.id]: status }));
                           F("");

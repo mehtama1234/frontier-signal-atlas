@@ -45,6 +45,7 @@ def agent_auth(monkeypatch, agent_test_signer):
                 "agent:run", "agent:read", "agent:approve", "decision:run",
                 "decision:read", "decision:review", "decision:observe",
                 "watchlist:read", "watchlist:observe",
+                "watchlist:review",
             ],
             "iat": datetime.now(timezone.utc), "exp": datetime.now(timezone.utc) + timedelta(minutes=5),
         }

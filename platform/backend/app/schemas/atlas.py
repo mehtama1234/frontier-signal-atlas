@@ -1,10 +1,13 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field, HttpUrl
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, Field, HttpUrl, StringConstraints
 
 
 class Update(BaseModel):
     status: Literal["on_track", "watch"]
+    rationale: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
 
 
 class WatchlistEvaluate(BaseModel):

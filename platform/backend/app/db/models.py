@@ -71,6 +71,19 @@ class WatchlistSignal(Base):
     status: Mapped[str] = mapped_column(default="watch")
 
 
+class WatchlistStatusReviewRecord(Base):
+    """Append-only reviewer event for a shared low-stakes watchlist state."""
+    __tablename__ = "watchlist_status_reviews"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    signal_id: Mapped[str] = mapped_column(ForeignKey("watchlist_signals.id"), index=True)
+    previous_status: Mapped[str]
+    proposed_status: Mapped[str]
+    rationale: Mapped[str] = mapped_column(Text, default="")
+    owner_tenant_id: Mapped[str] = mapped_column(String(200), index=True)
+    created_by_subject: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
 class WatchlistObservationRecord(Base):
     """Append-only operator observation; it never promotes a signal on write."""
     __tablename__ = "watchlist_observations"
@@ -147,6 +160,16 @@ def _reject_watchlist_observation_update(_mapper, _connection, _target):
 @event.listens_for(WatchlistObservationRecord, "before_delete")
 def _reject_watchlist_observation_delete(_mapper, _connection, _target):
     raise ValueError("Watchlist observations are append-only")
+
+
+@event.listens_for(WatchlistStatusReviewRecord, "before_update")
+def _reject_watchlist_status_review_update(_mapper, _connection, _target):
+    raise ValueError("Watchlist status reviews are append-only")
+
+
+@event.listens_for(WatchlistStatusReviewRecord, "before_delete")
+def _reject_watchlist_status_review_delete(_mapper, _connection, _target):
+    raise ValueError("Watchlist status reviews are append-only")
 
 
 class WorkNodeRecord(Base):
