@@ -102,9 +102,14 @@ def test_proposal_publisher_pushes_validated_branch_and_reuses_pull_request(tmp_
     bare_remote = tmp_path / "origin.git"
     checkout = tmp_path / "checkout"
     subprocess.run(["git", "init", "--bare", str(bare_remote)], check=True, capture_output=True, text=True)
-    source_head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, check=True,
+    source_tree = subprocess.run(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, check=True,
                                  capture_output=True, text=True).stdout.strip()
-    subprocess.run(["git", f"--git-dir={bare_remote}", "fetch", str(ROOT), f"{source_head}:refs/heads/main"],
+    synthetic_base = subprocess.run(
+        ["git", "-c", "user.name=Publisher Test", "-c", "user.email=publisher-test@example.invalid",
+         "commit-tree", source_tree, "-m", "Publisher integration test base"],
+        cwd=ROOT, check=True, capture_output=True, text=True,
+    ).stdout.strip()
+    subprocess.run(["git", f"--git-dir={bare_remote}", "fetch", str(ROOT), f"{synthetic_base}:refs/heads/main"],
                    check=True, capture_output=True, text=True)
     subprocess.run(["git", f"--git-dir={bare_remote}", "symbolic-ref", "HEAD", "refs/heads/main"],
                    check=True, capture_output=True, text=True)
