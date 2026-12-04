@@ -273,13 +273,17 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client, monkeyp
 
 def test_roofline_plan_review_independently_verifies_operator_task_report(client):
     payload = _roofline_plan_input()
-    payload["task_evaluation_run"] = _operator_task_evaluation_run(payload, include_timing=True)
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="operator_import",
+    )
     response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
     assert response.status_code == 201, response.text
     run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
     assert run["status"] == "completed"
     summary = run["nodes"][-1]["output_json"]
     assert summary["task_evaluation_verifier"]["status"] == "verified"
+    assert summary["task_evaluation_verifier"]["report_origin"] == "operator_import"
+    assert summary["task_evaluation_verifier"]["report_origin_verified"] is False
     assert summary["task_evaluation_verifier"]["quality_passed"] is True
     assert summary["verifier_results"]["task_quality"]["status"] == "passed"
     records = {item["contract_type"]: item["contract"] for item in run["platform_contracts"]}
@@ -333,6 +337,31 @@ def test_roofline_plan_review_rejects_disagreeing_declared_report_origin(client)
     integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
     assert integrity["status"] == "escalated"
     assert "origin disagrees" in integrity["gate_log"]
+
+
+def test_roofline_plan_review_rejects_self_asserted_verified_origin(client):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(payload, report_origin="operator_import")
+    payload["task_evaluation_run"]["extensions"]["rooflineos"]["report_origin_verified"] = True
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
+    assert integrity["status"] == "escalated"
+    assert "must remain unverified" in integrity["gate_log"]
+
+
+def test_roofline_plan_review_labels_old_reports_without_origin(client):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(payload)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "completed"
+    verifier = run["nodes"][-1]["output_json"]["task_evaluation_verifier"]
+    assert verifier["report_origin"] == "legacy_unclassified"
+    assert verifier["report_origin_verified"] is False
 
 
 def test_roofline_plan_review_rejects_latency_summary_that_disagrees_with_cases(client):
