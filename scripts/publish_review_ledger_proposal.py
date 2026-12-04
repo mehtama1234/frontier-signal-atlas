@@ -16,6 +16,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from urllib.error import URLError
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -209,6 +212,11 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
             "commit", "-m", f"Publish {slug} proposal {proposal['id']}",
         ], worktree)
         commit = run(["git", "rev-parse", "HEAD"], worktree, capture=True).stdout.strip()
+        artifact_sha256 = {
+            path: hashlib.sha256((worktree / path).read_bytes()).hexdigest()
+            for path in paths
+            if (worktree / path).is_file()
+        }
         pr_url = None
         if publish_changes:
             check_fresh_base()
@@ -235,7 +243,7 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
                     "--title", f"Publish {slug} proposal {proposal['id']}",
                     "--body", _pr_body(proposal),
                 ], worktree, capture=True).stdout.strip()
-        return {
+        result = {
             "proposal_id": proposal["id"],
             "base_revision": proposal["base_revision"],
             "snapshot_sha256": proposal["snapshot_sha256"],
@@ -245,6 +253,20 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
             "pull_request_url": pr_url,
             "published": publish_changes,
         }
+        result["delivery_event"] = {
+            "report_key": f"local-publisher-{commit}",
+            "snapshot_sha256": proposal["snapshot_sha256"],
+            "base_revision": proposal["base_revision"],
+            "status": "published" if publish_changes else "validated",
+            "branch": branch,
+            "commit": commit,
+            "changed_paths": paths,
+            "artifact_sha256": artifact_sha256,
+            "pull_request_url": pr_url,
+            "ci_status": "not_observed",
+            "ci_observed_at": None,
+        }
+        return result
     finally:
         if added:
             subprocess.run(["git", "worktree", "remove", "--force", str(worktree)], cwd=repo, check=False)
@@ -261,11 +283,44 @@ def main() -> int:
     parser.add_argument("--repo-root", type=Path, default=ROOT)
     parser.add_argument("--base-branch", default="main")
     parser.add_argument("--publish", action="store_true", help="push the proposal branch and create or reuse a pull request")
+    parser.add_argument(
+        "--report-url",
+        help="optional Atlas publication event endpoint URL; accepts only HTTPS or loopback HTTP",
+    )
     args = parser.parse_args()
     try:
         proposal = json.loads(args.proposal.read_text(encoding="utf-8"))
         verify_proposal(proposal)
+        report_url = None
+        if args.report_url:
+            parsed = urlsplit(args.report_url)
+            loopback = parsed.hostname in {"localhost", "127.0.0.1", "::1"}
+            if parsed.scheme != "https" and not (parsed.scheme == "http" and loopback):
+                raise ValueError("--report-url must use HTTPS or loopback HTTP")
+            if parsed.username or parsed.password or parsed.query or parsed.fragment:
+                raise ValueError("--report-url cannot contain credentials, a query, or a fragment")
+            artifact_type = proposal.get("artifact_type", "review_ledger")
+            endpoint = f"/api/v1/atlas/publication/{artifact_type}/{proposal['id']}/events"
+            report_url = args.report_url.rstrip("/")
+            if not report_url.endswith(endpoint):
+                raise ValueError(f"--report-url must end with {endpoint}")
         result = publish(proposal, args.repo_root.resolve(), publish_changes=args.publish, base_branch=args.base_branch)
+        if report_url:
+            request = Request(
+                report_url,
+                data=json.dumps(result["delivery_event"]).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            try:
+                with urlopen(request, timeout=5) as response:
+                    receipt_body = response.read(64 * 1024 + 1)
+                    if len(receipt_body) > 64 * 1024:
+                        raise ValueError("publication event receipt exceeded the 64 KiB limit")
+                    receipt = json.loads(receipt_body.decode("utf-8"))
+            except URLError as exc:
+                raise ValueError(f"could not persist publisher report: {exc}") from exc
+            result["persisted_delivery_event"] = receipt
         print(json.dumps(result, indent=2))
         return 0
     except (OSError, json.JSONDecodeError, ValueError, subprocess.CalledProcessError) as exc:

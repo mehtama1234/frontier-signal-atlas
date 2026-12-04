@@ -227,3 +227,25 @@ def _reject_watchlist_publication_outbox_update(_mapper, _connection, _target):
 def _reject_watchlist_publication_outbox_delete(_mapper, _connection, _target):
     raise ValueError("Watchlist publication outbox records are append-only")
 
+
+class PublicationDeliveryEventRecord(Base):
+    """Append-only publisher and CI observations tied to an immutable proposal."""
+    __tablename__ = "publication_delivery_events"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    proposal_type: Mapped[str] = mapped_column(index=True)
+    proposal_id: Mapped[str] = mapped_column(index=True)
+    report_key: Mapped[str] = mapped_column(unique=True, index=True)
+    event_sha256: Mapped[str]
+    event_json: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(PublicationDeliveryEventRecord, "before_update")
+def _reject_publication_delivery_event_update(_mapper, _connection, _target):
+    raise ValueError("Publication delivery events are append-only")
+
+
+@event.listens_for(PublicationDeliveryEventRecord, "before_delete")
+def _reject_publication_delivery_event_delete(_mapper, _connection, _target):
+    raise ValueError("Publication delivery events are append-only")
+

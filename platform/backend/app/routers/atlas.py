@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -16,6 +17,7 @@ from ..db.models import (
     LabDefinition,
     MeaningReviewRecord,
     PaperFinding,
+    PublicationDeliveryEventRecord,
     PublicationOutboxRecord,
     RepoSource,
     ThemeRecord,
@@ -24,7 +26,13 @@ from ..db.models import (
     WatchlistSignal,
 )
 from ..db.session import ROOT, session
-from ..schemas.atlas import MeaningReviewInput, Update, WatchlistEvaluate, WatchlistProposalRequest
+from ..schemas.atlas import (
+    MeaningReviewInput,
+    PublicationDeliveryEventInput,
+    Update,
+    WatchlistEvaluate,
+    WatchlistProposalRequest,
+)
 from ..services.atlas_service import record
 
 router = APIRouter(prefix="/atlas")
@@ -568,6 +576,121 @@ def _serialize_watchlist_proposal(row: WatchlistPublicationOutboxRecord) -> dict
     }
 
 
+def _serialize_delivery_events(db, proposal_type: str, proposal_id: str) -> list[dict]:
+    rows = list(db.scalars(
+        select(PublicationDeliveryEventRecord)
+        .where(
+            PublicationDeliveryEventRecord.proposal_type == proposal_type,
+            PublicationDeliveryEventRecord.proposal_id == proposal_id,
+        )
+        .order_by(PublicationDeliveryEventRecord.created_at, PublicationDeliveryEventRecord.id)
+    ))
+    result = []
+    for row in rows:
+        created_at = row.created_at
+        if created_at and created_at.tzinfo is None:
+            created_at = created_at.replace(tzinfo=timezone.utc)
+        material = {
+            "proposal_type": row.proposal_type,
+            "proposal_id": row.proposal_id,
+            "event": row.event_json,
+            "created_at": created_at.isoformat() if created_at else None,
+        }
+        digest = hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest()
+        if digest != row.event_sha256:
+            raise HTTPException(500, f"Publication delivery event integrity check failed for {row.id}")
+        result.append({
+            "id": row.id,
+            "proposal_type": row.proposal_type,
+            "proposal_id": row.proposal_id,
+            "event_sha256": row.event_sha256,
+            "event": row.event_json,
+            "created_at": created_at.isoformat() if created_at else None,
+        })
+    return result
+
+
+@router.post("/publication/{artifact_type}/{proposal_id}/events")
+def append_publication_delivery_event(
+    artifact_type: str,
+    proposal_id: str,
+    body: PublicationDeliveryEventInput,
+    db=Depends(session),
+):
+    if artifact_type == "review_ledger":
+        proposal = db.get(PublicationOutboxRecord, proposal_id)
+    elif artifact_type == "watchlist_observation_candidates":
+        proposal = db.get(WatchlistPublicationOutboxRecord, proposal_id)
+    else:
+        raise HTTPException(422, "Unsupported publication artifact type")
+    if proposal is None:
+        raise HTTPException(404, "Unknown publication proposal")
+    snapshot = _serialize_publication_proposal(proposal) if artifact_type == "review_ledger" else _serialize_watchlist_proposal(proposal)
+    if body.snapshot_sha256 != snapshot["snapshot_sha256"] or body.base_revision != proposal.base_revision:
+        raise HTTPException(409, "Publisher report does not match the frozen proposal snapshot and base revision")
+    if body.status == "published" and (body.commit is None or body.pull_request_url is None):
+        raise HTTPException(422, "Published reports require a commit and pull request URL")
+    if body.pull_request_url and (body.pull_request_url.scheme != "https" or body.pull_request_url.host != "github.com"):
+        raise HTTPException(422, "Pull request URL must use https://github.com")
+    allowed_prefixes = ("site/",)
+    allowed_artifact = "data/review-ledger.json" if artifact_type == "review_ledger" else "data/watchlist-observation-candidates.json"
+    for path in body.changed_paths:
+        parts = path.split("/")
+        if path.startswith("/") or ".." in parts or (path != allowed_artifact and not path.startswith(allowed_prefixes)):
+            raise HTTPException(422, "Publisher report contains a path outside the selected Atlas artifact and site/")
+    if not set(body.artifact_sha256).issubset(set(body.changed_paths)):
+        raise HTTPException(422, "Artifact hashes must refer to reported changed paths")
+    if any(not re.fullmatch(r"[0-9a-f]{64}", digest) for digest in body.artifact_sha256.values()):
+        raise HTTPException(422, "Artifact hashes must be lowercase SHA-256 digests")
+    if body.ci_status != "not_observed" and not body.ci_observed_at:
+        raise HTTPException(422, "A CI observation timestamp is required when CI status is reported")
+    if body.ci_observed_at and body.ci_observed_at.tzinfo is None:
+        raise HTTPException(422, "CI observation timestamps must include a timezone")
+
+    event_json = {
+        **body.model_dump(mode="json"),
+        "observation": "operator_reported_publisher_result",
+    }
+    existing = db.scalar(select(PublicationDeliveryEventRecord).where(
+        PublicationDeliveryEventRecord.report_key == body.report_key
+    ))
+    if existing:
+        if existing.proposal_type != artifact_type or existing.proposal_id != proposal_id or existing.event_json != event_json:
+            raise HTTPException(409, "Publisher report key was already used for a different event")
+        return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id) if event["id"] == existing.id)
+    created_at = datetime.now(timezone.utc)
+    material = {
+        "proposal_type": artifact_type,
+        "proposal_id": proposal_id,
+        "event": event_json,
+        "created_at": created_at.isoformat(),
+    }
+    event_sha256 = hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest()
+    row = PublicationDeliveryEventRecord(
+        id=str(uuid4()), proposal_type=artifact_type, proposal_id=proposal_id,
+        report_key=body.report_key, event_sha256=event_sha256, event_json=event_json,
+        created_at=created_at,
+    )
+    db.add(row)
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(409, "Concurrent publisher report conflict") from exc
+    return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id) if event["id"] == row.id)
+
+
+@router.get("/publication/{artifact_type}/{proposal_id}/events")
+def list_publication_delivery_events(artifact_type: str, proposal_id: str, db=Depends(session)):
+    if artifact_type == "review_ledger":
+        known = db.get(PublicationOutboxRecord, proposal_id)
+    elif artifact_type == "watchlist_observation_candidates":
+        known = db.get(WatchlistPublicationOutboxRecord, proposal_id)
+    else:
+        raise HTTPException(422, "Unsupported publication artifact type")
+    if known is None:
+        raise HTTPException(404, "Unknown publication proposal")
+    return _serialize_delivery_events(db, artifact_type, proposal_id)
 @router.post("/reviews/export-ledger")
 def export_review_ledger(
     body: ExportLedgerRequest | None = Body(default=None),

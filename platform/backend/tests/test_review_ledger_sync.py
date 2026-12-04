@@ -224,6 +224,64 @@ def test_review_ledger_proposal_rejects_mutation_and_detects_tampering(client, t
     assert client.get("/api/v1/atlas/reviews/proposals/" + proposal["id"]).status_code == 500
 
 
+def test_publication_delivery_events_are_append_only_and_snapshot_pinned(client, tmp_path):
+    repos_root = tmp_path / "repos"
+    theme_id = _write_synthetic_theme_repo(repos_root)
+    with client.sessions() as db:
+        seed_all(db, repos_root)
+    client.post("/api/v1/atlas/reviews", json={
+        "theme_id": theme_id,
+        "decision": "accept",
+        "reviewer": "operator",
+        "rationale": "Publication event fixture.",
+        "disproof_verified": True,
+    })
+    proposal = client.post("/api/v1/atlas/reviews/proposals").json()
+    endpoint = f"/api/v1/atlas/publication/review_ledger/{proposal['id']}/events"
+    report = {
+        "report_key": "publisher-run-1",
+        "snapshot_sha256": proposal["snapshot_sha256"],
+        "base_revision": proposal["base_revision"],
+        "status": "published",
+        "branch": "proposals/review-ledger-test",
+        "commit": "a" * 40,
+        "changed_paths": ["data/review-ledger.json", "site/index.html"],
+        "artifact_sha256": {
+            "data/review-ledger.json": "b" * 64,
+            "site/index.html": "c" * 64,
+        },
+        "pull_request_url": "https://github.com/mehtama1234/frontier-signal-atlas/pull/123",
+        "ci_status": "pending",
+        "ci_observed_at": "2026-12-04T03:00:00Z",
+    }
+    created = client.post(endpoint, json=report)
+    assert created.status_code == 200, created.text
+    event = created.json()
+    assert len(event["event_sha256"]) == 64
+    assert event["event"]["observation"] == "operator_reported_publisher_result"
+    assert client.post(endpoint, json=report).json() == event
+    assert client.get(f"/api/v1/atlas/publication/review_ledger/{proposal['id']}/events").json() == [event]
+
+    changed_report = {**report, "ci_status": "success", "report_key": "publisher-run-1"}
+    assert client.post(endpoint, json=changed_report).status_code == 409
+    bad_base = {**report, "report_key": "publisher-run-2", "base_revision": "d" * 40}
+    assert client.post(endpoint, json=bad_base).status_code == 409
+    bad_paths = {**report, "report_key": "publisher-run-3", "changed_paths": ["../../secrets"]}
+    assert client.post(endpoint, json=bad_paths).status_code == 422
+
+    from app.db.models import PublicationDeliveryEventRecord
+    from sqlalchemy import update
+    with client.sessions() as db:
+        row = db.get(PublicationDeliveryEventRecord, event["id"])
+        db.execute(
+            update(PublicationDeliveryEventRecord)
+            .where(PublicationDeliveryEventRecord.id == row.id)
+            .values(event_json={"tampered": True})
+        )
+        db.commit()
+    assert client.get(f"/api/v1/atlas/publication/review_ledger/{proposal['id']}/events").status_code == 500
+
+
 def test_published_v4_to_blind_session_and_cost_preview(client):
     base = "/api/v1/decisions/extraction"
 
