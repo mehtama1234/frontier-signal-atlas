@@ -162,6 +162,30 @@ class AtlasFeedbackProposalRecord(Base):
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
 
 
+class AtlasFeedbackReviewRecord(Base):
+    """Append-only curator decision for an immutable platform feedback proposal."""
+    __tablename__ = "atlas_feedback_reviews"
+    __table_args__ = (UniqueConstraint("proposal_id", "owner_tenant_id", name="uq_atlas_feedback_review_proposal_tenant"),)
+    id: Mapped[str] = mapped_column(primary_key=True)
+    proposal_id: Mapped[str] = mapped_column(ForeignKey("atlas_feedback_proposals.id"), index=True)
+    owner_tenant_id: Mapped[str] = mapped_column(String(200), index=True)
+    created_by_subject: Mapped[str] = mapped_column(String(200))
+    decision: Mapped[str] = mapped_column(String(16))
+    rationale: Mapped[str] = mapped_column(Text)
+    proposal_sha256: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(AtlasFeedbackReviewRecord, "before_update")
+def _reject_atlas_feedback_review_update(_mapper, _connection, _target):
+    raise ValueError("Atlas feedback reviews are append-only")
+
+
+@event.listens_for(AtlasFeedbackReviewRecord, "before_delete")
+def _reject_atlas_feedback_review_delete(_mapper, _connection, _target):
+    raise ValueError("Atlas feedback reviews are append-only")
+
+
 @event.listens_for(PlatformContractRecord, "before_update")
 def _reject_platform_contract_update(_mapper, _connection, _target):
     raise ValueError("Platform contract records are append-only")

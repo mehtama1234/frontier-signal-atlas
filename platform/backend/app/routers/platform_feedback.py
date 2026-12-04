@@ -6,18 +6,29 @@ import json
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 from uuid import uuid4
 
 import jsonschema
 from fastapi import APIRouter, Depends, Header, HTTPException
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from ..db.models import AtlasFeedbackProposalRecord, DepartmentRun, PlatformContractRecord, WorkNodeRecord
+from ..db.models import (
+    AtlasFeedbackProposalRecord, AtlasFeedbackReviewRecord, DepartmentRun,
+    PlatformContractRecord, WorkNodeRecord,
+)
 from ..db.session import session
 from ..services.identity import Principal, require_principal
 
 router = APIRouter(prefix="/platform/feedback")
+
+
+class FeedbackReviewInput(BaseModel):
+    decision: Literal["accept", "revise", "reject"]
+    rationale: str = Field(min_length=1, max_length=4000)
+    proposal_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
 
 def _canonical(value: dict) -> bytes:
@@ -53,6 +64,20 @@ def _view(row: AtlasFeedbackProposalRecord) -> dict:
         "proposal_sha256": row.proposal_sha256,
         "created_at": row.created_at.isoformat(),
         "proposal": row.proposal_json,
+    }
+
+
+def _review_view(row: AtlasFeedbackReviewRecord) -> dict:
+    return {
+        "id": row.id,
+        "proposal_id": row.proposal_id,
+        "decision": row.decision,
+        "reviewed_by": row.created_by_subject,
+        "rationale": row.rationale,
+        "proposal_sha256": row.proposal_sha256,
+        "created_at": row.created_at.isoformat(),
+        "claims_allowed": False,
+        "atlas_promotion_authorized": False,
     }
 
 
@@ -238,3 +263,77 @@ def read_run_feedback_proposal(
     if row is None:
         raise HTTPException(404, "Unknown proposal")
     return _view(row)
+
+
+@router.get("/proposals")
+def list_feedback_proposals(
+    authorization: str | None = Header(default=None),
+    db=Depends(session),
+):
+    principal = _owner_principal(
+        authorization, "atlas:feedback:review:read", ("atlas_curator",),
+    )
+    proposals = list(db.scalars(
+        select(AtlasFeedbackProposalRecord)
+        .where(AtlasFeedbackProposalRecord.owner_tenant_id == principal.tenant_id)
+        .order_by(AtlasFeedbackProposalRecord.created_at.desc(), AtlasFeedbackProposalRecord.id.desc())
+    ))
+    result = []
+    for proposal in proposals:
+        latest_review = db.scalar(select(AtlasFeedbackReviewRecord).where(
+            AtlasFeedbackReviewRecord.proposal_id == proposal.id,
+            AtlasFeedbackReviewRecord.owner_tenant_id == principal.tenant_id,
+        ))
+        result.append({"proposal": _view(proposal), "review": _review_view(latest_review) if latest_review else None})
+    return result
+
+
+@router.post("/proposals/{proposal_id}/reviews", status_code=201)
+def review_feedback_proposal(
+    proposal_id: str,
+    body: FeedbackReviewInput,
+    authorization: str | None = Header(default=None),
+    db=Depends(session),
+):
+    principal = _owner_principal(
+        authorization, "atlas:feedback:review:record", ("atlas_curator",),
+    )
+    proposal = db.scalar(select(AtlasFeedbackProposalRecord).where(
+        AtlasFeedbackProposalRecord.id == proposal_id,
+        AtlasFeedbackProposalRecord.owner_tenant_id == principal.tenant_id,
+    ))
+    if proposal is None:
+        raise HTTPException(404, "Unknown proposal")
+    proposal_view = _view(proposal)
+    if body.proposal_sha256 != proposal_view["proposal_sha256"]:
+        raise HTTPException(409, "Proposal changed since the reviewer opened it; reload before recording a decision")
+    if not body.rationale.strip():
+        raise HTTPException(422, "A non-empty review rationale is required")
+    if proposal.created_by_subject == principal.subject:
+        raise HTTPException(403, "Proposal submitter cannot review their own proposal")
+    if proposal.proposal_json.get("claims_allowed") is not False or proposal.proposal_json.get("atlas_promotion_authorized") is not False:
+        raise HTTPException(409, "Feedback proposal is not in a non-promoting review state")
+    existing = db.scalar(select(AtlasFeedbackReviewRecord).where(
+        AtlasFeedbackReviewRecord.proposal_id == proposal_id,
+        AtlasFeedbackReviewRecord.owner_tenant_id == principal.tenant_id,
+    ))
+    if existing:
+        raise HTTPException(409, "Proposal already has an immutable curator decision")
+    review = AtlasFeedbackReviewRecord(
+        id=f"atlas-feedback-review-{uuid4().hex}",
+        proposal_id=proposal_id,
+        owner_tenant_id=principal.tenant_id,
+        created_by_subject=principal.subject,
+        decision=body.decision,
+        rationale=body.rationale.strip(),
+        proposal_sha256=proposal_view["proposal_sha256"],
+        created_at=datetime.now(timezone.utc),
+    )
+    db.add(review)
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(409, "Proposal was reviewed concurrently") from exc
+    db.refresh(review)
+    return {"proposal": proposal_view, "review": _review_view(review)}

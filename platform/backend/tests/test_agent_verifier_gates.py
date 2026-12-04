@@ -1411,6 +1411,57 @@ def test_atlas_feedback_proposal_is_held_immutable_and_tenant_scoped(client, age
     )
     assert fetched.status_code == 200 and fetched.json() == view
 
+    curator = agent_auth(
+        subject="user:atlas-feedback-curator", roles=["atlas_curator"],
+        scopes=["atlas:feedback:review:read", "atlas:feedback:review:record"],
+    )
+    curator_headers = {"Authorization": f"Bearer {curator}"}
+    queue = client.get("/api/v1/platform/feedback/proposals", headers=curator_headers)
+    assert queue.status_code == 200, queue.text
+    assert len(queue.json()) == 1
+    assert queue.json()[0]["proposal"]["id"] == view["id"]
+    assert queue.json()[0]["review"] is None
+    review_url = f"/api/v1/platform/feedback/proposals/{view['id']}/reviews"
+    stale = client.post(review_url, headers=curator_headers, json={
+        "decision": "accept", "rationale": "Reviewed source evidence", "proposal_sha256": "0" * 64,
+    })
+    assert stale.status_code == 409
+    reviewed = client.post(review_url, headers=curator_headers, json={
+        "decision": "accept", "rationale": "Reviewed the pinned evidence and held receipt.",
+        "proposal_sha256": view["proposal_sha256"],
+    })
+    assert reviewed.status_code == 201, reviewed.text
+    assert reviewed.json()["review"]["reviewed_by"] == "user:atlas-feedback-curator"
+    assert reviewed.json()["review"]["decision"] == "accept"
+    assert reviewed.json()["review"]["claims_allowed"] is False
+    assert reviewed.json()["review"]["atlas_promotion_authorized"] is False
+    assert reviewed.json()["proposal"] == view
+    repeated_review = client.post(review_url, headers=curator_headers, json={
+        "decision": "reject", "rationale": "Attempt to replace immutable decision.",
+        "proposal_sha256": view["proposal_sha256"],
+    })
+    assert repeated_review.status_code == 409
+    reviewed_queue = client.get("/api/v1/platform/feedback/proposals", headers=curator_headers)
+    assert reviewed_queue.status_code == 200
+    assert reviewed_queue.json()[0]["review"]["decision"] == "accept"
+
+    self_curator = agent_auth(
+        subject=service_subject, roles=["atlas_curator"],
+        scopes=["atlas:feedback:review:record"],
+    )
+    self_review = client.post(review_url, headers={"Authorization": f"Bearer {self_curator}"}, json={
+        "decision": "reject", "rationale": "Submitter cannot review.",
+        "proposal_sha256": view["proposal_sha256"],
+    })
+    assert self_review.status_code == 403
+
+    no_review_scope = agent_auth(
+        subject="user:curator-without-review", roles=["atlas_curator"], scopes=["atlas:feedback:read"],
+    )
+    assert client.get("/api/v1/platform/feedback/proposals", headers={
+        "Authorization": f"Bearer {no_review_scope}",
+    }).status_code == 403
+
     other_tenant = agent_auth(
         subject="user:other-curator", tenant="tenant:other",
         roles=["atlas_curator"], scopes=["atlas:feedback:read"],
@@ -1420,6 +1471,13 @@ def test_atlas_feedback_proposal_is_held_immutable_and_tenant_scoped(client, age
         headers={"Authorization": f"Bearer {other_tenant}"},
     )
     assert hidden.status_code == 404
+    other_queue = agent_auth(
+        subject="user:other-curator", tenant="tenant:other", roles=["atlas_curator"],
+        scopes=["atlas:feedback:review:read"],
+    )
+    assert client.get("/api/v1/platform/feedback/proposals", headers={
+        "Authorization": f"Bearer {other_queue}",
+    }).json() == []
 
     from app.db.models import AtlasFeedbackProposalRecord
     with client.sessions() as db:
@@ -1432,3 +1490,14 @@ def test_atlas_feedback_proposal_is_held_immutable_and_tenant_scoped(client, age
             db.rollback()
         else:
             raise AssertionError("ORM update unexpectedly changed an append-only Atlas proposal")
+    from app.db.models import AtlasFeedbackReviewRecord
+    with client.sessions() as db:
+        row = db.query(AtlasFeedbackReviewRecord).filter_by(proposal_id=view["id"]).one()
+        row.rationale = "mutated"
+        try:
+            db.commit()
+        except ValueError as exc:
+            assert "append-only" in str(exc)
+            db.rollback()
+        else:
+            raise AssertionError("ORM update unexpectedly changed an append-only Atlas review")
