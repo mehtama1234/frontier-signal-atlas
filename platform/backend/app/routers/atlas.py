@@ -444,6 +444,11 @@ def _verified_agent_run_link(
     }
 
 
+def _watchlist_evidence_class(source_url: str) -> str:
+    hostname = (urlsplit(source_url).hostname or "").lower().rstrip(".")
+    return "synthetic" if hostname == "test" or hostname.endswith(".test") else "operator_supplied"
+
+
 @router.post("/watchlist/evaluate")
 def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     signal = db.get(WatchlistSignal, body.signal_id)
@@ -468,10 +473,7 @@ def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenti
         source_url=str(body.source_url),
         notes=body.notes,
         review_status="candidate_unverified",
-        evidence_class=(
-            "synthetic" if (urlsplit(str(body.source_url)).hostname or "").lower().endswith(".test")
-            else "operator_supplied"
-        ),
+        evidence_class=_watchlist_evidence_class(str(body.source_url)),
     )
     db.add(observation)
     if run_link:

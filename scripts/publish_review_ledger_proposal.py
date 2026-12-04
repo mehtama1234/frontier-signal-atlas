@@ -93,6 +93,9 @@ def verify_proposal(proposal: dict) -> None:
                 raise ValueError("watchlist candidate must identify its measurement unit")
             if not isinstance(entry["source_url"], str) or not entry["source_url"].startswith("https://"):
                 raise ValueError("watchlist candidate must cite an HTTPS evidence source")
+            source_host = (urlsplit(entry["source_url"]).hostname or "").lower().rstrip(".")
+            if (source_host == "test" or source_host.endswith(".test")) and entry["evidence_class"] != "synthetic":
+                raise ValueError("reserved .test sources must retain synthetic evidence class")
             digest = entry["evidence_sha256"]
             if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
                 raise ValueError("watchlist evidence_sha256 must be a lowercase SHA-256 digest")

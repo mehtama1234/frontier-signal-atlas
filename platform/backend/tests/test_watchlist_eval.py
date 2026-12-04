@@ -4,9 +4,17 @@ import importlib.util
 from pathlib import Path
 import subprocess
 import sys
+import pytest
 
 from app.db.seed_from_repos import seed_all
 from app.db.models import WatchlistStatusReviewRecord
+from app.routers.atlas import _watchlist_evidence_class
+
+
+def test_reserved_test_domains_keep_synthetic_evidence_class():
+    assert _watchlist_evidence_class("https://example.test/report") == "synthetic"
+    assert _watchlist_evidence_class("https://example.test./report") == "synthetic"
+    assert _watchlist_evidence_class("https://example.com/report") == "operator_supplied"
 
 
 def _write_synthetic_watchlist_repos(root: Path) -> None:
@@ -308,6 +316,30 @@ def test_watchlist_publication_proposal_is_idempotent_and_digest_only(client, tm
     assert spec and spec.loader
     spec.loader.exec_module(publisher)
     publisher.verify_proposal(proposal)
+    forged = json.loads(json.dumps(proposal))
+    forged_entry = forged["payload"]["entries"][0]
+    forged_entry["source_url"] = "https://example.test./report"
+    forged_entry["evidence_class"] = "operator_supplied"
+    forged["payload_sha256"] = publisher.sha256(forged["payload"])
+    forged["snapshot_sha256"] = publisher.sha256({
+        "base_revision": forged["base_revision"],
+        "observation_ids": forged["source_observation_ids"],
+        "payload": forged["payload"],
+    })
+    forged_record = {
+        "id": forged["id"],
+        "request_key": forged["request_key"],
+        "snapshot_sha256": forged["snapshot_sha256"],
+        "payload_sha256": forged["payload_sha256"],
+        "base_revision": forged["base_revision"],
+        "observation_ids": forged["source_observation_ids"],
+        "payload": forged["payload"],
+        "status": forged["status"],
+        "created_at": forged["created_at"],
+    }
+    forged["record_sha256"] = publisher.sha256(forged_record)
+    with pytest.raises(ValueError, match="reserved .test sources must retain synthetic"):
+        publisher.verify_proposal(forged)
     proposal_path = tmp_path / "watchlist-proposal.json"
     proposal_path.write_text(json.dumps(proposal), encoding="utf-8")
     result = subprocess.run(
