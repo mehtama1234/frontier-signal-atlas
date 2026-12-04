@@ -81,6 +81,9 @@ def test_meaning_review_accept_revise_reject_and_list(client, tmp_path):
     assert body_accept["review_status"] == "accepted_after_meaning_review"
     assert body_accept["claims_allowed"] is True
     assert body_accept["disproof_verified"] is True
+    assert body_accept["reviewer"] == "user:test-operator"
+    assert body_accept["created_by_subject"] == "user:test-operator"
+    assert body_accept["owner_tenant_id"] == "tenant:test"
 
     ledger = body_accept["review_ledger_entry"]
     assert ledger["packet_id"] == "trend:synthetic-review-theme"
@@ -126,6 +129,38 @@ def test_meaning_review_accept_revise_reject_and_list(client, tmp_path):
     assert len(reviews) == 2
     assert {r["decision"] for r in reviews} == {"accept", "revise"}
     assert all("review_ledger_entry" in r for r in reviews)
+
+
+def test_meaning_review_requires_signed_curator_identity(client, agent_auth):
+    unauthenticated = client.post("/api/v1/atlas/reviews", headers={"Authorization": "Bearer invalid"}, json={"theme_id": "missing", "decision": "accept", "rationale": "source checked"})
+    assert unauthenticated.status_code == 401
+    token = agent_auth(roles=["reviewer"], scopes=["atlas:meaning-review:record"])
+    forbidden = client.post("/api/v1/atlas/reviews", headers={"Authorization": f"Bearer {token}"}, json={"theme_id": "missing", "decision": "accept", "rationale": "source checked"})
+    assert forbidden.status_code == 403
+
+
+def test_meaning_review_ignores_forged_reviewer_label(client, tmp_path):
+    theme_id = _write_synthetic_theme_repo(tmp_path / "repos")
+    with client.sessions() as db:
+        seed_all(db, tmp_path / "repos")
+    response = client.post("/api/v1/atlas/reviews", json={
+        "theme_id": theme_id, "decision": "accept", "reviewer": "CEO",
+        "rationale": "Verified claim and falsification test against source.", "disproof_verified": True,
+    })
+    assert response.status_code == 200
+    assert response.json()["reviewer"] == "user:test-operator"
+    assert response.json()["reviewer"] != "CEO"
+    from app.db.models import MeaningReviewRecord
+    from sqlalchemy import select
+    with client.sessions() as db:
+        row = db.scalar(select(MeaningReviewRecord).where(MeaningReviewRecord.id == response.json()["id"]))
+        row.rationale = "tampered"
+        try:
+            db.commit()
+            assert False, "Meaning Review rows must be append-only"
+        except ValueError as exc:
+            assert "append-only" in str(exc)
+            db.rollback()
 
 
 def test_meaning_review_unknown_theme_returns_404(client):

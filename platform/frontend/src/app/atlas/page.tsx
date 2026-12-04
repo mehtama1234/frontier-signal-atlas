@@ -70,6 +70,71 @@ type WatchlistObservation = {
   review_status: string;
   created_at: string;
 };
+type FeedbackReview = {
+  id: string;
+  proposal_id: string;
+  decision: "accept" | "revise" | "reject";
+  reviewed_by: string;
+  rationale: string;
+  proposal_sha256: string;
+  created_at: string;
+  claims_allowed: false;
+  atlas_promotion_authorized: false;
+};
+type FeedbackProposal = {
+  id: string;
+  source_run_id: string;
+  proposal_sha256: string;
+  created_at: string;
+  proposal: {
+    status: string;
+    review_required: boolean;
+    reviewed_by: string | null;
+    claims_allowed: false;
+    atlas_promotion_authorized: false;
+    source: {
+      agentos_run_id: string;
+      mission_ref?: string;
+      mission_sha256?: string;
+      plan_ref?: string;
+      plan_sha256?: string;
+      evidence_bundles?: { id: string; sha256: string }[];
+      source_refs?: {
+        evidence_bundle_id: string;
+        source_id: string;
+        repository: string;
+        revision: string;
+        revision_kind: string;
+        source_ref: string;
+        source_sha256: string;
+        inspection_scope: string;
+        access_class: string;
+      }[];
+      contracts?: Record<string, { id: string; sha256: string }>;
+    };
+    decision: { value: string; gate_status: string; rationale: string };
+    task_quality?: { metric?: string; value?: number; unit?: string; evidence_class?: string };
+    observations?: { metric?: string; value?: number; unit?: string; evidence_class?: string }[];
+    artifacts?: { id?: string; sha256?: string; uri?: string }[];
+  };
+};
+type FeedbackQueueItem = { proposal: FeedbackProposal; review: FeedbackReview | null };
+function pinnedSourceHref(source: NonNullable<FeedbackProposal["proposal"]["source"]["source_refs"]>[number]) {
+  if (source.revision_kind !== "git_commit" || !/^[0-9a-f]{40}$/.test(source.revision)) return null;
+  try {
+    const repository = new URL(source.repository);
+    if (repository.protocol !== "https:" || repository.hostname !== "github.com") return null;
+    const repoName = repository.pathname.split("/").filter(Boolean).at(-1);
+    if (!repoName) return null;
+    const sourcePath = source.source_ref.replace(/^\/+/, "");
+    const relativePath = sourcePath.startsWith(repoName + "/") ? sourcePath.slice(repoName.length + 1) : sourcePath;
+    if (!relativePath || relativePath.split("/").some((part) => part === ".." || part === ".")) return null;
+    const encodedPath = relativePath.split("/").map(encodeURIComponent).join("/");
+    return `${repository.origin}${repository.pathname.replace(/\/$/, "")}/blob/${source.revision}/${encodedPath}`;
+  } catch {
+    return null;
+  }
+}
 function Fields({ items }: { items: [string, string | undefined][] }) {
   return (
     <dl>
@@ -105,7 +170,6 @@ function MeaningReviewPanel({
   const [decision, setDecision] = useState<"accept" | "revise" | "reject">(
     "accept",
   );
-  const [reviewer, setReviewer] = useState("");
   const [rationale, setRationale] = useState("");
   const [disproofVerified, setDisproofVerified] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -184,8 +248,7 @@ function MeaningReviewPanel({
             const saved = await request<MeaningReview>("/atlas/reviews", "POST", {
               theme_id: activeId,
               decision,
-              reviewer: reviewer.trim() || "atlas-reviewer",
-              rationale: rationale.trim() || `${decision} via AtlasOS`,
+              rationale: rationale.trim(),
               disproof_verified: disproofVerified,
             });
             setLastReview(saved);
@@ -217,15 +280,7 @@ function MeaningReviewPanel({
                 <option value="reject">Reject (block claims)</option>
               </select>
             </label>
-            <label>
-              Reviewer
-              <input
-                aria-label="Reviewer"
-                placeholder="Your name or handle"
-                value={reviewer}
-                onChange={(e) => setReviewer(e.target.value)}
-              />
-            </label>
+            <p className="muted">Reviewer identity comes from the authenticated session.</p>
           </div>
           <div>
             <label>
@@ -248,7 +303,7 @@ function MeaningReviewPanel({
           </div>
         </div>
         <div className="row">
-          <button className="primary" disabled={busy}>
+          <button className="primary" disabled={busy || !rationale.trim()}>
             {busy ? "Recording…" : "Submit meaning review"}
           </button>
           {lastReview?.review_ledger_entry && (
@@ -260,6 +315,236 @@ function MeaningReviewPanel({
           )}
         </div>
       </form>
+    </section>
+  );
+}
+function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
+  const [refresh, setRefresh] = useState(0);
+  const [showReviewed, setShowReviewed] = useState(false);
+  const [decision, setDecision] = useState<Record<string, FeedbackReview["decision"]>>({});
+  const [rationale, setRationale] = useState<Record<string, string>>({});
+  const [busyId, setBusyId] = useState("");
+  const { data, error } = useData<FeedbackQueueItem[]>(
+    "/platform/feedback/proposals?refresh=" + refresh,
+  );
+  const all = data || [];
+  const pending = all.filter((item) => !item.review);
+  const reviewed = all.filter((item) => item.review);
+  const visible = showReviewed ? reviewed : pending;
+
+  return (
+    <section className="feedback-queue" aria-label="Atlas feedback proposal review queue">
+      <section className="panel feedback-intro">
+        <div className="row">
+          <div>
+            <div className="eyebrow">Atlas-owned · human gate</div>
+            <h2>Feedback proposal review</h2>
+          </div>
+          <span className="tag">{pending.length} awaiting review</span>
+        </div>
+        <p className="muted">
+          Inspect the source hashes, run decision, and evidence labels before recording a decision.
+          Accept means research follow-up only. This queue cannot publish claims or authorize execution.
+          The reviewer subject is only as trustworthy as the configured identity provider; local fixture identities do not prove a real person.
+        </p>
+        <div className="row">
+          <div className="tabs" role="group" aria-label="Proposal review filter">
+            <button className={!showReviewed ? "sel" : ""} onClick={() => setShowReviewed(false)}>
+              Awaiting review ({pending.length})
+            </button>
+            <button className={showReviewed ? "sel" : ""} onClick={() => setShowReviewed(true)}>
+              Decisions recorded ({reviewed.length})
+            </button>
+          </div>
+          <button onClick={() => setRefresh((value) => value + 1)}>Refresh queue</button>
+        </div>
+      </section>
+      {error && (
+        <p className="error" role="alert">
+          {error.toLowerCase().includes("scope is missing") || error.toLowerCase().includes("role is missing")
+            ? "This signed-in identity does not have Atlas curator review access."
+            : error.toLowerCase().includes("bearer token") || error.toLowerCase().includes("identity or authorization claims")
+              ? "Sign in with an Atlas curator identity to view this queue."
+              : error.toLowerCase().includes("disabled outside explicit local or test")
+                ? "Curator review is disabled in this environment."
+              : error}
+        </p>
+      )}
+      {!data && !error && <p className="muted">Loading Atlas feedback proposals…</p>}
+      {data && visible.length === 0 && (
+        <p className="empty">
+          {showReviewed ? "No review decisions have been recorded." : "No proposals are awaiting review."}
+        </p>
+      )}
+      <div className="stack">
+        {visible.map(({ proposal: item, review }) => {
+          const proposal = item.proposal;
+          const selectedDecision = decision[item.id] || "accept";
+          const reason = rationale[item.id] || "";
+          return (
+            <article className="panel feedback-proposal" key={item.id}>
+              <div className="row">
+                <div>
+                  <div className="eyebrow">{review ? "Decision recorded" : "Needs curator review"}</div>
+                  <h2>{proposal.source.mission_ref || item.id}</h2>
+                </div>
+                <span className="tag">{review ? words(review.decision) : words(proposal.status)}</span>
+              </div>
+              <div className="kpis feedback-kpis">
+                <div className="card">
+                  <span className="muted">Task quality</span>
+                  <div className="big">
+                    {proposal.task_quality?.value ?? "Unknown"}
+                    {proposal.task_quality?.unit ? ` ${proposal.task_quality.unit}` : ""}
+                  </div>
+                  <span className="tag">{words(proposal.task_quality?.evidence_class || "unavailable")}</span>
+                </div>
+                <div className="card">
+                  <span className="muted">AgentOS receipt</span>
+                  <div className="big">{words(proposal.decision.value)}</div>
+                  <span className="tag">{words(proposal.decision.gate_status)}</span>
+                </div>
+                <div className="card">
+                  <span className="muted">Authorization</span>
+                  <div className="big">Held</div>
+                  <span className="tag">claims false · promotion false</span>
+                </div>
+              </div>
+              {proposal.decision.rationale && (
+                <p className="muted">{proposal.decision.rationale}</p>
+              )}
+              <details>
+                <summary>Inspect provenance and run evidence</summary>
+                <Fields
+                  items={[
+                    ["AgentOS run", proposal.source.agentos_run_id],
+                    ["Mission", proposal.source.mission_ref],
+                    ["Mission SHA-256", proposal.source.mission_sha256],
+                    ["Plan", proposal.source.plan_ref],
+                    ["Plan SHA-256", proposal.source.plan_sha256],
+                    ["Proposal SHA-256", item.proposal_sha256],
+                    ["Submitted", item.created_at],
+                  ]}
+                />
+                <h3>Evidence bundles</h3>
+                {(proposal.source.evidence_bundles || []).length ? (
+                  <ul className="hash-list">
+                    {proposal.source.evidence_bundles?.map((bundle) => (
+                      <li key={bundle.id}>
+                        <strong>{bundle.id}</strong>
+                        <code>{bundle.sha256}</code>
+                      </li>
+                    ))}
+                  </ul>
+                ) : <p className="muted">No evidence bundle references are present.</p>}
+                <h3>Contract digests</h3>
+                <ul className="hash-list">
+                  {Object.entries(proposal.source.contracts || {}).map(([name, contract]) => (
+                    <li key={name}>
+                      <strong>{name} · {contract.id}</strong>
+                      <code>{contract.sha256}</code>
+                    </li>
+                  ))}
+                </ul>
+                <h3>Source documents</h3>
+                {(proposal.source.source_refs || []).length ? (
+                  <ul className="hash-list">
+                    {proposal.source.source_refs?.map((source) => {
+                      const href = pinnedSourceHref(source);
+                      return (
+                        <li key={source.source_id}>
+                          <strong>{source.source_ref}</strong>
+                          <code>{source.repository} · {source.revision_kind} {source.revision}</code>
+                          <code>SHA-256 {source.source_sha256} · {source.inspection_scope} · {source.access_class}</code>
+                          {href && <a href={href} target="_blank" rel="noreferrer">Open pinned source ↗</a>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : <p className="muted">No source documents are available to inspect.</p>}
+              </details>
+              {review ? (
+                <section className="feedback-decision" aria-label="Recorded curator decision">
+                  <div className="row">
+                    <strong>
+                      {review.decision === "accept"
+                        ? "Accepted for research follow-up"
+                        : review.decision === "revise"
+                          ? "Revision requested"
+                          : "Proposal rejected"}
+                    </strong>
+                    <span className="tag">{review.created_at}</span>
+                  </div>
+                  <p>{review.rationale}</p>
+                  <small className="muted">Reviewer subject: {review.reviewed_by} · claims and promotion remain disabled.</small>
+                </section>
+              ) : (
+                <form
+                  className="feedback-decision"
+                  onSubmit={async (event) => {
+                    event.preventDefault();
+                    setBusyId(item.id);
+                    onError("");
+                    try {
+                      await request(
+                        "/platform/feedback/proposals/" + encodeURIComponent(item.id) + "/reviews",
+                        "POST",
+                        {
+                          decision: selectedDecision,
+                          rationale: reason.trim(),
+                          proposal_sha256: item.proposal_sha256,
+                        },
+                      );
+                      setRationale((old) => ({ ...old, [item.id]: "" }));
+                      setRefresh((value) => value + 1);
+                    } catch (e) {
+                      onError(String(e));
+                    } finally {
+                      setBusyId("");
+                    }
+                  }}
+                >
+                  <div className="columns">
+                    <label>
+                      Curator decision
+                      <select
+                        aria-label={`Decision for ${item.id}`}
+                        value={selectedDecision}
+                        onChange={(event) => setDecision((old) => ({
+                          ...old,
+                          [item.id]: event.target.value as FeedbackReview["decision"],
+                        }))}
+                      >
+                        <option value="accept">Accept for research follow-up</option>
+                        <option value="revise">Request revision</option>
+                        <option value="reject">Reject proposal</option>
+                      </select>
+                    </label>
+                    <label>
+                      Decision rationale
+                      <textarea
+                        aria-label={`Rationale for ${item.id}`}
+                        required
+                        minLength={1}
+                        maxLength={4000}
+                        placeholder="Record what you checked and why this proposal should proceed, change, or stop."
+                        value={reason}
+                        onChange={(event) => setRationale((old) => ({ ...old, [item.id]: event.target.value }))}
+                      />
+                    </label>
+                  </div>
+                  <p className="muted">
+                    Your decision is append-only and tied to this proposal hash. It cannot change Atlas claims, signals, publication, or execution permissions.
+                  </p>
+                  <button className="primary" disabled={busyId === item.id || !reason.trim()}>
+                    {busyId === item.id ? "Recording decision…" : "Record curator decision"}
+                  </button>
+                </form>
+              )}
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }
@@ -330,7 +615,7 @@ export default function Atlas() {
     ),
     rows = useData<Row[]>(
       "/atlas/" +
-        (tab === "themes" ? "papers" : tab) +
+        (tab === "themes" ? "papers" : tab === "feedback" ? "watchlist" : tab) +
         (tab === "papers"
           ? "?" + new URLSearchParams({ repo_id: repo, limit })
           : ""),
@@ -350,6 +635,7 @@ export default function Atlas() {
     "Paper findings",
     "Red-team claim audit",
     "2027 watchlist",
+    "Feedback proposals",
   ];
   return (
     <>
@@ -360,7 +646,7 @@ export default function Atlas() {
         thresholds.
       </p>
       <div className="tabs">
-        {["themes", "papers", "claims", "watchlist"].map((v, i) => (
+        {["themes", "papers", "claims", "watchlist", "feedback"].map((v, i) => (
           <button
             className={v === tab ? "sel" : ""}
             onClick={() => T(v)}
@@ -417,6 +703,7 @@ export default function Atlas() {
           onError={F}
         />
       )}
+      {tab === "feedback" && <FeedbackReviewQueue onError={F} />}
       {tab === "watchlist" && (
         <section className="panel">
           <div className="row">
@@ -605,8 +892,8 @@ export default function Atlas() {
           </form>
         </section>
       )}
-      <p className="error">{err || rows.error || theme.error}</p>
-      <div className="grid">
+      <p className="error">{err || (tab === "feedback" ? "" : rows.error || theme.error)}</p>
+      {tab !== "feedback" && <div className="grid">
         {tab === "themes"
           ? theme.data?.map((t) => (
               <button
@@ -675,9 +962,17 @@ export default function Atlas() {
                       value={edited[r.id] || r.status}
                       onChange={async (e) => {
                         const status = e.target.value;
+                        const rationale = window.prompt(
+                          "Why should this shared watchlist status change?",
+                        );
+                        if (!rationale?.trim()) {
+                          E((old) => ({ ...old, [r.id]: r.status }));
+                          return;
+                        }
                         try {
                           await request("/atlas/watchlist/" + r.id, "PATCH", {
                             status,
+                            rationale,
                           });
                           E((old) => ({ ...old, [r.id]: status }));
                           F("");
@@ -701,8 +996,8 @@ export default function Atlas() {
                 )}
               </section>
             ))}
-      </div>
-      {(tab === "themes" ? theme.data : displayRows)?.length === 0 && (
+      </div>}
+      {tab !== "feedback" && (tab === "themes" ? theme.data : displayRows)?.length === 0 && (
         <p className="empty">No matching records.</p>
       )}
       {open && <PaperDrawer id={open} close={() => O("")} />}

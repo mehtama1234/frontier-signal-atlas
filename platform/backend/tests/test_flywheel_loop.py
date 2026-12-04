@@ -4,14 +4,18 @@ from app.db.models import WatchlistSignal
 from app.routers.decisions import DecisionRun
 
 
-def test_fabric_telemetry_on_research_paper_to_mml(client):
+def test_fabric_telemetry_on_research_paper_to_mml(client, agent_auth):
     path = "/api/v1/departments/runs"
     rid = client.post(path, json={"blueprint_id": "research-paper-to-mml"}).json()["id"]
     halted = client.get(f"{path}/{rid}").json()
     assert halted["status"] == "halted"
     assert halted["fabric_ms_saved"] > 0
 
-    assert client.post(f"{path}/{rid}/gates/meaning_review/approve").status_code == 200
+    reviewer = agent_auth(subject="user:human-reviewer", roles=["reviewer"], scopes=["agent:approve"])
+    assert client.post(
+        f"{path}/{rid}/gates/meaning_review/approve",
+        headers={"Authorization": f"Bearer {reviewer}"},
+    ).status_code == 200
     completed = client.get(f"{path}/{rid}").json()
     assert completed["status"] == "completed"
     assert completed["tokens_saved_by_routing"] > 0
@@ -69,10 +73,10 @@ def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, mon
 
     original = agents.produce
 
-    def fail_implement(db, role, prior):
+    def fail_implement(db, role, prior, **kwargs):
         if role == "implement":
             raise ValueError("Invalid artifact")
-        return original(db, role, prior)
+        return original(db, role, prior, **kwargs)
 
     monkeypatch.setattr(agents, "produce", fail_implement)
 
@@ -85,8 +89,18 @@ def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, mon
                 created_at=datetime.now(timezone.utc).isoformat(),
                 evidence={"origin": "team", "rows": []},
                 review={"action": "pilot", "max_unsupported_pct": 5},
+                owner_tenant_id="tenant:test",
+                created_by_subject="user:test-operator",
             )
         )
+        db.add(DecisionRun(
+            id="dec-other-tenant-newer",
+            created_at="9999-12-31T23:59:59+00:00",
+            evidence={"origin": "team", "rows": []},
+            review={"action": "pilot", "max_unsupported_pct": 5},
+            owner_tenant_id="tenant:other",
+            created_by_subject="user:other",
+        ))
         db.commit()
 
     path = "/api/v1/departments/runs"

@@ -8,6 +8,7 @@ Chromium via Playwright across all 5 surfaces, and tears down cleanly.
 
 from __future__ import annotations
 
+import json
 import os
 import signal
 import socket
@@ -21,6 +22,7 @@ import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import Page, sync_playwright
+from verify_agentos_process_restart import roofline_plan_input
 
 ROOT = Path(__file__).resolve().parents[2]
 BACKEND_DIR = ROOT / "platform" / "backend"
@@ -183,16 +185,16 @@ def test_blind_review(page: Page) -> None:
     page.goto(f"{FRONTEND_URL}/blind", wait_until="networkidle")
     page.get_by_role("heading", name="Blinded extraction review").wait_for()
     comp_input = page.get_by_label("Comparison ID")
-    reviewer_input = page.get_by_label("Reviewer name")
+    reviewer_input = page.get_by_label("Blind-review alias")
     start_btn = page.get_by_role("button", name="Start review")
 
     comp_input.wait_for(state="visible")
     reviewer_input.wait_for(state="visible")
     start_btn.wait_for(state="visible")
-    assert start_btn.is_disabled(), "Start review should be disabled before reviewer name is entered"
+    assert start_btn.is_disabled(), "Start review should be disabled before blind-review alias is entered"
 
     reviewer_input.fill("E2E Reviewer")
-    assert not start_btn.is_disabled(), "Start review should enable once reviewer name is entered"
+    assert not start_btn.is_disabled(), "Start review should enable once blind-review alias is entered"
     print("   PASS: /blind loaded cleanly with blind review controls")
 
 
@@ -299,6 +301,12 @@ def test_agents(page: Page) -> None:
     page.goto(f"{FRONTEND_URL}/agents", wait_until="networkidle")
     page.get_by_role("heading", name="Virtual departments").wait_for()
 
+    theme_response = page.request.get(
+        f"{BACKEND_URL}/api/v1/atlas/themes?repo_id=frontier-signal-atlas"
+    )
+    assert theme_response.status == 200, theme_response.text()
+    atlas_theme = theme_response.json()[0]
+
     blueprint_select = page.locator("select").first
     blueprint_select.select_option("research-paper-to-mml")
 
@@ -325,6 +333,43 @@ def test_agents(page: Page) -> None:
     dag_panel.locator("span.tag", has_text="completed").wait_for(timeout=30000)
     print("   PASS: /agents launched research-paper-to-mml, approved meaning_review gate, and completed")
 
+    blueprint_select.select_option("roofline-plan-review")
+    with page.expect_response(
+        lambda r: "/atlas/contracts/evidence-bundles/" in r.url and r.request.method == "GET"
+    ) as evidence_resp:
+        page.get_by_label("Atlas evidence source").select_option(atlas_theme["id"])
+    atlas_bundle = evidence_resp.value.json()
+    page.get_by_text(atlas_bundle["sources"][0]["sha256"], exact=False).wait_for()
+    page.get_by_label("Mission review input JSON").fill(
+        json.dumps(roofline_plan_input(atlas_bundle))
+    )
+    with page.expect_response(
+        lambda r: "/api/v1/departments/runs" in r.url and r.request.method == "POST"
+    ) as review_resp:
+        launch_btn.click()
+    assert review_resp.value.status == 201, f"Plan review launch returned {review_resp.value.status}"
+    review_request = json.loads(review_resp.value.request.post_data or "{}")
+    assert review_request.get("blueprint_id") == "roofline-plan-review"
+    assert review_request.get("input_contract", {}).get("mission_spec")
+    assert review_request["input_contract"]["evidence_bundles"] == [atlas_bundle]
+    review_run_id = review_resp.value.json()["id"]
+    dag_panel.locator("span.tag", has_text="completed").wait_for(timeout=30000)
+    detail_response = page.request.get(
+        f"{BACKEND_URL}/api/v1/departments/runs/{review_run_id}",
+        headers={"Authorization": "Bearer local-fixture"},
+    )
+    assert detail_response.status == 200, detail_response.text()
+    review_detail = detail_response.json()
+    review_contracts = {
+        item["contract_type"]: item["contract"]
+        for item in review_detail["platform_contracts"]
+    }
+    review_receipt = review_contracts["DecisionReceipt"]
+    assert review_detail["status"] == "completed"
+    assert review_receipt["decision"] == "hold" and review_receipt["claims_allowed"] is False
+    assert review_detail["nodes"][-1]["output_json"]["execution_authorized"] is False
+    print("   PASS: /agents launched read-only Roofline plan review and retained a hold receipt")
+
 
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="signal_desk_e2e_") as tmpdir:
@@ -334,6 +379,8 @@ def main() -> int:
 
         backend_env = os.environ.copy()
         backend_env["DATABASE_URL"] = f"sqlite:///{db_path}"
+        backend_env["PLATFORM_ENVIRONMENT"] = "local"
+        backend_env["PLATFORM_AUTH_LOCAL_FIXTURE"] = "true"
 
         frontend_env = os.environ.copy()
         frontend_env["API_ORIGIN"] = BACKEND_URL
