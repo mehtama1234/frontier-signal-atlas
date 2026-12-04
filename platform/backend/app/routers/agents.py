@@ -72,6 +72,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             raise HTTPException(413, f"External model prompt exceeds the {MAX_EXTERNAL_PROMPT_CHARS}-character budget")
     max_verifier_steps = None
     max_provider_calls_per_run = None
+    max_node_retries_per_node = 0 if w.blueprint_id == "roofline-plan-review" else 1
     if w.blueprint_id == "roofline-plan-review":
         if w.router_mode != "local_replay":
             raise HTTPException(422, "roofline-plan-review only uses local deterministic verifiers")
@@ -97,6 +98,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
                 "max_input_bytes": 1024 * 1024,
                 "provider_calls": 0,
                 "external_writes": 0,
+                "max_node_retries_per_node": max_node_retries_per_node,
             },
             "budget_mode": "deterministic_local_verifiers",
         }]
@@ -112,6 +114,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
                 "max_extraction_attempts_per_run": 2,
                 "provider_request_timeout_seconds": 10,
                 "external_writes": 0,
+                "max_node_retries_per_node": max_node_retries_per_node,
             },
             "budget_mode": "bounded_explicit_source_only",
         }]
@@ -129,6 +132,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
                 gate_type=gate,
                 gate_spec=role,
                 status="pending",
+                max_retries=max_node_retries_per_node,
             )
         )
     db.commit()

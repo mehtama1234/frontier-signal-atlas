@@ -115,6 +115,7 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client, monkeyp
     budget = run["events"][0]["budget"]
     assert budget["max_verifier_steps"] == 5
     assert budget["provider_calls"] == budget["external_writes"] == 0
+    assert budget["max_node_retries_per_node"] == 0
     contract_records = {c["contract_type"]: c for c in run["platform_contracts"]}
     assert set(contract_records) == {"ExecutionPlan", "ExperimentRun", "DecisionReceipt"}
     execution_plan = contract_records["ExecutionPlan"]["contract"]
@@ -128,6 +129,10 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client, monkeyp
     assert execution_plan["provider_policy"] == "no_provider"
     assert execution_plan["approval_required"] is True
     assert execution_plan["execution_authorized"] is False
+    assert execution_plan["extensions"]["agentos"] == {
+        "maximum_retries_per_node": 0,
+        "retry_policy": "fail_fast_on_immutable_input_verifier_failure",
+    }
     budgets = {item["resource"]: item for item in execution_plan["budgets"]}
     assert budgets["verifier_steps"]["value"] == 5
     assert budgets["wall_time"]["value"] == 10
@@ -228,6 +233,25 @@ def test_roofline_plan_review_budget_and_input_limits(client):
         "blueprint_id": "roofline-plan-review", "input_contract": {"padding": "x" * (1024 * 1024)},
     })
     assert too_large.status_code == 413
+
+
+def test_roofline_plan_review_fails_fast_on_deterministic_verifier_error(client):
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review",
+        "input_contract": _roofline_plan_input(),
+        "inject_failure_on_node": "verify_plan_bounds",
+    })
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    failed_node = next(node for node in run["nodes"] if node["role"] == "verify_plan_bounds")
+    assert run["status"] == "halted"
+    assert failed_node["status"] == "escalated"
+    assert failed_node["retries"] == 0
+    assert not any(event.get("status") == "retrying" and event.get("node_id") == failed_node["id"] for event in run["events"])
+    contracts = {item["contract_type"]: item["contract"] for item in run["platform_contracts"]}
+    assert contracts["ExperimentRun"]["status"] == "failed"
+    assert contracts["DecisionReceipt"]["gate_status"] == "failed"
+    assert contracts["DecisionReceipt"]["claims_allowed"] is False
 
 
 def test_external_provider_route_requires_explicit_bounded_source(client):

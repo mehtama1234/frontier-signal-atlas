@@ -154,6 +154,10 @@ def _record_plan_review_contracts(db, run, run_nodes):
         ],
         "stop_conditions": ["Any verifier fails or escalates.", "Any configured hard ceiling is exhausted.", "A human decision is required before any execution or Atlas promotion."],
         "provider_policy": "no_provider", "approval_required": True, "execution_authorized": False,
+        "extensions": {"agentos": {
+            "maximum_retries_per_node": configured.get("max_node_retries_per_node", 0),
+            "retry_policy": "fail_fast_on_immutable_input_verifier_failure",
+        }},
     }
     failures = [n for n in run_nodes if n.status == "escalated" and "budget" not in (n.gate_log or "").lower()]
     incomplete = any(n.status in {"escalated", "skipped"} for n in run_nodes)
