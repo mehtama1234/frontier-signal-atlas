@@ -121,6 +121,8 @@ The implementation may evolve the data model, but it must preserve these rules:
 
 **Existing blinded review flow:** `platform/backend/app/routers/blind_review.py` gives each source-pinned extraction example a randomized baseline/candidate assignment, masks the policy label during judgments, records phase timing and interruptions, and only returns the unblinded receipt after all examples are complete. Starting a session now requires an explicit reviewer label; the UI no longer fills a generic name. This label is not authenticated identity: there is no API authorization, private identity store, or per-reviewer access control. All pinned rows are included, while explicit inclusion/exclusion handling and independent protocol review remain open.
 
+**Existing blinded review flow:** `platform/backend/app/routers/blind_review.py` gives each source-pinned extraction example a randomized baseline/candidate assignment, masks the policy label during judgments, records phase timing and interruptions, and only returns the unblinded receipt after all examples are complete. Starting a session now requires an explicit reviewer label; the UI no longer fills a generic name. This label is not authenticated identity: there is no API authorization, private identity store, or per-reviewer access control. All pinned rows are included, while explicit inclusion/exclusion handling and independent protocol review remain open.
+
 **Acceptance:** Another operator can identify the exact artifacts and commands behind every reported measurement; the result is reproducible within the stated measurement limits; missing hardware or reviewer data remains `unknown` rather than filled with a proxy.
 
 ### Phase 5 — Operate, secure, and scale the product

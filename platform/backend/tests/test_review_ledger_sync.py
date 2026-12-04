@@ -228,6 +228,8 @@ def test_published_v4_to_blind_session_and_cost_preview(client):
     base = "/api/v1/decisions/extraction"
 
     # 1. Direct helper endpoint starts a blinded Cascade v4 session in one call
+    assert client.post(f"{base}/blind/cascade-v4").status_code == 422
+    assert client.post(f"{base}/blind/cascade-v4", json={"reviewer": " "}).status_code == 422
     helper_res = client.post(
         f"{base}/blind/cascade-v4",
         json={"reviewer": "Cascade v4 helper reviewer"},

@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from typing import Literal
 from uuid import uuid4
 
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field
 from sqlalchemy import ForeignKey, JSON, update
 from sqlalchemy.orm import Mapped, mapped_column
@@ -79,12 +79,11 @@ def start(run_id: str, body: Start, db=Depends(session)):
 
 @router.post("/blind/cascade-v4", status_code=201)
 def start_cascade_v4(
-    body: Start | None = Body(default=None),
+    body: Start,
     db=Depends(session),
 ):
     run = open_published_v4(db)
-    effective_body = body if body is not None else Start(reviewer="Human reviewer")
-    view = start(run["id"], effective_body, db)
+    view = start(run["id"], body, db)
     return {**view, "run_id": run["id"]}
 
 
