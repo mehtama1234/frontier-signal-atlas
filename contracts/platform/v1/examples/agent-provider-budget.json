@@ -1,0 +1,37 @@
+{
+  "contract_type": "AgentProviderBudget",
+  "contract_version": "1.0.0",
+  "id": "agentos:provider-budget:example-run-001",
+  "created_at": "2026-12-04T00:00:00Z",
+  "producer": {
+    "system": "agentos",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "example:source-pinned-revision"
+  },
+  "run_ref": "agentos:run:example-run-001",
+  "workflow_ref": "research-paper-to-mml",
+  "router_mode": "openai_compat",
+  "provider_calls": {
+    "resource": "provider_calls",
+    "value": 4,
+    "unit": "calls",
+    "scope": "per_run",
+    "classification": "hard_ceiling",
+    "provenance": "workflow_policy_default",
+    "enforcement_point": "before_provider_call"
+  },
+  "request_limits": {
+    "source_bytes": 16384,
+    "prompt_chars": 32768,
+    "calls_per_extraction_attempt": 2,
+    "extraction_attempts_per_run": 2,
+    "request_timeout_seconds": 10,
+    "timeout_scope": "per_request"
+  },
+  "unbounded_resources": [
+    "provider_tokens",
+    "total_run_wall_time",
+    "spend"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "policy": {
+    "promotion": "Candidates do not change canonical watchlist truth status; a human must review and merge any data change.",
+    "raw_evidence": "Evidence text and operator notes remain in the database; only SHA-256 digests are exported.",
+    "attribution": "Evaluator labels are operator-supplied and are not authenticated identity."
+  },
+  "entries": []
+}

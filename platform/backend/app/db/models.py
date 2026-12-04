@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, ForeignKey, Text, event
+from sqlalchemy import JSON, Float, ForeignKey, LargeBinary, Text, UniqueConstraint, event
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .session import Base
@@ -71,6 +71,17 @@ class WatchlistSignal(Base):
     status: Mapped[str] = mapped_column(default="watch")
 
 
+class WatchlistStatusReviewRecord(Base):
+    """Append-only audit of authenticated manual watchlist status changes."""
+    __tablename__ = "watchlist_status_reviews"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    signal_id: Mapped[str] = mapped_column(ForeignKey("watchlist_signals.id"), index=True)
+    previous_status: Mapped[str]
+    new_status: Mapped[str]
+    reviewer: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
 class WatchlistObservationRecord(Base):
     """Append-only operator observation; it never promotes a signal on write."""
     __tablename__ = "watchlist_observations"
@@ -86,6 +97,32 @@ class WatchlistObservationRecord(Base):
     review_status: Mapped[str] = mapped_column(default="candidate_unverified")
     evidence_class: Mapped[str] = mapped_column(default="operator_supplied")
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+class WatchlistAgentRunLinkRecord(Base):
+    """Append-only provenance link from a candidate observation to a verified local run."""
+    __tablename__ = "watchlist_agent_run_links"
+    observation_id: Mapped[str] = mapped_column(ForeignKey("watchlist_observations.id"), primary_key=True)
+    agent_run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
+    agent_replay_run_id: Mapped[str | None] = mapped_column(ForeignKey("department_runs.id"), nullable=True)
+    meaning_review_id: Mapped[str | None] = mapped_column(ForeignKey("meaning_reviews.id"), nullable=True)
+    source_sha256: Mapped[str | None] = mapped_column(nullable=True)
+    execution_plan_sha256: Mapped[str]
+    decision_receipt_sha256: Mapped[str]
+    replay_input_sha256: Mapped[str | None] = mapped_column(nullable=True)
+    replay_comparison_sha256: Mapped[str | None] = mapped_column(nullable=True)
+    reviewer: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(WatchlistAgentRunLinkRecord, "before_update")
+def _reject_watchlist_agent_run_link_update(_mapper, _connection, _target):
+    raise ValueError("Watchlist AgentOS run links are append-only")
+
+
+@event.listens_for(WatchlistAgentRunLinkRecord, "before_delete")
+def _reject_watchlist_agent_run_link_delete(_mapper, _connection, _target):
+    raise ValueError("Watchlist AgentOS run links are append-only")
 
 
 class LabDefinition(Base):
@@ -114,6 +151,42 @@ class DepartmentRun(Base):
     events: Mapped[list] = mapped_column(JSON, default=list)
 
 
+class AgentRunJobRecord(Base):
+    """Mutable queue state for a persisted AgentOS execution request."""
+    __tablename__ = "agent_run_jobs"
+    run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), primary_key=True)
+    status: Mapped[str] = mapped_column(default="queued")
+    execution_context_json: Mapped[dict] = mapped_column(JSON)
+    context_sha256: Mapped[str]
+    attempts: Mapped[int] = mapped_column(default=0)
+    lease_expires_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    updated_at: Mapped[float] = mapped_column(Float, default=lambda: datetime.now(timezone.utc).timestamp())
+    last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class AgentJobCoordinatorRecord(Base):
+    """A lockable execution slot in the shared PostgreSQL AgentOS scheduler."""
+    __tablename__ = "agent_job_coordinator"
+    lock_id: Mapped[int] = mapped_column(primary_key=True)
+
+
+class AgentRunCancellationRecord(Base):
+    """Durable, insert-only cooperative cancellation signal for an AgentOS run."""
+    __tablename__ = "agent_run_cancellation_requests"
+    run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), primary_key=True)
+    requested_at: Mapped[str] = mapped_column(default=lambda: datetime.now(timezone.utc).isoformat())
+
+
+@event.listens_for(AgentRunCancellationRecord, "before_update")
+def _reject_agent_run_cancellation_update(_mapper, _connection, _target):
+    raise ValueError("Agent run cancellation requests are append-only")
+
+
+@event.listens_for(AgentRunCancellationRecord, "before_delete")
+def _reject_agent_run_cancellation_delete(_mapper, _connection, _target):
+    raise ValueError("Agent run cancellation requests are append-only")
+
+
 class PlatformContractRecord(Base):
     """Insert-only versioned contract artifact emitted by an AgentOS run."""
     __tablename__ = "platform_contract_records"
@@ -123,6 +196,48 @@ class PlatformContractRecord(Base):
     sha256: Mapped[str]
     contract_json: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+class ProviderCallAttemptRecord(Base):
+    """Immutable reservation for one provider call, committed before network I/O."""
+    __tablename__ = "provider_call_attempts"
+    __table_args__ = (UniqueConstraint("run_id", "attempt_index", name="uq_provider_attempt_run_index"),)
+    id: Mapped[str] = mapped_column(primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
+    budget_contract_sha256: Mapped[str]
+    attempt_index: Mapped[int]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(ProviderCallAttemptRecord, "before_update")
+def _reject_provider_call_attempt_update(_mapper, _connection, _target):
+    raise ValueError("Provider call attempt reservations are append-only")
+
+
+@event.listens_for(ProviderCallAttemptRecord, "before_delete")
+def _reject_provider_call_attempt_delete(_mapper, _connection, _target):
+    raise ValueError("Provider call attempt reservations are append-only")
+
+
+class ProviderCallResultRecord(Base):
+    """Immutable measured outcome for a reserved provider call."""
+    __tablename__ = "provider_call_results"
+    attempt_id: Mapped[str] = mapped_column(ForeignKey("provider_call_attempts.id"), primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
+    status: Mapped[str]
+    duration_seconds: Mapped[float] = mapped_column(Float)
+    duration_source: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(ProviderCallResultRecord, "before_update")
+def _reject_provider_call_result_update(_mapper, _connection, _target):
+    raise ValueError("Provider call results are append-only")
+
+
+@event.listens_for(ProviderCallResultRecord, "before_delete")
+def _reject_provider_call_result_delete(_mapper, _connection, _target):
+    raise ValueError("Provider call results are append-only")
 
 
 @event.listens_for(PlatformContractRecord, "before_update")
@@ -178,6 +293,79 @@ class MeaningReviewRecord(Base):
     )
 
 
+class HardwareEvidenceBundleRecord(Base):
+    """Immutable verified measurement package and exact verifier report."""
+    __tablename__ = "hardware_evidence_bundles"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    bundle_sha256: Mapped[str] = mapped_column(unique=True, index=True)
+    archive_sha256: Mapped[str]
+    verification_report_sha256: Mapped[str]
+    verification_report_json: Mapped[dict] = mapped_column(JSON)
+    evidence_class: Mapped[str]
+    host_attestation: Mapped[str]
+    uploaded_by: Mapped[str]
+    archive_bytes: Mapped[bytes] = mapped_column(LargeBinary)
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(HardwareEvidenceBundleRecord, "before_update")
+def _reject_hardware_evidence_bundle_update(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence bundles are append-only")
+
+
+@event.listens_for(HardwareEvidenceBundleRecord, "before_delete")
+def _reject_hardware_evidence_bundle_delete(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence bundles are append-only")
+
+
+class HardwareEvidenceReviewRecord(Base):
+    """Append-only, authenticated review tied to exact bundle/report digests."""
+    __tablename__ = "hardware_evidence_reviews"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    bundle_id: Mapped[str] = mapped_column(ForeignKey("hardware_evidence_bundles.id"), index=True)
+    bundle_sha256: Mapped[str]
+    verification_report_sha256: Mapped[str]
+    decision: Mapped[str]
+    reviewer: Mapped[str]
+    rationale: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(HardwareEvidenceReviewRecord, "before_update")
+def _reject_hardware_evidence_review_update(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence reviews are append-only")
+
+
+@event.listens_for(HardwareEvidenceReviewRecord, "before_delete")
+def _reject_hardware_evidence_review_delete(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence reviews are append-only")
+
+
+class HardwareEvidenceCandidateLinkRecord(Base):
+    """Immutable link from a watchlist candidate to reviewed bundle digests."""
+    __tablename__ = "hardware_evidence_candidate_links"
+    observation_id: Mapped[str] = mapped_column(ForeignKey("watchlist_observations.id"), primary_key=True)
+    bundle_id: Mapped[str] = mapped_column(ForeignKey("hardware_evidence_bundles.id"), index=True)
+    review_id: Mapped[str] = mapped_column(ForeignKey("hardware_evidence_reviews.id"), index=True)
+    bundle_sha256: Mapped[str]
+    verification_report_sha256: Mapped[str]
+    evidence_class: Mapped[str]
+    linked_by: Mapped[str]
+    request_key: Mapped[str] = mapped_column(unique=True, index=True)
+    request_sha256: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(HardwareEvidenceCandidateLinkRecord, "before_update")
+def _reject_hardware_evidence_candidate_link_update(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence candidate links are append-only")
+
+
+@event.listens_for(HardwareEvidenceCandidateLinkRecord, "before_delete")
+def _reject_hardware_evidence_candidate_link_delete(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence candidate links are append-only")
+
+
 class PublicationOutboxRecord(Base):
     """Immutable ledger proposal awaiting a separate local Git/PR publisher."""
     __tablename__ = "publication_outbox"
@@ -201,4 +389,51 @@ def _reject_publication_outbox_update(_mapper, _connection, _target):
 @event.listens_for(PublicationOutboxRecord, "before_delete")
 def _reject_publication_outbox_delete(_mapper, _connection, _target):
     raise ValueError("Publication outbox records are append-only")
+
+
+class WatchlistPublicationOutboxRecord(Base):
+    """Frozen, append-only watchlist candidate batch awaiting a Git PR."""
+    __tablename__ = "watchlist_publication_outbox"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    request_key: Mapped[str] = mapped_column(unique=True, index=True)
+    snapshot_sha256: Mapped[str] = mapped_column(unique=True, index=True)
+    payload_sha256: Mapped[str]
+    record_sha256: Mapped[str]
+    base_revision: Mapped[str]
+    observation_ids: Mapped[list] = mapped_column(JSON)
+    payload_json: Mapped[dict] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(default="queued_for_local_pr")
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(WatchlistPublicationOutboxRecord, "before_update")
+def _reject_watchlist_publication_outbox_update(_mapper, _connection, _target):
+    raise ValueError("Watchlist publication outbox records are append-only")
+
+
+@event.listens_for(WatchlistPublicationOutboxRecord, "before_delete")
+def _reject_watchlist_publication_outbox_delete(_mapper, _connection, _target):
+    raise ValueError("Watchlist publication outbox records are append-only")
+
+
+class PublicationDeliveryEventRecord(Base):
+    """Append-only publisher and CI observations tied to an immutable proposal."""
+    __tablename__ = "publication_delivery_events"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    proposal_type: Mapped[str] = mapped_column(index=True)
+    proposal_id: Mapped[str] = mapped_column(index=True)
+    report_key: Mapped[str] = mapped_column(unique=True, index=True)
+    event_sha256: Mapped[str]
+    event_json: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(PublicationDeliveryEventRecord, "before_update")
+def _reject_publication_delivery_event_update(_mapper, _connection, _target):
+    raise ValueError("Publication delivery events are append-only")
+
+
+@event.listens_for(PublicationDeliveryEventRecord, "before_delete")
+def _reject_publication_delivery_event_delete(_mapper, _connection, _target):
+    raise ValueError("Publication delivery events are append-only")
 

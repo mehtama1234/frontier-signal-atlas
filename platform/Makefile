@@ -7,7 +7,7 @@ DATABASE_URL ?= sqlite:///$(BACKEND_DIR)/signal_desk.db
 PYTHON ?= python3
 NPM ?= npm
 
-.PHONY: help install dev dev-docker seed test build e2e validate clean
+.PHONY: help install dev dev-docker seed test build e2e north-star-e2e validate clean
 
 help:
 	@echo "Signal-Desk Studio targets:"
@@ -18,6 +18,7 @@ help:
 	@echo "  test        Run backend and experiment pytest suites"
 	@echo "  build       Build production Next.js frontend"
 	@echo "  e2e         Build frontend and run live Playwright full-stack E2E suite"
+	@echo "  north-star-e2e Run synthetic source-to-review-to-proposal integration flow"
 	@echo "  validate    Validate CI workflow and Docker Compose YAML syntax"
 	@echo "  clean       Remove build and test caches"
 
@@ -51,6 +52,10 @@ build:
 
 e2e: build
 	REPOS_ROOT="$(REPOS_ROOT)" $(PYTHON) "$(E2E_SCRIPT)"
+
+north-star-e2e:
+	PYTHONPATH="$(BACKEND_DIR)" REPOS_ROOT="$(REPOS_ROOT)" \
+		$(PYTHON) -m pytest -q "$(BACKEND_DIR)/tests/test_north_star_end_to_end.py"
 
 validate:
 	$(PYTHON) -c 'import yaml; yaml.safe_load(open("$(ROOT)/.github/workflows/studio.yml")); yaml.safe_load(open("$(CURDIR)/docker-compose.yml")); print("YAML syntax valid")'

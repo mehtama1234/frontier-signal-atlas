@@ -1,23 +1,103 @@
+import asyncio
+import json
+import logging
+import re
+import time
 from contextlib import asynccontextmanager
+from uuid import uuid4
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from sqlalchemy import select
 
 from .db.models import RepoSource
+from .db.migrations import upgrade_database
 from .db.seed_from_repos import seed_all
-from .db.session import ROOT, Base, Session, engine
-from .routers import agents, atlas, blind_review, decisions, fabric, health, labs, outcomes
+from .db.session import ROOT, Session, engine
+from .routers import agents, atlas, blind_review, decisions, fabric, hardware_evidence, health, labs, outcomes, reviewer
+from .services.agent_jobs import (
+    ensure_agent_job_coordinator_slots,
+    quarantine_untracked_running_runs,
+    recovery_worker,
+)
+from .services.reviewer_auth import authenticated_reviewer
 
 
 @asynccontextmanager
 async def lifespan(app):
-    Base.metadata.create_all(engine)
+    upgrade_database(engine)
+    ensure_agent_job_coordinator_slots(engine)
     with Session() as db:
         if db.scalar(select(RepoSource.id).limit(1)) is None:
             seed_all(db, ROOT)
-    yield
+    quarantine_untracked_running_runs(Session)
+    worker = asyncio.create_task(recovery_worker(Session))
+    try:
+        yield
+    finally:
+        worker.cancel()
+        try:
+            await worker
+        except asyncio.CancelledError:
+            pass
 
 
 app = FastAPI(title="Signal-Desk Studio", lifespan=lifespan)
-for module in (health, atlas, labs, agents, fabric, decisions, outcomes, blind_review):
+api_logger = logging.getLogger("signal_desk.api")
+api_logger.setLevel(logging.INFO)
+
+
+@app.middleware("http")
+async def authenticate_api_mutations(request: Request, call_next):
+    """Require a provisioned reviewer credential for API writes by default.
+
+    GitHub workflow delivery authenticates with its own HMAC signature, while
+    AgentOS cancellation validates its separate operator credential.
+    """
+    is_api = request.url.path.startswith("/api/v1/")
+    request_id = str(uuid4())
+    request.state.request_id = request_id
+    actor = "anonymous"
+    started = time.perf_counter()
+    response = None
+    if is_api and request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+        path = request.url.path
+        is_github_webhook = path == "/api/v1/atlas/webhooks/github/workflow-run"
+        is_operator_cancel = bool(re.fullmatch(r"/api/v1/departments/runs/[^/]+/cancel", path))
+        if is_github_webhook:
+            actor = "github_workflow"
+        elif is_operator_cancel:
+            actor = "agentos_operator"
+        else:
+            try:
+                actor = authenticated_reviewer(request.headers.get("authorization"))
+                request.state.reviewer_id = actor
+            except HTTPException as exc:
+                actor = "unauthenticated"
+                response = JSONResponse(
+                    status_code=exc.status_code,
+                    content={"detail": exc.detail},
+                    headers=exc.headers,
+                )
+    if response is None:
+        response = await call_next(request)
+    if is_api:
+        response.headers["X-Request-ID"] = request_id
+        if request.method in {"POST", "PUT", "PATCH", "DELETE"} or response.status_code >= 500:
+            route = request.scope.get("route")
+            route_path = getattr(route, "path", request.url.path)
+            entry = {
+                "event": "api_request",
+                "request_id": request_id,
+                "method": request.method,
+                "route": route_path,
+                "status": response.status_code,
+                "duration_ms": round((time.perf_counter() - started) * 1000, 3),
+                "actor": actor,
+            }
+            api_logger.info(json.dumps(entry, separators=(",", ":"), sort_keys=True))
+    return response
+
+
+for module in (health, atlas, labs, agents, fabric, decisions, outcomes, blind_review, reviewer, hardware_evidence):
     app.include_router(module.router, prefix="/api/v1")

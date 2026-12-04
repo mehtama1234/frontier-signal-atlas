@@ -176,6 +176,14 @@ def test_roofline_plan_review_replay_uses_frozen_inputs_and_preserves_history(cl
     replay_link = next(event for event in repeated["events"] if event.get("event_type") == "replay_of")
     assert replay_link["source_run_id"] == original_id
     assert replay_link["input_sha256"] == replay.json()["input_sha256"]
+    comparison = next(event for event in repeated["events"] if event.get("event_type") == "replay_comparison")
+    assert comparison["source_run_id"] == original_id
+    assert comparison["input_sha256"] == replay.json()["input_sha256"]
+    assert comparison["gate_results_match"], comparison["nodes"]
+    assert all(node["source_output_sha256"] and node["replay_output_sha256"] for node in comparison["nodes"])
+    assert comparison["resource_use"]["source_verifier_steps_used"] == comparison["resource_use"]["replay_verifier_steps_used"] == 5
+    assert comparison["resource_use"]["source_provider_calls_used"] == comparison["resource_use"]["replay_provider_calls_used"] == 0
+    assert comparison["resource_use"]["wall_time"] == "unavailable"
     assert repeated["nodes"][-1]["output_json"] == original_summary
     assert client.get(f"{path}/{original_id}").json()["events"] == original_events
     assert replay.json()["input_sha256"] == client.post(f"{path}/{original_id}/replay").json()["input_sha256"]
@@ -230,6 +238,29 @@ def test_roofline_plan_review_budget_and_input_limits(client):
     assert too_large.status_code == 413
 
 
+def test_roofline_plan_review_step_budget_counts_retries(client):
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review",
+        "input_contract": _roofline_plan_input(),
+        "max_verifier_steps": 2,
+        "inject_failure_on_node": "verify_plan_provenance",
+    })
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    attempts = [
+        event for event in run["events"]
+        if event.get("node_id", "").endswith((":import_plan", ":verify_plan_provenance"))
+        and event.get("status") == "verifying"
+    ]
+    assert len(attempts) == 2  # import_plan and one allowed provenance-verifier attempt
+    retry_node = run["nodes"][1]
+    assert retry_node["retries"] == 1 and retry_node["status"] == "escalated"
+    assert "budget exhausted before retry" in retry_node["gate_log"].lower()
+    contracts = {item["contract_type"]: item["contract"] for item in run["platform_contracts"]}
+    assert contracts["DecisionReceipt"]["gate_status"] == "incomplete"
+
+
 def test_external_provider_route_requires_explicit_bounded_source(client):
     path = "/api/v1/departments/runs"
     wrong_blueprint = client.post(path, json={"blueprint_id": "code-pr-verifier-dept", "router_mode": "openai_compat"})
@@ -267,6 +298,7 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
         def route_extraction(self, **kwargs):
             assert kwargs["mode"] == "openai_compat"
             kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
             return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
 
     monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
@@ -283,21 +315,209 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
     assert budget["max_provider_calls_per_extraction_attempt"] == 2
     assert budget["max_provider_calls_per_run"] == 1
     assert budget["provider_request_timeout_seconds"] == 10
+    assert budget["provider_request_timeout_scope"] == "per_request"
+    assert budget["unbounded_resources"] == ["provider_tokens", "total_run_wall_time", "spend"]
+    assert run["events"][0]["policy_version"] == "research-paper-to-mml.external-provider.v1"
+    assert budget["provider_call_budget"] == {
+        "resource": "provider_calls",
+        "value": 1,
+        "unit": "calls",
+        "scope": "per_run",
+        "classification": "hard_ceiling",
+        "provenance": "caller_supplied",
+        "enforcement_point": "before_provider_call",
+    }
+    provider_budget_records = [record for record in run["platform_contracts"] if record["contract_type"] == "AgentProviderBudget"]
+    assert len(provider_budget_records) == 1
+    provider_budget_record = provider_budget_records[0]
+    assert provider_budget_record["contract"]["provider_calls"] == budget["provider_call_budget"]
+    assert provider_budget_record["sha256"] == hashlib.sha256(
+        json.dumps(provider_budget_record["contract"], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    ).hexdigest()
     assert run["nodes"][1]["output_json"]["extraction"]["provider_calls"] == 1
-    assert [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"] == [{
-        "event_type": "provider_call_attempt",
-        "attempt": 1,
-        "budget": 1,
-        "budget_mode": "bounded_explicit_source_only",
-    }]
+    attempt_events = [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"]
+    assert len(attempt_events) == 1
+    assert attempt_events[0]["attempt"] == 1
+    assert attempt_events[0]["budget"] == 1
+    assert attempt_events[0]["budget_mode"] == "bounded_explicit_source_only"
+    assert attempt_events[0]["budget_contract_sha256"] == provider_budget_record["sha256"]
+    completion = next(event for event in run["events"] if event.get("event_type") == "provider_call_completed")
+    assert completion["attempt"] == 1
+    assert completion["duration_seconds"] == 0.001
+    assert completion["duration_source"] == "client_monotonic_clock"
+    assert completion["status"] == "returned"
+    telemetry = client.get("/api/v1/departments/telemetry").json()
+    assert telemetry["provider_calls_attempted"] == 1
+    assert telemetry["provider_calls_returned"] == 1
+    assert telemetry["provider_calls_raised"] == 0
+    assert telemetry["provider_call_elapsed_seconds"] == 0.001
+
+
+def test_fabric_budget_offer_is_validated_persisted_and_enforced_by_agentos(client, monkeypatch):
+    from app.services import agent_dag
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "fabric_agent_budget_hmac_secret", "test-fabric-agent-budget-secret-longer")
+    pinned_fabric_revision = "c" * 40
+    monkeypatch.setenv("ATLASOS_BUILD_REVISION", pinned_fabric_revision)
+
+    class FakeRouter:
+        def route_extraction(self, **kwargs):
+            assert self.timeout_s == 2
+            kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
+            return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
+    planned = client.post("/api/v1/fabric/plan", json={
+        "agent_os_budget_policy": {
+            "workflow_ref": "research-paper-to-mml",
+            "router_mode": "openai_compat",
+            "max_provider_calls_per_run": 1,
+            "provider_request_timeout_seconds": 2,
+        },
+    })
+    offer = planned.json()["agent_os_budget"]
+    assert offer["contract"]["producer"]["revision"] == pinned_fabric_revision
+    tampered = copy.deepcopy(offer)
+    tampered["contract"]["provider_calls"]["value"] = 2
+    tampered["sha256"] = hashlib.sha256(
+        json.dumps(tampered["contract"], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    ).hexdigest()
+    rejected = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.", "fabric_agent_budget": tampered,
+    })
+    assert rejected.status_code == 422
+    monkeypatch.setattr(settings, "fabric_agent_budget_hmac_secret", None)
+    unavailable = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.", "fabric_agent_budget": offer,
+    })
+    assert unavailable.status_code == 503
+    monkeypatch.setattr(settings, "fabric_agent_budget_hmac_secret", "test-fabric-agent-budget-secret-longer")
+
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.", "fabric_agent_budget": offer,
+    })
+    assert response.status_code == 201
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    budget_event = next(event for event in run["events"] if event.get("event_type") == "budget_configured")
+    assert budget_event["budget_source"] == "fabric_operator_policy"
+    assert budget_event["fabric_budget_ref"] == offer["contract"]["id"]
+    assert budget_event["fabric_budget_sha256"] == offer["sha256"]
+    assert budget_event["budget"]["provider_call_budget"]["value"] == 1
+    assert budget_event["budget"]["provider_call_budget"]["provenance"] == "fabric_operator_policy"
+    assert budget_event["budget"]["provider_request_timeout_seconds"] == 2
+    provider_budget = next(item for item in run["platform_contracts"] if item["contract_type"] == "AgentProviderBudget")
+    fabric_source = provider_budget["contract"]["extensions"]["fabricos"]
+    assert provider_budget["contract"]["request_limits"]["request_timeout_seconds"] == 2
+    assert fabric_source["source_contract"] == offer["contract"]
+    assert fabric_source["source_sha256"] == offer["sha256"]
+    assert fabric_source["source_signature"] == offer["signature"]
+    assert fabric_source["authenticity"] == "hmac_sha256_shared_deployment_secret"
+    attempts = [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"]
+    assert len(attempts) == 1 and attempts[0]["budget"] == 1
+    assert attempts[0]["budget_source"] == "fabric_operator_policy"
+    assert attempts[0]["fabric_budget_ref"] == offer["contract"]["id"]
+    assert attempts[0]["fabric_budget_sha256"] == offer["sha256"]
+
+    class ExhaustingRouter:
+        def route_extraction(self, **kwargs):
+            kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
+            kwargs["before_provider_call"]()
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", ExhaustingRouter)
+    exhausted = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.", "fabric_agent_budget": offer,
+    })
+    assert exhausted.status_code == 201
+    exhausted_run = client.get(f"/api/v1/departments/runs/{exhausted.json()['id']}").json()
+    exhausted_attempts = [event for event in exhausted_run["events"] if event.get("event_type") == "provider_call_attempt"]
+    assert exhausted_run["status"] == "halted"
+    assert len(exhausted_attempts) == 1 and exhausted_attempts[0]["budget"] == 1
+
+
+def test_external_provider_run_labels_default_budget_provenance(client, monkeypatch):
+    from app.services import agent_dag
+
+    class FakeRouter:
+        def route_extraction(self, **kwargs):
+            kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
+            return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml",
+        "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.",
+    })
+    assert response.status_code == 201
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    budget_event = next(event for event in run["events"] if event.get("event_type") == "budget_configured")
+    assert budget_event["budget"]["provider_call_budget"]["value"] == 4
+    assert budget_event["budget"]["provider_call_budget"]["provenance"] == "workflow_policy_default"
+
+
+def test_external_provider_execution_rejects_tampered_budget_contract(client, monkeypatch):
+    from sqlalchemy import update
+
+    from app.db.models import DepartmentRun, PlatformContractRecord, ProviderCallAttemptRecord
+    from app.services import agent_dag
+
+    calls = []
+
+    class FakeRouter:
+        def route_extraction(self, **kwargs):
+            calls.append(1)
+            kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
+            return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml",
+        "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.",
+    })
+    assert response.status_code == 201
+    run_id = response.json()["id"]
+    contract_id = f"agentos:provider-budget:{run_id}"
+    with client.sessions() as db:
+        row = db.get(PlatformContractRecord, contract_id)
+        contract = copy.deepcopy(row.contract_json)
+        contract["provider_calls"]["value"] = 1
+        db.execute(update(PlatformContractRecord).where(
+            PlatformContractRecord.id == contract_id
+        ).values(contract_json=contract))
+        db.commit()
+        attempts_before = db.query(ProviderCallAttemptRecord).filter_by(run_id=run_id).count()
+    assert attempts_before == 1 and len(calls) == 1
+
+    agent_dag.advance(
+        run_id,
+        source_text="A short operator-supplied source paragraph.",
+        router_mode="openai_compat",
+    )
+    with client.sessions() as db:
+        state = db.get(DepartmentRun, run_id)
+        assert state.status == "halted"
+        assert state.events[-1]["event_type"] == "provider_budget_contract_invalid"
+    assert len(calls) == 1
 
 
 def test_external_provider_run_halts_when_operator_budget_is_exhausted(client, monkeypatch):
+    from app.db.models import ProviderCallAttemptRecord, ProviderCallResultRecord
     from app.services import agent_dag
 
     class ExhaustingRouter:
         def route_extraction(self, **kwargs):
             kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
             kwargs["before_provider_call"]()
 
     monkeypatch.setattr(agent_dag, "ModelRouter", ExhaustingRouter)
@@ -313,7 +533,98 @@ def test_external_provider_run_halts_when_operator_budget_is_exhausted(client, m
     assert run["nodes"][1]["retries"] == 0
     attempts = [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"]
     assert len(attempts) == 1 and attempts[0]["budget"] == 1
+    with client.sessions() as db:
+        attempt_rows = db.query(ProviderCallAttemptRecord).filter_by(run_id=run["id"]).all()
+        result_rows = db.query(ProviderCallResultRecord).filter_by(run_id=run["id"]).all()
+        assert len(attempt_rows) == 1 and len(result_rows) == 1
+        assert result_rows[0].attempt_id == attempt_rows[0].id
     assert "budget exhausted" in run["nodes"][1]["gate_log"].lower()
+
+
+def test_recovery_escalates_uncertain_provider_call_without_retry(client, monkeypatch):
+    import time
+    from app.db.models import AgentRunJobRecord, DepartmentRun, WorkNodeRecord
+    from app.services import agent_dag
+    from app.services.agent_jobs import execute_agent_job
+
+    calls = []
+
+    class FakeRouter:
+        def route_extraction(self, **kwargs):
+            calls.append("called")
+            kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
+            return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
+    run_id = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml",
+        "router_mode": "openai_compat",
+        "max_provider_calls_per_run": 2,
+        "source_text": "A source paragraph for restart safety.",
+    }).json()["id"]
+    assert len(calls) == 1
+    with client.sessions() as db:
+        extract = db.get(WorkNodeRecord, f"{run_id}:extract")
+        run = db.get(DepartmentRun, run_id)
+        job = db.get(AgentRunJobRecord, run_id)
+        assert extract.status == "passed"
+        extract.status = "verifying"
+        run.status = "running"
+        job.status = "running"
+        job.lease_expires_at = time.time() - 1
+        db.commit()
+
+    assert execute_agent_job(run_id, client.sessions)
+    state = client.get(f"/api/v1/departments/runs/{run_id}").json()
+    assert state["status"] == "halted"
+    assert state["agent_job"]["status"] == "completed"
+    assert len(calls) == 1
+    recovery_event = next(event for event in state["events"] if event.get("event_type") == "provider_call_recovery_escalated")
+    assert recovery_event["reason"].endswith("no retry issued")
+
+
+def test_agent_run_cancellation_is_authenticated_durable_and_cooperative(client, monkeypatch):
+    from app.config import settings
+    from app.db.models import AgentRunCancellationRecord, DepartmentRun
+    from app.routers import agents as agents_router
+    from app.services import agent_dag
+
+    monkeypatch.setattr(settings, "agentos_operator_token", None)
+    unavailable = client.post("/api/v1/departments/runs/example/cancel")
+    assert unavailable.status_code == 503
+
+    monkeypatch.setattr(settings, "agentos_operator_token", "operator-test-token")
+    monkeypatch.setattr(agents_router, "execute_agent_job", lambda *_args, **_kwargs: None)
+    launched = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml",
+        "router_mode": "local_replay",
+    })
+    assert launched.status_code == 201
+    run_id = launched.json()["id"]
+    endpoint = f"/api/v1/departments/runs/{run_id}/cancel"
+    assert client.post(endpoint, headers={"Authorization": "Bearer invalid"}).status_code == 401
+
+    requested = client.post(endpoint, headers={"Authorization": "Bearer operator-test-token"})
+    assert requested.status_code == 202
+    assert requested.json()["cancel_requested"] is True
+    assert requested.json()["duplicate"] is False
+    assert client.get(f"/api/v1/departments/runs/{run_id}").json()["cancellation_requested"] is True
+
+    repeated = client.post(endpoint, headers={"Authorization": "Bearer operator-test-token"})
+    assert repeated.status_code == 202 and repeated.json()["duplicate"] is True
+    with client.sessions() as db:
+        assert db.get(AgentRunCancellationRecord, run_id) is not None
+
+    agent_dag.advance(run_id)
+    detail = client.get(f"/api/v1/departments/runs/{run_id}").json()
+    assert detail["status"] == "aborted"
+    assert detail["events"][-1]["event_type"] == "run_cancelled"
+    with client.sessions() as db:
+        assert db.get(DepartmentRun, run_id).status == "aborted"
+    telemetry = client.get("/api/v1/departments/telemetry").json()
+    assert telemetry["aborted_runs"] == 1
+    assert telemetry["cancellation_requests"] == 1
 
 
 def test_platform_contract_read_detects_tampering(client):

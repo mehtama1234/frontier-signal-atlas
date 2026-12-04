@@ -1,14 +1,19 @@
+import hashlib
+import json
 from datetime import datetime, timezone
 from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field, model_validator
-from sqlalchemy import JSON, ForeignKey, select
+from sqlalchemy import JSON, ForeignKey, event, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
+from ..db.models import DepartmentRun, WatchlistObservationRecord
 from ..db.session import Base, session
+from ..services.outcome_provenance import agent_verifier_origin_snapshot
+from ..services.reviewer_auth import authenticated_reviewer
 from .decisions import DecisionRun, Label, Strict
 
 router = APIRouter(prefix="/decisions/extraction/runs")
@@ -25,6 +30,21 @@ class OutcomeRecord(Base):
     reopen: Mapped[bool]
 
 
+@event.listens_for(OutcomeRecord, "before_update")
+def _reject_outcome_update(_mapper, _connection, _target):
+    raise ValueError("DecisionOutcome records are append-only")
+
+
+@event.listens_for(OutcomeRecord, "before_delete")
+def _reject_outcome_delete(_mapper, _connection, _target):
+    raise ValueError("DecisionOutcome records are append-only")
+
+
+class OutcomeOrigin(Strict):
+    kind: Literal["decision_case", "watchlist_observation", "agent_verifier_event"]
+    id: Label
+
+
 class Outcome(Strict):
     sample_id: UUID
     source: Label
@@ -34,6 +54,8 @@ class Outcome(Strict):
     unsupported: int = Field(ge=0)
     correction_minutes: float | None = Field(default=None, ge=0)
     condition_observed: bool = False
+    origin_observation: OutcomeOrigin | None = None
+    additional_evidence_required: Label | None = None
     note: Label
 
     @model_validator(mode="after")
@@ -45,6 +67,77 @@ class Outcome(Strict):
 
 def snapshot(row):
     return {**row.payload, "recorded_at": row.recorded_at, "reopen": row.reopen}
+
+
+def _resolve_origin(db, run: DecisionRun, origin: OutcomeOrigin | None) -> dict | None:
+    if origin is None:
+        return None
+    if origin.kind == "decision_case":
+        case = next(
+            (item for item in run.evidence.get("rows", []) if item.get("id") == origin.id),
+            None,
+        )
+        if case is None:
+            raise HTTPException(422, "origin_observation does not identify a case in this DecisionRun")
+        material = {"kind": origin.kind, "id": origin.id, "case": case}
+    elif origin.kind == "watchlist_observation":
+        observation = db.get(WatchlistObservationRecord, origin.id)
+        if observation is None:
+            raise HTTPException(422, "origin_observation does not identify a stored watchlist observation")
+        material = {
+            "kind": origin.kind,
+            "id": observation.id,
+            "signal_id": observation.signal_id,
+            "proposed_status": observation.proposed_status,
+            "observed_value": observation.observed_value,
+            "unit": observation.unit,
+            "source_url": observation.source_url,
+            "evidence_sha256": hashlib.sha256(observation.evidence.encode("utf-8")).hexdigest(),
+            "created_at": observation.created_at.isoformat() if observation.created_at else None,
+        }
+    else:
+        agent_run_id = origin.id.split(":node:", 1)[0].removeprefix("agent-run:")
+        agent_run = db.get(DepartmentRun, agent_run_id)
+        agent_events = agent_run.events or [] if agent_run is not None else []
+        alert = next(
+            (
+                event
+                for event in agent_events
+                if event.get("event_type") == "flywheel_alert"
+                and (event.get("origin_observation") or {}).get("id") == origin.id
+            ),
+            None,
+        ) if agent_run is not None else None
+        explicitly_linked = any(
+            event.get("event_type") == "decision_run_link"
+            and event.get("decision_run_id") == run.id
+            for event in agent_events
+        )
+        if alert is None or not explicitly_linked:
+            raise HTTPException(
+                422,
+                "origin_observation does not identify a verifier alert explicitly linked to this DecisionRun",
+            )
+        resolved = agent_verifier_origin_snapshot(alert, run.id)
+        original = next(
+            (
+                row
+                for row in db.scalars(
+                    select(OutcomeRecord).where(OutcomeRecord.run_id == run.id)
+                )
+                if (row.payload.get("origin_observation") or {}).get("id") == origin.id
+            ),
+            None,
+        )
+        if original is None:
+            raise HTTPException(422, "No stored DecisionOutcome matches this AgentOS verifier event")
+        if (original.payload.get("origin_observation") or {}).get("sha256") != resolved["sha256"]:
+            raise HTTPException(409, "AgentOS verifier evidence changed since the original outcome was recorded")
+        return resolved
+    digest = hashlib.sha256(
+        json.dumps(material, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    return {"kind": origin.kind, "id": origin.id, "sha256": digest}
 
 
 @router.get("/{run_id}/outcomes")
@@ -63,7 +156,11 @@ def outcomes(run_id: str, db=Depends(session)):
 
 
 @router.post("/{run_id}/outcomes")
-def observe(run_id: str, body: Outcome, db=Depends(session)):
+def observe_endpoint(run_id: str, body: Outcome, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    return observe(run_id, body, db, reviewer)
+
+
+def observe(run_id: str, body: Outcome, db, reviewer: str | None = None):
     run = db.get(DecisionRun, run_id)
     if not run:
         raise HTTPException(404, "Unknown comparison")
@@ -74,14 +171,23 @@ def observe(run_id: str, body: Outcome, db=Depends(session)):
     ):
         raise HTTPException(422, "Production outcomes require a signed team pilot.")
     cap = run.review.get("max_unsupported_pct")
+    reopens = body.condition_observed or (
+        cap is not None and 100 * body.unsupported > cap * body.audited
+    )
+    origin = _resolve_origin(db, run, body.origin_observation)
+    if reopens and origin is None:
+        raise HTTPException(422, "A reopened outcome must identify its originating observation")
+    if reopens and body.additional_evidence_required is None:
+        raise HTTPException(422, "A reopened outcome must state the additional evidence needed to resolve it")
     payload = body.model_dump(mode="json")
+    payload["origin_observation"] = origin
+    payload["recorded_by"] = reviewer or body.observer
     row = OutcomeRecord(
         run_id=run_id,
         sample_id=str(body.sample_id),
         recorded_at=datetime.now(timezone.utc).isoformat(),
         payload=payload,
-        reopen=body.condition_observed
-        or (cap is not None and 100 * body.unsupported > cap * body.audited),
+        reopen=reopens,
     )
     db.add(row)
     try:
