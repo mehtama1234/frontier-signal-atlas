@@ -90,7 +90,10 @@ def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, mon
         db.commit()
 
     path = "/api/v1/departments/runs"
-    rid = client.post(path, json={"blueprint_id": "code-pr-verifier-dept"}).json()["id"]
+    rid = client.post(path, json={
+        "blueprint_id": "code-pr-verifier-dept",
+        "decision_run_id": dec_id,
+    }).json()["id"]
     run = client.get(f"{path}/{rid}").json()
     assert run["status"] == "halted"
     assert len(run["flywheel_alerts"]) == 1
@@ -100,11 +103,67 @@ def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, mon
     assert alert["role"] == "implement"
     assert alert["status"] == "halted"
     assert alert["decision_run_id"] == dec_id
+    assert alert["origin_observation"]["agent_run_id"] == rid
+    assert alert["origin_observation"]["node_id"] == alert["node_id"]
+    assert alert["additional_evidence_required"]
     assert alert["shadow_observation"]["environment"] == "shadow"
     assert alert["shadow_observation"]["condition_observed"] is True
+    assert alert["shadow_observation"]["origin_observation"] == alert["origin_observation"]
 
     outcomes = client.get(f"/api/v1/decisions/extraction/runs/{dec_id}/outcomes").json()
     assert outcomes["needs_review"] is True
     assert len(outcomes["observations"]) == 1
     assert outcomes["observations"][0]["sample_id"] == alert["shadow_observation"]["sample_id"]
     assert outcomes["observations"][0]["reopen"] is True
+    assert outcomes["observations"][0]["origin_observation"] == alert["origin_observation"]
+    assert outcomes["observations"][0]["additional_evidence_required"] == alert["additional_evidence_required"]
+
+
+def test_agent_failure_does_not_attach_to_unrelated_latest_decision(client, monkeypatch):
+    from app.services import agent_dag as agents
+
+    original = agents.produce
+
+    def fail_implement(db, role, prior):
+        if role == "implement":
+            raise ValueError("Invalid artifact")
+        return original(db, role, prior)
+
+    monkeypatch.setattr(agents, "produce", fail_implement)
+    dec_id = "dec-unlinked-flywheel"
+    with client.sessions() as db:
+        db.add(DecisionRun(
+            id=dec_id,
+            created_at=datetime.now(timezone.utc).isoformat(),
+            evidence={"origin": "team", "rows": []},
+            review={"action": "pilot", "max_unsupported_pct": 5},
+        ))
+        db.commit()
+
+    run_path = "/api/v1/departments/runs"
+    rid = client.post(run_path, json={"blueprint_id": "code-pr-verifier-dept"}).json()["id"]
+    alert = client.get(f"{run_path}/{rid}").json()["flywheel_alerts"][0]
+    assert alert["decision_run_id"] is None
+    assert alert["origin_observation"]["agent_run_id"] == rid
+    assert client.get(f"/api/v1/decisions/extraction/runs/{dec_id}/outcomes").json()["observations"] == []
+
+
+def test_agent_link_requires_existing_signed_decision_run(client):
+    path = "/api/v1/departments/runs"
+    assert client.post(path, json={
+        "blueprint_id": "code-pr-verifier-dept",
+        "decision_run_id": "missing-decision",
+    }).status_code == 404
+    from app.routers.decisions import DecisionRun
+    with client.sessions() as db:
+        db.add(DecisionRun(
+            id="dec-needs-review",
+            created_at=datetime.now(timezone.utc).isoformat(),
+            evidence={"origin": "team", "rows": []},
+            review=None,
+        ))
+        db.commit()
+    assert client.post(path, json={
+        "blueprint_id": "code-pr-verifier-dept",
+        "decision_run_id": "dec-needs-review",
+    }).status_code == 409

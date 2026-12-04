@@ -23,6 +23,7 @@ from ..services.model_router import (
     SUPPORTED_MODES,
     prompt_char_count,
 )
+from .decisions import DecisionRun
 
 router = APIRouter(prefix="/departments")
 MAX_EXTERNAL_SOURCE_BYTES = 16 * 1024
@@ -58,6 +59,13 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         raise HTTPException(422, "Invalid blueprint or failure target")
     if w.router_mode not in SUPPORTED_MODES:
         raise HTTPException(422, "Invalid router_mode")
+    linked_decision = None
+    if w.decision_run_id is not None:
+        linked_decision = db.get(DecisionRun, w.decision_run_id)
+        if linked_decision is None:
+            raise HTTPException(404, "Unknown linked DecisionRun")
+        if not linked_decision.review:
+            raise HTTPException(409, "A signed DecisionRun review is required before linking outcomes")
     external_provider_mode = w.router_mode in {"llamacpp_http", "openai_compat"}
     if w.max_provider_calls_per_run is not None and not external_provider_mode:
         raise HTTPException(422, "max_provider_calls_per_run only applies to external provider runs")
@@ -115,6 +123,24 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             },
             "budget_mode": "bounded_explicit_source_only",
         }]
+    if linked_decision is not None:
+        evidence_revision = hashlib.sha256(
+            json.dumps(
+                {"evidence": linked_decision.evidence, "review": linked_decision.review},
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=False,
+            ).encode("utf-8")
+        ).hexdigest()
+        run.events = [
+            *(run.events or []),
+            {
+                "event_type": "decision_run_link",
+                "decision_run_id": linked_decision.id,
+                "decision_snapshot_sha256": evidence_revision,
+                "link_policy": "explicit_signed_decision_run",
+            },
+        ]
     db.add(run)
     db.flush()
     for i, (role, mode, gate) in enumerate(plan):

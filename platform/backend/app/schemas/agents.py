@@ -3,6 +3,7 @@ from pydantic import BaseModel, Field
 
 class Launch(BaseModel):
     blueprint_id: str
+    decision_run_id: str | None = Field(default=None, min_length=1, max_length=200)
     inject_failure_on_node: str | None = None
     source_text: str | None = None
     router_mode: str = "local_replay"

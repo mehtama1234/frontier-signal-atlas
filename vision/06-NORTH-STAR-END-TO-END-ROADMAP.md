@@ -112,6 +112,8 @@ The implementation may evolve the data model, but it must preserve these rules:
 - Link reopened DecisionOutcomes to the originating observation and record what additional evidence would resolve the reopening.
 - Add replay tooling that reruns a workflow from a recorded input snapshot and compares outputs, gate results, and resource use.
 
+**Implemented increment:** AgentOS verifier failures attach to a DecisionRun only when launch names that specific run and it has a signed review; the system no longer selects the newest unrelated DecisionRun. A linked shadow outcome records a stable reference to the failing AgentOS run/node/attempt and states the evidence needed to close the reopening. Manual reopened outcomes must identify a case in that DecisionRun or a stored Atlas watchlist observation; the API hashes the referenced snapshot and requires a concrete additional-evidence condition. Without an explicit decision link, the failure remains an AgentOS flywheel alert and does not mutate a DecisionRun outcome ledger.
+
 **Acceptance:** Integration tests prove the plan budget reaches and constrains the router; an exhausted budget halts/escalates; a synthetic drift creates a candidate and traceable outcome reopening without silently promoting a public claim; replay preserves the original event history.
 
 ### Phase 4 — Measure real model and hardware behavior

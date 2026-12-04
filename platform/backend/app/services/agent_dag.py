@@ -502,6 +502,17 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
 
 def _emit_flywheel_alert(db, r, n, reason):
     sample_id = str(uuid5(NAMESPACE_URL, f"flywheel:{r.id}:{n.id}:{n.retries}"))
+    origin_observation = {
+        "kind": "agent_verifier_event",
+        "id": f"agent-run:{r.id}:node:{n.id}:attempt:{n.retries}",
+        "agent_run_id": r.id,
+        "node_id": n.id,
+        "attempt": n.retries,
+    }
+    additional_evidence_required = (
+        "Provide the revision-pinned input and verifier artifact for this attempt, "
+        "then show an independent passing verifier result before closing the reopening."
+    )
     observation = {
         "sample_id": sample_id,
         "source": "agent_os_verifier_gate",
@@ -511,12 +522,16 @@ def _emit_flywheel_alert(db, r, n, reason):
         "unsupported": 1,
         "condition_observed": True,
         "note": f"Halted verifier gate on {n.role} ({n.gate_type}): {reason[:200]}",
+        "origin_observation": origin_observation,
+        "additional_evidence_required": additional_evidence_required,
     }
-    decision_run = db.scalar(
-        select(DecisionRun).order_by(DecisionRun.created_at.desc())
+    link = next(
+        (e for e in (r.events or []) if e.get("event_type") == "decision_run_link"),
+        None,
     )
-    decision_run_id = None
-    if decision_run is not None:
+    decision_run_id = link.get("decision_run_id") if link else None
+    decision_run = db.get(DecisionRun, decision_run_id) if decision_run_id else None
+    if decision_run is not None and decision_run.review:
         decision_run_id = decision_run.id
         existing = db.get(OutcomeRecord, (decision_run.id, sample_id))
         if existing is None:
@@ -539,6 +554,8 @@ def _emit_flywheel_alert(db, r, n, reason):
             "status": "halted",
             "reason": reason,
             "decision_run_id": decision_run_id,
+            "origin_observation": origin_observation,
+            "additional_evidence_required": additional_evidence_required,
             "shadow_observation": observation,
             "tokens_used": r.total_tokens_used,
             "tokens_saved": r.tokens_saved_by_routing,
