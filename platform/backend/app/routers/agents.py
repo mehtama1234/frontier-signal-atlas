@@ -175,14 +175,27 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         max_provider_calls_per_run = w.max_provider_calls_per_run or MAX_PROVIDER_CALLS_PER_RUN
         run.events = [{
             "event_type": "budget_configured",
+            "policy_version": "research-paper-to-mml.external-provider.v1",
             "budget": {
                 "max_source_bytes": MAX_EXTERNAL_SOURCE_BYTES,
                 "max_prompt_chars": MAX_EXTERNAL_PROMPT_CHARS,
                 "max_provider_calls_per_extraction_attempt": 2,
                 "max_provider_calls_per_run": max_provider_calls_per_run,
+                "provider_call_budget": {
+                    "resource": "provider_calls",
+                    "value": max_provider_calls_per_run,
+                    "unit": "calls",
+                    "scope": "per_run",
+                    "classification": "hard_ceiling",
+                    "provenance": "caller_supplied" if w.max_provider_calls_per_run is not None else "workflow_policy_default",
+                    "enforcement_point": "before_provider_call",
+                },
                 "max_extraction_attempts_per_run": 2,
                 "provider_request_timeout_seconds": 10,
+                "provider_request_timeout_scope": "per_request",
+                "provider_elapsed_measurement": "client_monotonic_clock",
                 "external_writes": 0,
+                "unbounded_resources": ["provider_tokens", "total_run_wall_time", "spend"],
             },
             "budget_mode": "bounded_explicit_source_only",
         }]

@@ -315,6 +315,18 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
     assert budget["max_provider_calls_per_extraction_attempt"] == 2
     assert budget["max_provider_calls_per_run"] == 1
     assert budget["provider_request_timeout_seconds"] == 10
+    assert budget["provider_request_timeout_scope"] == "per_request"
+    assert budget["unbounded_resources"] == ["provider_tokens", "total_run_wall_time", "spend"]
+    assert run["events"][0]["policy_version"] == "research-paper-to-mml.external-provider.v1"
+    assert budget["provider_call_budget"] == {
+        "resource": "provider_calls",
+        "value": 1,
+        "unit": "calls",
+        "scope": "per_run",
+        "classification": "hard_ceiling",
+        "provenance": "caller_supplied",
+        "enforcement_point": "before_provider_call",
+    }
     assert run["nodes"][1]["output_json"]["extraction"]["provider_calls"] == 1
     assert [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"] == [{
         "event_type": "provider_call_attempt",
@@ -332,6 +344,28 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
     assert telemetry["provider_calls_returned"] == 1
     assert telemetry["provider_calls_raised"] == 0
     assert telemetry["provider_call_elapsed_seconds"] == 0.001
+
+
+def test_external_provider_run_labels_default_budget_provenance(client, monkeypatch):
+    from app.services import agent_dag
+
+    class FakeRouter:
+        def route_extraction(self, **kwargs):
+            kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
+            return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml",
+        "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.",
+    })
+    assert response.status_code == 201
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    budget_event = next(event for event in run["events"] if event.get("event_type") == "budget_configured")
+    assert budget_event["budget"]["provider_call_budget"]["value"] == 4
+    assert budget_event["budget"]["provider_call_budget"]["provenance"] == "workflow_policy_default"
 
 
 def test_external_provider_run_halts_when_operator_budget_is_exhausted(client, monkeypatch):
