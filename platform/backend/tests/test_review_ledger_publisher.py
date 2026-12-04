@@ -101,9 +101,13 @@ def test_proposal_publisher_rejects_tampered_snapshot_before_worktree(tmp_path):
 def test_proposal_publisher_pushes_validated_branch_and_reuses_pull_request(tmp_path, monkeypatch):
     bare_remote = tmp_path / "origin.git"
     checkout = tmp_path / "checkout"
-    subprocess.run(["git", "clone", "--bare", "--single-branch", "--branch", "main", str(ROOT), str(bare_remote)],
+    source_branch = subprocess.run(["git", "branch", "--show-current"], cwd=ROOT, check=True,
+                                   capture_output=True, text=True).stdout.strip()
+    subprocess.run(["git", "clone", "--bare", "--single-branch", "--branch", source_branch, str(ROOT), str(bare_remote)],
                    check=True, capture_output=True, text=True)
     subprocess.run(["git", "clone", str(bare_remote), str(checkout)], check=True, capture_output=True, text=True)
+    base_branch = subprocess.run(["git", "branch", "--show-current"], cwd=checkout, check=True,
+                                 capture_output=True, text=True).stdout.strip()
     base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=checkout, check=True, capture_output=True, text=True).stdout.strip()
     proposal = _proposal(base)
 
@@ -136,7 +140,8 @@ def test_proposal_publisher_pushes_validated_branch_and_reuses_pull_request(tmp_
     proposal_json = tmp_path / "proposal.json"
     proposal_json.write_text(json.dumps(proposal), encoding="utf-8")
     result = subprocess.run(
-        [sys.executable, str(PUBLISHER), str(proposal_json), "--repo-root", str(checkout), "--publish"],
+        [sys.executable, str(PUBLISHER), str(proposal_json), "--repo-root", str(checkout),
+         "--base-branch", base_branch, "--publish"],
         cwd=checkout, capture_output=True, text=True, env=os.environ.copy(),
     )
     assert result.returncode == 0, result.stdout + result.stderr
@@ -155,7 +160,8 @@ def test_proposal_publisher_pushes_validated_branch_and_reuses_pull_request(tmp_
     assert remote_branch.split()[0] == published["commit"]
 
     repeated = subprocess.run(
-        [sys.executable, str(PUBLISHER), str(proposal_json), "--repo-root", str(checkout), "--publish"],
+        [sys.executable, str(PUBLISHER), str(proposal_json), "--repo-root", str(checkout),
+         "--base-branch", base_branch, "--publish"],
         cwd=checkout, capture_output=True, text=True, env=os.environ.copy(),
     )
     assert repeated.returncode == 0, repeated.stdout + repeated.stderr
