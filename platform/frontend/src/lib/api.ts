@@ -16,27 +16,34 @@ export async function request<T>(
   if (!r.ok) throw Error((await r.text()).slice(0, 350));
   return r.json();
 }
-export function useData<T>(path: string, body?: unknown) {
-  const [data, set] = useState<T>(),
-    [error, fail] = useState("");
-  const key = JSON.stringify(body);
+export function useData<T>(path: string, body?: unknown, enabled = true) {
+  const [result, setResult] = useState<{
+    path: string;
+    key: string;
+    data?: T;
+    error: string;
+  }>({ path: "", key: "", error: "" });
+  const key = JSON.stringify(body) ?? "";
   useEffect(() => {
     const c = new AbortController();
-    fail("");
-    set(undefined);
+    setResult({ path, key, error: "" });
+    if (!enabled) return () => c.abort();
     request<T>(
       path,
       key ? "POST" : "GET",
       key ? JSON.parse(key) : undefined,
       c.signal,
     )
-      .then(set)
+      .then((data) => setResult({ path, key, data, error: "" }))
       .catch((e) => {
-        if (!c.signal.aborted) fail(e.message);
+        if (!c.signal.aborted) setResult({ path, key, error: e.message });
       });
     return () => c.abort();
-  }, [path, key]);
-  return { data, error };
+  }, [path, key, enabled]);
+  if (!enabled) return { data: undefined, error: "" };
+  return result.path === path && result.key === key
+    ? { data: result.data, error: result.error }
+    : { data: undefined, error: "" };
 }
 export const limits = [
   "information",

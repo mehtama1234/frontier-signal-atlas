@@ -354,6 +354,8 @@ export default function Atlas() {
   if (selectedSignalId) observationParams.set("signal_id", selectedSignalId);
   const observations = useData<WatchlistObservation[]>(
     "/atlas/watchlist/observations?" + observationParams,
+    undefined,
+    tab === "watchlist",
   );
   const names = [
     "Themes & 3-lens matrix",

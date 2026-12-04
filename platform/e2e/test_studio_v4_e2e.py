@@ -20,7 +20,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from playwright.sync_api import Page, sync_playwright
+from playwright.sync_api import Page, expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 BACKEND_DIR = ROOT / "platform" / "backend"
@@ -133,11 +133,11 @@ def seed_watchlist_fallback(db_path: Path) -> None:
     from sqlalchemy.orm import Session
 
     from app.db.models import WatchlistSignal
-    from app.db.session import Base
+    from app.db.migrations import upgrade_database
 
     engine = create_engine(f"sqlite:///{db_path}", connect_args={"check_same_thread": False})
     try:
-        Base.metadata.create_all(engine)
+        upgrade_database(engine)
         with Session(engine) as db:
             if db.scalar(select(func.count()).select_from(WatchlistSignal)) == 0:
                 db.add(
@@ -226,7 +226,9 @@ def test_fabric(page: Page) -> None:
     assert "regime" in data_05b and data_05b["regime"]
 
     spec_panel = page.locator("section.panel", has_text="Speculative decoding (0.5B→7B vs 1.5B→7B)")
-    regime_tag = spec_panel.locator("span.tag").inner_text().strip()
+    regime_locator = spec_panel.locator("span.tag")
+    expect(regime_locator).not_to_have_text("Calculating", timeout=15000)
+    regime_tag = regime_locator.inner_text().strip()
     assert regime_tag and regime_tag.lower() != "calculating", f"Unexpected regime tag: {regime_tag!r}"
 
     decode_card = spec_panel.locator(".card", has_text="Decode speedup").locator(".metric").inner_text().strip()
@@ -241,7 +243,14 @@ def test_atlas_watchlist(page: Page) -> None:
 
     watchlist_tab = page.get_by_role("button", name="2027 watchlist")
     watchlist_tab.click()
-    page.get_by_role("heading", name="Watchlist signal evaluator").wait_for()
+    try:
+        page.get_by_role("heading", name="Watchlist signal evaluator").wait_for(timeout=10000)
+    except Exception as exc:
+        body = page.locator("body").inner_text()
+        buttons = [button.inner_text() for button in page.get_by_role("button").all()]
+        raise AssertionError(
+            f"Watchlist tab did not render its evaluator; visible buttons={buttons!r}; body={body[:1200]!r}"
+        ) from exc
 
     signal_select = page.get_by_label("Evaluate signal")
     signal_select.wait_for(state="visible")
@@ -421,6 +430,13 @@ def main() -> int:
 
         except Exception as exc:
             print(f"\n[FAIL] E2E test failed: {exc}", file=sys.stderr)
+            for category, entries in (
+                ("browser console", locals().get("console_errors", [])),
+                ("browser page errors", locals().get("page_errors", [])),
+                ("browser HTTP errors", locals().get("http_errors", [])),
+            ):
+                for entry in entries:
+                    print(f"[{category}] {entry}", file=sys.stderr)
             if backend_log.exists():
                 print("\n--- uvicorn.log (tail) ---", file=sys.stderr)
                 print("\n".join(backend_log.read_text().splitlines()[-40:]), file=sys.stderr)
