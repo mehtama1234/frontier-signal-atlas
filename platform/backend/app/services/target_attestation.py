@@ -22,6 +22,7 @@ MAX_TOKEN_LENGTH = 8192
 MAX_CLOCK_SKEW_SECONDS = 60
 MAX_ATTESTATION_LIFETIME_SECONDS = 300
 MAX_RUN_AGE_SECONDS = 60
+MAX_TARGET_KEY_VALIDITY_SECONDS = 365 * 24 * 60 * 60
 
 
 class TargetAttestationError(ValueError):
@@ -45,7 +46,11 @@ def _load_trust() -> dict[str, dict[str, Any]]:
                 or not isinstance(entry.get("allowed_origins"), list) or not entry["allowed_origins"]
                 or any(not isinstance(origin, str) or not origin.strip() for origin in entry["allowed_origins"])
                 or not isinstance(entry.get("allowed_model_ids"), list) or not entry["allowed_model_ids"]
-                or any(not isinstance(model, str) or not model.strip() for model in entry["allowed_model_ids"])):
+                or any(not isinstance(model, str) or not model.strip() for model in entry["allowed_model_ids"])
+                or isinstance(entry.get("not_before"), bool) or not isinstance(entry.get("not_before"), int)
+                or isinstance(entry.get("not_after"), bool) or not isinstance(entry.get("not_after"), int)
+                or entry["not_after"] <= entry["not_before"]
+                or entry["not_after"] - entry["not_before"] > MAX_TARGET_KEY_VALIDITY_SECONDS):
             raise TargetAttestationError("Target attestation trust configuration entry is invalid")
     return trust
 
@@ -118,6 +123,8 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
         if set(claims) != TARGET_ATTESTATION_CLAIM_KEYS:
             raise TargetAttestationError("Target attestation claims do not match the v1 contract")
         issued_at, expires_at = claims.get("iat"), claims.get("exp")
+        if (issued_at < entry["not_before"] or expires_at > entry["not_after"]):
+            raise TargetAttestationError("Target attestation is outside the configured target-key validity interval")
         if (isinstance(issued_at, bool) or not isinstance(issued_at, (int, float))
                 or isinstance(expires_at, bool) or not isinstance(expires_at, (int, float))
                 or issued_at > run_epoch + MAX_CLOCK_SKEW_SECONDS

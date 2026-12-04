@@ -141,7 +141,7 @@ def _attest_roofline_task_report(payload, monkeypatch, *, wrong_report_sha256=Fa
     extension["report_attestation"] = jwt.encode(claims, private_pem, algorithm="RS256", headers={"kid": kid})
 
 
-def _attest_target_responses(payload, monkeypatch, *, tamper_completion=False, unknown_key=False, replay_challenge=False, replay_run=False, wrong_version=False):
+def _attest_target_responses(payload, monkeypatch, *, tamper_completion=False, unknown_key=False, replay_challenge=False, replay_run=False, wrong_version=False, overlap_keys=False, invalid_key_window=None):
     private = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     private_pem = private.private_bytes(
         serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption(),
@@ -151,13 +151,32 @@ def _attest_target_responses(payload, monkeypatch, *, tamper_completion=False, u
     ).decode()
     kid, target_id = "target-test-k1", "operator-asserted-target"
     origin, model_id = "https://target.test", "test-model"
-    monkeypatch.setenv("ATLAS_TARGET_ATTESTATION_TRUST_JSON", json.dumps({kid: {
+    issued_at = int(time.time())
+    trust = {kid: {
         "public_key_pem": public_pem, "target_id": target_id,
         "allowed_origins": [origin], "allowed_model_ids": [model_id],
-    }}))
+        "not_before": issued_at - 3600, "not_after": issued_at + 3600,
+    }}
+    second_kid = "target-test-k2"
+    second_private_pem = None
+    if overlap_keys:
+        second_private = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        second_private_pem = second_private.private_bytes(
+            serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption(),
+        ).decode()
+        second_public_pem = second_private.public_key().public_bytes(
+            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo,
+        ).decode()
+        trust[second_kid] = {**trust[kid], "public_key_pem": second_public_pem}
+    if invalid_key_window == "not_yet_valid":
+        trust[kid]["not_before"] = issued_at + 1
+    elif invalid_key_window == "expired_before_token_expiry":
+        trust[kid]["not_after"] = issued_at + 60
+    elif invalid_key_window == "too_long":
+        trust[kid]["not_before"] = issued_at - 366 * 24 * 3600
+    monkeypatch.setenv("ATLAS_TARGET_ATTESTATION_TRUST_JSON", json.dumps(trust))
     run = payload["task_evaluation_run"]
     report = run["extensions"]["rooflineos"]["operator_report"]
-    issued_at = int(time.time())
     run["created_at"] = datetime.fromtimestamp(issued_at, timezone.utc).isoformat()
     report.update({"target_origin": origin, "model_id": model_id, "target_challenge": "c" * 43})
     extension = run["extensions"]["rooflineos"]
@@ -175,9 +194,11 @@ def _attest_target_responses(payload, monkeypatch, *, tamper_completion=False, u
             "run_ref": "task-eval-run:replay" if replay_run else run["id"],
             "target_origin": origin, "model_id": model_id,
         }
+        selected_kid = second_kid if overlap_keys and int(result["case_id"].rsplit("-", 1)[-1]) % 2 else kid
+        selected_private_pem = second_private_pem if selected_kid == second_kid else private_pem
         result["target_attestation"] = jwt.encode(
-            claims, private_pem, algorithm="RS256",
-            headers={"kid": "unknown-target-kid" if unknown_key else kid},
+            claims, selected_private_pem, algorithm="RS256",
+            headers={"kid": "unknown-target-kid" if unknown_key else selected_kid},
         )
     if replay_challenge:
         report["target_challenge"] = "d" * 43
@@ -452,12 +473,29 @@ def test_roofline_plan_review_verifies_separate_target_endpoint_attestations(cli
     assert next(item for item in experiment["observations"] if item["metric"] == "task_quality")["evidence_class"] == "operator_supplied"
 
 
+def test_roofline_plan_review_accepts_target_key_overlap_during_rotation(client, monkeypatch):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_target_responses(payload, monkeypatch, overlap_keys=True)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    verifier = run["nodes"][-1]["output_json"]["task_evaluation_verifier"]["target_endpoint_attestation"]
+    assert verifier["verified"] is True
+    assert verifier["key_ids"] == ["target-test-k1", "target-test-k2"]
+
+
 @pytest.mark.parametrize("target_options, expected_error", [
     ({"tamper_completion": True}, "does not match its report case"),
     ({"unknown_key": True}, "key ID is unsupported"),
     ({"replay_challenge": True}, "does not match its report case"),
     ({"replay_run": True}, "does not match its report case"),
     ({"wrong_version": True}, "does not match its report case"),
+    ({"invalid_key_window": "not_yet_valid"}, "outside the configured target-key validity interval"),
+    ({"invalid_key_window": "expired_before_token_expiry"}, "outside the configured target-key validity interval"),
+    ({"invalid_key_window": "too_long"}, "Target attestation trust configuration entry is invalid"),
 ])
 def test_roofline_plan_review_halts_on_invalid_target_attestation(client, monkeypatch, target_options, expected_error):
     payload = _roofline_plan_input()
