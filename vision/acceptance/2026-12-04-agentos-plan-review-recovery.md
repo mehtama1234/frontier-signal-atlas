@@ -26,6 +26,14 @@ Both repositories were checked out under a clean parent directory containing exa
 - The recovery test commits the import node, leaves an expired worker lease as an interruption fixture, closes and reopens the SQLite database through a new FastAPI lifespan, then recovers the run from the saved checkpoint. It also checks cross-tenant denial, live-lease rejection, tamper rejection, and snapshot clearing after completion.
 - The database reopen is a restart simulation in the test process. It does not demonstrate recovery after killing an OS process or under a distributed production worker pool.
 
-## Remaining operational boundary
+## Remaining operational boundary at the explicit-recovery revision
 
-AgentOS still schedules these work items with FastAPI `BackgroundTasks`. The explicit lease and recovery route cover only deterministic plan review. They do not provide a durable queue, automatic stale-job scanner, cancellation, lease renewal, worker heartbeats, or recovery for provider-backed workflows. Continue to keep production writes and claims disabled until the broader identity, persistence, monitoring, rollback, and human-review gates pass.
+At the explicit-recovery revision above, AgentOS still scheduled work with FastAPI `BackgroundTasks`; it had no automatic stale-job scanner. The explicit lease and recovery route covered only deterministic plan review. That limitation is partially narrowed by the scanner follow-up below. It still does not provide a durable queue, cancellation, lease renewal, worker heartbeats, or recovery for provider-backed workflows. Continue to keep production writes and claims disabled until the broader identity, persistence, monitoring, rollback, and human-review gates pass.
+
+## Automatic recovery scanner follow-up — 2026-12-04
+
+Atlas AgentOS now starts a polling recovery worker for `roofline-plan-review` only. Every 5 seconds by default (configurable with `AGENTOS_PLAN_REVIEW_RECOVERY_INTERVAL_SECONDS`, bounded to 1–300 seconds), it finds running records that have a persisted recovery snapshot and no live lease, then resumes them through the same hash-verifying, database-leased `advance()` path used by explicit recovery. Scans examine at most 25 eligible records per interval. A successful automatic claim appends an audit event identifying the system actor, recovery origin, input digest, and read-only execution scope. The workflow remains local and deterministic, with no provider calls or external writes; the final receipt remains subject to the existing human decision gate.
+
+- Fresh paired-checkout revisions and hosted checks will be recorded after this change is pushed.
+- A regression test reopens the API lifespan against a run with an expired lease, observes automatic resume from its committed checkpoint, and confirms audit provenance, zero provider calls/writes, snapshot cleanup, and the held receipt.
+- Limitation: the scanner is an in-process periodic worker, not a durable distributed queue or separate supervisor. It only recovers the local plan-review workflow. Other workflows still use FastAPI `BackgroundTasks`; worker heartbeat/lease renewal, cancellation, and hard-kill process testing remain open.

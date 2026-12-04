@@ -913,6 +913,41 @@ def test_roofline_plan_review_recovers_from_persisted_snapshot_and_replays(clien
         restarted_engine.dispose()
 
 
+def test_roofline_plan_review_auto_recovers_expired_run_after_startup(client, monkeypatch, agent_auth):
+    from app.db.models import DepartmentRun
+    from fastapi.testclient import TestClient
+    import app.main as main_module
+
+    run_id = _leave_plan_review_interrupted(client, monkeypatch, checkpoint=True)
+    with client.sessions() as db:
+        stored = db.get(DepartmentRun, run_id)
+        stored.worker_lease_token = "worker-lost-before-restart"
+        stored.worker_lease_expires_at_epoch = time.time() - 1
+        expected_sha256 = stored.recovery_input_sha256
+        db.commit()
+
+    monkeypatch.setenv("AGENTOS_PLAN_REVIEW_RECOVERY_INTERVAL_SECONDS", "1")
+    with TestClient(main_module.app, headers={"Authorization": f"Bearer {agent_auth()}"}) as restarted:
+        deadline = time.monotonic() + 4
+        detail = restarted.get(f"/api/v1/departments/runs/{run_id}").json()
+        while detail["status"] == "running" and time.monotonic() < deadline:
+            time.sleep(0.1)
+            detail = restarted.get(f"/api/v1/departments/runs/{run_id}").json()
+        assert detail["status"] == "completed"
+        recovered = next(event for event in detail["events"] if event.get("event_type") == "automatic_recovery_started")
+        assert recovered["actor"] == "system:plan-review-recovery"
+        assert recovered["origin"] == "startup_scanner"
+        assert recovered["input_sha256"] == expected_sha256
+        assert recovered["provider_calls"] == 0
+        assert recovered["external_writes"] == 0
+        records = {item["contract_type"]: item["contract"] for item in detail["platform_contracts"]}
+        assert records["DecisionReceipt"]["claims_allowed"] is False
+        assert records["DecisionReceipt"]["decision"] == "hold"
+        with client.sessions() as db:
+            stored = db.get(DepartmentRun, run_id)
+            assert stored.recovery_input_json is None and stored.recovery_input_sha256 is None
+
+
 def test_roofline_plan_review_recovery_rejects_live_lease_and_tampered_snapshot(client, monkeypatch):
     from app.db.models import DepartmentRun
 

@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -15,6 +16,7 @@ from .db.schema_migrations import (
 )
 from .db.session import ROOT, Base, Session, engine
 from .routers import agents, atlas, blind_review, decisions, fabric, health, labs, outcomes
+from .services.plan_review_recovery import recovery_loop
 
 
 @asynccontextmanager
@@ -29,7 +31,15 @@ async def lifespan(app):
     with Session() as db:
         if db.scalar(select(RepoSource.id).limit(1)) is None:
             seed_all(db, ROOT)
-    yield
+    recovery_task = asyncio.create_task(recovery_loop(session_factory=Session))
+    try:
+        yield
+    finally:
+        recovery_task.cancel()
+        try:
+            await recovery_task
+        except asyncio.CancelledError:
+            pass
 
 
 app = FastAPI(title="Signal-Desk Studio", lifespan=lifespan)

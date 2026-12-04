@@ -860,7 +860,7 @@ def _emit_flywheel_alert(db, r, n, reason):
 
 def advance(
     id, inject=None, source_text=None, router_mode="local_replay", input_contract=None,
-    max_verifier_steps=None,
+    max_verifier_steps=None, recovery_origin=None,
 ):
     """Run a plan review from its hash-checked durable input under a short worker lease."""
     lease_token = None
@@ -911,6 +911,17 @@ def advance(
                 db.commit()
                 if claimed.rowcount != 1:
                     return
+                if recovery_origin is not None:
+                    run.events = [*(run.events or []), {
+                        "event_type": "automatic_recovery_started",
+                        "actor": "system:plan-review-recovery",
+                        "origin": recovery_origin,
+                        "input_sha256": digest,
+                        "execution_scope": "local_deterministic_read_only_plan_review",
+                        "provider_calls": 0,
+                        "external_writes": 0,
+                    }]
+                    db.commit()
     try:
         _advance_body(
             id, inject=inject, source_text=source_text, router_mode=router_mode,
