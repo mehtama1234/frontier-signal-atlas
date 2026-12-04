@@ -20,3 +20,20 @@ def test_target_response_attestation_v1_schema_and_shared_fixtures() -> None:
     unsupported = json.loads((CONTRACT / "fixtures/invalid-unsupported-version.json").read_text(encoding="utf-8"))
     with pytest.raises(ValidationError):
         VALIDATOR.validate(unsupported)
+
+
+def test_target_response_attestation_v2_schema_and_shared_fixtures() -> None:
+    contract = CONTRACT.parent / "v2"
+    schema = json.loads((contract / "schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    valid = json.loads((contract / "fixtures/valid-claims.json").read_text(encoding="utf-8"))
+    validator.validate(valid)
+    unsupported = json.loads((contract / "fixtures/invalid-unsupported-version.json").read_text(encoding="utf-8"))
+    with pytest.raises(ValidationError):
+        validator.validate(unsupported)
+
+    missing_manifest = dict(valid)
+    del missing_manifest["model_manifest_sha256"]
+    with pytest.raises(ValidationError):
+        validator.validate(missing_manifest)

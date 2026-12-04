@@ -1,8 +1,8 @@
 """Verify per-case challenge-bound claims from explicitly trusted target endpoints."""
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import os
 import re
 from datetime import datetime, timezone
@@ -10,19 +10,28 @@ from typing import Any
 
 import jwt
 
-TARGET_ATTESTATION_AUDIENCE = "signal-desk-target-response-v1"
 TARGET_ATTESTATION_TYPE = "signal-desk.target-response"
-TARGET_ATTESTATION_VERSION = 1
-TARGET_ATTESTATION_CLAIM_KEYS = frozenset({
-    "attestation_type", "attestation_version", "iss", "sub", "aud", "iat", "exp",
-    "challenge", "case_id", "request_sha256", "completion_sha256", "run_ref",
-    "target_origin", "model_id",
-})
+TARGET_ATTESTATION_AUDIENCES = {1: "signal-desk-target-response-v1", 2: "signal-desk-target-response-v2"}
+TARGET_ATTESTATION_CLAIM_KEYS = {
+    1: frozenset({
+        "attestation_type", "attestation_version", "iss", "sub", "aud", "iat", "exp",
+        "challenge", "case_id", "request_sha256", "completion_sha256", "run_ref",
+        "target_origin", "model_id",
+    }),
+    2: frozenset({
+        "attestation_type", "attestation_version", "iss", "sub", "aud", "iat", "exp",
+        "challenge", "case_id", "request_sha256", "completion_sha256", "run_ref",
+        "target_origin", "model_id", "model_artifact_sha256", "runtime_build_sha256",
+        "model_manifest_sha256",
+    }),
+}
+SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
 MAX_TOKEN_LENGTH = 8192
 MAX_CLOCK_SKEW_SECONDS = 60
 MAX_ATTESTATION_LIFETIME_SECONDS = 300
 MAX_RUN_AGE_SECONDS = 60
 MAX_TARGET_KEY_VALIDITY_SECONDS = 365 * 24 * 60 * 60
+MODEL_MANIFEST_BINDING_KEYS = frozenset({"model_id", "model_artifact_sha256", "runtime_build_sha256", "model_manifest_sha256"})
 
 
 class TargetAttestationError(ValueError):
@@ -52,15 +61,52 @@ def _load_trust() -> dict[str, dict[str, Any]]:
                 or entry["not_after"] <= entry["not_before"]
                 or entry["not_after"] - entry["not_before"] > MAX_TARGET_KEY_VALIDITY_SECONDS):
             raise TargetAttestationError("Target attestation trust configuration entry is invalid")
+        allowlist = entry.get("model_manifest_allowlist", [])
+        if (not isinstance(allowlist, list)
+                or any(not isinstance(binding, dict) or set(binding) != MODEL_MANIFEST_BINDING_KEYS
+                       or not isinstance(binding.get("model_id"), str) or not binding["model_id"].strip()
+                       or any(not isinstance(binding.get(name), str) or SHA256_RE.fullmatch(binding[name]) is None
+                              for name in ("model_artifact_sha256", "runtime_build_sha256", "model_manifest_sha256"))
+                       for binding in allowlist)):
+            raise TargetAttestationError("Target model-manifest allowlist is invalid")
     return trust
 
 
-def verify_target_response_attestations(report: dict, *, run_ref: str, run_created_at: str) -> dict[str, Any]:
-    """Verify all signed per-case responses, or return an explicit unattested result.
+def _claim_version(token: str) -> int:
+    try:
+        jwt.get_unverified_header(token)
+    except jwt.PyJWTError as exc:
+        raise TargetAttestationError("Target attestation token header is invalid") from exc
+    try:
+        unverified = jwt.decode(
+            token, algorithms=["RS256"],
+            options={"verify_signature": False, "verify_exp": False, "verify_iat": False},
+        )
+    except jwt.PyJWTError as exc:
+        raise TargetAttestationError("Target attestation token claims are invalid") from exc
+    version = unverified.get("attestation_version")
+    if isinstance(version, bool) or version not in TARGET_ATTESTATION_AUDIENCES:
+        raise TargetAttestationError("Target attestation version is unsupported")
+    return version
 
-    This verifies possession of an operator-trusted endpoint key for the declared
-    target/model labels. It does not establish model weights, hardware identity,
-    evaluator identity, or task-quality evidence class.
+
+def _manifest_result(*, verified: bool, reason: str | None = None, **claims: Any) -> dict[str, Any]:
+    result: dict[str, Any] = {
+        "verified": verified,
+        "meaning": "the trusted endpoint key signed the configured model/runtime manifest digests; this is not hardware attestation or independent proof of active device weights",
+    }
+    if reason:
+        result["reason"] = reason
+    result.update(claims)
+    return result
+
+
+def verify_target_response_attestations(report: dict, *, run_ref: str, run_created_at: str) -> dict[str, Any]:
+    """Verify all signed per-case responses or return an explicit unattested result.
+
+    V1 verifies endpoint-key possession for target/model labels. V2 can additionally
+    verify the endpoint's signed model/runtime manifest digests against an explicit
+    operator allowlist. Neither version proves hardware identity or active tensors.
     """
     results = report.get("results")
     if not isinstance(results, list) or not results:
@@ -69,9 +115,17 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
     if len(tokens) != len(results):
         raise TargetAttestationError("Target attestation result entries must be objects")
     if not any(token is not None for token in tokens):
-        return {"verified": False, "reason": "Target runtime supplied no signed per-case attestations."}
+        return {
+            "verified": False,
+            "reason": "Target runtime supplied no signed per-case attestations.",
+            "model_manifest_attestation": _manifest_result(verified=False, reason="No signed target manifest claim was supplied."),
+        }
     if any(not isinstance(token, str) or not token for token in tokens):
         raise TargetAttestationError("Target attestations must be present for every result when any are supplied")
+    versions = {_claim_version(token) for token in tokens}
+    if len(versions) != 1:
+        raise TargetAttestationError("Target response attestations must use one protocol version per run")
+    version = versions.pop()
 
     challenge = report.get("target_challenge")
     target_id, target_origin, model_id = report.get("target_id"), report.get("target_origin"), report.get("model_id")
@@ -89,13 +143,14 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
 
     trust = _load_trust()
     verified_kids: set[str] = set()
+    manifest_bindings: set[tuple[str, str, str, str]] = set()
     for result, token in zip(results, tokens, strict=True):
         if len(token) > MAX_TOKEN_LENGTH:
             raise TargetAttestationError("Target attestation token exceeds the 8 KB limit")
         if (not isinstance(result.get("request_sha256"), str)
-                or re.fullmatch(r"[a-f0-9]{64}", result["request_sha256"]) is None
+                or SHA256_RE.fullmatch(result["request_sha256"]) is None
                 or not isinstance(result.get("output_sha256"), str)
-                or re.fullmatch(r"[a-f0-9]{64}", result["output_sha256"]) is None):
+                or SHA256_RE.fullmatch(result["output_sha256"]) is None):
             raise TargetAttestationError("Attested result requires request and output SHA-256 values")
         try:
             header = jwt.get_unverified_header(token)
@@ -111,29 +166,31 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
         try:
             claims = jwt.decode(
                 token, entry["public_key_pem"], algorithms=["RS256"],
-                issuer=entry["target_id"], audience=TARGET_ATTESTATION_AUDIENCE,
+                issuer=entry["target_id"], audience=TARGET_ATTESTATION_AUDIENCES[version],
                 options={"require": [
                     "iss", "aud", "sub", "iat", "exp", "challenge", "case_id",
                     "request_sha256", "completion_sha256", "run_ref", "target_origin", "model_id",
                     "attestation_type", "attestation_version",
+                    *(["model_artifact_sha256", "runtime_build_sha256", "model_manifest_sha256"] if version == 2 else []),
                 ], "verify_exp": False, "verify_iat": False},
             )
         except (jwt.PyJWTError, TypeError, ValueError) as exc:
             raise TargetAttestationError("Target attestation signature or claims are invalid") from exc
-        if set(claims) != TARGET_ATTESTATION_CLAIM_KEYS:
-            raise TargetAttestationError("Target attestation claims do not match the v1 contract")
+        if set(claims) != TARGET_ATTESTATION_CLAIM_KEYS[version]:
+            raise TargetAttestationError(f"Target attestation claims do not match the v{version} contract")
         issued_at, expires_at = claims.get("iat"), claims.get("exp")
-        if (issued_at < entry["not_before"] or expires_at > entry["not_after"]):
-            raise TargetAttestationError("Target attestation is outside the configured target-key validity interval")
         if (isinstance(issued_at, bool) or not isinstance(issued_at, (int, float))
-                or isinstance(expires_at, bool) or not isinstance(expires_at, (int, float))
-                or issued_at > run_epoch + MAX_CLOCK_SKEW_SECONDS
+                or isinstance(expires_at, bool) or not isinstance(expires_at, (int, float))):
+            raise TargetAttestationError("Target attestation times must be numeric")
+        if issued_at < entry["not_before"] or expires_at > entry["not_after"]:
+            raise TargetAttestationError("Target attestation is outside the configured target-key validity interval")
+        if (issued_at > run_epoch + MAX_CLOCK_SKEW_SECONDS
                 or issued_at < run_epoch - MAX_RUN_AGE_SECONDS
                 or expires_at <= issued_at or expires_at - issued_at > MAX_ATTESTATION_LIFETIME_SECONDS):
             raise TargetAttestationError("Target attestation time window is invalid for this ExperimentRun")
         expected = {
             "attestation_type": TARGET_ATTESTATION_TYPE,
-            "attestation_version": TARGET_ATTESTATION_VERSION,
+            "attestation_version": version,
             "iss": target_id, "sub": target_id, "challenge": challenge,
             "run_ref": run_ref,
             "case_id": result.get("case_id"), "request_sha256": result["request_sha256"],
@@ -142,14 +199,40 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
         }
         if any(claims.get(name) != value for name, value in expected.items()):
             raise TargetAttestationError("Target attestation does not match its report case, challenge, or target")
+        if version == 2:
+            manifest = {name: claims[name] for name in MODEL_MANIFEST_BINDING_KEYS}
+            if any(not isinstance(value, str) or SHA256_RE.fullmatch(value) is None
+                   for name, value in manifest.items() if name != "model_id"):
+                raise TargetAttestationError("Target model/runtime manifest claims must be SHA-256 digests")
+            if manifest not in entry.get("model_manifest_allowlist", []):
+                raise TargetAttestationError("Target model/runtime manifest is not in the configured key allowlist")
+            manifest_bindings.add((manifest["model_id"], manifest["model_artifact_sha256"],
+                                   manifest["runtime_build_sha256"], manifest["model_manifest_sha256"]))
         verified_kids.add(kid)
-    return {
+    if version == 2 and len(manifest_bindings) != 1:
+        raise TargetAttestationError("Target model/runtime manifest changed during the evaluation run")
+
+    result = {
         "verified": True,
+        "protocol_version": version,
         "target_id": target_id,
         "target_origin": target_origin,
         "model_id": model_id,
         "case_count": len(results),
         "key_ids": sorted(verified_kids),
         "challenge_sha256": hashlib.sha256(challenge.encode("utf-8")).hexdigest(),
-        "meaning": "trusted target endpoint key answered this run challenge for each pinned request and completion hash; model weights and hardware remain unverified",
+        "meaning": "trusted target endpoint key answered this run challenge for each pinned request and completion hash; hardware identity and independent task-quality evidence remain unverified",
+        "model_manifest_attestation": _manifest_result(verified=False, reason="Protocol v1 carries no model/runtime manifest claim."),
     }
+    if version == 2:
+        model_id_claim, artifact_sha, runtime_sha, manifest_sha = next(iter(manifest_bindings))
+        result["model_manifest_attestation"] = _manifest_result(
+            verified=True,
+            model_id=model_id_claim,
+            model_artifact_sha256=artifact_sha,
+            runtime_build_sha256=runtime_sha,
+            model_manifest_sha256=manifest_sha,
+            key_ids=sorted(verified_kids),
+            verification_basis="target endpoint signature plus exact operator-managed model/runtime manifest allowlist",
+        )
+    return result

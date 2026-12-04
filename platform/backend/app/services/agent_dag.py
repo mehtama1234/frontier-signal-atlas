@@ -281,6 +281,10 @@ def _record_plan_review_contracts(db, run, run_nodes):
             "task_report_origin_verified": task_report_verification.get("report_origin_verified") is True,
             "target_endpoint_attested": task_report_verification.get("target_endpoint_attestation", {}).get("verified") is True,
             "target_endpoint_attestation": task_report_verification.get("target_endpoint_attestation"),
+            "model_manifest_attested": task_report_verification.get("target_endpoint_attestation", {}).get("model_manifest_attestation", {}).get("verified") is True,
+            "model_manifest_attestation": task_report_verification.get("target_endpoint_attestation", {}).get("model_manifest_attestation"),
+            "model_identity_verified": False,
+            "hardware_attested": False,
             "target_identity_verified": False,
             "client_latency_summary": task_report_verification.get("client_latency_summary"),
         })
@@ -590,7 +594,9 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             "quality_passed": quality_passed, "evaluation_complete": evaluation_complete, "evidence_class": "operator_supplied",
             "report_origin": report_origin, "report_origin_verified": report_origin_verified,
             "target_endpoint_attestation": target_endpoint_attestation,
-            "target_identity_verified": False, "report_artifact": artifact, "client_latency_summary": latency_result,
+            "model_manifest_attestation": target_endpoint_attestation.get("model_manifest_attestation"),
+            "target_identity_verified": False, "model_identity_verified": False, "hardware_attested": False,
+            "report_artifact": artifact, "client_latency_summary": latency_result,
         }}
     if role == "verify_task_quality":
         verification = prior.get("task_evaluation_verifier", {})

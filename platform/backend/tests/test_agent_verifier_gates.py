@@ -147,7 +147,7 @@ def _attest_target_responses(
     wrong_model=False, wrong_target=False, wrong_report_target=False, wrong_report_origin=False,
     wrong_report_model=False, expired=False, malformed_token=False, bad_signature=False,
     wrong_algorithm=False, malformed_key=False, malformed_hash=False, duplicate_case=False,
-    overlap_keys=False, invalid_key_window=None,
+    overlap_keys=False, invalid_key_window=None, protocol_version=1, wrong_manifest=False,
 ):
     private = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     private_pem = private.private_bytes(
@@ -164,6 +164,14 @@ def _attest_target_responses(
         "allowed_origins": [origin], "allowed_model_ids": [model_id],
         "not_before": issued_at - 3600, "not_after": issued_at + 3600,
     }}
+    manifest = {
+        "model_id": model_id,
+        "model_artifact_sha256": "1" * 64,
+        "runtime_build_sha256": "2" * 64,
+        "model_manifest_sha256": "3" * 64,
+    }
+    if protocol_version == 2:
+        trust[kid]["model_manifest_allowlist"] = [manifest]
     second_kid = "target-test-k2"
     second_private_pem = None
     if overlap_keys:
@@ -203,10 +211,10 @@ def _attest_target_responses(
         result["output_sha256"] = hashlib.sha256(f"completion:{result['case_id']}".encode()).hexdigest()
         claims = {
             "attestation_type": "signal-desk.target-response",
-            "attestation_version": 2 if wrong_version else 1,
+            "attestation_version": 2 if wrong_version else protocol_version,
             "iss": "unexpected-target" if wrong_target else target_id,
             "sub": "unexpected-target" if wrong_target else target_id,
-            "aud": "signal-desk-target-response-v1",
+            "aud": f"signal-desk-target-response-v{protocol_version}",
             "iat": issued_at, "exp": issued_at - 1 if expired else issued_at + 120,
             "challenge": report["target_challenge"],
             "case_id": result["case_id"], "request_sha256": result["request_sha256"],
@@ -215,6 +223,10 @@ def _attest_target_responses(
             "target_origin": "https://wrong.test" if wrong_origin else origin,
             "model_id": "wrong-model" if wrong_model else model_id,
         }
+        if protocol_version == 2:
+            claims.update(manifest)
+            if wrong_manifest:
+                claims["model_artifact_sha256"] = "4" * 64
         if tamper_request:
             claims["request_sha256"] = "0" * 64
         selected_kid = second_kid if overlap_keys and int(result["case_id"].rsplit("-", 1)[-1]) % 2 else kid
@@ -510,6 +522,48 @@ def test_roofline_plan_review_verifies_separate_target_endpoint_attestations(cli
     assert next(item for item in experiment["observations"] if item["metric"] == "task_quality")["evidence_class"] == "operator_supplied"
 
 
+def test_roofline_plan_review_verifies_v2_manifest_claim_without_promoting_identity_or_quality(client, monkeypatch):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_target_responses(payload, monkeypatch, protocol_version=2)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "completed"
+    summary = run["nodes"][-1]["output_json"]
+    verifier = summary["task_evaluation_verifier"]
+    target = verifier["target_endpoint_attestation"]
+    assert target["verified"] is True and target["protocol_version"] == 2
+    assert target["model_manifest_attestation"]["verified"] is True
+    assert verifier["target_identity_verified"] is False
+    assert verifier["model_identity_verified"] is False
+    assert verifier["hardware_attested"] is False
+    assert verifier["evidence_class"] == "operator_supplied"
+    records = {item["contract_type"]: item["contract"] for item in run["platform_contracts"]}
+    agentos = records["ExperimentRun"]["extensions"]["agentos"]
+    assert agentos["model_manifest_attested"] is True
+    assert agentos["model_identity_verified"] is False and agentos["hardware_attested"] is False
+    assert records["DecisionReceipt"]["decision"] == "hold"
+    assert records["DecisionReceipt"]["claims_allowed"] is False
+
+
+def test_roofline_plan_review_halts_when_v2_manifest_is_not_allowlisted(client, monkeypatch):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_target_responses(payload, monkeypatch, protocol_version=2, wrong_manifest=True)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
+    assert integrity["status"] == "escalated"
+    assert "not in the configured key allowlist" in integrity["gate_log"]
+
+
 def test_roofline_plan_review_accepts_target_key_overlap_during_rotation(client, monkeypatch):
     payload = _roofline_plan_input()
     payload["task_evaluation_run"] = _operator_task_evaluation_run(
@@ -543,7 +597,7 @@ def test_roofline_plan_review_accepts_target_key_overlap_during_rotation(client,
     ({"duplicate_case": True}, "case identifiers must be unique and complete"),
     ({"replay_challenge": True}, "does not match its report case"),
     ({"replay_run": True}, "does not match its report case"),
-    ({"wrong_version": True}, "does not match its report case"),
+    ({"wrong_version": True}, "signature or claims are invalid"),
     ({"invalid_key_window": "not_yet_valid"}, "outside the configured target-key validity interval"),
     ({"invalid_key_window": "expired_before_token_expiry"}, "outside the configured target-key validity interval"),
     ({"invalid_key_window": "too_long"}, "Target attestation trust configuration entry is invalid"),
