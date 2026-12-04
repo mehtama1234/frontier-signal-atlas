@@ -53,6 +53,17 @@ secret, not individual identity or role-based access control. Keep the API on a
 trusted network or behind authenticated ingress as described in
 `platform/SECURITY-OPERATIONS.md`.
 
+## Reviewer credentials
+
+Human review writes and AgentOS gate approvals require a bearer credential by
+default. Configure `REVIEWER_TOKENS_JSON` as a JSON object mapping stable
+reviewer IDs to unique random tokens of at least 32 characters. The API stores
+the mapped ID in its review/audit record, not the token; body-supplied reviewer
+labels are ignored for attribution. Missing configuration fails closed. The
+`ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS` switch is only for isolated local
+demos and ephemeral E2E servers. No browser login/token-entry flow or external
+identity-provider integration is included yet.
+
 ## Durable AgentOS execution
 
 Run launches persist a hash-checked execution context and queue row in

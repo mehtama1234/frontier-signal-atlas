@@ -13,6 +13,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from ..db.models import DepartmentRun, WatchlistObservationRecord
 from ..db.session import Base, session
 from ..services.outcome_provenance import agent_verifier_origin_snapshot
+from ..services.reviewer_auth import authenticated_reviewer
 from .decisions import DecisionRun, Label, Strict
 
 router = APIRouter(prefix="/decisions/extraction/runs")
@@ -155,7 +156,7 @@ def outcomes(run_id: str, db=Depends(session)):
 
 
 @router.post("/{run_id}/outcomes")
-def observe(run_id: str, body: Outcome, db=Depends(session)):
+def observe(run_id: str, body: Outcome, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     run = db.get(DecisionRun, run_id)
     if not run:
         raise HTTPException(404, "Unknown comparison")
@@ -176,6 +177,7 @@ def observe(run_id: str, body: Outcome, db=Depends(session)):
         raise HTTPException(422, "A reopened outcome must state the additional evidence needed to resolve it")
     payload = body.model_dump(mode="json")
     payload["origin_observation"] = origin
+    payload["recorded_by"] = reviewer
     row = OutcomeRecord(
         run_id=run_id,
         sample_id=str(body.sample_id),

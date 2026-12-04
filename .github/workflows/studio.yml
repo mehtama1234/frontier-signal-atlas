@@ -108,5 +108,6 @@ jobs:
       - name: Run full-stack Playwright E2E suite
         env:
           REPOS_ROOT: ${{ github.workspace }}/..
+          ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS: "true"
         run: python3 platform/e2e/test_studio_v4_e2e.py
 

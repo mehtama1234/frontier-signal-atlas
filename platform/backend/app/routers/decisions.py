@@ -14,6 +14,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..db.session import Base, session
+from ..services.reviewer_auth import authenticated_reviewer
 
 router = APIRouter(prefix="/decisions/extraction")
 Label = Annotated[
@@ -534,11 +535,11 @@ def get_run(id: str, db=Depends(session)):
     return packet(run)
 
 
-def priced_review(run, inputs, db):
-    from .blind_review import receipt
+def priced_review(run, inputs, db, reviewer: str):
+    from .blind_review import _receipt
     from ..services.review_economics import calculate
 
-    audit = receipt(inputs.session_id, db)
+    audit = _receipt(db, inputs.session_id, reviewer)
     if audit["run_id"] != run.id:
         raise HTTPException(422, "Blinded session belongs to another comparison.")
     result = calculate(packet(run), audit, inputs.hourly_wage_usd, inputs.cpu_hour_usd)
@@ -550,15 +551,15 @@ def priced_review(run, inputs, db):
 
 
 @router.post("/runs/{id}/cost-preview")
-def cost_preview(id: str, body: CostReview, db=Depends(session)):
+def cost_preview(id: str, body: CostReview, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     run = db.get(DecisionRun,id)
     if not run:
         raise HTTPException(404, "Unknown comparison")
-    return priced_review(run, body, db)
+    return priced_review(run, body, db, reviewer)
 
 
 @router.post("/runs/{id}/review")
-def review(id: str, body: Review, db=Depends(session)):
+def review(id: str, body: Review, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     run = db.get(DecisionRun, id)
     if not run:
         raise HTTPException(404, "Unknown comparison")
@@ -581,7 +582,7 @@ def review(id: str, body: Review, db=Depends(session)):
         rows, body.vetoes, run.evidence.get("cost_scope", "reported_total")
     )
     if body.cost_review:
-        summary["human_economics"] = priced_review(run, body.cost_review, db)
+        summary["human_economics"] = priced_review(run, body.cost_review, db, reviewer)
     if run.evidence.get("factorial_control"):
         summary["quality_gates"] = factorial_checks(rows,run.evidence["factorial_control"],body.vetoes)
         summary["eligible"] = all(summary["quality_gates"].values()) and summary.get("human_economics",{}).get("lower_cost",False)
@@ -590,7 +591,8 @@ def review(id: str, body: Review, db=Depends(session)):
             422, "This comparison fails the slice coverage or cost criteria."
         )
     signed = {
-        **body.model_dump(),
+        **body.model_dump(exclude={"reviewer"}),
+        "reviewer": reviewer,
         "at": datetime.now(timezone.utc).isoformat(),
         "summary": summary,
     }
@@ -609,8 +611,8 @@ def review(id: str, body: Review, db=Depends(session)):
 
 
 @router.get("/runs/{id}/review-receipt")
-def review_receipt(id: str, db=Depends(session)):
-    from .blind_review import receipt
+def review_receipt(id: str, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    from .blind_review import _receipt
 
     run = db.get(DecisionRun, id)
     if run is None:
@@ -620,7 +622,7 @@ def review_receipt(id: str, db=Depends(session)):
     bundle = {"format": "signal-desk-review-v1", "run": packet(run)}
     timing = run.review.get("cost_review")
     if timing:
-        audit = receipt(timing["session_id"], db)
+        audit = _receipt(db, timing["session_id"], reviewer)
         if audit["run_id"] != run.id:
             raise HTTPException(409, "Timing and decision refer to different runs.")
         # The per-item submission tokens have no role in an exported audit.

@@ -25,6 +25,7 @@ from ..db.models import (
     WatchlistObservationRecord,
     WatchlistPublicationOutboxRecord,
     WatchlistSignal,
+    WatchlistStatusReviewRecord,
 )
 from ..db.session import ROOT, session
 from ..config import settings
@@ -36,6 +37,7 @@ from ..schemas.atlas import (
     WatchlistProposalRequest,
 )
 from ..services.atlas_service import record
+from ..services.reviewer_auth import authenticated_reviewer
 
 router = APIRouter(prefix="/atlas")
 
@@ -244,11 +246,18 @@ def watchlist(db=Depends(session)):
 
 
 @router.patch("/watchlist/{id}")
-def update(id: str, body: Update, db=Depends(session)):
+def update(id: str, body: Update, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     signal = db.get(WatchlistSignal, id)
     if not signal:
         raise HTTPException(404, "Unknown signal")
+    previous_status = signal.status
+    if previous_status == body.status:
+        return record(signal)
     signal.status = body.status
+    db.add(WatchlistStatusReviewRecord(
+        id=f"wlsr-{uuid4().hex[:16]}", signal_id=id,
+        previous_status=previous_status, new_status=body.status, reviewer=reviewer,
+    ))
     db.commit()
     return record(signal)
 
@@ -295,7 +304,7 @@ def list_recent_watchlist_observations(signal_id: str | None = None, db=Depends(
 
 
 @router.post("/watchlist/evaluate")
-def evaluate_watchlist(body: WatchlistEvaluate, db=Depends(session)):
+def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     signal = db.get(WatchlistSignal, body.signal_id)
     if not signal:
         raise HTTPException(404, "Unknown signal")
@@ -307,7 +316,7 @@ def evaluate_watchlist(body: WatchlistEvaluate, db=Depends(session)):
         observed_value=body.observed_value,
         unit=body.unit,
         evidence=body.evidence,
-        evaluator=body.evaluator,
+        evaluator=reviewer,
         source_url=str(body.source_url),
         notes=body.notes,
         review_status="candidate_unverified",
@@ -348,7 +357,7 @@ def list_reviews(theme_id: str | None = None, db=Depends(session)):
 
 
 @router.post("/reviews")
-def create_review(body: MeaningReviewInput, db=Depends(session)):
+def create_review(body: MeaningReviewInput, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     theme = db.get(ThemeRecord, body.theme_id)
     if not theme:
         raise HTTPException(404, "Unknown theme")
@@ -363,7 +372,7 @@ def create_review(body: MeaningReviewInput, db=Depends(session)):
         "decision": body.decision,
         "self_grade": self_grade,
         "reviewer_note": body.rationale.strip()
-        or f"Reviewed by {body.reviewer.strip() or 'reviewer'}",
+        or f"Reviewed by {reviewer}",
         "timestamp_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "next_revisit_utc": revisit.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
@@ -377,7 +386,7 @@ def create_review(body: MeaningReviewInput, db=Depends(session)):
         id=f"rev-{uuid4().hex[:12]}",
         theme_id=theme.id,
         decision=body.decision,
-        reviewer=body.reviewer,
+        reviewer=reviewer,
         rationale=body.rationale,
         disproof_verified=body.disproof_verified,
         review_status=review_status,

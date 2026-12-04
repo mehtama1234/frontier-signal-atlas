@@ -71,6 +71,17 @@ class WatchlistSignal(Base):
     status: Mapped[str] = mapped_column(default="watch")
 
 
+class WatchlistStatusReviewRecord(Base):
+    """Append-only audit of authenticated manual watchlist status changes."""
+    __tablename__ = "watchlist_status_reviews"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    signal_id: Mapped[str] = mapped_column(ForeignKey("watchlist_signals.id"), index=True)
+    previous_status: Mapped[str]
+    new_status: Mapped[str]
+    reviewer: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
 class WatchlistObservationRecord(Base):
     """Append-only operator observation; it never promotes a signal on write."""
     __tablename__ = "watchlist_observations"

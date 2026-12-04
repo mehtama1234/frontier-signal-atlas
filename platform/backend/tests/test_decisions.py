@@ -34,7 +34,7 @@ def test_paired_replay_and_signoff(client):
     )
     assert client.post(path + "/review", json=SIGN).status_code == 200
     assert client.post(path + "/review", json=SIGN).status_code == 409
-    assert client.get(URL).json()["latest"]["review"]["reviewer"] == "Test reviewer"
+    assert client.get(URL).json()["latest"]["review"]["reviewer"] == "ci-reviewer"
     unsafe = client.post(URL + "/runs", json={"scope": "all"}).json()
     assert not unsafe["evidence"]["summary"]["eligible"]
     assert client.get(path).json()["review"]["action"] == "pilot"

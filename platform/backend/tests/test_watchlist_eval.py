@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 from app.db.seed_from_repos import seed_all
+from app.db.models import WatchlistStatusReviewRecord
 
 
 def _write_synthetic_watchlist_repos(root: Path) -> None:
@@ -124,6 +125,12 @@ def test_watchlist_seeding_and_evaluate(client, tmp_path):
     assert client.get("/api/v1/atlas/watchlist/TEST-SIG-01/observations").json()[0]["source_url"] == "https://example.test/benchmark/q1"
     assert client.get("/api/v1/atlas/watchlist/observations?signal_id=TEST-SIG-01").json()[0]["review_status"] == "candidate_unverified"
 
+    changed = client.patch("/api/v1/atlas/watchlist/TEST-SIG-01", json={"status": "on_track"})
+    assert changed.status_code == 200
+    with client.sessions() as db:
+        audit = db.query(WatchlistStatusReviewRecord).one()
+        assert (audit.previous_status, audit.new_status, audit.reviewer) == ("watch", "on_track", "ci-reviewer")
+
     # Evaluate TEST-SIG-02 -> falsified
     res_falsified = client.post(
         "/api/v1/atlas/watchlist/evaluate",
@@ -174,7 +181,7 @@ def test_watchlist_seeding_and_evaluate(client, tmp_path):
     with client.sessions() as db:
         seed_all(db, repos_root)
     after_reseed = {row["id"]: row for row in client.get("/api/v1/atlas/watchlist").json()}
-    assert after_reseed["TEST-SIG-01"]["status"] == "watch"
+    assert after_reseed["TEST-SIG-01"]["status"] == "on_track"
     assert after_reseed["TEST-SIG-02"]["status"] == "watch"
     assert after_reseed["TEST-SIG-03"]["status"] == "watch"
     assert client.patch("/api/v1/atlas/watchlist/TEST-SIG-01", json={"status": "bull_confirmed"}).status_code == 422

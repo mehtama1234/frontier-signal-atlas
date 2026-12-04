@@ -39,6 +39,7 @@ from ..services.agent_jobs import (
     requeue_approved_run,
     set_replay_comparison_context,
 )
+from ..services.reviewer_auth import authenticated_reviewer
 from ..services.fabric_budget_signing import ensure_budget_signing_configured, verify_budget_digest
 from ..services.atlas_service import record
 from ..services.model_router import (
@@ -528,7 +529,13 @@ def replay_plan_review(id: str, tasks: BackgroundTasks, db=Depends(session)):
 
 
 @router.post("/runs/{id}/gates/{node_id}/approve")
-def approve(id: str, node_id: str, tasks: BackgroundTasks, db=Depends(session)):
+def approve(
+    id: str,
+    node_id: str,
+    tasks: BackgroundTasks,
+    reviewer: str = Depends(authenticated_reviewer),
+    db=Depends(session),
+):
     key = node_id if node_id.startswith(id + ":") else id + ":" + node_id
     changed = db.execute(
         update(WorkNodeRecord)
@@ -549,7 +556,7 @@ def approve(id: str, node_id: str, tasks: BackgroundTasks, db=Depends(session)):
     except ValueError as exc:
         db.rollback()
         raise HTTPException(409, str(exc)) from exc
-    event(db, r, db.get(WorkNodeRecord, key), "passed", "Approved by reviewer")
+    event(db, r, db.get(WorkNodeRecord, key), "passed", f"Approved by authenticated reviewer {reviewer}")
     tasks.add_task(execute_agent_job, id, Session)
     return {"approved": True}
 

@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     github_webhook_repository: str = "mehtama1234/frontier-signal-atlas"
     agentos_operator_token: str | None = None
     fabric_agent_budget_hmac_secret: str | None = None
+    reviewer_tokens_json: str | None = None
+    allow_unauthenticated_reviewer_actions: bool = False
     repos_root: Path = next(
         (
             parent.parent
