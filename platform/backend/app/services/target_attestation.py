@@ -11,7 +11,7 @@ from typing import Any
 import jwt
 
 TARGET_ATTESTATION_TYPE = "signal-desk.target-response"
-TARGET_ATTESTATION_AUDIENCES = {1: "signal-desk-target-response-v1", 2: "signal-desk-target-response-v2"}
+TARGET_ATTESTATION_AUDIENCES = {1: "signal-desk-target-response-v1", 2: "signal-desk-target-response-v2", 3: "signal-desk-target-response-v3"}
 TARGET_ATTESTATION_CLAIM_KEYS = {
     1: frozenset({
         "attestation_type", "attestation_version", "iss", "sub", "aud", "iat", "exp",
@@ -24,6 +24,12 @@ TARGET_ATTESTATION_CLAIM_KEYS = {
         "target_origin", "model_id", "model_artifact_sha256", "runtime_build_sha256",
         "model_manifest_sha256",
     }),
+    3: frozenset({
+        "attestation_type", "attestation_version", "iss", "sub", "aud", "iat", "exp",
+        "challenge", "case_id", "request_sha256", "completion_sha256", "run_ref",
+        "target_origin", "router_id", "route_plan_sha256", "selected_candidate_id",
+        "model_id", "model_artifact_sha256", "runtime_build_sha256", "model_manifest_sha256",
+    }),
 }
 SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
 MAX_TOKEN_LENGTH = 8192
@@ -32,6 +38,7 @@ MAX_ATTESTATION_LIFETIME_SECONDS = 300
 MAX_RUN_AGE_SECONDS = 60
 MAX_TARGET_KEY_VALIDITY_SECONDS = 365 * 24 * 60 * 60
 MODEL_MANIFEST_BINDING_KEYS = frozenset({"model_id", "model_artifact_sha256", "runtime_build_sha256", "model_manifest_sha256"})
+ROUTE_MANIFEST_BINDING_KEYS = MODEL_MANIFEST_BINDING_KEYS | frozenset({"selected_candidate_id", "route_plan_sha256"})
 
 
 class TargetAttestationError(ValueError):
@@ -63,10 +70,11 @@ def _load_trust() -> dict[str, dict[str, Any]]:
             raise TargetAttestationError("Target attestation trust configuration entry is invalid")
         allowlist = entry.get("model_manifest_allowlist", [])
         if (not isinstance(allowlist, list)
-                or any(not isinstance(binding, dict) or set(binding) != MODEL_MANIFEST_BINDING_KEYS
+                or any(not isinstance(binding, dict) or set(binding) not in (MODEL_MANIFEST_BINDING_KEYS, ROUTE_MANIFEST_BINDING_KEYS)
                        or not isinstance(binding.get("model_id"), str) or not binding["model_id"].strip()
                        or any(not isinstance(binding.get(name), str) or SHA256_RE.fullmatch(binding[name]) is None
-                              for name in ("model_artifact_sha256", "runtime_build_sha256", "model_manifest_sha256"))
+                              for name in ("model_artifact_sha256", "runtime_build_sha256", "model_manifest_sha256", *( ["route_plan_sha256"] if "route_plan_sha256" in binding else [])))
+                       or ("selected_candidate_id" in binding and (not isinstance(binding["selected_candidate_id"], str) or not binding["selected_candidate_id"].strip()))
                        for binding in allowlist)):
             raise TargetAttestationError("Target model-manifest allowlist is invalid")
     return trust
@@ -93,7 +101,7 @@ def _claim_version(token: str) -> int:
 def _manifest_result(*, verified: bool, reason: str | None = None, **claims: Any) -> dict[str, Any]:
     result: dict[str, Any] = {
         "verified": verified,
-        "meaning": "the trusted endpoint key signed the configured model/runtime manifest digests; this is not hardware attestation or independent proof of active device weights",
+        "meaning": "the trusted endpoint key signed the configured model/runtime manifest digests and any route-selection claims; this is not independent proof of active device weights or hardware",
     }
     if reason:
         result["reason"] = reason
@@ -105,8 +113,9 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
     """Verify all signed per-case responses or return an explicit unattested result.
 
     V1 verifies endpoint-key possession for target/model labels. V2 can additionally
-    verify the endpoint's signed model/runtime manifest digests against an explicit
-    operator allowlist. Neither version proves hardware identity or active tensors.
+    verify one model/runtime manifest. V3 can verify multiple route candidates under
+    one route-plan hash. Signatures and allowlists do not prove hardware identity or
+    independently inspect active tensors.
     """
     results = report.get("results")
     if not isinstance(results, list) or not results:
@@ -143,7 +152,9 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
 
     trust = _load_trust()
     verified_kids: set[str] = set()
-    manifest_bindings: set[tuple[str, str, str, str]] = set()
+    manifest_bindings: set[tuple[str, ...]] = set()
+    route_plan_hashes: set[str] = set()
+    candidate_bindings: dict[str, tuple[str, ...]] = {}
     for result, token in zip(results, tokens, strict=True):
         if len(token) > MAX_TOKEN_LENGTH:
             raise TargetAttestationError("Target attestation token exceeds the 8 KB limit")
@@ -169,9 +180,10 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
                 issuer=entry["target_id"], audience=TARGET_ATTESTATION_AUDIENCES[version],
                 options={"require": [
                     "iss", "aud", "sub", "iat", "exp", "challenge", "case_id",
-                    "request_sha256", "completion_sha256", "run_ref", "target_origin", "model_id",
+                    "request_sha256", "completion_sha256", "run_ref", "target_origin",
                     "attestation_type", "attestation_version",
                     *(["model_artifact_sha256", "runtime_build_sha256", "model_manifest_sha256"] if version == 2 else []),
+                    *(["router_id", "route_plan_sha256", "selected_candidate_id", "model_id", "model_artifact_sha256", "runtime_build_sha256", "model_manifest_sha256"] if version == 3 else ["model_id"]),
                 ], "verify_exp": False, "verify_iat": False},
             )
         except (jwt.PyJWTError, TypeError, ValueError) as exc:
@@ -195,22 +207,38 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
             "run_ref": run_ref,
             "case_id": result.get("case_id"), "request_sha256": result["request_sha256"],
             "completion_sha256": result["output_sha256"], "target_origin": target_origin,
-            "model_id": model_id,
         }
+        if version == 3:
+            expected["router_id"] = model_id
+        else:
+            expected["model_id"] = model_id
         if any(claims.get(name) != value for name, value in expected.items()):
             raise TargetAttestationError("Target attestation does not match its report case, challenge, or target")
-        if version == 2:
-            manifest = {name: claims[name] for name in MODEL_MANIFEST_BINDING_KEYS}
+        if version in (2, 3):
+            manifest = {name: claims[name] for name in (ROUTE_MANIFEST_BINDING_KEYS if version == 3 else MODEL_MANIFEST_BINDING_KEYS)}
             if any(not isinstance(value, str) or SHA256_RE.fullmatch(value) is None
-                   for name, value in manifest.items() if name != "model_id"):
+                   for name, value in manifest.items() if name not in ("model_id", "selected_candidate_id")):
                 raise TargetAttestationError("Target model/runtime manifest claims must be SHA-256 digests")
             if manifest not in entry.get("model_manifest_allowlist", []):
                 raise TargetAttestationError("Target model/runtime manifest is not in the configured key allowlist")
-            manifest_bindings.add((manifest["model_id"], manifest["model_artifact_sha256"],
-                                   manifest["runtime_build_sha256"], manifest["model_manifest_sha256"]))
+            if version == 3:
+                if manifest["model_id"] not in entry["allowed_model_ids"]:
+                    raise TargetAttestationError("Selected model ID is not allowed by the target key policy")
+                route_plan_hashes.add(manifest["route_plan_sha256"])
+                binding = tuple(manifest[name] for name in ("model_id", "model_artifact_sha256", "runtime_build_sha256", "model_manifest_sha256"))
+                candidate_id = manifest["selected_candidate_id"]
+                if candidate_id in candidate_bindings and candidate_bindings[candidate_id] != binding:
+                    raise TargetAttestationError("A selected candidate changed its model/runtime manifest during the evaluation run")
+                candidate_bindings[candidate_id] = binding
+                manifest_bindings.add((candidate_id, *binding))
+            else:
+                manifest_bindings.add((manifest["model_id"], manifest["model_artifact_sha256"],
+                                       manifest["runtime_build_sha256"], manifest["model_manifest_sha256"]))
         verified_kids.add(kid)
     if version == 2 and len(manifest_bindings) != 1:
         raise TargetAttestationError("Target model/runtime manifest changed during the evaluation run")
+    if version == 3 and len(route_plan_hashes) != 1:
+        raise TargetAttestationError("Target route plan changed during the evaluation run")
 
     result = {
         "verified": True,
@@ -234,5 +262,18 @@ def verify_target_response_attestations(report: dict, *, run_ref: str, run_creat
             model_manifest_sha256=manifest_sha,
             key_ids=sorted(verified_kids),
             verification_basis="target endpoint signature plus exact operator-managed model/runtime manifest allowlist",
+        )
+    elif version == 3:
+        candidate_manifests = [
+            {"selected_candidate_id": item[0], "model_id": item[1], "model_artifact_sha256": item[2], "runtime_build_sha256": item[3], "model_manifest_sha256": item[4]}
+            for item in sorted(manifest_bindings)
+        ]
+        route_plan_sha = next(iter(route_plan_hashes))
+        result["route_plan_sha256"] = route_plan_sha
+        result["candidate_manifests"] = candidate_manifests
+        result["model_manifest_attestation"] = _manifest_result(
+            verified=True, route_plan_sha256=route_plan_sha, candidate_manifests=candidate_manifests,
+            key_ids=sorted(verified_kids),
+            verification_basis="target endpoint signatures plus exact operator-managed candidate/route-plan manifest allowlists",
         )
     return result

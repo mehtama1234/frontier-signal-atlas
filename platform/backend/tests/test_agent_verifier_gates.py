@@ -147,7 +147,7 @@ def _attest_target_responses(
     wrong_model=False, wrong_target=False, wrong_report_target=False, wrong_report_origin=False,
     wrong_report_model=False, expired=False, malformed_token=False, bad_signature=False,
     wrong_algorithm=False, malformed_key=False, malformed_hash=False, duplicate_case=False,
-    overlap_keys=False, invalid_key_window=None, protocol_version=1, wrong_manifest=False,
+    overlap_keys=False, invalid_key_window=None, protocol_version=1, wrong_manifest=False, route_plan_drift=False,
 ):
     private = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     private_pem = private.private_bytes(
@@ -172,6 +172,19 @@ def _attest_target_responses(
     }
     if protocol_version == 2:
         trust[kid]["model_manifest_allowlist"] = [manifest]
+    elif protocol_version == 3:
+        trust[kid]["allowed_model_ids"] = [model_id, "alternate-model"]
+        trust[kid]["model_manifest_allowlist"] = [
+            {**manifest, "selected_candidate_id": "candidate-primary", "route_plan_sha256": "4" * 64},
+            {**manifest, "model_id": "alternate-model", "model_artifact_sha256": "5" * 64,
+             "selected_candidate_id": "candidate-fallback", "route_plan_sha256": "4" * 64},
+        ]
+        if route_plan_drift:
+            trust[kid]["model_manifest_allowlist"] += [
+                {**manifest, "selected_candidate_id": "candidate-primary", "route_plan_sha256": "7" * 64},
+                {**manifest, "model_id": "alternate-model", "model_artifact_sha256": "5" * 64,
+                 "selected_candidate_id": "candidate-fallback", "route_plan_sha256": "7" * 64},
+            ]
     second_kid = "target-test-k2"
     second_private_pem = None
     if overlap_keys:
@@ -227,6 +240,19 @@ def _attest_target_responses(
             claims.update(manifest)
             if wrong_manifest:
                 claims["model_artifact_sha256"] = "4" * 64
+        elif protocol_version == 3:
+            fallback = int(result["case_id"].rsplit("-", 1)[-1]) % 2 == 0
+            claims.update({
+                "router_id": "wrong-model" if wrong_model else model_id,
+                "route_plan_sha256": ("7" if route_plan_drift and fallback else "4") * 64,
+                "selected_candidate_id": "candidate-fallback" if fallback else "candidate-primary",
+                "model_id": "alternate-model" if fallback else model_id,
+                "model_artifact_sha256": "5" * 64 if fallback else manifest["model_artifact_sha256"],
+                "runtime_build_sha256": manifest["runtime_build_sha256"],
+                "model_manifest_sha256": manifest["model_manifest_sha256"],
+            })
+            if wrong_manifest:
+                claims["model_artifact_sha256"] = "6" * 64
         if tamper_request:
             claims["request_sha256"] = "0" * 64
         selected_kid = second_kid if overlap_keys and int(result["case_id"].rsplit("-", 1)[-1]) % 2 else kid
@@ -547,6 +573,39 @@ def test_roofline_plan_review_verifies_v2_manifest_claim_without_promoting_ident
     assert agentos["model_identity_verified"] is False and agentos["hardware_attested"] is False
     assert records["DecisionReceipt"]["decision"] == "hold"
     assert records["DecisionReceipt"]["claims_allowed"] is False
+
+
+def test_roofline_plan_review_verifies_v3_multi_candidate_route_without_promoting_identity_or_quality(client, monkeypatch):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_target_responses(payload, monkeypatch, protocol_version=3)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "completed", [(node["role"], node.get("gate_log")) for node in run["nodes"]]
+    target = run["nodes"][-1]["output_json"]["task_evaluation_verifier"]["target_endpoint_attestation"]
+    assert target["verified"] is True and target["protocol_version"] == 3
+    assert target["model_manifest_attestation"]["verified"] is True
+    assert len(target["candidate_manifests"]) == 2
+    assert target["route_plan_sha256"] == "4" * 64
+    receipt = next(item["contract"] for item in run["platform_contracts"] if item["contract_type"] == "DecisionReceipt")
+    assert receipt["claims_allowed"] is False and receipt["decision"] == "hold"
+
+
+def test_roofline_plan_review_halts_when_v3_route_plan_changes_mid_run(client, monkeypatch):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    _attest_target_responses(payload, monkeypatch, protocol_version=3, route_plan_drift=True)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
+    assert "Target route plan changed during the evaluation run" in integrity["gate_log"]
 
 
 def test_roofline_plan_review_halts_when_v2_manifest_is_not_allowlisted(client, monkeypatch):
