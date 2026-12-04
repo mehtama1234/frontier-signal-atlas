@@ -1,10 +1,27 @@
 import time
 
-from app.db.models import AgentRunJobRecord, DepartmentRun
+from app.db.models import AgentRunJobRecord, DepartmentRun, WatchlistSignal
 from app.services.agent_jobs import execute_agent_job, quarantine_untracked_running_runs
 
 
+def _ensure_watchlist_fixture(client):
+    """Keep this execution test independent of optional sibling repository data."""
+    with client.sessions() as db:
+        if db.query(WatchlistSignal).first() is None:
+            db.add(WatchlistSignal(
+                id="AGENT-JOBS-CI-SIGNAL",
+                theme_slug="agent-jobs-ci",
+                kpi="fixture_kpi",
+                baseline_dec_2026="10%",
+                bull_confirmation_2027=">= 20%",
+                bear_disproof_2027="< 10%",
+                cadence="monthly",
+            ))
+            db.commit()
+
+
 def test_run_launch_persists_context_and_job_lease_state(client):
+    _ensure_watchlist_fixture(client)
     created = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "2027-watchlist-audit",
     })
@@ -19,6 +36,7 @@ def test_run_launch_persists_context_and_job_lease_state(client):
 
 
 def test_expired_job_lease_resumes_from_persisted_node_checkpoints(client):
+    _ensure_watchlist_fixture(client)
     run_id = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "2027-watchlist-audit",
     }).json()["id"]
