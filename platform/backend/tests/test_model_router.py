@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from app.services.model_router import ModelRouter, ProviderCallBudgetExceeded
+from app.services.model_router import ModelRouter, ProviderCallAuditError, ProviderCallBudgetExceeded
 
 
 def test_model_router_escalates_on_weak_or_invalid_15b_responses():
@@ -62,6 +62,7 @@ def test_model_router_no_escalation_on_strong_15b_response():
 
 def test_model_router_openai_compat_payload_formatting_and_fallback():
     captured: list[dict] = []
+    observed_calls: list[tuple[float, str]] = []
 
     def fake_post(url, json=None, headers=None, timeout=None):
         captured.append({"url": url, "json": json, "headers": headers, "timeout": timeout})
@@ -84,6 +85,7 @@ def test_model_router_openai_compat_payload_formatting_and_fallback():
         packet_lines=packet,
         mode="openai_compat",
         http_post=fake_post,
+        after_provider_call=lambda duration, status: observed_calls.append((duration, status)),
     )
 
     assert len(captured) == 1
@@ -98,6 +100,8 @@ def test_model_router_openai_compat_payload_formatting_and_fallback():
     assert res["escalated"] is False
     assert res["answer"] == "S2"
     assert res["provider_calls"] == 1
+    assert len(observed_calls) == 1
+    assert observed_calls[0][0] >= 0 and observed_calls[0][1] == "returned"
 
     # Clean timeout fallback without raising
     def failing_post(url, json=None, headers=None, timeout=None):
@@ -108,10 +112,41 @@ def test_model_router_openai_compat_payload_formatting_and_fallback():
         packet_lines=packet,
         mode="openai_compat",
         http_post=failing_post,
+        after_provider_call=lambda duration, status: observed_calls.append((duration, status)),
     )
     assert res_fallback["escalated"] is True
     assert res_fallback["answer"] == "S2"
     assert res_fallback["escalation_reason"].endswith("_fallback")
+    assert len(observed_calls) == 3
+    assert all(duration >= 0 and status == "raised" for duration, status in observed_calls[1:])
+
+
+def test_model_router_does_not_swallow_provider_audit_failures():
+    router = ModelRouter(openai_base_url="https://mock.local/v1", timeout_s=1)
+    packet = {"S1": "The verified model cascade routes weak drafts to a larger model."}
+
+    def fake_post(url, json=None, headers=None, timeout=None):
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"choices": [{"message": {"content": "S1"}}]})
+
+    def fail_audit(*_args):
+        raise RuntimeError("audit persistence failed")
+
+    for callbacks in (
+        {"before_provider_call": fail_audit},
+        {"after_provider_call": fail_audit},
+    ):
+        try:
+            router.route_extraction(
+                question="Which sentence describes the model cascade?",
+                packet_lines=packet,
+                mode="openai_compat",
+                http_post=fake_post,
+                **callbacks,
+            )
+        except ProviderCallAuditError:
+            pass
+        else:
+            raise AssertionError("Provider audit failure was swallowed as a model fallback")
 
 
 def test_model_router_stops_when_escalation_would_exceed_provider_call_budget():

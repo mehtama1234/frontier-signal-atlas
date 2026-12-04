@@ -243,6 +243,8 @@ def telemetry(db=Depends(session)):
     total_fabric_ms_saved = 0.0
     alerts = []
     watchlist_audits = []
+    provider_attempt_events = []
+    provider_completion_events = []
     for r in runs:
         events = r.events or []
         total_fabric_ms_saved += sum(
@@ -257,6 +259,10 @@ def telemetry(db=Depends(session)):
                 watchlist_audits.append(
                     {"run_id": r.id, "blueprint_id": r.blueprint_id, **e}
                 )
+            elif e.get("event_type") == "provider_call_attempt":
+                provider_attempt_events.append(e)
+            elif e.get("event_type") == "provider_call_completed":
+                provider_completion_events.append(e)
     return {
         "runs_count": len(runs),
         "completed_runs": sum(1 for r in runs if r.status == "completed"),
@@ -264,6 +270,10 @@ def telemetry(db=Depends(session)):
         "total_tokens_used": total_tokens_used,
         "total_tokens_saved": total_tokens_saved,
         "total_fabric_ms_saved": round(total_fabric_ms_saved, 2),
+        "provider_calls_attempted": len(provider_attempt_events),
+        "provider_calls_returned": sum(1 for e in provider_completion_events if e.get("status") == "returned"),
+        "provider_calls_raised": sum(1 for e in provider_completion_events if e.get("status") == "raised"),
+        "provider_call_elapsed_seconds": round(sum(float(e.get("duration_seconds", 0)) for e in provider_completion_events), 6),
         "flywheel_alerts": alerts[:10],
         "watchlist_audits": watchlist_audits[:5],
     }

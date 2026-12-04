@@ -298,6 +298,7 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
         def route_extraction(self, **kwargs):
             assert kwargs["mode"] == "openai_compat"
             kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
             return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
 
     monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
@@ -321,6 +322,16 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
         "budget": 1,
         "budget_mode": "bounded_explicit_source_only",
     }]
+    completion = next(event for event in run["events"] if event.get("event_type") == "provider_call_completed")
+    assert completion["attempt"] == 1
+    assert completion["duration_seconds"] == 0.001
+    assert completion["duration_source"] == "client_monotonic_clock"
+    assert completion["status"] == "returned"
+    telemetry = client.get("/api/v1/departments/telemetry").json()
+    assert telemetry["provider_calls_attempted"] == 1
+    assert telemetry["provider_calls_returned"] == 1
+    assert telemetry["provider_calls_raised"] == 0
+    assert telemetry["provider_call_elapsed_seconds"] == 0.001
 
 
 def test_external_provider_run_halts_when_operator_budget_is_exhausted(client, monkeypatch):
@@ -329,6 +340,7 @@ def test_external_provider_run_halts_when_operator_budget_is_exhausted(client, m
     class ExhaustingRouter:
         def route_extraction(self, **kwargs):
             kwargs["before_provider_call"]()
+            kwargs["after_provider_call"](0.001, "returned")
             kwargs["before_provider_call"]()
 
     monkeypatch.setattr(agent_dag, "ModelRouter", ExhaustingRouter)

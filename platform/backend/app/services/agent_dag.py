@@ -36,6 +36,7 @@ from ..services.model_router import (
     MAX_PROVIDER_CALLS_PER_EXTRACTION,
     MAX_PROVIDER_CALLS_PER_RUN,
     ModelRouter,
+    ProviderCallAuditError,
     ProviderCallBudgetExceeded,
 )
 from ..services.phase_reference import _survival_rate
@@ -228,7 +229,7 @@ def event(db, r, n, status, log, **extra):
     db.commit()
 
 
-def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=None):
+def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=None, after_provider_call=None):
     if role == "import_plan":
         payload = prior.get("_platform_input")
         if not isinstance(payload, dict) or set(payload) != {"mission_spec", "evidence_bundles", "plan_bundle"}:
@@ -385,6 +386,7 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
                         if max_provider_calls is None else max_provider_calls
                     ),
                     before_provider_call=before_provider_call,
+                    after_provider_call=after_provider_call,
                 )
                 ans = res["answer"]
                 if ans != "ABSENT" and ans not in prior["packet_lines"]:
@@ -619,7 +621,28 @@ def advance(
                     "budget_mode": "bounded_explicit_source_only",
                 },
             ]
-            db.commit()
+            try:
+                db.commit()
+            except Exception:
+                db.rollback()
+                raise
+
+        def record_provider_call_result(duration_seconds: float, status: str):
+            r.events = [
+                *(r.events or []),
+                {
+                    "event_type": "provider_call_completed",
+                    "attempt": provider_calls_used,
+                    "duration_seconds": round(duration_seconds, 6),
+                    "duration_source": "client_monotonic_clock",
+                    "status": status,
+                },
+            ]
+            try:
+                db.commit()
+            except Exception:
+                db.rollback()
+                raise
 
         if is_plan_review:
             r._platform_started_monotonic = advance_started
@@ -673,6 +696,7 @@ def advance(
                                 remaining_provider_calls,
                             ),
                             before_provider_call=record_provider_call_attempt,
+                            after_provider_call=record_provider_call_result,
                         )
                     else:
                         output = produce(db, n.role, prior)
@@ -712,6 +736,13 @@ def advance(
                         **fabric_metrics,
                     )
                     break
+                except ProviderCallAuditError as exc:
+                    if not external_provider_mode:
+                        raise
+                    r.status = "halted"
+                    event(db, r, n, "escalated", str(exc))
+                    _emit_flywheel_alert(db, r, n, str(exc))
+                    return
                 except ProviderCallBudgetExceeded as exc:
                     if not external_provider_mode:
                         raise
