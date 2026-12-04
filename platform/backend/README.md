@@ -87,12 +87,13 @@ AgentOS halts with a `provider_call_recovery_escalated` event instead of
 retrying a potentially completed call. Replay comparisons share the durable job
 context and are idempotent. Legacy running rows without a durable job are
 quarantined as halted because their original request context cannot be
-verified. The lease and queue live in the application database. PostgreSQL workers also
-hold a database coordinator lock for the full job, enforcing one active job
-across API processes; SQLite only provides the process-local lock. Telemetry
-reports the concurrency limit and its scope. The global PostgreSQL cap is fixed
-at one; configurable capacity, queue fairness, and broker-backed dispatch remain
-open. In-flight HTTP cancellation remains open. Job contexts
+verified. The lease and queue live in the application database. PostgreSQL workers hold a lockable coordinator slot for the full job, enforcing
+a shared-database limit across API processes. Set
+`AGENTOS_GLOBAL_CONCURRENCY_LIMIT` to an integer from 1 to 64; it defaults to
+1. SQLite applies the same configured cap within one process. The queue selects
+the oldest queued job first and uses run ID for stable ties. Telemetry reports
+the limit, scope, and policy. Broker-backed dispatch, fair scheduling across
+tenants, and safe live limit reductions remain open. In-flight HTTP cancellation remains open. Job contexts
 contain the caller-supplied input needed to resume and follow the database's
 access and retention controls.
 

@@ -371,10 +371,11 @@ def telemetry(db=Depends(session)):
             if job.status == "running" and job.lease_expires_at is not None and job.lease_expires_at <= now_epoch
         ),
         "agent_jobs_oldest_queued_age_seconds": round(oldest_queued_age_seconds, 3),
-        "agent_jobs_global_concurrency_limit": 1,
+        "agent_jobs_global_concurrency_limit": settings.agentos_global_concurrency_limit,
         "agent_jobs_global_concurrency_scope": (
             "postgresql_database" if db.get_bind().dialect.name == "postgresql" else "current_process"
         ),
+        "agent_jobs_queue_policy": "oldest_queued_first_then_run_id",
         "total_tokens_used": total_tokens_used,
         "total_tokens_saved": total_tokens_saved,
         "total_fabric_ms_saved": round(total_fabric_ms_saved, 2),

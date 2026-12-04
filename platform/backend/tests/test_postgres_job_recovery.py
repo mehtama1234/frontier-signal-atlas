@@ -1,5 +1,6 @@
 """Optional integration check for database-backed restart recovery."""
 
+import asyncio
 import os
 import subprocess
 import sys
@@ -319,3 +320,77 @@ Path(sys.argv[2]).write_text(str(claimed), encoding='utf-8')
 
     assert [detail["status"] for detail in details] == ["completed", "completed"]
     assert [detail["agent_job"]["attempts"] for detail in details] == [2, 1]
+
+
+def test_configured_postgres_capacity_allows_two_worker_processes(monkeypatch, tmp_path):
+    """Two workers may run at once when two shared coordinator slots are configured."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 2)
+
+    async def no_recovery(_session_factory):
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr(main, "recovery_worker", no_recovery)
+    execute = agents.execute_agent_job
+    monkeypatch.setattr(agents, "execute_agent_job", lambda *_args, **_kwargs: False)
+    with TestClient(main.app) as client:
+        _ensure_signal(main.Session)
+        run_ids = []
+        for _ in range(2):
+            response = client.post("/api/v1/departments/runs", json={
+                "blueprint_id": "2027-watchlist-audit",
+            })
+            assert response.status_code == 201, response.text
+            run_ids.append(response.json()["id"])
+        telemetry = client.get("/api/v1/departments/telemetry").json()
+        assert telemetry["agent_jobs_global_concurrency_limit"] == 2
+        assert telemetry["agent_jobs_queue_policy"] == "oldest_queued_first_then_run_id"
+
+    monkeypatch.setattr(agents, "execute_agent_job", execute)
+    release = tmp_path / "release-workers"
+    markers = [tmp_path / f"worker-{index}-entered" for index in range(2)]
+    worker_code = """
+import sys, time
+from pathlib import Path
+from app.db.session import Session
+from app.services import agent_jobs
+marker, release = Path(sys.argv[2]), Path(sys.argv[3])
+def block_advance(*_args, **_kwargs):
+    marker.write_text('entered', encoding='utf-8')
+    deadline = time.monotonic() + 12
+    while not release.exists() and time.monotonic() < deadline:
+        time.sleep(0.02)
+agent_jobs.advance = block_advance
+agent_jobs.execute_agent_job(sys.argv[1], Session)
+"""
+    worker_env = os.environ.copy()
+    worker_env["AGENTOS_GLOBAL_CONCURRENCY_LIMIT"] = "2"
+    workers = [
+        subprocess.Popen(
+            [sys.executable, "-c", worker_code, run_id, str(marker), str(release)],
+            cwd=Path(__file__).resolve().parents[1],
+            env=worker_env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        for run_id, marker in zip(run_ids, markers, strict=True)
+    ]
+    try:
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not all(marker.exists() for marker in markers):
+            for worker in workers:
+                if worker.poll() is not None:
+                    pytest.fail(f"worker exited before acquiring a coordinator slot: {worker.stderr.read()}")
+            time.sleep(0.05)
+        assert all(marker.exists() for marker in markers), "configured capacity did not admit both workers"
+    finally:
+        release.touch()
+        for worker in workers:
+            if worker.poll() is None:
+                worker.wait(timeout=8)
+            assert worker.returncode == 0, worker.stderr.read()

@@ -3,7 +3,8 @@ from alembic import command
 from sqlalchemy import create_engine, inspect, text
 
 from app.db.migrations import MIGRATED_TABLES, NEW_TABLES, _config, stamp_existing_baseline, upgrade_database
-from app.db.models import Base
+from app.db.models import AgentJobCoordinatorRecord, Base
+from app.services.agent_jobs import ensure_agent_job_coordinator_slots
 
 
 def _engine(path):
@@ -41,6 +42,25 @@ def test_existing_baseline_is_verified_stamped_and_upgraded_without_losing_rows(
         assert inspect(engine).has_table("agent_job_coordinator")
         with engine.connect() as connection:
             assert connection.scalar(text("SELECT title FROM repo_sources WHERE id = 'kept'")) == "Kept row"
+    finally:
+        engine.dispose()
+
+
+def test_configured_agent_job_slots_are_provisioned_idempotently(tmp_path, monkeypatch):
+    from app.config import settings
+
+    engine = _engine(tmp_path / "coordinator-slots.db")
+    try:
+        upgrade_database(engine)
+        monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 3)
+        ensure_agent_job_coordinator_slots(engine)
+        ensure_agent_job_coordinator_slots(engine)
+        with engine.connect() as connection:
+            slot_ids = connection.scalars(
+                text("SELECT lock_id FROM agent_job_coordinator ORDER BY lock_id")
+            ).all()
+        assert slot_ids == [1, 2, 3]
+        assert AgentJobCoordinatorRecord.__tablename__ == "agent_job_coordinator"
     finally:
         engine.dispose()
 

@@ -15,13 +15,18 @@ from .db.migrations import upgrade_database
 from .db.seed_from_repos import seed_all
 from .db.session import ROOT, Session, engine
 from .routers import agents, atlas, blind_review, decisions, fabric, health, labs, outcomes, reviewer
-from .services.agent_jobs import quarantine_untracked_running_runs, recovery_worker
+from .services.agent_jobs import (
+    ensure_agent_job_coordinator_slots,
+    quarantine_untracked_running_runs,
+    recovery_worker,
+)
 from .services.reviewer_auth import authenticated_reviewer
 
 
 @asynccontextmanager
 async def lifespan(app):
     upgrade_database(engine)
+    ensure_agent_job_coordinator_slots(engine)
     with Session() as db:
         if db.scalar(select(RepoSource.id).limit(1)) is None:
             seed_all(db, ROOT)

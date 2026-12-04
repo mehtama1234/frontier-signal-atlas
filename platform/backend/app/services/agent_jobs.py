@@ -8,6 +8,8 @@ import threading
 import time
 
 from sqlalchemy import and_, or_, select, update
+from sqlalchemy.dialects.postgresql import insert as postgres_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
 from ..db.models import (
     AgentJobCoordinatorRecord,
@@ -16,13 +18,33 @@ from ..db.models import (
     ProviderCallAttemptRecord,
     WorkNodeRecord,
 )
+from ..config import settings
 from ..services.agent_dag import advance, nodes
 
 logger = logging.getLogger(__name__)
 JOB_LEASE_SECONDS = 90
 QUEUED_RECOVERY_AGE_SECONDS = 2
 WORKER_POLL_SECONDS = 2
-_JOB_EXECUTION_LOCK = threading.Lock()
+_JOB_EXECUTION_SLOTS = threading.BoundedSemaphore(settings.agentos_global_concurrency_limit)
+
+
+def ensure_agent_job_coordinator_slots(engine) -> None:
+    """Provision enough shared lock rows for the configured database limit."""
+    limit = settings.agentos_global_concurrency_limit
+    dialect = engine.dialect.name
+    if dialect == "postgresql":
+        insert = postgres_insert(AgentJobCoordinatorRecord)
+    elif dialect == "sqlite":
+        insert = sqlite_insert(AgentJobCoordinatorRecord)
+    else:
+        raise RuntimeError(f"Unsupported AgentOS coordinator database: {dialect}")
+    with engine.begin() as connection:
+        for lock_id in range(1, limit + 1):
+            connection.execute(
+                insert.values(lock_id=lock_id).on_conflict_do_nothing(
+                    index_elements=[AgentJobCoordinatorRecord.lock_id]
+                )
+            )
 
 
 def _canonical_digest(value: object) -> str:
@@ -218,8 +240,8 @@ def _execute_agent_job_with_lease(run_id: str, session_factory) -> bool:
 
 
 def execute_agent_job(run_id: str, session_factory) -> bool:
-    """Run one job locally and globally serialize workers when using PostgreSQL."""
-    if not _JOB_EXECUTION_LOCK.acquire(blocking=False):
+    """Run one job within the configured process and shared-DB execution limits."""
+    if not _JOB_EXECUTION_SLOTS.acquire(blocking=False):
         return False
     coordinator = None
     try:
@@ -229,7 +251,9 @@ def execute_agent_job(run_id: str, session_factory) -> bool:
             # PostgreSQL releases it immediately if the worker process dies.
             lock_row = coordinator.scalar(
                 select(AgentJobCoordinatorRecord.lock_id)
-                .where(AgentJobCoordinatorRecord.lock_id == 1)
+                .where(AgentJobCoordinatorRecord.lock_id <= settings.agentos_global_concurrency_limit)
+                .order_by(AgentJobCoordinatorRecord.lock_id)
+                .limit(1)
                 .with_for_update(skip_locked=True)
             )
             if lock_row is None:
@@ -245,7 +269,7 @@ def execute_agent_job(run_id: str, session_factory) -> bool:
         if coordinator is not None:
             coordinator.rollback()
             coordinator.close()
-        _JOB_EXECUTION_LOCK.release()
+        _JOB_EXECUTION_SLOTS.release()
 
 
 def requeue_approved_run(db, run_id: str) -> AgentRunJobRecord:
@@ -369,7 +393,7 @@ async def recovery_worker(session_factory) -> None:
                             AgentRunJobRecord.lease_expires_at <= now,
                         ),
                     ))
-                    .order_by(AgentRunJobRecord.updated_at)
+                    .order_by(AgentRunJobRecord.updated_at, AgentRunJobRecord.run_id)
                     .limit(1)
                 )
             if run_id:

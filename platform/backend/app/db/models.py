@@ -139,7 +139,7 @@ class AgentRunJobRecord(Base):
 
 
 class AgentJobCoordinatorRecord(Base):
-    """Singleton row locked for the lifetime of one PostgreSQL AgentOS job."""
+    """A lockable execution slot in the shared PostgreSQL AgentOS scheduler."""
     __tablename__ = "agent_job_coordinator"
     lock_id: Mapped[int] = mapped_column(primary_key=True)
 
