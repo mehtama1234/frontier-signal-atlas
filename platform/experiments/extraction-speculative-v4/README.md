@@ -17,6 +17,15 @@ exclusion, and acceptance rules before treating quality results as meaningful.
 ```json
 {
   "schema_version": "signal-desk-quality-corpus-v1",
+  "selection_protocol": {
+    "selection_method": "criterion-based sample",
+    "inclusion_criteria": ["Each example has a verifiable expected fact"],
+    "exclusion_criteria": ["Exclude examples without permitted source material"],
+    "review_status": "unreviewed",
+    "reviewer_ref": null,
+    "reviewed_at_utc": null,
+    "review_record_sha256": null
+  },
   "examples": [
     {
       "id": "extract-date-001",
@@ -31,6 +40,13 @@ exclusion, and acceptance rules before treating quality results as meaningful.
   ]
 }
 ```
+
+The harness requires selection method, inclusion/exclusion criteria, and an
+explicit review state. Reviewed corpora also require an opaque reviewer
+reference, UTC review timestamp, and SHA-256 of the retained review record.
+Those values are operator attestations, not authenticated identity or proof of
+independent review. The run manifest copies this protocol beside the corpus
+hash; unreviewed status remains visible in the artifact.
 
 Run it with:
 

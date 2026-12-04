@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import shutil
 import statistics
 import subprocess
@@ -122,6 +123,52 @@ def classify_evidence(host_attestation: str, repository_clean: bool | None) -> s
     return "hardware_measurement" if host_attestation == "physical" and repository_clean is True else "unknown"
 
 
+def validate_selection_protocol(value: object) -> dict:
+    if not isinstance(value, dict):
+        raise ValueError("selection_protocol must be an object")
+    method = value.get("selection_method")
+    if not isinstance(method, str) or not method.strip() or len(method) > 500:
+        raise ValueError("selection_method must be a non-empty string (max 500 characters)")
+    criteria = {}
+    for name in ("inclusion_criteria", "exclusion_criteria"):
+        items = value.get(name)
+        if not isinstance(items, list) or not items or any(
+            not isinstance(item, str) or not item.strip() or len(item) > 500
+            for item in items
+        ):
+            raise ValueError(f"{name} must contain non-empty strings (max 500 characters)")
+        criteria[name] = [item.strip() for item in items]
+    status = value.get("review_status")
+    if status not in ("unreviewed", "reviewed"):
+        raise ValueError("review_status must be 'unreviewed' or 'reviewed'")
+    reviewer_ref = value.get("reviewer_ref")
+    reviewed_at = value.get("reviewed_at_utc")
+    record_hash = value.get("review_record_sha256")
+    if status == "reviewed":
+        if not isinstance(reviewer_ref, str) or not reviewer_ref.strip() or len(reviewer_ref) > 128:
+            raise ValueError("reviewed corpora require an opaque reviewer_ref")
+        if not isinstance(reviewed_at, str):
+            raise ValueError("reviewed corpora require reviewed_at_utc")
+        try:
+            timestamp = datetime.fromisoformat(reviewed_at.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError("reviewed_at_utc must be an ISO-8601 timestamp") from exc
+        if timestamp.tzinfo is None or timestamp.utcoffset() != timezone.utc.utcoffset(timestamp):
+            raise ValueError("reviewed_at_utc must include a UTC timezone")
+        if not isinstance(record_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", record_hash):
+            raise ValueError("reviewed corpora require a lowercase review_record_sha256")
+    elif any(item is not None for item in (reviewer_ref, reviewed_at, record_hash)):
+        raise ValueError("unreviewed corpora must leave reviewer and review record fields null")
+    return {
+        "selection_method": method.strip(),
+        **criteria,
+        "review_status": status,
+        "reviewer_ref": reviewer_ref.strip() if isinstance(reviewer_ref, str) else None,
+        "reviewed_at_utc": reviewed_at,
+        "review_record_sha256": record_hash,
+    }
+
+
 def run_once(condition: str, argv: list[str], index: int, phase: str,
              output_dir: Path, prompt: str, expected: str | None, timeout_s: int,
              example_id: str = "primary", prompt_ref: str | None = None) -> dict:
@@ -226,6 +273,7 @@ def main() -> int:
             corpus = json.loads(corpus_bytes)
             if not isinstance(corpus, dict) or corpus.get("schema_version") != "signal-desk-quality-corpus-v1":
                 raise ValueError("unsupported or missing schema_version")
+            selection_protocol = validate_selection_protocol(corpus.get("selection_protocol"))
             examples = corpus.get("examples")
             if not isinstance(examples, list) or not examples:
                 raise ValueError("examples must be a non-empty list")
@@ -333,6 +381,7 @@ def main() -> int:
                       "bytes": draft.stat().st_size, "quantization": args.quantization},
         },
         "workload": {"id": args.workload_id, "source": workload_source,
+                     "selection_protocol": selection_protocol if corpus_path else None,
                      "example_count": len(workload_examples),
                      "examples": [{"id": item["id"], "prompt_sha256": item["prompt_sha256"],
                                    "expected_output_sha256": hashlib.sha256(item["expected_output"].encode()).hexdigest()

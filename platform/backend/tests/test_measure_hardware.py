@@ -83,6 +83,27 @@ def test_hardware_classification_requires_clean_revision_pinned_code():
     assert classify("virtual", True) == "unknown"
 
 
+def test_selection_protocol_requires_provenance_for_reviewed_corpora():
+    validate = _module().validate_selection_protocol
+    protocol = {
+        "selection_method": "stratified by task type",
+        "inclusion_criteria": ["verifiable single-fact extraction"],
+        "exclusion_criteria": ["private source or unavailable ground truth"],
+        "review_status": "reviewed",
+        "reviewer_ref": "reviewer:atlas-001",
+        "reviewed_at_utc": "2026-12-04T12:00:00Z",
+        "review_record_sha256": "a" * 64,
+    }
+    assert validate(protocol)["review_status"] == "reviewed"
+    protocol["review_record_sha256"] = None
+    try:
+        validate(protocol)
+    except ValueError as exc:
+        assert "review_record_sha256" in str(exc)
+    else:
+        raise AssertionError("reviewed corpus without a review record was accepted")
+
+
 def test_hardware_harness_runs_paired_quality_corpus(tmp_path, monkeypatch):
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
@@ -101,6 +122,15 @@ def test_hardware_harness_runs_paired_quality_corpus(tmp_path, monkeypatch):
     corpus = tmp_path / "corpus.json"
     corpus.write_text(json.dumps({
         "schema_version": "signal-desk-quality-corpus-v1",
+        "selection_protocol": {
+            "selection_method": "deterministic fixture selection",
+            "inclusion_criteria": ["examples test literal output checking"],
+            "exclusion_criteria": ["cases outside the fixture harness contract"],
+            "review_status": "unreviewed",
+            "reviewer_ref": None,
+            "reviewed_at_utc": None,
+            "review_record_sha256": None,
+        },
         "examples": [
             {"id": "alpha", "prompt": "ask alpha", "expected_output": "alpha"},
             {"id": "beta", "prompt": "ask beta", "expected_output": "beta"},
@@ -119,6 +149,10 @@ def test_hardware_harness_runs_paired_quality_corpus(tmp_path, monkeypatch):
     assert module.main() == 0
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     measurements = json.loads((output / "measurements.json").read_text(encoding="utf-8"))
+    assert manifest["workload"]["selection_protocol"]["review_status"] == "unreviewed"
+    assert manifest["workload"]["selection_protocol"]["inclusion_criteria"] == [
+        "examples test literal output checking"
+    ]
     assert manifest["workload"]["example_count"] == 2
     assert len(manifest["workload"]["source"]["sha256"]) == 64
     assert len(measurements["runs"]) == 4
