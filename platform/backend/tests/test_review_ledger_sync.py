@@ -56,6 +56,12 @@ def _write_synthetic_theme_repo(root: Path) -> str:
     return "synthetic-ledger-repo:synthetic-ledger-theme"
 
 
+def _point_atlas_to_fixture(monkeypatch, repos_root: Path) -> None:
+    from app.routers import atlas as atlas_router
+
+    monkeypatch.setattr(atlas_router, "ROOT", repos_root)
+
+
 def test_export_ledger_returns_deterministic_proposal_without_api_filesystem_writes(
     client, tmp_path, monkeypatch
 ):
@@ -64,6 +70,7 @@ def test_export_ledger_returns_deterministic_proposal_without_api_filesystem_wri
 
     repos_root = tmp_path / "repos"
     theme_id = _write_synthetic_theme_repo(repos_root)
+    _point_atlas_to_fixture(monkeypatch, repos_root)
     with client.sessions() as db:
         seed_all(db, repos_root)
 
@@ -132,9 +139,10 @@ def test_export_ledger_returns_deterministic_proposal_without_api_filesystem_wri
     assert review_ledger_mod.cmd_validate(argparse.Namespace()) == 0
 
 
-def test_review_ledger_proposal_outbox_is_durable_and_idempotent(client, tmp_path):
+def test_review_ledger_proposal_outbox_is_durable_and_idempotent(client, tmp_path, monkeypatch):
     repos_root = tmp_path / "repos"
     theme_id = _write_synthetic_theme_repo(repos_root)
+    _point_atlas_to_fixture(monkeypatch, repos_root)
     with client.sessions() as db:
         seed_all(db, repos_root)
 
@@ -194,9 +202,10 @@ def test_review_ledger_proposal_outbox_is_durable_and_idempotent(client, tmp_pat
     assert tracked_ledger.read_text(encoding="utf-8") == tracked_before
 
 
-def test_review_ledger_proposal_rejects_mutation_and_detects_tampering(client, tmp_path):
+def test_review_ledger_proposal_rejects_mutation_and_detects_tampering(client, tmp_path, monkeypatch):
     repos_root = tmp_path / "repos"
     theme_id = _write_synthetic_theme_repo(repos_root)
+    _point_atlas_to_fixture(monkeypatch, repos_root)
     with client.sessions() as db:
         seed_all(db, repos_root)
     client.post("/api/v1/atlas/reviews", json={
@@ -225,9 +234,10 @@ def test_review_ledger_proposal_rejects_mutation_and_detects_tampering(client, t
     assert client.get("/api/v1/atlas/reviews/proposals/" + proposal["id"]).status_code == 500
 
 
-def test_publication_delivery_events_are_append_only_and_snapshot_pinned(client, tmp_path):
+def test_publication_delivery_events_are_append_only_and_snapshot_pinned(client, tmp_path, monkeypatch):
     repos_root = tmp_path / "repos"
     theme_id = _write_synthetic_theme_repo(repos_root)
+    _point_atlas_to_fixture(monkeypatch, repos_root)
     with client.sessions() as db:
         seed_all(db, repos_root)
     client.post("/api/v1/atlas/reviews", json={
@@ -289,6 +299,7 @@ def test_signed_github_workflow_run_is_persisted_idempotently(client, tmp_path, 
     monkeypatch.setattr(settings, "github_webhook_secret", "webhook-test-secret")
     repos_root = tmp_path / "repos"
     theme_id = _write_synthetic_theme_repo(repos_root)
+    _point_atlas_to_fixture(monkeypatch, repos_root)
     with client.sessions() as db:
         seed_all(db, repos_root)
     client.post("/api/v1/atlas/reviews", json={

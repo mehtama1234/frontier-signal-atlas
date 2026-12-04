@@ -19,6 +19,7 @@ class WatchlistEvaluate(BaseModel):
     notes: str | None = None
     agent_run_id: str | None = Field(default=None, min_length=1, max_length=100)
     agent_replay_run_id: str | None = Field(default=None, min_length=1, max_length=100)
+    meaning_review_id: str | None = Field(default=None, min_length=1, max_length=100)
 
 
 class WatchlistProposalRequest(BaseModel):

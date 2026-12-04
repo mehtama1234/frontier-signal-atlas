@@ -20,6 +20,8 @@ def upgrade() -> None:
         sa.Column("observation_id", sa.String(), nullable=False),
         sa.Column("agent_run_id", sa.String(), nullable=False),
         sa.Column("agent_replay_run_id", sa.String(), nullable=True),
+        sa.Column("meaning_review_id", sa.String(), nullable=True),
+        sa.Column("source_sha256", sa.String(), nullable=True),
         sa.Column("execution_plan_sha256", sa.String(), nullable=False),
         sa.Column("decision_receipt_sha256", sa.String(), nullable=False),
         sa.Column("replay_input_sha256", sa.String(), nullable=True),
@@ -29,6 +31,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(["observation_id"], ["watchlist_observations.id"]),
         sa.ForeignKeyConstraint(["agent_run_id"], ["department_runs.id"]),
         sa.ForeignKeyConstraint(["agent_replay_run_id"], ["department_runs.id"]),
+        sa.ForeignKeyConstraint(["meaning_review_id"], ["meaning_reviews.id"]),
         sa.PrimaryKeyConstraint("observation_id"),
     )
     op.create_index(

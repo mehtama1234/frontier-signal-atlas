@@ -105,6 +105,8 @@ class WatchlistAgentRunLinkRecord(Base):
     observation_id: Mapped[str] = mapped_column(ForeignKey("watchlist_observations.id"), primary_key=True)
     agent_run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
     agent_replay_run_id: Mapped[str | None] = mapped_column(ForeignKey("department_runs.id"), nullable=True)
+    meaning_review_id: Mapped[str | None] = mapped_column(ForeignKey("meaning_reviews.id"), nullable=True)
+    source_sha256: Mapped[str | None] = mapped_column(nullable=True)
     execution_plan_sha256: Mapped[str]
     decision_receipt_sha256: Mapped[str]
     replay_input_sha256: Mapped[str | None] = mapped_column(nullable=True)

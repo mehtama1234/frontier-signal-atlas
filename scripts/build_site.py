@@ -521,6 +521,7 @@ document.querySelectorAll('#mat-filters .pill').forEach(btn => {
         )
         agentos_link = candidate.get("agentos_run_link")
         agentos_html = (
+            f' · evidence class <code>{esc(candidate.get("evidence_class", "unknown"))}</code>'
             f' · AgentOS run <code>{esc(agentos_link.get("agent_run_id", "unknown"))}</code>'
             f' · receipt <code>sha256:{esc(agentos_link.get("decision_receipt_sha256", ""))}</code>'
             + (
@@ -531,13 +532,21 @@ document.querySelectorAll('#mat-filters .pill').forEach(btn => {
             if isinstance(agentos_link, dict)
             else " · no linked AgentOS run"
         )
+        review_link = candidate.get("meaning_review_link")
+        review_html = (
+            f' · Meaning Review <code>{esc(review_link.get("review_id", "unknown"))}</code>'
+            f' ({esc(review_link.get("review_status", "unknown"))}; claims_allowed: {esc(str(review_link.get("claims_allowed", False)).lower())})'
+            f' · source <code>sha256:{esc(review_link.get("source_sha256", ""))}</code>'
+            if isinstance(review_link, dict)
+            else " · no linked Meaning Review"
+        )
         candidate_rows.append(
             f'<li><strong>{esc(candidate.get("signal_id", "unknown signal"))}</strong> · '
             f'candidate {esc(candidate.get("proposed_status", "unknown"))} · '
             f'{esc(str(candidate.get("observed_value", "unknown")))} {esc(candidate.get("unit", ""))} · '
             f'operator label: {esc(candidate.get("evaluator") or "unattributed")} (unverified) · '
             f'<code>{esc(candidate.get("recorded_at", "unknown"))}</code> · '
-            f'<code>sha256:{esc(candidate.get("evidence_sha256", ""))}</code> · {source_html}{agentos_html}</li>'
+            f'<code>sha256:{esc(candidate.get("evidence_sha256", ""))}</code> · {source_html}{review_html}{agentos_html}</li>'
         )
     observation_html = f'''<section class="panel" id="reviewable-watchlist-candidates">
   <p class="eyebrow">Merged proposals remain candidates</p>

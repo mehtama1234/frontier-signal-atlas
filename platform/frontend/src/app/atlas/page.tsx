@@ -67,6 +67,14 @@ type AgentOSRunLink = {
   replay_input_sha256: string | null;
   replay_comparison_sha256: string | null;
 };
+type MeaningReviewLink = {
+  review_id: string;
+  source_sha256: string;
+  decision: string;
+  review_status: string;
+  claims_allowed: boolean;
+  reviewed_at: string | null;
+};
 type WatchlistObservation = {
   id: string;
   signal_id: string;
@@ -79,6 +87,7 @@ type WatchlistObservation = {
   review_status: string;
   created_at: string;
   agentos_run_link?: AgentOSRunLink | null;
+  meaning_review_link?: MeaningReviewLink | null;
 };
 type WatchlistProposal = {
   id: string;
@@ -339,6 +348,7 @@ export default function Atlas() {
     [evaluator, setEvaluator] = useState(""),
     [agentRunId, setAgentRunId] = useState(""),
     [agentReplayRunId, setAgentReplayRunId] = useState(""),
+    [meaningReviewId, setMeaningReviewId] = useState(""),
     [evalBusy, setEvalBusy] = useState(false),
     [observationRevision, setObservationRevision] = useState(0),
     [proposalBusy, setProposalBusy] = useState(false),
@@ -469,6 +479,9 @@ export default function Atlas() {
                       ["AgentOS replay", observation.agentos_run_link?.agent_replay_run_id || undefined],
                       ["Decision receipt SHA-256", observation.agentos_run_link?.decision_receipt_sha256],
                       ["Replay comparison SHA-256", observation.agentos_run_link?.replay_comparison_sha256 || undefined],
+                      ["Accepted Meaning Review", observation.meaning_review_link?.review_id],
+                      ["Meaning Review decision", observation.meaning_review_link?.decision],
+                      ["Reviewed source SHA-256", observation.meaning_review_link?.source_sha256],
                     ]}
                   />
                   {observation.source_url && (
@@ -549,6 +562,7 @@ export default function Atlas() {
                   evaluator,
                   ...(agentRunId.trim() ? { agent_run_id: agentRunId.trim() } : {}),
                   ...(agentReplayRunId.trim() ? { agent_replay_run_id: agentReplayRunId.trim() } : {}),
+                  ...(meaningReviewId.trim() ? { meaning_review_id: meaningReviewId.trim() } : {}),
                 });
                 const refreshed = await request<Row[]>("/atlas/watchlist");
                 setWatchlistOverride(refreshed);
@@ -566,6 +580,7 @@ export default function Atlas() {
                 setEvaluator("");
                 setAgentRunId("");
                 setAgentReplayRunId("");
+                setMeaningReviewId("");
               } catch (e) {
                 F(String(e));
               } finally {
@@ -690,13 +705,23 @@ export default function Atlas() {
                     onChange={(e) => setAgentReplayRunId(e.target.value)}
                   />
                 </label>
+                <label>
+                  Accepted Meaning Review ID (requires an AgentOS run link)
+                  <input
+                    aria-label="Meaning Review ID"
+                    placeholder="Review ID from /atlas"
+                    value={meaningReviewId}
+                    onChange={(e) => setMeaningReviewId(e.target.value)}
+                  />
+                </label>
               </div>
             </div>
             <p className="muted">
               This stores an operator-supplied candidate observation. It does not
               change the signal’s published status. When provided, AgentOS run IDs
               must identify a completed plan review and a matching replay; their
-              contract hashes are retained as provenance.
+              contract hashes are retained as provenance. An optional accepted
+              Meaning Review ID can bind the candidate to a reviewed source claim.
             </p>
             <button
               className="primary"

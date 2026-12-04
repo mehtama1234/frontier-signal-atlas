@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -237,17 +238,29 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
         "source_url": "https://example.test/north-star-synthetic",
         "agent_run_id": run["id"],
         "agent_replay_run_id": replay_state["id"],
+        "meaning_review_id": review.json()["id"],
     }
     bad_link_response = client.post("/api/v1/atlas/watchlist/evaluate", json={
         **observation_input,
         "agent_replay_run_id": "unknown-replay-run",
     })
     assert bad_link_response.status_code == 422
+    fixture_path = repos_root / "north-star-synthetic-fixture" / "mml" / "sample-support-demo.json"
+    original_fixture = fixture_path.read_bytes()
+    fixture_path.write_bytes(original_fixture + b"\n")
+    stale_review_response = client.post("/api/v1/atlas/watchlist/evaluate", json=observation_input)
+    fixture_path.write_bytes(original_fixture)
+    assert stale_review_response.status_code == 409
     observation_response = client.post("/api/v1/atlas/watchlist/evaluate", json=observation_input)
     assert observation_response.status_code == 200, observation_response.text
     observation = observation_response.json()["evaluation"]
     assert observation["review_status"] == "candidate_unverified"
+    assert observation["evidence_class"] == "synthetic"
     assert observation_response.json()["status"] == "watch"
+    meaning_review_link = observation["meaning_review_link"]
+    assert meaning_review_link["review_id"] == review.json()["id"]
+    assert meaning_review_link["source_sha256"] == source["sha256"]
+    assert meaning_review_link["decision"] == "accept" and meaning_review_link["claims_allowed"] is True
     run_link = observation["agentos_run_link"]
     assert run_link["agent_run_id"] == run["id"]
     assert run_link["agent_replay_run_id"] == replay_state["id"]
@@ -263,11 +276,18 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     })
     assert watchlist_proposal_response.status_code == 200, watchlist_proposal_response.text
     watchlist_proposal = watchlist_proposal_response.json()
+    proposal_export_path = os.environ.get("NORTH_STAR_E2E_WATCHLIST_PROPOSAL_OUT")
+    if proposal_export_path:
+        export_path = Path(proposal_export_path).expanduser().resolve()
+        export_path.parent.mkdir(parents=True, exist_ok=True)
+        export_path.write_text(json.dumps(watchlist_proposal, indent=2) + "\n", encoding="utf-8")
     assert watchlist_proposal["source_observation_ids"] == [observation["id"]]
     assert watchlist_proposal["payload"]["entries"][0]["review_status"] == "candidate_for_human_review"
     proposal_run_link = watchlist_proposal["payload"]["entries"][0]["agentos_run_link"]
+    proposal_review_link = watchlist_proposal["payload"]["entries"][0]["meaning_review_link"]
     assert proposal_run_link["agent_run_id"] == run["id"]
     assert proposal_run_link["agent_replay_run_id"] == replay_state["id"]
+    assert proposal_review_link == meaning_review_link
     publication = _validate_proposal_in_disposable_worktree(watchlist_proposal, tmp_path)
     assert "data/watchlist-observation-candidates.json" in publication["changed_paths"]
     delivery_event = client.post(
@@ -288,6 +308,9 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     )
     assert run["id"] in rendered_site and replay_state["id"] in rendered_site
     assert proposal_run_link["decision_receipt_sha256"] in rendered_site
+    assert review.json()["id"] in rendered_site and source["sha256"] in rendered_site
+    assert "claims_allowed: true" in rendered_site
+    assert "evidence class <code>synthetic</code>" in rendered_site
 
     # Candidate status stays separate from the review ledger and successful bounded run.
     final_signals = {item["id"]: item for item in client.get("/api/v1/atlas/watchlist").json()}

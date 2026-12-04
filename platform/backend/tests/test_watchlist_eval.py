@@ -119,7 +119,7 @@ def test_watchlist_seeding_and_evaluate(client, tmp_path):
     assert body_confirmed["evaluation"]["previous_status"] == "watch"
     assert body_confirmed["evaluation"]["proposed_status"] == "confirmed"
     assert body_confirmed["evaluation"]["review_status"] == "candidate_unverified"
-    assert body_confirmed["evaluation"]["evidence_class"] == "operator_supplied"
+    assert body_confirmed["evaluation"]["evidence_class"] == "synthetic"
     assert body_confirmed["evaluation"]["observed_metric"] == "240 units/s"
     assert "created_at" in body_confirmed["evaluation"]
     assert client.get("/api/v1/atlas/watchlist/TEST-SIG-01/observations").json()[0]["source_url"] == "https://example.test/benchmark/q1"

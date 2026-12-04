@@ -5,6 +5,7 @@ import re
 import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Request
@@ -273,6 +274,7 @@ def update(id: str, body: Update, reviewer: str = Depends(authenticated_reviewer
 
 def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -> dict:
     link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
+    linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
     return {
         "id": row.id,
         "signal_id": row.signal_id,
@@ -286,6 +288,14 @@ def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -
         "notes": row.notes,
         "review_status": row.review_status,
         "evidence_class": row.evidence_class,
+        "meaning_review_link": ({
+            "review_id": link.meaning_review_id,
+            "source_sha256": link.source_sha256,
+            "decision": linked_review.decision,
+            "review_status": linked_review.review_status,
+            "claims_allowed": linked_review.claims_allowed,
+            "reviewed_at": linked_review.created_at.isoformat() if linked_review.created_at else None,
+        } if link and link.meaning_review_id else None),
         "agentos_run_link": ({
             "agent_run_id": link.agent_run_id,
             "agent_replay_run_id": link.agent_replay_run_id,
@@ -323,7 +333,9 @@ def list_recent_watchlist_observations(signal_id: str | None = None, db=Depends(
     return [_serialize_watchlist_observation(row, db) for row in db.scalars(query)]
 
 
-def _verified_agent_run_link(db, run_id: str, replay_run_id: str | None) -> dict:
+def _verified_agent_run_link(
+    db, run_id: str, replay_run_id: str | None, meaning_review_id: str | None, signal: WatchlistSignal
+) -> dict:
     run = db.get(DepartmentRun, run_id)
     if not run or run.status != "completed" or run.blueprint_id != "roofline-plan-review":
         raise HTTPException(422, "AgentOS link requires a completed roofline-plan-review run")
@@ -336,6 +348,55 @@ def _verified_agent_run_link(db, run_id: str, replay_run_id: str | None) -> dict
         or summary.get("execution_authorized") is not False
     ):
         raise HTTPException(422, "AgentOS run did not finish in the required review-pending state")
+
+    review_link = {"meaning_review_id": None, "source_sha256": None}
+    if meaning_review_id:
+        review = db.get(MeaningReviewRecord, meaning_review_id)
+        if not review or review.decision != "accept" or review.claims_allowed is not True:
+            raise HTTPException(422, "Candidate source link requires an accepted Meaning Review")
+        theme = db.get(ThemeRecord, review.theme_id)
+        if (
+            not theme or theme.slug != signal.theme_slug
+            or (theme.mml_json or {}).get("claims_allowed") is not True
+        ):
+            raise HTTPException(422, "Meaning Review must accept the source claim for this watchlist signal")
+        latest_accepted = db.scalar(
+            select(MeaningReviewRecord)
+            .where(
+                MeaningReviewRecord.theme_id == theme.id,
+                MeaningReviewRecord.decision == "accept",
+                MeaningReviewRecord.claims_allowed.is_(True),
+            )
+            .order_by(MeaningReviewRecord.created_at.desc(), MeaningReviewRecord.id.desc())
+        )
+        if latest_accepted is None or latest_accepted.id != review.id:
+            raise HTTPException(409, "Meaning Review link is not the latest accepted review for this source")
+        source_path = (ROOT / theme.repo_id / "mml" / f"{theme.slug}.json").resolve()
+        if not source_path.is_relative_to(ROOT.resolve()):
+            raise HTTPException(409, "Meaning Review source path escapes the configured repository root")
+        try:
+            source_bytes = source_path.read_bytes()
+        except OSError as exc:
+            raise HTTPException(409, "Meaning Review source is unavailable") from exc
+        try:
+            source_packet = json.loads(source_bytes)
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise HTTPException(409, "Meaning Review source is not valid JSON") from exc
+        reviewed_packet = dict(theme.mml_json or {})
+        reviewed_packet.pop("review_status", None)
+        reviewed_packet.pop("claims_allowed", None)
+        source_packet = dict(source_packet)
+        source_packet.pop("review_status", None)
+        source_packet.pop("claims_allowed", None)
+        if source_packet != reviewed_packet:
+            raise HTTPException(409, "Meaning Review source bytes changed after the accepted review")
+        source_sha256 = hashlib.sha256(source_bytes).hexdigest()
+        if len(source_sha256) != 64:
+            raise HTTPException(409, "Meaning Review source digest is invalid")
+        pinned_source_sha256 = (review.review_ledger_entry_json or {}).get("source_sha256")
+        if pinned_source_sha256 != source_sha256:
+            raise HTTPException(409, "Meaning Review source SHA-256 changed after review")
+        review_link = {"meaning_review_id": review.id, "source_sha256": source_sha256}
 
     contracts = list(db.scalars(select(PlatformContractRecord).where(PlatformContractRecord.run_id == run_id)))
     by_type = {contract.contract_type: contract for contract in contracts}
@@ -379,6 +440,7 @@ def _verified_agent_run_link(db, run_id: str, replay_run_id: str | None) -> dict
         "decision_receipt_sha256": digests["DecisionReceipt"],
         "replay_input_sha256": replay_input_sha256,
         "replay_comparison_sha256": replay_comparison_sha256,
+        **review_link,
     }
 
 
@@ -389,7 +451,11 @@ def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenti
         raise HTTPException(404, "Unknown signal")
     if body.agent_replay_run_id and not body.agent_run_id:
         raise HTTPException(422, "agent_run_id is required when linking an AgentOS replay")
-    run_link = _verified_agent_run_link(db, body.agent_run_id, body.agent_replay_run_id) if body.agent_run_id else None
+    if body.meaning_review_id and not body.agent_run_id:
+        raise HTTPException(422, "agent_run_id is required when linking a reviewed source claim")
+    run_link = _verified_agent_run_link(
+        db, body.agent_run_id, body.agent_replay_run_id, body.meaning_review_id, signal
+    ) if body.agent_run_id else None
     previous_status = signal.status
     observation = WatchlistObservationRecord(
         id=f"obs-{uuid4().hex}",
@@ -402,7 +468,10 @@ def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenti
         source_url=str(body.source_url),
         notes=body.notes,
         review_status="candidate_unverified",
-        evidence_class="operator_supplied",
+        evidence_class=(
+            "synthetic" if (urlsplit(str(body.source_url)).hostname or "").lower().endswith(".test")
+            else "operator_supplied"
+        ),
     )
     db.add(observation)
     if run_link:
@@ -454,6 +523,13 @@ def create_review(body: MeaningReviewInput, reviewer: str = Depends(authenticate
     claims_allowed = body.decision == "accept"
     now = datetime.now(timezone.utc)
     revisit = now + timedelta(days=revisit_days)
+    source_path = (ROOT / theme.repo_id / "mml" / f"{theme.slug}.json").resolve()
+    if not source_path.is_relative_to(ROOT.resolve()):
+        raise HTTPException(409, "Meaning Review source path escapes the configured repository root")
+    try:
+        source_sha256 = hashlib.sha256(source_path.read_bytes()).hexdigest()
+    except OSError as exc:
+        raise HTTPException(409, "Meaning Review source is unavailable; refusing an unpinned review") from exc
 
     review_ledger_entry = {
         "packet_id": f"trend:{theme.slug}" if theme.slug else theme.id,
@@ -463,6 +539,7 @@ def create_review(body: MeaningReviewInput, reviewer: str = Depends(authenticate
         or f"Reviewed by {reviewer}",
         "timestamp_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "next_revisit_utc": revisit.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source_sha256": source_sha256,
     }
 
     updated_mml = dict(theme.mml_json or {})
@@ -615,6 +692,7 @@ def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None)
         if created_at and created_at.tzinfo is None:
             created_at = created_at.replace(tzinfo=timezone.utc)
         link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
+        linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
         entries.append({
             "observation_id": row.id,
             "signal_id": row.signal_id,
@@ -627,6 +705,14 @@ def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None)
             "recorded_at": created_at.isoformat() if created_at else None,
             "review_status": "candidate_for_human_review",
             "evidence_class": row.evidence_class,
+            "meaning_review_link": ({
+                "review_id": link.meaning_review_id,
+                "source_sha256": link.source_sha256,
+                "decision": linked_review.decision,
+                "review_status": linked_review.review_status,
+                "claims_allowed": linked_review.claims_allowed,
+                "reviewed_at": linked_review.created_at.isoformat() if linked_review.created_at else None,
+            } if link and link.meaning_review_id else None),
             "agentos_run_link": ({
                 "agent_run_id": link.agent_run_id,
                 "agent_replay_run_id": link.agent_replay_run_id,

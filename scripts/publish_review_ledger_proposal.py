@@ -70,7 +70,7 @@ def verify_proposal(proposal: dict) -> None:
         expected_entry_keys = {
             "observation_id", "signal_id", "proposed_status", "observed_value", "unit",
             "source_url", "evidence_sha256", "evaluator", "recorded_at", "review_status", "evidence_class",
-            "agentos_run_link",
+            "meaning_review_link", "agentos_run_link",
         }
         entry_ids = []
         for entry in payload["entries"]:
@@ -78,6 +78,8 @@ def verify_proposal(proposal: dict) -> None:
                 raise ValueError("watchlist candidate entry has unexpected or missing fields")
             if entry["review_status"] != "candidate_for_human_review":
                 raise ValueError("watchlist entries must remain candidates for human review")
+            if entry["evidence_class"] not in {"operator_supplied", "synthetic"}:
+                raise ValueError("watchlist candidates must retain operator_supplied or synthetic evidence class")
             entry_ids.append(entry["observation_id"])
             if entry["proposed_status"] not in {"watching", "confirmed", "falsified", "inconclusive"}:
                 raise ValueError("watchlist candidate has an invalid proposed status")
@@ -120,6 +122,23 @@ def verify_proposal(proposal: dict) -> None:
                         for digest in replay_digests
                     ):
                         raise ValueError("AgentOS replay provenance requires valid replay IDs and SHA-256 digests")
+            review_link = entry["meaning_review_link"]
+            if review_link is not None:
+                if run_link is None:
+                    raise ValueError("Meaning Review provenance must accompany a linked AgentOS run")
+                if not isinstance(review_link, dict) or set(review_link) != {
+                    "review_id", "source_sha256", "decision", "review_status", "claims_allowed", "reviewed_at",
+                }:
+                    raise ValueError("Meaning Review provenance link has unexpected or missing fields")
+                if review_link["decision"] != "accept" or review_link["claims_allowed"] is not True:
+                    raise ValueError("Meaning Review provenance must record an accepted claim decision")
+                if review_link["review_status"] != "accepted_after_meaning_review":
+                    raise ValueError("Meaning Review provenance has not cleared the human review gate")
+                if not isinstance(review_link["review_id"], str) or not review_link["review_id"]:
+                    raise ValueError("Meaning Review provenance must identify its accepted review")
+                digest = review_link["source_sha256"]
+                if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+                    raise ValueError("Meaning Review source_sha256 must be a lowercase SHA-256 digest")
         if len(entry_ids) != len(source_ids) or set(entry_ids) != set(source_ids):
             raise ValueError("watchlist entries do not match the selected observation IDs")
     if sha256(payload) != proposal["payload_sha256"]:
@@ -188,7 +207,9 @@ def _pr_body(proposal: dict) -> str:
     )
 
 
-def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: str) -> dict:
+def publish(
+    proposal: dict, repo: Path, *, publish_changes: bool, base_branch: str, draft_pr: bool = False
+) -> dict:
     artifact_type = proposal.get("artifact_type", "review_ledger")
     target_path = ARTIFACT_PATHS[artifact_type]
     slug = "watchlist-candidates" if artifact_type == "watchlist_observation_candidates" else "review-ledger"
@@ -263,11 +284,21 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
             if existing:
                 pr_url = existing
             else:
-                pr_url = run([
+                create_pr_command = [
                     "gh", "pr", "create", "--base", base_branch, "--head", branch,
                     "--title", f"Publish {slug} proposal {proposal['id']}",
                     "--body", _pr_body(proposal),
-                ], worktree, capture=True).stdout.strip()
+                ]
+                if draft_pr:
+                    create_pr_command.append("--draft")
+                pr_url = run(create_pr_command, worktree, capture=True).stdout.strip()
+            if draft_pr:
+                is_draft = run(
+                    ["gh", "pr", "view", pr_url, "--json", "isDraft", "--jq", ".isDraft"],
+                    repo, capture=True,
+                ).stdout.strip().lower() == "true"
+                if not is_draft:
+                    run(["gh", "pr", "ready", pr_url, "--undo"], repo)
         result = {
             "proposal_id": proposal["id"],
             "base_revision": proposal["base_revision"],
@@ -308,6 +339,7 @@ def main() -> int:
     parser.add_argument("--repo-root", type=Path, default=ROOT)
     parser.add_argument("--base-branch", default="main")
     parser.add_argument("--publish", action="store_true", help="push the proposal branch and create or reuse a pull request")
+    parser.add_argument("--draft", action="store_true", help="create the pull request as draft (requires --publish)")
     parser.add_argument(
         "--report-url",
         help="optional Atlas publication event endpoint URL; accepts only HTTPS or loopback HTTP",
@@ -329,7 +361,12 @@ def main() -> int:
             report_url = args.report_url.rstrip("/")
             if not report_url.endswith(endpoint):
                 raise ValueError(f"--report-url must end with {endpoint}")
-        result = publish(proposal, args.repo_root.resolve(), publish_changes=args.publish, base_branch=args.base_branch)
+        if args.draft and not args.publish:
+            raise ValueError("--draft requires --publish")
+        result = publish(
+            proposal, args.repo_root.resolve(), publish_changes=args.publish,
+            base_branch=args.base_branch, draft_pr=args.draft,
+        )
         if report_url:
             request = Request(
                 report_url,
