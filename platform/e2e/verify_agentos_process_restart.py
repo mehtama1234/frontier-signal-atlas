@@ -8,6 +8,7 @@ scanner complete the run with its normal non-authorizing receipt.
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import socket
 import sqlite3
@@ -42,6 +43,54 @@ if os.environ.get("CRASH_AFTER_CHECKPOINT") == "1":
     agent_dag._advance_body = crash_after_checkpoint
 uvicorn.run("app.main:app", host="127.0.0.1", port=int(os.environ["PORT"]))
 '''
+
+
+def roofline_plan_input() -> dict:
+    contracts = ROOT / "contracts" / "platform" / "v1"
+    mission = json.loads((contracts / "examples/mission-spec.json").read_text())
+    evidence = json.loads((contracts / "examples/evidence-bundle.json").read_text())
+    mission["workload"] = {
+        "family": "serving",
+        "profile": {
+            "profile_version": "rooflineos.serving.v1", "modality": "llm",
+            "hardware_id": "h100_sxm_80gb", "model_params_b": 70, "num_devices": 8,
+            "task_evaluation_sha256": "a" * 64, "task_evaluation_case_count": 10,
+        },
+        "task_evaluation_ref": "eval-suite:agent-task-v1",
+    }
+    mission["constraints"] = [
+        {"name": "task_quality", "operator": "gte", "value": 0.8, "unit": "ratio"},
+        {"name": "ttft_ms", "operator": "lte", "value": 500, "unit": "ms"},
+        {"name": "tpot_ms", "operator": "lte", "value": 35, "unit": "ms"},
+    ]
+
+    def digest(value: dict) -> str:
+        raw = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+    plan = json.loads((contracts / "examples/plan-bundle.json").read_text())
+    plan["mission_sha256"] = digest(mission)
+    plan["candidates"] = [
+        {
+            "candidate_id": f"candidate-{hardware_id}",
+            "components": [{"kind": "simulated_serving_plan", "hardware_id": hardware_id, "simulated_feasible": True}],
+            "assumptions": ["Synthetic workflow test; no hardware was run."],
+            "metrics": [{
+                "metric": "hourly_fleet_cost", "unit": "USD/hour", "value": 10.0,
+                "availability": "available", "evidence_class": "simulated", "unavailable_reason": None,
+            }],
+            "verification_plan": ["Run the declared task evaluation on an explicitly supported target."],
+            "deployment_ref": None,
+        }
+        for hardware_id in ("h100_sxm_80gb", "b200_192gb")
+    ]
+    plan["extensions"] = {
+        "rooflineos": {
+            "telemetry_mode": "simulated_physics_kernel", "claims_allowed": False,
+            "evidence_bundle_sha256": {evidence["id"]: digest(evidence)},
+        }
+    }
+    return {"mission_spec": mission, "evidence_bundles": [evidence], "plan_bundle": plan}
 
 
 def request(url: str, *, method: str = "GET", payload: dict | None = None) -> dict:
@@ -93,9 +142,6 @@ def free_port() -> int:
 
 
 def main() -> int:
-    sys.path.insert(0, str(BACKEND / "tests"))
-    from test_agent_verifier_gates import _roofline_plan_input
-
     with tempfile.TemporaryDirectory(prefix="agentos-process-recovery-") as tmp:
         folder = Path(tmp)
         db_path = folder / "agentos.db"
@@ -108,7 +154,7 @@ def main() -> int:
             wait_for_server(f"http://127.0.0.1:{port}", first, first_log)
             created = request(
                 f"{base}/departments/runs", method="POST",
-                payload={"blueprint_id": "roofline-plan-review", "input_contract": _roofline_plan_input()},
+                payload={"blueprint_id": "roofline-plan-review", "input_contract": roofline_plan_input()},
             )
             run_id = created["id"]
             try:
