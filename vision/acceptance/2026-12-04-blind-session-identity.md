@@ -19,4 +19,12 @@ A startup migration adds nullable owner/creator columns and a compound index. Le
 
 The authenticated subject is still a signed token claim, not proof of a natural person. This is subject-level session isolation within one tenant; it does not enforce reviewer/creator separation for an extraction run or make the database tamper-proof. Review alias remains user-supplied by design but is not used as authenticated identity.
 
-Fresh paired-checkout revisions and hosted CI results will be added after independent verification.
+## Independent checkout evidence
+
+- Atlas commit: `bc99861c99621f55437c034e9bd3a653096e4fbc`.
+- Detached fresh worktree at that commit: `/tmp/atlas-blind-review-fresh`.
+- Backend suite from the fresh worktree with `REPOS_ROOT=/workspace`: 94 passed, one deprecation warning.
+- Frontend dependency lock install and production build from the fresh worktree: passed; `/blind` statically rendered.
+- The backend fixtures seed source repositories from `REPOS_ROOT`; the explicit setting is required because a standalone Atlas checkout does not contain its sibling sources.
+
+Hosted CI results for this commit will be recorded after publication.
