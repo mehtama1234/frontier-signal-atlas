@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, Header, HTTPException
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
@@ -25,8 +25,13 @@ from ..db.models import (
 from ..db.session import ROOT, session
 from ..schemas.atlas import MeaningReviewInput, Update, WatchlistEvaluate
 from ..services.atlas_service import record
+from ..services.identity import Principal, require_principal
 
 router = APIRouter(prefix="/atlas")
+
+
+def _watchlist_principal(authorization: str | None, scope: str, roles: tuple[str, ...]) -> Principal:
+    return require_principal(authorization, scope, allowed_roles=roles)
 
 
 def _contract_schema() -> dict:
@@ -256,25 +261,41 @@ def _serialize_watchlist_observation(row: WatchlistObservationRecord) -> dict:
         "notes": row.notes,
         "review_status": row.review_status,
         "evidence_class": row.evidence_class,
+        "created_by_subject": row.created_by_subject,
         "created_at": row.created_at.isoformat() if row.created_at else None,
     }
 
 
 @router.get("/watchlist/{id}/observations")
-def list_watchlist_observations(id: str, db=Depends(session)):
+def list_watchlist_observations(
+    id: str,
+    authorization: str | None = Header(default=None),
+    db=Depends(session),
+):
+    principal = _watchlist_principal(authorization, "watchlist:read", ("operator", "reviewer"))
     if not db.get(WatchlistSignal, id):
         raise HTTPException(404, "Unknown signal")
     query = (
         select(WatchlistObservationRecord)
-        .where(WatchlistObservationRecord.signal_id == id)
+        .where(
+            WatchlistObservationRecord.signal_id == id,
+            WatchlistObservationRecord.owner_tenant_id == principal.tenant_id,
+        )
         .order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc())
     )
     return [_serialize_watchlist_observation(row) for row in db.scalars(query)]
 
 
 @router.get("/watchlist/observations")
-def list_recent_watchlist_observations(signal_id: str | None = None, db=Depends(session)):
-    query = select(WatchlistObservationRecord)
+def list_recent_watchlist_observations(
+    signal_id: str | None = None,
+    authorization: str | None = Header(default=None),
+    db=Depends(session),
+):
+    principal = _watchlist_principal(authorization, "watchlist:read", ("operator", "reviewer"))
+    query = select(WatchlistObservationRecord).where(
+        WatchlistObservationRecord.owner_tenant_id == principal.tenant_id
+    )
     if signal_id is not None:
         if not db.get(WatchlistSignal, signal_id):
             raise HTTPException(404, "Unknown signal")
@@ -284,7 +305,12 @@ def list_recent_watchlist_observations(signal_id: str | None = None, db=Depends(
 
 
 @router.post("/watchlist/evaluate")
-def evaluate_watchlist(body: WatchlistEvaluate, db=Depends(session)):
+def evaluate_watchlist(
+    body: WatchlistEvaluate,
+    authorization: str | None = Header(default=None),
+    db=Depends(session),
+):
+    principal = _watchlist_principal(authorization, "watchlist:observe", ("operator",))
     signal = db.get(WatchlistSignal, body.signal_id)
     if not signal:
         raise HTTPException(404, "Unknown signal")
@@ -292,11 +318,13 @@ def evaluate_watchlist(body: WatchlistEvaluate, db=Depends(session)):
     observation = WatchlistObservationRecord(
         id=f"obs-{uuid4().hex}",
         signal_id=signal.id,
+        owner_tenant_id=principal.tenant_id,
+        created_by_subject=principal.subject,
         proposed_status=body.status,
         observed_value=body.observed_value,
         unit=body.unit,
         evidence=body.evidence,
-        evaluator=body.evaluator,
+        evaluator=principal.subject,
         source_url=str(body.source_url),
         notes=body.notes,
         review_status="candidate_unverified",

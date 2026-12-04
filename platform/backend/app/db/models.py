@@ -76,6 +76,8 @@ class WatchlistObservationRecord(Base):
     __tablename__ = "watchlist_observations"
     id: Mapped[str] = mapped_column(primary_key=True)
     signal_id: Mapped[str] = mapped_column(ForeignKey("watchlist_signals.id"), index=True)
+    owner_tenant_id: Mapped[str | None] = mapped_column(String(200), nullable=True, index=True)
+    created_by_subject: Mapped[str | None] = mapped_column(String(200), nullable=True)
     proposed_status: Mapped[str]
     observed_value: Mapped[float]
     unit: Mapped[str]

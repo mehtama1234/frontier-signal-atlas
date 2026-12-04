@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+from sqlalchemy import create_engine, inspect, text
+
 from app.db.seed_from_repos import seed_all
 
 
@@ -222,3 +224,106 @@ def test_watchlist_observations_are_append_only(client, tmp_path):
             raise AssertionError("ORM update unexpectedly changed an append-only observation")
     history = client.get(f"/api/v1/atlas/watchlist/{signal_id}/observations").json()
     assert history[0]["review_status"] == "candidate_unverified"
+
+
+def test_watchlist_observations_are_tenant_scoped_and_use_signed_actor(client, tmp_path, agent_auth):
+    repos_root = tmp_path / "repos"
+    _write_synthetic_watchlist_repos(repos_root)
+    with client.sessions() as db:
+        seed_all(db, repos_root)
+    signal_id = "TEST-SIG-01"
+    payload = {
+        "signal_id": signal_id,
+        "status": "confirmed",
+        "observed_value": 240,
+        "unit": "units/s",
+        "evidence": "Synthetic fixture observation",
+        "evaluator": "forged-caller-name",
+        "source_url": "https://example.test/fixture",
+    }
+    token_a = agent_auth(subject="user:alpha", tenant="tenant:alpha")
+    response = client.post(
+        "/api/v1/atlas/watchlist/evaluate", json=payload,
+        headers={"Authorization": f"Bearer {token_a}"},
+    )
+    assert response.status_code == 200
+    observation = response.json()["evaluation"]
+    assert observation["evaluator"] == "user:alpha"
+    assert observation["created_by_subject"] == "user:alpha"
+    assert observation["review_status"] == "candidate_unverified"
+    assert response.json()["status"] == "watch"
+
+    token_b = agent_auth(subject="user:beta", tenant="tenant:beta")
+    headers_b = {"Authorization": f"Bearer {token_b}"}
+    assert client.get(
+        f"/api/v1/atlas/watchlist/{signal_id}/observations", headers=headers_b,
+    ).json() == []
+    assert client.get(
+        f"/api/v1/atlas/watchlist/observations?signal_id={signal_id}", headers=headers_b,
+    ).json() == []
+    own = client.get(
+        f"/api/v1/atlas/watchlist/{signal_id}/observations",
+        headers={"Authorization": f"Bearer {token_a}"},
+    ).json()
+    assert [row["id"] for row in own] == [observation["id"]]
+
+
+def test_watchlist_observation_routes_require_scope_and_identity(client, agent_auth):
+    payload = {
+        "signal_id": "TEST-SIG-01",
+        "status": "confirmed",
+        "observed_value": 240,
+        "unit": "units/s",
+        "evidence": "Synthetic fixture observation",
+        "evaluator": "operator",
+        "source_url": "https://example.test/fixture",
+    }
+    no_scope = agent_auth(scopes=["agent:read"])
+    assert client.post(
+        "/api/v1/atlas/watchlist/evaluate", json=payload,
+        headers={"Authorization": f"Bearer {no_scope}"},
+    ).status_code == 403
+    assert client.get(
+        "/api/v1/atlas/watchlist/observations",
+        headers={"Authorization": ""},
+    ).status_code == 401
+
+
+def test_watchlist_observation_identity_migration_hides_legacy_rows(tmp_path):
+    from app.db.schema_migrations import migrate_watchlist_observation_identity
+
+    engine = create_engine("sqlite:///" + str(tmp_path / "legacy.db"))
+    with engine.begin() as connection:
+        connection.execute(text("""
+            CREATE TABLE watchlist_observations (
+                id VARCHAR(100) PRIMARY KEY,
+                signal_id VARCHAR(100) NOT NULL,
+                proposed_status VARCHAR(100) NOT NULL,
+                observed_value FLOAT NOT NULL,
+                unit VARCHAR(80) NOT NULL,
+                evidence TEXT NOT NULL,
+                evaluator VARCHAR(200),
+                source_url TEXT,
+                notes TEXT,
+                review_status VARCHAR(80) NOT NULL,
+                evidence_class VARCHAR(80) NOT NULL,
+                created_at DATETIME
+            )
+        """))
+        connection.execute(text("""
+            INSERT INTO watchlist_observations
+                (id, signal_id, proposed_status, observed_value, unit, evidence,
+                 evaluator, review_status, evidence_class)
+            VALUES ('legacy', 'TEST-SIG-01', 'confirmed', 200, 'units/s',
+                    'Old operator supplied value', 'old-user',
+                    'candidate_unverified', 'operator_supplied')
+        """))
+    migrate_watchlist_observation_identity(engine)
+    columns = {column["name"] for column in inspect(engine).get_columns("watchlist_observations")}
+    assert {"owner_tenant_id", "created_by_subject"} <= columns
+    with engine.connect() as connection:
+        row = connection.execute(text(
+            "SELECT owner_tenant_id, created_by_subject FROM watchlist_observations WHERE id='legacy'"
+        )).one()
+    assert row == (None, None)
+    engine.dispose()

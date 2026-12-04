@@ -179,3 +179,7 @@ A complete closed-loop release can be demonstrated from a fresh checkout:
 8. The final repository commit links back to the original inputs, reviews, plan, run, artifacts, and CI checks.
 
 The loop is complete when every transition is inspectable and reversible through a new event, and every published factual claim can be traced to reviewed evidence. The loop is **not** complete merely because an agent run succeeded or an API returned HTTP 200.
+
+### Current acceptance checkpoint — 2026-12-04
+
+Atlas watchlist observations now require signed `watchlist:observe` or `watchlist:read` scopes and an operator/reviewer role. New observations bind to the verified tenant and subject; recent and per-signal history queries filter in the database by tenant. Caller-supplied evaluator labels do not set the recorded actor. Existing rows migrate with null ownership and remain hidden from tenant-scoped history. Candidate observations remain `operator_supplied` and `candidate_unverified`; the shared seeded signal and its canonical status are not changed by evaluation. This is a bounded observation boundary, not complete Atlas tenancy: static claims, reviews, publication proposals, and the shared watchlist catalog still need their own explicit authorization and publication model. See the [watchlist observation tenant-isolation acceptance record](acceptance/2026-12-04-watchlist-observation-tenant-isolation.md).
