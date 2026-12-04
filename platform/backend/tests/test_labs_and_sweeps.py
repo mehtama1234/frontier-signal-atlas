@@ -72,6 +72,12 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "        filesystem_read_only = False\n"
         "    except OSError:\n"
         "        filesystem_read_only = True\n"
+        "    Path('scratch-write-probe').write_text('ok')\n"
+        "    try:\n"
+        "        Path('/tmp/outside-scratch-probe').write_text('bad')\n"
+        "        only_scratch_writable = False\n"
+        "    except OSError:\n"
+        "        only_scratch_writable = True\n"
         "    return {'metrics': {'provider_secret': os.getenv('OPENAI_COMPAT_API_KEY'),\n"
         "        'worker_uid': os.getuid(),\n"
         "        'process_limit_enforced': process_limit_enforced,\n"
@@ -81,6 +87,7 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "        'network_namespace_isolated': os.stat('/proc/self/ns/net').st_ino != host_network_namespace,\n"
         "        'mount_namespace_isolated': os.stat('/proc/self/ns/mnt').st_ino != host_mount_namespace,\n"
         "        'filesystem_read_only': filesystem_read_only and bool(os.statvfs('/usr').f_flag & os.ST_RDONLY),\n"
+        "        'only_scratch_writable': only_scratch_writable,\n"
         "        'process_limit': resource.getrlimit(resource.RLIMIT_NPROC),\n"
         "        'workspace_source_hidden': not Path('/workspace/frontier-signal-atlas').exists(),\n"
         "        'home_hidden': not Path('/home/agent').exists()}}\n",
@@ -105,6 +112,7 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
     assert result["metrics"]["network_namespace_isolated"] is True
     assert result["metrics"]["mount_namespace_isolated"] is True
     assert result["metrics"]["filesystem_read_only"] is True
+    assert result["metrics"]["only_scratch_writable"] is True
     assert result["metrics"]["process_limit"] == [lab_runner.MAX_LAB_PROCESSES] * 2
     assert result["metrics"]["workspace_source_hidden"] is True
     assert result["metrics"]["home_hidden"] is True
