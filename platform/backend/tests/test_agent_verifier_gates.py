@@ -355,7 +355,9 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
 
 def test_fabric_budget_offer_is_validated_persisted_and_enforced_by_agentos(client, monkeypatch):
     from app.services import agent_dag
+    from app.config import settings
 
+    monkeypatch.setattr(settings, "fabric_agent_budget_hmac_secret", "test-fabric-agent-budget-secret-longer")
     pinned_fabric_revision = "c" * 40
     monkeypatch.setenv("ATLASOS_BUILD_REVISION", pinned_fabric_revision)
 
@@ -387,6 +389,13 @@ def test_fabric_budget_offer_is_validated_persisted_and_enforced_by_agentos(clie
         "source_text": "A short operator-supplied source paragraph.", "fabric_agent_budget": tampered,
     })
     assert rejected.status_code == 422
+    monkeypatch.setattr(settings, "fabric_agent_budget_hmac_secret", None)
+    unavailable = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.", "fabric_agent_budget": offer,
+    })
+    assert unavailable.status_code == 503
+    monkeypatch.setattr(settings, "fabric_agent_budget_hmac_secret", "test-fabric-agent-budget-secret-longer")
 
     response = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
@@ -406,7 +415,8 @@ def test_fabric_budget_offer_is_validated_persisted_and_enforced_by_agentos(clie
     assert provider_budget["contract"]["request_limits"]["request_timeout_seconds"] == 2
     assert fabric_source["source_contract"] == offer["contract"]
     assert fabric_source["source_sha256"] == offer["sha256"]
-    assert fabric_source["authenticity"] == "unsigned_caller_transported"
+    assert fabric_source["source_signature"] == offer["signature"]
+    assert fabric_source["authenticity"] == "hmac_sha256_shared_deployment_secret"
     attempts = [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"]
     assert len(attempts) == 1 and attempts[0]["budget"] == 1
     assert attempts[0]["budget_source"] == "fabric_operator_policy"

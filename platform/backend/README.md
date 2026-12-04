@@ -63,7 +63,10 @@ Both values are explicit operator policy. Pass the response's `agent_os_budget` 
 versioned contract, its digest, the embedded plan-request digest, workflow,
 router mode, and ceiling before saving its own enforced `AgentProviderBudget`.
 The ceiling is operator policy attached to the Fabric request; simulated
-throughput and latency do not determine it. The offer is unsigned and does not
-authenticate Fabric or the caller. AgentOS enforces the provider-call ceiling
+throughput and latency do not determine it. Configure the same
+`FABRIC_AGENT_BUDGET_HMAC_SECRET` (at least 32 random bytes) in Fabric and AgentOS: the offer includes an
+HMAC-SHA256 signature over its canonical digest, and AgentOS rejects unsigned,
+modified, or unverifiable offers. This authenticates possession of the shared
+deployment secret; it does not identify an individual operator. AgentOS enforces the provider-call ceiling
 and applies the per-request HTTP timeout; provider tokens, aggregate run time,
 and spend remain unbounded. This timeout is not a Fabric latency SLA.

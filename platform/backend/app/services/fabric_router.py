@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from uuid import uuid4
 
 from ..schemas.fabric import KL, ClusterPlanRequest, SpeculativeWorkload, Workload
+from .fabric_budget_signing import sign_budget_digest
 from ..services.provenance import producer_revision
 
 
@@ -373,9 +374,11 @@ def plan_cluster(req: ClusterPlanRequest):
             "unbounded_resources": ["provider_tokens", "total_run_wall_time", "spend"],
         }
         canonical_budget = json.dumps(budget_contract, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        budget_sha256 = hashlib.sha256(canonical_budget.encode("utf-8")).hexdigest()
         result["agent_os_budget"] = {
             "contract": budget_contract,
-            "sha256": hashlib.sha256(canonical_budget.encode("utf-8")).hexdigest(),
+            "sha256": budget_sha256,
+            "signature": sign_budget_digest(budget_sha256),
         }
     return result
 

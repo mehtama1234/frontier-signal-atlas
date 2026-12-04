@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     github_webhook_secret: str | None = None
     github_webhook_repository: str = "mehtama1234/frontier-signal-atlas"
     agentos_operator_token: str | None = None
+    fabric_agent_budget_hmac_secret: str | None = None
     repos_root: Path = next(
         (
             parent.parent

@@ -33,6 +33,7 @@ from ..services.agent_dag import (
     event,
     nodes,
 )
+from ..services.fabric_budget_signing import ensure_budget_signing_configured, verify_budget_digest
 from ..services.atlas_service import record
 from ..services.model_router import (
     EXTRACTION_QUESTION,
@@ -158,10 +159,13 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             raise HTTPException(422, "fabric_agent_budget only applies to external provider runs")
         if w.max_provider_calls_per_run is not None:
             raise HTTPException(422, "Choose either fabric_agent_budget or max_provider_calls_per_run")
-        if not isinstance(w.fabric_agent_budget, dict) or set(w.fabric_agent_budget) != {"contract", "sha256"}:
-            raise HTTPException(422, "fabric_agent_budget must contain a contract and sha256")
+        if not isinstance(w.fabric_agent_budget, dict) or set(w.fabric_agent_budget) != {"contract", "sha256", "signature"}:
+            raise HTTPException(422, "fabric_agent_budget must contain a contract, sha256, and signature")
+        # Fail closed when the shared signing key is absent or too short.
+        ensure_budget_signing_configured()
         fabric_budget_contract = w.fabric_agent_budget["contract"]
         fabric_budget_sha256 = w.fabric_agent_budget["sha256"]
+        fabric_budget_signature = w.fabric_agent_budget["signature"]
         try:
             _validate_platform_contract(fabric_budget_contract)
             supplied_digest = _canonical_digest(fabric_budget_contract)
@@ -172,6 +176,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         policy = plan_request.agent_os_budget_policy
         if (
             supplied_digest != fabric_budget_sha256
+            or not verify_budget_digest(supplied_digest, fabric_budget_signature)
             or observed_plan_digest != fabric_budget_contract["plan_request_sha256"]
             or policy is None
             or policy.workflow_ref != w.blueprint_id
@@ -277,8 +282,9 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
                 "fabricos": {
                     "source_contract": fabric_budget_contract,
                     "source_sha256": fabric_budget_sha256,
-                    "verification": "schema_and_plan_request_hash_checked",
-                    "authenticity": "unsigned_caller_transported",
+                    "source_signature": fabric_budget_signature,
+                    "verification": "hmac_signature_schema_and_plan_request_hash_checked",
+                    "authenticity": "hmac_sha256_shared_deployment_secret",
                 }
             }
         _validate_platform_contract(provider_budget_contract)
