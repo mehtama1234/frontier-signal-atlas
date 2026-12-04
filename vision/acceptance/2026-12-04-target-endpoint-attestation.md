@@ -77,4 +77,11 @@ V3 signs each challenge-bound response with the router ID, selected candidate ID
 
 Target-response trust entries now require an explicit `allowed_tenant_ids` list. The verifier gets the tenant from the authenticated Atlas `DepartmentRun` owner and includes that tenant and trust basis in the result. It does not accept tenant scope from the imported experiment report. Tests show that the same valid target-key signature accepted for the configured tenant is rejected for a different tenant; the cross-tenant run stays held with claims disabled.
 
-Fresh paired-checkout revisions and hosted checks for this addition will follow after the commit is made.
+Fresh paired-checkout evidence:
+
+- Atlas revision: `dea02bccf14d9519c7683a76fa7612eac54f820c`.
+- RooflineOS revision: `500452d40cbdaa85ee21910551c4a876319bf4ff`.
+- Both were checked from detached fresh worktrees in `/workspace/fresh-pair-tenant-500452d`.
+- Atlas full backend suite: 158 passed; RooflineOS task-evaluator suite: 3 passed.
+- Paired journey passed with an explicitly tenant-allowlisted synthetic target, ten responses, two candidates, seven verifiers, replay, and a held receipt. The test suite separately denied cross-tenant reuse.
+- This does not verify external target enrollment, tenant allow-list provisioning, measured quality, hardware, or active model weights. Hosted checks remain open.
