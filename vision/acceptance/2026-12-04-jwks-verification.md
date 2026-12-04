@@ -6,14 +6,14 @@ Service subjects prefixed `service:` now also require an exact receiver-side `PL
 
 The implementation is paired with RooflineOS at source revisions:
 
-- RooflineOS / FabricOS: [`49e377bc6e4b0448c0844bf42ad8df23d6bf3c4b`](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/commit/49e377bc6e4b0448c0844bf42ad8df23d6bf3c4b)
-- Frontier Signal Atlas / AgentOS: `51257b9a066111cd4971c3841f4db46f9db83f70`
+- RooflineOS / FabricOS: [`072351fbcbcc235f688a0082d2214a66b83a5e1e`](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/commit/072351fbcbcc235f688a0082d2214a66b83a5e1e)
+- Frontier Signal Atlas / AgentOS: `25fc7ce33b2e2ccf242ef8b2f35e1c1b14711cc0`
 
 Fresh sibling checkouts passed:
 
-- Atlas `python -m pytest -q platform/backend/tests`: **172 passed**.
+- Atlas `python -m pytest -q platform/backend/tests`: **175 passed**.
 - Atlas `python scripts/validate_all.py`: **passed**, including 90/90 trend packets, 23/23 bet memos, and all 103 generated HTML files with no internal-link errors.
-- RooflineOS `python -m pytest -q platform/backend/tests`: **83 passed**.
+- RooflineOS `python -m pytest -q platform/backend/tests`: **86 passed**.
 - RooflineOS `python scripts/verify_site.py`: **passed**, with no broken links, CDN leaks, or clichés.
 
-Tests served JWKS through an in-process HTTP mock and used temporary RSA keys. No external provider or real workload token was used. This is key retrieval and verification only: it does not issue or exchange service tokens, discover the JWKS URL, establish a service identity trust relationship, or enable production writes. See the paired details in [RooflineOS's acceptance record](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/49e377bc6e4b0448c0844bf42ad8df23d6bf3c4b/vision/acceptance/2026-12-04-jwks-verification.md).
+Tests served JWKS through an in-process HTTP mock, configured the receiver-side service allowlist, and used temporary RSA keys. No external provider or real workload token was used. This proves local verifier and policy behavior only: it does not issue or exchange service tokens, discover the JWKS URL, establish a deployed service identity trust relationship, or enable production writes. See the paired details in [RooflineOS's acceptance record](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/072351fbcbcc235f688a0082d2214a66b83a5e1e/vision/acceptance/2026-12-04-jwks-verification.md).
