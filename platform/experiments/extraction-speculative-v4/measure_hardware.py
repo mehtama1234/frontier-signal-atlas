@@ -175,16 +175,16 @@ def validate_ground_truth(value: object) -> dict:
     if not isinstance(value, dict):
         raise ValueError("ground_truth must be an object")
     kind = value.get("kind")
-    if kind == "source_verified":
+    if kind == "source_pinned":
         source_ref = value.get("source_ref")
         source_hash = value.get("source_sha256")
         locator = value.get("locator")
         if not isinstance(source_ref, str) or not source_ref.strip() or len(source_ref) > 256:
-            raise ValueError("source_verified ground truth requires an opaque source_ref")
+            raise ValueError("source_pinned ground truth requires an opaque source_ref")
         if not isinstance(source_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", source_hash):
-            raise ValueError("source_verified ground truth requires lowercase source_sha256")
+            raise ValueError("source_pinned ground truth requires lowercase source_sha256")
         if not isinstance(locator, str) or not locator.strip() or len(locator) > 500:
-            raise ValueError("source_verified ground truth requires a source locator")
+            raise ValueError("source_pinned ground truth requires a source locator")
         return {
             "kind": kind, "source_ref": source_ref.strip(),
             "source_sha256": source_hash, "locator": locator.strip(),
@@ -201,7 +201,7 @@ def validate_ground_truth(value: object) -> dict:
             "kind": kind, "source_ref": None, "source_sha256": None,
             "locator": None, "generation_method": method.strip(), "seed": seed,
         }
-    raise ValueError("ground_truth kind must be 'source_verified' or 'synthetic'")
+    raise ValueError("ground_truth kind must be 'source_pinned' or 'synthetic'")
 
 
 def run_once(condition: str, argv: list[str], index: int, phase: str,

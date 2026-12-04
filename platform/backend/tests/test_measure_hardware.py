@@ -107,7 +107,7 @@ def test_selection_protocol_requires_provenance_for_reviewed_corpora():
 def test_ground_truth_provenance_requires_source_pin_or_synthetic_method():
     validate = _module().validate_ground_truth
     source_ground_truth = {
-        "kind": "source_verified", "source_ref": "dataset:contract-17",
+        "kind": "source_pinned", "source_ref": "dataset:contract-17",
         "source_sha256": "b" * 64, "locator": "page:4, paragraph:2",
     }
     assert validate(source_ground_truth)["source_sha256"] == "b" * 64
@@ -118,7 +118,7 @@ def test_ground_truth_provenance_requires_source_pin_or_synthetic_method():
     except ValueError as exc:
         assert "source_sha256" in str(exc)
     else:
-        raise AssertionError("source-verified answer without a source pin was accepted")
+        raise AssertionError("source-pinned answer without a source pin was accepted")
 
 
 def test_hardware_harness_runs_paired_quality_corpus(tmp_path, monkeypatch):

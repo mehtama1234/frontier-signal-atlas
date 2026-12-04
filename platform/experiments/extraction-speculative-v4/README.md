@@ -59,10 +59,11 @@ quality counts descriptive only until the selection is independently reviewed.
 A recorded review remains an attestation; verify the retained review record and
 reviewer independence before making quality claims.
 
-Schema v2 also records each expected answer's basis. Use `source_verified` with
+Schema v2 also records each expected answer's basis. Use `source_pinned` with
 an opaque source reference, source SHA-256, and locator, or use `synthetic` with
 the generation method (and seed when applicable). The manifest includes these
-references and answer hashes, never source text. Older v1 corpora must be
+references and answer hashes, never source text. The harness validates metadata
+shape but does not fetch or adjudicate source content. Older v1 corpora must be
 updated before the harness accepts them.
 
 Run it with:
