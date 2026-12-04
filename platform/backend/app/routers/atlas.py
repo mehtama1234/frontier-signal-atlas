@@ -15,6 +15,7 @@ from sqlalchemy.exc import IntegrityError
 
 from ..db.models import (
     ClaimAudit,
+    DepartmentRun,
     LabDefinition,
     MeaningReviewRecord,
     PaperFinding,
@@ -22,10 +23,13 @@ from ..db.models import (
     PublicationOutboxRecord,
     RepoSource,
     ThemeRecord,
+    PlatformContractRecord,
+    WatchlistAgentRunLinkRecord,
     WatchlistObservationRecord,
     WatchlistPublicationOutboxRecord,
     WatchlistSignal,
     WatchlistStatusReviewRecord,
+    WorkNodeRecord,
 )
 from ..db.session import ROOT, session
 from ..config import settings
@@ -267,7 +271,8 @@ def update(id: str, body: Update, reviewer: str = Depends(authenticated_reviewer
     return record(signal)
 
 
-def _serialize_watchlist_observation(row: WatchlistObservationRecord) -> dict:
+def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -> dict:
+    link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
     return {
         "id": row.id,
         "signal_id": row.signal_id,
@@ -281,6 +286,16 @@ def _serialize_watchlist_observation(row: WatchlistObservationRecord) -> dict:
         "notes": row.notes,
         "review_status": row.review_status,
         "evidence_class": row.evidence_class,
+        "agentos_run_link": ({
+            "agent_run_id": link.agent_run_id,
+            "agent_replay_run_id": link.agent_replay_run_id,
+            "execution_plan_sha256": link.execution_plan_sha256,
+            "decision_receipt_sha256": link.decision_receipt_sha256,
+            "replay_input_sha256": link.replay_input_sha256,
+            "replay_comparison_sha256": link.replay_comparison_sha256,
+            "reviewer": link.reviewer,
+            "created_at": link.created_at.isoformat() if link.created_at else None,
+        } if link else None),
         "created_at": row.created_at.isoformat() if row.created_at else None,
     }
 
@@ -294,7 +309,7 @@ def list_watchlist_observations(id: str, db=Depends(session)):
         .where(WatchlistObservationRecord.signal_id == id)
         .order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc())
     )
-    return [_serialize_watchlist_observation(row) for row in db.scalars(query)]
+    return [_serialize_watchlist_observation(row, db) for row in db.scalars(query)]
 
 
 @router.get("/watchlist/observations")
@@ -305,7 +320,66 @@ def list_recent_watchlist_observations(signal_id: str | None = None, db=Depends(
             raise HTTPException(404, "Unknown signal")
         query = query.where(WatchlistObservationRecord.signal_id == signal_id)
     query = query.order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc()).limit(100)
-    return [_serialize_watchlist_observation(row) for row in db.scalars(query)]
+    return [_serialize_watchlist_observation(row, db) for row in db.scalars(query)]
+
+
+def _verified_agent_run_link(db, run_id: str, replay_run_id: str | None) -> dict:
+    run = db.get(DepartmentRun, run_id)
+    if not run or run.status != "completed" or run.blueprint_id != "roofline-plan-review":
+        raise HTTPException(422, "AgentOS link requires a completed roofline-plan-review run")
+    nodes = list(db.scalars(select(WorkNodeRecord).where(WorkNodeRecord.run_id == run_id)))
+    summary = next((node.output_json for node in nodes if node.role == "record_plan_verification" and node.status == "passed"), None)
+    if (
+        not summary
+        or summary.get("plan_review_state") != "verifiers_passed_pending_human_decision"
+        or summary.get("claims_allowed") is not False
+        or summary.get("execution_authorized") is not False
+    ):
+        raise HTTPException(422, "AgentOS run did not finish in the required review-pending state")
+
+    contracts = list(db.scalars(select(PlatformContractRecord).where(PlatformContractRecord.run_id == run_id)))
+    by_type = {contract.contract_type: contract for contract in contracts}
+    execution = by_type.get("ExecutionPlan")
+    receipt = by_type.get("DecisionReceipt")
+    if not execution or not receipt:
+        raise HTTPException(422, "AgentOS run is missing its ExecutionPlan or DecisionReceipt")
+    digests = {}
+    for contract in (execution, receipt):
+        digest = hashlib.sha256(_canonical_json(contract.contract_json).encode("utf-8")).hexdigest()
+        if digest != contract.sha256:
+            raise HTTPException(409, f"AgentOS contract integrity check failed for {contract.id}")
+        digests[contract.contract_type] = digest
+    if (
+        receipt.contract_json.get("claims_allowed") is not False
+        or receipt.contract_json.get("extensions", {}).get("agentos", {}).get("execution_authorized") is not False
+    ):
+        raise HTTPException(422, "AgentOS receipt must remain non-promoting and non-executable")
+
+    replay_input_sha256 = None
+    replay_comparison_sha256 = None
+    if replay_run_id:
+        replay = db.get(DepartmentRun, replay_run_id)
+        if not replay or replay.status != "completed" or replay.blueprint_id != run.blueprint_id:
+            raise HTTPException(422, "AgentOS replay link requires a completed replay of the source workflow")
+        replay_events = replay.events or []
+        replay_of = next((event for event in replay_events if event.get("event_type") == "replay_of"), None)
+        comparison = next((event for event in replay_events if event.get("event_type") == "replay_comparison"), None)
+        if not replay_of or replay_of.get("source_run_id") != run.id or not comparison:
+            raise HTTPException(422, "AgentOS replay must identify this source run and include a durable comparison")
+        if not comparison.get("gate_results_match") or not comparison.get("outputs_match"):
+            raise HTTPException(422, "AgentOS replay comparison did not match the source run")
+        if comparison.get("input_sha256") != replay_of.get("input_sha256"):
+            raise HTTPException(409, "AgentOS replay comparison input digest does not match its replay source")
+        replay_input_sha256 = replay_of["input_sha256"]
+        replay_comparison_sha256 = hashlib.sha256(_canonical_json(comparison).encode("utf-8")).hexdigest()
+    return {
+        "agent_run_id": run.id,
+        "agent_replay_run_id": replay_run_id,
+        "execution_plan_sha256": digests["ExecutionPlan"],
+        "decision_receipt_sha256": digests["DecisionReceipt"],
+        "replay_input_sha256": replay_input_sha256,
+        "replay_comparison_sha256": replay_comparison_sha256,
+    }
 
 
 @router.post("/watchlist/evaluate")
@@ -313,6 +387,9 @@ def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenti
     signal = db.get(WatchlistSignal, body.signal_id)
     if not signal:
         raise HTTPException(404, "Unknown signal")
+    if body.agent_replay_run_id and not body.agent_run_id:
+        raise HTTPException(422, "agent_run_id is required when linking an AgentOS replay")
+    run_link = _verified_agent_run_link(db, body.agent_run_id, body.agent_replay_run_id) if body.agent_run_id else None
     previous_status = signal.status
     observation = WatchlistObservationRecord(
         id=f"obs-{uuid4().hex}",
@@ -328,12 +405,18 @@ def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenti
         evidence_class="operator_supplied",
     )
     db.add(observation)
+    if run_link:
+        db.add(WatchlistAgentRunLinkRecord(
+            observation_id=observation.id,
+            **run_link,
+            reviewer=reviewer,
+        ))
     db.commit()
     db.refresh(observation)
     return {
         **record(signal),
         "evaluation": {
-            **_serialize_watchlist_observation(observation),
+            **_serialize_watchlist_observation(observation, db),
             "previous_status": previous_status,
         },
     }
@@ -523,7 +606,7 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
     }
 
 
-def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord]) -> dict:
+def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None) -> dict:
     entries = []
     for row in rows:
         if not row.source_url or not row.source_url.startswith("https://"):
@@ -531,6 +614,7 @@ def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord]) -> dict:
         created_at = row.created_at
         if created_at and created_at.tzinfo is None:
             created_at = created_at.replace(tzinfo=timezone.utc)
+        link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
         entries.append({
             "observation_id": row.id,
             "signal_id": row.signal_id,
@@ -543,6 +627,14 @@ def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord]) -> dict:
             "recorded_at": created_at.isoformat() if created_at else None,
             "review_status": "candidate_for_human_review",
             "evidence_class": row.evidence_class,
+            "agentos_run_link": ({
+                "agent_run_id": link.agent_run_id,
+                "agent_replay_run_id": link.agent_replay_run_id,
+                "execution_plan_sha256": link.execution_plan_sha256,
+                "decision_receipt_sha256": link.decision_receipt_sha256,
+                "replay_input_sha256": link.replay_input_sha256,
+                "replay_comparison_sha256": link.replay_comparison_sha256,
+            } if link else None),
         })
     return {
         "version": "1.0",
@@ -962,7 +1054,7 @@ def create_watchlist_observation_proposal(
         raise HTTPException(404, f"Unknown watchlist observations: {', '.join(missing)}")
 
     base_revision = _current_atlas_revision()
-    payload = _watchlist_proposal_payload(rows)
+    payload = _watchlist_proposal_payload(rows, db)
     payload_sha256 = hashlib.sha256(_canonical_json(payload).encode("utf-8")).hexdigest()
     snapshot = {
         "base_revision": base_revision,

@@ -196,20 +196,6 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     assert review_delivery.status_code == 200, review_delivery.text
     assert review_delivery.json()["event"]["snapshot_sha256"] == review_proposal["snapshot_sha256"]
 
-    observation_response = client.post("/api/v1/atlas/watchlist/evaluate", json={
-        "signal_id": "NORTH-STAR-SYNTHETIC-SIGNAL",
-        "status": "confirmed",
-        "observed_value": 1,
-        "unit": "sha256-change-check",
-        "evidence": "Synthetic fixture evidence only; not a real-world KPI observation.",
-        "evaluator": "ignored-client-label",
-        "source_url": "https://example.test/north-star-synthetic",
-    })
-    assert observation_response.status_code == 200, observation_response.text
-    observation = observation_response.json()["evaluation"]
-    assert observation["review_status"] == "candidate_unverified"
-    assert observation_response.json()["status"] == "watch"
-
     fabric_plans = []
     for seq_len in (512, 4096):
         fabric_response = client.post("/api/v1/fabric/plan", json={
@@ -241,6 +227,36 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     assert comparison["gate_results_match"]
     assert comparison["input_sha256"] == replay.json()["input_sha256"]
 
+    observation_input = {
+        "signal_id": "NORTH-STAR-SYNTHETIC-SIGNAL",
+        "status": "confirmed",
+        "observed_value": 1,
+        "unit": "sha256-change-check",
+        "evidence": "Synthetic fixture evidence only; not a real-world KPI observation.",
+        "evaluator": "ignored-client-label",
+        "source_url": "https://example.test/north-star-synthetic",
+        "agent_run_id": run["id"],
+        "agent_replay_run_id": replay_state["id"],
+    }
+    bad_link_response = client.post("/api/v1/atlas/watchlist/evaluate", json={
+        **observation_input,
+        "agent_replay_run_id": "unknown-replay-run",
+    })
+    assert bad_link_response.status_code == 422
+    observation_response = client.post("/api/v1/atlas/watchlist/evaluate", json=observation_input)
+    assert observation_response.status_code == 200, observation_response.text
+    observation = observation_response.json()["evaluation"]
+    assert observation["review_status"] == "candidate_unverified"
+    assert observation_response.json()["status"] == "watch"
+    run_link = observation["agentos_run_link"]
+    assert run_link["agent_run_id"] == run["id"]
+    assert run_link["agent_replay_run_id"] == replay_state["id"]
+    assert len(run_link["execution_plan_sha256"]) == 64
+    assert len(run_link["decision_receipt_sha256"]) == 64
+    assert run_link["replay_comparison_sha256"] == hashlib.sha256(
+        json.dumps(comparison, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+
     watchlist_proposal_response = client.post("/api/v1/atlas/watchlist/observations/proposals", json={
         "observation_ids": [observation["id"]],
         "idempotency_key": "north-star-synthetic-watchlist-publication",
@@ -249,6 +265,9 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     watchlist_proposal = watchlist_proposal_response.json()
     assert watchlist_proposal["source_observation_ids"] == [observation["id"]]
     assert watchlist_proposal["payload"]["entries"][0]["review_status"] == "candidate_for_human_review"
+    proposal_run_link = watchlist_proposal["payload"]["entries"][0]["agentos_run_link"]
+    assert proposal_run_link["agent_run_id"] == run["id"]
+    assert proposal_run_link["agent_replay_run_id"] == replay_state["id"]
     publication = _validate_proposal_in_disposable_worktree(watchlist_proposal, tmp_path)
     assert "data/watchlist-observation-candidates.json" in publication["changed_paths"]
     delivery_event = client.post(
@@ -261,9 +280,16 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     assert client.get(
         f"/api/v1/atlas/publication/watchlist_observation_candidates/{watchlist_proposal['id']}/events"
     ).json()[0]["event_sha256"] == delivery_event.json()["event_sha256"]
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    from build_site import build_watchlist
 
-    # Candidate status stays separate from both the meaning-review audit and the
-    # successful bounded AgentOS result; run-to-observation linkage is still open.
+    rendered_site = build_watchlist(
+        {"themes": []}, {}, {"signals": []}, {}, watchlist_proposal["payload"]
+    )
+    assert run["id"] in rendered_site and replay_state["id"] in rendered_site
+    assert proposal_run_link["decision_receipt_sha256"] in rendered_site
+
+    # Candidate status stays separate from the review ledger and successful bounded run.
     final_signals = {item["id"]: item for item in client.get("/api/v1/atlas/watchlist").json()}
     assert final_signals["NORTH-STAR-SYNTHETIC-SIGNAL"]["status"] == "watch"
     assert client.get("/api/v1/atlas/watchlist/observations?signal_id=NORTH-STAR-SYNTHETIC-SIGNAL").json()[0]["id"] == observation["id"]

@@ -17,6 +17,8 @@ class WatchlistEvaluate(BaseModel):
     evaluator: str = Field(min_length=1, max_length=200)
     source_url: HttpUrl
     notes: str | None = None
+    agent_run_id: str | None = Field(default=None, min_length=1, max_length=100)
+    agent_replay_run_id: str | None = Field(default=None, min_length=1, max_length=100)
 
 
 class WatchlistProposalRequest(BaseModel):

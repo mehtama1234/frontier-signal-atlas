@@ -56,7 +56,16 @@ type EvalResult = Row & {
     source_url: string;
     evaluator: string;
     created_at: string;
+    agentos_run_link?: AgentOSRunLink | null;
   };
+};
+type AgentOSRunLink = {
+  agent_run_id: string;
+  agent_replay_run_id: string | null;
+  execution_plan_sha256: string;
+  decision_receipt_sha256: string;
+  replay_input_sha256: string | null;
+  replay_comparison_sha256: string | null;
 };
 type WatchlistObservation = {
   id: string;
@@ -69,6 +78,7 @@ type WatchlistObservation = {
   source_url: string | null;
   review_status: string;
   created_at: string;
+  agentos_run_link?: AgentOSRunLink | null;
 };
 type WatchlistProposal = {
   id: string;
@@ -327,6 +337,8 @@ export default function Atlas() {
     [evidence, setEvidence] = useState(""),
     [sourceUrl, setSourceUrl] = useState(""),
     [evaluator, setEvaluator] = useState(""),
+    [agentRunId, setAgentRunId] = useState(""),
+    [agentReplayRunId, setAgentReplayRunId] = useState(""),
     [evalBusy, setEvalBusy] = useState(false),
     [observationRevision, setObservationRevision] = useState(0),
     [proposalBusy, setProposalBusy] = useState(false),
@@ -453,6 +465,10 @@ export default function Atlas() {
                       ["Evidence note", observation.evidence],
                       ["Evaluator", observation.evaluator || "operator supplied"],
                       ["Recorded at", observation.created_at],
+                      ["AgentOS run", observation.agentos_run_link?.agent_run_id],
+                      ["AgentOS replay", observation.agentos_run_link?.agent_replay_run_id || undefined],
+                      ["Decision receipt SHA-256", observation.agentos_run_link?.decision_receipt_sha256],
+                      ["Replay comparison SHA-256", observation.agentos_run_link?.replay_comparison_sha256 || undefined],
                     ]}
                   />
                   {observation.source_url && (
@@ -531,6 +547,8 @@ export default function Atlas() {
                   evidence,
                   source_url: sourceUrl,
                   evaluator,
+                  ...(agentRunId.trim() ? { agent_run_id: agentRunId.trim() } : {}),
+                  ...(agentReplayRunId.trim() ? { agent_replay_run_id: agentReplayRunId.trim() } : {}),
                 });
                 const refreshed = await request<Row[]>("/atlas/watchlist");
                 setWatchlistOverride(refreshed);
@@ -546,6 +564,8 @@ export default function Atlas() {
                 setEvidence("");
                 setSourceUrl("");
                 setEvaluator("");
+                setAgentRunId("");
+                setAgentReplayRunId("");
               } catch (e) {
                 F(String(e));
               } finally {
@@ -652,12 +672,31 @@ export default function Atlas() {
                     onChange={(e) => setEvaluator(e.target.value)}
                   />
                 </label>
+                <label>
+                  Successful AgentOS plan-review run ID (optional)
+                  <input
+                    aria-label="AgentOS run ID"
+                    placeholder="run ID from /agents"
+                    value={agentRunId}
+                    onChange={(e) => setAgentRunId(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Matching replay run ID (optional)
+                  <input
+                    aria-label="AgentOS replay run ID"
+                    placeholder="Completed matching replay ID"
+                    value={agentReplayRunId}
+                    onChange={(e) => setAgentReplayRunId(e.target.value)}
+                  />
+                </label>
               </div>
             </div>
             <p className="muted">
               This stores an operator-supplied candidate observation. It does not
-              change the signal’s published status; a reviewed promotion path is
-              not yet available.
+              change the signal’s published status. When provided, AgentOS run IDs
+              must identify a completed plan review and a matching replay; their
+              contract hashes are retained as provenance.
             </p>
             <button
               className="primary"

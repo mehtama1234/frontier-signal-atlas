@@ -14,8 +14,13 @@ from ..routers import outcomes as _outcomes
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 ALEMBIC_CONFIG = BACKEND_ROOT / "alembic.ini"
 BASELINE_REVISION = "52064225bfd4"
-NEW_TABLES = {"provider_call_attempts", "provider_call_results", "agent_run_jobs", "agent_job_coordinator"}
-MIGRATED_TABLES = NEW_TABLES | {"agent_run_cancellation_requests", "watchlist_status_reviews"}
+NEW_TABLES = {
+    "provider_call_attempts", "provider_call_results", "agent_run_jobs", "agent_job_coordinator",
+    "watchlist_agent_run_links",
+}
+MIGRATED_TABLES = NEW_TABLES | {
+    "agent_run_cancellation_requests", "watchlist_status_reviews", "watchlist_agent_run_links"
+}
 
 
 def _config(engine: Engine) -> Config:

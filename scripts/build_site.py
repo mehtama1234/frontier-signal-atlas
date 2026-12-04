@@ -519,13 +519,25 @@ document.querySelectorAll('#mat-filters .pill').forEach(btn => {
             if isinstance(source, str) and source.startswith("https://")
             else "Source unavailable"
         )
+        agentos_link = candidate.get("agentos_run_link")
+        agentos_html = (
+            f' · AgentOS run <code>{esc(agentos_link.get("agent_run_id", "unknown"))}</code>'
+            f' · receipt <code>sha256:{esc(agentos_link.get("decision_receipt_sha256", ""))}</code>'
+            + (
+                f' · replay <code>{esc(agentos_link.get("agent_replay_run_id", ""))}</code>'
+                f' · comparison <code>sha256:{esc(agentos_link.get("replay_comparison_sha256", ""))}</code>'
+                if agentos_link and agentos_link.get("agent_replay_run_id") else ""
+            )
+            if isinstance(agentos_link, dict)
+            else " · no linked AgentOS run"
+        )
         candidate_rows.append(
             f'<li><strong>{esc(candidate.get("signal_id", "unknown signal"))}</strong> · '
             f'candidate {esc(candidate.get("proposed_status", "unknown"))} · '
             f'{esc(str(candidate.get("observed_value", "unknown")))} {esc(candidate.get("unit", ""))} · '
             f'operator label: {esc(candidate.get("evaluator") or "unattributed")} (unverified) · '
             f'<code>{esc(candidate.get("recorded_at", "unknown"))}</code> · '
-            f'<code>sha256:{esc(candidate.get("evidence_sha256", ""))}</code> · {source_html}</li>'
+            f'<code>sha256:{esc(candidate.get("evidence_sha256", ""))}</code> · {source_html}{agentos_html}</li>'
         )
     observation_html = f'''<section class="panel" id="reviewable-watchlist-candidates">
   <p class="eyebrow">Merged proposals remain candidates</p>

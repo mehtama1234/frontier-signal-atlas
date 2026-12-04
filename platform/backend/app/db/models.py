@@ -99,6 +99,30 @@ class WatchlistObservationRecord(Base):
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
 
 
+class WatchlistAgentRunLinkRecord(Base):
+    """Append-only provenance link from a candidate observation to a verified local run."""
+    __tablename__ = "watchlist_agent_run_links"
+    observation_id: Mapped[str] = mapped_column(ForeignKey("watchlist_observations.id"), primary_key=True)
+    agent_run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
+    agent_replay_run_id: Mapped[str | None] = mapped_column(ForeignKey("department_runs.id"), nullable=True)
+    execution_plan_sha256: Mapped[str]
+    decision_receipt_sha256: Mapped[str]
+    replay_input_sha256: Mapped[str | None] = mapped_column(nullable=True)
+    replay_comparison_sha256: Mapped[str | None] = mapped_column(nullable=True)
+    reviewer: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(WatchlistAgentRunLinkRecord, "before_update")
+def _reject_watchlist_agent_run_link_update(_mapper, _connection, _target):
+    raise ValueError("Watchlist AgentOS run links are append-only")
+
+
+@event.listens_for(WatchlistAgentRunLinkRecord, "before_delete")
+def _reject_watchlist_agent_run_link_delete(_mapper, _connection, _target):
+    raise ValueError("Watchlist AgentOS run links are append-only")
+
+
 class LabDefinition(Base):
     __tablename__ = "lab_definitions"
     id: Mapped[str] = mapped_column(primary_key=True)

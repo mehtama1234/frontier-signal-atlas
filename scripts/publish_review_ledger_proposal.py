@@ -70,6 +70,7 @@ def verify_proposal(proposal: dict) -> None:
         expected_entry_keys = {
             "observation_id", "signal_id", "proposed_status", "observed_value", "unit",
             "source_url", "evidence_sha256", "evaluator", "recorded_at", "review_status", "evidence_class",
+            "agentos_run_link",
         }
         entry_ids = []
         for entry in payload["entries"]:
@@ -95,6 +96,30 @@ def verify_proposal(proposal: dict) -> None:
                 raise ValueError("watchlist evidence_sha256 must be a lowercase SHA-256 digest")
             if "evidence" in entry or "notes" in entry:
                 raise ValueError("raw evidence text and operator notes cannot be published")
+            run_link = entry["agentos_run_link"]
+            if run_link is not None:
+                link_keys = {
+                    "agent_run_id", "agent_replay_run_id", "execution_plan_sha256",
+                    "decision_receipt_sha256", "replay_input_sha256", "replay_comparison_sha256",
+                }
+                if not isinstance(run_link, dict) or set(run_link) != link_keys:
+                    raise ValueError("AgentOS run provenance link has unexpected or missing fields")
+                if not isinstance(run_link["agent_run_id"], str) or not run_link["agent_run_id"]:
+                    raise ValueError("AgentOS run provenance must identify its source run")
+                for key in ("execution_plan_sha256", "decision_receipt_sha256"):
+                    digest = run_link[key]
+                    if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+                        raise ValueError(f"AgentOS {key} must be a lowercase SHA-256 digest")
+                replay_id = run_link["agent_replay_run_id"]
+                replay_digests = (run_link["replay_input_sha256"], run_link["replay_comparison_sha256"])
+                if replay_id is None and any(digest is not None for digest in replay_digests):
+                    raise ValueError("AgentOS replay hashes require a replay run ID")
+                if replay_id is not None:
+                    if not isinstance(replay_id, str) or any(
+                        not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)
+                        for digest in replay_digests
+                    ):
+                        raise ValueError("AgentOS replay provenance requires valid replay IDs and SHA-256 digests")
         if len(entry_ids) != len(source_ids) or set(entry_ids) != set(source_ids):
             raise ValueError("watchlist entries do not match the selected observation IDs")
     if sha256(payload) != proposal["payload_sha256"]:
