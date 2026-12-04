@@ -218,7 +218,14 @@ def _record_plan_review_contracts(db, run, run_nodes):
     observations = [task_quality_observation, client_latency_observation, unavailable("ttft", "ms"), unavailable("tpot", "ms"), unavailable("goodput", "requests/s"), unavailable("target_hardware_telemetry", "record")]
     agentos_extension = {"execution_scope": "contract_verification_only", "execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "provider_calls": 0, "external_writes": 0, "summary": "AgentOS did not execute the target or task suite, deploy, or measure target performance; imported evaluator-side request timing remains operator supplied."}
     if task_report_verification is not None:
-        agentos_extension.update({"operator_task_evaluation_run_ref": task_report_verification["run_ref"], "operator_task_report_sha256": task_report_verification["report_sha256"], "target_identity_verified": False, "client_latency_summary": task_report_verification.get("client_latency_summary")})
+        agentos_extension.update({
+            "operator_task_evaluation_run_ref": task_report_verification["run_ref"],
+            "operator_task_report_sha256": task_report_verification["report_sha256"],
+            "declared_task_report_origin": task_report_verification["report_origin"],
+            "task_report_origin_verified": False,
+            "target_identity_verified": False,
+            "client_latency_summary": task_report_verification.get("client_latency_summary"),
+        })
     experiment = {
         "contract_type": "ExperimentRun", "contract_version": "1.0.0", "id": run_id, "created_at": created_at,
         "producer": producer,
@@ -373,9 +380,28 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             raise ValueError("Task-evaluation ExperimentRun must reference the supplied MissionSpec and PlanBundle")
         if report_run.get("producer", {}).get("system") != "rooflineos" or report_run.get("environment", {}).get("mode") != "external_observation":
             raise ValueError("Task-evaluation report must be a RooflineOS external-observation record")
-        if extension.get("operator_supplied_report") is not True or extension.get("target_identity_verified") is not False:
-            raise ValueError("Task-evaluation report must remain explicitly operator supplied and unverified")
-        if not isinstance(report, dict) or report.get("task_evaluation_ref") != workload.get("task_evaluation_ref"):
+        if not isinstance(report, dict):
+            raise ValueError("Task-evaluation report must be an object")
+        if extension.get("target_identity_verified") is not False:
+            raise ValueError("Task-evaluation target identity must remain explicitly unverified")
+        report_origin = extension.get("report_origin", report.get("report_origin"))
+        if report_origin is None:
+            report_origin = "legacy_unclassified"
+        if report_origin not in {"operator_import", "rooflineos_task_evaluator", "legacy_unclassified"}:
+            raise ValueError("Task-evaluation report origin is missing or unsupported")
+        if report.get("report_origin", report_origin) != report_origin:
+            raise ValueError("Task-evaluation report origin disagrees with its RooflineOS extension")
+        if (extension.get("report_origin_verified", False) is not False
+                or report.get("report_origin_verified", False) is not False):
+            raise ValueError("Declared report origin must remain unverified")
+        operator_import_flag = extension.get("operator_supplied_report")
+        if not isinstance(operator_import_flag, bool):
+            raise ValueError("Task-evaluation operator-import flag must be boolean")
+        if report_origin == "operator_import" and operator_import_flag is not True:
+            raise ValueError("Operator-import origin must retain its operator-supplied classification")
+        if report_origin == "rooflineos_task_evaluator" and operator_import_flag is not False:
+            raise ValueError("RooflineOS evaluator origin cannot be marked as an operator import")
+        if report.get("task_evaluation_ref") != workload.get("task_evaluation_ref"):
             raise ValueError("Operator report task-evaluation reference does not match the MissionSpec")
         if report.get("suite_sha256") != profile.get("task_evaluation_sha256") or extension.get("suite_sha256") != profile.get("task_evaluation_sha256") or extension.get("task_evaluation_ref") != workload.get("task_evaluation_ref"):
             raise ValueError("Operator report suite hash does not match the MissionSpec pin")
@@ -401,6 +427,10 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
         runtime_timing_measured = extension.get("runtime_timing_measured", False)
         if not isinstance(runtime_timing_measured, bool):
             raise ValueError("Runtime timing provenance must be a boolean")
+        if report_origin == "rooflineos_task_evaluator" and runtime_timing_measured is not True:
+            raise ValueError("RooflineOS evaluator origin must declare its request timing as runtime generated")
+        if report_origin == "operator_import" and runtime_timing_measured is not False:
+            raise ValueError("Operator-import origin cannot declare runtime-generated request timing")
         if runtime_timing_measured and extension.get("telemetry_mode") != "allowlisted_openai_compatible_task_run":
             raise ValueError("Measured evaluator timing requires the bounded runtime execution telemetry mode")
         latency_summary = {
@@ -483,6 +513,7 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             "status": "verified", "run_ref": report_run["id"], "candidate_id": report["candidate_id"],
             "report_sha256": report_sha256, "score": score, "quality_floor": float(floor),
             "quality_passed": quality_passed, "evaluation_complete": evaluation_complete, "evidence_class": "operator_supplied",
+            "report_origin": report_origin, "report_origin_verified": False,
             "target_identity_verified": False, "report_artifact": artifact, "client_latency_summary": latency_result,
         }}
     if role == "verify_task_quality":

@@ -47,7 +47,7 @@ def _roofline_plan_input():
     return {"mission_spec": mission, "evidence_bundles": [evidence], "plan_bundle": plan}
 
 
-def _operator_task_evaluation_run(payload, passed_cases=9, case_error=False, include_timing=False):
+def _operator_task_evaluation_run(payload, passed_cases=9, case_error=False, include_timing=False, report_origin=None):
     mission, plan = payload["mission_spec"], payload["plan_bundle"]
     report = {
         "candidate_id": plan["candidates"][0]["candidate_id"],
@@ -57,6 +57,9 @@ def _operator_task_evaluation_run(payload, passed_cases=9, case_error=False, inc
         "evaluator_revision": "operator-evaluator@r1",
         "results": [{"case_id": f"case-{i}", "passed": i < passed_cases, **({"duration_ms": float(i + 1)} if include_timing else {})} for i in range(10)],
     }
+    if report_origin is not None:
+        report["report_origin"] = report_origin
+        report["report_origin_verified"] = False
     latency_summary = None
     if include_timing:
         values = [float(i + 1) for i in range(10)]
@@ -64,7 +67,7 @@ def _operator_task_evaluation_run(payload, passed_cases=9, case_error=False, inc
         latency_summary = {
             "metric": "evaluator_client_round_trip_p95", "unit": "ms", "p50_ms": percentile(0.5),
             "p95_ms": percentile(0.95), "sample_count": 10, "case_count": 10,
-            "evidence_class": "operator_supplied",
+            "evidence_class": "measured" if report_origin == "rooflineos_task_evaluator" else "operator_supplied",
             "scope": "Evaluator-host wall clock from immediately before each HTTP POST until the complete response body is parsed; includes network transit, server queue/compute time, response transit, and JSON parse; excludes suite scheduling and target-internal TTFT/TPOT.",
         }
         report["latency_summary"] = latency_summary
@@ -85,16 +88,19 @@ def _operator_task_evaluation_run(payload, passed_cases=9, case_error=False, inc
         "artifacts": [{"artifact_id": artifact_id, "sha256": digest(report), "media_type": "application/json"}],
         "observations": [
             {"metric": "task_quality", "unit": "ratio", "availability": "available", "value": score, "evidence_class": "operator_supplied", "evidence_refs": [artifact_id], "unavailable_reason": None},
-            *([{"metric": "evaluator_client_round_trip_p95", "unit": "ms", "availability": "available", "value": latency_summary["p95_ms"], "evidence_class": "operator_supplied", "evidence_refs": [artifact_id], "unavailable_reason": None}] if latency_summary else []),
+            *([{"metric": "evaluator_client_round_trip_p95", "unit": "ms", "availability": "available", "value": latency_summary["p95_ms"], "evidence_class": latency_summary["evidence_class"], "evidence_refs": [artifact_id], "unavailable_reason": None}] if latency_summary else []),
         ],
         "attempt": 1,
         "extensions": {"rooflineos": {
             "candidate_id": report["candidate_id"], "task_evaluation_ref": report["task_evaluation_ref"],
             "suite_sha256": report["suite_sha256"], "evaluator_revision": report["evaluator_revision"],
-            "operator_supplied_report": True, "target_identity_verified": False, "quality_floor": 0.8,
+            "operator_supplied_report": report_origin != "rooflineos_task_evaluator", "target_identity_verified": False, "quality_floor": 0.8,
             "case_count": 10, "idempotency_key_sha256": "b" * 64,
-            "telemetry_mode": "operator_supplied_task_report", "wall_time_scope": "report_validation_and_record_construction_only",
-            "runtime_timing_measured": False, **({"latency_summary": latency_summary} if latency_summary else {}),
+            "telemetry_mode": "allowlisted_openai_compatible_task_run" if report_origin == "rooflineos_task_evaluator" else "operator_supplied_task_report",
+            "wall_time_scope": "bounded_runtime_evaluation_plus_report_validation" if report_origin == "rooflineos_task_evaluator" else "report_validation_and_record_construction_only",
+            "runtime_timing_measured": report_origin == "rooflineos_task_evaluator",
+            **({"report_origin": report_origin, "report_origin_verified": False} if report_origin is not None else {}),
+            **({"latency_summary": latency_summary} if latency_summary else {}),
             "operator_report": report,
         }},
     }
@@ -287,6 +293,46 @@ def test_roofline_plan_review_independently_verifies_operator_task_report(client
     assert experiment["extensions"]["agentos"]["target_identity_verified"] is False
     assert receipt["decision"] == "hold" and receipt["gate_status"] == "human_review_required"
     assert receipt["claims_allowed"] is False
+
+
+def test_roofline_plan_review_records_declared_runtime_origin_without_verifying_it(client):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "completed"
+    verifier = run["nodes"][-1]["output_json"]["task_evaluation_verifier"]
+    assert verifier["status"] == "verified"
+    assert verifier["report_origin"] == "rooflineos_task_evaluator"
+    assert verifier["report_origin_verified"] is False
+    records = {item["contract_type"]: item["contract"] for item in run["platform_contracts"]}
+    experiment = records["ExperimentRun"]
+    assert experiment["extensions"]["agentos"]["declared_task_report_origin"] == "rooflineos_task_evaluator"
+    assert experiment["extensions"]["agentos"]["task_report_origin_verified"] is False
+    task_quality = next(item for item in experiment["observations"] if item["metric"] == "task_quality")
+    latency = next(item for item in experiment["observations"] if item["metric"] == "evaluator_client_round_trip_p95")
+    assert task_quality["evidence_class"] == "operator_supplied"
+    assert latency["evidence_class"] == "operator_supplied"
+    assert verifier["client_latency_summary"]["source_evidence_class"] == "measured"
+    assert verifier["client_latency_summary"]["evidence_class"] == "operator_supplied"
+
+
+def test_roofline_plan_review_rejects_disagreeing_declared_report_origin(client):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(
+        payload, include_timing=True, report_origin="rooflineos_task_evaluator",
+    )
+    payload["task_evaluation_run"]["extensions"]["rooflineos"]["operator_report"]["report_origin"] = "operator_import"
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
+    assert integrity["status"] == "escalated"
+    assert "origin disagrees" in integrity["gate_log"]
 
 
 def test_roofline_plan_review_rejects_latency_summary_that_disagrees_with_cases(client):
