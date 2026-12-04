@@ -27,6 +27,7 @@ The current gap is **operational closure and evidence maturity**, not a missing 
 - AgentOS has persistent-in-database DAG runs, verifier gates, a model router, a human meaning-review gate, and telemetry including watchlist audit events and shadow outcome records.
 - AgentOS now has a `roofline-plan-review` blueprint that accepts a MissionSpec, source-pinned EvidenceBundles, a RooflineOS PlanBundle, and optionally a RooflineOS operator-supplied task-evaluation ExperimentRun. Independent local verifiers recompute canonical digests, check candidate bounds, require the plan to remain simulated/unselected/non-executable, and independently recompute a supplied task report's digest and case pass ratio against the MissionSpec suite pin, expected case count, and task-quality floor. A source report remains `operator_supplied`; AgentOS cannot authenticate its evaluator or target. The path caps payload size at 1 MiB, verifier steps at five without an imported task report and seven with one, active advance time at ten seconds, provider calls at zero, and external writes at zero. Verifier failures after launch retain the supplied payload in run history for inspection.
 - RooflineOS now has a separate bounded task-suite runner for text cases sent to an exact-origin allowlisted OpenAI-compatible endpoint. It uses its own `ROOFLINE_TASK_EVALUATION_ALLOWED_ORIGINS` allowlist, separate from router-inspection egress. It checks the MissionSpec suite hash and case count, enforces a 100-case/55-second/64 KB-per-response ceiling, and records per-case pass/fail, completion hashes, duration, errors, and a transcript digest. The operator-run endpoint stores the result as `operator_supplied` because target and evaluator identity are not authenticated. It does not retain prompts or generated completion text, and it does not measure TTFT, TPOT, goodput, or hardware performance. The cross-repository E2E uses a local synthetic target double and is not evidence of real model execution.
+- The next serving-loop gates are deliberately ordered: first establish authenticated operator and target identity; then define authorized artifact retrieval, tenant isolation, and retention/deletion behavior before retaining prompt or completion text; only then collect workload-matched target SLO and hardware evidence on a named supported runtime. An allowlisted URL, supplied API key, self-reported model name, or synthetic target does not alone establish the model or hardware being measured.
 - AgentOS plan-review runs persist schema-validated `ExecutionPlan`, `ExperimentRun`, and `DecisionReceipt` records in dedicated application-level append-only contract rows, with content hashes checked on read. HTTP review-ledger export is now a read-only proposal response; repository-file materialization stays outside the API process.
 - The shared schema now includes `ExecutionPlan`. The read-only plan-review workflow records its exact input, verifier-step, per-advance time, provider-call, and external-write hard ceilings with workflow-policy provenance; it remains approval-required, provider-free, and non-executable. Other workflow budgets and any Fabric-to-provider budget mapping remain future work.
 - The read-only `roofline-plan-review` workflow assigns a zero-retry ceiling to each deterministic verifier because retrying an unchanged, immutable input cannot repair a failed check. The ceiling is stored with the run budget and copied into the ExecutionPlan's AgentOS extension; a verifier failure halts and produces a failed, non-authorizing receipt. Other workflows retain their separately bounded retry policy, and external provider calls remain governed by their own per-run call ceiling.
@@ -122,11 +123,14 @@ The implementation may evolve the data model, but it must preserve these rules:
 
 - Add a hardware-run manifest containing host/device model, memory, driver/runtime versions, power/thermal context when available, model file hashes and quantization, llama.cpp revision/build flags, workload/corpus revision, and command line.
 - Run the same fixed workload for relevant models and baselines with warmup, repeated measurements, acceptance-quality checks, and raw output retention. Report variance and failure cases; do not select only favorable runs.
+- Retain prompts, completions, or other potentially sensitive raw artifacts only after Phase 5 access-control, tenant-isolation, retention, and deletion gates are implemented and independently verified. Until then, store minimized outcomes and hashes and report raw artifacts as unavailable.
 - For Cascade/speculative comparisons, compare accepted answer quality and end-to-end latency/cost on matched examples. A token/s result alone is insufficient evidence of useful speedup.
 - Build a blinded timing workflow that records reviewer identity privately, randomized presentation, inclusion/exclusion rules, and completion state. Publish unit economics only after the protocol and sample are reviewed.
 - Mark all existing CPU estimates and simulated values according to their evidence class until reproduced on physical hardware.
 
 **Acceptance:** Another operator can identify the exact artifacts and commands behind every reported measurement; the result is reproducible within the stated measurement limits; missing hardware or reviewer data remains `unknown` rather than filled with a proxy.
+
+For sensitive raw artifacts, acceptance also requires authenticated artifact ownership, role-checked retrieval, tenant-isolation tests, an explicit retention/deletion rule, and an audit event for reads and deletion. A digest without retrievable authorized bytes is not described as a retained raw artifact.
 
 ### Phase 5 — Operate, secure, and scale the product
 
@@ -146,8 +150,9 @@ The implementation may evolve the data model, but it must preserve these rules:
 2. Complete the event/data contracts in Phase 1 before adding Git writes.
 3. Ship Phase 2 as PR creation only; direct `main` mutation and auto-merge are out of scope until an explicit governance decision.
 4. Do not connect Fabric budgets to live external model spend until Phase 3 has hard enforcement, cancellation, and audit coverage.
-5. Do not publish hardware speedup or reviewer unit-economics claims until Phase 4 has reproducible artifacts and reviewed protocols.
-6. Do not call the platform production-ready until Phase 5 has an agreed threat model, operational owner, and measured service objectives.
+5. Do not retain raw prompt/completion artifacts until the relevant Phase 5 identity, authorization, tenant-isolation, and deletion controls have passed independent checks.
+6. Do not publish hardware speedup or reviewer unit-economics claims until Phase 4 has reproducible artifacts and reviewed protocols.
+7. Do not call the platform production-ready until Phase 5 has an agreed threat model, operational owner, and measured service objectives.
 
 ## Deferred claims and explicit non-goals
 
