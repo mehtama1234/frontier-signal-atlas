@@ -119,7 +119,10 @@ def evidence_bundle(theme_id: str, db=Depends(session)):
     reviewed_packet = dict(theme.mml_json or {})
     reviewed_packet.pop("review_status", None)
     reviewed_packet.pop("claims_allowed", None)
-    source_matches_reviewed_packet = bool(theme.mml_json) and source == reviewed_packet
+    source_packet = dict(source)
+    source_packet.pop("review_status", None)
+    source_packet.pop("claims_allowed", None)
+    source_matches_reviewed_packet = bool(theme.mml_json) and source_packet == reviewed_packet
     accepted_review = db.scalar(
         select(MeaningReviewRecord)
         .where(MeaningReviewRecord.theme_id == theme.id, MeaningReviewRecord.decision == "accept", MeaningReviewRecord.claims_allowed.is_(True))
@@ -143,7 +146,9 @@ def evidence_bundle(theme_id: str, db=Depends(session)):
         "sources": [{
             "source_id": source_id, "repository": repository, "revision": source_revision, "revision_kind": source_revision_kind,
             "source_ref": f"{theme.repo_id}/mml/{theme.slug}.json", "sha256": source_sha256,
-            "inspection_scope": "complete_source_read", "access_class": "public", "location": None, "observed_at": now,
+            "inspection_scope": "complete_source_read",
+            "access_class": "synthetic" if repo_source.source_type == "synthetic_test_fixture" else "public",
+            "location": None, "observed_at": now,
         }],
         "claims": [{
             "claim_id": "claim:" + hashlib.sha256(theme.id.encode()).hexdigest()[:24],
