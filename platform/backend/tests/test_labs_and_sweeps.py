@@ -41,6 +41,7 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         f"host_mount_namespace = {os.stat('/proc/self/ns/mnt').st_ino}\n"
         "def simulate():\n"
         "    import os\n"
+        "    import resource\n"
         "    import socket\n"
         "    from pathlib import Path\n"
         "    probe = socket.socket()\n"
@@ -62,6 +63,7 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "        'network_namespace_isolated': os.stat('/proc/self/ns/net').st_ino != host_network_namespace,\n"
         "        'mount_namespace_isolated': os.stat('/proc/self/ns/mnt').st_ino != host_mount_namespace,\n"
         "        'filesystem_read_only': filesystem_read_only and bool(os.statvfs('/usr').f_flag & os.ST_RDONLY),\n"
+        "        'process_limit': resource.getrlimit(resource.RLIMIT_NPROC),\n"
         "        'workspace_source_hidden': not Path('/workspace/frontier-signal-atlas').exists(),\n"
         "        'home_hidden': not Path('/home/agent').exists()}}\n",
         encoding="utf-8",
@@ -81,6 +83,7 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
     assert result["metrics"]["network_namespace_isolated"] is True
     assert result["metrics"]["mount_namespace_isolated"] is True
     assert result["metrics"]["filesystem_read_only"] is True
+    assert result["metrics"]["process_limit"] == [lab_runner.MAX_LAB_PROCESSES] * 2
     assert result["metrics"]["workspace_source_hidden"] is True
     assert result["metrics"]["home_hidden"] is True
     assert {limit for limit, _ in calls} == {

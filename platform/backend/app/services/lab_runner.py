@@ -20,9 +20,15 @@ from fastapi import HTTPException
 from ..schemas.labs import Sweep
 from ..services import phase_reference as ref
 
+MAX_LAB_PROCESSES = 32
+
 
 def _apply_resource_limits(pid: int) -> None:
-    if os.name != "posix" or resource is None or not hasattr(resource, "prlimit"):
+    if (
+        os.name != "posix"
+        or resource is None
+        or not hasattr(resource, "prlimit")
+    ):
         raise RuntimeError("OS resource limits are unavailable on this platform")
     resource.prlimit(pid, resource.RLIMIT_CPU, (5, 6))
     resource.prlimit(pid, resource.RLIMIT_AS, (512 * 1024 * 1024, 512 * 1024 * 1024))
@@ -78,7 +84,7 @@ def _sandbox_command(path, cwd: str) -> list[str]:
         "--setenv", "PYTHONIOENCODING", "utf-8",
         python, "-I", "-S",
         "-c",
-        "import runpy,json,sys; print('ready',flush=True); input(); print(json.dumps(runpy.run_path(sys.argv[1])['simulate']()))",
+        f"import resource,runpy,json,sys; resource.setrlimit(resource.RLIMIT_NPROC, ({MAX_LAB_PROCESSES}, {MAX_LAB_PROCESSES})); print('ready',flush=True); input(); print(json.dumps(runpy.run_path(sys.argv[1])['simulate']()))",
         "/tmp/lab-work/lab.py",
     ])
     return command
