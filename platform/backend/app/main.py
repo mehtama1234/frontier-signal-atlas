@@ -58,6 +58,8 @@ def _is_scoped_atlas_write(path: str, method: str) -> bool:
         and (
             re.fullmatch(r"/api/v1/atlas/hardware-evidence/[^/]+/(?:reviews|watchlist-candidates)", path)
             or re.fullmatch(r"/api/v1/atlas/publication/[^/]+/[^/]+/events", path)
+            or path == "/api/v1/departments/runs"
+            or re.fullmatch(r"/api/v1/departments/runs/[^/]+/(?:replay|gates/[^/]+/approve)", path)
         )
     )
 

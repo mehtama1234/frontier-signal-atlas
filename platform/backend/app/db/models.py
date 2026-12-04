@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Float, ForeignKey, LargeBinary, Text, UniqueConstraint, event
+from sqlalchemy import JSON, Float, ForeignKey, LargeBinary, Text, UniqueConstraint, event, inspect as sa_inspect
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .session import Base
@@ -142,6 +142,7 @@ class LabDefinition(Base):
 class DepartmentRun(Base):
     __tablename__ = "department_runs"
     id: Mapped[str] = mapped_column(primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
     name: Mapped[str]
     blueprint_id: Mapped[str]
     status: Mapped[str]
@@ -157,6 +158,7 @@ class AgentRunJobRecord(Base):
     """Mutable queue state for a persisted AgentOS execution request."""
     __tablename__ = "agent_run_jobs"
     run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
     status: Mapped[str] = mapped_column(default="queued")
     execution_context_json: Mapped[dict] = mapped_column(JSON)
     context_sha256: Mapped[str]
@@ -172,10 +174,19 @@ class AgentJobCoordinatorRecord(Base):
     lock_id: Mapped[int] = mapped_column(primary_key=True)
 
 
+class AgentSchedulerStateRecord(Base):
+    """Mutable singleton cursor used to fairly rotate eligible tenant queues."""
+    __tablename__ = "agent_scheduler_state"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    last_tenant_id: Mapped[str | None] = mapped_column(nullable=True)
+    updated_at: Mapped[float] = mapped_column(Float)
+
+
 class AgentRunCancellationRecord(Base):
     """Durable, insert-only cooperative cancellation signal for an AgentOS run."""
     __tablename__ = "agent_run_cancellation_requests"
     run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
     requested_at: Mapped[str] = mapped_column(default=lambda: datetime.now(timezone.utc).isoformat())
 
 
@@ -194,6 +205,7 @@ class PlatformContractRecord(Base):
     __tablename__ = "platform_contract_records"
     id: Mapped[str] = mapped_column(primary_key=True)
     run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
     contract_type: Mapped[str]
     sha256: Mapped[str]
     contract_json: Mapped[dict] = mapped_column(JSON)
@@ -206,6 +218,7 @@ class ProviderCallAttemptRecord(Base):
     __table_args__ = (UniqueConstraint("run_id", "attempt_index", name="uq_provider_attempt_run_index"),)
     id: Mapped[str] = mapped_column(primary_key=True)
     run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
     budget_contract_sha256: Mapped[str]
     attempt_index: Mapped[int]
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
@@ -226,6 +239,7 @@ class ProviderCallResultRecord(Base):
     __tablename__ = "provider_call_results"
     attempt_id: Mapped[str] = mapped_column(ForeignKey("provider_call_attempts.id"), primary_key=True)
     run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
     status: Mapped[str]
     duration_seconds: Mapped[float] = mapped_column(Float)
     duration_source: Mapped[str]
@@ -266,6 +280,7 @@ class WorkNodeRecord(Base):
     __tablename__ = "work_nodes"
     id: Mapped[str] = mapped_column(primary_key=True)
     run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"))
+    tenant_id: Mapped[str] = mapped_column(index=True)
     step_order: Mapped[int]
     role: Mapped[str]
     reasoning_mode: Mapped[str]
@@ -450,4 +465,21 @@ def _reject_publication_delivery_event_update(_mapper, _connection, _target):
 @event.listens_for(PublicationDeliveryEventRecord, "before_delete")
 def _reject_publication_delivery_event_delete(_mapper, _connection, _target):
     raise ValueError("Publication delivery events are append-only")
+
+
+def _reject_tenant_binding_change(_mapper, _connection, target):
+    if sa_inspect(target).attrs.tenant_id.history.has_changes():
+        raise ValueError("AgentOS tenant ownership is immutable")
+
+
+for _tenant_owned_model in (
+    DepartmentRun,
+    AgentRunJobRecord,
+    AgentRunCancellationRecord,
+    PlatformContractRecord,
+    ProviderCallAttemptRecord,
+    ProviderCallResultRecord,
+    WorkNodeRecord,
+):
+    event.listen(_tenant_owned_model, "before_update", _reject_tenant_binding_change)
 

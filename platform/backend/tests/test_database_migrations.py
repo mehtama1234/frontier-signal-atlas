@@ -77,3 +77,53 @@ def test_existing_baseline_refuses_a_column_mismatch(tmp_path):
             raise AssertionError("partial legacy database was unexpectedly stamped")
     finally:
         engine.dispose()
+
+
+def test_agentos_tenant_migration_backfills_owned_records_to_legacy(tmp_path):
+    engine = _engine(tmp_path / "agentos-tenant-backfill.db")
+    try:
+        command.upgrade(_config(engine), "0010_atlas_tenant_isolation")
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO department_runs (id, name, blueprint_id, status, total_tokens_used,
+                    tokens_saved_by_routing, created_at, events)
+                VALUES ('legacy-agent-run', 'fixture', 'fixture', 'running', 0, 0,
+                    '2026-01-01 00:00:00', '[]')
+            """))
+            connection.execute(text("""
+                INSERT INTO agent_run_jobs (run_id, status, execution_context_json, context_sha256,
+                    attempts, lease_expires_at, updated_at, last_error)
+                VALUES ('legacy-agent-run', 'queued', '{}', 'digest', 0, NULL, 1.0, NULL)
+            """))
+            connection.execute(text("""
+                INSERT INTO work_nodes (id, run_id, step_order, role, reasoning_mode, depends_on_json,
+                    gate_type, gate_spec, status, retries, max_retries, output_json, gate_log)
+                VALUES ('legacy-agent-run:node', 'legacy-agent-run', 0, 'fixture', 'no_think', '[]',
+                    'ast_check', 'fixture', 'pending', 0, 1, '{}', '')
+            """))
+            connection.execute(text("""
+                INSERT INTO platform_contract_records (id, run_id, contract_type, sha256, contract_json, created_at)
+                VALUES ('legacy-contract', 'legacy-agent-run', 'Fixture', 'digest', '{}', '2026-01-01 00:00:00')
+            """))
+            connection.execute(text("""
+                INSERT INTO provider_call_attempts (id, run_id, budget_contract_sha256, attempt_index, created_at)
+                VALUES ('legacy-attempt', 'legacy-agent-run', 'digest', 1, '2026-01-01 00:00:00')
+            """))
+            connection.execute(text("""
+                INSERT INTO provider_call_results (attempt_id, run_id, status, duration_seconds, duration_source, created_at)
+                VALUES ('legacy-attempt', 'legacy-agent-run', 'returned', 0.1, 'fixture', '2026-01-01 00:00:00')
+            """))
+            connection.execute(text("""
+                INSERT INTO agent_run_cancellation_requests (run_id, requested_at)
+                VALUES ('legacy-agent-run', '2026-01-01T00:00:00+00:00')
+            """))
+        command.upgrade(_config(engine), "head")
+        with engine.connect() as connection:
+            for table in (
+                "department_runs", "agent_run_jobs", "work_nodes", "platform_contract_records",
+                "provider_call_attempts", "provider_call_results", "agent_run_cancellation_requests",
+            ):
+                assert connection.scalar(text(f"SELECT tenant_id FROM {table} LIMIT 1")) == "legacy"
+            assert connection.scalar(text("SELECT last_tenant_id FROM agent_scheduler_state WHERE id = 1")) is None
+    finally:
+        engine.dispose()

@@ -9,11 +9,12 @@ import time
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from app import main
 from app.db.models import (
     AgentRunJobRecord,
+    AgentSchedulerStateRecord,
     DepartmentRun,
     PlatformContractRecord,
     ProviderCallAttemptRecord,
@@ -50,8 +51,8 @@ def test_expired_agent_job_lease_recovers_after_worker_process_kill(monkeypatch,
     if not main.engine.url.drivername.startswith("postgresql"):
         pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
 
-    execute = agents.execute_agent_job
-    monkeypatch.setattr(agents, "execute_agent_job", lambda *_args, **_kwargs: False)
+    execute = agents.execute_next_fair_agent_job
+    monkeypatch.setattr(agents, "execute_next_fair_agent_job", lambda *_args, **_kwargs: False)
 
     with TestClient(main.app) as client:
         _ensure_signal(main.Session)
@@ -61,7 +62,7 @@ def test_expired_agent_job_lease_recovers_after_worker_process_kill(monkeypatch,
         assert response.status_code == 201, response.text
         run_id = response.json()["id"]
 
-    monkeypatch.setattr(agents, "execute_agent_job", execute)
+    monkeypatch.setattr(agents, "execute_next_fair_agent_job", execute)
 
     marker = tmp_path / "worker-entered-advance"
     worker_code = """
@@ -131,8 +132,8 @@ def test_provider_call_process_kill_escalates_without_retry(monkeypatch, tmp_pat
     if not main.engine.url.drivername.startswith("postgresql"):
         pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
 
-    execute = agents.execute_agent_job
-    monkeypatch.setattr(agents, "execute_agent_job", lambda *_args, **_kwargs: False)
+    execute = agents.execute_next_fair_agent_job
+    monkeypatch.setattr(agents, "execute_next_fair_agent_job", lambda *_args, **_kwargs: False)
     with TestClient(main.app) as client:
         response = client.post("/api/v1/departments/runs", json={
             "blueprint_id": "research-paper-to-mml",
@@ -143,7 +144,7 @@ def test_provider_call_process_kill_escalates_without_retry(monkeypatch, tmp_pat
         assert response.status_code == 201, response.text
         run_id = response.json()["id"]
 
-    monkeypatch.setattr(agents, "execute_agent_job", execute)
+    monkeypatch.setattr(agents, "execute_next_fair_agent_job", execute)
     marker = tmp_path / "provider-call-reserved"
     worker_code = """
 import sys, time
@@ -161,7 +162,7 @@ def block_after_provider_reservation(run_id, **_kwargs):
         ).one()
         extract.status = 'verifying'
         db.add(ProviderCallAttemptRecord(
-            id=str(uuid4()), run_id=run_id,
+            id=str(uuid4()), run_id=run_id, tenant_id=run.tenant_id,
             budget_contract_sha256=contract.sha256, attempt_index=1,
         ))
         db.commit()
@@ -227,8 +228,8 @@ def test_global_postgres_gate_limits_concurrent_worker_processes(monkeypatch, tm
     if not main.engine.url.drivername.startswith("postgresql"):
         pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
 
-    execute = agents.execute_agent_job
-    monkeypatch.setattr(agents, "execute_agent_job", lambda *_args, **_kwargs: False)
+    execute = agents.execute_next_fair_agent_job
+    monkeypatch.setattr(agents, "execute_next_fair_agent_job", lambda *_args, **_kwargs: False)
     with TestClient(main.app) as client:
         _ensure_signal(main.Session)
         run_ids = []
@@ -239,7 +240,7 @@ def test_global_postgres_gate_limits_concurrent_worker_processes(monkeypatch, tm
             assert response.status_code == 201, response.text
             run_ids.append(response.json()["id"])
 
-    monkeypatch.setattr(agents, "execute_agent_job", execute)
+    monkeypatch.setattr(agents, "execute_next_fair_agent_job", execute)
     marker = tmp_path / "global-worker-entered-advance"
     worker_code = """
 import sys, time
@@ -335,8 +336,8 @@ def test_configured_postgres_capacity_allows_two_worker_processes(monkeypatch, t
         await asyncio.Event().wait()
 
     monkeypatch.setattr(main, "recovery_worker", no_recovery)
-    execute = agents.execute_agent_job
-    monkeypatch.setattr(agents, "execute_agent_job", lambda *_args, **_kwargs: False)
+    execute = agents.execute_next_fair_agent_job
+    monkeypatch.setattr(agents, "execute_next_fair_agent_job", lambda *_args, **_kwargs: False)
     with TestClient(main.app) as client:
         _ensure_signal(main.Session)
         run_ids = []
@@ -348,9 +349,9 @@ def test_configured_postgres_capacity_allows_two_worker_processes(monkeypatch, t
             run_ids.append(response.json()["id"])
         telemetry = client.get("/api/v1/departments/telemetry").json()
         assert telemetry["agent_jobs_global_concurrency_limit"] == 2
-        assert telemetry["agent_jobs_queue_policy"] == "oldest_queued_first_then_run_id"
+        assert telemetry["agent_jobs_queue_policy"] == "tenant_round_robin_then_fifo_then_run_id"
 
-    monkeypatch.setattr(agents, "execute_agent_job", execute)
+    monkeypatch.setattr(agents, "execute_next_fair_agent_job", execute)
     release = tmp_path / "release-workers"
     markers = [tmp_path / f"worker-{index}-entered" for index in range(2)]
     worker_code = """
@@ -394,3 +395,87 @@ agent_jobs.execute_agent_job(sys.argv[1], Session)
             if worker.poll() is None:
                 worker.wait(timeout=8)
             assert worker.returncode == 0, worker.stderr.read()
+
+
+def test_postgres_fair_dispatch_serializes_tenant_turns_across_workers(monkeypatch, tmp_path):
+    """Independent processes claim different tenant turns through one locked cursor."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from app.config import settings
+    from app.services.agent_jobs import _canonical_digest, ensure_agent_job_coordinator_slots
+    from uuid import uuid4
+
+    monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 2)
+    ensure_agent_job_coordinator_slots(main.engine)
+    async def no_recovery(_session_factory):
+        await asyncio.Event().wait()
+    monkeypatch.setattr(main, "recovery_worker", no_recovery)
+    monkeypatch.setattr(agents, "execute_next_fair_agent_job", lambda *_args, **_kwargs: False)
+
+    base = time.time() - 20
+    suffix = uuid4().hex
+    run_ids = (f"fair-alpha-{suffix}-01", f"fair-alpha-{suffix}-02", f"fair-beta-{suffix}-01", f"fair-beta-{suffix}-02")
+    tenants = ("alpha", "alpha", "beta", "beta")
+    with TestClient(main.app):
+        with main.Session() as db:
+            db.execute(update(AgentRunJobRecord).where(AgentRunJobRecord.status == "queued").values(status="completed"))
+            for index, (run_id, tenant) in enumerate(zip(run_ids, tenants, strict=True)):
+                context = {"inject": None, "source_text": None, "router_mode": "local_replay"}
+                db.add(DepartmentRun(
+                    id=run_id, tenant_id=tenant, name="fairness-fixture",
+                    blueprint_id="2027-watchlist-audit", status="running", events=[],
+                ))
+                db.flush()
+                db.add(AgentRunJobRecord(
+                    run_id=run_id, tenant_id=tenant, status="queued", execution_context_json=context,
+                    context_sha256=_canonical_digest(context), attempts=0, lease_expires_at=None,
+                    updated_at=base + index, last_error=None,
+                ))
+            state = db.get(AgentSchedulerStateRecord, 1)
+            state.last_tenant_id = None
+            state.updated_at = base
+            db.commit()
+
+    worker_code = """
+import sys, time
+from pathlib import Path
+from app.db.session import Session
+from app.services import agent_jobs
+def mark_claim(run_id, **_kwargs):
+    Path(sys.argv[1]).write_text(run_id, encoding='utf-8')
+    time.sleep(1.0)
+agent_jobs.advance = mark_claim
+if not agent_jobs.execute_next_fair_agent_job(Session):
+    raise SystemExit('fair dispatcher did not claim a job')
+"""
+    env = os.environ.copy()
+    env["AGENTOS_GLOBAL_CONCURRENCY_LIMIT"] = "2"
+    markers = [tmp_path / "fair-worker-a", tmp_path / "fair-worker-b"]
+    workers = [
+        subprocess.Popen(
+            [sys.executable, "-c", worker_code, str(marker)],
+            cwd=Path(__file__).resolve().parents[1], env=env,
+            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+        )
+        for marker in markers
+    ]
+    for worker in workers:
+        stdout, stderr = worker.communicate(timeout=15)
+        assert worker.returncode == 0, f"{stdout}\n{stderr}"
+    selected = [marker.read_text(encoding="utf-8") for marker in markers]
+    with main.Session() as db:
+        selected_tenants = {
+            db.get(DepartmentRun, run_id).tenant_id for run_id in selected
+        }
+        assert selected_tenants == {"alpha", "beta"}
+        cursor = db.get(AgentSchedulerStateRecord, 1)
+        assert cursor.last_tenant_id in selected_tenants
+        queued_by_tenant = {
+            tenant: db.scalar(select(AgentRunJobRecord.run_id).where(
+                AgentRunJobRecord.tenant_id == tenant,
+                AgentRunJobRecord.status == "queued",
+            ))
+            for tenant in ("alpha", "beta")
+        }
+        assert all(queued_by_tenant.values())

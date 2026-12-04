@@ -16,6 +16,7 @@ ALEMBIC_CONFIG = BACKEND_ROOT / "alembic.ini"
 BASELINE_REVISION = "52064225bfd4"
 NEW_TABLES = {
     "provider_call_attempts", "provider_call_results", "agent_run_jobs", "agent_job_coordinator",
+    "agent_scheduler_state",
     "watchlist_agent_run_links",
     "hardware_evidence_bundles", "hardware_evidence_reviews", "hardware_evidence_candidate_links",
 }
