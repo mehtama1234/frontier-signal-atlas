@@ -10,7 +10,7 @@ from sqlalchemy import JSON, ForeignKey, event, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ..db.models import WatchlistObservationRecord
+from ..db.models import DepartmentRun, WatchlistObservationRecord
 from ..db.session import Base, session
 from .decisions import DecisionRun, Label, Strict
 
@@ -39,7 +39,7 @@ def _reject_outcome_delete(_mapper, _connection, _target):
 
 
 class OutcomeOrigin(Strict):
-    kind: Literal["decision_case", "watchlist_observation"]
+    kind: Literal["decision_case", "watchlist_observation", "agent_verifier_event"]
     id: Label
 
 
@@ -78,7 +78,7 @@ def _resolve_origin(db, run: DecisionRun, origin: OutcomeOrigin | None) -> dict 
         if case is None:
             raise HTTPException(422, "origin_observation does not identify a case in this DecisionRun")
         material = {"kind": origin.kind, "id": origin.id, "case": case}
-    else:
+    elif origin.kind == "watchlist_observation":
         observation = db.get(WatchlistObservationRecord, origin.id)
         if observation is None:
             raise HTTPException(422, "origin_observation does not identify a stored watchlist observation")
@@ -92,6 +92,36 @@ def _resolve_origin(db, run: DecisionRun, origin: OutcomeOrigin | None) -> dict 
             "source_url": observation.source_url,
             "evidence_sha256": hashlib.sha256(observation.evidence.encode("utf-8")).hexdigest(),
             "created_at": observation.created_at.isoformat() if observation.created_at else None,
+        }
+    else:
+        agent_run_id = origin.id.split(":node:", 1)[0].removeprefix("agent-run:")
+        agent_run = db.get(DepartmentRun, agent_run_id)
+        agent_events = agent_run.events or [] if agent_run is not None else []
+        alert = next(
+            (
+                event
+                for event in agent_events
+                if event.get("event_type") == "flywheel_alert"
+                and (event.get("origin_observation") or {}).get("id") == origin.id
+            ),
+            None,
+        ) if agent_run is not None else None
+        explicitly_linked = any(
+            event.get("event_type") == "decision_run_link"
+            and event.get("decision_run_id") == run.id
+            for event in agent_events
+        )
+        if alert is None or not explicitly_linked:
+            raise HTTPException(
+                422,
+                "origin_observation does not identify a verifier alert explicitly linked to this DecisionRun",
+            )
+        material = {
+            "kind": origin.kind,
+            "id": origin.id,
+            "decision_run_id": run.id,
+            "agent_run_id": agent_run.id,
+            "alert": alert,
         }
     digest = hashlib.sha256(
         json.dumps(material, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")

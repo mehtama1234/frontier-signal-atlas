@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from uuid import uuid4
 
 from app.db.models import WatchlistSignal
 from app.routers.decisions import DecisionRun
@@ -118,6 +119,35 @@ def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, mon
     assert outcomes["observations"][0]["origin_observation"] == alert["origin_observation"]
     assert outcomes["observations"][0]["additional_evidence_required"] == alert["additional_evidence_required"]
 
+    resolved_origin = client.post(
+        f"/api/v1/decisions/extraction/runs/{dec_id}/outcomes",
+        json={
+            "sample_id": str(uuid4()),
+            "source": "AgentOS verifier receipt",
+            "observer": "Reviewer",
+            "environment": "shadow",
+            "audited": 1,
+            "unsupported": 1,
+            "condition_observed": True,
+            "origin_observation": {
+                "kind": "agent_verifier_event",
+                "id": alert["origin_observation"]["id"],
+            },
+            "additional_evidence_required": "Run the verifier independently against the pinned artifact.",
+            "note": "The verifier attempt remains unresolved pending independent evidence.",
+        },
+    )
+    assert resolved_origin.status_code == 200, resolved_origin.text
+    linked_outcomes = client.get(f"/api/v1/decisions/extraction/runs/{dec_id}/outcomes").json()
+    resolved = next(
+        row for row in linked_outcomes["observations"]
+        if row["origin_observation"].get("kind") == "agent_verifier_event"
+        and row["sample_id"] != alert["shadow_observation"]["sample_id"]
+    )
+    assert resolved["reopen"] is True
+    assert resolved["origin_observation"]["kind"] == "agent_verifier_event"
+    assert len(resolved["origin_observation"]["sha256"]) == 64
+
 
 def test_agent_failure_does_not_attach_to_unrelated_latest_decision(client, monkeypatch):
     from app.services import agent_dag as agents
@@ -146,6 +176,25 @@ def test_agent_failure_does_not_attach_to_unrelated_latest_decision(client, monk
     assert alert["decision_run_id"] is None
     assert alert["origin_observation"]["agent_run_id"] == rid
     assert client.get(f"/api/v1/decisions/extraction/runs/{dec_id}/outcomes").json()["observations"] == []
+    rejected = client.post(
+        f"/api/v1/decisions/extraction/runs/{dec_id}/outcomes",
+        json={
+            "sample_id": str(uuid4()),
+            "source": "Unlinked verifier event",
+            "observer": "Reviewer",
+            "environment": "shadow",
+            "audited": 1,
+            "unsupported": 1,
+            "condition_observed": True,
+            "origin_observation": {
+                "kind": "agent_verifier_event",
+                "id": alert["origin_observation"]["id"],
+            },
+            "additional_evidence_required": "Name the signed DecisionRun link.",
+            "note": "Must not attach without explicit link.",
+        },
+    )
+    assert rejected.status_code == 422
 
 
 def test_agent_link_requires_existing_signed_decision_run(client):
