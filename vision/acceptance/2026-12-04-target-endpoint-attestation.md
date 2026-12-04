@@ -81,7 +81,9 @@ Fresh paired-checkout evidence:
 
 - Atlas revision: `dea02bccf14d9519c7683a76fa7612eac54f820c`.
 - RooflineOS revision: `500452d40cbdaa85ee21910551c4a876319bf4ff`.
-- Both were checked from detached fresh worktrees in `/workspace/fresh-pair-tenant-500452d`.
+- These revisions were checked from detached fresh worktrees in `/workspace/fresh-pair-tenant-500452d`.
 - Atlas full backend suite: 158 passed; RooflineOS task-evaluator suite: 3 passed.
 - Paired journey passed with an explicitly tenant-allowlisted synthetic target, ten responses, two candidates, seven verifiers, replay, and a held receipt. The test suite separately denied cross-tenant reuse.
-- This does not verify external target enrollment, tenant allow-list provisioning, measured quality, hardware, or active model weights. Hosted checks remain open.
+- This does not verify external target enrollment, tenant allow-list provisioning, measured quality, hardware, or active model weights.
+- RooflineOS's CI checkout pin was advanced in `baddf05` to this tenant-scoped Atlas verifier; the paired journey passed again from `/workspace/fresh-pair-tenant-final` at Root `baddf05` + Atlas `dea02bc`.
+- Atlas checks passed on acceptance head `779594891bc1d8f6f0702ffc0a3c6d66bc5c7ef4`: validation [47334151133](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47334151133), Atlas CI & Pages [47334151109](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47334151109), and Signal-Desk Studio/Playwright [47334151123](https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/47334151123). RooflineOS checks passed on `baddf050dc473546d695507071ffa5be92ad0250`: Research & Signal Desk [47334326801](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/actions/runs/47334326801), RooflineOS & Signal-Desk [47334326612](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/actions/runs/47334326612), and RooflineOS Platform [47334326786](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/actions/runs/47334326786). The Root workflow pins Atlas runtime `dea02bccf14d9519c7683a76fa7612eac54f820c`; measured workload acceptance, active-weight/hardware identity, and production acceptance remain open.
