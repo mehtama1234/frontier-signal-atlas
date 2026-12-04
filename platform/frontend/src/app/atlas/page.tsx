@@ -105,7 +105,6 @@ function MeaningReviewPanel({
   const [decision, setDecision] = useState<"accept" | "revise" | "reject">(
     "accept",
   );
-  const [reviewer, setReviewer] = useState("");
   const [rationale, setRationale] = useState("");
   const [disproofVerified, setDisproofVerified] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -184,8 +183,7 @@ function MeaningReviewPanel({
             const saved = await request<MeaningReview>("/atlas/reviews", "POST", {
               theme_id: activeId,
               decision,
-              reviewer: reviewer.trim() || "atlas-reviewer",
-              rationale: rationale.trim() || `${decision} via AtlasOS`,
+              rationale: rationale.trim(),
               disproof_verified: disproofVerified,
             });
             setLastReview(saved);
@@ -217,15 +215,7 @@ function MeaningReviewPanel({
                 <option value="reject">Reject (block claims)</option>
               </select>
             </label>
-            <label>
-              Reviewer
-              <input
-                aria-label="Reviewer"
-                placeholder="Your name or handle"
-                value={reviewer}
-                onChange={(e) => setReviewer(e.target.value)}
-              />
-            </label>
+            <p className="muted">Reviewer identity comes from the authenticated session.</p>
           </div>
           <div>
             <label>
@@ -248,7 +238,7 @@ function MeaningReviewPanel({
           </div>
         </div>
         <div className="row">
-          <button className="primary" disabled={busy}>
+          <button className="primary" disabled={busy || !rationale.trim()}>
             {busy ? "Recording…" : "Submit meaning review"}
           </button>
           {lastReview?.review_ledger_entry && (

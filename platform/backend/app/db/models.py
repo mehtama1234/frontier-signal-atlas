@@ -200,9 +200,21 @@ class MeaningReviewRecord(Base):
     review_status: Mapped[str]
     claims_allowed: Mapped[bool] = mapped_column(default=False)
     review_ledger_entry_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    owner_tenant_id: Mapped[str | None] = mapped_column(String(200), nullable=True, index=True)
+    created_by_subject: Mapped[str | None] = mapped_column(String(200), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         default=lambda: datetime.now(timezone.utc)
     )
+
+
+@event.listens_for(MeaningReviewRecord, "before_update")
+def _reject_meaning_review_update(_mapper, _connection, _target):
+    raise ValueError("Meaning reviews are append-only")
+
+
+@event.listens_for(MeaningReviewRecord, "before_delete")
+def _reject_meaning_review_delete(_mapper, _connection, _target):
+    raise ValueError("Meaning reviews are append-only")
 
 
 class PublicationOutboxRecord(Base):

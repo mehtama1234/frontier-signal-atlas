@@ -40,12 +40,14 @@ def agent_auth(monkeypatch, agent_test_signer):
     def issue(*, subject="user:test-operator", tenant="tenant:test", roles=None, scopes=None, **overrides):
         claims = {
             "iss": issuer, "aud": audience, "sub": subject, "tenant_id": tenant,
-            "roles": roles or ["operator", "reviewer", "agent_service"],
+            "roles": roles or ["operator", "reviewer", "agent_service", "atlas_curator"],
             "scopes": scopes or [
                 "agent:run", "agent:read", "agent:approve", "decision:run",
                 "decision:read", "decision:review", "decision:observe",
                 "watchlist:read", "watchlist:observe",
                 "watchlist:review",
+                "atlas:meaning-review:record", "atlas:meaning-review:read",
+                "atlas:meaning-review:propose",
             ],
             "iat": datetime.now(timezone.utc), "exp": datetime.now(timezone.utc) + timedelta(minutes=5),
         }

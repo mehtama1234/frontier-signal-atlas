@@ -115,7 +115,7 @@ def evidence_bundle(theme_id: str, db=Depends(session)):
     source_matches_reviewed_packet = bool(theme.mml_json) and source == reviewed_packet
     accepted_review = db.scalar(
         select(MeaningReviewRecord)
-        .where(MeaningReviewRecord.theme_id == theme.id, MeaningReviewRecord.decision == "accept", MeaningReviewRecord.claims_allowed.is_(True))
+        .where(MeaningReviewRecord.theme_id == theme.id, MeaningReviewRecord.decision == "accept", MeaningReviewRecord.claims_allowed.is_(True), MeaningReviewRecord.owner_tenant_id.is_not(None), MeaningReviewRecord.created_by_subject.is_not(None))
         .order_by(MeaningReviewRecord.created_at.desc())
     )
     reviewed = (
@@ -405,15 +405,17 @@ def _serialize_review(row: MeaningReviewRecord) -> dict:
 
 
 @router.get("/reviews")
-def list_reviews(theme_id: str | None = None, db=Depends(session)):
-    query = select(MeaningReviewRecord).order_by(MeaningReviewRecord.created_at.desc())
+def list_reviews(theme_id: str | None = None, authorization: str | None = Header(default=None), db=Depends(session)):
+    _watchlist_principal(authorization, "atlas:meaning-review:read", ("atlas_curator",))
+    query = select(MeaningReviewRecord).where(MeaningReviewRecord.owner_tenant_id.is_not(None), MeaningReviewRecord.created_by_subject.is_not(None)).order_by(MeaningReviewRecord.created_at.desc())
     if theme_id:
         query = query.where(MeaningReviewRecord.theme_id == theme_id)
     return [_serialize_review(x) for x in db.scalars(query)]
 
 
 @router.post("/reviews")
-def create_review(body: MeaningReviewInput, db=Depends(session)):
+def create_review(body: MeaningReviewInput, authorization: str | None = Header(default=None), db=Depends(session)):
+    principal = _watchlist_principal(authorization, "atlas:meaning-review:record", ("atlas_curator",))
     theme = db.get(ThemeRecord, body.theme_id)
     if not theme:
         raise HTTPException(404, "Unknown theme")
@@ -427,8 +429,7 @@ def create_review(body: MeaningReviewInput, db=Depends(session)):
         "packet_id": f"trend:{theme.slug}" if theme.slug else theme.id,
         "decision": body.decision,
         "self_grade": self_grade,
-        "reviewer_note": body.rationale.strip()
-        or f"Reviewed by {body.reviewer.strip() or 'reviewer'}",
+        "reviewer_note": body.rationale.strip(),
         "timestamp_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "next_revisit_utc": revisit.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
@@ -442,12 +443,14 @@ def create_review(body: MeaningReviewInput, db=Depends(session)):
         id=f"rev-{uuid4().hex[:12]}",
         theme_id=theme.id,
         decision=body.decision,
-        reviewer=body.reviewer,
+        reviewer=principal.subject,
         rationale=body.rationale,
         disproof_verified=body.disproof_verified,
         review_status=review_status,
         claims_allowed=claims_allowed,
         review_ledger_entry_json=review_ledger_entry,
+        owner_tenant_id=principal.tenant_id,
+        created_by_subject=principal.subject,
         created_at=now,
     )
     db.add(review)
@@ -500,7 +503,7 @@ def _canonical_json(value: dict) -> str:
 
 def _review_ledger_snapshot(db):
     rows = db.scalars(
-        select(MeaningReviewRecord).order_by(MeaningReviewRecord.created_at.asc(), MeaningReviewRecord.id.asc())
+        select(MeaningReviewRecord).where(MeaningReviewRecord.owner_tenant_id.is_not(None), MeaningReviewRecord.created_by_subject.is_not(None)).order_by(MeaningReviewRecord.created_at.asc(), MeaningReviewRecord.id.asc())
     ).all()
     entries = []
     for row in rows:
@@ -579,8 +582,10 @@ def export_review_ledger(
     body: ExportLedgerRequest | None = Body(default=None),
     output_path: str | None = None,
     write_disk: bool = False,
+    authorization: str | None = Header(default=None),
     db=Depends(session),
 ):
+    _watchlist_principal(authorization, "atlas:meaning-review:read", ("atlas_curator",))
     requested_path = body.output_path if body is not None and body.output_path is not None else output_path
     requested_write = (body.write_disk if body is not None else False) or write_disk
     if requested_path is not None or requested_write:
@@ -598,7 +603,8 @@ def export_review_ledger(
 
 
 @router.post("/reviews/proposals")
-def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(default=None), db=Depends(session)):
+def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(default=None), authorization: str | None = Header(default=None), db=Depends(session)):
+    _watchlist_principal(authorization, "atlas:meaning-review:propose", ("atlas_curator",))
     payload, reviews = _review_ledger_snapshot(db)
     errors = _validate_ledger_payload(payload)
     if errors:
@@ -667,7 +673,8 @@ def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(defa
 
 
 @router.get("/reviews/proposals")
-def list_review_ledger_proposals(limit: int = 20, db=Depends(session)):
+def list_review_ledger_proposals(limit: int = 20, authorization: str | None = Header(default=None), db=Depends(session)):
+    _watchlist_principal(authorization, "atlas:meaning-review:read", ("atlas_curator",))
     if not 1 <= limit <= 100:
         raise HTTPException(422, "limit must be between 1 and 100")
     query = select(PublicationOutboxRecord).order_by(PublicationOutboxRecord.created_at.desc()).limit(limit)
@@ -675,7 +682,8 @@ def list_review_ledger_proposals(limit: int = 20, db=Depends(session)):
 
 
 @router.get("/reviews/proposals/{proposal_id}")
-def get_review_ledger_proposal(proposal_id: str, db=Depends(session)):
+def get_review_ledger_proposal(proposal_id: str, authorization: str | None = Header(default=None), db=Depends(session)):
+    _watchlist_principal(authorization, "atlas:meaning-review:read", ("atlas_curator",))
     proposal = db.get(PublicationOutboxRecord, proposal_id)
     if not proposal:
         raise HTTPException(404, "Unknown publication proposal")

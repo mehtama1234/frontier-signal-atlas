@@ -8,6 +8,7 @@ from .db.seed_from_repos import seed_all
 from .db.schema_migrations import (
     migrate_department_run_identity,
     migrate_extraction_run_identity,
+    migrate_meaning_review_identity,
     migrate_watchlist_observation_identity,
 )
 from .db.session import ROOT, Base, Session, engine
@@ -20,6 +21,7 @@ async def lifespan(app):
     migrate_department_run_identity(engine)
     migrate_extraction_run_identity(engine)
     migrate_watchlist_observation_identity(engine)
+    migrate_meaning_review_identity(engine)
     with Session() as db:
         if db.scalar(select(RepoSource.id).limit(1)) is None:
             seed_all(db, ROOT)

@@ -24,7 +24,7 @@ class WatchlistEvaluate(BaseModel):
 class MeaningReviewInput(BaseModel):
     theme_id: str
     decision: Literal["accept", "revise", "reject"]
-    reviewer: str
-    rationale: str
+    reviewer: str | None = None
+    rationale: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
     disproof_verified: bool = False
 
