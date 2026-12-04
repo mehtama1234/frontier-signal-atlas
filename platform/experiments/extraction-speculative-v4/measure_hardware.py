@@ -14,6 +14,7 @@ import platform
 import shutil
 import statistics
 import subprocess
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -122,11 +123,12 @@ def classify_evidence(host_attestation: str, repository_clean: bool | None) -> s
 
 
 def run_once(condition: str, argv: list[str], index: int, phase: str,
-             output_dir: Path, prompt: str, expected: str | None, timeout_s: int) -> dict:
+             output_dir: Path, prompt: str, expected: str | None, timeout_s: int,
+             example_id: str = "primary", prompt_ref: str | None = None) -> dict:
     raw_dir = output_dir / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    stdout_path = raw_dir / f"{phase}-{condition}-{index:03d}.stdout.txt"
-    stderr_path = raw_dir / f"{phase}-{condition}-{index:03d}.stderr.txt"
+    stdout_path = raw_dir / f"{phase}-{condition}-{example_id}-{index:03d}.stdout.txt"
+    stderr_path = raw_dir / f"{phase}-{condition}-{example_id}-{index:03d}.stderr.txt"
     telemetry_before = gpu_telemetry()
     started = time.perf_counter()
     status = "ok"
@@ -151,14 +153,20 @@ def run_once(condition: str, argv: list[str], index: int, phase: str,
     telemetry_after = gpu_telemetry()
     stdout_path.write_text(stdout, encoding="utf-8")
     stderr_path.write_text(stderr, encoding="utf-8")
+    recorded_argv = list(argv)
+    if prompt_ref:
+        prompt_arg = recorded_argv.index("-f") + 1
+        recorded_argv[prompt_arg] = prompt_ref
     return {
-        "condition": condition, "phase": phase, "index": index,
+        "condition": condition, "phase": phase, "index": index, "example_id": example_id,
         "status": status, "returncode": returncode,
         "elapsed_s": round(elapsed, 6),
         "quality_check": (expected in stdout) if expected else None,
         "gpu_telemetry_before": telemetry_before,
         "gpu_telemetry_after": telemetry_after,
-        "argv": argv,
+        "argv": recorded_argv,
+        "prompt_materialization": "temporary file reconstructed from pinned corpus"
+        if prompt_ref else "source prompt file",
         "stdout_path": str(stdout_path.relative_to(output_dir)),
         "stderr_path": str(stderr_path.relative_to(output_dir)),
         "stdout_sha256": sha256_file(stdout_path),
@@ -170,8 +178,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-gguf", required=True, type=Path)
     parser.add_argument("--draft-gguf", required=True, type=Path)
-    parser.add_argument("--prompt-file", required=True, type=Path)
-    parser.add_argument("--expected-output", help="literal answer fragment for a basic quality check")
+    parser.add_argument("--prompt-file", type=Path,
+                        help="single-example prompt file; use with --expected-output")
+    parser.add_argument("--quality-corpus", type=Path,
+                        help="JSON object with schema_version and examples [{id,prompt,expected_output}]")
+    parser.add_argument("--expected-output", help="literal answer fragment for a single-example quality check")
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--host-kind", choices=("physical", "virtual", "unknown"), default="unknown",
                         help="physical is an operator attestation; default keeps evidence unclassified")
@@ -194,35 +205,106 @@ def main() -> int:
                                  ("timeout", args.timeout, 1)):
         if value < minimum:
             parser.error(f"--{name} must be >= {minimum}")
-    target, draft, prompt_path = (p.resolve() for p in (args.target_gguf, args.draft_gguf, args.prompt_file))
-    missing = [str(p) for p in (target, draft, prompt_path) if not p.is_file()]
+    if bool(args.prompt_file) == bool(args.quality_corpus):
+        parser.error("provide exactly one of --prompt-file or --quality-corpus")
+    if args.quality_corpus and args.expected_output:
+        parser.error("--expected-output is only valid with --prompt-file")
+    target, draft = (p.resolve() for p in (args.target_gguf, args.draft_gguf))
+    prompt_path = args.prompt_file.resolve() if args.prompt_file else None
+    corpus_path = args.quality_corpus.resolve() if args.quality_corpus else None
+    input_paths = [target, draft] + ([prompt_path] if prompt_path else []) + ([corpus_path] if corpus_path else [])
+    missing = [str(p) for p in input_paths if not p.is_file()]
     if missing:
         parser.error("input files do not exist: " + ", ".join(missing))
     baseline_bin, candidate_bin = shutil.which(args.llama_cli), shutil.which(args.llama_speculative)
     if not baseline_bin or not candidate_bin:
         parser.error("both llama-cli and llama-speculative binaries must be installed")
     code_provenance = repository_provenance(Path(__file__).resolve())
-    prompt = prompt_path.read_text(encoding="utf-8")
-    candidate_argv = [candidate_bin, "-m", str(target), "-md", str(draft),
-                      "--draft-max", str(args.draft_max), "--draft-p-min", str(args.draft_p_min),
-                      "-c", str(args.context), "-n", str(args.tokens), "-t", str(args.threads),
-                      "--cache-reuse", "256", "--temp", "0", "-f", str(prompt_path)]
-    baseline_argv = [baseline_bin, "-m", str(target), "-c", str(args.context),
-                     "-n", str(args.tokens), "-t", str(args.threads),
-                     "--cache-reuse", "256", "--temp", "0", "-f", str(prompt_path)]
+    if corpus_path:
+        try:
+            corpus_bytes = corpus_path.read_bytes()
+            corpus = json.loads(corpus_bytes)
+            if not isinstance(corpus, dict) or corpus.get("schema_version") != "signal-desk-quality-corpus-v1":
+                raise ValueError("unsupported or missing schema_version")
+            examples = corpus.get("examples")
+            if not isinstance(examples, list) or not examples:
+                raise ValueError("examples must be a non-empty list")
+            ids = set()
+            for example in examples:
+                if not isinstance(example, dict):
+                    raise ValueError("each example must be an object")
+                example_id = example.get("id")
+                if not isinstance(example_id, str) or not example_id or len(example_id) > 64 or any(
+                    char not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-"
+                    for char in example_id
+                ):
+                    raise ValueError("example id must be a unique filename-safe token (1-64 characters)")
+                if example_id in ids:
+                    raise ValueError(f"duplicate example id: {example_id}")
+                ids.add(example_id)
+                if not isinstance(example.get("prompt"), str) or not example["prompt"].strip():
+                    raise ValueError(f"{example_id}: prompt must be a non-empty string")
+                if not isinstance(example.get("expected_output"), str) or not example["expected_output"]:
+                    raise ValueError(f"{example_id}: expected_output must be a non-empty string")
+            workload_examples = examples
+            workload_sha256 = hashlib.sha256(corpus_bytes).hexdigest()
+            repository_root = code_provenance.get("repository_root")
+            if repository_root:
+                try:
+                    workload_location = str(corpus_path.relative_to(Path(repository_root)))
+                except ValueError:
+                    workload_location = str(corpus_path)
+            else:
+                workload_location = str(corpus_path)
+            workload_source = {"path": workload_location, "path_name": corpus_path.name,
+                               "sha256": workload_sha256,
+                               "schema_version": corpus["schema_version"]}
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+            parser.error(f"invalid --quality-corpus: {exc}")
+    else:
+        prompt = prompt_path.read_text(encoding="utf-8")
+        workload_examples = [{"id": "primary", "prompt": prompt,
+                              "expected_output": args.expected_output}]
+        workload_sha256 = sha256_file(prompt_path)
+        workload_source = {"path_name": prompt_path.name, "sha256": workload_sha256}
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
-    commands = {"baseline": baseline_argv, "speculative": candidate_argv}
+    def make_commands(prompt_file: Path) -> dict[str, list[str]]:
+        return {
+            "baseline": [baseline_bin, "-m", str(target), "-c", str(args.context),
+                         "-n", str(args.tokens), "-t", str(args.threads),
+                         "--cache-reuse", "256", "--temp", "0", "-f", str(prompt_file)],
+            "speculative": [candidate_bin, "-m", str(target), "-md", str(draft),
+                            "--draft-max", str(args.draft_max), "--draft-p-min", str(args.draft_p_min),
+                            "-c", str(args.context), "-n", str(args.tokens), "-t", str(args.threads),
+                            "--cache-reuse", "256", "--temp", "0", "-f", str(prompt_file)],
+        }
     runs = []
-    for i in range(args.warmups):
-        for condition in ("baseline", "speculative"):
-            runs.append(run_once(condition, commands[condition], i + 1, "warmup", output_dir,
-                                 prompt, args.expected_output, args.timeout))
-    for i in range(args.repeats):
-        order = ("baseline", "speculative") if i % 2 == 0 else ("speculative", "baseline")
-        for condition in order:
-            runs.append(run_once(condition, commands[condition], i + 1, "measured", output_dir,
-                                 prompt, args.expected_output, args.timeout))
+    with tempfile.TemporaryDirectory(prefix="signal-desk-prompts-") as prompt_temp:
+        prompt_temp = Path(prompt_temp)
+        for example in workload_examples:
+            prompt_file = prompt_path
+            if prompt_file is None:
+                prompt_file = prompt_temp / f"{example['id']}.txt"
+                prompt_file.write_text(example["prompt"], encoding="utf-8")
+            example["prompt_sha256"] = sha256_file(prompt_file)
+            example_commands = make_commands(prompt_file)
+            for i in range(args.warmups):
+                for condition in ("baseline", "speculative"):
+                    runs.append(run_once(condition, example_commands[condition], i + 1, "warmup", output_dir,
+                                         example["prompt"], example.get("expected_output"), args.timeout,
+                                         example_id=example["id"],
+                                         prompt_ref=f"<quality-corpus-example:{example['id']}>" if corpus_path else None))
+        for i in range(args.repeats):
+            order = ("baseline", "speculative") if i % 2 == 0 else ("speculative", "baseline")
+            for example in workload_examples:
+                prompt_file = prompt_path or prompt_temp / f"{example['id']}.txt"
+                example_commands = make_commands(prompt_file)
+                for condition in order:
+                    runs.append(run_once(condition, example_commands[condition], i + 1, "measured", output_dir,
+                                         example["prompt"], example.get("expected_output"), args.timeout,
+                                         example_id=example["id"],
+                                         prompt_ref=f"<quality-corpus-example:{example['id']}>" if corpus_path else None))
     binary_paths = {"llama_cli": Path(baseline_bin), "llama_speculative": Path(candidate_bin)}
     evidence_class = classify_evidence(args.host_kind, code_provenance["repository_clean"])
     manifest = {
@@ -250,18 +332,22 @@ def main() -> int:
             "draft": {"path_name": draft.name, "sha256": sha256_file(draft),
                       "bytes": draft.stat().st_size, "quantization": args.quantization},
         },
-        "workload": {"id": args.workload_id, "prompt_sha256": sha256_file(prompt_path),
-                     "prompt_bytes": prompt_path.stat().st_size,
+        "workload": {"id": args.workload_id, "source": workload_source,
+                     "example_count": len(workload_examples),
+                     "examples": [{"id": item["id"], "prompt_sha256": item["prompt_sha256"],
+                                   "expected_output_sha256": hashlib.sha256(item["expected_output"].encode()).hexdigest()
+                                   if item.get("expected_output") else None} for item in workload_examples],
                      "context": args.context, "max_output_tokens": args.tokens,
                      "threads": args.threads, "draft_max": args.draft_max,
                      "draft_p_min": args.draft_p_min,
-                     "expected_output_check": "literal_substring" if args.expected_output else "not_configured",
-                     "expected_output": args.expected_output},
+                     "expected_output_check": "literal_substring" if any(
+                         item.get("expected_output") for item in workload_examples
+                     ) else "not_configured"},
         "protocol": {"warmups_per_condition": args.warmups, "repeats_per_condition": args.repeats,
                      "timeout_seconds": args.timeout, "order": "alternating baseline-first/speculative-first"},
     }
     summary = {}
-    for condition in commands:
+    for condition in ("baseline", "speculative"):
         selected = [r for r in runs if r["condition"] == condition and r["phase"] == "measured"]
         successful = [r["elapsed_s"] for r in selected if r["status"] == "ok"]
         summary[condition] = {
@@ -269,6 +355,15 @@ def main() -> int:
             "failures": len(selected) - len(successful),
             "quality_passes": sum(r["quality_check"] is True for r in selected),
             "quality_failures": sum(r["quality_check"] is False for r in selected),
+            "example_count": len(workload_examples),
+            "quality_by_example": {
+                item["id"]: {
+                    "attempts": sum(r["example_id"] == item["id"] for r in selected),
+                    "passes": sum(r["example_id"] == item["id"] and r["quality_check"] is True for r in selected),
+                    "failures": sum(r["example_id"] == item["id"] and r["quality_check"] is False for r in selected),
+                }
+                for item in workload_examples
+            },
             "mean_elapsed_s": round(statistics.mean(successful), 6) if successful else None,
             "stdev_elapsed_s": round(statistics.stdev(successful), 6) if len(successful) > 1 else None,
             "all_elapsed_s": successful,
@@ -298,11 +393,12 @@ def main() -> int:
     print(json.dumps({"output_dir": str(output_dir), "evidence_class": manifest["evidence_class"],
                       "artifact_index": str(output_dir / "artifact-index.json"),
                       "summary": summary}, indent=2))
-    runs_complete = all(v["successes"] == args.repeats for v in summary.values())
-    quality_complete = (
-        not args.expected_output
-        or all(v["quality_passes"] == args.repeats for v in summary.values())
-    )
+    expected_runs_per_condition = args.repeats * len(workload_examples)
+    runs_complete = all(v["successes"] == expected_runs_per_condition for v in summary.values())
+    quality_complete = all(
+        run["quality_check"] is True
+        for run in runs if run["phase"] == "measured"
+    ) if any(item.get("expected_output") for item in workload_examples) else True
     return 0 if runs_complete and quality_complete else 1
 
 

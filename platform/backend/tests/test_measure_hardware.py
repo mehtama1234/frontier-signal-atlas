@@ -81,3 +81,60 @@ def test_hardware_classification_requires_clean_revision_pinned_code():
     assert classify("physical", False) == "unknown"
     assert classify("physical", None) == "unknown"
     assert classify("virtual", True) == "unknown"
+
+
+def test_hardware_harness_runs_paired_quality_corpus(tmp_path, monkeypatch):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for name in ("llama-cli", "llama-speculative"):
+        binary = bin_dir / name
+        binary.write_text(
+            "#!/usr/bin/env python3\n"
+            "import sys\n"
+            "print('fixture llama.cpp') if '--version' in sys.argv else print('answer alpha beta')\n",
+            encoding="utf-8",
+        )
+        binary.chmod(0o755)
+    target, draft = tmp_path / "target.gguf", tmp_path / "draft.gguf"
+    target.write_bytes(b"target")
+    draft.write_bytes(b"draft")
+    corpus = tmp_path / "corpus.json"
+    corpus.write_text(json.dumps({
+        "schema_version": "signal-desk-quality-corpus-v1",
+        "examples": [
+            {"id": "alpha", "prompt": "ask alpha", "expected_output": "alpha"},
+            {"id": "beta", "prompt": "ask beta", "expected_output": "beta"},
+        ],
+    }), encoding="utf-8")
+    output = tmp_path / "output"
+    monkeypatch.setenv("PATH", f"{bin_dir}:{os.environ['PATH']}")
+    monkeypatch.setattr(sys, "argv", [
+        str(SCRIPT), "--target-gguf", str(target), "--draft-gguf", str(draft),
+        "--quality-corpus", str(corpus), "--output-dir", str(output),
+        "--warmups", "0", "--repeats", "1",
+    ])
+    module = _module()
+    monkeypatch.setattr(module, "gpu_telemetry", lambda: {"status": "unavailable", "devices": []})
+
+    assert module.main() == 0
+    manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+    measurements = json.loads((output / "measurements.json").read_text(encoding="utf-8"))
+    assert manifest["workload"]["example_count"] == 2
+    assert len(manifest["workload"]["source"]["sha256"]) == 64
+    assert len(measurements["runs"]) == 4
+    assert {r["example_id"] for r in measurements["runs"]} == {"alpha", "beta"}
+    assert all(r["quality_check"] is True for r in measurements["runs"])
+    assert all(len(r["stdout_sha256"]) == 64 for r in measurements["runs"])
+    assert all("<quality-corpus-example:" in r["argv"][-1] for r in measurements["runs"])
+
+    corpus_data = json.loads(corpus.read_text(encoding="utf-8"))
+    corpus_data["examples"][1]["expected_output"] = "required phrase that is absent"
+    corpus.write_text(json.dumps(corpus_data), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", [
+        str(SCRIPT), "--target-gguf", str(target), "--draft-gguf", str(draft),
+        "--quality-corpus", str(corpus), "--output-dir", str(tmp_path / "failed-output"),
+        "--warmups", "0", "--repeats", "1",
+    ])
+    assert module.main() == 1
+    failed = json.loads((tmp_path / "failed-output" / "measurements.json").read_text(encoding="utf-8"))
+    assert all(run["quality_check"] is False for run in failed["runs"] if run["example_id"] == "beta")
