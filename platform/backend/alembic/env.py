@@ -13,7 +13,7 @@ config = context.config
 if not config.attributes.get("signal_desk_override_url"):
     config.set_main_option("sqlalchemy.url", settings.database_url.replace("%", "%%").replace("postgresql://", "postgresql+psycopg://", 1))
 if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 target_metadata = Base.metadata
 

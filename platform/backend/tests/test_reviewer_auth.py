@@ -1,4 +1,6 @@
 import json
+import logging
+from io import StringIO
 
 import pytest
 from fastapi import HTTPException
@@ -88,3 +90,30 @@ def test_signed_webhook_and_operator_cancel_keep_their_own_authentication(client
     cancel = client.post("/api/v1/departments/runs/missing/cancel")
     assert cancel.status_code == 503
     assert cancel.json()["detail"] == "AgentOS operator cancellation is not configured"
+
+
+def test_api_mutation_logs_request_id_actor_and_status_without_token(client):
+    from app import main
+
+    secret = "this-token-value-must-never-appear-in-logs"
+    stream = StringIO()
+    handler = logging.StreamHandler(stream)
+    main.api_logger.addHandler(handler)
+    try:
+        response = client.post(
+            "/api/v1/labs/missing-repo/missing-lab/run",
+            headers={"Authorization": f"Bearer {secret}"},
+        )
+    finally:
+        main.api_logger.removeHandler(handler)
+    assert response.status_code == 404
+    request_id = response.headers["X-Request-ID"]
+    assert len(request_id) == 36
+    log_message = stream.getvalue().strip()
+    assert log_message
+    entry = json.loads(log_message)
+    assert entry["request_id"] == request_id
+    assert entry["actor"] == "local-development-reviewer"
+    assert entry["route"] == "/labs/{repo_id}/{lab_id}/run"
+    assert entry["status"] == 404
+    assert secret not in log_message

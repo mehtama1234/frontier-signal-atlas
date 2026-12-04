@@ -1,6 +1,10 @@
 import asyncio
+import json
+import logging
 import re
+import time
 from contextlib import asynccontextmanager
+from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -34,6 +38,8 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Signal-Desk Studio", lifespan=lifespan)
+api_logger = logging.getLogger("signal_desk.api")
+api_logger.setLevel(logging.INFO)
 
 
 @app.middleware("http")
@@ -43,20 +49,49 @@ async def authenticate_api_mutations(request: Request, call_next):
     GitHub workflow delivery authenticates with its own HMAC signature, while
     AgentOS cancellation validates its separate operator credential.
     """
-    if request.url.path.startswith("/api/v1/") and request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+    is_api = request.url.path.startswith("/api/v1/")
+    request_id = str(uuid4())
+    request.state.request_id = request_id
+    actor = "anonymous"
+    started = time.perf_counter()
+    response = None
+    if is_api and request.method in {"POST", "PUT", "PATCH", "DELETE"}:
         path = request.url.path
         is_github_webhook = path == "/api/v1/atlas/webhooks/github/workflow-run"
         is_operator_cancel = bool(re.fullmatch(r"/api/v1/departments/runs/[^/]+/cancel", path))
-        if not (is_github_webhook or is_operator_cancel):
+        if is_github_webhook:
+            actor = "github_workflow"
+        elif is_operator_cancel:
+            actor = "agentos_operator"
+        else:
             try:
-                request.state.reviewer_id = authenticated_reviewer(request.headers.get("authorization"))
+                actor = authenticated_reviewer(request.headers.get("authorization"))
+                request.state.reviewer_id = actor
             except HTTPException as exc:
-                return JSONResponse(
+                actor = "unauthenticated"
+                response = JSONResponse(
                     status_code=exc.status_code,
                     content={"detail": exc.detail},
                     headers=exc.headers,
                 )
-    return await call_next(request)
+    if response is None:
+        response = await call_next(request)
+    if is_api:
+        response.headers["X-Request-ID"] = request_id
+        if request.method in {"POST", "PUT", "PATCH", "DELETE"} or response.status_code >= 500:
+            route = request.scope.get("route")
+            route_path = getattr(route, "path", request.url.path)
+            entry = {
+                "event": "api_request",
+                "request_id": request_id,
+                "method": request.method,
+                "route": route_path,
+                "status": response.status_code,
+                "duration_ms": round((time.perf_counter() - started) * 1000, 3),
+                "actor": actor,
+            }
+            api_logger.info(json.dumps(entry, separators=(",", ":"), sort_keys=True))
+    return response
 
 
 for module in (health, atlas, labs, agents, fabric, decisions, outcomes, blind_review, reviewer):

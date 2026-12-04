@@ -66,6 +66,11 @@ demos and ephemeral E2E servers. The Studio shell accepts the token in memory
 and calls `GET /api/v1/reviewer/identity` to validate it; a page reload clears
 the token. External identity-provider integration is not included.
 
+Handled API responses include an `X-Request-ID`. Mutations and server errors emit
+structured `api_request` logs with the request ID, route, status, duration, and
+actor label; request bodies and credentials are excluded. Configure protected
+log collection and retention in the deployment environment.
+
 ## Durable AgentOS execution
 
 Run launches persist a hash-checked execution context and queue row in
