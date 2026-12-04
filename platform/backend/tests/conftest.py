@@ -12,6 +12,7 @@ from app.db.session import ROOT, session
 from app.routers import agents
 from app.services import agent_dag
 from app.services.reviewer_auth import authenticated_reviewer
+from app.config import settings
 
 
 @pytest.fixture(scope="session")
@@ -40,6 +41,7 @@ def client(tmp_path, monkeypatch, seeded_db):
 
     main.app.dependency_overrides[session] = local
     main.app.dependency_overrides[authenticated_reviewer] = lambda: "ci-reviewer"
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", True)
     monkeypatch.setattr(main, "engine", engine)
     monkeypatch.setattr(main, "Session", maker)
     monkeypatch.setattr(agents, "Session", maker)

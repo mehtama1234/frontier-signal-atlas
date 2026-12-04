@@ -59,3 +59,32 @@ def test_studio_reviewer_identity_validates_real_bearer_token(client, monkeypatc
     response = client.get("/api/v1/reviewer/identity", headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 200
     assert response.json() == {"reviewer_id": "reviewer.alice"}
+
+
+def test_all_api_mutations_require_a_reviewer_credential(client, monkeypatch):
+    token = "operator-token-for-protected-api-write-check"
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "reviewer_tokens_json", json.dumps({"operator.alice": token}))
+    path = "/api/v1/labs/missing-repo/missing-lab/run"
+
+    missing = client.post(path)
+    assert missing.status_code == 401
+    accepted = client.post(path, headers={"Authorization": f"Bearer {token}"})
+    assert accepted.status_code == 404
+
+
+def test_signed_webhook_and_operator_cancel_keep_their_own_authentication(client, monkeypatch):
+    from app.routers.agents import settings as agent_settings
+    from app.routers.atlas import settings as atlas_settings
+
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "reviewer_tokens_json", None)
+    monkeypatch.setattr(agent_settings, "agentos_operator_token", None)
+    monkeypatch.setattr(atlas_settings, "github_webhook_secret", None)
+
+    webhook = client.post("/api/v1/atlas/webhooks/github/workflow-run", json={})
+    assert webhook.status_code == 503
+    assert webhook.json()["detail"] == "GitHub webhook ingestion is not configured"
+    cancel = client.post("/api/v1/departments/runs/missing/cancel")
+    assert cancel.status_code == 503
+    assert cancel.json()["detail"] == "AgentOS operator cancellation is not configured"

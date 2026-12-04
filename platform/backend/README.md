@@ -55,8 +55,9 @@ trusted network or behind authenticated ingress as described in
 
 ## Reviewer credentials
 
-Human review writes and AgentOS gate approvals require a bearer credential by
-default. Configure `REVIEWER_TOKENS_JSON` as a JSON object mapping stable
+All API mutations require a bearer credential by default, except signed GitHub
+workflow delivery and AgentOS cancellation, which use their own credentials.
+Configure `REVIEWER_TOKENS_JSON` as a JSON object mapping stable
 reviewer IDs to unique random tokens of at least 32 characters. The API stores
 the mapped ID in its review/audit record, not the token; body-supplied reviewer
 labels are ignored for attribution. Missing configuration fails closed. The
