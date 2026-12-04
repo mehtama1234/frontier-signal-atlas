@@ -16,6 +16,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from sqlalchemy import select
 
 from ..db.models import (
+    AgentRunCancellationRecord,
     DepartmentRun,
     LabDefinition,
     PlatformContractRecord,
@@ -575,12 +576,39 @@ def _emit_flywheel_alert(db, r, n, reason):
     db.commit()
 
 
+class AgentRunCancelled(Exception):
+    pass
+
+
+def _apply_cancellation_if_requested(db, run: DepartmentRun) -> bool:
+    if run is None:
+        return False
+    request = db.get(AgentRunCancellationRecord, run.id)
+    if request is None:
+        return False
+    if not any(item.get("event_type") == "run_cancelled" for item in (run.events or [])):
+        run.status = "aborted"
+        run.events = [
+            *(run.events or []),
+            {
+                "event_type": "run_cancelled",
+                "request_record_id": f"agentos:cancel:{run.id}",
+                "requested_at": request.requested_at,
+                "cancellation_mode": "cooperative_between_steps_and_provider_calls",
+            },
+        ]
+        db.commit()
+    return True
+
+
 def advance(
     id, inject=None, source_text=None, router_mode="local_replay", input_contract=None,
     max_verifier_steps=None,
 ):
     with Session() as db:
         r = db.get(DepartmentRun, id)
+        if _apply_cancellation_if_requested(db, r):
+            return
         is_plan_review = r.blueprint_id == "roofline-plan-review"
         if is_plan_review and max_verifier_steps is None:
             budget_event = next((e for e in (r.events or []) if e.get("event_type") == "budget_configured"), {})
@@ -635,6 +663,8 @@ def advance(
 
         def record_provider_call_attempt():
             nonlocal provider_calls_used
+            if _apply_cancellation_if_requested(db, r):
+                raise AgentRunCancelled("Agent run cancellation requested before provider call")
             if provider_budget is None or provider_calls_used >= provider_budget:
                 raise ProviderCallBudgetExceeded(
                     "per-run provider-call budget exhausted",
@@ -704,6 +734,8 @@ def advance(
             if entry.get("status") == "verifying" and entry.get("node_id") in verifier_step_nodes
         )
         for n in nodes(db, id):
+            if _apply_cancellation_if_requested(db, r):
+                return
             if n.status == "passed":
                 prior = n.output_json
                 continue
@@ -725,6 +757,8 @@ def advance(
                 event(db, r, n, "verifying", "Awaiting meaning review")
                 return
             while True:
+                if _apply_cancellation_if_requested(db, r):
+                    return
                 if is_plan_review and verifier_steps_used >= max_verifier_steps:
                     r.status = "halted"
                     event(db, r, n, "escalated", "Verifier-step budget exhausted before retry")
@@ -752,6 +786,8 @@ def advance(
                         )
                     else:
                         output = produce(db, n.role, prior)
+                    if _apply_cancellation_if_requested(db, r):
+                        return
                     if not isinstance(output, dict) or not output:
                         raise ValueError("Expected a populated artifact")
                     if is_plan_review and time.monotonic() - advance_started >= 10:
@@ -788,6 +824,8 @@ def advance(
                         **fabric_metrics,
                     )
                     break
+                except AgentRunCancelled:
+                    return
                 except ProviderCallAuditError as exc:
                     if not external_provider_mode:
                         raise
@@ -822,6 +860,8 @@ def advance(
                         return
                     n.retries += 1
                     event(db, r, n, "retrying", str(exc))
+        if _apply_cancellation_if_requested(db, r):
+            return
         r.status = "completed"
         if is_plan_review:
             _record_plan_review_contracts(db, r, nodes(db, id))

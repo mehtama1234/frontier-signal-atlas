@@ -453,6 +453,49 @@ def test_external_provider_run_halts_when_operator_budget_is_exhausted(client, m
     assert "budget exhausted" in run["nodes"][1]["gate_log"].lower()
 
 
+def test_agent_run_cancellation_is_authenticated_durable_and_cooperative(client, monkeypatch):
+    from app.config import settings
+    from app.db.models import AgentRunCancellationRecord, DepartmentRun
+    from app.routers import agents as agents_router
+    from app.services import agent_dag
+
+    monkeypatch.setattr(settings, "agentos_operator_token", None)
+    unavailable = client.post("/api/v1/departments/runs/example/cancel")
+    assert unavailable.status_code == 503
+
+    monkeypatch.setattr(settings, "agentos_operator_token", "operator-test-token")
+    monkeypatch.setattr(agents_router, "advance", lambda *_args, **_kwargs: None)
+    launched = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml",
+        "router_mode": "local_replay",
+    })
+    assert launched.status_code == 201
+    run_id = launched.json()["id"]
+    endpoint = f"/api/v1/departments/runs/{run_id}/cancel"
+    assert client.post(endpoint, headers={"Authorization": "Bearer invalid"}).status_code == 401
+
+    requested = client.post(endpoint, headers={"Authorization": "Bearer operator-test-token"})
+    assert requested.status_code == 202
+    assert requested.json()["cancel_requested"] is True
+    assert requested.json()["duplicate"] is False
+    assert client.get(f"/api/v1/departments/runs/{run_id}").json()["cancellation_requested"] is True
+
+    repeated = client.post(endpoint, headers={"Authorization": "Bearer operator-test-token"})
+    assert repeated.status_code == 202 and repeated.json()["duplicate"] is True
+    with client.sessions() as db:
+        assert db.get(AgentRunCancellationRecord, run_id) is not None
+
+    agent_dag.advance(run_id)
+    detail = client.get(f"/api/v1/departments/runs/{run_id}").json()
+    assert detail["status"] == "aborted"
+    assert detail["events"][-1]["event_type"] == "run_cancelled"
+    with client.sessions() as db:
+        assert db.get(DepartmentRun, run_id).status == "aborted"
+    telemetry = client.get("/api/v1/departments/telemetry").json()
+    assert telemetry["aborted_runs"] == 1
+    assert telemetry["cancellation_requests"] == 1
+
+
 def test_platform_contract_read_detects_tampering(client):
     launched = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "roofline-plan-review", "input_contract": _roofline_plan_input(),

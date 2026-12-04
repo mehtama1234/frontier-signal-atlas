@@ -2,7 +2,7 @@ import pytest
 from alembic import command
 from sqlalchemy import create_engine, inspect, text
 
-from app.db.migrations import NEW_TABLES, _config, stamp_existing_baseline, upgrade_database
+from app.db.migrations import MIGRATED_TABLES, NEW_TABLES, _config, stamp_existing_baseline, upgrade_database
 from app.db.models import Base
 
 
@@ -19,7 +19,7 @@ def test_fresh_database_upgrade_is_complete_and_idempotent(tmp_path):
         assert "alembic_version" in tables
         assert NEW_TABLES <= tables
         assert set(Base.metadata.tables) <= tables
-        with pytest.raises(RuntimeError, match="append-only"):
+        with pytest.raises(RuntimeError, match="append-only|audit records"):
             command.downgrade(_config(engine), "base")
         assert NEW_TABLES <= set(inspect(engine).get_table_names())
     finally:
@@ -28,7 +28,7 @@ def test_fresh_database_upgrade_is_complete_and_idempotent(tmp_path):
 
 def test_existing_baseline_is_verified_stamped_and_upgraded_without_losing_rows(tmp_path):
     engine = _engine(tmp_path / "existing.db")
-    baseline_tables = [table for name, table in Base.metadata.tables.items() if name not in NEW_TABLES]
+    baseline_tables = [table for name, table in Base.metadata.tables.items() if name not in MIGRATED_TABLES]
     try:
         Base.metadata.create_all(engine, tables=baseline_tables)
         with engine.begin() as connection:

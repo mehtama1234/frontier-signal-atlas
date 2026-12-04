@@ -1,20 +1,24 @@
 import asyncio
 import hashlib
+import hmac
 import json
 from datetime import datetime, timezone
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from sqlalchemy import select, update
+from sqlalchemy.exc import IntegrityError
 from sse_starlette.sse import EventSourceResponse
 
 from ..db.models import (
+    AgentRunCancellationRecord,
     DepartmentRun,
     PlatformContractRecord,
     ProviderCallAttemptRecord,
     ProviderCallResultRecord,
     WorkNodeRecord,
 )
+from ..config import settings
 from ..db.session import Session, session
 from ..schemas.agents import Launch
 from ..services.agent_dag import (
@@ -317,6 +321,7 @@ def telemetry(db=Depends(session)):
     watchlist_audits = []
     provider_attempt_records = list(db.scalars(select(ProviderCallAttemptRecord)))
     provider_result_records = list(db.scalars(select(ProviderCallResultRecord)))
+    cancellation_requests = list(db.scalars(select(AgentRunCancellationRecord)))
     for r in runs:
         events = r.events or []
         total_fabric_ms_saved += sum(
@@ -335,6 +340,8 @@ def telemetry(db=Depends(session)):
         "runs_count": len(runs),
         "completed_runs": sum(1 for r in runs if r.status == "completed"),
         "halted_runs": sum(1 for r in runs if r.status == "halted"),
+        "aborted_runs": sum(1 for r in runs if r.status == "aborted"),
+        "cancellation_requests": len(cancellation_requests),
         "total_tokens_used": total_tokens_used,
         "total_tokens_saved": total_tokens_saved,
         "total_fabric_ms_saved": round(total_fabric_ms_saved, 2),
@@ -352,6 +359,7 @@ def detail(id: str, db=Depends(session)):
     r = db.get(DepartmentRun, id)
     if not r:
         raise HTTPException(404, "Unknown run")
+    cancellation = db.get(AgentRunCancellationRecord, id)
     events = r.events or []
     fabric_ms_saved = round(
         sum(
@@ -379,8 +387,51 @@ def detail(id: str, db=Depends(session)):
         "flywheel_alerts": flywheel_alerts,
         "watchlist_audits": watchlist_audits,
         "events": events,
+        "cancellation_requested": cancellation is not None,
+        "cancellation_requested_at": cancellation.requested_at if cancellation else None,
         "platform_contracts": contract_payloads,
         "nodes": [record(n) for n in nodes(db, id)],
+    }
+
+
+@router.post("/runs/{id}/cancel", status_code=202)
+def request_run_cancellation(id: str, request: Request, db=Depends(session)):
+    configured_token = settings.agentos_operator_token
+    if not configured_token:
+        raise HTTPException(503, "AgentOS operator cancellation is not configured")
+    authorization = request.headers.get("authorization", "")
+    scheme, _, supplied_token = authorization.partition(" ")
+    if scheme.lower() != "bearer" or not hmac.compare_digest(supplied_token, configured_token):
+        raise HTTPException(401, "Valid operator bearer token required")
+    run = db.get(DepartmentRun, id)
+    if run is None:
+        raise HTTPException(404, "Unknown run")
+    existing = db.get(AgentRunCancellationRecord, id)
+    if existing is not None:
+        return {
+            "cancel_requested": True,
+            "duplicate": True,
+            "requested_at": existing.requested_at,
+        }
+    if run.status != "running":
+        raise HTTPException(409, f"Run is {run.status}; only running jobs can be cancelled")
+    cancellation = AgentRunCancellationRecord(run_id=id)
+    duplicate = False
+    db.add(cancellation)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        existing = db.get(AgentRunCancellationRecord, id)
+        if existing is None:
+            raise HTTPException(409, "Concurrent cancellation request conflict")
+        cancellation = existing
+        duplicate = True
+    return {
+        "cancel_requested": True,
+        "duplicate": duplicate,
+        "requested_at": cancellation.requested_at,
+        "cancellation_mode": "cooperative_between_steps_and_provider_calls",
     }
 
 

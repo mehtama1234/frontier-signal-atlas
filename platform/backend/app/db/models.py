@@ -114,6 +114,23 @@ class DepartmentRun(Base):
     events: Mapped[list] = mapped_column(JSON, default=list)
 
 
+class AgentRunCancellationRecord(Base):
+    """Durable, insert-only cooperative cancellation signal for an AgentOS run."""
+    __tablename__ = "agent_run_cancellation_requests"
+    run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), primary_key=True)
+    requested_at: Mapped[str] = mapped_column(default=lambda: datetime.now(timezone.utc).isoformat())
+
+
+@event.listens_for(AgentRunCancellationRecord, "before_update")
+def _reject_agent_run_cancellation_update(_mapper, _connection, _target):
+    raise ValueError("Agent run cancellation requests are append-only")
+
+
+@event.listens_for(AgentRunCancellationRecord, "before_delete")
+def _reject_agent_run_cancellation_delete(_mapper, _connection, _target):
+    raise ValueError("Agent run cancellation requests are append-only")
+
+
 class PlatformContractRecord(Base):
     """Insert-only versioned contract artifact emitted by an AgentOS run."""
     __tablename__ = "platform_contract_records"

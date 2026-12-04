@@ -41,3 +41,14 @@ accepts only completed pull-request runs from that repository and associates
 them with a publication only when the PR URL, proposal snapshot, and published
 commit SHA match. Without the secret, the endpoint returns 503. Manual publisher
 reports remain labeled operator-reported and are not upgraded to verified CI.
+
+## AgentOS cancellation
+
+Set `AGENTOS_OPERATOR_TOKEN` to enable the bearer-authenticated
+`POST /api/v1/departments/runs/{id}/cancel` endpoint. Requests are persisted by
+revision `0003_agent_run_cancellation` and are idempotent. The worker observes
+them between DAG steps and before provider calls; a provider request already in
+flight is bounded by its request timeout. The shared token is an operator
+secret, not individual identity or role-based access control. Keep the API on a
+trusted network or behind authenticated ingress as described in
+`platform/SECURITY-OPERATIONS.md`.

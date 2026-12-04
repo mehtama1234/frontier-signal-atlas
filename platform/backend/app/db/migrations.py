@@ -15,6 +15,7 @@ BACKEND_ROOT = Path(__file__).resolve().parents[2]
 ALEMBIC_CONFIG = BACKEND_ROOT / "alembic.ini"
 BASELINE_REVISION = "52064225bfd4"
 NEW_TABLES = {"provider_call_attempts", "provider_call_results"}
+MIGRATED_TABLES = NEW_TABLES | {"agent_run_cancellation_requests"}
 
 
 def _config(engine: Engine) -> Config:
@@ -44,7 +45,7 @@ def stamp_existing_baseline(engine: Engine) -> None:
     """Adopt only a database whose tables and columns match the frozen baseline."""
     inspector = inspect(engine)
     tables = set(inspector.get_table_names()) - {"alembic_version"}
-    expected_tables = set(Base.metadata.tables) - NEW_TABLES
+    expected_tables = set(Base.metadata.tables) - MIGRATED_TABLES
     if tables != expected_tables:
         missing = sorted(expected_tables - tables)
         extra = sorted(tables - expected_tables)

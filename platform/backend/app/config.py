@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./signal_desk.db"
     github_webhook_secret: str | None = None
     github_webhook_repository: str = "mehtama1234/frontier-signal-atlas"
+    agentos_operator_token: str | None = None
     repos_root: Path = next(
         (
             parent.parent
