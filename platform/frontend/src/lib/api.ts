@@ -1,6 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 export const base = "/api/v1";
+let reviewerToken = "";
+export function setReviewerToken(token: string) {
+  reviewerToken = token.trim();
+}
+export function clearReviewerToken() {
+  reviewerToken = "";
+}
 export async function request<T>(
   path: string,
   method = "GET",
@@ -10,7 +17,10 @@ export async function request<T>(
   const r = await fetch(base + path, {
     method,
     signal,
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(reviewerToken ? { Authorization: `Bearer ${reviewerToken}` } : {}),
+    },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (!r.ok) throw Error((await r.text()).slice(0, 350));

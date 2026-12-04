@@ -8,7 +8,7 @@ from .db.models import RepoSource
 from .db.migrations import upgrade_database
 from .db.seed_from_repos import seed_all
 from .db.session import ROOT, Session, engine
-from .routers import agents, atlas, blind_review, decisions, fabric, health, labs, outcomes
+from .routers import agents, atlas, blind_review, decisions, fabric, health, labs, outcomes, reviewer
 from .services.agent_jobs import quarantine_untracked_running_runs, recovery_worker
 
 
@@ -31,5 +31,5 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Signal-Desk Studio", lifespan=lifespan)
-for module in (health, atlas, labs, agents, fabric, decisions, outcomes, blind_review):
+for module in (health, atlas, labs, agents, fabric, decisions, outcomes, blind_review, reviewer):
     app.include_router(module.router, prefix="/api/v1")

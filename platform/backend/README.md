@@ -61,8 +61,9 @@ reviewer IDs to unique random tokens of at least 32 characters. The API stores
 the mapped ID in its review/audit record, not the token; body-supplied reviewer
 labels are ignored for attribution. Missing configuration fails closed. The
 `ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS` switch is only for isolated local
-demos and ephemeral E2E servers. No browser login/token-entry flow or external
-identity-provider integration is included yet.
+demos and ephemeral E2E servers. The Studio shell accepts the token in memory
+and calls `GET /api/v1/reviewer/identity` to validate it; a page reload clears
+the token. External identity-provider integration is not included.
 
 ## Durable AgentOS execution
 

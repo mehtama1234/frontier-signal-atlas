@@ -41,3 +41,21 @@ def test_consequential_review_route_fails_closed_without_auth_config(client, mon
     monkeypatch.setattr(settings, "reviewer_tokens_json", None)
     response = client.post("/api/v1/atlas/reviews", json={})
     assert response.status_code == 503
+
+
+def test_studio_reviewer_identity_endpoint_returns_mapped_id(client):
+    response = client.get("/api/v1/reviewer/identity")
+    assert response.status_code == 200
+    assert response.json() == {"reviewer_id": "ci-reviewer"}
+
+
+def test_studio_reviewer_identity_validates_real_bearer_token(client, monkeypatch):
+    from app.services.reviewer_auth import authenticated_reviewer as dependency
+
+    token = "a-real-test-reviewer-token-that-is-long-enough"
+    client.app.dependency_overrides.pop(dependency, None)
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "reviewer_tokens_json", json.dumps({"reviewer.alice": token}))
+    response = client.get("/api/v1/reviewer/identity", headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code == 200
+    assert response.json() == {"reviewer_id": "reviewer.alice"}
