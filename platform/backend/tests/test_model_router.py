@@ -135,6 +135,40 @@ def test_model_router_stops_when_escalation_would_exceed_provider_call_budget():
     assert len(captured) == 1
 
 
+def test_model_router_propagates_per_run_budget_exhaustion_without_fallback():
+    captured = []
+    provider_calls = 0
+
+    def enforce_run_budget():
+        nonlocal provider_calls
+        if provider_calls >= 1:
+            raise ProviderCallBudgetExceeded("per-run provider-call budget exhausted")
+        provider_calls += 1
+
+    def fake_post(url, json=None, headers=None, timeout=None):
+        captured.append(url)
+        return SimpleNamespace(
+            raise_for_status=lambda: None,
+            json=lambda: {"choices": [{"message": {"content": "S1"}}]},
+        )
+
+    router = ModelRouter(openai_base_url="https://mock.local/v1", timeout_s=1)
+    try:
+        router.route_extraction(
+            question="Which sentence explains the verified model cascade?",
+            packet_lines={"S1": "Unrelated placeholder.", "S2": "The verified model cascade routes weak drafts to a larger model."},
+            mode="openai_compat",
+            http_post=fake_post,
+            before_provider_call=enforce_run_budget,
+        )
+    except ProviderCallBudgetExceeded as exc:
+        assert "per-run" in str(exc)
+    else:
+        raise AssertionError("ModelRouter swallowed per-run budget exhaustion as a provider fallback")
+    assert provider_calls == 1
+    assert len(captured) == 1
+
+
 def test_research_paper_to_mml_live_source_text_halts_at_meaning_review(client):
     path = "/api/v1/departments/runs"
     live_text = (

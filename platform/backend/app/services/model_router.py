@@ -56,12 +56,17 @@ SMALL_CPU_S = 0.42
 LARGE_CPU_S = 1.85
 SUPPORTED_MODES = ("local_replay", "llamacpp_http", "openai_compat")
 MAX_PROVIDER_CALLS_PER_EXTRACTION = 2
+MAX_PROVIDER_CALLS_PER_RUN = 4
 MAX_EXTERNAL_PROMPT_CHARS = 32 * 1024
 EXTRACTION_QUESTION = "What is the primary technical finding, mechanism, or limit?"
 
 
 class ProviderCallBudgetExceeded(RuntimeError):
     """Raised when verification would require a provider call beyond the cap."""
+
+    def __init__(self, message: str, *, provider_calls: int = 0) -> None:
+        super().__init__(message)
+        self.provider_calls = provider_calls
 
 
 def content_tokens(text: str) -> set[str]:
@@ -214,6 +219,8 @@ class ModelRouter:
             data = resp.json() if hasattr(resp, "json") else resp
             text = data.get("content") or data.get("text") or ""
             return str(text).strip() or None
+        except ProviderCallBudgetExceeded:
+            raise
         except Exception:
             return None
 
@@ -251,6 +258,8 @@ class ModelRouter:
             msg = choices[0].get("message") or {}
             text = msg.get("content") or choices[0].get("text") or ""
             return str(text).strip() or None
+        except ProviderCallBudgetExceeded:
+            raise
         except Exception:
             return None
 
@@ -303,6 +312,7 @@ class ModelRouter:
         large_response: str | None = None,
         http_post: Callable[..., Any] | None = None,
         max_provider_calls: int = MAX_PROVIDER_CALLS_PER_EXTRACTION,
+        before_provider_call: Callable[[], None] | None = None,
     ) -> dict[str, Any]:
         if mode not in SUPPORTED_MODES:
             raise ValueError(f"Unsupported router mode: {mode}")
@@ -320,7 +330,9 @@ class ModelRouter:
             nonlocal provider_calls, budget_exhausted
             if provider_calls >= max_provider_calls:
                 budget_exhausted = True
-                raise ProviderCallBudgetExceeded("provider-call budget exhausted")
+                raise ProviderCallBudgetExceeded("provider-call budget exhausted", provider_calls=provider_calls)
+            if before_provider_call is not None:
+                before_provider_call()
             provider_calls += 1
             return post(*args, **kwargs)
 

@@ -19,6 +19,7 @@ from ..services.atlas_service import record
 from ..services.model_router import (
     EXTRACTION_QUESTION,
     MAX_EXTERNAL_PROMPT_CHARS,
+    MAX_PROVIDER_CALLS_PER_RUN,
     SUPPORTED_MODES,
     prompt_char_count,
 )
@@ -58,6 +59,8 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
     if w.router_mode not in SUPPORTED_MODES:
         raise HTTPException(422, "Invalid router_mode")
     external_provider_mode = w.router_mode in {"llamacpp_http", "openai_compat"}
+    if w.max_provider_calls_per_run is not None and not external_provider_mode:
+        raise HTTPException(422, "max_provider_calls_per_run only applies to external provider runs")
     if external_provider_mode:
         if w.blueprint_id != "research-paper-to-mml" or not w.source_text:
             raise HTTPException(422, "External model routing requires explicit source_text on research-paper-to-mml")
@@ -68,6 +71,7 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
         if prompt_char_count(EXTRACTION_QUESTION, packet_lines) > MAX_EXTERNAL_PROMPT_CHARS:
             raise HTTPException(413, f"External model prompt exceeds the {MAX_EXTERNAL_PROMPT_CHARS}-character budget")
     max_verifier_steps = None
+    max_provider_calls_per_run = None
     if w.blueprint_id == "roofline-plan-review":
         if w.router_mode != "local_replay":
             raise HTTPException(422, "roofline-plan-review only uses local deterministic verifiers")
@@ -97,16 +101,16 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             "budget_mode": "deterministic_local_verifiers",
         }]
     elif external_provider_mode:
+        max_provider_calls_per_run = w.max_provider_calls_per_run or MAX_PROVIDER_CALLS_PER_RUN
         run.events = [{
             "event_type": "budget_configured",
             "budget": {
                 "max_source_bytes": MAX_EXTERNAL_SOURCE_BYTES,
                 "max_prompt_chars": MAX_EXTERNAL_PROMPT_CHARS,
                 "max_provider_calls_per_extraction_attempt": 2,
-                "max_provider_calls_per_run": 4,
-                "provider_attempts": 2,
-                "max_provider_timeout_seconds": 10,
-                "max_provider_wall_seconds_per_run": 40,
+                "max_provider_calls_per_run": max_provider_calls_per_run,
+                "max_extraction_attempts_per_run": 2,
+                "provider_request_timeout_seconds": 10,
                 "external_writes": 0,
             },
             "budget_mode": "bounded_explicit_source_only",

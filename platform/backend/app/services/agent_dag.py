@@ -30,7 +30,13 @@ from ..schemas.fabric import SpeculativeWorkload
 from ..services.atlas_service import record
 from ..services.fabric_router import speculative_simulate
 from ..services.lab_runner import execute
-from ..services.model_router import EXTRACTION_QUESTION, ModelRouter
+from ..services.model_router import (
+    EXTRACTION_QUESTION,
+    MAX_PROVIDER_CALLS_PER_EXTRACTION,
+    MAX_PROVIDER_CALLS_PER_RUN,
+    ModelRouter,
+    ProviderCallBudgetExceeded,
+)
 from ..services.phase_reference import _survival_rate
 
 PLANS = {
@@ -221,7 +227,7 @@ def event(db, r, n, status, log, **extra):
     db.commit()
 
 
-def produce(db, role, prior):
+def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=None):
     if role == "import_plan":
         payload = prior.get("_platform_input")
         if not isinstance(payload, dict) or set(payload) != {"mission_spec", "evidence_bundles", "plan_bundle"}:
@@ -373,6 +379,11 @@ def produce(db, role, prior):
                     question=EXTRACTION_QUESTION,
                     packet_lines=prior["packet_lines"],
                     mode=prior.get("router_mode", "local_replay"),
+                    max_provider_calls=(
+                        MAX_PROVIDER_CALLS_PER_EXTRACTION
+                        if max_provider_calls is None else max_provider_calls
+                    ),
+                    before_provider_call=before_provider_call,
                 )
                 ans = res["answer"]
                 if ans != "ABSENT" and ans not in prior["packet_lines"]:
@@ -536,7 +547,10 @@ def _emit_flywheel_alert(db, r, n, reason):
     db.commit()
 
 
-def advance(id, inject=None, source_text=None, router_mode="local_replay", input_contract=None, max_verifier_steps=None):
+def advance(
+    id, inject=None, source_text=None, router_mode="local_replay", input_contract=None,
+    max_verifier_steps=None,
+):
     with Session() as db:
         r = db.get(DepartmentRun, id)
         is_plan_review = r.blueprint_id == "roofline-plan-review"
@@ -548,6 +562,41 @@ def advance(id, inject=None, source_text=None, router_mode="local_replay", input
             if source_text is not None else {}
         )
         advance_started = time.monotonic()
+        external_provider_mode = router_mode in {"llamacpp_http", "openai_compat"}
+        budget_event = next(
+            (event for event in (r.events or []) if event.get("event_type") == "budget_configured"),
+            {},
+        )
+        provider_budget = (
+            budget_event.get("budget", {}).get(
+                "max_provider_calls_per_run", MAX_PROVIDER_CALLS_PER_RUN
+            )
+            if external_provider_mode else None
+        )
+        provider_calls_used = sum(
+            1 for event in (r.events or [])
+            if event.get("event_type") == "provider_call_attempt"
+        )
+
+        def record_provider_call_attempt():
+            nonlocal provider_calls_used
+            if provider_budget is None or provider_calls_used >= provider_budget:
+                raise ProviderCallBudgetExceeded(
+                    "per-run provider-call budget exhausted",
+                    provider_calls=0,
+                )
+            provider_calls_used += 1
+            r.events = [
+                *(r.events or []),
+                {
+                    "event_type": "provider_call_attempt",
+                    "attempt": provider_calls_used,
+                    "budget": provider_budget,
+                    "budget_mode": "bounded_explicit_source_only",
+                },
+            ]
+            db.commit()
+
         if is_plan_review:
             r._platform_started_monotonic = advance_started
         completed_verifier_steps = 0
@@ -580,7 +629,20 @@ def advance(id, inject=None, source_text=None, router_mode="local_replay", input
                     event(db, r, n, "verifying", "Checking " + n.gate_type)
                     if inject == n.role and n.retries == 0:
                         raise ValueError("Injected gate failure")
-                    output = produce(db, n.role, prior)
+                    if external_provider_mode and n.role == "extract" and prior.get("live_source"):
+                        remaining_provider_calls = max(0, provider_budget - provider_calls_used)
+                        output = produce(
+                            db,
+                            n.role,
+                            prior,
+                            max_provider_calls=min(
+                                MAX_PROVIDER_CALLS_PER_EXTRACTION,
+                                remaining_provider_calls,
+                            ),
+                            before_provider_call=record_provider_call_attempt,
+                        )
+                    else:
+                        output = produce(db, n.role, prior)
                     if not isinstance(output, dict) or not output:
                         raise ValueError("Expected a populated artifact")
                     if is_plan_review and time.monotonic() - advance_started >= 10:
@@ -619,6 +681,21 @@ def advance(id, inject=None, source_text=None, router_mode="local_replay", input
                     if is_plan_review:
                         completed_verifier_steps += 1
                     break
+                except ProviderCallBudgetExceeded as exc:
+                    if not external_provider_mode:
+                        raise
+                    r.status = "halted"
+                    event(
+                        db,
+                        r,
+                        n,
+                        "escalated",
+                        str(exc),
+                        provider_calls_used=provider_calls_used,
+                        provider_calls_budget=provider_budget,
+                    )
+                    _emit_flywheel_alert(db, r, n, str(exc))
+                    return
                 except Exception as exc:
                     if is_plan_review and not n.output_json:
                         n.output_json = prior

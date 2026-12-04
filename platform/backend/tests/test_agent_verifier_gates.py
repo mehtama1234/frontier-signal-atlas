@@ -244,6 +244,16 @@ def test_external_provider_route_requires_explicit_bounded_source(client):
         "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat", "source_text": "x\n" * (8 * 1024),
     })
     assert many_lines.status_code == 413
+    local_budget = client.post(path, json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "local_replay",
+        "max_provider_calls_per_run": 1,
+    })
+    assert local_budget.status_code == 422
+    excessive_call_budget = client.post(path, json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "source_text": "short source", "max_provider_calls_per_run": 5,
+    })
+    assert excessive_call_budget.status_code == 422
     plan_review = client.post(path, json={
         "blueprint_id": "roofline-plan-review", "router_mode": "openai_compat", "input_contract": _roofline_plan_input(),
     })
@@ -256,12 +266,14 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
     class FakeRouter:
         def route_extraction(self, **kwargs):
             assert kwargs["mode"] == "openai_compat"
+            kwargs["before_provider_call"]()
             return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.42}
 
     monkeypatch.setattr(agent_dag, "ModelRouter", FakeRouter)
     response = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
         "source_text": "A short operator-supplied source paragraph.",
+        "max_provider_calls_per_run": 1,
     })
     assert response.status_code == 201
     run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
@@ -269,9 +281,39 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
     assert budget["max_source_bytes"] == 16 * 1024
     assert budget["max_prompt_chars"] == 32 * 1024
     assert budget["max_provider_calls_per_extraction_attempt"] == 2
-    assert budget["max_provider_calls_per_run"] == 4
-    assert budget["max_provider_wall_seconds_per_run"] == 40
+    assert budget["max_provider_calls_per_run"] == 1
+    assert budget["provider_request_timeout_seconds"] == 10
     assert run["nodes"][1]["output_json"]["extraction"]["provider_calls"] == 1
+    assert [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"] == [{
+        "event_type": "provider_call_attempt",
+        "attempt": 1,
+        "budget": 1,
+        "budget_mode": "bounded_explicit_source_only",
+    }]
+
+
+def test_external_provider_run_halts_when_operator_budget_is_exhausted(client, monkeypatch):
+    from app.services import agent_dag
+
+    class ExhaustingRouter:
+        def route_extraction(self, **kwargs):
+            kwargs["before_provider_call"]()
+            kwargs["before_provider_call"]()
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", ExhaustingRouter)
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "source_text": "A short operator-supplied source paragraph.",
+        "max_provider_calls_per_run": 1,
+    })
+    assert response.status_code == 201
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    assert run["nodes"][1]["status"] == "escalated"
+    assert run["nodes"][1]["retries"] == 0
+    attempts = [event for event in run["events"] if event.get("event_type") == "provider_call_attempt"]
+    assert len(attempts) == 1 and attempts[0]["budget"] == 1
+    assert "budget exhausted" in run["nodes"][1]["gate_log"].lower()
 
 
 def test_platform_contract_read_detects_tampering(client):
