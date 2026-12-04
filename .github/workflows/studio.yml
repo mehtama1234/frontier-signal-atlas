@@ -40,6 +40,7 @@ jobs:
       DATABASE_URL: postgresql+psycopg://signal_desk:signal_desk@localhost:5432/signal_desk
       TEST_POSTGRES_URL: postgresql+psycopg://signal_desk:signal_desk@localhost:5432/signal_desk
       REPOS_ROOT: ${{ github.workspace }}/..
+      ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
