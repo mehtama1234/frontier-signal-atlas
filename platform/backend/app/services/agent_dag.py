@@ -706,7 +706,9 @@ def _emit_flywheel_alert(db, r, n, reason):
         "note": f"Halted verifier gate on {n.role} ({n.gate_type}): {reason[:200]}",
     }
     decision_run = db.scalar(
-        select(DecisionRun).order_by(DecisionRun.created_at.desc())
+        select(DecisionRun)
+        .where(DecisionRun.owner_tenant_id == r.owner_tenant_id)
+        .order_by(DecisionRun.created_at.desc())
     )
     decision_run_id = None
     if decision_run is not None:

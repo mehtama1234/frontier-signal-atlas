@@ -2,14 +2,14 @@ from datetime import datetime, timezone
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import Field, model_validator
 from sqlalchemy import JSON, ForeignKey, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..db.session import Base, session
-from .decisions import DecisionRun, Label, Strict
+from .decisions import DecisionRun, Label, Strict, owned_run, decision_principal
 
 router = APIRouter(prefix="/decisions/extraction/runs")
 
@@ -48,9 +48,9 @@ def snapshot(row):
 
 
 @router.get("/{run_id}/outcomes")
-def outcomes(run_id: str, db=Depends(session)):
-    if not db.get(DecisionRun, run_id):
-        raise HTTPException(404, "Unknown comparison")
+def outcomes(run_id: str, authorization: str | None = Header(default=None), db=Depends(session)):
+    principal = decision_principal(authorization, "decision:read", ("operator", "reviewer"))
+    owned_run(db, run_id, principal)
     rows = db.scalars(
         select(OutcomeRecord)
         .where(OutcomeRecord.run_id == run_id)
@@ -63,10 +63,9 @@ def outcomes(run_id: str, db=Depends(session)):
 
 
 @router.post("/{run_id}/outcomes")
-def observe(run_id: str, body: Outcome, db=Depends(session)):
-    run = db.get(DecisionRun, run_id)
-    if not run:
-        raise HTTPException(404, "Unknown comparison")
+def observe(run_id: str, body: Outcome, authorization: str | None = Header(default=None), db=Depends(session)):
+    principal = decision_principal(authorization, "decision:observe", ("operator",))
+    run = owned_run(db, run_id, principal)
     if not run.review:
         raise HTTPException(409, "A signed decision is required.")
     if body.environment == "production" and (

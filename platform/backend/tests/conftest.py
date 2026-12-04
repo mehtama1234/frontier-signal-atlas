@@ -41,7 +41,10 @@ def agent_auth(monkeypatch, agent_test_signer):
         claims = {
             "iss": issuer, "aud": audience, "sub": subject, "tenant_id": tenant,
             "roles": roles or ["operator", "reviewer", "agent_service"],
-            "scopes": scopes or ["agent:run", "agent:read", "agent:approve"],
+            "scopes": scopes or [
+                "agent:run", "agent:read", "agent:approve", "decision:run",
+                "decision:read", "decision:review", "decision:observe",
+            ],
             "iat": datetime.now(timezone.utc), "exp": datetime.now(timezone.utc) + timedelta(minutes=5),
         }
         claims.update(overrides)

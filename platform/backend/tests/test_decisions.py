@@ -64,3 +64,16 @@ def test_team_traces_charge_for_failed_outputs(client):
         client.post(URL + "/runs", json={**body, "cases": rows[:2]}).status_code == 422
     )
     assert client.post(URL + "/runs", json={"origin": "team"}).status_code == 422
+
+
+def test_decision_runs_are_signed_and_tenant_scoped(client, agent_auth):
+    assert client.get(URL, headers={"Authorization": ""}).status_code == 401
+    run = client.post(URL + "/runs", json={}).json()
+    other = {"Authorization": f"Bearer {agent_auth(tenant='tenant:other')}"}
+    assert client.get(URL + "/runs/" + run["id"], headers=other).status_code == 404
+    assert client.get(URL, headers=other).json()["latest"] is None
+    assert client.get(URL + "/runs/" + run["id"] + "/outcomes", headers=other).status_code == 404
+    read_only = {"Authorization": f"Bearer {agent_auth(scopes=['decision:read'])}"}
+    assert client.post(URL + "/runs", json={}, headers=read_only).status_code == 403
+    reviewer = {"Authorization": f"Bearer {agent_auth(roles=['operator'], scopes=['decision:review'])}"}
+    assert client.post(URL + "/runs/" + run["id"] + "/review", json=SIGN, headers=reviewer).status_code == 403

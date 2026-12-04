@@ -89,8 +89,18 @@ def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, mon
                 created_at=datetime.now(timezone.utc).isoformat(),
                 evidence={"origin": "team", "rows": []},
                 review={"action": "pilot", "max_unsupported_pct": 5},
+                owner_tenant_id="tenant:test",
+                created_by_subject="user:test-operator",
             )
         )
+        db.add(DecisionRun(
+            id="dec-other-tenant-newer",
+            created_at="9999-12-31T23:59:59+00:00",
+            evidence={"origin": "team", "rows": []},
+            review={"action": "pilot", "max_unsupported_pct": 5},
+            owner_tenant_id="tenant:other",
+            created_by_subject="user:other",
+        ))
         db.commit()
 
     path = "/api/v1/departments/runs"
