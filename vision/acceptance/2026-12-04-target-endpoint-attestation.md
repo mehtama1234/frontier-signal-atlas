@@ -63,8 +63,8 @@ Atlas AgentOS tests fail closed for a bad request/completion digest, signed targ
 V3 signs each challenge-bound response with the router ID, selected candidate ID, route-plan SHA-256, and that candidate's model/runtime manifest. Atlas requires an exact per-key candidate/route-plan allowlist entry for every response, one route-plan hash for the run, and a stable manifest for each candidate. It does not prove that the route policy executed or that active weights match a digest.
 
 - Atlas implementation: `20c5e89411fa9f388727027c8412a5cf58d8fe74`.
-- RooflineOS paired implementation: `012ba6a59173db61d9d3b1c255c97afb8f3b9d53`.
-- Both checked out fresh at `/workspace/fresh-pair-v3-012ba6a`; paired workflow verified byte-identical v1/v2/v3 contract files.
+- RooflineOS paired implementation and CI pin: `0594206f06c866cfc9e59f41177e6f4a3f2fa154`.
+- Both checked out fresh at `/workspace/fresh-pair-v3-final`; paired workflow verified byte-identical v1/v2/v3 contract files.
 - Atlas schema and AgentOS verifier suites: 65 passed, including mixed-candidate acceptance, route-plan drift rejection, and the existing v1/v2 regression cases.
 - RooflineOS task-evaluator suite: 3 passed.
 - Fresh paired HTTP journey: five simulated plans, ten synthetic cases, two allowlisted candidates under one route-plan hash, seven AgentOS verifiers, deterministic replay, and a held DecisionReceipt. `claims_allowed=false` and `execution_authorized=false` remained intact.
