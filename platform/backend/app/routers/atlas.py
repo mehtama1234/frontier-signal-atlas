@@ -45,7 +45,7 @@ from ..schemas.atlas import (
     WatchlistProposalRequest,
 )
 from ..services.atlas_service import record
-from ..services.reviewer_auth import authenticated_reviewer, require_atlas_capability
+from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer, require_atlas_capability
 
 router = APIRouter(prefix="/atlas")
 
@@ -328,20 +328,25 @@ def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -
 
 
 @router.get("/watchlist/{id}/observations")
-def list_watchlist_observations(id: str, db=Depends(session)):
+def list_watchlist_observations(id: str, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
     if not db.get(WatchlistSignal, id):
         raise HTTPException(404, "Unknown signal")
     query = (
         select(WatchlistObservationRecord)
-        .where(WatchlistObservationRecord.signal_id == id)
+        .where(
+            WatchlistObservationRecord.signal_id == id,
+            (WatchlistObservationRecord.tenant_id.is_(None)) | (WatchlistObservationRecord.tenant_id == atlas_principal_tenant(reviewer)),
+        )
         .order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc())
     )
     return [_serialize_watchlist_observation(row, db) for row in db.scalars(query)]
 
 
 @router.get("/watchlist/observations")
-def list_recent_watchlist_observations(signal_id: str | None = None, db=Depends(session)):
+def list_recent_watchlist_observations(signal_id: str | None = None, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
     query = select(WatchlistObservationRecord)
+    tenant_id = atlas_principal_tenant(reviewer)
+    query = query.where((WatchlistObservationRecord.tenant_id.is_(None)) | (WatchlistObservationRecord.tenant_id == tenant_id))
     if signal_id is not None:
         if not db.get(WatchlistSignal, signal_id):
             raise HTTPException(404, "Unknown signal")
@@ -716,6 +721,9 @@ def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None)
             raise HTTPException(422, f"Observation {row.id} needs an HTTPS source URL or verified hardware evidence link before publication")
         if hardware_link and (
             hardware_bundle is None or hardware_review is None
+            or hardware_link.tenant_id != row.tenant_id
+            or hardware_bundle.tenant_id != hardware_link.tenant_id
+            or hardware_review.tenant_id != hardware_link.tenant_id
             or hardware_review.decision != "accept"
             or hardware_review.bundle_sha256 != hardware_link.bundle_sha256
             or hardware_review.verification_report_sha256 != hardware_link.verification_report_sha256
@@ -806,6 +814,8 @@ def _serialize_watchlist_proposal(row: WatchlistPublicationOutboxRecord) -> dict
         "status": row.status,
         "created_at": created_at.isoformat() if created_at else None,
     }
+    if row.tenant_id != "legacy":
+        record_material["tenant_id"] = row.tenant_id
     record_sha256 = hashlib.sha256(_canonical_json(record_material).encode("utf-8")).hexdigest()
     if (
         payload_sha256 != row.payload_sha256
@@ -821,9 +831,12 @@ def _serialize_watchlist_proposal(row: WatchlistPublicationOutboxRecord) -> dict
     }
 
 
-def _serialize_delivery_events(db, proposal_type: str, proposal_id: str) -> list[dict]:
+def _serialize_delivery_events(db, proposal_type: str, proposal_id: str, tenant_id: str | None = None) -> list[dict]:
+    query = select(PublicationDeliveryEventRecord)
+    if tenant_id is not None:
+        query = query.where(PublicationDeliveryEventRecord.tenant_id == tenant_id)
     rows = list(db.scalars(
-        select(PublicationDeliveryEventRecord)
+        query
         .where(
             PublicationDeliveryEventRecord.proposal_type == proposal_type,
             PublicationDeliveryEventRecord.proposal_id == proposal_id,
@@ -841,6 +854,8 @@ def _serialize_delivery_events(db, proposal_type: str, proposal_id: str) -> list
             "event": row.event_json,
             "created_at": created_at.isoformat() if created_at else None,
         }
+        if row.tenant_id != "legacy":
+            material["tenant_id"] = row.tenant_id
         digest = hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest()
         if digest != row.event_sha256:
             raise HTTPException(500, f"Publication delivery event integrity check failed for {row.id}")
@@ -860,8 +875,10 @@ def append_publication_delivery_event(
     artifact_type: str,
     proposal_id: str,
     body: PublicationDeliveryEventInput,
+    reviewer: str = Depends(require_atlas_capability("candidate.publish")),
     db=Depends(session),
 ):
+    tenant_id = atlas_principal_tenant(reviewer)
     if artifact_type == "review_ledger":
         proposal = db.get(PublicationOutboxRecord, proposal_id)
     elif artifact_type == "watchlist_observation_candidates":
@@ -869,6 +886,8 @@ def append_publication_delivery_event(
     else:
         raise HTTPException(422, "Unsupported publication artifact type")
     if proposal is None:
+        raise HTTPException(404, "Unknown publication proposal")
+    if artifact_type == "watchlist_observation_candidates" and proposal.tenant_id != tenant_id:
         raise HTTPException(404, "Unknown publication proposal")
     snapshot = _serialize_publication_proposal(proposal) if artifact_type == "review_ledger" else _serialize_watchlist_proposal(proposal)
     if body.snapshot_sha256 != snapshot["snapshot_sha256"] or body.base_revision != proposal.base_revision:
@@ -897,12 +916,13 @@ def append_publication_delivery_event(
         "observation": "operator_reported_publisher_result",
     }
     existing = db.scalar(select(PublicationDeliveryEventRecord).where(
-        PublicationDeliveryEventRecord.report_key == body.report_key
+        PublicationDeliveryEventRecord.report_key == body.report_key,
+        PublicationDeliveryEventRecord.tenant_id == tenant_id,
     ))
     if existing:
         if existing.proposal_type != artifact_type or existing.proposal_id != proposal_id or existing.event_json != event_json:
             raise HTTPException(409, "Publisher report key was already used for a different event")
-        return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id) if event["id"] == existing.id)
+        return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id, tenant_id) if event["id"] == existing.id)
     created_at = datetime.now(timezone.utc)
     material = {
         "proposal_type": artifact_type,
@@ -910,10 +930,12 @@ def append_publication_delivery_event(
         "event": event_json,
         "created_at": created_at.isoformat(),
     }
+    if tenant_id != "legacy":
+        material["tenant_id"] = tenant_id
     event_sha256 = hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest()
     row = PublicationDeliveryEventRecord(
         id=str(uuid4()), proposal_type=artifact_type, proposal_id=proposal_id,
-        report_key=body.report_key, event_sha256=event_sha256, event_json=event_json,
+        tenant_id=tenant_id, report_key=body.report_key, event_sha256=event_sha256, event_json=event_json,
         created_at=created_at,
     )
     db.add(row)
@@ -922,7 +944,7 @@ def append_publication_delivery_event(
     except IntegrityError as exc:
         db.rollback()
         raise HTTPException(409, "Concurrent publisher report conflict") from exc
-    return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id) if event["id"] == row.id)
+    return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id, tenant_id) if event["id"] == row.id)
 
 
 @router.post("/webhooks/github/workflow-run", status_code=202)
@@ -1028,8 +1050,10 @@ async def github_workflow_run_webhook(request: Request, db=Depends(session)):
                 "workflow_url": workflow.get("html_url"),
                 "head_sha": head_sha,
             }
+            event_tenant_id = getattr(proposal, "tenant_id", "legacy")
             existing = db.scalar(select(PublicationDeliveryEventRecord).where(
-                PublicationDeliveryEventRecord.report_key == report_key
+                PublicationDeliveryEventRecord.report_key == report_key,
+                PublicationDeliveryEventRecord.tenant_id == event_tenant_id,
             ))
             if existing:
                 if existing.proposal_type != proposal_type or existing.proposal_id != proposal.id or existing.event_json != event_json:
@@ -1037,8 +1061,11 @@ async def github_workflow_run_webhook(request: Request, db=Depends(session)):
                 continue
             created_at = datetime.now(timezone.utc)
             material = {"proposal_type": proposal_type, "proposal_id": proposal.id, "event": event_json, "created_at": created_at.isoformat()}
+            if event_tenant_id != "legacy":
+                material["tenant_id"] = event_tenant_id
             db.add(PublicationDeliveryEventRecord(
                 id=str(uuid4()), proposal_type=proposal_type, proposal_id=proposal.id,
+                tenant_id=event_tenant_id,
                 report_key=report_key,
                 event_sha256=hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest(),
                 event_json=event_json, created_at=created_at,
@@ -1054,7 +1081,7 @@ async def github_workflow_run_webhook(request: Request, db=Depends(session)):
 
 
 @router.get("/publication/{artifact_type}/{proposal_id}/events")
-def list_publication_delivery_events(artifact_type: str, proposal_id: str, db=Depends(session)):
+def list_publication_delivery_events(artifact_type: str, proposal_id: str, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
     if artifact_type == "review_ledger":
         known = db.get(PublicationOutboxRecord, proposal_id)
     elif artifact_type == "watchlist_observation_candidates":
@@ -1063,7 +1090,9 @@ def list_publication_delivery_events(artifact_type: str, proposal_id: str, db=De
         raise HTTPException(422, "Unsupported publication artifact type")
     if known is None:
         raise HTTPException(404, "Unknown publication proposal")
-    return _serialize_delivery_events(db, artifact_type, proposal_id)
+    if artifact_type == "watchlist_observation_candidates" and known.tenant_id != atlas_principal_tenant(reviewer):
+        raise HTTPException(404, "Unknown publication proposal")
+    return _serialize_delivery_events(db, artifact_type, proposal_id, atlas_principal_tenant(reviewer))
 @router.post("/reviews/export-ledger")
 def export_review_ledger(
     body: ExportLedgerRequest | None = Body(default=None),
@@ -1178,13 +1207,17 @@ def create_watchlist_observation_proposal(
     _publisher: str = Depends(require_atlas_capability("candidate.publish")),
     db=Depends(session),
 ):
+    tenant_id = atlas_principal_tenant(_publisher)
     requested_ids = body.observation_ids
     if len(set(requested_ids)) != len(requested_ids):
         raise HTTPException(422, "observation_ids must be unique")
     observation_ids = sorted(requested_ids)
     rows = list(db.scalars(
         select(WatchlistObservationRecord)
-        .where(WatchlistObservationRecord.id.in_(observation_ids))
+        .where(
+            WatchlistObservationRecord.id.in_(observation_ids),
+            (WatchlistObservationRecord.tenant_id.is_(None)) | (WatchlistObservationRecord.tenant_id == tenant_id),
+        )
         .order_by(WatchlistObservationRecord.created_at, WatchlistObservationRecord.id)
     ))
     if len(rows) != len(observation_ids):
@@ -1207,14 +1240,16 @@ def create_watchlist_observation_proposal(
     request_key = supplied_key or f"watchlist-candidates:{snapshot_sha256}"
 
     existing_key = db.scalar(select(WatchlistPublicationOutboxRecord).where(
-        WatchlistPublicationOutboxRecord.request_key == request_key
+        WatchlistPublicationOutboxRecord.request_key == request_key,
+        WatchlistPublicationOutboxRecord.tenant_id == tenant_id,
     ))
     if existing_key:
         if existing_key.snapshot_sha256 != snapshot_sha256:
             raise HTTPException(409, "Idempotency key was already used for a different observation snapshot")
         return _serialize_watchlist_proposal(existing_key)
     existing_snapshot = db.scalar(select(WatchlistPublicationOutboxRecord).where(
-        WatchlistPublicationOutboxRecord.snapshot_sha256 == snapshot_sha256
+        WatchlistPublicationOutboxRecord.snapshot_sha256 == snapshot_sha256,
+        WatchlistPublicationOutboxRecord.tenant_id == tenant_id,
     ))
     if existing_snapshot:
         return _serialize_watchlist_proposal(existing_snapshot)
@@ -1232,8 +1267,11 @@ def create_watchlist_observation_proposal(
         "status": "queued_for_local_pr",
         "created_at": created_at.isoformat(),
     }
+    if tenant_id != "legacy":
+        record_material["tenant_id"] = tenant_id
     proposal = WatchlistPublicationOutboxRecord(
         id=proposal_id,
+        tenant_id=tenant_id,
         request_key=request_key,
         snapshot_sha256=snapshot_sha256,
         payload_sha256=payload_sha256,
@@ -1250,12 +1288,14 @@ def create_watchlist_observation_proposal(
     except IntegrityError:
         db.rollback()
         existing_key = db.scalar(select(WatchlistPublicationOutboxRecord).where(
-            WatchlistPublicationOutboxRecord.request_key == request_key
+            WatchlistPublicationOutboxRecord.request_key == request_key,
+            WatchlistPublicationOutboxRecord.tenant_id == tenant_id,
         ))
         if existing_key and existing_key.snapshot_sha256 != snapshot_sha256:
             raise HTTPException(409, "Idempotency key was already used for a different observation snapshot")
         existing = existing_key or db.scalar(select(WatchlistPublicationOutboxRecord).where(
-            WatchlistPublicationOutboxRecord.snapshot_sha256 == snapshot_sha256
+            WatchlistPublicationOutboxRecord.snapshot_sha256 == snapshot_sha256,
+            WatchlistPublicationOutboxRecord.tenant_id == tenant_id,
         ))
         if existing:
             return _serialize_watchlist_proposal(existing)
@@ -1265,10 +1305,10 @@ def create_watchlist_observation_proposal(
 
 
 @router.get("/watchlist/observations/proposals")
-def list_watchlist_observation_proposals(limit: int = 20, db=Depends(session)):
+def list_watchlist_observation_proposals(limit: int = 20, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
     if not 1 <= limit <= 100:
         raise HTTPException(422, "limit must be between 1 and 100")
-    query = select(WatchlistPublicationOutboxRecord).order_by(
+    query = select(WatchlistPublicationOutboxRecord).where(WatchlistPublicationOutboxRecord.tenant_id == atlas_principal_tenant(reviewer)).order_by(
         WatchlistPublicationOutboxRecord.created_at.desc(),
         WatchlistPublicationOutboxRecord.id.desc(),
     ).limit(limit)
@@ -1276,8 +1316,11 @@ def list_watchlist_observation_proposals(limit: int = 20, db=Depends(session)):
 
 
 @router.get("/watchlist/observations/proposals/{proposal_id}")
-def get_watchlist_observation_proposal(proposal_id: str, db=Depends(session)):
-    proposal = db.get(WatchlistPublicationOutboxRecord, proposal_id)
+def get_watchlist_observation_proposal(proposal_id: str, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
+    proposal = db.scalar(select(WatchlistPublicationOutboxRecord).where(
+        WatchlistPublicationOutboxRecord.id == proposal_id,
+        WatchlistPublicationOutboxRecord.tenant_id == atlas_principal_tenant(reviewer),
+    ))
     if not proposal:
         raise HTTPException(404, "Unknown watchlist publication proposal")
     return _serialize_watchlist_proposal(proposal)

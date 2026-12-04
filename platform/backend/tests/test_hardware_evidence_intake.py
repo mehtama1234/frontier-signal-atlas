@@ -430,3 +430,144 @@ def test_reviewed_bundle_flows_through_least_privilege_roles_to_draft_site(clien
     log_text = "\n".join(record.message for record in caplog.records if record.name == "signal_desk.api")
     assert all(token not in log_text for token in tokens.values())
     assert "Reader role must not review." not in log_text
+
+
+def test_tenant_policy_isolates_identical_hardware_evidence_through_proposals(client, monkeypatch):
+    from app.config import settings
+
+    roles = {}
+    principals = {}
+    capabilities = {
+        "submit": ["evidence.submit"],
+        "reader": ["evidence.read", "candidate.read"],
+        "reviewer": ["evidence.review", "candidate.read"],
+        "author": ["candidate.author", "candidate.read"],
+        "publisher": ["candidate.publish", "candidate.read"],
+    }
+    for tenant in ("alpha", "beta"):
+        for role, grants in capabilities.items():
+            principal = f"{tenant}.{role}"
+            token = f"tenant-isolation-{tenant}-{role}-bearer-token-long-enough-000000"
+            roles[(tenant, role)] = token
+            principals[principal] = {"token": token, "tenant_id": tenant, "capabilities": grants}
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "reviewer_tokens_json", None)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps({"version": 2, "principals": principals}))
+    client.app.dependency_overrides.pop(authenticated_reviewer, None)
+
+    def auth(tenant, role):
+        return {"Authorization": f"Bearer {roles[(tenant, role)]}"}
+
+    signal_id = "TENANT-ISOLATION-SIGNAL"
+    with client.sessions() as db:
+        db.add(WatchlistSignal(
+            id=signal_id, theme_slug="tenant-test", kpi="candidate seconds",
+            baseline_dec_2026="unknown", bull_confirmation_2027="reviewed measurement",
+            bear_disproof_2027="failed quality check", cadence="per run", status="watch",
+        ))
+        db.commit()
+
+    archive = _valid_bundle_zip()
+    bundles = {}
+    for tenant in ("alpha", "beta"):
+        result = client.post(
+            "/api/v1/atlas/hardware-evidence", content=archive,
+            headers={"Content-Type": "application/zip", **auth(tenant, "submit")},
+        )
+        assert result.status_code == 200, result.text
+        bundles[tenant] = result.json()
+    assert bundles["alpha"]["bundle_sha256"] == bundles["beta"]["bundle_sha256"]
+    assert bundles["alpha"]["id"] != bundles["beta"]["id"]
+    assert [row["id"] for row in client.get(
+        "/api/v1/atlas/hardware-evidence", headers=auth("alpha", "reader")
+    ).json()] == [bundles["alpha"]["id"]]
+    assert client.get(
+        f"/api/v1/atlas/hardware-evidence/{bundles['alpha']['id']}", headers=auth("beta", "reader")
+    ).status_code == 404
+    assert client.get(
+        f"/api/v1/atlas/hardware-evidence/{bundles['alpha']['id']}/archive", headers=auth("beta", "reader")
+    ).status_code == 404
+    assert client.post(
+        f"/api/v1/atlas/hardware-evidence/{bundles['alpha']['id']}/reviews",
+        json={"bundle_sha256": bundles["alpha"]["bundle_sha256"],
+              "verification_report_sha256": bundles["alpha"]["verification_report_sha256"],
+              "decision": "accept", "rationale": "Cross-tenant probe."},
+        headers=auth("beta", "reviewer"),
+    ).status_code == 404
+    assert client.post(
+        f"/api/v1/atlas/hardware-evidence/{bundles['alpha']['id']}/watchlist-candidates",
+        json={"signal_id": signal_id, "proposed_status": "watching", "condition": "baseline",
+              "metric": "mean_elapsed_s", "rationale": "Cross-tenant probe."},
+        headers=auth("beta", "author"),
+    ).status_code == 404
+
+    candidates = {}
+    proposals = {}
+    for tenant, bundle in bundles.items():
+        reviewed = client.post(
+            f"/api/v1/atlas/hardware-evidence/{bundle['id']}/reviews",
+            json={"bundle_sha256": bundle["bundle_sha256"],
+                  "verification_report_sha256": bundle["verification_report_sha256"],
+                  "decision": "accept", "rationale": "Tenant-scoped independent review."},
+            headers=auth(tenant, "reviewer"),
+        )
+        assert reviewed.status_code == 200, reviewed.text
+        candidate = client.post(
+            f"/api/v1/atlas/hardware-evidence/{bundle['id']}/watchlist-candidates",
+            json={"signal_id": signal_id, "proposed_status": "watching", "condition": "baseline",
+                  "metric": "mean_elapsed_s", "rationale": "Tenant-scoped candidate."},
+            headers=auth(tenant, "author"),
+        )
+        assert candidate.status_code == 200, candidate.text
+        candidates[tenant] = candidate.json()
+        proposal = client.post(
+            "/api/v1/atlas/watchlist/observations/proposals",
+            json={"observation_ids": [candidate.json()["id"]], "idempotency_key": "same-tenant-key"},
+            headers=auth(tenant, "publisher"),
+        )
+        assert proposal.status_code == 200, proposal.text
+        proposals[tenant] = proposal.json()
+
+    assert proposals["alpha"]["id"] != proposals["beta"]["id"]
+    assert [row["id"] for row in client.get(
+        "/api/v1/atlas/watchlist/observations/proposals", headers=auth("alpha", "reader")
+    ).json()] == [proposals["alpha"]["id"]]
+    assert client.get(
+        f"/api/v1/atlas/watchlist/observations/proposals/{proposals['alpha']['id']}",
+        headers=auth("beta", "reader"),
+    ).status_code == 404
+    assert client.post(
+        "/api/v1/atlas/watchlist/observations/proposals",
+        json={"observation_ids": [candidates["alpha"]["id"]]}, headers=auth("beta", "publisher"),
+    ).status_code == 404
+    private_ids = {item["id"] for item in candidates.values()}
+    for tenant in ("alpha", "beta"):
+        visible = client.get(
+            f"/api/v1/atlas/watchlist/{signal_id}/observations", headers=auth(tenant, "reader")
+        ).json()
+        assert {item["id"] for item in visible} & private_ids == {candidates[tenant]["id"]}
+    tenant_site = build_watchlist({"themes": []}, {}, {"signals": []}, {}, proposals["alpha"]["payload"])
+    assert bundles["alpha"]["id"] in tenant_site
+    assert bundles["beta"]["id"] not in tenant_site
+    assert "Tenant-scoped candidate." not in tenant_site
+
+    for tenant, proposal in proposals.items():
+        event = {
+            "report_key": "same-delivery-key", "snapshot_sha256": proposal["snapshot_sha256"],
+            "base_revision": proposal["base_revision"], "status": "validated", "branch": "draft/tenant-test",
+        }
+        result = client.post(
+            f"/api/v1/atlas/publication/watchlist_observation_candidates/{proposal['id']}/events",
+            json=event, headers=auth(tenant, "publisher"),
+        )
+        assert result.status_code == 200, result.text
+    assert client.get(
+        f"/api/v1/atlas/publication/watchlist_observation_candidates/{proposals['alpha']['id']}/events",
+        headers=auth("beta", "reader"),
+    ).status_code == 404
+    assert client.post(
+        f"/api/v1/atlas/publication/watchlist_observation_candidates/{proposals['alpha']['id']}/events",
+        json={"report_key": "cross-tenant", "snapshot_sha256": proposals["alpha"]["snapshot_sha256"],
+              "base_revision": proposals["alpha"]["base_revision"], "status": "validated", "branch": "probe"},
+        headers=auth("beta", "publisher"),
+    ).status_code == 404

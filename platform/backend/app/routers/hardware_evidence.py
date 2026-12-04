@@ -26,7 +26,7 @@ from ..db.models import (
 )
 from ..db.session import session
 from ..services.hardware_bundle_verifier import verify_bundle
-from ..services.reviewer_auth import require_atlas_capability
+from ..services.reviewer_auth import atlas_principal_tenant, require_atlas_capability
 
 router = APIRouter(prefix="/atlas/hardware-evidence")
 
@@ -205,9 +205,11 @@ async def intake_bundle(
             raise HTTPException(422, detail={"message": "Measurement bundle failed integrity verification", "report": report})
         report_sha256, _report_bytes = _report_digest(report)
         bundle_sha256 = report["bundle_sha256"]
+        tenant_id = atlas_principal_tenant(reviewer)
         existing = db.scalar(
             select(HardwareEvidenceBundleRecord).where(
-                HardwareEvidenceBundleRecord.bundle_sha256 == bundle_sha256
+                HardwareEvidenceBundleRecord.bundle_sha256 == bundle_sha256,
+                HardwareEvidenceBundleRecord.tenant_id == tenant_id,
             )
         )
         if existing:
@@ -219,6 +221,7 @@ async def intake_bundle(
         archive_bytes = archive_path.read_bytes()
         row = HardwareEvidenceBundleRecord(
             id=f"hw-evidence-{uuid4().hex[:16]}",
+            tenant_id=tenant_id,
             bundle_sha256=bundle_sha256,
             archive_sha256=hashlib.sha256(archive_bytes).hexdigest(),
             verification_report_sha256=report_sha256,
@@ -237,7 +240,8 @@ async def intake_bundle(
             db.rollback()
             existing = db.scalar(
                 select(HardwareEvidenceBundleRecord).where(
-                    HardwareEvidenceBundleRecord.bundle_sha256 == bundle_sha256
+                    HardwareEvidenceBundleRecord.bundle_sha256 == bundle_sha256,
+                    HardwareEvidenceBundleRecord.tenant_id == tenant_id,
                 )
             )
             if existing is None:
@@ -253,8 +257,9 @@ async def intake_bundle(
 
 @router.get("")
 def list_bundles(reviewer: str = Depends(require_atlas_capability("evidence.read")), db=Depends(session)):
+    tenant_id = atlas_principal_tenant(reviewer)
     rows = db.scalars(
-        select(HardwareEvidenceBundleRecord).order_by(
+        select(HardwareEvidenceBundleRecord).where(HardwareEvidenceBundleRecord.tenant_id == tenant_id).order_by(
             HardwareEvidenceBundleRecord.created_at.desc(), HardwareEvidenceBundleRecord.id
         ).limit(100)
     ).all()
@@ -263,7 +268,10 @@ def list_bundles(reviewer: str = Depends(require_atlas_capability("evidence.read
 
 @router.get("/{bundle_id}")
 def get_bundle(bundle_id: str, reviewer: str = Depends(require_atlas_capability("evidence.read")), db=Depends(session)):
-    row = db.get(HardwareEvidenceBundleRecord, bundle_id)
+    row = db.scalar(select(HardwareEvidenceBundleRecord).where(
+        HardwareEvidenceBundleRecord.id == bundle_id,
+        HardwareEvidenceBundleRecord.tenant_id == atlas_principal_tenant(reviewer),
+    ))
     if row is None:
         raise HTTPException(404, "Unknown hardware evidence bundle")
     return _bundle_response(row, db)
@@ -271,7 +279,10 @@ def get_bundle(bundle_id: str, reviewer: str = Depends(require_atlas_capability(
 
 @router.get("/{bundle_id}/archive")
 def download_bundle(bundle_id: str, reviewer: str = Depends(require_atlas_capability("evidence.read")), db=Depends(session)):
-    row = db.get(HardwareEvidenceBundleRecord, bundle_id)
+    row = db.scalar(select(HardwareEvidenceBundleRecord).where(
+        HardwareEvidenceBundleRecord.id == bundle_id,
+        HardwareEvidenceBundleRecord.tenant_id == atlas_principal_tenant(reviewer),
+    ))
     if row is None:
         raise HTTPException(404, "Unknown hardware evidence bundle")
     if hashlib.sha256(row.archive_bytes).hexdigest() != row.archive_sha256:
@@ -330,7 +341,10 @@ def review_bundle(
     reviewer: str = Depends(require_atlas_capability("evidence.review")),
     db=Depends(session),
 ):
-    row = db.get(HardwareEvidenceBundleRecord, bundle_id)
+    tenant_id = atlas_principal_tenant(reviewer)
+    row = db.scalar(select(HardwareEvidenceBundleRecord).where(
+        HardwareEvidenceBundleRecord.id == bundle_id, HardwareEvidenceBundleRecord.tenant_id == tenant_id,
+    ))
     if row is None:
         raise HTTPException(404, "Unknown hardware evidence bundle")
     if body.bundle_sha256 != row.bundle_sha256 or body.verification_report_sha256 != row.verification_report_sha256:
@@ -339,6 +353,7 @@ def review_bundle(
         raise HTTPException(409, "The uploading reviewer cannot independently review the same evidence bundle")
     review = HardwareEvidenceReviewRecord(
         id=f"hw-review-{uuid4().hex[:16]}",
+        tenant_id=tenant_id,
         bundle_id=row.id,
         bundle_sha256=row.bundle_sha256,
         verification_report_sha256=row.verification_report_sha256,
@@ -374,7 +389,10 @@ def create_watchlist_candidate(
     db=Depends(session),
 ):
     """Create an unpromoted candidate from a reviewed bundle summary metric."""
-    bundle = db.get(HardwareEvidenceBundleRecord, bundle_id)
+    tenant_id = atlas_principal_tenant(reviewer)
+    bundle = db.scalar(select(HardwareEvidenceBundleRecord).where(
+        HardwareEvidenceBundleRecord.id == bundle_id, HardwareEvidenceBundleRecord.tenant_id == tenant_id,
+    ))
     if bundle is None:
         raise HTTPException(404, "Unknown hardware evidence bundle")
     signal = db.get(WatchlistSignal, body.signal_id)
@@ -382,7 +400,7 @@ def create_watchlist_candidate(
         raise HTTPException(404, "Unknown watchlist signal")
     review = db.scalar(
         select(HardwareEvidenceReviewRecord)
-        .where(HardwareEvidenceReviewRecord.bundle_id == bundle_id)
+        .where(HardwareEvidenceReviewRecord.bundle_id == bundle_id, HardwareEvidenceReviewRecord.tenant_id == tenant_id)
         .order_by(HardwareEvidenceReviewRecord.created_at.desc(), HardwareEvidenceReviewRecord.id.desc())
         .limit(1)
     )
@@ -406,6 +424,7 @@ def create_watchlist_candidate(
     )
     observation = WatchlistObservationRecord(
         id=f"obs-{uuid4().hex}",
+        tenant_id=tenant_id,
         signal_id=signal.id,
         proposed_status=body.proposed_status,
         observed_value=float(value),
@@ -439,7 +458,8 @@ def create_watchlist_candidate(
     ).hexdigest()
     existing_link = db.scalar(
         select(HardwareEvidenceCandidateLinkRecord).where(
-            HardwareEvidenceCandidateLinkRecord.request_key == request_key
+            HardwareEvidenceCandidateLinkRecord.request_key == request_key,
+            HardwareEvidenceCandidateLinkRecord.tenant_id == tenant_id,
         )
     )
     if existing_link is not None:
@@ -457,6 +477,7 @@ def create_watchlist_candidate(
     db.add(observation)
     candidate_link = HardwareEvidenceCandidateLinkRecord(
         observation_id=observation.id,
+        tenant_id=tenant_id,
         bundle_id=bundle.id,
         review_id=review.id,
         bundle_sha256=bundle.bundle_sha256,
@@ -474,7 +495,8 @@ def create_watchlist_candidate(
         db.rollback()
         existing_link = db.scalar(
             select(HardwareEvidenceCandidateLinkRecord).where(
-                HardwareEvidenceCandidateLinkRecord.request_key == request_key
+                HardwareEvidenceCandidateLinkRecord.request_key == request_key,
+                HardwareEvidenceCandidateLinkRecord.tenant_id == tenant_id,
             )
         )
         if existing_link is None or existing_link.request_sha256 != request_sha256:
