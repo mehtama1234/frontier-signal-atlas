@@ -144,10 +144,13 @@ def record(sid: str, body: Judgment, authorization: str | None = Header(default=
 @router.get("/blind/{sid}/receipt")
 def receipt(sid: str, authorization: str | None = Header(default=None), db=Depends(session)):
     principal = decision_principal(authorization, "decision:review", ("reviewer",))
-    s = lookup(db, sid, principal)
+    s = db.get(BlindSession, sid)
+    if s is None or s.owner_tenant_id != principal.tenant_id or s.created_by_subject is None:
+        raise HTTPException(404, "Unknown review session")
+    run = owned_run(db, s.run_id, principal)
     if s.cursor != len(s.items):
         raise HTTPException(409, "Complete the blinded session before revealing assignments.")
-    rows = db.get(DecisionRun,s.run_id).evidence["rows"]
+    rows = run.evidence["rows"]
     items = []
     for assignment,answer in zip(s.items,s.answers,strict=True):
         row = rows[assignment["index"]]

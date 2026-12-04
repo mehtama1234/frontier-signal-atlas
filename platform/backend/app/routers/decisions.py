@@ -591,6 +591,13 @@ def cost_preview(id: str, body: CostReview, authorization: str | None = Header(d
 def review(id: str, body: Review, authorization: str | None = Header(default=None), db=Depends(session)):
     principal = decision_principal(authorization, "decision:review", ("reviewer",))
     run = owned_run(db, id, principal)
+    if run.created_by_subject is None:
+        raise HTTPException(
+            409,
+            "Reviewer separation cannot be verified for this legacy comparison; start a new comparison.",
+        )
+    if run.created_by_subject == principal.subject:
+        raise HTTPException(403, "The comparison creator cannot review their own extraction decision.")
     rows = run.evidence["rows"]
     ids = {row["id"] for row in rows}
     inspected = set(body.inspected_cases)

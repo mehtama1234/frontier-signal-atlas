@@ -3,9 +3,10 @@ from uuid import uuid4
 from test_decisions import URL, SIGN
 
 
-def test_signed_sample_reopens_without_overwriting_review(client):
+def test_signed_sample_reopens_without_overwriting_review(client, agent_auth):
     run = client.post(URL + "/runs", json={}).json()
     path = URL + "/runs/" + run["id"]
+    reviewer = {"Authorization": f"Bearer {agent_auth(subject='user:outcome-reviewer', roles=['reviewer'], scopes=['decision:review'])}"}
     sample = dict(
         sample_id=str(uuid4()),
         environment="shadow",
@@ -17,7 +18,7 @@ def test_signed_sample_reopens_without_overwriting_review(client):
     )
     assert client.post(path + "/outcomes", json=sample).status_code == 409
     signed = client.post(
-        path + "/review", json={**SIGN, "action": "hold", "max_unsupported_pct": 10}
+        path + "/review", json={**SIGN, "action": "hold", "max_unsupported_pct": 10}, headers=reviewer
     ).json()["review"]
     assert not client.post(path + "/outcomes", json=sample).json()["reopen"]
     assert client.post(path + "/outcomes", json=sample).status_code == 200
@@ -72,11 +73,12 @@ def test_source_line_verification(client):
     assert client.post(URL + "/runs", json=body).status_code == 422
 
 
-def test_partial_cost_blocks_pilot(client):
+def test_partial_cost_blocks_pilot(client, agent_auth):
     run = client.post(URL + "/runs", json={"cost_scope": "provider_fees_only"}).json()
+    reviewer = {"Authorization": f"Bearer {agent_auth(subject='user:cost-reviewer', roles=['reviewer'], scopes=['decision:review'])}"}
     assert not run["evidence"]["summary"]["eligible"]
     assert (
-        client.post(URL + "/runs/" + run["id"] + "/review", json=SIGN).status_code
+        client.post(URL + "/runs/" + run["id"] + "/review", json=SIGN, headers=reviewer).status_code
         == 422
     )
 

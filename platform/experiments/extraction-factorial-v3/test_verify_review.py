@@ -24,7 +24,7 @@ def test_review_bundle_replays_and_rejects_changed_acceptance(tmp_path, monkeypa
     Base.metadata.create_all(engine)
     with Session(engine, expire_on_commit=False) as db:
         from app.services.identity import Principal
-        principal = Principal("local-fixture", "local-fixture", "local-only", "agentos-local",
+        principal = Principal("local-creator", "local-fixture", "local-only", "agentos-local",
                               ("operator", "reviewer"), ("decision:run", "decision:review"))
         run = store_replay(Replay(**payload), db, "synthetic-run", principal)
         view = start(run["id"], Start(reviewer="Fixture timer"), authorization=None, db=db)
@@ -36,6 +36,10 @@ def test_review_bundle_replays_and_rejects_changed_acceptance(tmp_path, monkeypa
         sign = Review(action="reject", reviewer="Fixture signer", rationale="Failed routine case gate.",
                       reopen_when="A new run clears the gates.", cost_review=dict(
                           session_id=sid, hourly_wage_usd=30, cpu_hour_usd=2, rate_source="Test fixture"))
+        reviewer = Principal("local-reviewer", "local-fixture", "local-only", "agentos-local",
+                             ("reviewer",), ("decision:review",))
+        import app.routers.decisions as decision_routes
+        monkeypatch.setattr(decision_routes, "decision_principal", lambda *_args, **_kwargs: reviewer)
         review(run["id"], sign, authorization=None, db=db)
         bundle = review_receipt(run["id"], authorization=None, db=db)
     engine.dispose()
