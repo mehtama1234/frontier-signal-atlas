@@ -30,3 +30,14 @@ test both a fresh upgrade and an upgrade from the prior revision. Treat released
 revisions as immutable. SQLite is used for local/test operation; production
 PostgreSQL migration and backup/restore procedures still need deployment-lane
 validation.
+
+## GitHub CI event ingestion
+
+To enable signed CI observations, configure `GITHUB_WEBHOOK_SECRET` in the
+backend environment and set `GITHUB_WEBHOOK_REPOSITORY` to the exact
+`owner/name`. Configure a repository webhook for the `workflow_run` event at
+`/api/v1/atlas/webhooks/github/workflow-run`, with the same secret. The endpoint
+accepts only completed pull-request runs from that repository and associates
+them with a publication only when the PR URL, proposal snapshot, and published
+commit SHA match. Without the secret, the endpoint returns 503. Manual publisher
+reports remain labeled operator-reported and are not upgraded to verified CI.

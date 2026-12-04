@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import hmac
 import importlib.util
 import json
 import subprocess
@@ -280,6 +281,101 @@ def test_publication_delivery_events_are_append_only_and_snapshot_pinned(client,
         )
         db.commit()
     assert client.get(f"/api/v1/atlas/publication/review_ledger/{proposal['id']}/events").status_code == 500
+
+
+def test_signed_github_workflow_run_is_persisted_idempotently(client, tmp_path, monkeypatch):
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "github_webhook_secret", "webhook-test-secret")
+    repos_root = tmp_path / "repos"
+    theme_id = _write_synthetic_theme_repo(repos_root)
+    with client.sessions() as db:
+        seed_all(db, repos_root)
+    client.post("/api/v1/atlas/reviews", json={
+        "theme_id": theme_id,
+        "decision": "accept",
+        "reviewer": "operator",
+        "rationale": "Signed CI webhook fixture.",
+        "disproof_verified": True,
+    })
+    proposal = client.post("/api/v1/atlas/reviews/proposals").json()
+    publication = {
+        "report_key": "publisher-for-webhook-fixture",
+        "snapshot_sha256": proposal["snapshot_sha256"],
+        "base_revision": proposal["base_revision"],
+        "status": "published",
+        "branch": "proposals/review-ledger-fixture",
+        "commit": "a" * 40,
+        "changed_paths": ["data/review-ledger.json"],
+        "artifact_sha256": {"data/review-ledger.json": "b" * 64},
+        "pull_request_url": "https://github.com/mehtama1234/frontier-signal-atlas/pull/123",
+        "ci_status": "not_observed",
+    }
+    endpoint = f"/api/v1/atlas/publication/review_ledger/{proposal['id']}/events"
+    assert client.post(endpoint, json=publication).status_code == 200
+
+    payload = {
+        "repository": {"full_name": "mehtama1234/frontier-signal-atlas"},
+        "workflow_run": {
+            "id": 456789,
+            "name": "Validate proposal",
+            "event": "pull_request",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "a" * 40,
+            "updated_at": "2026-12-04T04:00:00Z",
+            "html_url": "https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/456789",
+            "head_repository": {"full_name": "mehtama1234/frontier-signal-atlas"},
+            "pull_requests": [{
+                "number": 123,
+                "head": {"sha": "a" * 40},
+                "base": {"repo": {"full_name": "mehtama1234/frontier-signal-atlas"}},
+            }],
+        },
+    }
+    raw_body = json.dumps(payload, separators=(",", ":")).encode()
+    signature = "sha256=" + hmac.new(b"webhook-test-secret", raw_body, hashlib.sha256).hexdigest()
+    headers = {"x-github-event": "workflow_run", "x-hub-signature-256": signature}
+    webhook = "/api/v1/atlas/webhooks/github/workflow-run"
+    response = client.post(webhook, content=raw_body, headers=headers)
+    assert response.status_code == 202, response.text
+    assert response.json()["recorded"] == 1
+    events = client.get(endpoint).json()
+    ci_event = events[-1]["event"]
+    assert ci_event["observation"] == "github_hmac_authenticated_workflow_run"
+    assert ci_event["ci_status"] == "success"
+    assert ci_event["head_sha"] == "a" * 40
+
+    duplicate = client.post(webhook, content=raw_body, headers=headers)
+    assert duplicate.status_code == 202
+    assert duplicate.json()["recorded"] == 0
+    assert len(client.get(endpoint).json()) == 2
+
+    invalid_signature = client.post(webhook, content=raw_body, headers={
+        **headers,
+        "x-hub-signature-256": "sha256=" + "0" * 64,
+    })
+    assert invalid_signature.status_code == 401
+
+    mismatched_payload = json.loads(raw_body)
+    mismatched_payload["workflow_run"]["head_sha"] = "c" * 40
+    mismatched_body = json.dumps(mismatched_payload, separators=(",", ":")).encode()
+    mismatched_signature = "sha256=" + hmac.new(b"webhook-test-secret", mismatched_body, hashlib.sha256).hexdigest()
+    mismatched = client.post(webhook, content=mismatched_body, headers={
+        **headers,
+        "x-hub-signature-256": mismatched_signature,
+    })
+    assert mismatched.status_code == 202
+    assert mismatched.json()["recorded"] == 0
+    assert len(client.get(endpoint).json()) == 2
+
+
+def test_github_webhook_requires_configuration(client, monkeypatch):
+    from app.config import settings
+
+    webhook = "/api/v1/atlas/webhooks/github/workflow-run"
+    monkeypatch.setattr(settings, "github_webhook_secret", None)
+    assert client.post(webhook, content=b"{}", headers={"x-github-event": "workflow_run"}).status_code == 503
 
 
 def test_published_v4_to_blind_session_and_cost_preview(client):

@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 import json
 import re
 import subprocess
@@ -6,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, HTTPException, Request
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
@@ -26,6 +27,7 @@ from ..db.models import (
     WatchlistSignal,
 )
 from ..db.session import ROOT, session
+from ..config import settings
 from ..schemas.atlas import (
     MeaningReviewInput,
     PublicationDeliveryEventInput,
@@ -678,6 +680,134 @@ def append_publication_delivery_event(
         db.rollback()
         raise HTTPException(409, "Concurrent publisher report conflict") from exc
     return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id) if event["id"] == row.id)
+
+
+@router.post("/webhooks/github/workflow-run", status_code=202)
+async def github_workflow_run_webhook(request: Request, db=Depends(session)):
+    """Append a GitHub CI result only after signature, repo, PR, and commit checks."""
+    secret = settings.github_webhook_secret
+    if not secret:
+        raise HTTPException(503, "GitHub webhook ingestion is not configured")
+    if request.headers.get("x-github-event") != "workflow_run":
+        raise HTTPException(400, "Expected a workflow_run webhook")
+    raw_buffer = bytearray()
+    async for chunk in request.stream():
+        raw_buffer.extend(chunk)
+        if len(raw_buffer) > 1024 * 1024:
+            raise HTTPException(413, "GitHub webhook payload exceeds 1 MiB")
+    raw_body = bytes(raw_buffer)
+    supplied_signature = request.headers.get("x-hub-signature-256", "")
+    expected_signature = "sha256=" + hmac.new(secret.encode(), raw_body, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(supplied_signature, expected_signature):
+        raise HTTPException(401, "Invalid GitHub webhook signature")
+    try:
+        payload = json.loads(raw_body)
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise HTTPException(400, "Webhook payload must be valid JSON") from exc
+    if not isinstance(payload, dict):
+        raise HTTPException(400, "Webhook payload must be a JSON object")
+    repository = payload.get("repository") or {}
+    if repository.get("full_name") != settings.github_webhook_repository:
+        raise HTTPException(403, "Webhook repository is not allowlisted")
+    workflow = payload.get("workflow_run") or {}
+    if workflow.get("status") != "completed":
+        return {"accepted": True, "recorded": 0, "reason": "workflow_not_completed"}
+    if workflow.get("event") != "pull_request":
+        return {"accepted": True, "recorded": 0, "reason": "workflow_not_triggered_by_pull_request"}
+    run_id = workflow.get("id")
+    head_sha = workflow.get("head_sha")
+    if not isinstance(run_id, int) or not isinstance(head_sha, str) or not re.fullmatch(r"[0-9a-f]{40,64}", head_sha):
+        raise HTTPException(400, "Completed workflow_run is missing a valid run ID or head SHA")
+    observed_at = workflow.get("updated_at") or workflow.get("run_started_at")
+    try:
+        observed_datetime = datetime.fromisoformat(observed_at.replace("Z", "+00:00"))
+    except (AttributeError, ValueError) as exc:
+        raise HTTPException(400, "Completed workflow_run is missing a valid observation timestamp") from exc
+    if observed_datetime.tzinfo is None:
+        raise HTTPException(400, "Workflow observation timestamp must include a timezone")
+
+    pull_requests = workflow.get("pull_requests")
+    if not isinstance(pull_requests, list) or not pull_requests:
+        return {"accepted": True, "recorded": 0, "reason": "workflow_not_attached_to_pull_request"}
+    run_repository = workflow.get("head_repository") or {}
+    if run_repository.get("full_name") != settings.github_webhook_repository:
+        raise HTTPException(403, "Workflow head repository is not allowlisted")
+
+    pull_refs = []
+    for pull in pull_requests:
+        number = pull.get("number") if isinstance(pull, dict) else None
+        base = pull.get("base") or {} if isinstance(pull, dict) else {}
+        base_repository = (base.get("repo") or {}).get("full_name")
+        if isinstance(number, int) and number > 0 and base_repository == settings.github_webhook_repository:
+            pull_head = pull.get("head") or {}
+            pull_refs.append((number, pull_head.get("sha")))
+    conclusion = workflow.get("conclusion")
+    ci_status = "success" if conclusion == "success" else "failure"
+    recorded = 0
+    for proposal_type in ("review_ledger", "watchlist_observation_candidates"):
+        proposal_model = PublicationOutboxRecord if proposal_type == "review_ledger" else WatchlistPublicationOutboxRecord
+        event_rows = list(db.scalars(select(PublicationDeliveryEventRecord).where(
+            PublicationDeliveryEventRecord.proposal_type == proposal_type
+        )))
+        for prior in event_rows:
+            publication = prior.event_json
+            if publication.get("status") != "published" or not publication.get("pull_request_url"):
+                continue
+            pr_url = str(publication["pull_request_url"]).rstrip("/")
+            number = next((num for num, _sha in pull_refs if pr_url.endswith(f"/pull/{num}")), None)
+            if number is None:
+                continue
+            matching_pr_heads = [sha for num, sha in pull_refs if num == number and sha]
+            if matching_pr_heads and head_sha not in matching_pr_heads:
+                continue
+            if publication.get("commit") != head_sha:
+                continue
+            proposal = db.get(proposal_model, prior.proposal_id)
+            if proposal is None:
+                continue
+            current_snapshot = _serialize_publication_proposal(proposal) if proposal_type == "review_ledger" else _serialize_watchlist_proposal(proposal)
+            if publication.get("snapshot_sha256") != current_snapshot.get("snapshot_sha256"):
+                continue
+            report_key = f"github-workflow-run:{run_id}:{proposal_type}:{proposal.id}"
+            event_json = {
+                "source": "github_signed_webhook",
+                "observation": "github_hmac_authenticated_workflow_run",
+                "report_key": report_key,
+                "snapshot_sha256": proposal.snapshot_sha256,
+                "base_revision": proposal.base_revision,
+                "ci_status": ci_status,
+                "ci_conclusion": conclusion,
+                "ci_observed_at": observed_datetime.isoformat(),
+                "repository": settings.github_webhook_repository,
+                "pull_request_url": pr_url,
+                "workflow_run_id": run_id,
+                "workflow_name": workflow.get("name"),
+                "workflow_url": workflow.get("html_url"),
+                "head_sha": head_sha,
+            }
+            existing = db.scalar(select(PublicationDeliveryEventRecord).where(
+                PublicationDeliveryEventRecord.report_key == report_key
+            ))
+            if existing:
+                if existing.proposal_type != proposal_type or existing.proposal_id != proposal.id or existing.event_json != event_json:
+                    raise HTTPException(409, "Workflow run ID conflicts with an existing CI event")
+                continue
+            created_at = datetime.now(timezone.utc)
+            material = {"proposal_type": proposal_type, "proposal_id": proposal.id, "event": event_json, "created_at": created_at.isoformat()}
+            db.add(PublicationDeliveryEventRecord(
+                id=str(uuid4()), proposal_type=proposal_type, proposal_id=proposal.id,
+                report_key=report_key,
+                event_sha256=hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest(),
+                event_json=event_json, created_at=created_at,
+            ))
+            recorded += 1
+    if recorded:
+        try:
+            db.commit()
+        except IntegrityError as exc:
+            db.rollback()
+            raise HTTPException(409, "Concurrent GitHub CI event conflict") from exc
+    return {"accepted": True, "recorded": recorded, "ci_status": ci_status, "workflow_run_id": run_id}
 
 
 @router.get("/publication/{artifact_type}/{proposal_id}/events")
