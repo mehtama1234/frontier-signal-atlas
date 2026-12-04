@@ -37,3 +37,13 @@ python3 scripts/publish_review_ledger_proposal.py /path/to/proposal.json --publi
 ```
 
 Publication requires `origin` to still point at the proposal’s recorded base revision and an authenticated `gh` CLI. A stale base or an existing proposal branch with different content stops the publisher. It never pushes to `main` or merges a pull request.
+
+After opening or reusing a PR, the publisher can append that result to Atlas’s immutable proposal event history. This requires a signed curator token in `ATLAS_PUBLICATION_AUTHORIZATION` and an explicit API origin; the default dry run does not contact Atlas:
+
+```sh
+ATLAS_PUBLICATION_AUTHORIZATION="Bearer $ATLAS_CURATOR_TOKEN" \
+  python3 scripts/publish_review_ledger_proposal.py /path/to/proposal.json \
+  --publish --record-outcome --atlas-api https://atlas.example
+```
+
+The event records the signed reporting subject and is labeled `operator_reported`; it does not independently verify that GitHub created the PR. Subsequent check results can be appended to `POST /api/v1/atlas/reviews/proposals/{id}/events` as `checks_observed` events. Those assertions are also operator-reported, tied to the recorded PR URL and commit, and do not certify CI unless separately verified from GitHub. Event history is available from `GET /api/v1/atlas/reviews/proposals/{id}/events`.

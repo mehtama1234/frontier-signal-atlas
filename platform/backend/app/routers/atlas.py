@@ -16,6 +16,7 @@ from ..db.models import (
     LabDefinition,
     MeaningReviewRecord,
     PaperFinding,
+    PublicationOutboxEvent,
     PublicationOutboxRecord,
     RepoSource,
     ThemeRecord,
@@ -24,7 +25,13 @@ from ..db.models import (
     WatchlistStatusReviewRecord,
 )
 from ..db.session import ROOT, session
-from ..schemas.atlas import MeaningReviewInput, Update, WatchlistEvaluate
+from ..schemas.atlas import (
+    MeaningReviewInput,
+    PublicationOutboxEventInput,
+    PublicationReportedEvent,
+    Update,
+    WatchlistEvaluate,
+)
 from ..services.atlas_service import record
 from ..services.identity import Principal, require_principal
 
@@ -470,6 +477,14 @@ _LEDGER_POLICY = {
 
 _VALID_DECISIONS = {"accept", "revise", "reject"}
 _VALID_GRADES = {"strong", "partial", "misconception"}
+_PUBLICATION_VALIDATORS = {
+    "scripts/review_ledger.py validate",
+    "scripts/trend_gate.py validate-all",
+    "scripts/signal_cli.py validate",
+    "scripts/bet_gate.py validate-all",
+    "scripts/build_site.py",
+    "scripts/validate_site.py",
+}
 
 
 class ExportLedgerRequest(BaseModel):
@@ -575,6 +590,31 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
         "created_at": created_at.isoformat() if created_at else None,
         "payload": row.payload_json,
     }
+
+
+def _publication_event_material(row: PublicationOutboxEvent) -> dict:
+    created_at = row.created_at
+    if created_at and created_at.tzinfo is None:
+        created_at = created_at.replace(tzinfo=timezone.utc)
+    return {
+        "id": row.id,
+        "proposal_id": row.proposal_id,
+        "idempotency_key": row.idempotency_key,
+        "event_type": row.event_type,
+        "actor_tenant_id": row.actor_tenant_id,
+        "actor_subject": row.actor_subject,
+        "evidence_class": row.evidence_class,
+        "details": row.details_json,
+        "created_at": created_at.isoformat() if created_at else None,
+    }
+
+
+def _serialize_publication_event(row: PublicationOutboxEvent) -> dict:
+    material = _publication_event_material(row)
+    expected = hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest()
+    if expected != row.event_sha256:
+        raise HTTPException(500, f"Publication event integrity check failed for {row.id}")
+    return {**material, "event_sha256": row.event_sha256}
 
 
 @router.post("/reviews/export-ledger")
@@ -688,5 +728,138 @@ def get_review_ledger_proposal(proposal_id: str, authorization: str | None = Hea
     if not proposal:
         raise HTTPException(404, "Unknown publication proposal")
     return _serialize_publication_proposal(proposal)
+
+
+@router.post("/reviews/proposals/{proposal_id}/events")
+def report_review_ledger_publication_event(
+    proposal_id: str,
+    body: PublicationOutboxEventInput,
+    authorization: str | None = Header(default=None),
+    db=Depends(session),
+):
+    principal = _watchlist_principal(authorization, "atlas:meaning-review:propose", ("atlas_curator",))
+    proposal = db.get(PublicationOutboxRecord, proposal_id)
+    if proposal is None:
+        raise HTTPException(404, "Unknown publication proposal")
+
+    details = body.model_dump(mode="json", exclude={"idempotency_key"})
+    if isinstance(body, PublicationReportedEvent):
+        if body.base_revision != proposal.base_revision:
+            raise HTTPException(409, "Reported publication base does not match the frozen proposal")
+        expected_branch = f"proposals/review-ledger-{proposal.snapshot_sha256[:12]}"
+        if body.branch != expected_branch:
+            raise HTTPException(422, "Reported branch does not match the deterministic proposal branch")
+        if body.published != (body.pull_request_url is not None):
+            raise HTTPException(422, "A published result requires a pull request URL; a local validation result must omit it")
+        reported_validators = {check.name for check in body.validation_checks}
+        if (
+            len(body.validation_checks) != len(_PUBLICATION_VALIDATORS)
+            or reported_validators != _PUBLICATION_VALIDATORS
+            or any(check.conclusion != "success" for check in body.validation_checks)
+        ):
+            raise HTTPException(422, "Publication requires the complete local validator set to pass")
+        if body.published and body.commit == body.base_revision:
+            raise HTTPException(422, "A published proposal must advance beyond its recorded base")
+        unexpected = [
+            path for path in body.changed_paths
+            if path != "data/review-ledger.json" and not path.startswith("site/")
+        ]
+        if unexpected:
+            raise HTTPException(422, "Reported changes include paths outside the ledger and generated site")
+    else:
+        publication = db.scalar(
+            select(PublicationOutboxEvent)
+            .where(
+                PublicationOutboxEvent.proposal_id == proposal_id,
+                PublicationOutboxEvent.event_type == "publication_reported",
+            )
+            .order_by(PublicationOutboxEvent.created_at.desc(), PublicationOutboxEvent.id.desc())
+        )
+        if publication is None:
+            raise HTTPException(409, "Record the validated publication before reporting its CI checks")
+        published = publication.details_json
+        if (
+            not published.get("published")
+            or str(body.pull_request_url) != published.get("pull_request_url")
+            or body.head_sha != published.get("commit")
+        ):
+            raise HTTPException(409, "Reported checks do not match a published proposal revision")
+        conclusions = [check.conclusion for check in body.checks]
+        if body.conclusion == "success" and any(value not in {"success", "skipped"} for value in conclusions):
+            raise HTTPException(422, "Successful check summary contains a non-success check")
+        if body.conclusion == "failure" and "failure" not in conclusions:
+            raise HTTPException(422, "Failed check summary must include a failed check")
+        if body.conclusion == "pending" and "pending" not in conclusions:
+            raise HTTPException(422, "Pending check summary must include a pending check")
+        if body.conclusion == "pending" and "failure" in conclusions:
+            raise HTTPException(422, "A pending check summary cannot hide a failed check")
+
+    existing = db.scalar(
+        select(PublicationOutboxEvent).where(
+            PublicationOutboxEvent.proposal_id == proposal_id,
+            PublicationOutboxEvent.idempotency_key == body.idempotency_key,
+        )
+    )
+    if existing is not None:
+        if (
+            existing.event_type != body.event_type
+            or existing.details_json != details
+            or existing.actor_subject != principal.subject
+            or existing.actor_tenant_id != principal.tenant_id
+        ):
+            raise HTTPException(409, "Publication event idempotency key was used for different content")
+        return _serialize_publication_event(existing)
+
+    now = datetime.now(timezone.utc)
+    event_row = PublicationOutboxEvent(
+        id=f"pubevt-{uuid4().hex}", proposal_id=proposal_id,
+        idempotency_key=body.idempotency_key, event_type=body.event_type,
+        actor_tenant_id=principal.tenant_id, actor_subject=principal.subject,
+        evidence_class="operator_reported", details_json=details, created_at=now,
+        event_sha256="",
+    )
+    event_row.event_sha256 = hashlib.sha256(
+        _canonical_json(_publication_event_material(event_row)).encode("utf-8")
+    ).hexdigest()
+    db.add(event_row)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        existing = db.scalar(
+            select(PublicationOutboxEvent).where(
+                PublicationOutboxEvent.proposal_id == proposal_id,
+                PublicationOutboxEvent.idempotency_key == body.idempotency_key,
+            )
+        )
+        if existing is None:
+            raise HTTPException(409, "Concurrent publication event conflict")
+        if (
+            existing.event_type != body.event_type
+            or existing.details_json != details
+            or existing.actor_subject != principal.subject
+            or existing.actor_tenant_id != principal.tenant_id
+        ):
+            raise HTTPException(409, "Publication event idempotency key was used for different content")
+        return _serialize_publication_event(existing)
+    db.refresh(event_row)
+    return _serialize_publication_event(event_row)
+
+
+@router.get("/reviews/proposals/{proposal_id}/events")
+def list_review_ledger_publication_events(
+    proposal_id: str,
+    authorization: str | None = Header(default=None),
+    db=Depends(session),
+):
+    _watchlist_principal(authorization, "atlas:meaning-review:read", ("atlas_curator",))
+    if db.get(PublicationOutboxRecord, proposal_id) is None:
+        raise HTTPException(404, "Unknown publication proposal")
+    rows = db.scalars(
+        select(PublicationOutboxEvent)
+        .where(PublicationOutboxEvent.proposal_id == proposal_id)
+        .order_by(PublicationOutboxEvent.created_at.asc(), PublicationOutboxEvent.id.asc())
+    )
+    return [_serialize_publication_event(row) for row in rows]
 
 

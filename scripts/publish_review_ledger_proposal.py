@@ -10,11 +10,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from urllib.parse import quote, urlsplit
+from urllib.error import HTTPError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -110,6 +114,64 @@ def _pr_body(proposal: dict) -> str:
     )
 
 
+def _open_atlas_api_request(request: Request, *, timeout: int):
+    class RejectRedirect(HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, message, headers, newurl):
+            raise HTTPError(req.full_url, code, "redirect refused for authenticated Atlas report", headers, fp)
+
+    return build_opener(RejectRedirect).open(request, timeout=timeout)
+
+
+def _validate_atlas_report_target(atlas_api: str, authorization: str) -> None:
+    parsed = urlsplit(atlas_api)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc or parsed.username or parsed.password:
+        raise ValueError("Atlas API URL must be an absolute HTTP(S) URL without embedded credentials")
+    local_hosts = {"localhost", "127.0.0.1", "::1"}
+    if parsed.scheme != "https" and parsed.hostname not in local_hosts:
+        raise ValueError("Atlas publication authorization requires HTTPS outside localhost")
+    if not authorization.strip().lower().startswith("bearer "):
+        raise ValueError("a signed Atlas bearer authorization token is required")
+
+
+def record_publication_outcome(
+    proposal: dict, result: dict, *, atlas_api: str, authorization: str,
+) -> dict:
+    """Append a signed-actor, explicitly operator-reported publication event."""
+    if not result["published"] or not result["pull_request_url"]:
+        raise ValueError("an outbox publication report requires a created pull request")
+    _validate_atlas_report_target(atlas_api, authorization)
+    event_url = (
+        atlas_api.rstrip("/") + "/api/v1/atlas/reviews/proposals/"
+        + quote(proposal["id"], safe="") + "/events"
+    )
+    identity = hashlib.sha256(result["pull_request_url"].encode("utf-8")).hexdigest()[:16]
+    payload = {
+        "event_type": "publication_reported",
+        "idempotency_key": f"publication:{proposal['id']}:{result['commit']}:{identity}",
+        "base_revision": result["base_revision"],
+        "branch": result["branch"],
+        "commit": result["commit"],
+        "changed_paths": result["changed_paths"],
+        "validation_checks": result["validation_checks"],
+        "pull_request_url": result["pull_request_url"],
+        "published": True,
+    }
+    request = Request(
+        event_url,
+        data=json.dumps(payload, separators=(",", ":")).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": authorization},
+        method="POST",
+    )
+    try:
+        with _open_atlas_api_request(request, timeout=10) as response:
+            body = json.loads(response.read())
+    except OSError as exc:
+        raise ValueError(f"pull request was created, but Atlas did not record its publication event: {exc}") from exc
+    if not isinstance(body, dict) or body.get("event_type") != "publication_reported" or not body.get("event_sha256"):
+        raise ValueError("Atlas response did not confirm a durable publication event")
+    return body
+
+
 def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: str) -> dict:
     branch = f"proposals/review-ledger-{proposal['snapshot_sha256'][:12]}"
     def check_fresh_base() -> None:
@@ -140,8 +202,10 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
             [sys.executable, "scripts/build_site.py"],
             [sys.executable, "scripts/validate_site.py"],
         ]
+        validation_checks = []
         for command in commands:
             run(command, worktree)
+            validation_checks.append({"name": " ".join(command[1:]), "conclusion": "success"})
         paths = _changed_paths(worktree)
         _validate_changed_paths(paths)
         if "data/review-ledger.json" not in paths:
@@ -195,6 +259,7 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
             "branch": branch,
             "commit": published_commit,
             "changed_paths": paths,
+            "validation_checks": validation_checks,
             "pull_request_url": pr_url,
             "published": publish_changes,
         }
@@ -210,11 +275,27 @@ def main() -> int:
     parser.add_argument("--repo-root", type=Path, default=ROOT)
     parser.add_argument("--base-branch", default="main")
     parser.add_argument("--publish", action="store_true", help="push the proposal branch and create or reuse a pull request")
+    parser.add_argument("--record-outcome", action="store_true", help="append the opened PR to the Atlas outbox after --publish")
+    parser.add_argument("--atlas-api", help="Atlas API origin, required with --record-outcome")
     args = parser.parse_args()
     try:
+        if args.record_outcome and (not args.publish or not args.atlas_api):
+            raise ValueError("--record-outcome requires both --publish and --atlas-api")
+        authorization = os.environ.get("ATLAS_PUBLICATION_AUTHORIZATION", "")
+        if args.record_outcome:
+            _validate_atlas_report_target(args.atlas_api, authorization)
         proposal = json.loads(args.proposal.read_text(encoding="utf-8"))
         verify_proposal(proposal)
         result = publish(proposal, args.repo_root.resolve(), publish_changes=args.publish, base_branch=args.base_branch)
+        if args.record_outcome:
+            try:
+                result["outbox_event"] = record_publication_outcome(
+                    proposal, result, atlas_api=args.atlas_api, authorization=authorization,
+                )
+            except (OSError, ValueError) as exc:
+                result["outbox_event_error"] = str(exc)
+                print(json.dumps(result, indent=2), file=sys.stderr)
+                return 1
         print(json.dumps(result, indent=2))
         return 0
     except (OSError, json.JSONDecodeError, ValueError, subprocess.CalledProcessError) as exc:

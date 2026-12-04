@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, ForeignKey, String, Text, event
+from sqlalchemy import JSON, ForeignKey, String, Text, UniqueConstraint, event
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .session import Base
@@ -232,6 +232,22 @@ class PublicationOutboxRecord(Base):
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
 
 
+class PublicationOutboxEvent(Base):
+    """Append-only, signed-actor report about a proposal's external lifecycle."""
+    __tablename__ = "publication_outbox_events"
+    __table_args__ = (UniqueConstraint("proposal_id", "idempotency_key", name="uq_publication_event_idempotency"),)
+    id: Mapped[str] = mapped_column(primary_key=True)
+    proposal_id: Mapped[str] = mapped_column(ForeignKey("publication_outbox.id"), index=True)
+    idempotency_key: Mapped[str]
+    event_type: Mapped[str]
+    actor_tenant_id: Mapped[str]
+    actor_subject: Mapped[str]
+    evidence_class: Mapped[str] = mapped_column(default="operator_reported")
+    details_json: Mapped[dict] = mapped_column(JSON)
+    event_sha256: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
 @event.listens_for(PublicationOutboxRecord, "before_update")
 def _reject_publication_outbox_update(_mapper, _connection, _target):
     raise ValueError("Publication outbox records are append-only")
@@ -240,4 +256,14 @@ def _reject_publication_outbox_update(_mapper, _connection, _target):
 @event.listens_for(PublicationOutboxRecord, "before_delete")
 def _reject_publication_outbox_delete(_mapper, _connection, _target):
     raise ValueError("Publication outbox records are append-only")
+
+
+@event.listens_for(PublicationOutboxEvent, "before_update")
+def _reject_publication_outbox_event_update(_mapper, _connection, _target):
+    raise ValueError("Publication outbox events are append-only")
+
+
+@event.listens_for(PublicationOutboxEvent, "before_delete")
+def _reject_publication_outbox_event_delete(_mapper, _connection, _target):
+    raise ValueError("Publication outbox events are append-only")
 

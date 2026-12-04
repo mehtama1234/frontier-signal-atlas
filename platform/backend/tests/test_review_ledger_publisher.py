@@ -7,6 +7,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[3]
 PUBLISHER = ROOT / "scripts/publish_review_ledger_proposal.py"
@@ -182,3 +184,61 @@ def test_proposal_publisher_pushes_validated_branch_and_reuses_pull_request(tmp_
     body = create[create.index("--body") + 1]
     assert proposal["snapshot_sha256"] in body
     assert proposal["source_review_ids"][0] in body
+
+
+def test_publisher_can_report_pr_outcome_to_atlas_without_exposing_token(tmp_path, monkeypatch):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("publisher_report_test", PUBLISHER)
+    publisher = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(publisher)
+    proposal = _proposal()
+    result = {
+        "published": True,
+        "base_revision": proposal["base_revision"],
+        "branch": "proposals/review-ledger-" + proposal["snapshot_sha256"][:12],
+        "commit": "f" * 40,
+        "changed_paths": ["data/review-ledger.json", "site/index.html"],
+        "validation_checks": [{"name": "validate-ledger", "conclusion": "success"}],
+        "pull_request_url": "https://github.com/mehtama1234/frontier-signal-atlas/pull/123",
+    }
+    captured = {}
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def read(self):
+            return json.dumps({"event_type": "publication_reported", "event_sha256": "a" * 64}).encode()
+
+    def fake_urlopen(request, timeout):
+        captured["url"] = request.full_url
+        captured["authorization"] = request.get_header("Authorization")
+        captured["timeout"] = timeout
+        captured["payload"] = json.loads(request.data)
+        return Response()
+
+    monkeypatch.setattr(publisher, "_open_atlas_api_request", fake_urlopen)
+    response = publisher.record_publication_outcome(
+        proposal, result, atlas_api="https://atlas.example.test", authorization="Bearer secret-token",
+    )
+    assert response["event_sha256"] == "a" * 64
+    assert captured["url"].endswith("/api/v1/atlas/reviews/proposals/" + proposal["id"] + "/events")
+    assert captured["authorization"] == "Bearer secret-token"
+    assert captured["timeout"] == 10
+    assert captured["payload"]["event_type"] == "publication_reported"
+    assert captured["payload"]["published"] is True
+    assert captured["payload"]["commit"] == "f" * 40
+    assert "secret-token" not in json.dumps(captured["payload"])
+    with pytest.raises(ValueError, match="HTTPS"):
+        publisher.record_publication_outcome(
+            proposal, result, atlas_api="http://atlas.example", authorization="Bearer secret-token",
+        )
+    with pytest.raises(ValueError, match="bearer"):
+        publisher.record_publication_outcome(
+            proposal, result, atlas_api="https://atlas.example", authorization="secret-token",
+        )
