@@ -176,6 +176,14 @@ def test_roofline_plan_review_replay_uses_frozen_inputs_and_preserves_history(cl
     replay_link = next(event for event in repeated["events"] if event.get("event_type") == "replay_of")
     assert replay_link["source_run_id"] == original_id
     assert replay_link["input_sha256"] == replay.json()["input_sha256"]
+    comparison = next(event for event in repeated["events"] if event.get("event_type") == "replay_comparison")
+    assert comparison["source_run_id"] == original_id
+    assert comparison["input_sha256"] == replay.json()["input_sha256"]
+    assert comparison["gate_results_match"], comparison["nodes"]
+    assert all(node["source_output_sha256"] and node["replay_output_sha256"] for node in comparison["nodes"])
+    assert comparison["resource_use"]["source_verifier_steps_used"] == comparison["resource_use"]["replay_verifier_steps_used"] == 5
+    assert comparison["resource_use"]["source_provider_calls_used"] == comparison["resource_use"]["replay_provider_calls_used"] == 0
+    assert comparison["resource_use"]["wall_time"] == "unavailable"
     assert repeated["nodes"][-1]["output_json"] == original_summary
     assert client.get(f"{path}/{original_id}").json()["events"] == original_events
     assert replay.json()["input_sha256"] == client.post(f"{path}/{original_id}/replay").json()["input_sha256"]
