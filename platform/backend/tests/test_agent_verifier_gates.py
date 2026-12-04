@@ -1100,10 +1100,38 @@ def test_roofline_plan_review_cancellation_is_tenant_scoped_cooperative_and_non_
     assert contracts["DecisionReceipt"]["gate_status"] == "incomplete"
     assert contracts["DecisionReceipt"]["claims_allowed"] is False
     assert contracts["DecisionReceipt"]["extensions"]["agentos"]["execution_authorized"] is False
+    telemetry = client.get("/api/v1/departments/telemetry").json()
+    assert telemetry["cancelled_runs"] == 1
 
     repeated = client.post(f"/api/v1/departments/runs/{run_id}/cancel", headers=headers)
     assert repeated.status_code == 409
     assert "running" in repeated.text
+
+
+def test_roofline_plan_review_persisted_cancel_request_is_visible_before_worker_acknowledges(
+    client, monkeypatch, agent_auth,
+):
+    from app.db.models import DepartmentRun
+    from app.services import agent_dag
+
+    run_id = _leave_plan_review_interrupted(client, monkeypatch, checkpoint=True)
+    headers = {"Authorization": f"Bearer {agent_auth()}"}
+    requested = client.post(f"/api/v1/departments/runs/{run_id}/cancel", headers=headers)
+    assert requested.status_code == 202
+    detail = client.get(f"/api/v1/departments/runs/{run_id}", headers=headers).json()
+    assert detail["status"] == "running"
+    assert detail["cancellation_requested"] is True
+    audit = next(event for event in detail["events"] if event.get("event_type") == "cancellation_requested")
+    assert audit["requested_by_subject"]
+    assert audit["requested_for_tenant"] == "tenant:test"
+    assert audit["requested_at_epoch"] is not None
+
+    with client.sessions() as db:
+        input_contract = db.get(DepartmentRun, run_id).recovery_input_json
+    agent_dag.advance(run_id, router_mode="local_replay", input_contract=input_contract)
+    completed = client.get(f"/api/v1/departments/runs/{run_id}", headers=headers).json()
+    assert completed["status"] == "cancelled"
+    assert sum(event.get("event_type") == "cancellation_requested" for event in completed["events"]) == 1
 
 
 def test_roofline_plan_review_cancellation_wins_race_with_completion(client, monkeypatch, agent_auth):
