@@ -109,3 +109,22 @@ The report preserves the bundle's evidence label and marks it as requiring
 independent review. `unknown` remains unknown; `hardware_measurement` remains an
 operator claim until a person independently reviews the host, protocol, source,
 and raw artifacts. Keep the report outside the immutable input bundle.
+
+## Authenticated Atlas intake
+
+After installing the backend dependencies and starting Studio, upload the zip
+bytes to `POST /api/v1/atlas/hardware-evidence` with a provisioned reviewer
+bearer token and `Content-Type: application/zip`. The API re-extracts the bounded
+archive in temporary storage, reruns the verifier, and stores the original zip,
+bundle digest, report digest, and report in the append-only database. Uploads are
+limited to 32 MiB compressed and 128 MiB expanded. Invalid bundles are rejected
+without creating an evidence row. Authenticated `GET` routes return evidence
+metadata and the retained archive.
+
+Record a review with `POST /api/v1/atlas/hardware-evidence/{bundle_id}/reviews`.
+The reviewer must submit the exact stored `bundle_sha256` and
+`verification_report_sha256`; a different provisioned reviewer credential from
+the uploader is required. Decisions and rationales are append-only. An accepted
+measurement review does not allow claims, change watchlist status, or assert a
+verified natural-person identity; it only records the reviewer token's mapped
+ID against those exact bytes.

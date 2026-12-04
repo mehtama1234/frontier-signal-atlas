@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Float, ForeignKey, Text, UniqueConstraint, event
+from sqlalchemy import JSON, Float, ForeignKey, LargeBinary, Text, UniqueConstraint, event
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .session import Base
@@ -291,6 +291,54 @@ class MeaningReviewRecord(Base):
     created_at: Mapped[datetime] = mapped_column(
         default=lambda: datetime.now(timezone.utc)
     )
+
+
+class HardwareEvidenceBundleRecord(Base):
+    """Immutable verified measurement package and exact verifier report."""
+    __tablename__ = "hardware_evidence_bundles"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    bundle_sha256: Mapped[str] = mapped_column(unique=True, index=True)
+    archive_sha256: Mapped[str]
+    verification_report_sha256: Mapped[str]
+    verification_report_json: Mapped[dict] = mapped_column(JSON)
+    evidence_class: Mapped[str]
+    host_attestation: Mapped[str]
+    uploaded_by: Mapped[str]
+    archive_bytes: Mapped[bytes] = mapped_column(LargeBinary)
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(HardwareEvidenceBundleRecord, "before_update")
+def _reject_hardware_evidence_bundle_update(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence bundles are append-only")
+
+
+@event.listens_for(HardwareEvidenceBundleRecord, "before_delete")
+def _reject_hardware_evidence_bundle_delete(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence bundles are append-only")
+
+
+class HardwareEvidenceReviewRecord(Base):
+    """Append-only, authenticated review tied to exact bundle/report digests."""
+    __tablename__ = "hardware_evidence_reviews"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    bundle_id: Mapped[str] = mapped_column(ForeignKey("hardware_evidence_bundles.id"), index=True)
+    bundle_sha256: Mapped[str]
+    verification_report_sha256: Mapped[str]
+    decision: Mapped[str]
+    reviewer: Mapped[str]
+    rationale: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(HardwareEvidenceReviewRecord, "before_update")
+def _reject_hardware_evidence_review_update(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence reviews are append-only")
+
+
+@event.listens_for(HardwareEvidenceReviewRecord, "before_delete")
+def _reject_hardware_evidence_review_delete(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence reviews are append-only")
 
 
 class PublicationOutboxRecord(Base):

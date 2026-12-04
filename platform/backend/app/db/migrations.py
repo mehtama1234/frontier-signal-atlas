@@ -17,9 +17,11 @@ BASELINE_REVISION = "52064225bfd4"
 NEW_TABLES = {
     "provider_call_attempts", "provider_call_results", "agent_run_jobs", "agent_job_coordinator",
     "watchlist_agent_run_links",
+    "hardware_evidence_bundles", "hardware_evidence_reviews",
 }
 MIGRATED_TABLES = NEW_TABLES | {
-    "agent_run_cancellation_requests", "watchlist_status_reviews", "watchlist_agent_run_links"
+    "agent_run_cancellation_requests", "watchlist_status_reviews", "watchlist_agent_run_links",
+    "hardware_evidence_bundles", "hardware_evidence_reviews",
 }
 
 

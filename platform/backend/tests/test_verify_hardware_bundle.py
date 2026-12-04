@@ -1,19 +1,8 @@
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
 
-
-REPO_ROOT = Path(__file__).resolve().parents[3]
-SCRIPT = REPO_ROOT / "platform" / "experiments" / "extraction-speculative-v4" / "verify_hardware_bundle.py"
-
-
-def _module():
-    spec = importlib.util.spec_from_file_location("verify_hardware_bundle", SCRIPT)
-    module = importlib.util.module_from_spec(spec)
-    assert spec.loader is not None
-    spec.loader.exec_module(module)
-    return module
+from app.services.hardware_bundle_verifier import verify_bundle
 
 
 def _write_bundle(root: Path, *, evidence="unknown", host="unknown", clean=None):
@@ -76,7 +65,7 @@ def _write_bundle(root: Path, *, evidence="unknown", host="unknown", clean=None)
 def test_verifies_fixture_bundle_without_upgrading_unknown_evidence(tmp_path):
     _write_bundle(tmp_path)
 
-    report = _module().verify_bundle(tmp_path)
+    report = verify_bundle(tmp_path)
 
     assert report["verification_status"] == "integrity_valid"
     assert report["evidence_claim"] == "unknown"
@@ -90,7 +79,7 @@ def test_rejects_tampered_raw_output(tmp_path):
     _write_bundle(tmp_path)
     (tmp_path / "raw" / "measured-baseline-primary-001.stdout.txt").write_text("changed\n")
 
-    report = _module().verify_bundle(tmp_path)
+    report = verify_bundle(tmp_path)
 
     assert report["verification_status"] == "invalid"
     assert any("sha256 mismatch" in error for error in report["errors"])
@@ -107,7 +96,7 @@ def test_rejects_contradictory_hardware_label_and_run_links(tmp_path):
     index["evidence_class"] = "hardware_measurement"
     (tmp_path / "artifact-index.json").write_text(json.dumps(index), encoding="utf-8")
 
-    report = _module().verify_bundle(tmp_path)
+    report = verify_bundle(tmp_path)
 
     assert report["verification_status"] == "invalid"
     assert any("requires host_attestation=physical" in error for error in report["errors"])
@@ -121,7 +110,7 @@ def test_rejects_path_traversal_in_artifact_index(tmp_path):
     index["artifacts"]["../outside.txt"] = {"sha256": "f" * 64, "bytes": 1}
     index_path.write_text(json.dumps(index), encoding="utf-8")
 
-    report = _module().verify_bundle(tmp_path)
+    report = verify_bundle(tmp_path)
 
     assert report["verification_status"] == "invalid"
     assert any("unsafe, missing" in error for error in report["errors"])
@@ -130,7 +119,7 @@ def test_rejects_path_traversal_in_artifact_index(tmp_path):
 def test_accepts_only_explicit_operator_hardware_claim_as_unverified_claim(tmp_path):
     _write_bundle(tmp_path, evidence="hardware_measurement", host="physical", clean=True)
 
-    report = _module().verify_bundle(tmp_path)
+    report = verify_bundle(tmp_path)
 
     assert report["verification_status"] == "integrity_valid"
     assert report["evidence_claim"] == "hardware_measurement"
