@@ -44,7 +44,7 @@ def _roofline_plan_input():
     return {"mission_spec": mission, "evidence_bundles": [evidence], "plan_bundle": plan}
 
 
-def _operator_task_evaluation_run(payload, passed_cases=9):
+def _operator_task_evaluation_run(payload, passed_cases=9, case_error=False):
     mission, plan = payload["mission_spec"], payload["plan_bundle"]
     report = {
         "candidate_id": plan["candidates"][0]["candidate_id"],
@@ -54,17 +54,20 @@ def _operator_task_evaluation_run(payload, passed_cases=9):
         "evaluator_revision": "operator-evaluator@r1",
         "results": [{"case_id": f"case-{i}", "passed": i < passed_cases} for i in range(10)],
     }
+    if case_error:
+        report["results"][0]["error"] = "HTTPStatusError: synthetic runtime failure"
     digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     artifact_id = "task-eval-report:fixture"
     score = passed_cases / 10
+    quality_passed = score >= 0.8 and not case_error
     return {
         "contract_type": "ExperimentRun", "contract_version": "1.0.0", "id": "run:roofline:task-eval-fixture",
         "created_at": "2026-12-04T00:00:00Z",
         "producer": {"system": "rooflineos", "version": "0.3.0", "repository": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research", "revision": "a" * 40},
-        "mission_ref": mission["id"], "plan_ref": plan["id"], "status": "passed" if score >= 0.8 else "failed",
+        "mission_ref": mission["id"], "plan_ref": plan["id"], "status": "passed" if quality_passed else "failed",
         "environment": {"mode": "external_observation", "host": {"target_id": report["target_id"]}},
         "budgets": {"wall_time_seconds": 0.001, "tokens": None, "tool_calls": 0, "cost_usd": None},
-        "verifiers": [{"name": "task_quality_floor", "status": "passed" if score >= 0.8 else "failed", "result_ref": None}],
+        "verifiers": [{"name": "task_quality_floor", "status": "passed" if quality_passed else "failed", "result_ref": None}],
         "artifacts": [{"artifact_id": artifact_id, "sha256": digest(report), "media_type": "application/json"}],
         "observations": [{"metric": "task_quality", "unit": "ratio", "availability": "available", "value": score, "evidence_class": "operator_supplied", "evidence_refs": [artifact_id], "unavailable_reason": None}],
         "attempt": 1,
@@ -222,6 +225,26 @@ def test_roofline_plan_review_records_failed_operator_quality_without_promoting_
     experiment, receipt = records["ExperimentRun"], records["DecisionReceipt"]
     task_quality = next(item for item in experiment["observations"] if item["metric"] == "task_quality")
     assert task_quality["value"] == 0.5 and task_quality["evidence_class"] == "operator_supplied"
+    assert experiment["status"] == "failed"
+    assert receipt["decision"] == "hold" and receipt["gate_status"] == "failed"
+    assert receipt["claims_allowed"] is False
+
+
+def test_roofline_plan_review_records_runtime_errors_even_if_score_meets_floor(client):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(payload, passed_cases=9, case_error=True)
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
+    assert integrity["status"] == "passed"
+    assert integrity["output_json"]["task_evaluation_verifier"]["quality_passed"] is False
+    assert integrity["output_json"]["task_evaluation_verifier"]["evaluation_complete"] is False
+    contracts = {item["contract_type"]: item["contract"] for item in run["platform_contracts"]}
+    experiment, receipt = contracts["ExperimentRun"], contracts["DecisionReceipt"]
+    task_quality = next(item for item in experiment["observations"] if item["metric"] == "task_quality")
+    assert task_quality["value"] == 0.9 and task_quality["evidence_class"] == "operator_supplied"
     assert experiment["status"] == "failed"
     assert receipt["decision"] == "hold" and receipt["gate_status"] == "failed"
     assert receipt["claims_allowed"] is False

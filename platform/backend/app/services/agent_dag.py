@@ -361,6 +361,8 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             raise ValueError("Operator report case identifiers must be unique and complete")
         if any(not isinstance(case.get("passed"), bool) for case in results):
             raise ValueError("Operator report cases require boolean pass results")
+        if any("error" in case and (not isinstance(case.get("error"), str) or not case["error"].strip() or len(case["error"]) > 500) for case in results):
+            raise ValueError("Task-evaluation case errors must be non-empty bounded strings")
         if report.get("candidate_id") != extension.get("candidate_id") or report.get("candidate_id") not in {candidate.get("candidate_id") for candidate in plan.get("candidates", [])}:
             raise ValueError("Operator report candidate does not match a PlanBundle candidate")
         if not isinstance(report.get("target_id"), str) or not report["target_id"].strip() or not isinstance(report.get("evaluator_revision"), str) or not report["evaluator_revision"].strip():
@@ -385,13 +387,18 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             raise ValueError("MissionSpec task_quality floor must be a ratio from 0 through 1")
         if isinstance(extension.get("quality_floor"), bool) or not isinstance(extension.get("quality_floor"), (int, float)) or not math.isclose(extension["quality_floor"], floor, rel_tol=0, abs_tol=1e-12):
             raise ValueError("Operator report quality floor does not match the MissionSpec")
-        if report_run.get("status") != ("passed" if score >= floor else "failed"):
+        evaluation_complete = not any("error" in case for case in results)
+        quality_passed = score >= floor and evaluation_complete
+        if report_run.get("status") != ("passed" if quality_passed else "failed"):
             raise ValueError("Operator task-evaluation ExperimentRun status does not match its pinned score and floor")
+        quality_verifiers = [item for item in report_run.get("verifiers", []) if item.get("name") == "task_quality_floor"]
+        if len(quality_verifiers) != 1 or quality_verifiers[0].get("status") != ("passed" if quality_passed else "failed"):
+            raise ValueError("Task-quality verifier status does not match the pinned result and runtime completeness")
         artifact = {"artifact_id": matching_artifacts[0]["artifact_id"], "sha256": report_sha256, "media_type": matching_artifacts[0].get("media_type")}
         return {**prior, "task_evaluation_verifier": {
             "status": "verified", "run_ref": report_run["id"], "candidate_id": report["candidate_id"],
             "report_sha256": report_sha256, "score": score, "quality_floor": float(floor),
-            "quality_passed": score >= floor, "evidence_class": "operator_supplied",
+            "quality_passed": quality_passed, "evaluation_complete": evaluation_complete, "evidence_class": "operator_supplied",
             "target_identity_verified": False, "report_artifact": artifact,
         }}
     if role == "verify_task_quality":
@@ -401,7 +408,7 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
         if verification.get("status") != "verified":
             raise ValueError("Task-evaluation report did not pass integrity verification")
         if not verification.get("quality_passed"):
-            raise ValueError("Operator-supplied task-quality score is below the MissionSpec floor")
+            raise ValueError("Task evaluation failed its quality floor or did not complete every runtime case")
         return {**prior, "task_quality_gate": {"status": "passed", "score": verification["score"], "floor": verification["quality_floor"]}}
     if role == "record_plan_verification":
         return {
