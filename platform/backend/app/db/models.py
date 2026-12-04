@@ -341,6 +341,31 @@ def _reject_hardware_evidence_review_delete(_mapper, _connection, _target):
     raise ValueError("Hardware evidence reviews are append-only")
 
 
+class HardwareEvidenceCandidateLinkRecord(Base):
+    """Immutable link from a watchlist candidate to reviewed bundle digests."""
+    __tablename__ = "hardware_evidence_candidate_links"
+    observation_id: Mapped[str] = mapped_column(ForeignKey("watchlist_observations.id"), primary_key=True)
+    bundle_id: Mapped[str] = mapped_column(ForeignKey("hardware_evidence_bundles.id"), index=True)
+    review_id: Mapped[str] = mapped_column(ForeignKey("hardware_evidence_reviews.id"), index=True)
+    bundle_sha256: Mapped[str]
+    verification_report_sha256: Mapped[str]
+    evidence_class: Mapped[str]
+    linked_by: Mapped[str]
+    request_key: Mapped[str] = mapped_column(unique=True, index=True)
+    request_sha256: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(HardwareEvidenceCandidateLinkRecord, "before_update")
+def _reject_hardware_evidence_candidate_link_update(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence candidate links are append-only")
+
+
+@event.listens_for(HardwareEvidenceCandidateLinkRecord, "before_delete")
+def _reject_hardware_evidence_candidate_link_delete(_mapper, _connection, _target):
+    raise ValueError("Hardware evidence candidate links are append-only")
+
+
 class PublicationOutboxRecord(Base):
     """Immutable ledger proposal awaiting a separate local Git/PR publisher."""
     __tablename__ = "publication_outbox"

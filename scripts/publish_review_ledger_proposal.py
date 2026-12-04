@@ -65,21 +65,26 @@ def verify_proposal(proposal: dict) -> None:
     if artifact_type == "watchlist_observation_candidates":
         if proposal["observation_ids"] != source_ids:
             raise ValueError("watchlist source IDs do not match outbox snapshot IDs")
-        if payload["version"] not in {"1.0", "1.1"} or not isinstance(payload["policy"], dict):
+        if payload["version"] not in {"1.0", "1.1", "1.2"} or not isinstance(payload["policy"], dict):
             raise ValueError("watchlist candidate payload has an unsupported version or policy")
         expected_entry_keys = {
             "observation_id", "signal_id", "proposed_status", "observed_value", "unit",
             "source_url", "evidence_sha256", "evaluator", "recorded_at", "review_status", "evidence_class",
             "meaning_review_link", "agentos_run_link",
         }
+        if payload["version"] == "1.2":
+            expected_entry_keys |= {"hardware_evidence_link"}
         entry_ids = []
         for entry in payload["entries"]:
             if not isinstance(entry, dict) or set(entry) != expected_entry_keys:
                 raise ValueError("watchlist candidate entry has unexpected or missing fields")
             if entry["review_status"] != "candidate_for_human_review":
                 raise ValueError("watchlist entries must remain candidates for human review")
-            if entry["evidence_class"] not in {"operator_supplied", "synthetic"}:
-                raise ValueError("watchlist candidates must retain operator_supplied or synthetic evidence class")
+            allowed_classes = {"operator_supplied", "synthetic"}
+            if payload["version"] == "1.2":
+                allowed_classes |= {"unknown", "hardware_measurement"}
+            if entry["evidence_class"] not in allowed_classes:
+                raise ValueError("watchlist candidate has an unsupported evidence class")
             entry_ids.append(entry["observation_id"])
             if entry["proposed_status"] not in {"watching", "confirmed", "falsified", "inconclusive"}:
                 raise ValueError("watchlist candidate has an invalid proposed status")
@@ -91,11 +96,43 @@ def verify_proposal(proposal: dict) -> None:
                 raise ValueError("watchlist observed_value must be a finite number")
             if not isinstance(entry["unit"], str) or not entry["unit"].strip():
                 raise ValueError("watchlist candidate must identify its measurement unit")
-            if not isinstance(entry["source_url"], str) or not entry["source_url"].startswith("https://"):
-                raise ValueError("watchlist candidate must cite an HTTPS evidence source")
-            source_host = (urlsplit(entry["source_url"]).hostname or "").lower().rstrip(".")
-            if (source_host == "test" or source_host.endswith(".test")) and entry["evidence_class"] != "synthetic":
-                raise ValueError("reserved .test sources must retain synthetic evidence class")
+            hardware_link = entry.get("hardware_evidence_link")
+            has_url = isinstance(entry["source_url"], str) and entry["source_url"].startswith("https://")
+            if not has_url and hardware_link is None:
+                raise ValueError("watchlist candidate must cite an HTTPS source or a hardware evidence link")
+            if has_url:
+                source_host = (urlsplit(entry["source_url"]).hostname or "").lower().rstrip(".")
+                if (source_host == "test" or source_host.endswith(".test")) and entry["evidence_class"] != "synthetic":
+                    raise ValueError("reserved .test sources must retain synthetic evidence class")
+            if payload["version"] == "1.2":
+                if hardware_link is not None:
+                    link_keys = {
+                        "bundle_id", "bundle_sha256", "archive_sha256", "verification_report_sha256",
+                        "verification_status", "review_id", "reviewer_id", "decision",
+                        "evidence_class", "host_attestation",
+                    }
+                    if not isinstance(hardware_link, dict) or set(hardware_link) != link_keys:
+                        raise ValueError("hardware evidence link has unexpected or missing fields")
+                    if not all(isinstance(hardware_link[key], str) and hardware_link[key] for key in ("bundle_id", "review_id", "reviewer_id")):
+                        raise ValueError("hardware evidence link must identify its bundle, review, and mapped reviewer")
+                    for key in ("bundle_sha256", "archive_sha256", "verification_report_sha256"):
+                        digest = hardware_link[key]
+                        if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+                            raise ValueError(f"hardware evidence {key} must be a lowercase SHA-256 digest")
+                    if hardware_link["verification_status"] != "integrity_valid" or hardware_link["decision"] != "accept":
+                        raise ValueError("hardware evidence link must carry a verified bundle and accepted review")
+                    if hardware_link["evidence_class"] != entry["evidence_class"]:
+                        raise ValueError("hardware evidence link class must match candidate evidence class")
+                    if hardware_link["host_attestation"] not in {"unknown", "virtual", "physical"}:
+                        raise ValueError("hardware evidence link has an invalid host attestation")
+                    if entry["evidence_class"] == "hardware_measurement" and hardware_link["host_attestation"] != "physical":
+                        raise ValueError("hardware_measurement candidate requires physical host attestation")
+                elif entry["evidence_class"] == "hardware_measurement":
+                    raise ValueError("hardware_measurement candidate requires a hardware evidence provenance link")
+                elif not has_url:
+                    raise ValueError("hardware evidence link is required when no HTTPS source URL is supplied")
+            elif entry["evidence_class"] not in {"operator_supplied", "synthetic"}:
+                raise ValueError("legacy watchlist payloads cannot carry hardware or unknown evidence classes")
             digest = entry["evidence_sha256"]
             if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
                 raise ValueError("watchlist evidence_sha256 must be a lowercase SHA-256 digest")
@@ -133,7 +170,7 @@ def verify_proposal(proposal: dict) -> None:
                     "review_id", "source_sha256", "decision", "review_status", "claims_allowed", "reviewed_at",
                 }
                 v11_review_keys = v1_review_keys | {"reviewer_id"}
-                expected_review_keys = v11_review_keys if payload["version"] == "1.1" else v1_review_keys
+                expected_review_keys = v11_review_keys if payload["version"] in {"1.1", "1.2"} else v1_review_keys
                 if not isinstance(review_link, dict) or set(review_link) != expected_review_keys:
                     raise ValueError("Meaning Review provenance link has unexpected or missing fields")
                 if review_link["decision"] != "accept" or review_link["claims_allowed"] is not True:
@@ -142,7 +179,7 @@ def verify_proposal(proposal: dict) -> None:
                     raise ValueError("Meaning Review provenance has not cleared the human review gate")
                 if not isinstance(review_link["review_id"], str) or not review_link["review_id"]:
                     raise ValueError("Meaning Review provenance must identify its accepted review")
-                if payload["version"] == "1.1" and (
+                if payload["version"] in {"1.1", "1.2"} and (
                     not isinstance(review_link["reviewer_id"], str) or not review_link["reviewer_id"]
                 ):
                     raise ValueError("Meaning Review provenance must identify its mapped reviewer ID")

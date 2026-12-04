@@ -1,9 +1,20 @@
 import hashlib
+import importlib.util
 import io
 import json
+from pathlib import Path
+import subprocess
+import sys
 import zipfile
-from app.db.models import HardwareEvidenceBundleRecord, HardwareEvidenceReviewRecord
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+from app.db.models import HardwareEvidenceBundleRecord, HardwareEvidenceReviewRecord, WatchlistSignal
 from app.services.reviewer_auth import authenticated_reviewer
+from scripts.build_site import build_watchlist
+
+PUBLISHER = REPO_ROOT / "scripts" / "publish_review_ledger_proposal.py"
 
 
 def _valid_bundle_zip() -> bytes:
@@ -13,7 +24,12 @@ def _valid_bundle_zip() -> bytes:
     digest = lambda value: hashlib.sha256(value).hexdigest()
     measurements = {
         "manifest_run_id": run_id,
-        "summary": {},
+        "summary": {
+            "baseline": {"mean_elapsed_s": 2.0, "quality_passes": 1, "quality_failures": 0,
+                         "successes": 1, "failures": 0, "attempts": 1},
+            "speculative": {"mean_elapsed_s": 1.5, "quality_passes": 1, "quality_failures": 0,
+                            "successes": 1, "failures": 0, "attempts": 1},
+        },
         "runs": [{
             "condition": "baseline", "phase": "measured", "status": "ok",
             "stdout_path": "raw/measured-baseline-primary-001.stdout.txt",
@@ -189,3 +205,105 @@ def test_archive_download_checks_persisted_bytes_against_digest(client):
 
     download = client.get(f"/api/v1/atlas/hardware-evidence/{record['id']}/archive")
     assert download.status_code == 500
+
+
+def test_reviewed_bundle_flows_into_candidate_proposal_and_site(client, tmp_path):
+    with client.sessions() as db:
+        db.add(WatchlistSignal(
+            id="TEST-HW-SIGNAL", theme_slug="hardware-test", kpi="candidate seconds",
+            baseline_dec_2026="unknown", bull_confirmation_2027="reviewed measurement",
+            bear_disproof_2027="failed quality check", cadence="per run", status="watch",
+        ))
+        db.commit()
+    uploaded = client.post(
+        "/api/v1/atlas/hardware-evidence",
+        content=_valid_bundle_zip(),
+        headers={"Content-Type": "application/zip"},
+    )
+    bundle = uploaded.json()
+    client.app.dependency_overrides[authenticated_reviewer] = lambda: "independent-reviewer"
+    accepted = client.post(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}/reviews",
+        json={"bundle_sha256": bundle["bundle_sha256"],
+              "verification_report_sha256": bundle["verification_report_sha256"],
+              "decision": "accept", "rationale": "Accepted fixture protocol for integration coverage."},
+    )
+    assert accepted.status_code == 200, accepted.text
+    review = accepted.json()
+
+    client.app.dependency_overrides[authenticated_reviewer] = lambda: "candidate-author"
+    candidate_response = client.post(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}/watchlist-candidates",
+        json={"signal_id": "TEST-HW-SIGNAL", "proposed_status": "watching",
+              "condition": "speculative", "metric": "mean_elapsed_s",
+              "rationale": "Candidate for separate Atlas review.", "idempotency_key": "candidate-1"},
+    )
+    assert candidate_response.status_code == 200, candidate_response.text
+    candidate = candidate_response.json()
+    assert candidate["observed_value"] == 1.5
+    assert candidate["unit"] == "seconds"
+    assert candidate["canonical_status_changed"] is False
+    assert candidate["hardware_evidence_link"]["bundle_sha256"] == bundle["bundle_sha256"]
+    assert candidate["hardware_evidence_link"]["verification_report_sha256"] == bundle["verification_report_sha256"]
+    assert candidate["hardware_evidence_link"]["review_id"] == review["id"]
+    replay = client.post(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}/watchlist-candidates",
+        json={"signal_id": "TEST-HW-SIGNAL", "proposed_status": "watching",
+              "condition": "speculative", "metric": "mean_elapsed_s",
+              "rationale": "Candidate for separate Atlas review.", "idempotency_key": "candidate-1"},
+    )
+    assert replay.status_code == 200
+    assert replay.json()["idempotent_replay"] is True
+    assert replay.json()["id"] == candidate["id"]
+    conflict = client.post(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}/watchlist-candidates",
+        json={"signal_id": "TEST-HW-SIGNAL", "proposed_status": "watching",
+              "condition": "speculative", "metric": "quality_passes",
+              "rationale": "Candidate for separate Atlas review.", "idempotency_key": "candidate-1"},
+    )
+    assert conflict.status_code == 409
+
+    proposal_response = client.post(
+        "/api/v1/atlas/watchlist/observations/proposals",
+        json={"observation_ids": [candidate["id"]]},
+    )
+    assert proposal_response.status_code == 200, proposal_response.text
+    proposal = proposal_response.json()
+    assert proposal["payload"]["version"] == "1.2"
+    published_candidate = proposal["payload"]["entries"][0]
+    hardware_link = published_candidate["hardware_evidence_link"]
+    assert hardware_link["bundle_sha256"] == bundle["bundle_sha256"]
+    assert hardware_link["verification_report_sha256"] == bundle["verification_report_sha256"]
+    assert hardware_link["review_id"] == review["id"]
+    assert hardware_link["reviewer_id"] == "independent-reviewer"
+    assert published_candidate["source_url"] is None
+
+    spec = importlib.util.spec_from_file_location("publish_review_ledger_proposal", PUBLISHER)
+    publisher = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(publisher)
+    publisher.verify_proposal(proposal)
+
+    html = build_watchlist(
+        taxonomy={"themes": []}, trends={}, signal_data={"signals": []}, drift_report={},
+        observation_candidates=proposal["payload"],
+    )
+    assert bundle["bundle_sha256"] in html
+    assert bundle["verification_report_sha256"] in html
+    assert review["id"] in html
+    assert "candidate" in html
+
+    proposal_path = tmp_path / "hardware-evidence-proposal.json"
+    proposal_path.write_text(json.dumps(proposal), encoding="utf-8")
+    validated = subprocess.run(
+        [sys.executable, str(PUBLISHER), str(proposal_path), "--repo-root", str(REPO_ROOT)],
+        cwd=REPO_ROOT, capture_output=True, text=True, check=False,
+    )
+    assert validated.returncode == 0, validated.stdout + validated.stderr
+    summary_start = validated.stdout.rfind('{\n  "proposal_id"')
+    assert summary_start >= 0, validated.stdout
+    summary = json.loads(validated.stdout[summary_start:])
+    assert summary["published"] is False
+    assert summary["snapshot_sha256"] == proposal["snapshot_sha256"]
+    assert "data/watchlist-observation-candidates.json" in summary["changed_paths"]
+    assert "site/watchlist.html" in summary["changed_paths"]

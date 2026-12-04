@@ -514,10 +514,21 @@ document.querySelectorAll('#mat-filters .pill').forEach(btn => {
     candidate_rows = []
     for candidate in (observation_candidates or {}).get("entries", []):
         source = candidate.get("source_url")
+        hardware_link = candidate.get("hardware_evidence_link")
         source_html = (
             f'<a href="{esc(source)}" target="_blank" rel="noopener">Open evidence source ↗</a>'
             if isinstance(source, str) and source.startswith("https://")
-            else "Source unavailable"
+            else ("Source is an authenticated hardware evidence bundle" if isinstance(hardware_link, dict) else "Source unavailable")
+        )
+        hardware_html = (
+            f' · bundle <code>{esc(hardware_link.get("bundle_id", "unknown"))}</code>'
+            f' · bundle sha256 <code>{esc(hardware_link.get("bundle_sha256", ""))}</code>'
+            f' · report sha256 <code>{esc(hardware_link.get("verification_report_sha256", ""))}</code>'
+            f' · measurement review <code>{esc(hardware_link.get("review_id", "unknown"))}</code>'
+            f' · mapped reviewer <code>{esc(hardware_link.get("reviewer_id", "unknown"))}</code>'
+            f' · evidence class <code>{esc(hardware_link.get("evidence_class", "unknown"))}</code>'
+            if isinstance(hardware_link, dict)
+            else ""
         )
         agentos_link = candidate.get("agentos_run_link")
         agentos_html = (
@@ -552,7 +563,7 @@ document.querySelectorAll('#mat-filters .pill').forEach(btn => {
             f'{esc(str(candidate.get("observed_value", "unknown")))} {esc(candidate.get("unit", ""))} · '
             f'operator label: {esc(candidate.get("evaluator") or "unattributed")} (unverified) · '
             f'<code>{esc(candidate.get("recorded_at", "unknown"))}</code> · '
-            f'<code>sha256:{esc(candidate.get("evidence_sha256", ""))}</code> · {source_html}{review_html}{agentos_html}</li>'
+            f'<code>sha256:{esc(candidate.get("evidence_sha256", ""))}</code> · {source_html}{hardware_html}{review_html}{agentos_html}</li>'
         )
     observation_html = f'''<section class="panel" id="reviewable-watchlist-candidates">
   <p class="eyebrow">Merged proposals remain candidates</p>
@@ -932,7 +943,7 @@ def main() -> int:
         else {"version": "1.0", "entries": []}
     )
     if (
-        observation_candidates.get("version") not in {"1.0", "1.1"}
+        observation_candidates.get("version") not in {"1.0", "1.1", "1.2"}
         or not isinstance(observation_candidates.get("entries"), list)
     ):
         raise ValueError("watchlist-observation-candidates.json has an invalid version or entries list")

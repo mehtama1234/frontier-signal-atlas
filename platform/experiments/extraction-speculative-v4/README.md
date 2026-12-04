@@ -128,3 +128,17 @@ the uploader is required. Decisions and rationales are append-only. An accepted
 measurement review does not allow claims, change watchlist status, or assert a
 verified natural-person identity; it only records the reviewer token's mapped
 ID against those exact bytes.
+
+To propose a watchlist candidate after an accepted measurement review, call
+`POST /api/v1/atlas/hardware-evidence/{bundle_id}/watchlist-candidates` with a
+`signal_id`, `proposed_status`, `condition` (`baseline` or `speculative`), a
+supported summary `metric`, and a rationale. The value is read from the stored
+measurement summary; clients cannot substitute a different number. The new
+candidate remains unverified and does not change the canonical signal status.
+Candidate requests support an idempotency key; reusing one for different
+candidate content returns a conflict.
+Freeze it through `POST /api/v1/atlas/watchlist/observations/proposals` to create
+a version 1.2 proposal. That payload contains the bundle, archive, verification
+report, and accepted review digests. The draft publisher validates the complete
+payload and regenerates `site/watchlist.html`; it never merges or promotes a
+candidate.

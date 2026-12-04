@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import stat
 import tempfile
 import zipfile
@@ -16,7 +17,13 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from ..db.models import HardwareEvidenceBundleRecord, HardwareEvidenceReviewRecord
+from ..db.models import (
+    HardwareEvidenceBundleRecord,
+    HardwareEvidenceCandidateLinkRecord,
+    HardwareEvidenceReviewRecord,
+    WatchlistObservationRecord,
+    WatchlistSignal,
+)
 from ..db.session import session
 from ..services.hardware_bundle_verifier import verify_bundle
 from ..services.reviewer_auth import authenticated_reviewer
@@ -154,6 +161,31 @@ def _bundle_response(row: HardwareEvidenceBundleRecord, db) -> dict:
     }
 
 
+def _reverify_stored_archive(row: HardwareEvidenceBundleRecord) -> dict:
+    """Recheck stored bytes before deriving a candidate from their metrics."""
+    if hashlib.sha256(row.archive_bytes).hexdigest() != row.archive_sha256:
+        raise HTTPException(500, "Stored hardware bundle archive digest mismatch")
+    with tempfile.TemporaryDirectory(prefix="atlas-hardware-candidate-") as temporary:
+        scratch = Path(temporary)
+        archive_path = scratch / "bundle.zip"
+        archive_path.write_bytes(row.archive_bytes)
+        bundle_dir = scratch / "bundle"
+        bundle_dir.mkdir()
+        _extract_bundle(archive_path, bundle_dir)
+        report = verify_bundle(bundle_dir)
+        report_sha256, _ = _report_digest(report)
+        if (
+            report.get("verification_status") != "integrity_valid"
+            or report.get("bundle_sha256") != row.bundle_sha256
+            or report_sha256 != row.verification_report_sha256
+        ):
+            raise HTTPException(500, "Stored hardware evidence no longer matches its verified digests")
+        try:
+            return json.loads((bundle_dir / "measurements.json").read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise HTTPException(500, "Stored measurement data cannot be read") from exc
+
+
 @router.post("")
 async def intake_bundle(
     request: Request,
@@ -258,6 +290,39 @@ class HardwareEvidenceReviewInput(BaseModel):
     rationale: str = Field(min_length=1, max_length=4000)
 
 
+class HardwareEvidenceCandidateInput(BaseModel):
+    signal_id: str = Field(min_length=1, max_length=200)
+    proposed_status: Literal["watching", "confirmed", "falsified", "inconclusive"]
+    condition: Literal["baseline", "speculative"]
+    metric: Literal[
+        "mean_elapsed_s", "quality_passes", "quality_failures", "successes", "failures", "attempts"
+    ]
+    rationale: str = Field(min_length=1, max_length=2000)
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=200)
+
+
+def _hardware_candidate_response(observation, link, bundle, review, *, idempotent_replay: bool) -> dict:
+    return {
+        "id": observation.id,
+        "signal_id": observation.signal_id,
+        "proposed_status": observation.proposed_status,
+        "observed_value": observation.observed_value,
+        "unit": observation.unit,
+        "review_status": observation.review_status,
+        "canonical_status_changed": False,
+        "idempotent_replay": idempotent_replay,
+        "hardware_evidence_link": {
+            "bundle_id": link.bundle_id,
+            "bundle_sha256": link.bundle_sha256,
+            "verification_report_sha256": link.verification_report_sha256,
+            "review_id": link.review_id,
+            "reviewer_id": review.reviewer,
+            "decision": review.decision,
+            "evidence_class": link.evidence_class,
+        },
+    }
+
+
 @router.post("/{bundle_id}/reviews")
 def review_bundle(
     bundle_id: str,
@@ -299,3 +364,131 @@ def review_bundle(
         "watchlist_status_changed": False,
         "created_at": review.created_at.isoformat() if review.created_at else None,
     }
+
+
+@router.post("/{bundle_id}/watchlist-candidates")
+def create_watchlist_candidate(
+    bundle_id: str,
+    body: HardwareEvidenceCandidateInput,
+    reviewer: str = Depends(authenticated_reviewer),
+    db=Depends(session),
+):
+    """Create an unpromoted candidate from a reviewed bundle summary metric."""
+    bundle = db.get(HardwareEvidenceBundleRecord, bundle_id)
+    if bundle is None:
+        raise HTTPException(404, "Unknown hardware evidence bundle")
+    signal = db.get(WatchlistSignal, body.signal_id)
+    if signal is None:
+        raise HTTPException(404, "Unknown watchlist signal")
+    review = db.scalar(
+        select(HardwareEvidenceReviewRecord)
+        .where(HardwareEvidenceReviewRecord.bundle_id == bundle_id)
+        .order_by(HardwareEvidenceReviewRecord.created_at.desc(), HardwareEvidenceReviewRecord.id.desc())
+        .limit(1)
+    )
+    if review is None or review.decision != "accept":
+        raise HTTPException(409, "The latest independent measurement review must accept this bundle first")
+    if review.bundle_sha256 != bundle.bundle_sha256 or review.verification_report_sha256 != bundle.verification_report_sha256:
+        raise HTTPException(409, "The accepted review no longer matches the stored bundle and report digests")
+    measurements = _reverify_stored_archive(bundle)
+    condition_summary = (measurements.get("summary") or {}).get(body.condition)
+    if not isinstance(condition_summary, dict):
+        raise HTTPException(422, f"Measurement summary has no {body.condition} condition")
+    value = condition_summary.get(body.metric)
+    if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value):
+        raise HTTPException(422, f"Measurement summary has no finite {body.metric} value for {body.condition}")
+    unit = "seconds" if body.metric == "mean_elapsed_s" else "count"
+    evidence = (
+        f"Reviewed measurement bundle {bundle.id}: {body.condition}.{body.metric}={value} {unit}; "
+        f"bundle_sha256={bundle.bundle_sha256}; "
+        f"verification_report_sha256={bundle.verification_report_sha256}; "
+        f"evidence_class={bundle.evidence_class}."
+    )
+    observation = WatchlistObservationRecord(
+        id=f"obs-{uuid4().hex}",
+        signal_id=signal.id,
+        proposed_status=body.proposed_status,
+        observed_value=float(value),
+        unit=unit,
+        evidence=evidence,
+        evaluator=reviewer,
+        source_url=None,
+        notes=body.rationale.strip(),
+        review_status="candidate_unverified",
+        evidence_class=bundle.evidence_class,
+    )
+    if not observation.notes:
+        raise HTTPException(422, "Candidate rationale must contain non-whitespace text")
+    request_material = {
+        "bundle_id": bundle.id,
+        "signal_id": body.signal_id,
+        "proposed_status": body.proposed_status,
+        "condition": body.condition,
+        "metric": body.metric,
+        "rationale": observation.notes,
+        "reviewer": reviewer,
+    }
+    request_sha256 = hashlib.sha256(
+        json.dumps(request_material, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    supplied_key = body.idempotency_key.strip() if body.idempotency_key else None
+    if body.idempotency_key is not None and not supplied_key:
+        raise HTTPException(422, "idempotency_key must contain a non-whitespace character")
+    request_key = hashlib.sha256(
+        f"{bundle.id}\0{reviewer}\0{supplied_key or request_sha256}".encode("utf-8")
+    ).hexdigest()
+    existing_link = db.scalar(
+        select(HardwareEvidenceCandidateLinkRecord).where(
+            HardwareEvidenceCandidateLinkRecord.request_key == request_key
+        )
+    )
+    if existing_link is not None:
+        if existing_link.request_sha256 != request_sha256:
+            raise HTTPException(409, "Idempotency key was already used for a different candidate")
+        existing_observation = db.get(WatchlistObservationRecord, existing_link.observation_id)
+        existing_bundle = db.get(HardwareEvidenceBundleRecord, existing_link.bundle_id)
+        existing_review = db.get(HardwareEvidenceReviewRecord, existing_link.review_id)
+        if not all((existing_observation, existing_bundle, existing_review)):
+            raise HTTPException(500, "Stored hardware candidate provenance is incomplete")
+        return _hardware_candidate_response(
+            existing_observation, existing_link, existing_bundle, existing_review,
+            idempotent_replay=True,
+        )
+    db.add(observation)
+    candidate_link = HardwareEvidenceCandidateLinkRecord(
+        observation_id=observation.id,
+        bundle_id=bundle.id,
+        review_id=review.id,
+        bundle_sha256=bundle.bundle_sha256,
+        verification_report_sha256=bundle.verification_report_sha256,
+        evidence_class=bundle.evidence_class,
+        linked_by=reviewer,
+        request_key=request_key,
+        request_sha256=request_sha256,
+        created_at=datetime.now(timezone.utc),
+    )
+    db.add(candidate_link)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        existing_link = db.scalar(
+            select(HardwareEvidenceCandidateLinkRecord).where(
+                HardwareEvidenceCandidateLinkRecord.request_key == request_key
+            )
+        )
+        if existing_link is None or existing_link.request_sha256 != request_sha256:
+            raise HTTPException(409, "Concurrent hardware candidate idempotency conflict")
+        existing_observation = db.get(WatchlistObservationRecord, existing_link.observation_id)
+        existing_bundle = db.get(HardwareEvidenceBundleRecord, existing_link.bundle_id)
+        existing_review = db.get(HardwareEvidenceReviewRecord, existing_link.review_id)
+        if not all((existing_observation, existing_bundle, existing_review)):
+            raise HTTPException(500, "Stored hardware candidate provenance is incomplete")
+        return _hardware_candidate_response(
+            existing_observation, existing_link, existing_bundle, existing_review,
+            idempotent_replay=True,
+        )
+    db.refresh(observation)
+    return _hardware_candidate_response(
+        observation, candidate_link, bundle, review, idempotent_replay=False,
+    )

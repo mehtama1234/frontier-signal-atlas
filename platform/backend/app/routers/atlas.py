@@ -17,6 +17,9 @@ from sqlalchemy.exc import IntegrityError
 from ..db.models import (
     ClaimAudit,
     DepartmentRun,
+    HardwareEvidenceBundleRecord,
+    HardwareEvidenceCandidateLinkRecord,
+    HardwareEvidenceReviewRecord,
     LabDefinition,
     MeaningReviewRecord,
     PaperFinding,
@@ -275,6 +278,9 @@ def update(id: str, body: Update, reviewer: str = Depends(authenticated_reviewer
 def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -> dict:
     link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
     linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
+    hardware_link = db.get(HardwareEvidenceCandidateLinkRecord, row.id) if db is not None else None
+    hardware_bundle = db.get(HardwareEvidenceBundleRecord, hardware_link.bundle_id) if db is not None and hardware_link else None
+    hardware_review = db.get(HardwareEvidenceReviewRecord, hardware_link.review_id) if db is not None and hardware_link else None
     return {
         "id": row.id,
         "signal_id": row.signal_id,
@@ -307,6 +313,16 @@ def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -
             "reviewer": link.reviewer,
             "created_at": link.created_at.isoformat() if link.created_at else None,
         } if link else None),
+        "hardware_evidence_link": ({
+            "bundle_id": hardware_link.bundle_id,
+            "bundle_sha256": hardware_link.bundle_sha256,
+            "verification_report_sha256": hardware_link.verification_report_sha256,
+            "review_id": hardware_link.review_id,
+            "reviewer_id": hardware_review.reviewer if hardware_review else None,
+            "decision": hardware_review.decision if hardware_review else None,
+            "evidence_class": hardware_link.evidence_class,
+            "archive_sha256": hardware_bundle.archive_sha256 if hardware_bundle else None,
+        } if hardware_link else None),
         "created_at": row.created_at.isoformat() if row.created_at else None,
     }
 
@@ -688,15 +704,31 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
 
 def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None) -> dict:
     entries = []
+    has_hardware_evidence = any(
+        db.get(HardwareEvidenceCandidateLinkRecord, row.id) is not None
+        for row in rows
+    ) if db is not None else False
     for row in rows:
-        if not row.source_url or not row.source_url.startswith("https://"):
-            raise HTTPException(422, f"Observation {row.id} needs an HTTPS source URL before publication")
+        hardware_link = db.get(HardwareEvidenceCandidateLinkRecord, row.id) if db is not None else None
+        hardware_bundle = db.get(HardwareEvidenceBundleRecord, hardware_link.bundle_id) if db is not None and hardware_link else None
+        hardware_review = db.get(HardwareEvidenceReviewRecord, hardware_link.review_id) if db is not None and hardware_link else None
+        if (not row.source_url or not row.source_url.startswith("https://")) and not hardware_link:
+            raise HTTPException(422, f"Observation {row.id} needs an HTTPS source URL or verified hardware evidence link before publication")
+        if hardware_link and (
+            hardware_bundle is None or hardware_review is None
+            or hardware_review.decision != "accept"
+            or hardware_review.bundle_sha256 != hardware_link.bundle_sha256
+            or hardware_review.verification_report_sha256 != hardware_link.verification_report_sha256
+            or hardware_bundle.bundle_sha256 != hardware_link.bundle_sha256
+            or hardware_bundle.verification_report_sha256 != hardware_link.verification_report_sha256
+        ):
+            raise HTTPException(409, f"Observation {row.id} has a stale or non-accepted hardware evidence link")
         created_at = row.created_at
         if created_at and created_at.tzinfo is None:
             created_at = created_at.replace(tzinfo=timezone.utc)
         link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
         linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
-        entries.append({
+        entry = {
             "observation_id": row.id,
             "signal_id": row.signal_id,
             "proposed_status": row.proposed_status,
@@ -725,13 +757,28 @@ def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None)
                 "replay_input_sha256": link.replay_input_sha256,
                 "replay_comparison_sha256": link.replay_comparison_sha256,
             } if link else None),
-        })
+        }
+        if has_hardware_evidence:
+            entry["hardware_evidence_link"] = ({
+                "bundle_id": hardware_link.bundle_id,
+                "bundle_sha256": hardware_link.bundle_sha256,
+                "archive_sha256": hardware_bundle.archive_sha256,
+                "verification_report_sha256": hardware_link.verification_report_sha256,
+                "verification_status": hardware_bundle.verification_report_json.get("verification_status"),
+                "review_id": hardware_review.id,
+                "reviewer_id": hardware_review.reviewer,
+                "decision": hardware_review.decision,
+                "evidence_class": hardware_link.evidence_class,
+                "host_attestation": hardware_bundle.host_attestation,
+            } if hardware_link else None)
+        entries.append(entry)
     return {
-        "version": "1.1",
+        "version": "1.2" if has_hardware_evidence else "1.1",
         "policy": {
             "promotion": "Candidates do not change canonical watchlist truth status; a human must review and merge any data change.",
             "raw_evidence": "Evidence text and operator notes remain in the database; only SHA-256 digests are exported.",
-            "attribution": "Evaluator labels are operator-supplied. Meaning Review reviewer IDs are mapped from provisioned bearer credentials and do not establish natural-person identity.",
+            "attribution": "Evaluator and hardware reviewer IDs are mapped from provisioned bearer credentials and do not establish natural-person identity.",
+            **({"hardware_evidence": "Hardware bundle and verification report digests are linked to an accepted authenticated measurement review; integrity validation and review do not promote claims or prove host identity."} if has_hardware_evidence else {}),
         },
         "entries": entries,
     }
