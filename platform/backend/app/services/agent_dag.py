@@ -90,6 +90,22 @@ def _canonical_digest(value: dict) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+_TASK_EVALUATOR_LATENCY_SCOPE = (
+    "Evaluator-host wall clock from immediately before each HTTP POST until the complete response body is parsed; "
+    "includes network transit, server queue/compute time, response transit, and JSON parse; excludes suite scheduling "
+    "and target-internal TTFT/TPOT."
+)
+
+
+def _linear_percentile(values: list[float], percentile: float) -> float | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * percentile
+    lower, upper = math.floor(position), math.ceil(position)
+    return round(ordered[lower] + (ordered[upper] - ordered[lower]) * (position - lower), 3)
+
+
 def _producer_revision() -> str:
     """Return a pinned build commit, or explicitly mark local/unknown provenance."""
     configured = os.environ.get("ATLASOS_BUILD_REVISION", "").strip().lower()
@@ -182,16 +198,27 @@ def _record_plan_review_contracts(db, run, run_nodes):
         artifacts.append(report_artifact)
     unavailable = lambda metric, unit: {"metric": metric, "unit": unit, "availability": "unavailable", "value": None, "unavailable_reason": "AgentOS did not execute or independently measure this task or target metric.", "evidence_class": "unavailable"}
     task_quality_observation = unavailable("task_quality", "score")
+    client_latency_observation = unavailable("evaluator_client_round_trip_p95", "ms")
     if task_report_verification is not None:
         task_quality_observation = {
             "metric": "task_quality", "unit": "ratio", "availability": "available",
             "value": task_report_verification["score"], "evidence_class": "operator_supplied",
             "evidence_refs": [task_report_verification["report_artifact"]["artifact_id"]], "unavailable_reason": None,
         }
-    observations = [task_quality_observation, unavailable("ttft", "ms"), unavailable("tpot", "ms"), unavailable("goodput", "requests/s"), unavailable("target_hardware_telemetry", "record")]
-    agentos_extension = {"execution_scope": "contract_verification_only", "execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "provider_calls": 0, "external_writes": 0, "summary": "AgentOS did not execute the target or task suite, deploy, or measure performance; any imported task result remains operator supplied."}
+        latency = task_report_verification.get("client_latency_summary")
+        if latency is not None:
+            if latency.get("availability") == "available":
+                client_latency_observation = {
+                    "metric": "evaluator_client_round_trip_p95", "unit": "ms", "availability": "available",
+                    "value": latency["p95_ms"], "evidence_class": "operator_supplied",
+                    "evidence_refs": [task_report_verification["report_artifact"]["artifact_id"]], "unavailable_reason": None,
+                }
+            else:
+                client_latency_observation["unavailable_reason"] = latency.get("unavailable_reason") or "No per-case client wall-clock durations were supplied."
+    observations = [task_quality_observation, client_latency_observation, unavailable("ttft", "ms"), unavailable("tpot", "ms"), unavailable("goodput", "requests/s"), unavailable("target_hardware_telemetry", "record")]
+    agentos_extension = {"execution_scope": "contract_verification_only", "execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "provider_calls": 0, "external_writes": 0, "summary": "AgentOS did not execute the target or task suite, deploy, or measure target performance; imported evaluator-side request timing remains operator supplied."}
     if task_report_verification is not None:
-        agentos_extension.update({"operator_task_evaluation_run_ref": task_report_verification["run_ref"], "operator_task_report_sha256": task_report_verification["report_sha256"], "target_identity_verified": False})
+        agentos_extension.update({"operator_task_evaluation_run_ref": task_report_verification["run_ref"], "operator_task_report_sha256": task_report_verification["report_sha256"], "target_identity_verified": False, "client_latency_summary": task_report_verification.get("client_latency_summary")})
     experiment = {
         "contract_type": "ExperimentRun", "contract_version": "1.0.0", "id": run_id, "created_at": created_at,
         "producer": producer,
@@ -363,6 +390,38 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             raise ValueError("Operator report cases require boolean pass results")
         if any("error" in case and (not isinstance(case.get("error"), str) or not case["error"].strip() or len(case["error"]) > 500) for case in results):
             raise ValueError("Task-evaluation case errors must be non-empty bounded strings")
+        durations = []
+        for case in results:
+            if "duration_ms" not in case:
+                continue
+            duration = case["duration_ms"]
+            if isinstance(duration, bool) or not isinstance(duration, (int, float)) or not math.isfinite(duration) or not 0 <= duration <= 60_000:
+                raise ValueError("Task-evaluation case durations must be finite milliseconds from 0 through 60000")
+            durations.append(float(duration))
+        runtime_timing_measured = extension.get("runtime_timing_measured", False)
+        if not isinstance(runtime_timing_measured, bool):
+            raise ValueError("Runtime timing provenance must be a boolean")
+        if runtime_timing_measured and extension.get("telemetry_mode") != "allowlisted_openai_compatible_task_run":
+            raise ValueError("Measured evaluator timing requires the bounded runtime execution telemetry mode")
+        latency_summary = {
+            "metric": "evaluator_client_round_trip_p95", "unit": "ms",
+            "p50_ms": _linear_percentile(durations, 0.50),
+            "p95_ms": _linear_percentile(durations, 0.95),
+            "sample_count": len(durations), "case_count": expected_count,
+            "evidence_class": ("measured" if runtime_timing_measured else "operator_supplied") if durations else "unavailable",
+            "scope": _TASK_EVALUATOR_LATENCY_SCOPE,
+        }
+        if report.get("latency_summary") is None:
+            if durations:
+                raise ValueError("Per-case durations require a pinned latency summary")
+            if extension.get("latency_summary") is not None:
+                raise ValueError("ExperimentRun latency extension cannot exist without a report latency summary")
+            latency_summary = None  # Older report versions may have no timing fields.
+        else:
+            if report.get("latency_summary") != latency_summary:
+                raise ValueError("Task-evaluation latency summary does not match its pinned per-case durations")
+            if extension.get("latency_summary") != latency_summary:
+                raise ValueError("ExperimentRun latency extension does not match the pinned report latency summary")
         if report.get("candidate_id") != extension.get("candidate_id") or report.get("candidate_id") not in {candidate.get("candidate_id") for candidate in plan.get("candidates", [])}:
             raise ValueError("Operator report candidate does not match a PlanBundle candidate")
         if not isinstance(report.get("target_id"), str) or not report["target_id"].strip() or not isinstance(report.get("evaluator_revision"), str) or not report["evaluator_revision"].strip():
@@ -379,6 +438,24 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             raise ValueError("Task-quality observation does not match the pinned per-case report")
         if observations[0].get("evidence_refs") != [matching_artifacts[0]["artifact_id"]]:
             raise ValueError("Task-quality observation must reference the pinned report artifact")
+        if latency_summary is not None:
+            latency_observations = [item for item in report_run.get("observations", []) if item.get("metric") == "evaluator_client_round_trip_p95"]
+            if len(latency_observations) != 1:
+                raise ValueError("Task-evaluation report must contain exactly one client round-trip latency observation")
+            latency_observation = latency_observations[0]
+            if latency_summary["sample_count"]:
+                if (latency_observation.get("availability") != "available"
+                        or latency_observation.get("unit") != "ms"
+                        or latency_observation.get("evidence_class") != latency_summary["evidence_class"]
+                        or isinstance(latency_observation.get("value"), bool)
+                        or not isinstance(latency_observation.get("value"), (int, float))
+                        or not math.isclose(latency_observation["value"], latency_summary["p95_ms"], rel_tol=0, abs_tol=1e-12)
+                        or latency_observation.get("evidence_refs") != [matching_artifacts[0]["artifact_id"]]):
+                    raise ValueError("Client round-trip latency observation does not match the pinned latency summary")
+            elif (latency_observation.get("availability") != "unavailable"
+                    or latency_observation.get("evidence_class") != "unavailable"
+                    or latency_observation.get("value") is not None):
+                raise ValueError("Client round-trip latency must remain unavailable without per-case timing samples")
         constraints = [item for item in mission.get("constraints", []) if item.get("name", "").strip().lower() == "task_quality"]
         if len(constraints) != 1 or constraints[0].get("operator") != "gte" or constraints[0].get("unit", "").lower() != "ratio":
             raise ValueError("MissionSpec must declare one task_quality gte ratio constraint")
@@ -395,11 +472,18 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
         if len(quality_verifiers) != 1 or quality_verifiers[0].get("status") != ("passed" if quality_passed else "failed"):
             raise ValueError("Task-quality verifier status does not match the pinned result and runtime completeness")
         artifact = {"artifact_id": matching_artifacts[0]["artifact_id"], "sha256": report_sha256, "media_type": matching_artifacts[0].get("media_type")}
+        latency_result = None if latency_summary is None else {
+            **latency_summary,
+            "availability": "available" if latency_summary["sample_count"] else "unavailable",
+            "source_evidence_class": latency_summary["evidence_class"],
+            "evidence_class": "operator_supplied" if latency_summary["sample_count"] else "unavailable",
+            "unavailable_reason": None if latency_summary["sample_count"] else "No per-case client wall-clock durations were supplied.",
+        }
         return {**prior, "task_evaluation_verifier": {
             "status": "verified", "run_ref": report_run["id"], "candidate_id": report["candidate_id"],
             "report_sha256": report_sha256, "score": score, "quality_floor": float(floor),
             "quality_passed": quality_passed, "evaluation_complete": evaluation_complete, "evidence_class": "operator_supplied",
-            "target_identity_verified": False, "report_artifact": artifact,
+            "target_identity_verified": False, "report_artifact": artifact, "client_latency_summary": latency_result,
         }}
     if role == "verify_task_quality":
         verification = prior.get("task_evaluation_verifier", {})
