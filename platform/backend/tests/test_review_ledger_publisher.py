@@ -101,9 +101,12 @@ def test_proposal_publisher_rejects_tampered_snapshot_before_worktree(tmp_path):
 def test_proposal_publisher_pushes_validated_branch_and_reuses_pull_request(tmp_path, monkeypatch):
     bare_remote = tmp_path / "origin.git"
     checkout = tmp_path / "checkout"
-    source_branch = subprocess.run(["git", "branch", "--show-current"], cwd=ROOT, check=True,
-                                   capture_output=True, text=True).stdout.strip()
-    subprocess.run(["git", "clone", "--bare", "--single-branch", "--branch", source_branch, str(ROOT), str(bare_remote)],
+    subprocess.run(["git", "init", "--bare", str(bare_remote)], check=True, capture_output=True, text=True)
+    source_head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, check=True,
+                                 capture_output=True, text=True).stdout.strip()
+    subprocess.run(["git", f"--git-dir={bare_remote}", "fetch", str(ROOT), f"{source_head}:refs/heads/main"],
+                   check=True, capture_output=True, text=True)
+    subprocess.run(["git", f"--git-dir={bare_remote}", "symbolic-ref", "HEAD", "refs/heads/main"],
                    check=True, capture_output=True, text=True)
     subprocess.run(["git", "clone", str(bare_remote), str(checkout)], check=True, capture_output=True, text=True)
     base_branch = subprocess.run(["git", "branch", "--show-current"], cwd=checkout, check=True,
