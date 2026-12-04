@@ -290,6 +290,7 @@ def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -
         "evidence_class": row.evidence_class,
         "meaning_review_link": ({
             "review_id": link.meaning_review_id,
+            "reviewer_id": linked_review.reviewer,
             "source_sha256": link.source_sha256,
             "decision": linked_review.decision,
             "review_status": linked_review.review_status,
@@ -709,6 +710,7 @@ def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None)
             "evidence_class": row.evidence_class,
             "meaning_review_link": ({
                 "review_id": link.meaning_review_id,
+                "reviewer_id": linked_review.reviewer,
                 "source_sha256": link.source_sha256,
                 "decision": linked_review.decision,
                 "review_status": linked_review.review_status,
@@ -725,11 +727,11 @@ def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None)
             } if link else None),
         })
     return {
-        "version": "1.0",
+        "version": "1.1",
         "policy": {
             "promotion": "Candidates do not change canonical watchlist truth status; a human must review and merge any data change.",
             "raw_evidence": "Evidence text and operator notes remain in the database; only SHA-256 digests are exported.",
-            "attribution": "Evaluator labels are operator-supplied and are not authenticated identity.",
+            "attribution": "Evaluator labels are operator-supplied. Meaning Review reviewer IDs are mapped from provisioned bearer credentials and do not establish natural-person identity.",
         },
         "entries": entries,
     }

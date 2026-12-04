@@ -69,6 +69,7 @@ type AgentOSRunLink = {
 };
 type MeaningReviewLink = {
   review_id: string;
+  reviewer_id?: string;
   source_sha256: string;
   decision: string;
   review_status: string;
@@ -480,6 +481,7 @@ export default function Atlas() {
                       ["Decision receipt SHA-256", observation.agentos_run_link?.decision_receipt_sha256],
                       ["Replay comparison SHA-256", observation.agentos_run_link?.replay_comparison_sha256 || undefined],
                       ["Accepted Meaning Review", observation.meaning_review_link?.review_id],
+                      ["Mapped reviewer ID", observation.meaning_review_link?.reviewer_id],
                       ["Meaning Review decision", observation.meaning_review_link?.decision],
                       ["Reviewed source SHA-256", observation.meaning_review_link?.source_sha256],
                     ]}

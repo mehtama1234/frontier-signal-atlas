@@ -533,13 +533,19 @@ document.querySelectorAll('#mat-filters .pill').forEach(btn => {
             else " · no linked AgentOS run"
         )
         review_link = candidate.get("meaning_review_link")
-        review_html = (
-            f' · Meaning Review <code>{esc(review_link.get("review_id", "unknown"))}</code>'
-            f' ({esc(review_link.get("review_status", "unknown"))}; claims_allowed: {esc(str(review_link.get("claims_allowed", False)).lower())})'
-            f' · source <code>sha256:{esc(review_link.get("source_sha256", ""))}</code>'
-            if isinstance(review_link, dict)
-            else " · no linked Meaning Review"
-        )
+        if isinstance(review_link, dict):
+            reviewer_html = (
+                f' · mapped reviewer ID <code>{esc(review_link.get("reviewer_id", "unknown"))}</code>'
+                if review_link.get("reviewer_id") else ""
+            )
+            review_html = (
+                f' · Meaning Review <code>{esc(review_link.get("review_id", "unknown"))}</code>'
+                + reviewer_html
+                + f' ({esc(review_link.get("review_status", "unknown"))}; claims_allowed: {esc(str(review_link.get("claims_allowed", False)).lower())})'
+                + f' · source <code>sha256:{esc(review_link.get("source_sha256", ""))}</code>'
+            )
+        else:
+            review_html = " · no linked Meaning Review"
         candidate_rows.append(
             f'<li><strong>{esc(candidate.get("signal_id", "unknown signal"))}</strong> · '
             f'candidate {esc(candidate.get("proposed_status", "unknown"))} · '
@@ -926,7 +932,7 @@ def main() -> int:
         else {"version": "1.0", "entries": []}
     )
     if (
-        observation_candidates.get("version") != "1.0"
+        observation_candidates.get("version") not in {"1.0", "1.1"}
         or not isinstance(observation_candidates.get("entries"), list)
     ):
         raise ValueError("watchlist-observation-candidates.json has an invalid version or entries list")

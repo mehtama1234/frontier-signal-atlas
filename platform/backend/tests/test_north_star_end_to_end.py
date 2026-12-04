@@ -1,6 +1,7 @@
 """Clean-checkout synthetic walk through the Atlas/Fabric/AgentOS proposal loop."""
 
 import hashlib
+import importlib.util
 import json
 import os
 import subprocess
@@ -259,6 +260,7 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     assert observation_response.json()["status"] == "watch"
     meaning_review_link = observation["meaning_review_link"]
     assert meaning_review_link["review_id"] == review.json()["id"]
+    assert meaning_review_link["reviewer_id"] == review.json()["reviewer"]
     assert meaning_review_link["source_sha256"] == source["sha256"]
     assert meaning_review_link["decision"] == "accept" and meaning_review_link["claims_allowed"] is True
     run_link = observation["agentos_run_link"]
@@ -276,6 +278,7 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     })
     assert watchlist_proposal_response.status_code == 200, watchlist_proposal_response.text
     watchlist_proposal = watchlist_proposal_response.json()
+    assert watchlist_proposal["payload"]["version"] == "1.1"
     proposal_export_path = os.environ.get("NORTH_STAR_E2E_WATCHLIST_PROPOSAL_OUT")
     if proposal_export_path:
         export_path = Path(proposal_export_path).expanduser().resolve()
@@ -288,6 +291,39 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     assert proposal_run_link["agent_run_id"] == run["id"]
     assert proposal_run_link["agent_replay_run_id"] == replay_state["id"]
     assert proposal_review_link == meaning_review_link
+    assert proposal_review_link["reviewer_id"] == review.json()["reviewer"]
+    legacy_proposal = json.loads(json.dumps(watchlist_proposal))
+    legacy_proposal["payload"]["version"] = "1.0"
+    for entry in legacy_proposal["payload"]["entries"]:
+        if entry["meaning_review_link"]:
+            entry["meaning_review_link"].pop("reviewer_id")
+    legacy_proposal["payload_sha256"] = _canonical_sha256(legacy_proposal["payload"])
+    legacy_snapshot = {
+        "base_revision": legacy_proposal["base_revision"],
+        "observation_ids": legacy_proposal["source_observation_ids"],
+        "payload": legacy_proposal["payload"],
+    }
+    legacy_proposal["snapshot_sha256"] = _canonical_sha256(legacy_snapshot)
+    legacy_record = {
+        "id": legacy_proposal["id"],
+        "request_key": legacy_proposal["request_key"],
+        "snapshot_sha256": legacy_proposal["snapshot_sha256"],
+        "payload_sha256": legacy_proposal["payload_sha256"],
+        "base_revision": legacy_proposal["base_revision"],
+        "observation_ids": legacy_proposal["source_observation_ids"],
+        "payload": legacy_proposal["payload"],
+        "status": legacy_proposal["status"],
+        "created_at": legacy_proposal["created_at"],
+    }
+    legacy_proposal["record_sha256"] = _canonical_sha256(legacy_record)
+    publisher_path = REPO_ROOT / "scripts/publish_review_ledger_proposal.py"
+    publisher_spec = importlib.util.spec_from_file_location(
+        "north_star_publisher_compat", publisher_path
+    )
+    assert publisher_spec and publisher_spec.loader
+    publisher_module = importlib.util.module_from_spec(publisher_spec)
+    publisher_spec.loader.exec_module(publisher_module)
+    publisher_module.verify_proposal(legacy_proposal)
     publication = _validate_proposal_in_disposable_worktree(watchlist_proposal, tmp_path)
     assert "data/watchlist-observation-candidates.json" in publication["changed_paths"]
     delivery_event = client.post(

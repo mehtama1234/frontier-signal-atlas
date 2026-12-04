@@ -65,7 +65,7 @@ def verify_proposal(proposal: dict) -> None:
     if artifact_type == "watchlist_observation_candidates":
         if proposal["observation_ids"] != source_ids:
             raise ValueError("watchlist source IDs do not match outbox snapshot IDs")
-        if payload["version"] != "1.0" or not isinstance(payload["policy"], dict):
+        if payload["version"] not in {"1.0", "1.1"} or not isinstance(payload["policy"], dict):
             raise ValueError("watchlist candidate payload has an unsupported version or policy")
         expected_entry_keys = {
             "observation_id", "signal_id", "proposed_status", "observed_value", "unit",
@@ -129,9 +129,12 @@ def verify_proposal(proposal: dict) -> None:
             if review_link is not None:
                 if run_link is None:
                     raise ValueError("Meaning Review provenance must accompany a linked AgentOS run")
-                if not isinstance(review_link, dict) or set(review_link) != {
+                v1_review_keys = {
                     "review_id", "source_sha256", "decision", "review_status", "claims_allowed", "reviewed_at",
-                }:
+                }
+                v11_review_keys = v1_review_keys | {"reviewer_id"}
+                expected_review_keys = v11_review_keys if payload["version"] == "1.1" else v1_review_keys
+                if not isinstance(review_link, dict) or set(review_link) != expected_review_keys:
                     raise ValueError("Meaning Review provenance link has unexpected or missing fields")
                 if review_link["decision"] != "accept" or review_link["claims_allowed"] is not True:
                     raise ValueError("Meaning Review provenance must record an accepted claim decision")
@@ -139,6 +142,10 @@ def verify_proposal(proposal: dict) -> None:
                     raise ValueError("Meaning Review provenance has not cleared the human review gate")
                 if not isinstance(review_link["review_id"], str) or not review_link["review_id"]:
                     raise ValueError("Meaning Review provenance must identify its accepted review")
+                if payload["version"] == "1.1" and (
+                    not isinstance(review_link["reviewer_id"], str) or not review_link["reviewer_id"]
+                ):
+                    raise ValueError("Meaning Review provenance must identify its mapped reviewer ID")
                 digest = review_link["source_sha256"]
                 if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
                     raise ValueError("Meaning Review source_sha256 must be a lowercase SHA-256 digest")
