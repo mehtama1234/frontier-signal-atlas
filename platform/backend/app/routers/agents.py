@@ -3,7 +3,7 @@ import hashlib
 import json
 from uuid import uuid4
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Request
 from sqlalchemy import select, update
 from sse_starlette.sse import EventSourceResponse
 
@@ -23,6 +23,7 @@ from ..services.model_router import (
     SUPPORTED_MODES,
     prompt_char_count,
 )
+from ..services.identity import Principal, require_principal
 
 router = APIRouter(prefix="/departments")
 MAX_EXTERNAL_SOURCE_BYTES = 16 * 1024
@@ -49,7 +50,13 @@ def blueprints():
 
 
 @router.post("/runs", status_code=201)
-def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
+def launch(
+    w: Launch,
+    tasks: BackgroundTasks,
+    db=Depends(session),
+    authorization: str | None = Header(default=None),
+):
+    principal = require_principal(authorization, "agent:run", allowed_roles=("operator", "agent_service"))
     plan = PLANS.get(w.blueprint_id)
     if not plan or (
         w.inject_failure_on_node
@@ -89,7 +96,10 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
     elif w.input_contract is not None or w.max_verifier_steps is not None:
         raise HTTPException(422, "input_contract and max_verifier_steps are only supported by roofline-plan-review")
     id = str(uuid4())
-    run = DepartmentRun(id=id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running")
+    run = DepartmentRun(
+        id=id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running",
+        owner_tenant_id=principal.tenant_id, created_by_subject=principal.subject,
+    )
     if w.blueprint_id == "roofline-plan-review":
         run.events = [{
             "event_type": "budget_configured",
@@ -119,6 +129,12 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
             },
             "budget_mode": "bounded_explicit_source_only",
         }]
+    run.events = [*(run.events or []), {
+        "event_type": "authorization_decision", "decision": "allow",
+        "subject": principal.subject, "tenant_id": principal.tenant_id,
+        "role": next(role for role in principal.roles if role in {"operator", "agent_service"}),
+        "scope": "agent:run",
+    }]
     db.add(run)
     db.flush()
     for i, (role, mode, gate) in enumerate(plan):
@@ -150,9 +166,12 @@ def launch(w: Launch, tasks: BackgroundTasks, db=Depends(session)):
 
 
 @router.get("/telemetry")
-def telemetry(db=Depends(session)):
+def telemetry(authorization: str | None = Header(default=None), db=Depends(session)):
+    principal = require_principal(authorization, "agent:read", allowed_roles=("operator", "agent_service", "reviewer"))
     runs = list(
-        db.scalars(select(DepartmentRun).order_by(DepartmentRun.created_at.desc()))
+        db.scalars(select(DepartmentRun).where(
+            DepartmentRun.owner_tenant_id == principal.tenant_id,
+        ).order_by(DepartmentRun.created_at.desc()))
     )
     total_tokens_used = sum(r.total_tokens_used for r in runs)
     total_tokens_saved = sum(r.tokens_saved_by_routing for r in runs)
@@ -186,8 +205,11 @@ def telemetry(db=Depends(session)):
 
 
 @router.get("/runs/{id}")
-def detail(id: str, db=Depends(session)):
-    r = db.get(DepartmentRun, id)
+def detail(id: str, authorization: str | None = Header(default=None), db=Depends(session)):
+    principal = require_principal(authorization, "agent:read", allowed_roles=("operator", "agent_service", "reviewer"))
+    r = db.scalar(select(DepartmentRun).where(
+        DepartmentRun.id == id, DepartmentRun.owner_tenant_id == principal.tenant_id,
+    ))
     if not r:
         raise HTTPException(404, "Unknown run")
     events = r.events or []
@@ -212,7 +234,7 @@ def detail(id: str, db=Depends(session)):
             raise HTTPException(500, f"Platform contract integrity check failed for {c.id}")
         contract_payloads.append({"id": c.id, "contract_type": c.contract_type, "sha256": c.sha256, "contract": c.contract_json})
     return {
-        **record(r, ("events",)),
+        **record(r, ("events", "owner_tenant_id", "created_by_subject")),
         "fabric_ms_saved": fabric_ms_saved,
         "flywheel_alerts": flywheel_alerts,
         "watchlist_audits": watchlist_audits,
@@ -223,8 +245,16 @@ def detail(id: str, db=Depends(session)):
 
 
 @router.post("/runs/{id}/replay", status_code=201)
-def replay_plan_review(id: str, tasks: BackgroundTasks, db=Depends(session)):
-    original = db.get(DepartmentRun, id)
+def replay_plan_review(
+    id: str,
+    tasks: BackgroundTasks,
+    db=Depends(session),
+    authorization: str | None = Header(default=None),
+):
+    principal = require_principal(authorization, "agent:run", allowed_roles=("operator", "agent_service"))
+    original = db.scalar(select(DepartmentRun).where(
+        DepartmentRun.id == id, DepartmentRun.owner_tenant_id == principal.tenant_id,
+    ))
     if not original:
         raise HTTPException(404, "Unknown run")
     if original.blueprint_id != "roofline-plan-review":
@@ -258,6 +288,7 @@ def replay_plan_review(id: str, tasks: BackgroundTasks, db=Depends(session)):
         ),
         tasks,
         db,
+        authorization,
     )
     replayed = db.get(DepartmentRun, result["id"])
     replayed.events = [*(replayed.events or []), {
@@ -271,7 +302,21 @@ def replay_plan_review(id: str, tasks: BackgroundTasks, db=Depends(session)):
 
 
 @router.post("/runs/{id}/gates/{node_id}/approve")
-def approve(id: str, node_id: str, tasks: BackgroundTasks, db=Depends(session)):
+def approve(
+    id: str,
+    node_id: str,
+    tasks: BackgroundTasks,
+    db=Depends(session),
+    authorization: str | None = Header(default=None),
+):
+    principal = require_principal(authorization, "agent:approve", allowed_roles=("reviewer",))
+    r = db.scalar(select(DepartmentRun).where(
+        DepartmentRun.id == id, DepartmentRun.owner_tenant_id == principal.tenant_id,
+    ))
+    if not r:
+        raise HTTPException(404, "Unknown run")
+    if r.created_by_subject == principal.subject:
+        raise HTTPException(403, "The run requester cannot approve its own gate")
     key = node_id if node_id.startswith(id + ":") else id + ":" + node_id
     changed = db.execute(
         update(WorkNodeRecord)
@@ -285,17 +330,22 @@ def approve(id: str, node_id: str, tasks: BackgroundTasks, db=Depends(session)):
     )
     if not changed.rowcount:
         raise HTTPException(409, "Gate is not awaiting approval")
-    r = db.get(DepartmentRun, id)
     r.status = "running"
-    event(db, r, db.get(WorkNodeRecord, key), "passed", "Approved by reviewer")
+    event(
+        db, r, db.get(WorkNodeRecord, key), "passed", "Approved by reviewer",
+        authorized_by=principal.subject, authorized_tenant_id=principal.tenant_id,
+    )
     tasks.add_task(advance, id)
     return {"approved": True}
 
 
 @router.get("/runs/{id}/stream")
-async def stream(id: str, request: Request):
+async def stream(id: str, request: Request, authorization: str | None = Header(default=None)):
+    principal = require_principal(authorization, "agent:read", allowed_roles=("operator", "agent_service", "reviewer"))
     with Session() as db:
-        if not db.get(DepartmentRun, id):
+        if not db.scalar(select(DepartmentRun).where(
+            DepartmentRun.id == id, DepartmentRun.owner_tenant_id == principal.tenant_id,
+        )):
             raise HTTPException(404, "Unknown run")
     try:
         cursor = max(0, int(request.headers.get("last-event-id", "0")))
@@ -306,7 +356,11 @@ async def stream(id: str, request: Request):
         nonlocal cursor
         while not await request.is_disconnected():
             with Session() as db:
-                r = db.get(DepartmentRun, id)
+                r = db.scalar(select(DepartmentRun).where(
+                    DepartmentRun.id == id, DepartmentRun.owner_tenant_id == principal.tenant_id,
+                ))
+                if r is None:
+                    break
                 batch = r.events[cursor:]
                 status = r.status
             for entry in batch:

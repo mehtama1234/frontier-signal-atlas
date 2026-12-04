@@ -334,6 +334,8 @@ def main() -> int:
 
         backend_env = os.environ.copy()
         backend_env["DATABASE_URL"] = f"sqlite:///{db_path}"
+        backend_env["PLATFORM_ENVIRONMENT"] = "local"
+        backend_env["PLATFORM_AUTH_LOCAL_FIXTURE"] = "true"
 
         frontend_env = os.environ.copy()
         frontend_env["API_ORIGIN"] = BACKEND_URL

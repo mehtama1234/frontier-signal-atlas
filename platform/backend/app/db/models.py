@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, ForeignKey, Text, event
+from sqlalchemy import JSON, ForeignKey, String, Text, event
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .session import Base
@@ -106,6 +106,8 @@ class DepartmentRun(Base):
     name: Mapped[str]
     blueprint_id: Mapped[str]
     status: Mapped[str]
+    owner_tenant_id: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    created_by_subject: Mapped[str | None] = mapped_column(String(200), nullable=True)
     total_tokens_used: Mapped[int] = mapped_column(default=0)
     tokens_saved_by_routing: Mapped[int] = mapped_column(default=0)
     created_at: Mapped[datetime] = mapped_column(

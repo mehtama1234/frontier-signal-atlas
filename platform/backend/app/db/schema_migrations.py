@@ -1,0 +1,18 @@
+"""Small, explicit in-place migrations for the existing SQLAlchemy schema."""
+from sqlalchemy import Engine, inspect, text
+
+
+def migrate_department_run_identity(engine: Engine) -> None:
+    inspector = inspect(engine)
+    if "department_runs" not in inspector.get_table_names():
+        return
+    columns = {column["name"] for column in inspector.get_columns("department_runs")}
+    with engine.begin() as connection:
+        if "owner_tenant_id" not in columns:
+            connection.execute(text("ALTER TABLE department_runs ADD COLUMN owner_tenant_id VARCHAR(200)"))
+        if "created_by_subject" not in columns:
+            connection.execute(text("ALTER TABLE department_runs ADD COLUMN created_by_subject VARCHAR(200)"))
+        connection.execute(text(
+            "CREATE INDEX IF NOT EXISTS ix_department_runs_owner_tenant_id "
+            "ON department_runs (owner_tenant_id)"
+        ))

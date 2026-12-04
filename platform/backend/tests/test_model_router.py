@@ -169,7 +169,7 @@ def test_model_router_propagates_per_run_budget_exhaustion_without_fallback():
     assert len(captured) == 1
 
 
-def test_research_paper_to_mml_live_source_text_halts_at_meaning_review(client):
+def test_research_paper_to_mml_live_source_text_halts_at_meaning_review(client, agent_auth):
     path = "/api/v1/departments/runs"
     live_text = (
         "Background section without quantitative results.\n"
@@ -204,7 +204,11 @@ def test_research_paper_to_mml_live_source_text_halts_at_meaning_review(client):
     assert extract_node["sha256"] == extract_node["source_sha256"]
 
     # Approving meaning_review completes the run
-    assert client.post(f"{path}/{rid}/gates/meaning_review/approve").status_code == 200
+    reviewer = agent_auth(subject="user:human-reviewer", roles=["reviewer"], scopes=["agent:approve"])
+    assert client.post(
+        f"{path}/{rid}/gates/meaning_review/approve",
+        headers={"Authorization": f"Bearer {reviewer}"},
+    ).status_code == 200
     completed = client.get(f"{path}/{rid}").json()
     assert completed["status"] == "completed"
     assert completed["nodes"][-1]["status"] == "passed"

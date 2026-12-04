@@ -3,6 +3,9 @@ import hashlib
 import json
 from pathlib import Path
 
+from fastapi.testclient import TestClient
+from app.main import app
+
 
 def _roofline_plan_input():
     root = Path(__file__).resolve().parents[3]
@@ -111,16 +114,69 @@ def test_retry_and_stream(client):
     assert run["nodes"][2]["retries"] == 1
     stream = client.get(path + "/" + rid + "/stream").text
     assert stream.index('"status": "retrying"') < stream.index("Started security_lint")
-    assert client.post(path + "/" + rid + "/gates/pytest/approve").status_code == 409
+    assert client.post(path + "/" + rid + "/gates/pytest/approve").status_code == 403
 
 
-def test_human_gate(client):
+def test_agent_run_tokens_enforce_tenant_scope_and_separate_reviewer(client, agent_auth):
+    path = "/api/v1/departments/runs"
+    body = {"blueprint_id": "research-paper-to-mml"}
+    assert client.post(path, json=body, headers={"Authorization": ""}).status_code == 401
+    assert client.post(path, json=body, headers={"Authorization": "Bearer malformed"}).status_code == 401
+    read_only = agent_auth(roles=["operator"], scopes=["agent:read"])
+    assert client.post(path, json=body, headers={"Authorization": f"Bearer {read_only}"}).status_code == 403
+    wrong_audience = agent_auth(aud="fabricos")
+    assert client.post(path, json=body, headers={"Authorization": f"Bearer {wrong_audience}"}).status_code == 401
+    wrong_role = agent_auth(roles=["reviewer"], scopes=["agent:run"])
+    assert client.post(path, json=body, headers={"Authorization": f"Bearer {wrong_role}"}).status_code == 403
+
+    launched = client.post(path, json=body)
+    assert launched.status_code == 201, launched.text
+    run_id = launched.json()["id"]
+    state = client.get(f"{path}/{run_id}").json()
+    assert state["status"] == "halted"
+    assert "owner_tenant_id" not in state and "created_by_subject" not in state
+    owner_event = next(e for e in state["events"] if e.get("event_type") == "authorization_decision")
+    assert owner_event["tenant_id"] == "tenant:test" and owner_event["subject"] == "user:test-operator"
+
+    same_subject_reviewer = agent_auth(roles=["reviewer"], scopes=["agent:approve"])
+    assert client.post(
+        f"{path}/{run_id}/gates/meaning_review/approve",
+        headers={"Authorization": f"Bearer {same_subject_reviewer}"},
+    ).status_code == 403
+
+    other_tenant_token = agent_auth(subject="user:other", tenant="tenant:other")
+    with TestClient(app, headers={"Authorization": f"Bearer {other_tenant_token}"}) as other_tenant:
+        assert other_tenant.get(f"{path}/{run_id}").status_code == 404
+        assert other_tenant.get(f"{path}/{run_id}/stream").status_code == 404
+        assert other_tenant.post(f"{path}/{run_id}/replay").status_code == 404
+        assert other_tenant.post(f"{path}/{run_id}/gates/meaning_review/approve").status_code == 404
+        assert other_tenant.get("/api/v1/departments/telemetry").json()["runs_count"] == 0
+
+    reviewer_token = agent_auth(subject="user:reviewer", roles=["reviewer"], scopes=["agent:approve"])
+    approved = client.post(
+        f"{path}/{run_id}/gates/meaning_review/approve",
+        headers={"Authorization": f"Bearer {reviewer_token}"},
+    )
+    assert approved.status_code == 200, approved.text
+    final_state = client.get(f"{path}/{run_id}").json()
+    approval_event = next(e for e in final_state["events"] if e.get("authorized_by") == "user:reviewer")
+    assert approval_event["authorized_tenant_id"] == "tenant:test"
+
+
+def test_agent_run_operations_fail_closed_in_production_profile(client, monkeypatch):
+    monkeypatch.setenv("PLATFORM_ENVIRONMENT", "production")
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "research-paper-to-mml"})
+    assert response.status_code == 503
+
+
+def test_human_gate(client, agent_auth):
     path = "/api/v1/departments/runs"
     rid = client.post(path, json={"blueprint_id": "research-paper-to-mml"}).json()["id"]
     url = path + "/" + rid
     state = client.get(url).json()
     assert state["status"] == "halted" and state["nodes"][-1]["status"] == "pending"
-    assert client.post(url + "/gates/meaning_review/approve").status_code == 200
+    reviewer = agent_auth(subject="user:human-reviewer", roles=["reviewer"], scopes=["agent:approve"])
+    assert client.post(url + "/gates/meaning_review/approve", headers={"Authorization": f"Bearer {reviewer}"}).status_code == 200
     assert client.get(url).json()["status"] == "completed"
 
 

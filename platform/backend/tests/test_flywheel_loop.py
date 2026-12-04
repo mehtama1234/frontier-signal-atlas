@@ -4,14 +4,18 @@ from app.db.models import WatchlistSignal
 from app.routers.decisions import DecisionRun
 
 
-def test_fabric_telemetry_on_research_paper_to_mml(client):
+def test_fabric_telemetry_on_research_paper_to_mml(client, agent_auth):
     path = "/api/v1/departments/runs"
     rid = client.post(path, json={"blueprint_id": "research-paper-to-mml"}).json()["id"]
     halted = client.get(f"{path}/{rid}").json()
     assert halted["status"] == "halted"
     assert halted["fabric_ms_saved"] > 0
 
-    assert client.post(f"{path}/{rid}/gates/meaning_review/approve").status_code == 200
+    reviewer = agent_auth(subject="user:human-reviewer", roles=["reviewer"], scopes=["agent:approve"])
+    assert client.post(
+        f"{path}/{rid}/gates/meaning_review/approve",
+        headers={"Authorization": f"Bearer {reviewer}"},
+    ).status_code == 200
     completed = client.get(f"{path}/{rid}").json()
     assert completed["status"] == "completed"
     assert completed["tokens_saved_by_routing"] > 0
