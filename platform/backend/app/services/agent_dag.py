@@ -437,6 +437,8 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
             raise ValueError("Task-evaluation report must be a RooflineOS external-observation record")
         if not isinstance(report, dict):
             raise ValueError("Task-evaluation report must be an object")
+        if "target_identity_verified" in report and report.get("target_identity_verified") is not False:
+            raise ValueError("Task-evaluation report cannot self-assert verified target identity")
         if extension.get("target_identity_verified") is not False:
             raise ValueError("Task-evaluation target identity must remain explicitly unverified")
         report_origin = extension.get("report_origin", report.get("report_origin"))

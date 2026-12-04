@@ -436,6 +436,19 @@ def test_roofline_plan_review_rejects_self_asserted_verified_origin(client):
     assert "must remain unverified" in integrity["gate_log"]
 
 
+def test_roofline_plan_review_rejects_self_asserted_target_identity(client):
+    payload = _roofline_plan_input()
+    payload["task_evaluation_run"] = _operator_task_evaluation_run(payload, report_origin="operator_import")
+    payload["task_evaluation_run"]["extensions"]["rooflineos"]["operator_report"]["target_identity_verified"] = True
+    response = client.post("/api/v1/departments/runs", json={"blueprint_id": "roofline-plan-review", "input_contract": payload})
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert run["status"] == "halted"
+    integrity = next(node for node in run["nodes"] if node["role"] == "verify_task_report_integrity")
+    assert integrity["status"] == "escalated"
+    assert "cannot self-assert verified target identity" in integrity["gate_log"]
+
+
 def test_roofline_plan_review_labels_old_reports_without_origin(client):
     payload = _roofline_plan_input()
     payload["task_evaluation_run"] = _operator_task_evaluation_run(payload)
