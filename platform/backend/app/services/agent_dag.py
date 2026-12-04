@@ -11,11 +11,11 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from uuid import NAMESPACE_URL, uuid5
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select, update
 
 from ..db.models import (
     DepartmentRun,
@@ -859,6 +859,79 @@ def _emit_flywheel_alert(db, r, n, reason):
 
 
 def advance(
+    id, inject=None, source_text=None, router_mode="local_replay", input_contract=None,
+    max_verifier_steps=None,
+):
+    """Run a plan review from its hash-checked durable input under a short worker lease."""
+    lease_token = None
+    if router_mode == "local_replay" and source_text is None:
+        with Session() as db:
+            run = db.get(DepartmentRun, id)
+            if run is None or run.status != "running":
+                return
+            if run.blueprint_id == "roofline-plan-review" and run.recovery_input_json is not None:
+                snapshot = run.recovery_input_json
+                canonical = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode("utf-8")
+                digest = hashlib.sha256(canonical).hexdigest()
+                if digest != run.recovery_input_sha256:
+                    run.status = "halted"
+                    run.events = [*(run.events or []), {
+                        "event_type": "recovery_input_integrity_failure",
+                        "expected_sha256": run.recovery_input_sha256,
+                        "observed_sha256": digest,
+                        "execution_authorized": False,
+                    }]
+                    _record_plan_review_contracts(db, run, nodes(db, id))
+                    return
+                if input_contract is not None:
+                    requested = json.dumps(input_contract, sort_keys=True, separators=(",", ":")).encode("utf-8")
+                    if hashlib.sha256(requested).hexdigest() != digest:
+                        run.status = "halted"
+                        run.events = [*(run.events or []), {
+                            "event_type": "recovery_input_integrity_failure",
+                            "reason": "scheduled input does not match the durable snapshot",
+                            "execution_authorized": False,
+                        }]
+                        _record_plan_review_contracts(db, run, nodes(db, id))
+                        return
+                input_contract = snapshot
+                lease_token = uuid4().hex
+                now = time.time()
+                claimed = db.execute(
+                    update(DepartmentRun)
+                    .where(
+                        DepartmentRun.id == id,
+                        DepartmentRun.status == "running",
+                        or_(DepartmentRun.worker_lease_expires_at_epoch.is_(None),
+                            DepartmentRun.worker_lease_expires_at_epoch <= now),
+                    )
+                    .values(worker_lease_token=lease_token, worker_lease_expires_at_epoch=now + 30)
+                    .execution_options(synchronize_session=False)
+                )
+                db.commit()
+                if claimed.rowcount != 1:
+                    return
+    try:
+        _advance_body(
+            id, inject=inject, source_text=source_text, router_mode=router_mode,
+            input_contract=input_contract, max_verifier_steps=max_verifier_steps,
+        )
+    finally:
+        if lease_token is not None:
+            with Session() as db:
+                run = db.get(DepartmentRun, id)
+                values = {"worker_lease_token": None, "worker_lease_expires_at_epoch": None}
+                if run is not None and run.status == "completed":
+                    values.update(recovery_input_json=None, recovery_input_sha256=None)
+                db.execute(
+                    update(DepartmentRun)
+                    .where(DepartmentRun.id == id, DepartmentRun.worker_lease_token == lease_token)
+                    .values(**values)
+                )
+                db.commit()
+
+
+def _advance_body(
     id, inject=None, source_text=None, router_mode="local_replay", input_contract=None,
     max_verifier_steps=None,
 ):

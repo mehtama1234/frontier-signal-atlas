@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, ForeignKey, String, Text, UniqueConstraint, event
+from sqlalchemy import JSON, Float, ForeignKey, String, Text, UniqueConstraint, event
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .session import Base
@@ -123,6 +123,10 @@ class DepartmentRun(Base):
     status: Mapped[str]
     owner_tenant_id: Mapped[str | None] = mapped_column(String(200), nullable=True)
     created_by_subject: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    recovery_input_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    recovery_input_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    worker_lease_token: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    worker_lease_expires_at_epoch: Mapped[float | None] = mapped_column(Float, nullable=True)
     total_tokens_used: Mapped[int] = mapped_column(default=0)
     tokens_saved_by_routing: Mapped[int] = mapped_column(default=0)
     created_at: Mapped[datetime] = mapped_column(

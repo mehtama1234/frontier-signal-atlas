@@ -1,6 +1,7 @@
 import asyncio
 import hashlib
 import json
+import time
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Request
@@ -99,6 +100,8 @@ def launch(
     run = DepartmentRun(
         id=id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running",
         owner_tenant_id=principal.tenant_id, created_by_subject=principal.subject,
+        recovery_input_json=w.input_contract if w.blueprint_id == "roofline-plan-review" else None,
+        recovery_input_sha256=hashlib.sha256(payload_bytes).hexdigest() if w.blueprint_id == "roofline-plan-review" else None,
     )
     if w.blueprint_id == "roofline-plan-review":
         run.events = [{
@@ -234,7 +237,7 @@ def detail(id: str, authorization: str | None = Header(default=None), db=Depends
             raise HTTPException(500, f"Platform contract integrity check failed for {c.id}")
         contract_payloads.append({"id": c.id, "contract_type": c.contract_type, "sha256": c.sha256, "contract": c.contract_json})
     return {
-        **record(r, ("events", "owner_tenant_id", "created_by_subject")),
+        **record(r, ("events", "owner_tenant_id", "created_by_subject", "recovery_input_json", "worker_lease_token", "worker_lease_expires_at_epoch")),
         "fabric_ms_saved": fabric_ms_saved,
         "flywheel_alerts": flywheel_alerts,
         "watchlist_audits": watchlist_audits,
@@ -242,6 +245,53 @@ def detail(id: str, authorization: str | None = Header(default=None), db=Depends
         "platform_contracts": contract_payloads,
         "nodes": [record(n) for n in nodes(db, id)],
     }
+
+
+@router.post("/runs/{id}/recover", status_code=202)
+def recover_plan_review(
+    id: str,
+    tasks: BackgroundTasks,
+    db=Depends(session),
+    authorization: str | None = Header(default=None),
+):
+    principal = require_principal(authorization, "agent:run", allowed_roles=("operator", "agent_service"))
+    run = db.scalar(select(DepartmentRun).where(
+        DepartmentRun.id == id, DepartmentRun.owner_tenant_id == principal.tenant_id,
+    ))
+    if run is None:
+        raise HTTPException(404, "Unknown run")
+    if run.blueprint_id != "roofline-plan-review":
+        raise HTTPException(409, "Recovery is currently supported only for local roofline-plan-review runs")
+    if run.status != "running":
+        raise HTTPException(409, "Only an interrupted running plan review can be recovered")
+    if not isinstance(run.recovery_input_json, dict) or not isinstance(run.recovery_input_sha256, str):
+        raise HTTPException(409, "Run has no persisted recovery input snapshot")
+    canonical = json.dumps(run.recovery_input_json, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    digest = hashlib.sha256(canonical).hexdigest()
+    if digest != run.recovery_input_sha256:
+        raise HTTPException(409, "Persisted recovery input failed its SHA-256 integrity check")
+    if run.worker_lease_expires_at_epoch is not None and run.worker_lease_expires_at_epoch > time.time():
+        raise HTTPException(409, "A worker currently holds this run's execution lease")
+    budget = next(
+        (entry.get("budget", {}) for entry in (run.events or []) if entry.get("event_type") == "budget_configured"),
+        {},
+    )
+    run.events = [*(run.events or []), {
+        "event_type": "recovery_requested",
+        "input_sha256": digest,
+        "requested_by_subject": principal.subject,
+        "requested_for_tenant": principal.tenant_id,
+        "execution_scope": "local_deterministic_verifiers",
+    }]
+    db.commit()
+    tasks.add_task(
+        advance,
+        id,
+        router_mode="local_replay",
+        input_contract=run.recovery_input_json,
+        max_verifier_steps=budget.get("max_verifier_steps"),
+    )
+    return {"id": id, "status": "recovery_scheduled", "input_sha256": digest}
 
 
 @router.post("/runs/{id}/replay", status_code=201)

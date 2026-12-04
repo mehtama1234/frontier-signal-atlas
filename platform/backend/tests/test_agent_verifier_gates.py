@@ -821,6 +821,121 @@ def test_roofline_plan_review_replay_requires_validated_input_snapshot(client):
     assert client.post(f"/api/v1/departments/runs/{original_id}/replay").status_code == 409
 
 
+def _leave_plan_review_interrupted(client, monkeypatch, *, checkpoint=False):
+    from app.db.models import DepartmentRun
+    from app.services import agent_dag
+
+    if checkpoint:
+        real_body = agent_dag._advance_body
+
+        def stop_after_first_checkpoint(run_id, **_kwargs):
+            with client.sessions() as db:
+                run = db.get(DepartmentRun, run_id)
+                first = agent_dag.nodes(db, run_id)[0]
+                first.output_json = agent_dag.produce(db, first.role, {"_platform_input": run.recovery_input_json})
+                agent_dag.event(db, run, first, "passed", "Artifact verified before simulated process stop")
+
+        monkeypatch.setattr(agent_dag, "_advance_body", stop_after_first_checkpoint)
+    else:
+        from app.routers import agents as agent_router
+
+        real_advance = agent_router.advance
+        monkeypatch.setattr(agent_router, "advance", lambda *_args, **_kwargs: None)
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review", "input_contract": _roofline_plan_input(),
+    })
+    assert response.status_code == 201, response.text
+    if checkpoint:
+        monkeypatch.setattr(agent_dag, "_advance_body", real_body)
+    else:
+        monkeypatch.setattr(agent_router, "advance", real_advance)
+    return response.json()["id"]
+
+
+def test_roofline_plan_review_recovers_from_persisted_snapshot_and_replays(client, monkeypatch, agent_auth):
+    from app.db.models import DepartmentRun
+    from app.db.session import session as db_dependency
+    from app.services import agent_dag
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+    from fastapi.testclient import TestClient
+    import app.main as main_module
+
+    run_id = _leave_plan_review_interrupted(client, monkeypatch, checkpoint=True)
+    with client.sessions() as db:
+        stored = db.get(DepartmentRun, run_id)
+        assert stored.status == "running"
+        assert stored.recovery_input_json["mission_spec"]["id"]
+        stored.worker_lease_token = "worker-lost-after-checkpoint"
+        stored.worker_lease_expires_at_epoch = time.time() - 1
+        db.commit()
+        expected_sha256 = stored.recovery_input_sha256
+        assert agent_dag.nodes(db, run_id)[0].status == "passed"
+
+    foreign_tenant = client.post(
+        f"/api/v1/departments/runs/{run_id}/recover",
+        headers={"Authorization": f"Bearer {agent_auth(tenant='tenant:other')}"},
+    )
+    assert foreign_tenant.status_code == 404
+
+    previous_engine = client.sessions.kw["bind"]
+    restarted_engine = create_engine(str(previous_engine.url), connect_args={"check_same_thread": False})
+    restarted_maker = sessionmaker(restarted_engine, expire_on_commit=False)
+
+    def restarted_session():
+        with restarted_maker() as db:
+            yield db
+
+    previous_engine.dispose()
+    monkeypatch.setattr(main_module, "engine", restarted_engine)
+    monkeypatch.setattr(main_module, "Session", restarted_maker)
+    monkeypatch.setattr(agent_dag, "Session", restarted_maker)
+    monkeypatch.setitem(main_module.app.dependency_overrides, db_dependency, restarted_session)
+    try:
+        with TestClient(main_module.app, headers={"Authorization": f"Bearer {agent_auth()}"}) as restarted:
+            before = restarted.get(f"/api/v1/departments/runs/{run_id}").json()
+            assert before["status"] == "running"
+            assert before["nodes"][0]["status"] == "passed"
+            recovered = restarted.post(f"/api/v1/departments/runs/{run_id}/recover")
+            assert recovered.status_code == 202, recovered.text
+            assert recovered.json()["status"] == "recovery_scheduled"
+            assert recovered.json()["input_sha256"] == expected_sha256
+            detail = restarted.get(f"/api/v1/departments/runs/{run_id}").json()
+            assert detail["status"] == "completed"
+            assert "recovery_input_json" not in detail and "worker_lease_token" not in detail
+            assert any(entry.get("event_type") == "recovery_requested" for entry in detail["events"])
+            records = {item["contract_type"]: item["contract"] for item in detail["platform_contracts"]}
+            assert records["DecisionReceipt"]["claims_allowed"] is False
+            with restarted_maker() as db:
+                stored = db.get(DepartmentRun, run_id)
+                assert stored.recovery_input_json is None and stored.recovery_input_sha256 is None
+    finally:
+        restarted_engine.dispose()
+
+
+def test_roofline_plan_review_recovery_rejects_live_lease_and_tampered_snapshot(client, monkeypatch):
+    from app.db.models import DepartmentRun
+
+    run_id = _leave_plan_review_interrupted(client, monkeypatch)
+    with client.sessions() as db:
+        stored = db.get(DepartmentRun, run_id)
+        stored.worker_lease_token = "another-worker"
+        stored.worker_lease_expires_at_epoch = time.time() + 60
+        db.commit()
+    active = client.post(f"/api/v1/departments/runs/{run_id}/recover")
+    assert active.status_code == 409
+    assert "currently holds" in active.text
+
+    with client.sessions() as db:
+        stored = db.get(DepartmentRun, run_id)
+        stored.worker_lease_expires_at_epoch = time.time() - 1
+        stored.recovery_input_json = {"tampered": True}
+        db.commit()
+    corrupted = client.post(f"/api/v1/departments/runs/{run_id}/recover")
+    assert corrupted.status_code == 409
+    assert "integrity check" in corrupted.text
+
+
 def test_roofline_plan_review_rejects_digest_mismatch_and_records_failure(client):
     payload = _roofline_plan_input()
     payload["plan_bundle"]["extensions"]["rooflineos"]["evidence_bundle_sha256"]["fixture:evidence:one"] = "0" * 64

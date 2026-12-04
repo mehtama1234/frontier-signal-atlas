@@ -18,6 +18,22 @@ def migrate_department_run_identity(engine: Engine) -> None:
         ))
 
 
+def migrate_department_run_recovery(engine: Engine) -> None:
+    inspector = inspect(engine)
+    if "department_runs" not in inspector.get_table_names():
+        return
+    columns = {column["name"] for column in inspector.get_columns("department_runs")}
+    with engine.begin() as connection:
+        if "recovery_input_json" not in columns:
+            connection.execute(text("ALTER TABLE department_runs ADD COLUMN recovery_input_json JSON"))
+        if "recovery_input_sha256" not in columns:
+            connection.execute(text("ALTER TABLE department_runs ADD COLUMN recovery_input_sha256 VARCHAR(64)"))
+        if "worker_lease_token" not in columns:
+            connection.execute(text("ALTER TABLE department_runs ADD COLUMN worker_lease_token VARCHAR(64)"))
+        if "worker_lease_expires_at_epoch" not in columns:
+            connection.execute(text("ALTER TABLE department_runs ADD COLUMN worker_lease_expires_at_epoch FLOAT"))
+
+
 def migrate_extraction_run_identity(engine: Engine) -> None:
     inspector = inspect(engine)
     if "extraction_decision_runs" not in inspector.get_table_names():

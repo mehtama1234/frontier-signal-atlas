@@ -3,6 +3,7 @@ from sqlalchemy import create_engine, inspect, text
 from app.db.schema_migrations import (
     migrate_blind_session_identity,
     migrate_department_run_identity,
+    migrate_department_run_recovery,
     migrate_extraction_run_identity,
 )
 
@@ -65,3 +66,22 @@ def test_blind_session_identity_migration_hides_legacy_sessions(tmp_path):
             "SELECT owner_tenant_id, created_by_subject FROM extraction_blind_sessions WHERE id='legacy-session'"
         )).one() == (None, None)
     engine.dispose()
+
+
+def test_department_run_recovery_migration_adds_columns_to_existing_table():
+    engine = create_engine("sqlite://")
+    try:
+        with engine.begin() as connection:
+            connection.execute(text(
+                "CREATE TABLE department_runs (id VARCHAR PRIMARY KEY, name VARCHAR NOT NULL, "
+                "blueprint_id VARCHAR NOT NULL, status VARCHAR NOT NULL)"
+            ))
+        migrate_department_run_recovery(engine)
+        migrate_department_run_recovery(engine)
+        columns = {column["name"] for column in inspect(engine).get_columns("department_runs")}
+        assert {
+            "recovery_input_json", "recovery_input_sha256", "worker_lease_token",
+            "worker_lease_expires_at_epoch",
+        } <= columns
+    finally:
+        engine.dispose()
