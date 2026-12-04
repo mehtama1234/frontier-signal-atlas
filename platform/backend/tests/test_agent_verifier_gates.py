@@ -1447,6 +1447,48 @@ def test_atlas_feedback_proposal_is_held_immutable_and_tenant_scoped(client, age
     assert reviewed_queue.status_code == 200
     assert reviewed_queue.json()[0]["review"]["decision"] == "accept"
 
+    monkeypatch.setenv("PLATFORM_ENVIRONMENT", "production")
+    monkeypatch.setenv("PLATFORM_AUTH_PUBLIC_ORIGIN", "https://atlas.example")
+    monkeypatch.setenv("PLATFORM_AUTH_CSRF_SECRET", "test-secret-" + "x" * 40)
+    session_token = agent_auth(
+        subject="user:cookie-curator", roles=["atlas_curator"],
+        scopes=["atlas:feedback:review:read", "atlas:feedback:review:record"],
+    )
+    client.cookies.set("atlas_curator_session", session_token)
+    session_queue = client.get("/api/v1/platform/feedback/proposals")
+    assert session_queue.status_code == 200, session_queue.text
+    csrf_response = client.get("/api/v1/platform/feedback/session/csrf")
+    assert csrf_response.status_code == 200, csrf_response.text
+    origin_headers = {"Origin": "https://atlas.example"}
+    no_csrf = client.post(review_url, json={
+        "decision": "reject", "rationale": "Cookie writes require CSRF protection.",
+        "proposal_sha256": view["proposal_sha256"],
+    }, headers=origin_headers)
+    assert no_csrf.status_code == 403
+    wrong_origin = client.post(review_url, json={
+        "decision": "reject", "rationale": "Wrong origin must fail.",
+        "proposal_sha256": view["proposal_sha256"],
+    }, headers={**origin_headers, "Origin": "https://attacker.example", "X-CSRF-Token": csrf_response.json()["csrf_token"]})
+    assert wrong_origin.status_code == 403
+    valid_cookie_auth = client.post(review_url, json={
+        "decision": "reject", "rationale": "A valid cookie session reaches the immutable review guard.",
+        "proposal_sha256": view["proposal_sha256"],
+    }, headers={**origin_headers, "X-CSRF-Token": csrf_response.json()["csrf_token"]})
+    assert valid_cookie_auth.status_code == 409
+    from app.services.identity import require_principal
+    from fastapi import HTTPException
+    try:
+        require_principal(
+            f"Bearer {session_token}", "atlas:feedback:review:read",
+            allowed_roles=("atlas_curator",),
+        )
+    except HTTPException as exc:
+        assert exc.status_code == 503
+    else:
+        raise AssertionError("Production identity must remain disabled on routes without explicit opt-in")
+    client.cookies.clear()
+    monkeypatch.setenv("PLATFORM_ENVIRONMENT", "test")
+
     self_curator = agent_auth(
         subject=service_subject, roles=["atlas_curator"],
         scopes=["atlas:feedback:review:record"],

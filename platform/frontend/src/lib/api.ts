@@ -7,10 +7,30 @@ export async function request<T>(
   body?: unknown,
   signal?: AbortSignal,
 ): Promise<T> {
+  const headers = new Headers({ "Content-Type": "application/json" });
+  const isFeedbackReview =
+    method !== "GET" &&
+    path.startsWith("/platform/feedback/proposals/") &&
+    path.endsWith("/reviews");
+  if (isFeedbackReview) {
+    const csrfResponse = await fetch(base + "/platform/feedback/session/csrf", {
+      method: "GET",
+      credentials: "same-origin",
+      signal,
+    });
+    if (!csrfResponse.ok) {
+      throw Error((await csrfResponse.text()).slice(0, 350));
+    }
+    const { csrf_token: csrfToken } = (await csrfResponse.json()) as {
+      csrf_token: string;
+    };
+    headers.set("X-CSRF-Token", csrfToken);
+  }
   const r = await fetch(base + path, {
     method,
     signal,
-    headers: { "Content-Type": "application/json" },
+    headers,
+    credentials: "same-origin",
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (!r.ok) throw Error((await r.text()).slice(0, 350));

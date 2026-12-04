@@ -27,9 +27,11 @@ def require_principal(
     required_scope: str,
     *,
     allowed_roles: tuple[str, ...],
+    allow_production: bool = False,
 ) -> Principal:
     profile = os.environ.get("PLATFORM_ENVIRONMENT", "production").casefold()
-    if profile not in {"local", "test"}:
+    # Production remains closed by default; only narrowly-scoped routes may opt in.
+    if profile not in {"local", "test"} and not allow_production:
         raise HTTPException(503, "AgentOS run operations are disabled outside explicit local or test profiles")
     if profile == "local" and os.environ.get("PLATFORM_AUTH_LOCAL_FIXTURE") == "true":
         return Principal(

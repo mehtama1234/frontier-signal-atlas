@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
+import os
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -10,7 +12,7 @@ from typing import Literal
 from uuid import uuid4
 
 import jsonschema
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -83,6 +85,44 @@ def _review_view(row: AtlasFeedbackReviewRecord) -> dict:
 
 def _owner_principal(authorization: str | None, scope: str, roles: tuple[str, ...]) -> Principal:
     return require_principal(authorization, scope, allowed_roles=roles)
+
+
+def _curator_principal(
+    authorization: str | None,
+    session_token: str | None,
+    scope: str,
+) -> Principal:
+    credential = authorization or (f"Bearer {session_token}" if session_token else None)
+    return require_principal(
+        credential, scope, allowed_roles=("atlas_curator",), allow_production=True,
+    )
+
+
+def _csrf_configuration() -> tuple[str, str]:
+    origin = os.environ.get("PLATFORM_AUTH_PUBLIC_ORIGIN", "").rstrip("/")
+    secret = os.environ.get("PLATFORM_AUTH_CSRF_SECRET", "")
+    if not origin.startswith("https://") or len(secret) < 32:
+        raise HTTPException(503, "Curator session CSRF origin or secret is not configured")
+    return origin, secret
+
+
+def _csrf_token(session_token: str) -> str:
+    origin, secret = _csrf_configuration()
+    message = f"atlas-feedback-review\0{origin}\0{session_token}".encode("utf-8")
+    return hmac.new(secret.encode("utf-8"), message, hashlib.sha256).hexdigest()
+
+
+def _check_cookie_csrf(
+    request: Request,
+    session_token: str,
+    supplied_token: str | None,
+) -> None:
+    origin, _secret = _csrf_configuration()
+    if request.headers.get("origin") != origin:
+        raise HTTPException(403, "Curator session request origin is not allowed")
+    expected_token = _csrf_token(session_token)
+    if not supplied_token or not hmac.compare_digest(supplied_token, expected_token):
+        raise HTTPException(403, "Curator session CSRF token is missing or invalid")
 
 
 def create_from_run(run_id: str, authorization: str | None, db) -> dict:
@@ -287,10 +327,11 @@ def read_run_feedback_proposal(
 @router.get("/proposals")
 def list_feedback_proposals(
     authorization: str | None = Header(default=None),
+    session_token: str | None = Cookie(default=None, alias="atlas_curator_session"),
     db=Depends(session),
 ):
-    principal = _owner_principal(
-        authorization, "atlas:feedback:review:read", ("atlas_curator",),
+    principal = _curator_principal(
+        authorization, session_token, "atlas:feedback:review:read",
     )
     proposals = list(db.scalars(
         select(AtlasFeedbackProposalRecord)
@@ -307,16 +348,34 @@ def list_feedback_proposals(
     return result
 
 
+@router.get("/session/csrf")
+def feedback_session_csrf(
+    authorization: str | None = Header(default=None),
+    session_token: str | None = Cookie(default=None, alias="atlas_curator_session"),
+):
+    if not session_token:
+        raise HTTPException(401, "A trusted curator session cookie is required")
+    _curator_principal(
+        authorization, session_token, "atlas:feedback:review:record",
+    )
+    return {"csrf_token": _csrf_token(session_token)}
+
+
 @router.post("/proposals/{proposal_id}/reviews", status_code=201)
 def review_feedback_proposal(
     proposal_id: str,
     body: FeedbackReviewInput,
+    request: Request,
     authorization: str | None = Header(default=None),
+    csrf_token: str | None = Header(default=None, alias="X-CSRF-Token"),
+    session_token: str | None = Cookie(default=None, alias="atlas_curator_session"),
     db=Depends(session),
 ):
-    principal = _owner_principal(
-        authorization, "atlas:feedback:review:record", ("atlas_curator",),
+    principal = _curator_principal(
+        authorization, session_token, "atlas:feedback:review:record",
     )
+    if session_token:
+        _check_cookie_csrf(request, session_token, csrf_token)
     proposal = db.scalar(select(AtlasFeedbackProposalRecord).where(
         AtlasFeedbackProposalRecord.id == proposal_id,
         AtlasFeedbackProposalRecord.owner_tenant_id == principal.tenant_id,
