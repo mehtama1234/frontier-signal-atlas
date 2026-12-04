@@ -5,7 +5,9 @@ Atlas AgentOS protected routes now support operator-configured overlapping RS256
 ## Verification
 
 - Focused identity tests cover both active keys, missing and retired key IDs, and malformed configuration.
-- Run from `platform/backend`: `python -m pytest -q tests/test_identity.py` → 4 passed.
+- Atlas implementation revision: `f817dd0d6cd96a6614fba5b6fb638870a1f9a3dd`.
+- Fresh canonical checkout: backend suite `python -m pytest -q` → 113 passed, one existing Starlette/httpx deprecation warning; `python scripts/validate_all.py` → all gates passed, including 90/90 trend packets and 103 valid HTML pages.
+- Paired fresh-checkout smoke used RooflineOS `347737a5a559e62d3b7691b143e66d7990c59b75` and AtlasOS `f817dd0d6cd96a6614fba5b6fb638870a1f9a3dd`. `platform/e2e/verify_cross_repo_plan_review.py` passed with pinned Atlas evidence SHA-256 `49a7113dabd49d93838607e5b0325383707d058c2a973cc616b39091c0e3d05b`, five simulated plans, ten synthetic task cases (score 0.9), seven verifiers, replay, and a `hold` receipt. `claims_allowed=false` and `execution_authorized=false`; the target identity remains unverified. This demonstrates integration behavior, not target or hardware performance.
 
 ## Boundary
 
