@@ -104,6 +104,7 @@ export default function Agents() {
   const plans = useData<Plan[]>("/departments/blueprints"),
     [plan, P] = useState("research-paper-to-mml"),
     [inject, I] = useState(false),
+    [inputContractJson, C] = useState(""),
     [id, ID] = useState(""),
     [rev, V] = useState(0),
     [run, R] = useState<Run>(),
@@ -111,6 +112,7 @@ export default function Agents() {
     [err, E] = useState(""),
     [busy, B] = useState(false);
   const bp = plans.data?.find((p) => p.id === plan);
+  const isPlanReview = plan === "roofline-plan-review";
   useEffect(() => {
     if (!id) return;
     let live = true;
@@ -216,28 +218,46 @@ export default function Agents() {
             ))}
           </select>
         </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={inject}
-            onChange={(e) => I(e.target.checked)}
-          />
-          Inject Gate Failure (Test Retry)
-        </label>
+        {!isPlanReview && (
+          <label>
+            <input
+              type="checkbox"
+              checked={inject}
+              onChange={(e) => I(e.target.checked)}
+            />
+            Inject Gate Failure (Test Retry)
+          </label>
+        )}
         <button
           className="action"
-          disabled={!bp || busy || run?.status === "running"}
+          disabled={
+            !bp || busy || run?.status === "running" ||
+            (isPlanReview && !inputContractJson.trim())
+          }
           onClick={async () => {
             B(true);
             E("");
             try {
+              const launchBody: Record<string, unknown> = {
+                blueprint_id: plan,
+                inject_failure_on_node: inject ? bp?.nodes[0].id : undefined,
+              };
+              if (isPlanReview) {
+                const parsed: unknown = JSON.parse(inputContractJson);
+                if (
+                  !parsed || typeof parsed !== "object" || Array.isArray(parsed) ||
+                  !("mission_spec" in parsed) || !("plan_bundle" in parsed) ||
+                  !("evidence_bundles" in parsed) || !Array.isArray(parsed.evidence_bundles)
+                ) {
+                  throw Error("Provide a MissionSpec, PlanBundle, and EvidenceBundle list.");
+                }
+                launchBody.input_contract = parsed;
+                delete launchBody.inject_failure_on_node;
+              }
               const r = await request<{ id: string }>(
                 "/departments/runs",
                 "POST",
-                {
-                  blueprint_id: plan,
-                  inject_failure_on_node: inject ? bp?.nodes[0].id : undefined,
-                },
+                launchBody,
               );
               R(undefined);
               ID(r.id);
@@ -252,6 +272,30 @@ export default function Agents() {
           Launch virtual department
         </button>
       </section>
+      {isPlanReview && (
+        <section className="panel" style={{ marginTop: "1rem" }}>
+          <label htmlFor="plan-review-input-contract">
+            Mission review input (JSON)
+          </label>
+          <textarea
+            id="plan-review-input-contract"
+            aria-label="Mission review input JSON"
+            rows={12}
+            value={inputContractJson}
+            onChange={(e) => C(e.target.value)}
+            placeholder={'{"mission_spec": {}, "evidence_bundles": [], "plan_bundle": {}}'}
+            spellCheck={false}
+            style={{
+              display: "block", width: "100%", marginTop: "0.5rem", padding: "0.75rem",
+              color: "#e6edf5", background: "#0b0f17", border: "1px solid #293341",
+              borderRadius: "7px", font: "12px/1.5 ui-monospace, Consolas, monospace",
+            }}
+          />
+          <small>
+            Supply a source-pinned EvidenceBundle with its MissionSpec and PlanBundle. This local, read-only review checks the handoff and ends in a hold for human decision; it does not call a provider or deploy a plan.
+          </small>
+        </section>
+      )}
       <p className="error">{err || plans.error}</p>
       <section className="panel">
         <div className="row">

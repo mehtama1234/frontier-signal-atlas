@@ -8,6 +8,7 @@ Chromium via Playwright across all 5 surfaces, and tears down cleanly.
 
 from __future__ import annotations
 
+import json
 import os
 import signal
 import socket
@@ -21,6 +22,7 @@ import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import Page, sync_playwright
+from verify_agentos_process_restart import roofline_plan_input
 
 ROOT = Path(__file__).resolve().parents[2]
 BACKEND_DIR = ROOT / "platform" / "backend"
@@ -324,6 +326,34 @@ def test_agents(page: Page) -> None:
     dag_panel = page.locator("section.panel", has_text="Department DAG")
     dag_panel.locator("span.tag", has_text="completed").wait_for(timeout=30000)
     print("   PASS: /agents launched research-paper-to-mml, approved meaning_review gate, and completed")
+
+    blueprint_select.select_option("roofline-plan-review")
+    page.get_by_label("Mission review input JSON").fill(json.dumps(roofline_plan_input()))
+    with page.expect_response(
+        lambda r: "/api/v1/departments/runs" in r.url and r.request.method == "POST"
+    ) as review_resp:
+        launch_btn.click()
+    assert review_resp.value.status == 201, f"Plan review launch returned {review_resp.value.status}"
+    review_request = json.loads(review_resp.value.request.post_data or "{}")
+    assert review_request.get("blueprint_id") == "roofline-plan-review"
+    assert review_request.get("input_contract", {}).get("mission_spec")
+    review_run_id = review_resp.value.json()["id"]
+    dag_panel.locator("span.tag", has_text="completed").wait_for(timeout=30000)
+    detail_response = page.request.get(
+        f"{BACKEND_URL}/api/v1/departments/runs/{review_run_id}",
+        headers={"Authorization": "Bearer local-fixture"},
+    )
+    assert detail_response.status == 200, detail_response.text()
+    review_detail = detail_response.json()
+    review_contracts = {
+        item["contract_type"]: item["contract"]
+        for item in review_detail["platform_contracts"]
+    }
+    review_receipt = review_contracts["DecisionReceipt"]
+    assert review_detail["status"] == "completed"
+    assert review_receipt["decision"] == "hold" and review_receipt["claims_allowed"] is False
+    assert review_detail["nodes"][-1]["output_json"]["execution_authorized"] is False
+    print("   PASS: /agents launched read-only Roofline plan review and retained a hold receipt")
 
 
 def main() -> int:
