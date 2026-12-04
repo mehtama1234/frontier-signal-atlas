@@ -207,3 +207,12 @@ A complete closed-loop release can be demonstrated from a fresh checkout:
 8. The final repository commit links back to the original inputs, reviews, plan, run, artifacts, and CI checks.
 
 The loop is complete when every transition is inspectable and reversible through a new event, and every published factual claim can be traced to reviewed evidence. The loop is **not** complete merely because an agent run succeeded or an API returned HTTP 200.
+
+### Verification update — 2026-12-04
+
+- Commit `ca0d8923bc9bf849919ec9f8663bde7f4f7f6f50` adds an append-only association from a candidate observation to a completed AgentOS plan-review run and optional matching replay. The association is verified against stored contract and replay hashes, is included in the proposal snapshot, and is rendered on the watchlist page. The API integration flow checks invalid replay rejection, unchanged canonical signal status, and end-to-end propagation into the generated site.
+- Local validation on this change: `make -C platform north-star-e2e` passed; backend/experiment tests passed (122 passed, 4 skipped, 1 environment-sensitive `test_retry_and_stream` deselected); frontend production build, `scripts/validate_all.py`, and `git diff --check` passed.
+- Hosted GitHub checks on this exact SHA passed repository validation, Studio backend/measurement/frontend build, PostgreSQL recovery, and the full-stack Playwright E2E suite. The Pages deployment job was skipped for this draft PR by workflow policy. PR [#5](https://github.com/mehtama1234/frontier-signal-atlas/pull/5) remains open and draft.
+- A follow-up found that the local E2E launcher did not set the test-only reviewer bypass that the hosted workflow already configures, so the temporary server correctly failed closed at the first POST. The launcher now enables that bypass only for its isolated throwaway SQLite server; production defaults remain fail-closed. After this fix, the full local Playwright run passed all five surfaces with zero console, page, or HTTP errors.
+- Follow-up verification: `python3 platform/e2e/test_studio_v4_e2e.py` passes locally after this isolated-runner fix; all five surfaces report zero console, page, and HTTP errors. The CI job already set the same environment flag and had passed on `ca0d892`.
+- The verified synthetic flow still does not create a proposal branch/PR, use a live identity provider, or measure real-world KPI/hardware outcomes. Those remain distinct roadmap gates; no synthetic evidence is presented as real.

@@ -343,6 +343,8 @@ def main() -> int:
 
         backend_env = os.environ.copy()
         backend_env["DATABASE_URL"] = f"sqlite:///{db_path}"
+        # This server is an isolated throwaway test instance; production remains fail-closed.
+        backend_env["ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS"] = "true"
 
         frontend_env = os.environ.copy()
         frontend_env["API_ORIGIN"] = BACKEND_URL
