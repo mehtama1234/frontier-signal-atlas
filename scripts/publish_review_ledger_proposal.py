@@ -156,6 +156,7 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
             "commit", "-m", f"Publish reviewed ledger proposal {proposal['id']}",
         ], worktree)
         commit = run(["git", "rev-parse", "HEAD"], worktree, capture=True).stdout.strip()
+        published_commit = commit
         pr_url = None
         if publish_changes:
             check_fresh_base()
@@ -166,6 +167,11 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
                 local_tree = run(["git", "rev-parse", "HEAD^{tree}"], worktree, capture=True).stdout.strip()
                 if remote_tree != local_tree:
                     raise ValueError("proposal branch already exists with different content; refusing to overwrite it")
+                published_commit = run(
+                    ["git", "rev-parse", f"refs/remotes/origin/{branch}"],
+                    repo,
+                    capture=True,
+                ).stdout.strip()
             else:
                 run(["git", "push", "origin", f"HEAD:refs/heads/{branch}"], worktree)
 
@@ -187,7 +193,7 @@ def publish(proposal: dict, repo: Path, *, publish_changes: bool, base_branch: s
             "base_revision": proposal["base_revision"],
             "snapshot_sha256": proposal["snapshot_sha256"],
             "branch": branch,
-            "commit": commit,
+            "commit": published_commit,
             "changed_paths": paths,
             "pull_request_url": pr_url,
             "published": publish_changes,

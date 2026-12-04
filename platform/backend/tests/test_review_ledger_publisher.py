@@ -1,5 +1,7 @@
 import hashlib
 import json
+import os
+import stat
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -10,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[3]
 PUBLISHER = ROOT / "scripts/publish_review_ledger_proposal.py"
 
 
-def _proposal():
-    base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+def _proposal(base_revision=None):
+    base = base_revision or subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
     payload = {
         "version": "1.0",
         "policy": {
@@ -94,3 +96,75 @@ def test_proposal_publisher_rejects_tampered_snapshot_before_worktree(tmp_path):
     )
     assert result.returncode == 1
     assert "payload SHA-256 mismatch" in result.stderr
+
+
+def test_proposal_publisher_pushes_validated_branch_and_reuses_pull_request(tmp_path, monkeypatch):
+    bare_remote = tmp_path / "origin.git"
+    checkout = tmp_path / "checkout"
+    subprocess.run(["git", "clone", "--bare", "--single-branch", "--branch", "main", str(ROOT), str(bare_remote)],
+                   check=True, capture_output=True, text=True)
+    subprocess.run(["git", "clone", str(bare_remote), str(checkout)], check=True, capture_output=True, text=True)
+    base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=checkout, check=True, capture_output=True, text=True).stdout.strip()
+    proposal = _proposal(base)
+
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    gh_log = tmp_path / "gh-calls.jsonl"
+    pr_url_file = tmp_path / "pr-url.txt"
+    fake_gh = fake_bin / "gh"
+    fake_gh.write_text(
+        "#!/usr/bin/env python3\n"
+        "import json, os, pathlib, sys\n"
+        "args = sys.argv[1:]\n"
+        "with open(os.environ['GH_FAKE_LOG'], 'a', encoding='utf-8') as f: f.write(json.dumps(args) + '\\n')\n"
+        "url_path = pathlib.Path(os.environ['GH_FAKE_PR_URL'])\n"
+        "if args[:2] == ['pr', 'list']:\n"
+        "    print(url_path.read_text() if url_path.exists() else '')\n"
+        "elif args[:2] == ['pr', 'create']:\n"
+        "    url_path.write_text('https://github.com/example/frontier-signal-atlas/pull/123')\n"
+        "    print(url_path.read_text())\n"
+        "else:\n"
+        "    raise SystemExit('unexpected gh command: ' + ' '.join(args))\n",
+        encoding="utf-8",
+    )
+    fake_gh.chmod(fake_gh.stat().st_mode | stat.S_IXUSR)
+    monkeypatch.setenv("PATH", str(fake_bin) + os.pathsep + os.environ["PATH"])
+    monkeypatch.setenv("GH_FAKE_LOG", str(gh_log))
+    monkeypatch.setenv("GH_FAKE_PR_URL", str(pr_url_file))
+
+    original_head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=checkout, check=True, capture_output=True, text=True).stdout.strip()
+    proposal_json = tmp_path / "proposal.json"
+    proposal_json.write_text(json.dumps(proposal), encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(PUBLISHER), str(proposal_json), "--repo-root", str(checkout), "--publish"],
+        cwd=checkout, capture_output=True, text=True, env=os.environ.copy(),
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary_start = result.stdout.rfind("{\n  \"proposal_id\"")
+    published = json.loads(result.stdout[summary_start:])
+    assert published["published"] is True
+    assert published["pull_request_url"] == "https://github.com/example/frontier-signal-atlas/pull/123"
+    assert published["base_revision"] == base
+    assert published["commit"] != base
+    assert "data/review-ledger.json" in published["changed_paths"]
+    assert all(path == "data/review-ledger.json" or path.startswith("site/") for path in published["changed_paths"])
+    assert subprocess.run(["git", "rev-parse", "HEAD"], cwd=checkout, check=True, capture_output=True, text=True).stdout.strip() == original_head
+    branch = published["branch"]
+    remote_branch = subprocess.run(["git", "ls-remote", "origin", f"refs/heads/{branch}"], cwd=checkout,
+                                   check=True, capture_output=True, text=True).stdout.strip()
+    assert remote_branch.split()[0] == published["commit"]
+
+    repeated = subprocess.run(
+        [sys.executable, str(PUBLISHER), str(proposal_json), "--repo-root", str(checkout), "--publish"],
+        cwd=checkout, capture_output=True, text=True, env=os.environ.copy(),
+    )
+    assert repeated.returncode == 0, repeated.stdout + repeated.stderr
+    repeated_summary = json.loads(repeated.stdout[repeated.stdout.rfind("{\n  \"proposal_id\""):])
+    assert repeated_summary["commit"] == published["commit"]
+    assert repeated_summary["pull_request_url"] == published["pull_request_url"]
+    gh_calls = [json.loads(line) for line in gh_log.read_text(encoding="utf-8").splitlines()]
+    assert sum(args[:2] == ["pr", "create"] for args in gh_calls) == 1
+    create = next(args for args in gh_calls if args[:2] == ["pr", "create"])
+    body = create[create.index("--body") + 1]
+    assert proposal["snapshot_sha256"] in body
+    assert proposal["source_review_ids"][0] in body
