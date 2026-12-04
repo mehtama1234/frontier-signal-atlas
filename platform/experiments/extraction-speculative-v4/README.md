@@ -46,7 +46,10 @@ explicit review state. Reviewed corpora also require an opaque reviewer
 reference, UTC review timestamp, and SHA-256 of the retained review record.
 Those values are operator attestations, not authenticated identity or proof of
 independent review. The run manifest copies this protocol beside the corpus
-hash; unreviewed status remains visible in the artifact.
+hash; unreviewed status remains visible in the artifact and marks literal
+quality counts descriptive only until the selection is independently reviewed.
+A recorded review remains an attestation; verify the retained review record and
+reviewer independence before making quality claims.
 
 Run it with:
 

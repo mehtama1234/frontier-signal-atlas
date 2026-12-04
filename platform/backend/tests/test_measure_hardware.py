@@ -153,6 +153,8 @@ def test_hardware_harness_runs_paired_quality_corpus(tmp_path, monkeypatch):
     assert manifest["workload"]["selection_protocol"]["inclusion_criteria"] == [
         "examples test literal output checking"
     ]
+    assert measurements["quality_assessment"]["review_status"] == "unreviewed"
+    assert "independently reviewed" in measurements["quality_assessment"]["note"]
     assert manifest["workload"]["example_count"] == 2
     assert len(manifest["workload"]["source"]["sha256"]) == 64
     assert len(measurements["runs"]) == 4

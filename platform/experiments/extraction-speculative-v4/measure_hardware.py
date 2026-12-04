@@ -417,9 +417,25 @@ def main() -> int:
             "stdev_elapsed_s": round(statistics.stdev(successful), 6) if len(successful) > 1 else None,
             "all_elapsed_s": successful,
         }
+    if not any(item.get("expected_output") for item in workload_examples):
+        quality_assessment = {
+            "review_status": "not_configured",
+            "note": "No literal quality checks were configured for this workload.",
+        }
+    elif not corpus_path or selection_protocol["review_status"] == "unreviewed":
+        quality_assessment = {
+            "review_status": "unreviewed",
+            "note": "Literal checks are descriptive only until corpus selection is independently reviewed.",
+        }
+    else:
+        quality_assessment = {
+            "review_status": "attested_reviewed",
+            "note": "Review metadata is an unauthenticated attestation; verify the retained record and reviewer independence before making claims.",
+        }
     (output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (output_dir / "measurements.json").write_text(
-        json.dumps({"manifest_run_id": manifest["run_id"], "summary": summary, "runs": runs}, indent=2) + "\n",
+        json.dumps({"manifest_run_id": manifest["run_id"], "quality_assessment": quality_assessment,
+                    "summary": summary, "runs": runs}, indent=2) + "\n",
         encoding="utf-8",
     )
     artifact_paths = [output_dir / "manifest.json", output_dir / "measurements.json"]
@@ -440,6 +456,7 @@ def main() -> int:
         json.dumps(artifact_index, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps({"output_dir": str(output_dir), "evidence_class": manifest["evidence_class"],
+                      "quality_assessment": quality_assessment,
                       "artifact_index": str(output_dir / "artifact-index.json"),
                       "summary": summary}, indent=2))
     expected_runs_per_condition = args.repeats * len(workload_examples)
