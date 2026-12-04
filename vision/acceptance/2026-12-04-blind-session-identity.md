@@ -27,4 +27,6 @@ The authenticated subject is still a signed token claim, not proof of a natural 
 - Frontend dependency lock install and production build from the fresh worktree: passed; `/blind` statically rendered.
 - The backend fixtures seed source repositories from `REPOS_ROOT`; the explicit setting is required because a standalone Atlas checkout does not contain its sibling sources.
 
-Hosted CI results for this commit will be recorded after publication.
+The signed replay verifier reconstructs review sessions directly in a fresh database. It now restores the signed owner identity along with the historical session so replay remains compatible with the same-owner access rule. The combined backend and frozen experiment suite passes 100 tests locally.
+
+The preceding hosted run exposed this direct-construction fixture path (99 passed, 1 failed). The correction and final hosted results will be recorded after publication.

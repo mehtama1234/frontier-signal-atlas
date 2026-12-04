@@ -38,7 +38,7 @@ def verify_signed(results_bytes, bundle, restore_new=None):
         Base.metadata.create_all(engine)
         with Session(engine, expire_on_commit=False) as db:
             principal = Principal("local-fixture", "local-fixture", "local-only", "agentos-local",
-                                  ("operator", "reviewer"), ("decision:run",))
+                                  ("operator", "reviewer"), ("decision:run", "decision:review"))
             rebuilt = store_replay(Replay.model_validate(body), db, saved["id"], principal)
             if rebuilt["evidence"] != saved["evidence"]:
                 raise ValueError("Receipt evidence differs from the frozen model results")
@@ -59,6 +59,8 @@ def verify_signed(results_bytes, bundle, restore_new=None):
             if any(n != 10 for n in counts.values()) or len(counts) != 6:
                 raise ValueError("Timed assignments differ from the balanced protocol")
             db.add(BlindSession(id=timing["session_id"], run_id=saved["id"], reviewer=timing["reviewer"],
+                                owner_tenant_id=principal.tenant_id,
+                                created_by_subject=principal.subject,
                                 items=assignments, answers=[], cursor=0))
             db.commit()
             for i, j in enumerate(judgments):
