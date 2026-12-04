@@ -13,6 +13,8 @@ Build Signal-Desk as a **reviewable decision and execution loop** whose durable 
 
 The governing rule is: **simulation, replay, and hardware measurement are separate evidence classes**. A result cannot silently move from one class to another. A green test suite proves software behavior under the test setup; it does not prove a production SLO, hardware speedup, forecast, or investment outcome.
 
+The cross-plane service identity contract is specified in the [platform authorization boundary](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/codex/operator-task-evaluation-import/vision/platform-authorization-boundary.md#service-token-decision). The intended integration uses short-lived, receiver-audience tokens from a deployment workload-identity provider or its trusted exchange. Repository services verify credentials but do not mint them or fall back to shared static tokens. Existing paired tests use local test principals and signed report provenance; they do not establish workload identity or production authorization. Keep this gate open until a named provider binding, tenant propagation, distinct service audiences, audit events, and fail-closed cases pass in a fresh paired checkout.
+
 ## Review of the current North Star
 
 The existing vision has a coherent product shape: a falsifiable knowledge atlas, a resource planning fabric, and verifier-gated agent workflows share one feedback loop. The repository already contains useful vertical slices across all three systems, including source-pinned trend packets, deterministic lab simulations, review records, watchlist evaluations, cluster planning, model routing, DAG gates, and telemetry.
