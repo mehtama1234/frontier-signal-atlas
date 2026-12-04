@@ -248,34 +248,50 @@ def test_atlas_watchlist(page: Page) -> None:
     # Pick the first option's value
     first_signal_id = signal_select.locator("option").first.get_attribute("value")
     assert first_signal_id, "Expected at least one WatchlistSignal option"
+    original_status = page.get_by_label(f"Status {first_signal_id}").input_value()
 
     status_select = page.get_by_label("Evaluation status")
     status_select.select_option("confirmed")
-    page.get_by_label("Observed metric").fill("2.85 tok/step")
-    page.get_by_label("Evidence").fill("E2E verification run")
+    page.get_by_label("Observed value").fill("2.85")
+    page.get_by_label("Observed unit").fill("tok/step")
+    page.get_by_role("textbox", name="Evidence", exact=True).fill("E2E verification run")
+    page.get_by_label("Evidence source URL").fill("https://example.test/e2e/watchlist")
+    page.get_by_label("Evaluator name").fill("atlas-e2e")
 
     with page.expect_response(
         lambda r: "/api/v1/atlas/watchlist/evaluate" in r.url and r.request.method == "POST"
     ) as eval_resp:
-        page.get_by_role("button", name="Evaluate signal").click()
+        page.get_by_role("button", name="Record candidate observation").click()
     assert eval_resp.value.status == 200, f"watchlist/evaluate returned {eval_resp.value.status}"
 
     page.locator("span.tag", has_text=f"{first_signal_id}:").wait_for(timeout=10000)
     card_select = page.get_by_label(f"Status {first_signal_id}")
-    assert card_select.input_value() == "confirmed", (
-        f"Expected status 'confirmed' immediately after evaluate, got {card_select.input_value()!r}"
+    assert card_select.input_value() == original_status, (
+        f"Candidate evaluation must not change published status: expected {original_status!r}, "
+        f"got {card_select.input_value()!r}"
+    )
+    candidate = page.get_by_label("Recent candidate observations")
+    candidate.get_by_text("Candidate confirmed", exact=True).wait_for(timeout=10000)
+    candidate.get_by_text("candidate unverified", exact=True).wait_for()
+    candidate.get_by_text("2.85 tok/step", exact=True).wait_for()
+    candidate.get_by_text("E2E verification run", exact=True).wait_for()
+    assert candidate.get_by_role("link", name="Open evidence source").get_attribute("href") == (
+        "https://example.test/e2e/watchlist"
     )
 
-    # Reload page and verify persistence in SQLite
+    # Reload and verify the candidate event persists without promoting its signal.
     page.reload(wait_until="networkidle")
     page.get_by_role("button", name="2027 watchlist").click()
     page.get_by_role("heading", name="Watchlist signal evaluator").wait_for()
     persisted_select = page.get_by_label(f"Status {first_signal_id}")
     persisted_select.wait_for(state="visible")
-    assert persisted_select.input_value() == "confirmed", (
-        f"Expected persisted status 'confirmed' after reload, got {persisted_select.input_value()!r}"
+    assert persisted_select.input_value() == original_status, (
+        f"Expected published status {original_status!r} after reload, got {persisted_select.input_value()!r}"
     )
-    print(f"   PASS: /atlas evaluated WatchlistSignal '{first_signal_id}' -> confirmed and persisted across reload")
+    persisted_candidate = page.get_by_label("Recent candidate observations")
+    persisted_candidate.get_by_text("E2E verification run", exact=True).wait_for()
+    persisted_candidate.get_by_text("candidate unverified", exact=True).wait_for()
+    print(f"   PASS: /atlas persisted a reviewable candidate for '{first_signal_id}' without changing published status")
 
 
 def test_agents(page: Page) -> None:
