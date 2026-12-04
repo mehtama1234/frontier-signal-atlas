@@ -183,16 +183,16 @@ def test_blind_review(page: Page) -> None:
     page.goto(f"{FRONTEND_URL}/blind", wait_until="networkidle")
     page.get_by_role("heading", name="Blinded extraction review").wait_for()
     comp_input = page.get_by_label("Comparison ID")
-    reviewer_input = page.get_by_label("Reviewer name")
+    reviewer_input = page.get_by_label("Blind-review alias")
     start_btn = page.get_by_role("button", name="Start review")
 
     comp_input.wait_for(state="visible")
     reviewer_input.wait_for(state="visible")
     start_btn.wait_for(state="visible")
-    assert start_btn.is_disabled(), "Start review should be disabled before reviewer name is entered"
+    assert start_btn.is_disabled(), "Start review should be disabled before blind-review alias is entered"
 
     reviewer_input.fill("E2E Reviewer")
-    assert not start_btn.is_disabled(), "Start review should enable once reviewer name is entered"
+    assert not start_btn.is_disabled(), "Start review should enable once blind-review alias is entered"
     print("   PASS: /blind loaded cleanly with blind review controls")
 
 

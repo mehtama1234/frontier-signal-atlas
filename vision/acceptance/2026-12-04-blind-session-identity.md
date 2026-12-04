@@ -32,3 +32,5 @@ The signed replay verifier reconstructs review sessions directly in a fresh data
 Final paired checkout at Atlas `04f972103c55aa546d68584fdbec4850fbbe676b` passed all 100 backend and frozen experiment tests. This includes the local identity replay reconstruction regression test. The frontend clean install and production build also pass on the same checkout.
 
 The preceding hosted run at `8510c0f5e2c0f53f0439ac8deaa7c25dbe6e6b7d` exposed the direct-construction fixture path (99 passed, 1 failed). The follow-up added persisted creator attribution to replay reconstruction and granted the replay test fixture its required signed review scope. Hosted CI is rerunning on the corrected revision.
+
+The reviewer control label changed with the UI from “Reviewer name” to “Blind-review alias.” The hosted Playwright check still queried the old label and timed out before continuing past the blind review surface. The E2E selector and assertions were updated to the visible alias label. A local full-stack five-surface Playwright run then passed with zero console, page, or HTTP errors.
