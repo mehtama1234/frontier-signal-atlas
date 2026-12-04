@@ -25,7 +25,7 @@ def test_review_bundle_replays_and_rejects_changed_acceptance(tmp_path, monkeypa
     with Session(engine, expire_on_commit=False) as db:
         from app.services.identity import Principal
         principal = Principal("local-fixture", "local-fixture", "local-only", "agentos-local",
-                              ("operator", "reviewer"), ("decision:run",))
+                              ("operator", "reviewer"), ("decision:run", "decision:review"))
         run = store_replay(Replay(**payload), db, "synthetic-run", principal)
         view = start(run["id"], Start(reviewer="Fixture timer"), authorization=None, db=db)
         sid = view["session_id"]
