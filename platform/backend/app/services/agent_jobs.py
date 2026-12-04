@@ -10,6 +10,7 @@ import time
 from sqlalchemy import and_, or_, select, update
 
 from ..db.models import (
+    AgentJobCoordinatorRecord,
     AgentRunJobRecord,
     DepartmentRun,
     ProviderCallAttemptRecord,
@@ -217,12 +218,33 @@ def _execute_agent_job_with_lease(run_id: str, session_factory) -> bool:
 
 
 def execute_agent_job(run_id: str, session_factory) -> bool:
-    """Run one job at a time per API process; DB leases elect across processes."""
+    """Run one job locally and globally serialize workers when using PostgreSQL."""
     if not _JOB_EXECUTION_LOCK.acquire(blocking=False):
         return False
+    coordinator = None
     try:
+        coordinator = session_factory()
+        if coordinator.get_bind().dialect.name == "postgresql":
+            # Hold this row lock in a separate transaction for the entire job.
+            # PostgreSQL releases it immediately if the worker process dies.
+            lock_row = coordinator.scalar(
+                select(AgentJobCoordinatorRecord.lock_id)
+                .where(AgentJobCoordinatorRecord.lock_id == 1)
+                .with_for_update(skip_locked=True)
+            )
+            if lock_row is None:
+                coordinator.rollback()
+                return False
+        else:
+            # SQLite is the single-process development/test path. It cannot
+            # provide the cross-process gate used by production PostgreSQL.
+            coordinator.close()
+            coordinator = None
         return _execute_agent_job_with_lease(run_id, session_factory)
     finally:
+        if coordinator is not None:
+            coordinator.rollback()
+            coordinator.close()
         _JOB_EXECUTION_LOCK.release()
 
 

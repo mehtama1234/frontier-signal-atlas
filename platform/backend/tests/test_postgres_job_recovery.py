@@ -219,3 +219,103 @@ agent_jobs.execute_agent_job(sys.argv[1], Session)
         results = list(db.query(ProviderCallResultRecord).filter_by(run_id=run_id))
     assert len(attempts) == 1
     assert results == []
+
+
+def test_global_postgres_gate_limits_concurrent_worker_processes(monkeypatch, tmp_path):
+    """Two API processes cannot exceed the global PostgreSQL worker limit."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    execute = agents.execute_agent_job
+    monkeypatch.setattr(agents, "execute_agent_job", lambda *_args, **_kwargs: False)
+    with TestClient(main.app) as client:
+        _ensure_signal(main.Session)
+        run_ids = []
+        for _ in range(2):
+            response = client.post("/api/v1/departments/runs", json={
+                "blueprint_id": "2027-watchlist-audit",
+            })
+            assert response.status_code == 201, response.text
+            run_ids.append(response.json()["id"])
+
+    monkeypatch.setattr(agents, "execute_agent_job", execute)
+    marker = tmp_path / "global-worker-entered-advance"
+    worker_code = """
+import sys, time
+from pathlib import Path
+from app.db.session import Session
+from app.services import agent_jobs
+def block_advance(*_args, **_kwargs):
+    Path(sys.argv[2]).write_text('entered', encoding='utf-8')
+    time.sleep(60)
+agent_jobs.advance = block_advance
+agent_jobs.execute_agent_job(sys.argv[1], Session)
+"""
+    first = subprocess.Popen(
+        [sys.executable, "-c", worker_code, run_ids[0], str(marker)],
+        cwd=Path(__file__).resolve().parents[1],
+        env=os.environ.copy(),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not marker.exists():
+            if first.poll() is not None:
+                pytest.fail(f"first worker failed before entering its job: {first.stderr.read()}")
+            time.sleep(0.05)
+        assert marker.exists(), "first worker did not acquire the global PostgreSQL gate"
+
+        result_file = tmp_path / "second-worker-result"
+        second_code = """
+import sys
+from pathlib import Path
+from app.db.session import Session
+from app.services.agent_jobs import execute_agent_job
+claimed = execute_agent_job(sys.argv[1], Session)
+Path(sys.argv[2]).write_text(str(claimed), encoding='utf-8')
+"""
+        second = subprocess.run(
+            [sys.executable, "-c", second_code, run_ids[1], str(result_file)],
+            cwd=Path(__file__).resolve().parents[1],
+            env=os.environ.copy(),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        assert second.returncode == 0, second.stderr
+        assert result_file.read_text(encoding="utf-8") == "False"
+        with main.Session() as db:
+            second_job = db.get(AgentRunJobRecord, run_ids[1])
+            assert second_job.status == "queued"
+            assert second_job.attempts == 0
+        with TestClient(main.app) as client:
+            telemetry = client.get("/api/v1/departments/telemetry").json()
+            assert telemetry["agent_jobs_global_concurrency_limit"] == 1
+            assert telemetry["agent_jobs_global_concurrency_scope"] == "postgresql_database"
+    finally:
+        if first.poll() is None:
+            first.kill()
+            first.wait(timeout=5)
+
+    with main.Session() as db:
+        first_job = db.get(AgentRunJobRecord, run_ids[0])
+        first_job.lease_expires_at = time.time() - 1
+        first_job.updated_at = time.time() - 2
+        db.commit()
+
+    deadline = time.monotonic() + 15
+    with TestClient(main.app) as client:
+        while time.monotonic() < deadline:
+            details = [
+                client.get(f"/api/v1/departments/runs/{run_id}").json()
+                for run_id in run_ids
+            ]
+            if all(detail["status"] in {"completed", "halted"} for detail in details):
+                break
+            time.sleep(0.1)
+
+    assert [detail["status"] for detail in details] == ["completed", "completed"]
+    assert [detail["agent_job"]["attempts"] for detail in details] == [2, 1]

@@ -127,6 +127,12 @@ class AgentRunJobRecord(Base):
     last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
+class AgentJobCoordinatorRecord(Base):
+    """Singleton row locked for the lifetime of one PostgreSQL AgentOS job."""
+    __tablename__ = "agent_job_coordinator"
+    lock_id: Mapped[int] = mapped_column(primary_key=True)
+
+
 class AgentRunCancellationRecord(Base):
     """Durable, insert-only cooperative cancellation signal for an AgentOS run."""
     __tablename__ = "agent_run_cancellation_requests"
