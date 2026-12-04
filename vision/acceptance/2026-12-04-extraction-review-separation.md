@@ -11,6 +11,8 @@ An independent reviewer can inspect the completed blind-review audit receipt for
 - Focused decision, blind-review, outcome, AgentOS verifier, and frozen extraction-review checks: 15 passed.
 - Detached fresh checkout at `f8f294306044582dfba477e0a9d5e3c099b76b1f`, with a new virtual environment and backend install: `REPOS_ROOT=/workspace /tmp/atlas-extraction-fresh-env/bin/pytest -q platform/backend/tests platform/experiments/extraction-factorial-v3` — 115 passed, one upstream Starlette/httpx deprecation warning (13.68 seconds).
 - Implementation commits: `848d8eed2bef5b93f0ceb928980744eaa513b62e` (distinct principal enforcement and finalized receipt access), `f8f294306044582dfba477e0a9d5e3c099b76b1f` (portable isolated local verifier execution).
+- Paired RooflineOS/Atlas smoke: RooflineOS `c0e5d00` and Atlas `79e1c9dc1d04d7d1e4709202f22e5f04b683651a`; `FRONTIER_SIGNAL_ATLAS_ROOT=/workspace/frontier-signal-atlas python3 platform/e2e/verify_cross_repo_plan_review.py` completed with pinned evidence SHA `49a7113dabd49d93838607e5b0325383707d058c2a973cc616b39091c0e3d05b`, five simulated candidates, ten synthetic task cases (score 0.9), seven AgentOS verifiers, replay, and a hold receipt with claims/execution disabled. This is a simulated handoff check, not measured serving quality.
+- Hosted Actions on Atlas commit `79e1c9dc1d04d7d1e4709202f22e5f04b683651a`: Validate run `47285897914`, Atlas CI & Pages run `47285897947`, and Signal-Desk Studio run `47285898024` all passed; Studio included backend/frozen experiment, frontend build, and Playwright E2E.
 
 ## Limits
 
