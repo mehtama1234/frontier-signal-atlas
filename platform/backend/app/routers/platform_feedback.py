@@ -4,8 +4,11 @@ from __future__ import annotations
 import hashlib
 import json
 from datetime import datetime, timezone
+from functools import lru_cache
+from pathlib import Path
 from uuid import uuid4
 
+import jsonschema
 from fastapi import APIRouter, Depends, Header, HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -23,6 +26,21 @@ def _canonical(value: dict) -> bytes:
 
 def _sha256(value: dict) -> str:
     return hashlib.sha256(_canonical(value)).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def _proposal_validator():
+    schema_path = Path(__file__).resolve().parents[4] / "contracts/platform/v1/atlas-feedback-proposal.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    jsonschema.Draft202012Validator.check_schema(schema)
+    return jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker())
+
+
+def _validate_proposal(value: dict) -> None:
+    errors = sorted(_proposal_validator().iter_errors(value), key=lambda error: list(error.path))
+    if errors:
+        detail = "; ".join(error.message for error in errors[:8])
+        raise HTTPException(500, f"Generated Atlas feedback proposal failed its schema: {detail}")
 
 
 def _view(row: AtlasFeedbackProposalRecord) -> dict:
@@ -159,6 +177,7 @@ def create_from_run(run_id: str, authorization: str | None, db) -> dict:
         "created_at": created_at.isoformat(),
         "review_boundary": "Proposal submission does not alter Atlas claims, signals, or publication state.",
     }
+    _validate_proposal(proposal)
     proposal_sha256 = _sha256(proposal)
     existing = db.scalar(select(AtlasFeedbackProposalRecord).where(
         AtlasFeedbackProposalRecord.source_run_id == run_id,

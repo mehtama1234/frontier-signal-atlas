@@ -1394,6 +1394,9 @@ def test_atlas_feedback_proposal_is_held_immutable_and_tenant_scoped(client, age
     assert proposal["source"]["agentos_run_id"] == run_id
     assert proposal["source"]["contracts"]["DecisionReceipt"]["sha256"]
     assert proposal["task_quality"]["evidence_class"] == "operator_supplied"
+    import jsonschema
+    proposal_schema = json.loads((Path(__file__).resolve().parents[3] / "contracts/platform/v1/atlas-feedback-proposal.schema.json").read_text())
+    jsonschema.validate(proposal, proposal_schema)
     repeated = client.post(path, headers=headers)
     assert repeated.status_code == 201 and repeated.json() == view
 
