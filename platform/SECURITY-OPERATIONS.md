@@ -4,7 +4,39 @@ This is an engineering handoff for the current Studio code. It records observed 
 
 ## Current deployment boundary
 
-The FastAPI application does not provide an external login system, role model, or tenant isolation. All API mutation requests require a reviewer bearer token by default, except GitHub workflow delivery (which verifies its HMAC signature) and AgentOS cancellation (which requires the separate operator token). Set `REVIEWER_TOKENS_JSON` to a JSON object mapping operator-provisioned reviewer IDs to unique random tokens of at least 32 characters. The API records the mapped reviewer ID for consequential review actions and never stores the supplied token. Missing or invalid configuration fails closed with 503; missing or invalid credentials return 401. The Studio shell accepts the token in memory for the current page session and validates it through `GET /api/v1/reviewer/identity`; it does not persist the token in browser storage. `ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS=true` disables this protection and is only suitable for isolated local demos and ephemeral CI test servers. Request body reviewer labels do not authenticate or override the mapped identity. General mutations currently lack route-specific roles and not every operation appends actor identity to its audit record. Keep the service behind authenticated ingress; do not expose the backend directly to the public internet.
+The FastAPI application does not provide an external login system, a complete route-wide role model, or tenant isolation. All API mutation requests require a reviewer bearer token by default, except GitHub workflow delivery (which verifies its HMAC signature) and AgentOS cancellation (which requires the separate operator token). Set `REVIEWER_TOKENS_JSON` to a JSON object mapping operator-provisioned reviewer IDs to unique random tokens of at least 32 characters. The API records the mapped reviewer ID for consequential review actions and never stores the supplied token. Missing or invalid configuration fails closed with 503; missing or invalid credentials return 401. The Studio shell accepts the token in memory for the current page session and validates it through `GET /api/v1/reviewer/identity`; it does not persist the token in browser storage. `ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS=true` disables this protection and is only suitable for isolated local demos and ephemeral CI test servers. Request body reviewer labels do not authenticate or override the mapped identity. Outside the scoped Atlas evidence routes below, legacy reviewer tokens can still authorize broad general mutations, and actor attribution is not complete for every operation. Keep the service behind authenticated ingress; do not expose the backend directly to the public internet.
+
+### Scoped Atlas evidence capabilities
+
+The hardware-evidence lifecycle and watchlist-proposal creation can use the versioned `ATLAS_ACCESS_POLICY_JSON` configuration. Docker Compose forwards this variable to the backend; provide it through the deployment environment or secret manager, and do not commit populated policy values. V1 principals have a unique ID, an opaque bearer token (minimum 32 characters), and an explicit capability list:
+
+```json
+{
+  "version": 1,
+  "principals": {
+    "team-a.submitter": {
+      "token": "replace-with-a-unique-random-token-at-least-32-characters",
+      "capabilities": ["evidence.submit"]
+    },
+    "team-a.reviewer": {
+      "token": "replace-with-a-different-unique-random-token-at-least-32-characters",
+      "capabilities": ["evidence.read", "evidence.review"]
+    },
+    "team-a.author": {
+      "token": "replace-with-a-third-unique-random-token-at-least-32-characters",
+      "capabilities": ["candidate.author"]
+    },
+    "team-a.publisher": {
+      "token": "replace-with-a-fourth-unique-random-token-at-least-32-characters",
+      "capabilities": ["candidate.publish"]
+    }
+  }
+}
+```
+
+Supported v1 capabilities are `evidence.read`, `evidence.submit`, `evidence.review`, `candidate.author`, `candidate.publish`, and `api.mutate`. The hardware-evidence GET, upload, review, and candidate routes require their corresponding capability. Watchlist proposal creation requires `candidate.publish`. Other API mutation routes require `api.mutate` when this versioned policy is configured; signed GitHub workflow delivery and AgentOS cancellation keep their separate authentication paths. Missing or malformed v1 policy fails closed for scoped evidence operations. With no v1 policy configured, legacy `REVIEWER_TOKENS_JSON` remains supported for general reviewer mutations, but hardware evidence routes return 503 because they have no scoped capabilities to check. Once v1 is configured, its principal tokens are authoritative and the legacy map is not a fallback. Migrate by replacing broad reviewer entries with unique tokens and narrow capabilities; do not copy one legacy shared token into every principal.
+
+API logs include the mapped principal, required capability, allow/deny outcome, route, and request ID for scoped operations. Tokens and request bodies are not logged. These configured IDs prove token-to-label mapping only. They do not verify a natural person's identity, create tenant isolation, or replace an identity provider. The v1 policy covers the routes listed here; it is not a complete route-wide role model.
 
 The lab runner starts a separate Python interpreter with isolated Python flags, a temporary working directory, a wall-clock timeout, and POSIX limits for CPU time, address space, file size, open descriptors, and core dumps. Bubblewrap creates a per-job user namespace with UID/GID 65534 and network, PID, IPC, and UTS namespaces. A temporary root filesystem exposes only the Python runtime and its discovered shared-library dependencies as read-only mounts, along with `/proc` and `/dev`; host configuration and state paths are absent. The lab source is read-only, and a read-only `/tmp` contains one private writable scratch mount. Before lab code runs, the worker sets `RLIMIT_NPROC` to 32; the sandbox test verifies that excess child creation is denied. The process ceiling is scoped to the job namespace. The worker process group is killed on timeout, and provider credentials are omitted from its environment. Lab execution fails closed with HTTP 503 if bubblewrap or required namespace setup is unavailable. The backend image installs bubblewrap, but the deployment host must also permit its namespace setup; validate this in the target runtime. These controls do not provide a host-level dedicated worker service identity or CPU/memory cgroup quota. The runtime allowlist depends on the installed Python layout and should be validated in the target deployment image. Treat lab code as trusted repository code and keep the service off untrusted multi-user networks until that boundary is strengthened.
 

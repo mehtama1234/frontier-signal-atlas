@@ -207,7 +207,36 @@ def test_archive_download_checks_persisted_bytes_against_digest(client):
     assert download.status_code == 500
 
 
-def test_reviewed_bundle_flows_into_candidate_proposal_and_site(client, tmp_path):
+def test_reviewed_bundle_flows_through_least_privilege_roles_to_draft_site(client, tmp_path, monkeypatch, caplog):
+    from app.config import settings
+
+    tokens = {
+        "submitter": "submitter-test-token-long-enough-for-policy-0001",
+        "reader": "reader-test-token-long-enough-for-policy-00002",
+        "reviewer": "reviewer-test-token-long-enough-for-policy-0003",
+        "candidate-author": "candidate-author-test-token-long-enough-00004",
+        "publisher": "publisher-test-token-long-enough-for-policy-0005",
+        "general-writer": "general-writer-test-token-long-enough-policy-0006",
+    }
+    policy = {
+        "version": 1,
+        "principals": {
+            "test.submitter": {"token": tokens["submitter"], "capabilities": ["evidence.submit"]},
+            "test.reader": {"token": tokens["reader"], "capabilities": ["evidence.read"]},
+            "test.reviewer": {"token": tokens["reviewer"], "capabilities": ["evidence.read", "evidence.review"]},
+            "test.candidate-author": {"token": tokens["candidate-author"], "capabilities": ["candidate.author"]},
+            "test.publisher": {"token": tokens["publisher"], "capabilities": ["candidate.publish"]},
+            "test.general-writer": {"token": tokens["general-writer"], "capabilities": ["api.mutate"]},
+        },
+    }
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "reviewer_tokens_json", None)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    client.app.dependency_overrides.pop(authenticated_reviewer, None)
+
+    def auth(role):
+        return {"Authorization": f"Bearer {tokens[role]}"}
+
     with client.sessions() as db:
         db.add(WatchlistSignal(
             id="TEST-HW-SIGNAL", theme_slug="hardware-test", kpi="candidate seconds",
@@ -218,12 +247,68 @@ def test_reviewed_bundle_flows_into_candidate_proposal_and_site(client, tmp_path
     uploaded = client.post(
         "/api/v1/atlas/hardware-evidence",
         content=_valid_bundle_zip(),
-        headers={"Content-Type": "application/zip"},
+        headers={"Content-Type": "application/zip", **auth("submitter")},
     )
     bundle = uploaded.json()
-    client.app.dependency_overrides[authenticated_reviewer] = lambda: "independent-reviewer"
+    assert uploaded.status_code == 200, uploaded.text
+
+    reader_can_read = client.get(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}", headers=auth("reader")
+    )
+    assert reader_can_read.status_code == 200
+    reader_can_list = client.get("/api/v1/atlas/hardware-evidence", headers=auth("reader"))
+    assert reader_can_list.status_code == 200
+    submitter_cannot_read = client.get(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}", headers=auth("submitter")
+    )
+    assert submitter_cannot_read.status_code == 403
+    reader_cannot_upload = client.post(
+        "/api/v1/atlas/hardware-evidence",
+        content=_valid_bundle_zip(),
+        headers={"Content-Type": "application/zip", **auth("reader")},
+    )
+    assert reader_cannot_upload.status_code == 403
+    reader_cannot_mutate_other_atlas_routes = client.post(
+        "/api/v1/atlas/watchlist/evaluate", headers=auth("reader"), json={}
+    )
+    assert reader_cannot_mutate_other_atlas_routes.status_code == 403
+    submitter_cannot_use_unmapped_evidence_write = client.post(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}/unmapped-action",
+        headers=auth("submitter"), json={},
+    )
+    assert submitter_cannot_use_unmapped_evidence_write.status_code == 403
+    general_writer_cannot_review = client.post(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}/reviews",
+        headers=auth("general-writer"),
+        json={"bundle_sha256": bundle["bundle_sha256"],
+              "verification_report_sha256": bundle["verification_report_sha256"],
+              "decision": "accept", "rationale": "General mutation is not evidence review."},
+    )
+    assert general_writer_cannot_review.status_code == 403
+    general_writer_reaches_general_mutation_validation = client.post(
+        "/api/v1/atlas/watchlist/evaluate", headers=auth("general-writer"), json={}
+    )
+    assert general_writer_reaches_general_mutation_validation.status_code == 422
+    reader_cannot_review = client.post(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}/reviews",
+        headers=auth("reader"),
+        json={"bundle_sha256": bundle["bundle_sha256"],
+              "verification_report_sha256": bundle["verification_report_sha256"],
+              "decision": "accept", "rationale": "Reader role must not review."},
+    )
+    assert reader_cannot_review.status_code == 403
+    submitter_cannot_review = client.post(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}/reviews",
+        headers=auth("submitter"),
+        json={"bundle_sha256": bundle["bundle_sha256"],
+              "verification_report_sha256": bundle["verification_report_sha256"],
+              "decision": "accept", "rationale": "Submit capability is not review capability."},
+    )
+    assert submitter_cannot_review.status_code == 403
+
     accepted = client.post(
         f"/api/v1/atlas/hardware-evidence/{bundle['id']}/reviews",
+        headers=auth("reviewer"),
         json={"bundle_sha256": bundle["bundle_sha256"],
               "verification_report_sha256": bundle["verification_report_sha256"],
               "decision": "accept", "rationale": "Accepted fixture protocol for integration coverage."},
@@ -231,15 +316,28 @@ def test_reviewed_bundle_flows_into_candidate_proposal_and_site(client, tmp_path
     assert accepted.status_code == 200, accepted.text
     review = accepted.json()
 
-    client.app.dependency_overrides[authenticated_reviewer] = lambda: "candidate-author"
+    reviewer_cannot_author = client.post(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}/watchlist-candidates",
+        headers=auth("reviewer"),
+        json={"signal_id": "TEST-HW-SIGNAL", "proposed_status": "watching",
+              "condition": "speculative", "metric": "mean_elapsed_s",
+              "rationale": "Reviewer does not have candidate.author.", "idempotency_key": "reviewer-denied"},
+    )
+    assert reviewer_cannot_author.status_code == 403
+
     candidate_response = client.post(
         f"/api/v1/atlas/hardware-evidence/{bundle['id']}/watchlist-candidates",
+        headers=auth("candidate-author"),
         json={"signal_id": "TEST-HW-SIGNAL", "proposed_status": "watching",
               "condition": "speculative", "metric": "mean_elapsed_s",
               "rationale": "Candidate for separate Atlas review.", "idempotency_key": "candidate-1"},
     )
     assert candidate_response.status_code == 200, candidate_response.text
     candidate = candidate_response.json()
+    author_cannot_read_evidence = client.get(
+        f"/api/v1/atlas/hardware-evidence/{bundle['id']}", headers=auth("candidate-author")
+    )
+    assert author_cannot_read_evidence.status_code == 403
     assert candidate["observed_value"] == 1.5
     assert candidate["unit"] == "seconds"
     assert candidate["canonical_status_changed"] is False
@@ -248,6 +346,7 @@ def test_reviewed_bundle_flows_into_candidate_proposal_and_site(client, tmp_path
     assert candidate["hardware_evidence_link"]["review_id"] == review["id"]
     replay = client.post(
         f"/api/v1/atlas/hardware-evidence/{bundle['id']}/watchlist-candidates",
+        headers=auth("candidate-author"),
         json={"signal_id": "TEST-HW-SIGNAL", "proposed_status": "watching",
               "condition": "speculative", "metric": "mean_elapsed_s",
               "rationale": "Candidate for separate Atlas review.", "idempotency_key": "candidate-1"},
@@ -257,17 +356,29 @@ def test_reviewed_bundle_flows_into_candidate_proposal_and_site(client, tmp_path
     assert replay.json()["id"] == candidate["id"]
     conflict = client.post(
         f"/api/v1/atlas/hardware-evidence/{bundle['id']}/watchlist-candidates",
+        headers=auth("candidate-author"),
         json={"signal_id": "TEST-HW-SIGNAL", "proposed_status": "watching",
               "condition": "speculative", "metric": "quality_passes",
               "rationale": "Candidate for separate Atlas review.", "idempotency_key": "candidate-1"},
     )
     assert conflict.status_code == 409
 
+    author_cannot_publish = client.post(
+        "/api/v1/atlas/watchlist/observations/proposals",
+        headers=auth("candidate-author"),
+        json={"observation_ids": [candidate["id"]]},
+    )
+    assert author_cannot_publish.status_code == 403
     proposal_response = client.post(
         "/api/v1/atlas/watchlist/observations/proposals",
+        headers=auth("publisher"),
         json={"observation_ids": [candidate["id"]]},
     )
     assert proposal_response.status_code == 200, proposal_response.text
+    publisher_cannot_use_general_mutation = client.post(
+        "/api/v1/atlas/watchlist/evaluate", headers=auth("publisher"), json={}
+    )
+    assert publisher_cannot_use_general_mutation.status_code == 403
     proposal = proposal_response.json()
     assert proposal["payload"]["version"] == "1.2"
     published_candidate = proposal["payload"]["entries"][0]
@@ -275,7 +386,7 @@ def test_reviewed_bundle_flows_into_candidate_proposal_and_site(client, tmp_path
     assert hardware_link["bundle_sha256"] == bundle["bundle_sha256"]
     assert hardware_link["verification_report_sha256"] == bundle["verification_report_sha256"]
     assert hardware_link["review_id"] == review["id"]
-    assert hardware_link["reviewer_id"] == "independent-reviewer"
+    assert hardware_link["reviewer_id"] == "test.reviewer"
     assert published_candidate["source_url"] is None
 
     spec = importlib.util.spec_from_file_location("publish_review_ledger_proposal", PUBLISHER)
@@ -307,3 +418,15 @@ def test_reviewed_bundle_flows_into_candidate_proposal_and_site(client, tmp_path
     assert summary["snapshot_sha256"] == proposal["snapshot_sha256"]
     assert "data/watchlist-observation-candidates.json" in summary["changed_paths"]
     assert "site/watchlist.html" in summary["changed_paths"]
+
+    log_entries = [json.loads(record.message) for record in caplog.records if record.name == "signal_desk.api"]
+    denied_reader_review = next(
+        entry for entry in log_entries
+        if entry.get("actor") == "test.reader" and entry.get("authorization") == {
+            "capability": "evidence.review", "decision": "deny"
+        }
+    )
+    assert denied_reader_review["status"] == 403
+    log_text = "\n".join(record.message for record in caplog.records if record.name == "signal_desk.api")
+    assert all(token not in log_text for token in tokens.values())
+    assert "Reader role must not review." not in log_text

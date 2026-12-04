@@ -28,6 +28,7 @@ services:
       DATABASE_URL: postgresql+psycopg://studio:${POSTGRES_PASSWORD:-studio}@postgres/signal_desk
       REPOS_ROOT: /repos
       EXPERIMENTS_ROOT: /experiments
+      ATLAS_ACCESS_POLICY_JSON: ${ATLAS_ACCESS_POLICY_JSON:-}
     volumes:
       - ${REPOS_ROOT:-../..}:/repos:ro
       - ./experiments:/experiments:ro

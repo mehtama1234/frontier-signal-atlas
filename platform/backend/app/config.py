@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     agentos_operator_token: str | None = None
     fabric_agent_budget_hmac_secret: str | None = None
     reviewer_tokens_json: str | None = None
+    atlas_access_policy_json: str | None = None
     allow_unauthenticated_reviewer_actions: bool = False
     agentos_global_concurrency_limit: int = Field(default=1, ge=1, le=64)
     repos_root: Path = next(

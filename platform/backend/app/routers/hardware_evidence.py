@@ -26,7 +26,7 @@ from ..db.models import (
 )
 from ..db.session import session
 from ..services.hardware_bundle_verifier import verify_bundle
-from ..services.reviewer_auth import authenticated_reviewer
+from ..services.reviewer_auth import require_atlas_capability
 
 router = APIRouter(prefix="/atlas/hardware-evidence")
 
@@ -189,7 +189,7 @@ def _reverify_stored_archive(row: HardwareEvidenceBundleRecord) -> dict:
 @router.post("")
 async def intake_bundle(
     request: Request,
-    reviewer: str = Depends(authenticated_reviewer),
+    reviewer: str = Depends(require_atlas_capability("evidence.submit")),
     db=Depends(session),
 ):
     """Verify and durably retain a zip bundle; never promotes a claim."""
@@ -252,7 +252,7 @@ async def intake_bundle(
 
 
 @router.get("")
-def list_bundles(reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+def list_bundles(reviewer: str = Depends(require_atlas_capability("evidence.read")), db=Depends(session)):
     rows = db.scalars(
         select(HardwareEvidenceBundleRecord).order_by(
             HardwareEvidenceBundleRecord.created_at.desc(), HardwareEvidenceBundleRecord.id
@@ -262,7 +262,7 @@ def list_bundles(reviewer: str = Depends(authenticated_reviewer), db=Depends(ses
 
 
 @router.get("/{bundle_id}")
-def get_bundle(bundle_id: str, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+def get_bundle(bundle_id: str, reviewer: str = Depends(require_atlas_capability("evidence.read")), db=Depends(session)):
     row = db.get(HardwareEvidenceBundleRecord, bundle_id)
     if row is None:
         raise HTTPException(404, "Unknown hardware evidence bundle")
@@ -270,7 +270,7 @@ def get_bundle(bundle_id: str, reviewer: str = Depends(authenticated_reviewer), 
 
 
 @router.get("/{bundle_id}/archive")
-def download_bundle(bundle_id: str, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+def download_bundle(bundle_id: str, reviewer: str = Depends(require_atlas_capability("evidence.read")), db=Depends(session)):
     row = db.get(HardwareEvidenceBundleRecord, bundle_id)
     if row is None:
         raise HTTPException(404, "Unknown hardware evidence bundle")
@@ -327,7 +327,7 @@ def _hardware_candidate_response(observation, link, bundle, review, *, idempoten
 def review_bundle(
     bundle_id: str,
     body: HardwareEvidenceReviewInput,
-    reviewer: str = Depends(authenticated_reviewer),
+    reviewer: str = Depends(require_atlas_capability("evidence.review")),
     db=Depends(session),
 ):
     row = db.get(HardwareEvidenceBundleRecord, bundle_id)
@@ -370,7 +370,7 @@ def review_bundle(
 def create_watchlist_candidate(
     bundle_id: str,
     body: HardwareEvidenceCandidateInput,
-    reviewer: str = Depends(authenticated_reviewer),
+    reviewer: str = Depends(require_atlas_capability("candidate.author")),
     db=Depends(session),
 ):
     """Create an unpromoted candidate from a reviewed bundle summary metric."""
