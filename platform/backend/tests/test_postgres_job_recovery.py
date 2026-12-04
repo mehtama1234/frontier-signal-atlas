@@ -162,7 +162,7 @@ def block_after_provider_reservation(run_id, **_kwargs):
         ).one()
         extract.status = 'verifying'
         db.add(ProviderCallAttemptRecord(
-            id=str(uuid4()), run_id=run_id,
+            id=str(uuid4()), run_id=run_id, tenant_id=run.tenant_id,
             budget_contract_sha256=contract.sha256, attempt_index=1,
         ))
         db.commit()
@@ -426,6 +426,7 @@ def test_postgres_fair_dispatch_serializes_tenant_turns_across_workers(monkeypat
                     id=run_id, tenant_id=tenant, name="fairness-fixture",
                     blueprint_id="2027-watchlist-audit", status="running", events=[],
                 ))
+                db.flush()
                 db.add(AgentRunJobRecord(
                     run_id=run_id, tenant_id=tenant, status="queued", execution_context_json=context,
                     context_sha256=_canonical_digest(context), attempts=0, lease_expires_at=None,
