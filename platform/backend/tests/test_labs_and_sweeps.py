@@ -44,6 +44,19 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "    import resource\n"
         "    import socket\n"
         "    from pathlib import Path\n"
+        "    children = []\n"
+        "    process_limit_enforced = False\n"
+        "    for _ in range(40):\n"
+        "        try:\n"
+        "            child = os.fork()\n"
+        "        except OSError as exc:\n"
+        "            process_limit_enforced = exc.errno == 11\n"
+        "            break\n"
+        "        if child == 0:\n"
+        "            os._exit(0)\n"
+        "        children.append(child)\n"
+        "    for child in children:\n"
+        "        os.waitpid(child, 0)\n"
         "    probe = socket.socket()\n"
         "    probe.settimeout(0.25)\n"
         "    try:\n"
@@ -59,6 +72,8 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "    except OSError:\n"
         "        filesystem_read_only = True\n"
         "    return {'metrics': {'provider_secret': os.getenv('OPENAI_COMPAT_API_KEY'),\n"
+        "        'worker_uid': os.getuid(),\n"
+        "        'process_limit_enforced': process_limit_enforced,\n"
         "        'network_isolated': network_isolated,\n"
         "        'network_namespace_isolated': os.stat('/proc/self/ns/net').st_ino != host_network_namespace,\n"
         "        'mount_namespace_isolated': os.stat('/proc/self/ns/mnt').st_ino != host_mount_namespace,\n"
@@ -79,6 +94,8 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
     monkeypatch.setattr(lab_runner.resource, "prlimit", capture)
     result = lab_runner.execute(source)
     assert result["metrics"]["provider_secret"] is None
+    assert result["metrics"]["worker_uid"] == 65534
+    assert result["metrics"]["process_limit_enforced"] is True
     assert result["metrics"]["network_isolated"] is True
     assert result["metrics"]["network_namespace_isolated"] is True
     assert result["metrics"]["mount_namespace_isolated"] is True

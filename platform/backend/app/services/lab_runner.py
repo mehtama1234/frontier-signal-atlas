@@ -56,7 +56,8 @@ def _sandbox_command(path, cwd: str) -> list[str]:
     python = os.path.realpath(getattr(sys, "_base_executable", sys.executable))
     python_prefix = os.path.dirname(os.path.dirname(python))
     command = [
-        bwrap, "--die-with-parent", "--unshare-net", "--unshare-pid",
+        bwrap, "--die-with-parent", "--unshare-user", "--uid", "65534", "--gid", "65534",
+        "--unshare-net", "--unshare-pid",
         "--unshare-ipc", "--unshare-uts", "--ro-bind", "/", "/",
         "--dev", "/dev", "--proc", "/proc",
     ]
