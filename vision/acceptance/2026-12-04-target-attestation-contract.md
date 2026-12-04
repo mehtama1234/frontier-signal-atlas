@@ -49,3 +49,12 @@ Remaining before enabling target-backed claims:
 ## Current boundary
 
 Atlas AgentOS verifies an optional RooflineOS report-origin attestation and, when present, per-case target signatures against an operator-managed trust map and the versioned v1/v2 claim contracts. V2 requires an exact manifest tuple in the signing key's configured allowlist. The paired synthetic journey exercises v2, but does not verify evaluator build identity, active model weights, physical hardware, or task-quality evidence. A mismatched tuple halts the workflow. See [target endpoint attestation acceptance](2026-12-04-target-endpoint-attestation.md), [task-report origin acceptance](2026-12-04-task-report-origin.md), and [target identity self-assertion acceptance](2026-12-04-target-identity-self-assertion.md).
+
+## V2 paired fresh-checkout evidence
+
+- RooflineOS: `ccc5784163b7e02b7962bbde954a13ec05758eb4`.
+- Frontier Signal Atlas: `09ae69032f26384d3e5260c72f0ae54bd712b9e5`.
+- Detached-checkout Atlas AgentOS verifier and contract tests: 59 passed. `REPOS_ROOT=/workspace/fresh-checkouts` was supplied so fixture seeding used the two paired worktrees.
+- RooflineOS task-evaluator tests: 3 passed; RooflineOS site verification passed.
+- The paired journey passed with five simulated plan candidates, ten synthetic target cases, seven AgentOS verifiers, replay, allowlisted v2 manifest signature verification, task quality `operator_supplied`, `DecisionReceipt=hold`, `claims_allowed=false`, and `execution_authorized=false`.
+- This verifies the protocol and configured allowlist behavior against a synthetic test double. It does not prove active weights, hardware, evaluator identity, real task performance, or production readiness.
