@@ -19,6 +19,16 @@ The existing vision has a coherent product shape: a falsifiable knowledge atlas,
 
 The current gap is **operational closure and evidence maturity**, not a missing fourth product. Several documents describe future services and numerical outcome targets as if they were near-term specifications. Before pursuing those targets, the platform needs to prove that it can safely persist, replay, audit, and publish a complete decision cycle. The sequence below makes those boundaries explicit.
 
+### Repository review snapshot — 2026-12-04
+
+The current review target is `mehtama1234/frontier-signal-atlas`, branch `codex/north-star-phases-1-3`, at commit `c76806ed94f18129a541721da2322b726e2cd5e2`. Draft PR [#5](https://github.com/mehtama1234/frontier-signal-atlas/pull/5) is the review and publication boundary; it must remain a draft until a human reviews it. The latest hosted run passes repository validation, Studio backend and measurement checks, PostgreSQL recovery, and full-stack Playwright E2E. The Pages deployment job is intentionally skipped by workflow policy, so green CI does not assert that a deployment occurred.
+
+This is a coherent, evidence-led product direction: Atlas owns claims and review history; Fabric makes explicit, advisory plans; AgentOS performs bounded, verifier-gated work; and repository publication remains a human-reviewed proposal. The existing code has meaningful vertical slices and durable records across these planes. The most important remaining work is to close the path between them with a fresh-checkout demonstration and to operationalize identity, webhook delivery, storage, scheduling, and measurement. Do not expand aspirational performance numbers into product claims without reproducible evidence.
+
+Immediate priorities are: (1) demonstrate the complete source-to-reviewed-claim-to-plan-to-bounded-run-to-PR flow from a clean public checkout, with each artifact linked by revision/hash; (2) validate the PostgreSQL migration/deployment path and configure authenticated CI-event ingestion; (3) define identity, role, tenant, retention, and operator ownership before real-user rollout; (4) add broker-backed scheduling and cross-tenant fairness only with measurable queue/operational requirements; and (5) run the existing hardware harness on an attested physical host after independent corpus/protocol review. The current workspace has no `nvidia-smi`, llama.cpp executable, GGUF weights, or physical accelerator, so hardware performance remains unknown and is not a local task that can be honestly completed here.
+
+The supplied handoff's CI-only watchlist seed failure is resolved in the current tree: E2E seeds isolated data independently of private sibling repositories, and the latest hosted Playwright job passes. The old handoff's 31-repository course harvest and private `salp-letter-5` material are outside this checkout's verified evidence; public claims must continue to exclude private raw source material.
+
 ### Implemented baseline observed in this repository
 
 - Atlas has seeded research records, watchlist evaluation, Meaning Review records, and a review-ledger export endpoint.
