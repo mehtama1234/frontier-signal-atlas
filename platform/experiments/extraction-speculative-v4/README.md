@@ -90,3 +90,22 @@ The default host attestation is `unknown`. `--host-kind physical` is an operator
 attestation and only classifies a run as `hardware_measurement` when the source
 worktree is clean. Synthetic fixtures and virtual machines remain test inputs,
 not hardware evidence.
+
+## Verify a collected bundle
+
+The read-only verifier checks package schemas, run ID links, safe relative paths,
+artifact coverage, file sizes and hashes, and the raw stdout/stderr hashes copied
+into every measurement row. It does not execute bundle contents or prove host
+identity, corpus review, hardware presence, or scientific validity.
+
+```sh
+python platform/experiments/extraction-speculative-v4/verify_hardware_bundle.py \
+  /measurements/run-001 \
+  --report /measurements/run-001-verification.json
+```
+
+An `integrity_valid` report means the supplied package is internally consistent.
+The report preserves the bundle's evidence label and marks it as requiring
+independent review. `unknown` remains unknown; `hardware_measurement` remains an
+operator claim until a person independently reviews the host, protocol, source,
+and raw artifacts. Keep the report outside the immutable input bundle.

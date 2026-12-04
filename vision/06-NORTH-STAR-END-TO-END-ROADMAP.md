@@ -198,6 +198,8 @@ The implementation may evolve the data model, but it must preserve these rules:
 
 ## End-to-end definition of done
 
+The next product increment is specified in [North Star Bend: From Runs to Reviewed Evidence](07-NORTH-STAR-BEND-EVIDENCE-INTAKE.md). It begins with offline verification of portable hardware-run bundles, then connects exact bundle/report digests to authenticated Atlas review and a draft publication. Bundle integrity is a structural check and does not authenticate a physical host or human reviewer.
+
 A complete closed-loop release can be demonstrated from a fresh checkout:
 
 1. An evidence source is ingested and hash-pinned; the generated Atlas claim remains a draft.
