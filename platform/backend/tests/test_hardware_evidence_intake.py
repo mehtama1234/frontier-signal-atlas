@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 import importlib.util
 import io
 import json
@@ -554,13 +555,64 @@ def test_tenant_policy_isolates_identical_hardware_evidence_through_proposals(cl
     for tenant, proposal in proposals.items():
         event = {
             "report_key": "same-delivery-key", "snapshot_sha256": proposal["snapshot_sha256"],
-            "base_revision": proposal["base_revision"], "status": "validated", "branch": "draft/tenant-test",
+            "base_revision": proposal["base_revision"],
+            "status": "published" if tenant == "alpha" else "validated",
+            "branch": f"draft/{tenant}-tenant-test",
+            **({
+                "commit": "d" * 40,
+                "pull_request_url": "https://github.com/mehtama1234/frontier-signal-atlas/pull/321",
+            } if tenant == "alpha" else {}),
         }
         result = client.post(
             f"/api/v1/atlas/publication/watchlist_observation_candidates/{proposal['id']}/events",
             json=event, headers=auth(tenant, "publisher"),
         )
         assert result.status_code == 200, result.text
+
+    from app.config import settings
+    monkeypatch.setattr(settings, "github_webhook_secret", "tenant-webhook-test-secret")
+    ci_payload = {
+        "repository": {"full_name": "mehtama1234/frontier-signal-atlas"},
+        "workflow_run": {
+            "id": 987654,
+            "name": "Tenant candidate validation",
+            "event": "pull_request",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "d" * 40,
+            "updated_at": "2026-12-05T12:00:00Z",
+            "head_repository": {"full_name": "mehtama1234/frontier-signal-atlas"},
+            "pull_requests": [{
+                "number": 321,
+                "head": {"sha": "d" * 40},
+                "base": {"repo": {"full_name": "mehtama1234/frontier-signal-atlas"}},
+            }],
+        },
+    }
+    raw_body = json.dumps(ci_payload, separators=(",", ":")).encode()
+    signature = "sha256=" + hmac.new(
+        b"tenant-webhook-test-secret", raw_body, hashlib.sha256,
+    ).hexdigest()
+    ci_result = client.post(
+        "/api/v1/atlas/webhooks/github/workflow-run",
+        content=raw_body,
+        headers={
+            "x-github-event": "workflow_run",
+            "x-github-delivery": "72d3162e-cc78-11e3-81ab-4c9367dc0963",
+            "x-hub-signature-256": signature,
+        },
+    )
+    assert ci_result.status_code == 202 and ci_result.json()["recorded"] == 1
+    alpha_events = client.get(
+        f"/api/v1/atlas/publication/watchlist_observation_candidates/{proposals['alpha']['id']}/events",
+        headers=auth("alpha", "reader"),
+    ).json()
+    beta_events = client.get(
+        f"/api/v1/atlas/publication/watchlist_observation_candidates/{proposals['beta']['id']}/events",
+        headers=auth("beta", "reader"),
+    ).json()
+    assert alpha_events[-1]["event"]["observation"] == "github_hmac_authenticated_workflow_run"
+    assert all(event["event"].get("observation") != "github_hmac_authenticated_workflow_run" for event in beta_events)
     assert client.get(
         f"/api/v1/atlas/publication/watchlist_observation_candidates/{proposals['alpha']['id']}/events",
         headers=auth("beta", "reader"),

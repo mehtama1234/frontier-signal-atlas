@@ -457,6 +457,32 @@ class PublicationDeliveryEventRecord(Base):
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
 
 
+class GitHubWorkflowDeliveryRecord(Base):
+    """Minimal durable receipt and lease for one authenticated GitHub delivery."""
+    __tablename__ = "github_workflow_deliveries"
+    id: Mapped[str] = mapped_column(primary_key=True)  # X-GitHub-Delivery UUID
+    payload_sha256: Mapped[str]
+    status: Mapped[str] = mapped_column(default="processing")
+    attempts: Mapped[int] = mapped_column(default=1)
+    lease_expires_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    response_status: Mapped[int | None] = mapped_column(nullable=True)
+    response_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[float] = mapped_column(Float)
+    updated_at: Mapped[float] = mapped_column(Float)
+
+
+@event.listens_for(GitHubWorkflowDeliveryRecord, "before_update")
+def _reject_github_delivery_identity_update(_mapper, _connection, target):
+    state = sa_inspect(target)
+    if state.attrs.id.history.has_changes() or state.attrs.payload_sha256.history.has_changes():
+        raise ValueError("GitHub delivery identity and payload digest are immutable")
+
+
+@event.listens_for(GitHubWorkflowDeliveryRecord, "before_delete")
+def _reject_github_delivery_delete(_mapper, _connection, _target):
+    raise ValueError("GitHub delivery receipts are append-only")
+
+
 @event.listens_for(PublicationDeliveryEventRecord, "before_update")
 def _reject_publication_delivery_event_update(_mapper, _connection, _target):
     raise ValueError("Publication delivery events are append-only")
