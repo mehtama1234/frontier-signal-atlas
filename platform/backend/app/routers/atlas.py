@@ -784,35 +784,46 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
     }
 
 
-def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None) -> dict:
+def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None, *, tenant_id: str) -> dict:
     entries = []
-    has_hardware_evidence = any(
-        db.get(HardwareEvidenceCandidateLinkRecord, row.id) is not None
-        for row in rows
-    ) if db is not None else False
+    verified_hardware = {}
+    verified_agent_runs = {}
     for row in rows:
-        hardware_link = db.get(HardwareEvidenceCandidateLinkRecord, row.id) if db is not None else None
-        hardware_bundle = db.get(HardwareEvidenceBundleRecord, hardware_link.bundle_id) if db is not None and hardware_link else None
-        hardware_review = db.get(HardwareEvidenceReviewRecord, hardware_link.review_id) if db is not None and hardware_link else None
+        hardware_link = db.scalar(select(HardwareEvidenceCandidateLinkRecord).where(
+            HardwareEvidenceCandidateLinkRecord.observation_id == row.id,
+            HardwareEvidenceCandidateLinkRecord.tenant_id == tenant_id,
+        )) if db is not None else None
+        hardware_bundle = db.get(HardwareEvidenceBundleRecord, hardware_link.bundle_id) if hardware_link else None
+        hardware_review = db.get(HardwareEvidenceReviewRecord, hardware_link.review_id) if hardware_link else None
+        if hardware_link and hardware_bundle and hardware_review and (
+            hardware_bundle.tenant_id == tenant_id
+            and hardware_review.tenant_id == tenant_id
+            and hardware_review.bundle_id == hardware_bundle.id
+            and hardware_review.decision == "accept"
+            and hardware_review.bundle_sha256 == hardware_link.bundle_sha256
+            and hardware_review.verification_report_sha256 == hardware_link.verification_report_sha256
+            and hardware_bundle.bundle_sha256 == hardware_link.bundle_sha256
+            and hardware_bundle.verification_report_sha256 == hardware_link.verification_report_sha256
+        ):
+            verified_hardware[row.id] = (hardware_link, hardware_bundle, hardware_review)
+
+        agent_link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
+        agent_run = db.get(DepartmentRun, agent_link.agent_run_id) if agent_link else None
+        replay_run = db.get(DepartmentRun, agent_link.agent_replay_run_id) if agent_link and agent_link.agent_replay_run_id else None
+        if agent_link and agent_run and agent_run.tenant_id == tenant_id and (
+            agent_link.agent_replay_run_id is None or (replay_run and replay_run.tenant_id == tenant_id)
+        ):
+            verified_agent_runs[row.id] = (agent_link, db.get(MeaningReviewRecord, agent_link.meaning_review_id) if agent_link.meaning_review_id else None)
+
+    has_hardware_evidence = bool(verified_hardware)
+    for row in rows:
+        hardware_link, hardware_bundle, hardware_review = verified_hardware.get(row.id, (None, None, None))
         if (not row.source_url or not row.source_url.startswith("https://")) and not hardware_link:
             raise HTTPException(422, f"Observation {row.id} needs an HTTPS source URL or verified hardware evidence link before publication")
-        if hardware_link and (
-            hardware_bundle is None or hardware_review is None
-            or hardware_link.tenant_id != row.tenant_id
-            or hardware_bundle.tenant_id != hardware_link.tenant_id
-            or hardware_review.tenant_id != hardware_link.tenant_id
-            or hardware_review.decision != "accept"
-            or hardware_review.bundle_sha256 != hardware_link.bundle_sha256
-            or hardware_review.verification_report_sha256 != hardware_link.verification_report_sha256
-            or hardware_bundle.bundle_sha256 != hardware_link.bundle_sha256
-            or hardware_bundle.verification_report_sha256 != hardware_link.verification_report_sha256
-        ):
-            raise HTTPException(409, f"Observation {row.id} has a stale or non-accepted hardware evidence link")
         created_at = row.created_at
         if created_at and created_at.tzinfo is None:
             created_at = created_at.replace(tzinfo=timezone.utc)
-        link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
-        linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
+        link, linked_review = verified_agent_runs.get(row.id, (None, None))
         entry = {
             "observation_id": row.id,
             "signal_id": row.signal_id,
@@ -1421,7 +1432,7 @@ def create_watchlist_observation_proposal(
         raise HTTPException(404, f"Unknown watchlist observations: {', '.join(missing)}")
 
     base_revision = _current_atlas_revision()
-    payload = _watchlist_proposal_payload(rows, db)
+    payload = _watchlist_proposal_payload(rows, db, tenant_id=tenant_id)
     payload_sha256 = hashlib.sha256(_canonical_json(payload).encode("utf-8")).hexdigest()
     snapshot = {
         "base_revision": base_revision,

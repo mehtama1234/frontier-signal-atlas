@@ -34,7 +34,7 @@ def test_shared_watchlist_row_hides_other_tenants_private_provenance_links(clien
         "beta": "watchlist-beta-token-long-enough-0000000000000",
     }
     policy = {"version": 2, "principals": {
-        tenant: {"token": token, "tenant_id": tenant, "capabilities": ["candidate.read"]}
+        tenant: {"token": token, "tenant_id": tenant, "capabilities": ["candidate.read", "candidate.publish"]}
         for tenant, token in tokens.items()
     }}
     monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
@@ -132,6 +132,26 @@ def test_shared_watchlist_row_hides_other_tenants_private_provenance_links(clien
     beta_recent = client.get(recent_path, headers=headers("beta")).json()[0]
     assert alpha_recent["hardware_evidence_link"]["bundle_id"] == bundle_id
     assert beta_recent["agentos_run_link"] is None and beta_recent["hardware_evidence_link"] is None
+
+    proposal_path = "/api/v1/atlas/watchlist/observations/proposals"
+    beta_proposal_response = client.post(
+        proposal_path, headers=headers("beta"), json={"observation_ids": [observation_id]},
+    )
+    assert beta_proposal_response.status_code == 200, beta_proposal_response.text
+    beta_proposal = beta_proposal_response.json()
+    beta_payload = beta_proposal["payload"]
+    assert "alpha-private-agent-run" not in json.dumps(beta_payload)
+    assert bundle_id not in json.dumps(beta_payload)
+    assert beta_payload["entries"][0]["agentos_run_link"] is None
+    assert beta_payload["entries"][0].get("hardware_evidence_link") is None
+
+    alpha_proposal_response = client.post(
+        proposal_path, headers=headers("alpha"), json={"observation_ids": [observation_id]},
+    )
+    assert alpha_proposal_response.status_code == 200, alpha_proposal_response.text
+    alpha_entry = alpha_proposal_response.json()["payload"]["entries"][0]
+    assert alpha_entry["agentos_run_link"]["agent_run_id"] == "alpha-private-agent-run"
+    assert alpha_entry["hardware_evidence_link"]["bundle_id"] == bundle_id
 
 
 def _write_synthetic_watchlist_repos(root: Path) -> None:
