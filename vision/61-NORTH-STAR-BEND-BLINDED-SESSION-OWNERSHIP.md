@@ -16,6 +16,7 @@ Blinded human review is an operational part of the extraction evidence loop. A p
 - API reads and writes verify that the session tenant matches the parent DecisionRun and that the authenticated actor matches the mapped reviewer.
 - The completed session receipt returns the mapped tenant and reviewer as explicit audit fields; unknown historical reviewer identity stays `null`.
 - Migration `0033` copies tenant ownership from each parent run and leaves historical authenticated actor identity `NULL`; it does not infer identity from old reviewer labels.
+- The deterministic factorial receipt verifier recreates the session with the receipt's tenant and mapped reviewer, while old receipts retain `legacy` ownership and unknown actor identity.
 
 ## Acceptance and validation
 

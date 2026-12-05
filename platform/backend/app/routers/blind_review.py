@@ -98,7 +98,8 @@ def _start(run_id: str, reviewer: str, db, *, tenant_id: str | None = None,
             items.append(dict(index=i, policy=("baseline","candidate")[(j+offset)%2],
                               token=secrets.token_urlsafe(16)))
     rng.shuffle(items)
-    s = BlindSession(id=str(uuid4()), run_id=run_id, tenant_id=tenant_id or run.tenant_id,
+    s = BlindSession(id=str(uuid4()), run_id=run_id,
+                     tenant_id=tenant_id or getattr(run, "tenant_id", "legacy"),
                      authenticated_reviewer_id=authenticated_reviewer_id, reviewer=reviewer,
                      items=items, answers=[], cursor=0)
     db.add(s)

@@ -55,7 +55,10 @@ def verify_signed(results_bytes, bundle, restore_new=None):
                 assignments.append(dict(token=str(i), policy=policy, index=idx))
             if any(n != 10 for n in counts.values()) or len(counts) != 6:
                 raise ValueError("Timed assignments differ from the balanced protocol")
-            db.add(BlindSession(id=timing["session_id"], run_id=saved["id"], reviewer=timing["reviewer"],
+            db.add(BlindSession(id=timing["session_id"], run_id=saved["id"],
+                                tenant_id=timing.get("tenant_id", "legacy"),
+                                authenticated_reviewer_id=timing.get("authenticated_reviewer_id"),
+                                reviewer=timing["reviewer"],
                                 items=assignments, answers=[], cursor=0))
             db.commit()
             for i, j in enumerate(judgments):
