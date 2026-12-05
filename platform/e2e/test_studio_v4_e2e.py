@@ -34,6 +34,7 @@ PLAN_AUTHOR_TOKEN = "e2e-plan-author-token-long-enough-0001"
 PLAN_REVIEWER_TOKEN = "e2e-independent-reviewer-token-long-enough-0002"
 FOLLOWUP_REVIEWER_TOKEN = "e2e-followup-reviewer-token-long-enough-0003"
 DAG_APPROVER_TOKEN = "e2e-agent-dag-approver-token-long-enough-0004"
+MEASUREMENT_APPROVER_TOKEN = "e2e-local-kpi-measurement-approver-token-0005"
 ATLAS_CAPABILITIES = [
     "api.mutate", "evidence.read", "candidate.read", "evidence.submit", "evidence.review",
     "candidate.author", "candidate.publish", "agent.read", "agent.run", "agent.approve",
@@ -596,7 +597,18 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_role("heading", name="Local KPI follow-up work plan", exact=True).wait_for()
     page.get_by_role("button", name="Approve human gate").click()
     page.get_by_text("Work plan review · accept_work_plan_for_future_measurement", exact=False).wait_for()
-    print("   PASS: /operations proposal review launched an independently gated AgentOS work plan")
+    token_state["token"] = MEASUREMENT_APPROVER_TOKEN
+    page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
+    page.get_by_role("button", name="Authorize and run repeat measurement").click()
+    page.get_by_text("Repeat measurement ·", exact=False).wait_for()
+    page.get_by_role("button", name="Evaluate local KPI").click()
+    page.get_by_text("candidate_unreviewed", exact=False).wait_for()
+    token_state["token"] = FOLLOWUP_REVIEWER_TOKEN
+    page.reload(wait_until="networkidle")
+    repeat_outcome = page.locator(".card").filter(has_text="candidate_unreviewed")
+    repeat_outcome.get_by_role("button", name="Record independent outcome review").click()
+    page.get_by_text("Reviewed by e2e.followup-reviewer", exact=False).last.wait_for()
+    print("   PASS: Operations authorized a bounded repeat measurement and independently reviewed its KPI outcome")
 
 
 def main() -> int:
@@ -616,6 +628,7 @@ def main() -> int:
                 "e2e.independent-reviewer": {"token": PLAN_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.followup-reviewer": {"token": FOLLOWUP_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.agent-dag-approver": {"token": DAG_APPROVER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
+                "e2e.measurement-approver": {"token": MEASUREMENT_APPROVER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
             },
         })
 

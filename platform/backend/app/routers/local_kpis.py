@@ -4,8 +4,9 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import time
 from datetime import datetime, timezone
-from uuid import uuid4
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, model_validator
@@ -13,11 +14,17 @@ from sqlalchemy import JSON, ForeignKey, String, UniqueConstraint, event, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ..db.models import DepartmentRun, PlatformContractRecord, WorkNodeRecord
+from ..db.models import AgentRunJobRecord, DepartmentRun, PlatformContractRecord, WorkNodeRecord
 from ..db.session import Base, session
-from ..services.agent_dag import _producer_revision, _validate_platform_contract
-from ..services.local_benchmark import verify_local_benchmark_contract
+from ..services.agent_dag import (
+    _current_local_kpi_followup_context, _producer_revision,
+    _validate_platform_contract,
+)
+from ..services.fabric_router import plan_cluster
+from ..services.local_benchmark import benchmark_plan_evaluation, verify_local_benchmark_contract
 from ..services.reviewer_auth import atlas_principal_tenant, require_atlas_capability
+from ..schemas.fabric import ClusterPlanRequest
+from ..schemas.agents import LocalKpiMeasurementAuthorizationInput
 from .agents import AgentPlanReviewDecisionRecord
 
 router = APIRouter(prefix="/operations/local-kpis")
@@ -106,6 +113,36 @@ class LocalKpiRuleReviewInput(BaseModel):
 class LocalKpiEvaluateInput(BaseModel):
     benchmark_id: str = Field(min_length=1, max_length=200)
     request_key: str = Field(pattern="^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$")
+
+
+def _followup_measurement_records(db, run_id: str, tenant_id: str):
+    authorization = db.get(PlatformContractRecord, f"agentos:local-kpi-followup-measurement-authorization:{run_id}")
+    measurement = db.get(PlatformContractRecord, f"agentos:local-kpi-followup-measurement:{run_id}")
+    for row, contract_type in (
+        (authorization, "AgentLocalKpiFollowupMeasurementAuthorization"),
+        (measurement, "AgentLocalKpiFollowupMeasurement"),
+    ):
+        if row is not None and (
+            row.tenant_id != tenant_id or row.run_id != run_id or row.contract_type != contract_type
+            or _canonical_digest(row.contract_json) != row.sha256
+        ):
+            raise HTTPException(500, "Stored local KPI measurement contract failed its integrity check")
+        if row is not None:
+            try:
+                _validate_platform_contract(row.contract_json)
+            except Exception as exc:
+                raise HTTPException(500, "Stored local KPI measurement contract is invalid") from exc
+    if measurement is not None:
+        benchmark = db.get(PlatformContractRecord, measurement.contract_json.get("benchmark_ref"))
+        if (
+            benchmark is None or benchmark.tenant_id != tenant_id or benchmark.run_id != run_id
+            or benchmark.contract_type != "LocalBenchmarkRun"
+            or benchmark.sha256 != measurement.contract_json.get("benchmark_sha256")
+            or _canonical_digest(benchmark.contract_json) != benchmark.sha256
+            or not verify_local_benchmark_contract(benchmark.contract_json)
+        ):
+            raise HTTPException(500, "Stored follow-up measurement lost its benchmark link")
+    return authorization, measurement
 
 
 class LocalKpiOutcomeReviewInput(BaseModel):
@@ -221,6 +258,70 @@ def _verified_local_benchmark(db, benchmark_id: str, tenant_id: str) -> tuple[Pl
     run = db.scalar(select(DepartmentRun).where(
         DepartmentRun.id == contract.get("run_id"), DepartmentRun.tenant_id == tenant_id,
     ))
+    if run is not None and run.blueprint_id == "local-kpi-followup":
+        authorization, _ = _followup_measurement_records(db, run.id, tenant_id)
+        plan_review = db.get(PlatformContractRecord, contract.get("decision_ref"))
+        work_plan = db.get(PlatformContractRecord, f"agentos:local-kpi-followup-work-plan:{run.id}")
+        if (
+            run.status != "completed" or authorization is None or plan_review is None or work_plan is None
+            or plan_review.tenant_id != tenant_id or plan_review.contract_type != "AgentLocalKpiFollowupPlanReview"
+            or _canonical_digest(plan_review.contract_json) != plan_review.sha256
+            or plan_review.contract_json.get("decision") != "accept_work_plan_for_future_measurement"
+            or work_plan.tenant_id != tenant_id or work_plan.contract_type != "AgentLocalKpiFollowupWorkPlan"
+            or _canonical_digest(work_plan.contract_json) != work_plan.sha256
+        ):
+            raise HTTPException(409, "Follow-up benchmark lacks its accepted work plan or explicit measurement authorization")
+        job = db.scalar(select(AgentRunJobRecord).where(
+            AgentRunJobRecord.run_id == run.id, AgentRunJobRecord.tenant_id == tenant_id,
+        ))
+        try:
+            context = _current_local_kpi_followup_context(db, {
+                "_agent_run_id": run.id,
+                "_platform_input": job.execution_context_json.get("input_contract") if job else None,
+            })
+        except (ValueError, KeyError, TypeError) as exc:
+            raise HTTPException(409, "Follow-up source inputs no longer pass digest verification") from exc
+        auth = authorization.contract_json
+        pin_differences = []
+        direct_pins = {
+            "measurement_authorization_ref": (contract.get("measurement_authorization_ref"), authorization.id),
+            "measurement_authorization_sha256": (contract.get("measurement_authorization_sha256"), authorization.sha256),
+            "authorization_run_id": (auth.get("run_id"), run.id),
+            "measurement_authorized": (auth.get("measurement_authorized"), True),
+            "plan_review_ref": (auth.get("plan_review_ref"), plan_review.id),
+            "plan_review_sha256": (auth.get("plan_review_sha256"), plan_review.sha256),
+            "work_plan_ref": (auth.get("work_plan_ref"), work_plan.id),
+            "work_plan_sha256": (auth.get("work_plan_sha256"), work_plan.sha256),
+            "plan_ref": (contract.get("plan_ref"), auth.get("source_plan_ref")),
+            "plan_sha256": (contract.get("plan_sha256"), auth.get("source_plan_sha256")),
+            "selected_candidate_id": (contract.get("selected_candidate_id"), auth.get("selected_candidate_id")),
+            "source_benchmark_ref": (contract.get("source_benchmark_ref"), auth.get("source_benchmark_ref")),
+            "source_benchmark_sha256": (contract.get("source_benchmark_sha256"), auth.get("source_benchmark_sha256")),
+            **{key: (contract.get(key), auth.get(key)) for key in (
+                "proposal_ref", "proposal_sha256", "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256",
+            )},
+        }
+        pin_differences.extend(key for key, (observed, expected) in direct_pins.items() if observed != expected)
+        pin_differences.extend(f"authorization.{key}" for key in (
+            "proposal_ref", "proposal_sha256", "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256",
+        ) if auth.get(key) != context[key])
+        if auth.get("source_benchmark_ref") != context["benchmark_ref"]:
+            pin_differences.append("authorization.source_benchmark_ref")
+        if auth.get("source_benchmark_sha256") != context["benchmark_sha256"]:
+            pin_differences.append("authorization.source_benchmark_sha256")
+        pin_differences.extend(f"work_plan.{key}" for key in (
+            "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
+            "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
+        ) if work_plan.contract_json.get(key) != context[key])
+        pin_differences.extend(f"plan_review.{key}" for key in (
+            "proposal_ref", "proposal_sha256", "outcome_ref", "outcome_sha256",
+        ) if plan_review.contract_json.get(key) != context[key])
+        if pin_differences:
+            raise HTTPException(409, "Follow-up benchmark does not match its approved source pins: " + ", ".join(pin_differences))
+        source_benchmark, _ = _verified_local_benchmark(db, auth["source_benchmark_ref"], tenant_id)
+        if source_benchmark.sha256 != auth["source_benchmark_sha256"]:
+            raise HTTPException(409, "Follow-up measurement lost its original benchmark source")
+        return benchmark, contract
     decision = db.scalar(select(AgentPlanReviewDecisionRecord).where(
         AgentPlanReviewDecisionRecord.run_id == contract.get("run_id"),
         AgentPlanReviewDecisionRecord.tenant_id == tenant_id,
@@ -242,6 +343,288 @@ def _verified_local_benchmark(db, benchmark_id: str, tenant_id: str) -> tuple[Pl
     ):
         raise HTTPException(409, "Plan decision contract failed its stored integrity check")
     return benchmark, contract
+
+
+@router.post("/follow-ups/{proposal_id}/measurements", status_code=201)
+def authorize_and_measure_local_kpi_followup(
+    proposal_id: str,
+    body: LocalKpiMeasurementAuthorizationInput,
+    reviewer: str = Depends(require_atlas_capability("agent.approve")),
+    db=Depends(session),
+):
+    """Record a distinct measurement authorization, then run the five-sample local adapter once."""
+    tenant_id = atlas_principal_tenant(reviewer)
+    proposal = db.get(PlatformContractRecord, proposal_id)
+    if proposal is None or proposal.tenant_id != tenant_id or proposal.contract_type != "AgentLocalKpiFollowupProposal":
+        raise HTTPException(404, "Unknown tenant-local KPI follow-up proposal")
+    followup_review = db.get(PlatformContractRecord, f"{proposal_id}:review")
+    if (
+        followup_review is None or followup_review.tenant_id != tenant_id
+        or followup_review.contract_type != "AgentLocalKpiFollowupReview"
+        or _canonical_digest(followup_review.contract_json) != followup_review.sha256
+        or followup_review.contract_json.get("decision") != "accept_for_internal_followup"
+    ):
+        raise HTTPException(409, "An independently accepted follow-up proposal is required")
+    run_id = str(uuid5(NAMESPACE_URL, f"frontier-signal-atlas:local-kpi-followup:{tenant_id}:{proposal_id}"))
+    run = db.scalar(select(DepartmentRun).where(
+        DepartmentRun.id == run_id, DepartmentRun.tenant_id == tenant_id,
+    ))
+    if run is None or run.status != "completed" or run.blueprint_id != "local-kpi-followup":
+        raise HTTPException(409, "The AgentOS follow-up work plan must be prepared and independently approved first")
+    job = db.get(AgentRunJobRecord, f"agentos:job:{run_id}") or db.scalar(select(AgentRunJobRecord).where(
+        AgentRunJobRecord.run_id == run_id, AgentRunJobRecord.tenant_id == tenant_id,
+    ))
+    try:
+        context = _current_local_kpi_followup_context(db, {
+            "_agent_run_id": run_id,
+            "_platform_input": job.execution_context_json.get("input_contract") if job else None,
+        })
+    except (ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(409, "Pinned follow-up inputs changed; start a fresh AgentOS work plan") from exc
+    plan_review = db.get(PlatformContractRecord, f"agentos:local-kpi-followup-plan-review:{run_id}")
+    work_plan = db.get(PlatformContractRecord, f"agentos:local-kpi-followup-work-plan:{run_id}")
+    if (
+        plan_review is None or work_plan is None or plan_review.tenant_id != tenant_id
+        or work_plan.tenant_id != tenant_id or plan_review.contract_type != "AgentLocalKpiFollowupPlanReview"
+        or work_plan.contract_type != "AgentLocalKpiFollowupWorkPlan"
+        or _canonical_digest(plan_review.contract_json) != plan_review.sha256
+        or _canonical_digest(work_plan.contract_json) != work_plan.sha256
+        or plan_review.contract_json.get("decision") != "accept_work_plan_for_future_measurement"
+    ):
+        raise HTTPException(409, "A digest-verified, independently approved work plan is required")
+    for key in (
+        "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
+        "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
+    ):
+        if work_plan.contract_json.get(key) != context.get(key):
+            raise HTTPException(409, "The approved work plan no longer matches its pinned KPI inputs")
+    if any(plan_review.contract_json.get(key) != context[key] for key in (
+        "proposal_ref", "proposal_sha256", "outcome_ref", "outcome_sha256",
+    )):
+        raise HTTPException(409, "The accepted work-plan review no longer matches its pinned KPI inputs")
+    starter = next((event.get("started_by") for event in (run.events or []) if event.get("event_type") == "run_started"), None)
+    previous_reviewer = plan_review.contract_json.get("reviewer_id")
+    if not starter:
+        raise HTTPException(409, "AgentOS run has no authenticated starter")
+    if reviewer in {
+        starter, previous_reviewer, context["proposal_author"], context["proposal_reviewer"],
+        context["outcome_evaluator"], context["rule_author"],
+    }:
+        raise HTTPException(403, "A new independent reviewer must authorize the repeat measurement")
+
+    authorization, measurement = _followup_measurement_records(db, run_id, tenant_id)
+    authorization_id = f"agentos:local-kpi-followup-measurement-authorization:{run_id}"
+    measurement_id = f"agentos:local-kpi-followup-measurement:{run_id}"
+    baseline_record, baseline = _verified_local_benchmark(db, context["benchmark_ref"], tenant_id)
+    if authorization is not None:
+        saved = authorization.contract_json
+        if saved.get("reviewer_id") != reviewer or saved.get("rationale") != body.rationale.strip():
+            raise HTTPException(409, "This measurement authorization is append-only")
+        expected_auth_pins = {
+            "run_id": run_id, "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
+            "work_plan_ref": work_plan.id, "work_plan_sha256": work_plan.sha256,
+            "plan_review_ref": plan_review.id, "plan_review_sha256": plan_review.sha256,
+            "outcome_ref": context["outcome_ref"], "outcome_sha256": context["outcome_sha256"],
+            "rule_ref": context["rule_ref"], "rule_sha256": context["rule_sha256"],
+            "source_benchmark_ref": baseline_record.id, "source_benchmark_sha256": baseline_record.sha256,
+            "source_plan_ref": baseline["plan_ref"], "source_plan_sha256": baseline["plan_sha256"],
+            "selected_candidate_id": baseline["selected_candidate_id"],
+        }
+        if any(saved.get(key) != value for key, value in expected_auth_pins.items()) or saved.get("measurement_authorized") is not True:
+            raise HTTPException(409, "Saved measurement authorization no longer matches the reviewed source pins")
+        if measurement is not None:
+            return {"authorization": saved, "authorization_sha256": authorization.sha256,
+                    "measurement": measurement.contract_json, "measurement_sha256": measurement.sha256}
+    else:
+        outcome = db.get(LocalKpiOutcomeRecord, context["outcome_ref"])
+        rule = db.get(LocalKpiRuleRecord, context["rule_ref"])
+        if outcome is None or rule is None or rule.tenant_id != tenant_id:
+            raise HTTPException(409, "The pinned KPI outcome or rule is unavailable")
+        authorization_payload = {
+            "contract_type": "AgentLocalKpiFollowupMeasurementAuthorization", "contract_version": "1.9.0",
+            "id": authorization_id, "created_at": datetime.now(timezone.utc).isoformat(),
+            "producer": {"system": "agentos", "version": "1.0.0", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": _producer_revision()},
+            "tenant_id": tenant_id, "run_id": run_id,
+            "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
+            "work_plan_ref": work_plan.id, "work_plan_sha256": work_plan.sha256,
+            "plan_review_ref": plan_review.id, "plan_review_sha256": plan_review.sha256,
+            "outcome_ref": outcome.id, "outcome_sha256": outcome.outcome_sha256,
+            "rule_ref": rule.id, "rule_sha256": rule.rule_sha256,
+            "source_benchmark_ref": baseline_record.id, "source_benchmark_sha256": baseline_record.sha256,
+            "source_plan_ref": baseline["plan_ref"], "source_plan_sha256": baseline["plan_sha256"],
+            "selected_candidate_id": baseline["selected_candidate_id"],
+            "reviewer_id": reviewer, "rationale": body.rationale.strip(),
+            "measurement_authorized": True, "provider_calls": 0, "external_writes": 0,
+            "execution_authorized": False, "deployment_authorized": False, "claims_allowed": False,
+        }
+        _validate_platform_contract(authorization_payload)
+        authorization = PlatformContractRecord(
+            id=authorization_id, run_id=run_id, tenant_id=tenant_id,
+            contract_type=authorization_payload["contract_type"],
+            sha256=_canonical_digest(authorization_payload), contract_json=authorization_payload,
+        )
+        db.add(authorization)
+        try:
+            db.commit()
+        except IntegrityError as exc:
+            db.rollback()
+            raise HTTPException(409, "Another reviewer authorized this measurement concurrently; refresh and inspect it") from exc
+
+    auth = authorization.contract_json
+    if auth.get("source_benchmark_ref") != baseline_record.id or auth.get("source_benchmark_sha256") != baseline_record.sha256:
+        raise HTTPException(409, "Measurement authorization source benchmark no longer matches the accepted proposal")
+    outcome = db.get(LocalKpiOutcomeRecord, auth["outcome_ref"])
+    rule = db.get(LocalKpiRuleRecord, auth["rule_ref"])
+    origin_record, origin_benchmark = baseline_record, baseline
+    while True:
+        origin_run = db.scalar(select(DepartmentRun).where(
+            DepartmentRun.id == origin_benchmark["run_id"], DepartmentRun.tenant_id == tenant_id,
+        ))
+        if origin_run is not None and origin_run.blueprint_id == "roofline-plan-review":
+            break
+        if origin_run is None or origin_run.blueprint_id != "local-kpi-followup" or not origin_benchmark.get("source_benchmark_ref"):
+            raise HTTPException(409, "The pinned benchmark chain does not resolve to its original reviewed Fabric plan")
+        origin_record, origin_benchmark = _verified_local_benchmark(
+            db, origin_benchmark["source_benchmark_ref"], tenant_id,
+        )
+    source_run = origin_run
+    import_node = db.scalar(select(WorkNodeRecord).where(
+        WorkNodeRecord.run_id == source_run.id, WorkNodeRecord.tenant_id == tenant_id,
+        WorkNodeRecord.role == "import_plan", WorkNodeRecord.status == "passed",
+    )) if source_run else None
+    imported = import_node.output_json if import_node else {}
+    plan = imported.get("plan_bundle") if isinstance(imported, dict) else None
+    if (
+        not isinstance(plan, dict) or plan.get("id") != baseline["plan_ref"]
+        or _canonical_digest(plan) != baseline["plan_sha256"]
+    ):
+        raise HTTPException(409, "The original Fabric plan no longer matches the pinned benchmark digest")
+    candidate = next((item for item in plan.get("candidates", []) if item.get("candidate_id") == baseline["selected_candidate_id"]), None)
+    extension = (plan.get("extensions") or {}).get("rooflineos", {})
+    simulation_request = extension.get("simulation_request")
+    component = next((item for item in candidate.get("components", []) if item.get("kind") == "simulated_roofline_scenario"), None) if candidate else None
+    if not isinstance(simulation_request, dict) or component is None:
+        raise HTTPException(409, "The pinned plan lacks its deterministic Fabric measurement inputs")
+    try:
+        simulation_input = ClusterPlanRequest.model_validate({key: value for key, value in simulation_request.items() if key in ClusterPlanRequest.model_fields})
+    except Exception as exc:
+        raise HTTPException(409, "The pinned Fabric measurement inputs are no longer valid") from exc
+    signature = tuple(component.get(key) for key in ("precision", "kv_compression", "disaggregate", "draft_model", "kl_beta"))
+    expected_scenario_digest = None
+
+    def evaluate_selected_scenario():
+        nonlocal expected_scenario_digest
+        scenario = next((item for item in plan_cluster(simulation_input, include_candidate_scenarios=True)["candidate_scenarios"] if tuple(
+            item.get(key) for key in ("precision", "kv_compression", "disaggregate", "draft_model", "kl_beta")
+        ) == signature), None)
+        if scenario is None:
+            raise RuntimeError("Pinned Fabric candidate is no longer returned by the deterministic planner")
+        digest = _canonical_digest(scenario)
+        if expected_scenario_digest is None:
+            expected_scenario_digest = digest
+        elif digest != expected_scenario_digest:
+            raise RuntimeError("Fabric candidate output changed during the repeated local benchmark")
+        return scenario
+
+    measurement_started = time.perf_counter()
+    scenario = evaluate_selected_scenario()
+    metrics = {item.get("metric"): item for item in candidate.get("metrics", [])}
+    if (
+        scenario["kv_gb_per_step"] > component.get("device_memory_gb", 0)
+        or component.get("simulated_feasible") is not True
+        or component.get("feasibility_basis") != "kv_gb_per_step <= operator_supplied_device_memory_gb"
+        or component.get("sla_met") is not scenario["sla_met"]
+        or any(metrics.get(key, {}).get("value") != scenario[value] for key, value in (
+            ("ttft_ms", "ttft_ms"), ("tpot_ms", "tpot_ms"),
+            ("tokens_per_sec", "tokens_per_sec"), ("kv_gb_per_step", "kv_gb_per_step"),
+        ))
+    ):
+        raise HTTPException(409, "The selected local Fabric candidate no longer matches its pinned simulation")
+    try:
+        measured = benchmark_plan_evaluation(evaluate_selected_scenario)
+    except TimeoutError as exc:
+        raise HTTPException(503, "The fixed five-sample local KPI measurement exceeded its two-second budget") from exc
+    total_wall_time = time.perf_counter() - measurement_started
+    if total_wall_time > 2.0:
+        raise HTTPException(503, "The full repeated local KPI measurement exceeded its two-second budget")
+    measured["total_wall_time_seconds"] = total_wall_time
+    if outcome is None or rule is None or rule.tenant_id != tenant_id:
+        raise HTTPException(409, "The pinned outcome or KPI rule is unavailable")
+    benchmark_id = f"agentos:local-kpi-followup-benchmark:{run_id}"
+    measurement_id = f"agentos:local-kpi-followup-measurement:{run_id}"
+    now = datetime.now(timezone.utc).isoformat()
+    producer = {"system": "agentos", "version": "1.0.0", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": _producer_revision()}
+    benchmark_contract = {
+        "contract_type": "LocalBenchmarkRun", "contract_version": "1.6.0",
+        "id": benchmark_id, "created_at": now, "producer": producer,
+        "run_id": run_id, "tenant_id": tenant_id, "plan_ref": baseline["plan_ref"],
+        "plan_sha256": baseline["plan_sha256"], "decision_ref": plan_review.id,
+        "selected_candidate_id": baseline["selected_candidate_id"], "benchmark": measured,
+        "artifact_sha256": _canonical_digest({"plan_sha256": baseline["plan_sha256"], "decision_ref": plan_review.id, "selected_candidate_id": baseline["selected_candidate_id"], "benchmark": measured}),
+        "execution_scope": "local_plan_calculation_only", "measurement_authorization_ref": authorization.id,
+        "measurement_authorization_sha256": authorization.sha256, "source_benchmark_ref": baseline_record.id,
+        "source_benchmark_sha256": baseline_record.sha256, "proposal_ref": proposal.id,
+        "proposal_sha256": proposal.sha256, "outcome_ref": outcome.id,
+        "outcome_sha256": outcome.outcome_sha256, "rule_ref": rule.id, "rule_sha256": rule.rule_sha256,
+        "provider_calls": 0, "external_writes": 0,
+        "execution_authorized": False, "deployment_authorized": False, "claims_allowed": False,
+    }
+    _validate_platform_contract(benchmark_contract)
+    summary = {
+        "contract_type": "AgentLocalKpiFollowupMeasurement", "contract_version": "1.9.0",
+        "id": measurement_id, "created_at": now, "producer": producer,
+        "tenant_id": tenant_id, "run_id": run_id,
+        "authorization_ref": authorization.id, "authorization_sha256": authorization.sha256,
+        "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
+        "outcome_ref": outcome.id, "outcome_sha256": outcome.outcome_sha256,
+        "rule_ref": rule.id, "rule_sha256": rule.rule_sha256,
+        "source_benchmark_ref": baseline_record.id, "source_benchmark_sha256": baseline_record.sha256,
+        "benchmark_ref": benchmark_id, "benchmark_sha256": _canonical_digest(benchmark_contract),
+        "baseline_median_ms": float(outcome.payload["value"]),
+        "measured_median_ms": measured["median_ms"],
+        "median_delta_ms": measured["median_ms"] - float(outcome.payload["value"]),
+        "change_from_baseline": "lower" if measured["median_ms"] < float(outcome.payload["value"]) else (
+            "higher" if measured["median_ms"] > float(outcome.payload["value"]) else "unchanged"
+        ),
+        "measured_sample_range_ms": measured["sample_range_ms"],
+        "comparison": "within_target" if measured["median_ms"] <= rule.payload["target_max_ms"] else (
+            "above_target_within_breach" if measured["median_ms"] <= rule.payload["breach_above_ms"] else "breach_threshold"
+        ),
+        "human_kpi_evaluation_required": True, "evidence_class": "local_measured_unattested",
+        "provider_calls": 0, "external_writes": 0,
+        "execution_authorized": False, "deployment_authorized": False, "claims_allowed": False,
+    }
+    _validate_platform_contract(summary)
+    if db.get(PlatformContractRecord, benchmark_id) or db.get(PlatformContractRecord, measurement_id):
+        raise HTTPException(409, "A follow-up measurement artifact already exists; refresh and inspect its durable record")
+    benchmark_record = PlatformContractRecord(
+        id=benchmark_id, run_id=run_id, tenant_id=tenant_id,
+        contract_type="LocalBenchmarkRun", sha256=_canonical_digest(benchmark_contract), contract_json=benchmark_contract,
+    )
+    summary_record = PlatformContractRecord(
+        id=measurement_id, run_id=run_id, tenant_id=tenant_id,
+        contract_type=summary["contract_type"], sha256=_canonical_digest(summary), contract_json=summary,
+    )
+    db.add_all([benchmark_record, summary_record])
+    run.events = [*(run.events or []), {
+        "event_type": "agent_local_kpi_followup_measurement_completed",
+        "authorization_ref": authorization.id, "authorization_sha256": authorization.sha256,
+        "measurement_ref": measurement_id, "measurement_sha256": _canonical_digest(summary),
+        "benchmark_ref": benchmark_id, "benchmark_sha256": _canonical_digest(benchmark_contract),
+        "median_ms": measured["median_ms"], "sample_range_ms": measured["sample_range_ms"],
+        "provider_calls": 0, "external_writes": 0, "claims_allowed": False,
+    }]
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        saved_authorization, saved_measurement = _followup_measurement_records(db, run_id, tenant_id)
+        if saved_authorization and saved_measurement:
+            return {"authorization": saved_authorization.contract_json, "authorization_sha256": saved_authorization.sha256,
+                    "measurement": saved_measurement.contract_json, "measurement_sha256": saved_measurement.sha256}
+        raise HTTPException(409, "Follow-up measurement conflicted; refresh and inspect the saved record") from exc
+    return {"authorization": authorization.contract_json, "authorization_sha256": authorization.sha256,
+            "measurement": summary, "measurement_sha256": _canonical_digest(summary)}
 
 
 @router.get("")
@@ -291,6 +674,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
                 "run_id": benchmark["run_id"], "plan_ref": benchmark["plan_ref"],
                 "selected_candidate_id": benchmark["selected_candidate_id"],
                 "median_ms": benchmark["benchmark"]["median_ms"],
+                "followup_proposal_ref": benchmark.get("proposal_ref"),
                 "created_at": row.created_at.isoformat() if row.created_at else None,
             })
     followup_rows = list(db.scalars(select(PlatformContractRecord).where(
@@ -336,6 +720,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
         proposal["agentos_run"] = None
         if run is not None:
             plan_record = db.get(PlatformContractRecord, f"agentos:local-kpi-followup-work-plan:{run.id}")
+            plan_review = db.get(PlatformContractRecord, f"agentos:local-kpi-followup-plan-review:{run.id}")
             human_gate = db.scalar(select(WorkNodeRecord).where(
                 WorkNodeRecord.run_id == run.id, WorkNodeRecord.tenant_id == tenant_id,
                 WorkNodeRecord.gate_type == "human",
@@ -344,7 +729,14 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
                 "id": run.id, "status": run.status,
                 "work_plan_sha256": plan_record.sha256 if plan_record else None,
                 "human_gate_status": human_gate.status if human_gate else None,
+                "plan_review": plan_review.contract_json if plan_review else None,
             }
+            authorization, measurement = _followup_measurement_records(db, run.id, tenant_id)
+            proposal["measurement_authorization"] = authorization.contract_json if authorization else None
+            proposal["measurement"] = measurement.contract_json if measurement else None
+        else:
+            proposal["measurement_authorization"] = None
+            proposal["measurement"] = None
     return {
         "metric_scope": "tenant-private operational KPI; Fabric plan calculation only",
         "metric": "plan_evaluation_latency",

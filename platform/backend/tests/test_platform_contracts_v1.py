@@ -20,7 +20,7 @@ def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> Non
     fixtures = sorted((CONTRACTS / "examples").glob("*.json"))
     documents = [json.loads(path.read_text(encoding="utf-8")) for path in fixtures]
     assert {document["contract_type"] for document in documents} == {
-        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation", "AgentLocalKpiFollowupProposal", "AgentLocalKpiFollowupReview", "AgentLocalKpiFollowupWorkPlan", "AgentLocalKpiFollowupPlanReview"
+        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation", "AgentLocalKpiFollowupProposal", "AgentLocalKpiFollowupReview", "AgentLocalKpiFollowupWorkPlan", "AgentLocalKpiFollowupPlanReview", "AgentLocalKpiFollowupMeasurementAuthorization", "AgentLocalKpiFollowupMeasurement"
     }
     for document in documents:
         VALIDATOR.validate(document)
@@ -155,6 +155,33 @@ def test_agentos_kpi_work_plan_and_gate_review_remain_bounded_and_non_authorizin
     invalid_review["measurement_authorized"] = True
     with pytest.raises(ValidationError):
         VALIDATOR.validate(invalid_review)
+
+
+def test_agentos_kpi_repeat_measurement_requires_its_own_limited_authorization() -> None:
+    authorization = json.loads((CONTRACTS / "examples" / "agent-local-kpi-followup-measurement-authorization.json").read_text())
+    measurement = json.loads((CONTRACTS / "examples" / "agent-local-kpi-followup-measurement.json").read_text())
+    VALIDATOR.validate(authorization)
+    VALIDATOR.validate(measurement)
+    for change in (
+        {"measurement_authorized": False},
+        {"execution_authorized": True},
+        {"claims_allowed": True},
+        {"provider_calls": 1},
+    ):
+        invalid = copy.deepcopy(authorization)
+        invalid.update(change)
+        with pytest.raises(ValidationError):
+            VALIDATOR.validate(invalid)
+    for change in (
+        {"human_kpi_evaluation_required": False},
+        {"execution_authorized": True},
+        {"claims_allowed": True},
+        {"provider_calls": 1},
+    ):
+        invalid = copy.deepcopy(measurement)
+        invalid.update(change)
+        with pytest.raises(ValidationError):
+            VALIDATOR.validate(invalid)
 
 
 def test_measured_metric_requires_pinned_evidence_and_unknown_metric_is_explicit() -> None:
