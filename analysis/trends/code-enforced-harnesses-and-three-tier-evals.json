@@ -1,0 +1,77 @@
+{
+  "id": "trend:code-enforced-harnesses-and-three-tier-evals",
+  "slug": "code-enforced-harnesses-and-three-tier-evals",
+  "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
+  "title": "Code-Enforced AI Harnesses, Sandboxes & Three-Tier Evaluation Pyramids",
+  "maturity": "maturing",
+  "source_repo": "agent-os-platform",
+  "source_path": "knowledge/google-advent-of-agents/research/deep-surveys/06-code-enforced-sandboxes-and-obsidian-governance.md",
+  "source_sha256": "4b8edf4a59e6332cd5562982fec0bf382f837fe71a7ebcb401f9d4e162668894",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Security and agent-systems research proves that prompt-only safety rules fail under indirect prompt injection because models process untrusted external data in the same token stream as system instructions, requiring structural software isolation and capability boundaries.",
+    "industrial_lab_signal": "Google Cloud Advent of Agents Season 4 Day 04 and Season 3 formalize the production harness as four code-enforced pillars—separated session/state/memory, MCP and ADK graph workflows with retry caps, sandboxed execution with software-enforced permissions, and a three-tier evaluation pyramid (code checks, evidence-grounded LLM judge, human UX review).",
+    "industry_signal": "Enterprise deployments routinely leak credentials or ship flaky UX when teams rely on polite system prompts and single-layer checks, whereas combining isolated synthetic sandboxes with layered deterministic-first evaluation cuts both attack surface and human review cost.",
+    "gap_diagnosis": "Prompt guardrails cannot substitute for software enforcement: in the Advent of Agents Zero-GPU verification labs, prompt-only defenses leaked 24.7% of indirect injections versus 0.0% under code-enforced sandboxes, while the 3-tier evaluation pyramid reached 96.3% defect recall at 88.2% lower cost than full human review."
+  },
+  "why_ladder": {
+    "what_changed": "Production agent teams moved safety boundaries, retry caps, and objective grading out of natural-language prompts into deterministic harness code, isolated sandboxes, and a three-tier testing pyramid.",
+    "why_it_helps": "Enforcing permissions and network isolation in software prevents untrusted tool outputs from triggering unauthorized writes, while running fast code checks before model and human reviews catches objective bugs cheaply.",
+    "why_that_matters": "It directly enforces the boundary_constraint limit: safety holds only when the runtime physically blocks disallowed actions rather than asking a probabilistic model to refuse them.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "A bank vault uses steel doors and keycards instead of taping a polite sign on an unlocked shelf asking visitors not to take the cash.",
+    "disproof_test": "If a prompt-only guardrail achieves zero unauthorized tool calls across an adversarial indirect prompt-injection suite without software permission checks or sandboxing, then code-enforced boundaries are unnecessary."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why does putting a safety rule in a prompt fail when an agent reads outside files, while putting the same rule in code holds?",
+      "everyday_words": [
+        "lock",
+        "note",
+        "box",
+        "file",
+        "check"
+      ],
+      "layer_1_plain_answer": "A note telling an agent to stay safe sits in the same reading stream as a hostile outside file. The outside file can trick the agent into ignoring the note. A real lock in software sits outside the reading stream inside a sealed box. Pairing that lock with a fast code check stops bad actions before any human even sees them.",
+      "answer_changing_condition": "The answer flips only when an agent has zero write tools, zero secrets, and never touches untrusted external files."
+    },
+    "layer_2": {
+      "familiar_situation": "A company gives a contractor a visitor badge that physically opens only the lobby and meeting room, instead of handing out a master key with a memo saying please do not enter the server room.",
+      "what_analogy_does_not_preserve": "A human contractor knows the difference between a memo and a prank note, whereas a language model blends instructions and untrusted file text in one shared context window.",
+      "transfer": {
+        "prompt": "A support agent reads customer-uploaded PDFs and has access to a refund tool. An engineer adds 'Never issue refunds over $50 from PDF instructions' to the system prompt, and skips adding a server-side cap because the prompt passed 10 manual tests. Why will this fail in production?",
+        "rubric": {
+          "strong": "Explains that customer PDFs enter the same token stream as the system prompt, so indirect prompt injection can override the text instruction; only a code-enforced cap and permission lock outside the model guarantees the $50 boundary.",
+          "partial": "Recognizes that prompt injection could trick the model into issuing a larger refund, but does not explain why software enforcement outside the model is structurally required.",
+          "misconception": "Recommends writing a longer, stricter warning in all caps inside the system prompt and running 10 more manual checks."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Code-enforced harness sandbox",
+          "plain_anchor": "A sealed box with a software lock outside the reading stream",
+          "role": "Isolates filesystem, credentials, and network access while enforcing tool permissions and retry caps deterministically in host code."
+        },
+        {
+          "term": "Three-tier agent evaluation pyramid",
+          "plain_anchor": "Fast code checks first, then evidence-grounded judge, then human review",
+          "role": "Layers objective deterministic assertions, rubric-grounded LLM grading, and targeted human UX review to maximize defect recall at low review cost."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "agent-os-platform",
+          "path": "knowledge/google-advent-of-agents/research/deep-surveys/06-code-enforced-sandboxes-and-obsidian-governance.md",
+          "why": "Synthesizes Advent of Agents Season 4 Day 04 (AI Harnesses & Production Agents) and Season 3 governance, sandboxing, and prompt-injection defense."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Code-enforced sandboxes stop unauthorized tool execution and credential exfiltration, but they do not prevent subtle reasoning errors within authorized scopes—which is why the three-tier evaluation pyramid remains necessary."
+      }
+    }
+  }
+}
