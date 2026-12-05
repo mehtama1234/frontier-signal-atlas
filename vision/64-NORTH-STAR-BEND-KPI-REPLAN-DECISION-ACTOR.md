@@ -24,8 +24,13 @@ Reviewed evidence must pass through independently attributable decisions as it m
 - KPI listing exposes mapped decision reviewer separately from contract text.
 - Historical and cross-tenant records remain isolated; contracts remain append-only.
 - Focused KPI/migration suites pass (20 passed); the full backend/experiment suite passes (191 passed, 12 skipped), and the frontend production build passes.
-- Persisted full-stack Playwright coverage now checks that Operations displays mapped actors for the replan decision, plan meaning review, simulation authorization, and measurement authorization. Hosted validation remains pending.
+- Persisted full-stack Playwright coverage checks that Operations displays mapped actors for the replan decision, plan meaning review, simulation authorization, and measurement authorization.
+- Hosted workflows `47582421215` and `47582426008` passed Studio/backend and frozen experiments, frontend production build, PostgreSQL 16 migration/restart recovery, and full-stack Playwright E2E.
 
 ## Limits
 
 Mapped principal IDs identify the configured application principal, not a natural person or external identity-provider assertion. This gate grants permission to generate an unselected local simulated plan only; it does not authorize simulation, deployment, execution, or claims.
+
+## Hosted validation
+
+Implementation commit `9f2eaae` passed hosted workflows `47582421215` and `47582426008` on cumulative draft PR #38. The persistent end-state goal remains active.
