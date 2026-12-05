@@ -1,0 +1,77 @@
+{
+  "id": "trend:gepa-reflective-prompt-evolution-vs-rl",
+  "slug": "gepa-reflective-prompt-evolution-vs-rl",
+  "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
+  "title": "Reflective Prompt Evolution (GEPA) vs. Scalar-Reward RL",
+  "maturity": "emerging",
+  "source_repo": "agent-os-platform",
+  "source_path": "knowledge/stanford-cs329z/research/deep-surveys/05-prompt-vs-weight-optimization-and-gepa.md",
+  "source_sha256": "0d8d43b81d95b34600a9776edf5b907f091219b969664a4085c54f0fbe0a2671",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Stanford CS329Z Lecture 9 and Agrawal et al. (ICLR 2026, GEPA) analyze why scalar-reward policy gradients throw away rich textual diagnostic traces, whereas Pareto-frontier reflective prompt evolution reads full execution errors and proposes targeted instruction edits in orders of magnitude fewer rollouts.",
+    "industrial_lab_signal": "Frontier labs run both fast outer-loop prompt/harness optimizers (MIPROv2, GEPA, DSPy) for low-data domain adaptation and slow inner-loop weight training (SFT, GRPO, on-policy distillation) once thousands of verified traces accumulate and inference latency budgets demand baked-in behavior.",
+    "industry_signal": "Production agent teams rarely have 10,000+ clean rollouts per workflow and frequently change policies or APIs, so jumping straight to RL fine-tuning burns GPU budget on stale tasks while disciplined trace-guided prompt evolution captures most early reliability gains.",
+    "gap_diagnosis": "Teams treat prompt optimization and RL weight training as rivals instead of sample-support regimes: in the CS329Z Zero-GPU verification lab, trace-guided reflective evolution reached 0.927 in 120 rollouts versus 0.533 for scalar-reward RL at the same budget while preserving a 15-candidate Pareto frontier."
+  },
+  "why_ladder": {
+    "what_changed": "Optimizers like GEPA replace scalar-only reward updates with reflective mutation over execution traces, maintaining a Pareto frontier of prompt candidates across task slices.",
+    "why_it_helps": "Reading the actual error log tells the proposer exactly which step failed and why, rather than forcing the learner to guess from a single pass-or-fail number across thousands of blind trials.",
+    "why_that_matters": "It directly attacks the sample_support limit: when a team only has dozens or hundreds of real agent runs, extracting rich textual credit assignment per rollout avoids waiting for tens of thousands of episodes before improving.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "A coach who reads game film and points out the exact footwork slip fixes a mistake in five practices, while a coach who only shouts win or lose from the stands needs a whole season.",
+    "disproof_test": "If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-rollout budget on unseen multi-step agent tasks, then textual diagnostic traces do not confer the claimed sample-support advantage."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "When an agent keeps failing a multi-step job and you only have a hundred tries, why does reading the failure log beat tuning weights from a single score?",
+      "everyday_words": [
+        "log",
+        "score",
+        "tries",
+        "notes",
+        "slice"
+      ],
+      "layer_1_plain_answer": "A single pass or fail score hides where a long task broke. When you only have a hundred tries, guessing from that bare score wastes almost every run. Reading the failure log shows the exact broken step so you can rewrite the notes right away. Keeping the best notes for each task slice stops one fix from breaking another job.",
+      "answer_changing_condition": "The answer flips once you have tens of thousands of cheap verified tries and need the skill baked into model weights for speed."
+    },
+    "layer_2": {
+      "familiar_situation": "A kitchen manager reads customer complaint slips naming cold soup or missing sauce and updates the checklist before dinner, instead of only seeing daily star ratings at month end.",
+      "what_analogy_does_not_preserve": "Kitchen checklists are read by humans who can improvise around missing details, whereas a language model prompt consumes finite context tokens and can still hit base-model reasoning ceilings that only weight updates can raise.",
+      "transfer": {
+        "prompt": "A small legal-ops team has 80 labeled contract-review traces and wants to cut missed renewal clauses next week. One engineer proposes launching an RL fine-tuning run with binary pass/fail rewards; another proposes inspecting the 80 traces to evolve structured review instructions on a held-out split. Which fits the regime and why?",
+        "rubric": {
+          "strong": "Chooses trace-guided instruction evolution because 80 traces are in the low sample-support regime where textual error logs give dense credit assignment, whereas binary-reward RL lacks enough rollouts to separate signal from noise.",
+          "partial": "Picks prompt evolution because 80 examples is small, but does not explain why textual error traces provide denser credit assignment than a scalar pass/fail score.",
+          "misconception": "Argues that RL always beats prompt updates regardless of how few rollouts are available."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Reflective prompt evolution (GEPA)",
+          "plain_anchor": "Rewriting the notes from the failure log while keeping winners per slice",
+          "role": "Uses natural-language execution traces to propose targeted prompt mutations and maintains a Pareto frontier over evaluation subsets."
+        },
+        {
+          "term": "Scalar-reward policy optimization (GRPO / PPO)",
+          "plain_anchor": "Updating weights from a single pass-or-fail score across many tries",
+          "role": "Optimizes model parameters from episode-level scalar rewards, requiring far higher rollout volume when credit assignment spans many turns."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "agent-os-platform",
+          "path": "knowledge/stanford-cs329z/research/deep-surveys/05-prompt-vs-weight-optimization-and-gepa.md",
+          "why": "Synthesizes CS329Z Lecture 9 on GEPA (ICLR 2026), MIPROv2, GRPO, on-policy distillation, and the prompt-vs-weights decision boundary."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Reflective prompt evolution is bounded by base-model capability and context budget; once verified rollout volume scales into thousands of episodes, weight optimization can amortize prompt length and unlock skills outside the base model's in-context reach."
+      }
+    }
+  }
+}

@@ -2,10 +2,10 @@
   "reference_signal_date": "2026-12-03",
   "mode": "deterministic_audit",
   "summary": {
-    "total_trends": 90,
+    "total_trends": 92,
     "total_signals": 111,
-    "unreviewed_drafts": 90,
-    "stale_trend_count": 0,
+    "unreviewed_drafts": 92,
+    "stale_trend_count": 2,
     "single_signal_bottlenecks": 12,
     "bet_watch_alerts": 1,
     "candidate_signal_count": 0
@@ -91,6 +91,23 @@
       "gap_diagnosis": "Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the same 25 math traces in the course lab, four grading rules produced 0%, 64%, 40%, and 44% scores, proving that a weak proxy signal actively misguides any verifier or training loop built on top of it."
     }
   ],
-  "stale_trends": [],
+  "stale_trends": [
+    {
+      "slug": "four-tuple-evals-and-pass-power-k-reliability",
+      "title": "4-Tuple Agent Benchmarks & Pass@k vs. Pass^k Reliability",
+      "maturity": "maturing",
+      "latest_signal_date": "none",
+      "days_since_signal": 999,
+      "signal_count": 0
+    },
+    {
+      "slug": "gepa-reflective-prompt-evolution-vs-rl",
+      "title": "Reflective Prompt Evolution (GEPA) vs. Scalar-Reward RL",
+      "maturity": "emerging",
+      "latest_signal_date": "none",
+      "days_since_signal": 999,
+      "signal_count": 0
+    }
+  ],
   "candidate_signals": []
 }

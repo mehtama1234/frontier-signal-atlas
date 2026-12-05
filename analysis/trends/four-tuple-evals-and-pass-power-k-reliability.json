@@ -1,0 +1,77 @@
+{
+  "id": "trend:four-tuple-evals-and-pass-power-k-reliability",
+  "slug": "four-tuple-evals-and-pass-power-k-reliability",
+  "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
+  "title": "4-Tuple Agent Benchmarks & Pass@k vs. Pass^k Reliability",
+  "maturity": "maturing",
+  "source_repo": "agent-os-platform",
+  "source_path": "knowledge/stanford-cs329z/research/deep-surveys/07-four-tuple-evals-pass-k-and-autometrics.md",
+  "source_sha256": "7a80b127eb037fe5df2af2bdcb292daacf04f4aa77e365e6e386e4f0220f8ea4",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "Stanford CS329Z Lectures 10, 13, 15, and 16 (Terminal-Bench, SWE-bench, AutoMetrics, AutoLibra) formalize agent evaluation as a 4-tuple (request, environment, stopping criteria, scorer) and separate exploratory capability (pass@k) from deployment consistency (pass^k).",
+    "industrial_lab_signal": "Labs increasingly combine deterministic execution environments (Terminal-Bench containers, SWE-bench locked tests) with calibrated LLM-as-Judge pipelines and rubric induction to catch judge bias, position effects, and silent benchmark contamination.",
+    "industry_signal": "Production buyers discover that an agent boasting high single-try or pass@5 demo numbers still fails customers repeatedly because a 0.70 per-trial success rate yields pass@5 = 99.8% but pass^5 = 16.8% consistency across five consecutive runs.",
+    "gap_diagnosis": "Public leaderboards optimize for best-of-k capability while enterprise SLAs pay for all-k consistency: in the CS329Z verification lab, an uncalibrated judge showed 82.8% raw accuracy while scoring only 0.291 MCC versus 0.884 MCC after rubric and verifier calibration."
+  },
+  "why_ladder": {
+    "what_changed": "Evaluation harnesses explicitly specify the 4-tuple (request, environment, stopping rule, scorer) and report pass^k consistency alongside calibrated judge agreement instead of relying on headline pass@k or raw judge accuracy.",
+    "why_it_helps": "Separating at-least-once success from every-time consistency exposes flaky runs before launch, and auditing scorers against human labels catches rubber-stamp judges that inflate headline percentages.",
+    "why_that_matters": "It directly tightens the incentive_or_proxy_gap: when a team optimizes for pass@k or uncalibrated raw accuracy, shipping teams mistake occasional luck for dependable automation.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "A basketball player who makes one shot out of five looks great on a highlight reel, but a bridge that holds only seven times out of ten collapses the first week traffic crosses it.",
+    "disproof_test": "If agents ranked highest by pass@k and raw uncalibrated judge accuracy consistently achieve identical production incident rates to agents selected by pass^k and calibrated MCC, then consistency metrics add no decision value."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "Why can an agent look almost perfect on a five-try demo reel and still break on most real customer runs?",
+      "everyday_words": [
+        "reel",
+        "streak",
+        "luck",
+        "judge",
+        "rule"
+      ],
+      "layer_1_plain_answer": "A highlight reel only asks if the agent succeeded at least once in five tries. Real users need a clean streak where every single try works. Even a tiny slip rate turns a lucky reel into a broken streak. Adding an unchecked judge with a loose rule hides those slips behind high headline scores.",
+      "answer_changing_condition": "The answer flips only for offline brainstorming where a human picks the best option out of five and ignores the four misses."
+    },
+    "layer_2": {
+      "familiar_situation": "An airline safety audit cannot celebrate that at least one of five test landings succeeded; it must verify that every single landing clears the checklist under realistic weather.",
+      "what_analogy_does_not_preserve": "Physical flight hardware wears down across repeated tests, whereas software agents vary across identical runs due to sampling randomness, tool timeouts, and shifting external state.",
+      "transfer": {
+        "prompt": "A vendor pitches a customer-refund agent claiming 98% pass@5 on a benchmark graded by an uncalibrated LLM judge. Your operations team needs the agent to process 5 consecutive refunds without an unauthorized payout. What two metrics should you demand before signing?",
+        "rubric": {
+          "strong": "Demands pass^5 (all-5 consistency rather than at-least-1 pass@5) inside a realistic 4-tuple environment plus a calibrated scorer metric like MCC audited against human labels rather than raw uncalibrated judge accuracy.",
+          "partial": "Asks for single-try consistency or better tests, but does not distinguish pass@k from pass^k or audit the judge calibration.",
+          "misconception": "Accepts the 98% pass@5 number as a 98% reliability guarantee for consecutive production refunds."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Pass@k vs. Pass^k",
+          "plain_anchor": "Highlight reel (at least one win) vs. clean streak (every try wins)",
+          "role": "Measures exploratory coverage (1 - (1 - p)^k) versus consecutive production reliability (p^k), diverging dramatically at moderate per-trial accuracy."
+        },
+        {
+          "term": "4-tuple agentic benchmark",
+          "plain_anchor": "Fixed task, live test room, stop rule, and audited judge",
+          "role": "Formalizes an agent eval as (request, environment, stopping criteria, scorer) so harness differences and grader loopholes cannot distort results."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "agent-os-platform",
+          "path": "knowledge/stanford-cs329z/research/deep-surveys/07-four-tuple-evals-pass-k-and-autometrics.md",
+          "why": "Synthesizes CS329Z Lectures 10, 13, 15, and 16 covering Terminal-Bench, SWE-bench, 4-tuple design, pass@k vs. pass^k, AutoMetrics, and AutoLibra."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "Pass^k assumes independent trials with constant per-trial probability p; correlated failures from shared prompts or upstream outages can make real streak failure rates even worse than p^k."
+      }
+    }
+  }
+}
