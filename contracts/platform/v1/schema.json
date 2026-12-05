@@ -16,7 +16,7 @@
   "allOf": [
     {
       "if": { "properties": { "contract_type": { "const": "FabricAgentBudget" } }, "required": ["contract_type"] },
-      "then": { "properties": { "contract_version": { "const": "1.1.0" } } }
+      "then": { "properties": { "contract_version": { "enum": ["1.1.0", "1.2.0"] } } }
     },
     {
       "if": { "properties": { "contract_type": { "not": { "enum": ["FabricAgentBudget", "AgentProviderBudget"] } } }, "required": ["contract_type"] },
@@ -48,7 +48,7 @@
       "required": ["contract_type", "contract_version", "id", "created_at", "producer"],
       "properties": {
         "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget"] },
-        "contract_version": { "enum": ["1.0.0", "1.1.0"] },
+        "contract_version": { "enum": ["1.0.0", "1.1.0", "1.2.0"] },
         "id": { "$ref": "#/$defs/id" },
         "created_at": { "type": "string", "format": "date-time" },
         "producer": { "$ref": "#/$defs/producer" },
@@ -308,10 +308,10 @@
                   "resource": { "enum": ["input_size", "input_tokens", "output_tokens", "verifier_steps", "wall_time", "provider_calls", "tool_calls", "external_writes", "spend", "requests", "throughput", "ttft", "tpot", "memory", "energy"] },
                   "unit": { "enum": ["bytes", "tokens", "steps", "seconds", "calls", "writes", "USD", "requests", "requests_per_second", "tokens_per_second", "milliseconds", "GiB", "joules"] },
                   "value": { "type": "number", "minimum": 0 },
-                  "scope": { "enum": ["per_run", "per_advance", "per_request", "per_second", "per_process", "per_canary"] },
+                  "scope": { "enum": ["per_run", "per_advance", "per_request", "per_second", "per_process", "per_canary", "cumulative_active_per_run"] },
                   "classification": { "enum": ["hard_ceiling", "planning_estimate"] },
                   "provenance": { "enum": ["operator_policy", "workflow_policy", "fabric_estimate", "adapter_measurement"] },
-                  "enforcement_point": { "enum": ["launch", "advance", "adapter"] }
+                  "enforcement_point": { "enum": ["launch", "advance", "adapter", "before_step_and_provider_attempt"] }
                 },
                 "allOf": [
                   {
@@ -443,6 +443,20 @@
                 "timeout_scope": { "const": "per_request" }
               }
             },
+            "run_wall_time": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["resource", "value", "unit", "scope", "classification", "provenance", "enforcement_point"],
+              "properties": {
+                "resource": { "const": "active_wall_time" },
+                "value": { "type": "integer", "minimum": 1, "maximum": 300 },
+                "unit": { "const": "seconds" },
+                "scope": { "const": "cumulative_active_per_run" },
+                "classification": { "const": "hard_ceiling" },
+                "provenance": { "enum": ["caller_supplied", "workflow_policy_default", "fabric_operator_policy"] },
+                "enforcement_point": { "const": "before_step_and_provider_attempt" }
+              }
+            },
             "unbounded_resources": {
               "type": "array",
               "items": { "enum": ["provider_tokens", "total_run_wall_time", "spend"] },
@@ -466,6 +480,10 @@
               }
             }
           }
+        },
+        {
+          "if": { "properties": { "contract_version": { "const": "1.2.0" } }, "required": ["contract_version"] },
+          "then": { "required": ["run_wall_time"] }
         }
       ],
       "unevaluatedProperties": false
@@ -507,6 +525,20 @@
                 "timeout_scope": { "const": "per_request" }
               }
             },
+            "run_wall_time": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["resource", "value", "unit", "scope", "classification", "provenance", "enforcement_point"],
+              "properties": {
+                "resource": { "const": "active_wall_time" },
+                "value": { "type": "integer", "minimum": 1, "maximum": 300 },
+                "unit": { "const": "seconds" },
+                "scope": { "const": "cumulative_active_per_run" },
+                "classification": { "const": "hard_ceiling" },
+                "provenance": { "enum": ["operator_supplied_policy", "workflow_policy_default"] },
+                "enforcement_point": { "const": "before_step_and_provider_attempt" }
+              }
+            },
             "plan_request": {
               "type": "object",
               "additionalProperties": false,
@@ -527,7 +559,8 @@
                     "workflow_ref": { "const": "research-paper-to-mml" },
                     "router_mode": { "enum": ["llamacpp_http", "openai_compat"] },
                     "max_provider_calls_per_run": { "type": "integer", "minimum": 1, "maximum": 4 },
-                    "provider_request_timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 10 }
+                    "provider_request_timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 10 },
+                    "max_run_wall_time_seconds": { "type": "integer", "minimum": 1, "maximum": 300 }
                   }
                 }
               }
@@ -542,6 +575,22 @@
               "uniqueItems": true
             }
           }
+        },
+        {
+          "if": { "properties": { "contract_version": { "const": "1.2.0" } }, "required": ["contract_version"] },
+          "then": {
+            "properties": {
+              "plan_request": {
+                "properties": {
+                  "agent_os_budget_policy": { "required": ["max_run_wall_time_seconds"] }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "contract_version": { "const": "1.2.0" } }, "required": ["contract_version"] },
+          "then": { "required": ["run_wall_time"] }
         }
       ],
       "unevaluatedProperties": false

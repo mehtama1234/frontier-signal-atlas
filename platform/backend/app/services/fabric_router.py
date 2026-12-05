@@ -338,9 +338,14 @@ def plan_cluster(req: ClusterPlanRequest):
             json.dumps(plan_request, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
         ).hexdigest()
         policy = req.agent_os_budget_policy
+        wall_time_provenance = (
+            "operator_supplied_policy"
+            if "max_run_wall_time_seconds" in policy.model_fields_set
+            else "workflow_policy_default"
+        )
         budget_contract = {
             "contract_type": "FabricAgentBudget",
-            "contract_version": "1.1.0",
+            "contract_version": "1.2.0",
             "id": f"fabric:agent-budget:{uuid4()}",
             "created_at": datetime.now(timezone.utc).isoformat(),
             "producer": {
@@ -367,6 +372,15 @@ def plan_cluster(req: ClusterPlanRequest):
                 "extraction_attempts_per_run": 2,
                 "request_timeout_seconds": policy.provider_request_timeout_seconds,
                 "timeout_scope": "per_request",
+            },
+            "run_wall_time": {
+                "resource": "active_wall_time",
+                "value": policy.max_run_wall_time_seconds,
+                "unit": "seconds",
+                "scope": "cumulative_active_per_run",
+                "classification": "hard_ceiling",
+                "provenance": wall_time_provenance,
+                "enforcement_point": "before_step_and_provider_attempt",
             },
             "plan_request": plan_request,
             "plan_request_sha256": plan_request_sha256,

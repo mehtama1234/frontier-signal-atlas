@@ -92,6 +92,16 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
     run_statuses = {status: sum(run.status == status for run in runs) for status in ("completed", "halted", "aborted", "running")}
     verifier_failures = [node for node in nodes if node.status in {"failed", "escalated"}]
     budget_exhaustions = [node for node in verifier_failures if "budget" in (node.gate_log or "").lower()]
+    wall_time_exhaustions = sum(
+        1 for run in runs for entry in (run.events or [])
+        if entry.get("event_type") == "run_wall_time_budget_exhausted"
+    )
+    active_budget_remaining = [
+        max(0.0, float(job.execution_context_json.get("max_run_wall_time_seconds", 120))
+            - float(job.active_wall_time_seconds or 0.0)
+            - max(0.0, now_epoch - job.active_started_at))
+        for job in jobs if job.active_started_at is not None
+    ]
     failed_results = sum(row.status == "raised" for row in results)
 
     valid_events = [event for event in delivery_events if _delivery_event_is_intact(event)]
@@ -116,6 +126,9 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
             "run_statuses": run_statuses,
             "verifier_failures": len(verifier_failures),
             "budget_exhaustions": len(budget_exhaustions),
+            "active_wall_time_runs": len(active_budget_remaining),
+            "wall_time_budget_exhaustions": wall_time_exhaustions,
+            "lowest_active_run_budget_remaining_seconds": round(min(active_budget_remaining), 3) if active_budget_remaining else None,
             "provider_attempts_reserved": len(attempts),
             "provider_results_returned": sum(row.status == "returned" for row in results),
             "provider_results_raised": failed_results,

@@ -152,6 +152,7 @@ def test_fabric_agent_budget_is_explicit_policy_and_hash_pinned(client, monkeypa
             "router_mode": "openai_compat",
             "max_provider_calls_per_run": 1,
             "provider_request_timeout_seconds": 2,
+            "max_run_wall_time_seconds": 17,
         },
     })
     assert response.status_code == 200
@@ -167,8 +168,19 @@ def test_fabric_agent_budget_is_explicit_policy_and_hash_pinned(client, monkeypa
     assert contract["provider_calls"]["value"] == 1
     assert contract["provider_calls"]["provenance"] == "operator_supplied_policy"
     assert contract["request_limits"]["request_timeout_seconds"] == 2
+    assert contract["run_wall_time"]["value"] == 17
+    assert contract["run_wall_time"]["provenance"] == "operator_supplied_policy"
     assert contract["derived_from_simulation"] is False
     assert set(contract["unbounded_resources"]) == {"provider_tokens", "total_run_wall_time", "spend"}
+    default_offer = client.post("/api/v1/fabric/plan", json={
+        "agent_os_budget_policy": {
+            "workflow_ref": "research-paper-to-mml",
+            "router_mode": "openai_compat",
+            "max_provider_calls_per_run": 1,
+        },
+    }).json()["agent_os_budget"]["contract"]
+    assert default_offer["run_wall_time"]["value"] == 120
+    assert default_offer["run_wall_time"]["provenance"] == "workflow_policy_default"
 
 
 def test_fabric_budget_offer_fails_closed_without_signing_secret(client, monkeypatch):

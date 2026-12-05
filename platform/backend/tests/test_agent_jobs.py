@@ -31,6 +31,8 @@ def test_run_launch_persists_context_and_job_lease_state(client):
     assert detail["status"] == "completed", (detail["agent_job"], detail["events"][-5:])
     assert detail["agent_job"]["status"] == "completed"
     assert detail["agent_job"]["attempts"] == 1
+    assert detail["agent_job"]["active_started_at"] is None
+    assert detail["agent_job"]["active_wall_time_seconds"] > 0
     assert len(detail["agent_job"]["context_sha256"]) == 64
     assert any(event.get("event_type") == "agent_job_claimed" for event in detail["events"])
     assert any(event.get("event_type") == "agent_job_completed" for event in detail["events"])
@@ -46,6 +48,8 @@ def test_expired_job_lease_resumes_from_persisted_node_checkpoints(client):
         run = db.get(DepartmentRun, run_id)
         job.status = "running"
         job.lease_expires_at = time.time() - 1
+        job.active_started_at = time.time() - 3
+        job.active_wall_time_seconds = 0.25
         run.status = "running"
         db.commit()
 
@@ -54,6 +58,8 @@ def test_expired_job_lease_resumes_from_persisted_node_checkpoints(client):
     assert state["status"] == "completed"
     assert state["agent_job"]["status"] == "completed"
     assert state["agent_job"]["attempts"] == 2
+    assert state["agent_job"]["active_wall_time_seconds"] >= 3.25
+    assert state["agent_job"]["active_started_at"] is None
     assert [node["status"] for node in state["nodes"]] == ["passed"] * 4
 
 

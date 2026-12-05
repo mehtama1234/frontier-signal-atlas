@@ -35,6 +35,7 @@ class AgentOSBudgetPolicyRequest(BaseModel):
     router_mode: Literal["llamacpp_http", "openai_compat"]
     max_provider_calls_per_run: int = Field(ge=1, le=4)
     provider_request_timeout_seconds: int = Field(default=10, ge=1, le=10)
+    max_run_wall_time_seconds: int = Field(default=120, ge=1, le=300)
 
 
 class ClusterPlanRequest(BaseModel):
