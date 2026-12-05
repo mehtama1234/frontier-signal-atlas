@@ -2,6 +2,8 @@
 
 > **Purpose:** Turn the three North Star documents into a buildable, evidence-led sequence for AtlasOS ↔ FabricOS ↔ AgentOS. This is an execution plan, not a claim that the future capabilities or targets below already exist.
 
+> The long-horizon objective and exit criteria are maintained in the [Persistent Platform End-State Charter](14-PERSISTENT-PLATFORM-END-STATE.md). Work continues across phases until its Gates A–F are demonstrated; one bend or PR does not close the platform vision.
+
 ## Executive direction
 
 Build Signal-Desk as a **reviewable decision and execution loop** whose durable outputs remain inspectable in Git:
@@ -122,6 +124,10 @@ The implementation may evolve the data model, but it must preserve these rules:
 **Trusted CI ingestion increment:** `POST /api/v1/atlas/webhooks/github/workflow-run` validates the GitHub SHA-256 webhook signature, configured repository, pull-request trigger, publisher-recorded PR URL and proposal snapshot, and exact published head commit before it appends a digest-checked, idempotent CI event. CI events have a separate `github_hmac_authenticated_workflow_run` provenance label and preserve the raw workflow conclusion. [Bend 11](11-NORTH-STAR-BEND-CRASH-SAFE-CI-WEBHOOKS.md) adds a durable `X-GitHub-Delivery` claim, lease recovery, and atomic event/receipt completion; concurrent retries receive 503 until the active lease finishes, completed deliveries replay their saved response, and a reused delivery ID with changed payload bytes is rejected. Manual `--report-url` CI values remain operator-reported. Configure `GITHUB_WEBHOOK_SECRET` and `GITHUB_WEBHOOK_REPOSITORY` to enable live ingestion; the running environment has no secret configured, so it continues to fail closed.
 
 **Acceptance:** An authorized human decision can produce a validated PR; the PR diff contains only the intended ledger/watchlist and regenerated site changes; required validators run; merge remains a human action; the resulting commit is traceable from the original review/evaluation.
+
+**Current UI closure:** Backend proposal outboxes and the local Git publisher support review-ledger and watchlist-candidate publication. The Meaning Review screen now connects a saved review to its frozen, downloadable ledger proposal and documents the local validation and optional draft-only Git handoff. The remaining Phase-2/3 gap is to exercise the full multi-plane lifecycle from a clean checkout. See the [Persistent Platform End-State Charter](14-PERSISTENT-PLATFORM-END-STATE.md).
+
+**Meaning Review UI increment:** The Atlas Meaning Review panel now creates an idempotent frozen ledger proposal after a saved review, downloads the complete proposal response, and shows a local validation command. GitHub publication is clearly optional and draft-only. The Studio browser E2E now records a review, creates/downloads its proposal, validates it in the publisher's disposable worktree, and verifies the generated artifact/site paths. Local browser validation passed all six Studio surfaces with zero console, page, or HTTP errors. This completes the UI-to-local-proposal slice; the full multi-plane source-to-outcome journey remains the next integration gate.
 
 ### Phase 3 — Close the AtlasOS ↔ FabricOS ↔ AgentOS control loop
 
