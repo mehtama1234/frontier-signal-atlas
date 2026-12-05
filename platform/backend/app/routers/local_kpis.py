@@ -2306,7 +2306,11 @@ def review_local_kpi_outcome(outcome_id: str, body: LocalKpiOutcomeReviewInput, 
     ))
     if outcome is None:
         raise HTTPException(404, "Unknown local KPI outcome")
-    if reviewer == outcome.payload.get("evaluator"):
+    if not _local_kpi_outcome_integrity_valid(outcome):
+        raise HTTPException(409, "Local KPI outcome failed its stored digest or actor consistency check")
+    if outcome.evaluated_by is None:
+        raise HTTPException(409, "Cannot establish independent review because this historical outcome's evaluator identity is unknown")
+    if reviewer == outcome.evaluated_by:
         raise HTTPException(403, "A different reviewer must review the KPI outcome")
     repeat_lineage = _verified_repeat_measurement_for_outcome(db, outcome, tenant_id)
     if repeat_lineage is not None:
@@ -2348,8 +2352,6 @@ def review_local_kpi_outcome(outcome_id: str, body: LocalKpiOutcomeReviewInput, 
         outcome.payload.get("state") != "on_track" or repeat_lineage is None
     ):
         raise HTTPException(422, "Only an on-track repeat measurement can resolve a previously accepted breach")
-    if not _local_kpi_outcome_integrity_valid(outcome):
-        raise HTTPException(409, "Local KPI outcome failed its stored digest check")
     existing = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
         LocalKpiOutcomeReviewRecord.outcome_id == outcome.id,
         LocalKpiOutcomeReviewRecord.tenant_id == tenant_id,

@@ -179,6 +179,9 @@ Local KPI evaluation rows retain the mapped evaluator in the dedicated
 `evaluated_by` field, checked against the actor in the immutable digest-pinned
 outcome contract. Migration `0031_local_kpi_outcome_actor` leaves existing
 rows `NULL`; historical payload labels are not treated as verified identity.
+The API therefore refuses a new independent outcome review for a migrated row
+whose evaluator is unknown. Reviewers must use a new evaluation with a mapped
+actor; an old payload label cannot satisfy the identity gate.
 
 ## Passing a Fabric call ceiling into AgentOS
 

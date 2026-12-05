@@ -164,6 +164,20 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
                 decision="accept_for_internal_followup", rationale="The outcome evaluator cannot review the same result."
             ), reviewer="evaluator", db=db)
         assert self_outcome_review.value.status_code == 403
+        from sqlalchemy import update
+        db.execute(update(LocalKpiOutcomeRecord).where(
+            LocalKpiOutcomeRecord.id == outcome["id"],
+        ).values(evaluated_by=None))
+        db.expire(saved_outcome, ["evaluated_by"])
+        with pytest.raises(HTTPException) as unknown_historical_evaluator:
+            review_local_kpi_outcome(outcome["id"], LocalKpiOutcomeReviewInput(
+                decision="accept_for_internal_followup", rationale="Unknown legacy actor identity cannot authorize a new independent review."
+            ), reviewer="outcome-reviewer", db=db)
+        assert unknown_historical_evaluator.value.status_code == 409
+        db.execute(update(LocalKpiOutcomeRecord).where(
+            LocalKpiOutcomeRecord.id == outcome["id"],
+        ).values(evaluated_by="evaluator"))
+        db.expire(saved_outcome, ["evaluated_by"])
         accepted_outcome = review_local_kpi_outcome(outcome["id"], LocalKpiOutcomeReviewInput(
             decision="accept_for_internal_followup", rationale="The linked local measurement and threshold result support internal follow-up."
         ), reviewer="outcome-reviewer", db=db)
