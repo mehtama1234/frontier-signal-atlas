@@ -70,6 +70,43 @@ def test_signed_sample_reopens_without_overwriting_review(client):
             db.flush()
 
 
+def test_reopening_resolution_is_append_only_pinned_and_closes_review(client):
+    run = client.post(URL + "/runs", json={}).json()
+    path = URL + "/runs/" + run["id"]
+    case_id = client.get(path).json()["evidence"]["rows"][0]["id"]
+    client.post(path + "/review", json={**SIGN, "action": "hold"})
+    reopened = {
+        "sample_id": str(uuid4()), "environment": "shadow", "source": "audit",
+        "observer": "Reviewer", "audited": 1, "unsupported": 1,
+        "condition_observed": True,
+        "origin_observation": {"kind": "decision_case", "id": case_id},
+        "additional_evidence_required": "Recheck the pinned source span.",
+        "note": "Condition observed.",
+    }
+    assert client.post(path + "/outcomes", json=reopened).json()["reopen"] is True
+    resolution = {
+        "sample_id": str(uuid4()), "environment": "shadow", "source": "follow-up",
+        "observer": "Reviewer", "audited": 1, "unsupported": 0,
+        "condition_observed": False,
+        "origin_observation": {"kind": "decision_case", "id": case_id},
+        "resolves_sample_id": reopened["sample_id"],
+        "resolution_evidence": "Second reviewer verified the cited line against the frozen source.",
+        "note": "Evidence requirement satisfied.",
+    }
+    assert client.post(path + "/outcomes", json={**resolution, "origin_observation": {"kind": "decision_case", "id": "other"}}).status_code == 422
+    saved = client.post(path + "/outcomes", json=resolution)
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["resolves_sample_id"] == reopened["sample_id"]
+    assert client.post(path + "/outcomes", json=resolution).status_code == 200
+    duplicate_target = {**resolution, "sample_id": str(uuid4())}
+    assert client.post(path + "/outcomes", json=duplicate_target).status_code == 409
+    state = client.get(path + "/outcomes").json()
+    assert state["needs_review"] is False
+    assert state["unresolved_sample_ids"] == []
+    assert len(state["observations"]) == 2
+    assert client.get(URL).json()["history"][0]["status"] == "hold"
+
+
 def test_source_line_verification(client):
     cases = client.get(URL).json()["template"]
     case = cases[0]

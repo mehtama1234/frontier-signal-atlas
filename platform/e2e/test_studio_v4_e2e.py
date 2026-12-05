@@ -189,6 +189,19 @@ def test_decision_desk(page: Page) -> None:
     page.wait_for_url(f"**/atlas?observation={observation_id}")
     page.get_by_role("heading", name="Watchlist signal evaluator").wait_for()
     page.get_by_text(f"{observation_id} · {signals[0]['id']}", exact=True).wait_for()
+    page.goto(FRONTEND_URL, wait_until="networkidle")
+    page.get_by_role("heading", name="Reopen this decision").wait_for()
+    reopening_details = page.locator("details").filter(has_text="Reopening condition met").first
+    reopening_details.locator("summary").click()
+    page.get_by_label("Resolution evidence reference").wait_for(state="visible")
+    page.get_by_label("Resolution evidence reference").fill("Synthetic independent follow-up source")
+    page.get_by_label("Resolution evidence", exact=True).fill("A second pinned source confirms the KPI for this synthetic browser check.")
+    resolution_form = page.locator("form").filter(has=page.get_by_label("Resolution evidence reference"))
+    resolution_form.get_by_label("Observer", exact=True).fill("atlas-e2e-reviewer")
+    resolution_form.get_by_label("Outcome note", exact=True).fill("Synthetic resolution exercise; no production KPI claim.")
+    page.get_by_role("button", name="Record resolution").click()
+    page.get_by_role("heading", name="Follow-up observations").wait_for()
+    page.get_by_text("Resolution recorded", exact=False).wait_for()
     print("   PASS: / reopened a decision with a navigable, hash-pinned Atlas observation")
 
 

@@ -14,9 +14,11 @@ type Observation = {
   reopen: boolean;
   recorded_at: string;
   additional_evidence_required?: string | null;
+  resolves_sample_id?: string | null;
+  resolution_evidence?: string | null;
   origin_observation?: { kind: string; id: string; sha256: string } | null;
 };
-type Audit = { needs_review: boolean; observations: Observation[] };
+type Audit = { needs_review: boolean; unresolved_sample_ids: string[]; observations: Observation[] };
 
 export default function DecisionOutcomes({
   id,
@@ -34,6 +36,7 @@ export default function DecisionOutcomes({
     [err, setError] = useState(""),
     [busy, setBusy] = useState(false);
   const submission = useRef<string | null>(null);
+  const activeResolutions = useRef<Record<string, string>>({});
   useEffect(() => {
     const c = new AbortController();
     request<Audit>(path, "GET", undefined, c.signal)
@@ -69,7 +72,7 @@ export default function DecisionOutcomes({
       {audit?.observations.map((o) => (
         <details key={o.sample_id}>
           <summary>
-            {o.reopen ? "Reopening condition met" : "Sample recorded"} ·{" "}
+            {o.resolves_sample_id ? "Resolution recorded" : o.reopen ? "Reopening condition met" : "Sample recorded"} ·{" "}
             {o.environment} · {o.unsupported}/{o.audited} unsupported
           </summary>
           <p>{o.note}</p>
@@ -99,6 +102,53 @@ export default function DecisionOutcomes({
             <p>
               Additional evidence needed · {o.additional_evidence_required}
             </p>
+          )}
+          {o.resolves_sample_id && (
+            <p>Resolves reopening · <code>{o.resolves_sample_id}</code> · {o.resolution_evidence}</p>
+          )}
+          {o.reopen && audit?.unresolved_sample_ids.includes(o.sample_id) && (
+            <form onSubmit={async (ev) => {
+              ev.preventDefault();
+              if (busy || !o.origin_observation) return;
+              setBusy(true);
+              setError("");
+              const form = ev.currentTarget;
+              const d = new FormData(form);
+              activeResolutions.current[o.sample_id] ??= crypto.randomUUID();
+              try {
+                await request(path, "POST", {
+                  sample_id: activeResolutions.current[o.sample_id],
+                  source: d.get("resolution_source"),
+                  observer: d.get("resolution_observer"),
+                  environment: production ? "production" : "shadow",
+                  audited: 1,
+                  unsupported: 0,
+                  correction_minutes: null,
+                  condition_observed: false,
+                  origin_observation: { kind: o.origin_observation.kind, id: o.origin_observation.id },
+                  resolves_sample_id: o.sample_id,
+                  resolution_evidence: d.get("resolution_evidence"),
+                  note: d.get("resolution_note"),
+                });
+                setAudit(await request<Audit>(path));
+                delete activeResolutions.current[o.sample_id];
+                form.reset();
+              } catch (e) {
+                setError(String(e));
+              } finally {
+                setBusy(false);
+              }
+            }}>
+              <fieldset disabled={busy}>
+                <h3>Resolve this reopening</h3>
+                <p>Keep the pinned origin above and record evidence that addresses: {o.additional_evidence_required}</p>
+                <label>Resolution evidence reference<input required name="resolution_source" /></label>
+                <label>Resolution evidence<textarea required name="resolution_evidence" /></label>
+                <label>Observer<input required name="resolution_observer" /></label>
+                <label>Outcome note<textarea required name="resolution_note" /></label>
+                <button className="primary">Record resolution</button>
+              </fieldset>
+            </form>
           )}
           <small>
             {o.observer} · {new Date(o.recorded_at).toLocaleString()} ·

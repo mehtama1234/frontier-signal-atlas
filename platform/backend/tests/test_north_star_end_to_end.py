@@ -316,6 +316,32 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     assert outcome_state["observations"][0]["additional_evidence_required"] == (
         "Compare the KPI against another pinned source."
     )
+    resolution_response = client.post(
+        f"/api/v1/decisions/extraction/runs/{decision_id}/outcomes",
+        json={
+            "sample_id": "1c9ac344-d7f4-495e-aab7-7c3487da53ef",
+            "source": "Synthetic independent source comparison",
+            "observer": "synthetic-ci-reviewer",
+            "environment": "shadow",
+            "audited": 1,
+            "unsupported": 0,
+            "condition_observed": False,
+            "origin_observation": {
+                "kind": "watchlist_observation",
+                "id": observation["id"],
+            },
+            "resolves_sample_id": "d731fe87-61c9-4983-a12e-a2c843e7d2bd",
+            "resolution_evidence": "A second pinned source independently confirms the recorded KPI.",
+            "note": "Synthetic resolution fixture; not a measured production result.",
+        },
+    )
+    assert resolution_response.status_code == 200, resolution_response.text
+    resolved_state = client.get(
+        f"/api/v1/decisions/extraction/runs/{decision_id}/outcomes"
+    ).json()
+    assert resolved_state["needs_review"] is False
+    assert resolved_state["unresolved_sample_ids"] == []
+    assert len(resolved_state["observations"]) == 2
 
     watchlist_proposal_response = client.post("/api/v1/atlas/watchlist/observations/proposals", json={
         "observation_ids": [observation["id"]],
