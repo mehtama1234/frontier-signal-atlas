@@ -169,6 +169,22 @@ class LocalKpiReplanDecisionInput(BaseModel):
     rationale: str = Field(min_length=10, max_length=2000)
 
 
+class LocalKpiReplanFabricPlanInput(BaseModel):
+    seq_len: int = Field(default=2048, ge=1, le=262144)
+    batch_size: int = Field(default=8, ge=1, le=8192)
+    output_tokens: int = Field(default=128, ge=1, le=32768)
+    ttft_sla_ms: float = Field(default=3000.0, gt=0, allow_inf_nan=False)
+    tpot_sla_ms: float = Field(default=50.0, gt=0, allow_inf_nan=False)
+    rl_rollout_fraction: float = Field(default=0.25, ge=0, le=1, allow_inf_nan=False)
+    reward_noise: float = Field(default=0.0, ge=0, le=1, allow_inf_nan=False)
+    device_memory_gb: float = Field(default=80.0, gt=0, le=512, allow_inf_nan=False)
+
+
+class LocalKpiReplanFabricPlanReviewInput(BaseModel):
+    decision: str = Field(pattern="^(accept_plan_meaning|request_revision|reject)$")
+    rationale: str = Field(min_length=10, max_length=2000)
+
+
 def _canonical_digest(value: dict) -> str:
     canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
@@ -242,6 +258,14 @@ def _outcome_reopening_id(resolved_outcome_id: str, trigger_outcome_id: str) -> 
 
 def _outcome_replan_decision_id(proposal_id: str) -> str:
     return f"agentos:local-kpi-outcome-replan-decision:{proposal_id}"
+
+
+def _replan_fabric_plan_id(proposal_id: str) -> str:
+    return f"fabric:local-kpi-replan-plan:{hashlib.sha256(proposal_id.encode()).hexdigest()[:24]}"
+
+
+def _replan_fabric_review_id(plan_id: str) -> str:
+    return f"agentos:local-kpi-plan-meaning-review:{hashlib.sha256(plan_id.encode()).hexdigest()[:24]}"
 
 
 def _verified_repeat_measurement_for_outcome(db, outcome: LocalKpiOutcomeRecord, tenant_id: str):
@@ -622,6 +646,331 @@ def review_local_kpi_replan_decision(
     db.add(record)
     db.commit()
     return contract
+
+
+def _verified_local_kpi_replan_fabric_plan(db, proposal: PlatformContractRecord, tenant_id: str):
+    decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
+    decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id) if decision_record else None
+    plan_id = _replan_fabric_plan_id(proposal.id)
+    plan_record = db.get(PlatformContractRecord, plan_id)
+    if decision is None or not decision.get("replan_allowed") or plan_record is None:
+        return None, None
+    plan = plan_record.contract_json
+    extension = plan.get("extensions", {}).get("rooflineos", {}).get("local_kpi_replan", {})
+    try:
+        _validate_platform_contract(plan)
+        mission_record = db.get(PlatformContractRecord, extension.get("mission_ref"))
+        evidence_record = db.get(PlatformContractRecord, extension.get("evidence_ref"))
+        if mission_record is None or evidence_record is None:
+            raise ValueError("Fabric plan mission or evidence record is missing")
+        _validate_platform_contract(mission_record.contract_json)
+        _validate_platform_contract(evidence_record.contract_json)
+    except Exception as exc:
+        raise HTTPException(500, "Stored local KPI replan Fabric plan is invalid") from exc
+    reopening_record = db.get(PlatformContractRecord, decision["reopening_ref"])
+    evidence_contract = evidence_record.contract_json
+    mission_contract = mission_record.contract_json
+    if (
+        plan_record.tenant_id != tenant_id or plan_record.contract_type != "PlanBundle"
+        or plan_record.id != plan_id or _canonical_digest(plan) != plan_record.sha256
+        or plan_record.run_id != proposal.run_id
+        or plan.get("id") != plan_id or plan.get("selected_candidate_id") is not None
+        or plan.get("approval_required") is not True
+        or plan.get("extensions", {}).get("rooflineos", {}).get("telemetry_mode") != "simulated_physics_kernel"
+        or plan.get("extensions", {}).get("rooflineos", {}).get("claims_allowed") is not False
+        or extension.get("meaning_review_required") is not True
+        or extension.get("proposal_ref") != proposal.id
+        or extension.get("proposal_sha256") != proposal.sha256
+        or extension.get("replan_decision_ref") != decision["id"]
+        or extension.get("replan_decision_sha256") != decision_record.sha256
+        or extension.get("reopening_ref") != decision["reopening_ref"]
+        or extension.get("reopening_sha256") != decision["reopening_sha256"]
+        or plan.get("mission_ref") != mission_record.id
+        or plan.get("mission_sha256") != mission_record.sha256
+        or mission_record.contract_type != "MissionSpec" or _canonical_digest(mission_record.contract_json) != mission_record.sha256
+        or evidence_record.contract_type != "EvidenceBundle" or _canonical_digest(evidence_record.contract_json) != evidence_record.sha256
+        or evidence_record.sha256 != extension.get("evidence_sha256")
+        or mission_contract.get("evidence_bundle_refs") != [evidence_record.id]
+        or not evidence_contract.get("claims") or evidence_contract["claims"][0].get("claims_allowed") is not False
+        or mission_record.tenant_id != tenant_id or evidence_record.tenant_id != tenant_id
+        or mission_record.run_id != proposal.run_id or evidence_record.run_id != proposal.run_id
+        or reopening_record is None or reopening_record.sha256 != decision["reopening_sha256"]
+        or extension.get("source_benchmark_ref") != proposal.contract_json.get("benchmark_ref")
+        or extension.get("source_benchmark_sha256") != proposal.contract_json.get("benchmark_sha256")
+        or len(plan.get("candidates", [])) < 2
+        or any(metric.get("evidence_class") != "simulated"
+               for candidate in plan.get("candidates", []) for metric in candidate.get("metrics", []))
+    ):
+        raise HTTPException(500, "Stored Fabric plan no longer matches its accepted replan and evidence pins")
+    request_data = extension.get("simulation_request")
+    try:
+        if not isinstance(request_data, dict):
+            raise ValueError("Missing simulation request")
+        replayed = plan_cluster(ClusterPlanRequest(**request_data), include_candidate_scenarios=True)
+        feasible = {
+            (item["precision"], item["kv_compression"], item["disaggregate"], item["draft_model"], item["kl_beta"]): item
+            for item in replayed["candidate_scenarios"]
+            if item["kv_gb_per_step"] <= request_data["device_memory_gb"]
+        }
+    except Exception as exc:
+        raise HTTPException(500, "Stored Fabric simulation assumptions cannot be replayed") from exc
+    expected_assumptions = [
+        "All performance estimates are deterministic simulations, not measurements.",
+        "The memory ceiling is operator-supplied and does not verify a physical device.",
+        "The source local KPI measures planner computation only, not target model performance.",
+    ]
+    expected_verification = [
+        "Independently review the comparison and assumptions before authorizing any simulation.",
+        "Replace estimates with a named benchmark on a verified environment before making performance claims.",
+    ]
+    profile = mission_contract.get("workload", {}).get("profile", {})
+    constraints = {item.get("name"): item.get("value") for item in mission_contract.get("constraints", [])}
+    evidence_sources = evidence_contract.get("sources", [])
+    if (
+        profile.get("context_tokens") != request_data.get("seq_len")
+        or constraints != {"ttft_ms": request_data.get("ttft_sla_ms"), "tpot_ms": request_data.get("tpot_sla_ms"), "device_memory_gb": request_data.get("device_memory_gb")}
+        or not any(item.get("name") == "device_memory_gb" and item.get("hard_limit") is True for item in mission_contract.get("constraints", []))
+        or evidence_contract.get("claims")[0].get("support_source_ids") != [decision["id"]]
+        or len(evidence_sources) != 1 or evidence_sources[0].get("source_id") != decision["id"]
+        or evidence_sources[0].get("sha256") != decision_record.sha256
+        or mission_contract.get("outcome") != "Enumerate simulated candidates under the accepted replan comparison: " + decision["comparison"]
+    ):
+        raise HTTPException(500, "Fabric mission or evidence meaning no longer matches the accepted replan")
+    if not 2 <= len(plan["candidates"]) <= 8:
+        raise HTTPException(500, "Stored Fabric plan candidate count is outside its bounded contract")
+    signatures = set()
+    for candidate in plan["candidates"]:
+        component = (candidate.get("components") or [{}])[0]
+        signature = (component.get("precision"), component.get("kv_compression"), component.get("disaggregate"), component.get("draft_model"), component.get("kl_beta"))
+        scenario = feasible.get(signature)
+        signatures.add(signature)
+        metrics = {metric.get("metric"): metric for metric in candidate.get("metrics", [])}
+        token = hashlib.sha256(json.dumps([proposal.id, *signature], separators=(",", ":")).encode()).hexdigest()[:20]
+        expected_metrics = (("ttft_ms", "ttft_ms"), ("tpot_ms", "tpot_ms"), ("tokens_per_sec", "tokens_per_sec"), ("kv_gb_per_step", "kv_gb_per_step"))
+        if (
+            scenario is None or candidate["candidate_id"] != f"fabric:kpi-replan-candidate:{token}"
+            or len(candidate.get("components", [])) != 1 or len(metrics) != 4
+            or component.get("device_memory_gb") != request_data.get("device_memory_gb")
+            or component.get("simulated_feasible") is not True
+            or candidate.get("assumptions") != expected_assumptions
+            or candidate.get("verification_plan") != expected_verification
+            or any(metrics.get(name, {}).get("value") != scenario[key]
+                   or metrics.get(name, {}).get("evidence_class") != "simulated"
+                   for name, key in expected_metrics)
+        ):
+            raise HTTPException(500, "Stored Fabric candidate differs from deterministic replay")
+    if len(signatures) != len(plan["candidates"]):
+        raise HTTPException(500, "Stored Fabric plan repeats a candidate scenario")
+    review_record = db.get(PlatformContractRecord, _replan_fabric_review_id(plan_id))
+    review = None
+    if review_record:
+        review = review_record.contract_json
+        try:
+            _validate_platform_contract(review)
+        except Exception as exc:
+            raise HTTPException(500, "Stored Fabric plan meaning review is invalid") from exc
+        if (
+            review_record.tenant_id != tenant_id or review_record.contract_type != "AgentLocalKpiReplanFabricPlanReview"
+            or review_record.id != _replan_fabric_review_id(plan_id)
+            or _canonical_digest(review) != review_record.sha256
+            or review.get("plan_ref") != plan_id or review.get("plan_sha256") != plan_record.sha256
+            or review.get("proposal_ref") != proposal.id or review.get("proposal_sha256") != proposal.sha256
+            or review.get("replan_decision_ref") != decision["id"]
+            or review.get("replan_decision_sha256") != decision_record.sha256
+            or review.get("reviewer_id") == extension.get("authored_by")
+            or review.get("reviewer_id") == decision.get("reviewer_id")
+            or review.get("local_simulation_authorized") is not False
+        ):
+            raise HTTPException(500, "Fabric plan meaning review lost its independent pinned plan")
+        outcome = _verified_followup_outcome(db, proposal, tenant_id)
+        outcome_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
+            LocalKpiOutcomeReviewRecord.outcome_id == outcome.id,
+            LocalKpiOutcomeReviewRecord.tenant_id == tenant_id,
+        ))
+        proposal_review = db.get(PlatformContractRecord, _followup_review_id(proposal.id))
+        rule = db.get(LocalKpiRuleRecord, outcome.rule_id)
+        resolved = db.get(LocalKpiOutcomeRecord, decision["resolved_outcome_ref"])
+        resolution = _verified_followup_resolution(db, resolved, tenant_id) if resolved else None
+        if review.get("reviewer_id") in {
+            outcome.payload.get("evaluator"), outcome_review.reviewer if outcome_review else None,
+            proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
+            rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None,
+        }:
+            raise HTTPException(500, "Fabric Plan Meaning Review was not independent of its source evidence")
+    return plan, review
+
+
+@router.post("/follow-ups/{proposal_id}/replan-fabric-plans", status_code=201)
+def create_local_kpi_replan_fabric_plan(
+    proposal_id: str, body: LocalKpiReplanFabricPlanInput,
+    reviewer: str = Depends(require_atlas_capability("agent.approve")), db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    proposal = db.get(PlatformContractRecord, proposal_id)
+    if proposal is None or proposal.tenant_id != tenant_id or proposal.contract_type != "AgentLocalKpiFollowupProposal":
+        raise HTTPException(404, "Unknown tenant-local AgentOS follow-up proposal")
+    decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
+    decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id) if decision_record else None
+    if decision is None or decision.get("decision") != "accept_replan":
+        raise HTTPException(409, "An accepted independent KPI replan decision is required before Fabric plan generation")
+    stored = db.get(PlatformContractRecord, _replan_fabric_plan_id(proposal.id))
+    if stored is not None:
+        plan, review = _verified_local_kpi_replan_fabric_plan(db, proposal, tenant_id)
+        saved_request = plan["extensions"]["rooflineos"]["local_kpi_replan"]["simulation_request"]
+        if saved_request != body.model_dump(mode="json"):
+            raise HTTPException(409, "This replan already has an immutable Fabric plan for different simulation assumptions")
+        return {"plan": plan, "plan_sha256": stored.sha256, "meaning_review": review}
+
+    outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    benchmark_record, benchmark = _verified_local_benchmark(db, outcome.benchmark_id, tenant_id)
+    request_data = body.model_dump(mode="json")
+    simulation = plan_cluster(ClusterPlanRequest(**request_data), include_candidate_scenarios=True)
+    feasible = [item for item in simulation["candidate_scenarios"] if item["kv_gb_per_step"] <= body.device_memory_gb]
+    if len(feasible) < 2:
+        raise HTTPException(422, "The operator memory cap must allow at least two simulated Fabric candidates")
+    chosen = []
+    seen = set()
+    for scenario in sorted(feasible, key=lambda item: (not item["sla_met"], item["total_ms"], -item["tokens_per_sec"])):
+        signature = (scenario["precision"], scenario["kv_compression"], scenario["disaggregate"], scenario["draft_model"], scenario["kl_beta"])
+        if signature not in seen:
+            seen.add(signature)
+            chosen.append(scenario)
+        if len(chosen) == 8:
+            break
+    now = datetime.now(timezone.utc).isoformat()
+    plan_id = _replan_fabric_plan_id(proposal.id)
+    mission_id = f"fabric:kpi-replan-mission:{hashlib.sha256(proposal.id.encode()).hexdigest()[:24]}"
+    evidence_id = f"fabric:kpi-replan-evidence:{hashlib.sha256(proposal.id.encode()).hexdigest()[:24]}"
+    source = benchmark_record.contract_json
+    producer = {"system": "fabric", "version": "1.0.0", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": _producer_revision()}
+    evidence = {
+        "contract_type": "EvidenceBundle", "contract_version": "1.0.0", "id": evidence_id,
+        "created_at": now, "producer": producer,
+        "sources": [{"source_id": decision["id"], "repository": source["producer"]["repository"],
+            "revision": source["producer"]["revision"], "revision_kind": "unknown",
+            "source_ref": f"local-kpi-replan:{proposal.id}", "sha256": decision_record.sha256,
+            "inspection_scope": "metadata_only", "access_class": "restricted",
+            "location": "tenant-local AgentOS outcome review", "observed_at": source["created_at"]}],
+        "claims": [{"claim_id": f"claim:{hashlib.sha256(proposal.id.encode()).hexdigest()[:24]}",
+            "text": "An independent reviewer accepted this pinned local KPI comparison for candidate planning only; the planner-latency measurement remains unattested and is not a model or hardware result.",
+            "support_source_ids": [decision["id"]], "counter_source_ids": [],
+            "fundamental_limits": ["sample_support"],
+            "disproof_test": "Recompute the pinned benchmark and inspect the prior resolution, later breach, and replan decision together.",
+            "review_status": "draft_awaiting_meaning_review", "claims_allowed": False}],
+    }
+    mission = {
+        "contract_type": "MissionSpec", "contract_version": "1.0.0", "id": mission_id,
+        "created_at": now, "producer": producer,
+        "title": "Revised local Fabric plan after reviewed KPI reopening",
+        "outcome": "Enumerate simulated candidates under the accepted replan comparison: " + decision["comparison"],
+        "decision_owner": decision["reviewer_id"],
+        "workload": {"family": "serving", "profile": {"profile_version": "rooflineos.serving.v1",
+            "modality": "text_generation", "hardware_id": "operator-supplied-memory-cap-unverified",
+            "model_params_b": 7, "num_devices": 1, "context_tokens": body.seq_len, "target_bits": 16},
+            "task_evaluation_ref": f"local-kpi-outcome:{outcome.id}"},
+        "constraints": [
+            {"name": "ttft_ms", "operator": "lte", "value": body.ttft_sla_ms, "unit": "ms"},
+            {"name": "tpot_ms", "operator": "lte", "value": body.tpot_sla_ms, "unit": "ms"},
+            {"name": "device_memory_gb", "operator": "lte", "value": body.device_memory_gb, "unit": "GB", "hard_limit": True}],
+        "evidence_bundle_refs": [evidence_id], "risk_class": "analysis",
+    }
+    candidates = []
+    for scenario in chosen:
+        token = hashlib.sha256(json.dumps([proposal.id, scenario["precision"], scenario["kv_compression"], scenario["disaggregate"], scenario["draft_model"], scenario["kl_beta"]], separators=(",", ":")).encode()).hexdigest()[:20]
+        candidates.append({
+            "candidate_id": f"fabric:kpi-replan-candidate:{token}",
+            "components": [{"kind": "simulated_roofline_scenario", "precision": scenario["precision"],
+                "kv_compression": scenario["kv_compression"], "disaggregate": scenario["disaggregate"],
+                "draft_model": scenario["draft_model"], "kl_beta": scenario["kl_beta"],
+                "device_memory_gb": body.device_memory_gb, "simulated_feasible": True}],
+            "assumptions": ["All performance estimates are deterministic simulations, not measurements.",
+                "The memory ceiling is operator-supplied and does not verify a physical device.",
+                "The source local KPI measures planner computation only, not target model performance."],
+            "metrics": [{"metric": name, "unit": unit, "availability": "available", "value": scenario[key],
+                "lower_bound": None, "upper_bound": None, "evidence_class": "simulated", "evidence_refs": [], "unavailable_reason": None}
+                for name, key, unit in (("ttft_ms", "ttft_ms", "ms"), ("tpot_ms", "tpot_ms", "ms"), ("tokens_per_sec", "tokens_per_sec", "tokens/second"), ("kv_gb_per_step", "kv_gb_per_step", "GB/step"))],
+            "verification_plan": ["Independently review the comparison and assumptions before authorizing any simulation.",
+                "Replace estimates with a named benchmark on a verified environment before making performance claims."],
+            "deployment_ref": None,
+        })
+    plan = {
+        "contract_type": "PlanBundle", "contract_version": "1.0.0", "id": plan_id,
+        "created_at": now, "producer": producer, "mission_ref": mission_id,
+        "mission_sha256": _canonical_digest(mission), "candidates": candidates,
+        "selected_candidate_id": None, "approval_required": True,
+        "extensions": {"rooflineos": {"telemetry_mode": "simulated_physics_kernel", "claims_allowed": False,
+            "local_kpi_replan": {"proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
+                "replan_decision_ref": decision["id"], "replan_decision_sha256": decision_record.sha256,
+                "reopening_ref": decision["reopening_ref"], "reopening_sha256": decision["reopening_sha256"],
+                "source_benchmark_ref": benchmark_record.id, "source_benchmark_sha256": benchmark_record.sha256,
+                "mission_ref": mission_id, "mission_sha256": _canonical_digest(mission),
+                "evidence_ref": evidence_id, "evidence_sha256": _canonical_digest(evidence),
+                "simulation_request": request_data, "meaning_review_required": True, "authored_by": reviewer}}},
+    }
+    for contract in (evidence, mission, plan):
+        _validate_platform_contract(contract)
+    records = [
+        PlatformContractRecord(id=evidence_id, run_id=outcome.payload["run_id"], tenant_id=tenant_id,
+            contract_type="EvidenceBundle", sha256=_canonical_digest(evidence), contract_json=evidence),
+        PlatformContractRecord(id=mission_id, run_id=outcome.payload["run_id"], tenant_id=tenant_id,
+            contract_type="MissionSpec", sha256=_canonical_digest(mission), contract_json=mission),
+        PlatformContractRecord(id=plan_id, run_id=outcome.payload["run_id"], tenant_id=tenant_id,
+            contract_type="PlanBundle", sha256=_canonical_digest(plan), contract_json=plan),
+    ]
+    db.add_all(records)
+    db.commit()
+    return {"plan": plan, "plan_sha256": _canonical_digest(plan), "meaning_review": None}
+
+
+@router.post("/follow-ups/{proposal_id}/replan-fabric-plan-reviews", status_code=201)
+def review_local_kpi_replan_fabric_plan(
+    proposal_id: str, body: LocalKpiReplanFabricPlanReviewInput,
+    reviewer: str = Depends(require_atlas_capability("agent.approve")), db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    proposal = db.get(PlatformContractRecord, proposal_id)
+    if proposal is None or proposal.tenant_id != tenant_id or proposal.contract_type != "AgentLocalKpiFollowupProposal":
+        raise HTTPException(404, "Unknown tenant-local AgentOS follow-up proposal")
+    plan, prior_review = _verified_local_kpi_replan_fabric_plan(db, proposal, tenant_id)
+    if plan is None:
+        raise HTTPException(409, "Generate and verify a Fabric plan before its independent meaning review")
+    record_id = _replan_fabric_review_id(plan["id"])
+    existing = db.get(PlatformContractRecord, record_id)
+    if existing:
+        if (existing.contract_json.get("reviewer_id") == reviewer
+            and existing.contract_json.get("decision") == body.decision
+            and existing.contract_json.get("rationale") == body.rationale.strip()):
+            return existing.contract_json
+        raise HTTPException(409, "This Fabric plan meaning review is append-only")
+    decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
+    decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id)
+    outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    outcome_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
+        LocalKpiOutcomeReviewRecord.outcome_id == outcome.id, LocalKpiOutcomeReviewRecord.tenant_id == tenant_id))
+    rule = db.get(LocalKpiRuleRecord, outcome.rule_id)
+    resolved = db.get(LocalKpiOutcomeRecord, decision["resolved_outcome_ref"])
+    resolution = _verified_followup_resolution(db, resolved, tenant_id) if resolved else None
+    proposal_review = db.get(PlatformContractRecord, _followup_review_id(proposal.id))
+    if reviewer in {decision["reviewer_id"], plan["extensions"]["rooflineos"]["local_kpi_replan"].get("authored_by"), outcome.payload.get("evaluator"), outcome_review.reviewer if outcome_review else None,
+        proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
+        rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None}:
+        raise HTTPException(403, "Fabric plan meaning reviewer must be independent of the proposal, evidence, resolution, and replan decision")
+    review = {
+        "contract_type": "AgentLocalKpiReplanFabricPlanReview", "contract_version": "1.9.0",
+        "id": record_id, "created_at": datetime.now(timezone.utc).isoformat(),
+        "producer": {"system": "agentos", "version": "1.0.0", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": _producer_revision()},
+        "tenant_id": tenant_id, "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
+        "replan_decision_ref": decision["id"], "replan_decision_sha256": decision_record.sha256,
+        "plan_ref": plan["id"], "plan_sha256": _canonical_digest(plan),
+        "decision": body.decision, "rationale": body.rationale.strip(), "reviewer_id": reviewer,
+        "local_simulation_authorized": False, "provider_calls": 0, "external_writes": 0,
+        "execution_authorized": False, "deployment_authorized": False, "claims_allowed": False,
+    }
+    _validate_platform_contract(review)
+    db.add(PlatformContractRecord(id=record_id, run_id=outcome.payload["run_id"], tenant_id=tenant_id,
+        contract_type=review["contract_type"], sha256=_canonical_digest(review), contract_json=review))
+    db.commit()
+    return review
 
 
 def _serialize_followup_proposal(proposal: PlatformContractRecord, review: PlatformContractRecord | None) -> dict:
@@ -1154,6 +1503,12 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
         serialized_proposal["replan_decision"] = (
             _verified_local_kpi_replan_decision(db, decision_record, tenant_id) if decision_record else None
         )
+        fabric_plan, plan_meaning_review = _verified_local_kpi_replan_fabric_plan(db, proposal, tenant_id)
+        serialized_proposal["replan_fabric_plan"] = fabric_plan
+        serialized_proposal["replan_fabric_plan_sha256"] = (
+            _canonical_digest(fabric_plan) if fabric_plan else None
+        )
+        serialized_proposal["replan_fabric_plan_review"] = plan_meaning_review
         followup_proposals.append(serialized_proposal)
     proposal_by_outcome = {item["outcome_ref"]: item for item in followup_proposals}
     resolutions = {}

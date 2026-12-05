@@ -106,6 +106,9 @@ type LocalKpiFollowup = {
   measurement: { measured_median_ms: number; baseline_median_ms: number; median_delta_ms: number; change_from_baseline: string; measured_sample_range_ms: [number, number]; comparison: string } | null;
   reopening: { id: string; resolved_outcome_ref: string; resolution_ref: string; trigger_outcome_ref: string; reviewer_id: string } | null;
   replan_decision: { decision: string; comparison: string; rationale: string; reviewer_id: string; replan_allowed: boolean } | null;
+  replan_fabric_plan: { id: string; candidates: { candidate_id: string; assumptions: string[]; metrics: { metric: string; value: number; evidence_class: string }[] }[] } | null;
+  replan_fabric_plan_sha256: string | null;
+  replan_fabric_plan_review: { decision: string; rationale: string; reviewer_id: string; local_simulation_authorized: false } | null;
 };
 type LocalKpiState = {
   metric_scope: string;
@@ -373,6 +376,53 @@ export default function Operations() {
                       </form>
                     )}
                     {proposal.replan_decision && <p>AgentOS replan · {proposal.replan_decision.decision.replaceAll("_", " ")} by {proposal.replan_decision.reviewer_id} · {proposal.replan_decision.comparison}</p>}
+                    {proposal.replan_decision?.decision === "accept_replan" && !proposal.replan_fabric_plan && (
+                      <form onSubmit={(event) => {
+                        event.preventDefault();
+                        const form = new FormData(event.currentTarget);
+                        void runLocalKpiAction(`/operations/local-kpis/follow-ups/${encodeURIComponent(proposal.id)}/replan-fabric-plans`, "POST", {
+                          seq_len: Number(form.get("fabric_seq_len")), batch_size: Number(form.get("fabric_batch_size")),
+                          output_tokens: Number(form.get("fabric_output_tokens")), device_memory_gb: Number(form.get("fabric_memory_gb")),
+                          ttft_sla_ms: Number(form.get("fabric_ttft_ms")), tpot_sla_ms: Number(form.get("fabric_tpot_ms")),
+                        });
+                      }}>
+                        <fieldset disabled={localKpiBusy}>
+                          <label>Revised Fabric assumptions · sequence length <input name="fabric_seq_len" type="number" min="1" max="262144" defaultValue="2048" required /></label>
+                          <label>Batch size <input name="fabric_batch_size" type="number" min="1" max="8192" defaultValue="8" required /></label>
+                          <label>Output tokens <input name="fabric_output_tokens" type="number" min="1" max="32768" defaultValue="128" required /></label>
+                          <label>Operator memory ceiling (GB) <input name="fabric_memory_gb" type="number" min="1" max="512" step="any" defaultValue="80" required /></label>
+                          <label>TTFT ceiling (ms) <input name="fabric_ttft_ms" type="number" min="1" step="any" defaultValue="3000" required /></label>
+                          <label>TPOT ceiling (ms) <input name="fabric_tpot_ms" type="number" min="1" step="any" defaultValue="50" required /></label>
+                          <button className="action" type="submit">Generate pinned simulated Fabric plan</button>
+                        </fieldset>
+                      </form>
+                    )}
+                    {proposal.replan_fabric_plan && (
+                      <section className="card" style={{ marginTop: ".7rem" }}>
+                        <strong>Fabric PlanBundle · {proposal.replan_fabric_plan.candidates.length} simulated candidates</strong>
+                        <p className="muted">Plan {proposal.replan_fabric_plan.id} · SHA-256 {proposal.replan_fabric_plan_sha256?.slice(0, 20)}… · no candidate selected; public claims and simulation authorization remain disabled.</p>
+                        {proposal.replan_fabric_plan.candidates.slice(0, 3).map((candidate) => <p key={candidate.candidate_id}>
+                          {candidate.candidate_id} · {candidate.metrics.map((metric) => `${metric.metric} ${number(metric.value)} ${metric.evidence_class}`).join(" · ")}
+                        </p>)}
+                        {proposal.replan_fabric_plan_review ? (
+                          <p>Plan Meaning Review · {proposal.replan_fabric_plan_review.decision.replaceAll("_", " ")} by {proposal.replan_fabric_plan_review.reviewer_id} · simulation authorization remains false.</p>
+                        ) : (
+                          <form onSubmit={(event) => {
+                            event.preventDefault();
+                            const form = new FormData(event.currentTarget);
+                            void runLocalKpiAction(`/operations/local-kpis/follow-ups/${encodeURIComponent(proposal.id)}/replan-fabric-plan-reviews`, "POST", {
+                              decision: form.get("fabric_meaning_decision"), rationale: form.get("fabric_meaning_rationale"),
+                            });
+                          }}>
+                            <fieldset disabled={localKpiBusy}>
+                              <label>Independent Plan Meaning Review <select name="fabric_meaning_decision"><option value="accept_plan_meaning">Accept plan meaning</option><option value="request_revision">Request revision</option><option value="reject">Reject</option></select></label>
+                              <label>Rationale <textarea name="fabric_meaning_rationale" required minLength={10} maxLength={2000} defaultValue="The pinned comparison, operator assumptions, and simulated estimates are clear for planning." /></label>
+                              <button className="action" type="submit">Record independent Fabric plan review</button>
+                            </fieldset>
+                          </form>
+                        )}
+                      </section>
+                    )}
                     {proposal.review?.decision === "accept_for_internal_followup" && !proposal.agentos_run && (!proposal.reopening || proposal.replan_decision?.decision === "accept_replan") && (
                       <button className="action" disabled={localKpiBusy} onClick={() => void runLocalKpiAction(`/departments/local-kpi-followups/${encodeURIComponent(proposal.id)}/runs`, "POST", {})}>
                         Prepare AgentOS work plan

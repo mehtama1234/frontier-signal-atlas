@@ -298,3 +298,7 @@ A newly reviewed same-rule breach now appends an `AgentLocalKpiOutcomeReopening`
 ### Independent AgentOS replan decision for reopened KPI work — Bend 32
 
 A reopened local KPI proposal now needs an append-only comparison decision before AgentOS work can start. The new reviewer must be independent of prior evaluation and review gates. An accepted decision and reopening digest are pinned into the run, work plan, and later human work-plan review; request-more-evidence and reject decisions do not enable DAG creation. The existing measurement and claim boundaries remain in force. See [Bend 32](32-NORTH-STAR-BEND-REOPENING-REPLAN-DECISION.md).
+
+### Fabric plan meaning review for reopened KPI work — Bend 33
+
+An accepted replan now creates a tenant-private Fabric `MissionSpec`, `EvidenceBundle`, and unselected simulated `PlanBundle`, with exact hashes back to the reopened outcome, accepted comparison, and local benchmark. An independent Plan Meaning Review records acceptance, revision, or rejection against that digest; it authorizes no simulation, measurement, deployment, execution, or Atlas claim. See [Bend 33](33-NORTH-STAR-BEND-FABRIC-PLAN-MEANING-REVIEW.md). The next step is separately authorized local simulation of one reviewed candidate.
