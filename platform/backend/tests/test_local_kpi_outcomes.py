@@ -21,6 +21,7 @@ from app.routers.local_kpis import (
     evaluate_local_kpi_rule,
     list_local_kpis,
     review_local_kpi_outcome,
+    review_local_kpi_followup,
     review_local_kpi_rule,
 )
 from app.routers.outcomes import RevisedFabricPlanInput
@@ -118,6 +119,33 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             decision="accept_for_internal_followup", rationale="The linked local measurement and threshold result support internal follow-up."
         ), reviewer="outcome-reviewer", db=db)
         assert accepted_outcome["review_status"] == "accept_for_internal_followup"
+        proposal = accepted_outcome["follow_up_proposal"]
+        assert proposal["contract_type"] == "AgentLocalKpiFollowupProposal"
+        assert proposal["outcome_sha256"] == outcome["outcome_sha256"]
+        assert proposal["state"] == "awaiting_independent_review"
+        assert proposal["execution_authorized"] is proposal["claims_allowed"] is False
+        assert proposal["provider_calls"] == proposal["external_writes"] == 0
+        assert review_local_kpi_outcome(outcome["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_for_internal_followup", rationale="The linked local measurement and threshold result support internal follow-up."
+        ), reviewer="outcome-reviewer", db=db)["follow_up_proposal"]["id"] == proposal["id"]
+        with pytest.raises(HTTPException) as self_followup_review:
+            review_local_kpi_followup(proposal["id"], LocalKpiOutcomeReviewInput(
+                decision="accept_for_internal_followup", rationale="The proposer cannot approve their own follow-up proposal."
+            ), reviewer="outcome-reviewer", db=db)
+        assert self_followup_review.value.status_code == 403
+        reviewed_proposal = review_local_kpi_followup(proposal["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_for_internal_followup", rationale="The proposed local measurement loop is bounded and preserves human control."
+        ), reviewer="followup-reviewer", db=db)
+        assert reviewed_proposal["review"]["decision"] == "accept_for_internal_followup"
+        assert reviewed_proposal["review"]["claims_allowed"] is False
+        assert review_local_kpi_followup(proposal["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_for_internal_followup", rationale="The proposed local measurement loop is bounded and preserves human control."
+        ), reviewer="followup-reviewer", db=db) == reviewed_proposal
+        with pytest.raises(HTTPException) as conflicting_followup_review:
+            review_local_kpi_followup(proposal["id"], LocalKpiOutcomeReviewInput(
+                decision="reject", rationale="A reviewed proposal cannot receive another decision."
+            ), reviewer="followup-reviewer", db=db)
+        assert conflicting_followup_review.value.status_code == 409
         assert db.get(LocalKpiRuleRecord, rule["id"]) is not None
         assert db.get(LocalKpiRuleReviewRecord, reviewed_rule["review"]["id"]) is not None
         assert db.get(LocalKpiOutcomeRecord, outcome["id"]) is not None
@@ -128,12 +156,18 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert db.get(AgentPlanReviewDecisionRecord, f"agentos:plan-review-decision:{outcome['run_id']}") is not None
         listed = list_local_kpis(reviewer="outcome-reviewer", db=db)
         assert [row["id"] for row in listed["outcomes"]] == [outcome["id"]]
+        assert listed["follow_up_proposals"][0]["id"] == proposal["id"]
 
         monkeypatch.setattr(local_kpis, "atlas_principal_tenant", lambda _actor: "other-tenant")
         hidden = list_local_kpis(reviewer="other-tenant-reader", db=db)
-        assert hidden["rules"] == hidden["outcomes"] == hidden["benchmarks"] == []
+        assert hidden["rules"] == hidden["outcomes"] == hidden["benchmarks"] == hidden["follow_up_proposals"] == []
         with pytest.raises(HTTPException) as hidden_rule:
             review_local_kpi_rule(rule["id"], LocalKpiRuleReviewInput(
                 decision="reject", rationale="A second tenant cannot see or change this private rule."
             ), reviewer="other-tenant-reviewer", db=db)
         assert hidden_rule.value.status_code == 404
+        with pytest.raises(HTTPException) as hidden_followup:
+            review_local_kpi_followup(proposal["id"], LocalKpiOutcomeReviewInput(
+                decision="reject", rationale="A second tenant cannot see or review this private proposal."
+            ), reviewer="other-tenant-reviewer", db=db)
+        assert hidden_followup.value.status_code == 404

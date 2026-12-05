@@ -20,7 +20,7 @@ def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> Non
     fixtures = sorted((CONTRACTS / "examples").glob("*.json"))
     documents = [json.loads(path.read_text(encoding="utf-8")) for path in fixtures]
     assert {document["contract_type"] for document in documents} == {
-        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation"
+        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation", "AgentLocalKpiFollowupProposal", "AgentLocalKpiFollowupReview"
     }
     for document in documents:
         VALIDATOR.validate(document)
@@ -112,6 +112,27 @@ def test_local_kpi_rule_and_evaluation_stay_private_and_non_promoting() -> None:
             VALIDATOR.validate(invalid)
 
 
+def test_local_kpi_followup_proposal_is_pinned_bounded_and_requires_human_review() -> None:
+    proposal = json.loads((CONTRACTS / "examples" / "agent-local-kpi-followup-proposal.json").read_text())
+    review = json.loads((CONTRACTS / "examples" / "agent-local-kpi-followup-review.json").read_text())
+    VALIDATOR.validate(proposal)
+    VALIDATOR.validate(review)
+    for field, unsafe in (
+        ("execution_authorized", True), ("deployment_authorized", True),
+        ("claims_allowed", True), ("provider_calls", 1), ("external_writes", 1),
+    ):
+        invalid = copy.deepcopy(proposal)
+        invalid[field] = unsafe
+        with pytest.raises(ValidationError):
+            VALIDATOR.validate(invalid)
+    invalid_review = copy.deepcopy(review)
+    invalid_review["execution_authorized"] = True
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(invalid_review)
+    invalid_review = copy.deepcopy(review)
+    invalid_review["proposal_sha256"] = "not-a-digest"
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(invalid_review)
 def test_measured_metric_requires_pinned_evidence_and_unknown_metric_is_explicit() -> None:
     plan = json.loads((CONTRACTS / "examples" / "plan-bundle.json").read_text())
     metric = plan["candidates"][0]["metrics"][0]

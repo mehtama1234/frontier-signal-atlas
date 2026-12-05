@@ -34,4 +34,8 @@ These private rules monitor local planner calculation latency only. Their outcom
 
 ## Next bend
 
-Let an accepted local KPI breach create a bounded, human-gated AgentOS follow-up proposal that pins the KPI outcome and its rule/measurement digests. Separately, keep external or hardware-derived evidence on the public Atlas candidate path, where Meaning Review and source relevance govern any research claim.
+Route an independently accepted follow-up proposal into a resumable, deterministic AgentOS DAG that rechecks its source outcome, rule, and benchmark digests at each gate. Any proposed planning change still requires a separate second-person plan approval.
+
+## Outcome
+
+Bend 24 implements the next step in [Human-gated AgentOS KPI follow-up proposal](24-NORTH-STAR-BEND-KPI-FOLLOWUP-PROPOSAL.md). Accepting a breach now creates one durable proposal; another reviewer can accept, revise, or reject it. No execution starts.

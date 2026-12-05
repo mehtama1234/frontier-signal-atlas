@@ -145,6 +145,72 @@ def _serialize_outcome(row: LocalKpiOutcomeRecord, review: LocalKpiOutcomeReview
     }
 
 
+def _followup_proposal_id(outcome_id: str) -> str:
+    return f"agentos:local-kpi-followup:{outcome_id}"
+
+
+def _followup_review_id(proposal_id: str) -> str:
+    return f"{proposal_id}:review"
+
+
+def _serialize_followup_proposal(proposal: PlatformContractRecord, review: PlatformContractRecord | None) -> dict:
+    contract = proposal.contract_json
+    return {
+        **contract,
+        "sha256": proposal.sha256,
+        "review": ({**review.contract_json, "sha256": review.sha256} if review else None),
+    }
+
+
+def _verified_followup_outcome(db, proposal: PlatformContractRecord, tenant_id: str) -> LocalKpiOutcomeRecord:
+    contract = proposal.contract_json
+    try:
+        _validate_platform_contract(contract)
+    except Exception as exc:
+        raise HTTPException(500, f"AgentOS follow-up proposal contract is invalid for {proposal.id}") from exc
+    if _canonical_digest(contract) != proposal.sha256 or contract.get("id") != proposal.id:
+        raise HTTPException(500, f"AgentOS follow-up proposal digest mismatch for {proposal.id}")
+    outcome = db.scalar(select(LocalKpiOutcomeRecord).where(
+        LocalKpiOutcomeRecord.id == contract.get("outcome_ref"),
+        LocalKpiOutcomeRecord.tenant_id == tenant_id,
+    ))
+    outcome_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
+        LocalKpiOutcomeReviewRecord.outcome_id == contract.get("outcome_ref"),
+        LocalKpiOutcomeReviewRecord.tenant_id == tenant_id,
+    ))
+    if (
+        outcome is None or outcome_review is None
+        or _canonical_digest(outcome.payload) != outcome.outcome_sha256
+        or outcome_review.decision != "accept_for_internal_followup"
+        or outcome_review.outcome_sha256 != outcome.outcome_sha256
+        or outcome.payload.get("state") != "breach"
+        or contract.get("source_run_id") != outcome.payload.get("run_id")
+        or contract.get("outcome_sha256") != outcome.outcome_sha256
+        or contract.get("rule_ref") != outcome.payload.get("rule_ref")
+        or contract.get("rule_sha256") != outcome.payload.get("rule_sha256")
+        or contract.get("benchmark_ref") != outcome.payload.get("benchmark_ref")
+        or contract.get("benchmark_sha256") != outcome.payload.get("benchmark_sha256")
+        or contract.get("authored_by") != outcome_review.reviewer
+    ):
+        raise HTTPException(409, "AgentOS follow-up proposal no longer matches its accepted, pinned KPI breach")
+    rule = db.get(LocalKpiRuleRecord, outcome.payload.get("rule_ref"))
+    rule_review = db.scalar(select(LocalKpiRuleReviewRecord).where(
+        LocalKpiRuleReviewRecord.rule_id == outcome.payload.get("rule_ref"),
+        LocalKpiRuleReviewRecord.tenant_id == tenant_id,
+    ))
+    if (
+        rule is None or rule.tenant_id != tenant_id or _canonical_digest(rule.payload) != rule.rule_sha256
+        or rule.rule_sha256 != contract.get("rule_sha256")
+        or rule_review is None or rule_review.decision != "accept"
+        or rule_review.rule_sha256 != rule.rule_sha256
+    ):
+        raise HTTPException(409, "AgentOS follow-up proposal lost its accepted KPI rule link")
+    benchmark, _ = _verified_local_benchmark(db, contract.get("benchmark_ref", ""), tenant_id)
+    if benchmark.sha256 != contract.get("benchmark_sha256"):
+        raise HTTPException(409, "AgentOS follow-up proposal lost its local benchmark link")
+    return outcome
+
+
 def _verified_local_benchmark(db, benchmark_id: str, tenant_id: str) -> tuple[PlatformContractRecord, dict]:
     benchmark = db.get(PlatformContractRecord, benchmark_id)
     if benchmark is None or benchmark.tenant_id != tenant_id or benchmark.contract_type != "LocalBenchmarkRun":
@@ -227,13 +293,47 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
                 "median_ms": benchmark["benchmark"]["median_ms"],
                 "created_at": row.created_at.isoformat() if row.created_at else None,
             })
+    followup_rows = list(db.scalars(select(PlatformContractRecord).where(
+        PlatformContractRecord.tenant_id == tenant_id,
+        PlatformContractRecord.contract_type == "AgentLocalKpiFollowupProposal",
+    ).order_by(PlatformContractRecord.created_at.desc(), PlatformContractRecord.id.desc())))
+    followup_proposals = []
+    for proposal in followup_rows:
+        outcome = _verified_followup_outcome(db, proposal, tenant_id)
+        rule = db.get(LocalKpiRuleRecord, outcome.payload.get("rule_ref"))
+        review = db.get(PlatformContractRecord, _followup_review_id(proposal.id))
+        if review is not None:
+            if (
+                review.tenant_id != tenant_id or review.contract_type != "AgentLocalKpiFollowupReview"
+                or _canonical_digest(review.contract_json) != review.sha256
+                or review.contract_json.get("proposal_sha256") != proposal.sha256
+                or review.contract_json.get("proposal_ref") != proposal.id
+                or review.contract_json.get("outcome_ref") != proposal.contract_json.get("outcome_ref")
+                or review.contract_json.get("outcome_sha256") != proposal.contract_json.get("outcome_sha256")
+                or review.contract_json.get("reviewer_id") in {
+                    proposal.contract_json.get("authored_by"),
+                    outcome.payload.get("evaluator"), rule.authored_by,
+                }
+            ):
+                raise HTTPException(500, f"Local KPI follow-up review integrity check failed for {proposal.id}")
+            try:
+                _validate_platform_contract(review.contract_json)
+            except Exception as exc:
+                raise HTTPException(500, f"Local KPI follow-up review contract is invalid for {proposal.id}") from exc
+        followup_proposals.append(_serialize_followup_proposal(proposal, review))
+    proposal_by_outcome = {item["outcome_ref"]: item for item in followup_proposals}
     return {
         "metric_scope": "tenant-private operational KPI; Fabric plan calculation only",
         "metric": "plan_evaluation_latency",
         "unit": "ms",
         "rules": [_serialize_rule(row, rule_reviews.get(row.id)) for row in rules],
         "benchmarks": benchmarks,
-        "outcomes": [_serialize_outcome(row, outcome_reviews.get(row.id)) for row in outcomes],
+        "outcomes": [
+            {**_serialize_outcome(row, outcome_reviews.get(row.id)),
+             "follow_up_proposal": proposal_by_outcome.get(row.id)}
+            for row in outcomes
+        ],
+        "follow_up_proposals": followup_proposals,
         "evidence_limits": [
             "Local planner timing is not target-model performance, hardware evidence, or a public Atlas KPI.",
             "Evaluations are private candidates and do not change a public watchlist status or claim.",
@@ -414,6 +514,8 @@ def review_local_kpi_outcome(outcome_id: str, body: LocalKpiOutcomeReviewInput, 
         raise HTTPException(404, "Unknown local KPI outcome")
     if reviewer == outcome.payload.get("evaluator"):
         raise HTTPException(403, "A different reviewer must review the KPI outcome")
+    if body.decision == "accept_for_internal_followup" and outcome.payload.get("state") != "breach":
+        raise HTTPException(422, "Only a verified KPI breach can be accepted for internal follow-up")
     if _canonical_digest(outcome.payload) != outcome.outcome_sha256:
         raise HTTPException(409, "Local KPI outcome failed its stored digest check")
     existing = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
@@ -427,7 +529,16 @@ def review_local_kpi_outcome(outcome_id: str, body: LocalKpiOutcomeReviewInput, 
             and existing.decision == body.decision
             and existing.rationale == body.rationale.strip()
         ):
-            return _serialize_outcome(outcome, existing)
+            proposal = db.get(PlatformContractRecord, _followup_proposal_id(outcome.id))
+            if body.decision == "accept_for_internal_followup" and proposal is None:
+                raise HTTPException(500, "Accepted local KPI breach is missing its durable follow-up proposal")
+            return {
+                **_serialize_outcome(outcome, existing),
+                "follow_up_proposal": (
+                    _serialize_followup_proposal(proposal, db.get(PlatformContractRecord, _followup_review_id(proposal.id)))
+                    if proposal else None
+                ),
+            }
         raise HTTPException(409, "This local KPI outcome already has an append-only review")
     now = datetime.now(timezone.utc).isoformat()
     review = LocalKpiOutcomeReviewRecord(
@@ -436,9 +547,104 @@ def review_local_kpi_outcome(outcome_id: str, body: LocalKpiOutcomeReviewInput, 
         decision=body.decision, reviewer=reviewer, rationale=body.rationale.strip(), created_at=now,
     )
     db.add(review)
+    proposal = None
+    if body.decision == "accept_for_internal_followup":
+        proposal_contract = {
+            "contract_type": "AgentLocalKpiFollowupProposal", "contract_version": "1.8.0",
+            "id": _followup_proposal_id(outcome.id), "created_at": now,
+            "producer": {
+                "system": "agentos", "version": "1.0.0",
+                "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+                "revision": _producer_revision(),
+            },
+            "tenant_id": tenant_id, "source_run_id": outcome.payload["run_id"],
+            "outcome_ref": outcome.id, "outcome_sha256": outcome.outcome_sha256,
+            "rule_ref": outcome.payload["rule_ref"], "rule_sha256": outcome.payload["rule_sha256"],
+            "benchmark_ref": outcome.payload["benchmark_ref"], "benchmark_sha256": outcome.payload["benchmark_sha256"],
+            "authored_by": reviewer,
+            "objective": "Investigate the local Fabric planner latency breach with a fresh, bounded sample set.",
+            "proposed_steps": [
+                "repeat_five_sample_local_planner_benchmark",
+                "compare_median_and_sample_spread_to_pinned_breach",
+                "return_threshold_or_workflow_changes_for_operator_review",
+            ],
+            "state": "awaiting_independent_review", "review_required": True,
+            "scope": "tenant_local_fabric_plan_candidate_enumeration_only",
+            "evidence_class": "local_measured_unattested", "hardware_evidence": "unknown",
+            "model_kpi_evidence": "unknown", "provider_calls": 0, "external_writes": 0,
+            "execution_authorized": False, "deployment_authorized": False, "claims_allowed": False,
+        }
+        _validate_platform_contract(proposal_contract)
+        proposal = PlatformContractRecord(
+            id=proposal_contract["id"], run_id=outcome.payload["run_id"], tenant_id=tenant_id,
+            contract_type=proposal_contract["contract_type"],
+            sha256=_canonical_digest(proposal_contract), contract_json=proposal_contract,
+        )
+        db.add(proposal)
     try:
         db.commit()
     except IntegrityError as exc:
         db.rollback()
         raise HTTPException(409, "Local KPI outcome review conflicted; refresh and inspect the saved outcome") from exc
-    return _serialize_outcome(outcome, review)
+    return {
+        **_serialize_outcome(outcome, review),
+        "follow_up_proposal": _serialize_followup_proposal(proposal, None) if proposal else None,
+    }
+
+
+@router.post("/follow-ups/{proposal_id}/reviews", status_code=201)
+def review_local_kpi_followup(
+    proposal_id: str, body: LocalKpiOutcomeReviewInput,
+    reviewer: str = Depends(require_atlas_capability("agent.approve")), db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    proposal = db.get(PlatformContractRecord, proposal_id)
+    if proposal is None or proposal.tenant_id != tenant_id or proposal.contract_type != "AgentLocalKpiFollowupProposal":
+        raise HTTPException(404, "Unknown tenant-local AgentOS follow-up proposal")
+    if _canonical_digest(proposal.contract_json) != proposal.sha256:
+        raise HTTPException(409, "AgentOS follow-up proposal failed its stored digest check")
+    outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    rule = db.get(LocalKpiRuleRecord, outcome.payload.get("rule_ref"))
+    if reviewer in {proposal.contract_json.get("authored_by"), outcome.payload.get("evaluator"), rule.authored_by}:
+        raise HTTPException(403, "A different reviewer must review the AgentOS follow-up proposal")
+    review_id = _followup_review_id(proposal.id)
+    existing = db.get(PlatformContractRecord, review_id)
+    if existing is not None:
+        saved = existing.contract_json
+        if (
+            existing.tenant_id == tenant_id and existing.contract_type == "AgentLocalKpiFollowupReview"
+            and _canonical_digest(saved) == existing.sha256
+            and saved.get("proposal_sha256") == proposal.sha256
+            and saved.get("reviewer_id") == reviewer
+            and saved.get("decision") == body.decision
+            and saved.get("rationale") == body.rationale.strip()
+        ):
+            return _serialize_followup_proposal(proposal, existing)
+        raise HTTPException(409, "This AgentOS follow-up proposal already has an append-only review")
+    now = datetime.now(timezone.utc).isoformat()
+    review_contract = {
+        "contract_type": "AgentLocalKpiFollowupReview", "contract_version": "1.8.0",
+        "id": review_id, "created_at": now,
+        "producer": {
+            "system": "agentos", "version": "1.0.0",
+            "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+            "revision": _producer_revision(),
+        },
+        "tenant_id": tenant_id, "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
+        "outcome_ref": outcome.id, "outcome_sha256": outcome.outcome_sha256,
+        "decision": body.decision, "rationale": body.rationale.strip(), "reviewer_id": reviewer,
+        "execution_authorized": False, "deployment_authorized": False, "claims_allowed": False,
+    }
+    _validate_platform_contract(review_contract)
+    review = PlatformContractRecord(
+        id=review_id, run_id=proposal.run_id, tenant_id=tenant_id,
+        contract_type=review_contract["contract_type"],
+        sha256=_canonical_digest(review_contract), contract_json=review_contract,
+    )
+    db.add(review)
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(409, "AgentOS follow-up review conflicted; refresh and inspect the saved review") from exc
+    return _serialize_followup_proposal(proposal, review)
