@@ -20,7 +20,7 @@ def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> Non
     fixtures = sorted((CONTRACTS / "examples").glob("*.json"))
     documents = [json.loads(path.read_text(encoding="utf-8")) for path in fixtures]
     assert {document["contract_type"] for document in documents} == {
-        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation", "AgentLocalKpiFollowupProposal", "AgentLocalKpiFollowupReview"
+        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation", "AgentLocalKpiFollowupProposal", "AgentLocalKpiFollowupReview", "AgentLocalKpiFollowupWorkPlan", "AgentLocalKpiFollowupPlanReview"
     }
     for document in documents:
         VALIDATOR.validate(document)
@@ -133,6 +133,30 @@ def test_local_kpi_followup_proposal_is_pinned_bounded_and_requires_human_review
     invalid_review["proposal_sha256"] = "not-a-digest"
     with pytest.raises(ValidationError):
         VALIDATOR.validate(invalid_review)
+
+
+def test_agentos_kpi_work_plan_and_gate_review_remain_bounded_and_non_authorizing() -> None:
+    work_plan = json.loads((CONTRACTS / "examples" / "agent-local-kpi-followup-work-plan.json").read_text())
+    plan_review = json.loads((CONTRACTS / "examples" / "agent-local-kpi-followup-plan-review.json").read_text())
+    VALIDATOR.validate(work_plan)
+    VALIDATOR.validate(plan_review)
+    for change in (
+        {"measurement_authorized": True},
+        {"execution_authorized": True},
+        {"claims_allowed": True},
+        {"budget": {"sample_count": 6, "max_wall_time_seconds": 2, "provider_calls": 0, "external_writes": 0}},
+        {"budget": {"sample_count": 5, "max_wall_time_seconds": 3, "provider_calls": 0, "external_writes": 0}},
+    ):
+        invalid = copy.deepcopy(work_plan)
+        invalid.update(change)
+        with pytest.raises(ValidationError):
+            VALIDATOR.validate(invalid)
+    invalid_review = copy.deepcopy(plan_review)
+    invalid_review["measurement_authorized"] = True
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(invalid_review)
+
+
 def test_measured_metric_requires_pinned_evidence_and_unknown_metric_is_explicit() -> None:
     plan = json.loads((CONTRACTS / "examples" / "plan-bundle.json").read_text())
     metric = plan["candidates"][0]["metrics"][0]

@@ -13,7 +13,7 @@ from sqlalchemy import JSON, ForeignKey, String, UniqueConstraint, event, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ..db.models import DepartmentRun, PlatformContractRecord
+from ..db.models import DepartmentRun, PlatformContractRecord, WorkNodeRecord
 from ..db.session import Base, session
 from ..services.agent_dag import _producer_revision, _validate_platform_contract
 from ..services.local_benchmark import verify_local_benchmark_contract
@@ -322,6 +322,29 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
                 raise HTTPException(500, f"Local KPI follow-up review contract is invalid for {proposal.id}") from exc
         followup_proposals.append(_serialize_followup_proposal(proposal, review))
     proposal_by_outcome = {item["outcome_ref"]: item for item in followup_proposals}
+    runs = list(db.scalars(select(DepartmentRun).where(
+        DepartmentRun.tenant_id == tenant_id,
+        DepartmentRun.blueprint_id == "local-kpi-followup",
+    ).order_by(DepartmentRun.created_at.desc())))
+    for proposal in followup_proposals:
+        run = next((candidate for candidate in runs if any(
+            event.get("event_type") == "agent_local_kpi_followup"
+            and event.get("proposal_ref") == proposal["id"]
+            and event.get("proposal_sha256") == proposal["sha256"]
+            for event in (candidate.events or [])
+        )), None)
+        proposal["agentos_run"] = None
+        if run is not None:
+            plan_record = db.get(PlatformContractRecord, f"agentos:local-kpi-followup-work-plan:{run.id}")
+            human_gate = db.scalar(select(WorkNodeRecord).where(
+                WorkNodeRecord.run_id == run.id, WorkNodeRecord.tenant_id == tenant_id,
+                WorkNodeRecord.gate_type == "human",
+            ))
+            proposal["agentos_run"] = {
+                "id": run.id, "status": run.status,
+                "work_plan_sha256": plan_record.sha256 if plan_record else None,
+                "human_gate_status": human_gate.status if human_gate else None,
+            }
     return {
         "metric_scope": "tenant-private operational KPI; Fabric plan calculation only",
         "metric": "plan_evaluation_latency",

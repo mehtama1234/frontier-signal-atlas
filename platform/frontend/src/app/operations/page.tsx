@@ -70,6 +70,7 @@ type LocalKpiFollowup = {
   authored_by: string;
   sha256: string;
   review: { reviewer_id: string; rationale: string; decision: string } | null;
+  agentos_run: { id: string; status: string; work_plan_sha256: string | null; human_gate_status: string | null } | null;
 };
 type LocalKpiState = {
   metric_scope: string;
@@ -304,6 +305,17 @@ export default function Operations() {
                           <button className="action" type="submit">Record independent proposal review</button>
                         </fieldset>
                       </form>
+                    )}
+                    {proposal.review?.decision === "accept_for_internal_followup" && !proposal.agentos_run && (
+                      <button className="action" disabled={localKpiBusy} onClick={() => void runLocalKpiAction(`/departments/local-kpi-followups/${encodeURIComponent(proposal.id)}/runs`, "POST", {})}>
+                        Prepare AgentOS work plan
+                      </button>
+                    )}
+                    {proposal.agentos_run && (
+                      <p>
+                        AgentOS run · {proposal.agentos_run.status} · work plan {proposal.agentos_run.work_plan_sha256?.slice(0, 16) || "preparing"}… · human gate {proposal.agentos_run.human_gate_status || "queued"} ·{" "}
+                        <a href={`/agents?run=${encodeURIComponent(proposal.agentos_run.id)}`}>Open AgentOS work plan</a>
+                      </p>
                     )}
                   </article>
                 ))}

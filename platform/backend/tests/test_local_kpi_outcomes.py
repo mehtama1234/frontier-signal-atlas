@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from app.db.models import PlatformContractRecord
 from app.routers.agents import AgentPlanReviewDecisionRecord, decide_plan_review
@@ -146,6 +146,57 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
                 decision="reject", rationale="A reviewed proposal cannot receive another decision."
             ), reviewer="followup-reviewer", db=db)
         assert conflicting_followup_review.value.status_code == 409
+        from app.routers import agents
+
+        with monkeypatch.context() as scoped:
+            scoped.setattr(agents, "atlas_principal_tenant", lambda _actor: "other-tenant")
+            hidden_run = client.post(f"/api/v1/departments/local-kpi-followups/{proposal['id']}/runs")
+            assert hidden_run.status_code == 404
+        started = client.post(f"/api/v1/departments/local-kpi-followups/{proposal['id']}/runs")
+        assert started.status_code == 201, started.text
+        followup_run_id = started.json()["id"]
+        repeated_start = client.post(f"/api/v1/departments/local-kpi-followups/{proposal['id']}/runs")
+        assert repeated_start.status_code == 201
+        assert repeated_start.json()["id"] == followup_run_id
+        dag = client.get(f"/api/v1/departments/runs/{followup_run_id}").json()
+        assert dag["blueprint_id"] == "local-kpi-followup"
+        assert dag["status"] == "halted"
+        assert [node["status"] for node in dag["nodes"]] == ["passed", "passed", "passed", "verifying"]
+        work_plan = next(item["contract"] for item in dag["platform_contracts"] if item["contract_type"] == "AgentLocalKpiFollowupWorkPlan")
+        assert work_plan["proposal_sha256"] == proposal["sha256"]
+        assert work_plan["budget"] == {"sample_count": 5, "max_wall_time_seconds": 2, "provider_calls": 0, "external_writes": 0}
+        assert work_plan["measurement_authorized"] is False
+        assert dag["agent_job"]["attempts"] >= 1
+        saved_proposal_contract = db.get(PlatformContractRecord, proposal["id"]).contract_json
+        db.execute(update(PlatformContractRecord).where(
+            PlatformContractRecord.id == proposal["id"]
+        ).values(contract_json={"contract_type": "tampered"}))
+        db.commit()
+        stale_gate = client.post(f"/api/v1/departments/runs/{followup_run_id}/gates/review_local_kpi_followup_work_plan/approve", json={
+            "rationale": "The gate must reject proposal bytes that changed after the work plan was prepared."
+        })
+        assert stale_gate.status_code == 409
+        db.execute(update(PlatformContractRecord).where(
+            PlatformContractRecord.id == proposal["id"]
+        ).values(contract_json=saved_proposal_contract))
+        db.commit()
+        assert client.post(f"/api/v1/departments/runs/{followup_run_id}/gates/review_local_kpi_followup_work_plan/approve", json={
+            "rationale": "The source reviewer cannot independently approve the work plan."
+        }).status_code == 403
+        from app.services.reviewer_auth import authenticated_reviewer
+        from app import main
+        main.app.dependency_overrides[authenticated_reviewer] = lambda: "local-kpi-gate-approver"
+        approved = client.post(f"/api/v1/departments/runs/{followup_run_id}/gates/review_local_kpi_followup_work_plan/approve", json={
+            "rationale": "The pinned inputs and bounded measurement plan are appropriate for later operator authorization."
+        })
+        assert approved.status_code == 200, approved.text
+        completed_dag = client.get(f"/api/v1/departments/runs/{followup_run_id}").json()
+        assert completed_dag["status"] == "completed"
+        plan_review = next(item["contract"] for item in completed_dag["platform_contracts"] if item["contract_type"] == "AgentLocalKpiFollowupPlanReview")
+        assert plan_review["decision"] == "accept_work_plan_for_future_measurement"
+        assert plan_review["measurement_authorized"] is plan_review["execution_authorized"] is False
+        assert any(event.get("event_type") == "agent_local_kpi_followup_work_plan_reviewed" for event in completed_dag["events"])
+        main.app.dependency_overrides[authenticated_reviewer] = lambda: "ci-reviewer"
         assert db.get(LocalKpiRuleRecord, rule["id"]) is not None
         assert db.get(LocalKpiRuleReviewRecord, reviewed_rule["review"]["id"]) is not None
         assert db.get(LocalKpiOutcomeRecord, outcome["id"]) is not None
