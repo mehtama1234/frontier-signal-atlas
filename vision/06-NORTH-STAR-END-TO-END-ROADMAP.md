@@ -290,3 +290,7 @@ The read path now revalidates each follow-up resolution from the reviewed KPI ou
 ### Operations resolution audit trail — Bend 30
 
 Tenant-scoped Operations now exposes the reviewer decision and digest-pinned prior proposal, repeat measurement, and repeat benchmark behind each verified KPI follow-up resolution. The UI also labels the local evidence class and public-claims state. Browser coverage checks the persistent-breach continuation path and confirms claims remain disabled. See [Bend 30](30-NORTH-STAR-BEND-OPERATIONS-RESOLUTION-AUDIT.md).
+
+### Later evidence reopens resolved KPI work — Bend 31
+
+A newly reviewed same-rule breach now appends an `AgentLocalKpiOutcomeReopening` contract linking the prior resolution to the new measured outcome, independent review, and fresh AgentOS proposal. Tenant-scoped reads verify the whole chain; Operations labels the old outcome as reopened. The closed event remains immutable, work still requires review and gated planning, and claims remain disabled. See [Bend 31](31-NORTH-STAR-BEND-KPI-OUTCOME-REOPENING.md).

@@ -25,7 +25,8 @@
     { "$ref": "#/$defs/AgentLocalKpiFollowupPlanReview" },
     { "$ref": "#/$defs/AgentLocalKpiFollowupMeasurementAuthorization" },
     { "$ref": "#/$defs/AgentLocalKpiFollowupMeasurement" },
-    { "$ref": "#/$defs/AgentLocalKpiFollowupResolution" }
+    { "$ref": "#/$defs/AgentLocalKpiFollowupResolution" },
+    { "$ref": "#/$defs/AgentLocalKpiOutcomeReopening" }
   ],
   "allOf": [
     {
@@ -33,7 +34,7 @@
       "then": { "properties": { "contract_version": { "enum": ["1.1.0", "1.2.0"] } } }
     },
     {
-      "if": { "properties": { "contract_type": { "not": { "enum": ["FabricAgentBudget", "AgentProviderBudget", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation", "AgentLocalKpiFollowupProposal", "AgentLocalKpiFollowupReview", "AgentLocalKpiFollowupResolution", "AgentLocalKpiFollowupWorkPlan", "AgentLocalKpiFollowupPlanReview", "AgentLocalKpiFollowupMeasurementAuthorization", "AgentLocalKpiFollowupMeasurement"] } } }, "required": ["contract_type"] },
+      "if": { "properties": { "contract_type": { "not": { "enum": ["FabricAgentBudget", "AgentProviderBudget", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation", "AgentLocalKpiFollowupProposal", "AgentLocalKpiFollowupReview", "AgentLocalKpiFollowupResolution", "AgentLocalKpiFollowupWorkPlan", "AgentLocalKpiFollowupPlanReview", "AgentLocalKpiFollowupMeasurementAuthorization", "AgentLocalKpiFollowupMeasurement", "AgentLocalKpiOutcomeReopening"] } } }, "required": ["contract_type"] },
       "then": { "properties": { "contract_version": { "const": "1.0.0" } } }
     },
     {
@@ -67,6 +68,10 @@
     {
       "if": { "properties": { "contract_type": { "enum": ["AgentLocalKpiFollowupWorkPlan", "AgentLocalKpiFollowupPlanReview", "AgentLocalKpiFollowupMeasurementAuthorization", "AgentLocalKpiFollowupMeasurement", "AgentLocalKpiFollowupResolution"] } }, "required": ["contract_type"] },
       "then": { "properties": { "contract_version": { "const": "1.9.0" } } }
+    },
+    {
+      "if": { "properties": { "contract_type": { "const": "AgentLocalKpiOutcomeReopening" } }, "required": ["contract_type"] },
+      "then": { "properties": { "contract_version": { "const": "1.9.0" } } }
     }
   ],
   "$defs": {
@@ -93,7 +98,7 @@
       "type": "object",
       "required": ["contract_type", "contract_version", "id", "created_at", "producer"],
       "properties": {
-      "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation", "AgentLocalKpiFollowupProposal", "AgentLocalKpiFollowupReview", "AgentLocalKpiFollowupWorkPlan", "AgentLocalKpiFollowupPlanReview", "AgentLocalKpiFollowupMeasurementAuthorization", "AgentLocalKpiFollowupMeasurement", "AgentLocalKpiFollowupResolution"] },
+      "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation", "AgentLocalKpiFollowupProposal", "AgentLocalKpiFollowupReview", "AgentLocalKpiFollowupWorkPlan", "AgentLocalKpiFollowupPlanReview", "AgentLocalKpiFollowupMeasurementAuthorization", "AgentLocalKpiFollowupMeasurement", "AgentLocalKpiFollowupResolution", "AgentLocalKpiOutcomeReopening"] },
         "contract_version": { "enum": ["1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0", "1.8.0", "1.9.0"] },
         "id": { "$ref": "#/$defs/id" },
         "created_at": { "type": "string", "format": "date-time" },
@@ -1199,6 +1204,39 @@
               "then": { "properties": { "fabric_plan_allowed": { "const": false } } }
             }
           ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "AgentLocalKpiOutcomeReopening": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "tenant_id", "resolved_outcome_ref", "resolved_outcome_sha256", "resolution_ref", "resolution_sha256", "trigger_outcome_ref", "trigger_outcome_sha256", "trigger_review_id", "reviewer_id", "review_decision", "review_rationale", "follow_up_proposal_ref", "follow_up_proposal_sha256", "state", "evidence_class", "provider_calls", "external_writes", "execution_authorized", "deployment_authorized", "claims_allowed"],
+          "properties": {
+            "contract_type": { "const": "AgentLocalKpiOutcomeReopening" },
+            "tenant_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,62}$" },
+            "resolved_outcome_ref": { "$ref": "#/$defs/id" },
+            "resolved_outcome_sha256": { "$ref": "#/$defs/sha256" },
+            "resolution_ref": { "$ref": "#/$defs/id" },
+            "resolution_sha256": { "$ref": "#/$defs/sha256" },
+            "trigger_outcome_ref": { "$ref": "#/$defs/id" },
+            "trigger_outcome_sha256": { "$ref": "#/$defs/sha256" },
+            "trigger_review_id": { "$ref": "#/$defs/id" },
+            "reviewer_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "review_decision": { "const": "accept_for_internal_followup" },
+            "review_rationale": { "type": "string", "minLength": 10, "maxLength": 2000 },
+            "follow_up_proposal_ref": { "$ref": "#/$defs/id" },
+            "follow_up_proposal_sha256": { "$ref": "#/$defs/sha256" },
+            "state": { "const": "reopened_for_internal_followup" },
+            "evidence_class": { "const": "local_measured_unattested" },
+            "provider_calls": { "const": 0 },
+            "external_writes": { "const": 0 },
+            "execution_authorized": { "const": false },
+            "deployment_authorized": { "const": false },
+            "claims_allowed": { "const": false }
+          }
         }
       ],
       "unevaluatedProperties": false

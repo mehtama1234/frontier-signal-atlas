@@ -81,6 +81,14 @@ type LocalKpiOutcome = {
     evidence_class: string;
     claims_allowed: boolean;
   } | null;
+  reopened_by: {
+    id: string;
+    trigger_outcome_ref: string;
+    trigger_outcome_sha256: string;
+    reviewer_id: string;
+    follow_up_proposal_ref: string;
+    follow_up_proposal_sha256: string;
+  } | null;
   review: { reviewer: string; rationale: string; decision: string } | null;
 };
 type LocalKpiFollowup = {
@@ -298,6 +306,7 @@ export default function Operations() {
                         <p>Resolution contract · {outcome.follow_up_resolution.id} · evidence {outcome.follow_up_resolution.evidence_class} · public claims {outcome.follow_up_resolution.claims_allowed ? "allowed" : "disabled"}</p>
                       </details>
                     )}
+                    {outcome.reopened_by && <p>Reopened by later reviewed KPI evidence · outcome {outcome.reopened_by.trigger_outcome_ref} · follow-up proposal {outcome.reopened_by.follow_up_proposal_ref} · reviewed by {outcome.reopened_by.reviewer_id}</p>}
                     <p className="muted">Benchmark {outcome.benchmark_ref} · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
                     {outcome.interpretation_policy_version && <p className="muted">Evaluated with interpretation policy v{outcome.interpretation_policy_version} · digest {outcome.interpretation_policy_sha256?.slice(0, 16)}…</p>}
                     {!outcome.review && (

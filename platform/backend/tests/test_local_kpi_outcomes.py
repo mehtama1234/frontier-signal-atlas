@@ -93,8 +93,8 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         baseline_median = baseline_record.contract_json["benchmark"]["median_ms"]
         body = LocalKpiRuleInput(
             name="Local planner timing test",
-            target_max_ms=baseline_median * 0.5,
-            breach_above_ms=baseline_median * 0.75,
+            target_max_ms=baseline_median * 0.0001,
+            breach_above_ms=baseline_median * 0.0002,
             rationale="Exercise a breach outcome without treating it as model or hardware evidence.",
         )
         rule = create_local_kpi_rule(body, reviewer="rule-author", db=db)
@@ -248,7 +248,7 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         db.execute(update(LocalKpiRuleRecord).where(LocalKpiRuleRecord.id == rule["id"]).values(payload=saved_rule_payload))
         db.commit()
 
-        repeat_value = baseline_median / 10
+        repeat_value = body.target_max_ms / 10
 
         def deterministic_repeat_benchmark(_evaluate):
             samples = [repeat_value] * 5
@@ -328,6 +328,54 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert listed_repeat["follow_up_resolution"]["resolution"] == "resolved"
         assert listed_repeat["follow_up_resolution"]["continuation_proposal_ref"] is None
         assert {row["id"] for row in listed["follow_up_proposals"]} == {proposal["id"]}
+
+        stale_evidence_outcome = evaluate_local_kpi_rule(rule["id"], LocalKpiEvaluateInput(
+            benchmark_id=benchmark_id, request_key="old-evidence-cannot-reopen"
+        ), reviewer="stale-evidence-evaluator", db=db)
+        stale_review = review_local_kpi_outcome(stale_evidence_outcome["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_for_internal_followup",
+            rationale="This accepted breach intentionally reuses a benchmark collected before the resolution.",
+        ), reviewer="stale-evidence-reviewer", db=db)
+        assert stale_review["reopening"] is None
+
+        later_benchmark_id = _accepted_benchmark(client)
+        later_outcome = evaluate_local_kpi_rule(rule["id"], LocalKpiEvaluateInput(
+            benchmark_id=later_benchmark_id, request_key="later-evidence-reopen"
+        ), reviewer="later-evaluator", db=db)
+        assert later_outcome["state"] == "breach"
+        assert later_outcome["created_at"] > repeated_evaluation["created_at"]
+        reviewed_later = review_local_kpi_outcome(later_outcome["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_for_internal_followup",
+            rationale="The later independently evaluated local measurement exceeds the same reviewed threshold.",
+        ), reviewer="later-outcome-reviewer", db=db)
+        assert reviewed_later["reopening"]["state"] == "reopened_for_internal_followup"
+        assert reviewed_later["reopening"]["resolved_outcome_ref"] == repeated_evaluation["id"]
+        assert reviewed_later["reopening"]["trigger_outcome_ref"] == later_outcome["id"]
+        assert reviewed_later["reopening"]["follow_up_proposal_ref"] == reviewed_later["follow_up_proposal"]["id"]
+        assert reviewed_later["reopening"]["claims_allowed"] is False
+        replayed_later_review = review_local_kpi_outcome(later_outcome["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_for_internal_followup",
+            rationale="The later independently evaluated local measurement exceeds the same reviewed threshold.",
+        ), reviewer="later-outcome-reviewer", db=db)
+        assert replayed_later_review["reopening"] == reviewed_later["reopening"]
+        saved_reopening = db.get(PlatformContractRecord, reviewed_later["reopening"]["id"])
+        tampered_reopening = {**saved_reopening.contract_json, "trigger_outcome_sha256": "e" * 64}
+        db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == saved_reopening.id).values(
+            contract_json=tampered_reopening, sha256=local_kpis._canonical_digest(tampered_reopening),
+        ))
+        db.commit()
+        with pytest.raises(HTTPException) as stale_reopening:
+            list_local_kpis(reviewer="outcome-reviewer", db=db)
+        assert stale_reopening.value.status_code == 500
+        db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == saved_reopening.id).values(
+            contract_json=reviewed_later["reopening"],
+            sha256=local_kpis._canonical_digest(reviewed_later["reopening"]),
+        ))
+        db.commit()
+        listed_after_reopen = list_local_kpis(reviewer="outcome-reviewer", db=db)
+        listed_resolved = next(row for row in listed_after_reopen["outcomes"] if row["id"] == repeated_evaluation["id"])
+        assert listed_resolved["reopened_by"]["trigger_outcome_ref"] == later_outcome["id"]
+        assert len(listed_after_reopen["follow_up_proposals"]) == 3
 
         monkeypatch.setattr(local_kpis, "atlas_principal_tenant", lambda _actor: "other-tenant")
         hidden = list_local_kpis(reviewer="other-tenant-reader", db=db)
