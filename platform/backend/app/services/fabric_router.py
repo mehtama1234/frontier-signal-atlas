@@ -190,7 +190,7 @@ def _dominates(a: dict, b: dict) -> bool:
     return no_worse and strictly_better
 
 
-def plan_cluster(req: ClusterPlanRequest):
+def plan_cluster(req: ClusterPlanRequest, include_candidate_scenarios: bool = False):
     kl_by_beta = {
         beta: round(
             guard(KL(beta=beta, kl_steps=[1.0], reward_noise=req.reward_noise))["peak_d"],
@@ -332,6 +332,8 @@ def plan_cluster(req: ClusterPlanRequest):
             "not_a_budget_for": ["provider_tokens", "provider_calls", "wall_time", "spend"],
         },
     }
+    if include_candidate_scenarios:
+        result["candidate_scenarios"] = candidates
     if req.agent_os_budget_policy is not None:
         plan_request = req.model_dump(mode="json", exclude_none=True)
         plan_request_sha256 = hashlib.sha256(

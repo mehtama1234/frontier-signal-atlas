@@ -1,0 +1,26 @@
+{
+  "contract_type": "OutcomeEvidenceReview",
+  "contract_version": "1.4.0",
+  "id": "atlas:outcome-evidence-review:example",
+  "created_at": "2026-01-01T00:00:00Z",
+  "producer": {
+    "system": "signal_desk",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "example"
+  },
+  "evidence_pin_id": "atlas:outcome-evidence:example",
+  "evidence_pin_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "decision_run_id": "decision-run-example",
+  "decision_snapshot_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "opening_sample_id": "sample-example",
+  "opening_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "origin_observation_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "decision": "accept_for_planning",
+  "rationale": "The cited section directly addresses the follow-up requirement and is suitable to shape a local simulation.",
+  "reviewer_id": "independent-reviewer",
+  "claims_allowed": false,
+  "execution_authorized": false,
+  "fabric_plan_allowed": true,
+  "plan_approval_required": true
+}

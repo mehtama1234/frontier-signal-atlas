@@ -3,7 +3,12 @@ import hashlib
 
 import pytest
 
-from app.routers.outcomes import OutcomeEvidencePinRecord, OutcomeRecord
+from app.routers.outcomes import (
+    OutcomeEvidenceMeaningReview, OutcomeEvidenceMeaningReviewRecord,
+    OutcomeEvidencePinRecord, OutcomeRecord, RevisedFabricPlanInput,
+    review_followup_evidence_endpoint, revised_fabric_plan_endpoint,
+)
+from fastapi import BackgroundTasks
 from test_decisions import URL, SIGN
 
 
@@ -206,6 +211,31 @@ def test_followup_evidence_pin_is_tenant_scoped_digest_only_and_append_only(clie
     assert client.post(pin_path, json=changed).status_code == 409
     audit = client.get(path + "/outcomes").json()
     assert audit["evidence_pins"] == [pin]
+
+    with client.sessions() as db:
+        rejected = review_followup_evidence_endpoint(
+            run["id"], opening["sample_id"], pin["id"],
+            OutcomeEvidenceMeaningReview(decision="accept_for_planning", rationale="This excerpt directly addresses the requested check."),
+            reviewer="second-reviewer", db=db,
+        )
+        assert rejected["claims_allowed"] is False and rejected["execution_authorized"] is False
+        assert rejected["fabric_plan_allowed"] is True
+        assert review_followup_evidence_endpoint(
+            run["id"], opening["sample_id"], pin["id"],
+            OutcomeEvidenceMeaningReview(decision="accept_for_planning", rationale="This excerpt directly addresses the requested check."),
+            reviewer="second-reviewer", db=db,
+        ) == rejected
+        tasks = BackgroundTasks()
+        plan_run = revised_fabric_plan_endpoint(
+            run["id"], opening["sample_id"], pin["id"],
+            RevisedFabricPlanInput(device_memory_gb=80), tasks,
+            reviewer="second-reviewer", db=db,
+        )
+        assert plan_run["status"] == "running" and plan_run["execution_authorized"] is False
+        agent_run = db.get(__import__("app.db.models", fromlist=["DepartmentRun"]).DepartmentRun, plan_run["id"])
+        link = next(e for e in agent_run.events if e["event_type"] == "outcome_evidence_fabric_plan")
+        assert link["evidence_pin_id"] == pin["id"] and link["meaning_review_id"] == rejected["id"]
+        assert db.get(OutcomeEvidenceMeaningReviewRecord, rejected["id"]) is not None
 
     resolution = {
         "sample_id": str(uuid4()), "environment": "shadow", "source": "follow-up",

@@ -42,3 +42,5 @@ The charter is complete when Gates A–F are implemented and demonstrated, all p
 10. Keep real provider, identity, and hardware findings in Gate G and never report them as complete without the corresponding evidence.
 
 Every bend must update this map and the end-to-end roadmap, ship code or an evidence-backed finding, add focused regression coverage, validate the relevant layers, and remain reviewable through a draft PR. A bend is progress toward the end state, not a replacement for it.
+
+9. **Bend 20 implemented — Meaning Review to Fabric planning:** [Bend 20](20-NORTH-STAR-BEND-EVIDENCE-MEANING-REVIEW-PLAN.md) records a second-person review over pinned decision/opening/origin digests. Accepted pins create simulated, unselected Fabric candidates and enter AgentOS plan review with claims and execution disabled. Local adapter evidence does not establish live identity, KPIs, or physical hardware.
