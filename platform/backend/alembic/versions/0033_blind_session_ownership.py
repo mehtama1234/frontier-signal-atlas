@@ -29,7 +29,8 @@ def upgrade() -> None:
         )
         WHERE tenant_id IS NULL
     """))
-    op.alter_column("extraction_blind_sessions", "tenant_id", existing_type=sa.String(), nullable=False)
+    with op.batch_alter_table("extraction_blind_sessions") as batch_op:
+        batch_op.alter_column("tenant_id", existing_type=sa.String(), nullable=False)
     indexes = {index["name"] for index in sa.inspect(op.get_bind()).get_indexes("extraction_blind_sessions")}
     if "ix_extraction_blind_sessions_tenant_id" not in indexes:
         op.create_index("ix_extraction_blind_sessions_tenant_id", "extraction_blind_sessions", ["tenant_id"])
