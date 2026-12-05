@@ -984,8 +984,12 @@ def _claim_github_workflow_delivery(
         response_json=None,
         created_at=now,
         updated_at=now,
-    ).on_conflict_do_nothing(index_elements=[GitHubWorkflowDeliveryRecord.id]))
-    if result.rowcount:
+    ).on_conflict_do_nothing(index_elements=[GitHubWorkflowDeliveryRecord.id]).returning(
+        GitHubWorkflowDeliveryRecord.id,
+    ))
+    # RETURNING distinguishes an inserted receipt from ON CONFLICT DO NOTHING
+    # without relying on DBAPI-specific rowcount behavior.
+    if result.scalar_one_or_none() is not None:
         db.commit()
         return "claimed", None, 1
 
