@@ -1,0 +1,53 @@
+{
+  "contract_type": "FabricAgentBudget",
+  "contract_version": "1.1.0",
+  "id": "fabric:agent-budget:fixture-openai-2-calls",
+  "created_at": "2026-12-04T00:00:00Z",
+  "producer": {
+    "system": "fabric",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "unknown"
+  },
+  "workflow_ref": "research-paper-to-mml",
+  "router_mode": "openai_compat",
+  "provider_calls": {
+    "resource": "provider_calls",
+    "value": 2,
+    "unit": "calls",
+    "scope": "per_run",
+    "classification": "hard_ceiling",
+    "provenance": "operator_supplied_policy",
+    "enforcement_point": "before_provider_call"
+  },
+  "plan_request": {
+    "seq_len": 2048,
+    "batch_size": 8,
+    "output_tokens": 128,
+    "ttft_sla_ms": 3000.0,
+    "tpot_sla_ms": 50.0,
+    "rl_rollout_fraction": 0.25,
+    "reward_noise": 0.0,
+    "agent_os_budget_policy": {
+      "workflow_ref": "research-paper-to-mml",
+      "router_mode": "openai_compat",
+      "max_provider_calls_per_run": 2,
+      "provider_request_timeout_seconds": 10
+    }
+  },
+  "plan_request_sha256": "5379c738ee1e29d52e65d51f5df1ebe709af8a41bf1b2fd824e58c73c7203a5d",
+  "derived_from_simulation": false,
+  "unbounded_resources": [
+    "provider_tokens",
+    "total_run_wall_time",
+    "spend"
+  ],
+  "request_limits": {
+    "source_bytes": 16384,
+    "prompt_chars": 32768,
+    "calls_per_extraction_attempt": 2,
+    "extraction_attempts_per_run": 2,
+    "request_timeout_seconds": 10,
+    "timeout_scope": "per_request"
+  }
+}

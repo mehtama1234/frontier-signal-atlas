@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:signal-desk:platform-contracts:1.0.0",
+  "$id": "urn:signal-desk:platform-contracts:1.1.0",
   "title": "Signal-Desk cross-plane contracts",
   "description": "Versioned interchange records for evidence-grounded AI system missions. This schema defines data shape, not truth, authorization, or measured performance.",
   "oneOf": [
@@ -9,7 +9,19 @@
     { "$ref": "#/$defs/PlanBundle" },
     { "$ref": "#/$defs/ExperimentRun" },
     { "$ref": "#/$defs/DecisionReceipt" },
-    { "$ref": "#/$defs/ExecutionPlan" }
+    { "$ref": "#/$defs/ExecutionPlan" },
+    { "$ref": "#/$defs/FabricAgentBudget" },
+    { "$ref": "#/$defs/AgentProviderBudget" }
+  ],
+  "allOf": [
+    {
+      "if": { "properties": { "contract_type": { "const": "FabricAgentBudget" } }, "required": ["contract_type"] },
+      "then": { "properties": { "contract_version": { "const": "1.1.0" } } }
+    },
+    {
+      "if": { "properties": { "contract_type": { "not": { "enum": ["FabricAgentBudget", "AgentProviderBudget"] } } }, "required": ["contract_type"] },
+      "then": { "properties": { "contract_version": { "const": "1.0.0" } } }
+    }
   ],
   "$defs": {
     "id": {
@@ -35,8 +47,8 @@
       "type": "object",
       "required": ["contract_type", "contract_version", "id", "created_at", "producer"],
       "properties": {
-        "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan"] },
-        "contract_version": { "const": "1.0.0" },
+        "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget"] },
+        "contract_version": { "enum": ["1.0.0", "1.1.0"] },
         "id": { "$ref": "#/$defs/id" },
         "created_at": { "type": "string", "format": "date-time" },
         "producer": { "$ref": "#/$defs/producer" },
@@ -389,6 +401,147 @@
               }
             }
           ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "AgentProviderBudget": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "run_ref", "workflow_ref", "router_mode", "provider_calls", "request_limits", "unbounded_resources"],
+          "properties": {
+            "contract_type": { "const": "AgentProviderBudget" },
+            "run_ref": { "$ref": "#/$defs/id" },
+            "workflow_ref": { "const": "research-paper-to-mml" },
+            "router_mode": { "enum": ["llamacpp_http", "openai_compat"] },
+            "provider_calls": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["resource", "value", "unit", "scope", "classification", "provenance", "enforcement_point"],
+              "properties": {
+                "resource": { "const": "provider_calls" },
+                "value": { "type": "integer", "minimum": 1, "maximum": 4 },
+                "unit": { "const": "calls" },
+                "scope": { "const": "per_run" },
+                "classification": { "const": "hard_ceiling" },
+                "provenance": { "enum": ["caller_supplied", "workflow_policy_default", "fabric_operator_policy"] },
+                "enforcement_point": { "const": "before_provider_call" }
+              }
+            },
+            "request_limits": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source_bytes", "prompt_chars", "calls_per_extraction_attempt", "extraction_attempts_per_run", "request_timeout_seconds", "timeout_scope"],
+              "properties": {
+                "source_bytes": { "const": 16384 },
+                "prompt_chars": { "const": 32768 },
+                "calls_per_extraction_attempt": { "const": 2 },
+                "extraction_attempts_per_run": { "const": 2 },
+                "request_timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 10 },
+                "timeout_scope": { "const": "per_request" }
+              }
+            },
+            "unbounded_resources": {
+              "type": "array",
+              "items": { "enum": ["provider_tokens", "total_run_wall_time", "spend"] },
+              "minItems": 3,
+              "maxItems": 3,
+              "uniqueItems": true
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "contract_version": { "const": "1.0.0" } },
+            "required": ["contract_version"]
+          },
+          "then": {
+            "properties": {
+              "provider_calls": {
+                "properties": {
+                  "provenance": { "enum": ["caller_supplied", "workflow_policy_default"] }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "FabricAgentBudget": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "workflow_ref", "router_mode", "provider_calls", "request_limits", "plan_request", "plan_request_sha256", "derived_from_simulation", "unbounded_resources"],
+          "properties": {
+            "contract_type": { "const": "FabricAgentBudget" },
+            "workflow_ref": { "const": "research-paper-to-mml" },
+            "router_mode": { "enum": ["llamacpp_http", "openai_compat"] },
+            "provider_calls": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["resource", "value", "unit", "scope", "classification", "provenance", "enforcement_point"],
+              "properties": {
+                "resource": { "const": "provider_calls" },
+                "value": { "type": "integer", "minimum": 1, "maximum": 4 },
+                "unit": { "const": "calls" },
+                "scope": { "const": "per_run" },
+                "classification": { "const": "hard_ceiling" },
+                "provenance": { "const": "operator_supplied_policy" },
+                "enforcement_point": { "const": "before_provider_call" }
+              }
+            },
+            "request_limits": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source_bytes", "prompt_chars", "calls_per_extraction_attempt", "extraction_attempts_per_run", "request_timeout_seconds", "timeout_scope"],
+              "properties": {
+                "source_bytes": { "const": 16384 },
+                "prompt_chars": { "const": 32768 },
+                "calls_per_extraction_attempt": { "const": 2 },
+                "extraction_attempts_per_run": { "const": 2 },
+                "request_timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 10 },
+                "timeout_scope": { "const": "per_request" }
+              }
+            },
+            "plan_request": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["seq_len", "batch_size", "output_tokens", "ttft_sla_ms", "tpot_sla_ms", "rl_rollout_fraction", "reward_noise", "agent_os_budget_policy"],
+              "properties": {
+                "seq_len": { "type": "integer", "minimum": 1, "maximum": 262144 },
+                "batch_size": { "type": "integer", "minimum": 1, "maximum": 8192 },
+                "output_tokens": { "type": "integer", "minimum": 1, "maximum": 32768 },
+                "ttft_sla_ms": { "type": "number", "exclusiveMinimum": 0 },
+                "tpot_sla_ms": { "type": "number", "exclusiveMinimum": 0 },
+                "rl_rollout_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+                "reward_noise": { "type": "number", "minimum": 0, "maximum": 1 },
+                "agent_os_budget_policy": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["workflow_ref", "router_mode", "max_provider_calls_per_run", "provider_request_timeout_seconds"],
+                  "properties": {
+                    "workflow_ref": { "const": "research-paper-to-mml" },
+                    "router_mode": { "enum": ["llamacpp_http", "openai_compat"] },
+                    "max_provider_calls_per_run": { "type": "integer", "minimum": 1, "maximum": 4 },
+                    "provider_request_timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 10 }
+                  }
+                }
+              }
+            },
+            "plan_request_sha256": { "$ref": "#/$defs/sha256" },
+            "derived_from_simulation": { "const": false },
+            "unbounded_resources": {
+              "type": "array",
+              "items": { "enum": ["provider_tokens", "total_run_wall_time", "spend"] },
+              "minItems": 3,
+              "maxItems": 3,
+              "uniqueItems": true
+            }
+          }
         }
       ],
       "unevaluatedProperties": false

@@ -1,7 +1,20 @@
 import json
+import hashlib
+import importlib.util
 from pathlib import Path
+import subprocess
+import sys
+import pytest
 
 from app.db.seed_from_repos import seed_all
+from app.db.models import WatchlistStatusReviewRecord
+from app.routers.atlas import _watchlist_evidence_class
+
+
+def test_reserved_test_domains_keep_synthetic_evidence_class():
+    assert _watchlist_evidence_class("https://example.test/report") == "synthetic"
+    assert _watchlist_evidence_class("https://example.test./report") == "synthetic"
+    assert _watchlist_evidence_class("https://example.com/report") == "operator_supplied"
 
 
 def _write_synthetic_watchlist_repos(root: Path) -> None:
@@ -114,11 +127,17 @@ def test_watchlist_seeding_and_evaluate(client, tmp_path):
     assert body_confirmed["evaluation"]["previous_status"] == "watch"
     assert body_confirmed["evaluation"]["proposed_status"] == "confirmed"
     assert body_confirmed["evaluation"]["review_status"] == "candidate_unverified"
-    assert body_confirmed["evaluation"]["evidence_class"] == "operator_supplied"
+    assert body_confirmed["evaluation"]["evidence_class"] == "synthetic"
     assert body_confirmed["evaluation"]["observed_metric"] == "240 units/s"
     assert "created_at" in body_confirmed["evaluation"]
     assert client.get("/api/v1/atlas/watchlist/TEST-SIG-01/observations").json()[0]["source_url"] == "https://example.test/benchmark/q1"
     assert client.get("/api/v1/atlas/watchlist/observations?signal_id=TEST-SIG-01").json()[0]["review_status"] == "candidate_unverified"
+
+    changed = client.patch("/api/v1/atlas/watchlist/TEST-SIG-01", json={"status": "on_track"})
+    assert changed.status_code == 200
+    with client.sessions() as db:
+        audit = db.query(WatchlistStatusReviewRecord).one()
+        assert (audit.previous_status, audit.new_status, audit.reviewer) == ("watch", "on_track", "ci-reviewer")
 
     # Evaluate TEST-SIG-02 -> falsified
     res_falsified = client.post(
@@ -170,7 +189,7 @@ def test_watchlist_seeding_and_evaluate(client, tmp_path):
     with client.sessions() as db:
         seed_all(db, repos_root)
     after_reseed = {row["id"]: row for row in client.get("/api/v1/atlas/watchlist").json()}
-    assert after_reseed["TEST-SIG-01"]["status"] == "watch"
+    assert after_reseed["TEST-SIG-01"]["status"] == "on_track"
     assert after_reseed["TEST-SIG-02"]["status"] == "watch"
     assert after_reseed["TEST-SIG-03"]["status"] == "watch"
     assert client.patch("/api/v1/atlas/watchlist/TEST-SIG-01", json={"status": "bull_confirmed"}).status_code == 422
@@ -222,3 +241,134 @@ def test_watchlist_observations_are_append_only(client, tmp_path):
             raise AssertionError("ORM update unexpectedly changed an append-only observation")
     history = client.get(f"/api/v1/atlas/watchlist/{signal_id}/observations").json()
     assert history[0]["review_status"] == "candidate_unverified"
+
+
+def test_watchlist_publication_proposal_is_idempotent_and_digest_only(client, tmp_path):
+    repos_root = tmp_path / "repos"
+    _write_synthetic_watchlist_repos(repos_root)
+    with client.sessions() as db:
+        seed_all(db, repos_root)
+
+    signal_id = "TEST-SIG-01"
+    private_evidence = "Synthetic report: measured 240 units/s."
+    private_notes = "Private reviewer context must not enter the public proposal."
+    evaluated = client.post("/api/v1/atlas/watchlist/evaluate", json={
+        "signal_id": signal_id,
+        "status": "confirmed",
+        "observed_value": 240,
+        "unit": "units/s",
+        "evidence": private_evidence,
+        "evaluator": "synthetic-operator",
+        "source_url": "https://example.test/report",
+        "notes": private_notes,
+    })
+    assert evaluated.status_code == 200
+    observation_id = evaluated.json()["evaluation"]["id"]
+
+    path = "/api/v1/atlas/watchlist/observations/proposals"
+    created = client.post(path, json={
+        "observation_ids": [observation_id],
+        "idempotency_key": "watchlist-proposal-1",
+    })
+    assert created.status_code == 200, created.text
+    proposal = created.json()
+    assert proposal["artifact_type"] == "watchlist_observation_candidates"
+    assert proposal["status"] == "queued_for_local_pr"
+    assert proposal["source_observation_ids"] == [observation_id]
+    entry = proposal["payload"]["entries"][0]
+    assert entry["review_status"] == "candidate_for_human_review"
+    assert entry["proposed_status"] == "confirmed"
+    assert entry["evidence_sha256"] == hashlib.sha256(private_evidence.encode()).hexdigest()
+    serialized = json.dumps(proposal["payload"])
+    assert private_evidence not in serialized
+    assert private_notes not in serialized
+    assert "truth_status_changed" not in serialized
+    assert client.get("/api/v1/atlas/watchlist").json()[0]["status"] == "watch"
+
+    repeated = client.post(path, json={
+        "observation_ids": [observation_id],
+        "idempotency_key": "watchlist-proposal-1",
+    })
+    assert repeated.json() == proposal
+    assert client.get(path).json() == [proposal]
+    assert client.get(f"{path}/{proposal['id']}").json() == proposal
+    assert client.post(path, json={"observation_ids": ["missing-observation"]}).status_code == 404
+    assert client.post(path, json={"observation_ids": [observation_id, observation_id]}).status_code == 422
+    other_eval = client.post("/api/v1/atlas/watchlist/evaluate", json={
+        "signal_id": "TEST-SIG-02",
+        "status": "falsified",
+        "observed_value": 12.4,
+        "unit": "%",
+        "evidence": "Synthetic different evidence.",
+        "evaluator": "synthetic-operator",
+        "source_url": "https://example.test/other-report",
+    })
+    other_id = other_eval.json()["evaluation"]["id"]
+    assert client.post(path, json={
+        "observation_ids": [other_id],
+        "idempotency_key": "watchlist-proposal-1",
+    }).status_code == 409
+
+    repo_root = Path(__file__).resolve().parents[3]
+    publisher_path = repo_root / "scripts/publish_review_ledger_proposal.py"
+    spec = importlib.util.spec_from_file_location("watchlist_pr_publisher", publisher_path)
+    publisher = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(publisher)
+    publisher.verify_proposal(proposal)
+    forged = json.loads(json.dumps(proposal))
+    forged_entry = forged["payload"]["entries"][0]
+    forged_entry["source_url"] = "https://example.test./report"
+    forged_entry["evidence_class"] = "operator_supplied"
+    forged["payload_sha256"] = publisher.sha256(forged["payload"])
+    forged["snapshot_sha256"] = publisher.sha256({
+        "base_revision": forged["base_revision"],
+        "observation_ids": forged["source_observation_ids"],
+        "payload": forged["payload"],
+    })
+    forged_record = {
+        "id": forged["id"],
+        "request_key": forged["request_key"],
+        "snapshot_sha256": forged["snapshot_sha256"],
+        "payload_sha256": forged["payload_sha256"],
+        "base_revision": forged["base_revision"],
+        "observation_ids": forged["source_observation_ids"],
+        "payload": forged["payload"],
+        "status": forged["status"],
+        "created_at": forged["created_at"],
+    }
+    forged["record_sha256"] = publisher.sha256(forged_record)
+    with pytest.raises(ValueError, match="reserved .test sources must retain synthetic"):
+        publisher.verify_proposal(forged)
+    proposal_path = tmp_path / "watchlist-proposal.json"
+    proposal_path.write_text(json.dumps(proposal), encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(publisher_path), str(proposal_path), "--repo-root", str(repo_root)],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary_start = result.stdout.rfind("{\n  \"proposal_id\"")
+    summary = json.loads(result.stdout[summary_start:])
+    assert summary["published"] is False
+    assert "data/watchlist-observation-candidates.json" in summary["changed_paths"]
+    assert "site/watchlist.html" in summary["changed_paths"]
+
+    from sqlalchemy import update
+    from app.db.models import WatchlistPublicationOutboxRecord
+    with client.sessions() as db:
+        stored = db.get(WatchlistPublicationOutboxRecord, proposal["id"])
+        stored.status = "published"
+        try:
+            db.commit()
+        except ValueError as exc:
+            assert "append-only" in str(exc)
+            db.rollback()
+        else:
+            raise AssertionError("ORM update unexpectedly changed the append-only proposal")
+        db.execute(update(WatchlistPublicationOutboxRecord).where(
+            WatchlistPublicationOutboxRecord.id == proposal["id"]
+        ).values(status="published"))
+        db.commit()
+    assert client.get(f"{path}/{proposal['id']}").status_code == 500

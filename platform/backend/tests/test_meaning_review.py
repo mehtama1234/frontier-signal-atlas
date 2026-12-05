@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from app.db.seed_from_repos import seed_all
+import app.routers.atlas as atlas_router
 
 
 def _write_synthetic_theme_repo(root: Path) -> str:
@@ -51,9 +52,10 @@ def _write_synthetic_theme_repo(root: Path) -> str:
     return "synthetic-review-repo:synthetic-review-theme"
 
 
-def test_meaning_review_accept_revise_reject_and_list(client, tmp_path):
+def test_meaning_review_accept_revise_reject_and_list(client, tmp_path, monkeypatch):
     repos_root = tmp_path / "repos"
     theme_id = _write_synthetic_theme_repo(repos_root)
+    monkeypatch.setattr(atlas_router, "ROOT", repos_root)
 
     with client.sessions() as db:
         seed_all(db, repos_root)

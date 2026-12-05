@@ -1,11 +1,14 @@
 import hashlib
+import hmac
 import json
+import re
 import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 from uuid import uuid4
 
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, HTTPException, Request
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
@@ -13,18 +16,33 @@ from sqlalchemy.exc import IntegrityError
 
 from ..db.models import (
     ClaimAudit,
+    DepartmentRun,
     LabDefinition,
     MeaningReviewRecord,
     PaperFinding,
+    PublicationDeliveryEventRecord,
     PublicationOutboxRecord,
     RepoSource,
     ThemeRecord,
+    PlatformContractRecord,
+    WatchlistAgentRunLinkRecord,
     WatchlistObservationRecord,
+    WatchlistPublicationOutboxRecord,
     WatchlistSignal,
+    WatchlistStatusReviewRecord,
+    WorkNodeRecord,
 )
 from ..db.session import ROOT, session
-from ..schemas.atlas import MeaningReviewInput, Update, WatchlistEvaluate
+from ..config import settings
+from ..schemas.atlas import (
+    MeaningReviewInput,
+    PublicationDeliveryEventInput,
+    Update,
+    WatchlistEvaluate,
+    WatchlistProposalRequest,
+)
 from ..services.atlas_service import record
+from ..services.reviewer_auth import authenticated_reviewer
 
 router = APIRouter(prefix="/atlas")
 
@@ -106,7 +124,10 @@ def evidence_bundle(theme_id: str, db=Depends(session)):
     reviewed_packet = dict(theme.mml_json or {})
     reviewed_packet.pop("review_status", None)
     reviewed_packet.pop("claims_allowed", None)
-    source_matches_reviewed_packet = bool(theme.mml_json) and source == reviewed_packet
+    source_packet = dict(source)
+    source_packet.pop("review_status", None)
+    source_packet.pop("claims_allowed", None)
+    source_matches_reviewed_packet = bool(theme.mml_json) and source_packet == reviewed_packet
     accepted_review = db.scalar(
         select(MeaningReviewRecord)
         .where(MeaningReviewRecord.theme_id == theme.id, MeaningReviewRecord.decision == "accept", MeaningReviewRecord.claims_allowed.is_(True))
@@ -130,7 +151,9 @@ def evidence_bundle(theme_id: str, db=Depends(session)):
         "sources": [{
             "source_id": source_id, "repository": repository, "revision": source_revision, "revision_kind": source_revision_kind,
             "source_ref": f"{theme.repo_id}/mml/{theme.slug}.json", "sha256": source_sha256,
-            "inspection_scope": "complete_source_read", "access_class": "public", "location": None, "observed_at": now,
+            "inspection_scope": "complete_source_read",
+            "access_class": "synthetic" if repo_source.source_type == "synthetic_test_fixture" else "public",
+            "location": None, "observed_at": now,
         }],
         "claims": [{
             "claim_id": "claim:" + hashlib.sha256(theme.id.encode()).hexdigest()[:24],
@@ -233,16 +256,25 @@ def watchlist(db=Depends(session)):
 
 
 @router.patch("/watchlist/{id}")
-def update(id: str, body: Update, db=Depends(session)):
+def update(id: str, body: Update, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     signal = db.get(WatchlistSignal, id)
     if not signal:
         raise HTTPException(404, "Unknown signal")
+    previous_status = signal.status
+    if previous_status == body.status:
+        return record(signal)
     signal.status = body.status
+    db.add(WatchlistStatusReviewRecord(
+        id=f"wlsr-{uuid4().hex[:16]}", signal_id=id,
+        previous_status=previous_status, new_status=body.status, reviewer=reviewer,
+    ))
     db.commit()
     return record(signal)
 
 
-def _serialize_watchlist_observation(row: WatchlistObservationRecord) -> dict:
+def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -> dict:
+    link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
+    linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
     return {
         "id": row.id,
         "signal_id": row.signal_id,
@@ -256,6 +288,25 @@ def _serialize_watchlist_observation(row: WatchlistObservationRecord) -> dict:
         "notes": row.notes,
         "review_status": row.review_status,
         "evidence_class": row.evidence_class,
+        "meaning_review_link": ({
+            "review_id": link.meaning_review_id,
+            "reviewer_id": linked_review.reviewer,
+            "source_sha256": link.source_sha256,
+            "decision": linked_review.decision,
+            "review_status": linked_review.review_status,
+            "claims_allowed": linked_review.claims_allowed,
+            "reviewed_at": linked_review.created_at.isoformat() if linked_review.created_at else None,
+        } if link and link.meaning_review_id else None),
+        "agentos_run_link": ({
+            "agent_run_id": link.agent_run_id,
+            "agent_replay_run_id": link.agent_replay_run_id,
+            "execution_plan_sha256": link.execution_plan_sha256,
+            "decision_receipt_sha256": link.decision_receipt_sha256,
+            "replay_input_sha256": link.replay_input_sha256,
+            "replay_comparison_sha256": link.replay_comparison_sha256,
+            "reviewer": link.reviewer,
+            "created_at": link.created_at.isoformat() if link.created_at else None,
+        } if link else None),
         "created_at": row.created_at.isoformat() if row.created_at else None,
     }
 
@@ -269,7 +320,7 @@ def list_watchlist_observations(id: str, db=Depends(session)):
         .where(WatchlistObservationRecord.signal_id == id)
         .order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc())
     )
-    return [_serialize_watchlist_observation(row) for row in db.scalars(query)]
+    return [_serialize_watchlist_observation(row, db) for row in db.scalars(query)]
 
 
 @router.get("/watchlist/observations")
@@ -280,14 +331,137 @@ def list_recent_watchlist_observations(signal_id: str | None = None, db=Depends(
             raise HTTPException(404, "Unknown signal")
         query = query.where(WatchlistObservationRecord.signal_id == signal_id)
     query = query.order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc()).limit(100)
-    return [_serialize_watchlist_observation(row) for row in db.scalars(query)]
+    return [_serialize_watchlist_observation(row, db) for row in db.scalars(query)]
+
+
+def _verified_agent_run_link(
+    db, run_id: str, replay_run_id: str | None, meaning_review_id: str | None, signal: WatchlistSignal
+) -> dict:
+    run = db.get(DepartmentRun, run_id)
+    if not run or run.status != "completed" or run.blueprint_id != "roofline-plan-review":
+        raise HTTPException(422, "AgentOS link requires a completed roofline-plan-review run")
+    nodes = list(db.scalars(select(WorkNodeRecord).where(WorkNodeRecord.run_id == run_id)))
+    summary = next((node.output_json for node in nodes if node.role == "record_plan_verification" and node.status == "passed"), None)
+    if (
+        not summary
+        or summary.get("plan_review_state") != "verifiers_passed_pending_human_decision"
+        or summary.get("claims_allowed") is not False
+        or summary.get("execution_authorized") is not False
+    ):
+        raise HTTPException(422, "AgentOS run did not finish in the required review-pending state")
+
+    review_link = {"meaning_review_id": None, "source_sha256": None}
+    if meaning_review_id:
+        review = db.get(MeaningReviewRecord, meaning_review_id)
+        if not review or review.decision != "accept" or review.claims_allowed is not True:
+            raise HTTPException(422, "Candidate source link requires an accepted Meaning Review")
+        theme = db.get(ThemeRecord, review.theme_id)
+        if (
+            not theme or theme.slug != signal.theme_slug
+            or (theme.mml_json or {}).get("claims_allowed") is not True
+        ):
+            raise HTTPException(422, "Meaning Review must accept the source claim for this watchlist signal")
+        latest_accepted = db.scalar(
+            select(MeaningReviewRecord)
+            .where(
+                MeaningReviewRecord.theme_id == theme.id,
+                MeaningReviewRecord.decision == "accept",
+                MeaningReviewRecord.claims_allowed.is_(True),
+            )
+            .order_by(MeaningReviewRecord.created_at.desc(), MeaningReviewRecord.id.desc())
+        )
+        if latest_accepted is None or latest_accepted.id != review.id:
+            raise HTTPException(409, "Meaning Review link is not the latest accepted review for this source")
+        source_path = (ROOT / theme.repo_id / "mml" / f"{theme.slug}.json").resolve()
+        if not source_path.is_relative_to(ROOT.resolve()):
+            raise HTTPException(409, "Meaning Review source path escapes the configured repository root")
+        try:
+            source_bytes = source_path.read_bytes()
+        except OSError as exc:
+            raise HTTPException(409, "Meaning Review source is unavailable") from exc
+        try:
+            source_packet = json.loads(source_bytes)
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise HTTPException(409, "Meaning Review source is not valid JSON") from exc
+        reviewed_packet = dict(theme.mml_json or {})
+        reviewed_packet.pop("review_status", None)
+        reviewed_packet.pop("claims_allowed", None)
+        source_packet = dict(source_packet)
+        source_packet.pop("review_status", None)
+        source_packet.pop("claims_allowed", None)
+        if source_packet != reviewed_packet:
+            raise HTTPException(409, "Meaning Review source bytes changed after the accepted review")
+        source_sha256 = hashlib.sha256(source_bytes).hexdigest()
+        if len(source_sha256) != 64:
+            raise HTTPException(409, "Meaning Review source digest is invalid")
+        pinned_source_sha256 = (review.review_ledger_entry_json or {}).get("source_sha256")
+        if pinned_source_sha256 != source_sha256:
+            raise HTTPException(409, "Meaning Review source SHA-256 changed after review")
+        review_link = {"meaning_review_id": review.id, "source_sha256": source_sha256}
+
+    contracts = list(db.scalars(select(PlatformContractRecord).where(PlatformContractRecord.run_id == run_id)))
+    by_type = {contract.contract_type: contract for contract in contracts}
+    execution = by_type.get("ExecutionPlan")
+    receipt = by_type.get("DecisionReceipt")
+    if not execution or not receipt:
+        raise HTTPException(422, "AgentOS run is missing its ExecutionPlan or DecisionReceipt")
+    digests = {}
+    for contract in (execution, receipt):
+        digest = hashlib.sha256(_canonical_json(contract.contract_json).encode("utf-8")).hexdigest()
+        if digest != contract.sha256:
+            raise HTTPException(409, f"AgentOS contract integrity check failed for {contract.id}")
+        digests[contract.contract_type] = digest
+    if (
+        receipt.contract_json.get("claims_allowed") is not False
+        or receipt.contract_json.get("extensions", {}).get("agentos", {}).get("execution_authorized") is not False
+    ):
+        raise HTTPException(422, "AgentOS receipt must remain non-promoting and non-executable")
+
+    replay_input_sha256 = None
+    replay_comparison_sha256 = None
+    if replay_run_id:
+        replay = db.get(DepartmentRun, replay_run_id)
+        if not replay or replay.status != "completed" or replay.blueprint_id != run.blueprint_id:
+            raise HTTPException(422, "AgentOS replay link requires a completed replay of the source workflow")
+        replay_events = replay.events or []
+        replay_of = next((event for event in replay_events if event.get("event_type") == "replay_of"), None)
+        comparison = next((event for event in replay_events if event.get("event_type") == "replay_comparison"), None)
+        if not replay_of or replay_of.get("source_run_id") != run.id or not comparison:
+            raise HTTPException(422, "AgentOS replay must identify this source run and include a durable comparison")
+        if not comparison.get("gate_results_match") or not comparison.get("outputs_match"):
+            raise HTTPException(422, "AgentOS replay comparison did not match the source run")
+        if comparison.get("input_sha256") != replay_of.get("input_sha256"):
+            raise HTTPException(409, "AgentOS replay comparison input digest does not match its replay source")
+        replay_input_sha256 = replay_of["input_sha256"]
+        replay_comparison_sha256 = hashlib.sha256(_canonical_json(comparison).encode("utf-8")).hexdigest()
+    return {
+        "agent_run_id": run.id,
+        "agent_replay_run_id": replay_run_id,
+        "execution_plan_sha256": digests["ExecutionPlan"],
+        "decision_receipt_sha256": digests["DecisionReceipt"],
+        "replay_input_sha256": replay_input_sha256,
+        "replay_comparison_sha256": replay_comparison_sha256,
+        **review_link,
+    }
+
+
+def _watchlist_evidence_class(source_url: str) -> str:
+    hostname = (urlsplit(source_url).hostname or "").lower().rstrip(".")
+    return "synthetic" if hostname == "test" or hostname.endswith(".test") else "operator_supplied"
 
 
 @router.post("/watchlist/evaluate")
-def evaluate_watchlist(body: WatchlistEvaluate, db=Depends(session)):
+def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     signal = db.get(WatchlistSignal, body.signal_id)
     if not signal:
         raise HTTPException(404, "Unknown signal")
+    if body.agent_replay_run_id and not body.agent_run_id:
+        raise HTTPException(422, "agent_run_id is required when linking an AgentOS replay")
+    if body.meaning_review_id and not body.agent_run_id:
+        raise HTTPException(422, "agent_run_id is required when linking a reviewed source claim")
+    run_link = _verified_agent_run_link(
+        db, body.agent_run_id, body.agent_replay_run_id, body.meaning_review_id, signal
+    ) if body.agent_run_id else None
     previous_status = signal.status
     observation = WatchlistObservationRecord(
         id=f"obs-{uuid4().hex}",
@@ -296,19 +470,25 @@ def evaluate_watchlist(body: WatchlistEvaluate, db=Depends(session)):
         observed_value=body.observed_value,
         unit=body.unit,
         evidence=body.evidence,
-        evaluator=body.evaluator,
+        evaluator=reviewer,
         source_url=str(body.source_url),
         notes=body.notes,
         review_status="candidate_unverified",
-        evidence_class="operator_supplied",
+        evidence_class=_watchlist_evidence_class(str(body.source_url)),
     )
     db.add(observation)
+    if run_link:
+        db.add(WatchlistAgentRunLinkRecord(
+            observation_id=observation.id,
+            **run_link,
+            reviewer=reviewer,
+        ))
     db.commit()
     db.refresh(observation)
     return {
         **record(signal),
         "evaluation": {
-            **_serialize_watchlist_observation(observation),
+            **_serialize_watchlist_observation(observation, db),
             "previous_status": previous_status,
         },
     }
@@ -337,7 +517,7 @@ def list_reviews(theme_id: str | None = None, db=Depends(session)):
 
 
 @router.post("/reviews")
-def create_review(body: MeaningReviewInput, db=Depends(session)):
+def create_review(body: MeaningReviewInput, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     theme = db.get(ThemeRecord, body.theme_id)
     if not theme:
         raise HTTPException(404, "Unknown theme")
@@ -346,15 +526,23 @@ def create_review(body: MeaningReviewInput, db=Depends(session)):
     claims_allowed = body.decision == "accept"
     now = datetime.now(timezone.utc)
     revisit = now + timedelta(days=revisit_days)
+    source_path = (ROOT / theme.repo_id / "mml" / f"{theme.slug}.json").resolve()
+    if not source_path.is_relative_to(ROOT.resolve()):
+        raise HTTPException(409, "Meaning Review source path escapes the configured repository root")
+    try:
+        source_sha256 = hashlib.sha256(source_path.read_bytes()).hexdigest()
+    except OSError as exc:
+        raise HTTPException(409, "Meaning Review source is unavailable; refusing an unpinned review") from exc
 
     review_ledger_entry = {
         "packet_id": f"trend:{theme.slug}" if theme.slug else theme.id,
         "decision": body.decision,
         "self_grade": self_grade,
         "reviewer_note": body.rationale.strip()
-        or f"Reviewed by {body.reviewer.strip() or 'reviewer'}",
+        or f"Reviewed by {reviewer}",
         "timestamp_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "next_revisit_utc": revisit.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source_sha256": source_sha256,
     }
 
     updated_mml = dict(theme.mml_json or {})
@@ -366,7 +554,7 @@ def create_review(body: MeaningReviewInput, db=Depends(session)):
         id=f"rev-{uuid4().hex[:12]}",
         theme_id=theme.id,
         decision=body.decision,
-        reviewer=body.reviewer,
+        reviewer=reviewer,
         rationale=body.rationale,
         disproof_verified=body.disproof_verified,
         review_status=review_status,
@@ -498,6 +686,337 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
     }
 
 
+def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None) -> dict:
+    entries = []
+    for row in rows:
+        if not row.source_url or not row.source_url.startswith("https://"):
+            raise HTTPException(422, f"Observation {row.id} needs an HTTPS source URL before publication")
+        created_at = row.created_at
+        if created_at and created_at.tzinfo is None:
+            created_at = created_at.replace(tzinfo=timezone.utc)
+        link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
+        linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
+        entries.append({
+            "observation_id": row.id,
+            "signal_id": row.signal_id,
+            "proposed_status": row.proposed_status,
+            "observed_value": row.observed_value,
+            "unit": row.unit,
+            "source_url": row.source_url,
+            "evidence_sha256": hashlib.sha256(row.evidence.encode("utf-8")).hexdigest(),
+            "evaluator": row.evaluator,
+            "recorded_at": created_at.isoformat() if created_at else None,
+            "review_status": "candidate_for_human_review",
+            "evidence_class": row.evidence_class,
+            "meaning_review_link": ({
+                "review_id": link.meaning_review_id,
+                "reviewer_id": linked_review.reviewer,
+                "source_sha256": link.source_sha256,
+                "decision": linked_review.decision,
+                "review_status": linked_review.review_status,
+                "claims_allowed": linked_review.claims_allowed,
+                "reviewed_at": linked_review.created_at.isoformat() if linked_review.created_at else None,
+            } if link and link.meaning_review_id else None),
+            "agentos_run_link": ({
+                "agent_run_id": link.agent_run_id,
+                "agent_replay_run_id": link.agent_replay_run_id,
+                "execution_plan_sha256": link.execution_plan_sha256,
+                "decision_receipt_sha256": link.decision_receipt_sha256,
+                "replay_input_sha256": link.replay_input_sha256,
+                "replay_comparison_sha256": link.replay_comparison_sha256,
+            } if link else None),
+        })
+    return {
+        "version": "1.1",
+        "policy": {
+            "promotion": "Candidates do not change canonical watchlist truth status; a human must review and merge any data change.",
+            "raw_evidence": "Evidence text and operator notes remain in the database; only SHA-256 digests are exported.",
+            "attribution": "Evaluator labels are operator-supplied. Meaning Review reviewer IDs are mapped from provisioned bearer credentials and do not establish natural-person identity.",
+        },
+        "entries": entries,
+    }
+
+
+def _serialize_watchlist_proposal(row: WatchlistPublicationOutboxRecord) -> dict:
+    payload_sha256 = hashlib.sha256(_canonical_json(row.payload_json).encode("utf-8")).hexdigest()
+    snapshot = {
+        "base_revision": row.base_revision,
+        "observation_ids": row.observation_ids,
+        "payload": row.payload_json,
+    }
+    snapshot_sha256 = hashlib.sha256(_canonical_json(snapshot).encode("utf-8")).hexdigest()
+    created_at = row.created_at
+    if created_at and created_at.tzinfo is None:
+        created_at = created_at.replace(tzinfo=timezone.utc)
+    record_material = {
+        "id": row.id,
+        "request_key": row.request_key,
+        "snapshot_sha256": row.snapshot_sha256,
+        "payload_sha256": row.payload_sha256,
+        "base_revision": row.base_revision,
+        "observation_ids": row.observation_ids,
+        "payload": row.payload_json,
+        "status": row.status,
+        "created_at": created_at.isoformat() if created_at else None,
+    }
+    record_sha256 = hashlib.sha256(_canonical_json(record_material).encode("utf-8")).hexdigest()
+    if (
+        payload_sha256 != row.payload_sha256
+        or snapshot_sha256 != row.snapshot_sha256
+        or record_sha256 != row.record_sha256
+    ):
+        raise HTTPException(500, f"Watchlist publication proposal integrity check failed for {row.id}")
+    return {
+        **record_material,
+        "artifact_type": "watchlist_observation_candidates",
+        "source_observation_ids": row.observation_ids,
+        "record_sha256": row.record_sha256,
+    }
+
+
+def _serialize_delivery_events(db, proposal_type: str, proposal_id: str) -> list[dict]:
+    rows = list(db.scalars(
+        select(PublicationDeliveryEventRecord)
+        .where(
+            PublicationDeliveryEventRecord.proposal_type == proposal_type,
+            PublicationDeliveryEventRecord.proposal_id == proposal_id,
+        )
+        .order_by(PublicationDeliveryEventRecord.created_at, PublicationDeliveryEventRecord.id)
+    ))
+    result = []
+    for row in rows:
+        created_at = row.created_at
+        if created_at and created_at.tzinfo is None:
+            created_at = created_at.replace(tzinfo=timezone.utc)
+        material = {
+            "proposal_type": row.proposal_type,
+            "proposal_id": row.proposal_id,
+            "event": row.event_json,
+            "created_at": created_at.isoformat() if created_at else None,
+        }
+        digest = hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest()
+        if digest != row.event_sha256:
+            raise HTTPException(500, f"Publication delivery event integrity check failed for {row.id}")
+        result.append({
+            "id": row.id,
+            "proposal_type": row.proposal_type,
+            "proposal_id": row.proposal_id,
+            "event_sha256": row.event_sha256,
+            "event": row.event_json,
+            "created_at": created_at.isoformat() if created_at else None,
+        })
+    return result
+
+
+@router.post("/publication/{artifact_type}/{proposal_id}/events")
+def append_publication_delivery_event(
+    artifact_type: str,
+    proposal_id: str,
+    body: PublicationDeliveryEventInput,
+    db=Depends(session),
+):
+    if artifact_type == "review_ledger":
+        proposal = db.get(PublicationOutboxRecord, proposal_id)
+    elif artifact_type == "watchlist_observation_candidates":
+        proposal = db.get(WatchlistPublicationOutboxRecord, proposal_id)
+    else:
+        raise HTTPException(422, "Unsupported publication artifact type")
+    if proposal is None:
+        raise HTTPException(404, "Unknown publication proposal")
+    snapshot = _serialize_publication_proposal(proposal) if artifact_type == "review_ledger" else _serialize_watchlist_proposal(proposal)
+    if body.snapshot_sha256 != snapshot["snapshot_sha256"] or body.base_revision != proposal.base_revision:
+        raise HTTPException(409, "Publisher report does not match the frozen proposal snapshot and base revision")
+    if body.status == "published" and (body.commit is None or body.pull_request_url is None):
+        raise HTTPException(422, "Published reports require a commit and pull request URL")
+    if body.pull_request_url and (body.pull_request_url.scheme != "https" or body.pull_request_url.host != "github.com"):
+        raise HTTPException(422, "Pull request URL must use https://github.com")
+    allowed_prefixes = ("site/",)
+    allowed_artifact = "data/review-ledger.json" if artifact_type == "review_ledger" else "data/watchlist-observation-candidates.json"
+    for path in body.changed_paths:
+        parts = path.split("/")
+        if path.startswith("/") or ".." in parts or (path != allowed_artifact and not path.startswith(allowed_prefixes)):
+            raise HTTPException(422, "Publisher report contains a path outside the selected Atlas artifact and site/")
+    if not set(body.artifact_sha256).issubset(set(body.changed_paths)):
+        raise HTTPException(422, "Artifact hashes must refer to reported changed paths")
+    if any(not re.fullmatch(r"[0-9a-f]{64}", digest) for digest in body.artifact_sha256.values()):
+        raise HTTPException(422, "Artifact hashes must be lowercase SHA-256 digests")
+    if body.ci_status != "not_observed" and not body.ci_observed_at:
+        raise HTTPException(422, "A CI observation timestamp is required when CI status is reported")
+    if body.ci_observed_at and body.ci_observed_at.tzinfo is None:
+        raise HTTPException(422, "CI observation timestamps must include a timezone")
+
+    event_json = {
+        **body.model_dump(mode="json"),
+        "observation": "operator_reported_publisher_result",
+    }
+    existing = db.scalar(select(PublicationDeliveryEventRecord).where(
+        PublicationDeliveryEventRecord.report_key == body.report_key
+    ))
+    if existing:
+        if existing.proposal_type != artifact_type or existing.proposal_id != proposal_id or existing.event_json != event_json:
+            raise HTTPException(409, "Publisher report key was already used for a different event")
+        return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id) if event["id"] == existing.id)
+    created_at = datetime.now(timezone.utc)
+    material = {
+        "proposal_type": artifact_type,
+        "proposal_id": proposal_id,
+        "event": event_json,
+        "created_at": created_at.isoformat(),
+    }
+    event_sha256 = hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest()
+    row = PublicationDeliveryEventRecord(
+        id=str(uuid4()), proposal_type=artifact_type, proposal_id=proposal_id,
+        report_key=body.report_key, event_sha256=event_sha256, event_json=event_json,
+        created_at=created_at,
+    )
+    db.add(row)
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(409, "Concurrent publisher report conflict") from exc
+    return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id) if event["id"] == row.id)
+
+
+@router.post("/webhooks/github/workflow-run", status_code=202)
+async def github_workflow_run_webhook(request: Request, db=Depends(session)):
+    """Append a GitHub CI result only after signature, repo, PR, and commit checks."""
+    secret = settings.github_webhook_secret
+    if not secret:
+        raise HTTPException(503, "GitHub webhook ingestion is not configured")
+    if request.headers.get("x-github-event") != "workflow_run":
+        raise HTTPException(400, "Expected a workflow_run webhook")
+    raw_buffer = bytearray()
+    async for chunk in request.stream():
+        raw_buffer.extend(chunk)
+        if len(raw_buffer) > 1024 * 1024:
+            raise HTTPException(413, "GitHub webhook payload exceeds 1 MiB")
+    raw_body = bytes(raw_buffer)
+    supplied_signature = request.headers.get("x-hub-signature-256", "")
+    expected_signature = "sha256=" + hmac.new(secret.encode(), raw_body, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(supplied_signature, expected_signature):
+        raise HTTPException(401, "Invalid GitHub webhook signature")
+    try:
+        payload = json.loads(raw_body)
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise HTTPException(400, "Webhook payload must be valid JSON") from exc
+    if not isinstance(payload, dict):
+        raise HTTPException(400, "Webhook payload must be a JSON object")
+    repository = payload.get("repository") or {}
+    if repository.get("full_name") != settings.github_webhook_repository:
+        raise HTTPException(403, "Webhook repository is not allowlisted")
+    workflow = payload.get("workflow_run") or {}
+    if workflow.get("status") != "completed":
+        return {"accepted": True, "recorded": 0, "reason": "workflow_not_completed"}
+    if workflow.get("event") != "pull_request":
+        return {"accepted": True, "recorded": 0, "reason": "workflow_not_triggered_by_pull_request"}
+    run_id = workflow.get("id")
+    head_sha = workflow.get("head_sha")
+    if not isinstance(run_id, int) or not isinstance(head_sha, str) or not re.fullmatch(r"[0-9a-f]{40,64}", head_sha):
+        raise HTTPException(400, "Completed workflow_run is missing a valid run ID or head SHA")
+    observed_at = workflow.get("updated_at") or workflow.get("run_started_at")
+    try:
+        observed_datetime = datetime.fromisoformat(observed_at.replace("Z", "+00:00"))
+    except (AttributeError, ValueError) as exc:
+        raise HTTPException(400, "Completed workflow_run is missing a valid observation timestamp") from exc
+    if observed_datetime.tzinfo is None:
+        raise HTTPException(400, "Workflow observation timestamp must include a timezone")
+
+    pull_requests = workflow.get("pull_requests")
+    if not isinstance(pull_requests, list) or not pull_requests:
+        return {"accepted": True, "recorded": 0, "reason": "workflow_not_attached_to_pull_request"}
+    run_repository = workflow.get("head_repository") or {}
+    if run_repository.get("full_name") != settings.github_webhook_repository:
+        raise HTTPException(403, "Workflow head repository is not allowlisted")
+
+    pull_refs = []
+    for pull in pull_requests:
+        number = pull.get("number") if isinstance(pull, dict) else None
+        base = pull.get("base") or {} if isinstance(pull, dict) else {}
+        base_repository = (base.get("repo") or {}).get("full_name")
+        if isinstance(number, int) and number > 0 and base_repository == settings.github_webhook_repository:
+            pull_head = pull.get("head") or {}
+            pull_refs.append((number, pull_head.get("sha")))
+    conclusion = workflow.get("conclusion")
+    ci_status = "success" if conclusion == "success" else "failure"
+    recorded = 0
+    for proposal_type in ("review_ledger", "watchlist_observation_candidates"):
+        proposal_model = PublicationOutboxRecord if proposal_type == "review_ledger" else WatchlistPublicationOutboxRecord
+        event_rows = list(db.scalars(select(PublicationDeliveryEventRecord).where(
+            PublicationDeliveryEventRecord.proposal_type == proposal_type
+        )))
+        for prior in event_rows:
+            publication = prior.event_json
+            if publication.get("status") != "published" or not publication.get("pull_request_url"):
+                continue
+            pr_url = str(publication["pull_request_url"]).rstrip("/")
+            number = next((num for num, _sha in pull_refs if pr_url.endswith(f"/pull/{num}")), None)
+            if number is None:
+                continue
+            matching_pr_heads = [sha for num, sha in pull_refs if num == number and sha]
+            if matching_pr_heads and head_sha not in matching_pr_heads:
+                continue
+            if publication.get("commit") != head_sha:
+                continue
+            proposal = db.get(proposal_model, prior.proposal_id)
+            if proposal is None:
+                continue
+            current_snapshot = _serialize_publication_proposal(proposal) if proposal_type == "review_ledger" else _serialize_watchlist_proposal(proposal)
+            if publication.get("snapshot_sha256") != current_snapshot.get("snapshot_sha256"):
+                continue
+            report_key = f"github-workflow-run:{run_id}:{proposal_type}:{proposal.id}"
+            event_json = {
+                "source": "github_signed_webhook",
+                "observation": "github_hmac_authenticated_workflow_run",
+                "report_key": report_key,
+                "snapshot_sha256": proposal.snapshot_sha256,
+                "base_revision": proposal.base_revision,
+                "ci_status": ci_status,
+                "ci_conclusion": conclusion,
+                "ci_observed_at": observed_datetime.isoformat(),
+                "repository": settings.github_webhook_repository,
+                "pull_request_url": pr_url,
+                "workflow_run_id": run_id,
+                "workflow_name": workflow.get("name"),
+                "workflow_url": workflow.get("html_url"),
+                "head_sha": head_sha,
+            }
+            existing = db.scalar(select(PublicationDeliveryEventRecord).where(
+                PublicationDeliveryEventRecord.report_key == report_key
+            ))
+            if existing:
+                if existing.proposal_type != proposal_type or existing.proposal_id != proposal.id or existing.event_json != event_json:
+                    raise HTTPException(409, "Workflow run ID conflicts with an existing CI event")
+                continue
+            created_at = datetime.now(timezone.utc)
+            material = {"proposal_type": proposal_type, "proposal_id": proposal.id, "event": event_json, "created_at": created_at.isoformat()}
+            db.add(PublicationDeliveryEventRecord(
+                id=str(uuid4()), proposal_type=proposal_type, proposal_id=proposal.id,
+                report_key=report_key,
+                event_sha256=hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest(),
+                event_json=event_json, created_at=created_at,
+            ))
+            recorded += 1
+    if recorded:
+        try:
+            db.commit()
+        except IntegrityError as exc:
+            db.rollback()
+            raise HTTPException(409, "Concurrent GitHub CI event conflict") from exc
+    return {"accepted": True, "recorded": recorded, "ci_status": ci_status, "workflow_run_id": run_id}
+
+
+@router.get("/publication/{artifact_type}/{proposal_id}/events")
+def list_publication_delivery_events(artifact_type: str, proposal_id: str, db=Depends(session)):
+    if artifact_type == "review_ledger":
+        known = db.get(PublicationOutboxRecord, proposal_id)
+    elif artifact_type == "watchlist_observation_candidates":
+        known = db.get(WatchlistPublicationOutboxRecord, proposal_id)
+    else:
+        raise HTTPException(422, "Unsupported publication artifact type")
+    if known is None:
+        raise HTTPException(404, "Unknown publication proposal")
+    return _serialize_delivery_events(db, artifact_type, proposal_id)
 @router.post("/reviews/export-ledger")
 def export_review_ledger(
     body: ExportLedgerRequest | None = Body(default=None),
@@ -604,5 +1123,114 @@ def get_review_ledger_proposal(proposal_id: str, db=Depends(session)):
     if not proposal:
         raise HTTPException(404, "Unknown publication proposal")
     return _serialize_publication_proposal(proposal)
+
+
+@router.post("/watchlist/observations/proposals")
+def create_watchlist_observation_proposal(
+    body: WatchlistProposalRequest, db=Depends(session)
+):
+    requested_ids = body.observation_ids
+    if len(set(requested_ids)) != len(requested_ids):
+        raise HTTPException(422, "observation_ids must be unique")
+    observation_ids = sorted(requested_ids)
+    rows = list(db.scalars(
+        select(WatchlistObservationRecord)
+        .where(WatchlistObservationRecord.id.in_(observation_ids))
+        .order_by(WatchlistObservationRecord.created_at, WatchlistObservationRecord.id)
+    ))
+    if len(rows) != len(observation_ids):
+        known = {row.id for row in rows}
+        missing = sorted(set(observation_ids) - known)
+        raise HTTPException(404, f"Unknown watchlist observations: {', '.join(missing)}")
+
+    base_revision = _current_atlas_revision()
+    payload = _watchlist_proposal_payload(rows, db)
+    payload_sha256 = hashlib.sha256(_canonical_json(payload).encode("utf-8")).hexdigest()
+    snapshot = {
+        "base_revision": base_revision,
+        "observation_ids": observation_ids,
+        "payload": payload,
+    }
+    snapshot_sha256 = hashlib.sha256(_canonical_json(snapshot).encode("utf-8")).hexdigest()
+    supplied_key = body.idempotency_key.strip() if body.idempotency_key else None
+    if body.idempotency_key is not None and not supplied_key:
+        raise HTTPException(422, "idempotency_key must contain a non-whitespace character")
+    request_key = supplied_key or f"watchlist-candidates:{snapshot_sha256}"
+
+    existing_key = db.scalar(select(WatchlistPublicationOutboxRecord).where(
+        WatchlistPublicationOutboxRecord.request_key == request_key
+    ))
+    if existing_key:
+        if existing_key.snapshot_sha256 != snapshot_sha256:
+            raise HTTPException(409, "Idempotency key was already used for a different observation snapshot")
+        return _serialize_watchlist_proposal(existing_key)
+    existing_snapshot = db.scalar(select(WatchlistPublicationOutboxRecord).where(
+        WatchlistPublicationOutboxRecord.snapshot_sha256 == snapshot_sha256
+    ))
+    if existing_snapshot:
+        return _serialize_watchlist_proposal(existing_snapshot)
+
+    proposal_id = f"wpub-{uuid4().hex}"
+    created_at = datetime.now(timezone.utc)
+    record_material = {
+        "id": proposal_id,
+        "request_key": request_key,
+        "snapshot_sha256": snapshot_sha256,
+        "payload_sha256": payload_sha256,
+        "base_revision": base_revision,
+        "observation_ids": observation_ids,
+        "payload": payload,
+        "status": "queued_for_local_pr",
+        "created_at": created_at.isoformat(),
+    }
+    proposal = WatchlistPublicationOutboxRecord(
+        id=proposal_id,
+        request_key=request_key,
+        snapshot_sha256=snapshot_sha256,
+        payload_sha256=payload_sha256,
+        record_sha256=hashlib.sha256(_canonical_json(record_material).encode("utf-8")).hexdigest(),
+        base_revision=base_revision,
+        observation_ids=observation_ids,
+        payload_json=payload,
+        status="queued_for_local_pr",
+        created_at=created_at,
+    )
+    db.add(proposal)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        existing_key = db.scalar(select(WatchlistPublicationOutboxRecord).where(
+            WatchlistPublicationOutboxRecord.request_key == request_key
+        ))
+        if existing_key and existing_key.snapshot_sha256 != snapshot_sha256:
+            raise HTTPException(409, "Idempotency key was already used for a different observation snapshot")
+        existing = existing_key or db.scalar(select(WatchlistPublicationOutboxRecord).where(
+            WatchlistPublicationOutboxRecord.snapshot_sha256 == snapshot_sha256
+        ))
+        if existing:
+            return _serialize_watchlist_proposal(existing)
+        raise HTTPException(409, "Concurrent watchlist proposal conflict")
+    db.refresh(proposal)
+    return _serialize_watchlist_proposal(proposal)
+
+
+@router.get("/watchlist/observations/proposals")
+def list_watchlist_observation_proposals(limit: int = 20, db=Depends(session)):
+    if not 1 <= limit <= 100:
+        raise HTTPException(422, "limit must be between 1 and 100")
+    query = select(WatchlistPublicationOutboxRecord).order_by(
+        WatchlistPublicationOutboxRecord.created_at.desc(),
+        WatchlistPublicationOutboxRecord.id.desc(),
+    ).limit(limit)
+    return [_serialize_watchlist_proposal(row) for row in db.scalars(query)]
+
+
+@router.get("/watchlist/observations/proposals/{proposal_id}")
+def get_watchlist_observation_proposal(proposal_id: str, db=Depends(session)):
+    proposal = db.get(WatchlistPublicationOutboxRecord, proposal_id)
+    if not proposal:
+        raise HTTPException(404, "Unknown watchlist publication proposal")
+    return _serialize_watchlist_proposal(proposal)
 
 

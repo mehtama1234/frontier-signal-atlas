@@ -1,6 +1,5 @@
 import ast
 import json
-import os
 from datetime import datetime, timezone
 from functools import lru_cache
 import hashlib
@@ -9,16 +8,19 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from uuid import NAMESPACE_URL, uuid5
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from jsonschema import Draft202012Validator, FormatChecker
 
 from sqlalchemy import select
 
 from ..db.models import (
+    AgentRunCancellationRecord,
     DepartmentRun,
     LabDefinition,
     PlatformContractRecord,
+    ProviderCallAttemptRecord,
+    ProviderCallResultRecord,
     ThemeRecord,
     WatchlistSignal,
     WorkNodeRecord,
@@ -26,6 +28,7 @@ from ..db.models import (
 from ..db.session import ROOT, Session
 from ..routers.decisions import DecisionRun
 from ..routers.outcomes import OutcomeRecord
+from ..services.outcome_provenance import agent_verifier_origin_snapshot
 from ..schemas.fabric import SpeculativeWorkload
 from ..services.atlas_service import record
 from ..services.fabric_router import speculative_simulate
@@ -35,9 +38,11 @@ from ..services.model_router import (
     MAX_PROVIDER_CALLS_PER_EXTRACTION,
     MAX_PROVIDER_CALLS_PER_RUN,
     ModelRouter,
+    ProviderCallAuditError,
     ProviderCallBudgetExceeded,
 )
 from ..services.phase_reference import _survival_rate
+from ..services.provenance import producer_revision as _producer_revision
 
 PLANS = {
     "research-paper-to-mml": [
@@ -87,35 +92,6 @@ def _canonical_digest(value: dict) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def _producer_revision() -> str:
-    """Return a pinned build commit, or explicitly mark local/unknown provenance."""
-    configured = os.environ.get("ATLASOS_BUILD_REVISION", "").strip().lower()
-    if len(configured) in {40, 64} and all(char in "0123456789abcdef" for char in configured):
-        return configured
-    try:
-        revision = subprocess.run(
-            ["git", "rev-parse", "--verify", "HEAD^{commit}"],
-            cwd=Path(__file__).resolve().parents[4],
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=2,
-        ).stdout.strip().lower()
-        if len(revision) not in {40, 64} or any(char not in "0123456789abcdef" for char in revision):
-            return "unknown"
-        dirty = subprocess.run(
-            ["git", "status", "--porcelain", "--untracked-files=all"],
-            cwd=Path(__file__).resolve().parents[4],
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=2,
-        ).stdout.strip()
-        return f"worktree:{revision}" if dirty else revision
-    except (OSError, subprocess.SubprocessError):
-        return "unknown"
-
-
 def _record_plan_review_contracts(db, run, run_nodes):
     """Append shared contracts once imported MissionSpec and PlanBundle are valid."""
     if any(e.get("event_type") == "platform_contracts_recorded" for e in (run.events or [])):
@@ -147,7 +123,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
         "scope": "contract_verification_only",
         "budgets": [
             {"resource": "input_size", "unit": "bytes", "value": configured.get("max_input_bytes", 1024 * 1024), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
-            {"resource": "verifier_steps", "unit": "steps", "value": configured.get("max_verifier_steps", len(PLANS["roofline-plan-review"])), "scope": "per_advance", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
+            {"resource": "verifier_steps", "unit": "steps", "value": configured.get("max_verifier_steps", len(PLANS["roofline-plan-review"])), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
             {"resource": "wall_time", "unit": "seconds", "value": configured.get("max_wall_time_seconds_per_advance", 10), "scope": "per_advance", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
             {"resource": "provider_calls", "unit": "calls", "value": configured.get("provider_calls", 0), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
             {"resource": "external_writes", "unit": "writes", "value": configured.get("external_writes", 0), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
@@ -227,7 +203,10 @@ def event(db, r, n, status, log, **extra):
     db.commit()
 
 
-def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=None):
+def produce(
+    db, role, prior, *, max_provider_calls=None, provider_timeout_seconds=10,
+    before_provider_call=None, after_provider_call=None,
+):
     if role == "import_plan":
         payload = prior.get("_platform_input")
         if not isinstance(payload, dict) or set(payload) != {"mission_spec", "evidence_bundles", "plan_bundle"}:
@@ -375,6 +354,7 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
         if prior.get("live_source"):
             if role == "extract":
                 router = ModelRouter()
+                router.timeout_s = provider_timeout_seconds
                 res = router.route_extraction(
                     question=EXTRACTION_QUESTION,
                     packet_lines=prior["packet_lines"],
@@ -384,6 +364,7 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
                         if max_provider_calls is None else max_provider_calls
                     ),
                     before_provider_call=before_provider_call,
+                    after_provider_call=after_provider_call,
                 )
                 ans = res["answer"]
                 if ans != "ABSENT" and ans not in prior["packet_lines"]:
@@ -502,6 +483,39 @@ def produce(db, role, prior, *, max_provider_calls=None, before_provider_call=No
 
 def _emit_flywheel_alert(db, r, n, reason):
     sample_id = str(uuid5(NAMESPACE_URL, f"flywheel:{r.id}:{n.id}:{n.retries}"))
+    origin_observation = {
+        "kind": "agent_verifier_event",
+        "id": f"agent-run:{r.id}:node:{n.id}:attempt:{n.retries}",
+        "agent_run_id": r.id,
+        "node_id": n.id,
+        "attempt": n.retries,
+    }
+    link = next(
+        (e for e in (r.events or []) if e.get("event_type") == "decision_run_link"),
+        None,
+    )
+    decision_run_id = link.get("decision_run_id") if link else None
+    decision_run = db.get(DecisionRun, decision_run_id) if decision_run_id else None
+    if decision_run is None or not decision_run.review:
+        decision_run_id = None
+    alert = {
+        "event_type": "flywheel_alert",
+        "node_id": n.id,
+        "role": n.role,
+        "gate_type": n.gate_type,
+        "status": "halted",
+        "reason": reason,
+        "decision_run_id": decision_run_id,
+        "origin_observation": origin_observation,
+        "additional_evidence_required": None,
+    }
+    if decision_run_id is not None:
+        origin_observation = agent_verifier_origin_snapshot(alert, decision_run_id)
+        alert["origin_observation"] = origin_observation
+    additional_evidence_required = (
+        "Provide the revision-pinned input and verifier artifact for this attempt, "
+        "then show an independent passing verifier result before closing the reopening."
+    )
     observation = {
         "sample_id": sample_id,
         "source": "agent_os_verifier_gate",
@@ -511,13 +525,10 @@ def _emit_flywheel_alert(db, r, n, reason):
         "unsupported": 1,
         "condition_observed": True,
         "note": f"Halted verifier gate on {n.role} ({n.gate_type}): {reason[:200]}",
+        "origin_observation": origin_observation,
+        "additional_evidence_required": additional_evidence_required,
     }
-    decision_run = db.scalar(
-        select(DecisionRun).order_by(DecisionRun.created_at.desc())
-    )
-    decision_run_id = None
-    if decision_run is not None:
-        decision_run_id = decision_run.id
+    if decision_run is not None and decision_run.review:
         existing = db.get(OutcomeRecord, (decision_run.id, sample_id))
         if existing is None:
             db.add(
@@ -529,22 +540,40 @@ def _emit_flywheel_alert(db, r, n, reason):
                     reopen=True,
                 )
             )
+    alert["additional_evidence_required"] = additional_evidence_required
+    alert["shadow_observation"] = observation
+    alert["tokens_used"] = r.total_tokens_used
+    alert["tokens_saved"] = r.tokens_saved_by_routing
     r.events = [
         *r.events,
-        {
-            "event_type": "flywheel_alert",
-            "node_id": n.id,
-            "role": n.role,
-            "gate_type": n.gate_type,
-            "status": "halted",
-            "reason": reason,
-            "decision_run_id": decision_run_id,
-            "shadow_observation": observation,
-            "tokens_used": r.total_tokens_used,
-            "tokens_saved": r.tokens_saved_by_routing,
-        },
+        alert,
     ]
     db.commit()
+
+
+class AgentRunCancelled(Exception):
+    pass
+
+
+def _apply_cancellation_if_requested(db, run: DepartmentRun) -> bool:
+    if run is None:
+        return False
+    request = db.get(AgentRunCancellationRecord, run.id)
+    if request is None:
+        return False
+    if not any(item.get("event_type") == "run_cancelled" for item in (run.events or [])):
+        run.status = "aborted"
+        run.events = [
+            *(run.events or []),
+            {
+                "event_type": "run_cancelled",
+                "request_record_id": f"agentos:cancel:{run.id}",
+                "requested_at": request.requested_at,
+                "cancellation_mode": "cooperative_between_steps_and_provider_calls",
+            },
+        ]
+        db.commit()
+    return True
 
 
 def advance(
@@ -553,6 +582,8 @@ def advance(
 ):
     with Session() as db:
         r = db.get(DepartmentRun, id)
+        if _apply_cancellation_if_requested(db, r):
+            return
         is_plan_review = r.blueprint_id == "roofline-plan-review"
         if is_plan_review and max_verifier_steps is None:
             budget_event = next((e for e in (r.events or []) if e.get("event_type") == "budget_configured"), {})
@@ -567,46 +598,137 @@ def advance(
             (event for event in (r.events or []) if event.get("event_type") == "budget_configured"),
             {},
         )
-        provider_budget = (
-            budget_event.get("budget", {}).get(
-                "max_provider_calls_per_run", MAX_PROVIDER_CALLS_PER_RUN
-            )
-            if external_provider_mode else None
-        )
-        provider_calls_used = sum(
-            1 for event in (r.events or [])
-            if event.get("event_type") == "provider_call_attempt"
-        )
+        provider_budget_contract = None
+        provider_budget_sha256 = None
+        provider_budget = None
+        provider_calls_used = 0
+        if external_provider_mode:
+            contract_row = db.get(PlatformContractRecord, f"agentos:provider-budget:{id}")
+            try:
+                if contract_row is None or contract_row.run_id != id or contract_row.contract_type != "AgentProviderBudget":
+                    raise ValueError("missing or mismatched persisted AgentProviderBudget contract")
+                provider_budget_contract = contract_row.contract_json
+                provider_budget_sha256 = _canonical_digest(provider_budget_contract)
+                if provider_budget_sha256 != contract_row.sha256:
+                    raise ValueError("persisted AgentProviderBudget digest mismatch")
+                _validate_platform_contract(provider_budget_contract)
+                if (
+                    provider_budget_contract.get("run_ref") != id
+                    or provider_budget_contract.get("workflow_ref") != r.blueprint_id
+                    or provider_budget_contract.get("router_mode") != router_mode
+                    or budget_event.get("contract_ref") != contract_row.id
+                    or budget_event.get("contract_sha256") != contract_row.sha256
+                    or budget_event.get("policy_version") != "research-paper-to-mml.external-provider.v1"
+                    or budget_event.get("budget", {}).get("provider_call_budget") != provider_budget_contract.get("provider_calls")
+                    or budget_event.get("budget", {}).get("max_provider_calls_per_run") != provider_budget_contract.get("provider_calls", {}).get("value")
+                ):
+                    raise ValueError("run configuration does not match persisted AgentProviderBudget contract")
+                provider_budget = int(provider_budget_contract["provider_calls"]["value"])
+            except Exception as exc:
+                r.status = "halted"
+                r.events = [
+                    *(r.events or []),
+                    {"event_type": "provider_budget_contract_invalid", "reason": str(exc)},
+                ]
+                db.commit()
+                return
+            provider_calls_used = len(list(db.scalars(
+                select(ProviderCallAttemptRecord).where(ProviderCallAttemptRecord.run_id == id)
+            )))
 
         def record_provider_call_attempt():
             nonlocal provider_calls_used
+            if _apply_cancellation_if_requested(db, r):
+                raise AgentRunCancelled("Agent run cancellation requested before provider call")
             if provider_budget is None or provider_calls_used >= provider_budget:
                 raise ProviderCallBudgetExceeded(
                     "per-run provider-call budget exhausted",
                     provider_calls=0,
                 )
             provider_calls_used += 1
+            attempt_id = str(uuid4())
+            db.add(ProviderCallAttemptRecord(
+                id=attempt_id,
+                run_id=id,
+                budget_contract_sha256=provider_budget_sha256,
+                attempt_index=provider_calls_used,
+            ))
             r.events = [
                 *(r.events or []),
                 {
                     "event_type": "provider_call_attempt",
                     "attempt": provider_calls_used,
                     "budget": provider_budget,
-                    "budget_mode": "bounded_explicit_source_only",
+                    "budget_mode": (
+                        "bounded_explicit_source_with_fabric_operator_policy"
+                        if budget_event.get("budget_source") == "fabric_operator_policy"
+                        else "bounded_explicit_source_only"
+                    ),
+                    "attempt_record_id": attempt_id,
+                    "budget_contract_sha256": provider_budget_sha256,
+                    "budget_source": budget_event.get(
+                        "budget_source", provider_budget_contract["provider_calls"]["provenance"]
+                    ),
+                    "fabric_budget_ref": budget_event.get("fabric_budget_ref"),
+                    "fabric_budget_sha256": budget_event.get("fabric_budget_sha256"),
                 },
             ]
-            db.commit()
+            try:
+                db.commit()
+            except Exception:
+                db.rollback()
+                raise
+
+        def record_provider_call_result(duration_seconds: float, status: str):
+            attempt = db.scalar(select(ProviderCallAttemptRecord).where(
+                ProviderCallAttemptRecord.run_id == id,
+                ProviderCallAttemptRecord.attempt_index == provider_calls_used,
+            ))
+            if attempt is None or attempt.budget_contract_sha256 != provider_budget_sha256:
+                raise ValueError("provider call result has no matching persisted attempt reservation")
+            db.add(ProviderCallResultRecord(
+                attempt_id=attempt.id,
+                run_id=id,
+                status=status,
+                duration_seconds=round(duration_seconds, 6),
+                duration_source="client_monotonic_clock",
+            ))
+            r.events = [
+                *(r.events or []),
+                {
+                    "event_type": "provider_call_completed",
+                    "attempt": provider_calls_used,
+                    "duration_seconds": round(duration_seconds, 6),
+                    "duration_source": "client_monotonic_clock",
+                    "status": status,
+                    "attempt_record_id": attempt.id,
+                    "budget_source": budget_event.get(
+                        "budget_source", provider_budget_contract["provider_calls"]["provenance"]
+                    ),
+                    "fabric_budget_ref": budget_event.get("fabric_budget_ref"),
+                    "fabric_budget_sha256": budget_event.get("fabric_budget_sha256"),
+                },
+            ]
+            try:
+                db.commit()
+            except Exception:
+                db.rollback()
+                raise
 
         if is_plan_review:
             r._platform_started_monotonic = advance_started
-        completed_verifier_steps = 0
+        verifier_step_nodes = {node.id for node in nodes(db, id)}
+        verifier_steps_used = sum(
+            1 for entry in (r.events or [])
+            if entry.get("status") == "verifying" and entry.get("node_id") in verifier_step_nodes
+        )
         for n in nodes(db, id):
+            if _apply_cancellation_if_requested(db, r):
+                return
             if n.status == "passed":
                 prior = n.output_json
-                if is_plan_review:
-                    completed_verifier_steps += 1
                 continue
-            if is_plan_review and completed_verifier_steps >= max_verifier_steps:
+            if is_plan_review and verifier_steps_used >= max_verifier_steps:
                 r.status = "halted"
                 event(db, r, n, "skipped", "Verifier-step budget exhausted before this node")
                 _record_plan_review_contracts(db, r, nodes(db, id))
@@ -624,6 +746,15 @@ def advance(
                 event(db, r, n, "verifying", "Awaiting meaning review")
                 return
             while True:
+                if _apply_cancellation_if_requested(db, r):
+                    return
+                if is_plan_review and verifier_steps_used >= max_verifier_steps:
+                    r.status = "halted"
+                    event(db, r, n, "escalated", "Verifier-step budget exhausted before retry")
+                    _record_plan_review_contracts(db, r, nodes(db, id))
+                    return
+                if is_plan_review:
+                    verifier_steps_used += 1
                 event(db, r, n, "running", "Started " + n.role)
                 try:
                     event(db, r, n, "verifying", "Checking " + n.gate_type)
@@ -639,10 +770,16 @@ def advance(
                                 MAX_PROVIDER_CALLS_PER_EXTRACTION,
                                 remaining_provider_calls,
                             ),
+                            provider_timeout_seconds=(
+                                provider_budget_contract["request_limits"]["request_timeout_seconds"]
+                            ),
                             before_provider_call=record_provider_call_attempt,
+                            after_provider_call=record_provider_call_result,
                         )
                     else:
                         output = produce(db, n.role, prior)
+                    if _apply_cancellation_if_requested(db, r):
+                        return
                     if not isinstance(output, dict) or not output:
                         raise ValueError("Expected a populated artifact")
                     if is_plan_review and time.monotonic() - advance_started >= 10:
@@ -678,9 +815,16 @@ def advance(
                         "Artifact verified",
                         **fabric_metrics,
                     )
-                    if is_plan_review:
-                        completed_verifier_steps += 1
                     break
+                except AgentRunCancelled:
+                    return
+                except ProviderCallAuditError as exc:
+                    if not external_provider_mode:
+                        raise
+                    r.status = "halted"
+                    event(db, r, n, "escalated", str(exc))
+                    _emit_flywheel_alert(db, r, n, str(exc))
+                    return
                 except ProviderCallBudgetExceeded as exc:
                     if not external_provider_mode:
                         raise
@@ -708,6 +852,8 @@ def advance(
                         return
                     n.retries += 1
                     event(db, r, n, "retrying", str(exc))
+        if _apply_cancellation_if_requested(db, r):
+            return
         r.status = "completed"
         if is_plan_review:
             _record_plan_review_contracts(db, r, nodes(db, id))

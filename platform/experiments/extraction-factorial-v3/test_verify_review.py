@@ -41,7 +41,10 @@ def test_review_bundle_replays_and_rejects_changed_acceptance(tmp_path):
         assert review_receipt(run["id"], db) == bundle
         shadow = Outcome(sample_id="645b88a9-97c8-42c1-a8da-5a35dfcd6693", source="Test packet",
                          observer="Fixture observer", environment="shadow", audited=1, unsupported=1,
-                         condition_observed=True, note="Synthetic reopening check")
+                         condition_observed=True,
+                         origin_observation={"kind": "decision_case", "id": run["evidence"]["rows"][0]["id"]},
+                         additional_evidence_required="Re-run the pinned fixture with an independently passing verifier.",
+                         note="Synthetic reopening check")
         assert observe(run["id"], shadow, db)["reopen"]
     with Session(historical) as db:
         assert outcomes(run["id"], db)["needs_review"]

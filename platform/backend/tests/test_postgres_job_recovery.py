@@ -1,0 +1,396 @@
+"""Optional integration check for database-backed restart recovery."""
+
+import asyncio
+import os
+import subprocess
+import sys
+from pathlib import Path
+import time
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import select
+
+from app import main
+from app.db.models import (
+    AgentRunJobRecord,
+    DepartmentRun,
+    PlatformContractRecord,
+    ProviderCallAttemptRecord,
+    ProviderCallResultRecord,
+    WatchlistSignal,
+    WorkNodeRecord,
+)
+from app.routers import agents
+
+
+pytestmark = pytest.mark.skipif(
+    not os.environ.get("TEST_POSTGRES_URL"),
+    reason="TEST_POSTGRES_URL must point to a disposable PostgreSQL database",
+)
+
+
+def _ensure_signal(session_factory):
+    with session_factory() as db:
+        if db.scalar(select(WatchlistSignal.id).limit(1)) is None:
+            db.add(WatchlistSignal(
+                id="POSTGRES-RECOVERY-CI-SIGNAL",
+                theme_slug="postgres-recovery-ci",
+                kpi="fixture_kpi",
+                baseline_dec_2026="10%",
+                bull_confirmation_2027=">= 20%",
+                bear_disproof_2027="< 10%",
+                cadence="monthly",
+            ))
+            db.commit()
+
+
+def test_expired_agent_job_lease_recovers_after_worker_process_kill(monkeypatch, tmp_path):
+    """Kill a worker after lease claim, then recover its PostgreSQL job."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    execute = agents.execute_agent_job
+    monkeypatch.setattr(agents, "execute_agent_job", lambda *_args, **_kwargs: False)
+
+    with TestClient(main.app) as client:
+        _ensure_signal(main.Session)
+        response = client.post("/api/v1/departments/runs", json={
+            "blueprint_id": "2027-watchlist-audit",
+        })
+        assert response.status_code == 201, response.text
+        run_id = response.json()["id"]
+
+    monkeypatch.setattr(agents, "execute_agent_job", execute)
+
+    marker = tmp_path / "worker-entered-advance"
+    worker_code = """
+import sys, time
+from pathlib import Path
+from app.db.session import Session
+from app.services import agent_jobs
+def block_advance(*_args, **_kwargs):
+    Path(sys.argv[2]).write_text('entered', encoding='utf-8')
+    time.sleep(60)
+agent_jobs.advance = block_advance
+agent_jobs.execute_agent_job(sys.argv[1], Session)
+"""
+    env = os.environ.copy()
+    worker = subprocess.Popen(
+        [sys.executable, "-c", worker_code, run_id, str(marker)],
+        cwd=Path(__file__).resolve().parents[1],
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not marker.exists():
+            if worker.poll() is not None:
+                pytest.fail(f"worker exited before acquiring the job lease: {worker.stderr.read()}")
+            time.sleep(0.05)
+        assert marker.exists(), "worker did not enter DAG advancement after claiming its lease"
+        worker.kill()
+        worker.wait(timeout=5)
+    finally:
+        if worker.poll() is None:
+            worker.kill()
+            worker.wait(timeout=5)
+
+    # The worker process is gone. Expire its lease to exercise the restart path
+    # without waiting for the production 90-second lease duration.
+    with main.Session() as db:
+        job = db.get(AgentRunJobRecord, run_id)
+        run = db.get(DepartmentRun, run_id)
+        assert job.status == "running"
+        job.lease_expires_at = time.time() - 1
+        job.updated_at = time.time() - 2
+        run.status = "running"
+        db.commit()
+
+    recovered = False
+    deadline = time.monotonic() + 12
+    with TestClient(main.app) as client:
+        while time.monotonic() < deadline:
+            detail = client.get(f"/api/v1/departments/runs/{run_id}").json()
+            if detail["status"] in {"completed", "halted"}:
+                recovered = True
+                break
+            time.sleep(0.1)
+
+    assert recovered, "recovery worker did not claim the expired PostgreSQL lease"
+    assert detail["status"] == "completed", detail
+    assert detail["agent_job"]["status"] == "completed"
+    assert detail["agent_job"]["attempts"] == 2
+    assert [node["status"] for node in detail["nodes"]] == ["passed"] * 4
+
+
+def test_provider_call_process_kill_escalates_without_retry(monkeypatch, tmp_path):
+    """An uncheckpointed provider reservation must not be repeated after a kill."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    execute = agents.execute_agent_job
+    monkeypatch.setattr(agents, "execute_agent_job", lambda *_args, **_kwargs: False)
+    with TestClient(main.app) as client:
+        response = client.post("/api/v1/departments/runs", json={
+            "blueprint_id": "research-paper-to-mml",
+            "router_mode": "openai_compat",
+            "max_provider_calls_per_run": 2,
+            "source_text": "A pinned test source paragraph for provider recovery.",
+        })
+        assert response.status_code == 201, response.text
+        run_id = response.json()["id"]
+
+    monkeypatch.setattr(agents, "execute_agent_job", execute)
+    marker = tmp_path / "provider-call-reserved"
+    worker_code = """
+import sys, time
+from pathlib import Path
+from uuid import uuid4
+from app.db.session import Session
+from app.db.models import DepartmentRun, PlatformContractRecord, ProviderCallAttemptRecord, WorkNodeRecord
+from app.services import agent_jobs
+def block_after_provider_reservation(run_id, **_kwargs):
+    with Session() as db:
+        run = db.get(DepartmentRun, run_id)
+        extract = db.get(WorkNodeRecord, f'{run_id}:extract')
+        contract = db.query(PlatformContractRecord).filter_by(
+            run_id=run_id, contract_type='AgentProviderBudget'
+        ).one()
+        extract.status = 'verifying'
+        db.add(ProviderCallAttemptRecord(
+            id=str(uuid4()), run_id=run_id,
+            budget_contract_sha256=contract.sha256, attempt_index=1,
+        ))
+        db.commit()
+    Path(sys.argv[2]).write_text('reserved', encoding='utf-8')
+    time.sleep(60)
+agent_jobs.advance = block_after_provider_reservation
+agent_jobs.execute_agent_job(sys.argv[1], Session)
+"""
+    worker = subprocess.Popen(
+        [sys.executable, "-c", worker_code, run_id, str(marker)],
+        cwd=Path(__file__).resolve().parents[1],
+        env=os.environ.copy(),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not marker.exists():
+            if worker.poll() is not None:
+                pytest.fail(f"worker exited before reserving provider call: {worker.stderr.read()}")
+            time.sleep(0.05)
+        assert marker.exists(), "worker did not persist its provider attempt reservation"
+        worker.kill()
+        worker.wait(timeout=5)
+    finally:
+        if worker.poll() is None:
+            worker.kill()
+            worker.wait(timeout=5)
+
+    with main.Session() as db:
+        job = db.get(AgentRunJobRecord, run_id)
+        run = db.get(DepartmentRun, run_id)
+        job.lease_expires_at = time.time() - 1
+        job.updated_at = time.time() - 2
+        run.status = "running"
+        db.commit()
+
+    recovered = False
+    deadline = time.monotonic() + 12
+    with TestClient(main.app) as client:
+        while time.monotonic() < deadline:
+            detail = client.get(f"/api/v1/departments/runs/{run_id}").json()
+            if detail["status"] in {"completed", "halted"}:
+                recovered = True
+                break
+            time.sleep(0.1)
+
+    assert recovered, "recovery worker did not inspect the interrupted provider attempt"
+    assert detail["status"] == "halted"
+    assert detail["agent_job"]["status"] == "completed"
+    assert detail["nodes"][1]["status"] == "escalated"
+    assert any(event.get("event_type") == "provider_call_recovery_escalated" for event in detail["events"])
+    with main.Session() as db:
+        attempts = list(db.query(ProviderCallAttemptRecord).filter_by(run_id=run_id))
+        results = list(db.query(ProviderCallResultRecord).filter_by(run_id=run_id))
+    assert len(attempts) == 1
+    assert results == []
+
+
+def test_global_postgres_gate_limits_concurrent_worker_processes(monkeypatch, tmp_path):
+    """Two API processes cannot exceed the global PostgreSQL worker limit."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    execute = agents.execute_agent_job
+    monkeypatch.setattr(agents, "execute_agent_job", lambda *_args, **_kwargs: False)
+    with TestClient(main.app) as client:
+        _ensure_signal(main.Session)
+        run_ids = []
+        for _ in range(2):
+            response = client.post("/api/v1/departments/runs", json={
+                "blueprint_id": "2027-watchlist-audit",
+            })
+            assert response.status_code == 201, response.text
+            run_ids.append(response.json()["id"])
+
+    monkeypatch.setattr(agents, "execute_agent_job", execute)
+    marker = tmp_path / "global-worker-entered-advance"
+    worker_code = """
+import sys, time
+from pathlib import Path
+from app.db.session import Session
+from app.services import agent_jobs
+def block_advance(*_args, **_kwargs):
+    Path(sys.argv[2]).write_text('entered', encoding='utf-8')
+    time.sleep(60)
+agent_jobs.advance = block_advance
+agent_jobs.execute_agent_job(sys.argv[1], Session)
+"""
+    first = subprocess.Popen(
+        [sys.executable, "-c", worker_code, run_ids[0], str(marker)],
+        cwd=Path(__file__).resolve().parents[1],
+        env=os.environ.copy(),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not marker.exists():
+            if first.poll() is not None:
+                pytest.fail(f"first worker failed before entering its job: {first.stderr.read()}")
+            time.sleep(0.05)
+        assert marker.exists(), "first worker did not acquire the global PostgreSQL gate"
+
+        result_file = tmp_path / "second-worker-result"
+        second_code = """
+import sys
+from pathlib import Path
+from app.db.session import Session
+from app.services.agent_jobs import execute_agent_job
+claimed = execute_agent_job(sys.argv[1], Session)
+Path(sys.argv[2]).write_text(str(claimed), encoding='utf-8')
+"""
+        second = subprocess.run(
+            [sys.executable, "-c", second_code, run_ids[1], str(result_file)],
+            cwd=Path(__file__).resolve().parents[1],
+            env=os.environ.copy(),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        assert second.returncode == 0, second.stderr
+        assert result_file.read_text(encoding="utf-8") == "False"
+        with main.Session() as db:
+            second_job = db.get(AgentRunJobRecord, run_ids[1])
+            assert second_job.status == "queued"
+            assert second_job.attempts == 0
+        with TestClient(main.app) as client:
+            telemetry = client.get("/api/v1/departments/telemetry").json()
+            assert telemetry["agent_jobs_global_concurrency_limit"] == 1
+            assert telemetry["agent_jobs_global_concurrency_scope"] == "postgresql_database"
+    finally:
+        if first.poll() is None:
+            first.kill()
+            first.wait(timeout=5)
+
+    with main.Session() as db:
+        first_job = db.get(AgentRunJobRecord, run_ids[0])
+        first_job.lease_expires_at = time.time() - 1
+        first_job.updated_at = time.time() - 2
+        db.commit()
+
+    deadline = time.monotonic() + 15
+    with TestClient(main.app) as client:
+        while time.monotonic() < deadline:
+            details = [
+                client.get(f"/api/v1/departments/runs/{run_id}").json()
+                for run_id in run_ids
+            ]
+            if all(detail["status"] in {"completed", "halted"} for detail in details):
+                break
+            time.sleep(0.1)
+
+    assert [detail["status"] for detail in details] == ["completed", "completed"]
+    assert [detail["agent_job"]["attempts"] for detail in details] == [2, 1]
+
+
+def test_configured_postgres_capacity_allows_two_worker_processes(monkeypatch, tmp_path):
+    """Two workers may run at once when two shared coordinator slots are configured."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 2)
+
+    async def no_recovery(_session_factory):
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr(main, "recovery_worker", no_recovery)
+    execute = agents.execute_agent_job
+    monkeypatch.setattr(agents, "execute_agent_job", lambda *_args, **_kwargs: False)
+    with TestClient(main.app) as client:
+        _ensure_signal(main.Session)
+        run_ids = []
+        for _ in range(2):
+            response = client.post("/api/v1/departments/runs", json={
+                "blueprint_id": "2027-watchlist-audit",
+            })
+            assert response.status_code == 201, response.text
+            run_ids.append(response.json()["id"])
+        telemetry = client.get("/api/v1/departments/telemetry").json()
+        assert telemetry["agent_jobs_global_concurrency_limit"] == 2
+        assert telemetry["agent_jobs_queue_policy"] == "oldest_queued_first_then_run_id"
+
+    monkeypatch.setattr(agents, "execute_agent_job", execute)
+    release = tmp_path / "release-workers"
+    markers = [tmp_path / f"worker-{index}-entered" for index in range(2)]
+    worker_code = """
+import sys, time
+from pathlib import Path
+from app.db.session import Session
+from app.services import agent_jobs
+marker, release = Path(sys.argv[2]), Path(sys.argv[3])
+def block_advance(*_args, **_kwargs):
+    marker.write_text('entered', encoding='utf-8')
+    deadline = time.monotonic() + 12
+    while not release.exists() and time.monotonic() < deadline:
+        time.sleep(0.02)
+agent_jobs.advance = block_advance
+agent_jobs.execute_agent_job(sys.argv[1], Session)
+"""
+    worker_env = os.environ.copy()
+    worker_env["AGENTOS_GLOBAL_CONCURRENCY_LIMIT"] = "2"
+    workers = [
+        subprocess.Popen(
+            [sys.executable, "-c", worker_code, run_id, str(marker), str(release)],
+            cwd=Path(__file__).resolve().parents[1],
+            env=worker_env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        for run_id, marker in zip(run_ids, markers, strict=True)
+    ]
+    try:
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not all(marker.exists() for marker in markers):
+            for worker in workers:
+                if worker.poll() is not None:
+                    pytest.fail(f"worker exited before acquiring a coordinator slot: {worker.stderr.read()}")
+            time.sleep(0.05)
+        assert all(marker.exists() for marker in markers), "configured capacity did not admit both workers"
+    finally:
+        release.touch()
+        for worker in workers:
+            if worker.poll() is None:
+                worker.wait(timeout=8)
+            assert worker.returncode == 0, worker.stderr.read()
