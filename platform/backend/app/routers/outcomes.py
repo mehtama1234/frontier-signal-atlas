@@ -14,7 +14,7 @@ from ..db.models import DepartmentRun, WatchlistObservationRecord
 from ..db.session import Base, session
 from ..services.outcome_provenance import agent_verifier_origin_snapshot
 from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer
-from .decisions import DecisionRun, Label, Strict
+from .decisions import DecisionRun, Label, Strict, tenant_run
 
 router = APIRouter(prefix="/decisions/extraction/runs")
 
@@ -167,8 +167,18 @@ def _resolve_origin(db, run: DecisionRun, origin: OutcomeOrigin | None, tenant_i
 
 
 @router.get("/{run_id}/outcomes")
-def outcomes(run_id: str, db=Depends(session)):
-    if not db.get(DecisionRun, run_id):
+def outcomes_endpoint(
+    run_id: str,
+    reviewer: str = Depends(authenticated_reviewer),
+    db=Depends(session),
+):
+    return outcomes(run_id, db, atlas_principal_tenant(reviewer))
+
+
+def outcomes(run_id: str, db, tenant_id: str | None = None):
+    if tenant_id is not None:
+        tenant_run(db, run_id, tenant_id)
+    elif not db.get(DecisionRun, run_id):
         raise HTTPException(404, "Unknown comparison")
     rows = db.scalars(
         select(OutcomeRecord)
@@ -189,7 +199,7 @@ def observe_endpoint(run_id: str, body: Outcome, reviewer: str = Depends(authent
 
 
 def observe(run_id: str, body: Outcome, db, reviewer: str | None = None):
-    run = db.get(DecisionRun, run_id)
+    run = tenant_run(db, run_id, atlas_principal_tenant(reviewer)) if reviewer else db.get(DecisionRun, run_id)
     if not run:
         raise HTTPException(404, "Unknown comparison")
     if not run.review:

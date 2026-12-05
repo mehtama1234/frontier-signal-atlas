@@ -64,3 +64,40 @@ def test_team_traces_charge_for_failed_outputs(client):
         client.post(URL + "/runs", json={**body, "cases": rows[:2]}).status_code == 422
     )
     assert client.post(URL + "/runs", json={"origin": "team"}).status_code == 422
+
+
+def test_decision_runs_and_outcomes_are_tenant_scoped(client, monkeypatch):
+    from app.config import settings
+    from app.services import reviewer_auth
+
+    tenants = {
+        "tenant-a-reviewer": {
+            "tenant_id": "tenant-a", "token": "a" * 40,
+            "capabilities": ["api.mutate", "agent.run"],
+        },
+        "tenant-b-reviewer": {
+            "tenant_id": "tenant-b", "token": "b" * 40,
+            "capabilities": ["api.mutate", "agent.run"],
+        },
+    }
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(reviewer_auth, "_access_policy", lambda: (2, tenants))
+    client.app.dependency_overrides.pop(reviewer_auth.authenticated_reviewer, None)
+    header_a = {"Authorization": "Bearer " + "a" * 40}
+    header_b = {"Authorization": "Bearer " + "b" * 40}
+    created = client.post(URL + "/runs", json={}, headers=header_a)
+    assert created.status_code == 201, created.text
+    run = created.json()
+    assert run["id"]
+    assert client.get(URL + "/runs/" + run["id"], headers=header_a).status_code == 200
+
+    path = URL + "/runs/" + run["id"]
+    assert client.get(path, headers=header_b).status_code == 404
+    assert client.get(path + "/outcomes", headers=header_b).status_code == 404
+    assert client.post(path + "/review", json={**SIGN, "action": "hold"}, headers=header_b).status_code == 404
+    assert client.post(
+        "/api/v1/departments/runs",
+        json={"blueprint_id": "research-paper-to-mml", "decision_run_id": run["id"]},
+        headers=header_b,
+    ).status_code == 404
+    assert client.get(URL, headers=header_b).json()["history"] == []

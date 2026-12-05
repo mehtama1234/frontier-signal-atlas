@@ -512,7 +512,7 @@ def _emit_flywheel_alert(db, r, n, reason):
     )
     decision_run_id = link.get("decision_run_id") if link else None
     decision_run = db.get(DecisionRun, decision_run_id) if decision_run_id else None
-    if decision_run is None or not decision_run.review:
+    if decision_run is None or decision_run.tenant_id != r.tenant_id or not decision_run.review:
         decision_run_id = None
     alert = {
         "event_type": "flywheel_alert",

@@ -99,7 +99,7 @@ def launch(
     linked_decision = None
     if w.decision_run_id is not None:
         linked_decision = db.get(DecisionRun, w.decision_run_id)
-        if linked_decision is None:
+        if linked_decision is None or linked_decision.tenant_id != tenant_id:
             raise HTTPException(404, "Unknown linked DecisionRun")
         if not linked_decision.review:
             raise HTTPException(409, "A signed DecisionRun review is required before linking outcomes")

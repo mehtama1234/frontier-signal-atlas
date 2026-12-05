@@ -9,12 +9,12 @@ from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
-from sqlalchemy import JSON, select, update
+from sqlalchemy import JSON, String, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..db.session import Base, session
-from ..services.reviewer_auth import authenticated_reviewer
+from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer
 
 router = APIRouter(prefix="/decisions/extraction")
 Label = Annotated[
@@ -27,6 +27,7 @@ Action = Literal["pilot", "hold", "reject"]
 class DecisionRun(Base):
     __tablename__ = "extraction_decision_runs"
     id: Mapped[str] = mapped_column(primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String, nullable=False, default="legacy", index=True)
     created_at: Mapped[str]
     evidence: Mapped[dict] = mapped_column(JSON)
     review: Mapped[dict | None] = mapped_column(JSON(none_as_null=True), nullable=True)
@@ -368,6 +369,17 @@ def packet(run):
     )
 
 
+def tenant_run(db, run_id: str, tenant_id: str) -> DecisionRun:
+    run = db.scalar(
+        select(DecisionRun).where(
+            DecisionRun.id == run_id, DecisionRun.tenant_id == tenant_id
+        )
+    )
+    if run is None:
+        raise HTTPException(404, "Unknown comparison")
+    return run
+
+
 def _published_from_dir(directory: str, title: str):
     experiments = Path(os.environ.get("EXPERIMENTS_ROOT", Path(__file__).resolve().parents[3] / "experiments"))
     path = experiments / directory / "desk-replay.json"
@@ -388,47 +400,65 @@ def published_comparison():
     return None, None
 
 
-def _open_published_replay(info, data, db):
+def _open_published_replay(info, data, db, tenant_id="legacy"):
     if info is None:
         raise HTTPException(404, "No published comparison is installed.")
-    run_id = info["id"]
+    run_id = info["id"] if tenant_id == "legacy" else str(
+        uuid5(NAMESPACE_URL, f"signal-desk/published/{info['id']}/{tenant_id}")
+    )
     saved = db.get(DecisionRun, run_id)
     if saved:
+        if saved.tenant_id != tenant_id:
+            raise HTTPException(404, "Unknown comparison")
         return packet(saved)
     try:
-        return store_replay(Replay.model_validate_json(data), db, run_id)
+        return store_replay(Replay.model_validate_json(data), db, run_id, tenant_id)
     except IntegrityError:
         db.rollback()
         saved = db.get(DecisionRun, run_id)
         if saved is None:
             raise
+        if saved.tenant_id != tenant_id:
+            raise HTTPException(404, "Unknown comparison")
         return packet(saved)
 
 
 @router.post("/published")
-def open_published(db=Depends(session)):
+def open_published(
+    reviewer: str = Depends(authenticated_reviewer), db=Depends(session)
+):
     info, data = published_comparison()
-    return _open_published_replay(info, data, db)
+    return _open_published_replay(info, data, db, atlas_principal_tenant(reviewer))
 
 
 @router.post("/published-v4")
-def open_published_v4(db=Depends(session)):
+def open_published_v4(
+    reviewer: str = Depends(authenticated_reviewer), db=Depends(session)
+):
     info, data = _published_from_dir(
         "extraction-cascade-v4", "60-question verified cascade v4 comparison"
     )
-    return _open_published_replay(info, data, db)
+    return _open_published_replay(info, data, db, atlas_principal_tenant(reviewer))
 
 
 @router.get("")
-def desk(db=Depends(session)):
+def desk(reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     from .outcomes import OutcomeRecord, unresolved_reopening_ids
 
-    outcome_rows = db.scalars(select(OutcomeRecord)).all()
+    tenant_id = atlas_principal_tenant(reviewer)
+    runs = db.scalars(
+        select(DecisionRun)
+        .where(DecisionRun.tenant_id == tenant_id)
+        .order_by(DecisionRun.created_at.desc())
+    ).all()
+    run_ids = [run.id for run in runs]
+    outcome_rows = db.scalars(
+        select(OutcomeRecord).where(OutcomeRecord.run_id.in_(run_ids))
+    ).all() if run_ids else []
     by_run = {}
     for row in outcome_rows:
         by_run.setdefault(row.run_id, []).append(row)
     reopened = {run_id for run_id, rows in by_run.items() if unresolved_reopening_ids(rows)}
-    runs = db.scalars(select(DecisionRun).order_by(DecisionRun.created_at.desc())).all()
     return dict(
         claim=CLAIM,
         rules=RULES,
@@ -451,11 +481,15 @@ def desk(db=Depends(session)):
 
 
 @router.post("/runs", status_code=201)
-def replay(body: Replay, db=Depends(session)):
-    return store_replay(body, db, str(uuid4()))
+def replay(
+    body: Replay,
+    reviewer: str = Depends(authenticated_reviewer),
+    db=Depends(session),
+):
+    return store_replay(body, db, str(uuid4()), atlas_principal_tenant(reviewer))
 
 
-def store_replay(body, db, run_id):
+def store_replay(body, db, run_id, tenant_id="legacy"):
     rows = []
     for case in body.cases or example_cases():
         cheap = body.scope == "all" or case.kind == "single_source"
@@ -517,6 +551,7 @@ def store_replay(body, db, run_id):
         evidence["summary"]["eligible"] = False
     run = DecisionRun(
         id=run_id,
+        tenant_id=tenant_id,
         created_at=datetime.now(timezone.utc).isoformat(),
         evidence=evidence,
     )
@@ -526,10 +561,12 @@ def store_replay(body, db, run_id):
 
 
 @router.get("/runs/{id}")
-def get_run(id: str, db=Depends(session)):
-    run = db.get(DecisionRun, id)
-    if not run:
-        raise HTTPException(404, "Unknown comparison")
+def get_run(
+    id: str,
+    reviewer: str = Depends(authenticated_reviewer),
+    db=Depends(session),
+):
+    run = tenant_run(db, id, atlas_principal_tenant(reviewer))
     return packet(run)
 
 
@@ -550,9 +587,7 @@ def priced_review(run, inputs, db, reviewer: str | None):
 
 @router.post("/runs/{id}/cost-preview")
 def cost_preview(id: str, body: CostReview, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
-    run = db.get(DecisionRun,id)
-    if not run:
-        raise HTTPException(404, "Unknown comparison")
+    run = tenant_run(db, id, atlas_principal_tenant(reviewer))
     return priced_review(run, body, db, reviewer)
 
 
@@ -565,7 +600,7 @@ def review(id: str, body: Review, db, reviewer: str | None = None):
     authenticated = reviewer is not None
     if reviewer is None:
         reviewer = body.reviewer
-    run = db.get(DecisionRun, id)
+    run = tenant_run(db, id, atlas_principal_tenant(reviewer)) if authenticated else db.get(DecisionRun, id)
     if not run:
         raise HTTPException(404, "Unknown comparison")
     rows = run.evidence["rows"]
@@ -623,7 +658,7 @@ def review_receipt_endpoint(id: str, reviewer: str = Depends(authenticated_revie
 def review_receipt(id: str, db, reviewer: str | None = None):
     from .blind_review import _receipt
 
-    run = db.get(DecisionRun, id)
+    run = tenant_run(db, id, atlas_principal_tenant(reviewer)) if reviewer is not None else db.get(DecisionRun, id)
     if run is None:
         raise HTTPException(404, "Unknown comparison")
     if not run.review:

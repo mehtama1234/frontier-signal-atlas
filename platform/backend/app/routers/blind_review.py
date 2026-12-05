@@ -10,8 +10,8 @@ from sqlalchemy import ForeignKey, JSON, update
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..db.session import Base, session
-from ..services.reviewer_auth import authenticated_reviewer
-from .decisions import DecisionRun, Label, Strict, open_published_v4
+from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer
+from .decisions import DecisionRun, Label, Strict, open_published_v4, tenant_run
 
 router = APIRouter(prefix="/decisions/extraction")
 
@@ -55,6 +55,7 @@ def masked(s, db):
 
 @router.post("/runs/{run_id}/blind", status_code=201)
 def start_endpoint(run_id: str, body: Start, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    tenant_run(db, run_id, atlas_principal_tenant(reviewer))
     return _start(run_id, reviewer, db)
 
 
@@ -93,7 +94,7 @@ def start_cascade_v4(
     reviewer: str = Depends(authenticated_reviewer),
     db=Depends(session),
 ):
-    run = open_published_v4(db)
+    run = open_published_v4(reviewer=reviewer, db=db)
     view = _start(run["id"], reviewer, db)
     return {**view, "run_id": run["id"]}
 
@@ -102,6 +103,7 @@ def lookup(db, sid, reviewer: str):
     s = db.get(BlindSession, sid)
     if s is None or s.reviewer != reviewer:
         raise HTTPException(404, "Unknown review session")
+    tenant_run(db, s.run_id, atlas_principal_tenant(reviewer))
     return s
 
 
@@ -156,8 +158,8 @@ def receipt(sid: str, reviewer: str = Depends(authenticated_reviewer), db=Depend
 
 
 def _receipt(db, sid, reviewer: str | None = None):
-    s = db.get(BlindSession, sid)
-    if s is None or (reviewer is not None and s.reviewer != reviewer):
+    s = lookup(db, sid, reviewer) if reviewer is not None else db.get(BlindSession, sid)
+    if s is None:
         raise HTTPException(404, "Unknown review session")
     if s.cursor != len(s.items):
         raise HTTPException(409, "Complete the blinded session before revealing assignments.")
