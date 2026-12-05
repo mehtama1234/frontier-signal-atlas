@@ -13,6 +13,7 @@ from app.routers.local_kpis import (
     LocalKpiOutcomeRecord,
     LocalKpiOutcomeReviewInput,
     LocalKpiOutcomeReviewRecord,
+    LocalKpiReplanDecisionInput,
     LocalKpiRuleInput,
     LocalKpiRuleRecord,
     LocalKpiRuleReviewInput,
@@ -23,6 +24,7 @@ from app.routers.local_kpis import (
     evaluate_local_kpi_rule,
     list_local_kpis,
     review_local_kpi_outcome,
+    review_local_kpi_replan_decision,
     review_local_kpi_followup,
     review_local_kpi_rule,
     _classify_local_kpi_value,
@@ -358,6 +360,46 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             rationale="The later independently evaluated local measurement exceeds the same reviewed threshold.",
         ), reviewer="later-outcome-reviewer", db=db)
         assert replayed_later_review["reopening"] == reviewed_later["reopening"]
+        later_proposal = reviewed_later["follow_up_proposal"]
+        reviewed_later_proposal = review_local_kpi_followup(later_proposal["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_for_internal_followup",
+            rationale="The later breach warrants another bounded local follow-up proposal.",
+        ), reviewer="later-proposal-reviewer", db=db)
+        assert reviewed_later_proposal["review"]["decision"] == "accept_for_internal_followup"
+        blocked_replan_run = client.post(f"/api/v1/departments/local-kpi-followups/{later_proposal['id']}/runs")
+        assert blocked_replan_run.status_code == 409
+        replan_decision = review_local_kpi_replan_decision(later_proposal["id"], LocalKpiReplanDecisionInput(
+            decision="accept_replan",
+            comparison="The newer benchmark exceeds the same threshold after the earlier repeat result had resolved it.",
+            rationale="Proceed to an independently bounded AgentOS work plan for this reopened KPI outcome.",
+        ), reviewer="independent-replan-reviewer", db=db)
+        assert replan_decision["replan_allowed"] is True
+        assert replan_decision["execution_authorized"] is replan_decision["claims_allowed"] is False
+        assert review_local_kpi_replan_decision(later_proposal["id"], LocalKpiReplanDecisionInput(
+            decision="accept_replan",
+            comparison="The newer benchmark exceeds the same threshold after the earlier repeat result had resolved it.",
+            rationale="Proceed to an independently bounded AgentOS work plan for this reopened KPI outcome.",
+        ), reviewer="independent-replan-reviewer", db=db) == replan_decision
+        from app.services.agent_dag import _verified_local_kpi_followup_input
+        reopened_dag_input = _verified_local_kpi_followup_input(db, {
+            "tenant_id": "legacy", "proposal_ref": later_proposal["id"],
+            "proposal_sha256": later_proposal["sha256"],
+            "proposal_review_ref": f"{later_proposal['id']}:review",
+            "proposal_review_sha256": db.get(PlatformContractRecord, f"{later_proposal['id']}:review").sha256,
+            "replan_decision_ref": replan_decision["id"],
+            "replan_decision_sha256": local_kpis._canonical_digest(replan_decision),
+        }, "legacy")
+        assert reopened_dag_input["reopening_ref"] == replan_decision["reopening_ref"]
+        assert reopened_dag_input["replan_reviewer"] == "independent-replan-reviewer"
+        reopened_run_response = client.post(f"/api/v1/departments/local-kpi-followups/{later_proposal['id']}/runs")
+        assert reopened_run_response.status_code == 201, reopened_run_response.text
+        reopened_run = client.get(f"/api/v1/departments/runs/{reopened_run_response.json()['id']}").json()
+        reopened_event = next(item for item in reopened_run["events"] if item.get("event_type") == "agent_local_kpi_followup")
+        assert reopened_event["replan_decision_ref"] == replan_decision["id"]
+        reopened_work_plan = next(item["contract"] for item in reopened_run["platform_contracts"]
+                                  if item["contract_type"] == "AgentLocalKpiFollowupWorkPlan")
+        assert reopened_work_plan["replan_decision_ref"] == replan_decision["id"]
+        assert reopened_work_plan["reopening_ref"] == replan_decision["reopening_ref"]
         saved_reopening = db.get(PlatformContractRecord, reviewed_later["reopening"]["id"])
         tampered_reopening = {**saved_reopening.contract_json, "trigger_outcome_sha256": "e" * 64}
         db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == saved_reopening.id).values(
@@ -375,6 +417,8 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         listed_after_reopen = list_local_kpis(reviewer="outcome-reviewer", db=db)
         listed_resolved = next(row for row in listed_after_reopen["outcomes"] if row["id"] == repeated_evaluation["id"])
         assert listed_resolved["reopened_by"]["trigger_outcome_ref"] == later_outcome["id"]
+        listed_replan = next(row for row in listed_after_reopen["follow_up_proposals"] if row["id"] == later_proposal["id"])
+        assert listed_replan["replan_decision"]["decision"] == "accept_replan"
         assert len(listed_after_reopen["follow_up_proposals"]) == 3
 
         monkeypatch.setattr(local_kpis, "atlas_principal_tenant", lambda _actor: "other-tenant")

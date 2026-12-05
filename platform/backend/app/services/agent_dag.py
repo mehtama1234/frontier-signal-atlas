@@ -173,11 +173,17 @@ def _current_replan_context(db, prior: dict) -> dict:
 def _verified_local_kpi_followup_input(db, value: dict, tenant_id: str) -> dict:
     """Recheck the accepted proposal and all source digests for this tenant."""
     from ..db.models import PlatformContractRecord
-    from ..routers.local_kpis import LocalKpiRuleRecord, _verified_followup_outcome
+    from ..routers.local_kpis import (
+        LocalKpiRuleRecord, _verified_followup_outcome,
+        _verified_local_kpi_replan_decision,
+    )
 
-    if not isinstance(value, dict) or set(value) != {
+    base_fields = frozenset({
         "tenant_id", "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
-    } or value.get("tenant_id") != tenant_id:
+    })
+    replan_fields = frozenset({"replan_decision_ref", "replan_decision_sha256"})
+    value_fields = frozenset(value) if isinstance(value, dict) else frozenset()
+    if value_fields not in {base_fields, base_fields | replan_fields} or value.get("tenant_id") != tenant_id:
         raise ValueError("Local KPI follow-up input is missing or belongs to another tenant")
     proposal = db.get(PlatformContractRecord, value["proposal_ref"])
     review = db.get(PlatformContractRecord, value["proposal_review_ref"])
@@ -206,7 +212,7 @@ def _verified_local_kpi_followup_input(db, value: dict, tenant_id: str) -> dict:
         or review.contract_json.get("outcome_sha256") != outcome.outcome_sha256
     ):
         raise ValueError("The accepted follow-up review no longer matches its KPI breach")
-    return {
+    result = {
         "tenant_id": tenant_id,
         "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
         "proposal_review_ref": review.id, "proposal_review_sha256": review.sha256,
@@ -218,6 +224,29 @@ def _verified_local_kpi_followup_input(db, value: dict, tenant_id: str) -> dict:
         "outcome_evaluator": outcome.payload["evaluator"],
         "rule_author": rule.authored_by,
     }
+    if replan_fields <= value_fields:
+        decision_record = db.get(PlatformContractRecord, value["replan_decision_ref"])
+        if (
+            decision_record is None or decision_record.tenant_id != tenant_id
+            or decision_record.sha256 != value["replan_decision_sha256"]
+        ):
+            raise ValueError("The independent replan decision is missing or changed")
+        decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id)
+        if (
+            decision.get("decision") != "accept_replan" or not decision.get("replan_allowed")
+            or decision.get("proposal_ref") != proposal.id
+            or decision.get("proposal_sha256") != proposal.sha256
+        ):
+            raise ValueError("The reopening has no accepted independent replan decision")
+        result.update({
+            "replan_decision_ref": decision_record.id,
+            "replan_decision_sha256": decision_record.sha256,
+            "reopening_ref": decision["reopening_ref"],
+            "reopening_sha256": decision["reopening_sha256"],
+            "replan_reviewer": decision["reviewer_id"],
+            "replan_comparison": decision["comparison"],
+        })
+    return result
 
 
 def _current_local_kpi_followup_context(db, prior: dict) -> dict:
@@ -226,10 +255,13 @@ def _current_local_kpi_followup_context(db, prior: dict) -> dict:
         raise ValueError("AgentOS local KPI follow-up run is missing")
     context = _verified_local_kpi_followup_input(db, prior.get("_platform_input"), run.tenant_id)
     event_ref = next((item for item in (run.events or []) if item.get("event_type") == "agent_local_kpi_followup"), None)
-    if event_ref is None or any(event_ref.get(key) != context[key] for key in (
+    required_keys = [
         "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
         "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
-    )):
+    ]
+    if "replan_decision_ref" in context:
+        required_keys.extend(["replan_decision_ref", "replan_decision_sha256", "reopening_ref", "reopening_sha256"])
+    if event_ref is None or any(event_ref.get(key) != context[key] for key in required_keys):
         raise ValueError("Pinned local KPI follow-up inputs changed after the DAG was queued")
     return context
 
@@ -413,6 +445,13 @@ def produce(
             "measurement_authorized": False, "execution_authorized": False,
             "deployment_authorized": False, "claims_allowed": False,
         }
+        if "replan_decision_ref" in context:
+            work_plan.update({
+                "reopening_ref": context["reopening_ref"],
+                "reopening_sha256": context["reopening_sha256"],
+                "replan_decision_ref": context["replan_decision_ref"],
+                "replan_decision_sha256": context["replan_decision_sha256"],
+            })
         _validate_platform_contract(work_plan)
         return {**prior, "local_kpi_followup_work_plan": work_plan,
                 "local_kpi_followup_work_plan_sha256": _canonical_digest(work_plan)}
@@ -427,6 +466,7 @@ def produce(
             or any(work_plan.get(key) != context.get(key) for key in (
                 "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
                 "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
+                "reopening_ref", "reopening_sha256", "replan_decision_ref", "replan_decision_sha256",
             ))
             or work_plan.get("tenant_id") != context["tenant_id"]
             or work_plan.get("run_id") != prior.get("_agent_run_id")
