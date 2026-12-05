@@ -6,7 +6,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field, model_validator
-from sqlalchemy import JSON, ForeignKey, Index, String, event, select
+from sqlalchemy import JSON, ForeignKey, ForeignKeyConstraint, Index, String, event, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -31,6 +31,24 @@ class OutcomeRecord(Base):
     resolves_sample_id: Mapped[str | None] = mapped_column(String, nullable=True)
 
 
+class OutcomeEvidencePinRecord(Base):
+    __tablename__ = "extraction_outcome_evidence_pins"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    run_id: Mapped[str] = mapped_column(String, nullable=False)
+    opening_sample_id: Mapped[str] = mapped_column(String, nullable=False)
+    tenant_id: Mapped[str] = mapped_column(String, nullable=False)
+    created_at: Mapped[str]
+    payload: Mapped[dict] = mapped_column(JSON)
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["run_id", "opening_sample_id"],
+            ["extraction_outcome_observations.run_id", "extraction_outcome_observations.sample_id"],
+        ),
+        Index("ix_extraction_outcome_evidence_run_opening", "run_id", "opening_sample_id"),
+        Index("ix_extraction_outcome_evidence_tenant", "tenant_id"),
+    )
+
+
 Index(
     "uq_extraction_outcome_resolution_target",
     OutcomeRecord.run_id,
@@ -47,6 +65,16 @@ def _reject_outcome_update(_mapper, _connection, _target):
 @event.listens_for(OutcomeRecord, "before_delete")
 def _reject_outcome_delete(_mapper, _connection, _target):
     raise ValueError("DecisionOutcome records are append-only")
+
+
+@event.listens_for(OutcomeEvidencePinRecord, "before_update")
+def _reject_evidence_pin_update(_mapper, _connection, _target):
+    raise ValueError("Outcome evidence pins are append-only")
+
+
+@event.listens_for(OutcomeEvidencePinRecord, "before_delete")
+def _reject_evidence_pin_delete(_mapper, _connection, _target):
+    raise ValueError("Outcome evidence pins are append-only")
 
 
 class OutcomeOrigin(Strict):
@@ -78,6 +106,16 @@ class Outcome(Strict):
         if self.resolves_sample_id is not None and self.condition_observed:
             raise ValueError("A resolution cannot also assert that the reopening condition still holds.")
         return self
+
+
+class OutcomeEvidencePin(Strict):
+    evidence_id: UUID
+    source_reference: Label
+    source_revision: Label
+    locator: Label
+    excerpt: str = Field(min_length=1, max_length=20_000)
+    independent_source_attested: Literal[True]
+    independence_attestation: str = Field(min_length=10, max_length=2_000)
 
 
 def snapshot(row):
@@ -186,11 +224,116 @@ def outcomes(run_id: str, db, tenant_id: str | None = None):
         .order_by(OutcomeRecord.recorded_at.desc())
     ).all()
     unresolved = unresolved_reopening_ids(rows)
+    pin_query = select(OutcomeEvidencePinRecord).where(OutcomeEvidencePinRecord.run_id == run_id)
+    if tenant_id is not None:
+        pin_query = pin_query.where(OutcomeEvidencePinRecord.tenant_id == tenant_id)
+    evidence_pins = [dict(row.payload) for row in db.scalars(pin_query.order_by(OutcomeEvidencePinRecord.created_at))]
     return {
         "needs_review": bool(unresolved),
         "unresolved_sample_ids": sorted(unresolved),
         "observations": [snapshot(row) for row in rows],
+        "evidence_pins": evidence_pins,
     }
+
+
+@router.post("/{run_id}/outcomes/{sample_id}/evidence-pins", status_code=201)
+def pin_followup_evidence_endpoint(
+    run_id: str,
+    sample_id: str,
+    body: OutcomeEvidencePin,
+    reviewer: str = Depends(authenticated_reviewer),
+    db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    decision = tenant_run(db, run_id, tenant_id)
+    if not decision.review:
+        raise HTTPException(409, "A signed decision is required before pinning follow-up evidence")
+    opening = db.scalar(
+        select(OutcomeRecord)
+        .where(OutcomeRecord.run_id == run_id, OutcomeRecord.sample_id == sample_id)
+        .with_for_update()
+    )
+    rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == run_id)))
+    if opening is None or not opening.reopen or sample_id not in unresolved_reopening_ids(rows):
+        raise HTTPException(409, "Follow-up evidence can only be pinned to an unresolved reopening")
+    origin = opening.payload.get("origin_observation")
+    if not isinstance(origin, dict):
+        raise HTTPException(409, "The reopening has no pinned origin")
+    resolved_origin = _resolve_origin(
+        db,
+        decision,
+        OutcomeOrigin.model_validate({"kind": origin.get("kind"), "id": origin.get("id")}),
+        tenant_id,
+    )
+    if resolved_origin != origin:
+        raise HTTPException(409, "The reopening origin changed since it was recorded")
+    created_at = datetime.now(timezone.utc).isoformat()
+    decision_sha256 = hashlib.sha256(
+        json.dumps({"evidence": decision.evidence, "review": decision.review}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    opening_sha256 = hashlib.sha256(
+        json.dumps(snapshot(opening), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    excerpt_sha256 = hashlib.sha256(body.excerpt.encode("utf-8")).hexdigest()
+    payload = {
+        "contract_type": "OutcomeEvidencePin",
+        "contract_version": "1.3.0",
+        "id": f"atlas:outcome-evidence:{body.evidence_id}",
+        "created_at": created_at,
+        "producer": {
+            "system": "signal_desk",
+            "version": "1.0.0",
+            "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+            "revision": "worktree",
+        },
+        "decision_run_id": run_id,
+        "decision_snapshot_sha256": decision_sha256,
+        "opening_sample_id": sample_id,
+        "opening_sha256": opening_sha256,
+        "origin_observation": origin,
+        "source_reference": body.source_reference,
+        "source_revision": body.source_revision,
+        "locator": body.locator,
+        "excerpt_sha256": excerpt_sha256,
+        "independence_attestation": body.independence_attestation,
+        "independent_source_attested": True,
+        "submitted_by": reviewer,
+        "status": "awaiting_meaning_review",
+        "evidence_class": "operator_supplied",
+        "claims_allowed": False,
+        "human_review_required": True,
+    }
+    from ..services.agent_dag import _validate_platform_contract
+
+    _validate_platform_contract(payload)
+    existing = db.get(OutcomeEvidencePinRecord, payload["id"])
+    if existing is not None:
+        if existing.tenant_id != tenant_id:
+            raise HTTPException(404, "Unknown evidence pin")
+        retry_payload = {key: value for key, value in payload.items() if key != "created_at"}
+        saved_payload = {key: value for key, value in existing.payload.items() if key != "created_at"}
+        if saved_payload != retry_payload:
+            raise HTTPException(409, "This evidence pin identifier already refers to another source")
+        return dict(existing.payload)
+    db.add(OutcomeEvidencePinRecord(
+        id=payload["id"], run_id=run_id, opening_sample_id=sample_id,
+        tenant_id=tenant_id, created_at=created_at, payload=payload,
+    ))
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        saved = db.get(OutcomeEvidencePinRecord, payload["id"])
+        if saved is not None:
+            if saved.tenant_id != tenant_id:
+                raise HTTPException(404, "Unknown evidence pin") from exc
+            retry_payload = {key: value for key, value in payload.items() if key != "created_at"}
+            saved_payload = {key: value for key, value in saved.payload.items() if key != "created_at"}
+            if saved_payload == retry_payload:
+                return dict(saved.payload)
+            raise HTTPException(409, "This evidence pin identifier already refers to another source") from exc
+        raise HTTPException(409, "Evidence pin could not be appended; refresh and retry") from exc
+    return payload
 
 
 @router.post("/{run_id}/outcomes")
@@ -238,7 +381,11 @@ def observe(run_id: str, body: Outcome, db, reviewer: str | None = None):
     payload["recorded_by"] = reviewer or body.observer
     if body.resolves_sample_id is not None:
         target_id = str(body.resolves_sample_id)
-        target = db.get(OutcomeRecord, (run_id, target_id))
+        target = db.scalar(
+            select(OutcomeRecord)
+            .where(OutcomeRecord.run_id == run_id, OutcomeRecord.sample_id == target_id)
+            .with_for_update()
+        )
         if target is None or not target.reopen:
             raise HTTPException(422, "resolves_sample_id must identify a reopened outcome in this DecisionRun.")
         target_origin = target.payload.get("origin_observation")

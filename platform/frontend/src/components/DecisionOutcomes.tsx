@@ -18,7 +18,21 @@ type Observation = {
   resolution_evidence?: string | null;
   origin_observation?: { kind: string; id: string; sha256: string } | null;
 };
-type Audit = { needs_review: boolean; unresolved_sample_ids: string[]; observations: Observation[] };
+type OutcomeEvidencePin = {
+  id: string;
+  opening_sample_id: string;
+  source_reference: string;
+  source_revision: string;
+  locator: string;
+  excerpt_sha256: string;
+  independence_attestation: string;
+  independent_source_attested: boolean;
+  status: string;
+  evidence_class: string;
+  claims_allowed: false;
+  human_review_required: true;
+};
+type Audit = { needs_review: boolean; unresolved_sample_ids: string[]; observations: Observation[]; evidence_pins: OutcomeEvidencePin[] };
 
 export default function DecisionOutcomes({
   id,
@@ -38,6 +52,7 @@ export default function DecisionOutcomes({
   const [replanRuns, setReplanRuns] = useState<Record<string, string>>({});
   const submission = useRef<string | null>(null);
   const activeResolutions = useRef<Record<string, string>>({});
+  const activeEvidencePins = useRef<Record<string, string>>({});
   useEffect(() => {
     const c = new AbortController();
     request<Audit>(path, "GET", undefined, c.signal)
@@ -104,11 +119,57 @@ export default function DecisionOutcomes({
               Additional evidence needed · {o.additional_evidence_required}
             </p>
           )}
+          {audit?.evidence_pins.filter((pin) => pin.opening_sample_id === o.sample_id).map((pin) => (
+            <div key={pin.id} className="mono">
+              <p>Follow-up pin · awaiting Meaning Review · {pin.evidence_class}</p>
+              <p><code>{pin.source_reference}</code> · {pin.source_revision} · {pin.locator}</p>
+              <p>Excerpt SHA-256 · <code>{pin.excerpt_sha256}</code></p>
+              <p>Submitter attestation (not independently verified) · {pin.independence_attestation}</p>
+            </div>
+          ))}
           {o.resolves_sample_id && (
             <p>Resolves reopening · <code>{o.resolves_sample_id}</code> · {o.resolution_evidence}</p>
           )}
           {o.reopen && audit?.unresolved_sample_ids.includes(o.sample_id) && (
             <div>
+              <form onSubmit={async (ev) => {
+                ev.preventDefault();
+                if (busy) return;
+                setBusy(true);
+                setError("");
+                const form = ev.currentTarget;
+                const d = new FormData(form);
+                activeEvidencePins.current[o.sample_id] ??= crypto.randomUUID();
+                try {
+                  await request(`${path}/${encodeURIComponent(o.sample_id)}/evidence-pins`, "POST", {
+                    evidence_id: activeEvidencePins.current[o.sample_id],
+                    source_reference: d.get("evidence_source_reference"),
+                    source_revision: d.get("evidence_source_revision"),
+                    locator: d.get("evidence_locator"),
+                    excerpt: d.get("evidence_excerpt"),
+                    independent_source_attested: true,
+                    independence_attestation: d.get("independence_attestation"),
+                  });
+                  setAudit(await request<Audit>(path));
+                  delete activeEvidencePins.current[o.sample_id];
+                  form.reset();
+                } catch (e) {
+                  setError(String(e));
+                } finally {
+                  setBusy(false);
+                }
+              }}>
+                <fieldset disabled={busy}>
+                  <h3>Pin follow-up evidence</h3>
+                  <p>The excerpt is hashed and discarded. Independence is a submitter attestation and still needs Meaning Review.</p>
+                  <label>Source reference<input required name="evidence_source_reference" /></label>
+                  <label>Source revision<input required name="evidence_source_revision" /></label>
+                  <label>Page, section, or line locator<input required name="evidence_locator" /></label>
+                  <label>Exact excerpt to hash<textarea required name="evidence_excerpt" /></label>
+                  <label>Why is this source independent?<textarea required minLength={10} name="independence_attestation" /></label>
+                  <button className="primary">Pin evidence for review</button>
+                </fieldset>
+              </form>
               <p>Use the pinned reopening to create a local AgentOS checklist. It uses no provider, writes no external data, and waits for human review.</p>
               <button
                 type="button"

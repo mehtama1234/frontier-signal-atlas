@@ -185,6 +185,20 @@ def test_decision_desk(page: Page) -> None:
     page.get_by_role("heading", name="Reopen this decision").wait_for()
     page.get_by_text("Reopening condition met", exact=False).click()
     page.get_by_text("Additional evidence needed · Compare against an independent pinned source.").wait_for()
+    page.get_by_label("Source reference").fill("https://example.test/e2e-independent-follow-up")
+    page.get_by_label("Source revision").fill("synthetic-revision-1")
+    page.get_by_label("Page, section, or line locator").fill("section 2, line 4")
+    page.get_by_label("Exact excerpt to hash").fill("A synthetic independent excerpt for browser validation.")
+    page.get_by_label("Why is this source independent?").fill("Synthetic E2E source collected separately for this browser check.")
+    with page.expect_response(
+        lambda response: response.url.endswith("/evidence-pins")
+        and response.request.method == "POST"
+    ) as evidence_pin_response:
+        page.get_by_role("button", name="Pin evidence for review").click()
+    assert evidence_pin_response.value.status == 201, evidence_pin_response.value.text()
+    evidence_pin = evidence_pin_response.value.json()
+    assert evidence_pin["excerpt_sha256"] and "excerpt" not in evidence_pin
+    page.get_by_text("Follow-up pin · awaiting Meaning Review · operator_supplied").wait_for()
     with page.expect_response(
         lambda response: "/api/v1/departments/decisions/" in response.url
         and response.url.endswith("/replan")
