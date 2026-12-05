@@ -24,7 +24,7 @@ Bend 35 produced a durable five-sample `LocalBenchmarkRun`, but the repeat-outco
 - Studio browser E2E: all six surfaces passed with zero console, page, or HTTP errors.
 - Repository trend, signal, review, bet, generated site, and internal link validation passed; 103 HTML files validated.
 - YAML validation and `git diff --check`: passed.
-- Hosted CI: pending draft PR checks.
+- Hosted CI on PR #38: PostgreSQL recovery, Studio, and Playwright passed on both hosted runs.
 
 ## Next bend
 
