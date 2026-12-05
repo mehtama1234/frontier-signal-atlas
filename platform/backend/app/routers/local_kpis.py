@@ -29,6 +29,19 @@ from .agents import AgentPlanReviewDecisionRecord
 
 router = APIRouter(prefix="/operations/local-kpis")
 
+LOCAL_KPI_INTERPRETATION_POLICY_V1 = {
+    "policy_id": "local-fabric-plan-latency-interpretation",
+    "policy_version": "1.0.0",
+    "measurement_statistic": "five_sample_median_ms",
+    "on_track_boundary": "value <= target_max_ms",
+    "watch_boundary": "target_max_ms < value <= breach_above_ms",
+    "breach_boundary": "value > breach_above_ms",
+    "equality_rule": "threshold_equality_uses_lower_severity_class",
+    "invalid_measurement": "reject_missing_nonfinite_or_nonpositive_median",
+    "meaning_review_required": True,
+    "claims_allowed": False,
+}
+
 
 class LocalKpiRuleRecord(Base):
     __tablename__ = "local_kpi_rules"
@@ -155,6 +168,28 @@ def _canonical_digest(value: dict) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def _verified_kpi_interpretation(rule: dict) -> tuple[dict, str]:
+    policy = rule.get("interpretation_policy")
+    digest = rule.get("interpretation_policy_sha256")
+    if policy != LOCAL_KPI_INTERPRETATION_POLICY_V1 or digest != _canonical_digest(LOCAL_KPI_INTERPRETATION_POLICY_V1):
+        raise HTTPException(409, "Local KPI rule has missing or unsupported interpretation criteria")
+    return policy, digest
+
+
+def _classify_local_kpi_value(value: float, target: float, breach: float, policy: dict) -> str:
+    if not math.isfinite(value) or value <= 0:
+        raise HTTPException(409, "Benchmark median is not a finite positive measurement")
+    # The policy pins inclusive upper boundaries: equality remains in the
+    # lower-severity state, while only strict exceedance enters the next band.
+    if policy["on_track_boundary"] == "value <= target_max_ms" and value <= target:
+        return "on_track"
+    if policy["watch_boundary"] == "target_max_ms < value <= breach_above_ms" and value <= breach:
+        return "watch"
+    if policy["breach_boundary"] == "value > breach_above_ms" and value > breach:
+        return "breach"
+    raise HTTPException(409, "Local KPI interpretation criteria do not define this measurement")
+
+
 def _serialize_rule(rule: LocalKpiRuleRecord, review: LocalKpiRuleReviewRecord | None) -> dict:
     return {
         "id": rule.id, "tenant_id": rule.tenant_id, "authored_by": rule.authored_by,
@@ -276,6 +311,13 @@ def _verified_followup_outcome(db, proposal: PlatformContractRecord, tenant_id: 
         or rule_review.rule_sha256 != rule.rule_sha256
     ):
         raise HTTPException(409, "AgentOS follow-up proposal lost its accepted KPI rule link")
+    if rule.payload.get("contract_version") == "1.8.0":
+        policy, policy_sha256 = _verified_kpi_interpretation(rule.payload)
+        if (
+            outcome.payload.get("interpretation_policy_version") != policy["policy_version"]
+            or outcome.payload.get("interpretation_policy_sha256") != policy_sha256
+        ):
+            raise HTTPException(409, "AgentOS follow-up proposal lost its KPI interpretation policy link")
     benchmark, _ = _verified_local_benchmark(db, contract.get("benchmark_ref", ""), tenant_id)
     if benchmark.sha256 != contract.get("benchmark_sha256"):
         raise HTTPException(409, "AgentOS follow-up proposal lost its local benchmark link")
@@ -683,6 +725,8 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
     for rule in rules:
         if _canonical_digest(rule.payload) != rule.rule_sha256:
             raise HTTPException(500, f"Local KPI rule integrity check failed for {rule.id}")
+        if rule.payload.get("contract_version") == "1.8.0":
+            _verified_kpi_interpretation(rule.payload)
         review = rule_reviews.get(rule.id)
         if review and review.rule_sha256 != rule.rule_sha256:
             raise HTTPException(500, f"Local KPI rule review digest mismatch for {rule.id}")
@@ -819,7 +863,7 @@ def create_local_kpi_rule(body: LocalKpiRuleInput, reviewer: str = Depends(requi
     now = datetime.now(timezone.utc).isoformat()
     rule_id = f"local-kpi-rule:{uuid4().hex}"
     rule = {
-        "contract_type": "LocalKpiRule", "contract_version": "1.7.0",
+        "contract_type": "LocalKpiRule", "contract_version": "1.8.0",
         "id": rule_id, "created_at": now,
         "producer": {
             "system": "signal_desk", "version": "1.0.0",
@@ -835,6 +879,8 @@ def create_local_kpi_rule(body: LocalKpiRuleInput, reviewer: str = Depends(requi
         "direction": "lower_is_better",
         "target_max_ms": body.target_max_ms,
         "breach_above_ms": body.breach_above_ms,
+        "interpretation_policy": LOCAL_KPI_INTERPRETATION_POLICY_V1,
+        "interpretation_policy_sha256": _canonical_digest(LOCAL_KPI_INTERPRETATION_POLICY_V1),
         "rationale": body.rationale.strip(),
         "authored_by": reviewer,
         "created_at": now,
@@ -862,6 +908,8 @@ def review_local_kpi_rule(rule_id: str, body: LocalKpiRuleReviewInput, reviewer:
         raise HTTPException(403, "A different reviewer must approve the local KPI mapping")
     if _canonical_digest(rule.payload) != rule.rule_sha256:
         raise HTTPException(409, "Local KPI rule failed its stored digest check")
+    if rule.payload.get("contract_version") == "1.8.0":
+        _verified_kpi_interpretation(rule.payload)
     existing = db.scalar(select(LocalKpiRuleReviewRecord).where(
         LocalKpiRuleReviewRecord.rule_id == rule.id, LocalKpiRuleReviewRecord.tenant_id == tenant_id,
     ))
@@ -897,11 +945,21 @@ def evaluate_local_kpi_rule(rule_id: str, body: LocalKpiEvaluateInput, reviewer:
     ))
     if rule is None:
         raise HTTPException(404, "Unknown local KPI rule")
+    if _canonical_digest(rule.payload) != rule.rule_sha256:
+        raise HTTPException(409, "Local KPI rule failed its stored digest check")
     review = db.scalar(select(LocalKpiRuleReviewRecord).where(
         LocalKpiRuleReviewRecord.rule_id == rule.id, LocalKpiRuleReviewRecord.tenant_id == tenant_id,
     ))
-    if review is None or review.decision != "accept":
+    if review is None or review.decision != "accept" or review.rule_sha256 != rule.rule_sha256:
         raise HTTPException(409, "An independently accepted KPI mapping is required before evaluation")
+    policy_versioned = rule.payload.get("contract_version") == "1.8.0"
+    if policy_versioned:
+        interpretation_policy, interpretation_policy_sha256 = _verified_kpi_interpretation(rule.payload)
+    else:
+        # Preserve pre-1.8 rule behavior while new rule approvals adopt the
+        # explicit, digest-pinned criteria contract.
+        interpretation_policy = LOCAL_KPI_INTERPRETATION_POLICY_V1
+        interpretation_policy_sha256 = _canonical_digest(interpretation_policy)
     if reviewer == rule.authored_by:
         raise HTTPException(403, "The KPI rule author cannot run its evaluation")
     benchmark, contract = _verified_local_benchmark(db, body.benchmark_id, tenant_id)
@@ -927,15 +985,18 @@ def evaluate_local_kpi_rule(rule_id: str, body: LocalKpiEvaluateInput, reviewer:
         return _serialize_outcome(existing, saved_review)
 
     value = metric["median_ms"]
-    if not math.isfinite(value):
-        raise HTTPException(409, "Benchmark median is not a finite value")
     target = rule.payload["target_max_ms"]
     breach = rule.payload["breach_above_ms"]
-    state = "on_track" if value <= target else "watch" if value <= breach else "breach"
+    if policy_versioned:
+        state = _classify_local_kpi_value(value, target, breach, interpretation_policy)
+    else:
+        if not math.isfinite(value):
+            raise HTTPException(409, "Benchmark median is not a finite value")
+        state = "on_track" if value <= target else "watch" if value <= breach else "breach"
     now = datetime.now(timezone.utc).isoformat()
     outcome_id = f"local-kpi-outcome:{uuid4().hex}"
     payload = {
-        "contract_type": "LocalKpiEvaluation", "contract_version": "1.7.0",
+        "contract_type": "LocalKpiEvaluation", "contract_version": "1.8.0" if policy_versioned else "1.7.0",
         "id": outcome_id, "created_at": now,
         "producer": {
             "system": "signal_desk", "version": "1.0.0",
@@ -959,6 +1020,9 @@ def evaluate_local_kpi_rule(rule_id: str, body: LocalKpiEvaluateInput, reviewer:
         "execution_authorized": False, "deployment_authorized": False,
         "claims_allowed": False,
     }
+    if policy_versioned:
+        payload["interpretation_policy_version"] = interpretation_policy["policy_version"]
+        payload["interpretation_policy_sha256"] = interpretation_policy_sha256
     _validate_platform_contract(payload)
     outcome_sha256 = _canonical_digest(payload)
     row = LocalKpiOutcomeRecord(

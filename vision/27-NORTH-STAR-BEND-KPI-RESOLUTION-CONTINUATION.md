@@ -36,4 +36,4 @@ Hosted CI and real identity, model, provider, and hardware evidence remain unver
 
 ## Next bend
 
-Continue the long-term loop by making KPI interpretation itself auditable against versioned review criteria and by proving the complete close/continue path through the browser E2E flow. Then advance recovery, tenant safety, and the remaining AtlasOS/FabricOS/AgentOS end-state criteria one independently reviewable slice at a time.
+Make KPI interpretation itself auditable against versioned review criteria. Implemented in [Bend 28](28-NORTH-STAR-BEND-VERSIONED-KPI-INTERPRETATION.md). Continue to advance recovery, tenant safety, and the remaining AtlasOS/FabricOS/AgentOS end-state criteria one independently reviewable slice at a time.

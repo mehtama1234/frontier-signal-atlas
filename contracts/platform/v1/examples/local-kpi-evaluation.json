@@ -1,6 +1,6 @@
 {
   "contract_type": "LocalKpiEvaluation",
-  "contract_version": "1.7.0",
+  "contract_version": "1.8.0",
   "id": "local-kpi-outcome:example",
   "created_at": "2026-12-05T00:00:00Z",
   "producer": {
@@ -36,5 +36,7 @@
   "external_writes": 0,
   "execution_authorized": false,
   "deployment_authorized": false,
-  "claims_allowed": false
+  "claims_allowed": false,
+  "interpretation_policy_version": "1.0.0",
+  "interpretation_policy_sha256": "e3ba53aae9ad7f2c1e2917acdd005a485310f707edae7587b3a2b598eb53311a"
 }
