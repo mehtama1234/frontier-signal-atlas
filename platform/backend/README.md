@@ -1,0 +1,116 @@
+# Signal-Desk backend database migrations
+
+The API applies Alembic migrations at startup. Fresh databases are upgraded to
+the current revision before repository seed data is loaded. A database that has
+tables but no `alembic_version` is rejected at startup; the application does not
+guess whether an unknown schema is safe to upgrade.
+
+## Existing local database
+
+Back up the database first. From `platform/backend`, with `DATABASE_URL` set to
+the intended database, run:
+
+```sh
+python -m app.db.migrations stamp-existing
+```
+
+The command verifies that the existing table and column names match the frozen
+baseline, stamps revision `52064225bfd4`, then applies later migrations. It
+preserves existing rows. If verification fails, do not manually stamp; reconcile
+the schema or prepare a reviewed migration first.
+
+Released migrations refuse downgrades that would delete audit, review, or
+outcome history. Restore a verified database backup to roll back an application
+deployment.
+
+## Authoring migrations
+
+Add a new revision under `alembic/versions/`, inspect generated operations, and
+test both a fresh upgrade and an upgrade from the prior revision. Treat released
+revisions as immutable. SQLite is used for local/test operation; production
+PostgreSQL migration and backup/restore procedures still need deployment-lane
+validation.
+
+## GitHub CI event ingestion
+
+To enable signed CI observations, configure `GITHUB_WEBHOOK_SECRET` in the
+backend environment and set `GITHUB_WEBHOOK_REPOSITORY` to the exact
+`owner/name`. Configure a repository webhook for the `workflow_run` event at
+`/api/v1/atlas/webhooks/github/workflow-run`, with the same secret. The endpoint
+accepts only completed pull-request runs from that repository and associates
+them with a publication only when the PR URL, proposal snapshot, and published
+commit SHA match. Without the secret, the endpoint returns 503. Manual publisher
+reports remain labeled operator-reported and are not upgraded to verified CI.
+
+## AgentOS cancellation
+
+Set `AGENTOS_OPERATOR_TOKEN` to enable the bearer-authenticated
+`POST /api/v1/departments/runs/{id}/cancel` endpoint. Requests are persisted by
+revision `0003_agent_run_cancellation` and are idempotent. The worker observes
+them between DAG steps and before provider calls; a provider request already in
+flight is bounded by its request timeout. The shared token is an operator
+secret, not individual identity or role-based access control. Keep the API on a
+trusted network or behind authenticated ingress as described in
+`platform/SECURITY-OPERATIONS.md`.
+
+## Reviewer credentials
+
+All API mutations require a bearer credential by default, except signed GitHub
+workflow delivery and AgentOS cancellation, which use their own credentials.
+Configure `REVIEWER_TOKENS_JSON` as a JSON object mapping stable
+reviewer IDs to unique random tokens of at least 32 characters. The API stores
+the mapped ID in its review/audit record, not the token; body-supplied reviewer
+labels are ignored for attribution. Missing configuration fails closed. The
+`ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS` switch is only for isolated local
+demos and ephemeral E2E servers. The Studio shell accepts the token in memory
+and calls `GET /api/v1/reviewer/identity` to validate it; a page reload clears
+the token. External identity-provider integration is not included.
+
+Handled API responses include an `X-Request-ID`. Mutations and server errors emit
+structured `api_request` logs with the request ID, route, status, duration, and
+actor label; request bodies and credentials are excluded. Configure protected
+log collection and retention in the deployment environment.
+
+## Durable AgentOS execution
+
+Run launches persist a hash-checked execution context and queue row in
+`agent_run_jobs` before dispatch. A database lease elects one worker; each API
+process runs one active job and a recovery poller that reclaims queued jobs older
+than 2 seconds and running jobs after their 90-second lease expires. The response
+path still dispatches the job immediately, while the poller covers process loss. Job claim,
+completion, and recovery outcomes are recorded in the run event stream and the
+telemetry endpoint reports queued/running/failed jobs and lease age.
+
+On recovery, deterministic DAG steps resume from persisted node checkpoints.
+If an external provider call was reserved but its output was not checkpointed,
+AgentOS halts with a `provider_call_recovery_escalated` event instead of
+retrying a potentially completed call. Replay comparisons share the durable job
+context and are idempotent. Legacy running rows without a durable job are
+quarantined as halted because their original request context cannot be
+verified. The lease and queue live in the application database. PostgreSQL workers hold a lockable coordinator slot for the full job, enforcing
+a shared-database limit across API processes. Set
+`AGENTOS_GLOBAL_CONCURRENCY_LIMIT` to an integer from 1 to 64; it defaults to
+1. SQLite applies the same configured cap within one process. The queue selects
+the oldest queued job first and uses run ID for stable ties. Telemetry reports
+the limit, scope, and policy. Broker-backed dispatch, fair scheduling across
+tenants, and safe live limit reductions remain open. In-flight HTTP cancellation remains open. Job contexts
+contain the caller-supplied input needed to resume and follow the database's
+access and retention controls.
+
+## Passing a Fabric call ceiling into AgentOS
+
+`POST /api/v1/fabric/plan` can take an explicit `agent_os_budget_policy` for
+`research-paper-to-mml`, an external router mode, a provider-call ceiling
+from one through four, and a per-request timeout from one through ten seconds.
+Both values are explicit operator policy. Pass the response's `agent_os_budget` object as
+`fabric_agent_budget` to `POST /api/v1/departments/runs`. AgentOS verifies the
+versioned contract, its digest, the embedded plan-request digest, workflow,
+router mode, and ceiling before saving its own enforced `AgentProviderBudget`.
+The ceiling is operator policy attached to the Fabric request; simulated
+throughput and latency do not determine it. Configure the same
+`FABRIC_AGENT_BUDGET_HMAC_SECRET` (at least 32 random bytes) in Fabric and AgentOS: the offer includes an
+HMAC-SHA256 signature over its canonical digest, and AgentOS rejects unsigned,
+modified, or unverifiable offers. This authenticates possession of the shared
+deployment secret; it does not identify an individual operator. AgentOS enforces the provider-call ceiling
+and applies the per-request HTTP timeout; provider tokens, aggregate run time,
+and spend remain unbounded. This timeout is not a Fabric latency SLA.

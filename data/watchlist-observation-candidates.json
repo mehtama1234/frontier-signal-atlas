@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "policy": {
+    "promotion": "Candidates do not change canonical watchlist truth status; a human must review and merge any data change.",
+    "raw_evidence": "Evidence text and operator notes remain in the database; only SHA-256 digests are exported.",
+    "attribution": "Evaluator labels are operator-supplied and are not authenticated identity."
+  },
+  "entries": [
+    {
+      "observation_id": "obs-f3ccddd426f64cedbc62f44c8835c362",
+      "signal_id": "NORTH-STAR-SYNTHETIC-SIGNAL",
+      "proposed_status": "confirmed",
+      "observed_value": 1.0,
+      "unit": "sha256-change-check",
+      "source_url": "https://example.test/north-star-synthetic",
+      "evidence_sha256": "db9938d18c6d3197b0c8da84f016409de93f327bca84518c1e74c26d5d9e7a82",
+      "evaluator": "ci-reviewer",
+      "recorded_at": "2026-12-04T07:37:27.327065+00:00",
+      "review_status": "candidate_for_human_review",
+      "evidence_class": "synthetic",
+      "meaning_review_link": {
+        "review_id": "rev-867f1efe1d04",
+        "source_sha256": "07b0bc88c94e080d86f3294b85b9716708e48f5896c521d208847777ad60637a",
+        "decision": "accept",
+        "review_status": "accepted_after_meaning_review",
+        "claims_allowed": true,
+        "reviewed_at": "2026-12-04T07:37:26.356140"
+      },
+      "agentos_run_link": {
+        "agent_run_id": "6b30a0cf-eed3-48fe-8e49-4277a4d4db91",
+        "agent_replay_run_id": "6b261f43-29e0-4b9c-89f7-7a11d88ae4e2",
+        "execution_plan_sha256": "5952461904105292c3379e36bbce66b81d09a2a4f4faae5e6eb82e6e0ddf15d8",
+        "decision_receipt_sha256": "b29c00e2b9a7a876cf0af8a1311053b9a6d6526e1a81469101eabdb772908f99",
+        "replay_input_sha256": "8aadcf672f503cebc99f095b017c9f54122e72664607915a61ebd69667403b73",
+        "replay_comparison_sha256": "70de775cdca42d70a6c31054214e8086f64d24dc75604a715609ed9b72ae09ca"
+      }
+    }
+  ]
+}

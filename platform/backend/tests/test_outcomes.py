@@ -1,11 +1,15 @@
 from uuid import uuid4
 
+import pytest
+
+from app.routers.outcomes import OutcomeRecord
 from test_decisions import URL, SIGN
 
 
 def test_signed_sample_reopens_without_overwriting_review(client):
     run = client.post(URL + "/runs", json={}).json()
     path = URL + "/runs/" + run["id"]
+    origin_case_id = client.get(path).json()["evidence"]["rows"][0]["id"]
     sample = dict(
         sample_id=str(uuid4()),
         environment="shadow",
@@ -13,6 +17,7 @@ def test_signed_sample_reopens_without_overwriting_review(client):
         observer="Reviewer",
         audited=10,
         unsupported=1,
+        origin_observation={"kind": "decision_case", "id": origin_case_id},
         note="One inaccurate claim",
     )
     assert client.post(path + "/outcomes", json=sample).status_code == 409
@@ -22,7 +27,11 @@ def test_signed_sample_reopens_without_overwriting_review(client):
     assert not client.post(path + "/outcomes", json=sample).json()["reopen"]
     assert client.post(path + "/outcomes", json=sample).status_code == 200
     assert (
-        client.post(path + "/outcomes", json={**sample, "unsupported": 2}).status_code
+        client.post(path + "/outcomes", json={
+            **sample,
+            "unsupported": 2,
+            "additional_evidence_required": "Re-audit the pinned output against the source span.",
+        }).status_code
         == 409
     )
     assert (
@@ -36,13 +45,29 @@ def test_signed_sample_reopens_without_overwriting_review(client):
         == 422
     )
     assert client.post(
-        path + "/outcomes", json={**sample, "sample_id": str(uuid4()), "unsupported": 2}
+        path + "/outcomes", json={
+            **sample,
+            "sample_id": str(uuid4()),
+            "unsupported": 2,
+            "additional_evidence_required": "Re-audit the pinned output against the source span.",
+        }
     ).json()["reopen"]
     state = client.get(path + "/outcomes").json()
     assert state["needs_review"] and len(state["observations"]) == 2
+    reopened = next(row for row in state["observations"] if row["reopen"])
+    assert reopened["origin_observation"]["kind"] == "decision_case"
+    assert reopened["origin_observation"]["id"] == origin_case_id
+    assert len(reopened["origin_observation"]["sha256"]) == 64
+    assert reopened["additional_evidence_required"] == "Re-audit the pinned output against the source span."
     assert client.get(path).json()["review"] == signed
 
     assert client.get(URL).json()["history"][0]["status"] == "reopen for review"
+
+    with client.sessions() as db:
+        record = db.get(OutcomeRecord, (run["id"], sample["sample_id"]))
+        record.payload = {**record.payload, "note": "Attempted overwrite"}
+        with pytest.raises(ValueError, match="append-only"):
+            db.flush()
 
 
 def test_source_line_verification(client):

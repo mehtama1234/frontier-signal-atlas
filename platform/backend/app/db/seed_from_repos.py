@@ -198,6 +198,8 @@ def seed_all(db, repos_root: Path):
 
 
 if __name__ == "__main__":
-    Base.metadata.create_all(engine)
+    from .migrations import upgrade_database
+
+    upgrade_database(engine)
     with Session() as db:
         seed_all(db, ROOT)

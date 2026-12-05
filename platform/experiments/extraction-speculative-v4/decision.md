@@ -2,6 +2,24 @@
 
 > **Simulation Disclaimer**: All metrics below are from a **deterministic simulation calibrated to `v3` `P0/free` measurements** (`simulate_speculative.py`). They are **NOT** hardware GGUF execution measurements (`llama-speculative` and GGUF weights are absent in this VM). Use `run_speculative_llama.sh` on local GGUF hardware to validate empirically.
 
+## Reproducible physical run
+
+`measure_hardware.py` runs matched `llama-cli` and `llama-speculative` commands with alternating order, warmups, repeated trials, timeouts, raw stdout/stderr retention, and per-artifact SHA-256 hashes. It writes `manifest.json`, `measurements.json`, and `artifact-index.json` under a caller-selected output directory. The index hashes the manifest, measurements, and raw logs. Supply the exact GGUF files, prompt, llama.cpp binaries, generation settings, and (for a basic acceptance gate) an expected output fragment. The manifest includes the repository revision and clean-worktree status, measurement-script hash, binary versions and hashes, model and prompt hashes, host/CPU/GPU inventory when discoverable, all command arguments, run failures, and elapsed-time variance.
+
+Example on the measurement host:
+
+```bash
+python measure_hardware.py \
+  --target-gguf ./models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf \
+  --draft-gguf ./models/qwen2.5-0.5b-instruct-q4_k_m.gguf \
+  --prompt-file ./workloads/extraction-prompt.txt \
+  --expected-output S2 \
+  --host-kind physical \
+  --output-dir ./runs/$(date -u +%Y%m%dT%H%M%SZ)
+```
+
+`--host-kind` defaults to `unknown`; setting `physical` is an operator attestation, not a hardware-detection result. Hardware evidence is emitted only when that attestation accompanies a clean Git worktree with a pinned revision; dirty or unavailable source state remains `unknown`. A virtual runner therefore cannot silently emit hardware evidence. The expected-output check is only a literal substring smoke gate; it does not replace blinded, corpus-level quality evaluation. These tools have not produced a physical hardware result in this workspace.
+
 ## 1. Calibrated `v3` `P0/free` Baselines (n=60 calls/model)
 
 | Model | Mean Prompt Tokens | Mean Output Tokens | Mean CPU (s) | Mean Elapsed (s) | Calibrated TPOT (ms) | Calibrated Prefill (ms/tok) |

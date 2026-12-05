@@ -35,7 +35,7 @@ From `platform`, run `make dev` (or `docker compose up --build`). The stack incl
 
 ## Verification
 
-Run `pytest -v` under `backend` and `npm run build` under `frontend`. Each integration test uses its own temporary SQLite database. The Atlas checkout supplies the minimum real-data fixture. SALP adds the 2027 watchlist and audited claims.
+Run `pytest -v` under `backend` and `npm run build` under `frontend`. Each integration test uses its own temporary SQLite database. To run the clean-checkout synthetic Atlas → Fabric → AgentOS → site proposal flow, use `make north-star-e2e` from `platform`; it creates a Git-pinned synthetic source, records a test reviewer event, and validates both proposal artifacts in disposable worktrees without pushing or merging a PR. `make test` includes this integration test.
 
 ## Model and runtime scope
 

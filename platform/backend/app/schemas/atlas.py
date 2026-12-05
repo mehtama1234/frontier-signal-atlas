@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field, HttpUrl
@@ -16,6 +17,28 @@ class WatchlistEvaluate(BaseModel):
     evaluator: str = Field(min_length=1, max_length=200)
     source_url: HttpUrl
     notes: str | None = None
+    agent_run_id: str | None = Field(default=None, min_length=1, max_length=100)
+    agent_replay_run_id: str | None = Field(default=None, min_length=1, max_length=100)
+    meaning_review_id: str | None = Field(default=None, min_length=1, max_length=100)
+
+
+class WatchlistProposalRequest(BaseModel):
+    observation_ids: list[str] = Field(min_length=1, max_length=200)
+    idempotency_key: str | None = Field(default=None, max_length=200)
+
+
+class PublicationDeliveryEventInput(BaseModel):
+    report_key: str = Field(min_length=1, max_length=200)
+    snapshot_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    base_revision: str = Field(pattern=r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
+    status: Literal["validated", "published", "failed"]
+    branch: str = Field(min_length=1, max_length=255)
+    commit: str | None = Field(default=None, pattern=r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
+    changed_paths: list[str] = Field(default_factory=list, max_length=500)
+    artifact_sha256: dict[str, str] = Field(default_factory=dict, max_length=500)
+    pull_request_url: HttpUrl | None = None
+    ci_status: Literal["not_observed", "pending", "success", "failure"] = "not_observed"
+    ci_observed_at: datetime | None = None
 
 
 class MeaningReviewInput(BaseModel):

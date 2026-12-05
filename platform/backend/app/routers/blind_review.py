@@ -4,12 +4,13 @@ from datetime import datetime, timezone
 from typing import Literal
 from uuid import uuid4
 
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field
 from sqlalchemy import ForeignKey, JSON, update
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..db.session import Base, session
+from ..services.reviewer_auth import authenticated_reviewer
 from .decisions import DecisionRun, Label, Strict, open_published_v4
 
 router = APIRouter(prefix="/decisions/extraction")
@@ -53,7 +54,16 @@ def masked(s, db):
 
 
 @router.post("/runs/{run_id}/blind", status_code=201)
-def start(run_id: str, body: Start, db=Depends(session)):
+def start_endpoint(run_id: str, body: Start, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    return _start(run_id, reviewer, db)
+
+
+def start(run_id: str, body: Start, db):
+    """Internal fixture/helper API; public HTTP calls use start_endpoint's identity."""
+    return _start(run_id, body.reviewer, db)
+
+
+def _start(run_id: str, reviewer: str, db):
     run = db.get(DecisionRun, run_id)
     if run is None:
         raise HTTPException(404, "Unknown comparison")
@@ -70,7 +80,7 @@ def start(run_id: str, body: Start, db=Depends(session)):
             items.append(dict(index=i, policy=("baseline","candidate")[(j+offset)%2],
                               token=secrets.token_urlsafe(16)))
     rng.shuffle(items)
-    s = BlindSession(id=str(uuid4()), run_id=run_id, reviewer=body.reviewer,
+    s = BlindSession(id=str(uuid4()), run_id=run_id, reviewer=reviewer,
                      items=items, answers=[], cursor=0)
     db.add(s)
     db.commit()
@@ -79,30 +89,39 @@ def start(run_id: str, body: Start, db=Depends(session)):
 
 @router.post("/blind/cascade-v4", status_code=201)
 def start_cascade_v4(
-    body: Start | None = Body(default=None),
+    body: Start,
+    reviewer: str = Depends(authenticated_reviewer),
     db=Depends(session),
 ):
     run = open_published_v4(db)
-    effective_body = body if body is not None else Start(reviewer="Human reviewer")
-    view = start(run["id"], effective_body, db)
+    view = _start(run["id"], reviewer, db)
     return {**view, "run_id": run["id"]}
 
 
-def lookup(db, sid):
+def lookup(db, sid, reviewer: str):
     s = db.get(BlindSession, sid)
-    if s is None:
+    if s is None or s.reviewer != reviewer:
         raise HTTPException(404, "Unknown review session")
     return s
 
 
 @router.get("/blind/{sid}")
-def resume(sid: str, db=Depends(session)):
-    return masked(lookup(db,sid), db)
+def resume(sid: str, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    return masked(lookup(db,sid,reviewer), db)
 
 
 @router.post("/blind/{sid}")
-def record(sid: str, body: Judgment, db=Depends(session)):
-    s = lookup(db,sid)
+def record_endpoint(sid: str, body: Judgment, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    return record(sid, body, db, reviewer)
+
+
+def record(sid: str, body: Judgment, db, reviewer: str | None = None):
+    if reviewer is None:
+        stored = db.get(BlindSession, sid)
+        if stored is None:
+            raise HTTPException(404, "Unknown review session")
+        reviewer = stored.reviewer
+    s = lookup(db,sid,reviewer)
     entry = body.model_dump()
     for previous in s.answers:
         if previous["item"] == body.item:
@@ -128,12 +147,18 @@ def record(sid: str, body: Judgment, db=Depends(session)):
         db.rollback()
         raise HTTPException(409, "Review advanced concurrently. Reload this item.")
     db.commit()
-    return masked(lookup(db,sid),db)
+    return masked(lookup(db,sid,reviewer),db)
 
 
 @router.get("/blind/{sid}/receipt")
-def receipt(sid: str, db=Depends(session)):
-    s = lookup(db,sid)
+def receipt(sid: str, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    return _receipt(db, sid, reviewer)
+
+
+def _receipt(db, sid, reviewer: str | None = None):
+    s = db.get(BlindSession, sid)
+    if s is None or (reviewer is not None and s.reviewer != reviewer):
+        raise HTTPException(404, "Unknown review session")
     if s.cursor != len(s.items):
         raise HTTPException(409, "Complete the blinded session before revealing assignments.")
     rows = db.get(DecisionRun,s.run_id).evidence["rows"]

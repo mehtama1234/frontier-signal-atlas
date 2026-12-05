@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+import time
 from typing import Any, Callable
 
 import httpx
@@ -67,6 +68,10 @@ class ProviderCallBudgetExceeded(RuntimeError):
     def __init__(self, message: str, *, provider_calls: int = 0) -> None:
         super().__init__(message)
         self.provider_calls = provider_calls
+
+
+class ProviderCallAuditError(RuntimeError):
+    """Raised when provider-call provenance cannot be recorded."""
 
 
 def content_tokens(text: str) -> set[str]:
@@ -221,6 +226,8 @@ class ModelRouter:
             return str(text).strip() or None
         except ProviderCallBudgetExceeded:
             raise
+        except ProviderCallAuditError:
+            raise
         except Exception:
             return None
 
@@ -259,6 +266,8 @@ class ModelRouter:
             text = msg.get("content") or choices[0].get("text") or ""
             return str(text).strip() or None
         except ProviderCallBudgetExceeded:
+            raise
+        except ProviderCallAuditError:
             raise
         except Exception:
             return None
@@ -313,6 +322,7 @@ class ModelRouter:
         http_post: Callable[..., Any] | None = None,
         max_provider_calls: int = MAX_PROVIDER_CALLS_PER_EXTRACTION,
         before_provider_call: Callable[[], None] | None = None,
+        after_provider_call: Callable[[float, str], None] | None = None,
     ) -> dict[str, Any]:
         if mode not in SUPPORTED_MODES:
             raise ValueError(f"Unsupported router mode: {mode}")
@@ -332,9 +342,26 @@ class ModelRouter:
                 budget_exhausted = True
                 raise ProviderCallBudgetExceeded("provider-call budget exhausted", provider_calls=provider_calls)
             if before_provider_call is not None:
-                before_provider_call()
+                try:
+                    before_provider_call()
+                except ProviderCallBudgetExceeded:
+                    raise
+                except Exception as exc:
+                    raise ProviderCallAuditError("provider call attempt could not be persisted") from exc
             provider_calls += 1
-            return post(*args, **kwargs)
+            started = time.monotonic()
+            status = "returned"
+            try:
+                return post(*args, **kwargs)
+            except Exception:
+                status = "raised"
+                raise
+            finally:
+                if after_provider_call is not None:
+                    try:
+                        after_provider_call(max(0.0, time.monotonic() - started), status)
+                    except Exception as exc:
+                        raise ProviderCallAuditError("provider call result could not be persisted") from exc
 
         small_out, small_fallback = self._infer(
             self.small_model,

@@ -20,7 +20,7 @@ def test_masked_assignment_retry_persistence_and_unblinding(client):
         assert client.post(path,json={**payload,"verify_seconds":4}).status_code==409
         view=updated.json()
     receipt = client.get(path+"/receipt").json()
-    assert receipt["reviewer"]=="Test reviewer"
+    assert receipt["reviewer"]=="ci-reviewer"
     assert len({r["case"] for r in receipt["judgments"]})==6
     assert sum(r["policy"]=="candidate" for r in receipt["judgments"])==3
     assert sum(r["accepted_answerable"] for r in receipt["judgments"])==0
@@ -85,6 +85,6 @@ def test_pilot_requires_passing_quality_and_priced_completed_session(client):
     receipt=client.get(run_path+"/review-receipt").json()
     assert receipt["run"]==signed
     assert receipt["blinded_review"]["run_id"]==run["id"]
-    assert receipt["blinded_review"]["reviewer"]=="Synthetic timer"
+    assert receipt["blinded_review"]["reviewer"]=="ci-reviewer"
     assert len(receipt["blinded_review"]["judgments"])==60
     assert all("item" not in row for row in receipt["blinded_review"]["judgments"])
