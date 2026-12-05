@@ -322,3 +322,7 @@ A later independently reviewed breach now reopens the exact outcome resolved fro
 ### Drive the reopened replan controls in Operations — Bend 38
 
 The Operations browser suite now drives a deterministic reopened-proposal state through proposal review, replan decision, Fabric PlanBundle generation and Meaning Review, local simulation, and separate measurement authorization. This complements, but does not replace, the persisted backend lifecycle integration test: the browser currently uses an API fixture for the reopened state. See [Bend 38](38-NORTH-STAR-BEND-OPERATIONS-REPLAN-BROWSER-COVERAGE.md). The next slice should share a deterministic persisted fixture across the browser and backend suites; identity, provider, real KPI, and hardware evidence remain unverified.
+
+### Persisted browser replan lifecycle — Bend 39
+
+Bend 39 replaces the Operations fixture with one live isolated E2E API/SQLite lifecycle shared by backend and browser coverage. Playwright seeds a same-rule reopening from an independently resolved follow-up outcome and drives the browser through proposal review, replan decision, Fabric plan Meaning Review, local simulation and measurement, KPI evaluation, and a separate final resolution review. Deterministic measurements are local and unattested. See [Bend 39](39-NORTH-STAR-BEND-PERSISTED-REPLAN-BROWSER-FIXTURE.md). Remaining work continues against the local end-state gates; external identity, provider, live KPI, and hardware evidence stay explicitly unverified.

@@ -17,6 +17,7 @@ export async function request<T>(
   const r = await fetch(base + path, {
     method,
     signal,
+    cache: "no-store",
     headers: {
       "Content-Type": "application/json",
       ...(reviewerToken ? { Authorization: `Bearer ${reviewerToken}` } : {}),

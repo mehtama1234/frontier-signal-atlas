@@ -41,6 +41,7 @@ from app.routers.local_kpis import (
 )
 from app.routers.outcomes import RevisedFabricPlanInput
 from app.services.outcome_replan_planner import build_revised_fabric_plan
+from local_kpi_replan_fixture import deterministic_local_benchmark
 
 
 def _accepted_benchmark(client) -> str:
@@ -260,22 +261,7 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
 
         repeat_value = body.target_max_ms / 10
 
-        def deterministic_repeat_benchmark(_evaluate):
-            samples = [repeat_value] * 5
-            return {
-                "benchmark_scope": "fabric_plan_candidate_enumeration", "metric": "plan_evaluation_latency",
-                "unit": "ms", "warmup_iterations": 1, "measured_iterations": 5,
-                "samples_ms": samples, "minimum_ms": repeat_value, "median_ms": repeat_value,
-                "maximum_ms": repeat_value, "total_wall_time_seconds": 0.001,
-                "wall_time_cap_seconds": 2.0,
-                "runtime": {"python_implementation": "CPython", "python_version": "test", "system": "test", "machine": "test"},
-                "measurement_class": "local_measured_unattested", "hardware_evidence": "unknown",
-                "model_kpi_evidence": "unknown", "claims_allowed": False,
-                "note": "Deterministic isolated test fixture; not a physical or product KPI measurement.",
-                "sample_range_ms": [repeat_value, repeat_value],
-            }
-
-        monkeypatch.setattr(local_kpis, "benchmark_plan_evaluation", deterministic_repeat_benchmark)
+        monkeypatch.setattr(local_kpis, "benchmark_plan_evaluation", deterministic_local_benchmark(repeat_value))
         measured_followup = authorize_and_measure_local_kpi_followup(proposal["id"], LocalKpiMeasurementAuthorizationInput(
             rationale="Authorize only the pinned five-sample local Fabric planner benchmark and nothing external."
         ), reviewer="local-kpi-measurement-approver", db=db)

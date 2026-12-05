@@ -15,6 +15,7 @@ Deliver one locally runnable, evidence-first operating loop across AtlasOS, Fabr
 7. Operators can see tenant-scoped state, investigate failures, recover from crashes, cancel work at documented boundaries, and restore service from reviewed procedures.
 8. A reopened KPI outcome can yield a digest-pinned Fabric plan only after independent replan review, then a separate Plan Meaning Review; simulation and measurement require their own later decisions.
 9. One candidate from an accepted Fabric plan can be simulated only after a separate reviewer authorizes it, and the result is stored as a replayable ExperimentRun without mutating the reviewed plan.
+10. The reopened-KPI-to-replan-to-measurement-to-resolution journey is operable end to end in the browser against persisted tenant-scoped records, with an independent reviewer at each meaning and execution gate.
 
 ## Delivery gates
 
