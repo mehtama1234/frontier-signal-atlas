@@ -308,7 +308,7 @@ def test_decision_desk(page: Page) -> None:
             "vetoes": [],
             "inspected_cases": [],
         },
-        headers=auth_headers,
+        headers={"Authorization": f"Bearer {PLAN_REVIEWER_TOKEN}"},
     )
     assert signed_response.status == 200, signed_response.text()
     signals = api.get(f"{FRONTEND_URL}/api/v1/atlas/watchlist", headers=auth_headers).json()

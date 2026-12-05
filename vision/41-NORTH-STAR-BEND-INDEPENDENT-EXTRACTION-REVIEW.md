@@ -16,7 +16,7 @@ Decision runs were tenant-bound, and later reviews were authenticated, but the r
 
 ## Validation
 
-The targeted extraction decision, blinded-review, and database migration suites pass (12 tests). They verify authenticated creator attribution, same-principal sign-off rejection, same-tenant peer sign-off, tenant isolation, and preservation of unknown historical authorship. Tenant separation remains based on configured bearer principals; natural-person identity is not established.
+The targeted extraction decision, blinded-review, and database migration suites pass (12 tests). The six-surface Studio browser suite also passes with zero console, page, or HTTP errors after updating the Decision Desk scenario to sign a run with a different configured reviewer. These checks verify creator attribution, same-principal sign-off rejection, same-tenant peer sign-off, tenant isolation, and preservation of unknown historical authorship. Tenant separation remains based on configured bearer principals; natural-person identity is not established.
 
 ## Next acceptance
 
