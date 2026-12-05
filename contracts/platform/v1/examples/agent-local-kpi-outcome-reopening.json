@@ -1,0 +1,32 @@
+{
+  "contract_type": "AgentLocalKpiOutcomeReopening",
+  "contract_version": "1.9.0",
+  "id": "agentos:local-kpi-outcome-reopening:example",
+  "created_at": "2026-12-05T00:00:00Z",
+  "producer": {
+    "system": "agentos",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "example"
+  },
+  "tenant_id": "legacy",
+  "resolved_outcome_ref": "outcome-resolved-example",
+  "resolved_outcome_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "resolution_ref": "agentos:local-kpi-followup-resolution:outcome-resolved-example",
+  "resolution_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "trigger_outcome_ref": "outcome-later-breach-example",
+  "trigger_outcome_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "trigger_review_id": "local-kpi-outcome-review:example",
+  "reviewer_id": "independent-operator",
+  "review_decision": "accept_for_internal_followup",
+  "review_rationale": "The later pinned local benchmark exceeds the reviewed threshold.",
+  "follow_up_proposal_ref": "agentos:local-kpi-followup:outcome-later-breach-example",
+  "follow_up_proposal_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "state": "reopened_for_internal_followup",
+  "evidence_class": "local_measured_unattested",
+  "provider_calls": 0,
+  "external_writes": 0,
+  "execution_authorized": false,
+  "deployment_authorized": false,
+  "claims_allowed": false
+}
