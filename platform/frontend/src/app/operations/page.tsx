@@ -46,7 +46,11 @@ type LocalKpiRule = {
   authored_by: string;
   review_status: string;
   rule_sha256: string;
-  rule: { name: string; target_max_ms: number; breach_above_ms: number; rationale: string };
+  rule: {
+    name: string; target_max_ms: number; breach_above_ms: number; rationale: string;
+    interpretation_policy?: { policy_id: string; policy_version: string; measurement_statistic: string; equality_rule: string };
+    interpretation_policy_sha256?: string;
+  };
   review: { reviewer: string; rationale: string; decision: string } | null;
 };
 type LocalKpiOutcome = {
@@ -58,6 +62,8 @@ type LocalKpiOutcome = {
   review_status: string;
   benchmark_ref: string;
   outcome_sha256: string;
+  interpretation_policy_version?: string;
+  interpretation_policy_sha256?: string;
   repeat_followup_measurement: boolean;
   follow_up_resolution: { resolution: string; continuation_proposal_ref: string | null } | null;
   review: { reviewer: string; rationale: string; decision: string } | null;
@@ -233,6 +239,7 @@ export default function Operations() {
                   <article className="card" key={rule.id} style={{ marginTop: ".7rem" }}>
                     <strong>{rule.rule.name}</strong>
                     <p>On track ≤ {number(rule.rule.target_max_ms)} ms · breach &gt; {number(rule.rule.breach_above_ms)} ms · {rule.review_status}</p>
+                    {rule.rule.interpretation_policy && <p className="muted">Interpretation policy {rule.rule.interpretation_policy.policy_version} · {rule.rule.interpretation_policy.measurement_statistic} · threshold equality stays in the lower severity class · digest {rule.rule.interpretation_policy_sha256?.slice(0, 16)}…</p>}
                     <p className="muted">Authored by {rule.authored_by} · rule {rule.rule_sha256.slice(0, 16)}…</p>
                     {!rule.review && (
                       <div className="row">
@@ -267,6 +274,7 @@ export default function Operations() {
                     <p>Review · {outcome.review_status} · follow-up · {outcome.follow_up_state}</p>
                     {outcome.follow_up_resolution && <p>Repeat outcome · {outcome.follow_up_resolution.resolution.replaceAll("_", " ")}{outcome.follow_up_resolution.continuation_proposal_ref ? ` · continuation ${outcome.follow_up_resolution.continuation_proposal_ref}` : ""}</p>}
                     <p className="muted">Benchmark {outcome.benchmark_ref} · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
+                    {outcome.interpretation_policy_version && <p className="muted">Evaluated with interpretation policy v{outcome.interpretation_policy_version} · digest {outcome.interpretation_policy_sha256?.slice(0, 16)}…</p>}
                     {!outcome.review && (
                       <form onSubmit={(event) => {
                         event.preventDefault();

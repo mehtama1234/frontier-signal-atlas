@@ -278,3 +278,7 @@ The software-only capability increment is specified in [North Star Bend: From Sh
 ### Feedback-loop update — Bend 27
 
 A reviewed repeat local KPI result can now close its original breach with a digest-pinned `AgentLocalKpiFollowupResolution`, or continue a persistent breach as a new proposal linked to the previous proposal and repeated-measurement delta. The continuation retains a second-person review gate before AgentOS work resumes. See [Bend 27](27-NORTH-STAR-BEND-KPI-RESOLUTION-CONTINUATION.md). This closes one local feedback-loop transition; it does not complete the AtlasOS/FabricOS/AgentOS end state or verify external provider, natural-person identity, target-model, or hardware claims.
+
+### KPI interpretation update — Bend 28
+
+New KPI rules now pin the meaning of target/watch/breach boundaries in a versioned interpretation policy. Evaluations copy its version and digest, preserving reproducibility when policy semantics evolve. See [Bend 28](28-NORTH-STAR-BEND-VERSIONED-KPI-INTERPRETATION.md). Historical v1.7 rule behavior remains supported; new rules require the v1.0.0 criteria.

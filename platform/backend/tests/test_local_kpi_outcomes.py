@@ -25,6 +25,9 @@ from app.routers.local_kpis import (
     review_local_kpi_outcome,
     review_local_kpi_followup,
     review_local_kpi_rule,
+    _classify_local_kpi_value,
+    _verified_kpi_interpretation,
+    LOCAL_KPI_INTERPRETATION_POLICY_V1,
 )
 from app.routers.outcomes import RevisedFabricPlanInput
 from app.services.outcome_replan_planner import build_revised_fabric_plan
@@ -70,6 +73,17 @@ def _accepted_benchmark(client) -> str:
     return decision["local_benchmark"]["id"]
 
 
+def test_local_kpi_interpretation_policy_pins_boundaries_and_rejects_drift():
+    policy = LOCAL_KPI_INTERPRETATION_POLICY_V1
+    assert _classify_local_kpi_value(5.0, 5.0, 20.0, policy) == "on_track"
+    assert _classify_local_kpi_value(20.0, 5.0, 20.0, policy) == "watch"
+    assert _classify_local_kpi_value(20.0001, 5.0, 20.0, policy) == "breach"
+    with pytest.raises(HTTPException):
+        _classify_local_kpi_value(float("nan"), 5.0, 20.0, policy)
+    with pytest.raises(HTTPException):
+        _verified_kpi_interpretation({"interpretation_policy": {**policy, "breach_boundary": "value >= breach_above_ms"}, "interpretation_policy_sha256": "a" * 64})
+
+
 def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeypatch):
     from app.routers import local_kpis
 
@@ -82,6 +96,9 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
     )
     with client.sessions() as db:
         rule = create_local_kpi_rule(body, reviewer="rule-author", db=db)
+        assert rule["rule"]["contract_version"] == "1.8.0"
+        assert rule["rule"]["interpretation_policy"]["policy_version"] == "1.0.0"
+        assert rule["rule"]["interpretation_policy_sha256"] == local_kpis._canonical_digest(rule["rule"]["interpretation_policy"])
         with pytest.raises(HTTPException) as self_review:
             review_local_kpi_rule(rule["id"], LocalKpiRuleReviewInput(
                 decision="accept", rationale="The author cannot independently approve this local KPI rule."
@@ -104,6 +121,8 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         evaluation_input = LocalKpiEvaluateInput(benchmark_id=benchmark_id, request_key="plan-bench-eval-1")
         outcome = evaluate_local_kpi_rule(rule["id"], evaluation_input, reviewer="evaluator", db=db)
         assert outcome["contract_type"] == "LocalKpiEvaluation"
+        assert outcome["interpretation_policy_version"] == "1.0.0"
+        assert outcome["interpretation_policy_sha256"] == rule["rule"]["interpretation_policy_sha256"]
         assert outcome["state"] == "breach"
         assert outcome["follow_up_state"] == "awaiting_human_followup"
         assert outcome["evidence_class"] == "local_measured_unattested"

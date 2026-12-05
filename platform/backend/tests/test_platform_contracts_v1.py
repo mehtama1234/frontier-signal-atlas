@@ -47,6 +47,31 @@ def test_fabric_agent_budget_pins_explicit_policy_without_promoting_estimates() 
     VALIDATOR.validate(agent_budget)
 
 
+def test_local_kpi_interpretation_contract_versions_remain_explicit() -> None:
+    rule = json.loads((CONTRACTS / "examples" / "local-kpi-rule.json").read_text())
+    evaluation = json.loads((CONTRACTS / "examples" / "local-kpi-evaluation.json").read_text())
+    VALIDATOR.validate(rule)
+    VALIDATOR.validate(evaluation)
+
+    rule.pop("interpretation_policy_sha256")
+    rule.pop("interpretation_policy")
+    rule["contract_version"] = "1.7.0"
+    evaluation.pop("interpretation_policy_version")
+    evaluation.pop("interpretation_policy_sha256")
+    evaluation["contract_version"] = "1.7.0"
+    VALIDATOR.validate(rule)
+    VALIDATOR.validate(evaluation)
+
+    current_rule = json.loads((CONTRACTS / "examples" / "local-kpi-rule.json").read_text())
+    current_rule.pop("interpretation_policy_sha256")
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(current_rule)
+    current_evaluation = json.loads((CONTRACTS / "examples" / "local-kpi-evaluation.json").read_text())
+    current_evaluation.pop("interpretation_policy_sha256")
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(current_evaluation)
+
+
 def test_unreviewed_claim_cannot_be_promoted_by_contract_payload() -> None:
     evidence = json.loads((CONTRACTS / "examples" / "evidence-bundle.json").read_text())
     evidence["claims"][0]["claims_allowed"] = True

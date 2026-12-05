@@ -54,7 +54,7 @@
     },
     {
       "if": { "properties": { "contract_type": { "enum": ["LocalKpiRule", "LocalKpiEvaluation"] } }, "required": ["contract_type"] },
-      "then": { "properties": { "contract_version": { "const": "1.7.0" } } }
+      "then": { "properties": { "contract_version": { "enum": ["1.7.0", "1.8.0"] } } }
     },
     {
       "if": { "properties": { "contract_type": { "const": "AgentLocalKpiFollowupProposal" } }, "required": ["contract_type"] },
@@ -790,10 +790,31 @@
             "direction": { "const": "lower_is_better" },
             "target_max_ms": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000 },
             "breach_above_ms": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000 },
+            "interpretation_policy": {
+              "type": "object", "additionalProperties": false,
+              "required": ["policy_id", "policy_version", "measurement_statistic", "on_track_boundary", "watch_boundary", "breach_boundary", "equality_rule", "invalid_measurement", "meaning_review_required", "claims_allowed"],
+              "properties": {
+                "policy_id": { "const": "local-fabric-plan-latency-interpretation" },
+                "policy_version": { "const": "1.0.0" },
+                "measurement_statistic": { "const": "five_sample_median_ms" },
+                "on_track_boundary": { "const": "value <= target_max_ms" },
+                "watch_boundary": { "const": "target_max_ms < value <= breach_above_ms" },
+                "breach_boundary": { "const": "value > breach_above_ms" },
+                "equality_rule": { "const": "threshold_equality_uses_lower_severity_class" },
+                "invalid_measurement": { "const": "reject_missing_nonfinite_or_nonpositive_median" },
+                "meaning_review_required": { "const": true },
+                "claims_allowed": { "const": false }
+              }
+            },
+            "interpretation_policy_sha256": { "$ref": "#/$defs/sha256" },
             "rationale": { "type": "string", "minLength": 10, "maxLength": 2000 },
             "authored_by": { "type": "string", "minLength": 1, "maxLength": 128 },
             "claims_allowed": { "const": false }
           }
+        },
+        {
+          "if": { "properties": { "contract_version": { "const": "1.8.0" } }, "required": ["contract_version"] },
+          "then": { "required": ["interpretation_policy", "interpretation_policy_sha256"] }
         }
       ],
       "unevaluatedProperties": false
@@ -821,6 +842,8 @@
             "unit": { "const": "ms" },
             "target_max_ms": { "type": "number", "exclusiveMinimum": 0 },
             "breach_above_ms": { "type": "number", "exclusiveMinimum": 0 },
+            "interpretation_policy_version": { "const": "1.0.0" },
+            "interpretation_policy_sha256": { "$ref": "#/$defs/sha256" },
             "state": { "enum": ["on_track", "watch", "breach"] },
             "follow_up_state": { "enum": ["none", "awaiting_human_followup"] },
             "review_required": { "const": true },
@@ -835,6 +858,10 @@
             "deployment_authorized": { "const": false },
             "claims_allowed": { "const": false }
           }
+        },
+        {
+          "if": { "properties": { "contract_version": { "const": "1.8.0" } }, "required": ["contract_version"] },
+          "then": { "required": ["interpretation_policy_version", "interpretation_policy_sha256"] }
         }
       ],
       "unevaluatedProperties": false
