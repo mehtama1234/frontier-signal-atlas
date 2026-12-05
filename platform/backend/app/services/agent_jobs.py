@@ -214,6 +214,10 @@ def _halt_uncertain_provider_execution(session_factory, run_id: str) -> bool:
             return False
         run = db.get(DepartmentRun, run_id)
         job = db.get(AgentRunJobRecord, run_id)
+        if run is not None and run.status == "aborted":
+            # Cancellation already established the operator-visible outcome;
+            # do not rewrite it as generic recovery escalation.
+            return False
         if run is None or job is None:
             return True
         extract.status = "escalated"
@@ -351,7 +355,7 @@ def _execute_agent_job_with_lease(run_id: str, session_factory, *, preclaimed: b
         run = db.get(DepartmentRun, run_id)
         if job is None or run is None:
             return True
-        if run.status not in {"completed", "halted"}:
+        if run.status not in {"completed", "halted", "aborted"}:
             job.status = "failed"
             job.last_error = f"DAG advance returned with unexpected run status {run.status}"
             run.status = "halted"

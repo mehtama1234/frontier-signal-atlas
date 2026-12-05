@@ -41,6 +41,7 @@ from ..services.model_router import (
     ModelRouter,
     ProviderCallAuditError,
     ProviderCallBudgetExceeded,
+    ProviderCallCancelled,
 )
 from ..services.phase_reference import _survival_rate
 from ..services.provenance import producer_revision as _producer_revision
@@ -411,7 +412,7 @@ def event(db, r, n, status, log, **extra):
 
 def produce(
     db, role, prior, *, max_provider_calls=None, provider_timeout_seconds=10,
-    before_provider_call=None, after_provider_call=None,
+    before_provider_call=None, after_provider_call=None, cancel_check=None,
 ):
     if role == "pin_local_kpi_followup":
         return {**prior, "local_kpi_followup_context": _current_local_kpi_followup_context(db, prior)}
@@ -709,6 +710,7 @@ def produce(
                     ),
                     before_provider_call=before_provider_call,
                     after_provider_call=after_provider_call,
+                    cancel_check=cancel_check,
                 )
                 ans = res["answer"]
                 if ans != "ABSENT" and ans not in prior["packet_lines"]:
@@ -928,7 +930,7 @@ def _apply_cancellation_if_requested(db, run: DepartmentRun) -> bool:
                 "event_type": "run_cancelled",
                 "request_record_id": f"agentos:cancel:{run.id}",
                 "requested_at": request.requested_at,
-                "cancellation_mode": "cooperative_between_steps_and_provider_calls",
+                "cancellation_mode": "cooperative_between_steps_and_interruptible_local_provider_transport",
             },
         ]
         db.commit()
@@ -1102,6 +1104,9 @@ def advance(
                 db.rollback()
                 raise
 
+        def provider_cancellation_requested() -> bool:
+            return _apply_cancellation_if_requested(db, r)
+
         def record_provider_call_result(duration_seconds: float, status: str):
             attempt = db.scalar(select(ProviderCallAttemptRecord).where(
                 ProviderCallAttemptRecord.run_id == id,
@@ -1212,6 +1217,7 @@ def advance(
                             provider_timeout_seconds=request_timeout,
                             before_provider_call=record_provider_call_attempt,
                             after_provider_call=record_provider_call_result,
+                            cancel_check=provider_cancellation_requested,
                         )
                     else:
                         output = produce(db, n.role, prior)
@@ -1260,6 +1266,10 @@ def advance(
                     )
                     break
                 except AgentRunCancelled:
+                    return
+                except ProviderCallCancelled:
+                    # The cancellation callback has already durably marked the
+                    # run aborted; the local child transport was terminated.
                     return
                 except AgentRunWallTimeExceeded:
                     return

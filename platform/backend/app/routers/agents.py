@@ -1015,6 +1015,7 @@ def request_run_cancellation(id: str, request: Request, db=Depends(session)):
             "duplicate": True,
             "requested_at": existing.requested_at,
             "requested_by": existing.requested_by,
+            "cancellation_mode": "cooperative_between_steps_and_interruptible_local_provider_transport",
         }
     if run.status != "running":
         raise HTTPException(409, f"Run is {run.status}; only running jobs can be cancelled")
@@ -1037,7 +1038,7 @@ def request_run_cancellation(id: str, request: Request, db=Depends(session)):
         "duplicate": duplicate,
         "requested_at": cancellation.requested_at,
         "requested_by": cancellation.requested_by,
-        "cancellation_mode": "cooperative_between_steps_and_provider_calls",
+        "cancellation_mode": "cooperative_between_steps_and_interruptible_local_provider_transport",
     }
 
 

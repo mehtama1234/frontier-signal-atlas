@@ -749,10 +749,12 @@ def test_agent_run_cancellation_is_authenticated_durable_and_cooperative(client,
     assert requested.status_code == 202
     assert requested.json()["cancel_requested"] is True
     assert requested.json()["duplicate"] is False
+    assert requested.json()["cancellation_mode"] == "cooperative_between_steps_and_interruptible_local_provider_transport"
     assert client.get(f"/api/v1/departments/runs/{run_id}").json()["cancellation_requested"] is True
 
     repeated = client.post(endpoint, headers={"Authorization": "Bearer operator-test-token"})
     assert repeated.status_code == 202 and repeated.json()["duplicate"] is True
+    assert repeated.json()["cancellation_mode"] == requested.json()["cancellation_mode"]
     with client.sessions() as db:
         assert db.get(AgentRunCancellationRecord, run_id) is not None
 
@@ -765,6 +767,92 @@ def test_agent_run_cancellation_is_authenticated_durable_and_cooperative(client,
     telemetry = client.get("/api/v1/departments/telemetry").json()
     assert telemetry["aborted_runs"] == 1
     assert telemetry["cancellation_requests"] == 1
+
+
+def test_cancellation_terminates_inflight_provider_transport_and_preserves_aborted_run(client, monkeypatch):
+    import threading
+    import time
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    from app.config import settings
+    from app.db.models import AgentRunJobRecord, ProviderCallAttemptRecord, ProviderCallResultRecord
+    from app.routers import agents as agents_router
+    from app.services.agent_jobs import _halt_uncertain_provider_execution, execute_agent_job
+
+    received = threading.Event()
+    requests = []
+
+    class SlowProvider(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            requests.append(self.path)
+            received.set()
+            time.sleep(5)
+            try:
+                body = b'{"choices":[{"message":{"content":"S1"}}]}'
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
+        def log_message(self, *_args):
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), SlowProvider)
+    server.daemon_threads = True
+    server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
+    monkeypatch.setenv("OPENAI_COMPAT_BASE_URL", f"http://127.0.0.1:{server.server_port}/v1")
+    monkeypatch.delenv("OPENAI_COMPAT_API_KEY", raising=False)
+    monkeypatch.setattr(settings, "agentos_operator_token", "operator-test-token")
+    monkeypatch.setattr(agents_router, "execute_next_fair_agent_job", lambda *_args, **_kwargs: None)
+    try:
+        launched = client.post("/api/v1/departments/runs", json={
+            "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+            "max_provider_calls_per_run": 1,
+            "source_text": "A source paragraph with technical information for the provider to inspect.",
+        })
+        assert launched.status_code == 201, launched.text
+        run_id = launched.json()["id"]
+        worker = threading.Thread(target=execute_agent_job, args=(run_id, client.sessions), daemon=True)
+        started = time.monotonic()
+        worker.start()
+        assert received.wait(5), "provider request did not reach the local server"
+        cancelled = client.post(
+            f"/api/v1/departments/runs/{run_id}/cancel",
+            headers={"Authorization": "Bearer operator-test-token"},
+        )
+        assert cancelled.status_code == 202, cancelled.text
+        worker.join(timeout=4)
+        assert not worker.is_alive(), "worker stayed blocked after cancellation"
+        assert time.monotonic() - started < 4
+
+        detail = client.get(f"/api/v1/departments/runs/{run_id}").json()
+        assert detail["status"] == "aborted"
+        assert detail["agent_job"]["status"] == "completed"
+        assert [event.get("event_type") for event in detail["events"]].count("provider_call_attempt") == 1
+        extract = next(node for node in detail["nodes"] if node["role"] == "extract")
+        assert extract["status"] == "verifying" and extract["retries"] == 0
+        extract_index = detail["nodes"].index(extract)
+        assert all(node["status"] == "pending" for node in detail["nodes"][extract_index + 1:])
+        cancelled_event = next(event for event in detail["events"] if event.get("event_type") == "run_cancelled")
+        assert cancelled_event["cancellation_mode"] == "cooperative_between_steps_and_interruptible_local_provider_transport"
+        assert len(requests) == 1
+        with client.sessions() as db:
+            attempts = list(db.query(ProviderCallAttemptRecord).filter_by(run_id=run_id))
+            results = list(db.query(ProviderCallResultRecord).filter_by(run_id=run_id))
+            job = db.get(AgentRunJobRecord, run_id)
+            assert len(attempts) == len(results) == 1
+            assert results[0].status == "cancelled_local_transport_terminated_remote_outcome_unknown"
+            assert job.status == "completed"
+        assert _halt_uncertain_provider_execution(client.sessions, run_id) is False
+        assert client.get(f"/api/v1/departments/runs/{run_id}").json()["status"] == "aborted"
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 def test_platform_contract_read_detects_tampering(client):

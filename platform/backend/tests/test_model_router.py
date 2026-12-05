@@ -1,8 +1,16 @@
 from __future__ import annotations
 
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from types import SimpleNamespace
 
-from app.services.model_router import ModelRouter, ProviderCallAuditError, ProviderCallBudgetExceeded
+import pytest
+
+from app.services.model_router import (
+    ModelRouter, ProviderCallAuditError, ProviderCallBudgetExceeded,
+    ProviderCallCancelled,
+)
 
 
 def test_model_router_escalates_on_weak_or_invalid_15b_responses():
@@ -121,6 +129,46 @@ def test_model_router_openai_compat_payload_formatting_and_fallback():
     assert all(duration >= 0 and status == "raised" for duration, status in observed_calls[1:])
 
 
+def test_provider_transport_process_is_terminated_when_cancelled():
+    received = threading.Event()
+
+    class SlowProvider(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            received.set()
+            time.sleep(5)
+            try:
+                body = b'{"choices":[{"message":{"content":"S1"}}]}'
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
+        def log_message(self, *_args):
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), SlowProvider)
+    server.daemon_threads = True
+    server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
+    started = time.monotonic()
+    try:
+        router = ModelRouter(openai_base_url=f"http://127.0.0.1:{server.server_port}/v1")
+        with pytest.raises(ProviderCallCancelled, match="remote completion remains unknown"):
+            router.route_extraction(
+                question="What technical finding is supported?",
+                packet_lines={"S1": "A supported technical finding is documented here."},
+                mode="openai_compat", max_provider_calls=1,
+                cancel_check=lambda: received.is_set(),
+            )
+        assert received.is_set()
+        assert time.monotonic() - started < 3
+    finally:
+        server.shutdown()
+        server.server_close()
 def test_model_router_does_not_swallow_provider_audit_failures():
     router = ModelRouter(openai_base_url="https://mock.local/v1", timeout_s=1)
     packet = {"S1": "The verified model cascade routes weak drafts to a larger model."}

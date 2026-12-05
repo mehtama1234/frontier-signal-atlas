@@ -164,9 +164,16 @@ quotas. Broker-backed dispatch remains open. At startup, configured
 capacity reductions reconcile excess PostgreSQL coordinator rows away; active
 jobs holding removed slots finish before the reduction completes, and workers
 can only claim rows that remain. SQLite's gate remains process-local.
-In-flight HTTP cancellation remains open. Job contexts
-contain the caller-supplied input needed to resume and follow the database's
-access and retention controls.
+For external provider HTTP calls, AgentOS polls the durable cancellation row
+every 100 ms while its killable local transport process waits. Cancellation
+terminates that local process immediately, allows up to one second for process
+exit, then force-kills it if needed. The run becomes aborted and the provider
+attempt result is recorded as
+`cancelled_local_transport_terminated_remote_outcome_unknown`; no fallback or
+retry uses that uncertain response. This cannot establish that the remote
+provider stopped processing or billing. Job contexts contain the
+caller-supplied input needed to resume and follow the database's access and
+retention controls.
 
 Local KPI evaluation rows retain the mapped evaluator in the dedicated
 `evaluated_by` field, checked against the actor in the immutable digest-pinned
