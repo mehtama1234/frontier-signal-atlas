@@ -286,3 +286,7 @@ New KPI rules now pin the meaning of target/watch/breach boundaries in a version
 ### Durable resolution verification — Bend 29
 
 The read path now revalidates each follow-up resolution from the reviewed KPI outcome through its independent review and pinned repeat measurement, prior proposal, and any continuation proposal. This detects tampered or stale lineage even when the stored resolution digest is recomputed. Positive resolution is covered by a deterministic isolated test fixture; it is not product KPI evidence. See [Bend 29](29-NORTH-STAR-BEND-VERIFIED-RESOLUTION.md). Draft PR #30 hosted checks passed.
+
+### Operations resolution audit trail — Bend 30
+
+Tenant-scoped Operations now exposes the reviewer decision and digest-pinned prior proposal, repeat measurement, and repeat benchmark behind each verified KPI follow-up resolution. The UI also labels the local evidence class and public-claims state. Browser coverage checks the persistent-breach continuation path and confirms claims remain disabled. See [Bend 30](30-NORTH-STAR-BEND-OPERATIONS-RESOLUTION-AUDIT.md).
