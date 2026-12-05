@@ -6,6 +6,8 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 from app.db.seed_from_repos import seed_all
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -346,7 +348,12 @@ def test_signed_github_workflow_run_is_persisted_idempotently(client, tmp_path, 
     }
     raw_body = json.dumps(payload, separators=(",", ":")).encode()
     signature = "sha256=" + hmac.new(b"webhook-test-secret", raw_body, hashlib.sha256).hexdigest()
-    headers = {"x-github-event": "workflow_run", "x-hub-signature-256": signature}
+    delivery_id = "72d3162e-cc78-11e3-81ab-4c9367dc0958"
+    headers = {
+        "x-github-event": "workflow_run",
+        "x-github-delivery": delivery_id,
+        "x-hub-signature-256": signature,
+    }
     webhook = "/api/v1/atlas/webhooks/github/workflow-run"
     response = client.post(webhook, content=raw_body, headers=headers)
     assert response.status_code == 202, response.text
@@ -359,14 +366,64 @@ def test_signed_github_workflow_run_is_persisted_idempotently(client, tmp_path, 
 
     duplicate = client.post(webhook, content=raw_body, headers=headers)
     assert duplicate.status_code == 202
-    assert duplicate.json()["recorded"] == 0
+    assert duplicate.json() == response.json()
+    assert len(client.get(endpoint).json()) == 2
+
+    from app.db.models import GitHubWorkflowDeliveryRecord
+    with client.sessions() as db:
+        receipt = db.get(GitHubWorkflowDeliveryRecord, delivery_id)
+        assert receipt.status == "completed" and receipt.attempts == 1
+        assert receipt.response_json == response.json()
+        assert receipt.payload_sha256 == hashlib.sha256(raw_body).hexdigest()
+
+    changed_payload = json.loads(raw_body)
+    changed_payload["workflow_run"]["conclusion"] = "failure"
+    changed_body = json.dumps(changed_payload, separators=(",", ":")).encode()
+    changed_signature = "sha256=" + hmac.new(b"webhook-test-secret", changed_body, hashlib.sha256).hexdigest()
+    reused_delivery = client.post(webhook, content=changed_body, headers={
+        **headers, "x-hub-signature-256": changed_signature,
+    })
+    assert reused_delivery.status_code == 409
+
+    # Leave a durable claim as if the process died after claiming but before
+    # appending the CI event. A duplicate waits during the lease, then recovers.
+    recovery_delivery_id = "72d3162e-cc78-11e3-81ab-4c9367dc0959"
+    from app.routers.atlas import _claim_github_workflow_delivery, _finish_github_workflow_delivery
+    with client.sessions() as db:
+        claim, _, stale_claim_version = _claim_github_workflow_delivery(
+            db, recovery_delivery_id, hashlib.sha256(raw_body).hexdigest(),
+        )
+        assert claim == "claimed"
+    recovery_headers = {**headers, "x-github-delivery": recovery_delivery_id}
+    waiting = client.post(webhook, content=raw_body, headers=recovery_headers)
+    assert waiting.status_code == 503 and waiting.json()["processing"] is True
+    assert waiting.headers["retry-after"] == "5"
+    with client.sessions() as db:
+        receipt = db.get(GitHubWorkflowDeliveryRecord, recovery_delivery_id)
+        receipt.lease_expires_at = 0
+        db.commit()
+    recovered = client.post(webhook, content=raw_body, headers=recovery_headers)
+    assert recovered.status_code == 202
+    assert recovered.json()["recorded"] == 0
+    with client.sessions() as db:
+        receipt = db.get(GitHubWorkflowDeliveryRecord, recovery_delivery_id)
+        assert receipt.status == "completed" and receipt.attempts == 2
+        with pytest.raises(RuntimeError, match="lease was reclaimed"):
+            _finish_github_workflow_delivery(
+                db, recovery_delivery_id, stale_claim_version,
+                status="completed", response_status=202, response_json={"stale": True},
+            )
+        assert db.get(GitHubWorkflowDeliveryRecord, recovery_delivery_id).response_json == recovered.json()
     assert len(client.get(endpoint).json()) == 2
 
     invalid_signature = client.post(webhook, content=raw_body, headers={
         **headers,
+        "x-github-delivery": "72d3162e-cc78-11e3-81ab-4c9367dc0962",
         "x-hub-signature-256": "sha256=" + "0" * 64,
     })
     assert invalid_signature.status_code == 401
+    with client.sessions() as db:
+        assert db.get(GitHubWorkflowDeliveryRecord, "72d3162e-cc78-11e3-81ab-4c9367dc0962") is None
 
     mismatched_payload = json.loads(raw_body)
     mismatched_payload["workflow_run"]["head_sha"] = "c" * 40
@@ -374,11 +431,28 @@ def test_signed_github_workflow_run_is_persisted_idempotently(client, tmp_path, 
     mismatched_signature = "sha256=" + hmac.new(b"webhook-test-secret", mismatched_body, hashlib.sha256).hexdigest()
     mismatched = client.post(webhook, content=mismatched_body, headers={
         **headers,
+        "x-github-delivery": "72d3162e-cc78-11e3-81ab-4c9367dc0961",
         "x-hub-signature-256": mismatched_signature,
     })
     assert mismatched.status_code == 202
     assert mismatched.json()["recorded"] == 0
-    assert len(client.get(endpoint).json()) == 2
+
+
+def test_github_delivery_claim_is_single_winner_under_concurrent_requests(client):
+    from concurrent.futures import ThreadPoolExecutor
+    import hashlib
+    from app.routers.atlas import _claim_github_workflow_delivery
+
+    delivery_id = "72d3162e-cc78-11e3-81ab-4c9367dc0960"
+    digest = hashlib.sha256(b"synthetic authenticated delivery").hexdigest()
+
+    def claim():
+        with client.sessions() as db:
+            return _claim_github_workflow_delivery(db, delivery_id, digest)[0]
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        claims = list(pool.map(lambda _index: claim(), range(2)))
+    assert sorted(claims) == ["claimed", "processing"]
 
 
 def test_github_webhook_requires_configuration(client, monkeypatch):

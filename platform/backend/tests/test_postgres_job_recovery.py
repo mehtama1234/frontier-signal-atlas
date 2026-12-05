@@ -479,3 +479,70 @@ if not agent_jobs.execute_next_fair_agent_job(Session):
             for tenant in ("alpha", "beta")
         }
         assert all(queued_by_tenant.values())
+
+
+def test_postgres_webhook_delivery_claim_recovers_after_worker_kill(tmp_path):
+    """A second process can reclaim a durable webhook lease after its owner dies."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from uuid import uuid4
+    from app.db.models import GitHubWorkflowDeliveryRecord
+    from app.routers.atlas import _claim_github_workflow_delivery
+
+    delivery_id = str(uuid4())
+    payload_sha256 = "a" * 64
+    markers = [tmp_path / "webhook-claim-state-a", tmp_path / "webhook-claim-state-b"]
+    worker_code = """
+import sys, time
+from pathlib import Path
+from app.db.session import Session
+from app.routers.atlas import _claim_github_workflow_delivery
+with Session() as db:
+    state, _, _ = _claim_github_workflow_delivery(db, sys.argv[1], sys.argv[2])
+Path(sys.argv[3]).write_text(state, encoding='utf-8')
+if state == 'claimed':
+    time.sleep(60)
+"""
+    with TestClient(main.app):
+        pass
+    workers = [
+        subprocess.Popen(
+            [sys.executable, "-c", worker_code, delivery_id, payload_sha256, str(marker)],
+            cwd=Path(__file__).resolve().parents[1], env=os.environ.copy(),
+            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+        )
+        for marker in markers
+    ]
+    try:
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not all(marker.exists() for marker in markers):
+            for worker in workers:
+                if worker.poll() is not None:
+                    pytest.fail(f"webhook claim worker exited early: {worker.stderr.read()}")
+            time.sleep(0.05)
+        assert all(marker.exists() for marker in markers), "webhook workers did not persist claim results"
+        states = [marker.read_text(encoding="utf-8") for marker in markers]
+        assert sorted(states) == ["claimed", "processing"]
+        for worker, state in zip(workers, states, strict=True):
+            if state == "claimed":
+                worker.kill()
+            worker.wait(timeout=5)
+    finally:
+        for worker in workers:
+            if worker.poll() is None:
+                worker.kill()
+                worker.wait(timeout=5)
+
+    with TestClient(main.app):
+        with main.Session() as db:
+            delivery = db.get(GitHubWorkflowDeliveryRecord, delivery_id)
+            assert delivery.status == "processing" and delivery.attempts == 1
+            delivery.lease_expires_at = 0
+            db.commit()
+        with main.Session() as db:
+            state, _, _ = _claim_github_workflow_delivery(db, delivery_id, payload_sha256)
+            assert state == "claimed"
+        with main.Session() as db:
+            delivery = db.get(GitHubWorkflowDeliveryRecord, delivery_id)
+            assert delivery.status == "processing" and delivery.attempts == 2

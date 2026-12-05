@@ -3,15 +3,19 @@ import hmac
 import json
 import re
 import subprocess
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Request
+from fastapi.responses import JSONResponse
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 from pydantic import BaseModel, Field
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update as sql_update
+from sqlalchemy.dialects.postgresql import insert as postgres_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import IntegrityError
 
 from ..db.models import (
@@ -20,6 +24,7 @@ from ..db.models import (
     HardwareEvidenceBundleRecord,
     HardwareEvidenceCandidateLinkRecord,
     HardwareEvidenceReviewRecord,
+    GitHubWorkflowDeliveryRecord,
     LabDefinition,
     MeaningReviewRecord,
     PaperFinding,
@@ -48,6 +53,8 @@ from ..services.atlas_service import record
 from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer, require_atlas_capability
 
 router = APIRouter(prefix="/atlas")
+
+GITHUB_WEBHOOK_LEASE_SECONDS = 30
 
 
 def _contract_schema() -> dict:
@@ -958,9 +965,77 @@ def append_publication_delivery_event(
     return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id, tenant_id) if event["id"] == row.id)
 
 
+def _claim_github_workflow_delivery(
+    db, delivery_id: str, payload_sha256: str,
+) -> tuple[str, object | None, int | None]:
+    """Persist one authenticated delivery claim; serialize duplicate claims across workers."""
+    now = time.time()
+    dialect = db.get_bind().dialect.name
+    insert = postgres_insert if dialect == "postgresql" else sqlite_insert if dialect == "sqlite" else None
+    if insert is None:
+        raise RuntimeError(f"GitHub webhook leases are unsupported for database dialect {dialect}")
+    result = db.execute(insert(GitHubWorkflowDeliveryRecord).values(
+        id=delivery_id,
+        payload_sha256=payload_sha256,
+        status="processing",
+        attempts=1,
+        lease_expires_at=now + GITHUB_WEBHOOK_LEASE_SECONDS,
+        response_status=None,
+        response_json=None,
+        created_at=now,
+        updated_at=now,
+    ).on_conflict_do_nothing(index_elements=[GitHubWorkflowDeliveryRecord.id]))
+    if result.rowcount:
+        db.commit()
+        return "claimed", None, 1
+
+    query = select(GitHubWorkflowDeliveryRecord).where(GitHubWorkflowDeliveryRecord.id == delivery_id)
+    if dialect == "postgresql":
+        query = query.with_for_update()
+    delivery = db.scalar(query)
+    if delivery is None:
+        db.rollback()
+        return "retry", None, None
+    if delivery.payload_sha256 != payload_sha256:
+        db.rollback()
+        return "conflict", None, None
+    if delivery.status in {"completed", "rejected"}:
+        replay = (delivery.response_status or 202, delivery.response_json or {"accepted": True, "recorded": 0})
+        db.rollback()
+        return "replay", replay, None
+    if delivery.lease_expires_at is not None and delivery.lease_expires_at > now:
+        db.rollback()
+        return "processing", None, None
+
+    delivery.status = "processing"
+    delivery.attempts += 1
+    delivery.lease_expires_at = now + GITHUB_WEBHOOK_LEASE_SECONDS
+    delivery.updated_at = now
+    claim_version = delivery.attempts
+    db.commit()
+    return "claimed", None, claim_version
+
+
+def _finish_github_workflow_delivery(
+    db, delivery_id: str, claim_version: int, *, status: str, response_status: int, response_json: dict,
+) -> None:
+    result = db.execute(sql_update(GitHubWorkflowDeliveryRecord).where(
+        GitHubWorkflowDeliveryRecord.id == delivery_id,
+        GitHubWorkflowDeliveryRecord.attempts == claim_version,
+        GitHubWorkflowDeliveryRecord.status == "processing",
+    ).values(
+        status=status, lease_expires_at=None, response_status=response_status,
+        response_json=response_json, updated_at=time.time(),
+    ))
+    if not result.rowcount:
+        db.rollback()
+        raise RuntimeError("GitHub webhook delivery lease was reclaimed before completion")
+    db.commit()
+
+
 @router.post("/webhooks/github/workflow-run", status_code=202)
 async def github_workflow_run_webhook(request: Request, db=Depends(session)):
-    """Append a GitHub CI result only after signature, repo, PR, and commit checks."""
+    """Append CI status with a durable delivery lease and atomic idempotent completion."""
     secret = settings.github_webhook_secret
     if not secret:
         raise HTTPException(503, "GitHub webhook ingestion is not configured")
@@ -976,16 +1051,26 @@ async def github_workflow_run_webhook(request: Request, db=Depends(session)):
     expected_signature = "sha256=" + hmac.new(secret.encode(), raw_body, hashlib.sha256).hexdigest()
     if not hmac.compare_digest(supplied_signature, expected_signature):
         raise HTTPException(401, "Invalid GitHub webhook signature")
+    delivery_header = request.headers.get("x-github-delivery", "")
+    try:
+        delivery_id = str(UUID(delivery_header))
+    except (ValueError, AttributeError) as exc:
+        raise HTTPException(400, "A valid X-GitHub-Delivery UUID is required") from exc
+    payload_sha256 = hashlib.sha256(raw_body).hexdigest()
     try:
         payload = json.loads(raw_body)
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise HTTPException(400, "Webhook payload must be valid JSON") from exc
     if not isinstance(payload, dict):
         raise HTTPException(400, "Webhook payload must be a JSON object")
-    repository = payload.get("repository") or {}
+    repository = payload.get("repository")
+    if not isinstance(repository, dict):
+        raise HTTPException(400, "Webhook payload is missing a repository object")
     if repository.get("full_name") != settings.github_webhook_repository:
         raise HTTPException(403, "Webhook repository is not allowlisted")
-    workflow = payload.get("workflow_run") or {}
+    workflow = payload.get("workflow_run")
+    if not isinstance(workflow, dict):
+        raise HTTPException(400, "Webhook payload is missing a workflow_run object")
     if workflow.get("status") != "completed":
         return {"accepted": True, "recorded": 0, "reason": "workflow_not_completed"}
     if workflow.get("event") != "pull_request":
@@ -1005,90 +1090,126 @@ async def github_workflow_run_webhook(request: Request, db=Depends(session)):
     pull_requests = workflow.get("pull_requests")
     if not isinstance(pull_requests, list) or not pull_requests:
         return {"accepted": True, "recorded": 0, "reason": "workflow_not_attached_to_pull_request"}
-    run_repository = workflow.get("head_repository") or {}
+    run_repository = workflow.get("head_repository")
+    if not isinstance(run_repository, dict):
+        raise HTTPException(400, "Workflow head repository is missing")
     if run_repository.get("full_name") != settings.github_webhook_repository:
         raise HTTPException(403, "Workflow head repository is not allowlisted")
+
+    claim, replay, claim_version = _claim_github_workflow_delivery(db, delivery_id, payload_sha256)
+    if claim == "conflict":
+        raise HTTPException(409, "GitHub delivery ID was already used for a different payload")
+    if claim == "retry":
+        raise HTTPException(503, "GitHub delivery claim could not be loaded; retry the webhook")
+    if claim == "processing":
+        return JSONResponse(
+            {"accepted": False, "recorded": 0, "processing": True},
+            status_code=503,
+            headers={"Retry-After": "5"},
+        )
+    if claim == "replay":
+        response_status, response_json = replay
+        return JSONResponse(response_json, status_code=response_status)
 
     pull_refs = []
     for pull in pull_requests:
         number = pull.get("number") if isinstance(pull, dict) else None
-        base = pull.get("base") or {} if isinstance(pull, dict) else {}
-        base_repository = (base.get("repo") or {}).get("full_name")
+        base = pull.get("base") if isinstance(pull, dict) else None
+        base_repo = base.get("repo") if isinstance(base, dict) else None
+        base_repository = base_repo.get("full_name") if isinstance(base_repo, dict) else None
         if isinstance(number, int) and number > 0 and base_repository == settings.github_webhook_repository:
-            pull_head = pull.get("head") or {}
-            pull_refs.append((number, pull_head.get("sha")))
+            pull_head = pull.get("head")
+            pull_refs.append((number, pull_head.get("sha") if isinstance(pull_head, dict) else None))
     conclusion = workflow.get("conclusion")
     ci_status = "success" if conclusion == "success" else "failure"
     recorded = 0
-    for proposal_type in ("review_ledger", "watchlist_observation_candidates"):
-        proposal_model = PublicationOutboxRecord if proposal_type == "review_ledger" else WatchlistPublicationOutboxRecord
-        event_rows = list(db.scalars(select(PublicationDeliveryEventRecord).where(
-            PublicationDeliveryEventRecord.proposal_type == proposal_type
-        )))
-        for prior in event_rows:
-            publication = prior.event_json
-            if publication.get("status") != "published" or not publication.get("pull_request_url"):
-                continue
-            pr_url = str(publication["pull_request_url"]).rstrip("/")
-            number = next((num for num, _sha in pull_refs if pr_url.endswith(f"/pull/{num}")), None)
-            if number is None:
-                continue
-            matching_pr_heads = [sha for num, sha in pull_refs if num == number and sha]
-            if matching_pr_heads and head_sha not in matching_pr_heads:
-                continue
-            if publication.get("commit") != head_sha:
-                continue
-            proposal = db.get(proposal_model, prior.proposal_id)
-            if proposal is None:
-                continue
-            current_snapshot = _serialize_publication_proposal(proposal) if proposal_type == "review_ledger" else _serialize_watchlist_proposal(proposal)
-            if publication.get("snapshot_sha256") != current_snapshot.get("snapshot_sha256"):
-                continue
-            report_key = f"github-workflow-run:{run_id}:{proposal_type}:{proposal.id}"
-            event_json = {
-                "source": "github_signed_webhook",
-                "observation": "github_hmac_authenticated_workflow_run",
-                "report_key": report_key,
-                "snapshot_sha256": proposal.snapshot_sha256,
-                "base_revision": proposal.base_revision,
-                "ci_status": ci_status,
-                "ci_conclusion": conclusion,
-                "ci_observed_at": observed_datetime.isoformat(),
-                "repository": settings.github_webhook_repository,
-                "pull_request_url": pr_url,
-                "workflow_run_id": run_id,
-                "workflow_name": workflow.get("name"),
-                "workflow_url": workflow.get("html_url"),
-                "head_sha": head_sha,
-            }
-            event_tenant_id = getattr(proposal, "tenant_id", "legacy")
-            existing = db.scalar(select(PublicationDeliveryEventRecord).where(
-                PublicationDeliveryEventRecord.report_key == report_key,
-                PublicationDeliveryEventRecord.tenant_id == event_tenant_id,
-            ))
-            if existing:
-                if existing.proposal_type != proposal_type or existing.proposal_id != proposal.id or existing.event_json != event_json:
-                    raise HTTPException(409, "Workflow run ID conflicts with an existing CI event")
-                continue
-            created_at = datetime.now(timezone.utc)
-            material = {"proposal_type": proposal_type, "proposal_id": proposal.id, "event": event_json, "created_at": created_at.isoformat()}
-            if event_tenant_id != "legacy":
-                material["tenant_id"] = event_tenant_id
-            db.add(PublicationDeliveryEventRecord(
-                id=str(uuid4()), proposal_type=proposal_type, proposal_id=proposal.id,
-                tenant_id=event_tenant_id,
-                report_key=report_key,
-                event_sha256=hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest(),
-                event_json=event_json, created_at=created_at,
-            ))
-            recorded += 1
-    if recorded:
-        try:
-            db.commit()
-        except IntegrityError as exc:
-            db.rollback()
-            raise HTTPException(409, "Concurrent GitHub CI event conflict") from exc
-    return {"accepted": True, "recorded": recorded, "ci_status": ci_status, "workflow_run_id": run_id}
+    try:
+        for proposal_type in ("review_ledger", "watchlist_observation_candidates"):
+            proposal_model = PublicationOutboxRecord if proposal_type == "review_ledger" else WatchlistPublicationOutboxRecord
+            event_rows = list(db.scalars(select(PublicationDeliveryEventRecord).where(
+                PublicationDeliveryEventRecord.proposal_type == proposal_type
+            )))
+            for prior in event_rows:
+                publication = prior.event_json
+                if publication.get("status") != "published" or not publication.get("pull_request_url"):
+                    continue
+                pr_url = str(publication["pull_request_url"]).rstrip("/")
+                number = next((num for num, _sha in pull_refs if pr_url.endswith(f"/pull/{num}")), None)
+                if number is None:
+                    continue
+                matching_pr_heads = [sha for num, sha in pull_refs if num == number and sha]
+                if matching_pr_heads and head_sha not in matching_pr_heads:
+                    continue
+                if publication.get("commit") != head_sha:
+                    continue
+                proposal = db.get(proposal_model, prior.proposal_id)
+                if proposal is None:
+                    continue
+                current_snapshot = _serialize_publication_proposal(proposal) if proposal_type == "review_ledger" else _serialize_watchlist_proposal(proposal)
+                if publication.get("snapshot_sha256") != current_snapshot.get("snapshot_sha256"):
+                    continue
+                report_key = f"github-workflow-run:{run_id}:{proposal_type}:{proposal.id}"
+                event_json = {
+                    "source": "github_signed_webhook",
+                    "observation": "github_hmac_authenticated_workflow_run",
+                    "report_key": report_key,
+                    "snapshot_sha256": proposal.snapshot_sha256,
+                    "base_revision": proposal.base_revision,
+                    "ci_status": ci_status,
+                    "ci_conclusion": conclusion,
+                    "ci_observed_at": observed_datetime.isoformat(),
+                    "repository": settings.github_webhook_repository,
+                    "pull_request_url": pr_url,
+                    "workflow_run_id": run_id,
+                    "workflow_name": workflow.get("name"),
+                    "workflow_url": workflow.get("html_url"),
+                    "head_sha": head_sha,
+                }
+                event_tenant_id = getattr(proposal, "tenant_id", "legacy")
+                existing = db.scalar(select(PublicationDeliveryEventRecord).where(
+                    PublicationDeliveryEventRecord.report_key == report_key,
+                    PublicationDeliveryEventRecord.tenant_id == event_tenant_id,
+                ))
+                if existing:
+                    if existing.proposal_type != proposal_type or existing.proposal_id != proposal.id or existing.event_json != event_json:
+                        raise HTTPException(409, "Workflow run ID conflicts with an existing CI event")
+                    continue
+                created_at = datetime.now(timezone.utc)
+                material = {"proposal_type": proposal_type, "proposal_id": proposal.id, "event": event_json, "created_at": created_at.isoformat()}
+                if event_tenant_id != "legacy":
+                    material["tenant_id"] = event_tenant_id
+                db.add(PublicationDeliveryEventRecord(
+                    id=str(uuid4()), proposal_type=proposal_type, proposal_id=proposal.id,
+                    tenant_id=event_tenant_id,
+                    report_key=report_key,
+                    event_sha256=hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest(),
+                    event_json=event_json, created_at=created_at,
+                ))
+                recorded += 1
+        result = {"accepted": True, "recorded": recorded, "ci_status": ci_status, "workflow_run_id": run_id}
+        completed = db.execute(sql_update(GitHubWorkflowDeliveryRecord).where(
+            GitHubWorkflowDeliveryRecord.id == delivery_id,
+            GitHubWorkflowDeliveryRecord.attempts == claim_version,
+            GitHubWorkflowDeliveryRecord.status == "processing",
+        ).values(
+            status="completed", lease_expires_at=None, response_status=202,
+            response_json=result, updated_at=time.time(),
+        ))
+        if not completed.rowcount:
+            raise RuntimeError("GitHub webhook delivery lease was reclaimed before completion")
+        db.commit()  # Event append and completed receipt commit together.
+    except HTTPException as exc:
+        db.rollback()
+        if 400 <= exc.status_code < 500:
+            _finish_github_workflow_delivery(
+                db, delivery_id, claim_version, status="rejected", response_status=exc.status_code,
+                response_json={"detail": exc.detail},
+            )
+        raise
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(409, "Concurrent GitHub CI event conflict") from exc
+    return JSONResponse(result, status_code=202)
 
 
 @router.get("/publication/{artifact_type}/{proposal_id}/events")
