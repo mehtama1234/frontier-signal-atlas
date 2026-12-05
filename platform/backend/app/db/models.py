@@ -334,6 +334,7 @@ class WorkNodeRecord(Base):
 class MeaningReviewRecord(Base):
     __tablename__ = "meaning_reviews"
     id: Mapped[str] = mapped_column(primary_key=True)
+    created_by: Mapped[str | None] = mapped_column(nullable=True)
     theme_id: Mapped[str] = mapped_column(ForeignKey("themes.id"))
     decision: Mapped[str]
     reviewer: Mapped[str]
@@ -439,6 +440,7 @@ class PublicationOutboxRecord(Base):
     """Immutable ledger proposal awaiting a separate local Git/PR publisher."""
     __tablename__ = "publication_outbox"
     id: Mapped[str] = mapped_column(primary_key=True)
+    created_by: Mapped[str | None] = mapped_column(nullable=True)
     request_key: Mapped[str] = mapped_column(unique=True, index=True)
     snapshot_sha256: Mapped[str] = mapped_column(unique=True, index=True)
     payload_sha256: Mapped[str]

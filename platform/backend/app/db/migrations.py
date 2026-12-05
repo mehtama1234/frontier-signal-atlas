@@ -41,6 +41,8 @@ MIGRATED_TABLES = NEW_TABLES | {
 MIGRATED_COLUMNS = {
     "publication_delivery_events": {"recorded_by"},
     "watchlist_publication_outbox": {"created_by"},
+    "meaning_reviews": {"created_by"},
+    "publication_outbox": {"created_by"},
 }
 
 

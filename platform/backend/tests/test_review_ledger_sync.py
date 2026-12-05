@@ -166,6 +166,7 @@ def test_review_ledger_proposal_outbox_is_durable_and_idempotent(client, tmp_pat
     assert created.status_code == 200
     proposal = created.json()
     assert proposal["status"] == "queued_for_local_pr"
+    assert proposal["created_by"] == "ci-reviewer"
     assert len(proposal["record_sha256"]) == 64
     publisher_spec = importlib.util.spec_from_file_location(
         "review_ledger_publisher", REPO_ROOT / "scripts" / "publish_review_ledger_proposal.py"

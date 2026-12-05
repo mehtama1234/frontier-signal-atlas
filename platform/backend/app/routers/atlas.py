@@ -650,6 +650,7 @@ def create_review(body: MeaningReviewInput, reviewer: str = Depends(authenticate
 
     review = MeaningReviewRecord(
         id=f"rev-{uuid4().hex[:12]}",
+        created_by=reviewer,
         theme_id=theme.id,
         decision=body.decision,
         reviewer=reviewer,
@@ -763,6 +764,8 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
         "status": row.status,
         "created_at": created_at.isoformat() if created_at else None,
     }
+    if row.created_by is not None:
+        record["created_by"] = row.created_by
     record_sha256 = hashlib.sha256(_canonical_json(record).encode("utf-8")).hexdigest()
     if (
         payload_sha256 != row.payload_sha256
@@ -770,7 +773,7 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
         or record_sha256 != row.record_sha256
     ):
         raise HTTPException(500, f"Publication proposal integrity check failed for {row.id}")
-    return {
+    result = {
         "id": row.id,
         "request_key": row.request_key,
         "snapshot_sha256": row.snapshot_sha256,
@@ -782,6 +785,9 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
         "created_at": created_at.isoformat() if created_at else None,
         "payload": row.payload_json,
     }
+    if row.created_by is not None:
+        result["created_by"] = row.created_by
+    return result
 
 
 def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None, *, tenant_id: str) -> dict:
@@ -1332,7 +1338,7 @@ def export_review_ledger(
 
 
 @router.post("/reviews/proposals")
-def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(default=None), db=Depends(session)):
+def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(default=None), reviewer: str = Depends(require_atlas_capability("candidate.publish")), db=Depends(session)):
     payload, reviews = _review_ledger_snapshot(db)
     errors = _validate_ledger_payload(payload)
     if errors:
@@ -1372,8 +1378,10 @@ def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(defa
         "status": "queued_for_local_pr",
         "created_at": created_at.isoformat(),
     }
+    record_material["created_by"] = reviewer
     proposal = PublicationOutboxRecord(
         id=proposal_id,
+        created_by=reviewer,
         request_key=request_key,
         snapshot_sha256=snapshot_sha256,
         payload_sha256=payload_sha256,

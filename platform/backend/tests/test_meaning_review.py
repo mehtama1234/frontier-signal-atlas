@@ -82,6 +82,7 @@ def test_meaning_review_accept_revise_reject_and_list(client, tmp_path, monkeypa
     assert res_accept.status_code == 200
     body_accept = res_accept.json()
     assert body_accept["theme_id"] == theme_id
+    assert body_accept["created_by"] == "ci-reviewer"
     assert body_accept["decision"] == "accept"
     assert body_accept["review_status"] == "accepted_after_meaning_review"
     assert body_accept["claims_allowed"] is True

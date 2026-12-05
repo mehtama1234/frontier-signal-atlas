@@ -101,6 +101,44 @@ def test_watchlist_proposal_actor_migration_preserves_unknown_legacy_creator(tmp
         engine.dispose()
 
 
+def test_shared_atlas_actor_migration_preserves_legacy_rows_as_unknown(tmp_path):
+    engine = _engine(tmp_path / "shared-atlas-actor.db")
+    try:
+        command.upgrade(_config(engine), "0027_watchlist_proposal_actor")
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO repo_sources (id, title, source_type, repo_url, theme_count, lab_count, mml_count)
+                VALUES ('actor-fixture', 'Fixture', 'test', 'https://example.invalid', 1, 0, 1)
+            """))
+            connection.execute(text("""
+                INSERT INTO themes (id, repo_id, slug, title, wave, fundamental_limit, academia_signal,
+                    industrial_lab_signal, industry_signal, gap_diagnosis, mml_json, deep_survey_md)
+                VALUES ('actor-theme', 'actor-fixture', 'actor-theme', 'Actor Theme', NULL, NULL,
+                    NULL, NULL, NULL, NULL, '{}', NULL)
+            """))
+            connection.execute(text("""
+                INSERT INTO meaning_reviews
+                    (id, theme_id, decision, reviewer, rationale, disproof_verified, review_status,
+                     claims_allowed, review_ledger_entry_json, created_at)
+                VALUES ('legacy-review', 'actor-theme', 'accept', 'old-label', 'legacy', 1,
+                    'accepted_after_meaning_review', 1, '{}', '2026-01-01T00:00:00+00:00')
+            """))
+            connection.execute(text("""
+                INSERT INTO publication_outbox
+                    (id, request_key, snapshot_sha256, payload_sha256, record_sha256, base_revision,
+                     review_ids, payload_json, status, created_at)
+                VALUES ('legacy-proposal', 'legacy-key', 'legacy-snapshot', 'payload', 'record',
+                    'base', '["legacy-review"]', '{}', 'queued_for_local_pr', '2026-01-01T00:00:00+00:00')
+            """))
+        command.upgrade(_config(engine), "head")
+        with engine.connect() as connection:
+            assert connection.execute(text("SELECT created_by FROM meaning_reviews WHERE id='legacy-review'")).scalar_one() is None
+            assert connection.execute(text("SELECT created_by FROM publication_outbox WHERE id='legacy-proposal'")).scalar_one() is None
+        upgrade_database(engine)
+    finally:
+        engine.dispose()
+
+
 def test_configured_agent_job_slots_are_provisioned_idempotently(tmp_path, monkeypatch):
     from app.config import settings
 
