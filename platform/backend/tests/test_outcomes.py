@@ -65,13 +65,21 @@ def test_signed_sample_reopens_without_overwriting_review(client):
     assert reopened["origin_observation"]["id"] == origin_case_id
     assert len(reopened["origin_observation"]["sha256"]) == 64
     assert reopened["additional_evidence_required"] == "Re-audit the pinned output against the source span."
+    assert reopened["recorded_by"] == "ci-reviewer"
     assert client.get(path).json()["review"] == signed
 
     assert client.get(URL).json()["history"][0]["status"] == "reopen for review"
 
     with client.sessions() as db:
         record = db.get(OutcomeRecord, (run["id"], sample["sample_id"]))
+        assert record.tenant_id == "legacy"
+        assert record.recorded_by == "ci-reviewer"
         record.payload = {**record.payload, "note": "Attempted overwrite"}
+        with pytest.raises(ValueError, match="append-only"):
+            db.flush()
+        db.rollback()
+        record = db.get(OutcomeRecord, (run["id"], sample["sample_id"]))
+        db.delete(record)
         with pytest.raises(ValueError, match="append-only"):
             db.flush()
 

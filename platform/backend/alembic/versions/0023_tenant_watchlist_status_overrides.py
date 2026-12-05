@@ -1,6 +1,6 @@
 """Scope manual Watchlist status overrides to each tenant.
 
-Revision ID: 0023_tenant_watchlist_status_overrides
+Revision ID: 0023_watchlist_tenant
 Revises: 0022_agent_run_actor_attribution
 """
 from typing import Sequence, Union
@@ -8,7 +8,7 @@ from typing import Sequence, Union
 from alembic import op
 import sqlalchemy as sa
 
-revision: str = "0023_tenant_watchlist_status_overrides"
+revision: str = "0023_watchlist_tenant"
 down_revision: Union[str, None] = "0022_agent_run_actor_attribution"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, None] = None

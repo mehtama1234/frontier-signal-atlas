@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from alembic import command
 from sqlalchemy import create_engine, inspect, text
@@ -152,6 +154,37 @@ def test_decision_run_tenant_migration_backfills_legacy_history(tmp_path):
             )) is None
         columns = {column["name"] for column in inspect(engine).get_columns("extraction_decision_runs")}
         assert {"tenant_id", "created_by"}.issubset(columns)
+    finally:
+        engine.dispose()
+
+
+def test_outcome_actor_migration_backfills_tenant_and_keeps_unknown_actor_unknown(tmp_path):
+    engine = _engine(tmp_path / "outcome-actor-ledger.db")
+    try:
+        command.upgrade(_config(engine), "0014_outcome_resolution_events")
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO extraction_decision_runs (id, created_at, evidence, review)
+                VALUES ('legacy-outcome-run', '2026-01-01T00:00:00+00:00', '{}', NULL)
+            """))
+            connection.execute(text("""
+                INSERT INTO extraction_outcome_observations (
+                    run_id, sample_id, recorded_at, payload, reopen, resolves_sample_id
+                ) VALUES ('legacy-outcome-run', 'legacy-sample', '2026-01-01T00:00:00+00:00',
+                    '{"note":"preserved"}', 0, NULL)
+            """))
+        command.upgrade(_config(engine), "head")
+        with engine.connect() as connection:
+            row = connection.execute(text("""
+                SELECT tenant_id, recorded_by, payload
+                FROM extraction_outcome_observations
+                WHERE run_id = 'legacy-outcome-run' AND sample_id = 'legacy-sample'
+            """)).one()
+        assert row.tenant_id == "legacy"
+        assert row.recorded_by is None
+        assert json.loads(row.payload)["note"] == "preserved"
+        columns = {column["name"] for column in inspect(engine).get_columns("extraction_outcome_observations")}
+        assert {"tenant_id", "recorded_by"}.issubset(columns)
     finally:
         engine.dispose()
 

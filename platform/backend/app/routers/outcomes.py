@@ -25,10 +25,24 @@ class OutcomeRecord(Base):
         ForeignKey("extraction_decision_runs.id"), primary_key=True
     )
     sample_id: Mapped[str] = mapped_column(primary_key=True)
+    # NULL is reserved for historical rows whose ownership could not be verified.
+    tenant_id: Mapped[str | None] = mapped_column(String, nullable=True, index=True)
+    # Actor attribution is stored outside the evidence JSON for direct auditing.
+    recorded_by: Mapped[str | None] = mapped_column(String, nullable=True)
     recorded_at: Mapped[str]
     payload: Mapped[dict] = mapped_column(JSON)
     reopen: Mapped[bool]
     resolves_sample_id: Mapped[str | None] = mapped_column(String, nullable=True)
+
+
+@event.listens_for(OutcomeRecord, "before_update")
+def _reject_outcome_update(_mapper, _connection, _target):
+    raise ValueError("DecisionOutcome records are append-only")
+
+
+@event.listens_for(OutcomeRecord, "before_delete")
+def _reject_outcome_delete(_mapper, _connection, _target):
+    raise ValueError("DecisionOutcome records are append-only")
 
 
 class OutcomeEvidencePinRecord(Base):
@@ -166,7 +180,9 @@ class RevisedFabricPlanInput(Strict):
 
 
 def snapshot(row):
-    return {**row.payload, "recorded_at": row.recorded_at, "reopen": row.reopen}
+    result = {**row.payload, "recorded_at": row.recorded_at, "reopen": row.reopen}
+    result["recorded_by"] = row.recorded_by
+    return result
 
 
 def unresolved_reopening_ids(rows: list[OutcomeRecord]) -> set[str]:
@@ -559,6 +575,8 @@ def observe(run_id: str, body: Outcome, db, reviewer: str | None = None):
     row = OutcomeRecord(
         run_id=run_id,
         sample_id=str(body.sample_id),
+        tenant_id=tenant_id,
+        recorded_by=reviewer,
         recorded_at=datetime.now(timezone.utc).isoformat(),
         payload=payload,
         reopen=reopens,
