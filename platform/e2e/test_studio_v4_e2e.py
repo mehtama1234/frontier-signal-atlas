@@ -32,6 +32,7 @@ BACKEND_URL = f"http://127.0.0.1:{BACKEND_PORT}"
 FRONTEND_URL = f"http://127.0.0.1:{FRONTEND_PORT}"
 PLAN_AUTHOR_TOKEN = "e2e-plan-author-token-long-enough-0001"
 PLAN_REVIEWER_TOKEN = "e2e-independent-reviewer-token-long-enough-0002"
+FOLLOWUP_REVIEWER_TOKEN = "e2e-followup-reviewer-token-long-enough-0003"
 ATLAS_CAPABILITIES = [
     "api.mutate", "evidence.read", "candidate.read", "evidence.submit", "evidence.review",
     "candidate.author", "candidate.publish", "agent.read", "agent.run", "agent.approve",
@@ -560,15 +561,17 @@ def test_agents(page: Page, token_state: dict[str, str]) -> None:
         "benchmark_id": local_benchmark["id"], "request_key": "studio-local-kpi-e2e",
     })
     assert local_outcome["state"] == "breach"
-    authenticated_json("POST", f"/operations/local-kpis/outcomes/{local_outcome['id']}/reviews", PLAN_AUTHOR_TOKEN, {
+    accepted_outcome = authenticated_json("POST", f"/operations/local-kpis/outcomes/{local_outcome['id']}/reviews", PLAN_AUTHOR_TOKEN, {
         "decision": "accept_for_internal_followup",
         "rationale": "The pinned benchmark and local threshold result are suitable for internal follow-up.",
     })
-    print("   PASS: an independent mapping review turns the measured planner timing into a tenant-local reviewed KPI outcome")
+    assert accepted_outcome["follow_up_proposal"]["contract_type"] == "AgentLocalKpiFollowupProposal"
+    print("   PASS: an accepted local KPI breach creates a bounded, digest-pinned AgentOS follow-up proposal")
 
 
-def test_operations(page: Page) -> None:
+def test_operations(page: Page, token_state: dict[str, str]) -> None:
     print("-> [6/6] Testing /operations (tenant-scoped operations)...")
+    token_state["token"] = FOLLOWUP_REVIEWER_TOKEN
     page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
     page.get_by_role("heading", name="Operations", exact=True).wait_for()
     page.get_by_text("tenant_scoped_operational_snapshot", exact=True).wait_for()
@@ -579,6 +582,9 @@ def test_operations(page: Page) -> None:
     page.get_by_text("Local planner latency E2E", exact=True).wait_for()
     page.get_by_text("breach ·", exact=False).wait_for()
     page.locator("p").filter(has_text="Review · accept_for_internal_followup").wait_for()
+    page.get_by_text("AgentOS local KPI follow-up proposals", exact=True).wait_for()
+    page.get_by_role("button", name="Record independent proposal review").click()
+    page.get_by_text("Reviewed by e2e.followup-reviewer", exact=False).wait_for()
     body_text = page.locator("body").inner_text()
     assert "not service-level guarantees" in body_text
     print("   PASS: /operations rendered scoped queue, publication, and evidence panels")
@@ -599,6 +605,7 @@ def main() -> int:
             "principals": {
                 "e2e.plan-author": {"token": PLAN_AUTHOR_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.independent-reviewer": {"token": PLAN_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
+                "e2e.followup-reviewer": {"token": FOLLOWUP_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
             },
         })
 
@@ -677,7 +684,7 @@ def main() -> int:
                 test_fabric(page)
                 test_atlas_watchlist(page)
                 test_agents(page, token_state)
-                test_operations(page)
+                test_operations(page, token_state)
 
                 browser.close()
 

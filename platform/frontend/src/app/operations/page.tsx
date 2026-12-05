@@ -60,11 +60,23 @@ type LocalKpiOutcome = {
   outcome_sha256: string;
   review: { reviewer: string; rationale: string; decision: string } | null;
 };
+type LocalKpiFollowup = {
+  id: string;
+  state: string;
+  objective: string;
+  outcome_ref: string;
+  outcome_sha256: string;
+  proposed_steps: string[];
+  authored_by: string;
+  sha256: string;
+  review: { reviewer_id: string; rationale: string; decision: string } | null;
+};
 type LocalKpiState = {
   metric_scope: string;
   rules: LocalKpiRule[];
   benchmarks: { id: string; run_id: string; selected_candidate_id: string; median_ms: number }[];
   outcomes: LocalKpiOutcome[];
+  follow_up_proposals: LocalKpiFollowup[];
   evidence_limits: string[];
 };
 
@@ -265,6 +277,34 @@ export default function Operations() {
                       </form>
                     )}
                     {outcome.review && <p>Reviewed by {outcome.review.reviewer} · {outcome.review.decision} · {outcome.review.rationale}</p>}
+                  </article>
+                ))}
+                <h3>AgentOS local KPI follow-up proposals</h3>
+                <p className="muted">An accepted breach creates a digest-pinned proposal for independent review. Approval keeps the work human-gated; it does not start execution.</p>
+                {localKpi.data.follow_up_proposals.length === 0 && <p className="muted">No accepted breach has created a follow-up proposal.</p>}
+                {localKpi.data.follow_up_proposals.map((proposal) => (
+                  <article className="card" key={proposal.id} style={{ marginTop: ".7rem" }}>
+                    <strong>{proposal.review ? proposal.review.decision.replaceAll("_", " ") : "Awaiting review · local planner breach follow-up"}</strong>
+                    <p>{proposal.objective}</p>
+                    <p className="muted">Outcome {proposal.outcome_ref} · proposal {proposal.sha256.slice(0, 16)}… · authored by {proposal.authored_by}</p>
+                    <ol>{proposal.proposed_steps.map((step) => <li key={step}>{step.replaceAll("_", " ")}</li>)}</ol>
+                    {proposal.review ? (
+                      <p>Reviewed by {proposal.review.reviewer_id} · {proposal.review.decision} · {proposal.review.rationale}</p>
+                    ) : (
+                      <form onSubmit={(event) => {
+                        event.preventDefault();
+                        const form = new FormData(event.currentTarget);
+                        void runLocalKpiAction(`/operations/local-kpis/follow-ups/${encodeURIComponent(proposal.id)}/reviews`, "POST", {
+                          decision: form.get("followup_decision"), rationale: form.get("followup_rationale"),
+                        });
+                      }}>
+                        <fieldset disabled={localKpiBusy}>
+                          <label>Proposal review <select name="followup_decision"><option value="accept_for_internal_followup">Accept for internal follow-up</option><option value="request_revision">Request revision</option><option value="reject">Reject</option></select></label>
+                          <label>Rationale <textarea name="followup_rationale" required minLength={10} maxLength={2000} defaultValue="The proposed local measurement loop is bounded and preserves human control." /></label>
+                          <button className="action" type="submit">Record independent proposal review</button>
+                        </fieldset>
+                      </form>
+                    )}
                   </article>
                 ))}
                 <ul>{localKpi.data.evidence_limits.map((limit) => <li key={limit}>{limit}</li>)}</ul>

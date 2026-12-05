@@ -1,0 +1,38 @@
+{
+  "contract_type": "AgentLocalKpiFollowupProposal",
+  "contract_version": "1.8.0",
+  "id": "agentos:local-kpi-followup:example",
+  "created_at": "2026-12-05T00:00:00Z",
+  "producer": {
+    "system": "agentos",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "local-fixture"
+  },
+  "tenant_id": "tenant-demo",
+  "source_run_id": "run-local-kpi-example",
+  "outcome_ref": "local-kpi-outcome:example",
+  "outcome_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "rule_ref": "local-kpi-rule:example",
+  "rule_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "benchmark_ref": "agentos:local-benchmark:example",
+  "benchmark_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "authored_by": "ops-reviewer",
+  "objective": "Investigate the local Fabric planner latency breach with a fresh, bounded sample set.",
+  "proposed_steps": [
+    "repeat_five_sample_local_planner_benchmark",
+    "compare_median_and_sample_spread_to_pinned_breach",
+    "return_threshold_or_workflow_changes_for_operator_review"
+  ],
+  "state": "awaiting_independent_review",
+  "review_required": true,
+  "scope": "tenant_local_fabric_plan_candidate_enumeration_only",
+  "evidence_class": "local_measured_unattested",
+  "hardware_evidence": "unknown",
+  "model_kpi_evidence": "unknown",
+  "provider_calls": 0,
+  "external_writes": 0,
+  "execution_authorized": false,
+  "deployment_authorized": false,
+  "claims_allowed": false
+}
