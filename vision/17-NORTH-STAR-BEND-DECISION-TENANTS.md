@@ -19,6 +19,8 @@ Atlas evidence and AgentOS work already have tenant ownership, while extraction 
 
 Migration tests verify the legacy backfill. Two-tenant API tests prove that DecisionDesk history, the signed decision, and its outcome ledger are hidden across tenants. Existing decision review, append-only outcome resolution, AgentOS behavior, and full local platform checks remain required.
 
+**Verified on 2026-12-05:** `make -C platform test` passed (152 passed, 10 PostgreSQL-only skipped); the focused two-tenant test, `make -C platform north-star-e2e`, production frontend build, six-surface Studio browser E2E (zero console, page, and HTTP errors), `python3 scripts/validate_all.py`, `make -C platform validate`, and `git diff --check` passed. Hosted `studio`, `postgres-recovery`, and both `e2e-playwright` jobs passed on PR #19 head `a5623d0076f775d7a94e7c5b95d36269894616d5`. Draft PR #19 is open and stacks on PR #18; no merge or public factual promotion occurred.
+
 ## Limits
 
 This bend does not implement automatic replanning, promote public claims, authenticate natural-person identity, or create production tenants. It establishes the ownership invariant that later closed-loop work must preserve.
