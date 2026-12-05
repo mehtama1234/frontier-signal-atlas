@@ -14,6 +14,7 @@ Blinded human review is an operational part of the extraction evidence loop. A p
 - New HTTP sessions derive both values from the authenticated principal; request body reviewer labels remain ignored.
 - Session ID, run, tenant, reviewer label, and mapped reviewer attribution are immutable through ORM operations. The answer cursor and judgments continue to advance through the guarded API path.
 - API reads and writes verify that the session tenant matches the parent DecisionRun and that the authenticated actor matches the mapped reviewer.
+- The completed session receipt returns the mapped tenant and reviewer as explicit audit fields; unknown historical reviewer identity stays `null`.
 - Migration `0033` copies tenant ownership from each parent run and leaves historical authenticated actor identity `NULL`; it does not infer identity from old reviewer labels.
 
 ## Acceptance and validation

@@ -193,4 +193,5 @@ def _receipt(db, sid, reviewer: str | None = None, *, require_authenticated_acto
         items.append({**answer, "case": row["id"], "policy": assignment["policy"],
                       "accepted_answerable": bool(expected and answer["resolution"] != "unresolved"
                                                   and answer["final_selection"] == expected)})
-    return dict(run_id=s.run_id, reviewer=s.reviewer, session_id=s.id, judgments=items)
+    return dict(run_id=s.run_id, reviewer=s.reviewer, session_id=s.id, tenant_id=s.tenant_id,
+                authenticated_reviewer_id=s.authenticated_reviewer_id, judgments=items)

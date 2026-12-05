@@ -25,6 +25,8 @@ def test_masked_assignment_retry_persistence_and_unblinding(client):
         view=updated.json()
     receipt = client.get(path+"/receipt").json()
     assert receipt["reviewer"]=="ci-reviewer"
+    assert receipt["authenticated_reviewer_id"] == "ci-reviewer"
+    assert receipt["tenant_id"] == "legacy"
     assert len({r["case"] for r in receipt["judgments"]})==6
     assert sum(r["policy"]=="candidate" for r in receipt["judgments"])==3
     assert sum(r["accepted_answerable"] for r in receipt["judgments"])==0
