@@ -138,10 +138,15 @@ def evidence_bundle(theme_id: str, db=Depends(session)):
     source_packet.pop("review_status", None)
     source_packet.pop("claims_allowed", None)
     source_matches_reviewed_packet = bool(theme.mml_json) and source_packet == reviewed_packet
-    accepted_review = db.scalar(
+    latest_review = db.scalar(
         select(MeaningReviewRecord)
-        .where(MeaningReviewRecord.theme_id == theme.id, MeaningReviewRecord.decision == "accept", MeaningReviewRecord.claims_allowed.is_(True))
-        .order_by(MeaningReviewRecord.created_at.desc())
+        .where(MeaningReviewRecord.theme_id == theme.id)
+        .order_by(MeaningReviewRecord.created_at.desc(), MeaningReviewRecord.id.desc())
+    )
+    accepted_review = (
+        latest_review
+        if latest_review and latest_review.decision == "accept" and latest_review.claims_allowed is True
+        else None
     )
     reviewed = (
         source_matches_reviewed_packet
@@ -417,16 +422,12 @@ def _verified_agent_run_link(
             or (theme.mml_json or {}).get("claims_allowed") is not True
         ):
             raise HTTPException(422, "Meaning Review must accept the source claim for this watchlist signal")
-        latest_accepted = db.scalar(
+        latest_review = db.scalar(
             select(MeaningReviewRecord)
-            .where(
-                MeaningReviewRecord.theme_id == theme.id,
-                MeaningReviewRecord.decision == "accept",
-                MeaningReviewRecord.claims_allowed.is_(True),
-            )
+            .where(MeaningReviewRecord.theme_id == theme.id)
             .order_by(MeaningReviewRecord.created_at.desc(), MeaningReviewRecord.id.desc())
         )
-        if latest_accepted is None or latest_accepted.id != review.id:
+        if latest_review is None or latest_review.id != review.id:
             raise HTTPException(409, "Meaning Review link is not the latest accepted review for this source")
         source_path = (ROOT / theme.repo_id / "mml" / f"{theme.slug}.json").resolve()
         if not source_path.is_relative_to(ROOT.resolve()):

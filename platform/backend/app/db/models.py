@@ -347,6 +347,16 @@ class MeaningReviewRecord(Base):
     )
 
 
+@event.listens_for(MeaningReviewRecord, "before_update")
+def _reject_meaning_review_update(_mapper, _connection, _target):
+    raise ValueError("Meaning review records are append-only")
+
+
+@event.listens_for(MeaningReviewRecord, "before_delete")
+def _reject_meaning_review_delete(_mapper, _connection, _target):
+    raise ValueError("Meaning review records are append-only")
+
+
 class HardwareEvidenceBundleRecord(Base):
     """Immutable verified measurement package and exact verifier report."""
     __tablename__ = "hardware_evidence_bundles"

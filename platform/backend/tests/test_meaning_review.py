@@ -1,7 +1,10 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from app.db.seed_from_repos import seed_all
+from app.db.models import MeaningReviewRecord
 import app.routers.atlas as atlas_router
 
 
@@ -120,6 +123,9 @@ def test_meaning_review_accept_revise_reject_and_list(client, tmp_path, monkeypa
     theme_after_revise = client.get(f"/api/v1/atlas/themes/{theme_id}").json()
     assert theme_after_revise["mml_json"]["claims_allowed"] is False
     assert theme_after_revise["mml_json"]["review_status"] == "needs_revision"
+    bundle_after_revise = client.get(f"/api/v1/atlas/contracts/evidence-bundles/{theme_id}").json()
+    assert bundle_after_revise["claims"][0]["claims_allowed"] is False
+    assert bundle_after_revise["claims"][0]["review_ref"] is None
 
     # 3. GET /api/v1/atlas/reviews returns persisted reviews
     res_list = client.get("/api/v1/atlas/reviews")
@@ -128,6 +134,19 @@ def test_meaning_review_accept_revise_reject_and_list(client, tmp_path, monkeypa
     assert len(reviews) == 2
     assert {r["decision"] for r in reviews} == {"accept", "revise"}
     assert all("review_ledger_entry" in r for r in reviews)
+
+    # Historical decisions stay addressable and cannot be rewritten or removed.
+    with client.sessions() as db:
+        accepted = db.get(MeaningReviewRecord, body_accept["id"])
+        accepted.rationale = "rewritten"
+        with pytest.raises(ValueError, match="append-only"):
+            db.commit()
+        db.rollback()
+        accepted = db.get(MeaningReviewRecord, body_accept["id"])
+        db.delete(accepted)
+        with pytest.raises(ValueError, match="append-only"):
+            db.commit()
+        db.rollback()
 
 
 def test_meaning_review_unknown_theme_returns_404(client):

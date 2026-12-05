@@ -27,6 +27,6 @@ The API rejected a second review, but the signed decision lived only in `Decisio
 - Focused decision, outcome, migration, and AgentOS integration tests plus browser and hosted checks pass.
 - Synthetic extraction evidence remains locally scoped and does not promote public claims.
 
-## Next platform audit item
+## Delivered audit follow-up
 
-The shared Atlas `MeaningReviewRecord` has no ORM update/delete guard, while its entries feed claim authorization, evidence bundles, and ledger exports. After this bend passes hosted validation, preserve its public shared-review scope while making each review decision immutable and checking that all downstream consumers retain the exact event.
+Bend 47 closes the adjacent shared Atlas Meaning Review gap: review rows are append-only, and the newest decision governs evidence bundle claims and Watchlist links. See [Bend 47](47-NORTH-STAR-BEND-IMMUTABLE-ATLAS-MEANING-REVIEWS.md).
