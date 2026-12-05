@@ -24,6 +24,7 @@ NEW_TABLES = {
     "hardware_evidence_bundles", "hardware_evidence_reviews", "hardware_evidence_candidate_links",
     "extraction_outcome_evidence_pins",
     "extraction_outcome_evidence_reviews",
+    "lab_execution_records",
     "agent_plan_review_decisions",
     "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",
 }

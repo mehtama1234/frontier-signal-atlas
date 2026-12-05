@@ -28,8 +28,40 @@ def test_live_lab(client):
     response = client.post("/api/v1/labs/{repo_id}/{lab_id}/run".format(**lab))
     assert response.status_code == 200, response.text
     actual = response.json()
-    assert actual["metrics"] == lab["last_metrics_json"]
+    assert actual["metrics"]
+    assert actual["execution_id"]
+    latest = next(l for l in client.get("/api/v1/labs").json() if l["id"] == lab["id"])
+    assert latest["last_metrics_json"] == actual["metrics"]
+    assert latest["last_execution_by"] == "ci-reviewer"
     assert client.post("/api/v1/labs/no/missing/run").status_code == 404
+
+
+def test_lab_execution_results_are_private_to_authenticated_tenant(client, monkeypatch):
+    from app.config import settings
+    from app.services import reviewer_auth
+    from app.routers import labs as labs_router
+
+    principals = {
+        "team-a-operator": {"tenant_id": "team-a", "token": "a" * 40, "capabilities": ["api.mutate"]},
+        "team-b-operator": {"tenant_id": "team-b", "token": "b" * 40, "capabilities": ["api.mutate"]},
+    }
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(reviewer_auth, "_access_policy", lambda: (2, principals))
+    client.app.dependency_overrides.pop(reviewer_auth.authenticated_reviewer, None)
+    monkeypatch.setattr(labs_router, "execute", lambda _path: {"metrics": {"score": 17}, "takeaway": "fixture"})
+    header_a = {"Authorization": "Bearer " + "a" * 40}
+    header_b = {"Authorization": "Bearer " + "b" * 40}
+    lab = client.get("/api/v1/labs", headers=header_a).json()[0]
+    assert lab["last_metrics_json"] is None
+    run = client.post(f"/api/v1/labs/{lab['repo_id']}/{lab['lab_id']}/run", headers=header_a)
+    assert run.status_code == 200, run.text
+    assert run.json()["created_by"] == "team-a-operator"
+    own = next(item for item in client.get("/api/v1/labs", headers=header_a).json() if item["id"] == lab["id"])
+    other = next(item for item in client.get("/api/v1/labs", headers=header_b).json() if item["id"] == lab["id"])
+    assert own["last_metrics_json"] == {"score": 17}
+    assert own["last_execution_by"] == "team-a-operator"
+    assert other["last_metrics_json"] is None
+    assert other["last_execution_by"] is None
 
 
 def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeypatch):

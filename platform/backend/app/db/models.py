@@ -139,6 +139,28 @@ class LabDefinition(Base):
     last_takeaway: Mapped[str | None]
 
 
+class LabExecutionRecord(Base):
+    """Tenant-private, append-only result from one isolated lab execution."""
+    __tablename__ = "lab_execution_records"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    lab_id: Mapped[str] = mapped_column(ForeignKey("lab_definitions.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str]
+    created_at: Mapped[str]
+    metrics_json: Mapped[dict] = mapped_column(JSON)
+    takeaway: Mapped[str | None]
+
+
+@event.listens_for(LabExecutionRecord, "before_update")
+def _reject_lab_execution_update(_mapper, _connection, _target):
+    raise ValueError("Lab execution records are append-only")
+
+
+@event.listens_for(LabExecutionRecord, "before_delete")
+def _reject_lab_execution_delete(_mapper, _connection, _target):
+    raise ValueError("Lab execution records are append-only")
+
+
 class DepartmentRun(Base):
     __tablename__ = "department_runs"
     id: Mapped[str] = mapped_column(primary_key=True)

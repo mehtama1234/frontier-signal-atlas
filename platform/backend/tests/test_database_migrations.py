@@ -24,7 +24,7 @@ def test_fresh_database_upgrade_is_complete_and_idempotent(tmp_path):
         assert {"active_started_at", "active_wall_time_seconds"} <= job_columns
         with engine.connect() as connection:
             assert connection.scalar(text("SELECT lock_id FROM agent_job_coordinator")) == 1
-        with pytest.raises(RuntimeError, match="append-only|audit records|operational history"):
+        with pytest.raises(RuntimeError, match="append-only|audit record|audit records|operational history"):
             command.downgrade(_config(engine), "base")
         assert NEW_TABLES <= set(inspect(engine).get_table_names())
     finally:
