@@ -17,7 +17,9 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+from copy import deepcopy
 from pathlib import Path
+from urllib.parse import urlparse
 from uuid import uuid4
 
 from playwright.sync_api import Page, expect, sync_playwright
@@ -89,6 +91,17 @@ def attach_error_listeners(page: Page) -> tuple[list[str], list[str], list[str]]
         else None,
     )
     return console_errors, page_errors, http_errors
+
+
+def authenticated_json(method: str, path: str, token: str, body: dict | None = None) -> dict:
+    request = urllib.request.Request(
+        f"{BACKEND_URL}/api/v1{path}",
+        data=json.dumps(body).encode() if body is not None else None,
+        headers={"Authorization": f"Bearer {token}", **({"Content-Type": "application/json"} if body is not None else {})},
+        method=method,
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        return json.loads(response.read())
 
 
 def seed_watchlist_fallback(db_path: Path) -> None:
@@ -537,16 +550,6 @@ def test_agents(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_text("not model performance, hardware evidence, or a live KPI", exact=False).wait_for()
     print("   PASS: /agents rejects self-approval and records a second-person simulation plus bounded local benchmark")
 
-    def authenticated_json(method: str, path: str, token: str, body: dict | None = None) -> dict:
-        request = urllib.request.Request(
-            f"{BACKEND_URL}/api/v1{path}",
-            data=json.dumps(body).encode() if body is not None else None,
-            headers={"Authorization": f"Bearer {token}", **({"Content-Type": "application/json"} if body is not None else {})},
-            method=method,
-        )
-        with urllib.request.urlopen(request, timeout=20) as response:
-            return json.loads(response.read())
-
     detail = authenticated_json("GET", f"/departments/runs/{plan_run_id}", PLAN_REVIEWER_TOKEN)
     local_benchmark = next(item["contract"] for item in detail["platform_contracts"] if item["contract_type"] == "LocalBenchmarkRun")
     kpi_rule = authenticated_json("POST", "/operations/local-kpis/rules", PLAN_AUTHOR_TOKEN, {
@@ -620,6 +623,97 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     resolution_lineage.get_by_text("public claims disabled", exact=False).wait_for()
     resolution_lineage.get_by_text("Continuation proposal · agentos:local-kpi-followup:", exact=False).wait_for()
     print("   PASS: Operations authorized a bounded repeat measurement and independently reviewed its KPI outcome")
+
+    # The API integration tests exercise the digest-verified persistence rules. This
+    # browser fixture exercises every operator control in the same reopened-replan
+    # state without changing the isolated database scenario above.
+    snapshot = authenticated_json("GET", "/operations/local-kpis", FOLLOWUP_REVIEWER_TOKEN)
+    reopened = deepcopy(snapshot["follow_up_proposals"][0])
+    reopened.update({
+        "id": "agentos:local-kpi-followup:e2e-reopened",
+        "review": None,
+        "agentos_run": None,
+        "measurement_authorization": None,
+        "measurement": None,
+        "reopening": {
+            "id": "agentos:local-kpi-outcome-reopening:e2e",
+            "resolved_outcome_ref": "local-kpi-outcome:e2e-resolved",
+            "resolution_ref": "agentos:local-kpi-followup-resolution:e2e",
+            "trigger_outcome_ref": "local-kpi-outcome:e2e-trigger",
+            "reviewer_id": "e2e.outcome-reviewer",
+        },
+        "replan_decision": None,
+        "replan_fabric_plan": None,
+        "replan_fabric_plan_sha256": None,
+        "replan_fabric_plan_review": None,
+        "replan_simulation_authorization": None,
+        "replan_experiment": None,
+        "replan_measurement_authorization": None,
+        "replan_benchmark": None,
+    })
+    snapshot["follow_up_proposals"].append(reopened)
+    resolved_row = next((row for row in snapshot["outcomes"] if row["id"] == reopened["reopening"]["resolved_outcome_ref"]), None)
+    if resolved_row is None:
+        resolved_row = deepcopy(snapshot["outcomes"][0])
+        resolved_row["id"] = reopened["reopening"]["resolved_outcome_ref"]
+        resolved_row["follow_up_resolution"] = {
+            "id": reopened["reopening"]["resolution_ref"], "resolution": "resolved",
+            "review_decision": "accept_as_resolved", "outcome_review_id": "local-kpi-outcome-review:e2e",
+            "reviewer_id": "e2e.resolution-reviewer", "preceding_proposal_ref": "agentos:local-kpi-followup:e2e-prior",
+            "preceding_proposal_sha256": "c" * 64, "repeat_measurement_ref": "agentos:local-kpi-replan-measurement:e2e",
+            "repeat_measurement_sha256": "d" * 64, "repeat_benchmark_ref": "agentos:local-kpi-replan-benchmark:e2e",
+            "repeat_benchmark_sha256": "e" * 64, "evidence_class": "local_measured_unattested", "claims_allowed": False,
+        }
+        snapshot["outcomes"].append(resolved_row)
+    resolved_row["repeat_measurement_contract_type"] = "AgentLocalKpiReplanFabricMeasurement"
+    resolved_row["repeat_measurement_plan_ref"] = "agentos:local-kpi-replan-fabric-plan:e2e"
+    resolved_row["reopened_by"] = {
+        "id": reopened["reopening"]["id"], "trigger_outcome_ref": reopened["reopening"]["trigger_outcome_ref"],
+        "reviewer_id": reopened["reopening"]["reviewer_id"], "follow_up_proposal_ref": reopened["id"],
+    }
+
+    def mock_reopened_replan_api(route) -> None:
+        if route.request.method == "GET":
+            route.fulfill(status=200, content_type="application/json", body=json.dumps(snapshot))
+            return
+        path = urlparse(route.request.url).path
+        if path.endswith("/reviews"):
+            reopened["review"] = {"reviewer_id": "e2e.proposal-reviewer", "decision": "accept_for_internal_followup", "rationale": "Bounded follow-up is appropriate."}
+        elif path.endswith("/replan-decisions"):
+            reopened["replan_decision"] = {"decision": "accept_replan", "comparison": "The later local breach follows a reviewed resolution.", "rationale": "Continue through separate plan and measurement gates.", "reviewer_id": "e2e.replan-reviewer", "replan_allowed": True}
+        elif path.endswith("/replan-fabric-plans"):
+            reopened["replan_fabric_plan"] = {"id": "agentos:local-kpi-replan-fabric-plan:e2e", "candidates": [{"candidate_id": "candidate-e2e", "assumptions": ["synthetic bounded input"], "metrics": [{"metric": "memory_gb", "value": 80, "evidence_class": "simulated"}]}]}
+            reopened["replan_fabric_plan_sha256"] = "a" * 64
+        elif path.endswith("/replan-fabric-plan-reviews"):
+            reopened["replan_fabric_plan_review"] = {"decision": "accept_plan_meaning", "rationale": "Assumptions are clear for local simulation.", "reviewer_id": "e2e.fabric-reviewer", "local_simulation_authorized": False}
+        elif path.endswith("/replan-fabric-simulations"):
+            reopened["replan_simulation_authorization"] = {"id": "agentos:local-kpi-replan-simulation-auth:e2e", "selected_candidate_id": "candidate-e2e", "reviewer_id": "e2e.simulation-reviewer", "local_simulation_authorized": True}
+            reopened["replan_experiment"] = {"id": "agentos:local-kpi-replan-experiment:e2e", "status": "completed", "environment": {"mode": "deterministic_simulation"}, "observations": [{"metric": "memory_gb", "value": 80, "evidence_class": "simulated"}], "artifacts": [{"artifact_id": "e2e-local-fixture", "sha256": "b" * 64}]}
+        elif path.endswith("/replan-fabric-measurements"):
+            reopened["replan_measurement_authorization"] = {"reviewer_id": "e2e.measurement-reviewer"}
+            reopened["replan_benchmark"] = {"id": "agentos:local-kpi-replan-benchmark:e2e", "benchmark": {"median_ms": 0.001, "minimum_ms": 0.0008, "maximum_ms": 0.0012, "measured_iterations": 5, "measurement_class": "local_measured_unattested", "note": "Browser fixture; does not establish external evidence."}}
+        else:
+            raise AssertionError(f"Unexpected Operations UI mutation: {route.request.method} {path}")
+        route.fulfill(status=201, content_type="application/json", body=json.dumps({"ok": True}))
+
+    page.route("**/api/v1/operations/local-kpis**", mock_reopened_replan_api)
+    page.reload(wait_until="networkidle")
+    reopened_card = page.locator("article.card").filter(has_text="Reopened KPI outcome · prior resolution")
+    reopened_card.wait_for()
+    reopened_card.get_by_role("button", name="Record independent proposal review").click()
+    reopened_card.get_by_text("Reviewed by e2e.proposal-reviewer", exact=False).wait_for()
+    reopened_card.get_by_role("button", name="Record independent replan decision").click()
+    reopened_card.get_by_text("AgentOS replan · accept replan", exact=False).wait_for()
+    reopened_card.get_by_role("button", name="Generate pinned simulated Fabric plan").click()
+    reopened_card.get_by_text("Fabric PlanBundle · 1 simulated candidates", exact=False).wait_for()
+    reopened_card.get_by_role("button", name="Record independent Fabric plan review").click()
+    reopened_card.get_by_text("Plan Meaning Review · accept plan meaning", exact=False).wait_for()
+    reopened_card.get_by_label("Candidate for one local simulation").select_option("candidate-e2e")
+    reopened_card.get_by_role("button", name="Authorize and run local simulation").click()
+    reopened_card.get_by_text("Local Fabric simulation · completed", exact=False).wait_for()
+    reopened_card.get_by_role("button", name="Authorize and measure local planner").click()
+    reopened_card.get_by_text("Local planner measurement · median 0.001 ms", exact=False).wait_for()
+    print("   PASS: Operations browser drove a reopened KPI through independent proposal/replan review, Fabric meaning review, simulation, and measurement")
 
 
 def main() -> int:

@@ -318,3 +318,7 @@ Bend 35 planner measurements now enter the reviewed Local KPI path with a separa
 ### Reopen the replan resolution after later same-rule evidence — Bend 37
 
 A later independently reviewed breach now reopens the exact outcome resolved from a Fabric replan measurement, creates a fresh follow-up proposal and accepted replan decision, and starts another unselected Fabric PlanBundle. Operations names the repeat-measurement contract type and links its plan so reviewers can distinguish local sources. See [Bend 37](37-NORTH-STAR-BEND-SAME-RULE-REOPEN-AFTER-REPLAN.md). Next, cover this full sequence in browser E2E and continue the unverified provider, identity, real KPI, and hardware acceptance gates.
+
+### Drive the reopened replan controls in Operations — Bend 38
+
+The Operations browser suite now drives a deterministic reopened-proposal state through proposal review, replan decision, Fabric PlanBundle generation and Meaning Review, local simulation, and separate measurement authorization. This complements, but does not replace, the persisted backend lifecycle integration test: the browser currently uses an API fixture for the reopened state. See [Bend 38](38-NORTH-STAR-BEND-OPERATIONS-REPLAN-BROWSER-COVERAGE.md). The next slice should share a deterministic persisted fixture across the browser and backend suites; identity, provider, real KPI, and hardware evidence remain unverified.
