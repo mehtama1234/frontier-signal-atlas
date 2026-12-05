@@ -1,0 +1,151 @@
+"""Read-only operational summaries scoped to the authenticated tenant."""
+
+import hashlib
+import json
+from datetime import datetime, timezone
+
+from fastapi import APIRouter, Depends
+from sqlalchemy import select
+
+from ..db.models import (
+    AgentRunJobRecord,
+    DepartmentRun,
+    HardwareEvidenceCandidateLinkRecord,
+    ProviderCallAttemptRecord,
+    ProviderCallResultRecord,
+    PublicationDeliveryEventRecord,
+    WatchlistAgentRunLinkRecord,
+    WatchlistObservationRecord,
+    WatchlistPublicationOutboxRecord,
+    WorkNodeRecord,
+)
+from ..db.session import session
+from ..services.reviewer_auth import atlas_principal_tenant, require_atlas_capability
+
+router = APIRouter(prefix="/operations")
+
+
+def _iso(value):
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc).isoformat()
+
+
+def _utc(value):
+    if value is None:
+        return None
+    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
+
+
+def _delivery_event_is_intact(row) -> bool:
+    created_at = _iso(row.created_at)
+    material = {
+        "proposal_type": row.proposal_type,
+        "proposal_id": row.proposal_id,
+        "event": row.event_json,
+        "created_at": created_at,
+    }
+    if row.tenant_id != "legacy":
+        material["tenant_id"] = row.tenant_id
+    canonical = json.dumps(material, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest() == row.event_sha256
+
+
+@router.get("/summary")
+def operations_summary(reviewer: str = Depends(require_atlas_capability("operations.read")), db=Depends(session)):
+    """Return counts and ages only; raw evidence, payloads, and error text stay private."""
+    tenant_id = atlas_principal_tenant(reviewer)
+    now = datetime.now(timezone.utc)
+    now_epoch = now.timestamp()
+
+    jobs = list(db.scalars(select(AgentRunJobRecord).where(AgentRunJobRecord.tenant_id == tenant_id)))
+    runs = list(db.scalars(select(DepartmentRun).where(DepartmentRun.tenant_id == tenant_id)))
+    nodes = list(db.scalars(select(WorkNodeRecord).where(WorkNodeRecord.tenant_id == tenant_id)))
+    attempts = list(db.scalars(select(ProviderCallAttemptRecord).where(ProviderCallAttemptRecord.tenant_id == tenant_id)))
+    results = list(db.scalars(select(ProviderCallResultRecord).where(ProviderCallResultRecord.tenant_id == tenant_id)))
+    observations = list(db.scalars(select(WatchlistObservationRecord).where(WatchlistObservationRecord.tenant_id == tenant_id)))
+    links = set(db.scalars(
+        select(WatchlistAgentRunLinkRecord.observation_id)
+        .join(WatchlistObservationRecord, WatchlistObservationRecord.id == WatchlistAgentRunLinkRecord.observation_id)
+        .where(WatchlistObservationRecord.tenant_id == tenant_id)
+    ))
+    links.update(db.scalars(
+        select(HardwareEvidenceCandidateLinkRecord.observation_id)
+        .where(HardwareEvidenceCandidateLinkRecord.tenant_id == tenant_id)
+    ))
+    proposals = list(db.scalars(select(WatchlistPublicationOutboxRecord).where(
+        WatchlistPublicationOutboxRecord.tenant_id == tenant_id,
+    )))
+    proposal_ids = {proposal.id for proposal in proposals}
+    delivery_events = list(db.scalars(select(PublicationDeliveryEventRecord).where(
+        PublicationDeliveryEventRecord.tenant_id == tenant_id,
+        PublicationDeliveryEventRecord.proposal_type == "watchlist_observation_candidates",
+        PublicationDeliveryEventRecord.proposal_id.in_(proposal_ids) if proposal_ids else False,
+    )))
+
+    queued = [job for job in jobs if job.status == "queued"]
+    running = [job for job in jobs if job.status == "running"]
+    expired = [job for job in running if job.lease_expires_at is not None and job.lease_expires_at <= now_epoch]
+    queued_ages = [max(0.0, now_epoch - job.updated_at) for job in queued]
+    run_statuses = {status: sum(run.status == status for run in runs) for status in ("completed", "halted", "aborted", "running")}
+    verifier_failures = [node for node in nodes if node.status in {"failed", "escalated"}]
+    budget_exhaustions = [node for node in verifier_failures if "budget" in (node.gate_log or "").lower()]
+    failed_results = sum(row.status == "raised" for row in results)
+
+    valid_events = [event for event in delivery_events if _delivery_event_is_intact(event)]
+    event_payloads = [event.event_json for event in valid_events]
+    valid_report_proposal_ids = {event.proposal_id for event in valid_events}
+    linked_observations = [row for row in observations if row.id in links]
+    source_pinned = [row for row in observations if bool((row.source_url or "").strip()) and bool((row.evidence or "").strip())]
+    event_times = [event.created_at for event in valid_events if event.created_at is not None]
+    observation_times = [row.created_at for row in observations if row.created_at is not None]
+    run_times = [row.created_at for row in runs if row.created_at is not None]
+    latest_evidence = max((_utc(value) for value in observation_times + run_times), default=None)
+
+    return {
+        "as_of": now.isoformat(),
+        "evidence_class": "tenant_scoped_operational_snapshot",
+        "agent_jobs": {
+            "queued": len(queued),
+            "running": len(running),
+            "failed": sum(job.status == "failed" for job in jobs),
+            "expired_leases": len(expired),
+            "oldest_queued_age_seconds": round(max(queued_ages, default=0.0), 3),
+            "run_statuses": run_statuses,
+            "verifier_failures": len(verifier_failures),
+            "budget_exhaustions": len(budget_exhaustions),
+            "provider_attempts_reserved": len(attempts),
+            "provider_results_returned": sum(row.status == "returned" for row in results),
+            "provider_results_raised": failed_results,
+        },
+        "publication": {
+            "tenant_watchlist_proposals": len(proposals),
+            "proposals_without_delivery_report": sum(
+                proposal.id not in valid_report_proposal_ids
+                for proposal in proposals
+            ),
+            "publisher_failures": sum(event.get("status") == "failed" for event in event_payloads),
+            "publisher_successes": sum(event.get("status") == "published" for event in event_payloads),
+            "ci_failures": sum(event.get("ci_status") == "failure" for event in event_payloads),
+            "ci_pending": sum(event.get("ci_status") == "pending" for event in event_payloads),
+            "ci_successes": sum(event.get("ci_status") == "success" for event in event_payloads),
+            "publisher_result_source": "operator_reported_publisher_result",
+            "authenticated_ci_event_count": sum(event.get("observation") == "github_hmac_authenticated_workflow_run" for event in event_payloads),
+            "event_integrity_failures": len(delivery_events) - len(valid_events),
+        },
+        "evidence": {
+            "tenant_candidate_observations": len(observations),
+            "observations_with_source_and_evidence": len(source_pinned),
+            "observations_with_run_or_hardware_link": len(linked_observations),
+            "latest_observation_or_run_at": _iso(latest_evidence),
+            "latest_activity_age_seconds": round(max(0.0, now_epoch - latest_evidence.timestamp()), 3) if latest_evidence else None,
+            "latest_publication_event_at": _iso(max((_utc(value) for value in event_times), default=None)),
+        },
+        "limits": [
+            "This snapshot describes database records visible to the authenticated tenant at one time.",
+            "Queue age is operational observation, not an SLO; completed work and publication events are not external performance evidence.",
+            "Legacy shared review-ledger proposals are excluded because they have no tenant owner.",
+        ],
+    }

@@ -3,18 +3,16 @@
 
 Spawns isolated backend (uvicorn on :18000 with temp SQLite DB) and
 frontend (next start on :13000 proxying /api/* to :18000), runs headless
-Chromium via Playwright across all 5 surfaces, and tears down cleanly.
+Chromium via Playwright across all 6 surfaces, and tears down cleanly.
 """
 
 from __future__ import annotations
 
 import os
 import signal
-import socket
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 import urllib.error
 import urllib.request
@@ -58,51 +56,6 @@ def terminate_process_tree(proc: subprocess.Popen[str] | None, name: str) -> Non
             proc.wait(timeout=4)
         except Exception as exc:  # noqa: BLE001
             print(f"[warn] failed to kill {name}: {exc}", file=sys.stderr)
-
-
-def start_tcp_forwarder(listen_port: int, target_port: int) -> tuple[socket.socket, threading.Event]:
-    """Forward 127.0.0.1:listen_port -> 127.0.0.1:target_port for Next.js baked rewrite."""
-    srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    srv.bind(("127.0.0.1", listen_port))
-    srv.listen(64)
-    srv.settimeout(0.5)
-    stop_evt = threading.Event()
-
-    def pipe(src: socket.socket, dst: socket.socket) -> None:
-        try:
-            while not stop_evt.is_set():
-                data = src.recv(65536)
-                if not data:
-                    break
-                dst.sendall(data)
-        except OSError:
-            pass
-        finally:
-            try:
-                dst.shutdown(socket.SHUT_WR)
-            except OSError:
-                pass
-
-    def serve() -> None:
-        while not stop_evt.is_set():
-            try:
-                client, _ = srv.accept()
-            except socket.timeout:
-                continue
-            except OSError:
-                break
-            try:
-                upstream = socket.create_connection(("127.0.0.1", target_port), timeout=5.0)
-                upstream.settimeout(None)
-                client.settimeout(None)
-                threading.Thread(target=pipe, args=(client, upstream), daemon=True).start()
-                threading.Thread(target=pipe, args=(upstream, client), daemon=True).start()
-            except OSError:
-                client.close()
-
-    threading.Thread(target=serve, daemon=True).start()
-    return srv, stop_evt
 
 
 def attach_error_listeners(page: Page) -> tuple[list[str], list[str], list[str]]:
@@ -158,7 +111,7 @@ def seed_watchlist_fallback(db_path: Path) -> None:
 
 
 def test_decision_desk(page: Page) -> None:
-    print("-> [1/5] Testing / (Decision Desk)...")
+    print("-> [1/6] Testing / (Decision Desk)...")
     page.goto(f"{FRONTEND_URL}/", wait_until="networkidle")
     page.get_by_role("heading", name="Can we route routine extraction to a cheaper model?").wait_for()
 
@@ -179,7 +132,7 @@ def test_decision_desk(page: Page) -> None:
 
 
 def test_blind_review(page: Page) -> None:
-    print("-> [2/5] Testing /blind (Blind Review)...")
+    print("-> [2/6] Testing /blind (Blind Review)...")
     page.goto(f"{FRONTEND_URL}/blind", wait_until="networkidle")
     page.get_by_role("heading", name="Blinded extraction review").wait_for()
     comp_input = page.get_by_label("Comparison ID")
@@ -197,7 +150,7 @@ def test_blind_review(page: Page) -> None:
 
 
 def test_fabric(page: Page) -> None:
-    print("-> [3/5] Testing /fabric (FabricOS)...")
+    print("-> [3/6] Testing /fabric (FabricOS)...")
     page.goto(f"{FRONTEND_URL}/fabric", wait_until="networkidle")
     page.get_by_role("heading", name="Inference & rollout fabric").wait_for()
     page.get_by_role("heading", name="Speculative decoding (0.5B→7B vs 1.5B→7B)").wait_for()
@@ -237,7 +190,7 @@ def test_fabric(page: Page) -> None:
 
 
 def test_atlas_watchlist(page: Page) -> None:
-    print("-> [4/5] Testing /atlas (AtlasOS)...")
+    print("-> [4/6] Testing /atlas (AtlasOS)...")
     page.goto(f"{FRONTEND_URL}/atlas", wait_until="networkidle")
     page.get_by_role("heading", name="Evidence radar").wait_for()
 
@@ -304,7 +257,7 @@ def test_atlas_watchlist(page: Page) -> None:
 
 
 def test_agents(page: Page) -> None:
-    print("-> [5/5] Testing /agents (AgentOS)...")
+    print("-> [5/6] Testing /agents (AgentOS)...")
     page.goto(f"{FRONTEND_URL}/agents", wait_until="networkidle")
     page.get_by_role("heading", name="Virtual departments").wait_for()
 
@@ -335,6 +288,19 @@ def test_agents(page: Page) -> None:
     print("   PASS: /agents launched research-paper-to-mml, approved meaning_review gate, and completed")
 
 
+def test_operations(page: Page) -> None:
+    print("-> [6/6] Testing /operations (tenant-scoped operations)...")
+    page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
+    page.get_by_role("heading", name="Operations", exact=True).wait_for()
+    page.get_by_text("tenant_scoped_operational_snapshot", exact=True).wait_for()
+    page.get_by_role("heading", name="AgentOS work queue").wait_for()
+    page.get_by_role("heading", name="Publication flow").wait_for()
+    page.get_by_role("heading", name="Evidence freshness and links").wait_for()
+    body_text = page.locator("body").inner_text()
+    assert "not service-level guarantees" in body_text
+    print("   PASS: /operations rendered scoped queue, publication, and evidence panels")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="signal_desk_e2e_") as tmpdir:
         db_path = Path(tmpdir) / "signal_desk_e2e.db"
@@ -352,10 +318,14 @@ def main() -> int:
 
         backend_proc: subprocess.Popen[str] | None = None
         frontend_proc: subprocess.Popen[str] | None = None
-        fwd_srv: socket.socket | None = None
-        fwd_stop: threading.Event | None = None
-
         try:
+            print(f"Building the frontend with API_ORIGIN={BACKEND_URL}...")
+            subprocess.run(
+                ["npm", "run", "build"],
+                cwd=str(FRONTEND_DIR),
+                env=frontend_env,
+                check=True,
+            )
             seed_watchlist_fallback(db_path)
             print(f"Starting uvicorn on {BACKEND_URL} with temp DB {db_path}...")
             with backend_log.open("w") as blog, frontend_log.open("w") as flog:
@@ -379,10 +349,6 @@ def main() -> int:
                 )
                 wait_for_http(f"{BACKEND_URL}/api/v1/health", timeout_s=45.0)
                 print("Backend ready & seeded.")
-
-                if BACKEND_PORT != 8000:
-                    fwd_srv, fwd_stop = start_tcp_forwarder(8000, BACKEND_PORT)
-                    print(f"Forwarding 127.0.0.1:8000 -> 127.0.0.1:{BACKEND_PORT} for Next.js rewrite.")
 
                 print(f"Starting next start on {FRONTEND_URL} (API_ORIGIN={BACKEND_URL})...")
                 frontend_proc = subprocess.Popen(
@@ -411,6 +377,7 @@ def main() -> int:
                 test_fabric(page)
                 test_atlas_watchlist(page)
                 test_agents(page)
+                test_operations(page)
 
                 browser.close()
 
@@ -427,7 +394,7 @@ def main() -> int:
 
             if console_errors or page_errors or http_errors:
                 return 1
-            print("\nALL 5 SURFACES PASSED WITH 0 CONSOLE/PAGE/NETWORK ERRORS.")
+            print("\nALL 6 SURFACES PASSED WITH 0 CONSOLE/PAGE/NETWORK ERRORS.")
             return 0
 
         except Exception as exc:
@@ -449,10 +416,6 @@ def main() -> int:
         finally:
             terminate_process_tree(frontend_proc, "next")
             terminate_process_tree(backend_proc, "uvicorn")
-            if fwd_stop is not None:
-                fwd_stop.set()
-            if fwd_srv is not None:
-                fwd_srv.close()
 
 
 if __name__ == "__main__":

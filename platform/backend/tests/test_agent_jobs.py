@@ -97,7 +97,9 @@ def test_untracked_legacy_running_rows_are_quarantined(client):
 
 
 def test_fair_dispatch_rotates_tenants_and_preserves_each_tenants_fifo(client):
-    now = time.time() - 20
+    # Keep these synthetic jobs younger than the recovery worker's age cutoff
+    # so it cannot consume the queue while this test drives claims manually.
+    now = time.time()
     with client.sessions() as db:
         for tenant, run_ids in {
             "alpha": ["alpha-01", "alpha-02", "alpha-03"],
