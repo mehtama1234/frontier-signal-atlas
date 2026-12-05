@@ -320,9 +320,11 @@ def launch(
     if existing_run is not None:
         if existing_run.tenant_id != tenant_id or existing_run.blueprint_id != w.blueprint_id:
             raise HTTPException(409, "Deterministic AgentOS follow-up run ID is already occupied")
-        return {"id": id, "status": existing_run.status, "execution_authorized": False}
+        return {"id": id, "status": existing_run.status, "created_by": existing_run.created_by,
+                "execution_authorized": False}
     created_at = datetime.now(timezone.utc)
-    run = DepartmentRun(id=id, tenant_id=tenant_id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running", created_at=created_at)
+    run = DepartmentRun(id=id, tenant_id=tenant_id, created_by=reviewer, name=w.blueprint_id,
+                        blueprint_id=w.blueprint_id, status="running", created_at=created_at)
     provider_budget_contract = None
     provider_budget_sha256 = None
     if w.blueprint_id == "roofline-plan-review":
@@ -523,7 +525,7 @@ def launch(
     }]
     db.commit()
     tasks.add_task(execute_next_fair_agent_job, Session)
-    return {"id": id, "status": "running", "execution_authorized": False}
+    return {"id": id, "status": "running", "created_by": reviewer, "execution_authorized": False}
 
 
 @router.post("/local-kpi-followups/{proposal_id}/runs", status_code=201)
@@ -712,6 +714,7 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
         "events": events,
         "cancellation_requested": cancellation is not None,
         "cancellation_requested_at": cancellation.requested_at if cancellation else None,
+        "cancellation_requested_by": cancellation.requested_by if cancellation else None,
         "agent_job": ({
             "status": agent_job.status,
             "attempts": agent_job.attempts,
@@ -1002,10 +1005,11 @@ def request_run_cancellation(id: str, request: Request, db=Depends(session)):
             "cancel_requested": True,
             "duplicate": True,
             "requested_at": existing.requested_at,
+            "requested_by": existing.requested_by,
         }
     if run.status != "running":
         raise HTTPException(409, f"Run is {run.status}; only running jobs can be cancelled")
-    cancellation = AgentRunCancellationRecord(run_id=id, tenant_id=tenant_id)
+    cancellation = AgentRunCancellationRecord(run_id=id, tenant_id=tenant_id, requested_by=actor)
     duplicate = False
     db.add(cancellation)
     try:
@@ -1023,6 +1027,7 @@ def request_run_cancellation(id: str, request: Request, db=Depends(session)):
         "cancel_requested": True,
         "duplicate": duplicate,
         "requested_at": cancellation.requested_at,
+        "requested_by": cancellation.requested_by,
         "cancellation_mode": "cooperative_between_steps_and_provider_calls",
     }
 

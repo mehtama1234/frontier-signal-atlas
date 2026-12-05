@@ -165,15 +165,23 @@ def test_agent_runs_and_cancellation_are_tenant_scoped(client, monkeypatch):
         )
         assert response.status_code == 201, response.text
         runs[tenant] = response.json()["id"]
+        assert response.json()["created_by"] == tenant
 
     assert client.get(f"/api/v1/departments/runs/{runs['alpha']}", headers=headers("beta")).status_code == 404
     assert client.post(f"/api/v1/departments/runs/{runs['alpha']}/replay", headers=headers("beta")).status_code == 404
     assert client.post(f"/api/v1/departments/runs/{runs['alpha']}/cancel", headers=headers("beta")).status_code == 404
     assert client.get("/api/v1/departments/telemetry", headers=headers("alpha")).json()["runs_count"] == 1
     assert client.get("/api/v1/departments/telemetry", headers=headers("beta")).json()["runs_count"] == 1
-    assert client.post(f"/api/v1/departments/runs/{runs['alpha']}/cancel", headers=headers("alpha")).status_code == 202
+    cancelled = client.post(f"/api/v1/departments/runs/{runs['alpha']}/cancel", headers=headers("alpha"))
+    assert cancelled.status_code == 202
+    assert cancelled.json()["requested_by"] == "alpha"
+    assert client.post(f"/api/v1/departments/runs/{runs['alpha']}/cancel", headers=headers("alpha")).json()["requested_by"] == "alpha"
+    detail = client.get(f"/api/v1/departments/runs/{runs['alpha']}", headers=headers("alpha")).json()
+    assert detail["created_by"] == "alpha"
+    assert detail["cancellation_requested_by"] == "alpha"
 
     with client.sessions() as db:
         run = db.get(DepartmentRun, runs["alpha"])
         job = db.get(AgentRunJobRecord, runs["alpha"])
         assert run.tenant_id == job.tenant_id == "alpha"
+        assert run.created_by == "alpha"

@@ -24,7 +24,7 @@ def test_fresh_database_upgrade_is_complete_and_idempotent(tmp_path):
         assert {"active_started_at", "active_wall_time_seconds"} <= job_columns
         with engine.connect() as connection:
             assert connection.scalar(text("SELECT lock_id FROM agent_job_coordinator")) == 1
-        with pytest.raises(RuntimeError, match="append-only|audit record|audit records|operational history"):
+        with pytest.raises(RuntimeError, match="append-only|audit boundary|audit record|audit records|operational history"):
             command.downgrade(_config(engine), "base")
         assert NEW_TABLES <= set(inspect(engine).get_table_names())
     finally:
@@ -127,6 +127,8 @@ def test_agentos_tenant_migration_backfills_owned_records_to_legacy(tmp_path):
             ):
                 assert connection.scalar(text(f"SELECT tenant_id FROM {table} LIMIT 1")) == "legacy"
             assert connection.scalar(text("SELECT last_tenant_id FROM agent_scheduler_state WHERE id = 1")) is None
+            assert connection.scalar(text("SELECT created_by FROM department_runs WHERE id = 'legacy-agent-run'")) is None
+            assert connection.scalar(text("SELECT requested_by FROM agent_run_cancellation_requests WHERE run_id = 'legacy-agent-run'")) is None
     finally:
         engine.dispose()
 

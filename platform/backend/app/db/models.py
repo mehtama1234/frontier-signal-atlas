@@ -165,6 +165,7 @@ class DepartmentRun(Base):
     __tablename__ = "department_runs"
     id: Mapped[str] = mapped_column(primary_key=True)
     tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str | None] = mapped_column(nullable=True)
     name: Mapped[str]
     blueprint_id: Mapped[str]
     status: Mapped[str]
@@ -211,6 +212,7 @@ class AgentRunCancellationRecord(Base):
     __tablename__ = "agent_run_cancellation_requests"
     run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), primary_key=True)
     tenant_id: Mapped[str] = mapped_column(index=True)
+    requested_by: Mapped[str | None] = mapped_column(nullable=True)
     requested_at: Mapped[str] = mapped_column(default=lambda: datetime.now(timezone.utc).isoformat())
 
 

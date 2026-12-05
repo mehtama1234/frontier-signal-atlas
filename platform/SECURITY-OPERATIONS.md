@@ -89,6 +89,10 @@ retention, production backup policy, or recovery targets.
 
 New extraction decision runs record the authenticated configured reviewer ID that created them. In authenticated deployments, the same reviewer cannot sign the run's final decision; another configured reviewer in the same tenant must sign it. The request body's reviewer label is not used as identity. Existing runs have unknown authorship and retain `NULL` attribution after migration, so the system does not infer an owner for historical work. The unauthenticated local demo switch intentionally does not prove independent review.
 
+## AgentOS actor attribution
+
+New AgentOS runs persist the configured reviewer ID that submitted the run. Tenant-bound cancellation records persist the mapped reviewer ID, or the explicit `agentos_operator` actor when the separate global operator token authorizes legacy-tenant cancellation. The run detail response exposes these attribution fields only after its tenant check. Existing runs and cancellation requests migrate with `NULL` actors; no actor is inferred from workflow events or current tenant membership. Configured IDs identify credential mappings, not natural persons.
+
 ## Shared research catalog and private lab runs
 
 Lab definitions and their source artifacts are shared reference data. Listing a lab requires an authenticated reviewer. Each lab execution is persisted as an append-only record with the configured tenant, mapped actor, timestamp, and result; the API returns only that tenant's latest execution with the shared catalog. Historical `last_metrics_json` and `last_takeaway` values on catalog rows have unknown ownership and are no longer returned. The deterministic `/labs/phase-sweep` endpoint is a stateless calculation; its POST still requires `api.mutate` under the configured access policy. These controls scope API visibility and attribution but do not establish a natural person's identity.
