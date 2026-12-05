@@ -24,8 +24,14 @@ Blinded human review is an operational part of the extraction evidence loop. A p
 - New sessions persist the configured principal and owning tenant independently of body labels.
 - Direct ORM attempts to reassign session ownership or actor fail.
 - A migration regression preserves a historical session, binds it to the parent run tenant, and leaves the mapped actor unknown.
-- Blind review, migration, and full backend suites pass; hosted PostgreSQL, Studio, frontend, and Playwright validation pass before the bend is marked hosted-green.
+- Blind review, migration, and combined backend/experiment suites pass; hosted PostgreSQL, Studio, frontend, and Playwright validation pass before the bend is marked hosted-green.
 
 ## Limits
 
 The configured principal ID is an operator-managed identity label, not proof of a natural person's identity. Migrated sessions remain actor-unknown and cannot be resumed through authenticated HTTP routes.
+
+## Validation
+
+The combined backend and frozen experiment suite passes (189 passed, 12
+skipped). Hosted workflow `47578236620` passed Studio/backend, frontend build,
+PostgreSQL migration/recovery, and Playwright E2E.
