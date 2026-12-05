@@ -48,8 +48,13 @@ def verify_proposal(proposal: dict) -> None:
     }
     if artifact_type == "watchlist_observation_candidates":
         required |= {"artifact_type", "observation_ids"}
-    if set(proposal) != required:
+    optional = {"tenant_id", "created_by"}
+    if not required.issubset(proposal) or set(proposal) - required - optional:
         raise ValueError("proposal fields do not match the publication outbox contract")
+    if proposal.get("tenant_id") is not None and not isinstance(proposal["tenant_id"], str):
+        raise ValueError("proposal tenant_id must be a string")
+    if proposal.get("created_by") is not None and not isinstance(proposal["created_by"], str):
+        raise ValueError("proposal created_by must be a string")
     payload = proposal["payload"]
     if not isinstance(payload, dict) or set(payload) != {"version", "policy", "entries"}:
         raise ValueError("proposal payload does not match its versioned artifact shape")
@@ -208,6 +213,10 @@ def verify_proposal(proposal: dict) -> None:
         "status": proposal["status"],
         "created_at": proposal["created_at"],
     }
+    if proposal.get("tenant_id") is not None:
+        record["tenant_id"] = proposal["tenant_id"]
+    if proposal.get("created_by") is not None:
+        record["created_by"] = proposal["created_by"]
     if sha256(record) != proposal["record_sha256"]:
         raise ValueError("proposal record SHA-256 mismatch")
     revision = proposal["base_revision"]

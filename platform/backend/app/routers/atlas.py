@@ -904,6 +904,8 @@ def _serialize_watchlist_proposal(row: WatchlistPublicationOutboxRecord) -> dict
     }
     if row.tenant_id != "legacy":
         record_material["tenant_id"] = row.tenant_id
+    if row.created_by is not None:
+        record_material["created_by"] = row.created_by
     record_sha256 = hashlib.sha256(_canonical_json(record_material).encode("utf-8")).hexdigest()
     if (
         payload_sha256 != row.payload_sha256
@@ -916,6 +918,7 @@ def _serialize_watchlist_proposal(row: WatchlistPublicationOutboxRecord) -> dict
         "artifact_type": "watchlist_observation_candidates",
         "source_observation_ids": row.observation_ids,
         "record_sha256": row.record_sha256,
+        "created_by": row.created_by,
     }
 
 
@@ -1481,9 +1484,11 @@ def create_watchlist_observation_proposal(
     }
     if tenant_id != "legacy":
         record_material["tenant_id"] = tenant_id
+    record_material["created_by"] = _publisher
     proposal = WatchlistPublicationOutboxRecord(
         id=proposal_id,
         tenant_id=tenant_id,
+        created_by=_publisher,
         request_key=request_key,
         snapshot_sha256=snapshot_sha256,
         payload_sha256=payload_sha256,

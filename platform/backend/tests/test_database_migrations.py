@@ -75,6 +75,32 @@ def test_publication_event_actor_migration_preserves_unknown_legacy_actor(tmp_pa
         engine.dispose()
 
 
+def test_watchlist_proposal_actor_migration_preserves_unknown_legacy_creator(tmp_path):
+    engine = _engine(tmp_path / "watchlist-proposal-actor.db")
+    try:
+        command.upgrade(_config(engine), "0026_publication_actor")
+        columns = {column["name"] for column in inspect(engine).get_columns("watchlist_publication_outbox")}
+        assert "created_by" not in columns
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO watchlist_publication_outbox
+                    (id, tenant_id, request_key, snapshot_sha256, payload_sha256, record_sha256,
+                     base_revision, observation_ids, payload_json, status, created_at)
+                VALUES ('legacy-watchlist-proposal', 'tenant-a', 'legacy-key', 'snapshot', 'payload', 'record',
+                    'base', '[]', '{}', 'queued_for_local_pr', '2026-01-01T00:00:00+00:00')
+            """))
+        command.upgrade(_config(engine), "head")
+        columns = {column["name"] for column in inspect(engine).get_columns("watchlist_publication_outbox")}
+        assert "created_by" in columns
+        with engine.connect() as connection:
+            assert connection.scalar(text(
+                "SELECT created_by FROM watchlist_publication_outbox WHERE id = 'legacy-watchlist-proposal'"
+            )) is None
+        upgrade_database(engine)
+    finally:
+        engine.dispose()
+
+
 def test_configured_agent_job_slots_are_provisioned_idempotently(tmp_path, monkeypatch):
     from app.config import settings
 

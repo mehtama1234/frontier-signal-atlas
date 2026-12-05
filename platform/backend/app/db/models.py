@@ -469,6 +469,7 @@ class WatchlistPublicationOutboxRecord(Base):
     )
     id: Mapped[str] = mapped_column(primary_key=True)
     tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str | None] = mapped_column(nullable=True)
     request_key: Mapped[str]
     snapshot_sha256: Mapped[str]
     payload_sha256: Mapped[str]

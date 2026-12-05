@@ -38,7 +38,10 @@ MIGRATED_TABLES = NEW_TABLES | {
     "extraction_decision_review_records",
     "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",
 }
-MIGRATED_COLUMNS = {"publication_delivery_events": {"recorded_by"}}
+MIGRATED_COLUMNS = {
+    "publication_delivery_events": {"recorded_by"},
+    "watchlist_publication_outbox": {"created_by"},
+}
 
 
 def _config(engine: Engine) -> Config:

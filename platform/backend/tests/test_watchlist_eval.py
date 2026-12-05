@@ -60,12 +60,12 @@ def test_shared_watchlist_row_hides_other_tenants_private_provenance_links(clien
         db.add(WatchlistObservationRecord(
             id=observation_id, tenant_id=None, signal_id=signal_id, proposed_status="watching",
             observed_value=1, unit="fixture", evidence="shared legacy observation", evaluator="legacy",
-            source_url="https://example.test/shared", notes=None,
+            source_url="https://example.test/shared", notes=None, evidence_class="synthetic",
         ))
         db.add(WatchlistObservationRecord(
             id=mismatch_observation_id, tenant_id=None, signal_id=signal_id, proposed_status="watching",
             observed_value=2, unit="fixture", evidence="shared legacy observation", evaluator="legacy",
-            source_url="https://example.test/shared-mismatch", notes=None,
+            source_url="https://example.test/shared-mismatch", notes=None, evidence_class="synthetic",
         ))
         db.add(WatchlistAgentRunLinkRecord(
             observation_id=observation_id, agent_run_id="alpha-private-agent-run",
@@ -75,7 +75,7 @@ def test_shared_watchlist_row_hides_other_tenants_private_provenance_links(clien
         ))
         db.add(HardwareEvidenceBundleRecord(
             id=bundle_id, tenant_id="alpha", bundle_sha256="a" * 64, archive_sha256="b" * 64,
-            verification_report_sha256="c" * 64, verification_report_json={}, evidence_class="unknown",
+            verification_report_sha256="c" * 64, verification_report_json={"verification_status": "integrity_valid"}, evidence_class="unknown",
             host_attestation="unknown", uploaded_by="alpha-uploader", archive_bytes=b"fixture",
         ))
         db.add(HardwareEvidenceReviewRecord(
@@ -86,7 +86,7 @@ def test_shared_watchlist_row_hides_other_tenants_private_provenance_links(clien
         db.add(HardwareEvidenceCandidateLinkRecord(
             observation_id=observation_id, tenant_id="alpha", bundle_id=bundle_id,
             review_id=review_id, bundle_sha256="a" * 64, verification_report_sha256="c" * 64,
-            evidence_class="unknown", linked_by="alpha-reviewer", request_key="alpha-key",
+            evidence_class="synthetic", linked_by="alpha-reviewer", request_key="alpha-key",
             request_sha256="d" * 64,
         ))
         db.add(HardwareEvidenceBundleRecord(
@@ -135,10 +135,11 @@ def test_shared_watchlist_row_hides_other_tenants_private_provenance_links(clien
 
     proposal_path = "/api/v1/atlas/watchlist/observations/proposals"
     beta_proposal_response = client.post(
-        proposal_path, headers=headers("beta"), json={"observation_ids": [observation_id]},
+        proposal_path, headers=headers("beta"), json={"observation_ids": [observation_id], "created_by": "spoofed"},
     )
     assert beta_proposal_response.status_code == 200, beta_proposal_response.text
     beta_proposal = beta_proposal_response.json()
+    assert beta_proposal["created_by"] == "beta"
     beta_payload = beta_proposal["payload"]
     assert "alpha-private-agent-run" not in json.dumps(beta_payload)
     assert bundle_id not in json.dumps(beta_payload)
@@ -146,12 +147,21 @@ def test_shared_watchlist_row_hides_other_tenants_private_provenance_links(clien
     assert beta_payload["entries"][0].get("hardware_evidence_link") is None
 
     alpha_proposal_response = client.post(
-        proposal_path, headers=headers("alpha"), json={"observation_ids": [observation_id]},
+        proposal_path, headers=headers("alpha"), json={"observation_ids": [observation_id], "created_by": "spoofed"},
     )
     assert alpha_proposal_response.status_code == 200, alpha_proposal_response.text
-    alpha_entry = alpha_proposal_response.json()["payload"]["entries"][0]
+    alpha_proposal = alpha_proposal_response.json()
+    assert alpha_proposal["created_by"] == "alpha"
+    alpha_entry = alpha_proposal["payload"]["entries"][0]
     assert alpha_entry["agentos_run_link"]["agent_run_id"] == "alpha-private-agent-run"
     assert alpha_entry["hardware_evidence_link"]["bundle_id"] == bundle_id
+
+    publisher_path = Path(__file__).resolve().parents[3] / "scripts/publish_review_ledger_proposal.py"
+    spec = importlib.util.spec_from_file_location("tenant_watchlist_publisher", publisher_path)
+    publisher = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(publisher)
+    publisher.verify_proposal(alpha_proposal)
 
 
 def _write_synthetic_watchlist_repos(root: Path) -> None:
@@ -406,9 +416,11 @@ def test_watchlist_publication_proposal_is_idempotent_and_digest_only(client, tm
     created = client.post(path, json={
         "observation_ids": [observation_id],
         "idempotency_key": "watchlist-proposal-1",
+        "created_by": "untrusted-body-label",
     })
     assert created.status_code == 200, created.text
     proposal = created.json()
+    assert proposal["created_by"] == "ci-reviewer"
     assert proposal["artifact_type"] == "watchlist_observation_candidates"
     assert proposal["status"] == "queued_for_local_pr"
     assert proposal["source_observation_ids"] == [observation_id]
@@ -474,6 +486,10 @@ def test_watchlist_publication_proposal_is_idempotent_and_digest_only(client, tm
         "status": forged["status"],
         "created_at": forged["created_at"],
     }
+    if forged.get("tenant_id") is not None:
+        forged_record["tenant_id"] = forged["tenant_id"]
+    if forged.get("created_by") is not None:
+        forged_record["created_by"] = forged["created_by"]
     forged["record_sha256"] = publisher.sha256(forged_record)
     with pytest.raises(ValueError, match="reserved .test sources must retain synthetic"):
         publisher.verify_proposal(forged)
@@ -506,7 +522,7 @@ def test_watchlist_publication_proposal_is_idempotent_and_digest_only(client, tm
             raise AssertionError("ORM update unexpectedly changed the append-only proposal")
         db.execute(update(WatchlistPublicationOutboxRecord).where(
             WatchlistPublicationOutboxRecord.id == proposal["id"]
-        ).values(status="published"))
+        ).values(status="published", created_by="tampered-actor"))
         db.commit()
     assert client.get(f"{path}/{proposal['id']}").status_code == 500
 

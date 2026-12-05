@@ -121,6 +121,8 @@ Atlas review and watchlist proposal rows store immutable payload snapshots, sour
 
 Publisher delivery events are tenant-owned append-only records. New API submissions store the mapped authenticated principal in `recorded_by`, and the event digest covers that actor along with the event body and tenant. Existing events retain `recorded_by=NULL`; migration does not guess identity from a report field or log. The mapped ID identifies a configured credential, not a natural person. ORM updates and deletes are rejected, and API reads verify the digest before returning the event.
 
+Tenant-scoped Watchlist publication proposals store the mapped principal that froze the selected observation set in `created_by`; that value participates in the immutable outbox digest. Existing proposals retain `created_by=NULL`. The local publisher validates the actor and tenant fields as part of the proposal envelope but never treats them as evidence that a natural person approved the public change; Git review and merge remain separate gates.
+
 Fabric budget offers require `FABRIC_AGENT_BUDGET_HMAC_SECRET` (minimum 32 random bytes) configured for both Fabric and AgentOS. Signatures authenticate possession of this service secret, not operator identity; restrict access to the planner API through authenticated ingress. Rotate the secret deliberately: outstanding offers signed by the previous value will no longer verify.
 
 The Studio overview and telemetry are demo-level summaries, not operational dashboards. Provider token usage and cost are not measured; reported token savings and Fabric timing are deterministic simulation values. Do not set production SLOs from these values.
