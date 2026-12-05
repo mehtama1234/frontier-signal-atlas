@@ -85,6 +85,10 @@ retention, production backup policy, or recovery targets.
 4. **Runaway job or lab:** When `AGENTOS_OPERATOR_TOKEN` is configured, an operator can submit `POST /api/v1/departments/runs/{id}/cancel` with `Authorization: Bearer <token>`. The request is durably recorded and the run stops cooperatively at the next DAG boundary or before a provider call. An in-flight provider request runs until its configured request timeout. The shared token does not identify an individual or provide role-based authorization. Without the token, the endpoint returns 503. For a lab timeout, the runner kills the worker process group. Preserve the database and logs. Queued AgentOS jobs are recovered by the database-backed lease worker; a run with an uncertain uncheckpointed provider call is halted rather than retried. A `running` row without an `agent_run_jobs` record is quarantined as unrecoverable.
 5. **Database or migration failure:** stop writes, preserve a backup, inspect migration state, and restore or apply a reviewed forward migration. Do not delete audit tables to recover service.
 
+## Extraction decision author and review boundary
+
+New extraction decision runs record the authenticated configured reviewer ID that created them. In authenticated deployments, the same reviewer cannot sign the run's final decision; another configured reviewer in the same tenant must sign it. The request body's reviewer label is not used as identity. Existing runs have unknown authorship and retain `NULL` attribution after migration, so the system does not infer an owner for historical work. The unauthenticated local demo switch intentionally does not prove independent review.
+
 ## Evidence and operations labels
 
 Every reported result must be labeled `simulation`, `replay`, `hardware_measurement`, or `unknown`. A test pass is evidence about the test setup only. The current cloud workspace has no `nvidia-smi`, llama.cpp binary, or GGUF model files; no hardware performance result is available from it.

@@ -14,6 +14,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..db.session import Base, session
+from ..config import settings
 from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer
 
 router = APIRouter(prefix="/decisions/extraction")
@@ -28,6 +29,7 @@ class DecisionRun(Base):
     __tablename__ = "extraction_decision_runs"
     id: Mapped[str] = mapped_column(primary_key=True)
     tenant_id: Mapped[str] = mapped_column(String, nullable=False, default="legacy", index=True)
+    created_by: Mapped[str | None] = mapped_column(String, nullable=True)
     created_at: Mapped[str]
     evidence: Mapped[dict] = mapped_column(JSON)
     review: Mapped[dict | None] = mapped_column(JSON(none_as_null=True), nullable=True)
@@ -365,7 +367,8 @@ def factorial_checks(rows, control, vetoes=()):
 
 def packet(run):
     return dict(
-        id=run.id, created_at=run.created_at, evidence=run.evidence, review=run.review
+        id=run.id, created_at=run.created_at, created_by=run.created_by,
+        evidence=run.evidence, review=run.review
     )
 
 
@@ -400,7 +403,7 @@ def published_comparison():
     return None, None
 
 
-def _open_published_replay(info, data, db, tenant_id="legacy"):
+def _open_published_replay(info, data, db, tenant_id="legacy", created_by=None):
     if info is None:
         raise HTTPException(404, "No published comparison is installed.")
     run_id = info["id"] if tenant_id == "legacy" else str(
@@ -412,7 +415,7 @@ def _open_published_replay(info, data, db, tenant_id="legacy"):
             raise HTTPException(404, "Unknown comparison")
         return packet(saved)
     try:
-        return store_replay(Replay.model_validate_json(data), db, run_id, tenant_id)
+        return store_replay(Replay.model_validate_json(data), db, run_id, tenant_id, created_by)
     except IntegrityError:
         db.rollback()
         saved = db.get(DecisionRun, run_id)
@@ -428,7 +431,7 @@ def open_published(
     reviewer: str = Depends(authenticated_reviewer), db=Depends(session)
 ):
     info, data = published_comparison()
-    return _open_published_replay(info, data, db, atlas_principal_tenant(reviewer))
+    return _open_published_replay(info, data, db, atlas_principal_tenant(reviewer), reviewer)
 
 
 @router.post("/published-v4")
@@ -438,7 +441,7 @@ def open_published_v4(
     info, data = _published_from_dir(
         "extraction-cascade-v4", "60-question verified cascade v4 comparison"
     )
-    return _open_published_replay(info, data, db, atlas_principal_tenant(reviewer))
+    return _open_published_replay(info, data, db, atlas_principal_tenant(reviewer), reviewer)
 
 
 @router.get("")
@@ -486,10 +489,10 @@ def replay(
     reviewer: str = Depends(authenticated_reviewer),
     db=Depends(session),
 ):
-    return store_replay(body, db, str(uuid4()), atlas_principal_tenant(reviewer))
+    return store_replay(body, db, str(uuid4()), atlas_principal_tenant(reviewer), reviewer)
 
 
-def store_replay(body, db, run_id, tenant_id="legacy"):
+def store_replay(body, db, run_id, tenant_id="legacy", created_by=None):
     rows = []
     for case in body.cases or example_cases():
         cheap = body.scope == "all" or case.kind == "single_source"
@@ -552,6 +555,7 @@ def store_replay(body, db, run_id, tenant_id="legacy"):
     run = DecisionRun(
         id=run_id,
         tenant_id=tenant_id,
+        created_by=created_by,
         created_at=datetime.now(timezone.utc).isoformat(),
         evidence=evidence,
     )
@@ -603,6 +607,9 @@ def review(id: str, body: Review, db, reviewer: str | None = None):
     run = tenant_run(db, id, atlas_principal_tenant(reviewer)) if authenticated else db.get(DecisionRun, id)
     if not run:
         raise HTTPException(404, "Unknown comparison")
+    if (authenticated and not settings.allow_unauthenticated_reviewer_actions
+            and run.created_by is not None and reviewer == run.created_by):
+        raise HTTPException(403, "The run creator cannot independently review this comparison.")
     rows = run.evidence["rows"]
     ids = {row["id"] for row in rows}
     inspected = set(body.inspected_cases)

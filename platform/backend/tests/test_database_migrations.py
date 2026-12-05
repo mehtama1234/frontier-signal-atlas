@@ -145,6 +145,10 @@ def test_decision_run_tenant_migration_backfills_legacy_history(tmp_path):
             assert connection.scalar(text(
                 "SELECT tenant_id FROM extraction_decision_runs WHERE id = 'legacy-decision'"
             )) == "legacy"
-        assert "tenant_id" in {column["name"] for column in inspect(engine).get_columns("extraction_decision_runs")}
+            assert connection.scalar(text(
+                "SELECT created_by FROM extraction_decision_runs WHERE id = 'legacy-decision'"
+            )) is None
+        columns = {column["name"] for column in inspect(engine).get_columns("extraction_decision_runs")}
+        assert {"tenant_id", "created_by"}.issubset(columns)
     finally:
         engine.dispose()
