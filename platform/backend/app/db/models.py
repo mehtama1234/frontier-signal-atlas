@@ -251,6 +251,9 @@ class PlatformContractRecord(Base):
     id: Mapped[str] = mapped_column(primary_key=True)
     run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
     tenant_id: Mapped[str] = mapped_column(index=True)
+    # Populated for contracts written by an authenticated human gate; NULL is
+    # retained for machine-produced contracts and historical unknown actors.
+    authenticated_actor_id: Mapped[str | None] = mapped_column(nullable=True)
     contract_type: Mapped[str]
     sha256: Mapped[str]
     contract_json: Mapped[dict] = mapped_column(JSON)

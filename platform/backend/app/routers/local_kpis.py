@@ -846,6 +846,8 @@ def _verified_local_kpi_replan_fabric_plan(db, proposal: PlatformContractRecord,
             review_record.tenant_id != tenant_id or review_record.contract_type != "AgentLocalKpiReplanFabricPlanReview"
             or review_record.id != _replan_fabric_review_id(plan_id)
             or _canonical_digest(review) != review_record.sha256
+            or (review_record.authenticated_actor_id is not None
+                and review_record.authenticated_actor_id != review.get("reviewer_id"))
             or review.get("plan_ref") != plan_id or review.get("plan_sha256") != plan_record.sha256
             or review.get("proposal_ref") != proposal.id or review.get("proposal_sha256") != proposal.sha256
             or review.get("replan_decision_ref") != decision["id"]
@@ -1011,7 +1013,9 @@ def review_local_kpi_replan_fabric_plan(
     record_id = _replan_fabric_review_id(plan["id"])
     existing = db.get(PlatformContractRecord, record_id)
     if existing:
-        if (existing.contract_json.get("reviewer_id") == reviewer
+        if existing.authenticated_actor_id is None or existing.authenticated_actor_id != existing.contract_json.get("reviewer_id"):
+            raise HTTPException(409, "Stored Fabric plan review has unknown or inconsistent authenticated reviewer attribution")
+        if (existing.authenticated_actor_id == reviewer
             and existing.contract_json.get("decision") == body.decision
             and existing.contract_json.get("rationale") == body.rationale.strip()):
             return existing.contract_json
@@ -1043,6 +1047,7 @@ def review_local_kpi_replan_fabric_plan(
     }
     _validate_platform_contract(review)
     db.add(PlatformContractRecord(id=record_id, run_id=outcome.payload["run_id"], tenant_id=tenant_id,
+        authenticated_actor_id=reviewer,
         contract_type=review["contract_type"], sha256=_canonical_digest(review), contract_json=review))
     db.commit()
     return review
@@ -1113,6 +1118,8 @@ def _verified_local_kpi_replan_simulation(db, proposal: PlatformContractRecord, 
     if (
         auth_record.tenant_id != tenant_id or auth_record.contract_type != "AgentLocalKpiReplanFabricSimulationAuthorization"
         or auth_record.id != auth_id or _canonical_digest(auth) != auth_record.sha256
+        or (auth_record.authenticated_actor_id is not None
+            and auth_record.authenticated_actor_id != auth.get("reviewer_id"))
         or auth.get("tenant_id") != tenant_id or auth.get("proposal_ref") != proposal.id
         or auth.get("proposal_sha256") != proposal.sha256 or auth.get("plan_ref") != plan["id"]
         or auth.get("plan_sha256") != plan_record.sha256
@@ -1178,13 +1185,20 @@ def authorize_and_run_local_kpi_replan_fabric_simulation(
     plan, meaning_review = _verified_local_kpi_replan_fabric_plan(db, proposal, tenant_id)
     if plan is None or meaning_review is None or meaning_review.get("decision") != "accept_plan_meaning":
         raise HTTPException(409, "An independently accepted Plan Meaning Review is required before local simulation")
+    meaning_review_record = db.get(PlatformContractRecord, meaning_review["id"])
+    if (meaning_review_record is None or meaning_review_record.authenticated_actor_id is None
+            or meaning_review_record.authenticated_actor_id != meaning_review.get("reviewer_id")):
+        raise HTTPException(409, "A mapped Plan Meaning Review actor is required before local simulation")
     auth_id = _replan_fabric_simulation_auth_id(plan["id"])
     existing = db.get(PlatformContractRecord, auth_id)
     if existing:
         auth, experiment = _verified_local_kpi_replan_simulation(db, proposal, tenant_id)
-        if (auth.get("reviewer_id") == reviewer and auth.get("selected_candidate_id") == body.selected_candidate_id
+        if (existing.authenticated_actor_id is not None
+            and existing.authenticated_actor_id == auth.get("reviewer_id") == reviewer
+            and auth.get("selected_candidate_id") == body.selected_candidate_id
             and auth.get("rationale") == body.rationale.strip()):
-            return {"authorization": auth, "experiment": experiment}
+            return {"authorization": auth, "authenticated_reviewer_id": existing.authenticated_actor_id,
+                    "experiment": experiment}
         raise HTTPException(409, "This reviewed Fabric plan already has an append-only simulation authorization")
 
     decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
@@ -1257,6 +1271,7 @@ def authorize_and_run_local_kpi_replan_fabric_simulation(
     }
     _validate_platform_contract(experiment)
     db.add(PlatformContractRecord(id=auth_id, run_id=outcome.payload["run_id"], tenant_id=tenant_id,
+        authenticated_actor_id=reviewer,
         contract_type=auth["contract_type"], sha256=auth_sha, contract_json=auth))
     db.add(PlatformContractRecord(id=experiment["id"], run_id=outcome.payload["run_id"], tenant_id=tenant_id,
         contract_type="ExperimentRun", sha256=_canonical_digest(experiment), contract_json=experiment))
@@ -1265,12 +1280,16 @@ def authorize_and_run_local_kpi_replan_fabric_simulation(
     except IntegrityError as exc:
         db.rollback()
         saved_auth, saved_experiment = _verified_local_kpi_replan_simulation(db, proposal, tenant_id)
-        if (saved_auth and saved_auth.get("reviewer_id") == reviewer
+        saved_auth_record = db.get(PlatformContractRecord, auth_id)
+        if (saved_auth and saved_auth_record is not None
+            and saved_auth_record.authenticated_actor_id == reviewer == saved_auth.get("reviewer_id")
             and saved_auth.get("selected_candidate_id") == body.selected_candidate_id
             and saved_auth.get("rationale") == body.rationale.strip()):
-            return {"authorization": saved_auth, "experiment": saved_experiment}
+            return {"authorization": saved_auth, "authenticated_reviewer_id": reviewer,
+                    "experiment": saved_experiment}
         raise HTTPException(409, "A concurrent simulation authorization was recorded for this Fabric plan") from exc
-    return {"authorization": auth, "experiment": experiment}
+    return {"authorization": auth, "authenticated_reviewer_id": reviewer,
+            "experiment": experiment}
 
 
 @router.post("/follow-ups/{proposal_id}/replan-fabric-measurements", status_code=201)
@@ -1287,13 +1306,20 @@ def authorize_and_measure_local_kpi_replan_fabric(
     auth, experiment = _verified_local_kpi_replan_simulation(db, proposal, tenant_id)
     if plan is None or meaning_review is None or meaning_review.get("decision") != "accept_plan_meaning" or auth is None or experiment is None:
         raise HTTPException(409, "An accepted Plan Meaning Review and authorized local simulation are required before measurement")
+    simulation_auth_record = db.get(PlatformContractRecord, auth["id"])
+    if (simulation_auth_record is None or simulation_auth_record.authenticated_actor_id is None
+            or simulation_auth_record.authenticated_actor_id != auth.get("reviewer_id")):
+        raise HTTPException(409, "A mapped simulation authorization actor is required before measurement")
     auth_id = _replan_fabric_measurement_auth_id(plan["id"])
     benchmark_id = _replan_fabric_measurement_id(plan["id"])
     existing = db.get(PlatformContractRecord, auth_id)
     if existing:
+        if existing.authenticated_actor_id is None or existing.authenticated_actor_id != existing.contract_json.get("reviewer_id"):
+            raise HTTPException(409, "Stored measurement authorization has unknown or inconsistent authenticated reviewer attribution")
         benchmark, contract = _verified_local_benchmark(db, benchmark_id, tenant_id)
-        if existing.contract_json.get("reviewer_id") == reviewer and existing.contract_json.get("rationale") == body.rationale.strip():
-            return {"authorization": existing.contract_json, "benchmark": contract,
+        if existing.authenticated_actor_id == reviewer and existing.contract_json.get("rationale") == body.rationale.strip():
+            return {"authorization": existing.contract_json, "authenticated_reviewer_id": existing.authenticated_actor_id,
+                    "benchmark": contract,
                     "measurement": db.get(PlatformContractRecord, _replan_fabric_measurement_summary_id(plan["id"])).contract_json}
         raise HTTPException(409, "This Fabric plan already has an append-only measurement authorization")
     decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
@@ -1306,7 +1332,6 @@ def authorize_and_measure_local_kpi_replan_fabric(
     prior_resolution = db.get(LocalKpiOutcomeRecord, decision.get("resolved_outcome_ref"))
     resolution = _verified_followup_resolution(db, prior_resolution, tenant_id) if prior_resolution else None
     plan_record = db.get(PlatformContractRecord, plan["id"])
-    simulation_auth_record = db.get(PlatformContractRecord, auth["id"])
     excluded = {
         meaning_review.get("reviewer_id"), auth.get("reviewer_id"),
         plan["extensions"]["rooflineos"]["local_kpi_replan"].get("authored_by"), decision.get("reviewer_id"),
@@ -1381,6 +1406,7 @@ def authorize_and_measure_local_kpi_replan_fabric(
     }
     _validate_platform_contract(summary)
     db.add(PlatformContractRecord(id=auth_id, run_id=proposal.run_id, tenant_id=tenant_id,
+        authenticated_actor_id=reviewer,
         contract_type=authorization["contract_type"], sha256=_canonical_digest(authorization), contract_json=authorization))
     db.add(PlatformContractRecord(id=benchmark_id, run_id=proposal.run_id, tenant_id=tenant_id,
         contract_type="LocalBenchmarkRun", sha256=_canonical_digest(benchmark), contract_json=benchmark))
@@ -1391,11 +1417,15 @@ def authorize_and_measure_local_kpi_replan_fabric(
     except IntegrityError as exc:
         db.rollback()
         saved, saved_contract = _verified_local_benchmark(db, benchmark_id, tenant_id)
-        if saved.contract_json.get("measurement_authorization_ref") == auth_id:
-            return {"authorization": db.get(PlatformContractRecord, auth_id).contract_json,
+        saved_authorization = db.get(PlatformContractRecord, auth_id)
+        if (saved.contract_json.get("measurement_authorization_ref") == auth_id
+            and saved_authorization is not None
+            and saved_authorization.authenticated_actor_id == reviewer == saved_authorization.contract_json.get("reviewer_id")):
+            return {"authorization": saved_authorization.contract_json, "authenticated_reviewer_id": reviewer,
                     "benchmark": saved_contract, "measurement": db.get(PlatformContractRecord, _replan_fabric_measurement_summary_id(plan["id"])).contract_json}
         raise HTTPException(409, "A concurrent measurement authorization was recorded for this Fabric plan") from exc
-    return {"authorization": authorization, "benchmark": benchmark, "measurement": summary}
+    return {"authorization": authorization, "authenticated_reviewer_id": reviewer,
+            "benchmark": benchmark, "measurement": summary}
 
 
 def _serialize_followup_proposal(proposal: PlatformContractRecord, review: PlatformContractRecord | None) -> dict:
@@ -2027,8 +2057,22 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
             _canonical_digest(fabric_plan) if fabric_plan else None
         )
         serialized_proposal["replan_fabric_plan_review"] = plan_meaning_review
+        plan_review_record = (
+            db.get(PlatformContractRecord, plan_meaning_review["id"])
+            if plan_meaning_review else None
+        )
+        serialized_proposal["replan_fabric_plan_review_authenticated_reviewer_id"] = (
+            plan_review_record.authenticated_actor_id if plan_review_record else None
+        )
         simulation_authorization, replan_experiment = _verified_local_kpi_replan_simulation(db, proposal, tenant_id)
         serialized_proposal["replan_simulation_authorization"] = simulation_authorization
+        simulation_auth_record = (
+            db.get(PlatformContractRecord, simulation_authorization["id"])
+            if simulation_authorization else None
+        )
+        serialized_proposal["replan_simulation_authorization_authenticated_reviewer_id"] = (
+            simulation_auth_record.authenticated_actor_id if simulation_auth_record else None
+        )
         serialized_proposal["replan_experiment"] = replan_experiment
         if fabric_plan:
             measurement_record = db.get(PlatformContractRecord, _replan_fabric_measurement_id(fabric_plan["id"]))
@@ -2036,6 +2080,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
                 _, measurement_contract = _verified_local_benchmark(db, measurement_record.id, tenant_id)
                 measurement_auth = db.get(PlatformContractRecord, _replan_fabric_measurement_auth_id(fabric_plan["id"]))
                 serialized_proposal["replan_measurement_authorization"] = measurement_auth.contract_json
+                serialized_proposal["replan_measurement_authorization_authenticated_reviewer_id"] = measurement_auth.authenticated_actor_id
                 serialized_proposal["replan_benchmark"] = measurement_contract
             else:
                 serialized_proposal["replan_measurement_authorization"] = None

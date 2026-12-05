@@ -208,6 +208,38 @@ def test_agent_plan_review_actor_migration_keeps_historical_reviewer_unknown(tmp
         engine.dispose()
 
 
+def test_platform_contract_actor_migration_preserves_legacy_unknown_identity(tmp_path):
+    engine = _engine(tmp_path / "platform-contract-actor.db")
+    try:
+        command.upgrade(_config(engine), "0034_agent_plan_review_actor")
+        assert "authenticated_actor_id" not in {
+            column["name"] for column in inspect(engine).get_columns("platform_contract_records")
+        }
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO department_runs
+                    (id, tenant_id, created_by, name, blueprint_id, status, total_tokens_used,
+                     tokens_saved_by_routing, created_at, events)
+                VALUES ('legacy-contract-run', 'tenant-a', NULL, 'legacy', 'fixture',
+                    'completed', 0, 0, '2026-01-01T00:00:00+00:00', '[]')
+            """))
+            connection.execute(text("""
+                INSERT INTO platform_contract_records
+                    (id, run_id, tenant_id, contract_type, sha256, contract_json, created_at)
+                VALUES ('legacy-contract', 'legacy-contract-run', 'tenant-a',
+                    'AgentLocalKpiReplanFabricPlanReview', 'digest',
+                    '{"reviewer_id":"historical-label"}', '2026-01-02T00:00:00+00:00')
+            """))
+        command.upgrade(_config(engine), "head")
+        with engine.connect() as connection:
+            assert connection.scalar(text(
+                "SELECT authenticated_actor_id FROM platform_contract_records WHERE id='legacy-contract'"
+            )) is None
+        upgrade_database(engine)
+    finally:
+        engine.dispose()
+
+
 def test_local_kpi_outcome_actor_migration_keeps_existing_actor_unknown(tmp_path):
     engine = _engine(tmp_path / "local-kpi-outcome-actor.db")
     try:

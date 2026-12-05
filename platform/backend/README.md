@@ -36,6 +36,16 @@ sessions the tenant of their parent DecisionRun and leaves authenticated actor
 identity unknown; those sessions remain unavailable to authenticated API
 reviewers until an operator establishes a supported recovery process.
 
+Local KPI replan Fabric Plan Meaning Reviews, simulation authorizations, and
+measurement authorizations also persist a nullable `authenticated_actor_id`
+on their immutable contract rows (migration `0035`). The API response and KPI
+operator listing expose this mapped actor separately from the contract's
+reviewer label. Historical contract JSON is preserved and its mapped actor
+remains unknown; operators must not infer identity from the label. A review
+with unknown or inconsistent mapped attribution cannot be replayed for a new
+simulation or measurement authorization. New gates require independently
+authenticated actors, and their contract records remain append-only.
+
 ## Local database backup and restore
 
 The local adapter can snapshot SQLite and PostgreSQL while the service is

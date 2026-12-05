@@ -445,6 +445,8 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         meaning_review = review_local_kpi_replan_fabric_plan(later_proposal["id"], LocalKpiReplanFabricPlanReviewInput(
             decision="accept_plan_meaning", rationale="The pinned scenario assumptions and limits are clear for local simulation review."
         ), reviewer="independent-fabric-reviewer", db=db)
+        meaning_review_record = db.get(PlatformContractRecord, meaning_review["id"])
+        assert meaning_review_record.authenticated_actor_id == "independent-fabric-reviewer"
         assert meaning_review["local_simulation_authorized"] is False
         assert meaning_review["claims_allowed"] is False
         assert create_local_kpi_replan_fabric_plan(later_proposal["id"], plan_input,
@@ -464,6 +466,9 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             selected_candidate_id=candidate_id, rationale="Authorize one bounded deterministic local Fabric simulation of the reviewed candidate."
         ), reviewer="independent-simulation-reviewer", db=db)
         simulation_auth = simulation_result["authorization"]
+        simulation_auth_record = db.get(PlatformContractRecord, simulation_auth["id"])
+        assert simulation_result["authenticated_reviewer_id"] == "independent-simulation-reviewer"
+        assert simulation_auth_record.authenticated_actor_id == "independent-simulation-reviewer"
         experiment = simulation_result["experiment"]
         assert simulation_auth["local_simulation_authorized"] is True
         assert simulation_auth["claims_allowed"] is simulation_auth["execution_authorized"] is False
@@ -484,6 +489,9 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert reused_simulation_reviewer.value.status_code == 403
         measurement_result = authorize_and_measure_local_kpi_replan_fabric(later_proposal["id"], measurement_input,
             reviewer="independent-measurement-reviewer", db=db)
+        measurement_auth_record = db.get(PlatformContractRecord, measurement_result["authorization"]["id"])
+        assert measurement_result["authenticated_reviewer_id"] == "independent-measurement-reviewer"
+        assert measurement_auth_record.authenticated_actor_id == "independent-measurement-reviewer"
         assert measurement_result["authorization"]["measurement_authorized"] is True
         assert measurement_result["authorization"]["claims_allowed"] is False
         assert measurement_result["benchmark"]["benchmark"]["measured_iterations"] == 5
@@ -614,7 +622,10 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert listed_replan["replan_decision"]["decision"] == "accept_replan"
         assert listed_replan["replan_fabric_plan"]["id"] == fabric_plan["id"]
         assert listed_replan["replan_fabric_plan_review"]["decision"] == "accept_plan_meaning"
+        assert listed_replan["replan_fabric_plan_review_authenticated_reviewer_id"] == "independent-fabric-reviewer"
         assert listed_replan["replan_simulation_authorization"]["id"] == simulation_auth["id"]
+        assert listed_replan["replan_simulation_authorization_authenticated_reviewer_id"] == "independent-simulation-reviewer"
+        assert listed_replan["replan_measurement_authorization_authenticated_reviewer_id"] == "independent-measurement-reviewer"
         assert listed_replan["replan_experiment"]["id"] == experiment["id"]
         listed_next_proposal = next(row for row in listed_after_reopen["follow_up_proposals"] if row["id"] == next_proposal["id"])
         assert listed_next_proposal["reopening"]["resolved_outcome_ref"] == replan_evaluation["id"]
