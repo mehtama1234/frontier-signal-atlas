@@ -14,6 +14,8 @@ from app.routers.local_kpis import (
     LocalKpiOutcomeReviewInput,
     LocalKpiOutcomeReviewRecord,
     LocalKpiReplanDecisionInput,
+    LocalKpiReplanFabricPlanInput,
+    LocalKpiReplanFabricPlanReviewInput,
     LocalKpiRuleInput,
     LocalKpiRuleRecord,
     LocalKpiRuleReviewInput,
@@ -21,10 +23,12 @@ from app.routers.local_kpis import (
     LocalKpiMeasurementAuthorizationInput,
     authorize_and_measure_local_kpi_followup,
     create_local_kpi_rule,
+    create_local_kpi_replan_fabric_plan,
     evaluate_local_kpi_rule,
     list_local_kpis,
     review_local_kpi_outcome,
     review_local_kpi_replan_decision,
+    review_local_kpi_replan_fabric_plan,
     review_local_kpi_followup,
     review_local_kpi_rule,
     _classify_local_kpi_value,
@@ -368,6 +372,10 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert reviewed_later_proposal["review"]["decision"] == "accept_for_internal_followup"
         blocked_replan_run = client.post(f"/api/v1/departments/local-kpi-followups/{later_proposal['id']}/runs")
         assert blocked_replan_run.status_code == 409
+        with pytest.raises(HTTPException) as blocked_fabric_plan:
+            create_local_kpi_replan_fabric_plan(later_proposal["id"], LocalKpiReplanFabricPlanInput(),
+                reviewer="fabric-plan-author", db=db)
+        assert blocked_fabric_plan.value.status_code == 409
         replan_decision = review_local_kpi_replan_decision(later_proposal["id"], LocalKpiReplanDecisionInput(
             decision="accept_replan",
             comparison="The newer benchmark exceeds the same threshold after the earlier repeat result had resolved it.",
@@ -380,6 +388,34 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             comparison="The newer benchmark exceeds the same threshold after the earlier repeat result had resolved it.",
             rationale="Proceed to an independently bounded AgentOS work plan for this reopened KPI outcome.",
         ), reviewer="independent-replan-reviewer", db=db) == replan_decision
+        plan_input = LocalKpiReplanFabricPlanInput(device_memory_gb=80)
+        fabric_plan_result = create_local_kpi_replan_fabric_plan(
+            later_proposal["id"], plan_input, reviewer="fabric-plan-author", db=db,
+        )
+        fabric_plan = fabric_plan_result["plan"]
+        assert fabric_plan["contract_type"] == "PlanBundle"
+        assert len(fabric_plan["candidates"]) >= 2
+        assert fabric_plan["selected_candidate_id"] is None
+        assert fabric_plan_result["meaning_review"] is None
+        assert fabric_plan["extensions"]["rooflineos"]["local_kpi_replan"]["replan_decision_ref"] == replan_decision["id"]
+        assert all(metric["evidence_class"] == "simulated" for candidate in fabric_plan["candidates"] for metric in candidate["metrics"])
+        with pytest.raises(HTTPException) as replan_reviewer_reused:
+            review_local_kpi_replan_fabric_plan(later_proposal["id"], LocalKpiReplanFabricPlanReviewInput(
+                decision="accept_plan_meaning", rationale="The plan assumptions are clear for local simulation only."
+            ), reviewer="independent-replan-reviewer", db=db)
+        assert replan_reviewer_reused.value.status_code == 403
+        with pytest.raises(HTTPException) as plan_author_reused:
+            review_local_kpi_replan_fabric_plan(later_proposal["id"], LocalKpiReplanFabricPlanReviewInput(
+                decision="accept_plan_meaning", rationale="The assumptions are clear enough for simulation."
+            ), reviewer="fabric-plan-author", db=db)
+        assert plan_author_reused.value.status_code == 403
+        meaning_review = review_local_kpi_replan_fabric_plan(later_proposal["id"], LocalKpiReplanFabricPlanReviewInput(
+            decision="accept_plan_meaning", rationale="The pinned scenario assumptions and limits are clear for local simulation review."
+        ), reviewer="independent-fabric-reviewer", db=db)
+        assert meaning_review["local_simulation_authorized"] is False
+        assert meaning_review["claims_allowed"] is False
+        assert create_local_kpi_replan_fabric_plan(later_proposal["id"], plan_input,
+            reviewer="fabric-plan-author", db=db)["meaning_review"] == meaning_review
         from app.services.agent_dag import _verified_local_kpi_followup_input
         reopened_dag_input = _verified_local_kpi_followup_input(db, {
             "tenant_id": "legacy", "proposal_ref": later_proposal["id"],
@@ -419,6 +455,21 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert listed_resolved["reopened_by"]["trigger_outcome_ref"] == later_outcome["id"]
         listed_replan = next(row for row in listed_after_reopen["follow_up_proposals"] if row["id"] == later_proposal["id"])
         assert listed_replan["replan_decision"]["decision"] == "accept_replan"
+        assert listed_replan["replan_fabric_plan"]["id"] == fabric_plan["id"]
+        assert listed_replan["replan_fabric_plan_review"]["decision"] == "accept_plan_meaning"
+        saved_fabric_review = db.get(PlatformContractRecord, local_kpis._replan_fabric_review_id(fabric_plan["id"]))
+        tampered_fabric_review = {**saved_fabric_review.contract_json, "reviewer_id": "independent-replan-reviewer"}
+        db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == saved_fabric_review.id).values(
+            contract_json=tampered_fabric_review, sha256=local_kpis._canonical_digest(tampered_fabric_review),
+        ))
+        db.commit()
+        with pytest.raises(HTTPException) as reused_plan_reviewer:
+            list_local_kpis(reviewer="outcome-reviewer", db=db)
+        assert reused_plan_reviewer.value.status_code == 500
+        db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == saved_fabric_review.id).values(
+            contract_json=meaning_review, sha256=local_kpis._canonical_digest(meaning_review),
+        ))
+        db.commit()
         assert len(listed_after_reopen["follow_up_proposals"]) == 3
 
         monkeypatch.setattr(local_kpis, "atlas_principal_tenant", lambda _actor: "other-tenant")
@@ -434,3 +485,7 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
                 decision="reject", rationale="A second tenant cannot see or review this private proposal."
             ), reviewer="other-tenant-reviewer", db=db)
         assert hidden_followup.value.status_code == 404
+        with pytest.raises(HTTPException) as hidden_fabric_plan:
+            create_local_kpi_replan_fabric_plan(later_proposal["id"], plan_input,
+                reviewer="other-tenant-reviewer", db=db)
+        assert hidden_fabric_plan.value.status_code == 404
