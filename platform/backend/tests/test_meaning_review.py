@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from app.db.seed_from_repos import seed_all
-from app.db.models import MeaningReviewRecord
+from app.db.models import MeaningReviewRecord, ThemeRecord
 import app.routers.atlas as atlas_router
 
 
@@ -95,12 +95,25 @@ def test_meaning_review_accept_revise_reject_and_list(client, tmp_path, monkeypa
     assert ledger["timestamp_utc"].endswith("Z")
     assert ledger["next_revisit_utc"].endswith("Z")
 
+    # Simulate an old seeded snapshot overwriting review flags: the append-only
+    # event remains authoritative for both reads and evidence authorization.
+    with client.sessions() as db:
+        theme_row = db.get(ThemeRecord, theme_id)
+        theme_row.mml_json = {
+            **theme_row.mml_json,
+            "claims_allowed": False,
+            "review_status": "draft_awaiting_meaning_review",
+        }
+        db.commit()
     theme_after_accept = client.get(f"/api/v1/atlas/themes/{theme_id}").json()
     assert theme_after_accept["mml_json"]["claims_allowed"] is True
     assert (
         theme_after_accept["mml_json"]["review_status"]
         == "accepted_after_meaning_review"
     )
+    bundle_after_accept = client.get(f"/api/v1/atlas/contracts/evidence-bundles/{theme_id}").json()
+    assert bundle_after_accept["claims"][0]["claims_allowed"] is True
+    assert bundle_after_accept["claims"][0]["review_ref"] == body_accept["id"]
 
     # 2. Revise -> claims_allowed=False
     res_revise = client.post(
@@ -120,6 +133,15 @@ def test_meaning_review_accept_revise_reject_and_list(client, tmp_path, monkeypa
     assert body_revise["claims_allowed"] is False
     assert body_revise["review_ledger_entry"]["self_grade"] == "partial"
 
+    # A stale accepted cache also cannot override the newer revise event.
+    with client.sessions() as db:
+        theme_row = db.get(ThemeRecord, theme_id)
+        theme_row.mml_json = {
+            **theme_row.mml_json,
+            "claims_allowed": True,
+            "review_status": "accepted_after_meaning_review",
+        }
+        db.commit()
     theme_after_revise = client.get(f"/api/v1/atlas/themes/{theme_id}").json()
     assert theme_after_revise["mml_json"]["claims_allowed"] is False
     assert theme_after_revise["mml_json"]["review_status"] == "needs_revision"

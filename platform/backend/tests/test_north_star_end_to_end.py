@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from app.db.models import WatchlistSignal
+from app.db.models import ThemeRecord, WatchlistSignal
 from app.db.seed_from_repos import seed_all
 
 
@@ -182,6 +182,18 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     assert accepted_bundle["claims"][0]["claims_allowed"] is True
     assert accepted_bundle["claims"][0]["review_ref"] == review.json()["id"]
     assert accepted_bundle["sources"][0]["sha256"] == source["sha256"]
+    with client.sessions() as db:
+        theme_row = db.get(ThemeRecord, theme_id)
+        theme_row.mml_json = {
+            **theme_row.mml_json,
+            "claims_allowed": False,
+            "review_status": "draft_awaiting_meaning_review",
+        }
+        db.commit()
+    projected_theme = client.get(f"/api/v1/atlas/themes/{theme_id}").json()
+    assert projected_theme["mml_json"]["claims_allowed"] is True
+    assert projected_theme["mml_json"]["review_status"] == "accepted_after_meaning_review"
+    assert client.get(packet_path).json()["claims"][0]["claims_allowed"] is True
 
     review_proposal_response = client.post("/api/v1/atlas/reviews/proposals", json={
         "idempotency_key": "north-star-synthetic-review-publication",

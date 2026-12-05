@@ -138,11 +138,7 @@ def evidence_bundle(theme_id: str, db=Depends(session)):
     source_packet.pop("review_status", None)
     source_packet.pop("claims_allowed", None)
     source_matches_reviewed_packet = bool(theme.mml_json) and source_packet == reviewed_packet
-    latest_review = db.scalar(
-        select(MeaningReviewRecord)
-        .where(MeaningReviewRecord.theme_id == theme.id)
-        .order_by(MeaningReviewRecord.created_at.desc(), MeaningReviewRecord.id.desc())
-    )
+    latest_review = _latest_meaning_review(db, theme.id)
     accepted_review = (
         latest_review
         if latest_review and latest_review.decision == "accept" and latest_review.claims_allowed is True
@@ -151,7 +147,7 @@ def evidence_bundle(theme_id: str, db=Depends(session)):
     reviewed = (
         source_matches_reviewed_packet
         and accepted_review is not None
-        and theme.mml_json.get("claims_allowed") is True
+        and (accepted_review.review_ledger_entry_json or {}).get("source_sha256") == source_sha256
     )
     now = datetime.now(timezone.utc).isoformat()
     repo_source = db.get(RepoSource, theme.repo_id)
@@ -236,7 +232,7 @@ def theme(id: str, db=Depends(session)):
             LabDefinition.topic.in_([t.title, t.slug]),
         )
     )
-    return {**record(t), "labs": [record(x, ("file_path",)) for x in labs]}
+    return {**_theme_with_review_projection(t, db), "labs": [record(x, ("file_path",)) for x in labs]}
 
 
 @router.get("/papers")
@@ -417,16 +413,9 @@ def _verified_agent_run_link(
         if not review or review.decision != "accept" or review.claims_allowed is not True:
             raise HTTPException(422, "Candidate source link requires an accepted Meaning Review")
         theme = db.get(ThemeRecord, review.theme_id)
-        if (
-            not theme or theme.slug != signal.theme_slug
-            or (theme.mml_json or {}).get("claims_allowed") is not True
-        ):
+        if not theme or theme.slug != signal.theme_slug:
             raise HTTPException(422, "Meaning Review must accept the source claim for this watchlist signal")
-        latest_review = db.scalar(
-            select(MeaningReviewRecord)
-            .where(MeaningReviewRecord.theme_id == theme.id)
-            .order_by(MeaningReviewRecord.created_at.desc(), MeaningReviewRecord.id.desc())
-        )
+        latest_review = _latest_meaning_review(db, theme.id)
         if latest_review is None or latest_review.id != review.id:
             raise HTTPException(409, "Meaning Review link is not the latest accepted review for this source")
         source_path = (ROOT / theme.repo_id / "mml" / f"{theme.slug}.json").resolve()
@@ -574,6 +563,29 @@ def _serialize_review(row: MeaningReviewRecord) -> dict:
     return data
 
 
+def _latest_meaning_review(db, theme_id: str) -> MeaningReviewRecord | None:
+    return db.scalar(
+        select(MeaningReviewRecord)
+        .where(MeaningReviewRecord.theme_id == theme_id)
+        .order_by(MeaningReviewRecord.created_at.desc(), MeaningReviewRecord.id.desc())
+    )
+
+
+def _theme_with_review_projection(theme: ThemeRecord, db) -> dict:
+    """Return source content with review state projected from immutable review events."""
+    data = record(theme)
+    if theme.mml_json is None:
+        return data
+    packet = dict(theme.mml_json)
+    latest = _latest_meaning_review(db, theme.id)
+    packet["review_status"] = latest.review_status if latest else "draft_awaiting_meaning_review"
+    packet["claims_allowed"] = bool(
+        latest and latest.decision == "accept" and latest.claims_allowed is True
+    )
+    data["mml_json"] = packet
+    return data
+
+
 @router.get("/reviews")
 def list_reviews(theme_id: str | None = None, db=Depends(session)):
     query = select(MeaningReviewRecord).order_by(MeaningReviewRecord.created_at.desc())
@@ -610,11 +622,6 @@ def create_review(body: MeaningReviewInput, reviewer: str = Depends(authenticate
         "next_revisit_utc": revisit.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_sha256": source_sha256,
     }
-
-    updated_mml = dict(theme.mml_json or {})
-    updated_mml["review_status"] = review_status
-    updated_mml["claims_allowed"] = claims_allowed
-    theme.mml_json = updated_mml
 
     review = MeaningReviewRecord(
         id=f"rev-{uuid4().hex[:12]}",
