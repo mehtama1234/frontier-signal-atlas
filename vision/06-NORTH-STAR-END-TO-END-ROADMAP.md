@@ -261,3 +261,6 @@ The software-only capability increment is specified in [North Star Bend: From Sh
 
 
 **Bend 20 — Meaning Review and revised Fabric plan:** [Bend 20](20-NORTH-STAR-BEND-EVIDENCE-MEANING-REVIEW-PLAN.md) gives follow-up pins an independent, tenant-scoped, append-only planning review and permits only accepted pins to create a deterministic simulated PlanBundle for AgentOS review.
+
+
+**Bend 21 — Independent plan decision and bounded local simulation:** [Bend 21](21-NORTH-STAR-BEND-PLAN-DECISION-LOCAL-SIMULATION.md) pins an independent approver decision to the verified unselected PlanBundle and reruns exactly one candidate through the local deterministic Fabric physics kernel. The persisted ExperimentRun stays simulated, with hardware/KPI unknown and claims, deployment, and execution authorization disabled.

@@ -30,4 +30,4 @@ The excerpt content is discarded after digesting. A reviewer judges relevance fo
 
 ## Next bend
 
-Add the durable measured-run evidence lane: make an approved AgentOS plan-review decision start a bounded local benchmark adapter, preserve the workload and environment identity, classify produced measurements correctly, and route those results back through human Meaning Review before they can affect KPI resolution or public Atlas claims.
+Record an independent, append-only plan decision and let an accepted decision run one bounded deterministic local simulation. The local physics kernel still produces simulated estimates, not actual model or hardware measurements.

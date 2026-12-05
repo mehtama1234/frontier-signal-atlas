@@ -2,14 +2,17 @@ import asyncio
 import hashlib
 import hmac
 import json
+import math
+import time
 from datetime import datetime, timezone
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from jsonschema.exceptions import ValidationError as JSONSchemaValidationError
 from pydantic import ValidationError as PydanticValidationError
-from sqlalchemy import select, update
+from sqlalchemy import JSON, String, UniqueConstraint, event as sqlalchemy_event, select, update
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Mapped, mapped_column
 from sse_starlette.sse import EventSourceResponse
 
 from ..db.models import (
@@ -22,8 +25,8 @@ from ..db.models import (
     WorkNodeRecord,
 )
 from ..config import settings
-from ..db.session import Session, session
-from ..schemas.agents import Launch
+from ..db.session import Base, Session, session
+from ..schemas.agents import Launch, PlanReviewDecisionInput
 from ..schemas.fabric import ClusterPlanRequest
 from ..services.agent_dag import (
     PLANS,
@@ -59,6 +62,26 @@ from .decisions import DecisionRun
 
 router = APIRouter(prefix="/departments")
 MAX_EXTERNAL_SOURCE_BYTES = 16 * 1024
+
+
+class AgentPlanReviewDecisionRecord(Base):
+    __tablename__ = "agent_plan_review_decisions"
+    __table_args__ = (UniqueConstraint("run_id", name="uq_agent_plan_review_decision_run"),)
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    run_id: Mapped[str] = mapped_column(String, nullable=False)
+    tenant_id: Mapped[str] = mapped_column(String, nullable=False)
+    created_at: Mapped[str] = mapped_column(String, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+
+
+@sqlalchemy_event.listens_for(AgentPlanReviewDecisionRecord, "before_update")
+def _reject_plan_review_decision_update(_mapper, _connection, _target):
+    raise ValueError("Agent plan review decisions are append-only")
+
+
+@sqlalchemy_event.listens_for(AgentPlanReviewDecisionRecord, "before_delete")
+def _reject_plan_review_decision_delete(_mapper, _connection, _target):
+    raise ValueError("Agent plan review decisions are append-only")
 
 
 # Each node consumes the verified output of its predecessor.
@@ -411,6 +434,7 @@ def launch(
         ]
     if replan_event is not None:
         run.events = [*(run.events or []), replan_event]
+    run.events = [*(run.events or []), {"event_type": "run_started", "started_by": reviewer}]
     db.add(run)
     db.flush()
     if provider_budget_contract is not None:
@@ -578,6 +602,9 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
         if observed_digest != c.sha256:
             raise HTTPException(500, f"Platform contract integrity check failed for {c.id}")
         contract_payloads.append({"id": c.id, "contract_type": c.contract_type, "sha256": c.sha256, "contract": c.contract_json})
+    plan_review_decision = db.scalar(select(AgentPlanReviewDecisionRecord).where(
+        AgentPlanReviewDecisionRecord.run_id == id, AgentPlanReviewDecisionRecord.tenant_id == tenant_id,
+    ))
     return {
         **record(r, ("events",)),
         "fabric_ms_saved": fabric_ms_saved,
@@ -599,8 +626,189 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
             "last_error": agent_job.last_error,
         } if agent_job else None),
         "platform_contracts": contract_payloads,
+        "plan_review_decision": dict(plan_review_decision.payload) if plan_review_decision else None,
         "nodes": [record(n) for n in nodes(db, id, tenant_id)],
     }
+
+
+@router.post("/runs/{id}/plan-review-decisions", status_code=201)
+def decide_plan_review(
+    id: str, body: PlanReviewDecisionInput,
+    reviewer: str = Depends(require_atlas_capability("agent.approve")), db=Depends(session),
+):
+    """Record a second-person decision and, if accepted, rerun one bounded local simulation."""
+    tenant_id = atlas_principal_tenant(reviewer)
+    run = db.scalar(select(DepartmentRun).where(
+        DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id,
+    ))
+    if run is None:
+        raise HTTPException(404, "Unknown run")
+    if run.blueprint_id != "roofline-plan-review" or run.status != "completed":
+        raise HTTPException(409, "A completed roofline-plan-review run is required")
+    starter_event = next((item for item in (run.events or []) if item.get("event_type") == "run_started"), None)
+    if starter_event is None or not starter_event.get("started_by"):
+        raise HTTPException(409, "This plan review predates authenticated initiator tracking; start a new review")
+    if starter_event["started_by"] == reviewer:
+        raise HTTPException(403, "A different reviewer must authorize the local simulation")
+    existing = db.scalar(select(AgentPlanReviewDecisionRecord).where(
+        AgentPlanReviewDecisionRecord.run_id == id,
+        AgentPlanReviewDecisionRecord.tenant_id == tenant_id,
+    ))
+    if existing is not None:
+        saved = dict(existing.payload)
+        same = (
+            saved.get("reviewer_id") == reviewer
+            and saved.get("decision") == body.decision
+            and saved.get("selected_candidate_id") == body.selected_candidate_id
+            and saved.get("rationale") == body.rationale
+        )
+        if not same:
+            raise HTTPException(409, "This plan review already has an append-only decision")
+        simulation = db.get(PlatformContractRecord, f"agentos:local-simulation:{id}")
+        return {"decision": saved, "simulation": simulation.contract_json if simulation else None}
+
+    run_nodes = nodes(db, id, tenant_id)
+    imported_node = next((node for node in run_nodes if node.role == "import_plan" and node.status == "passed"), None)
+    verified_node = next((node for node in run_nodes if node.role == "record_plan_verification" and node.status == "passed"), None)
+    if imported_node is None or verified_node is None:
+        raise HTTPException(409, "The completed run has no passing plan snapshot and verifier summary")
+    imported = imported_node.output_json
+    summary = verified_node.output_json
+    mission, plan = imported["mission_spec"], imported["plan_bundle"]
+    plan_sha = _canonical_digest(plan)
+    if (
+        summary.get("plan_review_state") != "verifiers_passed_pending_human_decision"
+        or summary.get("plan_sha256") != plan_sha
+        or summary.get("claims_allowed") is not False
+        or summary.get("execution_authorized") is not False
+        or plan.get("selected_candidate_id") is not None
+        or plan.get("approval_required") is not True
+    ):
+        raise HTTPException(409, "The reviewed PlanBundle no longer matches the verifier-passed, unselected snapshot")
+    candidate = None
+    if body.decision == "accept_for_local_simulation":
+        candidate = next((item for item in plan.get("candidates", []) if item.get("candidate_id") == body.selected_candidate_id), None)
+        extension = (plan.get("extensions") or {}).get("rooflineos", {})
+        if candidate is None or extension.get("telemetry_mode") != "simulated_physics_kernel" or extension.get("claims_allowed") is not False:
+            raise HTTPException(422, "Choose a candidate in the verified simulated PlanBundle")
+
+    now = datetime.now(timezone.utc).isoformat()
+    producer = {
+        "system": "agentos", "version": "1.0.0",
+        "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+        "revision": _producer_revision(),
+    }
+    payload = {
+        "contract_type": "AgentPlanReviewDecision", "contract_version": "1.5.0",
+        "id": f"agentos:plan-review-decision:{id}", "created_at": now, "producer": producer,
+        "run_id": id, "tenant_id": tenant_id, "plan_ref": plan["id"], "plan_sha256": plan_sha,
+        "reviewer_id": reviewer, "initiated_by": starter_event["started_by"],
+        "decision": body.decision, "selected_candidate_id": body.selected_candidate_id,
+        "rationale": body.rationale,
+        "local_simulation_authorized": body.decision == "accept_for_local_simulation",
+        "execution_authorized": False, "claims_allowed": False, "deployment_authorized": False,
+    }
+    _validate_platform_contract(payload)
+    simulation_contract = None
+    elapsed = None
+    if candidate is not None:
+        extension = plan["extensions"]["rooflineos"]
+        simulation_request = extension.get("simulation_request")
+        component = next((c for c in candidate.get("components", []) if c.get("kind") == "simulated_roofline_scenario"), None)
+        memory_cap = simulation_request.get("device_memory_gb") if isinstance(simulation_request, dict) else None
+        if not isinstance(simulation_request, dict) or not isinstance(memory_cap, (int, float)) or component is None:
+            raise HTTPException(409, "This plan does not include the bounded local simulation adapter inputs")
+        if isinstance(memory_cap, bool) or not math.isfinite(memory_cap) or memory_cap <= 0:
+            raise HTTPException(409, "The plan memory ceiling is not a finite positive operator input")
+        from ..services.fabric_router import plan_cluster
+        allowed_fields = set(ClusterPlanRequest.model_fields)
+        request_value = {key: value for key, value in simulation_request.items() if key in allowed_fields}
+        try:
+            simulation_input = ClusterPlanRequest.model_validate(request_value)
+        except PydanticValidationError as exc:
+            raise HTTPException(422, "Plan simulation request is invalid") from exc
+        started = time.monotonic()
+        scenarios = plan_cluster(simulation_input, include_candidate_scenarios=True)["candidate_scenarios"]
+        signature = tuple(component.get(key) for key in ("precision", "kv_compression", "disaggregate", "draft_model", "kl_beta"))
+        scenario = next((item for item in scenarios if tuple(item.get(key) for key in ("precision", "kv_compression", "disaggregate", "draft_model", "kl_beta")) == signature), None)
+        elapsed = max(time.monotonic() - started, 0.000001)
+        if (
+            scenario is None
+            or scenario["kv_gb_per_step"] > memory_cap
+            or component.get("simulated_feasible") is not True
+            or component.get("feasibility_basis") != "kv_gb_per_step <= operator_supplied_device_memory_gb"
+            or component.get("device_memory_gb") != memory_cap
+            or component.get("sla_met") is not scenario["sla_met"]
+        ):
+            raise HTTPException(409, "The selected candidate no longer passes the operator-supplied simulated memory bound")
+        metric_records = candidate.get("metrics", [])
+        metric_values = {item.get("metric"): item for item in metric_records}
+        expected_metrics = {"ttft_ms": "ttft_ms", "tpot_ms": "tpot_ms", "tokens_per_sec": "tokens_per_sec", "kv_gb_per_step": "kv_gb_per_step"}
+        if len(metric_values) != len(metric_records) or any(
+            key not in metric_values
+            or metric_values[key].get("evidence_class") != "simulated"
+            or metric_values[key].get("availability") != "available"
+            or metric_values[key].get("value") != scenario[value_key]
+            for key, value_key in expected_metrics.items()
+        ):
+            raise HTTPException(409, "Candidate estimates do not match a fresh deterministic simulation")
+        observations = [
+            {"metric": key, "unit": unit, "availability": "available", "value": scenario[key], "lower_bound": None, "upper_bound": None, "evidence_class": "simulated", "evidence_refs": [body.selected_candidate_id], "unavailable_reason": None}
+            for key, unit in (("ttft_ms", "ms"), ("tpot_ms", "ms"), ("tokens_per_sec", "tokens/second"), ("kv_gb_per_step", "GB/step"))
+        ]
+        result_digest = _canonical_digest({"plan_sha256": plan_sha, "candidate_id": body.selected_candidate_id, "request": simulation_request, "scenario": scenario})
+        simulation_contract = {
+            "contract_type": "ExperimentRun", "contract_version": "1.0.0",
+            "id": f"agentos:local-simulation:{id}", "created_at": now, "producer": producer,
+            "mission_ref": mission["id"], "plan_ref": plan["id"], "status": "passed",
+            "environment": {"mode": "deterministic_simulation", "host": None},
+            "budgets": {"wall_time_seconds": elapsed, "tokens": 0, "tool_calls": 0, "cost_usd": 0},
+            "verifiers": [
+                {"name": "reviewed_plan_digest", "status": "passed", "result_ref": id},
+                {"name": "selected_candidate_memory_bound", "status": "passed", "result_ref": body.selected_candidate_id},
+            ],
+            "artifacts": [{"artifact_id": f"agentos:simulation-result:{id}", "sha256": result_digest, "media_type": "application/json"}],
+            "observations": observations, "attempt": 1,
+            "extensions": {"agentos": {
+                "execution_scope": "bounded_local_simulation_only", "decision_ref": payload["id"],
+                "decision_sha256": _canonical_digest(payload), "plan_sha256": plan_sha,
+                "selected_candidate_id": body.selected_candidate_id, "telemetry_mode": "simulated_physics_kernel",
+                "provider_calls": 0, "external_writes": 0, "execution_authorized": False,
+                "deployment_authorized": False, "claims_allowed": False,
+                "hardware_evidence": "unknown", "live_kpi_evidence": "unknown",
+            }},
+        }
+        _validate_platform_contract(simulation_contract)
+
+    db.add(AgentPlanReviewDecisionRecord(id=payload["id"], run_id=id, tenant_id=tenant_id, created_at=now, payload=payload))
+    db.add(PlatformContractRecord(
+        id=payload["id"], run_id=id, tenant_id=tenant_id,
+        contract_type=payload["contract_type"], sha256=_canonical_digest(payload), contract_json=payload,
+    ))
+    if simulation_contract is not None:
+        db.add(PlatformContractRecord(
+            id=simulation_contract["id"], run_id=id, tenant_id=tenant_id,
+            contract_type=simulation_contract["contract_type"], sha256=_canonical_digest(simulation_contract), contract_json=simulation_contract,
+        ))
+    run.events = [*(run.events or []), {
+        "event_type": "plan_review_decision", "decision_ref": payload["id"],
+        "decision_sha256": _canonical_digest(payload), "selected_candidate_id": body.selected_candidate_id,
+        "local_simulation_authorized": payload["local_simulation_authorized"],
+        "execution_authorized": False, "claims_allowed": False,
+    }]
+    if simulation_contract is not None:
+        run.events = [*(run.events or []), {
+            "event_type": "local_simulation_completed", "experiment_ref": simulation_contract["id"],
+            "experiment_sha256": _canonical_digest(simulation_contract),
+            "selected_candidate_id": body.selected_candidate_id, "telemetry_mode": "simulated_physics_kernel",
+            "claims_allowed": False, "hardware_evidence": "unknown",
+        }]
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(409, "Plan review decision conflicted; refresh and inspect the saved decision") from exc
+    return {"decision": payload, "simulation": simulation_contract}
 
 
 @router.post("/runs/{id}/cancel", status_code=202)
