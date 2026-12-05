@@ -109,6 +109,8 @@ type LocalKpiFollowup = {
   replan_fabric_plan: { id: string; candidates: { candidate_id: string; assumptions: string[]; metrics: { metric: string; value: number; evidence_class: string }[] }[] } | null;
   replan_fabric_plan_sha256: string | null;
   replan_fabric_plan_review: { decision: string; rationale: string; reviewer_id: string; local_simulation_authorized: false } | null;
+  replan_simulation_authorization: { id: string; selected_candidate_id: string; reviewer_id: string; local_simulation_authorized: true } | null;
+  replan_experiment: { id: string; status: string; environment: { mode: string }; observations: { metric: string; value: number; evidence_class: string }[]; artifacts: { artifact_id: string; sha256: string }[] } | null;
 };
 type LocalKpiState = {
   metric_scope: string;
@@ -420,6 +422,31 @@ export default function Operations() {
                               <button className="action" type="submit">Record independent Fabric plan review</button>
                             </fieldset>
                           </form>
+                        )}
+                        {proposal.replan_fabric_plan_review?.decision === "accept_plan_meaning" && !proposal.replan_simulation_authorization && (
+                          <form onSubmit={(event) => {
+                            event.preventDefault();
+                            const form = new FormData(event.currentTarget);
+                            void runLocalKpiAction(`/operations/local-kpis/follow-ups/${encodeURIComponent(proposal.id)}/replan-fabric-simulations`, "POST", {
+                              selected_candidate_id: form.get("fabric_simulation_candidate"), rationale: form.get("fabric_simulation_rationale"),
+                            });
+                          }}>
+                            <fieldset disabled={localKpiBusy}>
+                              <label>Candidate for one local simulation <select name="fabric_simulation_candidate" required defaultValue="">
+                                <option value="" disabled>Select a reviewed candidate</option>
+                                {proposal.replan_fabric_plan.candidates.map((candidate) => <option key={candidate.candidate_id} value={candidate.candidate_id}>{candidate.candidate_id}</option>)}
+                              </select></label>
+                              <label>Separate simulation authorization rationale <textarea name="fabric_simulation_rationale" required minLength={10} maxLength={2000} defaultValue="Authorize one bounded deterministic local simulation of the independently reviewed candidate." /></label>
+                              <button className="action" type="submit">Authorize and run local simulation</button>
+                            </fieldset>
+                          </form>
+                        )}
+                        {proposal.replan_experiment && proposal.replan_simulation_authorization && (
+                          <div>
+                            <p>Local Fabric simulation · {proposal.replan_experiment.status} · candidate {proposal.replan_simulation_authorization.selected_candidate_id} · authorized by {proposal.replan_simulation_authorization.reviewer_id}</p>
+                            <p>{proposal.replan_experiment.observations.map((value) => `${value.metric} ${number(value.value)} (${value.evidence_class})`).join(" · ")}</p>
+                            <p className="muted">ExperimentRun {proposal.replan_experiment.id} · result SHA-256 {proposal.replan_experiment.artifacts[0]?.sha256.slice(0, 20)}… · local simulation only; measurement and claims remain separately gated.</p>
+                          </div>
                         )}
                       </section>
                     )}
