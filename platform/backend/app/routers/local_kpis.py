@@ -163,6 +163,12 @@ class LocalKpiOutcomeReviewInput(BaseModel):
     rationale: str = Field(min_length=10, max_length=2000)
 
 
+class LocalKpiReplanDecisionInput(BaseModel):
+    decision: str = Field(pattern="^(accept_replan|request_more_evidence|reject)$")
+    comparison: str = Field(min_length=20, max_length=2000)
+    rationale: str = Field(min_length=10, max_length=2000)
+
+
 def _canonical_digest(value: dict) -> str:
     canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
@@ -232,6 +238,10 @@ def _followup_resolution_id(outcome_id: str) -> str:
 def _outcome_reopening_id(resolved_outcome_id: str, trigger_outcome_id: str) -> str:
     key = f"{resolved_outcome_id}:{trigger_outcome_id}".encode("utf-8")
     return f"agentos:local-kpi-outcome-reopening:{hashlib.sha256(key).hexdigest()[:32]}"
+
+
+def _outcome_replan_decision_id(proposal_id: str) -> str:
+    return f"agentos:local-kpi-outcome-replan-decision:{proposal_id}"
 
 
 def _verified_repeat_measurement_for_outcome(db, outcome: LocalKpiOutcomeRecord, tenant_id: str):
@@ -473,6 +483,145 @@ def _reopening_for_trigger(db, trigger: LocalKpiOutcomeRecord, tenant_id: str):
         if record.contract_json.get("trigger_outcome_ref") == trigger.id:
             return _verified_kpi_outcome_reopening(db, record, tenant_id)
     return None
+
+
+def _verified_local_kpi_replan_decision(db, record: PlatformContractRecord, tenant_id: str):
+    contract = record.contract_json
+    try:
+        _validate_platform_contract(contract)
+    except Exception as exc:
+        raise HTTPException(500, "Stored local KPI replan decision contract is invalid") from exc
+    reopening_record = db.get(PlatformContractRecord, contract.get("reopening_ref"))
+    reopening = _verified_kpi_outcome_reopening(db, reopening_record, tenant_id) if reopening_record else None
+    proposal = db.get(PlatformContractRecord, contract.get("proposal_ref"))
+    proposal_review = db.get(PlatformContractRecord, _followup_review_id(proposal.id)) if proposal else None
+    trigger = db.get(LocalKpiOutcomeRecord, reopening.get("trigger_outcome_ref")) if reopening else None
+    closed = db.get(LocalKpiOutcomeRecord, reopening.get("resolved_outcome_ref")) if reopening else None
+    prior_resolution = db.get(PlatformContractRecord, reopening.get("resolution_ref")) if reopening else None
+    trigger_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
+        LocalKpiOutcomeReviewRecord.outcome_id == trigger.id,
+        LocalKpiOutcomeReviewRecord.tenant_id == tenant_id,
+    )) if trigger else None
+    prior_resolution_contract = _verified_followup_resolution(db, closed, tenant_id) if closed else None
+    rule = db.get(LocalKpiRuleRecord, trigger.rule_id) if trigger else None
+    if (
+        record.tenant_id != tenant_id or record.contract_type != "AgentLocalKpiOutcomeReplanDecision"
+        or record.id != _outcome_replan_decision_id(contract.get("proposal_ref", ""))
+        or _canonical_digest(contract) != record.sha256
+        or contract.get("id") != record.id or contract.get("tenant_id") != tenant_id
+        or reopening is None or contract.get("reopening_ref") != reopening_record.id
+        or contract.get("reopening_sha256") != reopening_record.sha256
+        or proposal is None or proposal.tenant_id != tenant_id
+        or proposal.sha256 != contract.get("proposal_sha256")
+        or proposal.contract_json.get("outcome_ref") != reopening.get("trigger_outcome_ref")
+        or _canonical_digest(proposal.contract_json) != proposal.sha256
+        or proposal_review is None or proposal_review.tenant_id != tenant_id
+        or proposal_review.contract_type != "AgentLocalKpiFollowupReview"
+        or _canonical_digest(proposal_review.contract_json) != proposal_review.sha256
+        or proposal_review.id != contract.get("proposal_review_ref")
+        or proposal_review.contract_json.get("decision") != "accept_for_internal_followup"
+        or proposal_review.sha256 != contract.get("proposal_review_sha256")
+        or trigger is None or closed is None or prior_resolution is None
+        or prior_resolution_contract is None or prior_resolution_contract.get("resolution") != "resolved"
+        or contract.get("resolved_outcome_ref") != closed.id
+        or contract.get("resolved_outcome_sha256") != closed.outcome_sha256
+        or contract.get("resolution_ref") != prior_resolution.id
+        or contract.get("resolution_sha256") != prior_resolution.sha256
+        or contract.get("trigger_outcome_ref") != trigger.id
+        or contract.get("trigger_outcome_sha256") != trigger.outcome_sha256
+        or trigger_review is None or trigger_review.id != contract.get("trigger_review_id")
+        or trigger_review.reviewer != reopening.get("reviewer_id")
+        or contract.get("decision") not in {"accept_replan", "request_more_evidence", "reject"}
+        or contract.get("replan_allowed") is not (contract.get("decision") == "accept_replan")
+        or contract.get("reviewer_id") in {
+            trigger.payload.get("evaluator"), trigger_review.reviewer,
+            proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id"),
+            prior_resolution_contract.get("reviewer_id"), rule.authored_by if rule else None,
+        }
+    ):
+        raise HTTPException(500, "Stored local KPI replan decision lost its independent pinned comparison")
+    return contract
+
+
+@router.post("/follow-ups/{proposal_id}/replan-decisions", status_code=201)
+def review_local_kpi_replan_decision(
+    proposal_id: str, body: LocalKpiReplanDecisionInput,
+    reviewer: str = Depends(require_atlas_capability("agent.approve")), db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    proposal = db.get(PlatformContractRecord, proposal_id)
+    if proposal is None or proposal.tenant_id != tenant_id or proposal.contract_type != "AgentLocalKpiFollowupProposal":
+        raise HTTPException(404, "Unknown tenant-local AgentOS follow-up proposal")
+    proposal_review = db.get(PlatformContractRecord, _followup_review_id(proposal.id))
+    if (
+        proposal_review is None or proposal_review.tenant_id != tenant_id
+        or proposal_review.contract_type != "AgentLocalKpiFollowupReview"
+        or _canonical_digest(proposal_review.contract_json) != proposal_review.sha256
+        or proposal_review.contract_json.get("decision") != "accept_for_internal_followup"
+    ):
+        raise HTTPException(409, "An independently accepted follow-up proposal is required before replan review")
+    outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    reopening = _reopening_for_trigger(db, outcome, tenant_id)
+    if reopening is None or proposal.id != reopening.get("follow_up_proposal_ref"):
+        raise HTTPException(409, "Only a proposal linked to a verified reopening can receive this replan decision")
+    record_id = _outcome_replan_decision_id(proposal.id)
+    existing = db.get(PlatformContractRecord, record_id)
+    if existing is not None:
+        saved = _verified_local_kpi_replan_decision(db, existing, tenant_id)
+        if (
+            saved.get("reviewer_id") == reviewer and saved.get("decision") == body.decision
+            and saved.get("comparison") == body.comparison.strip()
+            and saved.get("rationale") == body.rationale.strip()
+        ):
+            return saved
+        raise HTTPException(409, "This reopening already has an append-only AgentOS replan decision")
+    closed = db.get(LocalKpiOutcomeRecord, reopening["resolved_outcome_ref"])
+    resolution = db.get(PlatformContractRecord, reopening["resolution_ref"])
+    trigger_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
+        LocalKpiOutcomeReviewRecord.outcome_id == outcome.id,
+        LocalKpiOutcomeReviewRecord.tenant_id == tenant_id,
+    ))
+    rule = db.get(LocalKpiRuleRecord, outcome.rule_id)
+    independent_from = {
+        outcome.payload.get("evaluator"), trigger_review.reviewer if trigger_review else None,
+        proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id"),
+        rule.authored_by if rule else None,
+        _verified_followup_resolution(db, closed, tenant_id).get("reviewer_id") if closed else None,
+    }
+    if reviewer in independent_from:
+        raise HTTPException(403, "The replan decision must come from a reviewer independent of the evidence and prior gates")
+    now = datetime.now(timezone.utc).isoformat()
+    contract = {
+        "contract_type": "AgentLocalKpiOutcomeReplanDecision", "contract_version": "1.9.0",
+        "id": record_id, "created_at": now,
+        "producer": {
+            "system": "agentos", "version": "1.0.0",
+            "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+            "revision": _producer_revision(),
+        },
+        "tenant_id": tenant_id,
+        "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
+        "proposal_review_ref": proposal_review.id, "proposal_review_sha256": proposal_review.sha256,
+        "reopening_ref": _outcome_reopening_id(closed.id, outcome.id),
+        "reopening_sha256": _canonical_digest(reopening),
+        "resolved_outcome_ref": closed.id, "resolved_outcome_sha256": closed.outcome_sha256,
+        "resolution_ref": resolution.id, "resolution_sha256": resolution.sha256,
+        "trigger_outcome_ref": outcome.id, "trigger_outcome_sha256": outcome.outcome_sha256,
+        "trigger_review_id": trigger_review.id,
+        "decision": body.decision, "comparison": body.comparison.strip(),
+        "rationale": body.rationale.strip(), "reviewer_id": reviewer,
+        "replan_allowed": body.decision == "accept_replan",
+        "provider_calls": 0, "external_writes": 0,
+        "execution_authorized": False, "deployment_authorized": False, "claims_allowed": False,
+    }
+    _validate_platform_contract(contract)
+    record = PlatformContractRecord(
+        id=record_id, run_id=outcome.payload["run_id"], tenant_id=tenant_id,
+        contract_type=contract["contract_type"], sha256=_canonical_digest(contract), contract_json=contract,
+    )
+    db.add(record)
+    db.commit()
+    return contract
 
 
 def _serialize_followup_proposal(proposal: PlatformContractRecord, review: PlatformContractRecord | None) -> dict:
@@ -998,7 +1147,14 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
                 _validate_platform_contract(review.contract_json)
             except Exception as exc:
                 raise HTTPException(500, f"Local KPI follow-up review contract is invalid for {proposal.id}") from exc
-        followup_proposals.append(_serialize_followup_proposal(proposal, review))
+        serialized_proposal = _serialize_followup_proposal(proposal, review)
+        reopening = _reopening_for_trigger(db, outcome, tenant_id)
+        serialized_proposal["reopening"] = reopening
+        decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id)) if reopening else None
+        serialized_proposal["replan_decision"] = (
+            _verified_local_kpi_replan_decision(db, decision_record, tenant_id) if decision_record else None
+        )
+        followup_proposals.append(serialized_proposal)
     proposal_by_outcome = {item["outcome_ref"]: item for item in followup_proposals}
     resolutions = {}
     repeat_outcomes = set()

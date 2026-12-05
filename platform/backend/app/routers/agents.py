@@ -196,7 +196,10 @@ def launch(
             followup_context = _verified_local_kpi_followup_input(db, w.input_contract, tenant_id)
         except (ValueError, KeyError, TypeError) as exc:
             raise HTTPException(409, "An independently accepted local KPI follow-up proposal is required") from exc
-        if reviewer in {followup_context["proposal_author"], followup_context["outcome_evaluator"]}:
+        if reviewer in {
+            followup_context["proposal_author"], followup_context["outcome_evaluator"],
+            followup_context.get("replan_reviewer"),
+        }:
             raise HTTPException(403, "The proposal author or KPI evaluator cannot start its AgentOS follow-up")
         resolved_input_contract = w.input_contract
         replan_event = {
@@ -208,6 +211,10 @@ def launch(
             "execution_policy": "deterministic_local_no_provider_no_external_writes",
             "measurement_authorized": False, "execution_authorized": False, "claims_allowed": False,
         }
+        if "replan_decision_ref" in followup_context:
+            replan_event.update({key: followup_context[key] for key in (
+                "replan_decision_ref", "replan_decision_sha256", "reopening_ref", "reopening_sha256",
+            )})
     else:
         if w.replan_sample_id is not None:
             raise HTTPException(422, "replan_sample_id is only supported by decision-outcome-replan")
@@ -535,6 +542,12 @@ def create_local_kpi_followup_run(
     proposal_review = db.get(PlatformContractRecord, review_id)
     if proposal_review is None or proposal_review.tenant_id != tenant_id or proposal_review.contract_type != "AgentLocalKpiFollowupReview":
         raise HTTPException(409, "An independent proposal review is required before creating AgentOS work")
+    from .local_kpis import (
+        _outcome_replan_decision_id, _reopening_for_trigger,
+        _verified_followup_outcome, _verified_local_kpi_replan_decision,
+    )
+    outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    reopening = _reopening_for_trigger(db, outcome, tenant_id)
     input_contract = {
         "tenant_id": tenant_id,
         "proposal_ref": proposal.id,
@@ -542,6 +555,17 @@ def create_local_kpi_followup_run(
         "proposal_review_ref": proposal_review.id,
         "proposal_review_sha256": proposal_review.sha256,
     }
+    if reopening is not None:
+        decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
+        if decision_record is None:
+            raise HTTPException(409, "An independent AgentOS replan decision is required before creating work from reopened KPI evidence")
+        decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id)
+        if decision.get("decision") != "accept_replan" or not decision.get("replan_allowed"):
+            raise HTTPException(409, "The reviewed KPI reopening has not been accepted for replanning")
+        input_contract.update({
+            "replan_decision_ref": decision_record.id,
+            "replan_decision_sha256": decision_record.sha256,
+        })
     return launch(
         Launch(
             blueprint_id="local-kpi-followup", router_mode="local_replay",
@@ -1105,7 +1129,7 @@ def approve(
             raise HTTPException(409, "Local KPI follow-up run has no authenticated starter")
         if reviewer in {
             starter_event["started_by"], context["proposal_author"], context["proposal_reviewer"],
-            context["outcome_evaluator"], context["rule_author"],
+            context["outcome_evaluator"], context["rule_author"], context.get("replan_reviewer"),
         }:
             raise HTTPException(403, "A different reviewer must approve the verified local KPI work plan")
         work_plan_id = f"agentos:local-kpi-followup-work-plan:{id}"
@@ -1123,6 +1147,7 @@ def approve(
         if any(work_plan_record.contract_json.get(key) != context.get(key) for key in (
             "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
             "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
+            "reopening_ref", "reopening_sha256", "replan_decision_ref", "replan_decision_sha256",
         )):
             raise HTTPException(409, "Stored local KPI work plan no longer matches the pinned proposal")
         review_payload = {
@@ -1142,6 +1167,10 @@ def approve(
             "reviewer_id": reviewer, "measurement_authorized": False,
             "execution_authorized": False, "deployment_authorized": False, "claims_allowed": False,
         }
+        if "replan_decision_ref" in context:
+            review_payload.update({key: context[key] for key in (
+                "reopening_ref", "reopening_sha256", "replan_decision_ref", "replan_decision_sha256",
+            )})
         _validate_platform_contract(review_payload)
         followup_plan_review = PlatformContractRecord(
             id=review_payload["id"], run_id=id, tenant_id=tenant_id,

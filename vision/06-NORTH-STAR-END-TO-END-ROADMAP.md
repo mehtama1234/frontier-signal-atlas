@@ -294,3 +294,7 @@ Tenant-scoped Operations now exposes the reviewer decision and digest-pinned pri
 ### Later evidence reopens resolved KPI work — Bend 31
 
 A newly reviewed same-rule breach now appends an `AgentLocalKpiOutcomeReopening` contract linking the prior resolution to the new measured outcome, independent review, and fresh AgentOS proposal. Tenant-scoped reads verify the whole chain; Operations labels the old outcome as reopened. The closed event remains immutable, work still requires review and gated planning, and claims remain disabled. See [Bend 31](31-NORTH-STAR-BEND-KPI-OUTCOME-REOPENING.md).
+
+### Independent AgentOS replan decision for reopened KPI work — Bend 32
+
+A reopened local KPI proposal now needs an append-only comparison decision before AgentOS work can start. The new reviewer must be independent of prior evaluation and review gates. An accepted decision and reopening digest are pinned into the run, work plan, and later human work-plan review; request-more-evidence and reject decisions do not enable DAG creation. The existing measurement and claim boundaries remain in force. See [Bend 32](32-NORTH-STAR-BEND-REOPENING-REPLAN-DECISION.md).

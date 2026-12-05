@@ -104,6 +104,8 @@ type LocalKpiFollowup = {
   agentos_run: { id: string; status: string; work_plan_sha256: string | null; human_gate_status: string | null; plan_review: { decision: string } | null } | null;
   measurement_authorization: { reviewer_id: string } | null;
   measurement: { measured_median_ms: number; baseline_median_ms: number; median_delta_ms: number; change_from_baseline: string; measured_sample_range_ms: [number, number]; comparison: string } | null;
+  reopening: { id: string; resolved_outcome_ref: string; resolution_ref: string; trigger_outcome_ref: string; reviewer_id: string } | null;
+  replan_decision: { decision: string; comparison: string; rationale: string; reviewer_id: string; replan_allowed: boolean } | null;
 };
 type LocalKpiState = {
   metric_scope: string;
@@ -334,6 +336,7 @@ export default function Operations() {
                   <article className="card" key={proposal.id} style={{ marginTop: ".7rem" }}>
                     <strong>{proposal.review ? proposal.review.decision.replaceAll("_", " ") : "Awaiting review · local planner breach follow-up"}</strong>
                     <p>{proposal.objective}</p>
+                    {proposal.reopening && <p>Reopened KPI outcome · prior resolution {proposal.reopening.resolution_ref} · later breach {proposal.reopening.trigger_outcome_ref} · reviewed by {proposal.reopening.reviewer_id}</p>}
                     <p className="muted">Outcome {proposal.outcome_ref} · proposal {proposal.sha256.slice(0, 16)}… · authored by {proposal.authored_by}</p>
                     <ol>{proposal.proposed_steps.map((step) => <li key={step}>{step.replaceAll("_", " ")}</li>)}</ol>
                     {proposal.review ? (
@@ -353,7 +356,24 @@ export default function Operations() {
                         </fieldset>
                       </form>
                     )}
-                    {proposal.review?.decision === "accept_for_internal_followup" && !proposal.agentos_run && (
+                    {proposal.reopening && proposal.review?.decision === "accept_for_internal_followup" && !proposal.replan_decision && (
+                      <form onSubmit={(event) => {
+                        event.preventDefault();
+                        const form = new FormData(event.currentTarget);
+                        void runLocalKpiAction(`/operations/local-kpis/follow-ups/${encodeURIComponent(proposal.id)}/replan-decisions`, "POST", {
+                          decision: form.get("replan_decision"), comparison: form.get("replan_comparison"), rationale: form.get("replan_rationale"),
+                        });
+                      }}>
+                        <fieldset disabled={localKpiBusy}>
+                          <label>Compare the later breach with the prior resolution<textarea name="replan_comparison" required minLength={20} maxLength={2000} defaultValue="The later same-rule benchmark breaches the threshold after the previous repeat measurement resolved it." /></label>
+                          <label>AgentOS replan decision <select name="replan_decision"><option value="accept_replan">Accept bounded replan</option><option value="request_more_evidence">Request more evidence</option><option value="reject">Reject replan</option></select></label>
+                          <label>Rationale <textarea name="replan_rationale" required minLength={10} maxLength={2000} defaultValue="The prior closure and later breach are pinned; continue only through the separate work-plan review gate." /></label>
+                          <button className="action" type="submit">Record independent replan decision</button>
+                        </fieldset>
+                      </form>
+                    )}
+                    {proposal.replan_decision && <p>AgentOS replan · {proposal.replan_decision.decision.replaceAll("_", " ")} by {proposal.replan_decision.reviewer_id} · {proposal.replan_decision.comparison}</p>}
+                    {proposal.review?.decision === "accept_for_internal_followup" && !proposal.agentos_run && (!proposal.reopening || proposal.replan_decision?.decision === "accept_replan") && (
                       <button className="action" disabled={localKpiBusy} onClick={() => void runLocalKpiAction(`/departments/local-kpi-followups/${encodeURIComponent(proposal.id)}/runs`, "POST", {})}>
                         Prepare AgentOS work plan
                       </button>
