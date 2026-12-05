@@ -398,6 +398,10 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
         "status": legacy_proposal["status"],
         "created_at": legacy_proposal["created_at"],
     }
+    if legacy_proposal.get("tenant_id") is not None:
+        legacy_record["tenant_id"] = legacy_proposal["tenant_id"]
+    if legacy_proposal.get("created_by") is not None:
+        legacy_record["created_by"] = legacy_proposal["created_by"]
     legacy_proposal["record_sha256"] = _canonical_sha256(legacy_record)
     publisher_path = REPO_ROOT / "scripts/publish_review_ledger_proposal.py"
     publisher_spec = importlib.util.spec_from_file_location(
