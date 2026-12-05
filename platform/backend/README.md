@@ -23,16 +23,16 @@ Released migrations refuse downgrades that would delete audit, review, or
 outcome history. Restore a verified database backup to roll back an application
 deployment.
 
-## Local SQLite backup and restore
+## Local database backup and restore
 
-The local adapter can snapshot a file-backed SQLite database while the API is
-running. It uses SQLite's online backup API (including WAL-backed databases),
-and writes a new directory with a database snapshot plus a manifest containing
-its SHA-256 digest, Alembic revision, integrity/foreign-key results, and table
-row counts. Existing output paths are never replaced.
+The local adapter can snapshot SQLite and PostgreSQL while the service is
+running. SQLite uses its online backup API (including WAL-backed databases).
+PostgreSQL uses `pg_dump` custom archives imported from an exported
+repeatable-read snapshot. Both write a new directory with the database plus a
+manifest containing its SHA-256 digest, Alembic revision, integrity checks,
+and table row counts. Existing output paths are never replaced.
 
-From this directory, with `DATABASE_URL` pointing at the intended file-backed
-SQLite database:
+From this directory, with `DATABASE_URL` pointing at the source database:
 
 ```sh
 python -m app.db.backups create --output ./backups/signal-desk-2026-12-05
@@ -40,23 +40,36 @@ python -m app.db.backups verify ./backups/signal-desk-2026-12-05
 python -m app.db.backups restore ./backups/signal-desk-2026-12-05 --database ./restored/signal_desk.db
 ```
 
-Restore always targets a new database file. It verifies the manifest, digest,
-schema revision, SQLite integrity, foreign keys, and row counts before an
-atomic no-clobber install. Open the resulting database with the same checkout
-and verify application startup before changing the configured database path.
-Keep backup directories protected like the source database: they contain the
-same review, evidence, and operational records. This is a local SQLite recovery
-path only. The digest detects accidental changes; the unsigned manifest does
-not authenticate the backup against a malicious writer. PostgreSQL
-backup/recovery, encryption, remote retention, and production recovery
-objectives remain unverified deployment work.
+For PostgreSQL, use the same `create` and `verify` commands. `pg_dump` and
+`pg_restore` from the matching PostgreSQL major version must be on `PATH`. Restore
+uses a PostgreSQL URL for a database that does not yet exist and requires
+permission to create a database, for example:
+
+```sh
+python -m app.db.backups restore ./backups/signal-desk-postgres --database 'postgresql+psycopg://operator@localhost:5432/signal_desk_restored'
+```
+
+The PostgreSQL restore creates a new database, restores in one transaction,
+checks the schema revision and row counts, and removes the database it created
+if verification fails. It never cleans or replaces an existing database.
+
+Restore always targets a new database or file. It verifies the manifest and
+digest before restore, then checks SQLite integrity/foreign keys or the
+PostgreSQL schema revision/row counts. Open the resulting database with the
+same checkout and verify application startup before changing the configured
+database URL. Keep backup directories protected like the source database:
+they contain the same review, evidence, and operational records. These are
+local recovery paths for the supported database engines. The digest detects
+accidental changes; the unsigned manifest does not authenticate a backup
+against a malicious writer. Encryption, remote retention, production backup
+policy, and recovery objectives remain unverified deployment work.
 
 ## Authoring migrations
 
 Add a new revision under `alembic/versions/`, inspect generated operations, and
 test both a fresh upgrade and an upgrade from the prior revision. Treat released
-revisions as immutable. SQLite is used for local/test operation; production
-PostgreSQL migration and backup/restore procedures still need deployment-lane
+revisions as immutable. SQLite is the default local database; PostgreSQL
+backup/restore has local/CI coverage but still needs production deployment-lane
 validation.
 
 ## GitHub CI event ingestion

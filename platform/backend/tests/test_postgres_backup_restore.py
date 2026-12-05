@@ -1,0 +1,119 @@
+import json
+from uuid import uuid4
+
+import psycopg
+import pytest
+from psycopg import sql
+from sqlalchemy import create_engine, text
+
+from app import main
+from app.db.backups import create_backup, restore_backup, verify_backup
+from app.db.migrations import upgrade_database
+from app.db.models import RepoSource
+
+
+def _require_postgres():
+    if not main.engine.url.get_backend_name() == "postgresql":
+        pytest.skip("PostgreSQL backup integration requires TEST_POSTGRES_URL.")
+
+
+def _postgres_url(database: str):
+    _require_postgres()
+    return main.engine.url.set(database=database)
+
+
+def _drop_database(database: str):
+    admin_url = main.engine.url.set(database="postgres")
+    with psycopg.connect(admin_url.set(drivername="postgresql").render_as_string(hide_password=False), autocommit=True) as db:
+        db.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(database)))
+
+
+def test_postgres_custom_dump_round_trip_preserves_revision_and_rows(tmp_path):
+    _require_postgres()
+    upgrade_database(main.engine)
+    source_url = main.engine.url.set(drivername="postgresql")
+    marker = "backup-restore-" + uuid4().hex
+    with main.Session() as db:
+        db.add(RepoSource(
+            id=marker,
+            title="Synthetic PostgreSQL backup fixture",
+            source_type="test",
+            repo_url="https://example.test/synthetic-backup",
+            theme_count=0,
+            lab_count=0,
+            mml_count=0,
+        ))
+        db.commit()
+
+    backup = tmp_path / "postgres-backup"
+    manifest = create_backup(source_url.render_as_string(hide_password=False), backup)
+    assert manifest["format"] == "signal-desk-postgresql-backup-v1"
+    assert verify_backup(backup) == manifest
+
+    restored_name = "restore_" + uuid4().hex
+    restored_url = _postgres_url(restored_name)
+    try:
+        result = restore_backup(backup, restored_url.render_as_string(hide_password=False))
+        assert result["alembic_revision"] == manifest["alembic_revision"]
+        restored = create_engine(restored_url)
+        try:
+            with restored.connect() as db:
+                assert db.execute(text("SELECT title FROM repo_sources WHERE id = :id"), {"id": marker}).scalar_one() == "Synthetic PostgreSQL backup fixture"
+                assert db.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == manifest["alembic_revision"]
+        finally:
+            restored.dispose()
+    finally:
+        _drop_database(restored_name)
+
+
+def test_postgres_restore_refuses_existing_database(tmp_path):
+    _require_postgres()
+    upgrade_database(main.engine)
+    backup = tmp_path / "postgres-backup"
+    create_backup(main.engine.url.render_as_string(hide_password=False), backup)
+    existing_name = "keep_" + uuid4().hex
+    admin_url = main.engine.url.set(database="postgres", drivername="postgresql")
+    admin_dsn = admin_url.render_as_string(hide_password=False)
+    with psycopg.connect(admin_dsn, autocommit=True) as db:
+        db.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(existing_name)))
+    try:
+        existing_url = _postgres_url(existing_name)
+        with create_engine(existing_url).begin() as db:
+            db.execute(text("CREATE TABLE keep_me (value text NOT NULL)"))
+            db.execute(text("INSERT INTO keep_me VALUES ('untouched')"))
+        with pytest.raises(FileExistsError, match="already exists"):
+            restore_backup(backup, existing_url.render_as_string(hide_password=False))
+        with create_engine(existing_url).connect() as db:
+            assert db.execute(text("SELECT value FROM keep_me")).scalar_one() == "untouched"
+    finally:
+        _drop_database(existing_name)
+
+
+def test_corrupt_postgres_archive_is_rejected_before_database_creation(tmp_path):
+    _require_postgres()
+    upgrade_database(main.engine)
+    backup = tmp_path / "postgres-backup"
+    create_backup(main.engine.url.render_as_string(hide_password=False), backup)
+    with (backup / "database.dump").open("ab") as dump:
+        dump.write(b"corruption")
+    destination = "rejected_" + uuid4().hex
+    with pytest.raises(ValueError, match="digest or size"):
+        restore_backup(backup, _postgres_url(destination).render_as_string(hide_password=False))
+    admin_url = main.engine.url.set(database="postgres", drivername="postgresql")
+    with psycopg.connect(admin_url.render_as_string(hide_password=False)) as db:
+        assert db.execute("SELECT 1 FROM pg_database WHERE datname = %s", (destination,)).fetchone() is None
+
+
+def test_failed_postgres_restore_removes_only_its_new_database(tmp_path):
+    _require_postgres()
+    upgrade_database(main.engine)
+    backup = tmp_path / "postgres-backup"
+    manifest = create_backup(main.engine.url.render_as_string(hide_password=False), backup)
+    manifest["row_counts"]["public.repo_sources"] += 1
+    (backup / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    destination = "failed_" + uuid4().hex
+    with pytest.raises(ValueError, match="row_counts"):
+        restore_backup(backup, _postgres_url(destination).render_as_string(hide_password=False))
+    admin_url = main.engine.url.set(database="postgres", drivername="postgresql")
+    with psycopg.connect(admin_url.render_as_string(hide_password=False)) as db:
+        assert db.execute("SELECT 1 FROM pg_database WHERE datname = %s", (destination,)).fetchone() is None
