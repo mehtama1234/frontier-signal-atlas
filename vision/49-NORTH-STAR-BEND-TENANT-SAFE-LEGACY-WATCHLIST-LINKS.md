@@ -24,4 +24,4 @@ Watchlist observation reads intentionally include historical rows with no tenant
 - The tenant safety behavior is migration-compatible for legacy shared rows and requires no schema migration.
 - A non-owning tenant can freeze a proposal from the same shared row without receiving another tenant's AgentOS or hardware identifiers; the owning tenant retains its own linked evidence in its proposal.
 - Watchlist, North Star, Operations tenant-isolation, and hardware-evidence suites pass locally (17 passed).
-- Hosted read-path validation passed on `4daa722`; hosted validation of proposal-export filtering is pending on the follow-up implementation commit.
+- Hosted backend/Studio, PostgreSQL recovery, and Playwright checks pass for the complete read and proposal-export behavior on `18ba43b`.
