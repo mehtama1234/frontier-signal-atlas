@@ -49,6 +49,7 @@ REPLAN_RESOLUTION_REVIEWER_TOKEN = "e2e-replan-resolution-reviewer-token-long-en
 REPLAN_TRIGGER_EVALUATOR_TOKEN = "e2e-replan-trigger-evaluator-token-long-enough-0012"
 REPLAN_PROPOSAL_REVIEWER_TOKEN = "e2e-replan-proposal-reviewer-token-long-enough-0013"
 REPLAN_OUTCOME_REVIEWER_TOKEN = "e2e-replan-outcome-reviewer-token-long-enough-0014"
+OTHER_TENANT_REVIEWER_TOKEN = "e2e-other-tenant-reviewer-token-long-enough-0015"
 
 
 def wait_for_http(url: str, timeout_s: float = 45.0) -> None:
@@ -113,6 +114,20 @@ def authenticated_json(method: str, path: str, token: str, body: dict | None = N
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"{method} {path} returned {exc.code}: {detail}") from exc
+
+
+def authenticated_status(method: str, path: str, token: str, body: dict | None = None) -> tuple[int, dict | list]:
+    request = urllib.request.Request(
+        f"{BACKEND_URL}/api/v1{path}",
+        data=json.dumps(body).encode() if body is not None else None,
+        headers={"Authorization": f"Bearer {token}", **({"Content-Type": "application/json"} if body is not None else {})},
+        method=method,
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return response.status, json.loads(response.read())
+    except urllib.error.HTTPError as exc:
+        return exc.code, json.loads(exc.read().decode("utf-8", errors="replace"))
 
 
 def revised_plan_input_for_e2e(label: str) -> dict:
@@ -538,6 +553,7 @@ def test_atlas_watchlist(page: Page) -> None:
     ) as eval_resp:
         page.get_by_role("button", name="Record candidate observation").click()
     assert eval_resp.value.status == 200, f"watchlist/evaluate returned {eval_resp.value.status}"
+    observation_id = eval_resp.value.json()["evaluation"]["id"]
 
     page.locator("span.tag", has_text=f"{first_signal_id}:").wait_for(timeout=10000)
     card_select = page.get_by_label(f"Status {first_signal_id}")
@@ -566,7 +582,16 @@ def test_atlas_watchlist(page: Page) -> None:
     persisted_candidate = page.get_by_label("Recent candidate observations")
     persisted_candidate.get_by_text("E2E verification run", exact=True).wait_for()
     persisted_candidate.get_by_text("candidate unverified", exact=True).first.wait_for()
-    print(f"   PASS: /atlas persisted a reviewable candidate for '{first_signal_id}' without changing published status")
+    owner_rows = authenticated_json("GET", f"/atlas/watchlist/observations?observation_id={observation_id}", PLAN_AUTHOR_TOKEN)
+    assert [row["id"] for row in owner_rows] == [observation_id]
+    other_rows = authenticated_json("GET", f"/atlas/watchlist/observations?observation_id={observation_id}", OTHER_TENANT_REVIEWER_TOKEN)
+    assert other_rows == [], f"A different tenant could read private candidate {observation_id}"
+    other_proposal_status, other_proposal = authenticated_status(
+        "POST", "/atlas/watchlist/observations/proposals", OTHER_TENANT_REVIEWER_TOKEN,
+        {"observation_ids": [observation_id]},
+    )
+    assert other_proposal_status == 404, f"A different tenant exported candidate: {other_proposal_status} {other_proposal}"
+    print(f"   PASS: /atlas persisted tenant-private candidate '{first_signal_id}' without changing published status or exposing it to another tenant")
 
 
 def test_agents(page: Page, token_state: dict[str, str]) -> None:
@@ -844,6 +869,7 @@ def main() -> int:
                 "e2e.replan-trigger-evaluator": {"token": REPLAN_TRIGGER_EVALUATOR_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.replan-proposal-reviewer": {"token": REPLAN_PROPOSAL_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.replan-outcome-reviewer": {"token": REPLAN_OUTCOME_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
+                "e2e.other-tenant-reviewer": {"token": OTHER_TENANT_REVIEWER_TOKEN, "tenant_id": "e2e-isolated-tenant", "capabilities": ATLAS_CAPABILITIES},
             },
         })
         backend_env["PYTHONPATH"] = os.pathsep.join([

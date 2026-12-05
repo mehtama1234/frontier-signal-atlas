@@ -372,3 +372,70 @@ def test_watchlist_publication_proposal_is_idempotent_and_digest_only(client, tm
         ).values(status="published"))
         db.commit()
     assert client.get(f"{path}/{proposal['id']}").status_code == 500
+
+
+def test_watchlist_observation_without_agent_link_is_private_to_authenticated_tenant(client, monkeypatch):
+    import json
+
+    from app import main
+    from app.config import settings
+    from app.services.reviewer_auth import authenticated_reviewer
+    from app.db.models import WatchlistObservationRecord, WatchlistSignal
+
+    alpha_token = "watchlist-tenant-alpha-token-000000000000000000"
+    beta_token = "watchlist-tenant-beta-token-0000000000000000000"
+    viewer_token = "watchlist-tenant-viewer-token-0000000000000000000"
+    capabilities = ["candidate.read", "candidate.publish", "candidate.author", "api.mutate"]
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps({
+        "version": 2,
+        "principals": {
+            "watchlist.alpha": {"token": alpha_token, "tenant_id": "tenant-alpha", "capabilities": capabilities},
+            "watchlist.beta": {"token": beta_token, "tenant_id": "tenant-beta", "capabilities": capabilities},
+            "watchlist.viewer": {"token": viewer_token, "tenant_id": "tenant-alpha", "capabilities": ["candidate.read"]},
+        },
+    }))
+    main.app.dependency_overrides.pop(authenticated_reviewer, None)
+
+    with client.sessions() as db:
+        signal_id = db.query(WatchlistSignal).order_by(WatchlistSignal.id).first().id
+    alpha = {"Authorization": f"Bearer {alpha_token}"}
+    beta = {"Authorization": f"Bearer {beta_token}"}
+    view_only = {"Authorization": f"Bearer {viewer_token}"}
+    assert client.post("/api/v1/atlas/watchlist/evaluate", headers=view_only, json={
+        "signal_id": signal_id, "status": "confirmed", "observed_value": 2,
+        "unit": "synthetic-units", "evidence": "Viewer cannot create observations.",
+        "source_url": "https://example.test/view-only", "evaluator": "ignored-label",
+    }).status_code == 403
+    created = client.post("/api/v1/atlas/watchlist/evaluate", headers=alpha, json={
+        "signal_id": signal_id,
+        "status": "confirmed",
+        "observed_value": 123.0,
+        "unit": "synthetic-units",
+        "evidence": "Synthetic tenant isolation fixture.",
+        "source_url": "https://example.test/tenant-alpha",
+        "evaluator": "caller-label-does-not-set-identity",
+    })
+    assert created.status_code == 200, created.text
+    observation_id = created.json()["evaluation"]["id"]
+    with client.sessions() as db:
+        stored = db.get(WatchlistObservationRecord, observation_id)
+        assert stored.tenant_id == "tenant-alpha"
+
+    assert client.get("/api/v1/atlas/watchlist/observations", headers=alpha, params={
+        "observation_id": observation_id,
+    }).json()[0]["id"] == observation_id
+    assert client.get("/api/v1/atlas/watchlist/observations", headers=beta, params={
+        "observation_id": observation_id,
+    }).json() == []
+    assert client.get(f"/api/v1/atlas/watchlist/{signal_id}/observations", headers=beta).json() == []
+    assert client.post("/api/v1/atlas/watchlist/observations/proposals", headers=beta, json={
+        "observation_ids": [observation_id],
+    }).status_code == 404
+    own_proposal = client.post("/api/v1/atlas/watchlist/observations/proposals", headers=alpha, json={
+        "observation_ids": [observation_id],
+    })
+    assert own_proposal.status_code == 200, own_proposal.text
+    assert client.get(
+        f"/api/v1/atlas/watchlist/observations/proposals/{own_proposal.json()['id']}", headers=beta,
+    ).status_code == 404

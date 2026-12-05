@@ -490,7 +490,7 @@ def _watchlist_evidence_class(source_url: str) -> str:
 
 
 @router.post("/watchlist/evaluate")
-def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(require_atlas_capability("candidate.author")), db=Depends(session)):
     tenant_id = atlas_principal_tenant(reviewer)
     signal = db.get(WatchlistSignal, body.signal_id)
     if not signal:
@@ -505,7 +505,10 @@ def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenti
     previous_status = signal.status
     observation = WatchlistObservationRecord(
         id=f"obs-{uuid4().hex}",
-        tenant_id=tenant_id if run_link else None,
+        # Every newly submitted observation belongs to its authenticated
+        # principal's tenant, whether or not it also has an AgentOS link.
+        # NULL remains reserved for historical shared-reference rows.
+        tenant_id=tenant_id,
         signal_id=signal.id,
         proposed_status=body.status,
         observed_value=body.observed_value,
