@@ -44,7 +44,7 @@ seed:
 	REPOS_ROOT="$(REPOS_ROOT)" docker compose -f "$(CURDIR)/docker-compose.yml" run --rm backend $(PYTHON) -m app.db.seed_from_repos
 
 test:
-	PYTHONPATH="$(BACKEND_DIR)" REPOS_ROOT="$(REPOS_ROOT)" \
+	PYTHONPATH="$(ROOT):$(BACKEND_DIR)" REPOS_ROOT="$(REPOS_ROOT)" \
 		$(PYTHON) -m pytest -q "$(BACKEND_DIR)/tests" "$(CURDIR)/experiments/extraction-factorial-v3"
 
 build:

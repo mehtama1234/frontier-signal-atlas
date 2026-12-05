@@ -2,12 +2,10 @@ name: Verify Signal-Desk Studio
 
 on:
   push:
-    branches: [main]
     paths:
       - "platform/**"
       - ".github/workflows/studio.yml"
   pull_request:
-    branches: [main]
     paths:
       - "platform/**"
       - ".github/workflows/studio.yml"

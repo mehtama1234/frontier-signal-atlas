@@ -107,6 +107,11 @@ def launch(
     fabric_budget_contract = None
     fabric_budget_sha256 = None
     provider_budget_provenance = None
+    fabric_run_wall_time_seconds = w.max_run_wall_time_seconds
+    run_wall_time_provenance = (
+        "caller_supplied" if "max_run_wall_time_seconds" in w.model_fields_set
+        else "workflow_policy_default"
+    )
     if w.max_provider_calls_per_run is not None and not external_provider_mode:
         raise HTTPException(422, "max_provider_calls_per_run only applies to external provider runs")
     if w.fabric_agent_budget is not None:
@@ -125,10 +130,22 @@ def launch(
             _validate_platform_contract(fabric_budget_contract)
             supplied_digest = _canonical_digest(fabric_budget_contract)
             plan_request = ClusterPlanRequest.model_validate(fabric_budget_contract["plan_request"])
-            observed_plan_digest = _canonical_digest(plan_request.model_dump(mode="json", exclude_none=True))
+            observed_plan_digest = _canonical_digest(fabric_budget_contract["plan_request"])
         except (JSONSchemaValidationError, PydanticValidationError, KeyError, TypeError, ValueError) as exc:
             raise HTTPException(422, "fabric_agent_budget contract or plan request is invalid") from exc
         policy = plan_request.agent_os_budget_policy
+        if policy is not None:
+            fabric_run_wall_time_seconds = fabric_budget_contract.get("run_wall_time", {}).get(
+                "value", policy.max_run_wall_time_seconds
+            )
+            fabric_wall_provenance = fabric_budget_contract.get("run_wall_time", {}).get(
+                "provenance", "workflow_policy_default"
+            )
+            run_wall_time_provenance = (
+                "fabric_operator_policy"
+                if fabric_wall_provenance == "operator_supplied_policy"
+                else "workflow_policy_default"
+            )
         if (
             supplied_digest != fabric_budget_sha256
             or not verify_budget_digest(supplied_digest, fabric_budget_signature)
@@ -139,6 +156,7 @@ def launch(
             or policy.max_provider_calls_per_run != fabric_budget_contract["provider_calls"]["value"]
             or policy.provider_request_timeout_seconds
             != fabric_budget_contract["request_limits"]["request_timeout_seconds"]
+            or policy.max_run_wall_time_seconds != fabric_run_wall_time_seconds
         ):
             raise HTTPException(422, "fabric_agent_budget digest, policy, or run settings do not match")
         provider_budget_provenance = "fabric_operator_policy"
@@ -182,6 +200,8 @@ def launch(
             "budget": {
                 "max_verifier_steps": max_verifier_steps,
                 "max_wall_time_seconds_per_advance": 10,
+                "max_run_wall_time_seconds": w.max_run_wall_time_seconds,
+                "max_run_wall_time_provenance": run_wall_time_provenance,
                 "max_input_bytes": 1024 * 1024,
                 "provider_calls": 0,
                 "external_writes": 0,
@@ -201,7 +221,7 @@ def launch(
         )
         provider_budget_contract = {
             "contract_type": "AgentProviderBudget",
-            "contract_version": "1.1.0" if fabric_budget_contract is not None else "1.0.0",
+            "contract_version": "1.2.0",
             "id": f"agentos:provider-budget:{id}",
             "created_at": created_at.isoformat(),
             "producer": {
@@ -230,6 +250,15 @@ def launch(
                 "request_timeout_seconds": provider_request_timeout_seconds,
                 "timeout_scope": "per_request",
             },
+            "run_wall_time": {
+                "resource": "active_wall_time",
+                "value": fabric_run_wall_time_seconds,
+                "unit": "seconds",
+                "scope": "cumulative_active_per_run",
+                "classification": "hard_ceiling",
+                "provenance": run_wall_time_provenance,
+                "enforcement_point": "before_step_and_provider_attempt",
+            },
             "unbounded_resources": ["provider_tokens", "total_run_wall_time", "spend"],
         }
         if fabric_budget_contract is not None:
@@ -246,7 +275,7 @@ def launch(
         provider_budget_sha256 = _canonical_digest(provider_budget_contract)
         run.events = [{
             "event_type": "budget_configured",
-            "policy_version": "research-paper-to-mml.external-provider.v1",
+            "policy_version": "research-paper-to-mml.external-provider.v2",
             "contract_ref": provider_budget_contract["id"],
             "contract_sha256": provider_budget_sha256,
             "budget_source": provider_budget_provenance,
@@ -269,11 +298,23 @@ def launch(
                 },
                 "max_extraction_attempts_per_run": 2,
                 "provider_request_timeout_scope": "per_request",
+                "max_run_wall_time_seconds": fabric_run_wall_time_seconds,
+                "max_run_wall_time_provenance": run_wall_time_provenance,
                 "provider_elapsed_measurement": "client_monotonic_clock",
                 "external_writes": 0,
                 "unbounded_resources": ["provider_tokens", "total_run_wall_time", "spend"],
             },
             "budget_mode": "bounded_explicit_source_only",
+        }]
+    else:
+        run.events = [{
+            "event_type": "budget_configured",
+            "budget": {
+                "max_run_wall_time_seconds": w.max_run_wall_time_seconds,
+                "max_run_wall_time_provenance": run_wall_time_provenance,
+                "scope": "cumulative_active_per_run",
+                "budget_mode": "bounded_active_agent_execution",
+            },
         }]
     if linked_decision is not None:
         evidence_revision = hashlib.sha256(
@@ -325,6 +366,7 @@ def launch(
         "router_mode": w.router_mode,
         "input_contract": w.input_contract,
         "max_verifier_steps": max_verifier_steps,
+        "max_run_wall_time_seconds": fabric_run_wall_time_seconds,
     }
     job = enqueue_agent_job(db, id, execution_context)
     run.events = [*(run.events or []), {
@@ -450,6 +492,11 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
             "attempts": agent_job.attempts,
             "context_sha256": agent_job.context_sha256,
             "lease_expires_at": agent_job.lease_expires_at,
+            "active_started_at": agent_job.active_started_at,
+            "active_wall_time_seconds": agent_job.active_wall_time_seconds,
+            "max_run_wall_time_seconds": agent_job.execution_context_json.get("max_run_wall_time_seconds", 120),
+            "remaining_wall_time_seconds": round(max(0.0, agent_job.execution_context_json.get("max_run_wall_time_seconds", 120) - agent_job.active_wall_time_seconds - (max(0.0, datetime.now(timezone.utc).timestamp() - agent_job.active_started_at) if agent_job.active_started_at else 0.0)), 3),
+            "wall_time_budget_exhausted": any(e.get("event_type") == "run_wall_time_budget_exhausted" for e in events),
             "last_error": agent_job.last_error,
         } if agent_job else None),
         "platform_contracts": contract_payloads,

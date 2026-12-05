@@ -164,6 +164,8 @@ class AgentRunJobRecord(Base):
     context_sha256: Mapped[str]
     attempts: Mapped[int] = mapped_column(default=0)
     lease_expires_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    active_started_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    active_wall_time_seconds: Mapped[float] = mapped_column(Float, default=0.0)
     updated_at: Mapped[float] = mapped_column(Float, default=lambda: datetime.now(timezone.utc).timestamp())
     last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
 

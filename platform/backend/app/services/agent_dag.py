@@ -1,4 +1,5 @@
 import ast
+import importlib.util
 import json
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -125,6 +126,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
             {"resource": "input_size", "unit": "bytes", "value": configured.get("max_input_bytes", 1024 * 1024), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
             {"resource": "verifier_steps", "unit": "steps", "value": configured.get("max_verifier_steps", len(PLANS["roofline-plan-review"])), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
             {"resource": "wall_time", "unit": "seconds", "value": configured.get("max_wall_time_seconds_per_advance", 10), "scope": "per_advance", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
+            {"resource": "wall_time", "unit": "seconds", "value": configured.get("max_run_wall_time_seconds", 120), "scope": "cumulative_active_per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "before_step_and_provider_attempt"},
             {"resource": "provider_calls", "unit": "calls", "value": configured.get("provider_calls", 0), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
             {"resource": "external_writes", "unit": "writes", "value": configured.get("external_writes", 0), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
         ],
@@ -466,14 +468,25 @@ def produce(
                 + repr(prior["examples"])
                 + ":\n        assert clamp(x) == y\n"
             )
+            pytest_spec = importlib.util.find_spec("pytest")
+            if pytest_spec is None or pytest_spec.origin is None:
+                raise ValueError("pytest is required for the isolated verifier")
+            pytest_site_packages = str(Path(pytest_spec.origin).parents[1])
+            runner = (
+                "import sys; "
+                f"sys.path.insert(0, {pytest_site_packages!r}); "
+                "import pytest; "
+                f"raise SystemExit(pytest.main(['-q', {str(test)!r}]))"
+            )
             proc = subprocess.run(
-                [sys.executable, "-I", "-m", "pytest", "-q", str(test)],
+                [sys.executable, "-I", "-c", runner],
                 cwd=tmp,
                 capture_output=True,
                 timeout=120,
             )
             if proc.returncode:
-                raise ValueError(proc.stdout.decode(errors="replace")[-1200:])
+                output = proc.stdout.decode(errors="replace") + proc.stderr.decode(errors="replace")
+                raise ValueError(output[-1200:])
         return {**prior, "pytest": "passed"}
     tree = ast.parse(prior["source"])
     if any(
@@ -558,6 +571,10 @@ class AgentRunCancelled(Exception):
     pass
 
 
+class AgentRunWallTimeExceeded(ProviderCallBudgetExceeded):
+    pass
+
+
 def _apply_cancellation_if_requested(db, run: DepartmentRun) -> bool:
     if run is None:
         return False
@@ -581,7 +598,7 @@ def _apply_cancellation_if_requested(db, run: DepartmentRun) -> bool:
 
 def advance(
     id, inject=None, source_text=None, router_mode="local_replay", input_contract=None,
-    max_verifier_steps=None,
+    max_verifier_steps=None, run_deadline_at=None,
 ):
     with Session() as db:
         r = db.get(DepartmentRun, id)
@@ -605,12 +622,56 @@ def advance(
         provider_budget_sha256 = None
         provider_budget = None
         provider_calls_used = 0
+        current_node = None
+
+        def remaining_run_seconds() -> float | None:
+            if run_deadline_at is None:
+                return None
+            return max(0.0, float(run_deadline_at) - time.time())
+
+        def exhaust_wall_time(node, boundary: str) -> None:
+            reason = f"Active run wall-time budget exhausted before {boundary}"
+            budget_seconds = float(budget_event.get("budget", {}).get("max_run_wall_time_seconds", 120))
+            active_time_seconds = (
+                max(0.0, budget_seconds - (float(run_deadline_at) - time.time()))
+                if run_deadline_at is not None else budget_seconds
+            )
+            r.status = "halted"
+            node.status = "escalated"
+            node.gate_log = (node.gate_log or "") + reason + ".\n"
+            r.events = [
+                *(r.events or []),
+                {
+                    "event_type": "run_wall_time_budget_exhausted",
+                    "node_id": node.id,
+                    "budget_seconds": budget_seconds,
+                    "active_time_seconds": round(active_time_seconds, 6),
+                    "boundary": boundary,
+                    "enforcement": "cooperative_before_step_or_provider_attempt",
+                },
+            ]
+            event(db, r, node, "escalated", reason)
+            _emit_flywheel_alert(db, r, node, reason)
+            db.commit()
+
+        def enforce_wall_time(node, boundary: str) -> float | None:
+            remaining = remaining_run_seconds()
+            if remaining is not None and remaining <= 0:
+                exhaust_wall_time(node, boundary)
+                return 0.0
+            return remaining
         if external_provider_mode:
             contract_row = db.get(PlatformContractRecord, f"agentos:provider-budget:{id}")
             try:
                 if contract_row is None or contract_row.run_id != id or contract_row.contract_type != "AgentProviderBudget":
                     raise ValueError("missing or mismatched persisted AgentProviderBudget contract")
                 provider_budget_contract = contract_row.contract_json
+                budget_contract_version = provider_budget_contract.get("contract_version", "1.0.0")
+                expected_policy_version = (
+                    "research-paper-to-mml.external-provider.v2"
+                    if budget_contract_version == "1.2.0"
+                    else "research-paper-to-mml.external-provider.v1"
+                )
                 provider_budget_sha256 = _canonical_digest(provider_budget_contract)
                 if provider_budget_sha256 != contract_row.sha256:
                     raise ValueError("persisted AgentProviderBudget digest mismatch")
@@ -621,9 +682,14 @@ def advance(
                     or provider_budget_contract.get("router_mode") != router_mode
                     or budget_event.get("contract_ref") != contract_row.id
                     or budget_event.get("contract_sha256") != contract_row.sha256
-                    or budget_event.get("policy_version") != "research-paper-to-mml.external-provider.v1"
+                    or budget_event.get("policy_version") != expected_policy_version
                     or budget_event.get("budget", {}).get("provider_call_budget") != provider_budget_contract.get("provider_calls")
                     or budget_event.get("budget", {}).get("max_provider_calls_per_run") != provider_budget_contract.get("provider_calls", {}).get("value")
+                    or (
+                        budget_contract_version == "1.2.0"
+                        and budget_event.get("budget", {}).get("max_run_wall_time_seconds")
+                        != provider_budget_contract.get("run_wall_time", {}).get("value")
+                    )
                 ):
                     raise ValueError("run configuration does not match persisted AgentProviderBudget contract")
                 provider_budget = int(provider_budget_contract["provider_calls"]["value"])
@@ -646,6 +712,11 @@ def advance(
             nonlocal provider_calls_used
             if _apply_cancellation_if_requested(db, r):
                 raise AgentRunCancelled("Agent run cancellation requested before provider call")
+            if enforce_wall_time(current_node, "provider attempt") == 0:
+                raise AgentRunWallTimeExceeded(
+                    "Agent run active wall-time budget exhausted",
+                    provider_calls=provider_calls_used,
+                )
             if provider_budget is None or provider_calls_used >= provider_budget:
                 raise ProviderCallBudgetExceeded(
                     "per-run provider-call budget exhausted",
@@ -732,11 +803,14 @@ def advance(
             if entry.get("status") == "verifying" and entry.get("node_id") in verifier_step_nodes
         )
         for n in nodes(db, id, r.tenant_id):
+            current_node = n
             if _apply_cancellation_if_requested(db, r):
                 return
             if n.status == "passed":
                 prior = n.output_json
                 continue
+            if enforce_wall_time(n, "DAG step") == 0:
+                return
             if is_plan_review and verifier_steps_used >= max_verifier_steps:
                 r.status = "halted"
                 event(db, r, n, "skipped", "Verifier-step budget exhausted before this node")
@@ -755,6 +829,8 @@ def advance(
                 event(db, r, n, "verifying", "Awaiting meaning review")
                 return
             while True:
+                if enforce_wall_time(n, "DAG step attempt") == 0:
+                    return
                 if _apply_cancellation_if_requested(db, r):
                     return
                 if is_plan_review and verifier_steps_used >= max_verifier_steps:
@@ -770,6 +846,15 @@ def advance(
                     if inject == n.role and n.retries == 0:
                         raise ValueError("Injected gate failure")
                     if external_provider_mode and n.role == "extract" and prior.get("live_source"):
+                        remaining_for_call = enforce_wall_time(n, "provider attempt")
+                        if remaining_for_call == 0:
+                            raise AgentRunWallTimeExceeded(
+                                "Agent run active wall-time budget exhausted",
+                                provider_calls=provider_calls_used,
+                            )
+                        request_timeout = float(provider_budget_contract["request_limits"]["request_timeout_seconds"])
+                        if remaining_for_call is not None:
+                            request_timeout = min(request_timeout, remaining_for_call)
                         remaining_provider_calls = max(0, provider_budget - provider_calls_used)
                         output = produce(
                             db,
@@ -779,15 +864,16 @@ def advance(
                                 MAX_PROVIDER_CALLS_PER_EXTRACTION,
                                 remaining_provider_calls,
                             ),
-                            provider_timeout_seconds=(
-                                provider_budget_contract["request_limits"]["request_timeout_seconds"]
-                            ),
+                            provider_timeout_seconds=request_timeout,
                             before_provider_call=record_provider_call_attempt,
                             after_provider_call=record_provider_call_result,
                         )
                     else:
                         output = produce(db, n.role, prior)
                     if _apply_cancellation_if_requested(db, r):
+                        return
+                    if remaining_run_seconds() is not None and remaining_run_seconds() <= 0:
+                        exhaust_wall_time(n, "provider response or verifier completion")
                         return
                     if not isinstance(output, dict) or not output:
                         raise ValueError("Expected a populated artifact")
@@ -827,6 +913,8 @@ def advance(
                     break
                 except AgentRunCancelled:
                     return
+                except AgentRunWallTimeExceeded:
+                    return
                 except ProviderCallAuditError as exc:
                     if not external_provider_mode:
                         raise
@@ -850,6 +938,9 @@ def advance(
                     _emit_flywheel_alert(db, r, n, str(exc))
                     return
                 except Exception as exc:
+                    if run_deadline_at is not None and time.time() >= float(run_deadline_at):
+                        exhaust_wall_time(n, "provider response or verifier completion")
+                        return
                     if is_plan_review and not n.output_json:
                         n.output_json = prior
                     if n.retries >= n.max_retries:

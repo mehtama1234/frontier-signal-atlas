@@ -2,6 +2,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import time
 
 
 def _roofline_plan_input():
@@ -53,7 +54,7 @@ def test_retry_and_stream(client):
         },
     ).json()["id"]
     run = client.get(path + "/" + rid).json()
-    assert run["status"] == "completed" and run["tokens_saved_by_routing"] > 0
+    assert run["status"] == "completed" and run["tokens_saved_by_routing"] > 0, json.dumps(run["events"][-8:])
     assert run["nodes"][2]["retries"] == 1
     stream = client.get(path + "/" + rid + "/stream").text
     assert stream.index('"status": "retrying"') < stream.index("Started security_lint")
@@ -66,8 +67,12 @@ def test_human_gate(client):
     url = path + "/" + rid
     state = client.get(url).json()
     assert state["status"] == "halted" and state["nodes"][-1]["status"] == "pending"
+    paused_active_time = state["agent_job"]["active_wall_time_seconds"]
+    assert state["agent_job"]["active_started_at"] is None
     assert client.post(url + "/gates/meaning_review/approve").status_code == 200
-    assert client.get(url).json()["status"] == "completed"
+    resumed = client.get(url).json()
+    assert resumed["status"] == "completed"
+    assert resumed["agent_job"]["active_wall_time_seconds"] >= paused_active_time
 
 
 def test_failed_verifier_exhausts_local_retries(client, monkeypatch):
@@ -130,7 +135,9 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client, monkeyp
     assert execution_plan["execution_authorized"] is False
     budgets = {item["resource"]: item for item in execution_plan["budgets"]}
     assert budgets["verifier_steps"]["value"] == 5
-    assert budgets["wall_time"]["value"] == 10
+    wall_budgets = [item for item in execution_plan["budgets"] if item["resource"] == "wall_time"]
+    assert next(item for item in wall_budgets if item["scope"] == "per_advance")["value"] == 10
+    assert next(item for item in wall_budgets if item["scope"] == "cumulative_active_per_run")["value"] == 120
     assert budgets["provider_calls"]["value"] == budgets["external_writes"]["value"] == 0
     assert all(item["classification"] == "hard_ceiling" and item["provenance"] == "workflow_policy" for item in budgets.values())
     assert all(len(c["sha256"]) == 64 for c in contract_records.values())
@@ -183,7 +190,8 @@ def test_roofline_plan_review_replay_uses_frozen_inputs_and_preserves_history(cl
     assert all(node["source_output_sha256"] and node["replay_output_sha256"] for node in comparison["nodes"])
     assert comparison["resource_use"]["source_verifier_steps_used"] == comparison["resource_use"]["replay_verifier_steps_used"] == 5
     assert comparison["resource_use"]["source_provider_calls_used"] == comparison["resource_use"]["replay_provider_calls_used"] == 0
-    assert comparison["resource_use"]["wall_time"] == "unavailable"
+    assert comparison["resource_use"]["source_active_wall_time_seconds"] >= 0
+    assert comparison["resource_use"]["replay_active_wall_time_seconds"] >= 0
     assert repeated["nodes"][-1]["output_json"] == original_summary
     assert client.get(f"{path}/{original_id}").json()["events"] == original_events
     assert replay.json()["input_sha256"] == client.post(f"{path}/{original_id}/replay").json()["input_sha256"]
@@ -229,6 +237,10 @@ def test_roofline_plan_review_budget_and_input_limits(client):
     budget_contracts = {c["contract_type"]: c["contract"] for c in run["platform_contracts"]}
     execution_budgets = {item["resource"]: item for item in budget_contracts["ExecutionPlan"]["budgets"]}
     assert execution_budgets["verifier_steps"]["value"] == 4
+    assert any(
+        item["resource"] == "wall_time" and item["scope"] == "cumulative_active_per_run" and item["value"] == 120
+        for item in budget_contracts["ExecutionPlan"]["budgets"]
+    )
     assert budget_contracts["ExperimentRun"]["status"] == "escalated"
     assert budget_contracts["DecisionReceipt"]["gate_status"] == "incomplete"
 
@@ -315,9 +327,11 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
     assert budget["max_provider_calls_per_extraction_attempt"] == 2
     assert budget["max_provider_calls_per_run"] == 1
     assert budget["provider_request_timeout_seconds"] == 10
+    assert budget["max_run_wall_time_seconds"] == 120
+    assert budget["max_run_wall_time_provenance"] == "workflow_policy_default"
     assert budget["provider_request_timeout_scope"] == "per_request"
     assert budget["unbounded_resources"] == ["provider_tokens", "total_run_wall_time", "spend"]
-    assert run["events"][0]["policy_version"] == "research-paper-to-mml.external-provider.v1"
+    assert run["events"][0]["policy_version"] == "research-paper-to-mml.external-provider.v2"
     assert budget["provider_call_budget"] == {
         "resource": "provider_calls",
         "value": 1,
@@ -330,6 +344,8 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
     provider_budget_records = [record for record in run["platform_contracts"] if record["contract_type"] == "AgentProviderBudget"]
     assert len(provider_budget_records) == 1
     provider_budget_record = provider_budget_records[0]
+    assert provider_budget_record["contract"]["run_wall_time"]["value"] == 120
+    assert provider_budget_record["contract"]["run_wall_time"]["provenance"] == "workflow_policy_default"
     assert provider_budget_record["contract"]["provider_calls"] == budget["provider_call_budget"]
     assert provider_budget_record["sha256"] == hashlib.sha256(
         json.dumps(provider_budget_record["contract"], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
@@ -351,6 +367,38 @@ def test_external_provider_run_persists_budget_and_observed_call_count(client, m
     assert telemetry["provider_calls_returned"] == 1
     assert telemetry["provider_calls_raised"] == 0
     assert telemetry["provider_call_elapsed_seconds"] == 0.001
+
+
+def test_delayed_synthetic_provider_exhausts_persisted_active_wall_time_budget(client, monkeypatch):
+    from app.services import agent_dag
+
+    observed_timeouts = []
+
+    class DelayedSyntheticRouter:
+        def route_extraction(self, **kwargs):
+            observed_timeouts.append(self.timeout_s)
+            kwargs["before_provider_call"]()
+            time.sleep(1.05)
+            kwargs["after_provider_call"](1.05, "returned")
+            return {"answer": "S1", "provider_calls": 1, "escalated": False, "estimated_cpu_s": 0.0}
+
+    monkeypatch.setattr(agent_dag, "ModelRouter", DelayedSyntheticRouter)
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml",
+        "router_mode": "openai_compat",
+        "source_text": "Synthetic delayed-provider deadline fixture.",
+        "max_run_wall_time_seconds": 1,
+    })
+    assert response.status_code == 201, response.text
+    run = client.get(f"/api/v1/departments/runs/{response.json()['id']}").json()
+    assert 0 < observed_timeouts[0] <= 1
+    assert run["status"] == "halted"
+    assert run["nodes"][1]["status"] == "escalated"
+    exhausted = [event for event in run["events"] if event.get("event_type") == "run_wall_time_budget_exhausted"]
+    assert len(exhausted) == 1
+    assert exhausted[0]["boundary"] == "provider response or verifier completion"
+    provider_budget = next(item["contract"] for item in run["platform_contracts"] if item["contract_type"] == "AgentProviderBudget")
+    assert provider_budget["run_wall_time"]["provenance"] == "caller_supplied"
 
 
 def test_fabric_budget_offer_is_validated_persisted_and_enforced_by_agentos(client, monkeypatch):
@@ -375,6 +423,7 @@ def test_fabric_budget_offer_is_validated_persisted_and_enforced_by_agentos(clie
             "router_mode": "openai_compat",
             "max_provider_calls_per_run": 1,
             "provider_request_timeout_seconds": 2,
+            "max_run_wall_time_seconds": 7,
         },
     })
     offer = planned.json()["agent_os_budget"]
@@ -410,9 +459,13 @@ def test_fabric_budget_offer_is_validated_persisted_and_enforced_by_agentos(clie
     assert budget_event["budget"]["provider_call_budget"]["value"] == 1
     assert budget_event["budget"]["provider_call_budget"]["provenance"] == "fabric_operator_policy"
     assert budget_event["budget"]["provider_request_timeout_seconds"] == 2
+    assert budget_event["budget"]["max_run_wall_time_seconds"] == 7
     provider_budget = next(item for item in run["platform_contracts"] if item["contract_type"] == "AgentProviderBudget")
     fabric_source = provider_budget["contract"]["extensions"]["fabricos"]
     assert provider_budget["contract"]["request_limits"]["request_timeout_seconds"] == 2
+    assert provider_budget["contract"]["run_wall_time"]["value"] == 7
+    assert offer["contract"]["run_wall_time"]["provenance"] == "operator_supplied_policy"
+    assert provider_budget["contract"]["run_wall_time"]["provenance"] == "fabric_operator_policy"
     assert fabric_source["source_contract"] == offer["contract"]
     assert fabric_source["source_sha256"] == offer["sha256"]
     assert fabric_source["source_signature"] == offer["signature"]

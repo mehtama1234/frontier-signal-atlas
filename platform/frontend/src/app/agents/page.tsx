@@ -30,6 +30,12 @@ type Run = {
   fabric_ms_saved?: number;
   flywheel_alerts?: FlywheelAlert[];
   watchlist_audits?: WatchlistAudit[];
+  agent_job?: {
+    max_run_wall_time_seconds: number;
+    active_wall_time_seconds: number;
+    remaining_wall_time_seconds: number;
+    wall_time_budget_exhausted: boolean;
+  } | null;
 };
 type Plan = {
   id: string;
@@ -124,6 +130,7 @@ export default function Agents() {
           if (live) E(String(e));
         });
     void sync();
+    const timer = window.setInterval(() => void sync(), 1500);
     const s = new EventSource(base + url + "/stream");
     s.onmessage = (e) => {
       const msg = JSON.parse(e.data);
@@ -169,6 +176,7 @@ export default function Agents() {
     });
     return () => {
       live = false;
+      window.clearInterval(timer);
       s.close();
     };
   }, [id, rev]);
@@ -258,6 +266,12 @@ export default function Agents() {
           <h2>Department DAG</h2>
           <span className="tag">{run?.status || "Blueprint"}</span>
         </div>
+        {run?.agent_job && (
+          <p className="muted">
+            Active worker budget · {run.agent_job.max_run_wall_time_seconds}s total · {run.agent_job.active_wall_time_seconds.toFixed(2)}s used · {run.agent_job.remaining_wall_time_seconds.toFixed(2)}s remaining
+            {run.agent_job.wall_time_budget_exhausted ? " · exhausted and escalated" : ""}
+          </p>
+        )}
         <DagCanvas nodes={nodes} select={F} />
       </section>
       <div className="columns">

@@ -7,7 +7,7 @@ import logging
 import threading
 import time
 
-from sqlalchemy import and_, or_, select, update
+from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert as postgres_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
@@ -85,6 +85,7 @@ def _finish_failed_job(session_factory, run_id: str, message: str) -> None:
         if job is None or run is None:
             return
         job.status = "failed"
+        _record_active_job_time(job, time.time())
         job.lease_expires_at = None
         job.updated_at = time.time()
         job.last_error = message[:1000]
@@ -105,6 +106,7 @@ def _finish_failed_replay_comparison(session_factory, run_id: str, message: str)
         if job is None or run is None:
             return
         job.status = "failed"
+        _record_active_job_time(job, time.time())
         job.lease_expires_at = None
         job.updated_at = time.time()
         job.last_error = message[:1000]
@@ -138,6 +140,7 @@ def _halt_uncertain_provider_execution(session_factory, run_id: str) -> bool:
         )
         run.status = "halted"
         job.status = "completed"
+        _record_active_job_time(job, time.time())
         job.lease_expires_at = None
         job.updated_at = time.time()
         _append_run_event(run, {
@@ -169,6 +172,7 @@ def _execute_agent_job_with_lease(run_id: str, session_factory, *, preclaimed: b
                 .values(
                     status="running",
                     attempts=AgentRunJobRecord.attempts + 1,
+                    active_started_at=func.coalesce(AgentRunJobRecord.active_started_at, now),
                     lease_expires_at=lease_until,
                     updated_at=now,
                     last_error=None,
@@ -188,6 +192,11 @@ def _execute_agent_job_with_lease(run_id: str, session_factory, *, preclaimed: b
         context = job.execution_context_json
         context_sha256 = job.context_sha256
         job_attempt = job.attempts
+        run_status = run.status
+        if job.active_started_at is None:
+            job.active_started_at = now
+        active_started_at = job.active_started_at
+        active_wall_time_seconds = float(job.active_wall_time_seconds or 0.0)
         blueprint_id = run.blueprint_id
         if not preclaimed:
             _append_run_event(run, {
@@ -203,10 +212,38 @@ def _execute_agent_job_with_lease(run_id: str, session_factory, *, preclaimed: b
     try:
         if not isinstance(context, dict) or _canonical_digest(context) != context_sha256:
             raise ValueError("persisted execution context digest mismatch")
+        max_run_wall_time_seconds = context.get("max_run_wall_time_seconds", 120)
+        if (
+            isinstance(max_run_wall_time_seconds, bool)
+            or not isinstance(max_run_wall_time_seconds, int)
+            or not 1 <= max_run_wall_time_seconds <= 300
+        ):
+            raise ValueError("persisted active run wall-time budget is outside the supported 1–300 second range")
+        run_deadline_at = active_started_at + max_run_wall_time_seconds - active_wall_time_seconds
         if blueprint_id == "research-paper-to-mml" and _halt_uncertain_provider_execution(session_factory, run_id):
             return True
+        if run_status in {"completed", "halted", "aborted"}:
+            with session_factory() as db:
+                job = db.get(AgentRunJobRecord, run_id)
+                run = db.get(DepartmentRun, run_id)
+                if job is not None and run is not None:
+                    job.status = "completed"
+                    job.lease_expires_at = None
+                    _record_active_job_time(job, time.time())
+                    job.updated_at = time.time()
+                    _append_run_event(run, {
+                        "event_type": "agent_job_completed",
+                        "job_attempt": job.attempts,
+                        "run_status": run.status,
+                    })
+                    db.commit()
+            return True
         replay_comparison = context.get("replay_comparison")
-        advance_context = {key: value for key, value in context.items() if key != "replay_comparison"}
+        advance_context = {
+            key: value for key, value in context.items()
+            if key not in {"replay_comparison", "max_run_wall_time_seconds"}
+        }
+        advance_context["run_deadline_at"] = run_deadline_at
         advance(run_id, **advance_context)
     except Exception as exc:
         logger.exception("AgentOS job %s failed", run_id)
@@ -248,6 +285,7 @@ def _execute_agent_job_with_lease(run_id: str, session_factory, *, preclaimed: b
                 "run_status": run.status,
             })
         job.lease_expires_at = None
+        _record_active_job_time(job, time.time())
         job.updated_at = time.time()
         db.commit()
     return True
@@ -327,6 +365,8 @@ def _claim_fair_queue_job(session_factory, *, queued_before: float | None = None
         job.status = "running"
         job.attempts += 1
         job.lease_expires_at = lease_until
+        if job.active_started_at is None:
+            job.active_started_at = now
         job.updated_at = now
         job.last_error = None
         state.last_tenant_id = next_tenant
@@ -337,6 +377,8 @@ def _claim_fair_queue_job(session_factory, *, queued_before: float | None = None
             "lease_expires_at": lease_until,
             "execution_context_sha256": job.context_sha256,
             "scheduler_policy": "tenant_round_robin_fifo_v1",
+            "max_run_wall_time_seconds": job.execution_context_json.get("max_run_wall_time_seconds", 120),
+            "active_wall_time_seconds_before_claim": job.active_wall_time_seconds,
         })
         run_id = job.run_id
         db.commit()
@@ -390,10 +432,20 @@ def requeue_approved_run(db, run_id: str) -> AgentRunJobRecord:
     if job is None:
         raise ValueError("run has no persisted AgentOS execution context and cannot be resumed")
     job.status = "queued"
+    job.active_started_at = None
     job.lease_expires_at = None
     job.updated_at = time.time()
     job.last_error = None
     return job
+
+
+def _record_active_job_time(job: AgentRunJobRecord, now: float) -> None:
+    """Accumulate worker-active time once; an existing start survives lease recovery."""
+    if job.active_started_at is not None:
+        job.active_wall_time_seconds = round(
+            float(job.active_wall_time_seconds or 0.0) + max(0.0, now - job.active_started_at), 6
+        )
+        job.active_started_at = None
 
 
 def set_replay_comparison_context(db, replay_run_id: str, source_run_id: str, input_sha256: str) -> None:
@@ -463,6 +515,18 @@ def compare_replay_runs(source_run_id: str, replay_run_id: str, input_sha256: st
             })
         source_budget = next((e.get("budget", {}) for e in (source_run.events or []) if e.get("event_type") == "budget_configured"), {})
         replay_budget = next((e.get("budget", {}) for e in (replay_run.events or []) if e.get("event_type") == "budget_configured"), {})
+        source_job = db.get(AgentRunJobRecord, source_run_id)
+        replay_job = db.get(AgentRunJobRecord, replay_run_id)
+        now = time.time()
+
+        def active_time(job):
+            if job is None:
+                return None
+            elapsed = float(job.active_wall_time_seconds or 0.0)
+            if job.active_started_at is not None:
+                elapsed += max(0.0, now - job.active_started_at)
+            return round(elapsed, 6)
+
         source_events, replay_events = source_run.events or [], replay_run.events or []
         replay_run.events = [*(replay_run.events or []), {
             "event_type": "replay_comparison",
@@ -484,9 +548,11 @@ def compare_replay_runs(source_run_id: str, replay_run_id: str, input_sha256: st
                 "replay_provider_calls_budget": replay_budget.get("provider_calls", replay_budget.get("max_provider_calls_per_run")),
                 "source_external_writes_budget": source_budget.get("external_writes"),
                 "replay_external_writes_budget": replay_budget.get("external_writes"),
-                "wall_time": "unavailable",
+                "source_active_wall_time_seconds": active_time(source_job),
+                "replay_active_wall_time_seconds": active_time(replay_job),
+                "wall_time_scope": "cumulative_active_worker_seconds; approval_wait_excluded; recovery_delay_included",
             },
-            "comparison_policy": "canonical_node_output_hash_gate_status_and_recorded_local_budgets_v1",
+            "comparison_policy": "canonical_node_output_hash_gate_status_and_recorded_local_budgets_v2",
         }]
         db.commit()
 
