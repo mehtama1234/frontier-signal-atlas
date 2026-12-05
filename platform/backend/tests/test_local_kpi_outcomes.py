@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -571,7 +572,16 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert reopened_dag_input["replan_reviewer"] == "independent-replan-reviewer"
         reopened_run_response = client.post(f"/api/v1/departments/local-kpi-followups/{later_proposal['id']}/runs")
         assert reopened_run_response.status_code == 201, reopened_run_response.text
-        reopened_run = client.get(f"/api/v1/departments/runs/{reopened_run_response.json()['id']}").json()
+        reopened_run_id = reopened_run_response.json()["id"]
+        deadline = time.monotonic() + 10
+        while True:
+            reopened_run = client.get(f"/api/v1/departments/runs/{reopened_run_id}").json()
+            if any(item["contract_type"] == "AgentLocalKpiFollowupWorkPlan"
+                   for item in reopened_run["platform_contracts"]):
+                break
+            if time.monotonic() >= deadline:
+                pytest.fail("Reopened KPI follow-up DAG did not persist its WorkPlan within 10 seconds")
+            time.sleep(0.05)
         reopened_event = next(item for item in reopened_run["events"] if item.get("event_type") == "agent_local_kpi_followup")
         assert reopened_event["replan_decision_ref"] == replan_decision["id"]
         reopened_work_plan = next(item["contract"] for item in reopened_run["platform_contracts"]
