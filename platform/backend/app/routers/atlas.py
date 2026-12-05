@@ -304,10 +304,24 @@ def update(id: str, body: Update, reviewer: str = Depends(require_atlas_capabili
     return {**record(signal), "status": body.status}
 
 
-def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -> dict:
+def _serialize_watchlist_observation(
+    row: WatchlistObservationRecord, db=None, *, tenant_id: str | None = None,
+) -> dict:
     link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
+    if link:
+        run = db.get(DepartmentRun, link.agent_run_id)
+        replay = db.get(DepartmentRun, link.agent_replay_run_id) if link.agent_replay_run_id else None
+        if (
+            tenant_id is None
+            or run is None
+            or run.tenant_id != tenant_id
+            or (link.agent_replay_run_id is not None and (replay is None or replay.tenant_id != tenant_id))
+        ):
+            link = None
     linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
     hardware_link = db.get(HardwareEvidenceCandidateLinkRecord, row.id) if db is not None else None
+    if hardware_link and (tenant_id is None or hardware_link.tenant_id != tenant_id):
+        hardware_link = None
     hardware_bundle = db.get(HardwareEvidenceBundleRecord, hardware_link.bundle_id) if db is not None and hardware_link else None
     hardware_review = db.get(HardwareEvidenceReviewRecord, hardware_link.review_id) if db is not None and hardware_link else None
     return {
@@ -358,17 +372,18 @@ def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -
 
 @router.get("/watchlist/{id}/observations")
 def list_watchlist_observations(id: str, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
+    tenant_id = atlas_principal_tenant(reviewer)
     if not db.get(WatchlistSignal, id):
         raise HTTPException(404, "Unknown signal")
     query = (
         select(WatchlistObservationRecord)
         .where(
             WatchlistObservationRecord.signal_id == id,
-            (WatchlistObservationRecord.tenant_id.is_(None)) | (WatchlistObservationRecord.tenant_id == atlas_principal_tenant(reviewer)),
+            (WatchlistObservationRecord.tenant_id.is_(None)) | (WatchlistObservationRecord.tenant_id == tenant_id),
         )
         .order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc())
     )
-    return [_serialize_watchlist_observation(row, db) for row in db.scalars(query)]
+    return [_serialize_watchlist_observation(row, db, tenant_id=tenant_id) for row in db.scalars(query)]
 
 
 @router.get("/watchlist/observations")
@@ -383,7 +398,7 @@ def list_recent_watchlist_observations(signal_id: str | None = None, observation
     if observation_id is not None:
         query = query.where(WatchlistObservationRecord.id == observation_id)
     query = query.order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc()).limit(100)
-    return [_serialize_watchlist_observation(row, db) for row in db.scalars(query)]
+    return [_serialize_watchlist_observation(row, db, tenant_id=tenant_id) for row in db.scalars(query)]
 
 
 def _verified_agent_run_link(
@@ -543,7 +558,7 @@ def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(require_
     return {
         **record(signal),
         "evaluation": {
-            **_serialize_watchlist_observation(observation, db),
+            **_serialize_watchlist_observation(observation, db, tenant_id=tenant_id),
             "previous_status": previous_status,
         },
     }

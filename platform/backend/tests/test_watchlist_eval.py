@@ -6,15 +6,100 @@ import subprocess
 import sys
 import pytest
 
+from app.config import settings
 from app.db.seed_from_repos import seed_all
-from app.db.models import WatchlistStatusReviewRecord
+from app.db.models import (
+    DepartmentRun,
+    HardwareEvidenceBundleRecord,
+    HardwareEvidenceCandidateLinkRecord,
+    HardwareEvidenceReviewRecord,
+    WatchlistAgentRunLinkRecord,
+    WatchlistObservationRecord,
+    WatchlistSignal,
+    WatchlistStatusReviewRecord,
+)
 from app.routers.atlas import _watchlist_evidence_class
+from app.services.reviewer_auth import authenticated_reviewer
 
 
 def test_reserved_test_domains_keep_synthetic_evidence_class():
     assert _watchlist_evidence_class("https://example.test/report") == "synthetic"
     assert _watchlist_evidence_class("https://example.test./report") == "synthetic"
     assert _watchlist_evidence_class("https://example.com/report") == "operator_supplied"
+
+
+def test_shared_watchlist_row_hides_other_tenants_private_provenance_links(client, monkeypatch):
+    tokens = {
+        "alpha": "watchlist-alpha-token-long-enough-000000000000",
+        "beta": "watchlist-beta-token-long-enough-0000000000000",
+    }
+    policy = {"version": 2, "principals": {
+        tenant: {"token": token, "tenant_id": tenant, "capabilities": ["candidate.read"]}
+        for tenant, token in tokens.items()
+    }}
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    client.app.dependency_overrides.pop(authenticated_reviewer, None)
+
+    signal_id = "SHARED-LEGACY-WATCHLIST-SIGNAL"
+    observation_id = "shared-legacy-watchlist-observation"
+    bundle_id = "alpha-private-bundle"
+    review_id = "alpha-private-review"
+    with client.sessions() as db:
+        db.add(WatchlistSignal(
+            id=signal_id, theme_slug="shared-fixture", kpi="fixture", baseline_dec_2026="unknown",
+            bull_confirmation_2027="unknown", bear_disproof_2027="unknown", cadence="fixture",
+        ))
+        db.add(DepartmentRun(
+            id="alpha-private-agent-run", tenant_id="alpha", name="private fixture",
+            blueprint_id="fixture", status="completed", events=[],
+        ))
+        db.add(WatchlistObservationRecord(
+            id=observation_id, tenant_id=None, signal_id=signal_id, proposed_status="watching",
+            observed_value=1, unit="fixture", evidence="shared legacy observation", evaluator="legacy",
+            source_url="https://example.test/shared", notes=None,
+        ))
+        db.add(WatchlistAgentRunLinkRecord(
+            observation_id=observation_id, agent_run_id="alpha-private-agent-run",
+            agent_replay_run_id=None, meaning_review_id=None, source_sha256=None,
+            execution_plan_sha256="1" * 64, decision_receipt_sha256="2" * 64,
+            replay_input_sha256=None, replay_comparison_sha256=None, reviewer="alpha-reviewer",
+        ))
+        db.add(HardwareEvidenceBundleRecord(
+            id=bundle_id, tenant_id="alpha", bundle_sha256="a" * 64, archive_sha256="b" * 64,
+            verification_report_sha256="c" * 64, verification_report_json={}, evidence_class="unknown",
+            host_attestation="unknown", uploaded_by="alpha-uploader", archive_bytes=b"fixture",
+        ))
+        db.add(HardwareEvidenceReviewRecord(
+            id=review_id, tenant_id="alpha", bundle_id=bundle_id, bundle_sha256="a" * 64,
+            verification_report_sha256="c" * 64, decision="accept", reviewer="alpha-reviewer",
+            rationale="private fixture review",
+        ))
+        db.add(HardwareEvidenceCandidateLinkRecord(
+            observation_id=observation_id, tenant_id="alpha", bundle_id=bundle_id,
+            review_id=review_id, bundle_sha256="a" * 64, verification_report_sha256="c" * 64,
+            evidence_class="unknown", linked_by="alpha-reviewer", request_key="alpha-key",
+            request_sha256="d" * 64,
+        ))
+        db.commit()
+
+    def headers(tenant):
+        return {"Authorization": f"Bearer {tokens[tenant]}"}
+
+    for path in (
+        f"/api/v1/atlas/watchlist/{signal_id}/observations",
+        f"/api/v1/atlas/watchlist/observations?observation_id={observation_id}",
+    ):
+        alpha_rows = client.get(path, headers=headers("alpha")).json()
+        beta_rows = client.get(path, headers=headers("beta")).json()
+        alpha = next(row for row in alpha_rows if row["id"] == observation_id)
+        beta = next(row for row in beta_rows if row["id"] == observation_id)
+        assert alpha["agentos_run_link"]["agent_run_id"] == "alpha-private-agent-run"
+        assert alpha["hardware_evidence_link"]["bundle_id"] == bundle_id
+        assert beta["agentos_run_link"] is None
+        assert beta["hardware_evidence_link"] is None
+        assert "alpha-private-agent-run" not in json.dumps(beta)
+        assert bundle_id not in json.dumps(beta)
 
 
 def _write_synthetic_watchlist_repos(root: Path) -> None:
