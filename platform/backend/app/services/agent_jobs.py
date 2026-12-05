@@ -31,7 +31,14 @@ _FAIR_SCHEDULER_LOCK = threading.Lock()
 
 
 def ensure_agent_job_coordinator_slots(engine) -> None:
-    """Provision enough shared lock rows for the configured database limit."""
+    """Reconcile shared lock rows to the configured database limit.
+
+    On PostgreSQL, reducing capacity deletes the excess lock rows. A row held
+    by an active job remains locked until that job finishes, so this operation
+    waits for jobs using removed capacity before startup completes. Existing
+    workers can only claim rows that still exist, even if their local setting
+    is higher during a rolling deployment.
+    """
     limit = settings.agentos_global_concurrency_limit
     dialect = engine.dialect.name
     if dialect == "postgresql":
@@ -47,6 +54,14 @@ def ensure_agent_job_coordinator_slots(engine) -> None:
                     index_elements=[AgentJobCoordinatorRecord.lock_id]
                 )
             )
+        # Deleting a locked PostgreSQL row waits for the job holding that slot.
+        # Do this after provisioning so concurrent startups converge on the
+        # same configured slot set. SQLite is single-process for this gate.
+        connection.execute(
+            AgentJobCoordinatorRecord.__table__.delete().where(
+                AgentJobCoordinatorRecord.lock_id > limit
+            )
+        )
         state_insert = postgres_insert(AgentSchedulerStateRecord) if dialect == "postgresql" else sqlite_insert(AgentSchedulerStateRecord)
         connection.execute(state_insert.values(id=1, last_tenant_id=None, updated_at=0.0).on_conflict_do_nothing(
             index_elements=[AgentSchedulerStateRecord.id]

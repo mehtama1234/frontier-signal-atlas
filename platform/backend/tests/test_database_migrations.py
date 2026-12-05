@@ -153,6 +153,16 @@ def test_configured_agent_job_slots_are_provisioned_idempotently(tmp_path, monke
                 text("SELECT lock_id FROM agent_job_coordinator ORDER BY lock_id")
             ).all()
         assert slot_ids == [1, 2, 3]
+        # A lower limit reconciles excess rows away, including after a prior
+        # deployment had already provisioned a larger capacity.
+        monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 1)
+        ensure_agent_job_coordinator_slots(engine)
+        ensure_agent_job_coordinator_slots(engine)
+        with engine.connect() as connection:
+            slot_ids = connection.scalars(
+                text("SELECT lock_id FROM agent_job_coordinator ORDER BY lock_id")
+            ).all()
+        assert slot_ids == [1]
         assert AgentJobCoordinatorRecord.__tablename__ == "agent_job_coordinator"
     finally:
         engine.dispose()
