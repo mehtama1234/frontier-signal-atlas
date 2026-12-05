@@ -421,15 +421,13 @@ def open_published_v4(db=Depends(session)):
 
 @router.get("")
 def desk(db=Depends(session)):
-    from .outcomes import OutcomeRecord
+    from .outcomes import OutcomeRecord, unresolved_reopening_ids
 
-    reopened = set(
-        db.scalars(
-            select(OutcomeRecord.run_id)
-            .where(OutcomeRecord.reopen.is_(True))
-            .distinct()
-        )
-    )
+    outcome_rows = db.scalars(select(OutcomeRecord)).all()
+    by_run = {}
+    for row in outcome_rows:
+        by_run.setdefault(row.run_id, []).append(row)
+    reopened = {run_id for run_id, rows in by_run.items() if unresolved_reopening_ids(rows)}
     runs = db.scalars(select(DecisionRun).order_by(DecisionRun.created_at.desc())).all()
     return dict(
         claim=CLAIM,

@@ -6,7 +6,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field, model_validator
-from sqlalchemy import JSON, ForeignKey, event, select
+from sqlalchemy import JSON, ForeignKey, Index, String, event, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -28,6 +28,15 @@ class OutcomeRecord(Base):
     recorded_at: Mapped[str]
     payload: Mapped[dict] = mapped_column(JSON)
     reopen: Mapped[bool]
+    resolves_sample_id: Mapped[str | None] = mapped_column(String, nullable=True)
+
+
+Index(
+    "uq_extraction_outcome_resolution_target",
+    OutcomeRecord.run_id,
+    OutcomeRecord.resolves_sample_id,
+    unique=True,
+)
 
 
 @event.listens_for(OutcomeRecord, "before_update")
@@ -56,17 +65,32 @@ class Outcome(Strict):
     condition_observed: bool = False
     origin_observation: OutcomeOrigin | None = None
     additional_evidence_required: Label | None = None
+    resolves_sample_id: UUID | None = None
+    resolution_evidence: Label | None = None
     note: Label
 
     @model_validator(mode="after")
     def validate_counts(self):
         if self.unsupported > self.audited:
             raise ValueError("Unsupported briefs cannot exceed audited briefs.")
+        if (self.resolves_sample_id is None) != (self.resolution_evidence is None):
+            raise ValueError("A resolution must name the reopened sample and its evidence.")
+        if self.resolves_sample_id is not None and self.condition_observed:
+            raise ValueError("A resolution cannot also assert that the reopening condition still holds.")
         return self
 
 
 def snapshot(row):
     return {**row.payload, "recorded_at": row.recorded_at, "reopen": row.reopen}
+
+
+def unresolved_reopening_ids(rows: list[OutcomeRecord]) -> set[str]:
+    unresolved = {str(row.sample_id) for row in rows if row.reopen}
+    for row in rows:
+        target = row.resolves_sample_id
+        if target is not None:
+            unresolved.discard(str(target))
+    return unresolved
 
 
 def _resolve_origin(db, run: DecisionRun, origin: OutcomeOrigin | None, tenant_id: str) -> dict | None:
@@ -151,8 +175,10 @@ def outcomes(run_id: str, db=Depends(session)):
         .where(OutcomeRecord.run_id == run_id)
         .order_by(OutcomeRecord.recorded_at.desc())
     ).all()
+    unresolved = unresolved_reopening_ids(rows)
     return {
-        "needs_review": any(row.reopen for row in rows),
+        "needs_review": bool(unresolved),
+        "unresolved_sample_ids": sorted(unresolved),
         "observations": [snapshot(row) for row in rows],
     }
 
@@ -176,6 +202,21 @@ def observe(run_id: str, body: Outcome, db, reviewer: str | None = None):
     reopens = body.condition_observed or (
         cap is not None and 100 * body.unsupported > cap * body.audited
     )
+    existing = db.get(OutcomeRecord, (run_id, str(body.sample_id)))
+    if existing is not None:
+        payload = body.model_dump(mode="json")
+        submitted_origin = body.origin_observation
+        stored_origin = existing.payload.get("origin_observation")
+        if (submitted_origin is None) != (stored_origin is None) or (
+            submitted_origin is not None
+            and (submitted_origin.kind != stored_origin.get("kind") or submitted_origin.id != stored_origin.get("id"))
+        ):
+            raise HTTPException(409, "This observation identifier already refers to another sample.")
+        payload["origin_observation"] = stored_origin
+        payload["recorded_by"] = reviewer or body.observer
+        if existing.payload != payload:
+            raise HTTPException(409, "This observation identifier already refers to another sample.")
+        return snapshot(existing)
     tenant_id = atlas_principal_tenant(reviewer) if reviewer else "legacy"
     origin = _resolve_origin(db, run, body.origin_observation, tenant_id)
     if reopens and origin is None:
@@ -185,12 +226,26 @@ def observe(run_id: str, body: Outcome, db, reviewer: str | None = None):
     payload = body.model_dump(mode="json")
     payload["origin_observation"] = origin
     payload["recorded_by"] = reviewer or body.observer
+    if body.resolves_sample_id is not None:
+        target_id = str(body.resolves_sample_id)
+        target = db.get(OutcomeRecord, (run_id, target_id))
+        if target is None or not target.reopen:
+            raise HTTPException(422, "resolves_sample_id must identify a reopened outcome in this DecisionRun.")
+        target_origin = target.payload.get("origin_observation")
+        if origin is None or origin != target_origin:
+            raise HTTPException(422, "A resolution must retain the original outcome's pinned origin.")
+        existing_rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == run_id)))
+        if target_id not in unresolved_reopening_ids(existing_rows):
+            raise HTTPException(409, "This reopening already has a resolution event.")
+        if reopens:
+            raise HTTPException(422, "A resolution sample cannot reopen the same DecisionRun.")
     row = OutcomeRecord(
         run_id=run_id,
         sample_id=str(body.sample_id),
         recorded_at=datetime.now(timezone.utc).isoformat(),
         payload=payload,
         reopen=reopens,
+        resolves_sample_id=str(body.resolves_sample_id) if body.resolves_sample_id else None,
     )
     db.add(row)
     try:
@@ -199,6 +254,13 @@ def observe(run_id: str, body: Outcome, db, reviewer: str | None = None):
         db.rollback()
         row = db.get(OutcomeRecord, (run_id, str(body.sample_id)))
         if row is None or row.payload != payload:
+            if body.resolves_sample_id is not None and db.scalars(
+                select(OutcomeRecord).where(
+                    OutcomeRecord.run_id == run_id,
+                    OutcomeRecord.resolves_sample_id == str(body.resolves_sample_id),
+                )
+            ).first() is not None:
+                raise HTTPException(409, "This reopening already has a resolution event.")
             raise HTTPException(
                 409, "This observation identifier already refers to another sample."
             )
