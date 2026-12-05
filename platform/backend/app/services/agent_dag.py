@@ -234,6 +234,9 @@ def _verified_local_kpi_followup_input(db, value: dict, tenant_id: str) -> dict:
             or decision_record.sha256 != value["replan_decision_sha256"]
         ):
             raise ValueError("The independent replan decision is missing or changed")
+        if (decision_record.authenticated_actor_id is None
+                or decision_record.authenticated_actor_id != decision_record.contract_json.get("reviewer_id")):
+            raise ValueError("The independent replan decision actor is missing or inconsistent")
         decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id)
         if (
             decision.get("decision") != "accept_replan" or not decision.get("replan_allowed")

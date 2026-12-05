@@ -119,12 +119,16 @@ type LocalKpiFollowup = {
   measurement: { measured_median_ms: number; baseline_median_ms: number; median_delta_ms: number; change_from_baseline: string; measured_sample_range_ms: [number, number]; comparison: string } | null;
   reopening: { id: string; resolved_outcome_ref: string; resolution_ref: string; trigger_outcome_ref: string; reviewer_id: string } | null;
   replan_decision: { decision: string; comparison: string; rationale: string; reviewer_id: string; replan_allowed: boolean } | null;
+  replan_decision_authenticated_reviewer_id: string | null;
   replan_fabric_plan: { id: string; candidates: { candidate_id: string; assumptions: string[]; metrics: { metric: string; value: number; evidence_class: string }[] }[] } | null;
   replan_fabric_plan_sha256: string | null;
   replan_fabric_plan_review: { decision: string; rationale: string; reviewer_id: string; local_simulation_authorized: false } | null;
+  replan_fabric_plan_review_authenticated_reviewer_id: string | null;
   replan_simulation_authorization: { id: string; selected_candidate_id: string; reviewer_id: string; local_simulation_authorized: true } | null;
+  replan_simulation_authorization_authenticated_reviewer_id: string | null;
   replan_experiment: { id: string; status: string; environment: { mode: string }; observations: { metric: string; value: number; evidence_class: string }[]; artifacts: { artifact_id: string; sha256: string }[] } | null;
   replan_measurement_authorization: { reviewer_id: string } | null;
+  replan_measurement_authorization_authenticated_reviewer_id: string | null;
   replan_benchmark: { id: string; benchmark: { median_ms: number; minimum_ms: number; maximum_ms: number; measured_iterations: number; measurement_class: string; note: string } } | null;
 };
 type LocalKpiState = {
@@ -423,7 +427,7 @@ export default function Operations() {
                         </fieldset>
                       </form>
                     )}
-                    {proposal.replan_decision && <p>AgentOS replan · {proposal.replan_decision.decision.replaceAll("_", " ")} by {proposal.replan_decision.reviewer_id} · {proposal.replan_decision.comparison}</p>}
+                    {proposal.replan_decision && <p>AgentOS replan · {proposal.replan_decision.decision.replaceAll("_", " ")} · authenticated actor {proposal.replan_decision_authenticated_reviewer_id ?? "unknown"} · {proposal.replan_decision.comparison}</p>}
                     {proposal.replan_decision?.decision === "accept_replan" && !proposal.replan_fabric_plan && (
                       <form onSubmit={(event) => {
                         event.preventDefault();
@@ -453,7 +457,7 @@ export default function Operations() {
                           {candidate.candidate_id} · {candidate.metrics.map((metric) => `${metric.metric} ${number(metric.value)} ${metric.evidence_class}`).join(" · ")}
                         </p>)}
                         {proposal.replan_fabric_plan_review ? (
-                          <p>Plan Meaning Review · {proposal.replan_fabric_plan_review.decision.replaceAll("_", " ")} by {proposal.replan_fabric_plan_review.reviewer_id} · simulation authorization remains false.</p>
+                          <p>Plan Meaning Review · {proposal.replan_fabric_plan_review.decision.replaceAll("_", " ")} · authenticated actor {proposal.replan_fabric_plan_review_authenticated_reviewer_id ?? "unknown"} · simulation authorization remains false.</p>
                         ) : (
                           <form onSubmit={(event) => {
                             event.preventDefault();
@@ -489,7 +493,7 @@ export default function Operations() {
                         )}
                         {proposal.replan_experiment && proposal.replan_simulation_authorization && (
                           <div>
-                            <p>Local Fabric simulation · {proposal.replan_experiment.status} · candidate {proposal.replan_simulation_authorization.selected_candidate_id} · authorized by {proposal.replan_simulation_authorization.reviewer_id}</p>
+                            <p>Local Fabric simulation · {proposal.replan_experiment.status} · candidate {proposal.replan_simulation_authorization.selected_candidate_id} · authenticated actor {proposal.replan_simulation_authorization_authenticated_reviewer_id ?? "unknown"}</p>
                             <p>{proposal.replan_experiment.observations.map((value) => `${value.metric} ${number(value.value)} (${value.evidence_class})`).join(" · ")}</p>
                             <p className="muted">ExperimentRun {proposal.replan_experiment.id} · result SHA-256 {proposal.replan_experiment.artifacts[0]?.sha256.slice(0, 20)}… · local simulation only; measurement and claims remain separately gated.</p>
                           </div>
@@ -510,7 +514,7 @@ export default function Operations() {
                         )}
                         {proposal.replan_benchmark && proposal.replan_measurement_authorization && (
                           <div>
-                            <p>Local planner measurement · median {number(proposal.replan_benchmark.benchmark.median_ms)} ms · range {number(proposal.replan_benchmark.benchmark.minimum_ms)}–{number(proposal.replan_benchmark.benchmark.maximum_ms)} ms · {proposal.replan_benchmark.benchmark.measured_iterations} samples · authorized by {proposal.replan_measurement_authorization.reviewer_id}</p>
+                            <p>Local planner measurement · median {number(proposal.replan_benchmark.benchmark.median_ms)} ms · range {number(proposal.replan_benchmark.benchmark.minimum_ms)}–{number(proposal.replan_benchmark.benchmark.maximum_ms)} ms · {proposal.replan_benchmark.benchmark.measured_iterations} samples · authenticated actor {proposal.replan_measurement_authorization_authenticated_reviewer_id ?? "unknown"}</p>
                             <p className="muted">{proposal.replan_benchmark.benchmark.measurement_class}: {proposal.replan_benchmark.benchmark.note} No model, provider, hardware, live KPI, or public Atlas claim is established.</p>
                           </div>
                         )}

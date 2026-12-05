@@ -837,12 +837,14 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     connect_reviewer(PLAN_REVIEWER_TOKEN, "e2e.independent-reviewer")
     reopened_card.get_by_role("button", name="Record independent replan decision").click()
     reopened_card.get_by_text("AgentOS replan · accept replan", exact=False).wait_for()
+    reopened_card.get_by_text("authenticated actor e2e.independent-reviewer", exact=False).wait_for()
     connect_reviewer(REPLAN_FABRIC_AUTHOR_TOKEN, "e2e.replan-fabric-author")
     reopened_card.get_by_role("button", name="Generate pinned simulated Fabric plan").click()
     reopened_card.get_by_text("Fabric PlanBundle ·", exact=False).wait_for()
     connect_reviewer(REPLAN_MEANING_REVIEWER_TOKEN, "e2e.replan-meaning-reviewer")
     reopened_card.get_by_role("button", name="Record independent Fabric plan review").click()
     reopened_card.get_by_text("Plan Meaning Review · accept plan meaning", exact=False).wait_for()
+    reopened_card.get_by_text("authenticated actor e2e.replan-meaning-reviewer", exact=False).wait_for()
     connect_reviewer(REPLAN_SIMULATION_REVIEWER_TOKEN, "e2e.replan-simulation-reviewer")
     candidate_select = reopened_card.get_by_label("Candidate for one local simulation")
     candidate_select.select_option(candidate_select.locator("option").nth(1).get_attribute("value"))
@@ -856,11 +858,13 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.reload(wait_until="networkidle")
     reopened_card = page.locator("article.card").filter(has_text="Reopened KPI outcome · prior resolution")
     reopened_card.get_by_text("Local Fabric simulation · passed", exact=False).wait_for()
+    reopened_card.get_by_text("authenticated actor e2e.replan-simulation-reviewer", exact=False).wait_for()
     connect_reviewer(REPLAN_MEASUREMENT_REVIEWER_TOKEN, "e2e.replan-measurement-reviewer")
     with page.expect_response(lambda response: "/replan-fabric-measurements" in response.url and response.request.method == "POST") as measurement_response:
         reopened_card.get_by_role("button", name="Authorize and measure local planner").click()
     assert measurement_response.value.status == 201, f"Replan measurement returned {measurement_response.value.status}: {measurement_response.value.text()}"
     reopened_card.get_by_text("Local planner measurement · median 0.001 ms", exact=False).wait_for()
+    reopened_card.get_by_text("authenticated actor e2e.replan-measurement-reviewer", exact=False).wait_for()
     measured_state = authenticated_json("GET", "/operations/local-kpis", REPLAN_MEASUREMENT_REVIEWER_TOKEN)
     replan_benchmark = next(row for row in measured_state["benchmarks"] if row["measurement_kind"] == "replan_measurement")
     rule_card = page.locator("article.card").filter(has_text="Reopened replan browser fixture").first

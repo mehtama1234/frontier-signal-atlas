@@ -230,10 +230,20 @@ def test_platform_contract_actor_migration_preserves_legacy_unknown_identity(tmp
                     'AgentLocalKpiReplanFabricPlanReview', 'digest',
                     '{"reviewer_id":"historical-label"}', '2026-01-02T00:00:00+00:00')
             """))
+            connection.execute(text("""
+                INSERT INTO platform_contract_records
+                    (id, run_id, tenant_id, contract_type, sha256, contract_json, created_at)
+                VALUES ('legacy-replan-decision', 'legacy-contract-run', 'tenant-a',
+                    'AgentLocalKpiOutcomeReplanDecision', 'digest',
+                    '{"reviewer_id":"historical-replan-label"}', '2026-01-03T00:00:00+00:00')
+            """))
         command.upgrade(_config(engine), "head")
         with engine.connect() as connection:
             assert connection.scalar(text(
                 "SELECT authenticated_actor_id FROM platform_contract_records WHERE id='legacy-contract'"
+            )) is None
+            assert connection.scalar(text(
+                "SELECT authenticated_actor_id FROM platform_contract_records WHERE id='legacy-replan-decision'"
             )) is None
         upgrade_database(engine)
     finally:

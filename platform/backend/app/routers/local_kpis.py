@@ -604,6 +604,8 @@ def _verified_local_kpi_replan_decision(db, record: PlatformContractRecord, tena
         record.tenant_id != tenant_id or record.contract_type != "AgentLocalKpiOutcomeReplanDecision"
         or record.id != _outcome_replan_decision_id(contract.get("proposal_ref", ""))
         or _canonical_digest(contract) != record.sha256
+        or (record.authenticated_actor_id is not None
+            and record.authenticated_actor_id != contract.get("reviewer_id"))
         or contract.get("id") != record.id or contract.get("tenant_id") != tenant_id
         or reopening is None or contract.get("reopening_ref") != reopening_record.id
         or contract.get("reopening_sha256") != reopening_record.sha256
@@ -665,12 +667,15 @@ def review_local_kpi_replan_decision(
     existing = db.get(PlatformContractRecord, record_id)
     if existing is not None:
         saved = _verified_local_kpi_replan_decision(db, existing, tenant_id)
+        if (existing.authenticated_actor_id is None
+                or existing.authenticated_actor_id != saved.get("reviewer_id")):
+            raise HTTPException(409, "Stored KPI replan decision has unknown or inconsistent authenticated reviewer attribution")
         if (
-            saved.get("reviewer_id") == reviewer and saved.get("decision") == body.decision
+            existing.authenticated_actor_id == reviewer and saved.get("decision") == body.decision
             and saved.get("comparison") == body.comparison.strip()
             and saved.get("rationale") == body.rationale.strip()
         ):
-            return saved
+            return {**saved, "authenticated_reviewer_id": existing.authenticated_actor_id}
         raise HTTPException(409, "This reopening already has an append-only AgentOS replan decision")
     closed = db.get(LocalKpiOutcomeRecord, reopening["resolved_outcome_ref"])
     resolution = db.get(PlatformContractRecord, reopening["resolution_ref"])
@@ -714,11 +719,12 @@ def review_local_kpi_replan_decision(
     _validate_platform_contract(contract)
     record = PlatformContractRecord(
         id=record_id, run_id=outcome.payload["run_id"], tenant_id=tenant_id,
+        authenticated_actor_id=reviewer,
         contract_type=contract["contract_type"], sha256=_canonical_digest(contract), contract_json=contract,
     )
     db.add(record)
     db.commit()
-    return contract
+    return {**contract, "authenticated_reviewer_id": reviewer}
 
 
 def _verified_local_kpi_replan_fabric_plan(db, proposal: PlatformContractRecord, tenant_id: str):
@@ -888,6 +894,9 @@ def create_local_kpi_replan_fabric_plan(
     decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id) if decision_record else None
     if decision is None or decision.get("decision") != "accept_replan":
         raise HTTPException(409, "An accepted independent KPI replan decision is required before Fabric plan generation")
+    if (decision_record.authenticated_actor_id is None
+            or decision_record.authenticated_actor_id != decision.get("reviewer_id")):
+        raise HTTPException(409, "A mapped KPI replan decision actor is required before Fabric plan generation")
     stored = db.get(PlatformContractRecord, _replan_fabric_plan_id(proposal.id))
     if stored is not None:
         plan, review = _verified_local_kpi_replan_fabric_plan(db, proposal, tenant_id)
@@ -2051,6 +2060,9 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
         serialized_proposal["replan_decision"] = (
             _verified_local_kpi_replan_decision(db, decision_record, tenant_id) if decision_record else None
         )
+        serialized_proposal["replan_decision_authenticated_reviewer_id"] = (
+            decision_record.authenticated_actor_id if decision_record else None
+        )
         fabric_plan, plan_meaning_review = _verified_local_kpi_replan_fabric_plan(db, proposal, tenant_id)
         serialized_proposal["replan_fabric_plan"] = fabric_plan
         serialized_proposal["replan_fabric_plan_sha256"] = (
@@ -2074,6 +2086,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
             simulation_auth_record.authenticated_actor_id if simulation_auth_record else None
         )
         serialized_proposal["replan_experiment"] = replan_experiment
+        serialized_proposal["replan_measurement_authorization_authenticated_reviewer_id"] = None
         if fabric_plan:
             measurement_record = db.get(PlatformContractRecord, _replan_fabric_measurement_id(fabric_plan["id"]))
             if measurement_record:

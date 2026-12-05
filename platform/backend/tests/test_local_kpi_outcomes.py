@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 from fastapi import HTTPException
-from sqlalchemy import select, update
+from sqlalchemy import select, text, update
 
 from app.db.models import PlatformContractRecord
 from app.routers.agents import AgentPlanReviewDecisionRecord, decide_plan_review
@@ -408,6 +408,9 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             comparison="The newer benchmark exceeds the same threshold after the earlier repeat result had resolved it.",
             rationale="Proceed to an independently bounded AgentOS work plan for this reopened KPI outcome.",
         ), reviewer="independent-replan-reviewer", db=db)
+        replan_decision_record = db.get(PlatformContractRecord, replan_decision["id"])
+        assert replan_decision["authenticated_reviewer_id"] == "independent-replan-reviewer"
+        assert replan_decision_record.authenticated_actor_id == "independent-replan-reviewer"
         assert replan_decision["replan_allowed"] is True
         assert replan_decision["execution_authorized"] is replan_decision["claims_allowed"] is False
         assert review_local_kpi_replan_decision(later_proposal["id"], LocalKpiReplanDecisionInput(
@@ -415,6 +418,28 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             comparison="The newer benchmark exceeds the same threshold after the earlier repeat result had resolved it.",
             rationale="Proceed to an independently bounded AgentOS work plan for this reopened KPI outcome.",
         ), reviewer="independent-replan-reviewer", db=db) == replan_decision
+        db.execute(text("UPDATE platform_contract_records SET authenticated_actor_id = NULL WHERE id = :id"),
+            {"id": replan_decision_record.id})
+        db.commit()
+        db.expire(replan_decision_record)
+        from app.services.agent_dag import _verified_local_kpi_followup_input
+        with pytest.raises(ValueError, match="decision actor is missing"):
+            _verified_local_kpi_followup_input(db, {
+                "tenant_id": "legacy", "proposal_ref": later_proposal["id"],
+                "proposal_sha256": later_proposal["sha256"],
+                "proposal_review_ref": f"{later_proposal['id']}:review",
+                "proposal_review_sha256": db.get(PlatformContractRecord, f"{later_proposal['id']}:review").sha256,
+                "replan_decision_ref": replan_decision_record.id,
+                "replan_decision_sha256": replan_decision_record.sha256,
+            }, "legacy")
+        with pytest.raises(HTTPException) as unknown_replan_actor:
+            create_local_kpi_replan_fabric_plan(later_proposal["id"], LocalKpiReplanFabricPlanInput(device_memory_gb=80),
+                reviewer="fabric-plan-author", db=db)
+        assert unknown_replan_actor.value.status_code == 409
+        db.execute(text("UPDATE platform_contract_records SET authenticated_actor_id = :actor WHERE id = :id"),
+            {"actor": "independent-replan-reviewer", "id": replan_decision_record.id})
+        db.commit()
+        db.expire(replan_decision_record)
         plan_input = LocalKpiReplanFabricPlanInput(device_memory_gb=80)
         fabric_plan_result = create_local_kpi_replan_fabric_plan(
             later_proposal["id"], plan_input, reviewer="fabric-plan-author", db=db,
@@ -567,14 +592,13 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         listed_proposal = next(item for item in listed_state["follow_up_proposals"] if item["id"] == later_proposal["id"])
         assert listed_proposal["replan_benchmark"]["id"] == measurement_result["benchmark"]["id"]
         assert listed_proposal["replan_measurement_authorization"]["reviewer_id"] == "independent-measurement-reviewer"
-        from app.services.agent_dag import _verified_local_kpi_followup_input
         reopened_dag_input = _verified_local_kpi_followup_input(db, {
             "tenant_id": "legacy", "proposal_ref": later_proposal["id"],
             "proposal_sha256": later_proposal["sha256"],
             "proposal_review_ref": f"{later_proposal['id']}:review",
             "proposal_review_sha256": db.get(PlatformContractRecord, f"{later_proposal['id']}:review").sha256,
             "replan_decision_ref": replan_decision["id"],
-            "replan_decision_sha256": local_kpis._canonical_digest(replan_decision),
+            "replan_decision_sha256": replan_decision_record.sha256,
         }, "legacy")
         assert reopened_dag_input["reopening_ref"] == replan_decision["reopening_ref"]
         assert reopened_dag_input["replan_reviewer"] == "independent-replan-reviewer"
@@ -620,6 +644,7 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert listed_replan_resolved["reopened_by"]["trigger_outcome_ref"] == post_resolution_outcome["id"]
         listed_replan = next(row for row in listed_after_reopen["follow_up_proposals"] if row["id"] == later_proposal["id"])
         assert listed_replan["replan_decision"]["decision"] == "accept_replan"
+        assert listed_replan["replan_decision_authenticated_reviewer_id"] == "independent-replan-reviewer"
         assert listed_replan["replan_fabric_plan"]["id"] == fabric_plan["id"]
         assert listed_replan["replan_fabric_plan_review"]["decision"] == "accept_plan_meaning"
         assert listed_replan["replan_fabric_plan_review_authenticated_reviewer_id"] == "independent-fabric-reviewer"

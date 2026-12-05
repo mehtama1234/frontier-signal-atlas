@@ -46,6 +46,11 @@ with unknown or inconsistent mapped attribution cannot be replayed for a new
 simulation or measurement authorization. New gates require independently
 authenticated actors, and their contract records remain append-only.
 
+The reopened-KPI replan decision uses the same mapped actor field. Its mapped
+reviewer is returned separately and shown in the KPI listing. Existing decision
+contracts remain unchanged with unknown mapped identity; a replan decision
+without known consistent attribution cannot authorize Fabric plan generation.
+
 ## Local database backup and restore
 
 The local adapter can snapshot SQLite and PostgreSQL while the service is
