@@ -944,6 +944,8 @@ def _serialize_delivery_events(db, proposal_type: str, proposal_id: str, tenant_
         }
         if row.tenant_id != "legacy":
             material["tenant_id"] = row.tenant_id
+        if row.recorded_by is not None:
+            material["recorded_by"] = row.recorded_by
         digest = hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest()
         if digest != row.event_sha256:
             raise HTTPException(500, f"Publication delivery event integrity check failed for {row.id}")
@@ -954,6 +956,7 @@ def _serialize_delivery_events(db, proposal_type: str, proposal_id: str, tenant_
             "event_sha256": row.event_sha256,
             "event": row.event_json,
             "created_at": created_at.isoformat() if created_at else None,
+            "recorded_by": row.recorded_by,
         })
     return result
 
@@ -1020,10 +1023,12 @@ def append_publication_delivery_event(
     }
     if tenant_id != "legacy":
         material["tenant_id"] = tenant_id
+    material["recorded_by"] = reviewer
     event_sha256 = hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest()
     row = PublicationDeliveryEventRecord(
         id=str(uuid4()), proposal_type=artifact_type, proposal_id=proposal_id,
-        tenant_id=tenant_id, report_key=body.report_key, event_sha256=event_sha256, event_json=event_json,
+        tenant_id=tenant_id, recorded_by=reviewer, report_key=body.report_key,
+        event_sha256=event_sha256, event_json=event_json,
         created_at=created_at,
     )
     db.add(row)

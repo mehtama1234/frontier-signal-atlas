@@ -38,6 +38,7 @@ MIGRATED_TABLES = NEW_TABLES | {
     "extraction_decision_review_records",
     "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",
 }
+MIGRATED_COLUMNS = {"publication_delivery_events": {"recorded_by"}}
 
 
 def _config(engine: Engine) -> Config:
@@ -74,7 +75,9 @@ def stamp_existing_baseline(engine: Engine) -> None:
         raise RuntimeError(f"Existing database table set does not match baseline (missing={missing}, extra={extra})")
     for table_name in sorted(expected_tables):
         observed = {column["name"] for column in inspector.get_columns(table_name)}
-        expected = set(Base.metadata.tables[table_name].columns.keys())
+        migrated = MIGRATED_COLUMNS.get(table_name, set())
+        expected = set(Base.metadata.tables[table_name].columns.keys()) - migrated
+        observed -= migrated
         if observed != expected:
             raise RuntimeError(
                 f"Existing database columns for {table_name} do not match baseline "

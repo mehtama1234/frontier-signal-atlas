@@ -50,6 +50,31 @@ def test_existing_baseline_is_verified_stamped_and_upgraded_without_losing_rows(
         engine.dispose()
 
 
+def test_publication_event_actor_migration_preserves_unknown_legacy_actor(tmp_path):
+    engine = _engine(tmp_path / "publication-event-actor.db")
+    try:
+        command.upgrade(_config(engine), "0025_decision_review_ledger")
+        columns = {column["name"] for column in inspect(engine).get_columns("publication_delivery_events")}
+        assert "recorded_by" not in columns
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO publication_delivery_events
+                    (id, tenant_id, proposal_type, proposal_id, report_key, event_sha256, event_json, created_at)
+                VALUES ('legacy-publication-event', 'tenant-a', 'review_ledger', 'legacy-proposal',
+                    'legacy-report', 'digest', '{}', '2026-01-01T00:00:00+00:00')
+            """))
+        command.upgrade(_config(engine), "head")
+        columns = {column["name"] for column in inspect(engine).get_columns("publication_delivery_events")}
+        assert "recorded_by" in columns
+        with engine.connect() as connection:
+            assert connection.scalar(text(
+                "SELECT recorded_by FROM publication_delivery_events WHERE id = 'legacy-publication-event'"
+            )) is None
+        upgrade_database(engine)
+    finally:
+        engine.dispose()
+
+
 def test_configured_agent_job_slots_are_provisioned_idempotently(tmp_path, monkeypatch):
     from app.config import settings
 

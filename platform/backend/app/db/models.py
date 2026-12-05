@@ -496,12 +496,23 @@ class PublicationDeliveryEventRecord(Base):
     __table_args__ = (UniqueConstraint("tenant_id", "report_key", name="uq_delivery_tenant_report"),)
     id: Mapped[str] = mapped_column(primary_key=True)
     tenant_id: Mapped[str] = mapped_column(index=True)
+    recorded_by: Mapped[str | None] = mapped_column(nullable=True)
     proposal_type: Mapped[str] = mapped_column(index=True)
     proposal_id: Mapped[str] = mapped_column(index=True)
     report_key: Mapped[str]
     event_sha256: Mapped[str]
     event_json: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(PublicationDeliveryEventRecord, "before_update")
+def _reject_publication_delivery_event_update(_mapper, _connection, _target):
+    raise ValueError("Publication delivery events are append-only")
+
+
+@event.listens_for(PublicationDeliveryEventRecord, "before_delete")
+def _reject_publication_delivery_event_delete(_mapper, _connection, _target):
+    raise ValueError("Publication delivery events are append-only")
 
 
 class GitHubWorkflowDeliveryRecord(Base):
