@@ -174,6 +174,40 @@ def test_blind_session_ownership_migration_binds_parent_tenant_and_keeps_actor_u
         engine.dispose()
 
 
+def test_agent_plan_review_actor_migration_keeps_historical_reviewer_unknown(tmp_path):
+    engine = _engine(tmp_path / "agent-plan-review-actor.db")
+    try:
+        command.upgrade(_config(engine), "0033_blind_session_ownership")
+        assert "reviewed_by_actor" not in {
+            column["name"] for column in inspect(engine).get_columns("agent_plan_review_decisions")
+        }
+        legacy_payload = {"reviewer_id": "historical-reviewer-label", "decision": "accept_for_local_simulation"}
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO department_runs
+                    (id, tenant_id, created_by, name, blueprint_id, status, total_tokens_used,
+                     tokens_saved_by_routing, created_at, events)
+                VALUES ('legacy-agent-plan-run', 'tenant-a', NULL, 'legacy', 'roofline-plan-review',
+                    'completed', 0, 0, '2026-01-01T00:00:00+00:00', '[]')
+            """))
+            connection.execute(text("""
+                INSERT INTO agent_plan_review_decisions (id, run_id, tenant_id, created_at, payload)
+                VALUES ('legacy-agent-plan-decision', 'legacy-agent-plan-run', 'tenant-a',
+                    '2026-01-02T00:00:00+00:00', :payload)
+            """), {"payload": json.dumps(legacy_payload)})
+        command.upgrade(_config(engine), "head")
+        with engine.connect() as connection:
+            row = connection.execute(text("""
+                SELECT reviewed_by_actor, payload FROM agent_plan_review_decisions
+                WHERE id = 'legacy-agent-plan-decision'
+            """)).one()
+            assert row.reviewed_by_actor is None
+            assert json.loads(row.payload) == legacy_payload
+        upgrade_database(engine)
+    finally:
+        engine.dispose()
+
+
 def test_local_kpi_outcome_actor_migration_keeps_existing_actor_unknown(tmp_path):
     engine = _engine(tmp_path / "local-kpi-outcome-actor.db")
     try:

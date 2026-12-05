@@ -73,6 +73,8 @@ class AgentPlanReviewDecisionRecord(Base):
     id: Mapped[str] = mapped_column(String, primary_key=True)
     run_id: Mapped[str] = mapped_column(String, nullable=False)
     tenant_id: Mapped[str] = mapped_column(String, nullable=False)
+    # NULL means migration could not establish the authenticated principal.
+    reviewed_by_actor: Mapped[str | None] = mapped_column(String, nullable=True)
     created_at: Mapped[str] = mapped_column(String, nullable=False)
     payload: Mapped[dict] = mapped_column(JSON, nullable=False)
 
@@ -716,6 +718,9 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
     plan_review_decision = db.scalar(select(AgentPlanReviewDecisionRecord).where(
         AgentPlanReviewDecisionRecord.run_id == id, AgentPlanReviewDecisionRecord.tenant_id == tenant_id,
     ))
+    if (plan_review_decision is not None and plan_review_decision.reviewed_by_actor is not None
+            and plan_review_decision.payload.get("reviewer_id") != plan_review_decision.reviewed_by_actor):
+        raise HTTPException(500, "Plan review authenticated actor does not match its append-only decision payload")
     return {
         **record(r, ("events",)),
         "fabric_ms_saved": fabric_ms_saved,
@@ -740,6 +745,7 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
         } if agent_job else None),
         "platform_contracts": contract_payloads,
         "plan_review_decision": dict(plan_review_decision.payload) if plan_review_decision else None,
+        "plan_review_decision_authenticated_reviewer_id": plan_review_decision.reviewed_by_actor if plan_review_decision else None,
         "nodes": [record(n) for n in nodes(db, id, tenant_id)],
     }
 
@@ -769,8 +775,10 @@ def decide_plan_review(
     ))
     if existing is not None:
         saved = dict(existing.payload)
+        if existing.reviewed_by_actor is None or saved.get("reviewer_id") != existing.reviewed_by_actor:
+            raise HTTPException(409, "Stored plan review has unknown or inconsistent authenticated reviewer attribution")
         same = (
-            saved.get("reviewer_id") == reviewer
+            existing.reviewed_by_actor == reviewer
             and saved.get("decision") == body.decision
             and saved.get("selected_candidate_id") == body.selected_candidate_id
             and saved.get("rationale") == body.rationale
@@ -785,6 +793,7 @@ def decide_plan_review(
                 raise HTTPException(500, "Stored local benchmark failed its sample and digest integrity checks")
         return {
             "decision": saved,
+            "authenticated_reviewer_id": existing.reviewed_by_actor,
             "simulation": simulation.contract_json if simulation else None,
             "local_benchmark": benchmark.contract_json if benchmark else None,
         }
@@ -941,7 +950,10 @@ def decide_plan_review(
         }
         _validate_platform_contract(simulation_contract)
 
-    db.add(AgentPlanReviewDecisionRecord(id=payload["id"], run_id=id, tenant_id=tenant_id, created_at=now, payload=payload))
+    db.add(AgentPlanReviewDecisionRecord(
+        id=payload["id"], run_id=id, tenant_id=tenant_id,
+        reviewed_by_actor=reviewer, created_at=now, payload=payload,
+    ))
     db.add(PlatformContractRecord(
         id=payload["id"], run_id=id, tenant_id=tenant_id,
         contract_type=payload["contract_type"], sha256=_canonical_digest(payload), contract_json=payload,
@@ -981,7 +993,10 @@ def decide_plan_review(
     except IntegrityError as exc:
         db.rollback()
         raise HTTPException(409, "Plan review decision conflicted; refresh and inspect the saved decision") from exc
-    return {"decision": payload, "simulation": simulation_contract, "local_benchmark": benchmark_contract}
+    return {
+        "decision": payload, "authenticated_reviewer_id": reviewer,
+        "simulation": simulation_contract, "local_benchmark": benchmark_contract,
+    }
 
 
 @router.post("/runs/{id}/cancel", status_code=202)

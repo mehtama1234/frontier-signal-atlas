@@ -221,6 +221,7 @@ def test_independent_plan_decision_runs_only_the_selected_bounded_local_simulati
     )
     with client.sessions() as db:
         result = decide_plan_review(run_id, body, reviewer="independent-plan-reviewer", db=db)
+        assert result["authenticated_reviewer_id"] == "independent-plan-reviewer"
         assert result["decision"]["local_simulation_authorized"] is True
         assert result["decision"]["execution_authorized"] is False
         assert result["decision"]["claims_allowed"] is False
@@ -252,7 +253,28 @@ def test_independent_plan_decision_runs_only_the_selected_bounded_local_simulati
         assert not verify_local_benchmark_contract(tampered_benchmark)
         assert db.get(PlatformContractRecord, benchmark["id"]).contract_json == benchmark
         assert decide_plan_review(run_id, body, reviewer="independent-plan-reviewer", db=db) == result
-        assert db.get(AgentPlanReviewDecisionRecord, result["decision"]["id"]) is not None
+        saved_decision = db.get(AgentPlanReviewDecisionRecord, result["decision"]["id"])
+        assert saved_decision is not None
+        assert saved_decision.reviewed_by_actor == "independent-plan-reviewer"
+        saved_decision.reviewed_by_actor = "forged-reviewer"
+        with pytest.raises(ValueError, match="append-only"):
+            db.commit()
+        db.rollback()
+        from sqlalchemy import update
+        db.execute(update(AgentPlanReviewDecisionRecord).where(
+            AgentPlanReviewDecisionRecord.id == result["decision"]["id"],
+        ).values(reviewed_by_actor=None))
+        db.commit()
+        with pytest.raises(HTTPException) as unknown_historical_actor:
+            decide_plan_review(run_id, body, reviewer="independent-plan-reviewer", db=db)
+        assert unknown_historical_actor.value.status_code == 409
+        db.execute(update(AgentPlanReviewDecisionRecord).where(
+            AgentPlanReviewDecisionRecord.id == result["decision"]["id"],
+        ).values(reviewed_by_actor="independent-plan-reviewer"))
+        db.commit()
+        detail = client.get(f"/api/v1/departments/runs/{run_id}")
+        assert detail.status_code == 200
+        assert detail.json()["plan_review_decision_authenticated_reviewer_id"] == "independent-plan-reviewer"
         stored = db.get(PlatformContractRecord, experiment["id"])
         assert stored.contract_json == experiment
 

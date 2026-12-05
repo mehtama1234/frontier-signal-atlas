@@ -120,6 +120,13 @@ demos and ephemeral E2E servers. The Studio shell accepts the token in memory
 and calls `GET /api/v1/reviewer/identity` to validate it; a page reload clears
 the token. External identity-provider integration is not included.
 
+New AgentOS Plan Review decisions record the mapped approving principal in
+`reviewed_by_actor`, separately from the contract's `reviewer_id` label.
+Migration `0034` leaves earlier decision actors unknown instead of inferring
+them from JSON. Unknown or inconsistent actor attribution cannot authorize an
+idempotent replay of a local simulation decision; run details expose the mapped
+actor separately for operator inspection.
+
 For the Atlas hardware-evidence lifecycle, configure versioned
 `ATLAS_ACCESS_POLICY_JSON` principals with explicit capabilities. V2 binds each
 principal to a configured tenant and scopes hardware evidence, derived
