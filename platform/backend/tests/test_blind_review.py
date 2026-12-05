@@ -1,6 +1,10 @@
 import json
 from pathlib import Path
 
+import pytest
+
+from app.routers.blind_review import BlindSession
+
 
 def test_masked_assignment_retry_persistence_and_unblinding(client):
     fixture = Path(__file__).resolve().parents[2]/"experiments/extraction-span-v2/desk-replay.json"
@@ -24,6 +28,24 @@ def test_masked_assignment_retry_persistence_and_unblinding(client):
     assert len({r["case"] for r in receipt["judgments"]})==6
     assert sum(r["policy"]=="candidate" for r in receipt["judgments"])==3
     assert sum(r["accepted_answerable"] for r in receipt["judgments"])==0
+
+
+def test_blind_session_persists_immutable_tenant_and_authenticated_reviewer(client, monkeypatch):
+    fixture = Path(__file__).resolve().parents[2]/"experiments/extraction-span-v2/desk-replay.json"
+    base = "/api/v1/decisions/extraction"
+    run = client.post(base+"/runs", json=json.loads(fixture.read_bytes())).json()
+    view = client.post(base+"/runs/"+run["id"]+"/blind", json={"reviewer":"untrusted body label"}).json()
+    with client.sessions() as db:
+        session = db.get(BlindSession, view["session_id"])
+        assert session.tenant_id == "legacy"
+        assert session.authenticated_reviewer_id == "ci-reviewer"
+        session.authenticated_reviewer_id = "forged-reviewer"
+        with pytest.raises(ValueError, match="ownership and reviewer attribution are immutable"):
+            db.commit()
+        db.rollback()
+    from app.routers import blind_review
+    monkeypatch.setattr(blind_review, "atlas_principal_tenant", lambda _reviewer: "other-tenant")
+    assert client.get(base+"/blind/"+view["session_id"]).status_code == 404
 
 
 def test_factorial_uses_frozen_floors_and_keeps_machine_cost_unknown(client):

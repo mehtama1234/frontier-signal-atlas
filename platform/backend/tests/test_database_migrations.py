@@ -142,6 +142,38 @@ def test_shared_atlas_actor_migration_preserves_legacy_rows_as_unknown(tmp_path)
         engine.dispose()
 
 
+def test_blind_session_ownership_migration_binds_parent_tenant_and_keeps_actor_unknown(tmp_path):
+    engine = _engine(tmp_path / "blind-session-ownership.db")
+    try:
+        command.upgrade(_config(engine), "0032_outcome_evidence_actors")
+        columns = {column["name"] for column in inspect(engine).get_columns("extraction_blind_sessions")}
+        assert "tenant_id" not in columns
+        assert "authenticated_reviewer_id" not in columns
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO extraction_decision_runs
+                    (id, tenant_id, created_by, created_at, evidence, review)
+                VALUES ('legacy-blind-run', 'tenant-a', NULL, '2026-01-01T00:00:00Z', '{}', NULL)
+            """))
+            connection.execute(text("""
+                INSERT INTO extraction_blind_sessions
+                    (id, run_id, reviewer, items, answers, cursor)
+                VALUES ('legacy-blind-session', 'legacy-blind-run', 'historical-label', '[]', '[]', 0)
+            """))
+        command.upgrade(_config(engine), "head")
+        columns = {column["name"] for column in inspect(engine).get_columns("extraction_blind_sessions")}
+        assert {"tenant_id", "authenticated_reviewer_id"} <= columns
+        with engine.connect() as connection:
+            row = connection.execute(text("""
+                SELECT tenant_id, authenticated_reviewer_id, reviewer
+                FROM extraction_blind_sessions WHERE id = 'legacy-blind-session'
+            """)).one()
+            assert tuple(row) == ("tenant-a", None, "historical-label")
+        upgrade_database(engine)
+    finally:
+        engine.dispose()
+
+
 def test_local_kpi_outcome_actor_migration_keeps_existing_actor_unknown(tmp_path):
     engine = _engine(tmp_path / "local-kpi-outcome-actor.db")
     try:

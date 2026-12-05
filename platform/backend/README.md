@@ -29,6 +29,13 @@ authenticated principal's configured tenant. Cross-tenant run, review, blind
 session, and outcome access returns 404. Tenant labels represent configured
 access policy and are not proof of a natural person's identity.
 
+New blinded extraction sessions persist the owning tenant and mapped reviewer
+separately from the request's reviewer label. Session ownership and reviewer
+attribution cannot be reassigned after creation. Migration `0033` assigns older
+sessions the tenant of their parent DecisionRun and leaves authenticated actor
+identity unknown; those sessions remain unavailable to authenticated API
+reviewers until an operator establishes a supported recovery process.
+
 ## Local database backup and restore
 
 The local adapter can snapshot SQLite and PostgreSQL while the service is
