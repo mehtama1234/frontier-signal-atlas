@@ -21,6 +21,7 @@ _ATLAS_CAPABILITIES = frozenset(
         "evidence.review",
         "candidate.author",
         "candidate.publish",
+        "candidate.status.review",
         "agent.read",
         "agent.run",
         "agent.approve",

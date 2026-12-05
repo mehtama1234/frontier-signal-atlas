@@ -37,7 +37,7 @@ DAG_APPROVER_TOKEN = "e2e-agent-dag-approver-token-long-enough-0004"
 MEASUREMENT_APPROVER_TOKEN = "e2e-local-kpi-measurement-approver-token-0005"
 ATLAS_CAPABILITIES = [
     "api.mutate", "evidence.read", "candidate.read", "evidence.submit", "evidence.review",
-    "candidate.author", "candidate.publish", "agent.read", "agent.run", "agent.approve",
+    "candidate.author", "candidate.publish", "candidate.status.review", "agent.read", "agent.run", "agent.approve",
     "agent.cancel", "operations.read",
 ]
 REPLAN_KPI_AUTHOR_TOKEN = "e2e-replan-kpi-author-token-long-enough-0006"
@@ -579,6 +579,17 @@ def test_atlas_watchlist(page: Page) -> None:
     assert persisted_select.input_value() == original_status, (
         f"Expected published status {original_status!r} after reload, got {persisted_select.input_value()!r}"
     )
+    tenant_status = "on_track" if original_status != "on_track" else "watch"
+    with page.expect_response(
+        lambda r: f"/api/v1/atlas/watchlist/{first_signal_id}" in r.url and r.request.method == "PATCH"
+    ) as status_resp:
+        persisted_select.select_option(tenant_status)
+    assert status_resp.value.status == 200, f"Tenant status override returned {status_resp.value.status}"
+    assert persisted_select.input_value() == tenant_status
+    owner_statuses = authenticated_json("GET", "/atlas/watchlist", PLAN_AUTHOR_TOKEN)
+    other_statuses = authenticated_json("GET", "/atlas/watchlist", OTHER_TENANT_REVIEWER_TOKEN)
+    assert next(row["status"] for row in owner_statuses if row["id"] == first_signal_id) == tenant_status
+    assert next(row["status"] for row in other_statuses if row["id"] == first_signal_id) == original_status
     persisted_candidate = page.get_by_label("Recent candidate observations")
     persisted_candidate.get_by_text("E2E verification run", exact=True).wait_for()
     persisted_candidate.get_by_text("candidate unverified", exact=True).first.wait_for()
@@ -591,7 +602,7 @@ def test_atlas_watchlist(page: Page) -> None:
         {"observation_ids": [observation_id]},
     )
     assert other_proposal_status == 404, f"A different tenant exported candidate: {other_proposal_status} {other_proposal}"
-    print(f"   PASS: /atlas persisted tenant-private candidate '{first_signal_id}' without changing published status or exposing it to another tenant")
+    print(f"   PASS: /atlas kept candidate writes private and isolated manual Watchlist status '{first_signal_id}' to its tenant")
 
 
 def test_agents(page: Page, token_state: dict[str, str]) -> None:

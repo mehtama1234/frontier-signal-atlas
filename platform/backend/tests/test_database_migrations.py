@@ -154,3 +154,33 @@ def test_decision_run_tenant_migration_backfills_legacy_history(tmp_path):
         assert {"tenant_id", "created_by"}.issubset(columns)
     finally:
         engine.dispose()
+
+
+def test_watchlist_status_migration_keeps_legacy_scope_unknown(tmp_path):
+    engine = _engine(tmp_path / "watchlist-status-tenant.db")
+    try:
+        command.upgrade(_config(engine), "0022_agent_run_actor_attribution")
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO watchlist_signals (
+                    id, theme_slug, kpi, baseline_dec_2026, bull_confirmation_2027,
+                    bear_disproof_2027, cadence, status
+                ) VALUES ('legacy-status-signal', 'fixture', 'fixture', 'unknown',
+                    'confirm', 'disprove', 'test', 'watch')
+            """))
+            connection.execute(text("""
+                INSERT INTO watchlist_status_reviews (
+                    id, signal_id, previous_status, new_status, reviewer, created_at
+                ) VALUES ('legacy-status-review', 'legacy-status-signal', 'watch',
+                    'on_track', 'unknown-reviewer', '2026-01-01T00:00:00+00:00')
+            """))
+        command.upgrade(_config(engine), "head")
+        with engine.connect() as connection:
+            assert connection.scalar(text(
+                "SELECT tenant_id FROM watchlist_status_reviews WHERE id = 'legacy-status-review'"
+            )) is None
+        assert "tenant_id" in {
+            column["name"] for column in inspect(engine).get_columns("watchlist_status_reviews")
+        }
+    finally:
+        engine.dispose()

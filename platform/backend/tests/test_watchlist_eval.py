@@ -449,3 +449,58 @@ def test_watchlist_observation_without_agent_link_is_private_to_authenticated_te
     assert client.get(
         f"/api/v1/atlas/watchlist/observations/proposals/{own_proposal.json()['id']}", headers=beta,
     ).status_code == 404
+
+
+def test_manual_watchlist_status_is_a_tenant_private_override(client, monkeypatch):
+    from app import main
+    from app.config import settings
+    from app.db.models import WatchlistSignal
+    from app.services.reviewer_auth import authenticated_reviewer
+
+    tokens = {"reader_a": "watchlist-status-reader-a-token-long-enough",
+              "status_a": "watchlist-status-writer-a-token-long-enough",
+              "reader_b": "watchlist-status-reader-b-token-long-enough"}
+    policy = {"version": 2, "principals": {
+        "status.reader-a": {"token": tokens["reader_a"], "tenant_id": "tenant-a", "capabilities": ["candidate.read"]},
+        "status.writer-a": {"token": tokens["status_a"], "tenant_id": "tenant-a", "capabilities": ["candidate.status.review"]},
+        "status.reader-b": {"token": tokens["reader_b"], "tenant_id": "tenant-b", "capabilities": ["candidate.read"]},
+    }}
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    client.app.dependency_overrides.pop(authenticated_reviewer, None)
+
+    signal_id = "TENANT-STATUS-ISOLATION"
+    with client.sessions() as db:
+        if db.get(WatchlistSignal, signal_id) is None:
+            db.add(WatchlistSignal(
+                id=signal_id, theme_slug="tenant-status", kpi="synthetic status",
+                baseline_dec_2026="unknown", bull_confirmation_2027="confirm",
+                bear_disproof_2027="disprove", cadence="test", status="watch",
+            ))
+            db.commit()
+
+    def headers(who):
+        return {"Authorization": "Bearer " + tokens[who]}
+
+    path = f"/api/v1/atlas/watchlist/{signal_id}"
+    list_path = "/api/v1/atlas/watchlist"
+    initial_a = next(row for row in client.get(list_path, headers=headers("reader_a")).json() if row["id"] == signal_id)
+    initial_b = next(row for row in client.get(list_path, headers=headers("reader_b")).json() if row["id"] == signal_id)
+    assert initial_a["status"] == initial_b["status"] == "watch"
+    assert client.patch(path, headers=headers("reader_a"), json={"status": "on_track"}).status_code == 403
+
+    changed = client.patch(path, headers=headers("status_a"), json={"status": "on_track"})
+    assert changed.status_code == 200, changed.text
+    assert changed.json()["status"] == "on_track"
+    tenant_a = next(row for row in client.get(list_path, headers=headers("reader_a")).json() if row["id"] == signal_id)
+    tenant_b = next(row for row in client.get(list_path, headers=headers("reader_b")).json() if row["id"] == signal_id)
+    assert tenant_a["status"] == "on_track"
+    assert tenant_b["status"] == "watch"
+
+    with client.sessions() as db:
+        signal = db.get(WatchlistSignal, signal_id)
+        review = db.query(WatchlistStatusReviewRecord).filter_by(signal_id=signal_id).one()
+        assert signal.status == "watch"
+        assert (review.tenant_id, review.previous_status, review.new_status, review.reviewer) == (
+            "tenant-a", "watch", "on_track", "status.writer-a",
+        )

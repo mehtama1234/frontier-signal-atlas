@@ -258,28 +258,49 @@ def claims(db=Depends(session)):
 
 
 @router.get("/watchlist")
-def watchlist(db=Depends(session)):
+def watchlist(reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
+    tenant_id = atlas_principal_tenant(reviewer)
+    latest_status_by_signal = {}
+    for review in db.scalars(
+        select(WatchlistStatusReviewRecord)
+        .where(WatchlistStatusReviewRecord.tenant_id == tenant_id)
+        .order_by(
+            WatchlistStatusReviewRecord.signal_id,
+            WatchlistStatusReviewRecord.created_at.desc(),
+            WatchlistStatusReviewRecord.id.desc(),
+        )
+    ):
+        latest_status_by_signal.setdefault(review.signal_id, review.new_status)
     return [
-        record(x)
-        for x in db.scalars(select(WatchlistSignal).order_by(WatchlistSignal.id))
+        {**record(signal), "status": latest_status_by_signal.get(signal.id, signal.status)}
+        for signal in db.scalars(select(WatchlistSignal).order_by(WatchlistSignal.id))
     ]
 
 
 @router.patch("/watchlist/{id}")
-def update(id: str, body: Update, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+def update(id: str, body: Update, reviewer: str = Depends(require_atlas_capability("candidate.status.review")), db=Depends(session)):
     signal = db.get(WatchlistSignal, id)
     if not signal:
         raise HTTPException(404, "Unknown signal")
-    previous_status = signal.status
+    tenant_id = atlas_principal_tenant(reviewer)
+    previous_review = db.scalar(
+        select(WatchlistStatusReviewRecord)
+        .where(
+            WatchlistStatusReviewRecord.signal_id == id,
+            WatchlistStatusReviewRecord.tenant_id == tenant_id,
+        )
+        .order_by(WatchlistStatusReviewRecord.created_at.desc(), WatchlistStatusReviewRecord.id.desc())
+    )
+    previous_status = previous_review.new_status if previous_review else signal.status
     if previous_status == body.status:
-        return record(signal)
-    signal.status = body.status
+        return {**record(signal), "status": previous_status}
     db.add(WatchlistStatusReviewRecord(
         id=f"wlsr-{uuid4().hex[:16]}", signal_id=id,
-        previous_status=previous_status, new_status=body.status, reviewer=reviewer,
+        tenant_id=tenant_id, previous_status=previous_status,
+        new_status=body.status, reviewer=reviewer,
     ))
     db.commit()
-    return record(signal)
+    return {**record(signal), "status": body.status}
 
 
 def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -> dict:

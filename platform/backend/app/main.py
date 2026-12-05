@@ -48,6 +48,8 @@ api_logger.setLevel(logging.INFO)
 
 
 def _is_scoped_atlas_write(path: str, method: str) -> bool:
+    if method == "PATCH" and re.fullmatch(r"/api/v1/atlas/watchlist/[^/]+", path):
+        return True
     if method == "POST" and path in {
         "/api/v1/atlas/hardware-evidence",
         "/api/v1/atlas/watchlist/observations/proposals",

@@ -72,14 +72,25 @@ class WatchlistSignal(Base):
 
 
 class WatchlistStatusReviewRecord(Base):
-    """Append-only audit of authenticated manual watchlist status changes."""
+    """Append-only tenant-scoped override of shared Watchlist status."""
     __tablename__ = "watchlist_status_reviews"
     id: Mapped[str] = mapped_column(primary_key=True)
     signal_id: Mapped[str] = mapped_column(ForeignKey("watchlist_signals.id"), index=True)
+    tenant_id: Mapped[str | None] = mapped_column(nullable=True, index=True)
     previous_status: Mapped[str]
     new_status: Mapped[str]
     reviewer: Mapped[str]
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(WatchlistStatusReviewRecord, "before_update")
+def _reject_watchlist_status_review_update(_mapper, _connection, _target):
+    raise ValueError("Watchlist status review records are append-only")
+
+
+@event.listens_for(WatchlistStatusReviewRecord, "before_delete")
+def _reject_watchlist_status_review_delete(_mapper, _connection, _target):
+    raise ValueError("Watchlist status review records are append-only")
 
 
 class WatchlistObservationRecord(Base):
