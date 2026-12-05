@@ -29,6 +29,14 @@ type Summary = {
     publisher_result_source: string;
     authenticated_ci_event_count: number;
     event_integrity_failures: number;
+    shared_review_ledger_proposals_created_by_principal: number;
+    shared_review_ledger_proposals_without_tenant_delivery_report: number;
+    shared_review_ledger_publisher_failures: number;
+    shared_review_ledger_publisher_successes: number;
+    shared_review_ledger_ci_failures: number;
+    shared_review_ledger_ci_pending: number;
+    shared_review_ledger_ci_successes: number;
+    shared_review_ledger_event_integrity_failures: number;
   };
   evidence: {
     tenant_candidate_observations: number;
@@ -164,7 +172,7 @@ export default function Operations() {
       <div className="eyebrow">Platform operations</div>
       <h1>Operations</h1>
       <p className="intro">
-        A tenant-scoped snapshot of durable work, evidence links, and publication reports.
+        Tenant-scoped durable work and evidence, plus your mapped principal's activity on the shared review ledger.
         Counts describe stored records; they are not service-level guarantees.
       </p>
       {error && <p className="error">Operations access unavailable: {error}</p>}
@@ -223,6 +231,29 @@ export default function Operations() {
             </div>
             <p className="muted" style={{ marginTop: "0.8rem" }}>
               Publisher outcomes are {publication!.publisher_result_source}. Authenticated CI events are counted separately.
+            </p>
+          </section>
+          <section className="panel" style={{ marginTop: "1rem" }}>
+            <h2>Shared review ledger activity</h2>
+            <div className="kpis">
+              {[
+                ["Your proposals", publication!.shared_review_ledger_proposals_created_by_principal],
+                ["Without tenant delivery report", publication!.shared_review_ledger_proposals_without_tenant_delivery_report],
+                ["Publisher failures", publication!.shared_review_ledger_publisher_failures],
+                ["Publisher successes", publication!.shared_review_ledger_publisher_successes],
+                ["CI pending", publication!.shared_review_ledger_ci_pending],
+                ["CI failures", publication!.shared_review_ledger_ci_failures],
+                ["CI successes", publication!.shared_review_ledger_ci_successes],
+                ["Event integrity failures", publication!.shared_review_ledger_event_integrity_failures],
+              ].map(([label, value]) => (
+                <div className="card" key={String(label)}>
+                  <div className="muted">{label}</div>
+                  <div className="big">{number(value as number)}</div>
+                </div>
+              ))}
+            </div>
+            <p className="muted" style={{ marginTop: "0.8rem" }}>
+              The ledger is a shared Atlas artifact. These counts show only proposals created by your mapped principal; delivery reports are filtered to this tenant. Legacy proposals with unknown creators are omitted.
             </p>
           </section>
           <section className="panel" style={{ marginTop: "1rem" }}>

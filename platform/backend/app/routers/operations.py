@@ -11,6 +11,7 @@ from ..db.models import (
     AgentRunJobRecord,
     DepartmentRun,
     HardwareEvidenceCandidateLinkRecord,
+    PublicationOutboxRecord,
     ProviderCallAttemptRecord,
     ProviderCallResultRecord,
     PublicationDeliveryEventRecord,
@@ -49,13 +50,15 @@ def _delivery_event_is_intact(row) -> bool:
     }
     if row.tenant_id != "legacy":
         material["tenant_id"] = row.tenant_id
+    if row.recorded_by is not None:
+        material["recorded_by"] = row.recorded_by
     canonical = json.dumps(material, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest() == row.event_sha256
 
 
 @router.get("/summary")
 def operations_summary(reviewer: str = Depends(require_atlas_capability("operations.read")), db=Depends(session)):
-    """Return counts and ages only; raw evidence, payloads, and error text stay private."""
+    """Return tenant-scoped counts plus actor-scoped shared ledger counts, never raw event content."""
     tenant_id = atlas_principal_tenant(reviewer)
     now = datetime.now(timezone.utc)
     now_epoch = now.timestamp()
@@ -84,6 +87,15 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
         PublicationDeliveryEventRecord.proposal_type == "watchlist_observation_candidates",
         PublicationDeliveryEventRecord.proposal_id.in_(proposal_ids) if proposal_ids else False,
     )))
+    shared_review_proposals = list(db.scalars(select(PublicationOutboxRecord).where(
+        PublicationOutboxRecord.created_by == reviewer,
+    )))
+    shared_review_proposal_ids = {proposal.id for proposal in shared_review_proposals}
+    shared_review_events = list(db.scalars(select(PublicationDeliveryEventRecord).where(
+        PublicationDeliveryEventRecord.tenant_id == tenant_id,
+        PublicationDeliveryEventRecord.proposal_type == "review_ledger",
+        PublicationDeliveryEventRecord.proposal_id.in_(shared_review_proposal_ids) if shared_review_proposal_ids else False,
+    )))
 
     queued = [job for job in jobs if job.status == "queued"]
     running = [job for job in jobs if job.status == "running"]
@@ -107,9 +119,12 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
     valid_events = [event for event in delivery_events if _delivery_event_is_intact(event)]
     event_payloads = [event.event_json for event in valid_events]
     valid_report_proposal_ids = {event.proposal_id for event in valid_events}
+    valid_shared_review_events = [event for event in shared_review_events if _delivery_event_is_intact(event)]
+    shared_review_event_payloads = [event.event_json for event in valid_shared_review_events]
+    shared_review_report_proposal_ids = {event.proposal_id for event in valid_shared_review_events}
     linked_observations = [row for row in observations if row.id in links]
     source_pinned = [row for row in observations if bool((row.source_url or "").strip()) and bool((row.evidence or "").strip())]
-    event_times = [event.created_at for event in valid_events if event.created_at is not None]
+    event_times = [event.created_at for event in valid_events + valid_shared_review_events if event.created_at is not None]
     observation_times = [row.created_at for row in observations if row.created_at is not None]
     run_times = [row.created_at for row in runs if row.created_at is not None]
     latest_evidence = max((_utc(value) for value in observation_times + run_times), default=None)
@@ -147,6 +162,16 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
             "publisher_result_source": "operator_reported_publisher_result",
             "authenticated_ci_event_count": sum(event.get("observation") == "github_hmac_authenticated_workflow_run" for event in event_payloads),
             "event_integrity_failures": len(delivery_events) - len(valid_events),
+            "shared_review_ledger_proposals_created_by_principal": len(shared_review_proposals),
+            "shared_review_ledger_proposals_without_tenant_delivery_report": sum(
+                proposal.id not in shared_review_report_proposal_ids for proposal in shared_review_proposals
+            ),
+            "shared_review_ledger_publisher_failures": sum(event.get("status") == "failed" for event in shared_review_event_payloads),
+            "shared_review_ledger_publisher_successes": sum(event.get("status") == "published" for event in shared_review_event_payloads),
+            "shared_review_ledger_ci_failures": sum(event.get("ci_status") == "failure" for event in shared_review_event_payloads),
+            "shared_review_ledger_ci_pending": sum(event.get("ci_status") == "pending" for event in shared_review_event_payloads),
+            "shared_review_ledger_ci_successes": sum(event.get("ci_status") == "success" for event in shared_review_event_payloads),
+            "shared_review_ledger_event_integrity_failures": len(shared_review_events) - len(valid_shared_review_events),
         },
         "evidence": {
             "tenant_candidate_observations": len(observations),
@@ -159,6 +184,6 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
         "limits": [
             "This snapshot describes database records visible to the authenticated tenant at one time.",
             "Queue age is operational observation, not an SLO; completed work and publication events are not external performance evidence.",
-            "Legacy shared review-ledger proposals are excluded because they have no tenant owner.",
+            "Shared review-ledger proposal counts include only proposals created by this mapped principal; delivery events are additionally scoped to this tenant. Legacy proposals with unknown creators are omitted.",
         ],
     }

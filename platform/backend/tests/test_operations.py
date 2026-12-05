@@ -8,6 +8,7 @@ from app.db.models import (
     AgentRunJobRecord,
     DepartmentRun,
     PublicationDeliveryEventRecord,
+    PublicationOutboxRecord,
     WatchlistAgentRunLinkRecord,
     WatchlistObservationRecord,
     WatchlistPublicationOutboxRecord,
@@ -22,15 +23,14 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
     tokens = {
         "alpha": "operations-tenant-alpha-token-long-000000000000",
         "beta": "operations-tenant-beta-token-long-0000000000000",
+        "alpha_observer": "operations-alpha-observer-token-long-0000000000",
         "observer": "operations-no-capability-token-long-00000000",
     }
     policy = {"version": 2, "principals": {
-        tenant: {
-            "token": token,
-            "tenant_id": tenant,
-            "capabilities": ["operations.read"] if tenant != "observer" else ["agent.read"],
-        }
-        for tenant, token in tokens.items()
+        "alpha": {"token": tokens["alpha"], "tenant_id": "alpha", "capabilities": ["operations.read"]},
+        "beta": {"token": tokens["beta"], "tenant_id": "beta", "capabilities": ["operations.read"]},
+        "alpha.observer": {"token": tokens["alpha_observer"], "tenant_id": "alpha", "capabilities": ["operations.read"]},
+        "observer": {"token": tokens["observer"], "tenant_id": "observer", "capabilities": ["agent.read"]},
     }}
     monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
     monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
@@ -108,6 +108,33 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
                 report_key=f"report-{tenant}", event_sha256=("e" * 64 if tenant == "beta" else event_digest),
                 event_json=event_json, created_at=created_at,
             ))
+            review_proposal_id = f"ops-{tenant}-review-proposal"
+            db.add(PublicationOutboxRecord(
+                id=review_proposal_id, created_by=tenant,
+                request_key=f"review-request-{tenant}", snapshot_sha256=("1" if tenant == "alpha" else "2") * 64,
+                payload_sha256="3" * 64, record_sha256="4" * 64, base_revision="5" * 40,
+                review_ids=[f"review-{tenant}"], payload_json={"fixture": "shared-ledger"},
+            ))
+            review_event_json = {
+                "status": "published" if tenant == "alpha" else "failed",
+                "ci_status": "success" if tenant == "alpha" else "failure",
+                "private_error": f"{tenant}-review-event-private-detail",
+            }
+            review_event_material = {
+                "proposal_type": "review_ledger", "proposal_id": review_proposal_id,
+                "event": review_event_json, "created_at": created_at.isoformat(),
+                "tenant_id": tenant, "recorded_by": tenant,
+            }
+            review_event_digest = hashlib.sha256(json.dumps(
+                review_event_material, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+            ).encode("utf-8")).hexdigest()
+            db.add(PublicationDeliveryEventRecord(
+                id=f"ops-{tenant}-review-event", tenant_id=tenant, recorded_by=tenant,
+                proposal_type="review_ledger", proposal_id=review_proposal_id,
+                report_key=f"review-report-{tenant}",
+                event_sha256=("f" * 64 if tenant == "beta" else review_event_digest),
+                event_json=review_event_json, created_at=created_at,
+            ))
             if tenant == "alpha":
                 db.add(WatchlistAgentRunLinkRecord(
                     observation_id=observation.id, agent_run_id=run_id,
@@ -120,20 +147,34 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
 
     alpha = client.get("/api/v1/operations/summary", headers=headers("alpha"))
     beta = client.get("/api/v1/operations/summary", headers=headers("beta"))
-    assert alpha.status_code == beta.status_code == 200
-    a, b = alpha.json(), beta.json()
+    alpha_observer = client.get("/api/v1/operations/summary", headers=headers("alpha_observer"))
+    assert alpha.status_code == beta.status_code == alpha_observer.status_code == 200
+    a, b, ao = alpha.json(), beta.json(), alpha_observer.json()
     assert a["agent_jobs"]["queued"] == b["agent_jobs"]["queued"] == 1
     assert a["agent_jobs"]["verifier_failures"] == 1
     assert a["agent_jobs"]["budget_exhaustions"] == 1
     assert a["publication"]["publisher_failures"] == 1
     assert a["publication"]["ci_failures"] == 1
     assert a["publication"]["event_integrity_failures"] == 0
+    assert a["publication"]["shared_review_ledger_proposals_created_by_principal"] == 1
+    assert a["publication"]["shared_review_ledger_proposals_without_tenant_delivery_report"] == 0
+    assert a["publication"]["shared_review_ledger_publisher_successes"] == 1
+    assert a["publication"]["shared_review_ledger_ci_successes"] == 1
+    assert a["publication"]["shared_review_ledger_event_integrity_failures"] == 0
     assert a["evidence"]["observations_with_run_or_hardware_link"] == 1
     assert b["evidence"]["observations_with_run_or_hardware_link"] == 0
     assert b["publication"]["publisher_failures"] == 0
     assert b["publication"]["event_integrity_failures"] == 1
+    assert b["publication"]["shared_review_ledger_proposals_created_by_principal"] == 1
+    assert b["publication"]["shared_review_ledger_event_integrity_failures"] == 1
+    assert ao["publication"]["tenant_watchlist_proposals"] == 1
+    assert ao["publication"]["shared_review_ledger_proposals_created_by_principal"] == 0
+    assert ao["publication"]["shared_review_ledger_proposals_without_tenant_delivery_report"] == 0
+    assert "alpha-review-event-private-detail" not in json.dumps(ao)
     assert "ops-beta-run" not in json.dumps(a)
     assert "synthetic-only-secret" not in json.dumps(a)
+    assert "beta-review-event-private-detail" not in json.dumps(a)
+    assert "alpha-review-event-private-detail" not in json.dumps(b)
     assert "must never be returned" not in json.dumps(a)
     assert "tenant_scoped_operational_snapshot" == a["evidence_class"]
     assert client.get("/api/v1/operations/summary", headers=headers("observer")).status_code == 403

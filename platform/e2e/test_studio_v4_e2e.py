@@ -740,6 +740,8 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_text("tenant_scoped_operational_snapshot", exact=True).wait_for()
     page.get_by_role("heading", name="AgentOS work queue").wait_for()
     page.get_by_role("heading", name="Publication flow").wait_for()
+    page.get_by_role("heading", name="Shared review ledger activity").wait_for()
+    page.get_by_text("These counts show only proposals created by your mapped principal", exact=False).wait_for()
     page.get_by_role("heading", name="Evidence freshness and links").wait_for()
     page.get_by_role("heading", name="Tenant local KPI rules and outcomes").wait_for()
     page.get_by_text("Local planner latency E2E", exact=True).wait_for()
