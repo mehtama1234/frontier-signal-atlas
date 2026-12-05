@@ -40,7 +40,22 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
         return {"Authorization": f"Bearer {tokens[tenant]}"}
 
     with client.sessions() as db:
-        signal_id = db.query(WatchlistSignal.id).first()[0]
+        signal_id = db.query(WatchlistSignal.id).first()
+        if signal_id is None:
+            db.add(WatchlistSignal(
+                id="SYNTHETIC-OPERATIONS-CI-SIGNAL",
+                theme_slug="synthetic-operations-fixture",
+                kpi="fixture-only-kpi",
+                baseline_dec_2026="unknown",
+                bull_confirmation_2027="unknown",
+                bear_disproof_2027="unknown",
+                cadence="fixture",
+            ))
+            db.flush()
+            signal_id = db.query(WatchlistSignal.id).filter_by(
+                id="SYNTHETIC-OPERATIONS-CI-SIGNAL",
+            ).one()
+        signal_id = signal_id[0]
         for tenant, run_id in (("alpha", "ops-alpha-run"), ("beta", "ops-beta-run")):
             db.add(DepartmentRun(
                 id=run_id, tenant_id=tenant, name="synthetic operations fixture",
