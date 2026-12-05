@@ -16,7 +16,7 @@ From an unresolved DecisionDesk outcome, an authorized operator can choose **Pre
 
 ## Acceptance
 
-Backend and contract tests prove hash retention, rejection after closure, tenant isolation, zero external budgets, no promotion, and rejection of stale approval. The browser flow creates the proposal from an unresolved synthetic Atlas-origin outcome, follows its AgentOS run link, and validates all six platform surfaces with zero console/page/HTTP errors. Local backend/experiment tests (154 passed, 10 PostgreSQL-only skipped), the focused north-star integration, production frontend build, atlas validation, contract/YAML validation, and browser flow pass. Hosted Studio/PostgreSQL/E2E checks remain required before completing the bend.
+Backend and contract tests prove hash retention, rejection after closure, tenant isolation, zero external budgets, no promotion, and rejection of stale approval. The browser flow creates the proposal from an unresolved synthetic Atlas-origin outcome, follows its AgentOS run link, and validates all six platform surfaces with zero console/page/HTTP errors. Local backend/experiment tests (154 passed, 10 PostgreSQL-only skipped), the focused north-star integration, production frontend build, atlas validation, contract/YAML validation, and browser flow pass. Hosted PostgreSQL recovery, Studio, and both Playwright runs pass on draft PR #20.
 
 ## Limits and next work
 

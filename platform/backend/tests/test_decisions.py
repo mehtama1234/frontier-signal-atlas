@@ -1,4 +1,5 @@
 from copy import deepcopy
+from uuid import uuid4
 
 import pytest
 
@@ -109,4 +110,26 @@ def test_decision_runs_and_outcomes_are_tenant_scoped(client, monkeypatch):
         f"/api/v1/departments/decisions/{run['id']}/outcomes/fake-opening/replan",
         headers=header_b,
     ).status_code == 404
+    signed = client.post(path + "/review", json={**SIGN, "action": "hold"}, headers=header_a)
+    assert signed.status_code == 200
+    case_id = client.get(path, headers=header_a).json()["evidence"]["rows"][0]["id"]
+    opening = {
+        "sample_id": str(uuid4()), "environment": "shadow", "source": "opening",
+        "observer": "tenant-a-reviewer", "audited": 1, "unsupported": 1,
+        "condition_observed": True,
+        "origin_observation": {"kind": "decision_case", "id": case_id},
+        "additional_evidence_required": "Pin an independent source.", "note": "Tenant fixture.",
+    }
+    assert client.post(path + "/outcomes", json=opening, headers=header_a).json()["reopen"]
+    pin_path = path + f"/outcomes/{opening['sample_id']}/evidence-pins"
+    pin = {
+        "evidence_id": str(uuid4()), "source_reference": "https://example.test/tenant-a",
+        "source_revision": "rev-a", "locator": "line 3", "excerpt": "Tenant A source excerpt.",
+        "independent_source_attested": True,
+        "independence_attestation": "Tenant A reviewer attests this source is independent.",
+    }
+    saved_pin = client.post(pin_path, json=pin, headers=header_a)
+    assert saved_pin.status_code == 201, saved_pin.text
+    assert client.get(path + "/outcomes", headers=header_b).status_code == 404
+    assert client.post(pin_path, json={**pin, "evidence_id": str(uuid4())}, headers=header_b).status_code == 404
     assert client.get(URL, headers=header_b).json()["history"] == []

@@ -1,8 +1,9 @@
 from uuid import uuid4
+import hashlib
 
 import pytest
 
-from app.routers.outcomes import OutcomeRecord
+from app.routers.outcomes import OutcomeEvidencePinRecord, OutcomeRecord
 from test_decisions import URL, SIGN
 
 
@@ -160,6 +161,67 @@ def test_unresolved_outcome_creates_hash_pinned_local_agent_replan(client):
         f"/api/v1/departments/decisions/{run['id']}/outcomes/{opening['sample_id']}/replan"
     )
     assert stale.status_code == 409
+
+
+def test_followup_evidence_pin_is_tenant_scoped_digest_only_and_append_only(client):
+    run = client.post(URL + "/runs", json={}).json()
+    path = URL + "/runs/" + run["id"]
+    case_id = client.get(path).json()["evidence"]["rows"][0]["id"]
+    assert client.post(path + "/review", json={**SIGN, "action": "hold"}).status_code == 200
+    opening = {
+        "sample_id": str(uuid4()), "environment": "shadow", "source": "opening audit",
+        "observer": "Reviewer", "audited": 1, "unsupported": 1,
+        "condition_observed": True,
+        "origin_observation": {"kind": "decision_case", "id": case_id},
+        "additional_evidence_required": "Compare the independent pinned source against the cited span.",
+        "note": "Synthetic follow-up pin fixture.",
+    }
+    assert client.post(path + "/outcomes", json=opening).json()["reopen"] is True
+    excerpt = "Independent source confirms the target span as of this revision."
+    body = {
+        "evidence_id": str(uuid4()),
+        "source_reference": "https://example.test/independent-evidence",
+        "source_revision": "2026-12-05-rev-a",
+        "locator": "section 4, paragraph 2",
+        "excerpt": excerpt,
+        "independent_source_attested": True,
+        "independence_attestation": "I collected this source separately from the opening observation.",
+    }
+    pin_path = path + f"/outcomes/{opening['sample_id']}/evidence-pins"
+    response = client.post(pin_path, json=body)
+    assert response.status_code == 201, response.text
+    pin = response.json()
+    assert pin["contract_type"] == "OutcomeEvidencePin"
+    assert pin["contract_version"] == "1.3.0"
+    assert pin["excerpt_sha256"] == hashlib.sha256(excerpt.encode()).hexdigest()
+    assert "excerpt" not in pin and excerpt not in response.text
+    assert pin["opening_sample_id"] == opening["sample_id"]
+    assert pin["origin_observation"]["sha256"]
+    assert pin["independent_source_attested"] is True
+    assert pin["status"] == "awaiting_meaning_review"
+    assert pin["evidence_class"] == "operator_supplied"
+    assert pin["claims_allowed"] is False and pin["human_review_required"] is True
+    assert client.post(pin_path, json=body).json() == pin
+    changed = {**body, "source_reference": "https://example.test/changed"}
+    assert client.post(pin_path, json=changed).status_code == 409
+    audit = client.get(path + "/outcomes").json()
+    assert audit["evidence_pins"] == [pin]
+
+    resolution = {
+        "sample_id": str(uuid4()), "environment": "shadow", "source": "follow-up",
+        "observer": "Reviewer", "audited": 1, "unsupported": 0,
+        "origin_observation": {"kind": "decision_case", "id": case_id},
+        "resolves_sample_id": opening["sample_id"],
+        "resolution_evidence": "The evidence was independently assessed.",
+        "note": "Synthetic resolution fixture.",
+    }
+    assert client.post(path + "/outcomes", json=resolution).status_code == 200
+    assert client.post(pin_path, json={**body, "evidence_id": str(uuid4())}).status_code == 409
+    with client.sessions() as db:
+        record = db.get(OutcomeEvidencePinRecord, pin["id"])
+        record.payload = {**record.payload, "status": "accepted"}
+        with pytest.raises(ValueError, match="append-only"):
+            db.flush()
 
 
 def test_source_line_verification(client):
