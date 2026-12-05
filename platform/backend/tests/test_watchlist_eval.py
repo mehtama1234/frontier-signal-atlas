@@ -398,7 +398,17 @@ def test_watchlist_observation_without_agent_link_is_private_to_authenticated_te
     main.app.dependency_overrides.pop(authenticated_reviewer, None)
 
     with client.sessions() as db:
-        signal_id = db.query(WatchlistSignal).order_by(WatchlistSignal.id).first().id
+        signal = db.query(WatchlistSignal).order_by(WatchlistSignal.id).first()
+        if signal is None:
+            signal = WatchlistSignal(
+                id="TENANT-WATCHLIST-CI-SIGNAL", theme_slug="tenant-watchlist-ci",
+                kpi="synthetic candidate metric", baseline_dec_2026="unknown",
+                bull_confirmation_2027="reviewed value", bear_disproof_2027="failed check",
+                cadence="per test", status="watch",
+            )
+            db.add(signal)
+            db.commit()
+        signal_id = signal.id
     alpha = {"Authorization": f"Bearer {alpha_token}"}
     beta = {"Authorization": f"Bearer {beta_token}"}
     view_only = {"Authorization": f"Bearer {viewer_token}"}
