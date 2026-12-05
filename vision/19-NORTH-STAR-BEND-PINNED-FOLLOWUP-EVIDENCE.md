@@ -16,7 +16,7 @@ Within an unresolved DecisionDesk reopening, an operator can add a follow-up sou
 
 ## Acceptance
 
-Backend and contract tests cover digest-only retention, idempotency, conflicting reuse, rejection after closure, append-only storage, and tenant isolation. A live browser flow pins synthetic follow-up evidence in DecisionDesk and displays its review status. Local backend/experiment tests (155 passed, 10 PostgreSQL-only skipped), schema/migration tests, focused north-star integration, frontend production build, Atlas validation (90/90 trend packets and 103 HTML pages), and six-surface browser E2E (zero console/page/HTTP errors) pass. Hosted Studio/PostgreSQL/E2E checks remain required before closing the bend.
+Backend and contract tests cover digest-only retention, idempotency, conflicting reuse, rejection after closure, append-only storage, and tenant isolation. A live browser flow pins synthetic follow-up evidence in DecisionDesk and displays its review status. Local backend/experiment tests (155 passed, 10 PostgreSQL-only skipped), schema/migration tests, focused north-star integration, frontend production build, Atlas validation (90/90 trend packets and 103 HTML pages), and six-surface browser E2E (zero console/page/HTTP errors) pass. Hosted PostgreSQL recovery, Studio, and both Playwright runs pass on draft PR #21.
 
 ## Limits and next work
 
