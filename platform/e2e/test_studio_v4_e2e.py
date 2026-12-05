@@ -608,6 +608,8 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     repeat_outcome = page.locator(".card").filter(has_text="candidate_unreviewed")
     repeat_outcome.get_by_role("button", name="Record independent outcome review").click()
     page.get_by_text("Reviewed by e2e.followup-reviewer", exact=False).last.wait_for()
+    page.get_by_text("Repeat outcome · breach persists", exact=False).wait_for()
+    page.get_by_text("continuation agentos:local-kpi-followup:", exact=False).wait_for()
     print("   PASS: Operations authorized a bounded repeat measurement and independently reviewed its KPI outcome")
 
 

@@ -41,4 +41,4 @@ Hosted CI is pending the stacked draft PR. Local evidence remains synthetic: ide
 
 ## Next bend
 
-Turn a reviewed repeat outcome into a durable, digest-pinned replanning proposal that compares the new result with the original breach, identifies persistent versus resolved conditions, and requires a second-person decision before any KPI threshold or Fabric workflow changes. Preserve the public Atlas claim boundary and verify resumed runs after source changes.
+Turn a reviewed repeat outcome into explicit closure or digest-pinned continuation. Implemented in [Bend 27](27-NORTH-STAR-BEND-KPI-RESOLUTION-CONTINUATION.md). Preserve the public Atlas claim boundary and require another human proposal review before follow-up work can restart.

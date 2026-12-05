@@ -58,6 +58,8 @@ type LocalKpiOutcome = {
   review_status: string;
   benchmark_ref: string;
   outcome_sha256: string;
+  repeat_followup_measurement: boolean;
+  follow_up_resolution: { resolution: string; continuation_proposal_ref: string | null } | null;
   review: { reviewer: string; rationale: string; decision: string } | null;
 };
 type LocalKpiFollowup = {
@@ -263,6 +265,7 @@ export default function Operations() {
                   <article className="card" key={outcome.id} style={{ marginTop: ".7rem" }}>
                     <strong>{outcome.state.replaceAll("_", " ")} · {outcome.value.toFixed(3)} {outcome.unit}</strong>
                     <p>Review · {outcome.review_status} · follow-up · {outcome.follow_up_state}</p>
+                    {outcome.follow_up_resolution && <p>Repeat outcome · {outcome.follow_up_resolution.resolution.replaceAll("_", " ")}{outcome.follow_up_resolution.continuation_proposal_ref ? ` · continuation ${outcome.follow_up_resolution.continuation_proposal_ref}` : ""}</p>}
                     <p className="muted">Benchmark {outcome.benchmark_ref} · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
                     {!outcome.review && (
                       <form onSubmit={(event) => {
@@ -273,7 +276,7 @@ export default function Operations() {
                         });
                       }}>
                         <fieldset disabled={localKpiBusy}>
-                          <label>Outcome review <select name="outcome_decision"><option value="accept_for_internal_followup">Accept for internal follow-up</option><option value="request_revision">Request revision</option><option value="reject">Reject</option></select></label>
+                          <label>Outcome review <select name="outcome_decision"><option value="accept_for_internal_followup" disabled={outcome.state !== "breach"}>Accept for internal follow-up</option>{outcome.repeat_followup_measurement && outcome.state === "on_track" && <option value="accept_as_resolved">Accept as resolved</option>}<option value="request_revision">Request revision</option><option value="reject">Reject</option></select></label>
                           <label>Rationale <textarea name="outcome_rationale" required minLength={10} maxLength={2000} defaultValue="The local benchmark digest and threshold result are suitable for internal follow-up." /></label>
                           <button className="action" type="submit">Record independent outcome review</button>
                         </fieldset>

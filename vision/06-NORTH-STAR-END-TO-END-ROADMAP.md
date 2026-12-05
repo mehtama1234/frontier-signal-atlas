@@ -274,3 +274,7 @@ The software-only capability increment is specified in [North Star Bend: From Sh
 **Bend 25 — Resumable AgentOS KPI follow-up plan:** [Bend 25](25-NORTH-STAR-BEND-KPI-FOLLOWUP-DAG.md) starts one deterministic tenant-scoped DAG from an accepted proposal, re-verifies the proposal/outcome/rule/benchmark digests, and requires a distinct reviewer to approve the persisted bounded work plan. This prepares but does not execute the repeat measurement.
 
 **Bend 26 — Independently authorized repeat KPI measurement:** [Bend 26](26-NORTH-STAR-BEND-REPEAT-KPI-MEASUREMENT.md) adds a separate append-only authorization for a bounded repeat local benchmark. The measured median, range, change from baseline, and threshold comparison return to Operations; a new KPI outcome and any next proposal remain behind their independent review gates.
+
+### Feedback-loop update — Bend 27
+
+A reviewed repeat local KPI result can now close its original breach with a digest-pinned `AgentLocalKpiFollowupResolution`, or continue a persistent breach as a new proposal linked to the previous proposal and repeated-measurement delta. The continuation retains a second-person review gate before AgentOS work resumes. See [Bend 27](27-NORTH-STAR-BEND-KPI-RESOLUTION-CONTINUATION.md). This closes one local feedback-loop transition; it does not complete the AtlasOS/FabricOS/AgentOS end state or verify external provider, natural-person identity, target-model, or hardware claims.

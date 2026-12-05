@@ -111,6 +111,11 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert outcome["claims_allowed"] is False
         assert outcome["execution_authorized"] is outcome["deployment_authorized"] is False
         assert evaluate_local_kpi_rule(rule["id"], evaluation_input, reviewer="evaluator", db=db) == outcome
+        with pytest.raises(HTTPException) as premature_resolution:
+            review_local_kpi_outcome(outcome["id"], LocalKpiOutcomeReviewInput(
+                decision="accept_as_resolved", rationale="An initial breach cannot be resolved without a repeat measurement."
+            ), reviewer="outcome-reviewer", db=db)
+        assert premature_resolution.value.status_code == 422
 
         with pytest.raises(HTTPException) as self_outcome_review:
             review_local_kpi_outcome(outcome["id"], LocalKpiOutcomeReviewInput(
@@ -247,6 +252,11 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         ), reviewer="followup-reviewer", db=db)
         assert reviewed_repeat["review_status"] == "accept_for_internal_followup"
         assert reviewed_repeat["follow_up_proposal"] is not None
+        assert reviewed_repeat["follow_up_proposal"]["continuation_of"] == proposal["id"]
+        assert reviewed_repeat["follow_up_proposal"]["repeat_measurement_ref"] == measured_followup["measurement"]["id"]
+        assert reviewed_repeat["follow_up_resolution"]["resolution"] == "breach_persists"
+        assert reviewed_repeat["follow_up_resolution"]["continuation_proposal_ref"] == reviewed_repeat["follow_up_proposal"]["id"]
+        assert reviewed_repeat["follow_up_resolution"]["claims_allowed"] is False
         assert db.get(PlatformContractRecord, measured_contract_id) is not None
         main.app.dependency_overrides[authenticated_reviewer] = lambda: "ci-reviewer"
         assert db.get(LocalKpiRuleRecord, rule["id"]) is not None
@@ -259,6 +269,9 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert db.get(AgentPlanReviewDecisionRecord, f"agentos:plan-review-decision:{outcome['run_id']}") is not None
         listed = list_local_kpis(reviewer="outcome-reviewer", db=db)
         assert {row["id"] for row in listed["outcomes"]} == {outcome["id"], repeated_evaluation["id"]}
+        listed_repeat = next(row for row in listed["outcomes"] if row["id"] == repeated_evaluation["id"])
+        assert listed_repeat["repeat_followup_measurement"] is True
+        assert listed_repeat["follow_up_resolution"]["resolution"] == "breach_persists"
         assert {row["id"] for row in listed["follow_up_proposals"]} == {proposal["id"], reviewed_repeat["follow_up_proposal"]["id"]}
 
         monkeypatch.setattr(local_kpis, "atlas_principal_tenant", lambda _actor: "other-tenant")
