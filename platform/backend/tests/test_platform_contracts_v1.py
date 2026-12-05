@@ -20,7 +20,7 @@ def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> Non
     fixtures = sorted((CONTRACTS / "examples").glob("*.json"))
     documents = [json.loads(path.read_text(encoding="utf-8")) for path in fixtures]
     assert {document["contract_type"] for document in documents} == {
-        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview"
+        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision"
     }
     for document in documents:
         VALIDATOR.validate(document)
@@ -52,6 +52,29 @@ def test_unreviewed_claim_cannot_be_promoted_by_contract_payload() -> None:
     evidence["claims"][0]["claims_allowed"] = True
     with pytest.raises(ValidationError):
         VALIDATOR.validate(evidence)
+
+
+def test_plan_review_decision_is_bound_to_local_simulation_only() -> None:
+    decision = json.loads((CONTRACTS / "examples" / "agent-plan-review-decision.json").read_text())
+    VALIDATOR.validate(decision)
+    invalid = copy.deepcopy(decision)
+    invalid["local_simulation_authorized"] = False
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(invalid)
+    invalid = copy.deepcopy(decision)
+    invalid["execution_authorized"] = True
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(invalid)
+    invalid = copy.deepcopy(decision)
+    invalid["claims_allowed"] = True
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(invalid)
+    rejected = copy.deepcopy(decision)
+    rejected.update({
+        "decision": "reject", "selected_candidate_id": None,
+        "local_simulation_authorized": False,
+    })
+    VALIDATOR.validate(rejected)
 
 
 def test_measured_metric_requires_pinned_evidence_and_unknown_metric_is_explicit() -> None:

@@ -10,6 +10,7 @@ from .models import Base
 from ..routers import blind_review as _blind_review
 from ..routers import decisions as _decisions
 from ..routers import outcomes as _outcomes
+from ..routers import agents as _agents
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 ALEMBIC_CONFIG = BACKEND_ROOT / "alembic.ini"
@@ -22,12 +23,14 @@ NEW_TABLES = {
     "hardware_evidence_bundles", "hardware_evidence_reviews", "hardware_evidence_candidate_links",
     "extraction_outcome_evidence_pins",
     "extraction_outcome_evidence_reviews",
+    "agent_plan_review_decisions",
 }
 MIGRATED_TABLES = NEW_TABLES | {
     "agent_run_cancellation_requests", "watchlist_status_reviews", "watchlist_agent_run_links",
     "hardware_evidence_bundles", "hardware_evidence_reviews", "hardware_evidence_candidate_links",
     "extraction_outcome_evidence_pins",
     "extraction_outcome_evidence_reviews",
+    "agent_plan_review_decisions",
 }
 
 

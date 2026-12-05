@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import pytest
 
 
 def _roofline_plan_input():
@@ -155,6 +156,70 @@ def test_roofline_plan_review_runs_independent_bounded_verifiers(client, monkeyp
     assert all(o["evidence_class"] == "unavailable" and o["value"] is None for o in experiment["observations"])
     assert receipt["decision"] == "hold" and receipt["gate_status"] == "incomplete"
     assert receipt["claims_allowed"] is False and receipt["approvals"] == []
+
+
+def test_independent_plan_decision_runs_only_the_selected_bounded_local_simulation(client):
+    from types import SimpleNamespace
+    from fastapi import HTTPException
+    from app.routers.agents import AgentPlanReviewDecisionRecord, decide_plan_review
+    from app.routers.outcomes import RevisedFabricPlanInput
+    from app.services.outcome_replan_planner import build_revised_fabric_plan
+    from app.db.models import PlatformContractRecord
+
+    decision = SimpleNamespace(id="decision-run-local-sim")
+    opening = SimpleNamespace(sample_id="sample-local-sim", payload={
+        "additional_evidence_required": "Check the source against the unresolved requirement."
+    })
+    pin = {
+        "id": "atlas:outcome-evidence:local-sim", "producer": {
+            "system": "signal_desk", "version": "1.0.0",
+            "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": "abc123",
+        }, "source_reference": "https://example.test/evidence", "source_revision": "fixture-r1",
+        "locator": "section 2", "excerpt_sha256": "a" * 64, "created_at": "2026-12-05T00:00:00Z",
+    }
+    review = {"id": "atlas:outcome-evidence-review:local-sim", "reviewer_id": "evidence-reviewer"}
+    payload = build_revised_fabric_plan(decision, opening, pin, review, RevisedFabricPlanInput(device_memory_gb=80))
+    response = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review", "input_contract": payload,
+    })
+    assert response.status_code == 201, response.text
+    run_id = response.json()["id"]
+    run = client.get(f"/api/v1/departments/runs/{run_id}").json()
+    assert run["status"] == "completed"
+    imported = next(node["output_json"] for node in run["nodes"] if node["role"] == "import_plan")
+    candidate_id = imported["plan_bundle"]["candidates"][0]["candidate_id"]
+
+    with pytest.raises(HTTPException) as same_actor:
+        with client.sessions() as db:
+            decide_plan_review(
+                run_id, __import__("app.schemas.agents", fromlist=["PlanReviewDecisionInput"]).PlanReviewDecisionInput(
+                    decision="accept_for_local_simulation", selected_candidate_id=candidate_id,
+                    rationale="The candidate is suitable for a bounded deterministic simulation.",
+                ), reviewer="ci-reviewer", db=db,
+            )
+    assert same_actor.value.status_code == 403
+
+    from app.schemas.agents import PlanReviewDecisionInput
+    body = PlanReviewDecisionInput(
+        decision="accept_for_local_simulation", selected_candidate_id=candidate_id,
+        rationale="The candidate is suitable for a bounded deterministic simulation.",
+    )
+    with client.sessions() as db:
+        result = decide_plan_review(run_id, body, reviewer="independent-plan-reviewer", db=db)
+        assert result["decision"]["local_simulation_authorized"] is True
+        assert result["decision"]["execution_authorized"] is False
+        assert result["decision"]["claims_allowed"] is False
+        experiment = result["simulation"]
+        assert experiment["status"] == "passed"
+        assert experiment["environment"] == {"mode": "deterministic_simulation", "host": None}
+        assert experiment["extensions"]["agentos"]["hardware_evidence"] == "unknown"
+        assert experiment["extensions"]["agentos"]["execution_authorized"] is False
+        assert {item["evidence_class"] for item in experiment["observations"]} == {"simulated"}
+        assert all(item["evidence_refs"] == [candidate_id] for item in experiment["observations"])
+        assert decide_plan_review(run_id, body, reviewer="independent-plan-reviewer", db=db) == result
+        assert db.get(AgentPlanReviewDecisionRecord, result["decision"]["id"]) is not None
+        stored = db.get(PlatformContractRecord, experiment["id"])
+        assert stored.contract_json == experiment
 
 
 def test_agentos_build_revision_uses_pinned_build_commit(monkeypatch):

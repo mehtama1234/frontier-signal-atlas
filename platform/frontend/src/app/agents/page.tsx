@@ -9,6 +9,7 @@ type Node = {
   gate_type: string;
   gate_log: string;
   retries: number;
+  output_json?: Record<string, any>;
 };
 type FlywheelAlert = {
   role: string;
@@ -23,6 +24,7 @@ type WatchlistAudit = {
 };
 type Run = {
   id: string;
+  blueprint_id: string;
   status: string;
   nodes: Node[];
   tokens_saved_by_routing: number;
@@ -30,6 +32,8 @@ type Run = {
   fabric_ms_saved?: number;
   flywheel_alerts?: FlywheelAlert[];
   watchlist_audits?: WatchlistAudit[];
+  platform_contracts?: { id: string; contract_type: string; contract: Record<string, any> }[];
+  plan_review_decision?: Record<string, any> | null;
   agent_job?: {
     max_run_wall_time_seconds: number;
     active_wall_time_seconds: number;
@@ -116,6 +120,7 @@ export default function Agents() {
     [focus, F] = useState(""),
     [err, E] = useState(""),
     [busy, B] = useState(false);
+  const [candidateId, Candidate] = useState("");
   useEffect(() => {
     const runId = new URLSearchParams(window.location.search).get("run");
     if (runId) ID(runId);
@@ -205,6 +210,9 @@ export default function Agents() {
       ? (100 * run.tokens_saved_by_routing) /
         Math.max(1, run.tokens_saved_by_routing + run.total_tokens_used)
       : 0;
+  const importedPlan = run?.nodes.find((node) => node.role === "import_plan")?.output_json?.plan_bundle;
+  const planCandidates = importedPlan?.candidates || [];
+  const simulation = run?.platform_contracts?.find((item) => item.contract_type === "ExperimentRun" && item.contract.id?.startsWith("agentos:local-simulation:"))?.contract;
   return (
     <>
       <div className="eyebrow">AgentOS</div>
@@ -278,6 +286,56 @@ export default function Agents() {
         )}
         <DagCanvas nodes={nodes} select={F} />
       </section>
+      {run?.blueprint_id === "roofline-plan-review" && run.status === "completed" && (
+        <section className="panel">
+          <h2>Plan decision and local simulation</h2>
+          {run.plan_review_decision ? (
+            <>
+              <p>Decision · {run.plan_review_decision.decision} · reviewer {run.plan_review_decision.reviewer_id}</p>
+              <p>{run.plan_review_decision.rationale}</p>
+              {simulation ? (
+                <>
+                  <p>Bounded local deterministic simulation completed. Every result is classified simulated; hardware and live KPI evidence are unknown.</p>
+                  <div className="mono">{simulation.observations.map((o: any) => `${o.metric}: ${o.value} ${o.unit}`).join(" · ")}</div>
+                </>
+              ) : <p>This decision did not authorize a local simulation.</p>}
+            </>
+          ) : (
+            <form onSubmit={async (ev) => {
+              ev.preventDefault();
+              if (busy) return;
+              B(true); E("");
+              const data = new FormData(ev.currentTarget);
+              if (data.get("plan_decision") === "accept_for_local_simulation" && !candidateId) {
+                B(false); E("Select a candidate before accepting the local simulation."); return;
+              }
+              try {
+                await request(`/departments/runs/${encodeURIComponent(id)}/plan-review-decisions`, "POST", {
+                  decision: data.get("plan_decision"),
+                  selected_candidate_id: data.get("plan_decision") === "accept_for_local_simulation" ? candidateId : null,
+                  rationale: data.get("plan_rationale"),
+                });
+                R(await request<Run>(`/departments/runs/${encodeURIComponent(id)}`));
+                V(rev + 1);
+              } catch (e) { E(String(e)); } finally { B(false); }
+            }}>
+              <fieldset disabled={busy || planCandidates.length === 0}>
+                <p>A reviewer different from the run starter can approve one candidate for deterministic local simulation. This does not authorize deployment, hardware execution, or claims.</p>
+                <label>Decision <select name="plan_decision" onChange={(ev) => Candidate(ev.target.value === "accept_for_local_simulation" ? (planCandidates[0]?.candidate_id || "") : "")}>
+                  <option value="accept_for_local_simulation">Accept for local simulation</option>
+                  <option value="request_revision">Request revision</option>
+                  <option value="reject">Reject</option>
+                </select></label>
+                <label>Candidate <select value={candidateId || planCandidates[0]?.candidate_id || ""} onChange={(ev) => Candidate(ev.target.value)}>
+                  {planCandidates.map((candidate: any) => <option key={candidate.candidate_id} value={candidate.candidate_id}>{candidate.candidate_id} · {candidate.components?.[0]?.precision} · {candidate.components?.[0]?.kv_compression}</option>)}
+                </select></label>
+                <label>Rationale <textarea required minLength={10} name="plan_rationale" /></label>
+                <button className="action" disabled={!planCandidates.length}>Record independent plan decision</button>
+              </fieldset>
+            </form>
+          )}
+        </section>
+      )}
       <div className="columns">
         <section className="panel">
           <h2>Gate log</h2>

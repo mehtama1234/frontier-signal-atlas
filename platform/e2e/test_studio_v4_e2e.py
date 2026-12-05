@@ -30,6 +30,13 @@ BACKEND_PORT = int(os.environ.get("E2E_BACKEND_PORT", "18000"))
 FRONTEND_PORT = int(os.environ.get("E2E_FRONTEND_PORT", "13000"))
 BACKEND_URL = f"http://127.0.0.1:{BACKEND_PORT}"
 FRONTEND_URL = f"http://127.0.0.1:{FRONTEND_PORT}"
+PLAN_AUTHOR_TOKEN = "e2e-plan-author-token-long-enough-0001"
+PLAN_REVIEWER_TOKEN = "e2e-independent-reviewer-token-long-enough-0002"
+ATLAS_CAPABILITIES = [
+    "api.mutate", "evidence.read", "candidate.read", "evidence.submit", "evidence.review",
+    "candidate.author", "candidate.publish", "agent.read", "agent.run", "agent.approve",
+    "agent.cancel", "operations.read",
+]
 
 
 def wait_for_http(url: str, timeout_s: float = 45.0) -> None:
@@ -134,7 +141,8 @@ def test_decision_desk(page: Page) -> None:
 
     # Record a synthetic Atlas observation and prove a reopening keeps a usable link to it.
     api = page.request
-    decision_response = api.post(f"{FRONTEND_URL}/api/v1/decisions/extraction/runs", data={})
+    auth_headers = {"Authorization": f"Bearer {PLAN_AUTHOR_TOKEN}"}
+    decision_response = api.post(f"{FRONTEND_URL}/api/v1/decisions/extraction/runs", data={}, headers=auth_headers)
     assert decision_response.status == 201, decision_response.text()
     decision_id = decision_response.json()["id"]
     signed_response = api.post(
@@ -147,9 +155,10 @@ def test_decision_desk(page: Page) -> None:
             "vetoes": [],
             "inspected_cases": [],
         },
+        headers=auth_headers,
     )
     assert signed_response.status == 200, signed_response.text()
-    signals = api.get(f"{FRONTEND_URL}/api/v1/atlas/watchlist").json()
+    signals = api.get(f"{FRONTEND_URL}/api/v1/atlas/watchlist", headers=auth_headers).json()
     assert signals, "Expected at least one seeded watchlist signal"
     observation_response = api.post(
         f"{FRONTEND_URL}/api/v1/atlas/watchlist/evaluate",
@@ -162,6 +171,7 @@ def test_decision_desk(page: Page) -> None:
             "source_url": "https://example.test/e2e/reopening-source",
             "evaluator": "atlas-e2e",
         },
+        headers=auth_headers,
     )
     assert observation_response.status == 200, observation_response.text()
     observation_id = observation_response.json()["evaluation"]["id"]
@@ -179,6 +189,7 @@ def test_decision_desk(page: Page) -> None:
             "additional_evidence_required": "Compare against an independent pinned source.",
             "note": "Synthetic reopening fixture.",
         },
+        headers=auth_headers,
     )
     assert outcome_response.status == 200, outcome_response.text()
     page.reload(wait_until="networkidle")
@@ -209,12 +220,12 @@ def test_decision_desk(page: Page) -> None:
     replan_run_id = replan_response.value.json()["id"]
     replan_state_url = f"{FRONTEND_URL}/api/v1/departments/runs/{replan_run_id}"
     replan_deadline = time.monotonic() + 15
-    replan_state_response = api.get(replan_state_url)
+    replan_state_response = api.get(replan_state_url, headers=auth_headers)
     assert replan_state_response.status == 200, replan_state_response.text()
     replan_state = replan_state_response.json()
     while replan_state["status"] == "running" and time.monotonic() < replan_deadline:
         time.sleep(0.1)
-        replan_state_response = api.get(replan_state_url)
+        replan_state_response = api.get(replan_state_url, headers=auth_headers)
         assert replan_state_response.status == 200, replan_state_response.text()
         replan_state = replan_state_response.json()
     assert replan_state["blueprint_id"] == "decision-outcome-replan"
@@ -420,7 +431,7 @@ def test_atlas_watchlist(page: Page) -> None:
     print(f"   PASS: /atlas persisted a reviewable candidate for '{first_signal_id}' without changing published status")
 
 
-def test_agents(page: Page) -> None:
+def test_agents(page: Page, token_state: dict[str, str]) -> None:
     print("-> [5/6] Testing /agents (AgentOS)...")
     page.goto(f"{FRONTEND_URL}/agents", wait_until="networkidle")
     page.get_by_role("heading", name="Virtual departments").wait_for()
@@ -456,6 +467,71 @@ def test_agents(page: Page) -> None:
     ).wait_for(timeout=15000)
     print("   PASS: /agents resumed the linked research-paper-to-mml run from its deep link")
 
+    # Exercise the reviewed Atlas -> Fabric plan -> AgentOS local simulation UI.
+    sys.path.insert(0, str(BACKEND_DIR))
+    from types import SimpleNamespace
+    from app.routers.outcomes import RevisedFabricPlanInput
+    from app.services.outcome_replan_planner import build_revised_fabric_plan
+
+    plan_input = build_revised_fabric_plan(
+        SimpleNamespace(id="e2e-decision-run"),
+        SimpleNamespace(sample_id="e2e-opening", payload={
+            "additional_evidence_required": "Compare this pinned source with the opening requirement."
+        }),
+        {
+            "id": "atlas:outcome-evidence:e2e", "producer": {
+                "system": "signal_desk", "version": "1.0.0",
+                "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": "fixture",
+            }, "source_reference": "https://example.test/evidence", "source_revision": "fixture-r1",
+            "locator": "section 2", "excerpt_sha256": "a" * 64, "created_at": "2026-12-05T00:00:00Z",
+        },
+        {"id": "atlas:outcome-evidence-review:e2e", "reviewer_id": "e2e.evidence-reviewer"},
+        RevisedFabricPlanInput(device_memory_gb=80),
+    )
+    request = urllib.request.Request(
+        f"{BACKEND_URL}/api/v1/departments/runs",
+        data=json.dumps({"blueprint_id": "roofline-plan-review", "input_contract": plan_input}).encode(),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {PLAN_AUTHOR_TOKEN}"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        assert response.status == 201
+        plan_run_id = json.loads(response.read())["id"]
+    page.goto(f"{FRONTEND_URL}/agents?run={plan_run_id}", wait_until="networkidle")
+    page.get_by_role("heading", name="Plan decision and local simulation").wait_for()
+    page.get_by_label("Candidate").select_option(label=page.get_by_label("Candidate").locator("option").nth(0).inner_text())
+    page.get_by_label("Rationale", exact=True).fill("The chosen candidate is appropriate for a deterministic local simulation.")
+
+    # A run initiator cannot approve their own plan.
+    candidate_id = page.get_by_label("Candidate").input_value()
+    self_review_request = urllib.request.Request(
+        f"{BACKEND_URL}/api/v1/departments/runs/{plan_run_id}/plan-review-decisions",
+        data=json.dumps({
+            "decision": "accept_for_local_simulation", "selected_candidate_id": candidate_id,
+            "rationale": "The run starter should be rejected by the independent-review gate.",
+        }).encode(),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {PLAN_AUTHOR_TOKEN}"},
+        method="POST",
+    )
+    try:
+        urllib.request.urlopen(self_review_request, timeout=10)
+    except urllib.error.HTTPError as exc:
+        assert exc.code == 403 and "different reviewer" in exc.read().decode().lower()
+    else:
+        raise AssertionError("The plan run initiator was allowed to review their own plan")
+
+    # A distinct authenticated reviewer can authorize only the bounded local simulator.
+    token_state["token"] = PLAN_REVIEWER_TOKEN
+    page.get_by_label("Reviewer token").fill(PLAN_REVIEWER_TOKEN)
+    page.get_by_role("button", name="Connect").click()
+    page.get_by_text("Reviewer · e2e.independent-reviewer").wait_for()
+    with page.expect_response(lambda r: "/plan-review-decisions" in r.url and r.request.method == "POST") as plan_decision:
+        page.get_by_role("button", name="Record independent plan decision").click()
+    assert plan_decision.value.status == 201, f"Plan decision returned {plan_decision.value.status}"
+    page.get_by_text("Bounded local deterministic simulation completed", exact=False).wait_for()
+    page.get_by_text("hardware and live KPI evidence are unknown", exact=False).wait_for()
+    print("   PASS: /agents rejects self-approval and records a second-person simulated plan decision")
+
 
 def test_operations(page: Page) -> None:
     print("-> [6/6] Testing /operations (tenant-scoped operations)...")
@@ -479,7 +555,14 @@ def main() -> int:
         backend_env = os.environ.copy()
         backend_env["DATABASE_URL"] = f"sqlite:///{db_path}"
         # This server is an isolated throwaway test instance; production remains fail-closed.
-        backend_env["ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS"] = "true"
+        backend_env["ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS"] = "false"
+        backend_env["ATLAS_ACCESS_POLICY_JSON"] = json.dumps({
+            "version": 2,
+            "principals": {
+                "e2e.plan-author": {"token": PLAN_AUTHOR_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
+                "e2e.independent-reviewer": {"token": PLAN_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
+            },
+        })
 
         frontend_env = os.environ.copy()
         frontend_env["API_ORIGIN"] = BACKEND_URL
@@ -538,14 +621,24 @@ def main() -> int:
                     args=["--disable-dev-shm-usage"],
                 )
                 context = browser.new_context(viewport={"width": 1440, "height": 900})
+                token_state = {"token": PLAN_AUTHOR_TOKEN}
+                def inject_test_reviewer(route):
+                    headers = dict(route.request.headers)
+                    headers["authorization"] = f"Bearer {token_state['token']}"
+                    route.continue_(headers=headers)
+                context.route("**/api/v1/**", inject_test_reviewer)
                 page = context.new_page()
+                page.goto(FRONTEND_URL, wait_until="networkidle")
+                page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
+                page.get_by_role("button", name="Connect").click()
+                page.get_by_text("Reviewer · e2e.plan-author").wait_for()
                 console_errors, page_errors, http_errors = attach_error_listeners(page)
 
                 test_decision_desk(page)
                 test_blind_review(page)
                 test_fabric(page)
                 test_atlas_watchlist(page)
-                test_agents(page)
+                test_agents(page, token_state)
                 test_operations(page)
 
                 browser.close()

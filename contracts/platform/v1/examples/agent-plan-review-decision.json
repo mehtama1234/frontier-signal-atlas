@@ -1,0 +1,25 @@
+{
+  "contract_type": "AgentPlanReviewDecision",
+  "contract_version": "1.5.0",
+  "id": "agentos:plan-review-decision:example",
+  "created_at": "2026-12-05T00:00:00Z",
+  "producer": {
+    "system": "agentos",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "example"
+  },
+  "run_id": "agent-run-example",
+  "tenant_id": "legacy",
+  "plan_ref": "fabric:plan-example",
+  "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "reviewer_id": "independent-reviewer",
+  "initiated_by": "plan-author",
+  "decision": "accept_for_local_simulation",
+  "selected_candidate_id": "fabric:candidate-example",
+  "rationale": "The candidate passes the declared simulation policy and is suitable for bounded local simulation.",
+  "local_simulation_authorized": true,
+  "execution_authorized": false,
+  "claims_allowed": false,
+  "deployment_authorized": false
+}
