@@ -105,4 +105,8 @@ def test_decision_runs_and_outcomes_are_tenant_scoped(client, monkeypatch):
         json={"blueprint_id": "research-paper-to-mml", "decision_run_id": run["id"]},
         headers=header_b,
     ).status_code == 404
+    assert client.post(
+        f"/api/v1/departments/decisions/{run['id']}/outcomes/fake-opening/replan",
+        headers=header_b,
+    ).status_code == 404
     assert client.get(URL, headers=header_b).json()["history"] == []

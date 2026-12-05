@@ -27,6 +27,7 @@ from ..schemas.agents import Launch
 from ..schemas.fabric import ClusterPlanRequest
 from ..services.agent_dag import (
     PLANS,
+    _current_replan_context,
     _canonical_digest,
     _producer_revision,
     _validate_platform_contract,
@@ -103,6 +104,65 @@ def launch(
             raise HTTPException(404, "Unknown linked DecisionRun")
         if not linked_decision.review:
             raise HTTPException(409, "A signed DecisionRun review is required before linking outcomes")
+    if w.blueprint_id == "decision-outcome-replan":
+        if (
+            linked_decision is None
+            or w.replan_sample_id is None
+            or w.router_mode != "local_replay"
+            or w.input_contract is not None
+            or w.source_text is not None
+            or w.max_verifier_steps is not None
+            or w.max_provider_calls_per_run is not None
+            or w.fabric_agent_budget is not None
+        ):
+            raise HTTPException(422, "Decision replan requires a linked signed outcome and deterministic local mode")
+        from .outcomes import OutcomeRecord, snapshot, unresolved_reopening_ids
+
+        opening = db.get(OutcomeRecord, (linked_decision.id, w.replan_sample_id))
+        opening_rows = list(
+            db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == linked_decision.id))
+        )
+        if (
+            opening is None
+            or not opening.reopen
+            or opening.sample_id not in unresolved_reopening_ids(opening_rows)
+        ):
+            raise HTTPException(409, "Only an unresolved DecisionOutcome reopening can start a replan")
+        origin = opening.payload.get("origin_observation")
+        additional_evidence = opening.payload.get("additional_evidence_required")
+        if (
+            not isinstance(origin, dict)
+            or not isinstance(origin.get("sha256"), str)
+            or len(origin["sha256"]) != 64
+            or not isinstance(additional_evidence, str)
+            or not additional_evidence.strip()
+        ):
+            raise HTTPException(409, "Reopening is missing its pinned origin or evidence requirement")
+        decision_snapshot_sha256 = _canonical_digest({
+            "evidence": linked_decision.evidence,
+            "review": linked_decision.review,
+        })
+        opening_sha256 = _canonical_digest(snapshot(opening))
+        resolved_input_contract = {
+            "decision_run_id": linked_decision.id,
+            "opening_sample_id": opening.sample_id,
+            "tenant_id": tenant_id,
+        }
+        replan_event = {
+            "event_type": "decision_outcome_replan",
+            "decision_run_id": linked_decision.id,
+            "decision_snapshot_sha256": decision_snapshot_sha256,
+            "opening_sample_id": opening.sample_id,
+            "opening_sha256": opening_sha256,
+            "origin_observation": origin,
+            "additional_evidence_required": additional_evidence,
+            "execution_policy": "local_deterministic_no_provider_no_external_writes",
+        }
+    else:
+        if w.replan_sample_id is not None:
+            raise HTTPException(422, "replan_sample_id is only supported by decision-outcome-replan")
+        resolved_input_contract = w.input_contract
+        replan_event = None
     external_provider_mode = w.router_mode in {"llamacpp_http", "openai_compat"}
     fabric_budget_contract = None
     fabric_budget_sha256 = None
@@ -187,6 +247,9 @@ def launch(
         if len(payload_bytes) > 1024 * 1024:
             raise HTTPException(413, "input_contract exceeds the 1 MiB plan-review budget")
         max_verifier_steps = w.max_verifier_steps or len(plan)
+    elif w.blueprint_id == "decision-outcome-replan":
+        if w.max_verifier_steps is not None:
+            raise HTTPException(422, "max_verifier_steps is not supported by decision-outcome-replan")
     elif w.input_contract is not None or w.max_verifier_steps is not None:
         raise HTTPException(422, "input_contract and max_verifier_steps are only supported by roofline-plan-review")
     id = str(uuid4())
@@ -306,6 +369,18 @@ def launch(
             },
             "budget_mode": "bounded_explicit_source_only",
         }]
+    elif w.blueprint_id == "decision-outcome-replan":
+        run.events = [{
+            "event_type": "budget_configured",
+            "budget": {
+                "max_run_wall_time_seconds": w.max_run_wall_time_seconds,
+                "max_run_wall_time_provenance": run_wall_time_provenance,
+                "scope": "cumulative_active_per_run",
+                "provider_calls": 0,
+                "external_writes": 0,
+                "budget_mode": "deterministic_local_replan",
+            },
+        }]
     else:
         run.events = [{
             "event_type": "budget_configured",
@@ -334,6 +409,8 @@ def launch(
                 "link_policy": "explicit_signed_decision_run",
             },
         ]
+    if replan_event is not None:
+        run.events = [*(run.events or []), replan_event]
     db.add(run)
     db.flush()
     if provider_budget_contract is not None:
@@ -364,7 +441,7 @@ def launch(
         "inject": w.inject_failure_on_node,
         "source_text": w.source_text,
         "router_mode": w.router_mode,
-        "input_contract": w.input_contract,
+        "input_contract": resolved_input_contract,
         "max_verifier_steps": max_verifier_steps,
         "max_run_wall_time_seconds": fabric_run_wall_time_seconds,
     }
@@ -377,6 +454,28 @@ def launch(
     db.commit()
     tasks.add_task(execute_next_fair_agent_job, Session)
     return {"id": id, "status": "running", "execution_authorized": False}
+
+
+@router.post("/decisions/{decision_run_id}/outcomes/{sample_id}/replan", status_code=201)
+def create_decision_outcome_replan(
+    decision_run_id: str,
+    sample_id: str,
+    tasks: BackgroundTasks,
+    reviewer: str = Depends(require_atlas_capability("agent.run")),
+    db=Depends(session),
+):
+    """Start a deterministic AgentOS checklist for one still-open outcome."""
+    return launch(
+        Launch(
+            blueprint_id="decision-outcome-replan",
+            router_mode="local_replay",
+            decision_run_id=decision_run_id,
+            replan_sample_id=sample_id,
+        ),
+        tasks,
+        db,
+        reviewer=reviewer,
+    )
 
 
 @router.get("/telemetry")
@@ -631,6 +730,18 @@ def approve(
     run = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
     if run is None:
         raise HTTPException(404, "Unknown run")
+    if run.blueprint_id == "decision-outcome-replan":
+        job = db.scalar(select(AgentRunJobRecord).where(
+            AgentRunJobRecord.run_id == id,
+            AgentRunJobRecord.tenant_id == tenant_id,
+        ))
+        try:
+            _current_replan_context(db, {
+                "_agent_run_id": id,
+                "_platform_input": job.execution_context_json.get("input_contract") if job else None,
+            })
+        except (ValueError, TypeError, KeyError) as exc:
+            raise HTTPException(409, "The pinned reopening changed; start a new local replan") from exc
     changed = db.execute(
         update(WorkNodeRecord)
         .where(

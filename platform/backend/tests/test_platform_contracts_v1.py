@@ -20,7 +20,7 @@ def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> Non
     fixtures = sorted((CONTRACTS / "examples").glob("*.json"))
     documents = [json.loads(path.read_text(encoding="utf-8")) for path in fixtures]
     assert {document["contract_type"] for document in documents} == {
-        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget"
+        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal"
     }
     for document in documents:
         VALIDATOR.validate(document)
@@ -92,7 +92,6 @@ def test_proceed_receipt_requires_human_approval_and_cannot_publish_claim() -> N
     receipt["gate_status"] = "passed"
     with pytest.raises(ValidationError):
         VALIDATOR.validate(receipt)
-
     receipt["approvals"] = [{
         "approver": "human-reviewer",
         "scope": "staged test operation",
@@ -102,6 +101,26 @@ def test_proceed_receipt_requires_human_approval_and_cannot_publish_claim() -> N
     receipt["claims_allowed"] = True
     with pytest.raises(ValidationError):
         VALIDATOR.validate(receipt)
+
+
+def test_replan_proposal_is_pinned_bounded_and_never_promotes_claims() -> None:
+    proposal = json.loads((CONTRACTS / "examples" / "agent-replan-proposal.json").read_text())
+    VALIDATOR.validate(proposal)
+    for key, unsafe in (
+        ("claims_allowed", True),
+        ("execution_authorized", True),
+        ("human_review_required", False),
+        ("provider_calls", 1),
+        ("external_writes", 1),
+    ):
+        invalid = copy.deepcopy(proposal)
+        invalid[key] = unsafe
+        with pytest.raises(ValidationError):
+            VALIDATOR.validate(invalid)
+    invalid = copy.deepcopy(proposal)
+    invalid["origin_observation"]["sha256"] = "not-a-digest"
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(invalid)
 
 
 def test_execution_plan_keeps_estimates_distinct_from_hard_ceilings() -> None:

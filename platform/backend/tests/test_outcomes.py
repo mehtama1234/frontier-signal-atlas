@@ -107,6 +107,61 @@ def test_reopening_resolution_is_append_only_pinned_and_closes_review(client):
     assert client.get(URL).json()["history"][0]["status"] == "hold"
 
 
+def test_unresolved_outcome_creates_hash_pinned_local_agent_replan(client):
+    run = client.post(URL + "/runs", json={}).json()
+    path = URL + "/runs/" + run["id"]
+    case_id = client.get(path).json()["evidence"]["rows"][0]["id"]
+    assert client.post(path + "/review", json={**SIGN, "action": "hold"}).status_code == 200
+    opening = {
+        "sample_id": str(uuid4()), "environment": "shadow", "source": "pinned audit",
+        "observer": "Reviewer", "audited": 1, "unsupported": 1,
+        "condition_observed": True,
+        "origin_observation": {"kind": "decision_case", "id": case_id},
+        "additional_evidence_required": "Pin an independent source and compare its cited line.",
+        "note": "Synthetic reopening for the local replan test.",
+    }
+    assert client.post(path + "/outcomes", json=opening).json()["reopen"] is True
+
+    launch = client.post(
+        f"/api/v1/departments/decisions/{run['id']}/outcomes/{opening['sample_id']}/replan"
+    )
+    assert launch.status_code == 201, launch.text
+    state = client.get(f"/api/v1/departments/runs/{launch.json()['id']}").json()
+    assert state["blueprint_id"] == "decision-outcome-replan"
+    assert state["status"] == "halted"
+    assert [node["status"] for node in state["nodes"]] == ["passed", "passed", "passed", "verifying"]
+    proposal = state["nodes"][-1]["output_json"]["replan_proposal"]
+    assert proposal["source_decision_run_id"] == run["id"]
+    assert proposal["opening_sample_id"] == opening["sample_id"]
+    assert proposal["additional_evidence_required"] == opening["additional_evidence_required"]
+    replan_event = next(event for event in state["events"] if event.get("event_type") == "decision_outcome_replan")
+    assert proposal["origin_observation"]["sha256"] == replan_event["origin_observation"]["sha256"]
+    assert proposal["state"] == "awaiting_additional_evidence"
+    assert proposal["provider_calls"] == proposal["external_writes"] == 0
+    assert proposal["claims_allowed"] is False and proposal["execution_authorized"] is False
+    assert proposal["human_review_required"] is True
+    assert state["events"][0]["budget"]["provider_calls"] == 0
+    assert state["events"][0]["budget"]["external_writes"] == 0
+
+    resolution = {
+        "sample_id": str(uuid4()), "environment": "shadow", "source": "independent source",
+        "observer": "Reviewer", "audited": 1, "unsupported": 0,
+        "condition_observed": False,
+        "origin_observation": opening["origin_observation"],
+        "resolves_sample_id": opening["sample_id"],
+        "resolution_evidence": "An independent pinned source confirms the cited line.",
+        "note": "Synthetic resolution fixture.",
+    }
+    assert client.post(path + "/outcomes", json=resolution).status_code == 200
+    assert client.post(
+        f"/api/v1/departments/runs/{launch.json()['id']}/gates/review_replan/approve"
+    ).status_code == 409
+    stale = client.post(
+        f"/api/v1/departments/decisions/{run['id']}/outcomes/{opening['sample_id']}/replan"
+    )
+    assert stale.status_code == 409
+
+
 def test_source_line_verification(client):
     cases = client.get(URL).json()["template"]
     case = cases[0]

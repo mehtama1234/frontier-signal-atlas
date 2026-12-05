@@ -185,6 +185,37 @@ def test_decision_desk(page: Page) -> None:
     page.get_by_role("heading", name="Reopen this decision").wait_for()
     page.get_by_text("Reopening condition met", exact=False).click()
     page.get_by_text("Additional evidence needed · Compare against an independent pinned source.").wait_for()
+    with page.expect_response(
+        lambda response: "/api/v1/departments/decisions/" in response.url
+        and response.url.endswith("/replan")
+        and response.request.method == "POST"
+    ) as replan_response:
+        page.get_by_role("button", name="Prepare local replan").click()
+    assert replan_response.value.status == 201, replan_response.value.text()
+    replan_run_id = replan_response.value.json()["id"]
+    replan_state_url = f"{FRONTEND_URL}/api/v1/departments/runs/{replan_run_id}"
+    replan_deadline = time.monotonic() + 15
+    replan_state_response = api.get(replan_state_url)
+    assert replan_state_response.status == 200, replan_state_response.text()
+    replan_state = replan_state_response.json()
+    while replan_state["status"] == "running" and time.monotonic() < replan_deadline:
+        time.sleep(0.1)
+        replan_state_response = api.get(replan_state_url)
+        assert replan_state_response.status == 200, replan_state_response.text()
+        replan_state = replan_state_response.json()
+    assert replan_state["blueprint_id"] == "decision-outcome-replan"
+    assert replan_state["status"] == "halted", replan_state
+    replan_proposal = replan_state["nodes"][-1]["output_json"]["replan_proposal"]
+    assert replan_proposal["origin_observation"]["sha256"]
+    assert replan_proposal["provider_calls"] == replan_proposal["external_writes"] == 0
+    assert replan_proposal["claims_allowed"] is False
+    assert replan_proposal["execution_authorized"] is False
+    assert replan_proposal["human_review_required"] is True
+    page.get_by_role("link", name="Open AgentOS replan").click()
+    page.get_by_role("heading", name="Virtual departments").wait_for()
+    page.goto(FRONTEND_URL, wait_until="networkidle")
+    reopening_card = page.locator("details").filter(has_text="Reopening condition met").first
+    reopening_card.locator("summary").click()
     page.get_by_role("link", name="Inspect linked Atlas observation").click()
     page.wait_for_url(f"**/atlas?observation={observation_id}")
     page.get_by_role("heading", name="Watchlist signal evaluator").wait_for()

@@ -1,0 +1,32 @@
+{
+  "contract_type": "AgentReplanProposal",
+  "contract_version": "1.0.0",
+  "id": "agentos:replan-proposal:fixture-one",
+  "created_at": "2026-12-05T00:00:00Z",
+  "producer": {
+    "system": "agentos",
+    "version": "fixture-1",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "fixture-revision"
+  },
+  "source_decision_run_id": "decision:fixture-one",
+  "source_decision_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "opening_sample_id": "sample-fixture-one",
+  "origin_observation": {
+    "kind": "watchlist_observation",
+    "id": "observation:fixture-one",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "additional_evidence_required": "Pin and compare an independent source.",
+  "next_steps": [
+    "pin_independent_source",
+    "run_bounded_local_verifiers",
+    "return_to_human_meaning_review"
+  ],
+  "state": "awaiting_additional_evidence",
+  "provider_calls": 0,
+  "external_writes": 0,
+  "claims_allowed": false,
+  "execution_authorized": false,
+  "human_review_required": true
+}

@@ -35,6 +35,7 @@ export default function DecisionOutcomes({
   const [audit, setAudit] = useState<Audit>(),
     [err, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const [replanRuns, setReplanRuns] = useState<Record<string, string>>({});
   const submission = useRef<string | null>(null);
   const activeResolutions = useRef<Record<string, string>>({});
   useEffect(() => {
@@ -107,6 +108,36 @@ export default function DecisionOutcomes({
             <p>Resolves reopening · <code>{o.resolves_sample_id}</code> · {o.resolution_evidence}</p>
           )}
           {o.reopen && audit?.unresolved_sample_ids.includes(o.sample_id) && (
+            <div>
+              <p>Use the pinned reopening to create a local AgentOS checklist. It uses no provider, writes no external data, and waits for human review.</p>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={async () => {
+                  if (busy) return;
+                  setBusy(true);
+                  setError("");
+                  try {
+                    const started = await request<{ id: string }>(
+                      `/departments/decisions/${encodeURIComponent(id)}/outcomes/${encodeURIComponent(o.sample_id)}/replan`,
+                      "POST",
+                      {},
+                    );
+                    setReplanRuns((previous) => ({ ...previous, [o.sample_id]: started.id }));
+                  } catch (e) {
+                    setError(String(e));
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+              >
+                Prepare local replan
+              </button>
+              {replanRuns[o.sample_id] && (
+                <p>
+                  Replan run created · <a href={`/agents?run=${encodeURIComponent(replanRuns[o.sample_id])}`}>Open AgentOS replan</a>
+                </p>
+              )}
             <form onSubmit={async (ev) => {
               ev.preventDefault();
               if (busy || !o.origin_observation) return;
@@ -149,6 +180,7 @@ export default function DecisionOutcomes({
                 <button className="primary">Record resolution</button>
               </fieldset>
             </form>
+            </div>
           )}
           <small>
             {o.observer} · {new Date(o.recorded_at).toLocaleString()} ·
