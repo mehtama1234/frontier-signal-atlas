@@ -259,6 +259,14 @@ def _local_kpi_outcome_integrity_valid(row: LocalKpiOutcomeRecord) -> bool:
     return row.evaluated_by is None or row.evaluated_by == row.payload.get("evaluator")
 
 
+def _require_verified_outcome_evaluator(row: LocalKpiOutcomeRecord) -> str:
+    if not _local_kpi_outcome_integrity_valid(row):
+        raise HTTPException(409, "Local KPI outcome failed its stored digest or actor consistency check")
+    if row.evaluated_by is None:
+        raise HTTPException(409, "Cannot continue an independent KPI review because the historical evaluator identity is unknown")
+    return row.evaluated_by
+
+
 def _followup_proposal_id(outcome_id: str) -> str:
     return f"agentos:local-kpi-followup:{outcome_id}"
 
@@ -484,7 +492,7 @@ def _verified_kpi_outcome_reopening(db, record: PlatformContractRecord, tenant_i
         or review is None or review.id != contract.get("trigger_review_id")
         or review.outcome_sha256 != trigger.outcome_sha256
         or review.decision != "accept_for_internal_followup"
-        or review.reviewer == trigger.payload.get("evaluator")
+        or review.reviewer == trigger.evaluated_by
         or review.reviewer != contract.get("reviewer_id")
         or review.rationale != contract.get("review_rationale")
         or proposal is None or proposal.tenant_id != tenant_id
@@ -622,7 +630,7 @@ def _verified_local_kpi_replan_decision(db, record: PlatformContractRecord, tena
         or contract.get("decision") not in {"accept_replan", "request_more_evidence", "reject"}
         or contract.get("replan_allowed") is not (contract.get("decision") == "accept_replan")
         or contract.get("reviewer_id") in {
-            trigger.payload.get("evaluator"), trigger_review.reviewer,
+            trigger.evaluated_by, trigger_review.reviewer,
             proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id"),
             prior_resolution_contract.get("reviewer_id"), rule.authored_by if rule else None,
         }
@@ -649,6 +657,7 @@ def review_local_kpi_replan_decision(
     ):
         raise HTTPException(409, "An independently accepted follow-up proposal is required before replan review")
     outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    _require_verified_outcome_evaluator(outcome)
     reopening = _reopening_for_trigger(db, outcome, tenant_id)
     if reopening is None or proposal.id != reopening.get("follow_up_proposal_ref"):
         raise HTTPException(409, "Only a proposal linked to a verified reopening can receive this replan decision")
@@ -671,7 +680,7 @@ def review_local_kpi_replan_decision(
     ))
     rule = db.get(LocalKpiRuleRecord, outcome.rule_id)
     independent_from = {
-        outcome.payload.get("evaluator"), trigger_review.reviewer if trigger_review else None,
+        outcome.evaluated_by, trigger_review.reviewer if trigger_review else None,
         proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id"),
         rule.authored_by if rule else None,
         _verified_followup_resolution(db, closed, tenant_id).get("reviewer_id") if closed else None,
@@ -856,7 +865,7 @@ def _verified_local_kpi_replan_fabric_plan(db, proposal: PlatformContractRecord,
         resolved = db.get(LocalKpiOutcomeRecord, decision["resolved_outcome_ref"])
         resolution = _verified_followup_resolution(db, resolved, tenant_id) if resolved else None
         if review.get("reviewer_id") in {
-            outcome.payload.get("evaluator"), outcome_review.reviewer if outcome_review else None,
+            outcome.evaluated_by, outcome_review.reviewer if outcome_review else None,
             proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
             rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None,
         }:
@@ -886,6 +895,7 @@ def create_local_kpi_replan_fabric_plan(
         return {"plan": plan, "plan_sha256": stored.sha256, "meaning_review": review}
 
     outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    _require_verified_outcome_evaluator(outcome)
     benchmark_record, benchmark = _verified_local_benchmark(db, outcome.benchmark_id, tenant_id)
     request_data = body.model_dump(mode="json")
     simulation = plan_cluster(ClusterPlanRequest(**request_data), include_candidate_scenarios=True)
@@ -1009,13 +1019,14 @@ def review_local_kpi_replan_fabric_plan(
     decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
     decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id)
     outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    _require_verified_outcome_evaluator(outcome)
     outcome_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
         LocalKpiOutcomeReviewRecord.outcome_id == outcome.id, LocalKpiOutcomeReviewRecord.tenant_id == tenant_id))
     rule = db.get(LocalKpiRuleRecord, outcome.rule_id)
     resolved = db.get(LocalKpiOutcomeRecord, decision["resolved_outcome_ref"])
     resolution = _verified_followup_resolution(db, resolved, tenant_id) if resolved else None
     proposal_review = db.get(PlatformContractRecord, _followup_review_id(proposal.id))
-    if reviewer in {decision["reviewer_id"], plan["extensions"]["rooflineos"]["local_kpi_replan"].get("authored_by"), outcome.payload.get("evaluator"), outcome_review.reviewer if outcome_review else None,
+    if reviewer in {decision["reviewer_id"], plan["extensions"]["rooflineos"]["local_kpi_replan"].get("authored_by"), outcome.evaluated_by, outcome_review.reviewer if outcome_review else None,
         proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
         rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None}:
         raise HTTPException(403, "Fabric plan meaning reviewer must be independent of the proposal, evidence, resolution, and replan decision")
@@ -1139,6 +1150,7 @@ def _verified_local_kpi_replan_simulation(db, proposal: PlatformContractRecord, 
     ):
         raise HTTPException(500, "Stored local simulation lost its independent authorization or deterministic result pins")
     outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    _require_verified_outcome_evaluator(outcome)
     outcome_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
         LocalKpiOutcomeReviewRecord.outcome_id == outcome.id, LocalKpiOutcomeReviewRecord.tenant_id == tenant_id))
     proposal_review = db.get(PlatformContractRecord, _followup_review_id(proposal.id))
@@ -1146,7 +1158,7 @@ def _verified_local_kpi_replan_simulation(db, proposal: PlatformContractRecord, 
     resolved = db.get(LocalKpiOutcomeRecord, decision["resolved_outcome_ref"])
     resolution = _verified_followup_resolution(db, resolved, tenant_id) if resolved else None
     if auth.get("reviewer_id") in {
-        outcome.payload.get("evaluator"), outcome_review.reviewer if outcome_review else None,
+        outcome.evaluated_by, outcome_review.reviewer if outcome_review else None,
         proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
         rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None,
     }:
@@ -1178,6 +1190,7 @@ def authorize_and_run_local_kpi_replan_fabric_simulation(
     decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
     decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id)
     outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    _require_verified_outcome_evaluator(outcome)
     outcome_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
         LocalKpiOutcomeReviewRecord.outcome_id == outcome.id, LocalKpiOutcomeReviewRecord.tenant_id == tenant_id))
     proposal_review = db.get(PlatformContractRecord, _followup_review_id(proposal.id))
@@ -1186,7 +1199,7 @@ def authorize_and_run_local_kpi_replan_fabric_simulation(
     resolution = _verified_followup_resolution(db, resolved, tenant_id) if resolved else None
     prior_review = db.get(PlatformContractRecord, meaning_review["id"])
     plan_author = plan["extensions"]["rooflineos"]["local_kpi_replan"].get("authored_by")
-    if reviewer in {meaning_review.get("reviewer_id"), plan_author, decision.get("reviewer_id"), outcome.payload.get("evaluator"),
+    if reviewer in {meaning_review.get("reviewer_id"), plan_author, decision.get("reviewer_id"), outcome.evaluated_by,
         outcome_review.reviewer if outcome_review else None, proposal.contract_json.get("authored_by"),
         proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
         rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None}:
@@ -1297,7 +1310,7 @@ def authorize_and_measure_local_kpi_replan_fabric(
     excluded = {
         meaning_review.get("reviewer_id"), auth.get("reviewer_id"),
         plan["extensions"]["rooflineos"]["local_kpi_replan"].get("authored_by"), decision.get("reviewer_id"),
-        outcome.payload.get("evaluator"), outcome_review.reviewer if outcome_review else None,
+        outcome.evaluated_by, outcome_review.reviewer if outcome_review else None,
         proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
         rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None,
     }
@@ -1478,7 +1491,7 @@ def _verified_local_benchmark(db, benchmark_id: str, tenant_id: str) -> tuple[Pl
         prior_reviewer_ids = {
             meaning_review.get("reviewer_id"), auth.get("reviewer_id"),
             plan["extensions"]["rooflineos"]["local_kpi_replan"].get("authored_by"), replan_decision.get("reviewer_id"),
-            outcome.payload.get("evaluator"), outcome_review.reviewer if outcome_review else None,
+            outcome.evaluated_by, outcome_review.reviewer if outcome_review else None,
             proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
             rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None,
         }
@@ -1993,7 +2006,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
                 or review.contract_json.get("outcome_sha256") != proposal.contract_json.get("outcome_sha256")
                 or review.contract_json.get("reviewer_id") in {
                     proposal.contract_json.get("authored_by"),
-                    outcome.payload.get("evaluator"), rule.authored_by,
+                    outcome.evaluated_by, rule.authored_by,
                 }
             ):
                 raise HTTPException(500, f"Local KPI follow-up review integrity check failed for {proposal.id}")
@@ -2306,11 +2319,8 @@ def review_local_kpi_outcome(outcome_id: str, body: LocalKpiOutcomeReviewInput, 
     ))
     if outcome is None:
         raise HTTPException(404, "Unknown local KPI outcome")
-    if not _local_kpi_outcome_integrity_valid(outcome):
-        raise HTTPException(409, "Local KPI outcome failed its stored digest or actor consistency check")
-    if outcome.evaluated_by is None:
-        raise HTTPException(409, "Cannot establish independent review because this historical outcome's evaluator identity is unknown")
-    if reviewer == outcome.evaluated_by:
+    evaluator = _require_verified_outcome_evaluator(outcome)
+    if reviewer == evaluator:
         raise HTTPException(403, "A different reviewer must review the KPI outcome")
     repeat_lineage = _verified_repeat_measurement_for_outcome(db, outcome, tenant_id)
     if repeat_lineage is not None:
@@ -2337,7 +2347,7 @@ def review_local_kpi_outcome(outcome_id: str, body: LocalKpiOutcomeReviewInput, 
                 plan_review.contract_json.get("reviewer_id") if plan_review else None,
                 simulation_authorization.contract_json.get("reviewer_id") if simulation_authorization else None,
                 plan.contract_json.get("extensions", {}).get("rooflineos", {}).get("local_kpi_replan", {}).get("authored_by") if plan else None,
-                source_outcome.payload.get("evaluator") if source_outcome else None,
+                source_outcome.evaluated_by if source_outcome else None,
                 source_review.reviewer if source_review else None,
                 source_proposal.contract_json.get("authored_by") if source_proposal else None,
                 source_proposal_review.contract_json.get("reviewer_id") if source_proposal_review else None,
@@ -2491,8 +2501,9 @@ def review_local_kpi_followup(
     if body.decision == "accept_as_resolved":
         raise HTTPException(422, "Proposal reviews cannot resolve KPI outcomes")
     outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    _require_verified_outcome_evaluator(outcome)
     rule = db.get(LocalKpiRuleRecord, outcome.payload.get("rule_ref"))
-    if reviewer in {proposal.contract_json.get("authored_by"), outcome.payload.get("evaluator"), rule.authored_by}:
+    if reviewer in {proposal.contract_json.get("authored_by"), outcome.evaluated_by, rule.authored_by}:
         raise HTTPException(403, "A different reviewer must review the AgentOS follow-up proposal")
     review_id = _followup_review_id(proposal.id)
     existing = db.get(PlatformContractRecord, review_id)

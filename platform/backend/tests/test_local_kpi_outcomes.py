@@ -210,6 +210,18 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             ), reviewer="followup-reviewer", db=db)
         assert conflicting_followup_review.value.status_code == 409
         from app.routers import agents
+        from sqlalchemy import update
+
+        db.execute(update(LocalKpiOutcomeRecord).where(
+            LocalKpiOutcomeRecord.id == outcome["id"],
+        ).values(evaluated_by=None))
+        db.commit()
+        unknown_actor_run = client.post(f"/api/v1/departments/local-kpi-followups/{proposal['id']}/runs")
+        assert unknown_actor_run.status_code == 409
+        db.execute(update(LocalKpiOutcomeRecord).where(
+            LocalKpiOutcomeRecord.id == outcome["id"],
+        ).values(evaluated_by="evaluator"))
+        db.commit()
 
         with monkeypatch.context() as scoped:
             scoped.setattr(agents, "atlas_principal_tenant", lambda _actor: "other-tenant")

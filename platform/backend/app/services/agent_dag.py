@@ -205,6 +205,8 @@ def _verified_local_kpi_followup_input(db, value: dict, tenant_id: str) -> dict:
     _validate_platform_contract(proposal.contract_json)
     _validate_platform_contract(review.contract_json)
     outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    if outcome.evaluated_by is None:
+        raise ValueError("The local KPI outcome evaluator identity is unknown; a new independent follow-up cannot be authorized")
     rule = db.get(LocalKpiRuleRecord, outcome.payload["rule_ref"])
     if rule is None or rule.tenant_id != tenant_id:
         raise ValueError("The local KPI follow-up rule is missing from this tenant")
@@ -222,7 +224,7 @@ def _verified_local_kpi_followup_input(db, value: dict, tenant_id: str) -> dict:
         "benchmark_ref": outcome.payload["benchmark_ref"], "benchmark_sha256": outcome.payload["benchmark_sha256"],
         "proposal_author": proposal.contract_json["authored_by"],
         "proposal_reviewer": review.contract_json["reviewer_id"],
-        "outcome_evaluator": outcome.payload["evaluator"],
+        "outcome_evaluator": outcome.evaluated_by,
         "rule_author": rule.authored_by,
     }
     if replan_fields <= value_fields:

@@ -23,6 +23,9 @@ as an authenticated principal for the independent-review gate.
 - A historical outcome with unknown `evaluated_by` cannot receive a new
   independent review; the API returns a clear conflict and leaves the actor
   unknown instead of upgrading payload text into identity.
+- Downstream replan, Plan Meaning Review, simulation, and measurement gates use
+  the mapped actor for reviewer separation; follow-up work-plan inputs refuse
+  to carry an unknown evaluator into a new AgentOS run.
 - Regression coverage proves a mapped self-review is denied and an unknown
   historical actor cannot be reviewed, while a distinct mapped reviewer can
   still complete the normal flow.
@@ -33,5 +36,7 @@ as an authenticated principal for the independent-review gate.
 Implemented locally. The outcome review route now verifies the stored outcome
 digest and mapped actor consistency first, compares self-review against
 `evaluated_by`, and returns 409 when migrated history has no verified evaluator.
-The focused KPI outcome suite passes (2 passed), and the full backend suite
-passes (179 passed, 12 skipped). Hosted validation is pending.
+Downstream reviewer separation uses the mapped field, and AgentOS follow-up
+context refuses a new run when that identity is unknown. The focused KPI
+outcome suite passes (2 passed), and the full backend suite passes (179 passed,
+12 skipped). Hosted validation of the complete change is pending.
