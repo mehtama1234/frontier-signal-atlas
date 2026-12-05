@@ -185,6 +185,11 @@ class LocalKpiReplanFabricPlanReviewInput(BaseModel):
     rationale: str = Field(min_length=10, max_length=2000)
 
 
+class LocalKpiReplanFabricSimulationAuthorizationInput(BaseModel):
+    selected_candidate_id: str = Field(min_length=1, max_length=160)
+    rationale: str = Field(min_length=10, max_length=2000)
+
+
 def _canonical_digest(value: dict) -> str:
     canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
@@ -266,6 +271,14 @@ def _replan_fabric_plan_id(proposal_id: str) -> str:
 
 def _replan_fabric_review_id(plan_id: str) -> str:
     return f"agentos:local-kpi-plan-meaning-review:{hashlib.sha256(plan_id.encode()).hexdigest()[:24]}"
+
+
+def _replan_fabric_simulation_auth_id(plan_id: str) -> str:
+    return f"agentos:local-kpi-fabric-sim-auth:{hashlib.sha256(plan_id.encode()).hexdigest()[:24]}"
+
+
+def _replan_fabric_simulation_id(plan_id: str) -> str:
+    return f"agentos:local-kpi-fabric-simulation:{hashlib.sha256(plan_id.encode()).hexdigest()[:24]}"
 
 
 def _verified_repeat_measurement_for_outcome(db, outcome: LocalKpiOutcomeRecord, tenant_id: str):
@@ -973,6 +986,229 @@ def review_local_kpi_replan_fabric_plan(
     return review
 
 
+def _replayed_replan_fabric_scenario(plan: dict, selected_candidate_id: str):
+    extension = plan["extensions"]["rooflineos"]["local_kpi_replan"]
+    request_data = extension["simulation_request"]
+    request = ClusterPlanRequest.model_validate(request_data)
+    candidate = next((item for item in plan["candidates"] if item.get("candidate_id") == selected_candidate_id), None)
+    component = next((item for item in candidate.get("components", []) if item.get("kind") == "simulated_roofline_scenario"), None) if candidate else None
+    if candidate is None or component is None:
+        raise HTTPException(422, "Choose a candidate from the independently reviewed Fabric PlanBundle")
+    signature = tuple(component.get(key) for key in ("precision", "kv_compression", "disaggregate", "draft_model", "kl_beta"))
+    scenarios = plan_cluster(request, include_candidate_scenarios=True)["candidate_scenarios"]
+    scenario = next((item for item in scenarios if tuple(item.get(key) for key in ("precision", "kv_compression", "disaggregate", "draft_model", "kl_beta")) == signature), None)
+    if (
+        scenario is None or scenario["kv_gb_per_step"] > request_data["device_memory_gb"]
+        or component.get("device_memory_gb") != request_data["device_memory_gb"]
+        or component.get("simulated_feasible") is not True
+    ):
+        raise HTTPException(409, "The selected candidate no longer passes the reviewed simulated memory cap")
+    metric_values = {item.get("metric"): item for item in candidate.get("metrics", [])}
+    expected = {"ttft_ms": "ttft_ms", "tpot_ms": "tpot_ms", "tokens_per_sec": "tokens_per_sec", "kv_gb_per_step": "kv_gb_per_step"}
+    if len(metric_values) != 4 or any(
+        metric_values.get(name, {}).get("value") != scenario[key]
+        or metric_values.get(name, {}).get("evidence_class") != "simulated"
+        for name, key in expected.items()
+    ):
+        raise HTTPException(409, "The selected candidate estimates differ from deterministic Fabric replay")
+    return request_data, scenario, candidate
+
+
+def _verified_local_kpi_replan_simulation(db, proposal: PlatformContractRecord, tenant_id: str):
+    plan, meaning_review = _verified_local_kpi_replan_fabric_plan(db, proposal, tenant_id)
+    if plan is None or meaning_review is None or meaning_review.get("decision") != "accept_plan_meaning":
+        return None, None
+    auth_id = _replan_fabric_simulation_auth_id(plan["id"])
+    auth_record = db.get(PlatformContractRecord, auth_id)
+    if auth_record is None:
+        return None, None
+    auth = auth_record.contract_json
+    decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
+    decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id) if decision_record else None
+    plan_record = db.get(PlatformContractRecord, plan["id"])
+    experiment_record = db.get(PlatformContractRecord, _replan_fabric_simulation_id(plan["id"]))
+    try:
+        _validate_platform_contract(auth)
+        if experiment_record is None:
+            raise ValueError("Simulation result is missing")
+        experiment = experiment_record.contract_json
+        _validate_platform_contract(experiment)
+        request_data, scenario, _candidate = _replayed_replan_fabric_scenario(plan, auth["selected_candidate_id"])
+    except Exception as exc:
+        if isinstance(exc, HTTPException) and exc.status_code == 500:
+            raise
+        raise HTTPException(500, "Stored local Fabric simulation failed deterministic replay") from exc
+    auth_sha = _canonical_digest(auth)
+    result_sha = _canonical_digest({
+        "authorization_sha256": auth_sha, "plan_sha256": plan_record.sha256,
+        "selected_candidate_id": auth["selected_candidate_id"],
+        "simulation_request": request_data, "scenario": scenario,
+    })
+    extension = experiment.get("extensions", {}).get("agentos", {})
+    expected_observations = {"ttft_ms": scenario["ttft_ms"], "tpot_ms": scenario["tpot_ms"],
+        "tokens_per_sec": scenario["tokens_per_sec"], "kv_gb_per_step": scenario["kv_gb_per_step"]}
+    actual_observations = {item.get("metric"): item for item in experiment.get("observations", [])}
+    if (
+        auth_record.tenant_id != tenant_id or auth_record.contract_type != "AgentLocalKpiReplanFabricSimulationAuthorization"
+        or auth_record.id != auth_id or _canonical_digest(auth) != auth_record.sha256
+        or auth.get("tenant_id") != tenant_id or auth.get("proposal_ref") != proposal.id
+        or auth.get("proposal_sha256") != proposal.sha256 or auth.get("plan_ref") != plan["id"]
+        or auth.get("plan_sha256") != plan_record.sha256
+        or auth.get("replan_decision_ref") != decision.get("id")
+        or auth.get("replan_decision_sha256") != decision_record.sha256
+        or auth.get("plan_review_ref") != meaning_review.get("id")
+        or auth.get("plan_review_sha256") != db.get(PlatformContractRecord, meaning_review["id"]).sha256
+        or auth.get("local_simulation_authorized") is not True
+        or auth.get("reviewer_id") in {meaning_review.get("reviewer_id"), plan["extensions"]["rooflineos"]["local_kpi_replan"].get("authored_by"), decision.get("reviewer_id")}
+        or auth_record.run_id != proposal.run_id or experiment_record.run_id != proposal.run_id
+        or experiment_record.tenant_id != tenant_id or experiment_record.contract_type != "ExperimentRun"
+        or experiment_record.id != _replan_fabric_simulation_id(plan["id"])
+        or _canonical_digest(experiment) != experiment_record.sha256
+        or experiment.get("status") != "passed" or experiment.get("plan_ref") != plan["id"]
+        or experiment.get("mission_ref") != plan.get("mission_ref")
+        or experiment.get("environment") != {"mode": "deterministic_simulation", "host": None}
+        or experiment.get("attempt") != 1 or len(experiment.get("artifacts", [])) != 1
+        or len(experiment.get("observations", [])) != len(expected_observations)
+        or experiment.get("artifacts", [{}])[0].get("sha256") != result_sha
+        or extension.get("simulation_authorization_ref") != auth_id
+        or extension.get("simulation_authorization_sha256") != auth_record.sha256
+        or extension.get("plan_sha256") != plan_record.sha256
+        or extension.get("selected_candidate_id") != auth.get("selected_candidate_id")
+        or extension.get("scenario_sha256") != _canonical_digest(scenario)
+        or extension.get("provider_calls") != 0 or extension.get("external_writes") != 0
+        or extension.get("execution_authorized") is not False or extension.get("deployment_authorized") is not False
+        or extension.get("claims_allowed") is not False
+        or extension.get("execution_scope") != "bounded_local_simulation_only"
+        or extension.get("telemetry_mode") != "simulated_physics_kernel"
+        or extension.get("hardware_evidence") != "unknown" or extension.get("live_kpi_evidence") != "unknown"
+        or set(actual_observations) != set(expected_observations)
+        or any(actual_observations[key].get("value") != value or actual_observations[key].get("evidence_class") != "simulated"
+               for key, value in expected_observations.items())
+        or not 0 < experiment.get("budgets", {}).get("wall_time_seconds", 0) <= 2
+    ):
+        raise HTTPException(500, "Stored local simulation lost its independent authorization or deterministic result pins")
+    outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    outcome_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
+        LocalKpiOutcomeReviewRecord.outcome_id == outcome.id, LocalKpiOutcomeReviewRecord.tenant_id == tenant_id))
+    proposal_review = db.get(PlatformContractRecord, _followup_review_id(proposal.id))
+    rule = db.get(LocalKpiRuleRecord, outcome.rule_id)
+    resolved = db.get(LocalKpiOutcomeRecord, decision["resolved_outcome_ref"])
+    resolution = _verified_followup_resolution(db, resolved, tenant_id) if resolved else None
+    if auth.get("reviewer_id") in {
+        outcome.payload.get("evaluator"), outcome_review.reviewer if outcome_review else None,
+        proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
+        rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None,
+    }:
+        raise HTTPException(500, "Stored simulation authorization reused a reviewer from an earlier evidence gate")
+    return auth, experiment
+
+
+@router.post("/follow-ups/{proposal_id}/replan-fabric-simulations", status_code=201)
+def authorize_and_run_local_kpi_replan_fabric_simulation(
+    proposal_id: str, body: LocalKpiReplanFabricSimulationAuthorizationInput,
+    reviewer: str = Depends(require_atlas_capability("agent.approve")), db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    proposal = db.get(PlatformContractRecord, proposal_id)
+    if proposal is None or proposal.tenant_id != tenant_id or proposal.contract_type != "AgentLocalKpiFollowupProposal":
+        raise HTTPException(404, "Unknown tenant-local AgentOS follow-up proposal")
+    plan, meaning_review = _verified_local_kpi_replan_fabric_plan(db, proposal, tenant_id)
+    if plan is None or meaning_review is None or meaning_review.get("decision") != "accept_plan_meaning":
+        raise HTTPException(409, "An independently accepted Plan Meaning Review is required before local simulation")
+    auth_id = _replan_fabric_simulation_auth_id(plan["id"])
+    existing = db.get(PlatformContractRecord, auth_id)
+    if existing:
+        auth, experiment = _verified_local_kpi_replan_simulation(db, proposal, tenant_id)
+        if (auth.get("reviewer_id") == reviewer and auth.get("selected_candidate_id") == body.selected_candidate_id
+            and auth.get("rationale") == body.rationale.strip()):
+            return {"authorization": auth, "experiment": experiment}
+        raise HTTPException(409, "This reviewed Fabric plan already has an append-only simulation authorization")
+
+    decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
+    decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id)
+    outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    outcome_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
+        LocalKpiOutcomeReviewRecord.outcome_id == outcome.id, LocalKpiOutcomeReviewRecord.tenant_id == tenant_id))
+    proposal_review = db.get(PlatformContractRecord, _followup_review_id(proposal.id))
+    rule = db.get(LocalKpiRuleRecord, outcome.rule_id)
+    resolved = db.get(LocalKpiOutcomeRecord, decision["resolved_outcome_ref"])
+    resolution = _verified_followup_resolution(db, resolved, tenant_id) if resolved else None
+    prior_review = db.get(PlatformContractRecord, meaning_review["id"])
+    plan_author = plan["extensions"]["rooflineos"]["local_kpi_replan"].get("authored_by")
+    if reviewer in {meaning_review.get("reviewer_id"), plan_author, decision.get("reviewer_id"), outcome.payload.get("evaluator"),
+        outcome_review.reviewer if outcome_review else None, proposal.contract_json.get("authored_by"),
+        proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
+        rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None}:
+        raise HTTPException(403, "Simulation authorization requires a reviewer independent of the plan and earlier evidence reviews")
+    request_data, scenario, _candidate = _replayed_replan_fabric_scenario(plan, body.selected_candidate_id)
+    started = time.monotonic()
+    replayed = plan_cluster(ClusterPlanRequest.model_validate(request_data), include_candidate_scenarios=True)["candidate_scenarios"]
+    signature = tuple(next(item for item in plan["candidates"] if item["candidate_id"] == body.selected_candidate_id)["components"][0].get(key)
+        for key in ("precision", "kv_compression", "disaggregate", "draft_model", "kl_beta"))
+    measured = next(item for item in replayed if tuple(item.get(key) for key in ("precision", "kv_compression", "disaggregate", "draft_model", "kl_beta")) == signature)
+    elapsed = max(time.monotonic() - started, 0.000001)
+    if _canonical_digest(measured) != _canonical_digest(scenario) or elapsed > 2:
+        raise HTTPException(503, "Bounded deterministic Fabric simulation did not complete within its two-second limit")
+    now = datetime.now(timezone.utc).isoformat()
+    producer = {"system": "agentos", "version": "1.0.0", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": _producer_revision()}
+    plan_record = db.get(PlatformContractRecord, plan["id"])
+    auth = {
+        "contract_type": "AgentLocalKpiReplanFabricSimulationAuthorization", "contract_version": "1.9.0",
+        "id": auth_id, "created_at": now, "producer": producer, "tenant_id": tenant_id,
+        "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
+        "replan_decision_ref": decision["id"], "replan_decision_sha256": decision_record.sha256,
+        "plan_ref": plan["id"], "plan_sha256": plan_record.sha256,
+        "plan_review_ref": meaning_review["id"], "plan_review_sha256": prior_review.sha256,
+        "selected_candidate_id": body.selected_candidate_id, "decision": "authorize_bounded_local_simulation",
+        "rationale": body.rationale.strip(), "reviewer_id": reviewer, "local_simulation_authorized": True,
+        "provider_calls": 0, "external_writes": 0, "execution_authorized": False,
+        "deployment_authorized": False, "claims_allowed": False,
+    }
+    _validate_platform_contract(auth)
+    auth_sha = _canonical_digest(auth)
+    result_sha = _canonical_digest({"authorization_sha256": auth_sha, "plan_sha256": plan_record.sha256,
+        "selected_candidate_id": body.selected_candidate_id, "simulation_request": request_data, "scenario": measured})
+    observations = [{"metric": key, "unit": unit, "availability": "available", "value": measured[key],
+        "lower_bound": None, "upper_bound": None, "evidence_class": "simulated",
+        "evidence_refs": [body.selected_candidate_id], "unavailable_reason": None}
+        for key, unit in (("ttft_ms", "ms"), ("tpot_ms", "ms"), ("tokens_per_sec", "tokens/second"), ("kv_gb_per_step", "GB/step"))]
+    experiment = {
+        "contract_type": "ExperimentRun", "contract_version": "1.0.0",
+        "id": _replan_fabric_simulation_id(plan["id"]), "created_at": now, "producer": producer,
+        "mission_ref": plan["mission_ref"], "plan_ref": plan["id"], "status": "passed",
+        "environment": {"mode": "deterministic_simulation", "host": None},
+        "budgets": {"wall_time_seconds": elapsed, "tokens": 0, "tool_calls": 0, "cost_usd": 0},
+        "verifiers": [{"name": "accepted_plan_meaning_review", "status": "passed", "result_ref": meaning_review["id"]},
+            {"name": "selected_candidate_memory_bound", "status": "passed", "result_ref": body.selected_candidate_id}],
+        "artifacts": [{"artifact_id": f"artifact:simulation:{hashlib.sha256(plan["id"].encode()).hexdigest()[:24]}",
+            "sha256": result_sha, "media_type": "application/json"}],
+        "observations": observations, "attempt": 1,
+        "extensions": {"agentos": {"execution_scope": "bounded_local_simulation_only",
+            "simulation_authorization_ref": auth_id, "simulation_authorization_sha256": auth_sha,
+            "plan_sha256": plan_record.sha256, "selected_candidate_id": body.selected_candidate_id,
+            "scenario_sha256": _canonical_digest(measured), "telemetry_mode": "simulated_physics_kernel",
+            "provider_calls": 0, "external_writes": 0, "execution_authorized": False,
+            "deployment_authorized": False, "claims_allowed": False,
+            "hardware_evidence": "unknown", "live_kpi_evidence": "unknown"}},
+    }
+    _validate_platform_contract(experiment)
+    db.add(PlatformContractRecord(id=auth_id, run_id=outcome.payload["run_id"], tenant_id=tenant_id,
+        contract_type=auth["contract_type"], sha256=auth_sha, contract_json=auth))
+    db.add(PlatformContractRecord(id=experiment["id"], run_id=outcome.payload["run_id"], tenant_id=tenant_id,
+        contract_type="ExperimentRun", sha256=_canonical_digest(experiment), contract_json=experiment))
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        saved_auth, saved_experiment = _verified_local_kpi_replan_simulation(db, proposal, tenant_id)
+        if (saved_auth and saved_auth.get("reviewer_id") == reviewer
+            and saved_auth.get("selected_candidate_id") == body.selected_candidate_id
+            and saved_auth.get("rationale") == body.rationale.strip()):
+            return {"authorization": saved_auth, "experiment": saved_experiment}
+        raise HTTPException(409, "A concurrent simulation authorization was recorded for this Fabric plan") from exc
+    return {"authorization": auth, "experiment": experiment}
+
+
 def _serialize_followup_proposal(proposal: PlatformContractRecord, review: PlatformContractRecord | None) -> dict:
     contract = proposal.contract_json
     return {
@@ -1509,6 +1745,9 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
             _canonical_digest(fabric_plan) if fabric_plan else None
         )
         serialized_proposal["replan_fabric_plan_review"] = plan_meaning_review
+        simulation_authorization, replan_experiment = _verified_local_kpi_replan_simulation(db, proposal, tenant_id)
+        serialized_proposal["replan_simulation_authorization"] = simulation_authorization
+        serialized_proposal["replan_experiment"] = replan_experiment
         followup_proposals.append(serialized_proposal)
     proposal_by_outcome = {item["outcome_ref"]: item for item in followup_proposals}
     resolutions = {}

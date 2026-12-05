@@ -16,6 +16,7 @@ from app.routers.local_kpis import (
     LocalKpiReplanDecisionInput,
     LocalKpiReplanFabricPlanInput,
     LocalKpiReplanFabricPlanReviewInput,
+    LocalKpiReplanFabricSimulationAuthorizationInput,
     LocalKpiRuleInput,
     LocalKpiRuleRecord,
     LocalKpiRuleReviewInput,
@@ -24,6 +25,7 @@ from app.routers.local_kpis import (
     authorize_and_measure_local_kpi_followup,
     create_local_kpi_rule,
     create_local_kpi_replan_fabric_plan,
+    authorize_and_run_local_kpi_replan_fabric_simulation,
     evaluate_local_kpi_rule,
     list_local_kpis,
     review_local_kpi_outcome,
@@ -399,6 +401,12 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert fabric_plan_result["meaning_review"] is None
         assert fabric_plan["extensions"]["rooflineos"]["local_kpi_replan"]["replan_decision_ref"] == replan_decision["id"]
         assert all(metric["evidence_class"] == "simulated" for candidate in fabric_plan["candidates"] for metric in candidate["metrics"])
+        with pytest.raises(HTTPException) as no_meaning_review:
+            authorize_and_run_local_kpi_replan_fabric_simulation(later_proposal["id"], LocalKpiReplanFabricSimulationAuthorizationInput(
+                selected_candidate_id=fabric_plan["candidates"][0]["candidate_id"],
+                rationale="Authorize only one bounded deterministic local Fabric simulation.",
+            ), reviewer="independent-simulation-reviewer", db=db)
+        assert no_meaning_review.value.status_code == 409
         with pytest.raises(HTTPException) as replan_reviewer_reused:
             review_local_kpi_replan_fabric_plan(later_proposal["id"], LocalKpiReplanFabricPlanReviewInput(
                 decision="accept_plan_meaning", rationale="The plan assumptions are clear for local simulation only."
@@ -416,6 +424,32 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert meaning_review["claims_allowed"] is False
         assert create_local_kpi_replan_fabric_plan(later_proposal["id"], plan_input,
             reviewer="fabric-plan-author", db=db)["meaning_review"] == meaning_review
+        candidate_id = fabric_plan["candidates"][0]["candidate_id"]
+        with pytest.raises(HTTPException) as meaning_reviewer_reused:
+            authorize_and_run_local_kpi_replan_fabric_simulation(later_proposal["id"], LocalKpiReplanFabricSimulationAuthorizationInput(
+                selected_candidate_id=candidate_id, rationale="Only a local simulation is authorized by this separate gate."
+            ), reviewer="independent-fabric-reviewer", db=db)
+        assert meaning_reviewer_reused.value.status_code == 403
+        with pytest.raises(HTTPException) as plan_author_reused_for_simulation:
+            authorize_and_run_local_kpi_replan_fabric_simulation(later_proposal["id"], LocalKpiReplanFabricSimulationAuthorizationInput(
+                selected_candidate_id=candidate_id, rationale="Only a local simulation is authorized by this separate gate."
+            ), reviewer="fabric-plan-author", db=db)
+        assert plan_author_reused_for_simulation.value.status_code == 403
+        simulation_result = authorize_and_run_local_kpi_replan_fabric_simulation(later_proposal["id"], LocalKpiReplanFabricSimulationAuthorizationInput(
+            selected_candidate_id=candidate_id, rationale="Authorize one bounded deterministic local Fabric simulation of the reviewed candidate."
+        ), reviewer="independent-simulation-reviewer", db=db)
+        simulation_auth = simulation_result["authorization"]
+        experiment = simulation_result["experiment"]
+        assert simulation_auth["local_simulation_authorized"] is True
+        assert simulation_auth["claims_allowed"] is simulation_auth["execution_authorized"] is False
+        assert simulation_auth["plan_sha256"] == local_kpis._canonical_digest(fabric_plan)
+        assert experiment["contract_type"] == "ExperimentRun"
+        assert experiment["environment"]["mode"] == "deterministic_simulation"
+        assert experiment["extensions"]["agentos"]["selected_candidate_id"] == candidate_id
+        assert all(observation["evidence_class"] == "simulated" for observation in experiment["observations"])
+        assert authorize_and_run_local_kpi_replan_fabric_simulation(later_proposal["id"], LocalKpiReplanFabricSimulationAuthorizationInput(
+            selected_candidate_id=candidate_id, rationale="Authorize one bounded deterministic local Fabric simulation of the reviewed candidate."
+        ), reviewer="independent-simulation-reviewer", db=db) == simulation_result
         from app.services.agent_dag import _verified_local_kpi_followup_input
         reopened_dag_input = _verified_local_kpi_followup_input(db, {
             "tenant_id": "legacy", "proposal_ref": later_proposal["id"],
@@ -457,6 +491,22 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert listed_replan["replan_decision"]["decision"] == "accept_replan"
         assert listed_replan["replan_fabric_plan"]["id"] == fabric_plan["id"]
         assert listed_replan["replan_fabric_plan_review"]["decision"] == "accept_plan_meaning"
+        assert listed_replan["replan_simulation_authorization"]["id"] == simulation_auth["id"]
+        assert listed_replan["replan_experiment"]["id"] == experiment["id"]
+        saved_experiment = db.get(PlatformContractRecord, experiment["id"])
+        tampered_experiment = {**saved_experiment.contract_json, "observations": [dict(value) for value in saved_experiment.contract_json["observations"]]}
+        tampered_experiment["observations"][0]["value"] += 1.0
+        db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == saved_experiment.id).values(
+            contract_json=tampered_experiment, sha256=local_kpis._canonical_digest(tampered_experiment),
+        ))
+        db.commit()
+        with pytest.raises(HTTPException) as modified_simulation:
+            list_local_kpis(reviewer="outcome-reviewer", db=db)
+        assert modified_simulation.value.status_code == 500
+        db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == saved_experiment.id).values(
+            contract_json=experiment, sha256=local_kpis._canonical_digest(experiment),
+        ))
+        db.commit()
         saved_fabric_review = db.get(PlatformContractRecord, local_kpis._replan_fabric_review_id(fabric_plan["id"]))
         tampered_fabric_review = {**saved_fabric_review.contract_json, "reviewer_id": "independent-replan-reviewer"}
         db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == saved_fabric_review.id).values(
@@ -489,3 +539,8 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             create_local_kpi_replan_fabric_plan(later_proposal["id"], plan_input,
                 reviewer="other-tenant-reviewer", db=db)
         assert hidden_fabric_plan.value.status_code == 404
+        with pytest.raises(HTTPException) as hidden_simulation:
+            authorize_and_run_local_kpi_replan_fabric_simulation(later_proposal["id"], LocalKpiReplanFabricSimulationAuthorizationInput(
+                selected_candidate_id=candidate_id, rationale="A different tenant cannot authorize this Fabric simulation."
+            ), reviewer="other-tenant-reviewer", db=db)
+        assert hidden_simulation.value.status_code == 404

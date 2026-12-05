@@ -302,3 +302,7 @@ A reopened local KPI proposal now needs an append-only comparison decision befor
 ### Fabric plan meaning review for reopened KPI work — Bend 33
 
 An accepted replan now creates a tenant-private Fabric `MissionSpec`, `EvidenceBundle`, and unselected simulated `PlanBundle`, with exact hashes back to the reopened outcome, accepted comparison, and local benchmark. An independent Plan Meaning Review records acceptance, revision, or rejection against that digest; it authorizes no simulation, measurement, deployment, execution, or Atlas claim. See [Bend 33](33-NORTH-STAR-BEND-FABRIC-PLAN-MEANING-REVIEW.md). The next step is separately authorized local simulation of one reviewed candidate.
+
+### Separately authorized Fabric simulation — Bend 34
+
+An accepted Plan Meaning Review now allows a distinct reviewer to authorize exactly one candidate for local simulation. Fabric recomputes that candidate under the pinned assumptions, and AgentOS records an `ExperimentRun` that can be deterministically replayed against the plan, authorization, and scenario hashes. The plan remains unmodified; results remain simulated and do not authorize execution, measurement, or public claims. See [Bend 34](34-NORTH-STAR-BEND-REVIEWED-FABRIC-LOCAL-SIMULATION.md).
