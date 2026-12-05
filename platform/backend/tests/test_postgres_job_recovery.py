@@ -10,7 +10,7 @@ import time
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select, text, update
+from sqlalchemy import event, select, text, update
 
 from app import main
 from app.db.models import (
@@ -48,22 +48,32 @@ def test_capacity_reduction_waits_for_jobs_holding_removed_slots(monkeypatch):
             "SELECT lock_id FROM agent_job_coordinator WHERE lock_id = 2 FOR UPDATE"
         )).scalar_one()
         monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 1)
-        started = threading.Event()
+        delete_started = threading.Event()
         finished = threading.Event()
 
+        def observe_delete(_connection, _cursor, statement, _parameters, _context, _executemany):
+            if statement.lstrip().upper().startswith("DELETE FROM AGENT_JOB_COORDINATOR"):
+                delete_started.set()
+
         def reduce_capacity():
-            started.set()
             ensure_agent_job_coordinator_slots(main.engine)
             finished.set()
 
+        event.listen(main.engine, "before_cursor_execute", observe_delete)
         reducer = threading.Thread(target=reduce_capacity, daemon=True)
         reducer.start()
-        assert started.wait(timeout=2)
-        assert not finished.wait(timeout=0.25), "reduction did not wait for the active slot lock"
-        transaction.commit()
-        reducer.join(timeout=5)
-        assert not reducer.is_alive(), "capacity reconciliation did not finish after slot release"
-        assert finished.is_set()
+        try:
+            assert delete_started.wait(timeout=2), "reduction did not attempt to remove the excess slot"
+            assert not finished.wait(timeout=0.25), "reduction did not wait for the active slot lock"
+            transaction.commit()
+            reducer.join(timeout=5)
+            assert not reducer.is_alive(), "capacity reconciliation did not finish after slot release"
+            assert finished.is_set()
+        finally:
+            event.remove(main.engine, "before_cursor_execute", observe_delete)
+            if reducer.is_alive():
+                transaction.rollback()
+                reducer.join(timeout=5)
 
     with main.engine.connect() as connection:
         slot_ids = connection.scalars(text(
