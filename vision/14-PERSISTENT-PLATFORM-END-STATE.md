@@ -32,7 +32,7 @@ The charter is complete when Gates A–F are implemented and demonstrated, all p
 
 1. **Completed:** Ship the restart-preserving AgentOS wall-time budget bend; hosted PostgreSQL, Studio, and E2E checks are green on its draft PR.
 2. **Completed locally:** Connect a saved Meaning Review to a frozen, downloadable ledger proposal and the local Git publisher; clearly separate credential-free validation from optional draft-PR publication.
-3. **Next:** Run the full source → review → Fabric policy → AgentOS execution/replay → outcome reopening → site proposal journey from a clean checkout. Outcome records now expose their origin digest and open the linked Atlas observation or AgentOS run; use that trace to close any remaining gap from a real verifier failure through the next reviewable plan.
+3. **Demonstrated locally with synthetic evidence:** A clean-checkout integration now runs source pin → Meaning Review → Fabric simulation → bounded AgentOS plan/replay → Atlas candidate → DecisionOutcome reopening → frozen site proposal. Outcome records expose origin digests and open linked Atlas/AgentOS records. **Next:** Extend this trace from a persisted AgentOS verifier failure through an outcome reopening and a new reviewable plan.
 4. Advance the open deployment and security items in Gate F one bounded operational capability at a time; retain the local mode and synthetic adapters as executable references.
 5. Keep real provider, identity, and hardware findings in Gate G and never report them as complete without the corresponding evidence.
 
