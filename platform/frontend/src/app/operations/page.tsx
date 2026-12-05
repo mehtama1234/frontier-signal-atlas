@@ -65,7 +65,22 @@ type LocalKpiOutcome = {
   interpretation_policy_version?: string;
   interpretation_policy_sha256?: string;
   repeat_followup_measurement: boolean;
-  follow_up_resolution: { resolution: string; continuation_proposal_ref: string | null } | null;
+  follow_up_resolution: {
+    id: string;
+    resolution: string;
+    outcome_review_id: string;
+    reviewer_id: string;
+    review_decision: string;
+    preceding_proposal_ref: string;
+    preceding_proposal_sha256: string;
+    repeat_measurement_ref: string;
+    repeat_measurement_sha256: string;
+    repeat_benchmark_ref: string;
+    repeat_benchmark_sha256: string;
+    continuation_proposal_ref: string | null;
+    evidence_class: string;
+    claims_allowed: boolean;
+  } | null;
   review: { reviewer: string; rationale: string; decision: string } | null;
 };
 type LocalKpiFollowup = {
@@ -272,7 +287,17 @@ export default function Operations() {
                   <article className="card" key={outcome.id} style={{ marginTop: ".7rem" }}>
                     <strong>{outcome.state.replaceAll("_", " ")} · {outcome.value.toFixed(3)} {outcome.unit}</strong>
                     <p>Review · {outcome.review_status} · follow-up · {outcome.follow_up_state}</p>
-                    {outcome.follow_up_resolution && <p>Repeat outcome · {outcome.follow_up_resolution.resolution.replaceAll("_", " ")}{outcome.follow_up_resolution.continuation_proposal_ref ? ` · continuation ${outcome.follow_up_resolution.continuation_proposal_ref}` : ""}</p>}
+                    {outcome.follow_up_resolution && (
+                      <details>
+                        <summary>Verified follow-up resolution · {outcome.follow_up_resolution.resolution.replaceAll("_", " ")}</summary>
+                        <p>Independent review · {outcome.follow_up_resolution.review_decision.replaceAll("_", " ")} by {outcome.follow_up_resolution.reviewer_id} · review {outcome.follow_up_resolution.outcome_review_id}</p>
+                        <p>Prior proposal · {outcome.follow_up_resolution.preceding_proposal_ref} · SHA-256 {outcome.follow_up_resolution.preceding_proposal_sha256.slice(0, 16)}…</p>
+                        <p>Repeat measurement · {outcome.follow_up_resolution.repeat_measurement_ref} · SHA-256 {outcome.follow_up_resolution.repeat_measurement_sha256.slice(0, 16)}…</p>
+                        <p>Repeat benchmark · {outcome.follow_up_resolution.repeat_benchmark_ref} · SHA-256 {outcome.follow_up_resolution.repeat_benchmark_sha256.slice(0, 16)}…</p>
+                        {outcome.follow_up_resolution.continuation_proposal_ref && <p>Continuation proposal · {outcome.follow_up_resolution.continuation_proposal_ref}</p>}
+                        <p>Resolution contract · {outcome.follow_up_resolution.id} · evidence {outcome.follow_up_resolution.evidence_class} · public claims {outcome.follow_up_resolution.claims_allowed ? "allowed" : "disabled"}</p>
+                      </details>
+                    )}
                     <p className="muted">Benchmark {outcome.benchmark_ref} · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
                     {outcome.interpretation_policy_version && <p className="muted">Evaluated with interpretation policy v{outcome.interpretation_policy_version} · digest {outcome.interpretation_policy_sha256?.slice(0, 16)}…</p>}
                     {!outcome.review && (
