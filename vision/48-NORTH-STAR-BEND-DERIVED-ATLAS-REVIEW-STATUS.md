@@ -22,4 +22,4 @@ The append-only `MeaningReviewRecord` ledger was authoritative for the latest de
 - A stale accepted theme snapshot cannot re-authorize a claim after a newer revise/reject event.
 - Latest event and source digest remain the only review authorization inputs; changed source bytes invalidate the accepted claim.
 - Meaning Review, Atlas, North Star, and database migration suites pass locally (19 tests).
-- Hosted backend/Studio, PostgreSQL recovery, and Playwright checks remain pending.
+- Hosted backend/experiment, frontend build, PostgreSQL recovery, and Playwright checks pass on `0cbd145`.
