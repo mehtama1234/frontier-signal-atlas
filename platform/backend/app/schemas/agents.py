@@ -25,3 +25,7 @@ class PlanReviewDecisionInput(BaseModel):
         if (self.decision == "accept_for_local_simulation") != (self.selected_candidate_id is not None):
             raise ValueError("Select exactly one candidate only when accepting local simulation")
         return self
+
+
+class LocalKpiWorkPlanApprovalInput(BaseModel):
+    rationale: str = Field(min_length=10, max_length=2000)

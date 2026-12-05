@@ -34,4 +34,4 @@ The proposal arises from a local measured planner-calculation latency threshold,
 
 ## Next bend
 
-Route an independently accepted proposal into a resumable, deterministic AgentOS DAG that rechecks the source outcome, rule, and benchmark digests at every gate. Preserve a second-person plan approval and keep execution inside the declared local benchmark scope.
+Route an independently accepted proposal into a resumable, deterministic AgentOS DAG that rechecks the source outcome, rule, and benchmark digests at every gate. Preserve a second-person plan approval and keep execution inside the declared local benchmark scope. Implemented in [Bend 25](25-NORTH-STAR-BEND-KPI-FOLLOWUP-DAG.md).

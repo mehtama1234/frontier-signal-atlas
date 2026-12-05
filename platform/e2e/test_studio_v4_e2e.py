@@ -33,6 +33,7 @@ FRONTEND_URL = f"http://127.0.0.1:{FRONTEND_PORT}"
 PLAN_AUTHOR_TOKEN = "e2e-plan-author-token-long-enough-0001"
 PLAN_REVIEWER_TOKEN = "e2e-independent-reviewer-token-long-enough-0002"
 FOLLOWUP_REVIEWER_TOKEN = "e2e-followup-reviewer-token-long-enough-0003"
+DAG_APPROVER_TOKEN = "e2e-agent-dag-approver-token-long-enough-0004"
 ATLAS_CAPABILITIES = [
     "api.mutate", "evidence.read", "candidate.read", "evidence.submit", "evidence.review",
     "candidate.author", "candidate.publish", "agent.read", "agent.run", "agent.approve",
@@ -583,11 +584,19 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_text("breach ·", exact=False).wait_for()
     page.locator("p").filter(has_text="Review · accept_for_internal_followup").wait_for()
     page.get_by_text("AgentOS local KPI follow-up proposals", exact=True).wait_for()
+    operations_body = page.locator("body").inner_text()
+    assert "not service-level guarantees" in operations_body
     page.get_by_role("button", name="Record independent proposal review").click()
     page.get_by_text("Reviewed by e2e.followup-reviewer", exact=False).wait_for()
-    body_text = page.locator("body").inner_text()
-    assert "not service-level guarantees" in body_text
-    print("   PASS: /operations rendered scoped queue, publication, and evidence panels")
+    page.get_by_role("button", name="Prepare AgentOS work plan").click()
+    work_plan_link = page.get_by_role("link", name="Open AgentOS work plan")
+    work_plan_link.wait_for()
+    token_state["token"] = DAG_APPROVER_TOKEN
+    work_plan_link.click()
+    page.get_by_role("heading", name="Local KPI follow-up work plan", exact=True).wait_for()
+    page.get_by_role("button", name="Approve human gate").click()
+    page.get_by_text("Work plan review · accept_work_plan_for_future_measurement", exact=False).wait_for()
+    print("   PASS: /operations proposal review launched an independently gated AgentOS work plan")
 
 
 def main() -> int:
@@ -606,6 +615,7 @@ def main() -> int:
                 "e2e.plan-author": {"token": PLAN_AUTHOR_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.independent-reviewer": {"token": PLAN_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.followup-reviewer": {"token": FOLLOWUP_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
+                "e2e.agent-dag-approver": {"token": DAG_APPROVER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
             },
         })
 

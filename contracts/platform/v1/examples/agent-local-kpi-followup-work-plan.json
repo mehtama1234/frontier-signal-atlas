@@ -1,0 +1,36 @@
+{
+  "contract_type": "AgentLocalKpiFollowupWorkPlan",
+  "contract_version": "1.9.0",
+  "id": "agentos:local-kpi-followup-work-plan:example-run",
+  "created_at": "2026-12-05T00:02:00Z",
+  "producer": {
+    "system": "agentos",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "local-fixture"
+  },
+  "tenant_id": "tenant-demo",
+  "run_id": "example-run",
+  "proposal_ref": "agentos:local-kpi-followup:example",
+  "proposal_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "proposal_review_ref": "agentos:local-kpi-followup:example:review",
+  "proposal_review_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "outcome_ref": "local-kpi-outcome:example",
+  "outcome_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "rule_ref": "local-kpi-rule:example",
+  "rule_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "benchmark_ref": "agentos:local-benchmark:example",
+  "benchmark_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "work_items": [
+    "repeat_five_sample_local_planner_benchmark",
+    "compare_median_and_sample_spread_to_pinned_breach",
+    "return_threshold_or_workflow_changes_for_operator_review"
+  ],
+  "budget": { "sample_count": 5, "max_wall_time_seconds": 2, "provider_calls": 0, "external_writes": 0 },
+  "state": "awaiting_human_work_plan_review",
+  "human_review_required": true,
+  "measurement_authorized": false,
+  "execution_authorized": false,
+  "deployment_authorized": false,
+  "claims_allowed": false
+}

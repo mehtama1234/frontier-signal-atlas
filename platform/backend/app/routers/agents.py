@@ -5,7 +5,7 @@ import json
 import math
 import time
 from datetime import datetime, timezone
-from uuid import uuid4
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from jsonschema.exceptions import ValidationError as JSONSchemaValidationError
@@ -26,14 +26,16 @@ from ..db.models import (
 )
 from ..config import settings
 from ..db.session import Base, Session, session
-from ..schemas.agents import Launch, PlanReviewDecisionInput
+from ..schemas.agents import Launch, LocalKpiWorkPlanApprovalInput, PlanReviewDecisionInput
 from ..schemas.fabric import ClusterPlanRequest
 from ..services.agent_dag import (
     PLANS,
+    _current_local_kpi_followup_context,
     _current_replan_context,
     _canonical_digest,
     _producer_revision,
     _validate_platform_contract,
+    _verified_local_kpi_followup_input,
     event,
     nodes,
 )
@@ -181,6 +183,31 @@ def launch(
             "additional_evidence_required": additional_evidence,
             "execution_policy": "local_deterministic_no_provider_no_external_writes",
         }
+    elif w.blueprint_id == "local-kpi-followup":
+        if (
+            linked_decision is not None or w.replan_sample_id is not None
+            or w.router_mode != "local_replay" or not isinstance(w.input_contract, dict)
+            or w.source_text is not None or w.max_verifier_steps is not None
+            or w.max_provider_calls_per_run is not None or w.fabric_agent_budget is not None
+            or w.max_run_wall_time_seconds > 30
+        ):
+            raise HTTPException(422, "Local KPI follow-up requires a tenant-pinned proposal and deterministic, bounded local mode")
+        try:
+            followup_context = _verified_local_kpi_followup_input(db, w.input_contract, tenant_id)
+        except (ValueError, KeyError, TypeError) as exc:
+            raise HTTPException(409, "An independently accepted local KPI follow-up proposal is required") from exc
+        if reviewer in {followup_context["proposal_author"], followup_context["outcome_evaluator"]}:
+            raise HTTPException(403, "The proposal author or KPI evaluator cannot start its AgentOS follow-up")
+        resolved_input_contract = w.input_contract
+        replan_event = {
+            "event_type": "agent_local_kpi_followup",
+            **{key: followup_context[key] for key in (
+                "tenant_id", "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
+                "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
+            )},
+            "execution_policy": "deterministic_local_no_provider_no_external_writes",
+            "measurement_authorized": False, "execution_authorized": False, "claims_allowed": False,
+        }
     else:
         if w.replan_sample_id is not None:
             raise HTTPException(422, "replan_sample_id is only supported by decision-outcome-replan")
@@ -273,9 +300,20 @@ def launch(
     elif w.blueprint_id == "decision-outcome-replan":
         if w.max_verifier_steps is not None:
             raise HTTPException(422, "max_verifier_steps is not supported by decision-outcome-replan")
+    elif w.blueprint_id == "local-kpi-followup":
+        if w.max_verifier_steps is not None:
+            raise HTTPException(422, "max_verifier_steps is not supported by local-kpi-followup")
     elif w.input_contract is not None or w.max_verifier_steps is not None:
         raise HTTPException(422, "input_contract and max_verifier_steps are only supported by roofline-plan-review")
-    id = str(uuid4())
+    id = (
+        str(uuid5(NAMESPACE_URL, f"frontier-signal-atlas:local-kpi-followup:{tenant_id}:{resolved_input_contract['proposal_ref']}"))
+        if w.blueprint_id == "local-kpi-followup" else str(uuid4())
+    )
+    existing_run = db.get(DepartmentRun, id)
+    if existing_run is not None:
+        if existing_run.tenant_id != tenant_id or existing_run.blueprint_id != w.blueprint_id:
+            raise HTTPException(409, "Deterministic AgentOS follow-up run ID is already occupied")
+        return {"id": id, "status": existing_run.status, "execution_authorized": False}
     created_at = datetime.now(timezone.utc)
     run = DepartmentRun(id=id, tenant_id=tenant_id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running", created_at=created_at)
     provider_budget_contract = None
@@ -392,7 +430,8 @@ def launch(
             },
             "budget_mode": "bounded_explicit_source_only",
         }]
-    elif w.blueprint_id == "decision-outcome-replan":
+    elif w.blueprint_id in {"decision-outcome-replan", "local-kpi-followup"}:
+        budget_mode = "deterministic_local_replan" if w.blueprint_id == "decision-outcome-replan" else "deterministic_local_kpi_followup"
         run.events = [{
             "event_type": "budget_configured",
             "budget": {
@@ -401,7 +440,7 @@ def launch(
                 "scope": "cumulative_active_per_run",
                 "provider_calls": 0,
                 "external_writes": 0,
-                "budget_mode": "deterministic_local_replan",
+                "budget_mode": budget_mode,
             },
         }]
     else:
@@ -478,6 +517,38 @@ def launch(
     db.commit()
     tasks.add_task(execute_next_fair_agent_job, Session)
     return {"id": id, "status": "running", "execution_authorized": False}
+
+
+@router.post("/local-kpi-followups/{proposal_id}/runs", status_code=201)
+def create_local_kpi_followup_run(
+    proposal_id: str,
+    tasks: BackgroundTasks,
+    reviewer: str = Depends(require_atlas_capability("agent.run")),
+    db=Depends(session),
+):
+    """Queue a deterministic, digest-rechecking DAG for an accepted local KPI proposal."""
+    tenant_id = atlas_principal_tenant(reviewer)
+    proposal = db.get(PlatformContractRecord, proposal_id)
+    if proposal is None or proposal.tenant_id != tenant_id or proposal.contract_type != "AgentLocalKpiFollowupProposal":
+        raise HTTPException(404, "Unknown tenant-local AgentOS follow-up proposal")
+    review_id = f"{proposal_id}:review"
+    proposal_review = db.get(PlatformContractRecord, review_id)
+    if proposal_review is None or proposal_review.tenant_id != tenant_id or proposal_review.contract_type != "AgentLocalKpiFollowupReview":
+        raise HTTPException(409, "An independent proposal review is required before creating AgentOS work")
+    input_contract = {
+        "tenant_id": tenant_id,
+        "proposal_ref": proposal.id,
+        "proposal_sha256": proposal.sha256,
+        "proposal_review_ref": proposal_review.id,
+        "proposal_review_sha256": proposal_review.sha256,
+    }
+    return launch(
+        Launch(
+            blueprint_id="local-kpi-followup", router_mode="local_replay",
+            input_contract=input_contract, max_run_wall_time_seconds=30,
+        ),
+        tasks, db, reviewer=reviewer,
+    )
 
 
 @router.post("/decisions/{decision_run_id}/outcomes/{sample_id}/replan", status_code=201)
@@ -994,6 +1065,7 @@ def approve(
     id: str,
     node_id: str,
     tasks: BackgroundTasks,
+    body: LocalKpiWorkPlanApprovalInput | None = None,
     reviewer: str = Depends(require_atlas_capability("agent.approve")),
     db=Depends(session),
 ):
@@ -1014,6 +1086,68 @@ def approve(
             })
         except (ValueError, TypeError, KeyError) as exc:
             raise HTTPException(409, "The pinned reopening changed; start a new local replan") from exc
+    followup_plan_review = None
+    if run.blueprint_id == "local-kpi-followup":
+        job = db.scalar(select(AgentRunJobRecord).where(
+            AgentRunJobRecord.run_id == id, AgentRunJobRecord.tenant_id == tenant_id,
+        ))
+        try:
+            context = _current_local_kpi_followup_context(db, {
+                "_agent_run_id": id,
+                "_platform_input": job.execution_context_json.get("input_contract") if job else None,
+            })
+        except (ValueError, TypeError, KeyError) as exc:
+            raise HTTPException(409, "Pinned KPI follow-up inputs changed; create a fresh AgentOS run") from exc
+        if body is None:
+            raise HTTPException(422, "A rationale is required to approve the local KPI work plan")
+        starter_event = next((item for item in (run.events or []) if item.get("event_type") == "run_started"), None)
+        if starter_event is None or not starter_event.get("started_by"):
+            raise HTTPException(409, "Local KPI follow-up run has no authenticated starter")
+        if reviewer in {
+            starter_event["started_by"], context["proposal_author"], context["proposal_reviewer"],
+            context["outcome_evaluator"], context["rule_author"],
+        }:
+            raise HTTPException(403, "A different reviewer must approve the verified local KPI work plan")
+        work_plan_id = f"agentos:local-kpi-followup-work-plan:{id}"
+        work_plan_record = db.get(PlatformContractRecord, work_plan_id)
+        if (
+            work_plan_record is None or work_plan_record.tenant_id != tenant_id
+            or work_plan_record.run_id != id or work_plan_record.contract_type != "AgentLocalKpiFollowupWorkPlan"
+            or _canonical_digest(work_plan_record.contract_json) != work_plan_record.sha256
+        ):
+            raise HTTPException(409, "Verified local KPI work plan is not durably recorded")
+        try:
+            _validate_platform_contract(work_plan_record.contract_json)
+        except JSONSchemaValidationError as exc:
+            raise HTTPException(500, "Stored local KPI work plan contract is invalid") from exc
+        if any(work_plan_record.contract_json.get(key) != context.get(key) for key in (
+            "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
+            "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
+        )):
+            raise HTTPException(409, "Stored local KPI work plan no longer matches the pinned proposal")
+        review_payload = {
+            "contract_type": "AgentLocalKpiFollowupPlanReview", "contract_version": "1.9.0",
+            "id": f"agentos:local-kpi-followup-plan-review:{id}",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "producer": {
+                "system": "agentos", "version": "1.0.0",
+                "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+                "revision": _producer_revision(),
+            },
+            "tenant_id": tenant_id, "run_id": id,
+            "proposal_ref": context["proposal_ref"], "proposal_sha256": context["proposal_sha256"],
+            "work_plan_ref": work_plan_record.id, "work_plan_sha256": work_plan_record.sha256,
+            "outcome_ref": context["outcome_ref"], "outcome_sha256": context["outcome_sha256"],
+            "decision": "accept_work_plan_for_future_measurement", "rationale": body.rationale.strip(),
+            "reviewer_id": reviewer, "measurement_authorized": False,
+            "execution_authorized": False, "deployment_authorized": False, "claims_allowed": False,
+        }
+        _validate_platform_contract(review_payload)
+        followup_plan_review = PlatformContractRecord(
+            id=review_payload["id"], run_id=id, tenant_id=tenant_id,
+            contract_type=review_payload["contract_type"],
+            sha256=_canonical_digest(review_payload), contract_json=review_payload,
+        )
     changed = db.execute(
         update(WorkNodeRecord)
         .where(
@@ -1028,6 +1162,18 @@ def approve(
     if not changed.rowcount:
         raise HTTPException(409, "Gate is not awaiting approval")
     r = run
+    if followup_plan_review is not None:
+        db.add(followup_plan_review)
+        r.events = [*(r.events or []), {
+            "event_type": "agent_local_kpi_followup_work_plan_reviewed",
+            "proposal_ref": followup_plan_review.contract_json["proposal_ref"],
+            "proposal_sha256": followup_plan_review.contract_json["proposal_sha256"],
+            "work_plan_ref": followup_plan_review.contract_json["work_plan_ref"],
+            "work_plan_sha256": followup_plan_review.contract_json["work_plan_sha256"],
+            "review_ref": followup_plan_review.id, "review_sha256": followup_plan_review.sha256,
+            "decision": followup_plan_review.contract_json["decision"],
+            "measurement_authorized": False, "execution_authorized": False,
+        }]
     r.status = "running"
     try:
         requeue_approved_run(db, id)

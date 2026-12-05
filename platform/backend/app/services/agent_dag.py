@@ -79,6 +79,12 @@ PLANS = {
         ("verify_replan", "no_think", "safety_policy"),
         ("review_replan", "think", "human"),
     ],
+    "local-kpi-followup": [
+        ("pin_local_kpi_followup", "no_think", "content_hashes"),
+        ("draft_local_kpi_followup_work_plan", "no_think", "json_schema"),
+        ("verify_local_kpi_followup_work_plan", "no_think", "safety_policy"),
+        ("review_local_kpi_followup_work_plan", "think", "human"),
+    ],
 }
 
 
@@ -162,6 +168,70 @@ def _current_replan_context(db, prior: dict) -> dict:
         "origin_observation": origin,
         "additional_evidence_required": opening.payload.get("additional_evidence_required"),
     }
+
+
+def _verified_local_kpi_followup_input(db, value: dict, tenant_id: str) -> dict:
+    """Recheck the accepted proposal and all source digests for this tenant."""
+    from ..db.models import PlatformContractRecord
+    from ..routers.local_kpis import LocalKpiRuleRecord, _verified_followup_outcome
+
+    if not isinstance(value, dict) or set(value) != {
+        "tenant_id", "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
+    } or value.get("tenant_id") != tenant_id:
+        raise ValueError("Local KPI follow-up input is missing or belongs to another tenant")
+    proposal = db.get(PlatformContractRecord, value["proposal_ref"])
+    review = db.get(PlatformContractRecord, value["proposal_review_ref"])
+    if (
+        proposal is None or proposal.tenant_id != tenant_id
+        or proposal.contract_type != "AgentLocalKpiFollowupProposal"
+        or _canonical_digest(proposal.contract_json) != proposal.sha256
+        or proposal.sha256 != value["proposal_sha256"]
+        or review is None or review.tenant_id != tenant_id
+        or review.contract_type != "AgentLocalKpiFollowupReview"
+        or _canonical_digest(review.contract_json) != review.sha256
+        or review.sha256 != value["proposal_review_sha256"]
+        or review.contract_json.get("proposal_ref") != proposal.id
+        or review.contract_json.get("proposal_sha256") != proposal.sha256
+        or review.contract_json.get("decision") != "accept_for_internal_followup"
+    ):
+        raise ValueError("The local KPI follow-up proposal or its accepted review changed")
+    _validate_platform_contract(proposal.contract_json)
+    _validate_platform_contract(review.contract_json)
+    outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    rule = db.get(LocalKpiRuleRecord, outcome.payload["rule_ref"])
+    if rule is None or rule.tenant_id != tenant_id:
+        raise ValueError("The local KPI follow-up rule is missing from this tenant")
+    if (
+        review.contract_json.get("outcome_ref") != outcome.id
+        or review.contract_json.get("outcome_sha256") != outcome.outcome_sha256
+    ):
+        raise ValueError("The accepted follow-up review no longer matches its KPI breach")
+    return {
+        "tenant_id": tenant_id,
+        "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
+        "proposal_review_ref": review.id, "proposal_review_sha256": review.sha256,
+        "outcome_ref": outcome.id, "outcome_sha256": outcome.outcome_sha256,
+        "rule_ref": outcome.payload["rule_ref"], "rule_sha256": outcome.payload["rule_sha256"],
+        "benchmark_ref": outcome.payload["benchmark_ref"], "benchmark_sha256": outcome.payload["benchmark_sha256"],
+        "proposal_author": proposal.contract_json["authored_by"],
+        "proposal_reviewer": review.contract_json["reviewer_id"],
+        "outcome_evaluator": outcome.payload["evaluator"],
+        "rule_author": rule.authored_by,
+    }
+
+
+def _current_local_kpi_followup_context(db, prior: dict) -> dict:
+    run = db.get(DepartmentRun, prior.get("_agent_run_id"))
+    if run is None or run.blueprint_id != "local-kpi-followup":
+        raise ValueError("AgentOS local KPI follow-up run is missing")
+    context = _verified_local_kpi_followup_input(db, prior.get("_platform_input"), run.tenant_id)
+    event_ref = next((item for item in (run.events or []) if item.get("event_type") == "agent_local_kpi_followup"), None)
+    if event_ref is None or any(event_ref.get(key) != context[key] for key in (
+        "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
+        "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
+    )):
+        raise ValueError("Pinned local KPI follow-up inputs changed after the DAG was queued")
+    return context
 
 
 def _record_plan_review_contracts(db, run, run_nodes):
@@ -250,6 +320,34 @@ def _record_plan_review_contracts(db, run, run_nodes):
     db.commit()
 
 
+def _record_local_kpi_followup_work_plan(db, run, prior: dict) -> None:
+    work_plan = prior.get("local_kpi_followup_work_plan")
+    expected_sha = prior.get("local_kpi_followup_work_plan_sha256")
+    if not isinstance(work_plan, dict) or expected_sha != _canonical_digest(work_plan):
+        raise ValueError("Verified local KPI work plan is missing or has changed")
+    _validate_platform_contract(work_plan)
+    existing = db.get(PlatformContractRecord, work_plan["id"])
+    if existing is not None:
+        if (
+            existing.tenant_id != run.tenant_id or existing.run_id != run.id
+            or existing.contract_type != work_plan["contract_type"] or existing.sha256 != expected_sha
+            or existing.contract_json != work_plan
+        ):
+            raise ValueError("A conflicting local KPI follow-up work plan already exists")
+        return
+    db.add(PlatformContractRecord(
+        id=work_plan["id"], run_id=run.id, tenant_id=run.tenant_id,
+        contract_type=work_plan["contract_type"], sha256=expected_sha, contract_json=work_plan,
+    ))
+    run.events = [*(run.events or []), {
+        "event_type": "agent_local_kpi_followup_work_plan_recorded",
+        "proposal_ref": work_plan["proposal_ref"], "proposal_sha256": work_plan["proposal_sha256"],
+        "outcome_ref": work_plan["outcome_ref"], "outcome_sha256": work_plan["outcome_sha256"],
+        "work_plan_ref": work_plan["id"], "work_plan_sha256": expected_sha,
+        "measurement_authorized": False, "execution_authorized": False,
+    }]
+
+
 def nodes(db, id, tenant_id: str | None = None):
     filters = [WorkNodeRecord.run_id == id]
     if tenant_id is not None:
@@ -283,6 +381,64 @@ def produce(
     db, role, prior, *, max_provider_calls=None, provider_timeout_seconds=10,
     before_provider_call=None, after_provider_call=None,
 ):
+    if role == "pin_local_kpi_followup":
+        return {**prior, "local_kpi_followup_context": _current_local_kpi_followup_context(db, prior)}
+    if role == "draft_local_kpi_followup_work_plan":
+        context = _current_local_kpi_followup_context(db, prior)
+        agent_run = db.get(DepartmentRun, prior.get("_agent_run_id"))
+        if agent_run is None:
+            raise ValueError("AgentOS local KPI follow-up run disappeared before work plan drafting")
+        work_plan = {
+            "contract_type": "AgentLocalKpiFollowupWorkPlan", "contract_version": "1.9.0",
+            "id": f"agentos:local-kpi-followup-work-plan:{agent_run.id}",
+            "created_at": agent_run.created_at.isoformat(),
+            "producer": {
+                "system": "agentos", "version": "1.0.0",
+                "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+                "revision": _producer_revision(),
+            },
+            "tenant_id": context["tenant_id"], "run_id": agent_run.id,
+            "proposal_ref": context["proposal_ref"], "proposal_sha256": context["proposal_sha256"],
+            "proposal_review_ref": context["proposal_review_ref"], "proposal_review_sha256": context["proposal_review_sha256"],
+            "outcome_ref": context["outcome_ref"], "outcome_sha256": context["outcome_sha256"],
+            "rule_ref": context["rule_ref"], "rule_sha256": context["rule_sha256"],
+            "benchmark_ref": context["benchmark_ref"], "benchmark_sha256": context["benchmark_sha256"],
+            "work_items": [
+                "repeat_five_sample_local_planner_benchmark",
+                "compare_median_and_sample_spread_to_pinned_breach",
+                "return_threshold_or_workflow_changes_for_operator_review",
+            ],
+            "budget": {"sample_count": 5, "max_wall_time_seconds": 2, "provider_calls": 0, "external_writes": 0},
+            "state": "awaiting_human_work_plan_review", "human_review_required": True,
+            "measurement_authorized": False, "execution_authorized": False,
+            "deployment_authorized": False, "claims_allowed": False,
+        }
+        _validate_platform_contract(work_plan)
+        return {**prior, "local_kpi_followup_work_plan": work_plan,
+                "local_kpi_followup_work_plan_sha256": _canonical_digest(work_plan)}
+    if role == "verify_local_kpi_followup_work_plan":
+        context = _current_local_kpi_followup_context(db, prior)
+        work_plan = prior.get("local_kpi_followup_work_plan")
+        if not isinstance(work_plan, dict):
+            raise ValueError("No AgentOS local KPI follow-up work plan is available for verification")
+        _validate_platform_contract(work_plan)
+        if (
+            prior.get("local_kpi_followup_work_plan_sha256") != _canonical_digest(work_plan)
+            or any(work_plan.get(key) != context.get(key) for key in (
+                "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
+                "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
+            ))
+            or work_plan.get("tenant_id") != context["tenant_id"]
+            or work_plan.get("run_id") != prior.get("_agent_run_id")
+        ):
+            raise ValueError("Work plan does not preserve the current tenant-bound KPI follow-up proposal")
+        return {**prior, "local_kpi_followup_verification": {
+            "status": "passed", "proposal_sha256": context["proposal_sha256"],
+            "outcome_sha256": context["outcome_sha256"],
+            "work_plan_sha256": prior["local_kpi_followup_work_plan_sha256"],
+            "method": "recheck_tenant_and_all_source_digests_before_human_gate",
+            "measurement_authorized": False, "execution_authorized": False, "claims_allowed": False,
+        }}
     if role == "pin_reopening":
         context = _current_replan_context(db, prior)
         required = context.get("additional_evidence_required")
@@ -749,6 +905,7 @@ def advance(
             return
         is_plan_review = r.blueprint_id == "roofline-plan-review"
         is_outcome_replan = r.blueprint_id == "decision-outcome-replan"
+        is_local_kpi_followup = r.blueprint_id == "local-kpi-followup"
         if is_plan_review and max_verifier_steps is None:
             budget_event = next((e for e in (r.events or []) if e.get("event_type") == "budget_configured"), {})
             max_verifier_steps = budget_event.get("budget", {}).get("max_verifier_steps", len(PLANS[r.blueprint_id]))
@@ -757,6 +914,8 @@ def advance(
             if source_text is not None else {}
         )
         if is_outcome_replan:
+            prior["_agent_run_id"] = id
+        if is_local_kpi_followup:
             prior["_agent_run_id"] = id
         advance_started = time.monotonic()
         external_provider_mode = router_mode in {"llamacpp_http", "openai_compat"}
@@ -1026,7 +1185,7 @@ def advance(
                     if is_plan_review and time.monotonic() - advance_started >= 10:
                         raise ValueError("10-second per-advance wall-time budget exceeded")
                     # Deterministic routing budget estimates, not provider billing.
-                    deterministic_local = is_plan_review or is_outcome_replan
+                    deterministic_local = is_plan_review or is_outcome_replan or is_local_kpi_followup
                     cost = 0 if deterministic_local else (256 if n.reasoning_mode == "think" else 64)
                     r.total_tokens_used += cost
                     r.tokens_saved_by_routing += 0 if deterministic_local else 256 - cost
@@ -1049,6 +1208,8 @@ def advance(
                             "fabric_speedup": sim["total_speedup"],
                         }
                     n.output_json = prior = output
+                    if is_local_kpi_followup and n.role == "verify_local_kpi_followup_work_plan":
+                        _record_local_kpi_followup_work_plan(db, r, output)
                     event(
                         db,
                         r,

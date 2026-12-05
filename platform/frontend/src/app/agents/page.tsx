@@ -119,7 +119,8 @@ export default function Agents() {
     [run, R] = useState<Run>(),
     [focus, F] = useState(""),
     [err, E] = useState(""),
-    [busy, B] = useState(false);
+    [busy, B] = useState(false),
+    [gateRationale, GateRationale] = useState("The pinned source digests and five-sample local budget are suitable for a future operator-reviewed measurement.");
   const [candidateId, Candidate] = useState("");
   useEffect(() => {
     const runId = new URLSearchParams(window.location.search).get("run");
@@ -214,6 +215,8 @@ export default function Agents() {
   const planCandidates = importedPlan?.candidates || [];
   const simulation = run?.platform_contracts?.find((item) => item.contract_type === "ExperimentRun" && item.contract.id?.startsWith("agentos:local-simulation:"))?.contract;
   const localBenchmark = run?.platform_contracts?.find((item) => item.contract_type === "LocalBenchmarkRun")?.contract;
+  const localKpiWorkPlan = run?.platform_contracts?.find((item) => item.contract_type === "AgentLocalKpiFollowupWorkPlan")?.contract;
+  const localKpiWorkPlanReview = run?.platform_contracts?.find((item) => item.contract_type === "AgentLocalKpiFollowupPlanReview")?.contract;
   return (
     <>
       <div className="eyebrow">AgentOS</div>
@@ -343,6 +346,16 @@ export default function Agents() {
           )}
         </section>
       )}
+      {run?.blueprint_id === "local-kpi-followup" && localKpiWorkPlan && (
+        <section className="panel">
+          <h2>Local KPI follow-up work plan</h2>
+          <p>Verified against the accepted proposal and its outcome, rule, and benchmark digests. The five-sample, two-second benchmark remains unauthorized until a later explicit operator action.</p>
+          <ul>{localKpiWorkPlan.work_items.map((item: string) => <li key={item}>{words(item)}</li>)}</ul>
+          <p>Budget · {localKpiWorkPlan.budget.sample_count} samples · {localKpiWorkPlan.budget.max_wall_time_seconds}s · {localKpiWorkPlan.budget.provider_calls} provider calls · {localKpiWorkPlan.budget.external_writes} external writes</p>
+          <p className="muted">Proposal {localKpiWorkPlan.proposal_ref} · outcome SHA-256 {localKpiWorkPlan.outcome_sha256}</p>
+          {localKpiWorkPlanReview && <p>Work plan review · {localKpiWorkPlanReview.decision} · {localKpiWorkPlanReview.reviewer_id} · measurement authorization {String(localKpiWorkPlanReview.measurement_authorized)}</p>}
+        </section>
+      )}
       <div className="columns">
         <section className="panel">
           <h2>Gate log</h2>
@@ -356,26 +369,32 @@ export default function Agents() {
             </>
           )}
           {human && (
-            <button
-              className="action"
-              onClick={async () => {
-                try {
-                  await request(
-                    "/departments/runs/" +
-                      id +
-                      "/gates/" +
-                      human.id +
-                      "/approve",
-                    "POST",
-                  );
-                  V(rev + 1);
-                } catch (e) {
-                  E(String(e));
-                }
-              }}
-            >
-              Approve human gate
-            </button>
+            <>
+              {run?.blueprint_id === "local-kpi-followup" && (
+                <>
+                  <p>A second reviewer must approve this digest-verified work plan. Approval completes plan preparation only; it does not run the benchmark.</p>
+                  <label>Review rationale <textarea value={gateRationale} onChange={(event) => GateRationale(event.target.value)} minLength={10} maxLength={2000} /></label>
+                </>
+              )}
+              <button
+                className="action"
+                disabled={run?.blueprint_id === "local-kpi-followup" && gateRationale.trim().length < 10}
+                onClick={async () => {
+                  try {
+                    await request(
+                      "/departments/runs/" + id + "/gates/" + human.id + "/approve",
+                      "POST",
+                      run?.blueprint_id === "local-kpi-followup" ? { rationale: gateRationale } : undefined,
+                    );
+                    V(rev + 1);
+                  } catch (e) {
+                    E(String(e));
+                  }
+                }}
+              >
+                Approve human gate
+              </button>
+            </>
           )}
         </section>
         <section className="panel">
