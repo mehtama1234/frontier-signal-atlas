@@ -2,6 +2,9 @@ from copy import deepcopy
 from uuid import uuid4
 
 import pytest
+from sqlalchemy import update
+
+from app.routers.decisions import DecisionRun, DecisionRunReviewRecord
 
 URL = "/api/v1/decisions/extraction"
 SIGN = {
@@ -42,6 +45,44 @@ def test_paired_replay_and_signoff(client):
     path = URL + "/runs/" + unsafe["id"] + "/review"
     assert client.post(path, json=SIGN).status_code == 422
     assert client.post(path, json={**SIGN, "action": "reject"}).status_code == 200
+
+
+def test_extraction_signoff_is_ledger_authoritative_and_append_only(client):
+    run = client.post(URL + "/runs", json={}).json()
+    path = URL + "/runs/" + run["id"]
+    signed = client.post(path + "/review", json={**SIGN, "action": "hold"})
+    assert signed.status_code == 200
+    assert signed.json()["review"]["reviewer"] == "ci-reviewer"
+
+    with client.sessions() as db:
+        run_row = db.get(DecisionRun, run["id"])
+        receipt = run_row.review_record
+        assert receipt.tenant_id == "legacy"
+        assert receipt.reviewed_by == "ci-reviewer"
+        assert receipt.payload == run_row.review
+        assert len(receipt.review_sha256) == 64
+        receipt.payload = {**receipt.payload, "action": "reject"}
+        with pytest.raises(ValueError, match="append-only"):
+            db.flush()
+        db.rollback()
+
+        receipt = db.get(DecisionRunReviewRecord, receipt.id)
+        db.delete(receipt)
+        with pytest.raises(ValueError, match="append-only"):
+            db.flush()
+        db.rollback()
+
+        run_row = db.get(DecisionRun, run["id"])
+        run_row.review = {**run_row.review, "action": "reject"}
+        with pytest.raises(ValueError, match="sign-off is immutable"):
+            db.flush()
+        db.rollback()
+
+        db.execute(update(DecisionRun).where(DecisionRun.id == run["id"]).values(review={"action": "reject"}))
+        db.commit()
+
+    # The persisted JSON snapshot may be stale or corrupt; API consumers use the hashed ledger.
+    assert client.get(path).json()["review"]["action"] == "hold"
 
 
 def test_team_traces_charge_for_failed_outputs(client):
@@ -120,6 +161,10 @@ def test_decision_runs_and_outcomes_are_tenant_scoped(client, monkeypatch):
     assert self_review.status_code == 403
     signed = client.post(path + "/review", json={**SIGN, "action": "hold"}, headers=header_peer)
     assert signed.status_code == 200
+    with client.sessions() as db:
+        review_record = db.query(DecisionRunReviewRecord).filter_by(run_id=run["id"]).one()
+        assert review_record.tenant_id == "tenant-a"
+        assert review_record.reviewed_by == "tenant-a-independent-reviewer"
     case_id = client.get(path, headers=header_a).json()["evidence"]["rows"][0]["id"]
     opening = {
         "sample_id": str(uuid4()), "environment": "shadow", "source": "opening",

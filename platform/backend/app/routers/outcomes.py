@@ -320,7 +320,7 @@ def pin_followup_evidence_endpoint(
 ):
     tenant_id = atlas_principal_tenant(reviewer)
     decision = tenant_run(db, run_id, tenant_id)
-    if not decision.review:
+    if not decision.signed_review:
         raise HTTPException(409, "A signed decision is required before pinning follow-up evidence")
     opening = db.scalar(
         select(OutcomeRecord)
@@ -343,7 +343,7 @@ def pin_followup_evidence_endpoint(
         raise HTTPException(409, "The reopening origin changed since it was recorded")
     created_at = datetime.now(timezone.utc).isoformat()
     decision_sha256 = hashlib.sha256(
-        json.dumps({"evidence": decision.evidence, "review": decision.review}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        json.dumps({"evidence": decision.evidence, "review": decision.signed_review}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     ).hexdigest()
     opening_sha256 = hashlib.sha256(
         json.dumps(snapshot(opening), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
@@ -417,7 +417,7 @@ def review_followup_evidence_endpoint(
 ):
     tenant_id = atlas_principal_tenant(reviewer)
     decision = tenant_run(db, run_id, tenant_id)
-    if not decision.review:
+    if not decision.signed_review:
         raise HTTPException(409, "A signed decision is required before reviewing evidence")
     pin_row = db.get(OutcomeEvidencePinRecord, pin_id)
     if pin_row is None or pin_row.tenant_id != tenant_id or pin_row.run_id != run_id or pin_row.opening_sample_id != sample_id:
@@ -429,7 +429,7 @@ def review_followup_evidence_endpoint(
     rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == run_id)))
     if opening is None or sample_id not in unresolved_reopening_ids(rows):
         raise HTTPException(409, "Evidence can only be reviewed for an unresolved reopening")
-    decision_sha = hashlib.sha256(json.dumps({"evidence": decision.evidence, "review": decision.review}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    decision_sha = hashlib.sha256(json.dumps({"evidence": decision.evidence, "review": decision.signed_review}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     opening_sha = hashlib.sha256(json.dumps(snapshot(opening), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     origin = opening.payload.get("origin_observation")
     if not isinstance(origin, dict) or _resolve_origin(
@@ -487,7 +487,7 @@ def revised_fabric_plan_endpoint(
     if opening is None or sample_id not in unresolved_reopening_ids(rows):
         raise HTTPException(409, "Fabric planning requires an unresolved reopening")
     review = dict(review_row.payload)
-    decision_sha = hashlib.sha256(json.dumps({"evidence": decision.evidence, "review": decision.review}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    decision_sha = hashlib.sha256(json.dumps({"evidence": decision.evidence, "review": decision.signed_review}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     opening_sha = hashlib.sha256(json.dumps(snapshot(opening), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     if pin.get("decision_snapshot_sha256") != decision_sha or pin.get("opening_sha256") != opening_sha or review.get("evidence_pin_sha256") != hashlib.sha256(json.dumps(pin, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest():
         raise HTTPException(409, "Pinned decision or reopening changed after Meaning Review")
@@ -521,13 +521,13 @@ def observe(run_id: str, body: Outcome, db, reviewer: str | None = None):
     run = tenant_run(db, run_id, atlas_principal_tenant(reviewer)) if reviewer else db.get(DecisionRun, run_id)
     if not run:
         raise HTTPException(404, "Unknown comparison")
-    if not run.review:
+    if not run.signed_review:
         raise HTTPException(409, "A signed decision is required.")
     if body.environment == "production" and (
-        run.review["action"] != "pilot" or run.evidence["origin"] != "team"
+        run.signed_review["action"] != "pilot" or run.evidence["origin"] != "team"
     ):
         raise HTTPException(422, "Production outcomes require a signed team pilot.")
-    cap = run.review.get("max_unsupported_pct")
+    cap = run.signed_review.get("max_unsupported_pct")
     reopens = body.condition_observed or (
         cap is not None and 100 * body.unsupported > cap * body.audited
     )

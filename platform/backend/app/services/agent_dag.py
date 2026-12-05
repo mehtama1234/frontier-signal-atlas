@@ -126,7 +126,7 @@ def _current_replan_context(db, prior: dict) -> dict:
             DecisionRun.tenant_id == agent_run.tenant_id,
         )
     )
-    if decision is None or not decision.review:
+    if decision is None or not decision.signed_review:
         raise ValueError("The linked signed DecisionRun is no longer available in this tenant")
     opening = db.get(OutcomeRecord, (decision.id, context["opening_sample_id"]))
     rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == decision.id)))
@@ -139,7 +139,7 @@ def _current_replan_context(db, prior: dict) -> dict:
     )
     opening_snapshot = snapshot(opening)
     opening_sha256 = _canonical_digest(opening_snapshot)
-    decision_sha256 = _canonical_digest({"evidence": decision.evidence, "review": decision.review})
+    decision_sha256 = _canonical_digest({"evidence": decision.evidence, "review": decision.signed_review})
     origin = opening.payload.get("origin_observation")
     if not isinstance(origin, dict) or len(origin.get("sha256", "")) != 64:
         raise ValueError("The reopening has no valid pinned origin")
@@ -851,7 +851,7 @@ def _emit_flywheel_alert(db, r, n, reason):
     )
     decision_run_id = link.get("decision_run_id") if link else None
     decision_run = db.get(DecisionRun, decision_run_id) if decision_run_id else None
-    if decision_run is None or decision_run.tenant_id != r.tenant_id or not decision_run.review:
+    if decision_run is None or decision_run.tenant_id != r.tenant_id or not decision_run.signed_review:
         decision_run_id = None
     alert = {
         "event_type": "flywheel_alert",
@@ -883,7 +883,7 @@ def _emit_flywheel_alert(db, r, n, reason):
         "origin_observation": origin_observation,
         "additional_evidence_required": additional_evidence_required,
     }
-    if decision_run is not None and decision_run.review:
+    if decision_run is not None and decision_run.signed_review:
         existing = db.get(OutcomeRecord, (decision_run.id, sample_id))
         if existing is None:
             db.add(

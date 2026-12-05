@@ -127,7 +127,7 @@ def launch(
         linked_decision = db.get(DecisionRun, w.decision_run_id)
         if linked_decision is None or linked_decision.tenant_id != tenant_id:
             raise HTTPException(404, "Unknown linked DecisionRun")
-        if not linked_decision.review:
+        if not linked_decision.signed_review:
             raise HTTPException(409, "A signed DecisionRun review is required before linking outcomes")
     if w.blueprint_id == "decision-outcome-replan":
         if (
@@ -165,7 +165,7 @@ def launch(
             raise HTTPException(409, "Reopening is missing its pinned origin or evidence requirement")
         decision_snapshot_sha256 = _canonical_digest({
             "evidence": linked_decision.evidence,
-            "review": linked_decision.review,
+            "review": linked_decision.signed_review,
         })
         opening_sha256 = _canonical_digest(snapshot(opening))
         resolved_input_contract = {
@@ -465,7 +465,7 @@ def launch(
     if linked_decision is not None:
         evidence_revision = hashlib.sha256(
             json.dumps(
-                {"evidence": linked_decision.evidence, "review": linked_decision.review},
+                {"evidence": linked_decision.evidence, "review": linked_decision.signed_review},
                 sort_keys=True,
                 separators=(",", ":"),
                 ensure_ascii=False,

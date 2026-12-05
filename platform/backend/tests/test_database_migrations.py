@@ -189,6 +189,53 @@ def test_outcome_actor_migration_backfills_tenant_and_keeps_unknown_actor_unknow
         engine.dispose()
 
 
+def test_decision_review_ledger_migration_preserves_signoff_but_keeps_actor_unknown(tmp_path):
+    engine = _engine(tmp_path / "decision-review-ledger.db")
+    legacy_review = {
+        "action": "hold", "reviewer": "legacy-label",
+        "at": "2026-01-02T00:00:00+00:00", "rationale": "Preserve this sign-off.",
+    }
+    try:
+        command.upgrade(_config(engine), "0024_outcome_actor_ledger")
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO extraction_decision_runs (
+                    id, tenant_id, created_by, created_at, evidence, review
+                ) VALUES ('signed-history', 'tenant-archive', NULL,
+                    '2026-01-01T00:00:00+00:00', '{}', :review)
+            """), {"review": json.dumps(legacy_review)})
+        command.upgrade(_config(engine), "head")
+        with engine.connect() as connection:
+            row = connection.execute(text("""
+                SELECT tenant_id, reviewed_by, review_sha256, payload
+                FROM extraction_decision_review_records WHERE run_id = 'signed-history'
+            """)).one()
+        assert row.tenant_id == "tenant-archive"
+        assert row.reviewed_by is None
+        assert json.loads(row.payload) == legacy_review
+        canonical = json.dumps(legacy_review, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        assert row.review_sha256 == __import__("hashlib").sha256(canonical.encode()).hexdigest()
+    finally:
+        engine.dispose()
+
+
+def test_decision_review_migration_stops_on_malformed_legacy_signoff(tmp_path):
+    engine = _engine(tmp_path / "malformed-decision-review.db")
+    try:
+        command.upgrade(_config(engine), "0024_outcome_actor_ledger")
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO extraction_decision_runs (
+                    id, tenant_id, created_by, created_at, evidence, review
+                ) VALUES ('malformed-signoff', 'tenant-a', NULL,
+                    '2026-01-01T00:00:00+00:00', '{}', '[]')
+            """))
+        with pytest.raises(RuntimeError, match="non-object legacy review"):
+            command.upgrade(_config(engine), "head")
+    finally:
+        engine.dispose()
+
+
 def test_watchlist_status_migration_keeps_legacy_scope_unknown(tmp_path):
     engine = _engine(tmp_path / "watchlist-status-tenant.db")
     try:

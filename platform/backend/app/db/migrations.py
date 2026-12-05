@@ -26,6 +26,7 @@ NEW_TABLES = {
     "extraction_outcome_evidence_reviews",
     "lab_execution_records",
     "agent_plan_review_decisions",
+    "extraction_decision_review_records",
     "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",
 }
 MIGRATED_TABLES = NEW_TABLES | {
@@ -34,6 +35,7 @@ MIGRATED_TABLES = NEW_TABLES | {
     "extraction_outcome_evidence_pins",
     "extraction_outcome_evidence_reviews",
     "agent_plan_review_decisions",
+    "extraction_decision_review_records",
     "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",
 }
 
