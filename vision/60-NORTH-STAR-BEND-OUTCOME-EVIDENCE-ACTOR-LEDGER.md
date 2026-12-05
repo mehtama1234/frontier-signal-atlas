@@ -41,5 +41,7 @@ outcome reads expose authenticated actor values separately, and review/plan
 gates compare the immutable fields with their contract payloads before
 authorizing work. Unknown historical actors cannot satisfy new review or plan
 gates. The focused extraction and migration checks pass (3 passed), and the
-full backend suite passes (181 passed, 12 PostgreSQL-only skipped). Hosted
-validation is pending.
+full backend suite passes (181 passed, 12 PostgreSQL-only skipped). The
+reopened-KPI async test now polls for the persisted WorkPlan after the accepted
+run request instead of racing the background worker. Hosted workflow
+`47576637448` passed Studio/backend, PostgreSQL recovery, and Playwright E2E.
