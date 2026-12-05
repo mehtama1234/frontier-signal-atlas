@@ -65,6 +65,8 @@ type LocalKpiOutcome = {
   interpretation_policy_version?: string;
   interpretation_policy_sha256?: string;
   repeat_followup_measurement: boolean;
+  repeat_measurement_contract_type: string | null;
+  repeat_measurement_plan_ref: string | null;
   follow_up_resolution: {
     id: string;
     resolution: string;
@@ -310,6 +312,7 @@ export default function Operations() {
                         <p>Independent review · {outcome.follow_up_resolution.review_decision.replaceAll("_", " ")} by {outcome.follow_up_resolution.reviewer_id} · review {outcome.follow_up_resolution.outcome_review_id}</p>
                         <p>Prior proposal · {outcome.follow_up_resolution.preceding_proposal_ref} · SHA-256 {outcome.follow_up_resolution.preceding_proposal_sha256.slice(0, 16)}…</p>
                         <p>Repeat measurement · {outcome.follow_up_resolution.repeat_measurement_ref} · SHA-256 {outcome.follow_up_resolution.repeat_measurement_sha256.slice(0, 16)}…</p>
+                        <p>Repeat measurement origin · {outcome.repeat_measurement_contract_type === "AgentLocalKpiReplanFabricMeasurement" ? "reviewed Fabric replan measurement" : "AgentOS follow-up measurement"}{outcome.repeat_measurement_plan_ref ? ` · Fabric plan ${outcome.repeat_measurement_plan_ref}` : ""}</p>
                         <p>Repeat benchmark · {outcome.follow_up_resolution.repeat_benchmark_ref} · SHA-256 {outcome.follow_up_resolution.repeat_benchmark_sha256.slice(0, 16)}…</p>
                         {outcome.follow_up_resolution.continuation_proposal_ref && <p>Continuation proposal · {outcome.follow_up_resolution.continuation_proposal_ref}</p>}
                         <p>Resolution contract · {outcome.follow_up_resolution.id} · evidence {outcome.follow_up_resolution.evidence_class} · public claims {outcome.follow_up_resolution.claims_allowed ? "allowed" : "disabled"}</p>

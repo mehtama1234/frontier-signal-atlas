@@ -615,6 +615,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     resolution_lineage.locator("summary").click()
     resolution_lineage.get_by_text("Independent review · accept for internal followup by e2e.followup-reviewer", exact=False).wait_for()
     resolution_lineage.get_by_text("Repeat measurement · agentos:local-kpi-followup-measurement:", exact=False).wait_for()
+    resolution_lineage.get_by_text("Repeat measurement origin · AgentOS follow-up measurement", exact=False).wait_for()
     resolution_lineage.get_by_text("Repeat benchmark · agentos:local-kpi-followup-benchmark:", exact=False).wait_for()
     resolution_lineage.get_by_text("public claims disabled", exact=False).wait_for()
     resolution_lineage.get_by_text("Continuation proposal · agentos:local-kpi-followup:", exact=False).wait_for()

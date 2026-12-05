@@ -314,3 +314,7 @@ After the accepted plan review and separately authorized simulation, another ind
 ### Close replan measurements through reviewed KPI outcomes — Bend 36
 
 Bend 35 planner measurements now enter the reviewed Local KPI path with a separately persisted measurement summary. An independent reviewer can accept a fresh on-track outcome as resolution or accept a breach for follow-up/reopening; the benchmark and source lineage remain digest-checked, and reviewer roles remain separated. The result remains local and unattested. See [Bend 36](36-NORTH-STAR-BEND-REPLAN-KPI-OUTCOME-CLOSURE.md). Next, exercise the breach continuation and same-rule reopen through the user-facing lifecycle and keep any public Atlas promotion behind its own evidence review.
+
+### Reopen the replan resolution after later same-rule evidence — Bend 37
+
+A later independently reviewed breach now reopens the exact outcome resolved from a Fabric replan measurement, creates a fresh follow-up proposal and accepted replan decision, and starts another unselected Fabric PlanBundle. Operations names the repeat-measurement contract type and links its plan so reviewers can distinguish local sources. See [Bend 37](37-NORTH-STAR-BEND-SAME-RULE-REOPEN-AFTER-REPLAN.md). Next, cover this full sequence in browser E2E and continue the unverified provider, identity, real KPI, and hardware acceptance gates.

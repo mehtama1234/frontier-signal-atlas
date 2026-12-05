@@ -2032,6 +2032,15 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
                 if isinstance(exc, HTTPException) and exc.status_code == 500:
                     raise
                 raise HTTPException(500, f"Local KPI follow-up resolution integrity check failed for {row.id}") from exc
+    repeat_measurement_metadata = {}
+    for outcome_id, resolution in resolutions.items():
+        measurement_record = db.get(PlatformContractRecord, resolution["repeat_measurement_ref"])
+        if measurement_record is None or measurement_record.tenant_id != tenant_id:
+            raise HTTPException(500, f"Local KPI resolution lost its tenant-local repeat measurement for {outcome_id}")
+        repeat_measurement_metadata[outcome_id] = {
+            "contract_type": measurement_record.contract_type,
+            "plan_ref": measurement_record.contract_json.get("plan_ref"),
+        }
     reopenings_by_resolved = {}
     reopening_rows = db.scalars(select(PlatformContractRecord).where(
         PlatformContractRecord.tenant_id == tenant_id,
@@ -2082,6 +2091,8 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
              "follow_up_proposal": proposal_by_outcome.get(row.id),
              "repeat_followup_measurement": row.id in repeat_outcomes,
              "follow_up_resolution": resolutions.get(row.id),
+             "repeat_measurement_contract_type": repeat_measurement_metadata.get(row.id, {}).get("contract_type"),
+             "repeat_measurement_plan_ref": repeat_measurement_metadata.get(row.id, {}).get("plan_ref"),
              "reopened_by": reopenings_by_resolved.get(row.id)}
             for row in outcomes
         ],
