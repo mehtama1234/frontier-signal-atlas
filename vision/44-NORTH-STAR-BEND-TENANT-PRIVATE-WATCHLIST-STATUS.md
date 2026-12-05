@@ -16,8 +16,8 @@ The Watchlist catalog is shared reference data, but its manual status endpoint c
 
 ## Validation
 
-The focused Watchlist, migration, and reviewer-auth suites pass (28 tests), including an authorization regression and two-tenant status-isolation check. The six-surface Studio browser E2E also passes with zero console, page, or HTTP errors; the Atlas browser scenario writes a private override and verifies the other tenant still sees the shared baseline. Hosted backend, PostgreSQL recovery, and Playwright validations are pending. This remains configured-principal tenancy over a shared research catalog.
+The focused Watchlist, migration, and reviewer-auth suites pass (28 tests), including an authorization regression and two-tenant status-isolation check. The six-surface Studio browser E2E also passes with zero console, page, or HTTP errors; the Atlas browser scenario writes a private override and verifies the other tenant still sees the shared baseline. Hosted backend, PostgreSQL recovery, and Playwright validations pass on `fb0261d`. The initial hosted run exposed an Alembic revision longer than PostgreSQL's 32-character version column; it was shortened before hosted rerun. This remains configured-principal tenancy over a shared research catalog.
 
 ## Next acceptance
 
-Continue the audit for global mutable Atlas/FabricOS state and unscoped actor attribution; preserve canonical research data separately from tenant-authored operator decisions.
+Continue the audit for mutable sign-off state and unscoped actor attribution; preserve canonical research data separately from tenant-authored operator decisions. The next candidate is extraction run review state embedded in `DecisionRun.review`.

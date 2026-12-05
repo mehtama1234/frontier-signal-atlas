@@ -23,3 +23,7 @@ Extraction outcome rows stored their recorder only inside the JSON evidence payl
 - ORM update and deletion attempts fail as append-only violations.
 - The outcome, tenant, and migration suites pass; Studio E2E and hosted backend, frontend, PostgreSQL recovery, and Playwright checks pass.
 - Synthetic/local outcomes remain unattested and cannot promote public claims.
+
+## Hosted evidence
+
+All checks pass on `fb0261d`: backend and frozen experiment, PostgreSQL migration/restart recovery, frontend build, and Playwright. Two complete hosted workflow runs passed. The initial Bend 44 hosted run failed because its Alembic revision ID exceeded PostgreSQL's 32-character version column; both current revision IDs fit the limit and the migration chain passes on PostgreSQL 16.
