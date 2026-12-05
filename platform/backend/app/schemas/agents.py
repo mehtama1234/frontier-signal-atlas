@@ -29,3 +29,7 @@ class PlanReviewDecisionInput(BaseModel):
 
 class LocalKpiWorkPlanApprovalInput(BaseModel):
     rationale: str = Field(min_length=10, max_length=2000)
+
+
+class LocalKpiMeasurementAuthorizationInput(BaseModel):
+    rationale: str = Field(min_length=10, max_length=2000)

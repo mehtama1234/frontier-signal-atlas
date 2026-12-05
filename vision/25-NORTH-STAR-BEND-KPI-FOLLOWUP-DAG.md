@@ -38,4 +38,4 @@ Hosted CI, provider behavior, identity-backed human review, model KPIs, and hard
 
 ## Next bend
 
-Resume from this approved work plan into the actual bounded repeat local benchmark, persist its measured result against the original breach and pinned rule, then require a separately reviewed KPI evaluation before any outcome can reopen planning. Keep Atlas public status independent from this internal planner-latency loop. Continue the broader deployment, recovery, and external-evidence gates in the end-state charter.
+Resume from this approved work plan through a separately authorized bounded repeat measurement, persist its measured result against the original breach and pinned rule, then require a separately reviewed KPI evaluation before any outcome can reopen planning. Implemented in [Bend 26](26-NORTH-STAR-BEND-REPEAT-KPI-MEASUREMENT.md). Keep Atlas public status independent from this internal planner-latency loop. Continue the broader deployment, recovery, and external-evidence gates in the end-state charter.

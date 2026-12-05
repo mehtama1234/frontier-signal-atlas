@@ -56,7 +56,7 @@ type LocalKpiOutcome = {
   unit: string;
   follow_up_state: string;
   review_status: string;
-  benchmark_id: string;
+  benchmark_ref: string;
   outcome_sha256: string;
   review: { reviewer: string; rationale: string; decision: string } | null;
 };
@@ -70,12 +70,14 @@ type LocalKpiFollowup = {
   authored_by: string;
   sha256: string;
   review: { reviewer_id: string; rationale: string; decision: string } | null;
-  agentos_run: { id: string; status: string; work_plan_sha256: string | null; human_gate_status: string | null } | null;
+  agentos_run: { id: string; status: string; work_plan_sha256: string | null; human_gate_status: string | null; plan_review: { decision: string } | null } | null;
+  measurement_authorization: { reviewer_id: string } | null;
+  measurement: { measured_median_ms: number; baseline_median_ms: number; median_delta_ms: number; change_from_baseline: string; measured_sample_range_ms: [number, number]; comparison: string } | null;
 };
 type LocalKpiState = {
   metric_scope: string;
   rules: LocalKpiRule[];
-  benchmarks: { id: string; run_id: string; selected_candidate_id: string; median_ms: number }[];
+  benchmarks: { id: string; run_id: string; selected_candidate_id: string; median_ms: number; followup_proposal_ref: string | null }[];
   outcomes: LocalKpiOutcome[];
   follow_up_proposals: LocalKpiFollowup[];
   evidence_limits: string[];
@@ -247,7 +249,7 @@ export default function Operations() {
                       }}>
                         <fieldset disabled={localKpiBusy}>
                           <label>Verified local benchmark <select name="benchmark_id" required>
-                            {localKpi.data.benchmarks.map((benchmark) => <option key={benchmark.id} value={benchmark.id}>{benchmark.id} · median {benchmark.median_ms.toFixed(3)} ms · {benchmark.selected_candidate_id}</option>)}
+                            {localKpi.data.benchmarks.map((benchmark) => <option key={benchmark.id} value={benchmark.id}>{benchmark.followup_proposal_ref ? "Follow-up repeat · " : "Initial · "}{benchmark.id} · median {benchmark.median_ms.toFixed(3)} ms · {benchmark.selected_candidate_id}</option>)}
                           </select></label>
                           <button className="action" type="submit">Evaluate local KPI</button>
                         </fieldset>
@@ -261,7 +263,7 @@ export default function Operations() {
                   <article className="card" key={outcome.id} style={{ marginTop: ".7rem" }}>
                     <strong>{outcome.state.replaceAll("_", " ")} · {outcome.value.toFixed(3)} {outcome.unit}</strong>
                     <p>Review · {outcome.review_status} · follow-up · {outcome.follow_up_state}</p>
-                    <p className="muted">Benchmark {outcome.benchmark_id} · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
+                    <p className="muted">Benchmark {outcome.benchmark_ref} · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
                     {!outcome.review && (
                       <form onSubmit={(event) => {
                         event.preventDefault();
@@ -281,7 +283,7 @@ export default function Operations() {
                   </article>
                 ))}
                 <h3>AgentOS local KPI follow-up proposals</h3>
-                <p className="muted">An accepted breach creates a digest-pinned proposal for independent review. Approval keeps the work human-gated; it does not start execution.</p>
+                <p className="muted">An accepted breach creates a digest-pinned proposal. Work-plan approval and measurement authorization are separate human decisions; repeat timings remain local planner evidence and require a separately reviewed KPI evaluation.</p>
                 {localKpi.data.follow_up_proposals.length === 0 && <p className="muted">No accepted breach has created a follow-up proposal.</p>}
                 {localKpi.data.follow_up_proposals.map((proposal) => (
                   <article className="card" key={proposal.id} style={{ marginTop: ".7rem" }}>
@@ -316,6 +318,25 @@ export default function Operations() {
                         AgentOS run · {proposal.agentos_run.status} · work plan {proposal.agentos_run.work_plan_sha256?.slice(0, 16) || "preparing"}… · human gate {proposal.agentos_run.human_gate_status || "queued"} ·{" "}
                         <a href={`/agents?run=${encodeURIComponent(proposal.agentos_run.id)}`}>Open AgentOS work plan</a>
                       </p>
+                    )}
+                    {proposal.agentos_run?.plan_review?.decision === "accept_work_plan_for_future_measurement" && !proposal.measurement && (
+                      <form onSubmit={(event) => {
+                        event.preventDefault();
+                        const form = new FormData(event.currentTarget);
+                        void runLocalKpiAction(`/operations/local-kpis/follow-ups/${encodeURIComponent(proposal.id)}/measurements`, "POST", {
+                          rationale: form.get("measurement_authorization_rationale"),
+                        });
+                      }}>
+                        <fieldset disabled={localKpiBusy}>
+                          <p>This separate approval authorizes only one five-sample, two-second local Fabric planner timing run. It grants no provider, hardware, deployment, or public-claim authority.</p>
+                          {proposal.measurement_authorization && <p>Authorization already recorded by {proposal.measurement_authorization.reviewer_id}; retrying this action resumes the same bounded measurement.</p>}
+                          <label>Measurement authorization rationale <textarea name="measurement_authorization_rationale" required minLength={10} maxLength={2000} defaultValue="Authorize only the pinned five-sample local Fabric planner benchmark and nothing external." /></label>
+                          <button className="action" type="submit">Authorize and run repeat measurement</button>
+                        </fieldset>
+                      </form>
+                    )}
+                    {proposal.measurement && (
+                      <p>Repeat measurement · median {proposal.measurement.measured_median_ms.toFixed(3)} ms vs baseline {proposal.measurement.baseline_median_ms.toFixed(3)} ms ({proposal.measurement.change_from_baseline}, {proposal.measurement.median_delta_ms.toFixed(3)} ms) · sample range {proposal.measurement.measured_sample_range_ms[0].toFixed(3)}–{proposal.measurement.measured_sample_range_ms[1].toFixed(3)} ms · {proposal.measurement.comparison.replaceAll("_", " ")} · independent KPI evaluation required.</p>
                     )}
                   </article>
                 ))}

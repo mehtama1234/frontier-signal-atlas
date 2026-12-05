@@ -17,6 +17,8 @@ from app.routers.local_kpis import (
     LocalKpiRuleRecord,
     LocalKpiRuleReviewInput,
     LocalKpiRuleReviewRecord,
+    LocalKpiMeasurementAuthorizationInput,
+    authorize_and_measure_local_kpi_followup,
     create_local_kpi_rule,
     evaluate_local_kpi_rule,
     list_local_kpis,
@@ -196,6 +198,56 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert plan_review["decision"] == "accept_work_plan_for_future_measurement"
         assert plan_review["measurement_authorized"] is plan_review["execution_authorized"] is False
         assert any(event.get("event_type") == "agent_local_kpi_followup_work_plan_reviewed" for event in completed_dag["events"])
+        with pytest.raises(HTTPException) as same_work_plan_reviewer:
+            authorize_and_measure_local_kpi_followup(proposal["id"], LocalKpiMeasurementAuthorizationInput(
+                rationale="A plan reviewer cannot independently authorize the follow-up measurement."
+            ), reviewer="local-kpi-gate-approver", db=db)
+        assert same_work_plan_reviewer.value.status_code == 403
+        with monkeypatch.context() as scoped:
+            scoped.setattr(local_kpis, "atlas_principal_tenant", lambda _actor: "other-tenant")
+            with pytest.raises(HTTPException) as hidden_measurement:
+                authorize_and_measure_local_kpi_followup(proposal["id"], LocalKpiMeasurementAuthorizationInput(
+                    rationale="A second tenant cannot authorize this private measurement."
+                ), reviewer="other-tenant-approver", db=db)
+            assert hidden_measurement.value.status_code == 404
+        saved_rule_payload = db.get(LocalKpiRuleRecord, rule["id"]).payload
+        db.execute(update(LocalKpiRuleRecord).where(LocalKpiRuleRecord.id == rule["id"]).values(payload={"contract_type": "tampered"}))
+        db.commit()
+        with pytest.raises(HTTPException) as stale_measurement_source:
+            authorize_and_measure_local_kpi_followup(proposal["id"], LocalKpiMeasurementAuthorizationInput(
+                rationale="A changed source rule must block this measurement authorization."
+            ), reviewer="local-kpi-measurement-approver", db=db)
+        assert stale_measurement_source.value.status_code == 409
+        assert db.get(PlatformContractRecord, f"agentos:local-kpi-followup-measurement-authorization:{followup_run_id}") is None
+        db.execute(update(LocalKpiRuleRecord).where(LocalKpiRuleRecord.id == rule["id"]).values(payload=saved_rule_payload))
+        db.commit()
+        measured_followup = authorize_and_measure_local_kpi_followup(proposal["id"], LocalKpiMeasurementAuthorizationInput(
+            rationale="Authorize only the pinned five-sample local Fabric planner benchmark and nothing external."
+        ), reviewer="local-kpi-measurement-approver", db=db)
+        assert measured_followup["authorization"]["measurement_authorized"] is True
+        assert measured_followup["authorization"]["execution_authorized"] is False
+        assert measured_followup["measurement"]["source_benchmark_ref"] == benchmark_id
+        assert measured_followup["measurement"]["outcome_ref"] == outcome["id"]
+        assert measured_followup["measurement"]["rule_ref"] == rule["id"]
+        assert measured_followup["measurement"]["human_kpi_evaluation_required"] is True
+        measured_contract_id = measured_followup["measurement"]["benchmark_ref"]
+        verified_benchmark, _ = local_kpis._verified_local_benchmark(db, measured_contract_id, "legacy")
+        assert verified_benchmark.contract_json["benchmark"]["measured_iterations"] == 5
+        repeated_measurement = authorize_and_measure_local_kpi_followup(proposal["id"], LocalKpiMeasurementAuthorizationInput(
+            rationale="Authorize only the pinned five-sample local Fabric planner benchmark and nothing external."
+        ), reviewer="local-kpi-measurement-approver", db=db)
+        assert repeated_measurement == measured_followup
+        repeated_evaluation = evaluate_local_kpi_rule(rule["id"], LocalKpiEvaluateInput(
+            benchmark_id=measured_contract_id, request_key="followup-repeat-eval"
+        ), reviewer="local-kpi-measurement-approver", db=db)
+        assert repeated_evaluation["benchmark_ref"] == measured_contract_id
+        assert repeated_evaluation["state"] in {"on_track", "watch", "breach"}
+        reviewed_repeat = review_local_kpi_outcome(repeated_evaluation["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_for_internal_followup", rationale="The fresh sample and rule-linked comparison support a separately reviewed follow-up outcome."
+        ), reviewer="followup-reviewer", db=db)
+        assert reviewed_repeat["review_status"] == "accept_for_internal_followup"
+        assert reviewed_repeat["follow_up_proposal"] is not None
+        assert db.get(PlatformContractRecord, measured_contract_id) is not None
         main.app.dependency_overrides[authenticated_reviewer] = lambda: "ci-reviewer"
         assert db.get(LocalKpiRuleRecord, rule["id"]) is not None
         assert db.get(LocalKpiRuleReviewRecord, reviewed_rule["review"]["id"]) is not None
@@ -206,8 +258,8 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert db.get(PlatformContractRecord, benchmark_id) is not None
         assert db.get(AgentPlanReviewDecisionRecord, f"agentos:plan-review-decision:{outcome['run_id']}") is not None
         listed = list_local_kpis(reviewer="outcome-reviewer", db=db)
-        assert [row["id"] for row in listed["outcomes"]] == [outcome["id"]]
-        assert listed["follow_up_proposals"][0]["id"] == proposal["id"]
+        assert {row["id"] for row in listed["outcomes"]} == {outcome["id"], repeated_evaluation["id"]}
+        assert {row["id"] for row in listed["follow_up_proposals"]} == {proposal["id"], reviewed_repeat["follow_up_proposal"]["id"]}
 
         monkeypatch.setattr(local_kpis, "atlas_principal_tenant", lambda _actor: "other-tenant")
         hidden = list_local_kpis(reviewer="other-tenant-reader", db=db)
