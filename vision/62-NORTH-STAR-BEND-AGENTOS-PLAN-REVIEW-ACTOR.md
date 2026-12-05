@@ -27,3 +27,9 @@ Fabric plans stay unselected until an independent human reviewer decides whether
 ## Limits
 
 Principal IDs come from the configured reviewer credential map. They are not proof of a natural person's identity or an external identity-provider assertion. The bounded simulation still labels live hardware and KPI evidence unknown and does not authorize execution, deployment, or claims.
+
+## Validation
+
+The combined backend and frozen experiment suite passes (190 passed, 12
+skipped). Hosted workflow `47578853011` passed Studio/backend, frontend build,
+PostgreSQL migration/recovery, and Playwright E2E.
