@@ -51,6 +51,8 @@ class OutcomeEvidencePinRecord(Base):
     run_id: Mapped[str] = mapped_column(String, nullable=False)
     opening_sample_id: Mapped[str] = mapped_column(String, nullable=False)
     tenant_id: Mapped[str] = mapped_column(String, nullable=False)
+    # NULL means the historical payload label is not verified actor identity.
+    submitted_by_actor: Mapped[str | None] = mapped_column(String, nullable=True)
     created_at: Mapped[str]
     payload: Mapped[dict] = mapped_column(JSON)
     __table_args__ = (
@@ -72,6 +74,8 @@ class OutcomeEvidenceMeaningReviewRecord(Base):
     run_id: Mapped[str] = mapped_column(String, nullable=False)
     opening_sample_id: Mapped[str] = mapped_column(String, nullable=False)
     tenant_id: Mapped[str] = mapped_column(String, nullable=False)
+    # NULL means the historical payload label is not verified actor identity.
+    reviewed_by_actor: Mapped[str | None] = mapped_column(String, nullable=True)
     created_at: Mapped[str]
     payload: Mapped[dict] = mapped_column(JSON)
     __table_args__ = (
@@ -120,6 +124,20 @@ def _reject_evidence_meaning_review_update(_mapper, _connection, _target):
 @event.listens_for(OutcomeEvidenceMeaningReviewRecord, "before_delete")
 def _reject_evidence_meaning_review_delete(_mapper, _connection, _target):
     raise ValueError("Outcome evidence meaning reviews are append-only")
+
+
+def _checked_evidence_pin_payload(row: OutcomeEvidencePinRecord) -> dict:
+    payload = dict(row.payload)
+    if row.submitted_by_actor is not None and payload.get("submitted_by") != row.submitted_by_actor:
+        raise HTTPException(409, "Evidence pin actor does not match its immutable payload")
+    return payload
+
+
+def _checked_evidence_review_payload(row: OutcomeEvidenceMeaningReviewRecord) -> dict:
+    payload = dict(row.payload)
+    if row.reviewed_by_actor is not None and payload.get("reviewer_id") != row.reviewed_by_actor:
+        raise HTTPException(409, "Evidence review actor does not match its immutable payload")
+    return payload
 
 
 class OutcomeOrigin(Strict):
@@ -292,7 +310,8 @@ def outcomes(run_id: str, db, tenant_id: str | None = None):
         pin_query = pin_query.where(OutcomeEvidencePinRecord.tenant_id == tenant_id)
     evidence_pins = []
     for row in db.scalars(pin_query.order_by(OutcomeEvidencePinRecord.created_at)):
-        pin = dict(row.payload)
+        pin = _checked_evidence_pin_payload(row)
+        pin["authenticated_submitter_id"] = row.submitted_by_actor
         review = db.scalar(
             select(OutcomeEvidenceMeaningReviewRecord).where(
                 OutcomeEvidenceMeaningReviewRecord.evidence_pin_id == row.id,
@@ -300,7 +319,9 @@ def outcomes(run_id: str, db, tenant_id: str | None = None):
             )
         )
         if review is not None:
-            pin["meaning_review"] = dict(review.payload)
+            review_payload = _checked_evidence_review_payload(review)
+            review_payload["authenticated_reviewer_id"] = review.reviewed_by_actor
+            pin["meaning_review"] = review_payload
         evidence_pins.append(pin)
     return {
         "needs_review": bool(unresolved),
@@ -384,14 +405,21 @@ def pin_followup_evidence_endpoint(
     if existing is not None:
         if existing.tenant_id != tenant_id:
             raise HTTPException(404, "Unknown evidence pin")
+        if existing.submitted_by_actor is None:
+            raise HTTPException(409, "This historical evidence pin has unknown actor identity; submit a new pin with a fresh evidence ID")
+        saved_payload = _checked_evidence_pin_payload(existing)
+        if existing.submitted_by_actor != reviewer:
+            raise HTTPException(409, "An evidence pin identifier cannot be replayed by another principal")
         retry_payload = {key: value for key, value in payload.items() if key != "created_at"}
-        saved_payload = {key: value for key, value in existing.payload.items() if key != "created_at"}
+        saved_payload = {key: value for key, value in saved_payload.items() if key != "created_at"}
         if saved_payload != retry_payload:
             raise HTTPException(409, "This evidence pin identifier already refers to another source")
-        return dict(existing.payload)
+        saved_payload["created_at"] = existing.payload.get("created_at")
+        saved_payload["authenticated_submitter_id"] = existing.submitted_by_actor
+        return saved_payload
     db.add(OutcomeEvidencePinRecord(
         id=payload["id"], run_id=run_id, opening_sample_id=sample_id,
-        tenant_id=tenant_id, created_at=created_at, payload=payload,
+        tenant_id=tenant_id, submitted_by_actor=reviewer, created_at=created_at, payload=payload,
     ))
     try:
         db.commit()
@@ -401,13 +429,18 @@ def pin_followup_evidence_endpoint(
         if saved is not None:
             if saved.tenant_id != tenant_id:
                 raise HTTPException(404, "Unknown evidence pin") from exc
+            if saved.submitted_by_actor is None or saved.submitted_by_actor != reviewer:
+                raise HTTPException(409, "Evidence pin retry has unknown or different actor identity") from exc
+            saved_payload = _checked_evidence_pin_payload(saved)
             retry_payload = {key: value for key, value in payload.items() if key != "created_at"}
-            saved_payload = {key: value for key, value in saved.payload.items() if key != "created_at"}
+            saved_payload = {key: value for key, value in saved_payload.items() if key != "created_at"}
             if saved_payload == retry_payload:
-                return dict(saved.payload)
+                saved_payload["created_at"] = saved.payload.get("created_at")
+                saved_payload["authenticated_submitter_id"] = saved.submitted_by_actor
+                return saved_payload
             raise HTTPException(409, "This evidence pin identifier already refers to another source") from exc
         raise HTTPException(409, "Evidence pin could not be appended; refresh and retry") from exc
-    return payload
+    return {**payload, "authenticated_submitter_id": reviewer}
 
 
 @router.post("/{run_id}/outcomes/{sample_id}/evidence-pins/{pin_id}/reviews", status_code=201)
@@ -422,8 +455,10 @@ def review_followup_evidence_endpoint(
     pin_row = db.get(OutcomeEvidencePinRecord, pin_id)
     if pin_row is None or pin_row.tenant_id != tenant_id or pin_row.run_id != run_id or pin_row.opening_sample_id != sample_id:
         raise HTTPException(404, "Unknown evidence pin")
-    pin = dict(pin_row.payload)
-    if pin.get("submitted_by") == reviewer:
+    pin = _checked_evidence_pin_payload(pin_row)
+    if pin_row.submitted_by_actor is None:
+        raise HTTPException(409, "Cannot establish independent review because this historical evidence pin's submitter identity is unknown")
+    if reviewer == pin_row.submitted_by_actor:
         raise HTTPException(403, "A different reviewer must review the evidence pin")
     opening = db.get(OutcomeRecord, (run_id, sample_id))
     rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == run_id)))
@@ -440,9 +475,11 @@ def review_followup_evidence_endpoint(
         raise HTTPException(409, "Decision, reopening, or origin changed since this evidence was pinned")
     existing = db.scalar(select(OutcomeEvidenceMeaningReviewRecord).where(OutcomeEvidenceMeaningReviewRecord.evidence_pin_id == pin_id))
     if existing:
-        saved = dict(existing.payload)
-        if existing.tenant_id == tenant_id and saved.get("reviewer_id") == reviewer and saved.get("decision") == body.decision and saved.get("rationale") == body.rationale:
-            return saved
+        saved = _checked_evidence_review_payload(existing)
+        if existing.reviewed_by_actor is None:
+            raise HTTPException(409, "This historical evidence review has unknown actor identity")
+        if existing.tenant_id == tenant_id and existing.reviewed_by_actor == reviewer and saved.get("decision") == body.decision and saved.get("rationale") == body.rationale:
+            return {**saved, "authenticated_reviewer_id": existing.reviewed_by_actor}
         raise HTTPException(409, "This evidence pin already has an append-only Meaning Review")
     from ..services.agent_dag import _validate_platform_contract
     now = datetime.now(timezone.utc).isoformat()
@@ -459,13 +496,17 @@ def review_followup_evidence_endpoint(
         "plan_approval_required": True,
     }
     _validate_platform_contract(payload)
-    db.add(OutcomeEvidenceMeaningReviewRecord(id=payload["id"], evidence_pin_id=pin_id, run_id=run_id, opening_sample_id=sample_id, tenant_id=tenant_id, created_at=now, payload=payload))
+    db.add(OutcomeEvidenceMeaningReviewRecord(
+        id=payload["id"], evidence_pin_id=pin_id, run_id=run_id,
+        opening_sample_id=sample_id, tenant_id=tenant_id,
+        reviewed_by_actor=reviewer, created_at=now, payload=payload,
+    ))
     try:
         db.commit()
     except IntegrityError as exc:
         db.rollback()
         raise HTTPException(409, "A Meaning Review was concurrently recorded; refresh") from exc
-    return payload
+    return {**payload, "authenticated_reviewer_id": reviewer}
 
 
 @router.post("/{run_id}/outcomes/{sample_id}/evidence-pins/{pin_id}/fabric-plan", status_code=201)
@@ -478,15 +519,21 @@ def revised_fabric_plan_endpoint(
     pin_row = db.get(OutcomeEvidencePinRecord, pin_id)
     if pin_row is None or pin_row.tenant_id != tenant_id or pin_row.run_id != run_id or pin_row.opening_sample_id != sample_id:
         raise HTTPException(404, "Unknown evidence pin")
-    pin = dict(pin_row.payload)
+    pin = _checked_evidence_pin_payload(pin_row)
+    if pin_row.submitted_by_actor is None:
+        raise HTTPException(409, "Cannot plan from an evidence pin whose authenticated submitter is unknown")
     review_row = db.scalar(select(OutcomeEvidenceMeaningReviewRecord).where(OutcomeEvidenceMeaningReviewRecord.evidence_pin_id == pin_id, OutcomeEvidenceMeaningReviewRecord.tenant_id == tenant_id))
     if review_row is None or review_row.payload.get("decision") != "accept_for_planning":
         raise HTTPException(409, "An accepted independent Meaning Review is required before Fabric planning")
+    review = _checked_evidence_review_payload(review_row)
+    if review_row.reviewed_by_actor is None:
+        raise HTTPException(409, "Cannot plan from an evidence review whose authenticated reviewer is unknown")
+    if review_row.reviewed_by_actor == pin_row.submitted_by_actor:
+        raise HTTPException(409, "Evidence review is not independent of its authenticated submitter")
     opening = db.get(OutcomeRecord, (run_id, sample_id))
     rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == run_id)))
     if opening is None or sample_id not in unresolved_reopening_ids(rows):
         raise HTTPException(409, "Fabric planning requires an unresolved reopening")
-    review = dict(review_row.payload)
     decision_sha = hashlib.sha256(json.dumps({"evidence": decision.evidence, "review": decision.signed_review}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     opening_sha = hashlib.sha256(json.dumps(snapshot(opening), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     if pin.get("decision_snapshot_sha256") != decision_sha or pin.get("opening_sha256") != opening_sha or review.get("evidence_pin_sha256") != hashlib.sha256(json.dumps(pin, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest():

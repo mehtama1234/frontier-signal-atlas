@@ -185,6 +185,13 @@ simulation, and measurement gates also require that mapped actor. Resume the
 loop with a new evaluation under an authenticated principal rather than relying
 on an old payload label to satisfy an identity gate.
 
+Extraction follow-up evidence pins and their Meaning Reviews also retain
+first-class tenant-local actors in `submitted_by_actor` and `reviewed_by_actor`.
+Migration `0032_outcome_evidence_actors` preserves historic actor identity as
+unknown (`NULL`); a legacy payload label cannot establish that a review is
+independent, and new evidence-review/Fabric-plan authorization fails closed for
+unknown or inconsistent actor records.
+
 ## Passing a Fabric call ceiling into AgentOS
 
 `POST /api/v1/fabric/plan` can take an explicit `agent_os_budget_policy` for

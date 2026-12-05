@@ -165,6 +165,40 @@ def test_local_kpi_outcome_actor_migration_keeps_existing_actor_unknown(tmp_path
         engine.dispose()
 
 
+def test_outcome_evidence_actor_migration_keeps_existing_actors_unknown(tmp_path):
+    engine = _engine(tmp_path / "outcome-evidence-actors.db")
+    try:
+        command.upgrade(_config(engine), "0031_local_kpi_outcome_actor")
+        pin_columns = {column["name"] for column in inspect(engine).get_columns("extraction_outcome_evidence_pins")}
+        review_columns = {column["name"] for column in inspect(engine).get_columns("extraction_outcome_evidence_reviews")}
+        assert "submitted_by_actor" not in pin_columns
+        assert "reviewed_by_actor" not in review_columns
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO extraction_outcome_evidence_pins
+                    (id, run_id, opening_sample_id, tenant_id, created_at, payload)
+                VALUES ('legacy-pin', 'legacy-run', 'opening', 'tenant-a',
+                    '2026-01-01T00:00:00+00:00', '{"submitted_by":"old-submit-label"}')
+            """))
+            connection.execute(text("""
+                INSERT INTO extraction_outcome_evidence_reviews
+                    (id, evidence_pin_id, run_id, opening_sample_id, tenant_id, created_at, payload)
+                VALUES ('legacy-pin-review', 'legacy-pin', 'legacy-run', 'opening', 'tenant-a',
+                    '2026-01-02T00:00:00+00:00', '{"reviewer_id":"old-review-label"}')
+            """))
+        command.upgrade(_config(engine), "head")
+        with engine.connect() as connection:
+            assert connection.scalar(text(
+                "SELECT submitted_by_actor FROM extraction_outcome_evidence_pins WHERE id='legacy-pin'"
+            )) is None
+            assert connection.scalar(text(
+                "SELECT reviewed_by_actor FROM extraction_outcome_evidence_reviews WHERE id='legacy-pin-review'"
+            )) is None
+        upgrade_database(engine)
+    finally:
+        engine.dispose()
+
+
 def test_configured_agent_job_slots_are_provisioned_idempotently(tmp_path, monkeypatch):
     from app.config import settings
 
