@@ -23,5 +23,5 @@ Atlas changes remain reviewable proposals that operators can trace from source e
 - Tampering with creator attribution fails the outbox integrity check; ORM updates and deletes remain blocked.
 - A pre-migration proposal upgrades with `created_by=NULL`; fresh and existing baseline migration tests pass.
 - The detached-worktree publisher accepts the new tenant/actor envelope and validates its digest.
-- Watchlist, publisher, review-ledger, and migration suites pass locally (31 passed).
-- Hosted backend/Studio, PostgreSQL recovery, and Playwright validation are pending.
+- Watchlist, publisher, review-ledger, migration, and North Star integration suites pass locally (32 passed).
+- Hosted backend/Studio, PostgreSQL recovery, and Playwright pass on `385dc00`.
