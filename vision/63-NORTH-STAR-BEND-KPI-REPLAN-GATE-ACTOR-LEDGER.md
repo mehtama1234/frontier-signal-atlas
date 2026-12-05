@@ -23,8 +23,13 @@ The reopened KPI path already stored its Fabric Plan Meaning Review, simulation 
 - New gate records persist mapped identity; API and KPI listing expose it separately.
 - Same-reviewer replay is idempotent only when mapped actor and contract reviewer agree; unknown historical actor state fails closed for downstream authorization.
 - Contract rows remain append-only and tenant-scoped; simulation evidence remains simulated and measurements remain local and unattested.
-- Focused and full backend/experiment validation plus hosted Studio/backend, PostgreSQL migration/recovery, frontend build, and Playwright must pass before marking this bend hosted-green.
+- Focused migration/KPI suites pass (20 passed); the full backend and frozen experiment suite passes (191 passed, 12 skipped).
+- Hosted workflow `47580588459` passed Studio/backend and frozen experiment, published-measurement re-grade, frontend production build, PostgreSQL 16 migration/restart recovery, and full-stack Playwright E2E.
 
 ## Limits
 
 Mapped principal IDs come from the configured credential map. They identify the configured application principal, not a natural person or an external identity-provider assertion. Hardware, provider, and live KPI evidence remain unverified.
+
+## Hosted validation
+
+Implementation commit `dde73bb` passed hosted workflow `47580588459` on the cumulative draft PR #38. The long-term platform goal remains active; this bend closes only one actor-attribution gap.
