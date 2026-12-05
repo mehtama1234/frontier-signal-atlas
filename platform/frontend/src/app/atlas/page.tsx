@@ -137,6 +137,9 @@ function MeaningReviewPanel({
   const [disproofVerified, setDisproofVerified] = useState(false);
   const [busy, setBusy] = useState(false);
   const [lastReview, setLastReview] = useState<MeaningReview | null>(null);
+  const [proposalBusy, setProposalBusy] = useState(false);
+  const [reviewProposal, setReviewProposal] = useState<Record<string, unknown> | null>(null);
+  const [proposalDownload, setProposalDownload] = useState("");
 
   const detail =
     detailOverride && detailOverride.id === activeId
@@ -216,6 +219,8 @@ function MeaningReviewPanel({
               disproof_verified: disproofVerified,
             });
             setLastReview(saved);
+            setReviewProposal(null);
+            setProposalDownload("");
             const refreshed = await request<Detail>(
               "/atlas/themes/" + encodeURIComponent(activeId),
             );
@@ -287,6 +292,56 @@ function MeaningReviewPanel({
           )}
         </div>
       </form>
+      {lastReview && (
+        <section aria-label="Meaning Review publication proposal">
+          <p>
+            Freeze the reviewed ledger at the current Git base and download a
+            deterministic proposal. It is validated in a disposable worktree;
+            publication opens a draft PR and never merges it.
+          </p>
+          <button
+            type="button"
+            disabled={proposalBusy}
+            onClick={async () => {
+              setProposalBusy(true);
+              onError("");
+              try {
+                const proposal = await request<Record<string, unknown>>(
+                  "/atlas/reviews/proposals",
+                  "POST",
+                  {},
+                );
+                setReviewProposal(proposal);
+                setProposalDownload(
+                  "data:application/json;charset=utf-8," +
+                    encodeURIComponent(JSON.stringify(proposal, null, 2)),
+                );
+              } catch (e) {
+                onError(e instanceof Error ? e.message : "Proposal creation failed");
+              } finally {
+                setProposalBusy(false);
+              }
+            }}
+          >
+            {proposalBusy ? "Freezing proposal…" : "Prepare reviewed ledger PR"}
+          </button>
+          {reviewProposal && proposalDownload && (
+            <p aria-live="polite">
+              Frozen proposal <code>{String(reviewProposal.id)}</code> at base{" "}
+              <code>{String(reviewProposal.base_revision)}</code>.{" "}
+              <a
+                href={proposalDownload}
+                download={`review-ledger-proposal-${String(reviewProposal.id)}.json`}
+              >
+                Download proposal JSON
+              </a>
+              {" "}validate it locally with <code>python3 scripts/publish_review_ledger_proposal.py proposal.json</code>.
+              To open a draft PR when GitHub access is configured, add{" "}
+              <code>--publish --draft</code>.
+            </p>
+          )}
+        </section>
+      )}
     </section>
   );
 }
@@ -541,8 +596,9 @@ export default function Atlas() {
                 >
                   Download proposal JSON
                 </a>
-                {" "}then run <code>python3 scripts/publish_review_ledger_proposal.py proposal.json --publish</code>.
-                The script opens or reuses a PR and never merges it.
+                {" "}validate locally with <code>python3 scripts/publish_review_ledger_proposal.py proposal.json</code>.
+                Add <code>--publish --draft</code> to open or reuse a PR when GitHub access is configured;
+                the script never merges it.
               </p>
             )}
           </section>

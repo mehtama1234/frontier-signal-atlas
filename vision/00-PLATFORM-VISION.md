@@ -2,6 +2,8 @@
 
 > **Shared end-to-end platform north star:** [The Closed-Loop AI Systems Operating Platform](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/vision/platform-north-star.md). That document is the umbrella vision across AtlasOS, FabricOS/RooflineOS, and AgentOS: mission contracts, evidence-grounded planning, verified execution, measured outcomes, and reviewed learning. This repository owns AtlasOS evidence and decision workflows; it does not own Fabric deployment controls or AgentOS runtime authority. Atlas's implementation sequence and acceptance gates are in the [End-to-End Roadmap](06-NORTH-STAR-END-TO-END-ROADMAP.md).
 
+> **Persistent execution charter:** [Reach the Signal Atlas Platform End State](14-PERSISTENT-PLATFORM-END-STATE.md). This long-horizon program stays active across successive bends until the local-first closed loop and operator-ready software gates are complete; individual features and draft PRs are milestones, not the end state.
+
 > **Core Thesis:** The platform uses six recurring physical, information, feedback, sample-support, boundary, and incentive limits as a disciplined analysis framework. They help explain why a proposed system succeeds or fails; they are not asserted to exhaust every possible cause. The platform connects three cooperating North Star products through versioned evidence, mission, plan, experiment, and decision records.
 
 ---

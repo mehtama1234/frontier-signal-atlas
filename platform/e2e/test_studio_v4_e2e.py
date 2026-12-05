@@ -8,6 +8,7 @@ Chromium via Playwright across all 6 surfaces, and tears down cleanly.
 
 from __future__ import annotations
 
+import json
 import os
 import signal
 import subprocess
@@ -193,6 +194,51 @@ def test_atlas_watchlist(page: Page) -> None:
     print("-> [4/6] Testing /atlas (AtlasOS)...")
     page.goto(f"{FRONTEND_URL}/atlas", wait_until="networkidle")
     page.get_by_role("heading", name="Evidence radar").wait_for()
+
+    # Complete the review-to-Git-proposal path from the human review screen.
+    page.get_by_role("heading", name="Meaning Review").wait_for()
+    page.get_by_label("Reviewer", exact=True).fill("atlas-e2e-reviewer")
+    page.get_by_label("Rationale").fill("E2E review-to-proposal check")
+    with page.expect_response(
+        lambda r: "/api/v1/atlas/reviews" in r.url and r.request.method == "POST"
+    ) as review_resp:
+        page.get_by_role("button", name="Submit meaning review").click()
+    assert review_resp.value.status == 200, f"Meaning Review returned {review_resp.value.status}"
+    proposal_button = page.get_by_role("button", name="Prepare reviewed ledger PR")
+    proposal_button.wait_for(state="visible")
+    with page.expect_response(
+        lambda r: "/api/v1/atlas/reviews/proposals" in r.url and r.request.method == "POST"
+    ) as proposal_resp:
+        proposal_button.click()
+    assert proposal_resp.value.status == 200, f"review proposal returned {proposal_resp.value.status}"
+    download_link = page.get_by_role("link", name="Download proposal JSON")
+    download_link.wait_for(state="visible")
+    with page.expect_download() as download_info:
+        download_link.click()
+    proposal_path = download_info.value.path()
+    assert proposal_path is not None
+    proposal = json.loads(Path(proposal_path).read_text(encoding="utf-8"))
+    assert proposal["status"] == "queued_for_local_pr"
+    assert proposal["payload"]["entries"]
+    assert proposal["payload"]["entries"][-1]["reviewer_note"] == "E2E review-to-proposal check"
+    preview = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "publish_review_ledger_proposal.py"),
+            proposal_path,
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert preview.returncode == 0, f"local proposal validation failed: {preview.stderr[-2000:]}"
+    result_start = preview.stdout.rfind('{\n  "proposal_id"')
+    assert result_start >= 0, f"publisher omitted its result JSON: {preview.stdout[-2000:]}"
+    preview_result = json.loads(preview.stdout[result_start:])
+    assert preview_result["proposal_id"] == proposal["id"]
+    assert preview_result["changed_paths"]
+    print("   PASS: /atlas froze, downloaded, and locally validated the reviewed ledger proposal")
 
     watchlist_tab = page.get_by_role("button", name="2027 watchlist")
     watchlist_tab.click()
