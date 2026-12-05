@@ -1,4 +1,5 @@
 import ast
+import importlib.util
 import json
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -465,10 +466,20 @@ def produce(
                 prior["source"]
                 + "\ndef test_contract():\n    for x,y in "
                 + repr(prior["examples"])
-                + ":\n        assert clamp(x) == y\n\nif __name__ == '__main__':\n    test_contract()\n"
+                + ":\n        assert clamp(x) == y\n"
+            )
+            pytest_spec = importlib.util.find_spec("pytest")
+            if pytest_spec is None or pytest_spec.origin is None:
+                raise ValueError("pytest is required for the isolated verifier")
+            pytest_site_packages = str(Path(pytest_spec.origin).parents[1])
+            runner = (
+                "import sys; "
+                f"sys.path.insert(0, {pytest_site_packages!r}); "
+                "import pytest; "
+                f"raise SystemExit(pytest.main(['-q', {str(test)!r}]))"
             )
             proc = subprocess.run(
-                [sys.executable, "-I", str(test)],
+                [sys.executable, "-I", "-c", runner],
                 cwd=tmp,
                 capture_output=True,
                 timeout=120,
