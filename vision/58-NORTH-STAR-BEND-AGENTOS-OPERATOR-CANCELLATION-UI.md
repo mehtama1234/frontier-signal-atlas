@@ -41,4 +41,6 @@ Validation: the full backend suite passes (179 passed, 12 PostgreSQL-only
 skipped); the frontend production build passes; and the six-surface browser E2E
 passes with zero console, page, or HTTP errors. Its local OpenAI-compatible stub
 held an in-flight request while the browser requested cancellation, then the
-screen showed the actor and `aborted` result. Hosted CI validation is pending.
+screen showed the actor and `aborted` result. Hosted workflow 47572450963 passed
+Studio/backend and frontend build, PostgreSQL migration/restart recovery, and
+Playwright E2E.
