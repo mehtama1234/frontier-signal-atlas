@@ -1,5 +1,6 @@
 "use client";
-import { useData } from "../../lib/api";
+import { useState } from "react";
+import { useData, request } from "../../lib/api";
 
 type Summary = {
   as_of: string;
@@ -40,6 +41,33 @@ type Summary = {
   limits: string[];
 };
 
+type LocalKpiRule = {
+  id: string;
+  authored_by: string;
+  review_status: string;
+  rule_sha256: string;
+  rule: { name: string; target_max_ms: number; breach_above_ms: number; rationale: string };
+  review: { reviewer: string; rationale: string; decision: string } | null;
+};
+type LocalKpiOutcome = {
+  id: string;
+  state: string;
+  value: number;
+  unit: string;
+  follow_up_state: string;
+  review_status: string;
+  benchmark_id: string;
+  outcome_sha256: string;
+  review: { reviewer: string; rationale: string; decision: string } | null;
+};
+type LocalKpiState = {
+  metric_scope: string;
+  rules: LocalKpiRule[];
+  benchmarks: { id: string; run_id: string; selected_candidate_id: string; median_ms: number }[];
+  outcomes: LocalKpiOutcome[];
+  evidence_limits: string[];
+};
+
 function number(value: number | null | undefined) {
   return value == null ? "—" : new Intl.NumberFormat().format(value);
 }
@@ -54,9 +82,26 @@ function age(seconds: number | null) {
 
 export default function Operations() {
   const { data, error } = useData<Summary>("/operations/summary");
+  const [localKpiVersion, setLocalKpiVersion] = useState(0);
+  const localKpiPath = `/operations/local-kpis?revision=${localKpiVersion}`;
+  const localKpi = useData<LocalKpiState>(localKpiPath);
+  const [localKpiError, setLocalKpiError] = useState("");
+  const [localKpiBusy, setLocalKpiBusy] = useState(false);
   const jobs = data?.agent_jobs;
   const publication = data?.publication;
   const evidence = data?.evidence;
+  async function runLocalKpiAction(path: string, method: string, body: unknown) {
+    setLocalKpiBusy(true);
+    setLocalKpiError("");
+    try {
+      await request(path, method, body);
+      setLocalKpiVersion((version) => version + 1);
+    } catch (error) {
+      setLocalKpiError(String(error));
+    } finally {
+      setLocalKpiBusy(false);
+    }
+  }
   return (
     <>
       <div className="eyebrow">Platform operations</div>
@@ -135,6 +180,96 @@ export default function Operations() {
               Latest observation or run: {evidence!.latest_observation_or_run_at ? new Date(evidence!.latest_observation_or_run_at).toLocaleString() : "none"}
               {" · "}Latest publication event: {evidence!.latest_publication_event_at ? new Date(evidence!.latest_publication_event_at).toLocaleString() : "none"}
             </p>
+          </section>
+          <section className="panel" style={{ marginTop: "1rem" }}>
+            <h2>Tenant local KPI rules and outcomes</h2>
+            <p className="muted">Review a rule that maps measured Fabric plan-calculation latency to local operational thresholds. It cannot change public Atlas watchlist status.</p>
+            {localKpiError && <p className="error">Local KPI action failed: {localKpiError}</p>}
+            {localKpi.error && <p className="error">Local KPI records unavailable: {localKpi.error}</p>}
+            {!localKpi.data && !localKpi.error && <p className="muted">Loading tenant local KPI records…</p>}
+            {localKpi.data && (
+              <>
+                <p className="tag">{localKpi.data.metric_scope}</p>
+                <form onSubmit={(event) => {
+                  event.preventDefault();
+                  const form = new FormData(event.currentTarget);
+                  void runLocalKpiAction("/operations/local-kpis/rules", "POST", {
+                    name: form.get("local_kpi_name"),
+                    target_max_ms: Number(form.get("local_kpi_target")),
+                    breach_above_ms: Number(form.get("local_kpi_breach")),
+                    rationale: form.get("local_kpi_rationale"),
+                  });
+                  event.currentTarget.reset();
+                }}>
+                  <fieldset disabled={localKpiBusy}>
+                    <legend>Propose a plan-latency KPI rule</legend>
+                    <label>Rule name <input name="local_kpi_name" required minLength={3} maxLength={120} /></label>
+                    <label>On-track median ceiling (ms) <input name="local_kpi_target" type="number" min="0.000001" max="100000" step="any" required /></label>
+                    <label>Breach above (ms) <input name="local_kpi_breach" type="number" min="0.000002" max="100000" step="any" required /></label>
+                    <label>Why this threshold fits the local planning operation <textarea name="local_kpi_rationale" required minLength={10} maxLength={2000} /></label>
+                    <button className="action" type="submit">Save rule for independent review</button>
+                  </fieldset>
+                </form>
+                <h3>Rules</h3>
+                {localKpi.data.rules.length === 0 && <p className="muted">No local KPI rules yet.</p>}
+                {localKpi.data.rules.map((rule) => (
+                  <article className="card" key={rule.id} style={{ marginTop: ".7rem" }}>
+                    <strong>{rule.rule.name}</strong>
+                    <p>On track ≤ {number(rule.rule.target_max_ms)} ms · breach &gt; {number(rule.rule.breach_above_ms)} ms · {rule.review_status}</p>
+                    <p className="muted">Authored by {rule.authored_by} · rule {rule.rule_sha256.slice(0, 16)}…</p>
+                    {!rule.review && (
+                      <div className="row">
+                        <button className="action" disabled={localKpiBusy} onClick={() => void runLocalKpiAction(`/operations/local-kpis/rules/${encodeURIComponent(rule.id)}/reviews`, "POST", { decision: "accept", rationale: "The thresholds are suitable for this local planner-latency metric." })}>Accept mapping</button>
+                        <button disabled={localKpiBusy} onClick={() => void runLocalKpiAction(`/operations/local-kpis/rules/${encodeURIComponent(rule.id)}/reviews`, "POST", { decision: "reject", rationale: "The thresholds need a different operational rationale." })}>Reject mapping</button>
+                      </div>
+                    )}
+                    {rule.review && <p>Reviewed by {rule.review.reviewer} · {rule.review.decision} · {rule.review.rationale}</p>}
+                    {rule.review?.decision === "accept" && localKpi.data && localKpi.data.benchmarks.length > 0 && (
+                      <form onSubmit={(event) => {
+                        event.preventDefault();
+                        const form = new FormData(event.currentTarget);
+                        void runLocalKpiAction(`/operations/local-kpis/rules/${encodeURIComponent(rule.id)}/evaluate`, "POST", {
+                          benchmark_id: form.get("benchmark_id"), request_key: crypto.randomUUID(),
+                        });
+                      }}>
+                        <fieldset disabled={localKpiBusy}>
+                          <label>Verified local benchmark <select name="benchmark_id" required>
+                            {localKpi.data.benchmarks.map((benchmark) => <option key={benchmark.id} value={benchmark.id}>{benchmark.id} · median {benchmark.median_ms.toFixed(3)} ms · {benchmark.selected_candidate_id}</option>)}
+                          </select></label>
+                          <button className="action" type="submit">Evaluate local KPI</button>
+                        </fieldset>
+                      </form>
+                    )}
+                  </article>
+                ))}
+                <h3>Durable evaluation outcomes</h3>
+                {localKpi.data.outcomes.length === 0 && <p className="muted">No local KPI outcomes yet.</p>}
+                {localKpi.data.outcomes.map((outcome) => (
+                  <article className="card" key={outcome.id} style={{ marginTop: ".7rem" }}>
+                    <strong>{outcome.state.replaceAll("_", " ")} · {outcome.value.toFixed(3)} {outcome.unit}</strong>
+                    <p>Review · {outcome.review_status} · follow-up · {outcome.follow_up_state}</p>
+                    <p className="muted">Benchmark {outcome.benchmark_id} · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
+                    {!outcome.review && (
+                      <form onSubmit={(event) => {
+                        event.preventDefault();
+                        const form = new FormData(event.currentTarget);
+                        void runLocalKpiAction(`/operations/local-kpis/outcomes/${encodeURIComponent(outcome.id)}/reviews`, "POST", {
+                          decision: form.get("outcome_decision"), rationale: form.get("outcome_rationale"),
+                        });
+                      }}>
+                        <fieldset disabled={localKpiBusy}>
+                          <label>Outcome review <select name="outcome_decision"><option value="accept_for_internal_followup">Accept for internal follow-up</option><option value="request_revision">Request revision</option><option value="reject">Reject</option></select></label>
+                          <label>Rationale <textarea name="outcome_rationale" required minLength={10} maxLength={2000} defaultValue="The local benchmark digest and threshold result are suitable for internal follow-up." /></label>
+                          <button className="action" type="submit">Record independent outcome review</button>
+                        </fieldset>
+                      </form>
+                    )}
+                    {outcome.review && <p>Reviewed by {outcome.review.reviewer} · {outcome.review.decision} · {outcome.review.rationale}</p>}
+                  </article>
+                ))}
+                <ul>{localKpi.data.evidence_limits.map((limit) => <li key={limit}>{limit}</li>)}</ul>
+              </>
+            )}
           </section>
           <section className="panel" style={{ marginTop: "1rem" }}>
             <h2>How to read this snapshot</h2>

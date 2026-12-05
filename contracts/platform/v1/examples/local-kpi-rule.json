@@ -1,0 +1,24 @@
+{
+  "contract_type": "LocalKpiRule",
+  "contract_version": "1.7.0",
+  "id": "local-kpi-rule:example",
+  "created_at": "2026-12-05T00:00:00Z",
+  "producer": {
+    "system": "signal_desk",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "example"
+  },
+  "tenant_id": "legacy",
+  "policy_id": "local-fabric-plan-latency-v1",
+  "name": "Fabric planner latency",
+  "metric": "plan_evaluation_latency",
+  "scope": "fabric_plan_candidate_enumeration",
+  "unit": "ms",
+  "direction": "lower_is_better",
+  "target_max_ms": 5.0,
+  "breach_above_ms": 20.0,
+  "rationale": "Keep local plan calculations within the selected internal operations budget.",
+  "authored_by": "operations-author",
+  "claims_allowed": false
+}

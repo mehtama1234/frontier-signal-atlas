@@ -20,7 +20,7 @@ def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> Non
     fixtures = sorted((CONTRACTS / "examples").glob("*.json"))
     documents = [json.loads(path.read_text(encoding="utf-8")) for path in fixtures]
     assert {document["contract_type"] for document in documents} == {
-        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun"
+        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation"
     }
     for document in documents:
         VALIDATOR.validate(document)
@@ -91,6 +91,23 @@ def test_local_benchmark_is_bounded_and_cannot_be_misreported_as_model_or_hardwa
     ):
         invalid = copy.deepcopy(benchmark)
         mutate(invalid)
+        with pytest.raises(ValidationError):
+            VALIDATOR.validate(invalid)
+
+
+def test_local_kpi_rule_and_evaluation_stay_private_and_non_promoting() -> None:
+    rule = json.loads((CONTRACTS / "examples" / "local-kpi-rule.json").read_text())
+    outcome = json.loads((CONTRACTS / "examples" / "local-kpi-evaluation.json").read_text())
+    VALIDATOR.validate(rule)
+    VALIDATOR.validate(outcome)
+    for field, value in (("claims_allowed", True), ("metric", "tokens_per_sec"), ("scope", "model_inference")):
+        invalid = copy.deepcopy(rule)
+        invalid[field] = value
+        with pytest.raises(ValidationError):
+            VALIDATOR.validate(invalid)
+    for field, value in (("claims_allowed", True), ("hardware_evidence", "verified"), ("model_kpi_evidence", "measured"), ("execution_authorized", True), ("follow_up_state", "auto_replan")):
+        invalid = copy.deepcopy(outcome)
+        invalid[field] = value
         with pytest.raises(ValidationError):
             VALIDATOR.validate(invalid)
 

@@ -534,6 +534,38 @@ def test_agents(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_text("not model performance, hardware evidence, or a live KPI", exact=False).wait_for()
     print("   PASS: /agents rejects self-approval and records a second-person simulation plus bounded local benchmark")
 
+    def authenticated_json(method: str, path: str, token: str, body: dict | None = None) -> dict:
+        request = urllib.request.Request(
+            f"{BACKEND_URL}/api/v1{path}",
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={"Authorization": f"Bearer {token}", **({"Content-Type": "application/json"} if body is not None else {})},
+            method=method,
+        )
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return json.loads(response.read())
+
+    detail = authenticated_json("GET", f"/departments/runs/{plan_run_id}", PLAN_REVIEWER_TOKEN)
+    local_benchmark = next(item["contract"] for item in detail["platform_contracts"] if item["contract_type"] == "LocalBenchmarkRun")
+    kpi_rule = authenticated_json("POST", "/operations/local-kpis/rules", PLAN_AUTHOR_TOKEN, {
+        "name": "Local planner latency E2E",
+        "target_max_ms": 0.00000001,
+        "breach_above_ms": 0.00000002,
+        "rationale": "Exercise a private local operational threshold with the deterministic browser fixture.",
+    })
+    authenticated_json("POST", f"/operations/local-kpis/rules/{kpi_rule['id']}/reviews", PLAN_REVIEWER_TOKEN, {
+        "decision": "accept",
+        "rationale": "The local planner metric and the private thresholds are explicit and bounded.",
+    })
+    local_outcome = authenticated_json("POST", f"/operations/local-kpis/rules/{kpi_rule['id']}/evaluate", PLAN_REVIEWER_TOKEN, {
+        "benchmark_id": local_benchmark["id"], "request_key": "studio-local-kpi-e2e",
+    })
+    assert local_outcome["state"] == "breach"
+    authenticated_json("POST", f"/operations/local-kpis/outcomes/{local_outcome['id']}/reviews", PLAN_AUTHOR_TOKEN, {
+        "decision": "accept_for_internal_followup",
+        "rationale": "The pinned benchmark and local threshold result are suitable for internal follow-up.",
+    })
+    print("   PASS: an independent mapping review turns the measured planner timing into a tenant-local reviewed KPI outcome")
+
 
 def test_operations(page: Page) -> None:
     print("-> [6/6] Testing /operations (tenant-scoped operations)...")
@@ -543,6 +575,10 @@ def test_operations(page: Page) -> None:
     page.get_by_role("heading", name="AgentOS work queue").wait_for()
     page.get_by_role("heading", name="Publication flow").wait_for()
     page.get_by_role("heading", name="Evidence freshness and links").wait_for()
+    page.get_by_role("heading", name="Tenant local KPI rules and outcomes").wait_for()
+    page.get_by_text("Local planner latency E2E", exact=True).wait_for()
+    page.get_by_text("breach ·", exact=False).wait_for()
+    page.locator("p").filter(has_text="Review · accept_for_internal_followup").wait_for()
     body_text = page.locator("body").inner_text()
     assert "not service-level guarantees" in body_text
     print("   PASS: /operations rendered scoped queue, publication, and evidence panels")
