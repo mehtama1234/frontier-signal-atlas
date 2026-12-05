@@ -95,6 +95,11 @@ def test_decision_runs_and_outcomes_are_tenant_scoped(client, monkeypatch):
     assert client.get(path, headers=header_b).status_code == 404
     assert client.get(path + "/outcomes", headers=header_b).status_code == 404
     assert client.post(path + "/review", json={**SIGN, "action": "hold"}, headers=header_b).status_code == 404
+    assert client.get(path + "/review-receipt", headers=header_b).status_code == 404
+    assert client.post(path + "/cost-preview", json={
+        "session_id": "other-tenant-session", "rate_source": "fixture",
+    }, headers=header_b).status_code == 404
+    assert client.post(path + "/blind", json={"reviewer": "tenant-b"}, headers=header_b).status_code == 404
     assert client.post(
         "/api/v1/departments/runs",
         json={"blueprint_id": "research-paper-to-mml", "decision_run_id": run["id"]},
