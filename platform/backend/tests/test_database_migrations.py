@@ -6,7 +6,7 @@ from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import sessionmaker
 
 from app.db.migrations import MIGRATED_TABLES, NEW_TABLES, _config, stamp_existing_baseline, upgrade_database
-from app.db.models import AgentJobCoordinatorRecord, AgentRunJobRecord, AgentSchedulerStateRecord, AgentTenantJobCoordinatorRecord, Base, DepartmentRun
+from app.db.models import AgentJobCoordinatorRecord, AgentRunEventRecord, AgentRunJobRecord, AgentSchedulerStateRecord, AgentTenantJobCoordinatorRecord, Base, DepartmentRun
 from app.services.agent_jobs import ensure_agent_job_coordinator_slots
 
 
@@ -49,6 +49,66 @@ def test_existing_baseline_is_verified_stamped_and_upgraded_without_losing_rows(
         assert inspect(engine).has_table("agent_job_coordinator")
         with engine.connect() as connection:
             assert connection.scalar(text("SELECT title FROM repo_sources WHERE id = 'kept'")) == "Kept row"
+    finally:
+        engine.dispose()
+
+
+def test_agent_run_event_ledger_is_append_only_and_rejects_tampered_history(tmp_path):
+    engine = _engine(tmp_path / "agent-run-ledger.db")
+    upgrade_database(engine)
+    Session = sessionmaker(bind=engine)
+    try:
+        with Session.begin() as db:
+            run = DepartmentRun(id="run-ledger", tenant_id="tenant-ledger", created_by="operator",
+                                name="ledger", blueprint_id="demo", status="queued",
+                                events=[{"event_type": "created"}])
+            db.add(run)
+        with Session.begin() as db:
+            run = db.get(DepartmentRun, "run-ledger")
+            run.events = [*run.events, {"event_type": "started"}]
+        with Session() as db:
+            rows = db.query(AgentRunEventRecord).filter_by(run_id="run-ledger").order_by(AgentRunEventRecord.sequence).all()
+            assert [row.sequence for row in rows] == [0, 1]
+            assert [row.event_json for row in rows] == [{"event_type": "created"}, {"event_type": "started"}]
+            with pytest.raises(ValueError, match="append-only"):
+                rows[0].event_json = {"event_type": "rewritten"}
+                db.flush()
+            db.rollback()
+        with Session() as db:
+            run = db.get(DepartmentRun, "run-ledger")
+            run.tenant_id = "different-tenant"
+            with pytest.raises(ValueError, match="tenant ownership is immutable"):
+                db.flush()
+            db.rollback()
+        with engine.begin() as connection:
+            connection.execute(text("UPDATE agent_run_events SET event_json = '{\"event_type\":\"forged\"}' WHERE run_id = 'run-ledger' AND sequence = 0"))
+        with Session.begin() as db:
+            run = db.get(DepartmentRun, "run-ledger")
+            run.events = [*run.events, {"event_type": "must_fail"}]
+            with pytest.raises(ValueError, match="verification failed"):
+                db.flush()
+    finally:
+        engine.dispose()
+
+
+def test_agent_run_event_migration_backfills_legacy_timeline_in_order(tmp_path):
+    engine = _engine(tmp_path / "legacy-agent-run-ledger.db")
+    try:
+        command.upgrade(_config(engine), "0035_platform_contract_actor")
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO department_runs (id, tenant_id, created_by, name, blueprint_id, status,
+                    total_tokens_used, tokens_saved_by_routing, created_at, events)
+                VALUES ('legacy-ledger-run', 'legacy-tenant', NULL, 'legacy', 'demo', 'completed', 0, 0,
+                    '2026-01-01T00:00:00+00:00', '[{"event_type":"queued"},{"event_type":"completed"}]')
+            """))
+        command.upgrade(_config(engine), "head")
+        with engine.connect() as connection:
+            rows = connection.execute(text("SELECT tenant_id, sequence, event_json FROM agent_run_events WHERE run_id='legacy-ledger-run' ORDER BY sequence")).all()
+            assert [(row.tenant_id, row.sequence) for row in rows] == [("legacy-tenant", 0), ("legacy-tenant", 1)]
+            assert [json.loads(row.event_json) if isinstance(row.event_json, str) else row.event_json for row in rows] == [
+                {"event_type": "queued"}, {"event_type": "completed"}
+            ]
     finally:
         engine.dispose()
 

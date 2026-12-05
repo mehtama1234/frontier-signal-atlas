@@ -17,6 +17,7 @@ from ..db.models import (
     AgentRunJobRecord,
     AgentSchedulerStateRecord,
     DepartmentRun,
+    verified_agent_run_events,
     ProviderCallAttemptRecord,
     WorkNodeRecord,
 )
@@ -649,8 +650,10 @@ def compare_replay_runs(source_run_id: str, replay_run_id: str, input_sha256: st
             raise ValueError("replay comparison source or replay run is missing")
         if source_run.tenant_id != replay_run.tenant_id:
             raise ValueError("replay comparison source and replay run belong to different tenants")
+        source_events = verified_agent_run_events(db, source_run)
+        replay_events = verified_agent_run_events(db, replay_run)
         existing = next((
-            event for event in (replay_run.events or [])
+            event for event in replay_events
             if event.get("event_type") == "replay_comparison"
             and event.get("source_run_id") == source_run_id
             and event.get("input_sha256") == input_sha256
@@ -682,8 +685,8 @@ def compare_replay_runs(source_run_id: str, replay_run_id: str, input_sha256: st
                 "outputs_match": source_digest == replay_digest,
                 "gate_status_matches": bool(source_node and replay_node and source_node.status == replay_node.status),
             })
-        source_budget = next((e.get("budget", {}) for e in (source_run.events or []) if e.get("event_type") == "budget_configured"), {})
-        replay_budget = next((e.get("budget", {}) for e in (replay_run.events or []) if e.get("event_type") == "budget_configured"), {})
+        source_budget = next((e.get("budget", {}) for e in source_events if e.get("event_type") == "budget_configured"), {})
+        replay_budget = next((e.get("budget", {}) for e in replay_events if e.get("event_type") == "budget_configured"), {})
         source_job = db.get(AgentRunJobRecord, source_run_id)
         replay_job = db.get(AgentRunJobRecord, replay_run_id)
         now = time.time()
@@ -696,7 +699,6 @@ def compare_replay_runs(source_run_id: str, replay_run_id: str, input_sha256: st
                 elapsed += max(0.0, now - job.active_started_at)
             return round(elapsed, 6)
 
-        source_events, replay_events = source_run.events or [], replay_run.events or []
         replay_run.events = [*(replay_run.events or []), {
             "event_type": "replay_comparison",
             "source_run_id": source_run_id,

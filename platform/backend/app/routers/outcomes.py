@@ -10,7 +10,7 @@ from sqlalchemy import JSON, ForeignKey, ForeignKeyConstraint, Index, String, ev
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ..db.models import DepartmentRun, WatchlistObservationRecord
+from ..db.models import DepartmentRun, WatchlistObservationRecord, verified_agent_run_events
 from ..db.session import Base, session
 from ..services.outcome_provenance import agent_verifier_origin_snapshot
 from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer, require_atlas_capability
@@ -243,7 +243,13 @@ def _resolve_origin(db, run: DecisionRun, origin: OutcomeOrigin | None, tenant_i
         agent_run = db.get(DepartmentRun, agent_run_id)
         if agent_run is not None and agent_run.tenant_id != tenant_id:
             agent_run = None
-        agent_events = agent_run.events or [] if agent_run is not None else []
+        if agent_run is not None:
+            try:
+                agent_events = verified_agent_run_events(db, agent_run)
+            except ValueError as exc:
+                raise HTTPException(409, "AgentOS verifier event history failed integrity verification") from exc
+        else:
+            agent_events = []
         alert = next(
             (
                 event

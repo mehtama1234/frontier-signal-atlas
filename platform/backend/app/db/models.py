@@ -1,4 +1,7 @@
 from datetime import datetime, timezone
+import hashlib
+import json
+import uuid
 
 from sqlalchemy import JSON, Float, ForeignKey, LargeBinary, Text, UniqueConstraint, event, inspect as sa_inspect
 from sqlalchemy.orm import Mapped, mapped_column
@@ -186,6 +189,103 @@ class DepartmentRun(Base):
         default=lambda: datetime.now(timezone.utc)
     )
     events: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class AgentRunEventRecord(Base):
+    """Tenant-bound immutable event in a DepartmentRun's durable timeline."""
+    __tablename__ = "agent_run_events"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    run_id: Mapped[str] = mapped_column(index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    sequence: Mapped[int]
+    event_json: Mapped[dict] = mapped_column(JSON)
+    previous_sha256: Mapped[str]
+    event_sha256: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+    __table_args__ = (UniqueConstraint("run_id", "sequence"),)
+
+
+def _agent_event_digest(run_id: str, tenant_id: str, sequence: int, event_json: dict, previous: str) -> str:
+    payload = json.dumps({"run_id": run_id, "tenant_id": tenant_id, "sequence": sequence,
+                          "event": event_json, "previous_sha256": previous},
+                         sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _append_agent_run_events(connection, run_id: str, tenant_id: str, events: list, start: int, previous: str) -> None:
+    if not events:
+        return
+    from sqlalchemy import insert
+    rows = []
+    for sequence, item in enumerate(events, start=start):
+        if not isinstance(item, dict):
+            raise ValueError("AgentOS run events must be JSON objects")
+        digest = _agent_event_digest(run_id, tenant_id, sequence, item, previous)
+        rows.append({"id": str(uuid.uuid4()), "run_id": run_id, "tenant_id": tenant_id,
+                     "sequence": sequence, "event_json": item, "previous_sha256": previous,
+                     "event_sha256": digest, "created_at": datetime.now(timezone.utc)})
+        previous = digest
+    connection.execute(insert(AgentRunEventRecord.__table__), rows)
+
+
+def verified_agent_run_events(db, run: DepartmentRun) -> list[dict]:
+    """Return the ledger timeline only after sequence, tenant, hash-chain, and mirror checks."""
+    rows = db.query(AgentRunEventRecord).filter_by(run_id=run.id).order_by(AgentRunEventRecord.sequence).all()
+    previous = "0" * 64
+    events = []
+    for sequence, row in enumerate(rows):
+        digest = _agent_event_digest(run.id, run.tenant_id, sequence, row.event_json, previous)
+        if (row.sequence != sequence or row.tenant_id != run.tenant_id or row.previous_sha256 != previous
+                or row.event_sha256 != digest):
+            raise ValueError("AgentOS run event ledger verification failed")
+        previous = digest
+        events.append(row.event_json)
+    if events != (run.events or []):
+        raise ValueError("AgentOS run event ledger does not match the compatibility timeline")
+    return events
+
+
+@event.listens_for(DepartmentRun, "before_insert")
+def _ledger_initial_agent_run_events(_mapper, connection, target):
+    _append_agent_run_events(connection, target.id, target.tenant_id, target.events or [], 0, "0" * 64)
+
+
+@event.listens_for(DepartmentRun, "before_update")
+def _ledger_appended_agent_run_events(_mapper, connection, target):
+    state = sa_inspect(target)
+    if state.attrs.tenant_id.history.has_changes():
+        raise ValueError("AgentOS run tenant ownership is immutable")
+    history = state.attrs.events.history
+    if not history.has_changes():
+        return
+    old_events = history.deleted[0] if history.deleted else []
+    new_events = history.added[0] if history.added else target.events or []
+    if new_events[:len(old_events)] != old_events:
+        raise ValueError("AgentOS run events are append-only; existing history cannot be rewritten")
+    rows = connection.execute(
+        AgentRunEventRecord.__table__.select().where(AgentRunEventRecord.run_id == target.id)
+        .order_by(AgentRunEventRecord.sequence)
+    ).mappings().all()
+    if len(rows) != len(old_events):
+        raise ValueError("AgentOS run event ledger is incomplete; refusing event append")
+    previous = "0" * 64
+    for sequence, row in enumerate(rows):
+        expected = _agent_event_digest(target.id, target.tenant_id, sequence, row["event_json"], previous)
+        if row["sequence"] != sequence or row["tenant_id"] != target.tenant_id or row["previous_sha256"] != previous or row["event_sha256"] != expected or row["event_json"] != old_events[sequence]:
+            raise ValueError("AgentOS run event ledger verification failed; refusing event append")
+        previous = expected
+    _append_agent_run_events(connection, target.id, target.tenant_id,
+                              new_events[len(old_events):], len(old_events), previous)
+
+
+@event.listens_for(AgentRunEventRecord, "before_update")
+def _reject_agent_run_event_update(_mapper, _connection, _target):
+    raise ValueError("AgentOS run event ledger records are append-only")
+
+
+@event.listens_for(AgentRunEventRecord, "before_delete")
+def _reject_agent_run_event_delete(_mapper, _connection, _target):
+    raise ValueError("AgentOS run event ledger records are append-only")
 
 
 class AgentRunJobRecord(Base):

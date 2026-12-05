@@ -19,6 +19,7 @@ BASELINE_REVISION = "52064225bfd4"
 NEW_TABLES = {
     "provider_call_attempts", "provider_call_results", "agent_run_jobs", "agent_job_coordinator",
     "agent_scheduler_state",
+    "agent_run_events",
     "agent_tenant_job_coordinator",
     "github_workflow_deliveries",
     "watchlist_agent_run_links",
