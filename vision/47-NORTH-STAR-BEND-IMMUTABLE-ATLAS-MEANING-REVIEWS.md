@@ -22,4 +22,4 @@ Meaning Reviews gate whether Atlas claims can move into shared evidence and Watc
 - Accept followed by revise remains in the ledger, while the evidence bundle no longer authorizes the claim or references the superseded acceptance.
 - Existing review records retain their table shape and remain readable; no schema migration is required.
 - Meaning Review, review-ledger, North Star, Atlas seed/contract, and Watchlist focused suites pass locally (24 passed); migration suite passes (10 passed).
-- Hosted checks are pending.
+- Hosted backend/Studio, PostgreSQL recovery, and Playwright checks pass on `cefd454`.
