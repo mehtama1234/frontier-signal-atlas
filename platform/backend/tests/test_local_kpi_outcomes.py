@@ -466,6 +466,43 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert measurement_result["benchmark"]["benchmark"]["measured_iterations"] == 5
         assert measurement_result["benchmark"]["benchmark"]["measurement_class"] == "local_measured_unattested"
         assert measurement_result["benchmark"]["benchmark"]["model_kpi_evidence"] == "unknown"
+        assert measurement_result["measurement"]["benchmark_ref"] == measurement_result["benchmark"]["id"]
+        assert measurement_result["measurement"]["human_kpi_evaluation_required"] is True
+        with pytest.raises(HTTPException) as outcome_source_reused:
+            review_local_kpi_outcome(
+                evaluate_local_kpi_rule(rule["id"], LocalKpiEvaluateInput(
+                    benchmark_id=measurement_result["benchmark"]["id"], request_key="replan-measurement-kpi-eval"
+                ), reviewer="replan-kpi-evaluator", db=db)["id"],
+                LocalKpiOutcomeReviewInput(decision="accept_as_resolved", rationale="The fresh local planner result is below the accepted KPI threshold and closes this loop."),
+                reviewer="independent-measurement-reviewer", db=db,
+            )
+        assert outcome_source_reused.value.status_code == 403
+        replan_evaluation = evaluate_local_kpi_rule(rule["id"], LocalKpiEvaluateInput(
+            benchmark_id=measurement_result["benchmark"]["id"], request_key="replan-measurement-kpi-eval"
+        ), reviewer="replan-kpi-evaluator", db=db)
+        assert replan_evaluation["state"] == "on_track"
+        reviewed_replan_evaluation = review_local_kpi_outcome(replan_evaluation["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_as_resolved", rationale="The fresh local planner result is below the accepted KPI threshold and closes this loop."
+        ), reviewer="replan-kpi-meaning-reviewer", db=db)
+        assert reviewed_replan_evaluation["review_status"] == "accept_as_resolved"
+        assert reviewed_replan_evaluation["follow_up_resolution"]["repeat_measurement_ref"] == measurement_result["measurement"]["id"]
+        assert reviewed_replan_evaluation["follow_up_resolution"]["repeat_benchmark_ref"] == measurement_result["benchmark"]["id"]
+        assert reviewed_replan_evaluation["follow_up_resolution"]["claims_allowed"] is False
+        assert local_kpis._verified_followup_resolution(db, db.get(LocalKpiOutcomeRecord, replan_evaluation["id"]), "legacy") == reviewed_replan_evaluation["follow_up_resolution"]
+        summary_record = db.get(PlatformContractRecord, measurement_result["measurement"]["id"])
+        saved_summary = summary_record.contract_json
+        tampered_summary = {**saved_summary, "source_outcome_sha256": "f" * 64}
+        db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == summary_record.id).values(
+            contract_json=tampered_summary, sha256=local_kpis._canonical_digest(tampered_summary),
+        ))
+        db.commit()
+        with pytest.raises(HTTPException) as stale_measurement_summary:
+            local_kpis._verified_local_benchmark(db, measurement_result["benchmark"]["id"], "legacy")
+        assert stale_measurement_summary.value.status_code == 409
+        db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == summary_record.id).values(
+            contract_json=saved_summary, sha256=local_kpis._canonical_digest(saved_summary),
+        ))
+        db.commit()
         assert local_kpis._verified_local_benchmark(db, measurement_result["benchmark"]["id"], "legacy")[0].sha256 == local_kpis._canonical_digest(measurement_result["benchmark"])
         listed_state = list_local_kpis(reviewer="operations-reader", db=db)
         listed_proposal = next(item for item in listed_state["follow_up_proposals"] if item["id"] == later_proposal["id"])

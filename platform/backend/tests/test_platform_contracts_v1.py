@@ -20,7 +20,7 @@ def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> Non
     fixtures = sorted((CONTRACTS / "examples").glob("*.json"))
     documents = [json.loads(path.read_text(encoding="utf-8")) for path in fixtures]
     assert {document["contract_type"] for document in documents} == {
-        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation", "AgentLocalKpiFollowupProposal", "AgentLocalKpiFollowupReview", "AgentLocalKpiFollowupWorkPlan", "AgentLocalKpiFollowupPlanReview", "AgentLocalKpiFollowupMeasurementAuthorization", "AgentLocalKpiFollowupMeasurement", "AgentLocalKpiFollowupResolution", "AgentLocalKpiOutcomeReopening", "AgentLocalKpiOutcomeReplanDecision", "AgentLocalKpiReplanFabricPlanReview", "AgentLocalKpiReplanFabricSimulationAuthorization", "AgentLocalKpiReplanFabricMeasurementAuthorization"
+        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation", "AgentLocalKpiFollowupProposal", "AgentLocalKpiFollowupReview", "AgentLocalKpiFollowupWorkPlan", "AgentLocalKpiFollowupPlanReview", "AgentLocalKpiFollowupMeasurementAuthorization", "AgentLocalKpiFollowupMeasurement", "AgentLocalKpiFollowupResolution", "AgentLocalKpiOutcomeReopening", "AgentLocalKpiOutcomeReplanDecision", "AgentLocalKpiReplanFabricPlanReview", "AgentLocalKpiReplanFabricSimulationAuthorization", "AgentLocalKpiReplanFabricMeasurementAuthorization", "AgentLocalKpiReplanFabricMeasurement"
     }
     for document in documents:
         VALIDATOR.validate(document)
@@ -89,6 +89,19 @@ def test_local_kpi_replan_simulation_authorization_is_explicit_and_bounded() -> 
         invalid[field] = True
         with pytest.raises(ValidationError):
             VALIDATOR.validate(invalid)
+
+
+def test_replan_measurement_contract_cannot_authorize_execution_or_claims() -> None:
+    authorization = json.loads((CONTRACTS / "examples" / "agent-local-kpi-replan-fabric-measurement-authorization.json").read_text())
+    measurement = json.loads((CONTRACTS / "examples" / "agent-local-kpi-replan-fabric-measurement.json").read_text())
+    VALIDATOR.validate(authorization)
+    VALIDATOR.validate(measurement)
+    for contract in (authorization, measurement):
+        for field in ("execution_authorized", "deployment_authorized", "claims_allowed"):
+            invalid = copy.deepcopy(contract)
+            invalid[field] = True
+            with pytest.raises(ValidationError):
+                VALIDATOR.validate(invalid)
 
 def test_unreviewed_claim_cannot_be_promoted_by_contract_payload() -> None:
     evidence = json.loads((CONTRACTS / "examples" / "evidence-bundle.json").read_text())

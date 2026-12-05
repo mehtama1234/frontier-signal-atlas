@@ -310,3 +310,7 @@ An accepted Plan Meaning Review now allows a distinct reviewer to authorize exac
 ### Independently authorized local planner measurement — Bend 35
 
 After the accepted plan review and separately authorized simulation, another independent reviewer can authorize a bounded five-sample local planner benchmark. Its tenant-private `LocalBenchmarkRun` pins the plan, candidate, simulation, and source KPI evidence; Operations shows the median and range with `local_measured_unattested` scope limits. This does not establish model, provider, hardware, live KPI, or public Atlas evidence. See [Bend 35](35-NORTH-STAR-BEND-REVIEWED-FABRIC-LOCAL-MEASUREMENT.md). Next, evaluate the measurement under independently reviewed KPI criteria and return that outcome to the reopening and replan loop.
+
+### Close replan measurements through reviewed KPI outcomes — Bend 36
+
+Bend 35 planner measurements now enter the reviewed Local KPI path with a separately persisted measurement summary. An independent reviewer can accept a fresh on-track outcome as resolution or accept a breach for follow-up/reopening; the benchmark and source lineage remain digest-checked, and reviewer roles remain separated. The result remains local and unattested. See [Bend 36](36-NORTH-STAR-BEND-REPLAN-KPI-OUTCOME-CLOSURE.md). Next, exercise the breach continuation and same-rule reopen through the user-facing lifecycle and keep any public Atlas promotion behind its own evidence review.

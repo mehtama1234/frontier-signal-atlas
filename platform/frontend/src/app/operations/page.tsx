@@ -117,7 +117,7 @@ type LocalKpiFollowup = {
 type LocalKpiState = {
   metric_scope: string;
   rules: LocalKpiRule[];
-  benchmarks: { id: string; run_id: string; selected_candidate_id: string; median_ms: number; followup_proposal_ref: string | null }[];
+  benchmarks: { id: string; run_id: string; selected_candidate_id: string; median_ms: number; followup_proposal_ref: string | null; measurement_kind: "initial_measurement" | "followup_measurement" | "replan_measurement" }[];
   outcomes: LocalKpiOutcome[];
   follow_up_proposals: LocalKpiFollowup[];
   evidence_limits: string[];
@@ -290,7 +290,7 @@ export default function Operations() {
                       }}>
                         <fieldset disabled={localKpiBusy}>
                           <label>Verified local benchmark <select name="benchmark_id" required>
-                            {localKpi.data.benchmarks.map((benchmark) => <option key={benchmark.id} value={benchmark.id}>{benchmark.followup_proposal_ref ? "Follow-up repeat · " : "Initial · "}{benchmark.id} · median {benchmark.median_ms.toFixed(3)} ms · {benchmark.selected_candidate_id}</option>)}
+                            {localKpi.data.benchmarks.map((benchmark) => <option key={benchmark.id} value={benchmark.id}>{benchmark.measurement_kind === "replan_measurement" ? "Reviewed replan · " : benchmark.measurement_kind === "followup_measurement" ? "Follow-up repeat · " : "Initial · "}{benchmark.id} · median {benchmark.median_ms.toFixed(3)} ms · {benchmark.selected_candidate_id}</option>)}
                           </select></label>
                           <button className="action" type="submit">Evaluate local KPI</button>
                         </fieldset>
