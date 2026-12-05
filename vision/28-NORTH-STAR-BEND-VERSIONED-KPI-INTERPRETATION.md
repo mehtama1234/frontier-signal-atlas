@@ -33,7 +33,7 @@ Bend 27 made a repeat KPI result explicitly close or continue a breach. The nume
 - North-star integration passed. The production frontend build and all six browser surfaces passed, including display of the rule's criteria version and the evaluation's policy digest; console, page, and HTTP error counts were zero.
 - Workflow/Compose validation and repository Atlas/site/ledger checks passed; all 103 generated HTML files and internal links validated.
 
-External provider, identity, model, and hardware evidence remains unverified. Hosted CI for this bend is pending its draft PR.
+External provider, identity, model, and hardware evidence remains unverified. Hosted CI evidence is recorded in the subsequent Bend 29 handoff; it passed on draft PR #30.
 
 ## Next bend
 

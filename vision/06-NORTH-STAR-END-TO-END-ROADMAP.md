@@ -282,3 +282,7 @@ A reviewed repeat local KPI result can now close its original breach with a dige
 ### KPI interpretation update — Bend 28
 
 New KPI rules now pin the meaning of target/watch/breach boundaries in a versioned interpretation policy. Evaluations copy its version and digest, preserving reproducibility when policy semantics evolve. See [Bend 28](28-NORTH-STAR-BEND-VERSIONED-KPI-INTERPRETATION.md). Historical v1.7 rule behavior remains supported; new rules require the v1.0.0 criteria.
+
+### Durable resolution verification — Bend 29
+
+The read path now revalidates each follow-up resolution from the reviewed KPI outcome through its independent review and pinned repeat measurement, prior proposal, and any continuation proposal. This detects tampered or stale lineage even when the stored resolution digest is recomputed. Positive resolution is covered by a deterministic isolated test fixture; it is not product KPI evidence. See [Bend 29](29-NORTH-STAR-BEND-VERIFIED-RESOLUTION.md). Draft PR #30 hosted checks passed.
