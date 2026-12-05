@@ -22,7 +22,7 @@ Bend 36 proved that a reviewed replan measurement can produce an on-track KPI ou
 - Studio browser E2E: all six surfaces passed with zero console, page, or HTTP errors; Operations resolution shows measurement origin.
 - Repository trend, signal, review, bet, generated site, and internal links passed; 103 HTML files validated.
 - YAML validation and `git diff --check`: passed.
-- Hosted CI: pending draft PR checks.
+- Hosted CI on PR #38: PostgreSQL recovery, Studio, and Playwright passed on both hosted runs.
 
 ## Next bend
 
