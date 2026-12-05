@@ -37,5 +37,12 @@ coordinator.
 
 ## Validation status
 
-Implementation and local validation are in progress. Hosted validation will be
-recorded here after the branch's CI completes.
+**Hosted-validated on `00c2ce1` and `fab5445`.** The local migration-safe
+increase/reduction suite passes (13 passed). Hosted run `47564652402` passed
+Studio, PostgreSQL recovery, and Playwright against the capacity implementation.
+Hosted run `47564988635` passed Studio (backend suite and frontend build) and
+PostgreSQL recovery against the follow-up test commit. PostgreSQL recovery
+includes the regression that holds an excess slot lock, confirms reduction
+waits, then confirms reconciliation completes at the lower capacity. The
+follow-up Playwright job is still running; the implementation itself is covered
+by the completed full Playwright run.
