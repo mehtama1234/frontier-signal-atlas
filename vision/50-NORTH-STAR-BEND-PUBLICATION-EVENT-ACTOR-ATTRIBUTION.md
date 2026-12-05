@@ -24,4 +24,4 @@ Reviewable Atlas publication is a human-gated lifecycle. Each saved publisher re
 - ORM update and delete operations are rejected.
 - A pre-migration delivery event survives upgrade with `recorded_by=NULL`; fresh and existing baseline databases upgrade idempotently.
 - Focused review-ledger and migration suites pass locally (19 passed).
-- Hosted backend/Studio, PostgreSQL recovery, and Playwright validation are pending.
+- Hosted backend/Studio, PostgreSQL recovery, and Playwright pass on `3fe19db`.
