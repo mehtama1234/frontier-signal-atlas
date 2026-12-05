@@ -31,6 +31,8 @@ type OutcomeEvidencePin = {
   evidence_class: string;
   claims_allowed: false;
   human_review_required: true;
+  submitted_by: string;
+  meaning_review?: { id: string; decision: string; rationale: string; reviewer_id: string; claims_allowed: false; execution_authorized: false };
 };
 type Audit = { needs_review: boolean; unresolved_sample_ids: string[]; observations: Observation[]; evidence_pins: OutcomeEvidencePin[] };
 
@@ -50,6 +52,7 @@ export default function DecisionOutcomes({
     [err, setError] = useState(""),
     [busy, setBusy] = useState(false);
   const [replanRuns, setReplanRuns] = useState<Record<string, string>>({});
+  const [fabricRuns, setFabricRuns] = useState<Record<string, string>>({});
   const submission = useRef<string | null>(null);
   const activeResolutions = useRef<Record<string, string>>({});
   const activeEvidencePins = useRef<Record<string, string>>({});
@@ -121,10 +124,41 @@ export default function DecisionOutcomes({
           )}
           {audit?.evidence_pins.filter((pin) => pin.opening_sample_id === o.sample_id).map((pin) => (
             <div key={pin.id} className="mono">
-              <p>Follow-up pin · awaiting Meaning Review · {pin.evidence_class}</p>
+              <p>Follow-up pin · {pin.meaning_review?.decision || "awaiting Meaning Review"} · {pin.evidence_class}</p>
               <p><code>{pin.source_reference}</code> · {pin.source_revision} · {pin.locator}</p>
               <p>Excerpt SHA-256 · <code>{pin.excerpt_sha256}</code></p>
               <p>Submitter attestation (not independently verified) · {pin.independence_attestation}</p>
+              {pin.meaning_review ? <p>Reviewer · {pin.meaning_review.reviewer_id} · planning permission only; claims and execution remain disabled.</p> : (
+                <form onSubmit={async (ev) => {
+                  ev.preventDefault(); if (busy) return; setBusy(true); setError("");
+                  const form = ev.currentTarget; const d = new FormData(form);
+                  try {
+                    await request(`${path}/${encodeURIComponent(o.sample_id)}/evidence-pins/${encodeURIComponent(pin.id)}/reviews`, "POST", { decision: d.get("meaning_decision"), rationale: d.get("meaning_rationale") });
+                    setAudit(await request<Audit>(path));
+                  } catch (e) { setError(String(e)); } finally { setBusy(false); }
+                }}>
+                  <fieldset disabled={busy}><h3>Meaning Review</h3><p>A different signed-in reviewer from the submitter must choose whether this pin can inform planning.</p>
+                    <label>Decision<select name="meaning_decision"><option value="accept_for_planning">Accept for planning</option><option value="request_more_evidence">Request more evidence</option><option value="reject">Reject</option></select></label>
+                    <label>Rationale<textarea required minLength={10} name="meaning_rationale" /></label><button className="primary">Record review</button>
+                  </fieldset>
+                </form>
+              )}
+              {pin.meaning_review?.decision === "accept_for_planning" && <form onSubmit={async (ev) => {
+                ev.preventDefault(); if (busy) return; setBusy(true); setError(""); const d = new FormData(ev.currentTarget);
+                try {
+                  const run = await request<{ id: string }>(`${path}/${encodeURIComponent(o.sample_id)}/evidence-pins/${encodeURIComponent(pin.id)}/fabric-plan`, "POST", { seq_len: Number(d.get("seq_len")), batch_size: Number(d.get("batch_size")), output_tokens: Number(d.get("output_tokens")), ttft_sla_ms: Number(d.get("ttft_sla_ms")), tpot_sla_ms: Number(d.get("tpot_sla_ms")), device_memory_gb: Number(d.get("device_memory_gb")) });
+                  setFabricRuns((prev) => ({ ...prev, [pin.id]: run.id }));
+                } catch (e) { setError(String(e)); } finally { setBusy(false); }
+              }}><fieldset disabled={busy}><h3>Prepare revised Fabric plan</h3><p>Produces deterministic simulated candidates. No candidate is selected, deployed, or treated as measured.</p>
+                <label>Device memory ceiling (GB)<input required type="number" min="1" step="any" name="device_memory_gb" defaultValue="80" /></label>
+                <label>Context tokens<input required type="number" min="1" name="seq_len" defaultValue="2048" /></label>
+                <label>Batch size<input required type="number" min="1" name="batch_size" defaultValue="8" /></label>
+                <label>Output tokens<input required type="number" min="1" name="output_tokens" defaultValue="128" /></label>
+                <label>TTFT SLA (ms)<input required type="number" min="1" step="any" name="ttft_sla_ms" defaultValue="3000" /></label>
+                <label>TPOT SLA (ms)<input required type="number" min="1" step="any" name="tpot_sla_ms" defaultValue="50" /></label>
+                <button className="primary">Create AgentOS plan review</button>
+              </fieldset></form>}
+              {fabricRuns[pin.id] && <p>AgentOS plan review created · <a href={`/agents?run=${encodeURIComponent(fabricRuns[pin.id])}`}>Open AgentOS run</a></p>}
             </div>
           ))}
           {o.resolves_sample_id && (

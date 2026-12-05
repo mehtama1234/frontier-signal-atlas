@@ -2,9 +2,9 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from typing import Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from pydantic import Field, model_validator
 from sqlalchemy import JSON, ForeignKey, ForeignKeyConstraint, Index, String, event, select
 from sqlalchemy.exc import IntegrityError
@@ -13,7 +13,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from ..db.models import DepartmentRun, WatchlistObservationRecord
 from ..db.session import Base, session
 from ..services.outcome_provenance import agent_verifier_origin_snapshot
-from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer
+from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer, require_atlas_capability
 from .decisions import DecisionRun, Label, Strict, tenant_run
 
 router = APIRouter(prefix="/decisions/extraction/runs")
@@ -49,6 +49,27 @@ class OutcomeEvidencePinRecord(Base):
     )
 
 
+class OutcomeEvidenceMeaningReviewRecord(Base):
+    __tablename__ = "extraction_outcome_evidence_reviews"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    evidence_pin_id: Mapped[str] = mapped_column(
+        ForeignKey("extraction_outcome_evidence_pins.id"), unique=True, nullable=False
+    )
+    run_id: Mapped[str] = mapped_column(String, nullable=False)
+    opening_sample_id: Mapped[str] = mapped_column(String, nullable=False)
+    tenant_id: Mapped[str] = mapped_column(String, nullable=False)
+    created_at: Mapped[str]
+    payload: Mapped[dict] = mapped_column(JSON)
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["run_id", "opening_sample_id"],
+            ["extraction_outcome_observations.run_id", "extraction_outcome_observations.sample_id"],
+        ),
+        Index("ix_extraction_outcome_review_run_opening", "run_id", "opening_sample_id"),
+        Index("ix_extraction_outcome_review_tenant", "tenant_id"),
+    )
+
+
 Index(
     "uq_extraction_outcome_resolution_target",
     OutcomeRecord.run_id,
@@ -75,6 +96,16 @@ def _reject_evidence_pin_update(_mapper, _connection, _target):
 @event.listens_for(OutcomeEvidencePinRecord, "before_delete")
 def _reject_evidence_pin_delete(_mapper, _connection, _target):
     raise ValueError("Outcome evidence pins are append-only")
+
+
+@event.listens_for(OutcomeEvidenceMeaningReviewRecord, "before_update")
+def _reject_evidence_meaning_review_update(_mapper, _connection, _target):
+    raise ValueError("Outcome evidence meaning reviews are append-only")
+
+
+@event.listens_for(OutcomeEvidenceMeaningReviewRecord, "before_delete")
+def _reject_evidence_meaning_review_delete(_mapper, _connection, _target):
+    raise ValueError("Outcome evidence meaning reviews are append-only")
 
 
 class OutcomeOrigin(Strict):
@@ -116,6 +147,22 @@ class OutcomeEvidencePin(Strict):
     excerpt: str = Field(min_length=1, max_length=20_000)
     independent_source_attested: Literal[True]
     independence_attestation: str = Field(min_length=10, max_length=2_000)
+
+
+class OutcomeEvidenceMeaningReview(Strict):
+    decision: Literal["accept_for_planning", "request_more_evidence", "reject"]
+    rationale: str = Field(min_length=10, max_length=2_000)
+
+
+class RevisedFabricPlanInput(Strict):
+    seq_len: int = Field(default=2048, ge=1, le=262_144)
+    batch_size: int = Field(default=8, ge=1, le=8_192)
+    output_tokens: int = Field(default=128, ge=1, le=32_768)
+    ttft_sla_ms: float = Field(default=3000.0, gt=0, allow_inf_nan=False)
+    tpot_sla_ms: float = Field(default=50.0, gt=0, allow_inf_nan=False)
+    rl_rollout_fraction: float = Field(default=0.25, ge=0, le=1, allow_inf_nan=False)
+    reward_noise: float = Field(default=0.0, ge=0, le=1, allow_inf_nan=False)
+    device_memory_gb: float = Field(gt=0, le=512, allow_inf_nan=False)
 
 
 def snapshot(row):
@@ -227,7 +274,18 @@ def outcomes(run_id: str, db, tenant_id: str | None = None):
     pin_query = select(OutcomeEvidencePinRecord).where(OutcomeEvidencePinRecord.run_id == run_id)
     if tenant_id is not None:
         pin_query = pin_query.where(OutcomeEvidencePinRecord.tenant_id == tenant_id)
-    evidence_pins = [dict(row.payload) for row in db.scalars(pin_query.order_by(OutcomeEvidencePinRecord.created_at))]
+    evidence_pins = []
+    for row in db.scalars(pin_query.order_by(OutcomeEvidencePinRecord.created_at)):
+        pin = dict(row.payload)
+        review = db.scalar(
+            select(OutcomeEvidenceMeaningReviewRecord).where(
+                OutcomeEvidenceMeaningReviewRecord.evidence_pin_id == row.id,
+                OutcomeEvidenceMeaningReviewRecord.tenant_id == row.tenant_id,
+            )
+        )
+        if review is not None:
+            pin["meaning_review"] = dict(review.payload)
+        evidence_pins.append(pin)
     return {
         "needs_review": bool(unresolved),
         "unresolved_sample_ids": sorted(unresolved),
@@ -334,6 +392,108 @@ def pin_followup_evidence_endpoint(
             raise HTTPException(409, "This evidence pin identifier already refers to another source") from exc
         raise HTTPException(409, "Evidence pin could not be appended; refresh and retry") from exc
     return payload
+
+
+@router.post("/{run_id}/outcomes/{sample_id}/evidence-pins/{pin_id}/reviews", status_code=201)
+def review_followup_evidence_endpoint(
+    run_id: str, sample_id: str, pin_id: str, body: OutcomeEvidenceMeaningReview,
+    reviewer: str = Depends(require_atlas_capability("evidence.review")), db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    decision = tenant_run(db, run_id, tenant_id)
+    if not decision.review:
+        raise HTTPException(409, "A signed decision is required before reviewing evidence")
+    pin_row = db.get(OutcomeEvidencePinRecord, pin_id)
+    if pin_row is None or pin_row.tenant_id != tenant_id or pin_row.run_id != run_id or pin_row.opening_sample_id != sample_id:
+        raise HTTPException(404, "Unknown evidence pin")
+    pin = dict(pin_row.payload)
+    if pin.get("submitted_by") == reviewer:
+        raise HTTPException(403, "A different reviewer must review the evidence pin")
+    opening = db.get(OutcomeRecord, (run_id, sample_id))
+    rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == run_id)))
+    if opening is None or sample_id not in unresolved_reopening_ids(rows):
+        raise HTTPException(409, "Evidence can only be reviewed for an unresolved reopening")
+    decision_sha = hashlib.sha256(json.dumps({"evidence": decision.evidence, "review": decision.review}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    opening_sha = hashlib.sha256(json.dumps(snapshot(opening), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    origin = opening.payload.get("origin_observation")
+    if not isinstance(origin, dict) or _resolve_origin(
+        db, decision, OutcomeOrigin.model_validate({"kind": origin.get("kind"), "id": origin.get("id")}), tenant_id
+    ) != origin:
+        raise HTTPException(409, "The reopening origin changed since it was recorded")
+    if (pin.get("decision_snapshot_sha256"), pin.get("opening_sha256"), pin.get("origin_observation")) != (decision_sha, opening_sha, origin):
+        raise HTTPException(409, "Decision, reopening, or origin changed since this evidence was pinned")
+    existing = db.scalar(select(OutcomeEvidenceMeaningReviewRecord).where(OutcomeEvidenceMeaningReviewRecord.evidence_pin_id == pin_id))
+    if existing:
+        saved = dict(existing.payload)
+        if existing.tenant_id == tenant_id and saved.get("reviewer_id") == reviewer and saved.get("decision") == body.decision and saved.get("rationale") == body.rationale:
+            return saved
+        raise HTTPException(409, "This evidence pin already has an append-only Meaning Review")
+    from ..services.agent_dag import _validate_platform_contract
+    now = datetime.now(timezone.utc).isoformat()
+    payload = {
+        "contract_type": "OutcomeEvidenceReview", "contract_version": "1.4.0",
+        "id": f"atlas:outcome-evidence-review:{uuid4()}", "created_at": now,
+        "producer": {**pin["producer"], "revision": "worktree"},
+        "evidence_pin_id": pin_id, "evidence_pin_sha256": hashlib.sha256(json.dumps(pin, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest(),
+        "decision_run_id": run_id, "decision_snapshot_sha256": decision_sha,
+        "opening_sample_id": sample_id, "opening_sha256": opening_sha,
+        "origin_observation_sha256": origin["sha256"], "decision": body.decision,
+        "rationale": body.rationale, "reviewer_id": reviewer, "claims_allowed": False,
+        "execution_authorized": False, "fabric_plan_allowed": body.decision == "accept_for_planning",
+        "plan_approval_required": True,
+    }
+    _validate_platform_contract(payload)
+    db.add(OutcomeEvidenceMeaningReviewRecord(id=payload["id"], evidence_pin_id=pin_id, run_id=run_id, opening_sample_id=sample_id, tenant_id=tenant_id, created_at=now, payload=payload))
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(409, "A Meaning Review was concurrently recorded; refresh") from exc
+    return payload
+
+
+@router.post("/{run_id}/outcomes/{sample_id}/evidence-pins/{pin_id}/fabric-plan", status_code=201)
+def revised_fabric_plan_endpoint(
+    run_id: str, sample_id: str, pin_id: str, body: RevisedFabricPlanInput,
+    tasks: BackgroundTasks, reviewer: str = Depends(require_atlas_capability("agent.run")), db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    decision = tenant_run(db, run_id, tenant_id)
+    pin_row = db.get(OutcomeEvidencePinRecord, pin_id)
+    if pin_row is None or pin_row.tenant_id != tenant_id or pin_row.run_id != run_id or pin_row.opening_sample_id != sample_id:
+        raise HTTPException(404, "Unknown evidence pin")
+    pin = dict(pin_row.payload)
+    review_row = db.scalar(select(OutcomeEvidenceMeaningReviewRecord).where(OutcomeEvidenceMeaningReviewRecord.evidence_pin_id == pin_id, OutcomeEvidenceMeaningReviewRecord.tenant_id == tenant_id))
+    if review_row is None or review_row.payload.get("decision") != "accept_for_planning":
+        raise HTTPException(409, "An accepted independent Meaning Review is required before Fabric planning")
+    opening = db.get(OutcomeRecord, (run_id, sample_id))
+    rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == run_id)))
+    if opening is None or sample_id not in unresolved_reopening_ids(rows):
+        raise HTTPException(409, "Fabric planning requires an unresolved reopening")
+    review = dict(review_row.payload)
+    decision_sha = hashlib.sha256(json.dumps({"evidence": decision.evidence, "review": decision.review}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    opening_sha = hashlib.sha256(json.dumps(snapshot(opening), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    if pin.get("decision_snapshot_sha256") != decision_sha or pin.get("opening_sha256") != opening_sha or review.get("evidence_pin_sha256") != hashlib.sha256(json.dumps(pin, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest():
+        raise HTTPException(409, "Pinned decision or reopening changed after Meaning Review")
+    origin = opening.payload.get("origin_observation")
+    if not isinstance(origin, dict) or _resolve_origin(
+        db, decision, OutcomeOrigin.model_validate({"kind": origin.get("kind"), "id": origin.get("id")}), tenant_id
+    ) != origin:
+        raise HTTPException(409, "The reopening origin changed since it was recorded")
+    if review.get("decision_snapshot_sha256") != pin.get("decision_snapshot_sha256") or review.get("opening_sha256") != pin.get("opening_sha256") or review.get("origin_observation_sha256") != origin.get("sha256"):
+        raise HTTPException(409, "Meaning Review does not match the pinned decision, opening, or origin")
+    from ..services.outcome_replan_planner import build_revised_fabric_plan
+    try:
+        bundle = build_revised_fabric_plan(decision, opening, pin, review, body)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    from .agents import launch
+    from ..schemas.agents import Launch
+    run = launch(Launch(blueprint_id="roofline-plan-review", router_mode="local_replay", input_contract=bundle), tasks, db, reviewer)
+    run_row = db.get(DepartmentRun, run["id"])
+    run_row.events = [*(run_row.events or []), {"event_type": "outcome_evidence_fabric_plan", "evidence_pin_id": pin_id, "meaning_review_id": review["id"], "claims_allowed": False, "execution_authorized": False}]
+    db.commit()
+    return run
 
 
 @router.post("/{run_id}/outcomes")
