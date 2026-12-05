@@ -26,6 +26,8 @@ coordinator.
 
 - Increasing the configured cap provisions exactly the additional slot rows.
 - Reducing the configured cap removes excess slot rows idempotently.
+- PostgreSQL integration coverage holds an excess slot lock and verifies that
+  reconciliation waits for the active job to release it.
 - Existing databases need no schema migration; the coordinator table is
   reconciled at each application startup.
 - Operator documentation explains the draining behavior and SQLite scope.

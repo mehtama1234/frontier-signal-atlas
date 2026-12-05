@@ -4,12 +4,13 @@ import asyncio
 import os
 import subprocess
 import sys
+import threading
 from pathlib import Path
 import time
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select, update
+from sqlalchemy import select, text, update
 
 from app import main
 from app.db.models import (
@@ -29,6 +30,46 @@ pytestmark = pytest.mark.skipif(
     not os.environ.get("TEST_POSTGRES_URL"),
     reason="TEST_POSTGRES_URL must point to a disposable PostgreSQL database",
 )
+
+
+def test_capacity_reduction_waits_for_jobs_holding_removed_slots(monkeypatch):
+    """A lower shared cap drains active excess slots before reconciling."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from app.config import settings
+    from app.services.agent_jobs import ensure_agent_job_coordinator_slots
+
+    monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 2)
+    ensure_agent_job_coordinator_slots(main.engine)
+    with main.engine.connect() as active_job:
+        transaction = active_job.begin()
+        active_job.execute(text(
+            "SELECT lock_id FROM agent_job_coordinator WHERE lock_id = 2 FOR UPDATE"
+        )).scalar_one()
+        monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 1)
+        started = threading.Event()
+        finished = threading.Event()
+
+        def reduce_capacity():
+            started.set()
+            ensure_agent_job_coordinator_slots(main.engine)
+            finished.set()
+
+        reducer = threading.Thread(target=reduce_capacity, daemon=True)
+        reducer.start()
+        assert started.wait(timeout=2)
+        assert not finished.wait(timeout=0.25), "reduction did not wait for the active slot lock"
+        transaction.commit()
+        reducer.join(timeout=5)
+        assert not reducer.is_alive(), "capacity reconciliation did not finish after slot release"
+        assert finished.is_set()
+
+    with main.engine.connect() as connection:
+        slot_ids = connection.scalars(text(
+            "SELECT lock_id FROM agent_job_coordinator ORDER BY lock_id"
+        )).all()
+    assert slot_ids == [1]
 
 
 def _ensure_signal(session_factory):
