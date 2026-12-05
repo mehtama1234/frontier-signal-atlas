@@ -101,6 +101,33 @@ def test_watchlist_proposal_actor_migration_preserves_unknown_legacy_creator(tmp
         engine.dispose()
 
 
+def test_meaning_review_tenant_migration_preserves_legacy_scope_and_rekeys_outbox(tmp_path):
+    engine = _engine(tmp_path / "meaning-review-tenancy.db")
+    try:
+        command.upgrade(_config(engine), "0027_watchlist_proposal_actor")
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO publication_outbox
+                    (id, request_key, snapshot_sha256, payload_sha256, record_sha256, base_revision,
+                     review_ids, payload_json, status, created_at)
+                VALUES ('legacy-proposal', 'same-key', 'legacy-snapshot', 'payload', 'record',
+                    'base', '[]', '{}', 'queued_for_local_pr', '2026-01-01T00:00:00+00:00')
+            """))
+        command.upgrade(_config(engine), "head")
+        columns = {column["name"] for column in inspect(engine).get_columns("meaning_reviews")}
+        assert {"tenant_id", "created_by"} <= columns
+        columns = {column["name"] for column in inspect(engine).get_columns("publication_outbox")}
+        assert {"tenant_id", "created_by"} <= columns
+        indexes = {index["name"]: index for index in inspect(engine).get_indexes("publication_outbox")}
+        assert bool(indexes["uq_publication_outbox_tenant_request"]["unique"])
+        assert bool(indexes["uq_publication_outbox_tenant_snapshot"]["unique"])
+        with engine.connect() as connection:
+            assert connection.execute(text("SELECT tenant_id, created_by FROM publication_outbox WHERE id='legacy-proposal'")).one() == ("legacy", None)
+        upgrade_database(engine)
+    finally:
+        engine.dispose()
+
+
 def test_configured_agent_job_slots_are_provisioned_idempotently(tmp_path, monkeypatch):
     from app.config import settings
 

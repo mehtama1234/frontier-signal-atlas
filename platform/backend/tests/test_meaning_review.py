@@ -184,3 +184,65 @@ def test_meaning_review_unknown_theme_returns_404(client):
     )
     assert res.status_code == 404
     assert res.json()["detail"] == "Unknown theme"
+
+
+def test_meaning_reviews_and_proposals_are_tenant_scoped(client, tmp_path, monkeypatch):
+    import json
+
+    from app import main
+    from app.config import settings
+    from app.services.reviewer_auth import authenticated_reviewer
+
+    repos_root = tmp_path / "repos"
+    theme_id = _write_synthetic_theme_repo(repos_root)
+    monkeypatch.setattr(atlas_router, "ROOT", repos_root)
+    with client.sessions() as db:
+        seed_all(db, repos_root)
+
+    principals = {}
+    tokens = {}
+    grants = ["api.mutate", "candidate.read", "candidate.author", "candidate.publish", "evidence.read"]
+    for tenant in ("alpha", "beta"):
+        actor = f"meaning.{tenant}"
+        token = f"meaning-review-{tenant}-bearer-token-long-enough-000000"
+        principals[actor] = {"token": token, "tenant_id": tenant, "capabilities": grants}
+        tokens[tenant] = {"Authorization": f"Bearer {token}"}
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "reviewer_tokens_json", None)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps({"version": 2, "principals": principals}))
+    main.app.dependency_overrides.pop(authenticated_reviewer, None)
+
+    reviews = {}
+    for tenant, decision in (("alpha", "accept"), ("beta", "reject")):
+        response = client.post("/api/v1/atlas/reviews", headers=tokens[tenant], json={
+            "theme_id": theme_id, "decision": decision, "reviewer": "spoofed label",
+            "rationale": f"{tenant} reviewed independently", "disproof_verified": decision == "accept",
+        })
+        assert response.status_code == 200, response.text
+        reviews[tenant] = response.json()
+        assert reviews[tenant]["created_by"] == f"meaning.{tenant}"
+        assert reviews[tenant]["tenant_id"] == tenant
+
+    for tenant in ("alpha", "beta"):
+        visible = client.get("/api/v1/atlas/reviews", headers=tokens[tenant]).json()
+        assert [row["id"] for row in visible] == [reviews[tenant]["id"]]
+        export = client.post("/api/v1/atlas/reviews/export-ledger", headers=tokens[tenant]).json()
+        assert len(export["entries"]) == 1
+        projected = client.get(f"/api/v1/atlas/themes/{theme_id}", headers=tokens[tenant]).json()
+        assert projected["mml_json"]["claims_allowed"] is (tenant == "alpha")
+
+    proposals = {}
+    for tenant in ("alpha", "beta"):
+        response = client.post("/api/v1/atlas/reviews/proposals", headers=tokens[tenant], json={"idempotency_key": "same-local-key"})
+        assert response.status_code == 200, response.text
+        proposals[tenant] = response.json()
+        assert proposals[tenant]["created_by"] == f"meaning.{tenant}"
+        assert proposals[tenant]["tenant_id"] == tenant
+        assert proposals[tenant]["source_review_ids"] == [reviews[tenant]["id"]]
+    assert proposals["alpha"]["id"] != proposals["beta"]["id"]
+    assert client.get(f"/api/v1/atlas/reviews/proposals/{proposals['alpha']['id']}", headers=tokens["beta"]).status_code == 404
+    assert client.get(
+        f"/api/v1/atlas/publication/review_ledger/{proposals['alpha']['id']}/events",
+        headers=tokens["beta"],
+    ).status_code == 404
+    assert [row["id"] for row in client.get("/api/v1/atlas/reviews/proposals", headers=tokens["alpha"]).json()] == [proposals["alpha"]["id"]]
