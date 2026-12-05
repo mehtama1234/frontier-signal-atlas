@@ -18,7 +18,8 @@ The remaining audit gap was explicit actor attribution on the shared review and 
 
 - Review and publisher regressions verify mapped actor attribution, request-label spoofing resistance, digest tamper detection, and unchanged shared ledger behavior.
 - Migration coverage inserts legacy rows before upgrade and verifies both actor fields remain unknown after the additive migration.
-- Focused Meaning Review, ledger publisher, North Star, and database migration suites are run before hosted validation.
+- The focused Meaning Review, ledger publisher, North Star, and database migration suites pass locally (24 tests).
+- Hosted backend/Studio, PostgreSQL recovery, frontend build, and Playwright pass on `dac1838` (workflow runs `47561114656` and `47561110431`).
 
 ## Boundary
 
