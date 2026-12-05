@@ -15,9 +15,9 @@ The Operations page already summarized tenant-owned Watchlist proposals and thei
 
 ## Validation
 
-- A two-tenant backend regression verifies creator scoping, tenant-filtered events, actor-bound digest verification, redaction of private event text, and fail-closed integrity counts.
-- Six-surface Studio E2E asserts the shared ledger panel and its actor-scope explanation while exercising the existing persisted KPI loop.
-- Focused Operations, review-ledger, and database migration suites and hosted PostgreSQL, backend/Studio, frontend, and Playwright checks are run before marking this bend validated.
+- A two-tenant backend regression verifies creator scoping, same-tenant different-principal privacy, tenant-filtered events, actor-bound digest verification, redaction of private event text, and fail-closed integrity counts.
+- The 22-test Operations, review-ledger, and database migration suites pass locally; `git diff --check` passes.
+- The production frontend build and six-surface Studio E2E pass. Hosted backend/Studio, PostgreSQL recovery, and Playwright pass on `2b88e7f` (workflow run `47563298056`).
 
 ## Boundary
 
