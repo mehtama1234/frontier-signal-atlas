@@ -50,7 +50,7 @@ from ..schemas.atlas import (
     WatchlistProposalRequest,
 )
 from ..services.atlas_service import record
-from ..services.reviewer_auth import atlas_principal_tenant, require_atlas_capability
+from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer, require_atlas_capability
 
 router = APIRouter(prefix="/atlas")
 
@@ -102,7 +102,7 @@ def _file_revision(path: Path, contents: bytes, repo_root: Path) -> tuple[str, s
 
 
 @router.get("/contracts/evidence-bundles/{theme_id}")
-def evidence_bundle(theme_id: str, reviewer: str = Depends(require_atlas_capability("evidence.read")), db=Depends(session)):
+def evidence_bundle(theme_id: str, db=Depends(session)):
     """Export a source-pinned Atlas packet through the shared read-only contract."""
     theme = db.get(ThemeRecord, theme_id)
     if not theme:
@@ -138,8 +138,7 @@ def evidence_bundle(theme_id: str, reviewer: str = Depends(require_atlas_capabil
     source_packet.pop("review_status", None)
     source_packet.pop("claims_allowed", None)
     source_matches_reviewed_packet = bool(theme.mml_json) and source_packet == reviewed_packet
-    tenant_id = atlas_principal_tenant(reviewer)
-    latest_review = _latest_meaning_review(db, theme.id, tenant_id)
+    latest_review = _latest_meaning_review(db, theme.id)
     accepted_review = (
         latest_review
         if latest_review and latest_review.decision == "accept" and latest_review.claims_allowed is True
@@ -223,7 +222,7 @@ def themes(
 
 
 @router.get("/themes/{id}")
-def theme(id: str, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
+def theme(id: str, db=Depends(session)):
     t = db.get(ThemeRecord, id)
     if not t:
         raise HTTPException(404, "Unknown theme")
@@ -233,7 +232,7 @@ def theme(id: str, reviewer: str = Depends(require_atlas_capability("candidate.r
             LabDefinition.topic.in_([t.title, t.slug]),
         )
     )
-    return {**_theme_with_review_projection(t, db, atlas_principal_tenant(reviewer)), "labs": [record(x, ("file_path",)) for x in labs]}
+    return {**_theme_with_review_projection(t, db), "labs": [record(x, ("file_path",)) for x in labs]}
 
 
 @router.get("/papers")
@@ -320,8 +319,6 @@ def _serialize_watchlist_observation(
         ):
             link = None
     linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
-    if linked_review is not None and linked_review.tenant_id != tenant_id:
-        linked_review = None
     hardware_link = db.scalar(select(HardwareEvidenceCandidateLinkRecord).where(
         HardwareEvidenceCandidateLinkRecord.observation_id == row.id,
         HardwareEvidenceCandidateLinkRecord.tenant_id == tenant_id,
@@ -443,9 +440,7 @@ def _verified_agent_run_link(
         theme = db.get(ThemeRecord, review.theme_id)
         if not theme or theme.slug != signal.theme_slug:
             raise HTTPException(422, "Meaning Review must accept the source claim for this watchlist signal")
-        if review.tenant_id != tenant_id:
-            raise HTTPException(422, "Meaning Review belongs to another tenant")
-        latest_review = _latest_meaning_review(db, theme.id, tenant_id)
+        latest_review = _latest_meaning_review(db, theme.id)
         if latest_review is None or latest_review.id != review.id:
             raise HTTPException(409, "Meaning Review link is not the latest accepted review for this source")
         source_path = (ROOT / theme.repo_id / "mml" / f"{theme.slug}.json").resolve()
@@ -593,21 +588,21 @@ def _serialize_review(row: MeaningReviewRecord) -> dict:
     return data
 
 
-def _latest_meaning_review(db, theme_id: str, tenant_id: str = "legacy") -> MeaningReviewRecord | None:
+def _latest_meaning_review(db, theme_id: str) -> MeaningReviewRecord | None:
     return db.scalar(
         select(MeaningReviewRecord)
-        .where(MeaningReviewRecord.theme_id == theme_id, MeaningReviewRecord.tenant_id == tenant_id)
+        .where(MeaningReviewRecord.theme_id == theme_id)
         .order_by(MeaningReviewRecord.created_at.desc(), MeaningReviewRecord.id.desc())
     )
 
 
-def _theme_with_review_projection(theme: ThemeRecord, db, tenant_id: str = "legacy") -> dict:
+def _theme_with_review_projection(theme: ThemeRecord, db) -> dict:
     """Return source content with review state projected from immutable review events."""
     data = record(theme)
     if theme.mml_json is None:
         return data
     packet = dict(theme.mml_json)
-    latest = _latest_meaning_review(db, theme.id, tenant_id)
+    latest = _latest_meaning_review(db, theme.id)
     packet["review_status"] = latest.review_status if latest else "draft_awaiting_meaning_review"
     packet["claims_allowed"] = bool(
         latest and latest.decision == "accept" and latest.claims_allowed is True
@@ -617,16 +612,15 @@ def _theme_with_review_projection(theme: ThemeRecord, db, tenant_id: str = "lega
 
 
 @router.get("/reviews")
-def list_reviews(theme_id: str | None = None, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
-    query = select(MeaningReviewRecord).where(MeaningReviewRecord.tenant_id == atlas_principal_tenant(reviewer)).order_by(MeaningReviewRecord.created_at.desc())
+def list_reviews(theme_id: str | None = None, db=Depends(session)):
+    query = select(MeaningReviewRecord).order_by(MeaningReviewRecord.created_at.desc())
     if theme_id:
         query = query.where(MeaningReviewRecord.theme_id == theme_id)
     return [_serialize_review(x) for x in db.scalars(query)]
 
 
 @router.post("/reviews")
-def create_review(body: MeaningReviewInput, reviewer: str = Depends(require_atlas_capability("candidate.author")), db=Depends(session)):
-    tenant_id = atlas_principal_tenant(reviewer)
+def create_review(body: MeaningReviewInput, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     theme = db.get(ThemeRecord, body.theme_id)
     if not theme:
         raise HTTPException(404, "Unknown theme")
@@ -656,8 +650,6 @@ def create_review(body: MeaningReviewInput, reviewer: str = Depends(require_atla
 
     review = MeaningReviewRecord(
         id=f"rev-{uuid4().hex[:12]}",
-        tenant_id=tenant_id,
-        created_by=reviewer,
         theme_id=theme.id,
         decision=body.decision,
         reviewer=reviewer,
@@ -716,9 +708,9 @@ def _canonical_json(value: dict) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
-def _review_ledger_snapshot(db, tenant_id: str = "legacy"):
+def _review_ledger_snapshot(db):
     rows = db.scalars(
-        select(MeaningReviewRecord).where(MeaningReviewRecord.tenant_id == tenant_id).order_by(MeaningReviewRecord.created_at.asc(), MeaningReviewRecord.id.asc())
+        select(MeaningReviewRecord).order_by(MeaningReviewRecord.created_at.asc(), MeaningReviewRecord.id.asc())
     ).all()
     entries = []
     for row in rows:
@@ -771,10 +763,6 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
         "status": row.status,
         "created_at": created_at.isoformat() if created_at else None,
     }
-    if row.tenant_id != "legacy":
-        record["tenant_id"] = row.tenant_id
-    if row.created_by is not None:
-        record["created_by"] = row.created_by
     record_sha256 = hashlib.sha256(_canonical_json(record).encode("utf-8")).hexdigest()
     if (
         payload_sha256 != row.payload_sha256
@@ -782,7 +770,7 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
         or record_sha256 != row.record_sha256
     ):
         raise HTTPException(500, f"Publication proposal integrity check failed for {row.id}")
-    result = {
+    return {
         "id": row.id,
         "request_key": row.request_key,
         "snapshot_sha256": row.snapshot_sha256,
@@ -794,11 +782,6 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
         "created_at": created_at.isoformat() if created_at else None,
         "payload": row.payload_json,
     }
-    if row.tenant_id != "legacy":
-        result["tenant_id"] = row.tenant_id
-    if row.created_by is not None:
-        result["created_by"] = row.created_by
-    return result
 
 
 def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None, *, tenant_id: str) -> dict:
@@ -830,10 +813,7 @@ def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None,
         if agent_link and agent_run and agent_run.tenant_id == tenant_id and (
             agent_link.agent_replay_run_id is None or (replay_run and replay_run.tenant_id == tenant_id)
         ):
-            linked_meaning = db.get(MeaningReviewRecord, agent_link.meaning_review_id) if agent_link.meaning_review_id else None
-            if linked_meaning is not None and linked_meaning.tenant_id != tenant_id:
-                linked_meaning = None
-            verified_agent_runs[row.id] = (agent_link, linked_meaning)
+            verified_agent_runs[row.id] = (agent_link, db.get(MeaningReviewRecord, agent_link.meaning_review_id) if agent_link.meaning_review_id else None)
 
     has_hardware_evidence = bool(verified_hardware)
     for row in rows:
@@ -1001,7 +981,7 @@ def append_publication_delivery_event(
         raise HTTPException(422, "Unsupported publication artifact type")
     if proposal is None:
         raise HTTPException(404, "Unknown publication proposal")
-    if proposal.tenant_id != tenant_id:
+    if artifact_type == "watchlist_observation_candidates" and proposal.tenant_id != tenant_id:
         raise HTTPException(404, "Unknown publication proposal")
     snapshot = _serialize_publication_proposal(proposal) if artifact_type == "review_ledger" else _serialize_watchlist_proposal(proposal)
     if body.snapshot_sha256 != snapshot["snapshot_sha256"] or body.base_revision != proposal.base_revision:
@@ -1325,7 +1305,7 @@ def list_publication_delivery_events(artifact_type: str, proposal_id: str, revie
         raise HTTPException(422, "Unsupported publication artifact type")
     if known is None:
         raise HTTPException(404, "Unknown publication proposal")
-    if known.tenant_id != atlas_principal_tenant(reviewer):
+    if artifact_type == "watchlist_observation_candidates" and known.tenant_id != atlas_principal_tenant(reviewer):
         raise HTTPException(404, "Unknown publication proposal")
     return _serialize_delivery_events(db, artifact_type, proposal_id, atlas_principal_tenant(reviewer))
 @router.post("/reviews/export-ledger")
@@ -1333,7 +1313,6 @@ def export_review_ledger(
     body: ExportLedgerRequest | None = Body(default=None),
     output_path: str | None = None,
     write_disk: bool = False,
-    reviewer: str = Depends(require_atlas_capability("candidate.read")),
     db=Depends(session),
 ):
     requested_path = body.output_path if body is not None and body.output_path is not None else output_path
@@ -1344,7 +1323,7 @@ def export_review_ledger(
             "HTTP ledger export is read-only; materialize a reviewed proposal through the local Git workflow.",
         )
 
-    payload, _rows = _review_ledger_snapshot(db, atlas_principal_tenant(reviewer))
+    payload, _rows = _review_ledger_snapshot(db)
     errors = _validate_ledger_payload(payload)
     if errors:
         raise HTTPException(422, f"Invalid review ledger export: {'; '.join(errors)}")
@@ -1353,9 +1332,8 @@ def export_review_ledger(
 
 
 @router.post("/reviews/proposals")
-def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(default=None), reviewer: str = Depends(require_atlas_capability("candidate.publish")), db=Depends(session)):
-    tenant_id = atlas_principal_tenant(reviewer)
-    payload, reviews = _review_ledger_snapshot(db, tenant_id)
+def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(default=None), db=Depends(session)):
+    payload, reviews = _review_ledger_snapshot(db)
     errors = _validate_ledger_payload(payload)
     if errors:
         raise HTTPException(422, f"Invalid review ledger proposal: {'; '.join(errors)}")
@@ -1372,12 +1350,12 @@ def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(defa
         raise HTTPException(422, "idempotency_key must contain a non-whitespace character")
     request_key = supplied_key or f"review-ledger:{snapshot_sha256}"
 
-    existing_key = db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.tenant_id == tenant_id, PublicationOutboxRecord.request_key == request_key))
+    existing_key = db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.request_key == request_key))
     if existing_key:
         if existing_key.snapshot_sha256 != snapshot_sha256:
             raise HTTPException(409, "Idempotency key was already used for a different review snapshot")
         return _serialize_publication_proposal(existing_key)
-    existing_snapshot = db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.tenant_id == tenant_id, PublicationOutboxRecord.snapshot_sha256 == snapshot_sha256))
+    existing_snapshot = db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.snapshot_sha256 == snapshot_sha256))
     if existing_snapshot:
         return _serialize_publication_proposal(existing_snapshot)
 
@@ -1394,13 +1372,8 @@ def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(defa
         "status": "queued_for_local_pr",
         "created_at": created_at.isoformat(),
     }
-    if tenant_id != "legacy":
-        record_material["tenant_id"] = tenant_id
-    record_material["created_by"] = reviewer
     proposal = PublicationOutboxRecord(
         id=proposal_id,
-        tenant_id=tenant_id,
-        created_by=reviewer,
         request_key=request_key,
         snapshot_sha256=snapshot_sha256,
         payload_sha256=payload_sha256,
@@ -1416,10 +1389,10 @@ def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(defa
         db.commit()
     except IntegrityError:
         db.rollback()
-        existing_key = db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.tenant_id == tenant_id, PublicationOutboxRecord.request_key == request_key))
+        existing_key = db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.request_key == request_key))
         if existing_key and existing_key.snapshot_sha256 != snapshot_sha256:
             raise HTTPException(409, "Idempotency key was already used for a different review snapshot")
-        existing = existing_key or db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.tenant_id == tenant_id, PublicationOutboxRecord.snapshot_sha256 == snapshot_sha256))
+        existing = existing_key or db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.snapshot_sha256 == snapshot_sha256))
         if existing:
             return _serialize_publication_proposal(existing)
         raise HTTPException(409, "Concurrent publication proposal conflict")
@@ -1428,16 +1401,16 @@ def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(defa
 
 
 @router.get("/reviews/proposals")
-def list_review_ledger_proposals(limit: int = 20, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
+def list_review_ledger_proposals(limit: int = 20, db=Depends(session)):
     if not 1 <= limit <= 100:
         raise HTTPException(422, "limit must be between 1 and 100")
-    query = select(PublicationOutboxRecord).where(PublicationOutboxRecord.tenant_id == atlas_principal_tenant(reviewer)).order_by(PublicationOutboxRecord.created_at.desc()).limit(limit)
+    query = select(PublicationOutboxRecord).order_by(PublicationOutboxRecord.created_at.desc()).limit(limit)
     return [_serialize_publication_proposal(row) for row in db.scalars(query)]
 
 
 @router.get("/reviews/proposals/{proposal_id}")
-def get_review_ledger_proposal(proposal_id: str, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
-    proposal = db.scalar(select(PublicationOutboxRecord).where(PublicationOutboxRecord.id == proposal_id, PublicationOutboxRecord.tenant_id == atlas_principal_tenant(reviewer)))
+def get_review_ledger_proposal(proposal_id: str, db=Depends(session)):
+    proposal = db.get(PublicationOutboxRecord, proposal_id)
     if not proposal:
         raise HTTPException(404, "Unknown publication proposal")
     return _serialize_publication_proposal(proposal)
