@@ -213,6 +213,7 @@ export default function Agents() {
   const importedPlan = run?.nodes.find((node) => node.role === "import_plan")?.output_json?.plan_bundle;
   const planCandidates = importedPlan?.candidates || [];
   const simulation = run?.platform_contracts?.find((item) => item.contract_type === "ExperimentRun" && item.contract.id?.startsWith("agentos:local-simulation:"))?.contract;
+  const localBenchmark = run?.platform_contracts?.find((item) => item.contract_type === "LocalBenchmarkRun")?.contract;
   return (
     <>
       <div className="eyebrow">AgentOS</div>
@@ -297,6 +298,12 @@ export default function Agents() {
                 <>
                   <p>Bounded local deterministic simulation completed. Every result is classified simulated; hardware and live KPI evidence are unknown.</p>
                   <div className="mono">{simulation.observations.map((o: any) => `${o.metric}: ${o.value} ${o.unit}`).join(" · ")}</div>
+                  {localBenchmark && (
+                    <>
+                      <p>Measured local plan calculation · median {localBenchmark.benchmark.median_ms.toFixed(3)} ms across {localBenchmark.benchmark.measured_iterations} samples · range {localBenchmark.benchmark.minimum_ms.toFixed(3)}–{localBenchmark.benchmark.maximum_ms.toFixed(3)} ms.</p>
+                      <p>This times Fabric candidate enumeration in this process only. It is not model performance, hardware evidence, or a live KPI; those remain unknown.</p>
+                    </>
+                  )}
                 </>
               ) : <p>This decision did not authorize a local simulation.</p>}
             </>

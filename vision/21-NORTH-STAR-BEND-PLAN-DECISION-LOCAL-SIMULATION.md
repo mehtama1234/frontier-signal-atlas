@@ -30,4 +30,4 @@ The adapter recomputes a physics-kernel simulation. It does not time a model, me
 
 ## Next bend
 
-Connect an actual bounded local benchmark adapter to the accepted plan-decision contract while preserving the harness’s fail-closed host classification. Then route any resulting evidence through tenant-scoped hardware and Meaning Review before it can create a KPI candidate or resolve an outcome.
+Measure repeated Fabric plan-calculation latency as a separate local operational measurement, then design a reviewed metric mapping before connecting any measurement to a watchlist KPI or outcome.

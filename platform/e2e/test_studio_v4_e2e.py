@@ -530,7 +530,9 @@ def test_agents(page: Page, token_state: dict[str, str]) -> None:
     assert plan_decision.value.status == 201, f"Plan decision returned {plan_decision.value.status}"
     page.get_by_text("Bounded local deterministic simulation completed", exact=False).wait_for()
     page.get_by_text("hardware and live KPI evidence are unknown", exact=False).wait_for()
-    print("   PASS: /agents rejects self-approval and records a second-person simulated plan decision")
+    page.get_by_text("Measured local plan calculation", exact=False).wait_for()
+    page.get_by_text("not model performance, hardware evidence, or a live KPI", exact=False).wait_for()
+    print("   PASS: /agents rejects self-approval and records a second-person simulation plus bounded local benchmark")
 
 
 def test_operations(page: Page) -> None:

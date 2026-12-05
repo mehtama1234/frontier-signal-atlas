@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:signal-desk:platform-contracts:1.5.0",
+  "$id": "urn:signal-desk:platform-contracts:1.6.0",
   "title": "Signal-Desk cross-plane contracts",
   "description": "Versioned interchange records for evidence-grounded AI system missions. This schema defines data shape, not truth, authorization, or measured performance.",
   "oneOf": [
@@ -15,7 +15,8 @@
     { "$ref": "#/$defs/AgentReplanProposal" },
     { "$ref": "#/$defs/OutcomeEvidencePin" },
     { "$ref": "#/$defs/OutcomeEvidenceReview" },
-    { "$ref": "#/$defs/AgentPlanReviewDecision" }
+    { "$ref": "#/$defs/AgentPlanReviewDecision" },
+    { "$ref": "#/$defs/LocalBenchmarkRun" }
   ],
   "allOf": [
     {
@@ -23,7 +24,7 @@
       "then": { "properties": { "contract_version": { "enum": ["1.1.0", "1.2.0"] } } }
     },
     {
-      "if": { "properties": { "contract_type": { "not": { "enum": ["FabricAgentBudget", "AgentProviderBudget", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision"] } } }, "required": ["contract_type"] },
+      "if": { "properties": { "contract_type": { "not": { "enum": ["FabricAgentBudget", "AgentProviderBudget", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun"] } } }, "required": ["contract_type"] },
       "then": { "properties": { "contract_version": { "const": "1.0.0" } } }
     },
     {
@@ -37,6 +38,10 @@
     {
       "if": { "properties": { "contract_type": { "const": "AgentPlanReviewDecision" } }, "required": ["contract_type"] },
       "then": { "properties": { "contract_version": { "const": "1.5.0" } } }
+    },
+    {
+      "if": { "properties": { "contract_type": { "const": "LocalBenchmarkRun" } }, "required": ["contract_type"] },
+      "then": { "properties": { "contract_version": { "const": "1.6.0" } } }
     }
   ],
   "$defs": {
@@ -63,8 +68,8 @@
       "type": "object",
       "required": ["contract_type", "contract_version", "id", "created_at", "producer"],
       "properties": {
-        "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision"] },
-        "contract_version": { "enum": ["1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0"] },
+        "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun"] },
+        "contract_version": { "enum": ["1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0"] },
         "id": { "$ref": "#/$defs/id" },
         "created_at": { "type": "string", "format": "date-time" },
         "producer": { "$ref": "#/$defs/producer" },
@@ -679,6 +684,56 @@
               "else": { "properties": { "selected_candidate_id": { "type": "null" }, "local_simulation_authorized": { "const": false } } }
             }
           ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "LocalBenchmarkRun": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "run_id", "tenant_id", "plan_ref", "plan_sha256", "decision_ref", "selected_candidate_id", "benchmark", "artifact_sha256", "execution_scope", "provider_calls", "external_writes", "execution_authorized", "deployment_authorized", "claims_allowed"],
+          "properties": {
+            "contract_type": { "const": "LocalBenchmarkRun" },
+            "run_id": { "$ref": "#/$defs/id" },
+            "tenant_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,62}$" },
+            "plan_ref": { "$ref": "#/$defs/id" },
+            "plan_sha256": { "$ref": "#/$defs/sha256" },
+            "decision_ref": { "$ref": "#/$defs/id" },
+            "selected_candidate_id": { "$ref": "#/$defs/id" },
+            "benchmark": {
+              "type": "object",
+              "required": ["benchmark_scope", "metric", "unit", "warmup_iterations", "measured_iterations", "samples_ms", "minimum_ms", "median_ms", "maximum_ms", "total_wall_time_seconds", "wall_time_cap_seconds", "runtime", "measurement_class", "hardware_evidence", "model_kpi_evidence", "claims_allowed", "note"],
+              "properties": {
+                "benchmark_scope": { "const": "fabric_plan_candidate_enumeration" },
+                "metric": { "const": "plan_evaluation_latency" },
+                "unit": { "const": "ms" },
+                "warmup_iterations": { "const": 1 },
+                "measured_iterations": { "const": 5 },
+                "samples_ms": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 5, "maxItems": 5 },
+                "minimum_ms": { "type": "number", "exclusiveMinimum": 0 },
+                "median_ms": { "type": "number", "exclusiveMinimum": 0 },
+                "maximum_ms": { "type": "number", "exclusiveMinimum": 0 },
+                "total_wall_time_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+                "wall_time_cap_seconds": { "const": 2.0 },
+                "runtime": { "type": "object", "required": ["python_implementation", "python_version", "system", "machine"], "properties": { "python_implementation": { "type": "string" }, "python_version": { "type": "string" }, "system": { "type": "string" }, "machine": { "type": "string" } }, "additionalProperties": true },
+                "measurement_class": { "const": "local_measured_unattested" },
+                "hardware_evidence": { "const": "unknown" },
+                "model_kpi_evidence": { "const": "unknown" },
+                "claims_allowed": { "const": false },
+                "note": { "type": "string", "minLength": 20, "maxLength": 1000 }
+              },
+              "additionalProperties": true
+            },
+            "artifact_sha256": { "$ref": "#/$defs/sha256" },
+            "execution_scope": { "const": "local_plan_calculation_only" },
+            "provider_calls": { "const": 0 },
+            "external_writes": { "const": 0 },
+            "execution_authorized": { "const": false },
+            "deployment_authorized": { "const": false },
+            "claims_allowed": { "const": false }
+          }
         }
       ],
       "unevaluatedProperties": false

@@ -20,7 +20,7 @@ def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> Non
     fixtures = sorted((CONTRACTS / "examples").glob("*.json"))
     documents = [json.loads(path.read_text(encoding="utf-8")) for path in fixtures]
     assert {document["contract_type"] for document in documents} == {
-        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision"
+        "EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun"
     }
     for document in documents:
         VALIDATOR.validate(document)
@@ -75,6 +75,24 @@ def test_plan_review_decision_is_bound_to_local_simulation_only() -> None:
         "local_simulation_authorized": False,
     })
     VALIDATOR.validate(rejected)
+
+
+def test_local_benchmark_is_bounded_and_cannot_be_misreported_as_model_or_hardware_evidence() -> None:
+    benchmark = json.loads((CONTRACTS / "examples" / "local-benchmark-run.json").read_text())
+    VALIDATOR.validate(benchmark)
+    for mutate in (
+        lambda value: value.update(claims_allowed=True),
+        lambda value: value.update(execution_authorized=True),
+        lambda value: value.update(deployment_authorized=True),
+        lambda value: value["benchmark"].update(hardware_evidence="measured"),
+        lambda value: value["benchmark"].update(model_kpi_evidence="measured"),
+        lambda value: value["benchmark"].update(samples_ms=[1.0] * 6),
+        lambda value: value["benchmark"].update(total_wall_time_seconds=2.1),
+    ):
+        invalid = copy.deepcopy(benchmark)
+        mutate(invalid)
+        with pytest.raises(ValidationError):
+            VALIDATOR.validate(invalid)
 
 
 def test_measured_metric_requires_pinned_evidence_and_unknown_metric_is_explicit() -> None:
