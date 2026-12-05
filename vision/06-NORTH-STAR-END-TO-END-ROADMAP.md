@@ -264,3 +264,5 @@ The software-only capability increment is specified in [North Star Bend: From Sh
 
 
 **Bend 21 — Independent plan decision and bounded local simulation:** [Bend 21](21-NORTH-STAR-BEND-PLAN-DECISION-LOCAL-SIMULATION.md) pins an independent approver decision to the verified unselected PlanBundle and reruns exactly one candidate through the local deterministic Fabric physics kernel. The persisted ExperimentRun stays simulated, with hardware/KPI unknown and claims, deployment, and execution authorization disabled.
+
+**Bend 22 — Bounded local planning measurement:** [Bend 22](22-NORTH-STAR-BEND-LOCAL-PLAN-BENCHMARK.md) adds a one-warmup/five-sample timing of Fabric candidate enumeration to the independent plan decision. The append-only contract ties samples and runtime metadata to the selected candidate and exact PlanBundle digest, with a two-second ceiling. It measures local planner latency only; it cannot establish model quality, provider latency, hardware behavior, or a public watchlist KPI.

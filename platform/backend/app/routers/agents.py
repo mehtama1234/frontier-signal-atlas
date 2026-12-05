@@ -601,6 +601,10 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
         observed_digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
         if observed_digest != c.sha256:
             raise HTTPException(500, f"Platform contract integrity check failed for {c.id}")
+        if c.contract_type == "LocalBenchmarkRun":
+            from ..services.local_benchmark import verify_local_benchmark_contract
+            if not verify_local_benchmark_contract(c.contract_json):
+                raise HTTPException(500, f"Local benchmark sample integrity check failed for {c.id}")
         contract_payloads.append({"id": c.id, "contract_type": c.contract_type, "sha256": c.sha256, "contract": c.contract_json})
     plan_review_decision = db.scalar(select(AgentPlanReviewDecisionRecord).where(
         AgentPlanReviewDecisionRecord.run_id == id, AgentPlanReviewDecisionRecord.tenant_id == tenant_id,
@@ -665,7 +669,16 @@ def decide_plan_review(
         if not same:
             raise HTTPException(409, "This plan review already has an append-only decision")
         simulation = db.get(PlatformContractRecord, f"agentos:local-simulation:{id}")
-        return {"decision": saved, "simulation": simulation.contract_json if simulation else None}
+        benchmark = db.get(PlatformContractRecord, f"agentos:local-benchmark:{id}")
+        if benchmark is not None:
+            from ..services.local_benchmark import verify_local_benchmark_contract
+            if not verify_local_benchmark_contract(benchmark.contract_json):
+                raise HTTPException(500, "Stored local benchmark failed its sample and digest integrity checks")
+        return {
+            "decision": saved,
+            "simulation": simulation.contract_json if simulation else None,
+            "local_benchmark": benchmark.contract_json if benchmark else None,
+        }
 
     run_nodes = nodes(db, id, tenant_id)
     imported_node = next((node for node in run_nodes if node.role == "import_plan" and node.status == "passed"), None)
@@ -710,6 +723,7 @@ def decide_plan_review(
     }
     _validate_platform_contract(payload)
     simulation_contract = None
+    benchmark_contract = None
     elapsed = None
     if candidate is not None:
         extension = plan["extensions"]["rooflineos"]
@@ -727,11 +741,23 @@ def decide_plan_review(
             simulation_input = ClusterPlanRequest.model_validate(request_value)
         except PydanticValidationError as exc:
             raise HTTPException(422, "Plan simulation request is invalid") from exc
-        started = time.monotonic()
-        scenarios = plan_cluster(simulation_input, include_candidate_scenarios=True)["candidate_scenarios"]
         signature = tuple(component.get(key) for key in ("precision", "kv_compression", "disaggregate", "draft_model", "kl_beta"))
-        scenario = next((item for item in scenarios if tuple(item.get(key) for key in ("precision", "kv_compression", "disaggregate", "draft_model", "kl_beta")) == signature), None)
+
+        expected_scenario_digest = None
+
+        def evaluate_selected_scenario():
+            scenarios = plan_cluster(simulation_input, include_candidate_scenarios=True)["candidate_scenarios"]
+            selected = next((item for item in scenarios if tuple(
+                item.get(key) for key in ("precision", "kv_compression", "disaggregate", "draft_model", "kl_beta")
+            ) == signature), None)
+            if selected is not None and expected_scenario_digest is not None and _canonical_digest(selected) != expected_scenario_digest:
+                raise RuntimeError("Fabric candidate output changed during the bounded benchmark")
+            return selected
+
+        started = time.monotonic()
+        scenario = evaluate_selected_scenario()
         elapsed = max(time.monotonic() - started, 0.000001)
+        expected_scenario_digest = _canonical_digest(scenario) if scenario is not None else None
         if (
             scenario is None
             or scenario["kv_gb_per_step"] > memory_cap
@@ -752,6 +778,32 @@ def decide_plan_review(
             for key, value_key in expected_metrics.items()
         ):
             raise HTTPException(409, "Candidate estimates do not match a fresh deterministic simulation")
+        from ..services.local_benchmark import benchmark_plan_evaluation
+        try:
+            measured_benchmark = benchmark_plan_evaluation(evaluate_selected_scenario)
+        except TimeoutError as exc:
+            raise HTTPException(503, "Local planning benchmark exceeded its fixed two-second budget") from exc
+        benchmark_id = f"agentos:local-benchmark:{id}"
+        benchmark_artifact_digest = _canonical_digest({
+            "plan_sha256": plan_sha,
+            "decision_ref": payload["id"],
+            "selected_candidate_id": body.selected_candidate_id,
+            "benchmark": measured_benchmark,
+        })
+        benchmark_contract = {
+            "contract_type": "LocalBenchmarkRun", "contract_version": "1.6.0",
+            "id": benchmark_id, "created_at": now, "producer": producer,
+            "run_id": id, "tenant_id": tenant_id, "plan_ref": plan["id"],
+            "plan_sha256": plan_sha, "decision_ref": payload["id"],
+            "selected_candidate_id": body.selected_candidate_id,
+            "benchmark": measured_benchmark,
+            "artifact_sha256": benchmark_artifact_digest,
+            "execution_scope": "local_plan_calculation_only",
+            "provider_calls": 0, "external_writes": 0,
+            "execution_authorized": False, "deployment_authorized": False,
+            "claims_allowed": False,
+        }
+        _validate_platform_contract(benchmark_contract)
         observations = [
             {"metric": key, "unit": unit, "availability": "available", "value": scenario[key], "lower_bound": None, "upper_bound": None, "evidence_class": "simulated", "evidence_refs": [body.selected_candidate_id], "unavailable_reason": None}
             for key, unit in (("ttft_ms", "ms"), ("tpot_ms", "ms"), ("tokens_per_sec", "tokens/second"), ("kv_gb_per_step", "GB/step"))
@@ -790,6 +842,12 @@ def decide_plan_review(
             id=simulation_contract["id"], run_id=id, tenant_id=tenant_id,
             contract_type=simulation_contract["contract_type"], sha256=_canonical_digest(simulation_contract), contract_json=simulation_contract,
         ))
+    if benchmark_contract is not None:
+        db.add(PlatformContractRecord(
+            id=benchmark_contract["id"], run_id=id, tenant_id=tenant_id,
+            contract_type=benchmark_contract["contract_type"], sha256=_canonical_digest(benchmark_contract),
+            contract_json=benchmark_contract,
+        ))
     run.events = [*(run.events or []), {
         "event_type": "plan_review_decision", "decision_ref": payload["id"],
         "decision_sha256": _canonical_digest(payload), "selected_candidate_id": body.selected_candidate_id,
@@ -803,12 +861,18 @@ def decide_plan_review(
             "selected_candidate_id": body.selected_candidate_id, "telemetry_mode": "simulated_physics_kernel",
             "claims_allowed": False, "hardware_evidence": "unknown",
         }]
+    if benchmark_contract is not None:
+        run.events = [*(run.events or []), {
+            "event_type": "local_benchmark_completed", "benchmark_ref": benchmark_contract["id"],
+            "benchmark_sha256": _canonical_digest(benchmark_contract),
+            "measurement_class": "local_measured_unattested", "claims_allowed": False,
+        }]
     try:
         db.commit()
     except IntegrityError as exc:
         db.rollback()
         raise HTTPException(409, "Plan review decision conflicted; refresh and inspect the saved decision") from exc
-    return {"decision": payload, "simulation": simulation_contract}
+    return {"decision": payload, "simulation": simulation_contract, "local_benchmark": benchmark_contract}
 
 
 @router.post("/runs/{id}/cancel", status_code=202)

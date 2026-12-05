@@ -200,6 +200,8 @@ def test_independent_plan_decision_runs_only_the_selected_bounded_local_simulati
     assert same_actor.value.status_code == 403
 
     from app.schemas.agents import PlanReviewDecisionInput
+    import copy
+    from app.services.local_benchmark import verify_local_benchmark_contract
     body = PlanReviewDecisionInput(
         decision="accept_for_local_simulation", selected_candidate_id=candidate_id,
         rationale="The candidate is suitable for a bounded deterministic simulation.",
@@ -210,12 +212,32 @@ def test_independent_plan_decision_runs_only_the_selected_bounded_local_simulati
         assert result["decision"]["execution_authorized"] is False
         assert result["decision"]["claims_allowed"] is False
         experiment = result["simulation"]
+        benchmark = result["local_benchmark"]
         assert experiment["status"] == "passed"
         assert experiment["environment"] == {"mode": "deterministic_simulation", "host": None}
         assert experiment["extensions"]["agentos"]["hardware_evidence"] == "unknown"
         assert experiment["extensions"]["agentos"]["execution_authorized"] is False
         assert {item["evidence_class"] for item in experiment["observations"]} == {"simulated"}
         assert all(item["evidence_refs"] == [candidate_id] for item in experiment["observations"])
+        assert benchmark["contract_type"] == "LocalBenchmarkRun"
+        assert benchmark["plan_sha256"] == result["decision"]["plan_sha256"]
+        assert benchmark["selected_candidate_id"] == candidate_id
+        assert benchmark["benchmark"]["measured_iterations"] == 5
+        assert len(benchmark["benchmark"]["samples_ms"]) == 5
+        assert all(sample > 0 for sample in benchmark["benchmark"]["samples_ms"])
+        assert benchmark["benchmark"]["total_wall_time_seconds"] <= 2
+        assert benchmark["benchmark"]["measurement_class"] == "local_measured_unattested"
+        assert benchmark["benchmark"]["hardware_evidence"] == "unknown"
+        assert benchmark["benchmark"]["model_kpi_evidence"] == "unknown"
+        assert benchmark["claims_allowed"] is False
+        assert benchmark["benchmark"]["minimum_ms"] == min(benchmark["benchmark"]["samples_ms"])
+        assert benchmark["benchmark"]["median_ms"] == __import__("statistics").median(benchmark["benchmark"]["samples_ms"])
+        assert benchmark["benchmark"]["maximum_ms"] == max(benchmark["benchmark"]["samples_ms"])
+        assert verify_local_benchmark_contract(benchmark)
+        tampered_benchmark = copy.deepcopy(benchmark)
+        tampered_benchmark["benchmark"]["samples_ms"][0] *= 2
+        assert not verify_local_benchmark_contract(tampered_benchmark)
+        assert db.get(PlatformContractRecord, benchmark["id"]).contract_json == benchmark
         assert decide_plan_review(run_id, body, reviewer="independent-plan-reviewer", db=db) == result
         assert db.get(AgentPlanReviewDecisionRecord, result["decision"]["id"]) is not None
         stored = db.get(PlatformContractRecord, experiment["id"])

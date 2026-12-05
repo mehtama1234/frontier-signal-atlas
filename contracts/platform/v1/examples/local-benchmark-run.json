@@ -1,0 +1,49 @@
+{
+  "contract_type": "LocalBenchmarkRun",
+  "contract_version": "1.6.0",
+  "id": "agentos:local-benchmark:example",
+  "created_at": "2026-12-05T00:00:00Z",
+  "producer": {
+    "system": "agentos",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "example"
+  },
+  "run_id": "agent-run-example",
+  "tenant_id": "legacy",
+  "plan_ref": "fabric:plan-example",
+  "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "decision_ref": "agentos:plan-review-decision:example",
+  "selected_candidate_id": "fabric:candidate-example",
+  "benchmark": {
+    "benchmark_scope": "fabric_plan_candidate_enumeration",
+    "metric": "plan_evaluation_latency",
+    "unit": "ms",
+    "warmup_iterations": 1,
+    "measured_iterations": 5,
+    "samples_ms": [1.1, 1.0, 1.2, 1.1, 1.3],
+    "minimum_ms": 1.0,
+    "median_ms": 1.1,
+    "maximum_ms": 1.3,
+    "total_wall_time_seconds": 0.02,
+    "wall_time_cap_seconds": 2.0,
+    "runtime": {
+      "python_implementation": "CPython",
+      "python_version": "3.12.0",
+      "system": "Linux",
+      "machine": "x86_64"
+    },
+    "measurement_class": "local_measured_unattested",
+    "hardware_evidence": "unknown",
+    "model_kpi_evidence": "unknown",
+    "claims_allowed": false,
+    "note": "Measures the local plan calculation only; not model inference, hardware, or a live KPI."
+  },
+  "artifact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "execution_scope": "local_plan_calculation_only",
+  "provider_calls": 0,
+  "external_writes": 0,
+  "execution_authorized": false,
+  "deployment_authorized": false,
+  "claims_allowed": false
+}
