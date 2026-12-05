@@ -23,6 +23,12 @@ Released migrations refuse downgrades that would delete audit, review, or
 outcome history. Restore a verified database backup to roll back an application
 deployment.
 
+Extraction DecisionRuns and their outcomes are tenant-owned. Migration `0015`
+preserves existing records under the `legacy` tenant; new runs inherit the
+authenticated principal's configured tenant. Cross-tenant run, review, blind
+session, and outcome access returns 404. Tenant labels represent configured
+access policy and are not proof of a natural person's identity.
+
 ## Local database backup and restore
 
 The local adapter can snapshot SQLite and PostgreSQL while the service is

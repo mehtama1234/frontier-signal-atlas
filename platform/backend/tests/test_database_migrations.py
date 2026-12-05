@@ -129,3 +129,22 @@ def test_agentos_tenant_migration_backfills_owned_records_to_legacy(tmp_path):
             assert connection.scalar(text("SELECT last_tenant_id FROM agent_scheduler_state WHERE id = 1")) is None
     finally:
         engine.dispose()
+
+
+def test_decision_run_tenant_migration_backfills_legacy_history(tmp_path):
+    engine = _engine(tmp_path / "decision-tenant-backfill.db")
+    try:
+        command.upgrade(_config(engine), "0014_outcome_resolution_events")
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO extraction_decision_runs (id, created_at, evidence, review)
+                VALUES ('legacy-decision', '2026-01-01T00:00:00+00:00', '{}', NULL)
+            """))
+        command.upgrade(_config(engine), "head")
+        with engine.connect() as connection:
+            assert connection.scalar(text(
+                "SELECT tenant_id FROM extraction_decision_runs WHERE id = 'legacy-decision'"
+            )) == "legacy"
+        assert "tenant_id" in {column["name"] for column in inspect(engine).get_columns("extraction_decision_runs")}
+    finally:
+        engine.dispose()
