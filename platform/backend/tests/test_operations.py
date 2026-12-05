@@ -1,0 +1,139 @@
+import hashlib
+import json
+import time
+from datetime import datetime, timezone
+
+from app.config import settings
+from app.db.models import (
+    AgentRunJobRecord,
+    DepartmentRun,
+    PublicationDeliveryEventRecord,
+    WatchlistAgentRunLinkRecord,
+    WatchlistObservationRecord,
+    WatchlistPublicationOutboxRecord,
+    WatchlistSignal,
+    WorkNodeRecord,
+)
+from app.services.agent_jobs import _canonical_digest
+from app.services.reviewer_auth import authenticated_reviewer
+
+
+def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(client, monkeypatch):
+    tokens = {
+        "alpha": "operations-tenant-alpha-token-long-000000000000",
+        "beta": "operations-tenant-beta-token-long-0000000000000",
+        "observer": "operations-no-capability-token-long-00000000",
+    }
+    policy = {"version": 2, "principals": {
+        tenant: {
+            "token": token,
+            "tenant_id": tenant,
+            "capabilities": ["operations.read"] if tenant != "observer" else ["agent.read"],
+        }
+        for tenant, token in tokens.items()
+    }}
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    client.app.dependency_overrides.pop(authenticated_reviewer, None)
+
+    def headers(tenant):
+        return {"Authorization": f"Bearer {tokens[tenant]}"}
+
+    with client.sessions() as db:
+        signal_id = db.query(WatchlistSignal.id).first()
+        if signal_id is None:
+            db.add(WatchlistSignal(
+                id="SYNTHETIC-OPERATIONS-CI-SIGNAL",
+                theme_slug="synthetic-operations-fixture",
+                kpi="fixture-only-kpi",
+                baseline_dec_2026="unknown",
+                bull_confirmation_2027="unknown",
+                bear_disproof_2027="unknown",
+                cadence="fixture",
+            ))
+            db.flush()
+            signal_id = db.query(WatchlistSignal.id).filter_by(
+                id="SYNTHETIC-OPERATIONS-CI-SIGNAL",
+            ).one()
+        signal_id = signal_id[0]
+        for tenant, run_id in (("alpha", "ops-alpha-run"), ("beta", "ops-beta-run")):
+            db.add(DepartmentRun(
+                id=run_id, tenant_id=tenant, name="synthetic operations fixture",
+                blueprint_id="2027-watchlist-audit", status="running", events=[],
+            ))
+            db.flush()
+            context = {"fixture": "synthetic", "tenant": tenant}
+            db.add(AgentRunJobRecord(
+                run_id=run_id, tenant_id=tenant, status="queued",
+                execution_context_json=context, context_sha256=_canonical_digest(context),
+                attempts=0, lease_expires_at=None, updated_at=time.time(),
+            ))
+            db.add(WorkNodeRecord(
+                id=f"{run_id}:node:0", run_id=run_id, tenant_id=tenant,
+                step_order=0, role="synthetic_verifier", reasoning_mode="test",
+                depends_on_json=[], gate_type="test_gate", gate_spec="synthetic",
+                status="escalated", retries=0, max_retries=1,
+                output_json={}, gate_log="Verifier-step budget exhausted before retry",
+            ))
+            observation = WatchlistObservationRecord(
+                id=f"ops-{tenant}-observation", tenant_id=tenant, signal_id=signal_id,
+                proposed_status="watching", observed_value=1, unit="fixture units",
+                evidence="synthetic evidence, not a real Atlas observation",
+                evaluator="synthetic-ci", source_url="https://example.test/synthetic",
+                notes="must never be returned by the operations summary",
+            )
+            db.add(observation)
+            proposal_id = f"ops-{tenant}-proposal"
+            db.add(WatchlistPublicationOutboxRecord(
+                id=proposal_id, tenant_id=tenant, request_key=f"request-{tenant}",
+                snapshot_sha256="a" * 64, payload_sha256="b" * 64,
+                record_sha256="c" * 64, base_revision="d" * 40,
+                observation_ids=[observation.id], payload_json={"fixture": "synthetic"},
+            ))
+            created_at = datetime.now(timezone.utc)
+            event_json = {"status": "failed", "ci_status": "failure", "private_error": "synthetic-only-secret"}
+            event_material = {
+                "proposal_type": "watchlist_observation_candidates",
+                "proposal_id": proposal_id,
+                "event": event_json,
+                "created_at": created_at.isoformat(),
+                "tenant_id": tenant,
+            }
+            event_digest = hashlib.sha256(json.dumps(
+                event_material, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+            ).encode("utf-8")).hexdigest()
+            db.add(PublicationDeliveryEventRecord(
+                id=f"ops-{tenant}-event", tenant_id=tenant,
+                proposal_type="watchlist_observation_candidates", proposal_id=proposal_id,
+                report_key=f"report-{tenant}", event_sha256=("e" * 64 if tenant == "beta" else event_digest),
+                event_json=event_json, created_at=created_at,
+            ))
+            if tenant == "alpha":
+                db.add(WatchlistAgentRunLinkRecord(
+                    observation_id=observation.id, agent_run_id=run_id,
+                    agent_replay_run_id=None, meaning_review_id=None,
+                    source_sha256="f" * 64, execution_plan_sha256="1" * 64,
+                    decision_receipt_sha256="2" * 64, replay_input_sha256=None,
+                    replay_comparison_sha256=None, reviewer="synthetic-ci",
+                ))
+        db.commit()
+
+    alpha = client.get("/api/v1/operations/summary", headers=headers("alpha"))
+    beta = client.get("/api/v1/operations/summary", headers=headers("beta"))
+    assert alpha.status_code == beta.status_code == 200
+    a, b = alpha.json(), beta.json()
+    assert a["agent_jobs"]["queued"] == b["agent_jobs"]["queued"] == 1
+    assert a["agent_jobs"]["verifier_failures"] == 1
+    assert a["agent_jobs"]["budget_exhaustions"] == 1
+    assert a["publication"]["publisher_failures"] == 1
+    assert a["publication"]["ci_failures"] == 1
+    assert a["publication"]["event_integrity_failures"] == 0
+    assert a["evidence"]["observations_with_run_or_hardware_link"] == 1
+    assert b["evidence"]["observations_with_run_or_hardware_link"] == 0
+    assert b["publication"]["publisher_failures"] == 0
+    assert b["publication"]["event_integrity_failures"] == 1
+    assert "ops-beta-run" not in json.dumps(a)
+    assert "synthetic-only-secret" not in json.dumps(a)
+    assert "must never be returned" not in json.dumps(a)
+    assert "tenant_scoped_operational_snapshot" == a["evidence_class"]
+    assert client.get("/api/v1/operations/summary", headers=headers("observer")).status_code == 403

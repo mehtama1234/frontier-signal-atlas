@@ -10,6 +10,7 @@ import {
   Workflow,
   Cpu,
   PanelsTopLeft,
+  Gauge,
 } from "lucide-react";
 import { clearReviewerToken, request, setReviewerToken, useData } from "../lib/api";
 const nav = [
@@ -18,6 +19,7 @@ const nav = [
   ["/atlas", "AtlasOS", Layers3],
   ["/labs", "Phase labs", FlaskConical],
   ["/agents", "AgentOS", Workflow],
+  ["/operations", "Operations", Gauge],
   ["/fabric", "FabricOS", Cpu],
 ] as const;
 export default function Shell({ children }: { children: React.ReactNode }) {
