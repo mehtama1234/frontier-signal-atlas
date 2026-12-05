@@ -34,5 +34,5 @@ depends on reading the contract payload rather than a typed database field.
 Implementation is complete locally. The dedicated nullable column, migration, read
 integrity checks, and actor-consistency and historical-null tests are in place.
 The full backend suite passes (176 passed, 12 skipped), and the frontend
-production build passes. Hosted validation is pending. This bend makes no claim
+production build passes. Hosted workflow 47568984326 passed Studio/backend and frontend build, PostgreSQL migration/recovery, and Playwright E2E. This bend makes no claim
 about identity-provider integration or retroactive knowledge of historical actors.
