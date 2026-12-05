@@ -23,7 +23,7 @@ Bend 34 persisted a replayable ExperimentRun for one simulated candidate. The pl
 - Studio browser E2E: all six surfaces passed with zero console, page, or HTTP errors.
 - Repository validation: trend, signal, review, bet, generated site and internal links passed; 103 HTML files validated.
 - YAML configuration validation: passed.
-- Hosted CI: pending draft PR checks.
+- Hosted CI on PR #37: PostgreSQL recovery, Studio, and Playwright passed on both hosted runs.
 
 ## Next bend
 
