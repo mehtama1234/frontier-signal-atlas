@@ -319,11 +319,21 @@ def _serialize_watchlist_observation(
         ):
             link = None
     linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
-    hardware_link = db.get(HardwareEvidenceCandidateLinkRecord, row.id) if db is not None else None
-    if hardware_link and (tenant_id is None or hardware_link.tenant_id != tenant_id):
-        hardware_link = None
+    hardware_link = db.scalar(select(HardwareEvidenceCandidateLinkRecord).where(
+        HardwareEvidenceCandidateLinkRecord.observation_id == row.id,
+        HardwareEvidenceCandidateLinkRecord.tenant_id == tenant_id,
+    )) if db is not None and tenant_id is not None else None
     hardware_bundle = db.get(HardwareEvidenceBundleRecord, hardware_link.bundle_id) if db is not None and hardware_link else None
     hardware_review = db.get(HardwareEvidenceReviewRecord, hardware_link.review_id) if db is not None and hardware_link else None
+    if hardware_link and (
+        tenant_id is None
+        or hardware_link.tenant_id != tenant_id
+        or hardware_bundle is None
+        or hardware_bundle.tenant_id != tenant_id
+        or hardware_review is None
+        or hardware_review.tenant_id != tenant_id
+    ):
+        hardware_link = hardware_bundle = hardware_review = None
     return {
         "id": row.id,
         "signal_id": row.signal_id,

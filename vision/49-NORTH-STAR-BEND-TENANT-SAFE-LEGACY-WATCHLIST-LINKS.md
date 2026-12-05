@@ -12,7 +12,7 @@ Watchlist observation reads intentionally include historical rows with no tenant
 
 - Keep shared legacy observation text readable to all authorized Atlas readers.
 - Show an AgentOS link only when its referenced run and optional replay run belong to the requesting tenant; fail closed when either run is missing or belongs elsewhere.
-- Show a hardware evidence link only when the candidate link's tenant matches the requesting tenant.
+- Show a hardware evidence link only when the candidate link, bundle, and review all belong to the requesting tenant; inconsistent or incomplete cross-tenant references fail closed.
 - Apply the same filtering to both observation list endpoints and the evaluate response.
 - Preserve the existing schema; resolve ownership through the associated run and hardware link tenant columns.
 

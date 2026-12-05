@@ -45,6 +45,9 @@ def test_shared_watchlist_row_hides_other_tenants_private_provenance_links(clien
     observation_id = "shared-legacy-watchlist-observation"
     bundle_id = "alpha-private-bundle"
     review_id = "alpha-private-review"
+    mismatch_observation_id = "shared-mismatched-watchlist-observation"
+    beta_bundle_id = "beta-private-bundle"
+    beta_review_id = "beta-private-review"
     with client.sessions() as db:
         db.add(WatchlistSignal(
             id=signal_id, theme_slug="shared-fixture", kpi="fixture", baseline_dec_2026="unknown",
@@ -58,6 +61,11 @@ def test_shared_watchlist_row_hides_other_tenants_private_provenance_links(clien
             id=observation_id, tenant_id=None, signal_id=signal_id, proposed_status="watching",
             observed_value=1, unit="fixture", evidence="shared legacy observation", evaluator="legacy",
             source_url="https://example.test/shared", notes=None,
+        ))
+        db.add(WatchlistObservationRecord(
+            id=mismatch_observation_id, tenant_id=None, signal_id=signal_id, proposed_status="watching",
+            observed_value=2, unit="fixture", evidence="shared legacy observation", evaluator="legacy",
+            source_url="https://example.test/shared-mismatch", notes=None,
         ))
         db.add(WatchlistAgentRunLinkRecord(
             observation_id=observation_id, agent_run_id="alpha-private-agent-run",
@@ -81,25 +89,49 @@ def test_shared_watchlist_row_hides_other_tenants_private_provenance_links(clien
             evidence_class="unknown", linked_by="alpha-reviewer", request_key="alpha-key",
             request_sha256="d" * 64,
         ))
+        db.add(HardwareEvidenceBundleRecord(
+            id=beta_bundle_id, tenant_id="beta", bundle_sha256="e" * 64, archive_sha256="f" * 64,
+            verification_report_sha256="1" * 64, verification_report_json={}, evidence_class="unknown",
+            host_attestation="unknown", uploaded_by="beta-uploader", archive_bytes=b"fixture",
+        ))
+        db.add(HardwareEvidenceReviewRecord(
+            id=beta_review_id, tenant_id="beta", bundle_id=beta_bundle_id, bundle_sha256="e" * 64,
+            verification_report_sha256="1" * 64, decision="accept", reviewer="beta-reviewer",
+            rationale="private fixture review",
+        ))
+        db.add(HardwareEvidenceCandidateLinkRecord(
+            observation_id=mismatch_observation_id, tenant_id="alpha", bundle_id=beta_bundle_id,
+            review_id=beta_review_id, bundle_sha256="e" * 64, verification_report_sha256="1" * 64,
+            evidence_class="unknown", linked_by="alpha-reviewer", request_key="alpha-mismatch-key",
+            request_sha256="2" * 64,
+        ))
         db.commit()
 
     def headers(tenant):
         return {"Authorization": f"Bearer {tokens[tenant]}"}
 
-    for path in (
-        f"/api/v1/atlas/watchlist/{signal_id}/observations",
-        f"/api/v1/atlas/watchlist/observations?observation_id={observation_id}",
-    ):
-        alpha_rows = client.get(path, headers=headers("alpha")).json()
-        beta_rows = client.get(path, headers=headers("beta")).json()
-        alpha = next(row for row in alpha_rows if row["id"] == observation_id)
-        beta = next(row for row in beta_rows if row["id"] == observation_id)
-        assert alpha["agentos_run_link"]["agent_run_id"] == "alpha-private-agent-run"
-        assert alpha["hardware_evidence_link"]["bundle_id"] == bundle_id
+    shared_path = f"/api/v1/atlas/watchlist/{signal_id}/observations"
+    alpha_rows = client.get(shared_path, headers=headers("alpha")).json()
+    beta_rows = client.get(shared_path, headers=headers("beta")).json()
+    for shared_id in (observation_id, mismatch_observation_id):
+        alpha = next(row for row in alpha_rows if row["id"] == shared_id)
+        beta = next(row for row in beta_rows if row["id"] == shared_id)
         assert beta["agentos_run_link"] is None
         assert beta["hardware_evidence_link"] is None
         assert "alpha-private-agent-run" not in json.dumps(beta)
         assert bundle_id not in json.dumps(beta)
+        if shared_id == observation_id:
+            assert alpha["agentos_run_link"]["agent_run_id"] == "alpha-private-agent-run"
+            assert alpha["hardware_evidence_link"]["bundle_id"] == bundle_id
+        else:
+            # A mismatched link row also fails closed for its nominal owner.
+            assert alpha["hardware_evidence_link"] is None
+
+    recent_path = f"/api/v1/atlas/watchlist/observations?observation_id={observation_id}"
+    alpha_recent = client.get(recent_path, headers=headers("alpha")).json()[0]
+    beta_recent = client.get(recent_path, headers=headers("beta")).json()[0]
+    assert alpha_recent["hardware_evidence_link"]["bundle_id"] == bundle_id
+    assert beta_recent["agentos_run_link"] is None and beta_recent["hardware_evidence_link"] is None
 
 
 def _write_synthetic_watchlist_repos(root: Path) -> None:
