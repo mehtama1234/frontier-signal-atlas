@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:signal-desk:platform-contracts:1.1.0",
+  "$id": "urn:signal-desk:platform-contracts:1.2.0",
   "title": "Signal-Desk cross-plane contracts",
   "description": "Versioned interchange records for evidence-grounded AI system missions. This schema defines data shape, not truth, authorization, or measured performance.",
   "oneOf": [
@@ -11,7 +11,8 @@
     { "$ref": "#/$defs/DecisionReceipt" },
     { "$ref": "#/$defs/ExecutionPlan" },
     { "$ref": "#/$defs/FabricAgentBudget" },
-    { "$ref": "#/$defs/AgentProviderBudget" }
+    { "$ref": "#/$defs/AgentProviderBudget" },
+    { "$ref": "#/$defs/AgentReplanProposal" }
   ],
   "allOf": [
     {
@@ -47,7 +48,7 @@
       "type": "object",
       "required": ["contract_type", "contract_version", "id", "created_at", "producer"],
       "properties": {
-        "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget"] },
+        "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal"] },
         "contract_version": { "enum": ["1.0.0", "1.1.0", "1.2.0"] },
         "id": { "$ref": "#/$defs/id" },
         "created_at": { "type": "string", "format": "date-time" },
@@ -591,6 +592,45 @@
         {
           "if": { "properties": { "contract_version": { "const": "1.2.0" } }, "required": ["contract_version"] },
           "then": { "required": ["run_wall_time"] }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "AgentReplanProposal": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "source_decision_run_id", "source_decision_sha256", "opening_sample_id", "origin_observation", "additional_evidence_required", "next_steps", "state", "provider_calls", "external_writes", "claims_allowed", "execution_authorized", "human_review_required"],
+          "properties": {
+            "contract_type": { "const": "AgentReplanProposal" },
+            "source_decision_run_id": { "$ref": "#/$defs/id" },
+            "source_decision_sha256": { "$ref": "#/$defs/sha256" },
+            "opening_sample_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+            "origin_observation": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "id", "sha256"],
+              "properties": {
+                "kind": { "enum": ["decision_case", "watchlist_observation", "agent_verifier_event"] },
+                "id": { "$ref": "#/$defs/id" },
+                "sha256": { "$ref": "#/$defs/sha256" }
+              }
+            },
+            "additional_evidence_required": { "type": "string", "minLength": 1, "maxLength": 4000 },
+            "next_steps": {
+              "type": "array",
+              "minItems": 3,
+              "uniqueItems": true,
+              "items": { "enum": ["pin_independent_source", "run_bounded_local_verifiers", "return_to_human_meaning_review"] }
+            },
+            "state": { "const": "awaiting_additional_evidence" },
+            "provider_calls": { "const": 0 },
+            "external_writes": { "const": 0 },
+            "claims_allowed": { "const": false },
+            "execution_authorized": { "const": false },
+            "human_review_required": { "const": true }
+          }
         }
       ],
       "unevaluatedProperties": false

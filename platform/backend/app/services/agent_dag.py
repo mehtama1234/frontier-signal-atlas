@@ -73,6 +73,12 @@ PLANS = {
         ("verify_plan_policy", "no_think", "safety_policy"),
         ("record_plan_verification", "no_think", "json_schema"),
     ],
+    "decision-outcome-replan": [
+        ("pin_reopening", "no_think", "content_hashes"),
+        ("draft_replan", "think", "json_schema"),
+        ("verify_replan", "no_think", "safety_policy"),
+        ("review_replan", "think", "human"),
+    ],
 }
 
 
@@ -91,6 +97,71 @@ def _validate_platform_contract(value: dict) -> None:
 def _canonical_digest(value: dict) -> str:
     canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _current_replan_context(db, prior: dict) -> dict:
+    """Re-read and verify the exact unresolved outcome when each replan gate runs."""
+    from ..routers.decisions import DecisionRun
+    from ..routers.outcomes import OutcomeOrigin, OutcomeRecord, _resolve_origin, snapshot, unresolved_reopening_ids
+
+    agent_run = db.get(DepartmentRun, prior.get("_agent_run_id"))
+    context = prior.get("_platform_input")
+    if (
+        agent_run is None
+        or agent_run.blueprint_id != "decision-outcome-replan"
+        or not isinstance(context, dict)
+        or set(context) != {"decision_run_id", "opening_sample_id", "tenant_id"}
+        or context["tenant_id"] != agent_run.tenant_id
+    ):
+        raise ValueError("AgentOS replan context is missing or mismatched")
+    decision = db.scalar(
+        select(DecisionRun).where(
+            DecisionRun.id == context["decision_run_id"],
+            DecisionRun.tenant_id == agent_run.tenant_id,
+        )
+    )
+    if decision is None or not decision.review:
+        raise ValueError("The linked signed DecisionRun is no longer available in this tenant")
+    opening = db.get(OutcomeRecord, (decision.id, context["opening_sample_id"]))
+    rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == decision.id)))
+    if opening is None or not opening.reopen or opening.sample_id not in unresolved_reopening_ids(rows):
+        raise ValueError("The linked DecisionOutcome reopening is no longer unresolved")
+    event_ref = next(
+        (event for event in (agent_run.events or [])
+         if event.get("event_type") == "decision_outcome_replan"),
+        None,
+    )
+    opening_snapshot = snapshot(opening)
+    opening_sha256 = _canonical_digest(opening_snapshot)
+    decision_sha256 = _canonical_digest({"evidence": decision.evidence, "review": decision.review})
+    origin = opening.payload.get("origin_observation")
+    if not isinstance(origin, dict) or len(origin.get("sha256", "")) != 64:
+        raise ValueError("The reopening has no valid pinned origin")
+    resolved_origin = _resolve_origin(
+        db,
+        decision,
+        OutcomeOrigin.model_validate({"kind": origin.get("kind"), "id": origin.get("id")}),
+        agent_run.tenant_id,
+    )
+    if resolved_origin != origin:
+        raise ValueError("The pinned origin changed since the reopening was recorded")
+    if (
+        event_ref is None
+        or event_ref.get("decision_run_id") != decision.id
+        or event_ref.get("opening_sample_id") != opening.sample_id
+        or event_ref.get("opening_sha256") != opening_sha256
+        or event_ref.get("decision_snapshot_sha256") != decision_sha256
+        or event_ref.get("origin_observation") != origin
+    ):
+        raise ValueError("Reopening evidence changed after the replan was queued")
+    return {
+        "decision_run_id": decision.id,
+        "decision_snapshot_sha256": decision_sha256,
+        "opening_sample_id": opening.sample_id,
+        "opening_sha256": opening_sha256,
+        "origin_observation": origin,
+        "additional_evidence_required": opening.payload.get("additional_evidence_required"),
+    }
 
 
 def _record_plan_review_contracts(db, run, run_nodes):
@@ -212,6 +283,78 @@ def produce(
     db, role, prior, *, max_provider_calls=None, provider_timeout_seconds=10,
     before_provider_call=None, after_provider_call=None,
 ):
+    if role == "pin_reopening":
+        context = _current_replan_context(db, prior)
+        required = context.get("additional_evidence_required")
+        if not isinstance(required, str) or not required.strip():
+            raise ValueError("The reopening does not state the additional evidence required")
+        return {**prior, "replan_context": context}
+    if role == "draft_replan":
+        context = prior.get("replan_context")
+        if not isinstance(context, dict):
+            raise ValueError("A verified reopening is required before drafting a replan")
+        agent_run = db.get(DepartmentRun, prior.get("_agent_run_id"))
+        if agent_run is None:
+            raise ValueError("AgentOS run disappeared before the replan draft")
+        proposal = {
+            "contract_type": "AgentReplanProposal",
+            "contract_version": "1.0.0",
+            "id": f"agentos:replan-proposal:{agent_run.id}",
+            "created_at": agent_run.created_at.isoformat(),
+            "producer": {
+                "system": "agentos",
+                "version": "1.0.0",
+                "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+                "revision": _producer_revision(),
+            },
+            "source_decision_run_id": context["decision_run_id"],
+            "source_decision_sha256": context["decision_snapshot_sha256"],
+            "opening_sample_id": context["opening_sample_id"],
+            "origin_observation": context["origin_observation"],
+            "additional_evidence_required": context["additional_evidence_required"],
+            "next_steps": [
+                "pin_independent_source",
+                "run_bounded_local_verifiers",
+                "return_to_human_meaning_review",
+            ],
+            "state": "awaiting_additional_evidence",
+            "provider_calls": 0,
+            "external_writes": 0,
+            "claims_allowed": False,
+            "execution_authorized": False,
+            "human_review_required": True,
+        }
+        _validate_platform_contract(proposal)
+        return {
+            **prior,
+            "replan_proposal": proposal,
+            "replan_proposal_sha256": _canonical_digest(proposal),
+        }
+    if role == "verify_replan":
+        context = _current_replan_context(db, prior)
+        proposal = prior.get("replan_proposal")
+        if not isinstance(proposal, dict):
+            raise ValueError("No replan proposal is available for verification")
+        _validate_platform_contract(proposal)
+        if (
+            proposal.get("source_decision_run_id") != context["decision_run_id"]
+            or proposal.get("source_decision_sha256") != context["decision_snapshot_sha256"]
+            or proposal.get("opening_sample_id") != context["opening_sample_id"]
+            or proposal.get("origin_observation") != context["origin_observation"]
+            or proposal.get("additional_evidence_required") != context["additional_evidence_required"]
+            or prior.get("replan_proposal_sha256") != _canonical_digest(proposal)
+        ):
+            raise ValueError("Replan proposal does not preserve the current pinned reopening")
+        return {
+            **prior,
+            "replan_verification": {
+                "status": "passed",
+                "method": "tenant_and_hash_recheck_before_human_gate",
+                "proposal_sha256": prior["replan_proposal_sha256"],
+                "claims_allowed": False,
+                "execution_authorized": False,
+            },
+        }
     if role == "import_plan":
         payload = prior.get("_platform_input")
         if not isinstance(payload, dict) or set(payload) != {"mission_spec", "evidence_bundles", "plan_bundle"}:
@@ -605,6 +748,7 @@ def advance(
         if _apply_cancellation_if_requested(db, r):
             return
         is_plan_review = r.blueprint_id == "roofline-plan-review"
+        is_outcome_replan = r.blueprint_id == "decision-outcome-replan"
         if is_plan_review and max_verifier_steps is None:
             budget_event = next((e for e in (r.events or []) if e.get("event_type") == "budget_configured"), {})
             max_verifier_steps = budget_event.get("budget", {}).get("max_verifier_steps", len(PLANS[r.blueprint_id]))
@@ -612,6 +756,8 @@ def advance(
             {"_live_source_text": source_text, "_router_mode": router_mode}
             if source_text is not None else {}
         )
+        if is_outcome_replan:
+            prior["_agent_run_id"] = id
         advance_started = time.monotonic()
         external_provider_mode = router_mode in {"llamacpp_http", "openai_compat"}
         budget_event = next(
@@ -880,11 +1026,12 @@ def advance(
                     if is_plan_review and time.monotonic() - advance_started >= 10:
                         raise ValueError("10-second per-advance wall-time budget exceeded")
                     # Deterministic routing budget estimates, not provider billing.
-                    cost = 0 if is_plan_review else (256 if n.reasoning_mode == "think" else 64)
+                    deterministic_local = is_plan_review or is_outcome_replan
+                    cost = 0 if deterministic_local else (256 if n.reasoning_mode == "think" else 64)
                     r.total_tokens_used += cost
-                    r.tokens_saved_by_routing += 0 if is_plan_review else 256 - cost
-                    if is_plan_review:
-                        fabric_metrics = {"fabric_ms_saved": 0.0, "fabric_baseline_ms": 0.0, "fabric_speculative_ms": 0.0, "fabric_speedup": 1.0}
+                    r.tokens_saved_by_routing += 0 if deterministic_local else 256 - cost
+                    if deterministic_local:
+                        fabric_metrics = {}
                     else:
                         sim = speculative_simulate(
                             SpeculativeWorkload(
