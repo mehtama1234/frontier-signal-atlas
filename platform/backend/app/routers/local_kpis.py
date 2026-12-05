@@ -190,6 +190,10 @@ class LocalKpiReplanFabricSimulationAuthorizationInput(BaseModel):
     rationale: str = Field(min_length=10, max_length=2000)
 
 
+class LocalKpiReplanFabricMeasurementAuthorizationInput(BaseModel):
+    rationale: str = Field(min_length=10, max_length=2000)
+
+
 def _canonical_digest(value: dict) -> str:
     canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
@@ -279,6 +283,14 @@ def _replan_fabric_simulation_auth_id(plan_id: str) -> str:
 
 def _replan_fabric_simulation_id(plan_id: str) -> str:
     return f"agentos:local-kpi-fabric-simulation:{hashlib.sha256(plan_id.encode()).hexdigest()[:24]}"
+
+
+def _replan_fabric_measurement_auth_id(plan_id: str) -> str:
+    return f"agentos:local-kpi-fabric-measurement-auth:{hashlib.sha256(plan_id.encode()).hexdigest()[:24]}"
+
+
+def _replan_fabric_measurement_id(plan_id: str) -> str:
+    return f"agentos:local-kpi-fabric-measurement:{hashlib.sha256(plan_id.encode()).hexdigest()[:24]}"
 
 
 def _verified_repeat_measurement_for_outcome(db, outcome: LocalKpiOutcomeRecord, tenant_id: str):
@@ -1209,6 +1221,105 @@ def authorize_and_run_local_kpi_replan_fabric_simulation(
     return {"authorization": auth, "experiment": experiment}
 
 
+@router.post("/follow-ups/{proposal_id}/replan-fabric-measurements", status_code=201)
+def authorize_and_measure_local_kpi_replan_fabric(
+    proposal_id: str, body: LocalKpiReplanFabricMeasurementAuthorizationInput,
+    reviewer: str = Depends(require_atlas_capability("agent.approve")), db=Depends(session),
+):
+    """Measure the local planner only after a separate, digest-pinned reviewer authorization."""
+    tenant_id = atlas_principal_tenant(reviewer)
+    proposal = db.get(PlatformContractRecord, proposal_id)
+    if proposal is None or proposal.tenant_id != tenant_id or proposal.contract_type != "AgentLocalKpiFollowupProposal":
+        raise HTTPException(404, "Unknown tenant-local AgentOS follow-up proposal")
+    plan, meaning_review = _verified_local_kpi_replan_fabric_plan(db, proposal, tenant_id)
+    auth, experiment = _verified_local_kpi_replan_simulation(db, proposal, tenant_id)
+    if plan is None or meaning_review is None or meaning_review.get("decision") != "accept_plan_meaning" or auth is None or experiment is None:
+        raise HTTPException(409, "An accepted Plan Meaning Review and authorized local simulation are required before measurement")
+    auth_id = _replan_fabric_measurement_auth_id(plan["id"])
+    benchmark_id = _replan_fabric_measurement_id(plan["id"])
+    existing = db.get(PlatformContractRecord, auth_id)
+    if existing:
+        benchmark, contract = _verified_local_benchmark(db, benchmark_id, tenant_id)
+        if existing.contract_json.get("reviewer_id") == reviewer and existing.contract_json.get("rationale") == body.rationale.strip():
+            return {"authorization": existing.contract_json, "benchmark": contract}
+        raise HTTPException(409, "This Fabric plan already has an append-only measurement authorization")
+    decision_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
+    decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id)
+    outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    outcome_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
+        LocalKpiOutcomeReviewRecord.outcome_id == outcome.id, LocalKpiOutcomeReviewRecord.tenant_id == tenant_id))
+    proposal_review = db.get(PlatformContractRecord, _followup_review_id(proposal.id))
+    rule = db.get(LocalKpiRuleRecord, outcome.rule_id)
+    prior_resolution = db.get(LocalKpiOutcomeRecord, decision.get("resolved_outcome_ref"))
+    resolution = _verified_followup_resolution(db, prior_resolution, tenant_id) if prior_resolution else None
+    plan_record = db.get(PlatformContractRecord, plan["id"])
+    simulation_auth_record = db.get(PlatformContractRecord, auth["id"])
+    excluded = {
+        meaning_review.get("reviewer_id"), auth.get("reviewer_id"),
+        plan["extensions"]["rooflineos"]["local_kpi_replan"].get("authored_by"), decision.get("reviewer_id"),
+        outcome.payload.get("evaluator"), outcome_review.reviewer if outcome_review else None,
+        proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
+        rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None,
+    }
+    if reviewer in excluded:
+        raise HTTPException(403, "Planner measurement requires a reviewer independent of all prior evidence and authorization gates")
+    request_data = plan["extensions"]["rooflineos"]["local_kpi_replan"]["simulation_request"]
+    request = ClusterPlanRequest.model_validate(request_data)
+    try:
+        measured = benchmark_plan_evaluation(lambda: plan_cluster(request, include_candidate_scenarios=True))
+    except TimeoutError as exc:
+        raise HTTPException(503, "Bounded local planner measurement exceeded its two-second wall-time cap") from exc
+    now = datetime.now(timezone.utc).isoformat()
+    producer = {"system": "agentos", "version": "1.0.0", "repository": "https://github.com/mehtama1234/frontier-signal-atlas", "revision": _producer_revision()}
+    outcome_benchmark = db.get(PlatformContractRecord, outcome.benchmark_id)
+    authorization = {
+        "contract_type": "AgentLocalKpiReplanFabricMeasurementAuthorization", "contract_version": "1.9.0",
+        "id": auth_id, "created_at": now, "producer": producer, "tenant_id": tenant_id,
+        "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
+        "plan_ref": plan["id"], "plan_sha256": plan_record.sha256,
+        "plan_review_ref": meaning_review["id"],
+        "plan_review_sha256": db.get(PlatformContractRecord, meaning_review["id"]).sha256,
+        "simulation_authorization_ref": auth["id"],
+        "simulation_authorization_sha256": simulation_auth_record.sha256, "experiment_ref": experiment["id"],
+        "selected_candidate_id": auth["selected_candidate_id"], "source_benchmark_ref": outcome_benchmark.id,
+        "source_benchmark_sha256": outcome_benchmark.sha256, "outcome_ref": outcome.id,
+        "outcome_sha256": outcome.outcome_sha256, "rule_ref": rule.id, "rule_sha256": rule.rule_sha256,
+        "decision": "authorize_bounded_local_measurement", "rationale": body.rationale.strip(),
+        "reviewer_id": reviewer, "measurement_authorized": True, "provider_calls": 0, "external_writes": 0,
+        "execution_authorized": False, "deployment_authorized": False, "claims_allowed": False,
+    }
+    _validate_platform_contract(authorization)
+    benchmark = {
+        "contract_type": "LocalBenchmarkRun", "contract_version": "1.6.0", "id": benchmark_id,
+        "created_at": now, "producer": producer,
+        "run_id": f"agentos:local-kpi-replan-measurement:{hashlib.sha256(plan['id'].encode()).hexdigest()[:24]}",
+        "tenant_id": tenant_id, "plan_ref": plan["id"], "plan_sha256": plan_record.sha256,
+        "decision_ref": auth_id, "selected_candidate_id": auth["selected_candidate_id"],
+        "measurement_authorization_ref": auth_id, "measurement_authorization_sha256": _canonical_digest(authorization),
+        "source_benchmark_ref": outcome_benchmark.id, "source_benchmark_sha256": outcome_benchmark.sha256,
+        "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256, "outcome_ref": outcome.id,
+        "outcome_sha256": outcome.outcome_sha256, "rule_ref": rule.id, "rule_sha256": rule.rule_sha256,
+        "benchmark": measured, "artifact_sha256": _canonical_digest({"plan_sha256": plan_record.sha256,
+            "decision_ref": auth_id, "selected_candidate_id": auth["selected_candidate_id"], "benchmark": measured}),
+        "execution_scope": "local_plan_calculation_only", "provider_calls": 0, "external_writes": 0,
+        "execution_authorized": False, "deployment_authorized": False, "claims_allowed": False,
+    }
+    _validate_platform_contract(benchmark)
+    db.add(PlatformContractRecord(id=auth_id, run_id=proposal.run_id, tenant_id=tenant_id,
+        contract_type=authorization["contract_type"], sha256=_canonical_digest(authorization), contract_json=authorization))
+    db.add(PlatformContractRecord(id=benchmark_id, run_id=proposal.run_id, tenant_id=tenant_id,
+        contract_type="LocalBenchmarkRun", sha256=_canonical_digest(benchmark), contract_json=benchmark))
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        saved, saved_contract = _verified_local_benchmark(db, benchmark_id, tenant_id)
+        if saved.contract_json.get("measurement_authorization_ref") == auth_id:
+            return {"authorization": db.get(PlatformContractRecord, auth_id).contract_json, "benchmark": saved_contract}
+        raise HTTPException(409, "A concurrent measurement authorization was recorded for this Fabric plan") from exc
+    return {"authorization": authorization, "benchmark": benchmark}
+
+
 def _serialize_followup_proposal(proposal: PlatformContractRecord, review: PlatformContractRecord | None) -> dict:
     contract = proposal.contract_json
     return {
@@ -1281,6 +1392,59 @@ def _verified_local_benchmark(db, benchmark_id: str, tenant_id: str) -> tuple[Pl
     if _canonical_digest(benchmark.contract_json) != benchmark.sha256 or not verify_local_benchmark_contract(benchmark.contract_json):
         raise HTTPException(409, "Local benchmark failed its stored digest or sample integrity checks")
     contract = benchmark.contract_json
+    measurement_auth_probe = db.get(PlatformContractRecord, contract.get("measurement_authorization_ref")) if contract.get("measurement_authorization_ref") else None
+    if measurement_auth_probe is not None and measurement_auth_probe.contract_type == "AgentLocalKpiReplanFabricMeasurementAuthorization":
+        auth_record = db.get(PlatformContractRecord, contract["measurement_authorization_ref"])
+        proposal = db.get(PlatformContractRecord, contract.get("proposal_ref"))
+        if proposal is None or proposal.tenant_id != tenant_id or proposal.contract_type != "AgentLocalKpiFollowupProposal":
+            raise HTTPException(409, "Replan measurement has no tenant-local follow-up proposal")
+        auth, experiment = _verified_local_kpi_replan_simulation(db, proposal, tenant_id)
+        plan, meaning_review = _verified_local_kpi_replan_fabric_plan(db, proposal, tenant_id)
+        outcome = _verified_followup_outcome(db, proposal, tenant_id)
+        source_benchmark = db.get(PlatformContractRecord, outcome.benchmark_id)
+        rule = db.get(LocalKpiRuleRecord, outcome.rule_id)
+        outcome_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
+            LocalKpiOutcomeReviewRecord.outcome_id == outcome.id, LocalKpiOutcomeReviewRecord.tenant_id == tenant_id))
+        proposal_review = db.get(PlatformContractRecord, _followup_review_id(proposal.id))
+        replan_record = db.get(PlatformContractRecord, _outcome_replan_decision_id(proposal.id))
+        replan_decision = _verified_local_kpi_replan_decision(db, replan_record, tenant_id)
+        resolved_row = db.get(LocalKpiOutcomeRecord, replan_decision.get("resolved_outcome_ref"))
+        resolution = _verified_followup_resolution(db, resolved_row, tenant_id) if resolved_row else None
+        prior_reviewer_ids = {
+            meaning_review.get("reviewer_id"), auth.get("reviewer_id"),
+            plan["extensions"]["rooflineos"]["local_kpi_replan"].get("authored_by"), replan_decision.get("reviewer_id"),
+            outcome.payload.get("evaluator"), outcome_review.reviewer if outcome_review else None,
+            proposal.contract_json.get("authored_by"), proposal_review.contract_json.get("reviewer_id") if proposal_review else None,
+            rule.authored_by if rule else None, resolution.get("reviewer_id") if resolution else None,
+        }
+        expected = {
+            "contract_type": "AgentLocalKpiReplanFabricMeasurementAuthorization",
+            "tenant_id": tenant_id, "proposal_ref": proposal.id, "proposal_sha256": proposal.sha256,
+            "plan_ref": plan["id"], "plan_sha256": db.get(PlatformContractRecord, plan["id"]).sha256,
+            "plan_review_ref": meaning_review["id"],
+            "plan_review_sha256": db.get(PlatformContractRecord, meaning_review["id"]).sha256,
+            "simulation_authorization_ref": auth["id"],
+            "simulation_authorization_sha256": db.get(PlatformContractRecord, auth["id"]).sha256,
+            "experiment_ref": experiment["id"], "selected_candidate_id": auth["selected_candidate_id"],
+            "source_benchmark_ref": source_benchmark.id, "source_benchmark_sha256": source_benchmark.sha256,
+            "outcome_ref": outcome.id, "outcome_sha256": outcome.outcome_sha256,
+            "rule_ref": rule.id, "rule_sha256": rule.rule_sha256,
+            "measurement_authorized": True, "execution_authorized": False,
+            "deployment_authorized": False, "claims_allowed": False,
+        }
+        if (auth_record is None or auth_record.tenant_id != tenant_id
+            or auth_record.contract_type != expected["contract_type"] or _canonical_digest(auth_record.contract_json) != auth_record.sha256
+            or any(auth_record.contract_json.get(k) != v for k, v in expected.items())
+            or contract.get("measurement_authorization_sha256") != auth_record.sha256
+            or contract.get("decision_ref") != auth_record.id or contract.get("plan_ref") != plan["id"]
+            or contract.get("plan_sha256") != expected["plan_sha256"]
+            or contract.get("proposal_sha256") != proposal.sha256 or contract.get("outcome_sha256") != outcome.outcome_sha256
+            or contract.get("rule_sha256") != rule.rule_sha256 or contract.get("selected_candidate_id") != auth["selected_candidate_id"]
+            or contract.get("source_benchmark_ref") != source_benchmark.id
+            or contract.get("source_benchmark_sha256") != source_benchmark.sha256
+            or auth_record.contract_json.get("reviewer_id") in prior_reviewer_ids):
+            raise HTTPException(409, "Local planner measurement lost its independent authorization or source pins")
+        return benchmark, contract
     run = db.scalar(select(DepartmentRun).where(
         DepartmentRun.id == contract.get("run_id"), DepartmentRun.tenant_id == tenant_id,
     ))
@@ -1748,6 +1912,16 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
         simulation_authorization, replan_experiment = _verified_local_kpi_replan_simulation(db, proposal, tenant_id)
         serialized_proposal["replan_simulation_authorization"] = simulation_authorization
         serialized_proposal["replan_experiment"] = replan_experiment
+        if fabric_plan:
+            measurement_record = db.get(PlatformContractRecord, _replan_fabric_measurement_id(fabric_plan["id"]))
+            if measurement_record:
+                _, measurement_contract = _verified_local_benchmark(db, measurement_record.id, tenant_id)
+                measurement_auth = db.get(PlatformContractRecord, _replan_fabric_measurement_auth_id(fabric_plan["id"]))
+                serialized_proposal["replan_measurement_authorization"] = measurement_auth.contract_json
+                serialized_proposal["replan_benchmark"] = measurement_contract
+            else:
+                serialized_proposal["replan_measurement_authorization"] = None
+                serialized_proposal["replan_benchmark"] = None
         followup_proposals.append(serialized_proposal)
     proposal_by_outcome = {item["outcome_ref"]: item for item in followup_proposals}
     resolutions = {}

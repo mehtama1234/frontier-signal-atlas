@@ -17,6 +17,7 @@ from app.routers.local_kpis import (
     LocalKpiReplanFabricPlanInput,
     LocalKpiReplanFabricPlanReviewInput,
     LocalKpiReplanFabricSimulationAuthorizationInput,
+    LocalKpiReplanFabricMeasurementAuthorizationInput,
     LocalKpiRuleInput,
     LocalKpiRuleRecord,
     LocalKpiRuleReviewInput,
@@ -26,6 +27,7 @@ from app.routers.local_kpis import (
     create_local_kpi_rule,
     create_local_kpi_replan_fabric_plan,
     authorize_and_run_local_kpi_replan_fabric_simulation,
+    authorize_and_measure_local_kpi_replan_fabric,
     evaluate_local_kpi_rule,
     list_local_kpis,
     review_local_kpi_outcome,
@@ -450,6 +452,25 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert authorize_and_run_local_kpi_replan_fabric_simulation(later_proposal["id"], LocalKpiReplanFabricSimulationAuthorizationInput(
             selected_candidate_id=candidate_id, rationale="Authorize one bounded deterministic local Fabric simulation of the reviewed candidate."
         ), reviewer="independent-simulation-reviewer", db=db) == simulation_result
+        measurement_input = LocalKpiReplanFabricMeasurementAuthorizationInput(
+            rationale="Measure local planner latency for the reviewed, simulated candidate and keep it unattested."
+        )
+        with pytest.raises(HTTPException) as reused_simulation_reviewer:
+            authorize_and_measure_local_kpi_replan_fabric(later_proposal["id"], measurement_input,
+                reviewer="independent-simulation-reviewer", db=db)
+        assert reused_simulation_reviewer.value.status_code == 403
+        measurement_result = authorize_and_measure_local_kpi_replan_fabric(later_proposal["id"], measurement_input,
+            reviewer="independent-measurement-reviewer", db=db)
+        assert measurement_result["authorization"]["measurement_authorized"] is True
+        assert measurement_result["authorization"]["claims_allowed"] is False
+        assert measurement_result["benchmark"]["benchmark"]["measured_iterations"] == 5
+        assert measurement_result["benchmark"]["benchmark"]["measurement_class"] == "local_measured_unattested"
+        assert measurement_result["benchmark"]["benchmark"]["model_kpi_evidence"] == "unknown"
+        assert local_kpis._verified_local_benchmark(db, measurement_result["benchmark"]["id"], "legacy")[0].sha256 == local_kpis._canonical_digest(measurement_result["benchmark"])
+        listed_state = list_local_kpis(reviewer="operations-reader", db=db)
+        listed_proposal = next(item for item in listed_state["follow_up_proposals"] if item["id"] == later_proposal["id"])
+        assert listed_proposal["replan_benchmark"]["id"] == measurement_result["benchmark"]["id"]
+        assert listed_proposal["replan_measurement_authorization"]["reviewer_id"] == "independent-measurement-reviewer"
         from app.services.agent_dag import _verified_local_kpi_followup_input
         reopened_dag_input = _verified_local_kpi_followup_input(db, {
             "tenant_id": "legacy", "proposal_ref": later_proposal["id"],
