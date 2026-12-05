@@ -44,5 +44,6 @@ Hosted run `47564988635` passed Studio (backend suite and frontend build) and
 PostgreSQL recovery against the follow-up test commit. PostgreSQL recovery
 includes the regression that holds an excess slot lock, confirms reduction
 waits, then confirms reconciliation completes at the lower capacity. The
-follow-up Playwright job is still running; the implementation itself is covered
-by the completed full Playwright run.
+follow-up Playwright job also passed. This validates the implementation and its
+drain test together across backend, PostgreSQL recovery, frontend, and browser
+E2E.
