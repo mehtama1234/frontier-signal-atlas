@@ -14,9 +14,11 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from uuid import uuid4
 
@@ -605,7 +607,7 @@ def test_atlas_watchlist(page: Page) -> None:
     print(f"   PASS: /atlas kept candidate writes private and isolated manual Watchlist status '{first_signal_id}' to its tenant")
 
 
-def test_agents(page: Page, token_state: dict[str, str]) -> None:
+def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) -> None:
     print("-> [5/6] Testing /agents (AgentOS)...")
     page.goto(f"{FRONTEND_URL}/agents", wait_until="networkidle")
     page.get_by_role("heading", name="Virtual departments").wait_for()
@@ -640,6 +642,31 @@ def test_agents(page: Page, token_state: dict[str, str]) -> None:
         "span.tag", has_text="completed"
     ).wait_for(timeout=15000)
     print("   PASS: /agents resumed the linked research-paper-to-mml run from its deep link")
+
+    # Exercise cancellation against a deliberately slow local OpenAI-compatible provider.
+    provider_stub["started"].clear()
+    provider_stub["requests"] = 0
+    cancellable = authenticated_json("POST", "/departments/runs", PLAN_AUTHOR_TOKEN, {
+        "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+        "max_provider_calls_per_run": 1,
+        "source_text": "A pinned source contains a short claim for local cancellation testing.",
+    })
+    cancellation_run_id = cancellable["id"]
+    assert provider_stub["started"].wait(20), "The slow local provider did not receive the run request"
+    page.goto(f"{FRONTEND_URL}/agents?run={cancellation_run_id}", wait_until="networkidle")
+    cancel_button = page.get_by_role("button", name="Request run cancellation")
+    cancel_button.wait_for(state="visible", timeout=15000)
+    with page.expect_response(lambda r: r.url.endswith(f"/departments/runs/{cancellation_run_id}/cancel") and r.request.method == "POST") as cancel_resp:
+        cancel_button.click()
+        page.get_by_role("button", name="Confirm cancellation").click()
+    assert cancel_resp.value.status == 202, f"Cancel returned {cancel_resp.value.status}"
+    page.get_by_role("status").get_by_text("Cancellation requested by e2e.plan-author").wait_for(timeout=10000)
+    page.locator("section.panel", has_text="Department DAG").locator("span.tag", has_text="aborted").wait_for(timeout=15000)
+    cancelled_detail = authenticated_json("GET", f"/departments/runs/{cancellation_run_id}", PLAN_AUTHOR_TOKEN)
+    assert cancelled_detail["status"] == "aborted"
+    assert cancelled_detail["cancellation_requested_by"] == "e2e.plan-author"
+    assert provider_stub["requests"] == 1, f"Expected one local provider request, got {provider_stub['requests']}"
+    print("   PASS: /agents requested cancellation in flight and showed the attributed aborted run")
 
     # Exercise the reviewed Atlas -> Fabric plan -> AgentOS local simulation UI.
     sys.path.insert(0, str(BACKEND_DIR))
@@ -862,8 +889,33 @@ def main() -> int:
         backend_log = Path(tmpdir) / "uvicorn.log"
         frontend_log = Path(tmpdir) / "next.log"
 
+        provider_stub = {"started": threading.Event(), "requests": 0}
+
+        class SlowProviderHandler(BaseHTTPRequestHandler):
+            def do_POST(self):  # noqa: N802
+                provider_stub["requests"] += 1
+                provider_stub["started"].set()
+                time.sleep(20)
+                body = json.dumps({"choices": [{"message": {"content": "ABSENT"}}]}).encode()
+                try:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+
+            def log_message(self, fmt, *args):
+                return
+
+        provider_server = ThreadingHTTPServer(("127.0.0.1", 0), SlowProviderHandler)
+        provider_thread = threading.Thread(target=provider_server.serve_forever, daemon=True)
+        provider_thread.start()
+
         backend_env = os.environ.copy()
         backend_env["DATABASE_URL"] = f"sqlite:///{db_path}"
+        backend_env["OPENAI_COMPAT_BASE_URL"] = f"http://127.0.0.1:{provider_server.server_port}/v1"
         # This server is an isolated throwaway test instance; production remains fail-closed.
         backend_env["ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS"] = "false"
         backend_env["ATLAS_ACCESS_POLICY_JSON"] = json.dumps({
@@ -964,7 +1016,7 @@ def main() -> int:
                 test_blind_review(page)
                 test_fabric(page)
                 test_atlas_watchlist(page)
-                test_agents(page, token_state)
+                test_agents(page, token_state, provider_stub)
                 test_operations(page, token_state)
 
                 browser.close()
@@ -1004,6 +1056,9 @@ def main() -> int:
         finally:
             terminate_process_tree(frontend_proc, "next")
             terminate_process_tree(backend_proc, "uvicorn")
+            provider_server.shutdown()
+            provider_server.server_close()
+            provider_thread.join(timeout=2)
 
 
 if __name__ == "__main__":

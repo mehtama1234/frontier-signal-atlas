@@ -62,6 +62,19 @@ def test_retry_and_stream(client):
     assert client.post(path + "/" + rid + "/gates/pytest/approve").status_code == 409
 
 
+def test_run_detail_exposes_cancel_affordance_only_for_authenticated_capability(client, monkeypatch):
+    from app.routers import agents
+
+    run_id = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml",
+    }).json()["id"]
+    monkeypatch.setattr(agents, "atlas_principal_capabilities", lambda reviewer: {"agent.read"})
+    assert client.get(f"/api/v1/departments/runs/{run_id}").json()["can_cancel"] is False
+
+    monkeypatch.setattr(agents, "atlas_principal_capabilities", lambda reviewer: {"agent.read", "agent.cancel"})
+    assert client.get(f"/api/v1/departments/runs/{run_id}").json()["can_cancel"] is True
+
+
 def test_human_gate(client):
     path = "/api/v1/departments/runs"
     rid = client.post(path, json={"blueprint_id": "research-paper-to-mml"}).json()["id"]

@@ -679,6 +679,7 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
     r = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
     if not r:
         raise HTTPException(404, "Unknown run")
+    capabilities = atlas_principal_capabilities(reviewer)
     cancellation = db.scalar(select(AgentRunCancellationRecord).where(
         AgentRunCancellationRecord.run_id == id, AgentRunCancellationRecord.tenant_id == tenant_id,
     ))
@@ -724,6 +725,7 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
         "cancellation_requested": cancellation is not None,
         "cancellation_requested_at": cancellation.requested_at if cancellation else None,
         "cancellation_requested_by": cancellation.requested_by if cancellation else None,
+        "can_cancel": capabilities is not None and "agent.cancel" in capabilities,
         "agent_job": ({
             "status": agent_job.status,
             "attempts": agent_job.attempts,

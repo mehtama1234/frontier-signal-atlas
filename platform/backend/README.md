@@ -197,3 +197,14 @@ modified, or unverifiable offers. This authenticates possession of the shared
 deployment secret; it does not identify an individual operator. AgentOS enforces the provider-call ceiling
 and applies the per-request HTTP timeout; provider tokens, aggregate run time,
 and spend remain unbounded. This timeout is not a Fabric latency SLA.
+
+## AgentOS run cancellation in Studio
+
+The AgentOS run detail API derives `can_cancel` from the authenticated principal's
+`agent.cancel` capability. The cancellation route enforces that capability and
+tenant ownership. Studio displays its confirmation control only when the detail
+response grants it; the browser uses the existing reviewer credential through
+the API proxy and never receives a global operator token. Run detail shows the
+durable request actor and time and refreshes through the terminal `aborted`
+status. Stopping a local provider transport does not establish whether a remote
+provider completed work or charged for it; that outcome remains unknown.

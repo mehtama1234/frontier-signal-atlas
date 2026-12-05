@@ -26,6 +26,10 @@ type Run = {
   id: string;
   blueprint_id: string;
   status: string;
+  can_cancel?: boolean;
+  cancellation_requested?: boolean;
+  cancellation_requested_at?: string | null;
+  cancellation_requested_by?: string | null;
   nodes: Node[];
   tokens_saved_by_routing: number;
   total_tokens_used: number;
@@ -120,6 +124,8 @@ export default function Agents() {
     [focus, F] = useState(""),
     [err, E] = useState(""),
     [busy, B] = useState(false),
+    [cancelConfirm, CancelConfirm] = useState(false),
+    [cancelBusy, CancelBusy] = useState(false),
     [gateRationale, GateRationale] = useState("The pinned source digests and five-sample local budget are suitable for a future operator-reviewed measurement.");
   const [candidateId, Candidate] = useState("");
   useEffect(() => {
@@ -134,7 +140,10 @@ export default function Agents() {
     const sync = () =>
       request<Run>(url)
         .then((r) => {
-          if (live) R(r);
+          if (live) {
+            R(r);
+            if (r.cancellation_requested || r.status !== "running") CancelConfirm(false);
+          }
         })
         .catch((e) => {
           if (live) E(String(e));
@@ -265,6 +274,7 @@ export default function Agents() {
               );
               R(undefined);
               ID(r.id);
+              CancelConfirm(false);
               F("");
             } catch (e) {
               E(String(e));
@@ -286,6 +296,36 @@ export default function Agents() {
           <p className="muted">
             Active worker budget · {run.agent_job.max_run_wall_time_seconds}s total · {run.agent_job.active_wall_time_seconds.toFixed(2)}s used · {run.agent_job.remaining_wall_time_seconds.toFixed(2)}s remaining
             {run.agent_job.wall_time_budget_exhausted ? " · exhausted and escalated" : ""}
+          </p>
+        )}
+        {run?.status === "running" && run.can_cancel && !run.cancellation_requested && (
+          <div className="panel" role="group" aria-label="AgentOS run cancellation">
+            {!cancelConfirm ? (
+              <button className="action" disabled={cancelBusy} onClick={() => CancelConfirm(true)}>
+                Request run cancellation
+              </button>
+            ) : (
+              <>
+                <p>Cancel this run? It will stop progressing. If a provider request is active, the local transport will stop, but remote completion and billing will remain unknown.</p>
+                <div className="row">
+                  <button className="action" disabled={cancelBusy} onClick={async () => {
+                    CancelBusy(true); E("");
+                    try {
+                      await request(`/departments/runs/${encodeURIComponent(id)}/cancel`, "POST");
+                      R(await request<Run>(`/departments/runs/${encodeURIComponent(id)}`));
+                      CancelConfirm(false);
+                    } catch (error) { E(String(error)); } finally { CancelBusy(false); }
+                  }}>{cancelBusy ? "Requesting cancellation…" : "Confirm cancellation"}</button>
+                  <button type="button" disabled={cancelBusy} onClick={() => CancelConfirm(false)}>Keep run active</button>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+        {run?.cancellation_requested && (
+          <p className="muted" role="status">
+            Cancellation requested by {run.cancellation_requested_by || "an unknown legacy actor"}
+            {run.cancellation_requested_at ? ` at ${run.cancellation_requested_at}` : ""}. Waiting for the worker to acknowledge it.
           </p>
         )}
         <DagCanvas nodes={nodes} select={F} />
