@@ -37,7 +37,7 @@ Bend 33 created a digest-pinned Fabric PlanBundle and independent Plan Meaning R
 | Six-surface Studio browser run | Passed all six surfaces; 0 console, page, or HTTP errors |
 | Atlas pipeline and generated site validation | Passed; 103 HTML files and internal links valid |
 | Workflow and Docker Compose YAML validation | Passed |
-| Hosted draft-PR checks | Pending |
+| Hosted draft-PR checks | Passed: both PostgreSQL recovery, Studio, and Playwright runs |
 
 The integration suite directly exercises this authorization and the persisted replay. The browser run verifies the Operations surface but does not drive the new conditional simulation form. No provider, natural-person identity service, live KPI, or physical hardware evidence is claimed.
 
