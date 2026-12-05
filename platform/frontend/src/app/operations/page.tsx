@@ -17,6 +17,9 @@ type Summary = {
     provider_attempts_reserved: number;
     provider_results_returned: number;
     provider_results_raised: number;
+    tenant_concurrency_limit: number | null;
+    tenant_concurrency_limit_effective: number | null;
+    tenant_concurrency_scope: "postgresql_database" | "current_process" | "disabled";
   };
   publication: {
     tenant_watchlist_proposals: number;
@@ -208,6 +211,13 @@ export default function Operations() {
               <span>Aborted · {number(jobs!.run_statuses.aborted)}</span>
               <span>Provider errors · {number(jobs!.provider_results_raised)}</span>
             </div>
+            <p className="muted" style={{ marginTop: "0.8rem" }}>
+              Tenant concurrency cap · {jobs!.tenant_concurrency_limit_effective ?? "disabled"}
+              {jobs!.tenant_concurrency_limit_effective != null ? ` (${jobs!.tenant_concurrency_scope})` : ""}
+              {jobs!.tenant_concurrency_limit_effective !== jobs!.tenant_concurrency_limit && jobs!.tenant_concurrency_limit != null
+                ? ` · configured ${jobs!.tenant_concurrency_limit}; shared effective cap ${jobs!.tenant_concurrency_limit_effective ?? "disabled"}`
+                : ""}
+            </p>
           </section>
           <section className="panel" style={{ marginTop: "1rem" }}>
             <h2>Publication flow</h2>

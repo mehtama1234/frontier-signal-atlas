@@ -17,6 +17,9 @@ optional so deployments without a tenant limit keep today's behavior.
   eligible tenants continue to receive fair turns.
 - PostgreSQL enforcement must use durable database coordination rather than
   per-process counters. Worker crashes release execution capacity.
+- The effective configured ceiling is stored in the shared scheduler row;
+  enqueue paths use it to prevent a stale API process from recreating removed
+  tenant slots during a rolling reduction.
 - Existing SQLite mode remains explicitly single-process and exercises the
   same policy locally.
 - Tenant ownership comes from the durable run/job record, never a caller's
@@ -36,6 +39,8 @@ optional so deployments without a tenant limit keep today's behavior.
   selection and FIFO within each tenant remain covered by regression tests.
 - Recovered/expired leases and process death release or recover capacity
   without charging a tenant indefinitely.
+- A stale process with a higher local setting cannot add slots above the
+  persisted shared ceiling.
 - Tenant telemetry reports the configured cap and scoped active/queued counts.
 - SQLite local tests cover the same queue eligibility behavior and document
   the single-process limit.
@@ -45,6 +50,11 @@ optional so deployments without a tenant limit keep today's behavior.
 
 ## Status
 
-Selected as the next implementation bend from the open operational gaps in
-`platform/backend/README.md`. Design and acceptance are recorded; implementation
-has not started.
+Implementation is in progress. The optional setting, migration-backed tenant
+slot records and persisted policy, SQLite saturation-skip and stale-config
+tests, scoped Operations fields, and operator documentation are in place
+locally. Focused backend/Operations/migration checks pass (21 passed); eight
+PostgreSQL-only cases are skipped without `TEST_POSTGRES_URL`. The production
+frontend build and six-surface browser E2E pass. Cross-process PostgreSQL quota
+coverage is authored and awaits hosted CI, along with the remaining hosted
+checks.

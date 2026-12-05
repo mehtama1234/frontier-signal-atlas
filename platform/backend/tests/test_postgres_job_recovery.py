@@ -448,6 +448,99 @@ agent_jobs.execute_agent_job(sys.argv[1], Session)
             assert worker.returncode == 0, worker.stderr.read()
 
 
+def test_postgres_tenant_limit_is_shared_and_does_not_block_other_tenants(monkeypatch, tmp_path):
+    """A tenant cap spans processes while another tenant can use global capacity."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from uuid import uuid4
+    from app.config import settings
+    from app.services.agent_jobs import enqueue_agent_job
+
+    monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 2)
+    monkeypatch.setattr(settings, "agentos_tenant_concurrency_limit", 1)
+
+    async def no_recovery(_session_factory):
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr(main, "recovery_worker", no_recovery)
+    monkeypatch.setattr(agents, "execute_next_fair_agent_job", lambda *_args, **_kwargs: False)
+    suffix = uuid4().hex
+    run_ids = [f"quota-alpha-{suffix}-{n}" for n in (1, 2)] + [f"quota-beta-{suffix}-1"]
+    with TestClient(main.app):
+        with main.Session() as db:
+            for run_id, tenant in zip(run_ids, ("quota-alpha", "quota-alpha", "quota-beta"), strict=True):
+                db.add(DepartmentRun(
+                    id=run_id, tenant_id=tenant, name="tenant-quota-fixture",
+                    blueprint_id="2027-watchlist-audit", status="running", events=[],
+                ))
+                db.flush()
+                enqueue_agent_job(db, run_id, {"source_text": None, "router_mode": "local_replay"})
+            db.commit()
+
+    release = tmp_path / "release-tenant-workers"
+    alpha_marker = tmp_path / "alpha-worker-entered"
+    beta_marker = tmp_path / "beta-worker-entered"
+    result_file = tmp_path / "second-alpha-result"
+    worker_code = """
+import sys, time
+from pathlib import Path
+from app.db.session import Session
+from app.services import agent_jobs
+marker, release = Path(sys.argv[2]), Path(sys.argv[3])
+def block_advance(*_args, **_kwargs):
+    marker.write_text('entered', encoding='utf-8')
+    deadline = time.monotonic() + 12
+    while not release.exists() and time.monotonic() < deadline:
+        time.sleep(0.02)
+agent_jobs.advance = block_advance
+claimed = agent_jobs.execute_agent_job(sys.argv[1], Session)
+if len(sys.argv) > 4:
+    Path(sys.argv[4]).write_text(str(claimed), encoding='utf-8')
+"""
+    worker_env = os.environ.copy()
+    worker_env["AGENTOS_GLOBAL_CONCURRENCY_LIMIT"] = "2"
+    worker_env["AGENTOS_TENANT_CONCURRENCY_LIMIT"] = "1"
+    worker_a = subprocess.Popen(
+        [sys.executable, "-c", worker_code, run_ids[0], str(alpha_marker), str(release)],
+        cwd=Path(__file__).resolve().parents[1], env=worker_env,
+        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+    )
+    worker_beta = None
+    try:
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not alpha_marker.exists():
+            if worker_a.poll() is not None:
+                pytest.fail(f"alpha worker exited before claim: {worker_a.stderr.read()}")
+            time.sleep(0.05)
+        assert alpha_marker.exists(), "first alpha worker did not acquire its tenant slot"
+        second_alpha = subprocess.run(
+            [sys.executable, "-c", worker_code, run_ids[1], str(tmp_path / "alpha-second-entered"), str(release), str(result_file)],
+            cwd=Path(__file__).resolve().parents[1], env=worker_env,
+            capture_output=True, text=True, timeout=10, check=False,
+        )
+        assert second_alpha.returncode == 0, second_alpha.stderr
+        assert result_file.read_text(encoding="utf-8") == "False"
+        worker_beta = subprocess.Popen(
+            [sys.executable, "-c", worker_code, run_ids[2], str(beta_marker), str(release)],
+            cwd=Path(__file__).resolve().parents[1], env=worker_env,
+            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+        )
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not beta_marker.exists():
+            if worker_beta.poll() is not None:
+                pytest.fail(f"beta worker exited before claim: {worker_beta.stderr.read()}")
+            time.sleep(0.05)
+        assert beta_marker.exists(), "beta worker could not use remaining global capacity"
+    finally:
+        release.touch()
+        for worker in (worker_a, worker_beta):
+            if worker is not None and worker.poll() is None:
+                worker.wait(timeout=8)
+            if worker is not None:
+                assert worker.returncode == 0, worker.stderr.read()
+
+
 def test_postgres_fair_dispatch_serializes_tenant_turns_across_workers(monkeypatch, tmp_path):
     """Independent processes claim different tenant turns through one locked cursor."""
     if not main.engine.url.drivername.startswith("postgresql"):

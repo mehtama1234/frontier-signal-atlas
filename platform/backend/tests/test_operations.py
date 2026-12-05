@@ -34,6 +34,11 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
     }}
     monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
     monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 2)
+    monkeypatch.setattr(settings, "agentos_tenant_concurrency_limit", 3)
+    from app import main
+    from app.services.agent_jobs import ensure_agent_job_coordinator_slots
+    ensure_agent_job_coordinator_slots(main.engine)
     client.app.dependency_overrides.pop(authenticated_reviewer, None)
 
     def headers(tenant):
@@ -153,6 +158,9 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
     assert a["agent_jobs"]["queued"] == b["agent_jobs"]["queued"] == 1
     assert a["agent_jobs"]["verifier_failures"] == 1
     assert a["agent_jobs"]["budget_exhaustions"] == 1
+    assert a["agent_jobs"]["tenant_concurrency_limit"] == 3
+    assert a["agent_jobs"]["tenant_concurrency_limit_effective"] == 2
+    assert a["agent_jobs"]["tenant_concurrency_scope"] == "current_process"
     assert a["publication"]["publisher_failures"] == 1
     assert a["publication"]["ci_failures"] == 1
     assert a["publication"]["event_integrity_failures"] == 0

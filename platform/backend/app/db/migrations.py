@@ -19,6 +19,7 @@ BASELINE_REVISION = "52064225bfd4"
 NEW_TABLES = {
     "provider_call_attempts", "provider_call_results", "agent_run_jobs", "agent_job_coordinator",
     "agent_scheduler_state",
+    "agent_tenant_job_coordinator",
     "github_workflow_deliveries",
     "watchlist_agent_run_links",
     "hardware_evidence_bundles", "hardware_evidence_reviews", "hardware_evidence_candidate_links",
@@ -39,6 +40,7 @@ MIGRATED_TABLES = NEW_TABLES | {
     "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",
 }
 MIGRATED_COLUMNS = {
+    "agent_scheduler_state": {"tenant_concurrency_limit"},
     "publication_delivery_events": {"recorded_by"},
     "watchlist_publication_outbox": {"created_by"},
     "meaning_reviews": {"created_by"},

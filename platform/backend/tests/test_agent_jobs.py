@@ -1,7 +1,7 @@
 import time
 
-from app.db.models import AgentRunJobRecord, DepartmentRun, WatchlistSignal
-from app.services.agent_jobs import _claim_fair_queue_job, execute_agent_job, quarantine_untracked_running_runs
+from app.db.models import AgentRunJobRecord, AgentTenantJobCoordinatorRecord, DepartmentRun, WatchlistSignal
+from app.services.agent_jobs import _claim_fair_queue_job, _tenant_semaphore, execute_agent_job, execute_next_fair_agent_job, enqueue_agent_job, quarantine_untracked_running_runs
 from app.services.agent_jobs import _canonical_digest
 
 
@@ -127,6 +127,64 @@ def test_fair_dispatch_rotates_tenants_and_preserves_each_tenants_fifo(client):
 
     dispatched = [_claim_fair_queue_job(client.sessions) for _ in range(5)]
     assert dispatched == ["alpha-01", "beta-01", "alpha-02", "beta-02", "alpha-03"]
+
+
+def test_fair_dispatch_skips_tenant_at_local_concurrency_ceiling(client, monkeypatch):
+    from app.config import settings
+    from app.services import agent_jobs
+
+    monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 3)
+    monkeypatch.setattr(settings, "agentos_tenant_concurrency_limit", 1)
+    now = time.time() + 5
+    with client.sessions() as db:
+        for tenant in ("alpha", "beta"):
+            run_id = f"quota-{tenant}"
+            db.add(DepartmentRun(
+                id=run_id, tenant_id=tenant, name="quota-fixture",
+                blueprint_id="2027-watchlist-audit", status="running", events=[],
+            ))
+            db.flush()
+            enqueue_agent_job(db, run_id, {"source_text": None, "router_mode": "local_replay"})
+            job = db.get(AgentRunJobRecord, run_id)
+            job.updated_at = now
+        db.commit()
+    from app import main
+    from app.services.agent_jobs import ensure_agent_job_coordinator_slots
+    ensure_agent_job_coordinator_slots(main.engine)
+
+    # Simulate an older running API process whose local setting was not yet
+    # updated during rollout. The persisted shared policy must govern inserts.
+    monkeypatch.setattr(settings, "agentos_tenant_concurrency_limit", 3)
+    with client.sessions() as db:
+        run_id = "quota-alpha-stale-config"
+        db.add(DepartmentRun(
+            id=run_id, tenant_id="alpha", name="stale-config-fixture",
+            blueprint_id="2027-watchlist-audit", status="running", events=[],
+        ))
+        db.flush()
+        enqueue_agent_job(db, run_id, {"source_text": None, "router_mode": "local_replay"})
+        db.commit()
+
+    monkeypatch.setattr(settings, "agentos_tenant_concurrency_limit", 1)
+    alpha_slot = _tenant_semaphore("alpha")
+    assert alpha_slot is not None and alpha_slot.acquire(blocking=False)
+    monkeypatch.setattr(agent_jobs, "_execute_agent_job_with_lease", lambda run_id, *_args, **_kwargs: True)
+    try:
+        assert execute_next_fair_agent_job(client.sessions)
+        with client.sessions() as db:
+            alpha = db.get(AgentRunJobRecord, "quota-alpha")
+            beta = db.get(AgentRunJobRecord, "quota-beta")
+            assert alpha.status == "queued"
+            assert beta.status == "running"
+            slots = db.query(AgentTenantJobCoordinatorRecord).order_by(
+                AgentTenantJobCoordinatorRecord.tenant_id,
+                AgentTenantJobCoordinatorRecord.lock_id,
+            ).all()
+            assert [(slot.tenant_id, slot.lock_id) for slot in slots] == [("alpha", 1), ("beta", 1)]
+            assert db.get(AgentRunJobRecord, "quota-alpha-stale-config").status == "queued"
+            assert db.get(AgentRunJobRecord, "quota-alpha-stale-config").status == "queued"
+    finally:
+        alpha_slot.release()
 
 
 def test_agent_runs_and_cancellation_are_tenant_scoped(client, monkeypatch):

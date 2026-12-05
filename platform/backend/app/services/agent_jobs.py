@@ -13,6 +13,7 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
 from ..db.models import (
     AgentJobCoordinatorRecord,
+    AgentTenantJobCoordinatorRecord,
     AgentRunJobRecord,
     AgentSchedulerStateRecord,
     DepartmentRun,
@@ -28,6 +29,34 @@ QUEUED_RECOVERY_AGE_SECONDS = 2
 WORKER_POLL_SECONDS = 2
 _JOB_EXECUTION_SLOTS = threading.BoundedSemaphore(settings.agentos_global_concurrency_limit)
 _FAIR_SCHEDULER_LOCK = threading.Lock()
+_TENANT_EXECUTION_SEMAPHORES: dict[str, tuple[int, threading.BoundedSemaphore]] = {}
+_TENANT_EXECUTION_SEMAPHORES_LOCK = threading.Lock()
+
+
+def _effective_tenant_limit() -> int | None:
+    configured = settings.agentos_tenant_concurrency_limit
+    return min(configured, settings.agentos_global_concurrency_limit) if configured is not None else None
+
+
+def _stored_tenant_limit(db) -> int | None:
+    state = db.get(AgentSchedulerStateRecord, 1)
+    if state is None:
+        return _effective_tenant_limit()
+    value = int(state.tenant_concurrency_limit or 0)
+    return value or None
+
+
+def _tenant_semaphore(tenant_id: str, limit: int | None = None) -> threading.BoundedSemaphore | None:
+    if limit is None:
+        limit = _effective_tenant_limit()
+    if limit is None:
+        return None
+    with _TENANT_EXECUTION_SEMAPHORES_LOCK:
+        entry = _TENANT_EXECUTION_SEMAPHORES.get(tenant_id)
+        if entry is None or entry[0] != limit:
+            entry = (limit, threading.BoundedSemaphore(limit))
+            _TENANT_EXECUTION_SEMAPHORES[tenant_id] = entry
+        return entry[1]
 
 
 def ensure_agent_job_coordinator_slots(engine) -> None:
@@ -48,6 +77,18 @@ def ensure_agent_job_coordinator_slots(engine) -> None:
     else:
         raise RuntimeError(f"Unsupported AgentOS coordinator database: {dialect}")
     with engine.begin() as connection:
+        tenant_limit = _effective_tenant_limit()
+        state_insert = postgres_insert(AgentSchedulerStateRecord) if dialect == "postgresql" else sqlite_insert(AgentSchedulerStateRecord)
+        # Publish the desired tenant policy under the same transaction and
+        # row lock as capacity reconciliation. Enqueue paths lock/read this
+        # row, so stale workers cannot recreate slots above a reduction.
+        connection.execute(state_insert.values(
+            id=1, last_tenant_id=None, updated_at=0.0,
+            tenant_concurrency_limit=tenant_limit or 0,
+        ).on_conflict_do_update(
+            index_elements=[AgentSchedulerStateRecord.id],
+            set_={"tenant_concurrency_limit": tenant_limit or 0},
+        ))
         for lock_id in range(1, limit + 1):
             connection.execute(
                 insert.values(lock_id=lock_id).on_conflict_do_nothing(
@@ -62,10 +103,20 @@ def ensure_agent_job_coordinator_slots(engine) -> None:
                 AgentJobCoordinatorRecord.lock_id > limit
             )
         )
-        state_insert = postgres_insert(AgentSchedulerStateRecord) if dialect == "postgresql" else sqlite_insert(AgentSchedulerStateRecord)
-        connection.execute(state_insert.values(id=1, last_tenant_id=None, updated_at=0.0).on_conflict_do_nothing(
-            index_elements=[AgentSchedulerStateRecord.id]
-        ))
+        tenant_insert = postgres_insert(AgentTenantJobCoordinatorRecord) if dialect == "postgresql" else sqlite_insert(AgentTenantJobCoordinatorRecord)
+        if tenant_limit is None:
+            connection.execute(AgentTenantJobCoordinatorRecord.__table__.delete())
+        else:
+            tenant_ids = connection.execute(select(AgentRunJobRecord.tenant_id).distinct()).scalars().all()
+            for tenant_id in tenant_ids:
+                for lock_id in range(1, tenant_limit + 1):
+                    connection.execute(tenant_insert.values(tenant_id=tenant_id, lock_id=lock_id).on_conflict_do_nothing(
+                        index_elements=[AgentTenantJobCoordinatorRecord.tenant_id, AgentTenantJobCoordinatorRecord.lock_id]
+                    ))
+                connection.execute(AgentTenantJobCoordinatorRecord.__table__.delete().where(
+                    AgentTenantJobCoordinatorRecord.tenant_id == tenant_id,
+                    AgentTenantJobCoordinatorRecord.lock_id > tenant_limit,
+                ))
 
 
 def _canonical_digest(value: object) -> str:
@@ -75,9 +126,26 @@ def _canonical_digest(value: object) -> str:
 
 def enqueue_agent_job(db, run_id: str, execution_context: dict) -> AgentRunJobRecord:
     now = time.time()
+    run = db.get(DepartmentRun, run_id)
+    if run is None:
+        raise ValueError("AgentOS run must exist before its durable job is enqueued")
+    state_query = select(AgentSchedulerStateRecord).where(AgentSchedulerStateRecord.id == 1)
+    if db.get_bind().dialect.name == "postgresql":
+        state_query = state_query.with_for_update()
+    scheduler_state = db.scalar(state_query)
+    tenant_limit = (
+        int(scheduler_state.tenant_concurrency_limit or 0)
+        if scheduler_state is not None else (_effective_tenant_limit() or 0)
+    ) or None
+    if tenant_limit is not None:
+        insert = postgres_insert(AgentTenantJobCoordinatorRecord) if db.get_bind().dialect.name == "postgresql" else sqlite_insert(AgentTenantJobCoordinatorRecord)
+        for lock_id in range(1, tenant_limit + 1):
+            db.execute(insert.values(tenant_id=run.tenant_id, lock_id=lock_id).on_conflict_do_nothing(
+                index_elements=[AgentTenantJobCoordinatorRecord.tenant_id, AgentTenantJobCoordinatorRecord.lock_id]
+            ))
     job = AgentRunJobRecord(
         run_id=run_id,
-        tenant_id=db.get(DepartmentRun, run_id).tenant_id,
+        tenant_id=run.tenant_id,
         status="queued",
         execution_context_json=execution_context,
         context_sha256=_canonical_digest(execution_context),
@@ -311,9 +379,12 @@ def execute_agent_job(run_id: str, session_factory) -> bool:
     if not _JOB_EXECUTION_SLOTS.acquire(blocking=False):
         return False
     coordinator = None
+    local_tenant_slot = None
     try:
         coordinator = session_factory()
-        if coordinator.get_bind().dialect.name == "postgresql":
+        dialect_name = coordinator.get_bind().dialect.name
+        tenant_limit = _stored_tenant_limit(coordinator)
+        if dialect_name == "postgresql":
             # Hold this row lock in a separate transaction for the entire job.
             # PostgreSQL releases it immediately if the worker process dies.
             lock_row = coordinator.scalar(
@@ -326,9 +397,33 @@ def execute_agent_job(run_id: str, session_factory) -> bool:
             if lock_row is None:
                 coordinator.rollback()
                 return False
+            tenant_id = coordinator.scalar(select(AgentRunJobRecord.tenant_id).where(AgentRunJobRecord.run_id == run_id))
+            if tenant_limit is not None and tenant_id is not None:
+                tenant_lock = coordinator.scalar(
+                    select(AgentTenantJobCoordinatorRecord.lock_id)
+                    .where(AgentTenantJobCoordinatorRecord.tenant_id == tenant_id,
+                           AgentTenantJobCoordinatorRecord.lock_id <= tenant_limit)
+                    .order_by(AgentTenantJobCoordinatorRecord.lock_id)
+                    .limit(1)
+                    .with_for_update(skip_locked=True)
+                )
+                if tenant_lock is None:
+                    coordinator.rollback()
+                    return False
         else:
             # SQLite is the single-process development/test path. It cannot
             # provide the cross-process gate used by production PostgreSQL.
+            run = coordinator.get(DepartmentRun, run_id)
+            tenant_sem = (
+                _tenant_semaphore(run.tenant_id, tenant_limit)
+                if run is not None and tenant_limit is not None else None
+            )
+            if tenant_sem is not None:
+                if not tenant_sem.acquire(blocking=False):
+                    coordinator.close()
+                    coordinator = None
+                    return False
+                local_tenant_slot = tenant_sem
             coordinator.close()
             coordinator = None
         return _execute_agent_job_with_lease(run_id, session_factory)
@@ -336,10 +431,35 @@ def execute_agent_job(run_id: str, session_factory) -> bool:
         if coordinator is not None:
             coordinator.rollback()
             coordinator.close()
+        if local_tenant_slot is not None:
+            local_tenant_slot.release()
         _JOB_EXECUTION_SLOTS.release()
 
 
-def _claim_fair_queue_job(session_factory, *, queued_before: float | None = None) -> str | None:
+def _fair_tenant_order(session_factory, *, queued_before: float | None = None) -> list[str]:
+    now = time.time()
+    eligible = or_(
+        and_(AgentRunJobRecord.status == "queued",
+             True if queued_before is None else AgentRunJobRecord.updated_at <= queued_before),
+        and_(AgentRunJobRecord.status == "running",
+             AgentRunJobRecord.lease_expires_at.is_not(None), AgentRunJobRecord.lease_expires_at <= now),
+    )
+    with session_factory() as db:
+        state = db.get(AgentSchedulerStateRecord, 1)
+        if state is None:
+            raise RuntimeError("AgentOS fair scheduler state is not initialized")
+        tenants = sorted(set(db.scalars(
+            select(AgentRunJobRecord.tenant_id)
+            .join(DepartmentRun, DepartmentRun.id == AgentRunJobRecord.run_id)
+            .where(eligible, AgentRunJobRecord.tenant_id == DepartmentRun.tenant_id)
+            .distinct()
+        ).all()))
+        return [tenant for tenant in tenants if state.last_tenant_id is None or tenant > state.last_tenant_id] + [
+            tenant for tenant in tenants if state.last_tenant_id is not None and tenant <= state.last_tenant_id
+        ]
+
+
+def _claim_fair_queue_job(session_factory, *, queued_before: float | None = None, tenant_id: str | None = None) -> str | None:
     """Atomically rotate tenants, keep FIFO within each tenant, and lease one job."""
     now = time.time()
     lease_until = now + JOB_LEASE_SECONDS
@@ -361,10 +481,13 @@ def _claim_fair_queue_job(session_factory, *, queued_before: float | None = None
                 AgentRunJobRecord.lease_expires_at <= now,
             ),
         )
+        eligible_query = select(AgentRunJobRecord, DepartmentRun.tenant_id).join(
+            DepartmentRun, DepartmentRun.id == AgentRunJobRecord.run_id
+        ).where(eligible, AgentRunJobRecord.tenant_id == DepartmentRun.tenant_id)
+        if tenant_id is not None:
+            eligible_query = eligible_query.where(AgentRunJobRecord.tenant_id == tenant_id)
         jobs = list(db.execute(
-            select(AgentRunJobRecord, DepartmentRun.tenant_id)
-            .join(DepartmentRun, DepartmentRun.id == AgentRunJobRecord.run_id)
-            .where(eligible, AgentRunJobRecord.tenant_id == DepartmentRun.tenant_id)
+            eligible_query
             .order_by(AgentRunJobRecord.updated_at, AgentRunJobRecord.run_id)
         ))
         if not jobs:
@@ -406,9 +529,11 @@ def execute_next_fair_agent_job(session_factory, *, queued_before: float | None 
         return False
     coordinator = None
     claim_lock = None
+    local_tenant_slot = None
     try:
         coordinator = session_factory()
         dialect_name = coordinator.get_bind().dialect.name
+        tenant_limit = _stored_tenant_limit(coordinator)
         if dialect_name == "sqlite":
             claim_lock = _FAIR_SCHEDULER_LOCK
         if dialect_name == "postgresql":
@@ -428,7 +553,30 @@ def execute_next_fair_agent_job(session_factory, *, queued_before: float | None 
         if claim_lock is not None:
             claim_lock.acquire()
         try:
-            run_id = _claim_fair_queue_job(session_factory, queued_before=queued_before)
+            selected_tenant = None
+            if tenant_limit is not None:
+                for candidate_tenant in _fair_tenant_order(session_factory, queued_before=queued_before):
+                    if dialect_name == "postgresql":
+                        tenant_lock = coordinator.scalar(
+                            select(AgentTenantJobCoordinatorRecord.lock_id)
+                            .where(AgentTenantJobCoordinatorRecord.tenant_id == candidate_tenant,
+                                   AgentTenantJobCoordinatorRecord.lock_id <= tenant_limit)
+                            .order_by(AgentTenantJobCoordinatorRecord.lock_id)
+                            .limit(1)
+                            .with_for_update(skip_locked=True)
+                        )
+                        if tenant_lock is not None:
+                            selected_tenant = candidate_tenant
+                            break
+                    else:
+                        tenant_sem = _tenant_semaphore(candidate_tenant, tenant_limit)
+                        if tenant_sem is None or tenant_sem.acquire(blocking=False):
+                            selected_tenant = candidate_tenant
+                            local_tenant_slot = tenant_sem
+                            break
+            run_id = _claim_fair_queue_job(
+                session_factory, queued_before=queued_before, tenant_id=selected_tenant
+            ) if tenant_limit is None or selected_tenant is not None else None
         finally:
             if claim_lock is not None:
                 claim_lock.release()
@@ -439,6 +587,8 @@ def execute_next_fair_agent_job(session_factory, *, queued_before: float | None 
         if coordinator is not None:
             coordinator.rollback()
             coordinator.close()
+        if local_tenant_slot is not None:
+            local_tenant_slot.release()
         _JOB_EXECUTION_SLOTS.release()
 
 

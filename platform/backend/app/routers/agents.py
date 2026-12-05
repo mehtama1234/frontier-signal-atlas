@@ -40,6 +40,7 @@ from ..services.agent_dag import (
     nodes,
 )
 from ..services.agent_jobs import (
+    _stored_tenant_limit,
     enqueue_agent_job,
     execute_next_fair_agent_job,
     requeue_approved_run,
@@ -633,6 +634,7 @@ def telemetry(reviewer: str = Depends(require_atlas_capability("agent.read")), d
                 watchlist_audits.append(
                     {"run_id": r.id, "blueprint_id": r.blueprint_id, **e}
                 )
+    tenant_concurrency_limit_effective = _stored_tenant_limit(db)
     return {
         "runs_count": len(runs),
         "completed_runs": sum(1 for r in runs if r.status == "completed"),
@@ -648,6 +650,13 @@ def telemetry(reviewer: str = Depends(require_atlas_capability("agent.read")), d
         ),
         "agent_jobs_oldest_queued_age_seconds": round(oldest_queued_age_seconds, 3),
         "agent_jobs_global_concurrency_limit": settings.agentos_global_concurrency_limit,
+        "agent_jobs_tenant_concurrency_limit": settings.agentos_tenant_concurrency_limit,
+        "agent_jobs_tenant_concurrency_limit_effective": tenant_concurrency_limit_effective,
+        "agent_jobs_tenant_concurrency_scope": (
+            "postgresql_database" if tenant_concurrency_limit_effective is not None
+            and db.get_bind().dialect.name == "postgresql" else
+            "current_process" if tenant_concurrency_limit_effective is not None else "disabled"
+        ),
         "agent_jobs_global_concurrency_scope": (
             "postgresql_database" if db.get_bind().dialect.name == "postgresql" else "current_process"
         ),

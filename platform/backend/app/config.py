@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     atlas_access_policy_json: str | None = None
     allow_unauthenticated_reviewer_actions: bool = False
     agentos_global_concurrency_limit: int = Field(default=1, ge=1, le=64)
+    agentos_tenant_concurrency_limit: int | None = Field(default=None, ge=1, le=64)
     repos_root: Path = next(
         (
             parent.parent

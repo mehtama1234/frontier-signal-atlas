@@ -210,12 +210,20 @@ class AgentJobCoordinatorRecord(Base):
     lock_id: Mapped[int] = mapped_column(primary_key=True)
 
 
+class AgentTenantJobCoordinatorRecord(Base):
+    """A tenant-scoped lockable slot for optional PostgreSQL quotas."""
+    __tablename__ = "agent_tenant_job_coordinator"
+    tenant_id: Mapped[str] = mapped_column(primary_key=True)
+    lock_id: Mapped[int] = mapped_column(primary_key=True)
+
+
 class AgentSchedulerStateRecord(Base):
     """Mutable singleton cursor used to fairly rotate eligible tenant queues."""
     __tablename__ = "agent_scheduler_state"
     id: Mapped[int] = mapped_column(primary_key=True)
     last_tenant_id: Mapped[str | None] = mapped_column(nullable=True)
     updated_at: Mapped[float] = mapped_column(Float)
+    tenant_concurrency_limit: Mapped[int] = mapped_column(default=0)
 
 
 class AgentRunCancellationRecord(Base):

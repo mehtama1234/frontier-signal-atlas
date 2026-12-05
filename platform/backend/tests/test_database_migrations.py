@@ -3,9 +3,10 @@ import json
 import pytest
 from alembic import command
 from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.orm import sessionmaker
 
 from app.db.migrations import MIGRATED_TABLES, NEW_TABLES, _config, stamp_existing_baseline, upgrade_database
-from app.db.models import AgentJobCoordinatorRecord, Base
+from app.db.models import AgentJobCoordinatorRecord, AgentRunJobRecord, AgentSchedulerStateRecord, AgentTenantJobCoordinatorRecord, Base, DepartmentRun
 from app.services.agent_jobs import ensure_agent_job_coordinator_slots
 
 
@@ -24,6 +25,8 @@ def test_fresh_database_upgrade_is_complete_and_idempotent(tmp_path):
         assert set(Base.metadata.tables) <= tables
         job_columns = {column["name"] for column in inspect(engine).get_columns("agent_run_jobs")}
         assert {"active_started_at", "active_wall_time_seconds"} <= job_columns
+        scheduler_columns = {column["name"] for column in inspect(engine).get_columns("agent_scheduler_state")}
+        assert "tenant_concurrency_limit" in scheduler_columns
         with engine.connect() as connection:
             assert connection.scalar(text("SELECT lock_id FROM agent_job_coordinator")) == 1
         with pytest.raises(RuntimeError, match="append-only|audit boundary|audit record|audit records|operational history"):
@@ -153,6 +156,35 @@ def test_configured_agent_job_slots_are_provisioned_idempotently(tmp_path, monke
                 text("SELECT lock_id FROM agent_job_coordinator ORDER BY lock_id")
             ).all()
         assert slot_ids == [1, 2, 3]
+        Session = sessionmaker(engine)
+        with Session() as db:
+            db.add(DepartmentRun(
+                id="tenant-cap-migration-fixture", tenant_id="tenant-cap-fixture",
+                name="fixture", blueprint_id="2027-watchlist-audit", status="halted", events=[],
+            ))
+            db.flush()
+            db.add(AgentRunJobRecord(
+                run_id="tenant-cap-migration-fixture", tenant_id="tenant-cap-fixture",
+                status="completed", execution_context_json={}, context_sha256="fixture",
+                attempts=1, lease_expires_at=None, updated_at=1.0,
+            ))
+            db.commit()
+        monkeypatch.setattr(settings, "agentos_tenant_concurrency_limit", 2)
+        ensure_agent_job_coordinator_slots(engine)
+        with engine.connect() as connection:
+            tenant_slots = connection.scalars(text(
+                "SELECT lock_id FROM agent_tenant_job_coordinator WHERE tenant_id='tenant-cap-fixture' ORDER BY lock_id"
+            )).all()
+        assert tenant_slots == [1, 2]
+        monkeypatch.setattr(settings, "agentos_tenant_concurrency_limit", 1)
+        ensure_agent_job_coordinator_slots(engine)
+        with Session() as db:
+            assert db.get(AgentSchedulerStateRecord, 1).tenant_concurrency_limit == 1
+        with engine.connect() as connection:
+            tenant_slots = connection.scalars(text(
+                "SELECT lock_id FROM agent_tenant_job_coordinator WHERE tenant_id='tenant-cap-fixture' ORDER BY lock_id"
+            )).all()
+        assert tenant_slots == [1]
         # A lower limit reconciles excess rows away, including after a prior
         # deployment had already provisioned a larger capacity.
         monkeypatch.setattr(settings, "agentos_global_concurrency_limit", 1)
@@ -164,6 +196,8 @@ def test_configured_agent_job_slots_are_provisioned_idempotently(tmp_path, monke
             ).all()
         assert slot_ids == [1]
         assert AgentJobCoordinatorRecord.__tablename__ == "agent_job_coordinator"
+        assert AgentTenantJobCoordinatorRecord.__tablename__ == "agent_tenant_job_coordinator"
+        assert "agent_tenant_job_coordinator" in inspect(engine).get_table_names()
     finally:
         engine.dispose()
 

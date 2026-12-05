@@ -21,6 +21,8 @@ from ..db.models import (
     WorkNodeRecord,
 )
 from ..db.session import session
+from ..config import settings
+from ..services.agent_jobs import _stored_tenant_limit
 from ..services.reviewer_auth import atlas_principal_tenant, require_atlas_capability
 
 router = APIRouter(prefix="/operations")
@@ -115,6 +117,7 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
         for job in jobs if job.active_started_at is not None
     ]
     failed_results = sum(row.status == "raised" for row in results)
+    tenant_concurrency_limit_effective = _stored_tenant_limit(db)
 
     valid_events = [event for event in delivery_events if _delivery_event_is_intact(event)]
     event_payloads = [event.event_json for event in valid_events]
@@ -147,6 +150,13 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
             "provider_attempts_reserved": len(attempts),
             "provider_results_returned": sum(row.status == "returned" for row in results),
             "provider_results_raised": failed_results,
+            "tenant_concurrency_limit": settings.agentos_tenant_concurrency_limit,
+            "tenant_concurrency_limit_effective": tenant_concurrency_limit_effective,
+            "tenant_concurrency_scope": (
+                "postgresql_database" if tenant_concurrency_limit_effective is not None
+                and db.get_bind().dialect.name == "postgresql" else
+                "current_process" if tenant_concurrency_limit_effective is not None else "disabled"
+            ),
         },
         "publication": {
             "tenant_watchlist_proposals": len(proposals),

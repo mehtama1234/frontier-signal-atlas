@@ -148,12 +148,19 @@ quarantined as halted because their original request context cannot be
 verified. The lease and queue live in the application database. PostgreSQL workers hold a lockable coordinator slot for the full job, enforcing
 a shared-database limit across API processes. Set
 `AGENTOS_GLOBAL_CONCURRENCY_LIMIT` to an integer from 1 to 64; it defaults to
-1. SQLite applies the same configured cap within one process. Dispatch rotates
+1. `AGENTOS_TENANT_CONCURRENCY_LIMIT` optionally sets an additional per-tenant
+ceiling from 1 to 64; it is disabled by default and its effective value is
+clamped to the global cap and persisted in scheduler state. PostgreSQL holds tenant-specific durable slot locks
+for each job, including across separate API processes. Saturated tenants remain
+queued while other eligible tenants receive round-robin turns and FIFO order is
+preserved within each tenant. SQLite applies the tenant ceiling with
+process-local semaphores and does not coordinate across processes. Dispatch rotates
 among eligible tenants in sorted round-robin order and selects each tenant's
 oldest queued job, using run ID for stable ties. PostgreSQL serializes scheduler
 cursor updates and lease claims through a state-row lock; SQLite uses a
-process-local selector lock. Telemetry reports the limit, scope, and policy.
-Broker-backed dispatch and tenant quotas remain open. At startup, configured
+process-local selector lock. Tenant Operations reports the effective tenant cap
+and enforcement scope. These are concurrency ceilings, not rate or spend
+quotas. Broker-backed dispatch remains open. At startup, configured
 capacity reductions reconcile excess PostgreSQL coordinator rows away; active
 jobs holding removed slots finish before the reduction completes, and workers
 can only claim rows that remain. SQLite's gate remains process-local.
