@@ -39,4 +39,5 @@ digest and mapped actor consistency first, compares self-review against
 Downstream reviewer separation uses the mapped field, and AgentOS follow-up
 context refuses a new run when that identity is unknown. The focused KPI
 outcome suite passes (2 passed), and the full backend suite passes (179 passed,
-12 skipped). Hosted validation of the complete change is pending.
+12 skipped). Hosted workflow 47574512768 passed Studio/backend and frontend
+build, PostgreSQL migration/restart recovery, and Playwright E2E.
