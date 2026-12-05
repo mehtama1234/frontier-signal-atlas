@@ -45,6 +45,7 @@ MIGRATED_COLUMNS = {
     "watchlist_publication_outbox": {"created_by"},
     "meaning_reviews": {"created_by"},
     "publication_outbox": {"created_by"},
+    "local_kpi_outcomes": {"evaluated_by"},
 }
 
 

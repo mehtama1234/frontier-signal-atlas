@@ -73,6 +73,8 @@ class LocalKpiOutcomeRecord(Base):
     tenant_id: Mapped[str] = mapped_column(String, index=True)
     rule_id: Mapped[str] = mapped_column(ForeignKey("local_kpi_rules.id"), nullable=False, index=True)
     benchmark_id: Mapped[str] = mapped_column(ForeignKey("platform_contract_records.id"), nullable=False)
+    # NULL is retained for historical rows; actor identity is never inferred during migration.
+    evaluated_by: Mapped[str | None] = mapped_column(String, nullable=True)
     request_key: Mapped[str] = mapped_column(String, nullable=False)
     created_at: Mapped[str] = mapped_column(String)
     outcome_sha256: Mapped[str] = mapped_column(String)
@@ -239,13 +241,22 @@ def _serialize_outcome(row: LocalKpiOutcomeRecord, review: LocalKpiOutcomeReview
     return {
         **row.payload, "review_status": review.decision if review else "candidate_unreviewed",
         "id": row.id, "outcome_sha256": row.outcome_sha256,
-        "created_at": row.created_at,
+        "created_at": row.created_at, "evaluated_by": row.evaluated_by,
         "review": ({
             "id": review.id, "decision": review.decision, "reviewer": review.reviewer,
             "rationale": review.rationale, "outcome_sha256": review.outcome_sha256,
             "created_at": review.created_at,
         } if review else None),
     }
+
+
+def _local_kpi_outcome_integrity_valid(row: LocalKpiOutcomeRecord) -> bool:
+    if row.tenant_id != row.payload.get("tenant_id"):
+        return False
+    if _canonical_digest(row.payload) != row.outcome_sha256:
+        return False
+    # Old rows have no dedicated actor; do not infer it from their legacy payload.
+    return row.evaluated_by is None or row.evaluated_by == row.payload.get("evaluator")
 
 
 def _followup_proposal_id(outcome_id: str) -> str:
@@ -467,7 +478,7 @@ def _verified_kpi_outcome_reopening(db, record: PlatformContractRecord, tenant_i
         or resolution_record is None or contract.get("resolution_sha256") != resolution_record.sha256
         or trigger_benchmark is None
         or trigger_benchmark.contract_json.get("created_at", "") <= resolution.get("created_at", "")
-        or _canonical_digest(trigger.payload) != trigger.outcome_sha256
+        or not _local_kpi_outcome_integrity_valid(trigger)
         or trigger.outcome_sha256 != contract.get("trigger_outcome_sha256")
         or trigger.payload.get("state") != "breach"
         or review is None or review.id != contract.get("trigger_review_id")
@@ -1401,7 +1412,7 @@ def _verified_followup_outcome(db, proposal: PlatformContractRecord, tenant_id: 
     ))
     if (
         outcome is None or outcome_review is None
-        or _canonical_digest(outcome.payload) != outcome.outcome_sha256
+        or not _local_kpi_outcome_integrity_valid(outcome)
         or outcome_review.decision != "accept_for_internal_followup"
         or outcome_review.outcome_sha256 != outcome.outcome_sha256
         or outcome.payload.get("state") != "breach"
@@ -1933,7 +1944,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
         if review and review.rule_sha256 != rule.rule_sha256:
             raise HTTPException(500, f"Local KPI rule review digest mismatch for {rule.id}")
     for outcome in outcomes:
-        if _canonical_digest(outcome.payload) != outcome.outcome_sha256:
+        if not _local_kpi_outcome_integrity_valid(outcome):
             raise HTTPException(500, f"Local KPI outcome integrity check failed for {outcome.id}")
         review = outcome_reviews.get(outcome.id)
         if review and review.outcome_sha256 != outcome.outcome_sha256:
@@ -2221,7 +2232,7 @@ def evaluate_local_kpi_rule(rule_id: str, body: LocalKpiEvaluateInput, reviewer:
         LocalKpiOutcomeRecord.request_key == body.request_key,
     ))
     if existing:
-        if _canonical_digest(existing.payload) != existing.outcome_sha256:
+        if not _local_kpi_outcome_integrity_valid(existing):
             raise HTTPException(500, "Saved local KPI outcome failed its digest check")
         same = existing.rule_id == rule.id and existing.benchmark_id == benchmark.id
         if not same:
@@ -2275,7 +2286,7 @@ def evaluate_local_kpi_rule(rule_id: str, body: LocalKpiEvaluateInput, reviewer:
     outcome_sha256 = _canonical_digest(payload)
     row = LocalKpiOutcomeRecord(
         id=outcome_id, tenant_id=tenant_id, rule_id=rule.id, benchmark_id=benchmark.id,
-        request_key=body.request_key, created_at=now, outcome_sha256=outcome_sha256,
+        evaluated_by=reviewer, request_key=body.request_key, created_at=now, outcome_sha256=outcome_sha256,
         payload=payload,
     )
     db.add(row)
@@ -2337,7 +2348,7 @@ def review_local_kpi_outcome(outcome_id: str, body: LocalKpiOutcomeReviewInput, 
         outcome.payload.get("state") != "on_track" or repeat_lineage is None
     ):
         raise HTTPException(422, "Only an on-track repeat measurement can resolve a previously accepted breach")
-    if _canonical_digest(outcome.payload) != outcome.outcome_sha256:
+    if not _local_kpi_outcome_integrity_valid(outcome):
         raise HTTPException(409, "Local KPI outcome failed its stored digest check")
     existing = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
         LocalKpiOutcomeReviewRecord.outcome_id == outcome.id,

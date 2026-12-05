@@ -168,6 +168,11 @@ In-flight HTTP cancellation remains open. Job contexts
 contain the caller-supplied input needed to resume and follow the database's
 access and retention controls.
 
+Local KPI evaluation rows retain the mapped evaluator in the dedicated
+`evaluated_by` field, checked against the actor in the immutable digest-pinned
+outcome contract. Migration `0031_local_kpi_outcome_actor` leaves existing
+rows `NULL`; historical payload labels are not treated as verified identity.
+
 ## Passing a Fabric call ceiling into AgentOS
 
 `POST /api/v1/fabric/plan` can take an explicit `agent_os_budget_policy` for

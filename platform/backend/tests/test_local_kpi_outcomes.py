@@ -133,6 +133,7 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert author_eval.value.status_code == 403
         evaluation_input = LocalKpiEvaluateInput(benchmark_id=benchmark_id, request_key="plan-bench-eval-1")
         outcome = evaluate_local_kpi_rule(rule["id"], evaluation_input, reviewer="evaluator", db=db)
+        assert outcome["evaluated_by"] == "evaluator"
         assert outcome["contract_type"] == "LocalKpiEvaluation"
         assert outcome["interpretation_policy_version"] == "1.0.0"
         assert outcome["interpretation_policy_sha256"] == rule["rule"]["interpretation_policy_sha256"]
@@ -143,6 +144,15 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert outcome["claims_allowed"] is False
         assert outcome["execution_authorized"] is outcome["deployment_authorized"] is False
         assert evaluate_local_kpi_rule(rule["id"], evaluation_input, reviewer="evaluator", db=db) == outcome
+        saved_outcome = db.get(LocalKpiOutcomeRecord, outcome["id"])
+        assert saved_outcome.evaluated_by == saved_outcome.payload["evaluator"] == "evaluator"
+        assert local_kpis._local_kpi_outcome_integrity_valid(saved_outcome)
+        from types import SimpleNamespace
+        forged_actor = SimpleNamespace(
+            tenant_id=saved_outcome.tenant_id, payload=saved_outcome.payload,
+            outcome_sha256=saved_outcome.outcome_sha256, evaluated_by="forged-actor",
+        )
+        assert not local_kpis._local_kpi_outcome_integrity_valid(forged_actor)
         with pytest.raises(HTTPException) as premature_resolution:
             review_local_kpi_outcome(outcome["id"], LocalKpiOutcomeReviewInput(
                 decision="accept_as_resolved", rationale="An initial breach cannot be resolved without a repeat measurement."

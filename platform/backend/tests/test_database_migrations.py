@@ -142,6 +142,29 @@ def test_shared_atlas_actor_migration_preserves_legacy_rows_as_unknown(tmp_path)
         engine.dispose()
 
 
+def test_local_kpi_outcome_actor_migration_keeps_existing_actor_unknown(tmp_path):
+    engine = _engine(tmp_path / "local-kpi-outcome-actor.db")
+    try:
+        command.upgrade(_config(engine), "0030_tenant_capacity_policy")
+        columns = {column["name"] for column in inspect(engine).get_columns("local_kpi_outcomes")}
+        assert "evaluated_by" not in columns
+        with engine.begin() as connection:
+            connection.execute(text("""
+                INSERT INTO local_kpi_outcomes
+                    (id, tenant_id, rule_id, benchmark_id, request_key, created_at, outcome_sha256, payload)
+                VALUES ('legacy-kpi-outcome', 'tenant-a', 'rule-a', 'benchmark-a', 'request-a',
+                    '2026-01-01T00:00:00+00:00', 'digest', '{"evaluator":"old-display-label"}')
+            """))
+        command.upgrade(_config(engine), "head")
+        with engine.connect() as connection:
+            assert connection.scalar(text(
+                "SELECT evaluated_by FROM local_kpi_outcomes WHERE id='legacy-kpi-outcome'"
+            )) is None
+        upgrade_database(engine)
+    finally:
+        engine.dispose()
+
+
 def test_configured_agent_job_slots_are_provisioned_idempotently(tmp_path, monkeypatch):
     from app.config import settings
 

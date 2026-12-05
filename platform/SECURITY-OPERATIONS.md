@@ -125,6 +125,12 @@ Tenant-scoped Watchlist publication proposals store the mapped principal that fr
 
 Shared Meaning Review ledger proposals store the mapped principal that froze the review snapshot in `created_by`, and the field participates in the immutable outbox digest. Creating a proposal requires `candidate.publish`. Historical proposals retain `created_by=NULL`; no actor is inferred from repository commits or delivery-event payloads. The shared ledger's claim governance remains global, with the latest accepted review governing the public claim.
 
+Tenant-local KPI evaluation rows retain the mapped principal in the dedicated
+`evaluated_by` field. Reads and downstream follow-up checks verify that it
+matches the evaluator in the outcome's digest-pinned contract. Migration
+`0031_local_kpi_outcome_actor` leaves historical values `NULL`; legacy payload
+labels are not promoted to verified identity.
+
 Fabric budget offers require `FABRIC_AGENT_BUDGET_HMAC_SECRET` (minimum 32 random bytes) configured for both Fabric and AgentOS. Signatures authenticate possession of this service secret, not operator identity; restrict access to the planner API through authenticated ingress. Rotate the secret deliberately: outstanding offers signed by the previous value will no longer verify.
 
 The Studio overview and telemetry are demo-level summaries, not operational dashboards. Provider token usage and cost are not measured; reported token savings and Fabric timing are deterministic simulation values. Do not set production SLOs from these values.

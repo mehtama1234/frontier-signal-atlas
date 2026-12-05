@@ -50,11 +50,13 @@ optional so deployments without a tenant limit keep today's behavior.
 
 ## Status
 
-Implementation is in progress. The optional setting, migration-backed tenant
-slot records and persisted policy, SQLite saturation-skip and stale-config
-tests, scoped Operations fields, and operator documentation are in place
-locally. Focused backend/Operations/migration checks pass (21 passed); eight
-PostgreSQL-only cases are skipped without `TEST_POSTGRES_URL`. The production
-frontend build and six-surface browser E2E pass. Cross-process PostgreSQL quota
-coverage is authored and awaits hosted CI, along with the remaining hosted
-checks.
+Implementation and hosted validation are complete. The optional setting,
+migration-backed tenant slot records and persisted policy, SQLite
+saturation-skip and stale-config tests, scoped Operations fields, and operator
+documentation are in place. Focused backend/Operations/migration checks pass
+(21 passed); eight PostgreSQL-only cases are skipped locally without
+`TEST_POSTGRES_URL`. The production frontend build and six-surface browser E2E
+pass locally. Hosted workflow 47567721638 passed Studio/backend and frontend
+build, PostgreSQL migration/recovery (including the cross-process tenant cap
+test), and Playwright E2E. No external identity, live KPI, or provider evidence
+is implied by this validation.
