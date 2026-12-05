@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:signal-desk:platform-contracts:1.6.0",
+  "$id": "urn:signal-desk:platform-contracts:1.7.0",
   "title": "Signal-Desk cross-plane contracts",
   "description": "Versioned interchange records for evidence-grounded AI system missions. This schema defines data shape, not truth, authorization, or measured performance.",
   "oneOf": [
@@ -16,7 +16,9 @@
     { "$ref": "#/$defs/OutcomeEvidencePin" },
     { "$ref": "#/$defs/OutcomeEvidenceReview" },
     { "$ref": "#/$defs/AgentPlanReviewDecision" },
-    { "$ref": "#/$defs/LocalBenchmarkRun" }
+    { "$ref": "#/$defs/LocalBenchmarkRun" },
+    { "$ref": "#/$defs/LocalKpiRule" },
+    { "$ref": "#/$defs/LocalKpiEvaluation" }
   ],
   "allOf": [
     {
@@ -24,7 +26,7 @@
       "then": { "properties": { "contract_version": { "enum": ["1.1.0", "1.2.0"] } } }
     },
     {
-      "if": { "properties": { "contract_type": { "not": { "enum": ["FabricAgentBudget", "AgentProviderBudget", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun"] } } }, "required": ["contract_type"] },
+      "if": { "properties": { "contract_type": { "not": { "enum": ["FabricAgentBudget", "AgentProviderBudget", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation"] } } }, "required": ["contract_type"] },
       "then": { "properties": { "contract_version": { "const": "1.0.0" } } }
     },
     {
@@ -42,6 +44,10 @@
     {
       "if": { "properties": { "contract_type": { "const": "LocalBenchmarkRun" } }, "required": ["contract_type"] },
       "then": { "properties": { "contract_version": { "const": "1.6.0" } } }
+    },
+    {
+      "if": { "properties": { "contract_type": { "enum": ["LocalKpiRule", "LocalKpiEvaluation"] } }, "required": ["contract_type"] },
+      "then": { "properties": { "contract_version": { "const": "1.7.0" } } }
     }
   ],
   "$defs": {
@@ -68,8 +74,8 @@
       "type": "object",
       "required": ["contract_type", "contract_version", "id", "created_at", "producer"],
       "properties": {
-        "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun"] },
-        "contract_version": { "enum": ["1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0"] },
+        "contract_type": { "type": "string", "enum": ["EvidenceBundle", "MissionSpec", "PlanBundle", "ExperimentRun", "DecisionReceipt", "ExecutionPlan", "FabricAgentBudget", "AgentProviderBudget", "AgentReplanProposal", "OutcomeEvidencePin", "OutcomeEvidenceReview", "AgentPlanReviewDecision", "LocalBenchmarkRun", "LocalKpiRule", "LocalKpiEvaluation"] },
+        "contract_version": { "enum": ["1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0"] },
         "id": { "$ref": "#/$defs/id" },
         "created_at": { "type": "string", "format": "date-time" },
         "producer": { "$ref": "#/$defs/producer" },
@@ -728,6 +734,72 @@
             },
             "artifact_sha256": { "$ref": "#/$defs/sha256" },
             "execution_scope": { "const": "local_plan_calculation_only" },
+            "provider_calls": { "const": 0 },
+            "external_writes": { "const": 0 },
+            "execution_authorized": { "const": false },
+            "deployment_authorized": { "const": false },
+            "claims_allowed": { "const": false }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "LocalKpiRule": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "tenant_id", "policy_id", "name", "metric", "scope", "unit", "direction", "target_max_ms", "breach_above_ms", "rationale", "authored_by", "claims_allowed"],
+          "properties": {
+            "contract_type": { "const": "LocalKpiRule" },
+            "tenant_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,62}$" },
+            "policy_id": { "const": "local-fabric-plan-latency-v1" },
+            "name": { "type": "string", "minLength": 3, "maxLength": 120 },
+            "metric": { "const": "plan_evaluation_latency" },
+            "scope": { "const": "fabric_plan_candidate_enumeration" },
+            "unit": { "const": "ms" },
+            "direction": { "const": "lower_is_better" },
+            "target_max_ms": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000 },
+            "breach_above_ms": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000 },
+            "rationale": { "type": "string", "minLength": 10, "maxLength": 2000 },
+            "authored_by": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "claims_allowed": { "const": false }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "LocalKpiEvaluation": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "required": ["contract_type", "tenant_id", "rule_ref", "rule_sha256", "rule_review_ref", "benchmark_ref", "benchmark_sha256", "run_id", "plan_ref", "selected_candidate_id", "metric", "scope", "value", "unit", "target_max_ms", "breach_above_ms", "state", "follow_up_state", "review_required", "evidence_class", "hardware_evidence", "model_kpi_evidence", "evaluator", "request_key", "provider_calls", "external_writes", "execution_authorized", "deployment_authorized", "claims_allowed"],
+          "properties": {
+            "contract_type": { "const": "LocalKpiEvaluation" },
+            "tenant_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,62}$" },
+            "rule_ref": { "$ref": "#/$defs/id" },
+            "rule_sha256": { "$ref": "#/$defs/sha256" },
+            "rule_review_ref": { "$ref": "#/$defs/id" },
+            "benchmark_ref": { "$ref": "#/$defs/id" },
+            "benchmark_sha256": { "$ref": "#/$defs/sha256" },
+            "run_id": { "$ref": "#/$defs/id" },
+            "plan_ref": { "$ref": "#/$defs/id" },
+            "selected_candidate_id": { "$ref": "#/$defs/id" },
+            "metric": { "const": "plan_evaluation_latency" },
+            "scope": { "const": "fabric_plan_candidate_enumeration" },
+            "value": { "type": "number", "exclusiveMinimum": 0 },
+            "unit": { "const": "ms" },
+            "target_max_ms": { "type": "number", "exclusiveMinimum": 0 },
+            "breach_above_ms": { "type": "number", "exclusiveMinimum": 0 },
+            "state": { "enum": ["on_track", "watch", "breach"] },
+            "follow_up_state": { "enum": ["none", "awaiting_human_followup"] },
+            "review_required": { "const": true },
+            "evidence_class": { "const": "local_measured_unattested" },
+            "hardware_evidence": { "const": "unknown" },
+            "model_kpi_evidence": { "const": "unknown" },
+            "evaluator": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "request_key": { "type": "string", "minLength": 1, "maxLength": 160 },
             "provider_calls": { "const": 0 },
             "external_writes": { "const": 0 },
             "execution_authorized": { "const": false },

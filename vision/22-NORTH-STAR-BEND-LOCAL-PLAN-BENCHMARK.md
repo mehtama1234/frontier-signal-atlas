@@ -30,4 +30,4 @@ These measurements time the deterministic Fabric candidate enumerator inside the
 
 ## Next bend
 
-Define a tenant-scoped, independently reviewed mapping from an eligible measured result to a watchlist KPI and its threshold rule. The mapping must reject unrelated metrics and preserve the existing append-only outcome/reopening path; the local planner timing in this bend is not an Atlas research KPI.
+Use the local planning KPI's independently reviewed outcome to start a bounded AgentOS follow-up proposal. Separately, connect externally reviewed, source-relevant measurements to public Atlas watchlist observations; this planner runtime is not such evidence.

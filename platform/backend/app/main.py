@@ -14,7 +14,7 @@ from .db.models import RepoSource
 from .db.migrations import upgrade_database
 from .db.seed_from_repos import seed_all
 from .db.session import ROOT, Session, engine
-from .routers import agents, atlas, blind_review, decisions, fabric, hardware_evidence, health, labs, operations, outcomes, reviewer
+from .routers import agents, atlas, blind_review, decisions, fabric, hardware_evidence, health, labs, local_kpis, operations, outcomes, reviewer
 from .services.agent_jobs import (
     ensure_agent_job_coordinator_slots,
     quarantine_untracked_running_runs,
@@ -51,6 +51,7 @@ def _is_scoped_atlas_write(path: str, method: str) -> bool:
     if method == "POST" and path in {
         "/api/v1/atlas/hardware-evidence",
         "/api/v1/atlas/watchlist/observations/proposals",
+        "/api/v1/operations/local-kpis/rules",
     }:
         return True
     return bool(
@@ -60,6 +61,7 @@ def _is_scoped_atlas_write(path: str, method: str) -> bool:
             or re.fullmatch(r"/api/v1/atlas/publication/[^/]+/[^/]+/events", path)
             or path == "/api/v1/departments/runs"
             or re.fullmatch(r"/api/v1/departments/runs/[^/]+/(?:replay|gates/[^/]+/approve)", path)
+            or re.fullmatch(r"/api/v1/operations/local-kpis/(?:rules/[^/]+/(?:reviews|evaluate)|outcomes/[^/]+/reviews)", path)
         )
     )
 
@@ -145,5 +147,5 @@ async def authenticate_api_mutations(request: Request, call_next):
     return response
 
 
-for module in (health, atlas, labs, agents, operations, fabric, decisions, outcomes, blind_review, reviewer, hardware_evidence):
+for module in (health, atlas, labs, agents, operations, local_kpis, fabric, decisions, outcomes, blind_review, reviewer, hardware_evidence):
     app.include_router(module.router, prefix="/api/v1")

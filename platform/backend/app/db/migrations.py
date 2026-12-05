@@ -11,6 +11,7 @@ from ..routers import blind_review as _blind_review
 from ..routers import decisions as _decisions
 from ..routers import outcomes as _outcomes
 from ..routers import agents as _agents
+from ..routers import local_kpis as _local_kpis
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 ALEMBIC_CONFIG = BACKEND_ROOT / "alembic.ini"
@@ -24,6 +25,7 @@ NEW_TABLES = {
     "extraction_outcome_evidence_pins",
     "extraction_outcome_evidence_reviews",
     "agent_plan_review_decisions",
+    "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",
 }
 MIGRATED_TABLES = NEW_TABLES | {
     "agent_run_cancellation_requests", "watchlist_status_reviews", "watchlist_agent_run_links",
@@ -31,6 +33,7 @@ MIGRATED_TABLES = NEW_TABLES | {
     "extraction_outcome_evidence_pins",
     "extraction_outcome_evidence_reviews",
     "agent_plan_review_decisions",
+    "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",
 }
 
 
