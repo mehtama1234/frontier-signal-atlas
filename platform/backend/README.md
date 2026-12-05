@@ -23,6 +23,34 @@ Released migrations refuse downgrades that would delete audit, review, or
 outcome history. Restore a verified database backup to roll back an application
 deployment.
 
+## Local SQLite backup and restore
+
+The local adapter can snapshot a file-backed SQLite database while the API is
+running. It uses SQLite's online backup API (including WAL-backed databases),
+and writes a new directory with a database snapshot plus a manifest containing
+its SHA-256 digest, Alembic revision, integrity/foreign-key results, and table
+row counts. Existing output paths are never replaced.
+
+From this directory, with `DATABASE_URL` pointing at the intended file-backed
+SQLite database:
+
+```sh
+python -m app.db.backups create --output ./backups/signal-desk-2026-12-05
+python -m app.db.backups verify ./backups/signal-desk-2026-12-05
+python -m app.db.backups restore ./backups/signal-desk-2026-12-05 --database ./restored/signal_desk.db
+```
+
+Restore always targets a new database file. It verifies the manifest, digest,
+schema revision, SQLite integrity, foreign keys, and row counts before an
+atomic no-clobber install. Open the resulting database with the same checkout
+and verify application startup before changing the configured database path.
+Keep backup directories protected like the source database: they contain the
+same review, evidence, and operational records. This is a local SQLite recovery
+path only. The digest detects accidental changes; the unsigned manifest does
+not authenticate the backup against a malicious writer. PostgreSQL
+backup/recovery, encryption, remote retention, and production recovery
+objectives remain unverified deployment work.
+
 ## Authoring migrations
 
 Add a new revision under `alembic/versions/`, inspect generated operations, and

@@ -59,13 +59,20 @@ Model provider credentials are read from environment variables such as `OPENAI_C
 
 The default database configuration is suitable for local/test use. A production deployment needs a managed database, encrypted transport and storage, backup/restore verification, retention rules, and access controls before it stores sensitive user reviews or private source material.
 
+For file-backed local SQLite deployments, `python -m app.db.backups` provides
+an online snapshot, a SHA-256/schema/integrity manifest, verification, and
+restore to a new database path. The restore refuses to overwrite an existing
+file. See `platform/backend/README.md` for the operator commands. This local
+path does not validate PostgreSQL backup/restore, encryption, remote retention,
+or production recovery targets.
+
 ## Before a shared or production deployment
 
 - Replace the provisioned reviewer-token map with the deployment identity provider, define reviewer/operator/read-only roles, and provide a secure web client session flow. Add actor attribution to every relevant mutation audit record and enforce route-specific authorization in the API, not only in the UI or proxy.
 - Extend tenant boundaries to the remaining platform domains and define private-source policy, retention, deletion, and export access before enabling broader multi-team workflows.
 - Put the service behind TLS and authenticated ingress; use a secret manager and rotate provider credentials.
 - Keep bubblewrap namespace and filesystem isolation enabled, add CPU/memory cgroup quotas and a dedicated host-level worker service identity, validate the runtime mounts in the deployment image, and verify outbound isolation at the deployment boundary.
-- Configure a durable database, backups, restore drills, migration review, and retention for audit logs and raw measurement artifacts.
+- Configure a durable database, PostgreSQL backup/restore drills, migration review, and retention for audit logs and raw measurement artifacts. The local SQLite drill does not satisfy this production requirement.
 - Alert on authentication failures, write volume, queue age, verifier failures, budget exhaustion, provider timeouts, migration failures, and publication failures.
 - Preserve export hashes and source references during incident snapshots; record repairs as new events rather than overwriting review history.
 
@@ -91,4 +98,4 @@ The Studio overview and telemetry are demo-level summaries, not operational dash
 
 Every handled API response carries a generated `X-Request-ID`. Mutations and server errors emit a structured `api_request` log containing that ID, route template, method, status, duration, and mapped actor class/ID. Request and response bodies, authorization headers, and bearer tokens are never included. Route application logs to a protected centralized sink with retention and access controls before shared deployment; these logs are operational correlation, not a replacement for the append-only evidence and review ledgers.
 
-The remaining production gates include external identity-provider integration, platform-wide tenancy and retention policies, CPU/memory cgroup quotas and a dedicated host-level lab worker identity, deployment-image mount validation, broker-backed scheduling, cancellation of in-flight work, operational SLOs based on representative measurements, a named operational owner, webhook-secret provisioning and rotation, and database restore drills. Current application behavior and local sandbox tests do not establish production readiness.
+The remaining production gates include external identity-provider integration, platform-wide tenancy and retention policies, CPU/memory cgroup quotas and a dedicated host-level lab worker identity, deployment-image mount validation, broker-backed scheduling, cancellation of in-flight work, operational SLOs based on representative measurements, a named operational owner, webhook-secret provisioning and rotation, and PostgreSQL backup/restore drills. The local SQLite backup and restore path is not evidence for production recovery. Current application behavior and local sandbox tests do not establish production readiness.
