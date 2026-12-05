@@ -1011,7 +1011,8 @@ def append_publication_delivery_event(
         PublicationDeliveryEventRecord.tenant_id == tenant_id,
     ))
     if existing:
-        if existing.proposal_type != artifact_type or existing.proposal_id != proposal_id or existing.event_json != event_json:
+        if (existing.proposal_type != artifact_type or existing.proposal_id != proposal_id
+                or existing.event_json != event_json or existing.recorded_by != reviewer):
             raise HTTPException(409, "Publisher report key was already used for a different event")
         return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id, tenant_id) if event["id"] == existing.id)
     created_at = datetime.now(timezone.utc)
