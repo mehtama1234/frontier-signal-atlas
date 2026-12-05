@@ -350,7 +350,7 @@ def list_watchlist_observations(id: str, reviewer: str = Depends(require_atlas_c
 
 
 @router.get("/watchlist/observations")
-def list_recent_watchlist_observations(signal_id: str | None = None, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
+def list_recent_watchlist_observations(signal_id: str | None = None, observation_id: str | None = None, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
     query = select(WatchlistObservationRecord)
     tenant_id = atlas_principal_tenant(reviewer)
     query = query.where((WatchlistObservationRecord.tenant_id.is_(None)) | (WatchlistObservationRecord.tenant_id == tenant_id))
@@ -358,6 +358,8 @@ def list_recent_watchlist_observations(signal_id: str | None = None, reviewer: s
         if not db.get(WatchlistSignal, signal_id):
             raise HTTPException(404, "Unknown signal")
         query = query.where(WatchlistObservationRecord.signal_id == signal_id)
+    if observation_id is not None:
+        query = query.where(WatchlistObservationRecord.id == observation_id)
     query = query.order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc()).limit(100)
     return [_serialize_watchlist_observation(row, db) for row in db.scalars(query)]
 
