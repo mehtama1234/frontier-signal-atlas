@@ -646,7 +646,7 @@ def review_endpoint(id: str, body: Review, reviewer: str = Depends(authenticated
     return review(id, body, db, reviewer)
 
 
-def review(id: str, body: Review, db, reviewer: str | None = None):
+def review(id: str, body: Review, db, reviewer: str | None = None, *, signed_at: str | None = None):
     authenticated = reviewer is not None
     if reviewer is None:
         reviewer = body.reviewer
@@ -688,7 +688,7 @@ def review(id: str, body: Review, db, reviewer: str | None = None):
     signed = {
         **body.model_dump(exclude={"reviewer"}),
         "reviewer": reviewer,
-        "at": datetime.now(timezone.utc).isoformat(),
+        "at": signed_at or datetime.now(timezone.utc).isoformat(),
         "summary": summary,
     }
     canonical = json.dumps(signed, sort_keys=True, separators=(",", ":"), ensure_ascii=False)

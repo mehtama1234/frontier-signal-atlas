@@ -26,3 +26,7 @@ The API rejected a second review, but the signed decision lived only in `Decisio
 - Outcome and AgentOS consumers use the digest-checked receipt.
 - Focused decision, outcome, migration, and AgentOS integration tests plus browser and hosted checks pass.
 - Synthetic extraction evidence remains locally scoped and does not promote public claims.
+
+## Next platform audit item
+
+The shared Atlas `MeaningReviewRecord` has no ORM update/delete guard, while its entries feed claim authorization, evidence bundles, and ledger exports. After this bend passes hosted validation, preserve its public shared-review scope while making each review decision immutable and checking that all downstream consumers retain the exact event.
