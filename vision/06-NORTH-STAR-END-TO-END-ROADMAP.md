@@ -306,3 +306,7 @@ An accepted replan now creates a tenant-private Fabric `MissionSpec`, `EvidenceB
 ### Separately authorized Fabric simulation — Bend 34
 
 An accepted Plan Meaning Review now allows a distinct reviewer to authorize exactly one candidate for local simulation. Fabric recomputes that candidate under the pinned assumptions, and AgentOS records an `ExperimentRun` that can be deterministically replayed against the plan, authorization, and scenario hashes. The plan remains unmodified; results remain simulated and do not authorize execution, measurement, or public claims. See [Bend 34](34-NORTH-STAR-BEND-REVIEWED-FABRIC-LOCAL-SIMULATION.md).
+
+### Independently authorized local planner measurement — Bend 35
+
+After the accepted plan review and separately authorized simulation, another independent reviewer can authorize a bounded five-sample local planner benchmark. Its tenant-private `LocalBenchmarkRun` pins the plan, candidate, simulation, and source KPI evidence; Operations shows the median and range with `local_measured_unattested` scope limits. This does not establish model, provider, hardware, live KPI, or public Atlas evidence. See [Bend 35](35-NORTH-STAR-BEND-REVIEWED-FABRIC-LOCAL-MEASUREMENT.md). Next, evaluate the measurement under independently reviewed KPI criteria and return that outcome to the reopening and replan loop.

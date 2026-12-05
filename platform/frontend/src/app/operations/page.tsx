@@ -111,6 +111,8 @@ type LocalKpiFollowup = {
   replan_fabric_plan_review: { decision: string; rationale: string; reviewer_id: string; local_simulation_authorized: false } | null;
   replan_simulation_authorization: { id: string; selected_candidate_id: string; reviewer_id: string; local_simulation_authorized: true } | null;
   replan_experiment: { id: string; status: string; environment: { mode: string }; observations: { metric: string; value: number; evidence_class: string }[]; artifacts: { artifact_id: string; sha256: string }[] } | null;
+  replan_measurement_authorization: { reviewer_id: string } | null;
+  replan_benchmark: { id: string; benchmark: { median_ms: number; minimum_ms: number; maximum_ms: number; measured_iterations: number; measurement_class: string; note: string } } | null;
 };
 type LocalKpiState = {
   metric_scope: string;
@@ -446,6 +448,26 @@ export default function Operations() {
                             <p>Local Fabric simulation · {proposal.replan_experiment.status} · candidate {proposal.replan_simulation_authorization.selected_candidate_id} · authorized by {proposal.replan_simulation_authorization.reviewer_id}</p>
                             <p>{proposal.replan_experiment.observations.map((value) => `${value.metric} ${number(value.value)} (${value.evidence_class})`).join(" · ")}</p>
                             <p className="muted">ExperimentRun {proposal.replan_experiment.id} · result SHA-256 {proposal.replan_experiment.artifacts[0]?.sha256.slice(0, 20)}… · local simulation only; measurement and claims remain separately gated.</p>
+                          </div>
+                        )}
+                        {proposal.replan_experiment && !proposal.replan_benchmark && (
+                          <form onSubmit={(event) => {
+                            event.preventDefault();
+                            const form = new FormData(event.currentTarget);
+                            void runLocalKpiAction(`/operations/local-kpis/follow-ups/${encodeURIComponent(proposal.id)}/replan-fabric-measurements`, "POST", {
+                              rationale: form.get("fabric_measurement_rationale"),
+                            });
+                          }}>
+                            <fieldset disabled={localKpiBusy}>
+                              <label>Separate local measurement authorization rationale <textarea name="fabric_measurement_rationale" required minLength={10} maxLength={2000} defaultValue="Authorize five bounded local planner timing samples for this reviewed plan." /></label>
+                              <button className="action" type="submit">Authorize and measure local planner</button>
+                            </fieldset>
+                          </form>
+                        )}
+                        {proposal.replan_benchmark && proposal.replan_measurement_authorization && (
+                          <div>
+                            <p>Local planner measurement · median {number(proposal.replan_benchmark.benchmark.median_ms)} ms · range {number(proposal.replan_benchmark.benchmark.minimum_ms)}–{number(proposal.replan_benchmark.benchmark.maximum_ms)} ms · {proposal.replan_benchmark.benchmark.measured_iterations} samples · authorized by {proposal.replan_measurement_authorization.reviewer_id}</p>
+                            <p className="muted">{proposal.replan_benchmark.benchmark.measurement_class}: {proposal.replan_benchmark.benchmark.note} No model, provider, hardware, live KPI, or public Atlas claim is established.</p>
                           </div>
                         )}
                       </section>
