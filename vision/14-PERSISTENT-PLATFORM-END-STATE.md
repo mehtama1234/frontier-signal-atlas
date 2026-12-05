@@ -10,7 +10,7 @@ Deliver one locally runnable, evidence-first operating loop across AtlasOS, Fabr
 2. Reviewed changes and watchlist observations become deterministic, validated Git proposals. A person reviews the diff and merges it; the platform never silently changes canonical truth or bypasses the merge gate.
 3. FabricOS builds a versioned plan from named assumptions and explicit operator policy. Every estimate is labeled; only a supported, measured, or explicitly chosen resource value may govern execution.
 4. AgentOS runs durable, restart-safe, verifier-gated workflows against an immutable evidence/plan snapshot, records its resource use, and emits artifacts with reproducible hashes.
-5. Outcomes return to AtlasOS as traceable candidate observations or decision reopenings. They preserve the source, reviewer, plan, run, replay, verifier, and publication links needed to inspect or reverse each step.
+5. Outcomes return to AtlasOS as traceable candidate observations or decision reopenings. They preserve the source, reviewer, plan, run, replay, verifier, and publication links needed to inspect or reverse each step, and the operator UI opens the exact linked record.
 6. A fresh checkout can run the complete loop using synthetic or local adapters. External providers, identity services, private repositories, and accelerator hardware add validated adapters and evidence, but are never required to exercise the core software lifecycle.
 7. Operators can see tenant-scoped state, investigate failures, recover from crashes, cancel work at documented boundaries, and restore service from reviewed procedures.
 
@@ -30,9 +30,9 @@ The charter is complete when Gates A–F are implemented and demonstrated, all p
 
 ## Current execution order
 
-1. Finish the current wall-time budget bend and keep its hosted PostgreSQL/Studio/E2E validation green.
+1. **Completed:** Ship the restart-preserving AgentOS wall-time budget bend; hosted PostgreSQL, Studio, and E2E checks are green on its draft PR.
 2. **Completed locally:** Connect a saved Meaning Review to a frozen, downloadable ledger proposal and the local Git publisher; clearly separate credential-free validation from optional draft-PR publication.
-3. Run the full source → review → Fabric policy → AgentOS execution/replay → outcome candidate → site proposal journey from a clean checkout, removing each discovered integration gap as its own bend.
+3. **Demonstrated locally with synthetic evidence:** A clean-checkout integration now runs source pin → Meaning Review → Fabric simulation → bounded AgentOS plan/replay → Atlas candidate → DecisionOutcome reopening → frozen site proposal. Outcome records expose origin digests and open linked Atlas/AgentOS records. **Next:** Extend this trace from a persisted AgentOS verifier failure through an outcome reopening and a new reviewable plan.
 4. Advance the open deployment and security items in Gate F one bounded operational capability at a time; retain the local mode and synthetic adapters as executable references.
 5. Keep real provider, identity, and hardware findings in Gate G and never report them as complete without the corresponding evidence.
 

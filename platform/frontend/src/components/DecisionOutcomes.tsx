@@ -13,6 +13,8 @@ type Observation = {
   note: string;
   reopen: boolean;
   recorded_at: string;
+  additional_evidence_required?: string | null;
+  origin_observation?: { kind: string; id: string; sha256: string } | null;
 };
 type Audit = { needs_review: boolean; observations: Observation[] };
 
@@ -72,6 +74,32 @@ export default function DecisionOutcomes({
           </summary>
           <p>{o.note}</p>
           <p>Evidence · {o.source}</p>
+          {o.origin_observation && (
+            <div className="mono">
+              <p>
+                Origin · {o.origin_observation.kind} ·{" "}
+                <code>{o.origin_observation.id}</code>
+              </p>
+              <p>Origin SHA-256 · {o.origin_observation.sha256}</p>
+              {o.origin_observation.kind === "agent_verifier_event" && (
+                <a
+                  href={`/agents?run=${encodeURIComponent(o.origin_observation.id.match(/^agent-run:([^:]+):node:/)?.[1] || "")}`}
+                >
+                  Inspect linked AgentOS run
+                </a>
+              )}
+              {o.origin_observation.kind === "watchlist_observation" && (
+                <a href={`/atlas?observation=${encodeURIComponent(o.origin_observation.id)}`}>
+                  Inspect linked Atlas observation
+                </a>
+              )}
+            </div>
+          )}
+          {o.additional_evidence_required && (
+            <p>
+              Additional evidence needed · {o.additional_evidence_required}
+            </p>
+          )}
           <small>
             {o.observer} · {new Date(o.recorded_at).toLocaleString()} ·
             correction time{" "}

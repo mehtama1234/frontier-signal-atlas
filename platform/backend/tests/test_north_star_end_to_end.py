@@ -272,6 +272,51 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
         json.dumps(comparison, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     ).hexdigest()
 
+    decision_response = client.post("/api/v1/decisions/extraction/runs", json={})
+    assert decision_response.status_code == 201, decision_response.text
+    decision_id = decision_response.json()["id"]
+    signed_review = client.post(
+        f"/api/v1/decisions/extraction/runs/{decision_id}/review",
+        json={
+            "action": "hold",
+            "reviewer": "synthetic-ci-reviewer",
+            "rationale": "Synthetic end-to-end reopening check.",
+            "reopen_when": "The linked Atlas observation meets the recorded condition.",
+            "vetoes": [],
+            "inspected_cases": [],
+        },
+    )
+    assert signed_review.status_code == 200, signed_review.text
+    reopening_response = client.post(
+        f"/api/v1/decisions/extraction/runs/{decision_id}/outcomes",
+        json={
+            "sample_id": "d731fe87-61c9-4983-a12e-a2c843e7d2bd",
+            "source": "Synthetic linked Atlas observation",
+            "observer": "synthetic-ci-reviewer",
+            "environment": "shadow",
+            "audited": 1,
+            "unsupported": 1,
+            "condition_observed": True,
+            "origin_observation": {
+                "kind": "watchlist_observation",
+                "id": observation["id"],
+            },
+            "additional_evidence_required": "Compare the KPI against another pinned source.",
+            "note": "Synthetic reopening fixture; not a measured production result.",
+        },
+    )
+    assert reopening_response.status_code == 200, reopening_response.text
+    assert reopening_response.json()["reopen"] is True
+    assert reopening_response.json()["origin_observation"]["id"] == observation["id"]
+    assert len(reopening_response.json()["origin_observation"]["sha256"]) == 64
+    outcome_state = client.get(
+        f"/api/v1/decisions/extraction/runs/{decision_id}/outcomes"
+    ).json()
+    assert outcome_state["needs_review"] is True
+    assert outcome_state["observations"][0]["additional_evidence_required"] == (
+        "Compare the KPI against another pinned source."
+    )
+
     watchlist_proposal_response = client.post("/api/v1/atlas/watchlist/observations/proposals", json={
         "observation_ids": [observation["id"]],
         "idempotency_key": "north-star-synthetic-watchlist-publication",

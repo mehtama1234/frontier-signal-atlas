@@ -18,6 +18,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from uuid import uuid4
 
 from playwright.sync_api import Page, expect, sync_playwright
 
@@ -130,6 +131,65 @@ def test_decision_desk(page: Page) -> None:
     has_savings_pct = "62.3%" in body_text
     result_cards = [el.inner_text().replace("\n", " | ") for el in page.locator(".decision-grid .result").all()]
     print(f"   PASS: / rendered Cascade v4 ('59 of 60 passed', 62.3%_present={has_savings_pct}): {result_cards[:2]}")
+
+    # Record a synthetic Atlas observation and prove a reopening keeps a usable link to it.
+    api = page.request
+    decision_response = api.post(f"{FRONTEND_URL}/api/v1/decisions/extraction/runs", data={})
+    assert decision_response.status == 201, decision_response.text()
+    decision_id = decision_response.json()["id"]
+    signed_response = api.post(
+        f"{FRONTEND_URL}/api/v1/decisions/extraction/runs/{decision_id}/review",
+        data={
+            "action": "hold",
+            "reviewer": "atlas-e2e-owner",
+            "rationale": "Synthetic E2E decision for evidence-link verification.",
+            "reopen_when": "The linked synthetic watchlist condition is observed.",
+            "vetoes": [],
+            "inspected_cases": [],
+        },
+    )
+    assert signed_response.status == 200, signed_response.text()
+    signals = api.get(f"{FRONTEND_URL}/api/v1/atlas/watchlist").json()
+    assert signals, "Expected at least one seeded watchlist signal"
+    observation_response = api.post(
+        f"{FRONTEND_URL}/api/v1/atlas/watchlist/evaluate",
+        data={
+            "signal_id": signals[0]["id"],
+            "status": "confirmed",
+            "observed_value": 1,
+            "unit": "synthetic-e2e-check",
+            "evidence": "Synthetic condition used only to exercise the review link.",
+            "source_url": "https://example.test/e2e/reopening-source",
+            "evaluator": "atlas-e2e",
+        },
+    )
+    assert observation_response.status == 200, observation_response.text()
+    observation_id = observation_response.json()["evaluation"]["id"]
+    outcome_response = api.post(
+        f"{FRONTEND_URL}/api/v1/decisions/extraction/runs/{decision_id}/outcomes",
+        data={
+            "sample_id": str(uuid4()),
+            "source": "Synthetic Atlas observation",
+            "observer": "atlas-e2e",
+            "environment": "shadow",
+            "audited": 1,
+            "unsupported": 1,
+            "condition_observed": True,
+            "origin_observation": {"kind": "watchlist_observation", "id": observation_id},
+            "additional_evidence_required": "Compare against an independent pinned source.",
+            "note": "Synthetic reopening fixture.",
+        },
+    )
+    assert outcome_response.status == 200, outcome_response.text()
+    page.reload(wait_until="networkidle")
+    page.get_by_role("heading", name="Reopen this decision").wait_for()
+    page.get_by_text("Reopening condition met", exact=False).click()
+    page.get_by_text("Additional evidence needed · Compare against an independent pinned source.").wait_for()
+    page.get_by_role("link", name="Inspect linked Atlas observation").click()
+    page.wait_for_url(f"**/atlas?observation={observation_id}")
+    page.get_by_role("heading", name="Watchlist signal evaluator").wait_for()
+    page.get_by_text(f"{observation_id} · {signals[0]['id']}", exact=True).wait_for()
+    print("   PASS: / reopened a decision with a navigable, hash-pinned Atlas observation")
 
 
 def test_blind_review(page: Page) -> None:
@@ -279,11 +339,11 @@ def test_atlas_watchlist(page: Page) -> None:
         f"got {card_select.input_value()!r}"
     )
     candidate = page.get_by_label("Recent candidate observations")
-    candidate.get_by_text("Candidate confirmed", exact=True).wait_for(timeout=10000)
-    candidate.get_by_text("candidate unverified", exact=True).wait_for()
+    candidate.get_by_text("Candidate confirmed", exact=True).first.wait_for(timeout=10000)
+    candidate.get_by_text("candidate unverified", exact=True).first.wait_for()
     candidate.get_by_text("2.85 tok/step", exact=True).wait_for()
     candidate.get_by_text("E2E verification run", exact=True).wait_for()
-    assert candidate.get_by_role("link", name="Open evidence source").get_attribute("href") == (
+    assert candidate.get_by_role("link", name="Open evidence source").first.get_attribute("href") == (
         "https://example.test/e2e/watchlist"
     )
 
@@ -298,7 +358,7 @@ def test_atlas_watchlist(page: Page) -> None:
     )
     persisted_candidate = page.get_by_label("Recent candidate observations")
     persisted_candidate.get_by_text("E2E verification run", exact=True).wait_for()
-    persisted_candidate.get_by_text("candidate unverified", exact=True).wait_for()
+    persisted_candidate.get_by_text("candidate unverified", exact=True).first.wait_for()
     print(f"   PASS: /atlas persisted a reviewable candidate for '{first_signal_id}' without changing published status")
 
 
@@ -317,6 +377,7 @@ def test_agents(page: Page) -> None:
     ) as launch_resp:
         launch_btn.click()
     assert launch_resp.value.status in (200, 201), f"Launch returned {launch_resp.value.status}"
+    agent_run_id = launch_resp.value.json()["id"]
 
     # Wait for human meaning_review gate button
     approve_btn = page.get_by_role("button", name="Approve human gate")
@@ -331,7 +392,11 @@ def test_agents(page: Page) -> None:
     # Wait for run status tag in Department DAG panel to become 'completed'
     dag_panel = page.locator("section.panel", has_text="Department DAG")
     dag_panel.locator("span.tag", has_text="completed").wait_for(timeout=30000)
-    print("   PASS: /agents launched research-paper-to-mml, approved meaning_review gate, and completed")
+    page.goto(f"{FRONTEND_URL}/agents?run={agent_run_id}", wait_until="networkidle")
+    page.locator("section.panel", has_text="Department DAG").locator(
+        "span.tag", has_text="completed"
+    ).wait_for(timeout=15000)
+    print("   PASS: /agents resumed the linked research-paper-to-mml run from its deep link")
 
 
 def test_operations(page: Page) -> None:

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { request, useData, colors, limits, words, Lab } from "../../lib/api";
 type Theme = {
   id: string;
@@ -410,6 +410,7 @@ export default function Atlas() {
     [proposalBusy, setProposalBusy] = useState(false),
     [watchlistProposal, setWatchlistProposal] = useState<WatchlistProposal | null>(null),
     [proposalDownload, setProposalDownload] = useState(""),
+    [linkedObservationId, setLinkedObservationId] = useState(""),
     [lastEval, setLastEval] = useState<EvalResult["evaluation"] | null>(null),
     [reviewThemeId, setReviewThemeId] = useState("");
   const all = useData<Theme[]>("/atlas/themes"),
@@ -423,13 +424,21 @@ export default function Atlas() {
           ? "?" + new URLSearchParams({ repo_id: repo, limit })
           : ""),
     );
+  useEffect(() => {
+    const observationId = new URLSearchParams(window.location.search).get("observation");
+    if (observationId) {
+      setLinkedObservationId(observationId);
+      T("watchlist");
+    }
+  }, []);
   const displayRows =
     tab === "watchlist" && watchlistOverride ? watchlistOverride : rows.data;
   const selectedSignalId = evalSignalId || displayRows?.[0]?.id || "";
   const observationParams = new URLSearchParams({
     refresh: String(observationRevision),
   });
-  if (selectedSignalId) observationParams.set("signal_id", selectedSignalId);
+  if (linkedObservationId) observationParams.set("observation_id", linkedObservationId);
+  else if (selectedSignalId) observationParams.set("signal_id", selectedSignalId);
   const observations = useData<WatchlistObservation[]>(
     "/atlas/watchlist/observations?" + observationParams,
     undefined,
@@ -524,6 +533,7 @@ export default function Atlas() {
               {(observations.data || []).map((observation) => (
                 <div className="card" key={observation.id}>
                   <strong>Candidate {words(observation.proposed_status)}</strong>{" "}
+                  <code>{observation.id} · {observation.signal_id}</code>{" "}
                   <span className="tag">{words(observation.review_status)}</span>
                   <Fields
                     items={[

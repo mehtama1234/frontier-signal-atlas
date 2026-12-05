@@ -116,6 +116,10 @@ export default function Agents() {
     [focus, F] = useState(""),
     [err, E] = useState(""),
     [busy, B] = useState(false);
+  useEffect(() => {
+    const runId = new URLSearchParams(window.location.search).get("run");
+    if (runId) ID(runId);
+  }, []);
   const bp = plans.data?.find((p) => p.id === plan);
   useEffect(() => {
     if (!id) return;
