@@ -36,7 +36,7 @@ Bend 32 lets an independent reviewer decide whether new local KPI evidence justi
 | Six-surface Studio browser run | Passed all six surfaces; 0 console, page, or HTTP errors |
 | Atlas pipeline and generated site validation | Passed; 103 HTML files and internal links valid |
 | Workflow and Docker Compose YAML validation | Passed |
-| Hosted draft-PR checks | Pending |
+| Hosted draft-PR checks | Passed: both PostgreSQL recovery, Studio, and Playwright runs |
 
 The new Fabric plan/review slice is directly exercised in the tenant-local KPI integration test, including self-review rejection and tamper detection. Browser validation covers the Operations surface and existing KPI review path; it does not yet drive this new conditional replan form. No external provider, identity, live KPI, or hardware evidence is claimed.
 
