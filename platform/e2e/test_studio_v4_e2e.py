@@ -722,6 +722,37 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
     assert page.url.endswith(f"/agents?run={source_run_id}")
     page.get_by_role("heading", name="Plan decision and local simulation").wait_for()
     page.get_by_role("region", name="Durable AgentOS job history").wait_for()
+    # Freeze the exact candidate, then inspect the immutable proposal by tenant-scoped ID.
+    page.goto(f"{FRONTEND_URL}/atlas?observation={observation_id}", wait_until="networkidle")
+    proposal_button = page.get_by_role("button", name="Prepare PR proposal for 1 observations")
+    proposal_button.wait_for(state="visible")
+    with page.expect_response(
+        lambda r: "/api/v1/atlas/watchlist/observations/proposals" in r.url and r.request.method == "POST"
+    ) as watchlist_proposal_resp:
+        proposal_button.click()
+    assert watchlist_proposal_resp.value.status == 200, (
+        f"watchlist proposal returned {watchlist_proposal_resp.value.status}"
+    )
+    watchlist_proposal = watchlist_proposal_resp.value.json()
+    watchlist_proposal_id = watchlist_proposal["id"]
+    proposal_detail = page.get_by_role("region", name="Frozen Watchlist proposal details")
+    proposal_detail.wait_for(state="visible")
+    proposal_detail.get_by_text(watchlist_proposal["record_sha256"], exact=False).wait_for()
+    proposal_detail.get_by_role("link", name=f"Inspect observation {observation_id}").wait_for()
+    assert watchlist_proposal["source_observation_ids"] == [observation_id]
+    page.goto(f"{FRONTEND_URL}/atlas?proposal={watchlist_proposal_id}", wait_until="networkidle")
+    proposal_detail = page.get_by_role("region", name="Frozen Watchlist proposal details")
+    proposal_detail.wait_for(state="visible")
+    proposal_detail.get_by_text(watchlist_proposal["payload_sha256"], exact=False).wait_for()
+    proposal_detail.get_by_role("link", name=f"Inspect observation {observation_id}").click()
+    assert page.url.endswith(f"/atlas?observation={observation_id}")
+    page.locator(f'[id="watchlist-observation-{observation_id}"]').wait_for(state="visible")
+    other_proposal_read_status, other_proposal_read = authenticated_status(
+        "GET", f"/atlas/watchlist/observations/proposals/{watchlist_proposal_id}", OTHER_TENANT_REVIEWER_TOKEN
+    )
+    assert other_proposal_read_status == 404, (
+        f"A different tenant could inspect frozen proposal: {other_proposal_read_status} {other_proposal_read}"
+    )
     other_proposal_status, other_proposal = authenticated_status(
         "POST", "/atlas/watchlist/observations/proposals", OTHER_TENANT_REVIEWER_TOKEN,
         {"observation_ids": [observation_id]},

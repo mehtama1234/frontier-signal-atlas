@@ -91,12 +91,29 @@ type WatchlistObservation = {
   agentos_run_link?: AgentOSRunLink | null;
   meaning_review_link?: MeaningReviewLink | null;
 };
+type WatchlistProposalEntry = {
+  observation_id: string;
+  signal_id: string;
+  proposed_status: string;
+  observed_value: number;
+  unit: string;
+  evidence_sha256: string;
+  review_status: string;
+  evidence_class: string;
+  agentos_run_link?: { agent_run_id: string; agent_replay_run_id: string | null } | null;
+  meaning_review_link?: { review_id: string; reviewer_id: string; source_sha256: string; decision: string } | null;
+};
 type WatchlistProposal = {
   id: string;
   status: string;
   snapshot_sha256: string;
+  payload_sha256: string;
+  record_sha256: string;
   base_revision: string;
+  created_by: string | null;
+  created_at: string | null;
   source_observation_ids: string[];
+  payload: { version: string; entries: WatchlistProposalEntry[] };
 };
 function Fields({ items }: { items: [string, string | undefined][] }) {
   return (
@@ -410,6 +427,7 @@ export default function Atlas() {
     [observationRevision, setObservationRevision] = useState(0),
     [proposalBusy, setProposalBusy] = useState(false),
     [watchlistProposal, setWatchlistProposal] = useState<WatchlistProposal | null>(null),
+    [selectedProposalId, setSelectedProposalId] = useState(""),
     [proposalDownload, setProposalDownload] = useState(""),
     [linkedObservationId, setLinkedObservationId] = useState(""),
     [lastEval, setLastEval] = useState<EvalResult["evaluation"] | null>(null),
@@ -430,8 +448,10 @@ export default function Atlas() {
     const observationId = params.get("observation");
     const signalId = params.get("signal");
     const themeId = params.get("theme");
+    const proposalId = params.get("proposal");
     if (observationId) setLinkedObservationId(observationId);
-    if (observationId || signalId) T("watchlist");
+    if (observationId || signalId || proposalId) T("watchlist");
+    if (proposalId) setSelectedProposalId(proposalId);
     if (signalId) setEvalSignalId(signalId);
     if (themeId) {
       T("themes");
@@ -450,6 +470,16 @@ export default function Atlas() {
     "/atlas/watchlist/observations?" + observationParams,
     undefined,
     tab === "watchlist",
+  );
+  const watchlistProposals = useData<WatchlistProposal[]>(
+    "/atlas/watchlist/observations/proposals?limit=20",
+    undefined,
+    tab === "watchlist",
+  );
+  const selectedProposal = useData<WatchlistProposal>(
+    selectedProposalId ? `/atlas/watchlist/observations/proposals/${encodeURIComponent(selectedProposalId)}` : "",
+    undefined,
+    tab === "watchlist" && Boolean(selectedProposalId),
   );
   useEffect(() => {
     if (!linkedObservationId || !observations.data) return;
@@ -603,6 +633,11 @@ export default function Atlas() {
                     { observation_ids: observationIds },
                   );
                   setWatchlistProposal(proposal);
+                  setSelectedProposalId(proposal.id);
+                  const proposalUrl = new URL(window.location.href);
+                  proposalUrl.searchParams.set("proposal", proposal.id);
+                  proposalUrl.searchParams.delete("observation");
+                  window.history.replaceState({}, "", proposalUrl);
                   setProposalDownload(
                     "data:application/json;charset=utf-8," +
                       encodeURIComponent(JSON.stringify(proposal, null, 2)),
@@ -634,6 +669,39 @@ export default function Atlas() {
               </p>
             )}
           </section>
+          <section aria-label="Frozen Watchlist proposal history">
+            <h3>Frozen Watchlist proposals</h3>
+            {(watchlistProposals.data || []).length === 0 && <p className="muted">No frozen tenant proposals yet.</p>}
+            {(watchlistProposals.data || []).map((proposal) => (
+              <article className="card" key={proposal.id} style={{ marginTop: ".7rem" }}>
+                <strong>{words(proposal.status)}</strong>
+                <p><a href={`/atlas?proposal=${encodeURIComponent(proposal.id)}`}>Inspect frozen proposal and entries</a></p>
+                <p className="muted">Proposal {proposal.id} · {proposal.source_observation_ids.length} observations · SHA-256 {proposal.snapshot_sha256.slice(0, 16)}…</p>
+              </article>
+            ))}
+          </section>
+          {(selectedProposal.data || (watchlistProposal?.id === selectedProposalId ? watchlistProposal : null)) && (
+            <section className="panel" aria-label="Frozen Watchlist proposal details">
+              {(() => {
+                const proposal = selectedProposal.data || watchlistProposal!;
+                return <>
+                  <h3>Frozen proposal · {proposal.status.replaceAll("_", " ")}</h3>
+                  <p>Proposal {proposal.id} · base {proposal.base_revision} · created by {proposal.created_by || "unknown legacy actor"}</p>
+                  <p className="muted">Snapshot SHA-256 {proposal.snapshot_sha256} · payload SHA-256 {proposal.payload_sha256} · record SHA-256 {proposal.record_sha256}</p>
+                  <ol>
+                    {proposal.payload.entries.map((entry) => (
+                      <li key={entry.observation_id}>
+                        <a href={`/atlas?observation=${encodeURIComponent(entry.observation_id)}`}>Inspect observation {entry.observation_id}</a>
+                        {` · ${entry.signal_id} · ${words(entry.proposed_status)} · ${entry.observed_value} ${entry.unit} · ${entry.review_status} · ${entry.evidence_class} · evidence SHA-256 ${entry.evidence_sha256.slice(0, 16)}…`}
+                        {entry.meaning_review_link && ` · Meaning Review ${entry.meaning_review_link.review_id} by ${entry.meaning_review_link.reviewer_id}`}
+                        {entry.agentos_run_link && <> · <a href={`/agents?run=${encodeURIComponent(entry.agentos_run_link.agent_run_id)}`}>Inspect source AgentOS run</a></>}
+                      </li>
+                    ))}
+                  </ol>
+                </>;
+              })()}
+            </section>
+          )}
           <form
             onSubmit={async (ev) => {
               ev.preventDefault();

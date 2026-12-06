@@ -330,3 +330,7 @@ Bend 39 replaces the Operations fixture with one live isolated E2E API/SQLite li
 ### Tenant-owned Watchlist candidates — Bend 40
 
 Bend 40 closes a tenant-isolation gap in candidate intake: ordinary operator observations without AgentOS links previously stored with a NULL tenant, making them shared across tenants. New evaluations now bind to the authenticated tenant and require `candidate.author`; the existing tenant-filtered list and frozen Git proposal paths protect the candidate. Historical NULL rows are preserved as shared legacy references. See [Bend 40](40-NORTH-STAR-BEND-TENANT-OWNED-WATCHLIST-CANDIDATES.md). This is a tenant boundary improvement, not proof of external identity or evidence quality.
+
+### Inspect and reopen frozen Watchlist proposals — Bend 91
+
+Atlas now lists recent tenant-scoped frozen Watchlist proposals and supports direct reopening by proposal ID. Detail exposes the immutable snapshot, payload, and record digests alongside every included observation entry and the available Meaning Review and AgentOS provenance links. Browser coverage creates a candidate proposal, reloads it through the detail deep link, follows the exact observation link, and verifies a different tenant receives 404. `make -C platform e2e` passes all six surfaces with zero console, page, or HTTP errors. Hosted validation is pending. Inspection preserves the publication review and merge gates; local/synthetic evidence does not attest external truth. Continue the persisted loop and remaining provider, identity, live KPI, and hardware acceptance work.
