@@ -14,7 +14,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app import main
 from app.config import settings
-from app.db.backups import create_backup, restore_backup, verify_backup
+from app.db.backups import create_backup, rehearse_postgres_restore, restore_backup, verify_backup
 from app.db.migrations import upgrade_database
 from app.db.models import (
     AgentRunEventRecord,
@@ -100,6 +100,40 @@ def test_postgres_custom_dump_round_trip_preserves_revision_and_rows(tmp_path):
             restored.dispose()
     finally:
         _drop_database(restored_name)
+
+
+def test_postgres_restore_rehearsal_is_non_destructive_and_cleans_destination(monkeypatch):
+    _require_postgres()
+    upgrade_database(main.engine)
+    monkeypatch.setattr(settings, "signal_desk_backup_keyring_json", '{"rehearsal-v1":"' + secrets.token_hex(32) + '"}')
+    monkeypatch.setattr(settings, "signal_desk_backup_active_key_id", "rehearsal-v1")
+    admin_url = main.engine.url.set(database="postgres", drivername="postgresql")
+    admin_dsn = admin_url.render_as_string(hide_password=False)
+    with psycopg.connect(admin_dsn) as db:
+        before_databases = {
+            row[0] for row in db.execute(
+                "SELECT datname FROM pg_database WHERE datname LIKE 'signal_desk_rehearsal_%'"
+            )
+        }
+    with main.engine.connect() as db:
+        before_sources = db.execute(text("SELECT COUNT(*) FROM repo_sources")).scalar_one()
+        before_revision = db.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
+
+    result = rehearse_postgres_restore(main.engine.url.render_as_string(hide_password=False))
+
+    with main.engine.connect() as db:
+        assert db.execute(text("SELECT COUNT(*) FROM repo_sources")).scalar_one() == before_sources
+        assert db.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == before_revision
+    with psycopg.connect(admin_dsn) as db:
+        after_databases = {
+            row[0] for row in db.execute(
+                "SELECT datname FROM pg_database WHERE datname LIKE 'signal_desk_rehearsal_%'"
+            )
+        }
+    assert result["status"] == "passed"
+    assert result["database_type"] == "postgresql"
+    assert result["backup_encrypted"] is True
+    assert after_databases == before_databases
 
 
 def test_concurrent_postgres_agent_event_appends_preserve_both_timelines():

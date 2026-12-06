@@ -608,6 +608,42 @@ def rehearse_sqlite_restore(database_url: str | None = None) -> dict:
         }
 
 
+def rehearse_postgres_restore(database_url: str | None = None) -> dict:
+    """Run an encrypted PostgreSQL backup and restore drill into a disposable database."""
+    database_url = database_url or settings.database_url
+    source_url = _postgres_url(database_url)
+    if source_url.database == "postgres":
+        raise ValueError("The PostgreSQL restore rehearsal requires an application database, not the maintenance database.")
+    target_name = f"signal_desk_rehearsal_{uuid4().hex}"
+    target_url = source_url.set(database=target_name)
+    restored = False
+    try:
+        with tempfile.TemporaryDirectory(prefix="signal-desk-postgres-restore-rehearsal-") as temp_dir:
+            backup = Path(temp_dir) / "backup"
+            manifest = create_backup(database_url, backup)
+            verify_backup(backup)
+            result = restore_backup(backup, target_url.render_as_string(hide_password=False))
+            restored = True
+            if result["alembic_revision"] != manifest["alembic_revision"]:
+                raise ValueError("PostgreSQL restore rehearsal did not preserve the migration revision.")
+            return {
+                "status": "passed",
+                "database_type": "postgresql",
+                "alembic_revision": manifest["alembic_revision"],
+                "table_count": len(manifest["row_counts"]),
+                "row_count_total": sum(manifest["row_counts"].values()),
+                "backup_encrypted": manifest["format"] == ENCRYPTED_BACKUP_FORMAT,
+                "artifact_sha256": manifest["sha256"],
+            }
+    finally:
+        # restore_backup removes an incomplete target itself; only this successful
+        # rehearsal may drop the complete database it created.
+        if restored:
+            admin_dsn = _psycopg_dsn(target_url.set(database="postgres").render_as_string(hide_password=False))
+            with psycopg.connect(admin_dsn, autocommit=True) as admin:
+                admin.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(target_name)))
+
+
 def _restore_postgres_backup(backup_dir: Path, destination_url: str, manifest: dict) -> dict:
     target_url = _postgres_url(destination_url)
     database_name = target_url.database
@@ -681,7 +717,8 @@ def main(argv: list[str] | None = None) -> int:
     restore = sub.add_parser("restore", help="Restore a verified backup to a new database file.")
     restore.add_argument("backup", type=Path)
     restore.add_argument("--database", required=True)
-    sub.add_parser("rehearse", help="Run a non-destructive SQLite backup and restore drill in temporary storage.")
+    rehearse = sub.add_parser("rehearse", help="Run a non-destructive SQLite or PostgreSQL backup and restore drill.")
+    rehearse.add_argument("--database-type", choices=("sqlite", "postgresql"), default="sqlite")
     args = parser.parse_args(argv)
     if args.command == "create":
         result = create_backup(settings.database_url, args.output)
@@ -690,6 +727,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(verify_backup(args.backup), indent=2))
     elif args.command == "restore":
         print(json.dumps(restore_backup(args.backup, args.database), indent=2))
+    elif args.database_type == "postgresql":
+        print(json.dumps(rehearse_postgres_restore(), indent=2))
     else:
         print(json.dumps(rehearse_sqlite_restore(), indent=2))
     return 0

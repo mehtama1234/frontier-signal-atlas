@@ -13,7 +13,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app import main
 from app.config import settings
-from app.db.backups import create_backup, rehearse_sqlite_restore, restore_backup, verify_backup
+from app.db.backups import create_backup, rehearse_postgres_restore, rehearse_sqlite_restore, restore_backup, verify_backup
 from app.routers.decisions import DecisionRun
 from app.routers.outcomes import OutcomeRecord, unresolved_reopening_ids
 from test_decisions import URL, SIGN
@@ -166,7 +166,7 @@ def test_backup_cli_uses_configured_key_for_create_verify_and_restore(client, tm
     assert restored.is_file()
 
 
-def test_restore_rehearsal_is_sqlite_only_and_reports_verified_inventory(client):
+def test_restore_rehearsal_reports_inventory_and_rejects_unsafe_sources(client):
     source = Path(main.engine.url.database)
     source_digest = hashlib.sha256(source.read_bytes()).hexdigest()
     result = rehearse_sqlite_restore("sqlite:///" + str(source))
@@ -177,6 +177,8 @@ def test_restore_rehearsal_is_sqlite_only_and_reports_verified_inventory(client)
     assert hashlib.sha256(source.read_bytes()).hexdigest() == source_digest
     with pytest.raises(ValueError, match="file-backed SQLite"):
         rehearse_sqlite_restore("postgresql://localhost/example")
+    with pytest.raises(ValueError, match="application database"):
+        rehearse_postgres_restore("postgresql://localhost/postgres")
 
 
 def test_backup_key_rotation_keeps_old_backups_restorable(client, tmp_path, monkeypatch):

@@ -378,3 +378,11 @@ When `SIGNAL_DESK_BACKUP_KEY` is configured, the SQLite and PostgreSQL backup ad
 ### Rotate encrypted backup keys with an overlap window — Bend 102
 
 `SIGNAL_DESK_BACKUP_KEYRING_JSON` holds a map of stable key IDs to 32-byte hexadecimal keys, and `SIGNAL_DESK_BACKUP_ACTIVE_KEY_ID` selects the key for new backup artifacts. Manifests now record the key ID; keyed verification and restore select the matching entry and fail if it is missing. Add a new key and make it active while retaining prior entries until all backups using them have expired. Artifacts from Bend 100 that have no key ID resolve to `default`, preserving compatibility with the legacy single-key setting. See [Bend 102](102-NORTH-STAR-BEND-VERSIONED-BACKUP-KEYRING.md). Key escrow and retention remain operator responsibilities.
+
+### Run encrypted PostgreSQL backups from the supported Compose image — Bend 103
+
+The backend runtime now carries PostgreSQL 16 `pg_dump` and `pg_restore` with their required shared libraries, matching the Compose database major. The hosted Compose smoke creates and verifies an encrypted backup in the running backend container and confirms that the final artifact directory contains only ciphertext and its manifest. The PostgreSQL client stage builds locally and both tools run as 16.16; full backend image and hosted workflow checks remain pending because local pip retrieval is blocked by workspace TLS interception. See [Bend 103](103-NORTH-STAR-BEND-COMPOSE-POSTGRES-BACKUP-TOOLS.md).
+
+### Rehearse PostgreSQL restore without changing the source — Bend 104
+
+`make -C platform postgres-restore-rehearsal` now creates and verifies an encrypted backup, restores it to a unique temporary PostgreSQL database, compares the migration revision and row-count inventory, and removes the restored database and temporary files. A focused PostgreSQL 16 regression passes against a disposable role/database (`1 passed`) and verifies the source inventory remains unchanged and the rehearsal database is gone. The SQLite and maintenance-database guard suites pass (`8 passed`); the Compose smoke runs the same rehearsal against its PostgreSQL 16 instance, with hosted execution pending. See [Bend 104](104-NORTH-STAR-BEND-POSTGRES-RESTORE-REHEARSAL.md). It remains a same-instance drill, not evidence for remote or cross-host disaster recovery.
