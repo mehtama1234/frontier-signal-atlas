@@ -10,7 +10,7 @@ import time
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import event, select, text, update
+from sqlalchemy import event, func, select, text, update
 
 from app import main
 from app.config import settings
@@ -18,6 +18,10 @@ from app.db.models import (
     AgentRunJobRecord,
     AgentSchedulerStateRecord,
     DepartmentRun,
+    LabDefinition,
+    LabExecutionEvent,
+    LabExecutionJobRecord,
+    LabExecutionQueueStateRecord,
     PlatformContractRecord,
     ProviderCallAttemptRecord,
     ProviderCallResultRecord,
@@ -97,6 +101,172 @@ def _ensure_signal(session_factory):
                 cadence="monthly",
             ))
             db.commit()
+
+
+def _ensure_lab(session_factory):
+    """Install one allowlisted source for isolated PostgreSQL queue tests."""
+    from app.db.session import ROOT
+
+    repo_id, lab_id = "frontier-signal-atlas", "lab01_verifiable_reasoning_flywheels"
+    with session_factory() as db:
+        lab = db.get(LabDefinition, f"{repo_id}:{lab_id}")
+        if lab is None:
+            db.add(LabDefinition(
+                id=f"{repo_id}:{lab_id}", repo_id=repo_id, lab_id=lab_id,
+                file_path=str(ROOT / repo_id / "labs" / f"{lab_id}.py"),
+                topic=None, fundamental_limit=None, last_metrics_json=None, last_takeaway=None,
+            ))
+            db.commit()
+        return db.get(LabDefinition, f"{repo_id}:{lab_id}")
+
+
+def test_postgres_lab_queue_serializes_workers_fences_stale_finish_and_recovers_expired_lease(monkeypatch):
+    """Competing PostgreSQL workers claim once; fencing and restart recovery hold."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from concurrent.futures import ThreadPoolExecutor
+    from uuid import uuid4
+    from app.db.migrations import upgrade_database
+    from app.services import lab_jobs
+
+    upgrade_database(main.engine)
+    lab = _ensure_lab(main.Session)
+    tenant = "pg-lab-queue-" + uuid4().hex
+    job_id = str(uuid4())
+    now = time.time()
+    created = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(now))
+    with main.Session() as db:
+        db.add(LabExecutionJobRecord(
+            id=job_id, lab_id=lab.id, tenant_id=tenant, created_by="pg-test-operator",
+            created_at=created, status="queued", attempts=0, available_at=now - 1,
+            lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+        ))
+        db.add(LabExecutionEvent(
+            id=str(uuid4()), execution_id=job_id, lab_id=lab.id, tenant_id=tenant,
+            created_by="pg-test-operator", created_at=created, status="queued", reason=None,
+        ))
+        db.commit()
+
+    entered = threading.Event()
+    release = threading.Event()
+
+    def block_executor(_path):
+        entered.set()
+        assert release.wait(timeout=5), "test did not release the claimed PostgreSQL worker"
+        return {"metrics": {"pg_fixture": 1}, "takeaway": "synthetic PostgreSQL queue fixture"}
+
+    monkeypatch.setattr(lab_jobs, "execute", block_executor)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(lab_jobs.process_one_lab_job, main.Session)
+        assert entered.wait(timeout=5), "first PostgreSQL worker did not claim the job"
+        assert lab_jobs.process_one_lab_job(main.Session) is False
+        with main.Session() as db:
+            claimed = db.get(LabExecutionJobRecord, job_id)
+            assert claimed.status == "running"
+            token = claimed.lease_token
+        assert not lab_jobs._finish(
+            main.Session,
+            {"id": job_id, "lease_token": "stale-worker-token"},
+            status="completed", result={"metrics": {"stale": 1}},
+        )
+        release.set()
+        assert first.result(timeout=5) is True
+
+    with main.Session() as db:
+        completed = db.get(LabExecutionJobRecord, job_id)
+        assert completed.status == "completed"
+        assert completed.attempts == 1
+        assert completed.lease_token is None
+        assert db.get(LabExecutionQueueStateRecord, 1).active_execution_id is None
+
+    # Simulate a process death by persisting an expired running lease. The
+    # recovery worker must claim attempt two and add a new append-only event.
+    recovered_id = str(uuid4())
+    with main.Session() as db:
+        db.add(LabExecutionJobRecord(
+            id=recovered_id, lab_id=lab.id, tenant_id=tenant, created_by="pg-test-operator",
+            created_at=created, status="running", attempts=1, available_at=now - 10,
+            lease_expires_at=now - 1, lease_token="dead-process-token",
+            updated_at=now - 1, last_error=None,
+        ))
+        db.add(LabExecutionEvent(
+            id=str(uuid4()), execution_id=recovered_id, lab_id=lab.id, tenant_id=tenant,
+            created_by="pg-test-operator", created_at=created, status="running", reason=None,
+        ))
+        state = db.get(LabExecutionQueueStateRecord, 1)
+        state.active_execution_id = recovered_id
+        state.active_lease_expires_at = now - 1
+        db.commit()
+
+    monkeypatch.setattr(lab_jobs, "execute", lambda _path: {
+        "metrics": {"recovered": 1}, "takeaway": "recovered synthetic fixture",
+    })
+    assert lab_jobs.process_one_lab_job(main.Session) is True
+    with main.Session() as db:
+        recovered = db.get(LabExecutionJobRecord, recovered_id)
+        assert recovered.status == "completed"
+        assert recovered.attempts == 2
+        events = db.scalars(select(LabExecutionEvent).where(
+            LabExecutionEvent.execution_id == recovered_id,
+        ).order_by(LabExecutionEvent.created_at, LabExecutionEvent.id)).all()
+        assert [item.status for item in events] == ["running", "running", "completed"]
+        assert events[1].reason == "Recovered an expired worker lease"
+
+
+def test_postgres_lab_queue_admission_serializes_tenant_capacity():
+    """Two PostgreSQL submitters cannot both consume the final tenant slot."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    from uuid import uuid4
+    from app.db.migrations import upgrade_database
+    from app.services.lab_jobs import MAX_QUEUE_PER_TENANT, enqueue_lab_job
+
+    upgrade_database(main.engine)
+    lab = _ensure_lab(main.Session)
+    tenant = "pg-lab-admission-" + uuid4().hex
+    now = time.time()
+    created = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(now))
+    with main.Session() as db:
+        for index in range(MAX_QUEUE_PER_TENANT - 1):
+            job = LabExecutionJobRecord(
+                id=str(uuid4()), lab_id=lab.id, tenant_id=tenant, created_by="pg-test-operator",
+                created_at=created, status="queued", attempts=0, available_at=now + 3600,
+                lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+            )
+            db.add(job)
+            db.add(LabExecutionEvent(
+                id=str(uuid4()), execution_id=job.id, lab_id=lab.id, tenant_id=tenant,
+                created_by="pg-test-operator", created_at=created, status="queued", reason=None,
+            ))
+        db.commit()
+
+    gate = Barrier(2)
+
+    def submit(actor):
+        from fastapi import HTTPException
+
+        gate.wait(timeout=5)
+        with main.Session() as db:
+            try:
+                enqueue_lab_job(db, lab=lab, tenant_id=tenant, actor=actor)
+                return "accepted"
+            except HTTPException as exc:
+                assert exc.status_code == 429
+                return "full"
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(submit, ["pg-operator-a", "pg-operator-b"]))
+    assert sorted(outcomes) == ["accepted", "full"]
+    with main.Session() as db:
+        count = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
+            LabExecutionJobRecord.tenant_id == tenant,
+            LabExecutionJobRecord.status.in_(["queued", "running"]),
+        ))
+    assert count == MAX_QUEUE_PER_TENANT
 
 
 def test_expired_agent_job_lease_recovers_after_worker_process_kill(monkeypatch, tmp_path):
