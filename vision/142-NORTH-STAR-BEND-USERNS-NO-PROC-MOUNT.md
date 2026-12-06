@@ -6,7 +6,7 @@ Workflow `47654775163` showed the host denies both bounding-set reductions and s
 
 ## Change
 
-The sandbox now creates a fresh user namespace and maps the final Python process to UID/GID 65534 before execution. Bubblewrap drops all capabilities at the final exec, disables further nested user namespaces, and leaves `/proc` as an empty directory rather than attempting the denied procfs mount. The trusted launcher no longer performs an identity or capability transition; it only applies its process limit and runs the staged lab after the readiness handshake.
+The sandbox now creates a fresh user namespace and maps the final Python process to UID/GID 65534 before execution. Bubblewrap drops all capabilities at the final exec and leaves `/proc` as an empty directory rather than attempting the denied procfs mount. The trusted launcher no longer performs an identity or capability transition; it only applies its process limit and runs the staged lab after the readiness handshake.
 
 The boundary probe uses `capget` and `PR_CAPBSET_READ` rather than `/proc/self/status`. It checks identity, groups, all four capability sets, `NoNewPrivs`, hidden procfs and host paths, scratch-only writes, filesystem/network isolation, and limits.
 
@@ -18,7 +18,7 @@ The boundary probe uses `capget` and `PR_CAPBSET_READ` rather than `/proc/self/s
 - Actual worker boundary fixture executed locally through Bubblewrap: UID/GID 65534, supplementary groups empty, all capability sets empty including bounding, `NoNewPrivs=1`, `/proc` hidden, read-only filesystem, scratch-only writes, resource limits, and network isolation all passed.
 - Hosted Compose boundary verification: pending.
 
-The first hosted attempt reached the worker but failed its group-count assertion: the runner reports multiple supplementary-group entries, all mapped to GID 65534. Bend 143 accepts only an empty list or entries equal to the sandbox GID.
+Hosted workflow `47657570352` failed the group-count assertion; Bend 143 accepts only empty groups or entries equal to the sandbox GID. The next run then failed before Python startup because `--disable-userns` attempted to access `/proc/sys/user/max_user_namespaces` through the hosted container's read-only proc mount. Bend 144 removes that optional restriction; nested user namespaces remain confined by the sandbox's user namespace, capability drop, and `NoNewPrivs`.
 
 ## Acceptance
 

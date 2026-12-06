@@ -118,7 +118,7 @@ def _sandbox_command(path, cwd: str) -> list[str]:
         "--setenv", "PATH", "/usr/bin:/bin",
         "--setenv", "LD_LIBRARY_PATH", "/opt/postgres-client/lib",
         "--setenv", "PYTHONIOENCODING", "utf-8",
-        "--disable-userns", "--cap-drop", "ALL",
+        "--cap-drop", "ALL",
         python, "-I", "-S", "-c", _SANDBOX_LAUNCHER,
     ])
     return command

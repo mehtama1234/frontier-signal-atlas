@@ -835,7 +835,7 @@ def test_lab_worker_drops_uid_and_capabilities_before_lab_exec(tmp_path, monkeyp
     assert command[command.index("--gid") + 1] == "65534"
     assert "--proc" not in command
     assert command[command.index("--cap-drop") + 1] == "ALL"
-    assert "--disable-userns" in command
+    assert "--disable-userns" not in command
     assert not any("setpriv" in item for item in command)
     launcher = command[command.index("-c") + 1]
     assert "os.setresuid" not in launcher

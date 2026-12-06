@@ -16,4 +16,4 @@ The operator probe and local sandbox regression accept an empty supplementary-gr
 
 ## Acceptance
 
-The hosted smoke must pass the full sandbox probe with all capability sets zero, `NoNewPrivs=1`, UID/GID 65534, and supplementary groups limited to 65534, plus filesystem/network isolation and resource limits. The persistent goal remains active.
+Hosted workflow `47658163179` passed Studio tests after the group assertion change, but Compose failed during Bubblewrap startup because `--disable-userns` tried to access `/proc/sys/user/max_user_namespaces` on a read-only proc mount. Bend 144 removes the optional flag while retaining the enclosing user namespace, capability drop, and `NoNewPrivs`. The persistent goal remains active.
