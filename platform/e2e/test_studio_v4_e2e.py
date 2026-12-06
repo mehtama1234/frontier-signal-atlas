@@ -948,6 +948,10 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     repeat_benchmark_link = resolution_lineage.get_by_role("link", name="Inspect pinned local benchmark")
     repeat_benchmark_href = repeat_benchmark_link.get_attribute("href")
     assert repeat_benchmark_href and page.locator(f'[id="{repeat_benchmark_href[1:]}"]').count() == 1
+    repeat_benchmark_card = page.locator(f'[id="{repeat_benchmark_href[1:]}"]')
+    repeat_plan_link = repeat_benchmark_card.get_by_role("link", name="Inspect reviewed Fabric plan and gates")
+    repeat_plan_href = repeat_plan_link.get_attribute("href")
+    assert repeat_plan_href and page.locator(f'[id="{repeat_plan_href[1:]}"]').count() == 1
     resolution_lineage.get_by_text("Repeat benchmark ·", exact=False).wait_for()
     resolution_lineage.get_by_text("public claims disabled", exact=False).wait_for()
     resolution_lineage.get_by_text("Continuation proposal · agentos:local-kpi-followup:", exact=False).wait_for()

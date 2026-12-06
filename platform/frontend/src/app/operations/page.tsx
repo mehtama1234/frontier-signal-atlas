@@ -450,7 +450,7 @@ export default function Operations() {
                 {localKpi.data.benchmarks.map((benchmark) => (
                   <article className="card" id={`benchmark-${benchmark.id}`} key={benchmark.id} style={{ marginTop: ".7rem" }}>
                     <strong>{benchmark.measurement_kind.replaceAll("_", " ")} · {number(benchmark.median_ms)} ms median</strong>
-                    <p>Candidate {benchmark.selected_candidate_id} · Fabric plan {benchmark.plan_ref}</p>
+                    <p>Candidate {benchmark.selected_candidate_id} · Fabric plan {benchmark.followup_proposal_ref ? <Link href={`#proposal-${benchmark.followup_proposal_ref}`}>Inspect reviewed Fabric plan and gates</Link> : benchmark.plan_ref}</p>
                     <p><Link href={`/agents?run=${encodeURIComponent(benchmark.run_id)}`}>Inspect benchmark AgentOS run</Link></p>
                     <p className="muted">Benchmark {benchmark.id} · SHA-256 {benchmark.sha256.slice(0, 16)}… · recorded {benchmark.created_at ? new Date(benchmark.created_at).toLocaleString() : "unknown time"}</p>
                   </article>
