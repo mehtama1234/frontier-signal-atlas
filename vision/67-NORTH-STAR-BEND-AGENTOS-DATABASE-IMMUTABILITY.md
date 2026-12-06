@@ -17,4 +17,4 @@ The focused migration suite passes (20 tests). A disposable local PostgreSQL dat
 
 ## Remaining end-state work
 
-The PostgreSQL custom-dump round trip now restores a two-event AgentOS timeline and verifies it through the production reader (focused local PostgreSQL test: 1 passed). Continue with concurrent event append/recovery validation and the remaining tenant-safe AtlasOS ↔ FabricOS ↔ AgentOS lifecycle. This bend does not complete the persistent goal.
+The PostgreSQL custom-dump round trip, concurrent append, and worker-kill recovery now exercise the AgentOS ledger through the production reader in Bends 68–70. Continue the remaining tenant-safe AtlasOS ↔ FabricOS ↔ AgentOS lifecycle and broader operator restore rehearsal. This bend does not complete the persistent goal.

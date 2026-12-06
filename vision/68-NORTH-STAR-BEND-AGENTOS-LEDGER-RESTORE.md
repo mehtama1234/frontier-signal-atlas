@@ -16,4 +16,4 @@ The PostgreSQL backup/recovery integration file passes locally (5 passed). Hoste
 
 ## Next acceptance
 
-Validate concurrent AgentOS event appends under PostgreSQL process contention and crash/restart recovery, then continue the remaining lifecycle and operator runbook criteria. The persistent goal remains active.
+Concurrent appends and worker-kill lease recovery are covered in Bends 69–70. Continue with the complete source-to-reviewed-outcome lifecycle and broader operator backup/restore procedures. The persistent goal remains active.

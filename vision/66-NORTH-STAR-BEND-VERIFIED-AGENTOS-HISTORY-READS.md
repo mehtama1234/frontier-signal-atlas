@@ -14,8 +14,8 @@ Bend 65 made AgentOS run history append-only and hash-linked, then put replay co
 
 ## Validation and limits
 
-Focused AgentOS, Operations, flywheel, and verifier tests pass, including a stale-mirror recovery case. The full backend and experiment suite passes (196 passed, 12 skipped). The six-surface local Playwright end-to-end flow passes with zero console, page, or network errors. Hosted validation for this bend is pending. External database owners who can disable triggers remain trusted administrators; the verifier detects changed or missing ledger state whenever it is consumed.
+Focused AgentOS, Operations, flywheel, and verifier tests pass, including a stale-mirror recovery case. The full backend and experiment suite passes (196 passed, 12 skipped). The six-surface local Playwright end-to-end flow passes with zero console, page, or network errors. Hosted workflow `47590859750` passed Studio/backend, PostgreSQL recovery, and Playwright on cumulative PR #38 commit `029cc65`. External database owners who can disable triggers remain trusted administrators; the verifier detects changed or missing ledger state whenever it is consumed.
 
 ## Remaining end-state work
 
-Continue hardening database-level immutability and cross-process append behavior, validate PostgreSQL restore and crash recovery against the ledger, and close the remaining AtlasOS ↔ FabricOS ↔ AgentOS acceptance criteria. This bend does not complete the persistent goal.
+Database-level immutability, PostgreSQL restore, concurrent append, and worker-kill recovery now have local and hosted coverage in Bends 67–70. Continue the remaining AtlasOS ↔ FabricOS ↔ AgentOS acceptance criteria and broader operator recovery rehearsal. This bend does not complete the persistent goal.
