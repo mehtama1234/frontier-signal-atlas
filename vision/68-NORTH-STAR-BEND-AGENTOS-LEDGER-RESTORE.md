@@ -12,7 +12,7 @@ Bend 65 made AgentOS run history durable and hash-linked, and Bend 67 enforced a
 
 ## Validation and limits
 
-The focused PostgreSQL round-trip test passes against the local disposable PostgreSQL service (1 passed). Hosted Studio/backend and PostgreSQL migration/recovery checks passed on `a7fe147`; hosted full-stack Playwright was still running when recorded. This checks event history on the supported custom-dump path; it does not claim administrator-resistant backups or external identity/provider evidence.
+The PostgreSQL backup/recovery integration file passes locally (5 passed). Hosted workflow `47588750513` passed Studio/backend, PostgreSQL recovery, and full-stack Playwright on `092e7c8`, including this restore check. This checks event history on the supported custom-dump path; it does not claim administrator-resistant backups or external identity/provider evidence.
 
 ## Next acceptance
 
