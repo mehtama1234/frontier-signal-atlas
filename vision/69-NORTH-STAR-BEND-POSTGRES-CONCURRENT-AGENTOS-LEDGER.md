@@ -15,4 +15,4 @@ The full local PostgreSQL backup/recovery integration file passes (5 passed), in
 
 ## Next acceptance
 
-Concurrent writes pass hosted PostgreSQL recovery CI. Next, assert that the durable run-event history itself remains verified across worker interruption and lease recovery, then continue the remaining end-state lifecycle and operator recovery criteria. The persistent goal remains active.
+Concurrent writes pass hosted PostgreSQL recovery CI. Bend 70 extends that coverage across worker interruption and lease recovery; the remaining end-state lifecycle and operator recovery criteria continue afterward. The persistent goal remains active.

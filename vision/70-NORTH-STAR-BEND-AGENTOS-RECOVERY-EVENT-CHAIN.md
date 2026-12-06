@@ -12,8 +12,8 @@ Bend 69 proved that simultaneous PostgreSQL appends serialize without losing eve
 
 ## Validation and limits
 
-The focused PostgreSQL worker-kill/recovery test passes locally (1 passed). Hosted validation is pending. The test kills a worker after a durable claim and before DAG advancement; it does not simulate a power failure during the database transaction itself or an external provider's uncertain completion.
+The focused PostgreSQL worker-kill/recovery test passes locally (1 passed). Hosted workflow `47590221273` passed Studio/backend, PostgreSQL recovery, and Playwright on `d60885f`, including this scenario. The test kills a worker after a durable claim and before DAG advancement; it does not simulate a power failure during the database transaction itself or an external provider's uncertain completion.
 
 ## Next acceptance
 
-Run this assertion in hosted PostgreSQL recovery CI, then continue the documented end-state criteria for the full source-to-reviewed-outcome loop and operator recovery procedures. The persistent goal remains active.
+Continue the documented end-state criteria for the full source-to-reviewed-outcome loop and operator recovery procedures. The persistent goal remains active.
