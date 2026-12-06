@@ -2,10 +2,10 @@
 
 
 def simulate():
+    import ctypes
     import errno
     import os
     import resource
-    import re
     import socket
     from pathlib import Path
 
@@ -33,12 +33,32 @@ def simulate():
     finally:
         probe.close()
 
-    status = Path("/proc/self/status").read_text()
-    capability_bounding_set = re.search(r"^CapBnd:\s+([0-9a-f]+)$", status, re.M).group(1)
-    capability_effective_set = re.search(r"^CapEff:\s+([0-9a-f]+)$", status, re.M).group(1)
-    capability_permitted_set = re.search(r"^CapPrm:\s+([0-9a-f]+)$", status, re.M).group(1)
-    capability_inheritable_set = re.search(r"^CapInh:\s+([0-9a-f]+)$", status, re.M).group(1)
-    no_new_privs = re.search(r"^NoNewPrivs:\s+(\d+)$", status, re.M).group(1)
+    class CapabilityHeader(ctypes.Structure):
+        _fields_ = [("version", ctypes.c_uint32), ("pid", ctypes.c_int)]
+
+    class CapabilitySets(ctypes.Structure):
+        _fields_ = [("effective", ctypes.c_uint32), ("permitted", ctypes.c_uint32), ("inheritable", ctypes.c_uint32)]
+
+    libc = ctypes.CDLL(None, use_errno=True)
+    header = CapabilityHeader(0x20080522, 0)
+    capabilities = (CapabilitySets * 2)()
+    if libc.capget(ctypes.byref(header), ctypes.byref(capabilities)) != 0:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), "capget")
+    capability_effective_set = sum(capabilities[index].effective << (index * 32) for index in range(2))
+    capability_permitted_set = sum(capabilities[index].permitted << (index * 32) for index in range(2))
+    capability_inheritable_set = sum(capabilities[index].inheritable << (index * 32) for index in range(2))
+    capability_bounding_set = 0
+    for number in range(64):
+        present = libc.prctl(23, number, 0, 0, 0)
+        if present == 1:
+            capability_bounding_set |= 1 << number
+        elif present == -1 and ctypes.get_errno() == errno.EINVAL:
+            break
+        elif present == -1:
+            error = ctypes.get_errno()
+            raise OSError(error, os.strerror(error), "PR_CAPBSET_READ")
+    no_new_privs = str(libc.prctl(39, 0, 0, 0, 0))
     try:
         Path("/usr/sandbox-write-probe").write_text("bad")
         filesystem_read_only = False
@@ -54,11 +74,13 @@ def simulate():
     return {"metrics": {
         "provider_secret": os.getenv("OPENAI_COMPAT_API_KEY"),
         "worker_uid": os.getuid(),
-        "capability_bounding_set": capability_bounding_set,
-        "capability_effective_set": capability_effective_set,
-        "capability_permitted_set": capability_permitted_set,
-        "capability_inheritable_set": capability_inheritable_set,
+        "capability_bounding_set": f"{capability_bounding_set:016x}",
+        "capability_effective_set": f"{capability_effective_set:016x}",
+        "capability_permitted_set": f"{capability_permitted_set:016x}",
+        "capability_inheritable_set": f"{capability_inheritable_set:016x}",
         "no_new_privs": no_new_privs,
+        "worker_groups": os.getgroups(),
+        "proc_hidden": not Path("/proc/self/status").exists(),
         "process_limit_enforced": process_limit_enforced,
         "host_configuration_hidden": not Path("/etc/passwd").exists(),
         "host_state_hidden": not Path("/var/lib").exists(),

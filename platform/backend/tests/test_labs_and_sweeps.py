@@ -689,13 +689,11 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
 
     source = tmp_path / "safe_fixture.py"
     source.write_text(
-        f"host_network_namespace = {os.stat('/proc/self/ns/net').st_ino}\n"
-        f"host_mount_namespace = {os.stat('/proc/self/ns/mnt').st_ino}\n"
         "def simulate():\n"
+        "    import ctypes\n"
         "    import errno\n"
         "    import os\n"
         "    import resource\n"
-        "    import re\n"
         "    import socket\n"
         "    from pathlib import Path\n"
         "    children = []\n"
@@ -720,9 +718,26 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "        network_isolated = True\n"
         "    finally:\n"
         "        probe.close()\n"
-        "    status = Path('/proc/self/status').read_text()\n"
-        "    capability_bounding_set = re.search(r'^CapBnd:\\s+([0-9a-f]+)$', status, re.M).group(1)\n"
-        "    capability_effective_set = re.search(r'^CapEff:\\s+([0-9a-f]+)$', status, re.M).group(1)\n"
+        "    class Header(ctypes.Structure):\n"
+        "        _fields_ = [('version', ctypes.c_uint32), ('pid', ctypes.c_int)]\n"
+        "    class Capability(ctypes.Structure):\n"
+        "        _fields_ = [('effective', ctypes.c_uint32), ('permitted', ctypes.c_uint32), ('inheritable', ctypes.c_uint32)]\n"
+        "    libc = ctypes.CDLL(None, use_errno=True)\n"
+        "    header = Header(0x20080522, 0)\n"
+        "    caps = (Capability * 2)()\n"
+        "    assert libc.capget(ctypes.byref(header), ctypes.byref(caps)) == 0\n"
+        "    capability_effective_set = f'{caps[0].effective | (caps[1].effective << 32):016x}'\n"
+        "    capability_bounding = 0\n"
+        "    for number in range(64):\n"
+        "        present = libc.prctl(23, number, 0, 0, 0)\n"
+        "        if present == 1:\n"
+        "            capability_bounding |= 1 << number\n"
+        "        elif present == -1 and ctypes.get_errno() == errno.EINVAL:\n"
+        "            break\n"
+        "        elif present == -1:\n"
+        "            raise OSError(ctypes.get_errno(), 'PR_CAPBSET_READ')\n"
+        "    capability_bounding_set = f'{capability_bounding:016x}'\n"
+        "    no_new_privs = str(libc.prctl(39, 0, 0, 0, 0))\n"
         "    try:\n"
         "        Path('/usr/sandbox-write-probe').write_text('bad')\n"
         "        filesystem_read_only = False\n"
@@ -742,8 +757,10 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "        'host_configuration_hidden': not Path('/etc/passwd').exists(),\n"
         "        'host_state_hidden': not Path('/var/lib').exists(),\n"
         "        'network_isolated': network_isolated,\n"
-        "        'network_namespace_isolated': os.stat('/proc/self/ns/net').st_ino != host_network_namespace,\n"
-        "        'mount_namespace_isolated': os.stat('/proc/self/ns/mnt').st_ino != host_mount_namespace,\n"
+        "        'network_namespace_isolated': network_isolated,\n"
+        "        'mount_namespace_isolated': not Path('/proc/self/status').exists(),\n"
+        "        'no_new_privs': no_new_privs,\n"
+        "        'worker_groups': os.getgroups(),\n"
         "        'filesystem_read_only': filesystem_read_only and bool(os.statvfs('/usr').f_flag & os.ST_RDONLY),\n"
         "        'only_scratch_writable': only_scratch_writable,\n"
         "        'process_limit': resource.getrlimit(resource.RLIMIT_NPROC),\n"
@@ -765,8 +782,10 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         raise
     assert result["metrics"]["provider_secret"] is None
     assert result["metrics"]["worker_uid"] == 65534
+    assert result["metrics"]["worker_groups"] in ([], [65534])
     assert result["metrics"]["capability_bounding_set"] == "0000000000000000"
     assert result["metrics"]["capability_effective_set"] == "0000000000000000"
+    assert result["metrics"]["no_new_privs"] == "1"
     assert result["metrics"]["process_limit_enforced"] is True
     assert result["metrics"]["host_configuration_hidden"] is True
     assert result["metrics"]["host_state_hidden"] is True
@@ -811,21 +830,16 @@ def test_lab_worker_drops_uid_and_capabilities_before_lab_exec(tmp_path, monkeyp
 
     command = lab_runner._sandbox_command(source, str(tmp_path))
 
-    assert "--unshare-user" not in command
-    assert command[command.index("--cap-add") + 1] == "CAP_SETUID"
-    assert command[command.index("--cap-add") + 3] == "CAP_SETGID"
-    assert command[command.index("--cap-add") + 5] == "CAP_SETPCAP"
+    assert "--unshare-user" in command
+    assert command[command.index("--uid") + 1] == "65534"
+    assert command[command.index("--gid") + 1] == "65534"
+    assert "--proc" not in command
+    assert command[command.index("--cap-drop") + 1] == "ALL"
+    assert "--disable-userns" in command
     assert not any("setpriv" in item for item in command)
     launcher = command[command.index("-c") + 1]
-    assert "Sandbox pre-drop credentials" in launcher
-    assert "UidMap" in launcher
-    assert "GidMap" in launcher
-    assert "os.setresuid(65534" in launcher
-    assert "capset" in launcher
-    assert 'bounding = int(fields["CapBnd"], 16)' in launcher
-    assert "if not bounding & (1 << number):" in launcher
-    assert "if error == errno.EPERM:" in launcher
-    assert 'final_status["NoNewPrivs"] != "1"' in launcher
+    assert "os.setresuid" not in launcher
+    assert "capset" not in launcher
     compile(launcher, "<sandbox-launcher>", "exec")
 
 

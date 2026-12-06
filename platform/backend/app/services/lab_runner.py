@@ -28,42 +28,7 @@ from ..services import phase_reference as ref
 MAX_LAB_PROCESSES = 32
 logger = logging.getLogger(__name__)
 _SANDBOX_LAUNCHER = """
-import ctypes, errno, json, os, resource, runpy, sys
-status = open("/proc/self/status").read().splitlines()
-fields = {line.split(":", 1)[0]: line.split(":", 1)[1].strip() for line in status if line.startswith(("Uid:", "Gid:", "CapEff:", "CapPrm:", "CapBnd:", "NoNewPrivs:"))}
-fields["UidMap"] = open("/proc/self/uid_map").read().strip().replace(chr(10), "|")
-fields["GidMap"] = open("/proc/self/gid_map").read().strip().replace(chr(10), "|")
-print("Sandbox pre-drop credentials: " + "; ".join(f"{key}={value}" for key, value in fields.items()), file=sys.stderr, flush=True)
-libc = ctypes.CDLL(None, use_errno=True)
-bounding = int(fields["CapBnd"], 16)
-for number in range(int(open("/proc/sys/kernel/cap_last_cap").read()) + 1):
-    if not bounding & (1 << number):
-        continue
-    if libc.prctl(24, number, 0, 0, 0) != 0:
-        error = ctypes.get_errno()
-        if error == errno.EPERM:
-            print(f"Sandbox retained inherited capability bounding bits under NoNewPrivs: capability={number} CapBnd={fields['CapBnd']}", file=sys.stderr, flush=True)
-            break
-        if error != errno.EINVAL:
-            raise OSError(error, os.strerror(error), f"PR_CAPBSET_DROP capability={number} CapEff={fields['CapEff']} CapBnd={fields['CapBnd']} NoNewPrivs={fields['NoNewPrivs']}")
-os.setgroups([])
-os.setresgid(65534, 65534, 65534)
-os.setresuid(65534, 65534, 65534)
-class Header(ctypes.Structure):
-    _fields_ = [("version", ctypes.c_uint32), ("pid", ctypes.c_int)]
-class Capability(ctypes.Structure):
-    _fields_ = [("effective", ctypes.c_uint32), ("permitted", ctypes.c_uint32), ("inheritable", ctypes.c_uint32)]
-header = Header(0x20080522, 0)
-capabilities = (Capability * 2)()
-if libc.capset(ctypes.byref(header), ctypes.byref(capabilities)) != 0:
-    error = ctypes.get_errno()
-    raise OSError(error, os.strerror(error), "capset")
-if libc.prctl(38, 1, 0, 0, 0) != 0:
-    error = ctypes.get_errno()
-    raise OSError(error, os.strerror(error), "PR_SET_NO_NEW_PRIVS")
-final_status = {line.split(":", 1)[0]: line.split(":", 1)[1].strip() for line in open("/proc/self/status").read().splitlines() if line.startswith(("CapEff:", "CapPrm:", "CapInh:", "NoNewPrivs:"))}
-if any(int(final_status[key], 16) != 0 for key in ("CapEff", "CapPrm", "CapInh")) or final_status["NoNewPrivs"] != "1":
-    raise RuntimeError("Sandbox privilege-drop invariant failed: " + "; ".join(f"{key}={value}" for key, value in final_status.items()))
+import json, resource, runpy
 resource.setrlimit(resource.RLIMIT_NPROC, (32, 32))
 print("ready", flush=True)
 input()
@@ -125,9 +90,10 @@ def _sandbox_command(path, cwd: str) -> list[str]:
     runtime_mounts = _python_runtime_mounts(python, python_prefix)
     command = [
         bwrap, "--die-with-parent",
+        "--unshare-user", "--uid", "65534", "--gid", "65534",
         "--unshare-net", "--unshare-pid", "--unshare-ipc", "--unshare-uts",
         "--tmpfs", "/", "--dir", "/dev", "--dir", "/usr", "--dev", "/dev",
-        "--dir", "/proc", "--proc", "/proc",
+        "--dir", "/proc",
     ]
     directories = set()
     for destination, _ in runtime_mounts:
@@ -152,7 +118,7 @@ def _sandbox_command(path, cwd: str) -> list[str]:
         "--setenv", "PATH", "/usr/bin:/bin",
         "--setenv", "LD_LIBRARY_PATH", "/opt/postgres-client/lib",
         "--setenv", "PYTHONIOENCODING", "utf-8",
-        "--cap-add", "CAP_SETUID", "--cap-add", "CAP_SETGID", "--cap-add", "CAP_SETPCAP",
+        "--disable-userns", "--cap-drop", "ALL",
         python, "-I", "-S", "-c", _SANDBOX_LAUNCHER,
     ])
     return command

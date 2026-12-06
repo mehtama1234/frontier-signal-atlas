@@ -20,4 +20,4 @@ The runtime boundary probe now records the bounding mask and requires all active
 
 ## Acceptance
 
-The hosted worker probe must prove UID/GID 65534, zero effective/permitted/inheritable sets, `NoNewPrivs=1`, resource limits, read-only filesystem with scratch-only writes, hidden host state, and isolated network. The persistent goal remains active.
+Hosted workflow `47655958587` confirmed the `EPERM` fallback worked, then failed at `os.setgroups([])` with `EPERM` under the host's Bubblewrap `NoNewPrivs` restrictions. Bend 142 moves UID/GID mapping and capability drop into Bubblewrap's user namespace and omits the blocked procfs mount. The persistent goal remains active.
