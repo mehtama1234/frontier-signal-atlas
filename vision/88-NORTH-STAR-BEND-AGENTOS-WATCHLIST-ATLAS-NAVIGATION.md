@@ -12,7 +12,7 @@ AgentOS records a verified Watchlist audit with the signal identifiers it consid
 
 ## Validation and limits
 
-`make e2e` passes all six surfaces with zero console, page, or HTTP errors. The link comes from an AgentOS audit event and lands on an existing Watchlist catalog signal. This joins operator navigation; it does not verify the external truth or provenance of a source observation.
+`make e2e` passes all six surfaces with zero console, page, or HTTP errors. Hosted workflow `47602653801` also passed Studio/backend, PostgreSQL recovery, and Playwright on `f1c21e0`. The link comes from an AgentOS audit event and lands on an existing Watchlist catalog signal. This joins operator navigation; it does not verify the external truth or provenance of a source observation.
 
 ## Next acceptance
 
