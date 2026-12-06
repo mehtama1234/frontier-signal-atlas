@@ -53,12 +53,8 @@ def _python_runtime_mounts(python: str, python_prefix: str) -> tuple[tuple[str, 
     ldd = shutil.which("ldd")
     if not ldd:
         raise RuntimeError("ldd is required to construct the isolated Python runtime")
-    setpriv = shutil.which("setpriv")
-    if not setpriv:
-        raise RuntimeError("setpriv is required to drop lab worker privileges")
-    runtime_objects = [python, setpriv, *Path(python_prefix).glob("lib/python*/lib-dynload/*.so")]
+    runtime_objects = [python, *Path(python_prefix).glob("lib/python*/lib-dynload/*.so")]
     mounts = {python_prefix: python_prefix}
-    mounts[setpriv] = os.path.realpath(setpriv)
     for runtime_object in runtime_objects:
         result = subprocess.run(
             [ldd, str(runtime_object)], capture_output=True, text=True, timeout=5
@@ -79,9 +75,6 @@ def _sandbox_command(path, cwd: str) -> list[str]:
     bwrap = shutil.which("bwrap")
     if not bwrap:
         raise RuntimeError("bubblewrap (bwrap) is required for isolated lab execution")
-    setpriv = shutil.which("setpriv")
-    if not setpriv:
-        raise RuntimeError("setpriv is required to drop lab worker privileges")
     source = os.path.realpath(path)
     if not os.path.isfile(source):
         raise RuntimeError("Lab source file is unavailable")
@@ -90,6 +83,7 @@ def _sandbox_command(path, cwd: str) -> list[str]:
     runtime_mounts = _python_runtime_mounts(python, python_prefix)
     command = [
         bwrap, "--die-with-parent",
+        "--unshare-user", "--uid", "65534", "--gid", "65534", "--cap-drop", "ALL",
         "--unshare-net", "--unshare-pid", "--unshare-ipc", "--unshare-uts",
         "--tmpfs", "/", "--dir", "/dev", "--dir", "/usr", "--dev", "/dev",
         "--dir", "/proc", "--proc", "/proc",
@@ -117,8 +111,6 @@ def _sandbox_command(path, cwd: str) -> list[str]:
         "--setenv", "PATH", "/usr/bin:/bin",
         "--setenv", "LD_LIBRARY_PATH", "/opt/postgres-client/lib",
         "--setenv", "PYTHONIOENCODING", "utf-8",
-        setpriv, "--bounding-set=-all", "--inh-caps=-all", "--ambient-caps=-all",
-        "--reuid=65534", "--regid=65534", "--clear-groups", "--no-new-privs",
         python, "-I", "-S",
         "-c",
         f"import resource,runpy,json,sys; resource.setrlimit(resource.RLIMIT_NPROC, ({MAX_LAB_PROCESSES}, {MAX_LAB_PROCESSES})); print('ready',flush=True); input(); print(json.dumps(runpy.run_path(sys.argv[1])['simulate']()))",

@@ -797,6 +797,23 @@ def test_lab_worker_fails_closed_without_bubblewrap(tmp_path, monkeypatch):
     assert error.value.status_code == 503
 
 
+def test_lab_worker_uses_a_user_namespace_for_the_unprivileged_uid(tmp_path, monkeypatch):
+    from app.services import lab_runner
+
+    source = tmp_path / "fixture.py"
+    source.write_text("def simulate(): return {'metrics': {}}\n", encoding="utf-8")
+    monkeypatch.setattr(lab_runner.shutil, "which", lambda name: "/usr/bin/bwrap" if name == "bwrap" else None)
+    monkeypatch.setattr(lab_runner, "_python_runtime_mounts", lambda *_args: ())
+
+    command = lab_runner._sandbox_command(source, str(tmp_path))
+
+    assert "--unshare-user" in command
+    assert command[command.index("--uid") + 1] == "65534"
+    assert command[command.index("--gid") + 1] == "65534"
+    assert command[command.index("--cap-drop") + 1] == "ALL"
+    assert "setpriv" not in command
+
+
 def test_lab_worker_reports_unavailable_sandbox_namespaces(tmp_path, monkeypatch, caplog):
     from fastapi import HTTPException
     from app.services import lab_runner

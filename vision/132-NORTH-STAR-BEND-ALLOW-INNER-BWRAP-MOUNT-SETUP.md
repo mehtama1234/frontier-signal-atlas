@@ -11,6 +11,7 @@ This change removes Docker's additional AppArmor confinement from the worker con
 - Compose worker security-profile tests pass (15 passed), including rejection when the AppArmor setting required for Bubblewrap is absent.
 - The complete local platform suite passes (248 passed, 23 skipped); `make validate`, Python compilation, and `git diff --check` pass.
 - Hosted workflow `47644591759` confirmed the root cause on the previous commit. A fresh Compose smoke on this bend must prove startup and the real worker boundary assertions pass; the previous CI status is failure evidence, not proof of the new policy.
+- On the AppArmor change, hosted workflow `47645500468` passed startup and mount setup but found a follow-on UID-drop failure from `setpriv` (`setresuid failed: Operation not permitted`). Bend 133 moves the UID/GID and capability drop into Bubblewrap's user namespace rather than granting additional outer-container privileges.
 - Local Compose image build still requires Docker trust for this environment's TLS-intercepting CA; hosted CI is the deployment-path verifier.
 
 The persistent platform goal remains active. Isolated execution counts as closed only when the fresh hosted Compose smoke and the full lifecycle regression both pass.
