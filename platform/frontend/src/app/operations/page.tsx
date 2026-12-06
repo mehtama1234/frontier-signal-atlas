@@ -396,7 +396,7 @@ export default function Operations() {
                 <h3>Durable evaluation outcomes</h3>
                 {localKpi.data.outcomes.length === 0 && <p className="muted">No local KPI outcomes yet.</p>}
                 {localKpi.data.outcomes.map((outcome) => (
-                  <article className="card" key={outcome.id} style={{ marginTop: ".7rem" }}>
+                  <article className="card" id={`outcome-${outcome.id}`} key={outcome.id} style={{ marginTop: ".7rem" }}>
                     <strong>{outcome.state.replaceAll("_", " ")} · {outcome.value.toFixed(3)} {outcome.unit}</strong>
                     <p>Review · {outcome.review_status} · follow-up · {outcome.follow_up_state}</p>
                     {outcome.follow_up_resolution && (
@@ -417,7 +417,7 @@ export default function Operations() {
                         <p>Resolution contract · {outcome.follow_up_resolution.id} · evidence {outcome.follow_up_resolution.evidence_class} · public claims {outcome.follow_up_resolution.claims_allowed ? "allowed" : "disabled"}</p>
                       </details>
                     )}
-                    {outcome.reopened_by && <p>Reopened by later reviewed KPI evidence · outcome {outcome.reopened_by.trigger_outcome_ref} · follow-up proposal {outcome.reopened_by.follow_up_proposal_ref} · reviewed by {outcome.reopened_by.reviewer_id}</p>}
+                    {outcome.reopened_by && <p>Reopened by later reviewed KPI evidence · outcome <Link href={`#outcome-${outcome.reopened_by.trigger_outcome_ref}`}>Inspect later KPI outcome</Link> · follow-up proposal <Link href={`#proposal-${outcome.reopened_by.follow_up_proposal_ref}`}>Inspect reopened proposal</Link> · reviewed by {outcome.reopened_by.reviewer_id}</p>}
                     <p className="muted">Benchmark {outcome.benchmark_ref} · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
                     {outcome.source_agentos_run && (
                       <p>
@@ -451,7 +451,7 @@ export default function Operations() {
                   <article className="card" id={`proposal-${proposal.id}`} key={proposal.id} style={{ marginTop: ".7rem" }}>
                     <strong>{proposal.review ? proposal.review.decision.replaceAll("_", " ") : "Awaiting review · local planner breach follow-up"}</strong>
                     <p>{proposal.objective}</p>
-                    {proposal.reopening && <p>Reopened KPI outcome · prior resolution {proposal.reopening.resolution_ref} · later breach {proposal.reopening.trigger_outcome_ref} · reviewed by {proposal.reopening.reviewer_id}</p>}
+                    {proposal.reopening && <p>Reopened KPI outcome · prior resolution <Link href={`#outcome-${proposal.reopening.resolved_outcome_ref}`}>Inspect prior resolved outcome</Link> · later breach <Link href={`#outcome-${proposal.reopening.trigger_outcome_ref}`}>Inspect later breach outcome</Link> · reviewed by {proposal.reopening.reviewer_id}</p>}
                     <p className="muted">Outcome {proposal.outcome_ref} · proposal {proposal.sha256.slice(0, 16)}… · authored by {proposal.authored_by}</p>
                     <ol>{proposal.proposed_steps.map((step) => <li key={step}>{step.replaceAll("_", " ")}</li>)}</ol>
                     {proposal.review ? (

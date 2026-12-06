@@ -958,7 +958,12 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.reload(wait_until="networkidle")
     reopened_card = page.locator("article.card").filter(has_text="Reopened KPI outcome · prior resolution")
     reopened_card.wait_for()
-    reopened_card.get_by_text(fixture["resolution_id"], exact=False).wait_for()
+    prior_outcome_link = reopened_card.get_by_role("link", name="Inspect prior resolved outcome")
+    later_outcome_link = reopened_card.get_by_role("link", name="Inspect later breach outcome")
+    prior_outcome_href = prior_outcome_link.get_attribute("href")
+    later_outcome_href = later_outcome_link.get_attribute("href")
+    assert prior_outcome_href and page.locator(f'[id="{prior_outcome_href[1:]}"]').count() == 1
+    assert later_outcome_href and page.locator(f'[id="{later_outcome_href[1:]}"]').count() == 1
 
     def connect_reviewer(token: str, principal: str) -> None:
         token_state["token"] = token
