@@ -89,6 +89,9 @@ services:
     cpus: 1.0
     mem_limit: 1536m
     memswap_limit: 1536m
+    # RLIMIT_NPROC is not enforced for every user-namespace mapping. Keep a
+    # kernel-enforced process ceiling around the dedicated worker as well.
+    pids_limit: 40
     environment:
       LAB_WORKER_TOKEN: ${LAB_WORKER_TOKEN:-}
       LAB_EXECUTION_CONCURRENCY_LIMIT: ${LAB_EXECUTION_CONCURRENCY_LIMIT:-1}

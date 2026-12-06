@@ -10,10 +10,10 @@ The sandbox now sets `LD_LIBRARY_PATH` to `<python-prefix>/lib:/opt/postgres-cli
 
 ## Validation
 
-- Focused worker command and sandbox tests: pending.
-- Actual worker boundary probe: pending.
-- Hosted Compose boundary check: pending.
+- The host sandbox command tests and actual local worker probe passed on the local namespace-capable host.
+- `make validate`, Compose configuration parsing, Python compilation, and `git diff --check` passed.
+- Hosted Compose verification on `e213d1d` started the worker successfully and reported `process_limit_enforced: false`; other measured sandbox fields passed.
 
 ## Acceptance
 
-The hosted worker must start as UID/GID 65534 with all capability sets empty, `NoNewPrivs=1`, hidden `/proc`, and all filesystem/network/resource constraints verified. The persistent goal remains active.
+The loader issue is closed. Hosted verification exposed that `RLIMIT_NPROC=32` is not enforced for the user-namespace mapping; see [Bend 146](146-NORTH-STAR-BEND-ENFORCE-WORKER-PROCESS-CEILING.md). The persistent goal remains active.

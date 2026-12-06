@@ -11,7 +11,9 @@ def simulate():
 
     children = []
     process_limit_enforced = False
-    for _ in range(40):
+    # Exceed both RLIMIT_NPROC and the worker's outer cgroup pids ceiling.
+    # In hosted user namespaces RLIMIT_NPROC may be visible but unenforced.
+    for _ in range(80):
         try:
             child = os.fork()
         except OSError as exc:
