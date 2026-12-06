@@ -797,7 +797,7 @@ def test_lab_worker_fails_closed_without_bubblewrap(tmp_path, monkeypatch):
     assert error.value.status_code == 503
 
 
-def test_lab_worker_reports_unavailable_sandbox_namespaces(tmp_path, monkeypatch):
+def test_lab_worker_reports_unavailable_sandbox_namespaces(tmp_path, monkeypatch, caplog):
     from fastapi import HTTPException
     from app.services import lab_runner
 
@@ -815,3 +815,4 @@ def test_lab_worker_reports_unavailable_sandbox_namespaces(tmp_path, monkeypatch
     with pytest.raises(HTTPException) as error:
         lab_runner.execute(source)
     assert error.value.status_code == 503
+    assert "Bubblewrap lab worker failed before startup: namespace unavailable" in caplog.text

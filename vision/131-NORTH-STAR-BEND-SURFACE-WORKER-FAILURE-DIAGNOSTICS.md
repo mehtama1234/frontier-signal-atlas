@@ -8,6 +8,7 @@ The worker now appends at most 500 characters of stderr to its server-side warni
 
 - The full local platform suite passes: 247 passed, 23 skipped.
 - The focused host sandbox test passes when selected (1 passed); this Cloud host skips namespace-dependent execution, so it does not prove real isolation.
+- A regression now asserts the bounded stderr appears in the rendered warning message (`namespace unavailable`) while the API error remains generic.
 - `make validate` and `git diff --check` pass.
 - Hosted workflow `47643891718` passed Studio (247 passed, 23 skipped) and PostgreSQL recovery. Compose startup, health, principal/auth, and filesystem checks passed; the direct worker boundary probe still failed with a generic 503. The bounded stderr was not visible because the Compose logging formatter omitted its structured extra field.
 - The Compose smoke remains the decisive hosted boundary test. A follow-up hosted run must expose the bubblewrap diagnostic before any change to the security profile is considered.
