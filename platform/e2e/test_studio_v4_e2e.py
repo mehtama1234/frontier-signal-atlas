@@ -672,6 +672,12 @@ def test_atlas_watchlist(page: Page) -> None:
     assert [row["id"] for row in owner_rows] == [observation_id]
     other_rows = authenticated_json("GET", f"/atlas/watchlist/observations?observation_id={observation_id}", OTHER_TENANT_REVIEWER_TOKEN)
     assert other_rows == [], f"A different tenant could read private candidate {observation_id}"
+    page.goto(f"{FRONTEND_URL}/atlas?observation={observation_id}", wait_until="networkidle")
+    page.get_by_role("heading", name="Watchlist signal evaluator").wait_for()
+    exact_observation = page.locator(f'[id="watchlist-observation-{observation_id}"]')
+    exact_observation.wait_for(state="visible")
+    exact_observation.get_by_text("E2E verification run", exact=True).wait_for()
+    assert page.locator(f'[id="watchlist-observation-{observation_id}"]').count() == 1
     other_proposal_status, other_proposal = authenticated_status(
         "POST", "/atlas/watchlist/observations/proposals", OTHER_TENANT_REVIEWER_TOKEN,
         {"observation_ids": [observation_id]},

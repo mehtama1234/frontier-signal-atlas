@@ -445,6 +445,10 @@ export default function Atlas() {
     undefined,
     tab === "watchlist",
   );
+  useEffect(() => {
+    if (!linkedObservationId || !observations.data) return;
+    document.getElementById(`watchlist-observation-${linkedObservationId}`)?.scrollIntoView({ block: "center" });
+  }, [linkedObservationId, observations.data]);
   const names = [
     "Themes & 3-lens matrix",
     "Paper findings",
@@ -532,7 +536,7 @@ export default function Atlas() {
             <section aria-label="Recent candidate observations">
               <h3>Recent candidate observations</h3>
               {(observations.data || []).map((observation) => (
-                <div className="card" key={observation.id}>
+                <div className="card" id={`watchlist-observation-${observation.id}`} key={observation.id}>
                   <strong>Candidate {words(observation.proposed_status)}</strong>{" "}
                   <code>{observation.id} · {observation.signal_id}</code>{" "}
                   <span className="tag">{words(observation.review_status)}</span>
