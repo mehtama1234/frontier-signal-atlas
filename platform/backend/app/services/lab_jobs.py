@@ -50,10 +50,35 @@ def append_event(db, job: LabExecutionJobRecord, status: str, reason: str | None
     ))
 
 
-def enqueue_lab_job(db, *, lab: LabDefinition, tenant_id: str, actor: str) -> LabExecutionJobRecord:
+def enqueue_lab_job(
+    db, *, lab: LabDefinition, tenant_id: str, actor: str,
+    replay_of_execution_id: str | None = None,
+) -> LabExecutionJobRecord:
     """Atomically enforce bounded admission and persist one tenant-owned queue entry."""
     lock = _sqlite_admission_lock if db.get_bind().dialect.name == "sqlite" else _NoopLock()
     with lock:
+        replay_reason = None
+        if replay_of_execution_id is not None:
+            source = db.scalar(select(LabExecutionJobRecord).where(
+                LabExecutionJobRecord.id == replay_of_execution_id,
+                LabExecutionJobRecord.tenant_id == tenant_id,
+            ).with_for_update())
+            if source is None:
+                raise HTTPException(404, "Unknown tenant-owned lab execution")
+            if source.recovery_state != "terminal_outcome_unknown" or source.status not in {"failed", "timed_out"}:
+                raise HTTPException(409, "Only terminal unknown outcomes can be replayed")
+            already_replayed = db.scalar(select(LabExecutionJobRecord.id).where(
+                LabExecutionJobRecord.replay_of_execution_id == source.id,
+                LabExecutionJobRecord.tenant_id == tenant_id,
+            ).limit(1))
+            if already_replayed:
+                raise HTTPException(409, "This execution already has an operator replay")
+            if source.lab_id != lab.id:
+                raise HTTPException(409, "Replay lab does not match its source execution")
+            replay_reason = (
+                f"Operator {actor} approved replay of execution {source.id}; the prior sandbox may have completed, "
+                "so this may duplicate work."
+            )
         state = db.scalar(
             select(LabExecutionQueueStateRecord)
             .where(LabExecutionQueueStateRecord.id == 1)
@@ -77,9 +102,12 @@ def enqueue_lab_job(db, *, lab: LabDefinition, tenant_id: str, actor: str) -> La
             created_at=datetime.now(timezone.utc).isoformat(),
             status="queued", attempts=0, available_at=now,
             lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+            last_failure_class=None,
+            recovery_state="operator_replay_queued" if replay_of_execution_id else "none",
+            replay_of_execution_id=replay_of_execution_id,
         )
         db.add(job)
-        append_event(db, job, "queued")
+        append_event(db, job, "queued", replay_reason)
         db.commit()
         return job
 

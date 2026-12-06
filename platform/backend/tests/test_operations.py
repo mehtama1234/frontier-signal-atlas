@@ -375,3 +375,59 @@ def test_operations_lab_queue_drain_is_durable_scoped_and_resumable(client, monk
     assert resumed.status_code == 200
     assert resumed.json()["mode"] == "serving"
     assert client.get("/api/v1/operations/summary", headers=reader).json()["can_manage_lab_queue"] is False
+
+
+def test_operator_replay_requires_duplicate_acknowledgement_and_preserves_tenant_lineage(client, monkeypatch):
+    from app.db.models import LabDefinition, LabExecutionEvent, LabExecutionJobRecord
+    from sqlalchemy import select
+
+    manager_token = "operator-replay-manager-token-long-000000000"
+    other_token = "operator-replay-other-token-long-00000000000"
+    policy = {"version": 2, "principals": {
+        "manager": {"token": manager_token, "tenant_id": "alpha", "capabilities": ["api.mutate", "operations.read", "operations.manage"]},
+        "other": {"token": other_token, "tenant_id": "beta", "capabilities": ["api.mutate", "operations.read", "operations.manage"]},
+    }}
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    client.app.dependency_overrides.pop(authenticated_reviewer, None)
+    alpha = {"Authorization": f"Bearer {manager_token}"}
+    beta = {"Authorization": f"Bearer {other_token}"}
+    with client.sessions() as db:
+        lab = db.scalar(select(LabDefinition).where(LabDefinition.repo_id == "frontier-signal-atlas"))
+        source = LabExecutionJobRecord(
+            id="operator-replay-uncertain", lab_id=lab.id, tenant_id="alpha", created_by="alpha.worker",
+            created_at=datetime.now(timezone.utc).isoformat(), status="failed", attempts=3,
+            available_at=time.time(), lease_expires_at=None, lease_token=None, updated_at=time.time(),
+            last_error="Prior sandbox outcome is unknown", last_failure_class="worker_response_lost",
+            recovery_state="terminal_outcome_unknown", replay_of_execution_id=None,
+        )
+        db.add(source)
+        db.commit()
+
+    recovery = client.get("/api/v1/operations/summary", headers=alpha).json()["lab_worker"]["queue"]["recovery_items"]
+    assert next(item for item in recovery if item["execution_id"] == "operator-replay-uncertain")["replay_available"] is True
+    url = "/api/v1/operations/labs/operator-replay-uncertain/replay"
+    assert client.post(url, headers=beta, json={"acknowledge_possible_duplicate": True}).status_code == 404
+    assert client.post(url, headers=alpha, json={"acknowledge_possible_duplicate": False}).status_code == 422
+    replay = client.post(url, headers=alpha, json={"acknowledge_possible_duplicate": True})
+    assert replay.status_code == 202, replay.text
+    result = replay.json()
+    assert result["replay_of_execution_id"] == "operator-replay-uncertain"
+    assert result["possible_duplicate_acknowledged"] is True
+    replay_id = result["execution_id"]
+    assert client.post(url, headers=alpha, json={"acknowledge_possible_duplicate": True}).status_code == 409
+
+    with client.sessions() as db:
+        child = db.get(LabExecutionJobRecord, replay_id)
+        assert child.tenant_id == "alpha"
+        assert child.created_by == "manager"
+        assert child.replay_of_execution_id == "operator-replay-uncertain"
+        events = list(db.scalars(select(LabExecutionEvent).where(
+            LabExecutionEvent.execution_id == replay_id,
+            LabExecutionEvent.tenant_id == "alpha",
+        )))
+        assert len(events) == 1
+        assert "may duplicate work" in events[0].reason
+        assert "operator-replay-uncertain" in events[0].reason
+    recovery = client.get("/api/v1/operations/summary", headers=alpha).json()["lab_worker"]["queue"]["recovery_items"]
+    assert next(item for item in recovery if item["execution_id"] == "operator-replay-uncertain")["replay_available"] is False

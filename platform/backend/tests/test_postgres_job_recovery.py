@@ -352,6 +352,54 @@ def test_postgres_lab_queue_drain_prevents_claims_until_operator_resumes():
     assert claim and claim["id"] == job_id
 
 
+def test_postgres_lab_operator_replay_persists_single_tenant_owned_lineage():
+    """A replay link and duplicate guard survive independent PostgreSQL sessions."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from uuid import uuid4
+    from fastapi import HTTPException
+    from app.db.migrations import upgrade_database
+    from app.services.lab_jobs import enqueue_lab_job
+
+    upgrade_database(main.engine)
+    lab = _ensure_lab(main.Session)
+    suffix = uuid4().hex
+    source_id = f"pg-replay-source-{suffix}"
+    with main.Session() as db:
+        db.execute(delete(LabExecutionJobRecord))
+        source = LabExecutionJobRecord(
+            id=source_id, lab_id=lab.id, tenant_id=f"pg-replay-tenant-{suffix}",
+            created_by="pg-replay-worker", created_at="2026-12-06T00:00:00+00:00",
+            status="failed", attempts=3, available_at=time.time(), lease_expires_at=None,
+            lease_token=None, updated_at=time.time(), last_error="Worker response lost",
+            last_failure_class="worker_response_lost", recovery_state="terminal_outcome_unknown",
+            replay_of_execution_id=None,
+        )
+        db.add(source)
+        db.commit()
+
+    tenant = f"pg-replay-tenant-{suffix}"
+    with main.Session() as db:
+        child = enqueue_lab_job(
+            db, lab=lab, tenant_id=tenant, actor="pg-replay-operator",
+            replay_of_execution_id=source_id,
+        )
+        child_id = child.id
+    with main.Session() as db:
+        child = db.get(LabExecutionJobRecord, child_id)
+        assert child and child.replay_of_execution_id == source_id
+        assert child.tenant_id == tenant and child.created_by == "pg-replay-operator"
+        event_row = db.scalar(select(LabExecutionEvent).where(LabExecutionEvent.execution_id == child_id))
+        assert event_row and source_id in event_row.reason and "may duplicate work" in event_row.reason
+        with pytest.raises(HTTPException) as duplicate:
+            enqueue_lab_job(db, lab=lab, tenant_id=tenant, actor="pg-replay-operator-2", replay_of_execution_id=source_id)
+        assert duplicate.value.status_code == 409
+        with pytest.raises(HTTPException) as cross_tenant:
+            enqueue_lab_job(db, lab=lab, tenant_id="another-tenant", actor="other", replay_of_execution_id=source_id)
+        assert cross_tenant.value.status_code == 404
+
+
 def test_postgres_lab_queue_dispatch_rotates_tenants_and_preserves_fifo():
     """The persistent tenant cursor rotates eligible tenants across claims."""
     if not main.engine.url.drivername.startswith("postgresql"):

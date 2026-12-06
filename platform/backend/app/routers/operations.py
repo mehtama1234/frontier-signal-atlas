@@ -1,10 +1,11 @@
-"""Read-only operational summaries scoped to the authenticated tenant."""
+"""Tenant-scoped operational summaries and explicit queue controls."""
 
 import hashlib
 import json
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, StrictBool
 import httpx
 from sqlalchemy import func, select
 
@@ -12,6 +13,7 @@ from ..db.models import (
     AgentRunJobRecord,
     DepartmentRun,
     LabExecutionEvent,
+    LabDefinition,
     LabExecutionJobRecord,
     LabExecutionQueueStateRecord,
     HardwareEvidenceCandidateLinkRecord,
@@ -29,9 +31,13 @@ from ..db.session import session
 from ..config import settings
 from ..services.agent_jobs import _stored_tenant_limit
 from ..services.reviewer_auth import atlas_principal_capabilities, atlas_principal_tenant, require_atlas_capability
-from ..services.lab_jobs import set_lab_queue_mode_in_session
+from ..services.lab_jobs import enqueue_lab_job, set_lab_queue_mode_in_session
 
 router = APIRouter(prefix="/operations")
+
+
+class LabReplayRequest(BaseModel):
+    acknowledge_possible_duplicate: StrictBool
 
 
 def _iso(value):
@@ -153,6 +159,7 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
         LabExecutionJobRecord.status == "running",
         LabExecutionJobRecord.lease_expires_at > now.timestamp(),
     )) or 0
+    replayed_sources = {job.replay_of_execution_id for job in queue_jobs if job.replay_of_execution_id}
     recovery_items = [
         {
             "execution_id": job.id,
@@ -167,6 +174,12 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
                 if job.recovery_state in {None, "none"} and job.status == "running"
                 and (job.lease_expires_at or 0) <= now.timestamp()
                 else job.recovery_state
+            ),
+            "replay_of_execution_id": job.replay_of_execution_id,
+            "replay_available": (
+                job.status in {"failed", "timed_out"}
+                and job.recovery_state == "terminal_outcome_unknown"
+                and job.id not in replayed_sources
             ),
             "reason": job.last_error or (
                 "The lease expired before a result was recorded; the sandbox may have completed. A new attempt will be token-fenced."
@@ -428,3 +441,36 @@ def resume_lab_queue(
 ):
     """Resume tenant-fair lab job claims after a controlled drain."""
     return set_lab_queue_mode_in_session(db, mode="serving", actor=reviewer)
+
+
+@router.post("/labs/{execution_id}/replay", status_code=202)
+def replay_uncertain_lab(
+    execution_id: str,
+    body: LabReplayRequest,
+    reviewer: str = Depends(require_atlas_capability("operations.manage")),
+    db=Depends(session),
+):
+    """Queue one audited replay after an operator acknowledges an unknown prior result."""
+    if body.acknowledge_possible_duplicate is not True:
+        raise HTTPException(422, "Explicit acknowledgement of possible duplicate execution is required")
+    tenant_id = atlas_principal_tenant(reviewer)
+    source = db.scalar(select(LabExecutionJobRecord).where(
+        LabExecutionJobRecord.id == execution_id,
+        LabExecutionJobRecord.tenant_id == tenant_id,
+    ))
+    if source is None:
+        raise HTTPException(404, "Unknown tenant-owned lab execution")
+    lab = db.get(LabDefinition, source.lab_id)
+    if lab is None:
+        raise HTTPException(409, "Source lab definition is no longer available")
+    replay = enqueue_lab_job(
+        db, lab=lab, tenant_id=tenant_id, actor=reviewer,
+        replay_of_execution_id=source.id,
+    )
+    return {
+        "execution_id": replay.id,
+        "replay_of_execution_id": source.id,
+        "status": replay.status,
+        "created_by": reviewer,
+        "possible_duplicate_acknowledged": True,
+    }

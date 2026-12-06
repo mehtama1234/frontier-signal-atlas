@@ -56,6 +56,7 @@ type Summary = {
       recovery_items: {
         execution_id: string; lab_id: string; attempts: number; failure_class: string | null;
         decision: string; reason: string | null; available_in_seconds: number | null;
+        replay_of_execution_id: string | null; replay_available: boolean;
       }[];
       oldest_queued_age_seconds: number;
       oldest_queued: {
@@ -256,6 +257,21 @@ export default function Operations() {
       setQueueControlBusy(false);
     }
   }
+  async function replayUncertainLab(executionId: string) {
+    if (!window.confirm("The sandbox may already have completed. Replaying can duplicate execution. Queue one audited replay?")) return;
+    setQueueControlBusy(true);
+    setQueueControlError("");
+    try {
+      await request(`/operations/labs/${encodeURIComponent(executionId)}/replay`, "POST", {
+        acknowledge_possible_duplicate: true,
+      });
+      setOperationsVersion((version) => version + 1);
+    } catch (error) {
+      setQueueControlError(String(error));
+    } finally {
+      setQueueControlBusy(false);
+    }
+  }
   return (
     <>
       <div className="eyebrow">Platform operations</div>
@@ -346,6 +362,13 @@ export default function Operations() {
                     {item.failure_class ? ` · ${item.failure_class.replaceAll("_", " ")}` : ""}
                     {item.available_in_seconds != null ? ` · retry in ${item.available_in_seconds}s` : ""}
                     {item.reason ? <div className="muted">{item.reason}</div> : null}
+                    {item.replay_of_execution_id ? <div className="muted">Replay of {item.replay_of_execution_id}</div> : null}
+                    {data.can_manage_lab_queue && item.replay_available ? (
+                      <button className="action" disabled={queueControlBusy}
+                        onClick={() => replayUncertainLab(item.execution_id)}>
+                        Acknowledge duplicate risk and replay
+                      </button>
+                    ) : null}
                   </li>
                 ))}</ul>
               </section>

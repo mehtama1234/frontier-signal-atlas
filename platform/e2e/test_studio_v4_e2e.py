@@ -1259,14 +1259,17 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
             "latest_event_sha256": "a" * 64,
         }]
         payload["agent_jobs"]["expired_lease_recovery_queue_truncated"] = False
+        payload["can_manage_lab_queue"] = True
         payload["lab_worker"]["queue"]["recovery_items"] = [{
             "execution_id": "e2e-lab-response-lost",
             "lab_id": "frontier-signal-atlas:lab01_verifiable_reasoning_flywheels",
             "attempts": 2,
             "failure_class": "worker_response_lost",
-            "decision": "retry_scheduled_outcome_unknown",
+            "decision": "terminal_outcome_unknown",
             "reason": "Worker response was lost; the previous sandbox may have completed. A bounded at-least-once retry is scheduled.",
-            "available_in_seconds": 1.5,
+            "available_in_seconds": None,
+            "replay_of_execution_id": None,
+            "replay_available": True,
         }]
         route.fulfill(response=response, body=json.dumps(payload))
 
@@ -1280,6 +1283,18 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     recovery_decisions = lab_worker.get_by_role("region", name="Lab RPC recovery decisions")
     recovery_decisions.get_by_text("Worker response was lost", exact=False).wait_for()
     recovery_decisions.get_by_text("previous sandbox may have completed", exact=False).wait_for()
+    replay_requests = []
+    def accept_operator_replay(route):
+        replay_requests.append(json.loads(route.request.post_data or "{}"))
+        route.fulfill(status=202, content_type="application/json", body=json.dumps({
+            "execution_id": "e2e-lab-operator-replay", "replay_of_execution_id": "e2e-lab-response-lost",
+            "status": "queued", "possible_duplicate_acknowledged": True,
+        }))
+    page.route("**/api/v1/operations/labs/e2e-lab-response-lost/replay", accept_operator_replay)
+    page.on("dialog", lambda dialog: dialog.accept())
+    page.get_by_role("button", name="Acknowledge duplicate risk and replay").click()
+    assert replay_requests == [{"acknowledge_possible_duplicate": True}]
+    print("   PASS: Operations requires explicit duplicate-risk acknowledgement before the audited replay request")
     lab_recovery_link = lab_worker.get_by_role("link", name="Inspect history and retry a lab")
     assert lab_recovery_link.get_attribute("href") == "/labs"
     recovery = page.get_by_role("region", name="Expired AgentOS lease recovery queue")
@@ -1288,6 +1303,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     recovery_link.wait_for()
     assert recovery_link.get_attribute("href") == "/agents?run=e2e-expired-recovery-run"
     page.unroute("**/api/v1/operations/summary*", inject_recovery_queue)
+    page.unroute("**/api/v1/operations/labs/e2e-lab-response-lost/replay", accept_operator_replay)
     page.get_by_text("Tenant concurrency cap · disabled").wait_for()
     page.get_by_role("heading", name="Publication flow").wait_for()
     page.get_by_role("heading", name="Shared review ledger activity").wait_for()

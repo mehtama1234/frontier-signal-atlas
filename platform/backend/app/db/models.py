@@ -195,6 +195,7 @@ class LabExecutionJobRecord(Base):
     last_error: Mapped[str | None]
     last_failure_class: Mapped[str | None]
     recovery_state: Mapped[str] = mapped_column(default="none")
+    replay_of_execution_id: Mapped[str | None] = mapped_column(index=True)
 
 
 class LabExecutionQueueStateRecord(Base):
