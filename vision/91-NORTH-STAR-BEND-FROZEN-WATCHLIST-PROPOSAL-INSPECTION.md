@@ -8,7 +8,7 @@ Continue the AtlasOS → FabricOS → AgentOS operator loop by making its frozen
 
 - Atlas lists recent proposals returned by the authenticated tenant-scoped API and opens each proposal at `?proposal=<id>`.
 - Proposal detail is fetched by ID through the tenant-scoped endpoint and displays the frozen digests, base revision, creator, status, and included entries.
-- Each entry links to the exact candidate observation and, when present, its accepted Meaning Review and source AgentOS run.
+- Each entry links to the exact candidate observation and source AgentOS run; any accepted Meaning Review attribution is displayed beside the entry without changing the frozen payload.
 - Creating a proposal opens its inspectable detail view and adds the proposal ID to the page URL.
 - Browser coverage freezes one candidate, reloads its proposal using the deep link, follows its observation link, and verifies a second tenant receives 404 for the same proposal.
 
