@@ -962,6 +962,22 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     print("   PASS: Operations browser drove the persisted same-rule reopening through Fabric replan, local KPI resolution, and an independent resolution review")
 
 
+def test_restored_run_tenant_isolation(page: Page, token_state: dict[str, str]) -> None:
+    """Exercise the expected tenant-scoped 404 before recording browser errors."""
+    page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_RUN_ID}", wait_until="networkidle")
+    page.get_by_role("region", name="Durable AgentOS job history").get_by_text(
+        "Job status · completed", exact=True,
+    ).wait_for(timeout=15000)
+    token_state["token"] = OTHER_TENANT_REVIEWER_TOKEN
+    page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_RUN_ID}", wait_until="networkidle")
+    page.get_by_text("Unknown run", exact=False).wait_for(timeout=15000)
+    assert page.get_by_role("region", name="Durable AgentOS job history").count() == 0
+    token_state["token"] = PLAN_AUTHOR_TOKEN
+    page.goto(FRONTEND_URL, wait_until="networkidle")
+    page.get_by_role("heading", name="Can we route routine extraction to a cheaper model?").wait_for()
+    print("PASS: the restored run is visible to its tenant and hidden from a different tenant")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="signal_desk_e2e_") as tmpdir:
         db_path = Path(tmpdir) / "signal_desk_e2e.db"
@@ -1091,6 +1107,7 @@ def main() -> int:
                 page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
                 page.get_by_role("button", name="Connect").click()
                 page.get_by_text("Reviewer · e2e.plan-author").wait_for()
+                test_restored_run_tenant_isolation(page, token_state)
                 console_errors, page_errors, http_errors = attach_error_listeners(page)
 
                 test_decision_desk(page)
