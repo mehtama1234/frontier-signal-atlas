@@ -36,6 +36,9 @@ def simulate():
     status = Path("/proc/self/status").read_text()
     capability_bounding_set = re.search(r"^CapBnd:\s+([0-9a-f]+)$", status, re.M).group(1)
     capability_effective_set = re.search(r"^CapEff:\s+([0-9a-f]+)$", status, re.M).group(1)
+    capability_permitted_set = re.search(r"^CapPrm:\s+([0-9a-f]+)$", status, re.M).group(1)
+    capability_inheritable_set = re.search(r"^CapInh:\s+([0-9a-f]+)$", status, re.M).group(1)
+    no_new_privs = re.search(r"^NoNewPrivs:\s+(\d+)$", status, re.M).group(1)
     try:
         Path("/usr/sandbox-write-probe").write_text("bad")
         filesystem_read_only = False
@@ -53,6 +56,9 @@ def simulate():
         "worker_uid": os.getuid(),
         "capability_bounding_set": capability_bounding_set,
         "capability_effective_set": capability_effective_set,
+        "capability_permitted_set": capability_permitted_set,
+        "capability_inheritable_set": capability_inheritable_set,
+        "no_new_privs": no_new_privs,
         "process_limit_enforced": process_limit_enforced,
         "host_configuration_hidden": not Path("/etc/passwd").exists(),
         "host_state_hidden": not Path("/var/lib").exists(),

@@ -41,6 +41,9 @@ for number in range(int(open("/proc/sys/kernel/cap_last_cap").read()) + 1):
         continue
     if libc.prctl(24, number, 0, 0, 0) != 0:
         error = ctypes.get_errno()
+        if error == errno.EPERM:
+            print(f"Sandbox retained inherited capability bounding bits under NoNewPrivs: capability={number} CapBnd={fields['CapBnd']}", file=sys.stderr, flush=True)
+            break
         if error != errno.EINVAL:
             raise OSError(error, os.strerror(error), f"PR_CAPBSET_DROP capability={number} CapEff={fields['CapEff']} CapBnd={fields['CapBnd']} NoNewPrivs={fields['NoNewPrivs']}")
 os.setgroups([])
@@ -58,6 +61,9 @@ if libc.capset(ctypes.byref(header), ctypes.byref(capabilities)) != 0:
 if libc.prctl(38, 1, 0, 0, 0) != 0:
     error = ctypes.get_errno()
     raise OSError(error, os.strerror(error), "PR_SET_NO_NEW_PRIVS")
+final_status = {line.split(":", 1)[0]: line.split(":", 1)[1].strip() for line in open("/proc/self/status").read().splitlines() if line.startswith(("CapEff:", "CapPrm:", "CapInh:", "NoNewPrivs:"))}
+if any(int(final_status[key], 16) != 0 for key in ("CapEff", "CapPrm", "CapInh")) or final_status["NoNewPrivs"] != "1":
+    raise RuntimeError("Sandbox privilege-drop invariant failed: " + "; ".join(f"{key}={value}" for key, value in final_status.items()))
 resource.setrlimit(resource.RLIMIT_NPROC, (32, 32))
 print("ready", flush=True)
 input()

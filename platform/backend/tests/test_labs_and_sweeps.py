@@ -824,6 +824,8 @@ def test_lab_worker_drops_uid_and_capabilities_before_lab_exec(tmp_path, monkeyp
     assert "capset" in launcher
     assert 'bounding = int(fields["CapBnd"], 16)' in launcher
     assert "if not bounding & (1 << number):" in launcher
+    assert "if error == errno.EPERM:" in launcher
+    assert 'final_status["NoNewPrivs"] != "1"' in launcher
     compile(launcher, "<sandbox-launcher>", "exec")
 
 

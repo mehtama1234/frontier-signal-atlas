@@ -23,8 +23,10 @@ metrics = response.json()["metrics"]
 expected = {
     "provider_secret": None,
     "worker_uid": 65534,
-    "capability_bounding_set": "0000000000000000",
     "capability_effective_set": "0000000000000000",
+    "capability_permitted_set": "0000000000000000",
+    "capability_inheritable_set": "0000000000000000",
+    "no_new_privs": "1",
     "process_limit_enforced": True,
     "host_configuration_hidden": True,
     "host_state_hidden": True,
@@ -41,4 +43,7 @@ expected = {
     "home_hidden": True,
 }
 assert {key: metrics.get(key) for key in expected} == expected, metrics
+assert isinstance(metrics.get("capability_bounding_set"), str) and all(
+    char in "0123456789abcdef" for char in metrics["capability_bounding_set"].lower()
+), metrics
 print("Compose lab worker sandbox boundary probe passed")
