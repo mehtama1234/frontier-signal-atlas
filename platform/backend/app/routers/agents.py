@@ -24,7 +24,7 @@ from ..db.models import (
     ProviderCallAttemptRecord,
     ProviderCallResultRecord,
     WorkNodeRecord,
-    verified_agent_run_events,
+    verified_agent_run_event_records,
 )
 from ..config import settings
 from ..db.session import Base, Session, session
@@ -71,8 +71,12 @@ logger = logging.getLogger(__name__)
 
 
 def _verified_run_events(db, run: DepartmentRun) -> list[dict]:
+    return [item.event_json for item in _verified_run_event_records(db, run)]
+
+
+def _verified_run_event_records(db, run: DepartmentRun):
     try:
-        return verified_agent_run_events(db, run)
+        return verified_agent_run_event_records(db, run)
     except ValueError as exc:
         logger.error("AgentOS event history verification failed for run %s: %s", run.id, exc)
         raise HTTPException(409, "AgentOS run event history failed integrity verification") from exc
@@ -699,7 +703,8 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
     agent_job = db.scalar(select(AgentRunJobRecord).where(
         AgentRunJobRecord.run_id == id, AgentRunJobRecord.tenant_id == tenant_id,
     ))
-    events = _verified_run_events(db, r)
+    event_records = _verified_run_event_records(db, r)
+    events = [item.event_json for item in event_records]
     fabric_ms_saved = round(
         sum(
             float(e.get("fabric_ms_saved", 0.0))
@@ -738,6 +743,13 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
         "flywheel_alerts": flywheel_alerts,
         "watchlist_audits": watchlist_audits,
         "events": events,
+        "event_ledger": [{
+            "sequence": item.sequence,
+            "event_json": item.event_json,
+            "previous_sha256": item.previous_sha256,
+            "event_sha256": item.event_sha256,
+            "created_at": item.created_at.isoformat(),
+        } for item in event_records],
         "cancellation_requested": cancellation is not None,
         "cancellation_requested_at": cancellation.requested_at if cancellation else None,
         "cancellation_requested_by": cancellation.requested_by if cancellation else None,

@@ -680,6 +680,8 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     restored_history.get_by_text("Attempt 1 claimed", exact=False).wait_for()
     restored_history.get_by_text("Attempt 1 completed", exact=False).wait_for()
     restored_history.get_by_text("Event history integrity · verified", exact=True).wait_for()
+    restored_history.get_by_text("Ledger sequence 0 · event SHA-256", exact=False).wait_for()
+    restored_history.get_by_text("Ledger sequence 1 · event SHA-256", exact=False).wait_for()
     page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_LEGACY_RUN_ID}", wait_until="networkidle")
     legacy_history = page.get_by_role("region", name="Durable AgentOS job history")
     legacy_history.get_by_text("Run created by · unknown legacy actor", exact=True).wait_for(timeout=15000)

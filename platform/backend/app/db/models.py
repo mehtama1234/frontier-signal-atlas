@@ -228,8 +228,8 @@ def _append_agent_run_events(connection, run_id: str, tenant_id: str, events: li
     connection.execute(insert(AgentRunEventRecord.__table__), rows)
 
 
-def verified_agent_run_events(db, run: DepartmentRun) -> list[dict]:
-    """Return the ledger timeline only after sequence, tenant, hash-chain, and mirror checks."""
+def verified_agent_run_event_records(db, run: DepartmentRun) -> list[AgentRunEventRecord]:
+    """Return ledger records only after sequence, tenant, hash-chain, and mirror checks."""
     rows = db.query(AgentRunEventRecord).filter_by(run_id=run.id).order_by(AgentRunEventRecord.sequence).all()
     previous = "0" * 64
     events = []
@@ -250,7 +250,12 @@ def verified_agent_run_events(db, run: DepartmentRun) -> list[dict]:
             f"(ledger_count={len(events)}, mirror_count={len(mirror)}, first_difference={mismatch}, "
             f"ledger_tail={ledger_tail}, mirror_tail={mirror_tail})"
         )
-    return events
+    return rows
+
+
+def verified_agent_run_events(db, run: DepartmentRun) -> list[dict]:
+    """Return event payloads only after sequence, tenant, hash-chain, and mirror checks."""
+    return [row.event_json for row in verified_agent_run_event_records(db, run)]
 
 
 @event.listens_for(DepartmentRun, "before_insert")

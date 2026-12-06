@@ -27,6 +27,13 @@ type RunEvent = {
   job_attempt?: number;
   run_status?: string;
 };
+type LedgerEvent = {
+  sequence: number;
+  event_json: RunEvent;
+  previous_sha256: string;
+  event_sha256: string;
+  created_at: string;
+};
 type Run = {
   id: string;
   blueprint_id: string;
@@ -43,6 +50,7 @@ type Run = {
   flywheel_alerts?: FlywheelAlert[];
   watchlist_audits?: WatchlistAudit[];
   events?: RunEvent[];
+  event_ledger?: LedgerEvent[];
   platform_contracts?: { id: string; contract_type: string; contract: Record<string, any> }[];
   plan_review_decision?: Record<string, any> | null;
   agent_job?: {
@@ -317,12 +325,13 @@ export default function Agents() {
             <p className="muted">Execution context SHA-256 · {run.agent_job.context_sha256}</p>
             <p className="muted">Event history integrity · verified</p>
             <ol>
-              {(run.events || [])
-                .filter((event) => ["agent_job_claimed", "agent_job_completed", "agent_job_failed"].includes(event.event_type))
-                .map((event, index) => (
-                  <li key={`${event.event_type}-${event.job_attempt}-${index}`}>
+              {(run.event_ledger || [])
+                .filter(({ event_json: event }) => ["agent_job_claimed", "agent_job_completed", "agent_job_failed"].includes(event.event_type))
+                .map(({ sequence, event_json: event, event_sha256: digest, previous_sha256: previous }) => (
+                  <li key={`${event.event_type}-${event.job_attempt}-${sequence}`}>
                     Attempt {event.job_attempt ?? "unknown"} {event.event_type.replace("agent_job_", "")}
                     {event.run_status ? ` · run ${words(event.run_status)}` : ""}
+                    <div className="muted">Ledger sequence {sequence} · event SHA-256 {digest} · previous SHA-256 {previous}</div>
                   </li>
                 ))}
             </ol>
