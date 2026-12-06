@@ -73,6 +73,8 @@ def _is_scoped_atlas_write(path: str, method: str) -> bool:
             or re.fullmatch(r"/api/v1/atlas/publication/[^/]+/[^/]+/events", path)
             or path == "/api/v1/departments/runs"
             or path in {"/api/v1/operations/labs/drain", "/api/v1/operations/labs/resume"}
+            or path == "/api/v1/operations/labs/audit-packets"
+            or re.fullmatch(r"/api/v1/operations/labs/audit-packets/[^/]+/review", path)
             or re.fullmatch(r"/api/v1/departments/local-kpi-followups/[^/]+/(?:runs|measurements)", path)
             or re.fullmatch(r"/api/v1/departments/runs/[^/]+/(?:replay|gates/[^/]+/approve)", path)
             or re.fullmatch(r"/api/v1/operations/local-kpis/(?:rules/[^/]+/(?:reviews|evaluate)|outcomes/[^/]+/reviews|follow-ups/[^/]+/(?:reviews|measurements))", path)

@@ -4,8 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from verify_lab_audit import canonical_json, verify  # noqa: E402
+from app.services.lab_audit_verifier import canonical_json, verify
 
 
 def hashed(value, key):

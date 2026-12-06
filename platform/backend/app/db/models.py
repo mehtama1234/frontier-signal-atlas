@@ -214,6 +214,59 @@ class LabExecutionDispositionRecord(Base):
     replay_metrics_sha256: Mapped[str | None]
 
 
+class LabAuditReviewPacketRecord(Base):
+    """Tenant-private verified audit archive retained as review evidence."""
+    __tablename__ = "lab_audit_review_packets"
+    __table_args__ = (UniqueConstraint("tenant_id", "archive_sha256", name="uq_lab_audit_packet_tenant_archive"),)
+    id: Mapped[str] = mapped_column(primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    uploaded_by: Mapped[str]
+    created_at: Mapped[str]
+    archive_sha256: Mapped[str]
+    payload_sha256: Mapped[str]
+    manifest_sha256: Mapped[str]
+    evidence_class: Mapped[str]
+    report_json: Mapped[dict] = mapped_column(JSON)
+    report_sha256: Mapped[str]
+    archive_json: Mapped[str] = mapped_column(Text)
+    entry_count: Mapped[int]
+    truncated: Mapped[bool]
+
+
+@event.listens_for(LabAuditReviewPacketRecord, "before_update")
+def _reject_lab_audit_packet_update(_mapper, _connection, _target):
+    raise ValueError("Lab audit review packets are append-only")
+
+
+@event.listens_for(LabAuditReviewPacketRecord, "before_delete")
+def _reject_lab_audit_packet_delete(_mapper, _connection, _target):
+    raise ValueError("Lab audit review packets are append-only")
+
+
+class LabAuditReviewDecisionRecord(Base):
+    """Append-only independent disposition of a digest-verified audit packet."""
+    __tablename__ = "lab_audit_review_decisions"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    packet_id: Mapped[str] = mapped_column(ForeignKey("lab_audit_review_packets.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    reviewer: Mapped[str]
+    decision: Mapped[str]
+    rationale: Mapped[str] = mapped_column(Text)
+    packet_sha256: Mapped[str]
+    report_sha256: Mapped[str]
+    created_at: Mapped[str]
+
+
+@event.listens_for(LabAuditReviewDecisionRecord, "before_update")
+def _reject_lab_audit_review_update(_mapper, _connection, _target):
+    raise ValueError("Lab audit review decisions are append-only")
+
+
+@event.listens_for(LabAuditReviewDecisionRecord, "before_delete")
+def _reject_lab_audit_review_delete(_mapper, _connection, _target):
+    raise ValueError("Lab audit review decisions are append-only")
+
+
 class LabExecutionQueueStateRecord(Base):
     """Singleton row used to serialize bounded queue admission across database users."""
     __tablename__ = "lab_execution_queue_state"

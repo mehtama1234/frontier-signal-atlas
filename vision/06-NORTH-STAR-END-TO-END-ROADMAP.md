@@ -465,3 +465,7 @@ Operations adds a tenant-authenticated JSON export of the 500 newest lab executi
 ### Verify lab audit archives offline — Bend 123
 
 `platform/scripts/verify_lab_audit.py` checks the versioned export and manifest contract, nested event/entry/result digests, payload/entries/manifest digests, tenant consistency, unique replay-pair disposition counts, truncation totals, and evidence labels without contacting the platform. It reports exact JSON paths and a machine-readable status. Invalid archives fail with exit code 1; verification does not authenticate the producer or promote synthetic data into physical evidence. See [Bend 123](123-NORTH-STAR-BEND-OFFLINE-LAB-AUDIT-VERIFIER.md).
+
+### Retain verified archives for independent tenant review — Bend 124
+
+Operations accepts a bounded JSON audit packet only after re-running the verifier, retains immutable archive/report bytes and digest pins under tenant ownership, and lets a second mapped principal record an append-only review. Uploaders cannot review their own packets; same-tenant authorization is enforced on list, download, and decision routes. Internal packet review leaves evidence class and all claim/publication gates unchanged. The Studio flow covers upload, independent disposition, and retained download. See [Bend 124](124-NORTH-STAR-BEND-VERIFIED-LAB-AUDIT-REVIEW-PACKETS.md).

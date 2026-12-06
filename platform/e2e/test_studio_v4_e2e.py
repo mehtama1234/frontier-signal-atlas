@@ -1325,6 +1325,44 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
         }]
         route.fulfill(response=response, body=json.dumps(payload))
 
+    audit_packet_payload = {"format": "signal-desk-lab-audit-payload-v1", "schema_version": 1,
+                            "tenant_id": "e2e-followup-reviewer", "evidence_class": "deterministic_local_lab_simulation", "entries": []}
+    audit_packet_canonical = lambda value: json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+    audit_packet_digest = lambda value: hashlib.sha256(audit_packet_canonical(value)).hexdigest()
+    audit_packet_manifest_core = {"format": "signal-desk-lab-audit-manifest-v1", "digest_algorithm": "sha256",
+        "canonicalization": "utf8-json-sort-keys-compact-v1", "payload_sha256": audit_packet_digest(audit_packet_payload),
+        "entries_sha256": audit_packet_digest([]), "included_execution_count": 0, "total_tenant_execution_count": 0,
+        "included_event_count": 0, "total_tenant_event_count": 0, "included_disposition_count": 0,
+        "total_tenant_disposition_count": 0, "truncated": False, "execution_limit": 500}
+    audit_packet_archive = {"payload": audit_packet_payload,
+        "manifest": {**audit_packet_manifest_core, "manifest_sha256": audit_packet_digest(audit_packet_manifest_core)},
+        "generated_at": "2026-12-06T00:00:07+00:00"}
+    audit_packet = None
+    def handle_audit_packet(route):
+        nonlocal audit_packet
+        path = route.request.url.split("/api/v1", 1)[-1]
+        if path.endswith("/archive"):
+            route.fulfill(status=200, content_type="application/json", body=json.dumps(audit_packet_archive))
+        elif path.endswith("/review"):
+            body = json.loads(route.request.post_data or "{}")
+            audit_packet["latest_review"] = {"reviewer": "e2e.independent-reviewer", "decision": body["decision"],
+                "rationale": body["rationale"], "created_at": "2026-12-06T00:00:08+00:00"}
+            audit_packet["review_history"].append({"id": "e2e-packet-review", **audit_packet["latest_review"]})
+            route.fulfill(status=200, content_type="application/json", body=json.dumps(audit_packet))
+        elif route.request.method == "POST":
+            assert json.loads(route.request.post_data)["archive"] == audit_packet_archive
+            audit_packet = {"id": "e2e-lab-audit-packet", "created_at": "2026-12-06T00:00:07+00:00",
+                "uploaded_by": "e2e.packet-author", "can_review": True, "archive_sha256": "a" * 64,
+                "payload_sha256": audit_packet_archive["manifest"]["payload_sha256"],
+                "manifest_sha256": audit_packet_archive["manifest"]["manifest_sha256"], "report_sha256": "b" * 64,
+                "report": {"valid": True, "evidence_class": "deterministic_local_lab_simulation", "errors": []},
+                "evidence_class": "deterministic_local_lab_simulation", "entry_count": 0, "truncated": False,
+                "latest_review": None, "review_history": [], "limits": ["Packet review does not promote synthetic lab results into measurements or public claims."]}
+            route.fulfill(status=201, content_type="application/json", body=json.dumps(audit_packet))
+        else:
+            route.fulfill(status=200, content_type="application/json", body=json.dumps([audit_packet] if audit_packet else []))
+
+    page.route("**/api/v1/operations/labs/audit-packets**", handle_audit_packet)
     page.route("**/api/v1/operations/summary*", inject_recovery_queue)
     page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
     page.get_by_role("heading", name="Operations", exact=True).wait_for()
@@ -1382,7 +1420,19 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     assert downloaded_export["manifest"]["payload_sha256"] == hashlib.sha256(json.dumps(
         downloaded_export["payload"], sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False,
     ).encode("utf-8")).hexdigest()
-    print("   PASS: Operations acknowledged replay risk, linked disposition review, and downloaded the digest-verifiable tenant audit")
+    packet_section = page.get_by_role("region", name="Lab audit review packets")
+    packet_section.get_by_label("Upload audit archive for review").set_input_files({
+        "name": "lab-audit-fixture.json", "mimeType": "application/json",
+        "buffer": json.dumps(audit_packet_archive).encode("utf-8"),
+    })
+    packet_section.get_by_text("e2e-lab-audi", exact=False).wait_for()
+    packet_section.get_by_label("Independent review rationale").fill("Pinned archive digest and tenant scope checked for review.")
+    packet_section.get_by_role("button", name="Accept for internal review").click()
+    packet_section.get_by_text("Latest decision: accept_for_internal_review by e2e.independent-reviewer", exact=True).wait_for()
+    with page.expect_download() as retained_packet_download:
+        packet_section.get_by_role("button", name="Download retained archive").click()
+    assert json.loads(Path(retained_packet_download.value.path()).read_text(encoding="utf-8")) == audit_packet_archive
+    print("   PASS: Operations downloaded the tenant audit, retained a verified review packet, and recorded an independent decision")
     lab_recovery_link = lab_worker.get_by_role("link", name="Inspect history and retry a lab")
     assert lab_recovery_link.get_attribute("href") == "/labs"
     recovery = page.get_by_role("region", name="Expired AgentOS lease recovery queue")
@@ -1393,6 +1443,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.unroute("**/api/v1/operations/summary*", inject_recovery_queue)
     page.unroute("**/api/v1/operations/labs/e2e-lab-response-lost/replay", accept_operator_replay)
     page.unroute("**/api/v1/operations/labs/audit-export", return_lab_audit)
+    page.unroute("**/api/v1/operations/labs/audit-packets**", handle_audit_packet)
     page.get_by_text("Tenant concurrency cap · disabled").wait_for()
     page.get_by_role("heading", name="Publication flow").wait_for()
     page.get_by_role("heading", name="Shared review ledger activity").wait_for()

@@ -108,6 +108,15 @@ type Summary = {
   };
   limits: string[];
 };
+type LabAuditPacket = {
+  id: string; created_at: string; uploaded_by: string; can_review: boolean; archive_sha256: string;
+  payload_sha256: string; manifest_sha256: string; report_sha256: string;
+  evidence_class: string; entry_count: number; truncated: boolean;
+  report: { valid: boolean; evidence_class: string; errors: string[] };
+  latest_review: { reviewer: string; decision: string; rationale: string; created_at: string } | null;
+  review_history: { id: string; reviewer: string; decision: string; rationale: string; created_at: string }[];
+  limits: string[];
+};
 
 type LocalKpiRule = {
   id: string;
@@ -239,6 +248,11 @@ export default function Operations() {
   const [queueControlError, setQueueControlError] = useState("");
   const [labAuditBusy, setLabAuditBusy] = useState(false);
   const [labAuditError, setLabAuditError] = useState("");
+  const [auditPacketRevision, setAuditPacketRevision] = useState(0);
+  const auditPackets = useData<LabAuditPacket[]>(`/operations/labs/audit-packets?revision=${auditPacketRevision}`);
+  const [auditPacketBusy, setAuditPacketBusy] = useState(false);
+  const [auditPacketError, setAuditPacketError] = useState("");
+  const [auditPacketRationale, setAuditPacketRationale] = useState("");
   const jobs = data?.agent_jobs;
   const publication = data?.publication;
   const evidence = data?.evidence;
@@ -299,6 +313,55 @@ export default function Operations() {
       setLabAuditError(String(error));
     } finally {
       setLabAuditBusy(false);
+    }
+  }
+  async function uploadLabAuditPacket(file?: File) {
+    if (!file) return;
+    setAuditPacketBusy(true);
+    setAuditPacketError("");
+    try {
+      const archive: unknown = JSON.parse(await file.text());
+      await request("/operations/labs/audit-packets", "POST", { archive });
+      setAuditPacketRevision((version) => version + 1);
+    } catch (error) {
+      setAuditPacketError(String(error));
+    } finally {
+      setAuditPacketBusy(false);
+    }
+  }
+  async function downloadStoredLabAudit(packetId: string) {
+    setAuditPacketBusy(true);
+    setAuditPacketError("");
+    try {
+      const archive = await request<unknown>(`/operations/labs/audit-packets/${encodeURIComponent(packetId)}/archive`);
+      const blob = new Blob([JSON.stringify(archive, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `verified-lab-audit-${packetId.slice(0, 12)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      setAuditPacketError(String(error));
+    } finally {
+      setAuditPacketBusy(false);
+    }
+  }
+  async function reviewLabAuditPacket(packetId: string, decision: "accept_for_internal_review" | "request_changes") {
+    setAuditPacketBusy(true);
+    setAuditPacketError("");
+    try {
+      await request(`/operations/labs/audit-packets/${encodeURIComponent(packetId)}/review`, "POST", {
+        decision, rationale: auditPacketRationale,
+      });
+      setAuditPacketRationale("");
+      setAuditPacketRevision((version) => version + 1);
+    } catch (error) {
+      setAuditPacketError(String(error));
+    } finally {
+      setAuditPacketBusy(false);
     }
   }
   return (
@@ -467,6 +530,32 @@ export default function Operations() {
               ))}</ul>
             )}
             <Link className="action" href="/labs">Inspect history and retry a lab</Link>
+          </section>
+          <section className="panel" aria-label="Lab audit review packets" style={{ marginTop: "1rem" }}>
+            <h2>Verified lab audit review packets</h2>
+            <p className="muted">Upload a locally verified archive. The server recomputes its digest report; an independent tenant reviewer can record an immutable decision. This does not promote synthetic results into measured evidence.</p>
+            {data.can_manage_lab_queue ? <label className="row">
+              <span>Upload audit archive for review</span>
+              <input type="file" accept="application/json,.json" disabled={auditPacketBusy}
+                onChange={(event) => { const file = event.target.files?.[0]; void uploadLabAuditPacket(file); event.currentTarget.value = ""; }} />
+            </label> : null}
+            {auditPacketError ? <p className="error" role="alert">{auditPacketError}</p> : null}
+            {auditPackets.data?.map((packet) => <article className="card" key={packet.id} style={{ marginTop: "0.7rem" }}>
+              <div className="row"><strong>{packet.id.slice(0, 12)}</strong><span className="tag">{packet.report.valid ? "digest verified" : "invalid"}</span>
+                <span className="tag">{packet.evidence_class}</span><span>{packet.entry_count} attempts{packet.truncated ? " · truncated" : ""}</span></div>
+              <p className="muted">Payload SHA-256 · {packet.payload_sha256}<br />Manifest SHA-256 · {packet.manifest_sha256}<br />Uploaded by {packet.uploaded_by} · {new Date(packet.created_at).toLocaleString()}</p>
+              <button className="action" disabled={auditPacketBusy} onClick={() => void downloadStoredLabAudit(packet.id)}>Download retained archive</button>
+              <p>{packet.latest_review ? `Latest decision: ${packet.latest_review.decision} by ${packet.latest_review.reviewer}` : "Awaiting independent review"}</p>
+              {packet.latest_review?.rationale ? <p className="muted">{packet.latest_review.rationale}</p> : null}
+              {data.can_manage_lab_queue && packet.can_review ? <>
+                <label>Independent review rationale<textarea value={auditPacketRationale} onChange={(event) => setAuditPacketRationale(event.target.value)} maxLength={2000} /></label>
+                <div className="row"><button className="action" disabled={auditPacketBusy || auditPacketRationale.trim().length < 12}
+                  onClick={() => void reviewLabAuditPacket(packet.id, "accept_for_internal_review")}>Accept for internal review</button>
+                  <button className="action" disabled={auditPacketBusy || auditPacketRationale.trim().length < 12}
+                    onClick={() => void reviewLabAuditPacket(packet.id, "request_changes")}>Request changes</button></div>
+              </> : null}
+              {packet.review_history.map((review) => <p className="muted" key={review.id}>{review.decision} · {review.reviewer} · {new Date(review.created_at).toLocaleString()} · {review.rationale}</p>)}
+            </article>)}
           </section>
           <section className="panel" aria-label="Expired AgentOS lease recovery queue" style={{ marginTop: "1rem" }}>
             <h2>Expired lease recovery</h2>

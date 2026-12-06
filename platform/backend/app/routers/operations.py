@@ -3,12 +3,14 @@
 import hashlib
 import json
 from datetime import datetime, timezone
+from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, StrictBool
+from pydantic import BaseModel, Field, StrictBool
 import httpx
 from fastapi.responses import Response
 from sqlalchemy import func, or_, select
+from sqlalchemy.exc import IntegrityError
 
 from ..db.models import (
     AgentRunJobRecord,
@@ -19,6 +21,8 @@ from ..db.models import (
     LabExecutionJobRecord,
     LabExecutionQueueStateRecord,
     LabExecutionRecord,
+    LabAuditReviewDecisionRecord,
+    LabAuditReviewPacketRecord,
     HardwareEvidenceCandidateLinkRecord,
     PublicationOutboxRecord,
     ProviderCallAttemptRecord,
@@ -35,6 +39,7 @@ from ..config import settings
 from ..services.agent_jobs import _stored_tenant_limit
 from ..services.reviewer_auth import atlas_principal_capabilities, atlas_principal_tenant, require_atlas_capability
 from ..services.lab_jobs import enqueue_lab_job, set_lab_queue_mode_in_session
+from ..services.lab_audit_verifier import verify as verify_lab_audit
 
 router = APIRouter(prefix="/operations")
 MAX_LAB_AUDIT_EXPORT_EXECUTIONS = 500
@@ -50,6 +55,15 @@ def _sha256_json(value) -> str:
 
 class LabReplayRequest(BaseModel):
     acknowledge_possible_duplicate: StrictBool
+
+
+class LabAuditPacketUpload(BaseModel):
+    archive: dict
+
+
+class LabAuditPacketReview(BaseModel):
+    decision: str = Field(pattern="^(accept_for_internal_review|request_changes)$")
+    rationale: str = Field(min_length=12, max_length=2000)
 
 
 def _iso(value):
@@ -626,6 +640,137 @@ def drain_lab_queue(
 ):
     """Stop new lab claims and let currently leased sandboxes finish."""
     return set_lab_queue_mode_in_session(db, mode="draining", actor=reviewer)
+
+
+def _audit_packet_row(db, row: LabAuditReviewPacketRecord, reviewer: str) -> dict:
+    decisions = list(db.scalars(select(LabAuditReviewDecisionRecord).where(
+        LabAuditReviewDecisionRecord.packet_id == row.id,
+        LabAuditReviewDecisionRecord.tenant_id == row.tenant_id,
+    ).order_by(LabAuditReviewDecisionRecord.created_at, LabAuditReviewDecisionRecord.id)))
+    latest = decisions[-1] if decisions else None
+    return {
+        "id": row.id, "created_at": row.created_at, "uploaded_by": row.uploaded_by,
+        "can_review": reviewer != row.uploaded_by,
+        "archive_sha256": row.archive_sha256, "payload_sha256": row.payload_sha256,
+        "manifest_sha256": row.manifest_sha256, "report_sha256": row.report_sha256,
+        "report": row.report_json, "evidence_class": row.evidence_class,
+        "entry_count": row.entry_count, "truncated": row.truncated,
+        "latest_review": ({"id": latest.id, "reviewer": latest.reviewer, "decision": latest.decision,
+                           "rationale": latest.rationale, "created_at": latest.created_at}
+                          if latest else None),
+        "review_history": [{"id": item.id, "reviewer": item.reviewer, "decision": item.decision,
+                            "rationale": item.rationale, "created_at": item.created_at}
+                           for item in decisions],
+        "limits": ["Integrity verification does not authenticate the archive producer or prove source evidence truth.",
+                   "Packet review does not promote synthetic lab results into measurements or public claims."],
+    }
+
+
+@router.get("/labs/audit-packets")
+def list_lab_audit_packets(
+    reviewer: str = Depends(require_atlas_capability("operations.read")),
+    db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    rows = db.scalars(select(LabAuditReviewPacketRecord).where(
+        LabAuditReviewPacketRecord.tenant_id == tenant_id,
+    ).order_by(LabAuditReviewPacketRecord.created_at.desc(), LabAuditReviewPacketRecord.id).limit(20))
+    return [_audit_packet_row(db, row, reviewer) for row in rows]
+
+
+@router.post("/labs/audit-packets", status_code=201)
+def create_lab_audit_packet(
+    body: LabAuditPacketUpload,
+    reviewer: str = Depends(require_atlas_capability("operations.manage")),
+    db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    try:
+        archive_json = _canonical_json(body.archive)
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(422, "Audit archive must be finite, canonical JSON") from exc
+    if len(archive_json.encode("utf-8")) > 8 * 1024 * 1024:
+        raise HTTPException(413, "Audit archive exceeds the 8 MiB review-packet limit")
+    report = verify_lab_audit(body.archive)
+    if not report.get("valid"):
+        raise HTTPException(422, {"message": "Audit archive failed independent digest verification", "errors": report.get("errors", [])[:50]})
+    manifest = body.archive["manifest"]
+    archive_sha256 = hashlib.sha256(archive_json.encode("utf-8")).hexdigest()
+    report_sha256 = _sha256_json(report)
+    existing = db.scalar(select(LabAuditReviewPacketRecord).where(
+        LabAuditReviewPacketRecord.tenant_id == tenant_id,
+        LabAuditReviewPacketRecord.archive_sha256 == archive_sha256,
+    ))
+    if existing:
+        return _audit_packet_row(db, existing, reviewer)
+    row = LabAuditReviewPacketRecord(
+        id=str(uuid4()), tenant_id=tenant_id, uploaded_by=reviewer,
+        created_at=datetime.now(timezone.utc).isoformat(), archive_sha256=archive_sha256,
+        payload_sha256=manifest["payload_sha256"], manifest_sha256=manifest["manifest_sha256"],
+        evidence_class=report["evidence_class"], report_json=report, report_sha256=report_sha256,
+        archive_json=archive_json, entry_count=report["included_execution_count"],
+        truncated=bool(report["truncated"]),
+    )
+    db.add(row)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        existing = db.scalar(select(LabAuditReviewPacketRecord).where(
+            LabAuditReviewPacketRecord.tenant_id == tenant_id,
+            LabAuditReviewPacketRecord.archive_sha256 == archive_sha256,
+        ))
+        if existing is None:
+            raise
+        return _audit_packet_row(db, existing, reviewer)
+    db.refresh(row)
+    return _audit_packet_row(db, row, reviewer)
+
+
+@router.get("/labs/audit-packets/{packet_id}/archive")
+def download_lab_audit_packet_archive(
+    packet_id: str,
+    reviewer: str = Depends(require_atlas_capability("operations.read")),
+    db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    row = db.scalar(select(LabAuditReviewPacketRecord).where(
+        LabAuditReviewPacketRecord.id == packet_id,
+        LabAuditReviewPacketRecord.tenant_id == tenant_id,
+    ))
+    if row is None:
+        raise HTTPException(404, "Unknown tenant-owned lab audit packet")
+    return Response(content=row.archive_json, media_type="application/json", headers={
+        "Content-Disposition": f'attachment; filename="verified-lab-audit-{row.payload_sha256[:16]}.json"',
+    })
+
+
+@router.post("/labs/audit-packets/{packet_id}/review")
+def review_lab_audit_packet(
+    packet_id: str,
+    body: LabAuditPacketReview,
+    reviewer: str = Depends(require_atlas_capability("operations.manage")),
+    db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    row = db.scalar(select(LabAuditReviewPacketRecord).where(
+        LabAuditReviewPacketRecord.id == packet_id,
+        LabAuditReviewPacketRecord.tenant_id == tenant_id,
+    ))
+    if row is None:
+        raise HTTPException(404, "Unknown tenant-owned lab audit packet")
+    if reviewer == row.uploaded_by:
+        raise HTTPException(409, "A packet uploader cannot independently review the same packet")
+    if row.report_sha256 != _sha256_json(row.report_json) or row.report_json.get("valid") is not True:
+        raise HTTPException(409, "Stored packet verification report is invalid")
+    decision = LabAuditReviewDecisionRecord(
+        id=str(uuid4()), packet_id=row.id, tenant_id=tenant_id, reviewer=reviewer,
+        decision=body.decision, rationale=body.rationale.strip(), packet_sha256=row.archive_sha256,
+        report_sha256=row.report_sha256, created_at=datetime.now(timezone.utc).isoformat(),
+    )
+    db.add(decision)
+    db.commit()
+    return _audit_packet_row(db, row, reviewer)
 
 
 @router.post("/labs/resume")
