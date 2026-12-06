@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from ..db.models import (
+    LabAuditDispositionLinkRecord, LabAuditReviewDecisionRecord, LabAuditReviewPacketRecord,
     LabDefinition, LabExecutionDispositionRecord, LabExecutionEvent,
     LabExecutionJobRecord, LabExecutionRecord,
 )
@@ -18,6 +19,7 @@ from ..db.session import ROOT, session
 from ..services.atlas_service import record
 from ..services.lab_jobs import enqueue_lab_job
 from ..services.lab_runner import sweep
+from ..services.lab_audit_verifier import verify as verify_lab_audit
 from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer, require_atlas_capability
 
 router = APIRouter(prefix="/labs")
@@ -33,6 +35,87 @@ def _metrics_digest(record):
         return None
     canonical = json.dumps(record.metrics_json, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _canonical_digest(value) -> str:
+    canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _audit_disposition_link_view(db, link: LabAuditDispositionLinkRecord) -> dict:
+    packet = db.get(LabAuditReviewPacketRecord, link.packet_id)
+    review = db.get(LabAuditReviewDecisionRecord, link.review_decision_id)
+    disposition = db.get(LabExecutionDispositionRecord, link.disposition_id)
+    source_job = db.get(LabExecutionJobRecord, link.source_execution_id)
+    replay_job = db.get(LabExecutionJobRecord, link.replay_execution_id)
+    disposition_material = ({key: getattr(disposition, key) for key in (
+        "id", "source_execution_id", "replay_execution_id", "tenant_id", "created_by",
+        "created_at", "outcome", "rationale", "source_metrics_sha256", "replay_metrics_sha256",
+    )} if disposition else {})
+    review_material = ({key: getattr(review, key) for key in (
+        "id", "packet_id", "tenant_id", "reviewer", "decision", "rationale",
+        "packet_sha256", "report_sha256", "created_at",
+    )} if review else {})
+    link_material = {key: getattr(link, key) for key in (
+        "id", "tenant_id", "packet_id", "disposition_id", "source_execution_id",
+        "replay_execution_id", "linked_by", "created_at", "packet_sha256", "report_sha256",
+        "review_decision_id", "review_decision_sha256", "disposition_sha256",
+    )}
+    archive_valid = False
+    if packet:
+        try:
+            archive = json.loads(packet.archive_json)
+            current_report = verify_lab_audit(archive)
+            expected_disposition = dict(disposition_material)
+            expected_disposition.pop("tenant_id", None)
+            entries = archive.get("payload", {}).get("entries", [])
+            archived_ids = {entry.get("execution_id") for entry in entries if isinstance(entry, dict)}
+            archive_valid = bool(
+                current_report.get("valid") is True
+                and current_report == packet.report_json
+                and _canonical_digest(packet.report_json) == packet.report_sha256
+                and hashlib.sha256(packet.archive_json.encode("utf-8")).hexdigest() == packet.archive_sha256
+                and archive.get("manifest", {}).get("payload_sha256") == packet.payload_sha256
+                and archive.get("manifest", {}).get("manifest_sha256") == packet.manifest_sha256
+                and {link.source_execution_id, link.replay_execution_id}.issubset(archived_ids)
+                and expected_disposition in [entry.get("disposition") for entry in entries if isinstance(entry, dict)]
+            )
+        except (json.JSONDecodeError, TypeError, ValueError):
+            archive_valid = False
+    integrity_valid = bool(
+        packet and review and disposition and archive_valid
+        and packet.tenant_id == link.tenant_id
+        and packet.evidence_class == "deterministic_local_lab_simulation"
+        and packet.archive_sha256 == link.packet_sha256
+        and packet.report_sha256 == link.report_sha256
+        and review.tenant_id == link.tenant_id
+        and review.decision == "accept_for_internal_review"
+        and review.reviewer != packet.uploaded_by
+        and review.packet_sha256 == packet.archive_sha256
+        and review.report_sha256 == packet.report_sha256
+        and _canonical_digest(review_material) == link.review_decision_sha256
+        and disposition.tenant_id == link.tenant_id
+        and disposition.source_execution_id == link.source_execution_id
+        and disposition.replay_execution_id == link.replay_execution_id
+        and source_job and source_job.tenant_id == link.tenant_id
+        and replay_job and replay_job.tenant_id == link.tenant_id
+        and replay_job.replay_of_execution_id == source_job.id
+        and _canonical_digest(disposition_material) == link.disposition_sha256
+        and _canonical_digest(link_material) == link.link_sha256
+    )
+    return {
+        "link_id": link.id, "packet_id": link.packet_id,
+        "packet_sha256": link.packet_sha256, "payload_sha256": packet.payload_sha256 if packet else None,
+        "manifest_sha256": packet.manifest_sha256 if packet else None,
+        "review_decision_id": link.review_decision_id,
+        "reviewer": review.reviewer if review else None,
+        "review_decision_sha256": link.review_decision_sha256,
+        "disposition_id": link.disposition_id,
+        "disposition_sha256": link.disposition_sha256,
+        "link_sha256": link.link_sha256, "integrity_valid": integrity_valid,
+        "evidence_class": packet.evidence_class if packet else None,
+        "review_href": f"/operations#lab-audit-packet-{link.packet_id}",
+    }
 
 
 @router.get("")
@@ -107,6 +190,11 @@ def lab_runs(reviewer: str = Depends(authenticated_reviewer), db=Depends(session
     dispositions = {row.source_execution_id: row for row in db.scalars(select(LabExecutionDispositionRecord).where(
         LabExecutionDispositionRecord.tenant_id == tenant_id,
     ))}
+    audit_links = {}
+    for link in db.scalars(select(LabAuditDispositionLinkRecord).where(
+        LabAuditDispositionLinkRecord.tenant_id == tenant_id,
+    ).order_by(LabAuditDispositionLinkRecord.created_at.desc(), LabAuditDispositionLinkRecord.id).limit(10)):
+        audit_links.setdefault(link.source_execution_id, []).append(_audit_disposition_link_view(db, link))
     children = {}
     for job in jobs:
         if job.replay_of_execution_id:
@@ -134,6 +222,7 @@ def lab_runs(reviewer: str = Depends(authenticated_reviewer), db=Depends(session
             "source_metrics_sha256": disposition.source_metrics_sha256,
             "replay_metrics_sha256": disposition.replay_metrics_sha256,
         } if disposition else None)
+        item["audit_packet_links"] = audit_links.get(item["execution_id"], [])
     return result
 
 

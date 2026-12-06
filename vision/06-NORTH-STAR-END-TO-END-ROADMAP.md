@@ -473,3 +473,7 @@ Operations accepts a bounded JSON audit packet only after re-running the verifie
 ### Bind accepted audit packets to lab resolutions — Bend 125
 
 An accepted packet can link to a tenant-owned replay disposition only after the server revalidates its archive and report, checks the latest independent acceptance, confirms tenant ownership of both jobs, and finds source and replay IDs inside that archive. An append-only link pins the packet, report, accepted review, disposition, and link digests. Operations surfaces the links and their integrity state; this provenance relation cannot modify or promote the underlying records. See [Bend 125](125-NORTH-STAR-BEND-LAB-AUDIT-DISPOSITION-PROVENANCE.md).
+
+### Inspect audit provenance in Labs investigations — Bend 126
+
+Tenant Lab execution history now projects the link onto the replay source's final disposition, recomputes packet/review/disposition/link integrity, verifies both jobs still belong to the tenant and preserves the replay edge. The Labs view shows the pinned digest chain and links to the retained Operations packet; the projection is read-only and capped to the latest ten links. See [Bend 126](126-NORTH-STAR-BEND-LAB-INVESTIGATION-PACKET-LINKS.md).

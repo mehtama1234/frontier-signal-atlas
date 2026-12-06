@@ -367,6 +367,15 @@ export default function Labs() {
                           <p>{run.disposition.rationale}</p>
                           <p className="muted">Recorded by {run.disposition.created_by} · {new Date(run.disposition.created_at).toLocaleString()}</p>
                           <p className="muted">Evidence digests · source {run.disposition.source_metrics_sha256 || "none"} · replay {run.disposition.replay_metrics_sha256 || "none"}</p>
+                          {run.audit_packet_links?.map((link) => <details key={link.link_id}>
+                            <summary>Verified audit packet provenance · {link.integrity_valid ? "integrity valid" : "integrity failed"}</summary>
+                            <p><a href={link.review_href}>Inspect reviewed packet {link.packet_id} in Operations</a></p>
+                            <p>Packet SHA-256 · {link.packet_sha256}</p>
+                            <p>Payload · {link.payload_sha256} · manifest · {link.manifest_sha256}</p>
+                            <p>Independent review · {link.review_decision_id} by {link.reviewer} · {link.review_decision_sha256}</p>
+                            <p>Disposition · {link.disposition_id} · {link.disposition_sha256}</p>
+                            <p>Link · {link.link_sha256} · evidence class · {link.evidence_class}</p>
+                          </details>)}
                         </section> : null}
                         {run.recovery_state === "terminal_outcome_unknown" && run.replay_children?.length && !run.disposition ? (() => {
                           const child = run.replay_children[0];

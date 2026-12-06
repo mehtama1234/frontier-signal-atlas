@@ -660,7 +660,8 @@ def _audit_packet_row(db, row: LabAuditReviewPacketRecord, reviewer: str) -> dic
         disposition_digest = _lab_disposition_digest(disposition) if disposition else None
         review_digest = _lab_audit_review_digest(review) if review else None
         linked_dispositions.append({
-            "link_id": link.id, "source_execution_id": link.source_execution_id,
+            "link_id": link.id, "packet_id": link.packet_id,
+            "source_execution_id": link.source_execution_id,
             "replay_execution_id": link.replay_execution_id,
             "disposition_id": link.disposition_id,
             "outcome": disposition.outcome if disposition else None,

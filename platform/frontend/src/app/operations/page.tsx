@@ -556,7 +556,7 @@ export default function Operations() {
                 onChange={(event) => { const file = event.target.files?.[0]; void uploadLabAuditPacket(file); event.currentTarget.value = ""; }} />
             </label> : null}
             {auditPacketError ? <p className="error" role="alert">{auditPacketError}</p> : null}
-            {auditPackets.data?.map((packet) => <article className="card" key={packet.id} style={{ marginTop: "0.7rem" }}>
+            {auditPackets.data?.map((packet) => <article className="card" id={`lab-audit-packet-${packet.id}`} key={packet.id} style={{ marginTop: "0.7rem" }}>
               <div className="row"><strong>{packet.id.slice(0, 12)}</strong><span className="tag">{packet.report.valid ? "digest verified" : "invalid"}</span>
                 <span className="tag">{packet.evidence_class}</span><span>{packet.entry_count} attempts{packet.truncated ? " · truncated" : ""}</span></div>
               <p className="muted">Payload SHA-256 · {packet.payload_sha256}<br />Manifest SHA-256 · {packet.manifest_sha256}<br />Uploaded by {packet.uploaded_by} · {new Date(packet.created_at).toLocaleString()}</p>

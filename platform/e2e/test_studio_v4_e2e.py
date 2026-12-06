@@ -686,6 +686,16 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
                         "outcome": "replay_result_accepted", "rationale": "Synthetic final disposition browser fixture.",
                         "created_by": "e2e.plan-author", "created_at": "2026-12-06T00:00:07+00:00",
                         "source_metrics_sha256": None, "replay_metrics_sha256": "b" * 64} if disposition_saved else None),
+                    "audit_packet_links": ([{
+                        "link_id": "fixture-audit-disposition-link", "packet_id": "fixture-reviewed-packet",
+                        "packet_sha256": "c" * 64, "payload_sha256": "d" * 64,
+                        "manifest_sha256": "e" * 64, "review_decision_id": "fixture-independent-review",
+                        "reviewer": "e2e.independent-reviewer", "review_decision_sha256": "f" * 64,
+                        "disposition_id": "fixture-disposition", "disposition_sha256": "1" * 64,
+                        "link_sha256": "2" * 64, "integrity_valid": True,
+                        "evidence_class": "deterministic_local_lab_simulation",
+                        "review_href": "/operations#lab-audit-packet-fixture-reviewed-packet",
+                    }] if disposition_saved else []),
                 },
                 {
                     "execution_id": "fixture-uncertain-replay", "lab_id": "fixture-lab",
@@ -761,6 +771,10 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
         history.get_by_role("button", name="Record final disposition").click()
     assert disposition_response.value.status == 201
     history.get_by_text("Final disposition · replay result accepted", exact=True).wait_for()
+    provenance = history.get_by_text("Verified audit packet provenance · integrity valid", exact=True)
+    provenance.wait_for()
+    provenance.click()
+    assert history.get_by_role("link", name="Inspect reviewed packet fixture-reviewed-packet in Operations").get_attribute("href") == "/operations#lab-audit-packet-fixture-reviewed-packet"
     page.unroute("**/api/v1/labs/fixture-uncertain-source/disposition", record_fixture_disposition)
     assert responses == 2
     expected_429 = f"429 {busy_response.value.url}"

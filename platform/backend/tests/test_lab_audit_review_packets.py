@@ -4,7 +4,7 @@ import json
 from app.config import settings
 from app.db.models import (LabAuditDispositionLinkRecord, LabAuditReviewDecisionRecord,
                            LabAuditReviewPacketRecord, LabDefinition, LabExecutionDispositionRecord,
-                           LabExecutionJobRecord)
+                           LabExecutionEvent, LabExecutionJobRecord)
 from app.services.lab_audit_verifier import canonical_json
 from app.services.reviewer_auth import authenticated_reviewer
 
@@ -71,6 +71,11 @@ def test_audit_packet_is_verified_tenant_scoped_and_requires_independent_append_
                 available_at=0, lease_expires_at=None, lease_token=None, updated_at=0,
                 last_error=None, last_failure_class=None, recovery_state="none", replay_of_execution_id=replay_of,
             ))
+            db.add(LabExecutionEvent(
+                id=f"event-{execution_id}", execution_id=execution_id, lab_id=lab.id,
+                tenant_id="alpha", created_by="author", created_at="2026-12-06T00:00:00+00:00",
+                status="completed", reason=None,
+            ))
         db.flush()
         db.add(LabExecutionDispositionRecord(
             id="audit-disposition", source_execution_id="audit-source", replay_execution_id="audit-replay",
@@ -119,6 +124,14 @@ def test_audit_packet_is_verified_tenant_scoped_and_requires_independent_append_
     assert linked_row["integrity_valid"] is True
     assert linked_row["packet_sha256"] == packet["archive_sha256"]
     assert linked_row["review_decision_id"] == reviewed.json()["latest_review"]["id"]
+    tenant_lab_runs = client.get("/api/v1/labs/runs", headers=independent)
+    assert tenant_lab_runs.status_code == 200
+    source_view = next(item for item in tenant_lab_runs.json() if item["execution_id"] == "audit-source")
+    audit_link = source_view["audit_packet_links"][0]
+    assert audit_link["packet_id"] == packet_id
+    assert audit_link["integrity_valid"] is True
+    assert audit_link["disposition_sha256"] == linked_row["disposition_sha256"]
+    assert client.get("/api/v1/labs/runs", headers=beta).json() == []
     assert len(client.post(link_path, headers=independent, json={}).json()["linked_dispositions"]) == 1
 
     with client.sessions() as db:

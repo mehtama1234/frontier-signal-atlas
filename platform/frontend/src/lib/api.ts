@@ -121,4 +121,11 @@ export type LabRun = {
     id: string; replay_execution_id: string; outcome: string; rationale: string;
     created_by: string; created_at: string; source_metrics_sha256: string | null; replay_metrics_sha256: string | null;
   } | null;
+  audit_packet_links?: Array<{
+    link_id: string; packet_id: string; packet_sha256: string; payload_sha256: string;
+    manifest_sha256: string; review_decision_id: string; reviewer: string;
+    review_decision_sha256: string; disposition_id: string; disposition_sha256: string;
+    link_sha256: string; integrity_valid: boolean; evidence_class: string;
+    review_href: string;
+  }>;
 };
