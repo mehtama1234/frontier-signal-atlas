@@ -1,6 +1,10 @@
 import pytest
 
-from app.compose_security import validate_backend_mounts
+from app.compose_security import (
+    EXPECTED_SERVICE_RESOURCES,
+    validate_backend_mounts,
+    validate_service_resources,
+)
 
 
 @pytest.fixture
@@ -52,3 +56,35 @@ def test_privileged_backend_is_rejected(compose_volumes, container_mounts):
     container_mounts["HostConfig"]["Privileged"] = True
     with pytest.raises(ValueError, match="privileged mode"):
         validate_backend_mounts(compose_volumes, container_mounts)
+
+
+@pytest.mark.parametrize("service_name", EXPECTED_SERVICE_RESOURCES)
+def test_service_resource_limits_must_be_active(service_name):
+    expected = EXPECTED_SERVICE_RESOURCES[service_name]
+    service = {
+        "cpus": expected["cpus"],
+        "mem_limit": expected["memory_bytes"],
+        "memswap_limit": expected["memory_bytes"],
+    }
+    container = {"HostConfig": {
+        "NanoCpus": int(expected["cpus"] * 1_000_000_000),
+        "Memory": expected["memory_bytes"],
+        "MemorySwap": expected["memory_bytes"],
+    }}
+    assert validate_service_resources(service_name, service, container)["status"] == "passed"
+
+
+def test_service_cpu_limit_must_be_enforced_by_docker():
+    expected = EXPECTED_SERVICE_RESOURCES["backend"]
+    service = {
+        "cpus": expected["cpus"],
+        "mem_limit": expected["memory_bytes"],
+        "memswap_limit": expected["memory_bytes"],
+    }
+    container = {"HostConfig": {
+        "NanoCpus": 0,
+        "Memory": expected["memory_bytes"],
+        "MemorySwap": expected["memory_bytes"],
+    }}
+    with pytest.raises(ValueError, match="CPU quota"):
+        validate_service_resources("backend", service, container)

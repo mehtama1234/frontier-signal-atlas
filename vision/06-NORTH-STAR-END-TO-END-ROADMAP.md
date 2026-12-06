@@ -390,3 +390,7 @@ The backend runtime now carries PostgreSQL 16 `pg_dump` and `pg_restore` with th
 ### Verify supported Compose backend mounts at runtime — Bend 105
 
 `platform/scripts/verify_compose_mounts.py` now compares the configured backend service mounts with the actual container, requires only read-only `/repos` and `/experiments` source binds, and rejects additional mounts and privileged mode. All five focused helper tests pass, as do `make -C platform validate` and `docker compose -f platform/docker-compose.yml config --quiet`. The hosted Compose smoke runs the verifier after API readiness, but live runtime confirmation is pending. See [Bend 105](105-NORTH-STAR-BEND-COMPOSE-RUNTIME-MOUNTS.md). This check applies to the supported Compose deployment and does not attest other runtime environments.
+
+### Enforce local Compose resource ceilings — Bend 106
+
+The local Compose stack now sets CPU, memory, and swap ceilings for PostgreSQL, Redis, backend, and frontend. `scripts/verify_compose_mounts.py` also checks Docker's live `NanoCpus`, `Memory`, and `MemorySwap` values against the local policy, so the smoke confirms cgroup constraints were applied and not merely declared. All ten focused tests pass, as do Compose config parsing and `make -C platform validate`; resolved per-service limits match the verifier policy. Hosted runtime confirmation is pending. See [Bend 106](106-NORTH-STAR-BEND-COMPOSE-RESOURCE-LIMITS.md). These caps are local development defaults; production capacity planning and host-level worker isolation remain open.

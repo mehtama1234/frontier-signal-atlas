@@ -1,6 +1,9 @@
 services:
   postgres:
     image: postgres:16
+    cpus: 1.0
+    mem_limit: 768m
+    memswap_limit: 768m
     environment:
       POSTGRES_USER: studio
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-studio}
@@ -15,6 +18,9 @@ services:
 
   redis:
     image: redis:7-alpine
+    cpus: 0.25
+    mem_limit: 128m
+    memswap_limit: 128m
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -24,6 +30,9 @@ services:
   backend:
     build:
       context: ./backend
+    cpus: 1.5
+    mem_limit: 1536m
+    memswap_limit: 1536m
     environment:
       DATABASE_URL: postgresql+psycopg://studio:${POSTGRES_PASSWORD:-studio}@postgres/signal_desk
       SIGNAL_DESK_BACKUP_KEY: ${SIGNAL_DESK_BACKUP_KEY:-}
@@ -70,6 +79,9 @@ services:
       context: ./frontend
       args:
         API_ORIGIN: http://backend:8000
+    cpus: 1.0
+    mem_limit: 768m
+    memswap_limit: 768m
     environment:
       API_ORIGIN: http://backend:8000
     ports:

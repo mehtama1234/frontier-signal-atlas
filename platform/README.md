@@ -35,7 +35,7 @@ From `platform`, run `make dev` (or `docker compose up --build`). The stack incl
 
 For a credential-free first-run setup, use `make init-local` before `make dev-docker`. It creates ignored `platform/.env` and `platform/.local-credentials` files with random credentials for two independent principals in one local-only tenant, plus a private backup-encryption key. Use those bearer tokens to sign in to the Studio. The command refuses to overwrite either file; move the existing files aside before rotating local credentials. Once the stack is running, `make verify-local-compose-auth` checks both principal tokens against the configured API and confirms invalid tokens are rejected. These credentials are not an identity provider and must not be reused for a shared or production deployment.
 
-After starting the stack, run `python3 scripts/verify_compose_mounts.py` from `platform` to compare the Compose backend's declared source mounts with the running container. It requires exactly the `/repos` and `/experiments` bind mounts, both read-only, and rejects extra runtime mounts or privileged mode. The hosted Compose smoke runs the same check; it validates this Compose deployment only.
+After starting the stack, run `python3 scripts/verify_compose_mounts.py` from `platform` to compare the Compose backend's declared source mounts and resource policy with running containers. It requires exactly the `/repos` and `/experiments` bind mounts, both read-only, rejects extra runtime mounts or privileged mode, and confirms Docker enforces CPU, memory, and swap caps for all four services. The hosted Compose smoke runs the same check; limits are local development defaults and do not establish production capacity.
 
 ### Encrypted database backups
 
