@@ -1,4 +1,6 @@
 import json
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 from uuid import uuid4
 
 import psycopg
@@ -9,7 +11,7 @@ from sqlalchemy import create_engine, text
 from app import main
 from app.db.backups import create_backup, restore_backup, verify_backup
 from app.db.migrations import upgrade_database
-from app.db.models import DepartmentRun, RepoSource, verified_agent_run_events
+from app.db.models import AgentRunEventRecord, DepartmentRun, RepoSource, verified_agent_run_events
 
 
 def _require_postgres():
@@ -82,6 +84,37 @@ def test_postgres_custom_dump_round_trip_preserves_revision_and_rows(tmp_path):
             restored.dispose()
     finally:
         _drop_database(restored_name)
+
+
+def test_concurrent_postgres_agent_event_appends_preserve_both_timelines():
+    _require_postgres()
+    upgrade_database(main.engine)
+    run_id = "concurrent-ledger-" + uuid4().hex
+    with main.Session.begin() as db:
+        db.add(DepartmentRun(
+            id=run_id, tenant_id="concurrent-ledger-tenant", created_by="test-operator",
+            name="Concurrent ledger fixture", blueprint_id="demo", status="queued",
+            events=[{"event_type": "created"}],
+        ))
+
+    barrier = Barrier(2)
+
+    def append(event_name):
+        with main.Session.begin() as db:
+            run = db.get(DepartmentRun, run_id)
+            run.events = [*run.events, {"event_type": event_name}]
+            barrier.wait(timeout=10)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(append, ["append-a", "append-b"]))
+
+    with main.Session() as db:
+        run = db.get(DepartmentRun, run_id)
+        events = verified_agent_run_events(db, run)
+        assert events[0] == {"event_type": "created"}
+        assert {event["event_type"] for event in events[1:]} == {"append-a", "append-b"}
+        rows = db.query(AgentRunEventRecord).filter_by(run_id=run_id).order_by(AgentRunEventRecord.sequence).all()
+        assert [row.sequence for row in rows] == [0, 1, 2]
 
 
 def test_postgres_restore_refuses_existing_database(tmp_path):
