@@ -198,8 +198,8 @@ def execute(path, max_wall_time_s: float = 5.0):
                             startup_stderr = (proc.stderr.read() or "").strip()
                             if startup_stderr:
                                 logger.warning(
-                                    "Bubblewrap lab worker failed before startup",
-                                    extra={"sandbox_stderr": startup_stderr[-500:]},
+                                    "Bubblewrap lab worker failed before startup: %s",
+                                    startup_stderr[-500:],
                                 )
                             raise HTTPException(503, "Isolated lab worker could not start")
                         remaining_s = max_wall_time_s - (monotonic() - started)
