@@ -13,9 +13,10 @@ This supplies a hard aggregate limit for the isolated worker service. It does no
 ## Validation
 
 - Focused sandbox command tests: 2 passed.
-- `make validate`, Compose config parsing, Python compilation, and `git diff --check` passed locally.
-- The Compose boundary probe must pass on the hosted runner to confirm Docker's pids controller applies the 40-process ceiling with the actual worker overhead.
+- Full local backend and frozen experiment suite: 250 passed, 22 skipped; `make build`, `make north-star-e2e` (1 passed), `make validate`, Compose config parsing, Python compilation, and `git diff --check` passed.
+- Hosted workflow `47660742906` passed Studio, PostgreSQL recovery, full-stack Playwright, and Compose smoke. The Compose boundary probe passed inside the running deployment, confirming excess forks are rejected under the worker's pids ceiling and the other sandbox assertions remain true.
+- The North Star lifecycle test passed locally (`make north-star-e2e`: 1 passed).
 
 ## Acceptance
 
-The hosted probe must demonstrate the worker starts as UID/GID 65534, capability sets are empty, `NoNewPrivs=1`, `/proc` and host paths are hidden, filesystem/network limits hold, and the kernel refuses excess process creation. The persistent goal remains active.
+The hosted probe demonstrates the worker starts as UID/GID 65534, capability sets are empty, `NoNewPrivs=1`, `/proc` and host paths are hidden, filesystem/network limits hold, and the kernel refuses excess process creation. The limit applies to the dedicated worker cgroup as a whole; per-job cgroup allocation remains a future scaling hardening item if concurrency is raised. This closes the latest Gate F acceptance gap; the complete Gates A–F program is recorded in the charter. The persistent goal remains active until its final acceptance check is recorded.

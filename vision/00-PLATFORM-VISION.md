@@ -4,7 +4,7 @@
 
 > **Persistent execution charter:** [Reach the Signal Atlas Platform End State](14-PERSISTENT-PLATFORM-END-STATE.md). This long-horizon program stays active across successive bends until the local-first closed loop and operator-ready software gates are complete; individual features and draft PRs are milestones, not the end state.
 
-> **Current implementation bend:** [Bend 107: Isolate Compose lab execution](107-NORTH-STAR-BEND-ISOLATED-LAB-WORKER.md) closes the local lab-runtime gap with a dedicated, credential-minimal worker and a real authenticated API smoke. The local container profile is not a production host-isolation claim; see its acceptance map and the roadmap for the remaining host-level security gate.
+> **Current implementation bend:** [Bend 146: Enforce the worker process ceiling](146-NORTH-STAR-BEND-ENFORCE-WORKER-PROCESS-CEILING.md) completes the hosted sandbox boundary probe with a kernel-enforced process ceiling on the dedicated lab worker. Studio, PostgreSQL recovery, Playwright, and Compose smoke pass on the draft PR. This validates the declared local Compose profile, not arbitrary production hosts or a per-job cgroup when worker concurrency is increased.
 
 > **Core Thesis:** The platform uses six recurring physical, information, feedback, sample-support, boundary, and incentive limits as a disciplined analysis framework. They help explain why a proposed system succeeds or fails; they are not asserted to exhaust every possible cause. The platform connects three cooperating North Star products through versioned evidence, mission, plan, experiment, and decision records.
 

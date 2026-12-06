@@ -16,4 +16,4 @@ The sandbox now sets `LD_LIBRARY_PATH` to `<python-prefix>/lib:/opt/postgres-cli
 
 ## Acceptance
 
-The loader issue is closed. Hosted verification exposed that `RLIMIT_NPROC=32` is not enforced for the user-namespace mapping; see [Bend 146](146-NORTH-STAR-BEND-ENFORCE-WORKER-PROCESS-CEILING.md). The persistent goal remains active.
+The loader issue is closed. Hosted run `47660742906` confirms Python loads and the worker boundary passes with Bend 146's kernel process ceiling; see [Bend 146](146-NORTH-STAR-BEND-ENFORCE-WORKER-PROCESS-CEILING.md). The persistent goal remains active.
