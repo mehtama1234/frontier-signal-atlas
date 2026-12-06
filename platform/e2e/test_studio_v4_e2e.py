@@ -574,7 +574,9 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
     ) as review_resp:
         page.get_by_role("button", name="Submit meaning review").click()
     assert review_resp.value.status == 200, f"Meaning Review returned {review_resp.value.status}"
-    meaning_review_id = review_resp.value.json()["id"]
+    meaning_review = review_resp.value.json()
+    meaning_review_id = meaning_review["id"]
+    meaning_review_theme_id = meaning_review["theme_id"]
     proposal_button = page.get_by_role("button", name="Prepare reviewed ledger PR")
     proposal_button.wait_for(state="visible")
     with page.expect_response(
@@ -677,7 +679,7 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
     source_run_link = created_observation_card.get_by_role("link", name="Inspect linked AgentOS run")
     assert source_run_link.get_attribute("href") == f"/agents?run={source_run_id}"
     review_link = created_observation_card.get_by_role("link", name="Inspect accepted Meaning Review")
-    assert review_link.get_attribute("href") == f"/atlas?theme={urllib.parse.quote(review_resp.value.json()['theme_id'], safe='')}"
+    assert review_link.get_attribute("href") == f"/atlas?theme={urllib.parse.quote(meaning_review_theme_id, safe='')}"
     assert created_observation_card.get_by_text(f"review {meaning_review_id}", exact=False).count() == 1
 
     # Reload and verify the candidate event persists without promoting its signal.
@@ -715,10 +717,10 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
     assert page.locator(f'[id="watchlist-observation-{observation_id}"]').count() == 1
     assert exact_observation.get_by_role("link", name="Inspect linked AgentOS run").get_attribute("href") == f"/agents?run={source_run_id}"
     observation_review_link = exact_observation.get_by_role("link", name="Inspect accepted Meaning Review")
-    assert observation_review_link.get_attribute("href") == f"/atlas?theme={urllib.parse.quote(review_resp.value.json()['theme_id'], safe='')}"
+    assert observation_review_link.get_attribute("href") == f"/atlas?theme={urllib.parse.quote(meaning_review_theme_id, safe='')}"
     observation_review_link.click()
     page.get_by_role("heading", name="Meaning Review").wait_for()
-    assert page.get_by_label("Review theme").input_value() == review_resp.value.json()["theme_id"]
+    assert page.get_by_label("Review theme").input_value() == meaning_review_theme_id
     page.goto(f"{FRONTEND_URL}/atlas?observation={observation_id}", wait_until="networkidle")
     exact_observation = page.locator(f'[id="watchlist-observation-{observation_id}"]')
     exact_observation.wait_for(state="visible")
