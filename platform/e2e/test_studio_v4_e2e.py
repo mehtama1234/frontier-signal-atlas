@@ -275,6 +275,7 @@ def seed_watchlist_fallback(db_path: Path) -> None:
 
 
 RESTORED_RUN_ID = "e2e-restored-agentos-run"
+RESTORED_LEGACY_RUN_ID = "e2e-restored-legacy-agentos-run"
 
 
 def seed_restored_agent_job(db_path: Path) -> None:
@@ -296,29 +297,32 @@ def seed_restored_agent_job(db_path: Path) -> None:
     ]
     try:
         with Session(engine) as db:
-            run = DepartmentRun(
-                id=RESTORED_RUN_ID, tenant_id="legacy", created_by="e2e.plan-author",
-                name="Restored AgentOS recovery fixture", blueprint_id="2027-watchlist-audit",
-                status="completed", events=events,
-            )
-            db.add(run)
-            db.flush()
-            db.add(AgentRunJobRecord(
-                run_id=RESTORED_RUN_ID, tenant_id="legacy", status="completed",
-                execution_context_json=context, context_sha256=_canonical_digest(context),
-                attempts=1, lease_expires_at=None, active_started_at=None,
-                active_wall_time_seconds=0.25, updated_at=time.time(), last_error=None,
-            ))
-            db.add_all([
-                WorkNodeRecord(
-                    id=f"{RESTORED_RUN_ID}:{step}", run_id=RESTORED_RUN_ID,
-                    tenant_id="legacy", step_order=index, role=step, reasoning_mode=mode,
-                    depends_on_json=[], gate_type=gate, gate_spec="{}", status="passed",
-                    retries=0, max_retries=1, output_json={"fixture": "restored"},
-                    gate_log="Completed by deterministic restore fixture.",
-                )
-                for index, (step, mode, gate) in enumerate(PLANS["2027-watchlist-audit"])
-            ])
+            for run_id, creator, name in (
+                (RESTORED_RUN_ID, "e2e.plan-author", "Restored AgentOS recovery fixture"),
+                (RESTORED_LEGACY_RUN_ID, None, "Restored legacy actor fixture"),
+            ):
+                db.add(DepartmentRun(
+                    id=run_id, tenant_id="legacy", created_by=creator,
+                    name=name, blueprint_id="2027-watchlist-audit",
+                    status="completed", events=list(events),
+                ))
+                db.flush()
+                db.add(AgentRunJobRecord(
+                    run_id=run_id, tenant_id="legacy", status="completed",
+                    execution_context_json=context, context_sha256=_canonical_digest(context),
+                    attempts=1, lease_expires_at=None, active_started_at=None,
+                    active_wall_time_seconds=0.25, updated_at=time.time(), last_error=None,
+                ))
+                db.add_all([
+                    WorkNodeRecord(
+                        id=f"{run_id}:{step}", run_id=run_id,
+                        tenant_id="legacy", step_order=index, role=step, reasoning_mode=mode,
+                        depends_on_json=[], gate_type=gate, gate_spec="{}", status="passed",
+                        retries=0, max_retries=1, output_json={"fixture": "restored"},
+                        gate_log="Completed by deterministic restore fixture.",
+                    )
+                    for index, (step, mode, gate) in enumerate(PLANS["2027-watchlist-audit"])
+                ])
             db.commit()
     finally:
         engine.dispose()
@@ -676,7 +680,11 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     restored_history.get_by_text("Attempt 1 claimed", exact=False).wait_for()
     restored_history.get_by_text("Attempt 1 completed", exact=False).wait_for()
     restored_history.get_by_text("Event history integrity · verified", exact=True).wait_for()
+    page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_LEGACY_RUN_ID}", wait_until="networkidle")
+    legacy_history = page.get_by_role("region", name="Durable AgentOS job history")
+    legacy_history.get_by_text("Run created by · unknown legacy actor", exact=True).wait_for(timeout=15000)
     print("   PASS: tenant-scoped AgentOS detail inspected a completed run restored from a fresh SQLite backup")
+    print("   PASS: restored run history preserves unknown legacy actor attribution without guessing")
     page.goto(f"{FRONTEND_URL}/agents", wait_until="networkidle")
     page.get_by_role("heading", name="Virtual departments").wait_for()
 
