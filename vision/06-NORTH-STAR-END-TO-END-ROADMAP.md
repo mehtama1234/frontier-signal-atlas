@@ -374,3 +374,7 @@ When `SIGNAL_DESK_BACKUP_KEY` is configured, the SQLite and PostgreSQL backup ad
 ### Rehearse local SQLite restore without touching the source — Bend 101
 
 `make -C platform restore-rehearsal` backs up the configured file-backed SQLite database, verifies it with the configured encryption key when present, restores into a separate private temporary directory, compares migration revision and all table row counts, and removes the temporary artifacts at exit. PostgreSQL URLs are rejected to avoid accidentally creating a second copy of a shared database. See [Bend 101](101-NORTH-STAR-BEND-LOCAL-RESTORE-REHEARSAL.md). The PostgreSQL restore suite passed against a disposable local PostgreSQL 16 database, but remote storage and production disaster recovery still require their own rehearsals.
+
+### Rotate encrypted backup keys with an overlap window — Bend 102
+
+`SIGNAL_DESK_BACKUP_KEYRING_JSON` holds a map of stable key IDs to 32-byte hexadecimal keys, and `SIGNAL_DESK_BACKUP_ACTIVE_KEY_ID` selects the key for new backup artifacts. Manifests now record the key ID; keyed verification and restore select the matching entry and fail if it is missing. Add a new key and make it active while retaining prior entries until all backups using them have expired. Artifacts from Bend 100 that have no key ID resolve to `default`, preserving compatibility with the legacy single-key setting. See [Bend 102](102-NORTH-STAR-BEND-VERSIONED-BACKUP-KEYRING.md). Key escrow and retention remain operator responsibilities.

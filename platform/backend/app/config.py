@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(extra="ignore")
     database_url: str = "sqlite:///./signal_desk.db"
     signal_desk_backup_key: str | None = None
+    signal_desk_backup_keyring_json: str | None = None
+    signal_desk_backup_active_key_id: str | None = None
     github_webhook_secret: str | None = None
     github_webhook_repository: str = "mehtama1234/frontier-signal-atlas"
     agentos_operator_token: str | None = None

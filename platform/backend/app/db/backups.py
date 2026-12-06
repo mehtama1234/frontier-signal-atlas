@@ -52,6 +52,51 @@ def _backup_key(value: str | bytes | None) -> bytes | None:
     return key
 
 
+def _configured_backup_keyring() -> tuple[dict[str, bytes], str | None]:
+    raw_keyring = settings.signal_desk_backup_keyring_json
+    legacy_key = settings.signal_desk_backup_key
+    if raw_keyring:
+        if legacy_key:
+            raise ValueError("Configure either SIGNAL_DESK_BACKUP_KEYRING_JSON or legacy SIGNAL_DESK_BACKUP_KEY, not both.")
+        try:
+            parsed = json.loads(raw_keyring)
+        except json.JSONDecodeError as exc:
+            raise ValueError("SIGNAL_DESK_BACKUP_KEYRING_JSON must be a JSON object of key IDs to 64-character hexadecimal keys.") from exc
+        if not isinstance(parsed, dict) or not parsed:
+            raise ValueError("SIGNAL_DESK_BACKUP_KEYRING_JSON must be a non-empty JSON object.")
+        keys = {}
+        for key_id, value in parsed.items():
+            if not isinstance(key_id, str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", key_id):
+                raise ValueError("Backup key IDs must be 1-64 ASCII letters, digits, dots, underscores, or hyphens.")
+            if not isinstance(value, str):
+                raise ValueError(f"Backup key {key_id!r} must be hexadecimal text.")
+            key = _backup_key(value)
+            if key is None:
+                raise ValueError(f"Backup key {key_id!r} must contain exactly 32 bytes.")
+            keys[key_id] = key
+        active_key_id = settings.signal_desk_backup_active_key_id
+        if active_key_id not in keys:
+            raise ValueError("SIGNAL_DESK_BACKUP_ACTIVE_KEY_ID must name a key in SIGNAL_DESK_BACKUP_KEYRING_JSON.")
+        return keys, active_key_id
+    key = _backup_key(legacy_key)
+    return ({"default": key}, "default") if key is not None else ({}, None)
+
+
+def _key_for_backup(encryption_key: str | bytes | None, key_id: str | None = None, *, creating: bool = False) -> tuple[bytes | None, str | None]:
+    if encryption_key is not None:
+        key = _backup_key(encryption_key)
+        return key, (key_id or "default") if key is not None else None
+    keys, active_key_id = _configured_backup_keyring()
+    if creating:
+        return keys.get(active_key_id), active_key_id
+    if not keys:
+        return None, None
+    selected_id = key_id or "default"
+    if selected_id not in keys:
+        raise ValueError(f"No configured backup key matches key ID {selected_id!r}.")
+    return keys[selected_id], selected_id
+
+
 def _encrypt_file(source: Path, destination: Path, key: bytes) -> None:
     nonce = os.urandom(12)
     encryptor = Cipher(algorithms.AES(key), modes.GCM(nonce)).encryptor()
@@ -258,9 +303,9 @@ def _inventory(path: Path) -> dict:
 
 def create_backup(database_url: str, output: Path, encryption_key: str | bytes | None = None) -> dict:
     """Create a consistent SQLite or PostgreSQL backup directory, without overwriting."""
-    key = _backup_key(settings.signal_desk_backup_key if encryption_key is None else encryption_key)
+    key, key_id = _key_for_backup(encryption_key, creating=True)
     if make_url(database_url).get_backend_name() == "postgresql":
-        return _create_postgres_backup(database_url, output, key)
+        return _create_postgres_backup(database_url, output, key, key_id)
     source = _sqlite_path(database_url)
     output = output.expanduser()
     if output.is_symlink():
@@ -301,6 +346,7 @@ def create_backup(database_url: str, output: Path, encryption_key: str | bytes |
                 "nonce_bytes": 12,
                 "tag_bytes": 16,
                 "database_sha256": database_digest,
+                "key_id": key_id,
             }
         manifest_path = staging / MANIFEST_FILENAME
         manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -326,7 +372,7 @@ def create_backup(database_url: str, output: Path, encryption_key: str | bytes |
         shutil.rmtree(staging, ignore_errors=True)
 
 
-def _create_postgres_backup(database_url: str, output: Path, key: bytes | None = None) -> dict:
+def _create_postgres_backup(database_url: str, output: Path, key: bytes | None = None, key_id: str | None = None) -> dict:
     output = output.expanduser()
     if output.is_symlink():
         raise ValueError("Backup output must not be a symlink.")
@@ -395,6 +441,7 @@ def _create_postgres_backup(database_url: str, output: Path, key: bytes | None =
                 "nonce_bytes": 12,
                 "tag_bytes": 16,
                 "database_sha256": database_digest,
+                "key_id": key_id,
             }
         manifest_path = staging / MANIFEST_FILENAME
         manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -443,7 +490,10 @@ def verify_backup(backup_dir: Path, encryption_key: str | bytes | None = None) -
         encryption = manifest.get("encryption")
         if not isinstance(encryption, dict) or encryption.get("algorithm") != ENCRYPTION_ALGORITHM or encryption.get("nonce_bytes") != 12 or encryption.get("tag_bytes") != 16 or not re.fullmatch(r"[0-9a-f]{64}", str(encryption.get("database_sha256", ""))):
             raise ValueError("Encrypted backup manifest is malformed.")
-        key = _backup_key(settings.signal_desk_backup_key if encryption_key is None else encryption_key)
+        key_id = encryption.get("key_id", "default")
+        if not isinstance(key_id, str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", key_id):
+            raise ValueError("Encrypted backup manifest key ID is malformed.")
+        key, _ = _key_for_backup(encryption_key, key_id)
         if key is not None:
             expected_plain_filename = POSTGRES_FILENAME if manifest.get("integrity_check") == "pg_restore_listed" else DATABASE_FILENAME
             with tempfile.TemporaryDirectory(prefix="signal-desk-backup-verify-") as temp_dir:
@@ -481,7 +531,7 @@ def restore_backup(backup_dir: Path, destination: Path | str, encryption_key: st
     manifest = verify_backup(backup_dir, encryption_key)
     backup_dir = backup_dir.expanduser().resolve()
     if manifest["format"] == ENCRYPTED_BACKUP_FORMAT:
-        encrypted_key = _backup_key(settings.signal_desk_backup_key if encryption_key is None else encryption_key)
+        encrypted_key, _ = _key_for_backup(encryption_key, manifest["encryption"].get("key_id", "default"))
         if encrypted_key is None:
             raise ValueError("SIGNAL_DESK_BACKUP_KEY is required to restore this encrypted backup.")
         plain_format = POSTGRES_FORMAT if manifest.get("integrity_check") == "pg_restore_listed" else BACKUP_FORMAT

@@ -11,6 +11,7 @@ Verified backup and restore existed, but artifacts contained raw database bytes.
 - Verification without a key checks the ciphertext size and digest. Verification with the key authenticates and decrypts into a private temporary directory, then checks the database inventory or PostgreSQL dump structure.
 - Restore requires the key, verifies the authenticated plaintext and inventory, and retains the existing no-overwrite destination rule. Failed authentication does not create a restore destination.
 - `make init-local` generates a private random key in the already ignored mode-0600 Compose `.env`; Compose forwards it to the backend. The key is never copied into the operator token handoff.
+- Bend 102 extends this single-key setting with a key-ID-based keyring and overlap rotation process; see [Bend 102](102-NORTH-STAR-BEND-VERSIONED-BACKUP-KEYRING.md).
 
 ## Validation
 

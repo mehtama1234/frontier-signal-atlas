@@ -12,6 +12,7 @@ from sqlalchemy import create_engine, inspect, select, text
 from sqlalchemy.orm import sessionmaker
 
 from app import main
+from app.config import settings
 from app.db.backups import create_backup, rehearse_sqlite_restore, restore_backup, verify_backup
 from app.routers.decisions import DecisionRun
 from app.routers.outcomes import OutcomeRecord, unresolved_reopening_ids
@@ -142,8 +143,10 @@ def test_backup_cli_uses_configured_key_for_create_verify_and_restore(client, tm
     environment.update({
         "PYTHONPATH": str(Path(__file__).resolve().parents[1]),
         "DATABASE_URL": "sqlite:///" + str(source),
-        "SIGNAL_DESK_BACKUP_KEY": key,
+        "SIGNAL_DESK_BACKUP_KEYRING_JSON": json.dumps({"cli-v1": key}),
+        "SIGNAL_DESK_BACKUP_ACTIVE_KEY_ID": "cli-v1",
     })
+    environment.pop("SIGNAL_DESK_BACKUP_KEY", None)
     for args in (
         ["create", "--output", str(backup)],
         ["verify", str(backup)],
@@ -174,3 +177,44 @@ def test_restore_rehearsal_is_sqlite_only_and_reports_verified_inventory(client)
     assert hashlib.sha256(source.read_bytes()).hexdigest() == source_digest
     with pytest.raises(ValueError, match="file-backed SQLite"):
         rehearse_sqlite_restore("postgresql://localhost/example")
+
+
+def test_backup_key_rotation_keeps_old_backups_restorable(client, tmp_path, monkeypatch):
+    source = Path(main.engine.url.database)
+    database_url = "sqlite:///" + str(source)
+    old_key, new_key = secrets.token_hex(32), secrets.token_hex(32)
+    monkeypatch.setattr(settings, "signal_desk_backup_key", None)
+    monkeypatch.setattr(settings, "signal_desk_backup_keyring_json", None)
+    monkeypatch.setattr(settings, "signal_desk_backup_key", old_key)
+    monkeypatch.setattr(settings, "signal_desk_backup_active_key_id", None)
+    legacy_backup = tmp_path / "legacy-backup"
+    legacy_manifest = create_backup(database_url, legacy_backup)
+    legacy_manifest["encryption"].pop("key_id")  # Shape emitted before key IDs were added.
+    (legacy_backup / "manifest.json").write_text(json.dumps(legacy_manifest), encoding="utf-8")
+
+    monkeypatch.setattr(settings, "signal_desk_backup_key", None)
+    monkeypatch.setattr(settings, "signal_desk_backup_keyring_json", json.dumps({"default": old_key, "backup-v1": old_key}))
+    monkeypatch.setattr(settings, "signal_desk_backup_active_key_id", "backup-v1")
+    old_backup = tmp_path / "backup-v1"
+    old_manifest = create_backup(database_url, old_backup)
+    assert old_manifest["encryption"]["key_id"] == "backup-v1"
+
+    monkeypatch.setattr(settings, "signal_desk_backup_keyring_json", json.dumps({"default": old_key, "backup-v1": old_key, "backup-v2": new_key}))
+    monkeypatch.setattr(settings, "signal_desk_backup_active_key_id", "backup-v2")
+    new_backup = tmp_path / "backup-v2"
+    new_manifest = create_backup(database_url, new_backup)
+    assert new_manifest["encryption"]["key_id"] == "backup-v2"
+    monkeypatch.setattr(settings, "signal_desk_backup_keyring_json", json.dumps({"backup-v1": old_key, "backup-v2": new_key}))
+    with pytest.raises(ValueError, match="No configured backup key"):
+        verify_backup(legacy_backup)
+    monkeypatch.setattr(settings, "signal_desk_backup_keyring_json", json.dumps({"default": old_key, "backup-v1": old_key, "backup-v2": new_key}))
+    assert verify_backup(legacy_backup) == legacy_manifest
+    assert verify_backup(old_backup) == old_manifest
+    assert verify_backup(new_backup) == new_manifest
+
+    old_restored = tmp_path / "restored-v1.db"
+    new_restored = tmp_path / "restored-v2.db"
+    legacy_restored = tmp_path / "restored-legacy.db"
+    assert restore_backup(legacy_backup, legacy_restored)["alembic_revision"] == legacy_manifest["alembic_revision"]
+    assert restore_backup(old_backup, old_restored)["alembic_revision"] == old_manifest["alembic_revision"]
+    assert restore_backup(new_backup, new_restored)["alembic_revision"] == new_manifest["alembic_revision"]
