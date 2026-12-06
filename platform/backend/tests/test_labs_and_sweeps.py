@@ -816,6 +816,8 @@ def test_lab_worker_requests_uid_capabilities_and_logs_pre_drop_state(tmp_path, 
     assert command[command.index("--cap-add") + 3] == "CAP_SETGID"
     assert "/usr/bin/setpriv" in command
     assert "Sandbox pre-drop credentials" in command[command.index("-c") + 1]
+    assert "UidMap" in command[command.index("-c") + 1]
+    assert "GidMap" in command[command.index("-c") + 1]
 
 
 def test_lab_worker_reports_unavailable_sandbox_namespaces(tmp_path, monkeypatch, caplog):

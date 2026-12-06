@@ -8,6 +8,6 @@ The direct sandbox command now begins with a tiny trusted Python launcher that r
 
 - The focused command regression passes (1 passed) and asserts the diagnostic launcher is present with explicit `CAP_SETUID`/`CAP_SETGID` options.
 - The full local platform suite passes (249 passed, 23 skipped); `make validate`, Compose config parsing, Python compilation, and whitespace checks pass.
-- Hosted workflow `47649176336` passed Studio and PostgreSQL recovery but failed the worker boundary. The next fresh Compose run must capture the pre-drop UID and capability masks before any further policy change.
+- Hosted workflow `47649176336` passed Studio and PostgreSQL recovery but failed the worker boundary. Follow-up workflow `47650314855` confirmed the launcher is UID 0 with `CAP_SETUID` and `CAP_SETGID` present in effective and bounding masks, yet `setresuid(65534)` still fails. Bend 136 adds UID/GID map rows to the bounded log to distinguish an unmapped target from another transition constraint.
 
 The persistent platform goal remains active. This is observability progress, not sandbox completion.

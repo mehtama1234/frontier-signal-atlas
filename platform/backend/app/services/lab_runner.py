@@ -31,6 +31,8 @@ _SANDBOX_LAUNCHER = """
 import os, sys
 status = open("/proc/self/status").read().splitlines()
 fields = {line.split(":", 1)[0]: line.split(":", 1)[1].strip() for line in status if line.startswith(("Uid:", "Gid:", "CapEff:", "CapPrm:", "CapBnd:", "NoNewPrivs:"))}
+fields["UidMap"] = open("/proc/self/uid_map").read().strip().replace("\n", "|")
+fields["GidMap"] = open("/proc/self/gid_map").read().strip().replace("\n", "|")
 print("Sandbox pre-drop credentials: " + "; ".join(f"{key}={value}" for key, value in fields.items()), file=sys.stderr, flush=True)
 os.execv(sys.argv[1], sys.argv[1:])
 """
