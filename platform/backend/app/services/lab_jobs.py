@@ -27,6 +27,13 @@ logger = logging.getLogger("signal_desk.lab_jobs")
 MAX_QUEUE_PER_TENANT = 8
 MAX_QUEUE_GLOBAL = 64
 MAX_ATTEMPTS = 3
+UNKNOWN_OUTCOME_CLASSES = frozenset({
+    "worker_response_lost", "worker_error_response", "invalid_success_response",
+    "backend_lost_during_execution", "backend_execution_error",
+})
+RECOVERY_FAILURE_CLASSES = UNKNOWN_OUTCOME_CLASSES | frozenset({
+    "connection_failed", "worker_busy", "sandbox_timed_out", "lab_verification_failed",
+})
 LEASE_SECONDS = 20
 LEASE_HEARTBEAT_SECONDS = 5
 POLL_SECONDS = 0.5
@@ -138,7 +145,12 @@ def _claim_one(session_factory):
             job.lease_expires_at = None
             job.lease_token = None
             job.updated_at = now
-            job.last_error = "Worker lease expired after the maximum recovery attempts"
+            job.last_failure_class = "backend_lost_during_execution"
+            job.recovery_state = "terminal_outcome_unknown"
+            job.last_error = (
+                f"No result was recorded after {MAX_ATTEMPTS} attempts. The sandbox may have completed "
+                "before its worker lease expired; automatic replay stopped at the attempt limit."
+            )
             queue_state.updated_at = now
             append_event(db, job, "failed", job.last_error)
             db.commit()
@@ -150,9 +162,20 @@ def _claim_one(session_factory):
         job.lease_token = token
         job.lease_expires_at = now + LEASE_SECONDS
         job.updated_at = now
+        if reclaimed:
+            job.last_failure_class = "backend_lost_during_execution"
+            job.recovery_state = "retrying_outcome_unknown"
+            job.last_error = (
+                "The prior attempt lost its lease without recording a result. The sandbox may have completed; "
+                "this deterministic, read-only lab is being replayed at least once."
+            )
         queue_state.last_served_tenant_id = job.tenant_id
         queue_state.updated_at = now
-        append_event(db, job, "running", "Recovered an expired worker lease" if reclaimed else None)
+        append_event(
+            db, job, "running",
+            "Recovered an expired worker lease; the previous execution outcome is unknown and this lab is being replayed at least once."
+            if reclaimed else None,
+        )
         payload = {"id": job.id, "lab_id": job.lab_id, "tenant_id": job.tenant_id,
                    "created_by": job.created_by, "attempts": job.attempts, "lease_token": token}
         db.commit()
@@ -244,7 +267,11 @@ def _lease_heartbeat(session_factory, claim: dict, stop: threading.Event) -> Non
             logger.exception("Lab execution lease renewal failed", extra={"execution_id": claim["id"]})
 
 
-def _finish(session_factory, claim: dict, *, status: str, result=None, reason=None, retry_after: float | None = None) -> bool:
+def _finish(
+    session_factory, claim: dict, *, status: str, result=None, reason=None,
+    retry_after: float | None = None, failure_class: str | None = None,
+    recovery_state: str | None = None,
+) -> bool:
     now = time.time()
     with session_factory() as db:
         db.scalar(
@@ -262,6 +289,8 @@ def _finish(session_factory, claim: dict, *, status: str, result=None, reason=No
             job.lease_token = None
             job.updated_at = now
             job.last_error = reason
+            job.last_failure_class = failure_class
+            job.recovery_state = recovery_state or "retry_scheduled"
             append_event(db, job, "queued", reason)
             db.commit()
             return True
@@ -270,6 +299,12 @@ def _finish(session_factory, claim: dict, *, status: str, result=None, reason=No
         job.lease_expires_at = None
         job.lease_token = None
         job.last_error = reason
+        if failure_class is not None:
+            job.last_failure_class = failure_class
+        if status == "completed":
+            job.recovery_state = "resolved_after_retry" if job.recovery_state != "none" else "none"
+        else:
+            job.recovery_state = recovery_state or "terminal_failure"
         if status == "completed" and result is not None:
             db.add(LabExecutionRecord(
                 id=job.id, lab_id=job.lab_id, tenant_id=job.tenant_id,
@@ -312,17 +347,66 @@ def process_one_lab_job(session_factory) -> bool:
         _finish(session_factory, claim, status="completed", result=result)
     except HTTPException as exc:
         if exc.status_code == 429:
-            delay = float((exc.headers or {}).get("Retry-After", "1"))
-            _finish(session_factory, claim, status="rejected", reason="Lab worker is busy; retry scheduled", retry_after=delay)
-        elif exc.status_code == 503 and claim["attempts"] < MAX_ATTEMPTS:
-            _finish(session_factory, claim, status="failed", reason="Lab worker is unavailable; retry scheduled", retry_after=2 ** (claim["attempts"] - 1))
+            if claim["attempts"] < MAX_ATTEMPTS:
+                try:
+                    delay = float((exc.headers or {}).get("Retry-After", "1"))
+                except (TypeError, ValueError):
+                    delay = 1.0
+                _finish(
+                    session_factory, claim, status="rejected", reason="Sandbox worker was busy; this attempt is queued for a later retry.",
+                    retry_after=delay, failure_class="worker_busy", recovery_state="retry_scheduled",
+                )
+            else:
+                _finish(
+                    session_factory, claim, status="rejected",
+                    reason=f"Automatic retry stopped after {MAX_ATTEMPTS} attempts because the sandbox worker stayed busy.",
+                    failure_class="worker_busy", recovery_state="terminal_worker_busy",
+                )
+        elif exc.status_code == 503:
+            failure_class = (exc.headers or {}).get("X-Lab-Recovery-Class", "worker_error_response")
+            if failure_class not in RECOVERY_FAILURE_CLASSES:
+                failure_class = "worker_error_response"
+            outcome_unknown = failure_class in UNKNOWN_OUTCOME_CLASSES
+            if claim["attempts"] < MAX_ATTEMPTS:
+                reason = (
+                    "Worker response was lost; the previous sandbox may have completed. A bounded at-least-once retry is scheduled."
+                    if outcome_unknown
+                    else "Worker connection failed before execution was confirmed; a bounded retry is scheduled."
+                )
+                _finish(
+                    session_factory, claim, status="failed", reason=reason,
+                    retry_after=2 ** (claim["attempts"] - 1), failure_class=failure_class,
+                    recovery_state="retry_scheduled_outcome_unknown" if outcome_unknown else "retry_scheduled",
+                )
+            else:
+                reason = (
+                    f"Automatic retry stopped after {MAX_ATTEMPTS} attempts. The previous sandbox outcome is unknown; "
+                    "inspect its history before submitting a new job."
+                    if outcome_unknown
+                    else f"Automatic retry stopped after {MAX_ATTEMPTS} attempts because the worker could not be reached."
+                )
+                _finish(
+                    session_factory, claim, status="failed", reason=reason,
+                    failure_class=failure_class,
+                    recovery_state="terminal_outcome_unknown" if outcome_unknown else "terminal_worker_unavailable",
+                )
         elif exc.status_code == 504:
-            _finish(session_factory, claim, status="timed_out", reason="Lab execution exceeded its time budget")
+            _finish(
+                session_factory, claim, status="timed_out", reason="Sandbox execution exceeded its bounded time budget.",
+                failure_class="sandbox_timed_out", recovery_state="terminal_timed_out",
+            )
         else:
-            _finish(session_factory, claim, status="failed", reason="Lab execution failed verification or source checks")
+            _finish(
+                session_factory, claim, status="failed", reason="Lab execution failed verification or source checks.",
+                failure_class="lab_verification_failed", recovery_state="terminal_failure",
+            )
     except Exception:
         logger.exception("Lab execution job failed", extra={"execution_id": claim["id"]})
-        _finish(session_factory, claim, status="failed", reason="Lab worker execution failed")
+        _finish(
+            session_factory, claim, status="failed",
+            reason="Backend execution ended unexpectedly; the sandbox outcome may be unknown. Inspect attempt history before retrying.",
+            failure_class="backend_execution_error", recovery_state="terminal_outcome_unknown",
+        )
     finally:
         heartbeat_stop.set()
         heartbeat.join(timeout=max(1.0, LEASE_HEARTBEAT_SECONDS + 1.0))

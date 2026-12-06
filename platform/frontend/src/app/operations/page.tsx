@@ -53,6 +53,10 @@ type Summary = {
       drain_requested_by: string | null;
       drained: boolean;
       active_slots: { execution_id: string; lab_id: string; attempt: number; lease_expires_at: string; lease_seconds_remaining: number }[];
+      recovery_items: {
+        execution_id: string; lab_id: string; attempts: number; failure_class: string | null;
+        decision: string; reason: string | null; available_in_seconds: number | null;
+      }[];
       oldest_queued_age_seconds: number;
       oldest_queued: {
         execution_id: string;
@@ -332,6 +336,19 @@ export default function Operations() {
                   Slot · <Link href="/labs">{slot.lab_id}</Link> · attempt {slot.attempt} · lease {slot.lease_seconds_remaining}s remaining
                 </li>
               ))}</ul>
+            ) : null}
+            {data.lab_worker.queue.recovery_items.length > 0 ? (
+              <section aria-label="Lab RPC recovery decisions">
+                <h3>Lab retry and recovery decisions</h3>
+                <ul>{data.lab_worker.queue.recovery_items.map((item) => (
+                  <li key={item.execution_id}>
+                    <Link href="/labs">{item.lab_id}</Link> · attempt {item.attempts} · {item.decision.replaceAll("_", " ")}
+                    {item.failure_class ? ` · ${item.failure_class.replaceAll("_", " ")}` : ""}
+                    {item.available_in_seconds != null ? ` · retry in ${item.available_in_seconds}s` : ""}
+                    {item.reason ? <div className="muted">{item.reason}</div> : null}
+                  </li>
+                ))}</ul>
+              </section>
             ) : null}
             {data.lab_worker.status === "not_configured" ? (
               <p className="muted">No dedicated worker is configured. The backend leases up to {data.lab_worker.queue.execution_limit} lab job(s) at once; sandbox isolation and worker health depend on the deployment.</p>

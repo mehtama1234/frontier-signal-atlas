@@ -61,6 +61,36 @@ def test_live_lab(client, monkeypatch):
     assert client.post("/api/v1/labs/no/missing/run").status_code == 404
 
 
+@pytest.mark.parametrize(
+    "transport_error,expected_class,expected_phrase",
+    [
+        ("connect", "connection_failed", "before execution was confirmed"),
+        ("read", "worker_response_lost", "outcome is unknown"),
+    ],
+)
+def test_lab_runner_classifies_worker_connection_and_lost_response(monkeypatch, tmp_path, transport_error, expected_class, expected_phrase):
+    import httpx
+    from fastapi import HTTPException
+    from app.config import settings
+    from app.services import lab_runner
+
+    monkeypatch.setattr(settings, "lab_worker_url", "http://worker.invalid")
+    monkeypatch.setattr(settings, "lab_worker_token", "worker-test-token")
+    source = tmp_path / "lab.py"
+    source.write_text("pass\n")
+    exception = httpx.ConnectError("fixture") if transport_error == "connect" else httpx.ReadTimeout("fixture")
+
+    def fail_rpc(*_args, **_kwargs):
+        raise exception
+
+    monkeypatch.setattr(lab_runner.httpx, "post", fail_rpc)
+    with pytest.raises(HTTPException) as captured:
+        lab_runner.execute(source)
+    assert captured.value.status_code == 503
+    assert captured.value.headers["X-Lab-Recovery-Class"] == expected_class
+    assert expected_phrase in captured.value.detail
+
+
 def test_lab_execution_results_are_private_to_authenticated_tenant(client, monkeypatch):
     from app.config import settings
     from app.services import reviewer_auth
@@ -136,7 +166,7 @@ def test_lab_worker_rejection_is_persisted_as_tenant_private_event(client, monke
     rejected_attempt = own[0]
     assert rejected_attempt["execution_id"] == execution_id
     assert rejected_attempt["status"] in {"queued", "rejected"}
-    assert "worker is busy" in (rejected_attempt["reason"] or "").lower()
+    assert "worker was busy" in (rejected_attempt["reason"] or "").lower()
     assert [event["status"] for event in rejected_attempt["events"][:3]] == ["queued", "running", "queued"]
     assert not other
     rejected_id = accepted.json()["execution_id"]
@@ -196,11 +226,14 @@ def test_lab_queue_reclaims_expired_lease_after_worker_restart(client, monkeypat
     attempt = next(item for item in history if item["execution_id"] == "expired-lab-lease")
     assert attempt["status"] == "completed"
     assert [event["status"] for event in attempt["events"]] == ["running", "running", "completed"]
-    assert attempt["events"][1]["reason"] == "Recovered an expired worker lease"
+    assert "previous execution outcome is unknown" in attempt["events"][1]["reason"]
+    assert "replayed at least once" in attempt["events"][1]["reason"]
     with client.sessions() as db:
         job = db.get(LabExecutionJobRecord, "expired-lab-lease")
         assert job.status == "completed"
         assert job.attempts == 2
+        assert job.last_failure_class == "backend_lost_during_execution"
+        assert job.recovery_state == "resolved_after_retry"
 
 
 def test_lab_queue_rejects_new_work_at_tenant_capacity(client):
@@ -555,6 +588,98 @@ def test_lab_worker_shutdown_drain_finishes_active_job_without_claiming_next(tmp
             assert state.drain_requested_by == "manual-operator"
     finally:
         release.set()
+        engine.dispose()
+
+
+def test_lab_queue_persists_rpc_outcome_uncertainty_and_attempt_limit(tmp_path, seeded_db, monkeypatch):
+    from datetime import datetime, timezone
+    from fastapi import HTTPException
+    from app.config import settings
+    from app.db.models import LabDefinition, LabExecutionEvent, LabExecutionJobRecord
+    from app.db.migrations import upgrade_database
+    from app.services import lab_jobs
+    from sqlalchemy import create_engine, select
+    from sqlalchemy.orm import sessionmaker
+
+    database_path = tmp_path / "rpc-recovery.db"
+    shutil.copyfile(seeded_db, database_path)
+    engine = create_engine(f"sqlite:///{database_path}", connect_args={"check_same_thread": False})
+    upgrade_database(engine)
+    maker = sessionmaker(engine, expire_on_commit=False)
+    monkeypatch.setattr(settings, "lab_execution_concurrency_limit", 1)
+    monkeypatch.setattr(lab_jobs, "MAX_ATTEMPTS", 2)
+    calls = 0
+
+    def lose_then_complete(_source):
+        nonlocal calls
+        calls += 1
+        if calls <= 3:
+            raise HTTPException(
+                503, "Lab worker response was lost; execution outcome is unknown",
+                headers={"X-Lab-Recovery-Class": "worker_response_lost"},
+            )
+        return {"metrics": {"recovered": True}}
+
+    monkeypatch.setattr(lab_jobs, "execute", lose_then_complete)
+    try:
+        with maker() as db:
+            lab = db.scalar(select(LabDefinition).where(LabDefinition.repo_id == "frontier-signal-atlas"))
+            now = time.time()
+            for job_id, tenant in (("a-terminal-unknown", "a-terminal"), ("z-resolved-unknown", "z-resolved")):
+                created = datetime.now(timezone.utc).isoformat()
+                db.add(LabExecutionJobRecord(
+                    id=job_id, lab_id=lab.id, tenant_id=tenant, created_by="rpc-recovery-test",
+                    created_at=created, status="queued", attempts=0,
+                    available_at=now - 1 if job_id == "a-terminal-unknown" else now + 3600,
+                    lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+                ))
+                db.add(LabExecutionEvent(
+                    id=f"{job_id}-queued", execution_id=job_id, lab_id=lab.id, tenant_id=tenant,
+                    created_by="rpc-recovery-test", created_at=created, status="queued", reason=None,
+                ))
+            db.commit()
+
+        assert lab_jobs.process_one_lab_job(maker)
+        with maker() as db:
+            terminal = db.get(LabExecutionJobRecord, "a-terminal-unknown")
+            assert terminal.status == "queued"
+            assert terminal.last_failure_class == "worker_response_lost"
+            assert terminal.recovery_state == "retry_scheduled_outcome_unknown"
+            assert "previous sandbox may have completed" in terminal.last_error
+            terminal.available_at = time.time() - 1
+            db.commit()
+
+        assert lab_jobs.process_one_lab_job(maker)
+        with maker() as db:
+            terminal = db.get(LabExecutionJobRecord, "a-terminal-unknown")
+            assert terminal.status == "failed"
+            assert terminal.attempts == 2
+            assert terminal.recovery_state == "terminal_outcome_unknown"
+            assert "stopped after 2 attempts" in terminal.last_error
+            assert "inspect its history" in terminal.last_error
+            db.get(LabExecutionJobRecord, "z-resolved-unknown").available_at = time.time() - 1
+            db.commit()
+
+        assert lab_jobs.process_one_lab_job(maker)
+        with maker() as db:
+            resolved = db.get(LabExecutionJobRecord, "z-resolved-unknown")
+            assert resolved.status == "queued"
+            assert resolved.recovery_state == "retry_scheduled_outcome_unknown"
+            resolved.available_at = time.time() - 1
+            db.commit()
+
+        assert lab_jobs.process_one_lab_job(maker)
+        with maker() as db:
+            resolved = db.get(LabExecutionJobRecord, "z-resolved-unknown")
+            assert resolved.status == "completed"
+            assert resolved.recovery_state == "resolved_after_retry"
+            assert resolved.last_failure_class == "worker_response_lost"
+            events = list(db.scalars(
+                select(LabExecutionEvent).where(LabExecutionEvent.execution_id == "z-resolved-unknown")
+                .order_by(LabExecutionEvent.created_at, LabExecutionEvent.id)
+            ))
+            assert any("previous sandbox may have completed" in (event.reason or "") for event in events)
+    finally:
         engine.dispose()
 
 

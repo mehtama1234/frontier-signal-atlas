@@ -1259,6 +1259,15 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
             "latest_event_sha256": "a" * 64,
         }]
         payload["agent_jobs"]["expired_lease_recovery_queue_truncated"] = False
+        payload["lab_worker"]["queue"]["recovery_items"] = [{
+            "execution_id": "e2e-lab-response-lost",
+            "lab_id": "frontier-signal-atlas:lab01_verifiable_reasoning_flywheels",
+            "attempts": 2,
+            "failure_class": "worker_response_lost",
+            "decision": "retry_scheduled_outcome_unknown",
+            "reason": "Worker response was lost; the previous sandbox may have completed. A bounded at-least-once retry is scheduled.",
+            "available_in_seconds": 1.5,
+        }]
         route.fulfill(response=response, body=json.dumps(payload))
 
     page.route("**/api/v1/operations/summary*", inject_recovery_queue)
@@ -1268,6 +1277,9 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_role("heading", name="AgentOS work queue").wait_for()
     lab_worker = page.get_by_role("region", name="Lab worker operations")
     lab_worker.get_by_text("Worker · not configured", exact=True).wait_for()
+    recovery_decisions = lab_worker.get_by_role("region", name="Lab RPC recovery decisions")
+    recovery_decisions.get_by_text("Worker response was lost", exact=False).wait_for()
+    recovery_decisions.get_by_text("previous sandbox may have completed", exact=False).wait_for()
     lab_recovery_link = lab_worker.get_by_role("link", name="Inspect history and retry a lab")
     assert lab_recovery_link.get_attribute("href") == "/labs"
     recovery = page.get_by_role("region", name="Expired AgentOS lease recovery queue")

@@ -120,7 +120,7 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
         select(LabExecutionJobRecord)
         .where(
             LabExecutionJobRecord.tenant_id == tenant_id,
-            LabExecutionJobRecord.status.in_(["queued", "running"]),
+            LabExecutionJobRecord.status.in_(["queued", "running", "completed", "failed", "rejected", "timed_out"]),
         )
     ))
     valid_running_leases = {
@@ -153,6 +153,35 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
         LabExecutionJobRecord.status == "running",
         LabExecutionJobRecord.lease_expires_at > now.timestamp(),
     )) or 0
+    recovery_items = [
+        {
+            "execution_id": job.id,
+            "lab_id": job.lab_id,
+            "attempts": job.attempts,
+            "failure_class": job.last_failure_class or (
+                "backend_lost_during_execution"
+                if job.status == "running" and (job.lease_expires_at or 0) <= now.timestamp() else None
+            ),
+            "decision": (
+                "lease_expired_pending_reclaim"
+                if job.recovery_state in {None, "none"} and job.status == "running"
+                and (job.lease_expires_at or 0) <= now.timestamp()
+                else job.recovery_state
+            ),
+            "reason": job.last_error or (
+                "The lease expired before a result was recorded; the sandbox may have completed. A new attempt will be token-fenced."
+                if job.recovery_state in {None, "none"} and job.status == "running"
+                and (job.lease_expires_at or 0) <= now.timestamp()
+                else "A retry completed successfully; inspect attempt history for the earlier ambiguous worker response."
+                if job.recovery_state == "resolved_after_retry" else None
+            ),
+            "available_in_seconds": round(max(0.0, job.available_at - now.timestamp()), 2)
+                if job.status == "queued" else None,
+        }
+        for job in sorted(queue_jobs, key=lambda item: (item.updated_at, item.id), reverse=True)
+        if job.recovery_state not in {None, "none"}
+        or (job.status == "running" and (job.lease_expires_at or 0) <= now.timestamp())
+    ][:10]
     oldest_job = queued_jobs[0] if queued_jobs else None
     oldest_queued = None
     oldest_queued_age = 0.0
@@ -196,6 +225,7 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
                 for job in sorted(queue_jobs, key=lambda item: (item.updated_at, item.id))
                 if job.status == "running" and job.lease_expires_at is not None and job.lease_expires_at > now.timestamp()
             ],
+            "recovery_items": recovery_items,
             "oldest_queued_age_seconds": round(oldest_queued_age, 3),
             "oldest_queued": oldest_queued,
             "dispatch_policy": "round_robin_tenant_fifo",

@@ -319,14 +319,24 @@ def test_operations_lab_queue_drain_is_durable_scoped_and_resumable(client, monk
         now = time.time()
         for job_id, tenant, status in (
             ("drain-alpha-active", "alpha", "running"),
+            ("drain-alpha-expired", "alpha", "running"),
             ("drain-alpha-queued", "alpha", "queued"),
+            ("drain-alpha-resolved", "alpha", "completed"),
             ("drain-beta-active-private", "beta", "running"),
         ):
             db.add(LabExecutionJobRecord(
                 id=job_id, lab_id=lab.id, tenant_id=tenant, created_by=f"{tenant}.operator",
-                created_at=datetime.now(timezone.utc).isoformat(), status=status, attempts=1 if status == "running" else 0,
-                available_at=now, lease_expires_at=now + 60 if status == "running" else None,
+                created_at=datetime.now(timezone.utc).isoformat(), status=status,
+                attempts=2 if job_id == "drain-alpha-resolved" else (1 if status == "running" else 0),
+                available_at=now,
+                lease_expires_at=(now - 60 if job_id == "drain-alpha-expired" else now + 60)
+                    if status == "running" else None,
                 lease_token="active-token" if status == "running" else None, updated_at=now, last_error=None,
+                last_failure_class="worker_response_lost" if job_id in {"drain-alpha-queued", "drain-alpha-resolved"} else None,
+                recovery_state=(
+                    "retry_scheduled_outcome_unknown" if job_id == "drain-alpha-queued"
+                    else "resolved_after_retry" if job_id == "drain-alpha-resolved" else "none"
+                ),
             ))
         db.commit()
 
@@ -343,6 +353,11 @@ def test_operations_lab_queue_drain_is_durable_scoped_and_resumable(client, monk
     assert queue["drain_mode"] == "draining"
     assert queue["drained"] is False
     assert [slot["execution_id"] for slot in queue["active_slots"]] == ["drain-alpha-active"]
+    recovery_by_id = {item["execution_id"]: item for item in queue["recovery_items"]}
+    assert recovery_by_id["drain-alpha-expired"]["decision"] == "lease_expired_pending_reclaim"
+    assert recovery_by_id["drain-alpha-queued"]["decision"] == "retry_scheduled_outcome_unknown"
+    assert recovery_by_id["drain-alpha-resolved"]["decision"] == "resolved_after_retry"
+    assert "completed successfully" in recovery_by_id["drain-alpha-resolved"]["reason"]
     assert "drain-beta-active-private" not in json.dumps(summary)
 
     with client.sessions() as db:

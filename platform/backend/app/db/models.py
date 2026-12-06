@@ -193,6 +193,8 @@ class LabExecutionJobRecord(Base):
     lease_token: Mapped[str | None]
     updated_at: Mapped[float]
     last_error: Mapped[str | None]
+    last_failure_class: Mapped[str | None]
+    recovery_state: Mapped[str] = mapped_column(default="none")
 
 
 class LabExecutionQueueStateRecord(Base):

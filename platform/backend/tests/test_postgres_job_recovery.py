@@ -207,7 +207,12 @@ def test_postgres_lab_queue_serializes_workers_fences_stale_finish_and_recovers_
             LabExecutionEvent.execution_id == recovered_id,
         ).order_by(LabExecutionEvent.created_at, LabExecutionEvent.id)).all()
         assert [item.status for item in events] == ["running", "running", "completed"]
-        assert events[1].reason == "Recovered an expired worker lease"
+    assert "previous execution outcome is unknown" in events[1].reason
+    assert "replayed at least once" in events[1].reason
+    with main.Session() as db:
+        recovered = db.get(LabExecutionJobRecord, recovered_id)
+        assert recovered.last_failure_class == "backend_lost_during_execution"
+        assert recovered.recovery_state == "resolved_after_retry"
 
 
 def test_postgres_lab_queue_admission_serializes_tenant_capacity():

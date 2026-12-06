@@ -140,17 +140,32 @@ def execute(path, max_wall_time_s: float = 5.0):
                 trust_env=False,
             )
         except httpx.HTTPError as exc:
-            raise HTTPException(503, "Isolated lab worker is unavailable") from exc
+            connection_not_established = isinstance(exc, (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout))
+            recovery_class = "connection_failed" if connection_not_established else "worker_response_lost"
+            detail = (
+                "Isolated lab worker connection failed before execution was confirmed"
+                if connection_not_established
+                else "Lab worker response was lost; execution outcome is unknown"
+            )
+            raise HTTPException(503, detail, headers={"X-Lab-Recovery-Class": recovery_class}) from exc
         if response.status_code >= 400:
             status = response.status_code if response.status_code in {422, 429, 504} else 503
             headers = {"Retry-After": response.headers["Retry-After"]} if status == 429 and "Retry-After" in response.headers else None
+            if status == 503:
+                headers = {**(headers or {}), "X-Lab-Recovery-Class": "worker_error_response"}
             raise HTTPException(status, "Isolated lab execution failed", headers=headers)
         try:
             result = response.json()
         except ValueError as exc:
-            raise HTTPException(503, "Isolated lab worker returned an invalid response") from exc
+            raise HTTPException(
+                503, "Lab worker returned an unreadable response; execution outcome is unknown",
+                headers={"X-Lab-Recovery-Class": "invalid_success_response"},
+            ) from exc
         if not isinstance(result, dict) or not isinstance(result.get("metrics"), dict):
-            raise HTTPException(503, "Isolated lab worker returned an invalid result")
+            raise HTTPException(
+                503, "Lab worker returned an invalid result; execution outcome is unknown",
+                headers={"X-Lab-Recovery-Class": "invalid_success_response"},
+            )
         return result
     started = monotonic()
     with tempfile.TemporaryDirectory() as cwd:

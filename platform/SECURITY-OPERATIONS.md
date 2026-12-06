@@ -147,3 +147,6 @@ The local Compose stack has development CPU/memory/swap limits, and its verifier
 
 
 `operations.manage` gates the global lab queue drain and resume controls. A drain pauses claims in the shared coordinator and remains set across restarts when requested by an operator; Operations shows only the caller tenant’s active slot IDs and lease expiries. Graceful backend shutdown uses a separate system marker, waits for active sandbox calls, and clears that marker on next startup.
+
+
+Lab RPC read timeouts and invalid success responses are recorded as outcome-unknown because a sandbox may have finished before its reply was lost. The local deterministic labs are read-only, so bounded at-least-once replay is supported; terminal attempt exhaustion stays visible in the tenant-scoped Operations recovery list. External side effects require idempotency keys or an operator-approved replay policy before using this queue.
