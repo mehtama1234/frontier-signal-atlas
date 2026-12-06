@@ -114,6 +114,7 @@ services:
       - SETPCAP
     security_opt:
       - seccomp=unconfined
+      - apparmor=unconfined
     healthcheck:
       test:
         [

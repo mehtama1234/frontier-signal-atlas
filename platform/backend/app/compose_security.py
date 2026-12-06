@@ -92,8 +92,9 @@ def validate_lab_worker_isolation(container: dict) -> dict:
         raise ValueError("Lab worker capabilities differ from the declared sandbox profile.")
     if set(host_config.get("CapDrop") or []) != {"ALL"}:
         raise ValueError("Lab worker must drop all capabilities outside its sandbox profile.")
-    if "seccomp=unconfined" not in (host_config.get("SecurityOpt") or []):
-        raise ValueError("Lab worker sandbox syscall profile is not applied.")
+    security_options = set(host_config.get("SecurityOpt") or [])
+    if not {"seccomp=unconfined", "apparmor=unconfined"} <= security_options:
+        raise ValueError("Lab worker namespace profile is not applied.")
     if host_config.get("ReadonlyRootfs") is not True:
         raise ValueError("Lab worker root filesystem must be read-only.")
     mounts = {mount.get("Destination"): mount for mount in container.get("Mounts") or []}

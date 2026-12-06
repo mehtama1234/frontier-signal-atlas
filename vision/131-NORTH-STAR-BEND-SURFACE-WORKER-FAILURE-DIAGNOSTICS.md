@@ -11,6 +11,7 @@ The worker now appends at most 500 characters of stderr to its server-side warni
 - A regression now asserts the bounded stderr appears in the rendered warning message (`namespace unavailable`) while the API error remains generic.
 - `make validate` and `git diff --check` pass.
 - Hosted workflow `47643891718` passed Studio (247 passed, 23 skipped) and PostgreSQL recovery. Compose startup, health, principal/auth, and filesystem checks passed; the direct worker boundary probe still failed with a generic 503. The bounded stderr was not visible because the Compose logging formatter omitted its structured extra field.
-- The Compose smoke remains the decisive hosted boundary test. A follow-up hosted run must expose the bubblewrap diagnostic before any change to the security profile is considered.
+- Follow-up workflow `47644591759` passed Studio and PostgreSQL recovery, then surfaced the specific failure: `bwrap: Failed to make / slave: Permission denied`. The default container AppArmor policy blocks Bubblewrap's mount-propagation setup.
+- Bend 132 adjusts the isolated worker's container AppArmor setting so Bubblewrap can establish its inner mount namespace. The Compose smoke remains the decisive hosted boundary test for this security-sensitive change.
 
 The persistent platform goal remains active. Completion still requires a fresh-checkout lifecycle run with isolated execution and reviewed recovery paths working end to end.

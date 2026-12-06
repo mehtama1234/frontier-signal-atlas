@@ -97,7 +97,7 @@ def _worker_container():
             "Privileged": False,
             "CapAdd": ["SYS_ADMIN", "SETUID", "SETGID", "SETFCAP", "DAC_READ_SEARCH", "NET_ADMIN", "SETPCAP"],
             "CapDrop": ["ALL"],
-            "SecurityOpt": ["seccomp=unconfined"],
+            "SecurityOpt": ["seccomp=unconfined", "apparmor=unconfined"],
             "ReadonlyRootfs": True,
             "Tmpfs": {"/tmp": "rw,noexec,nosuid,nodev,size=64m"},
         },
@@ -111,6 +111,13 @@ def _worker_container():
 
 def test_isolated_lab_worker_profile_is_accepted():
     assert validate_lab_worker_isolation(_worker_container())["status"] == "passed"
+
+
+def test_lab_worker_must_allow_bubblewrap_namespace_setup():
+    worker = _worker_container()
+    worker["HostConfig"]["SecurityOpt"].remove("apparmor=unconfined")
+    with pytest.raises(ValueError, match="namespace profile"):
+        validate_lab_worker_isolation(worker)
 
 
 def test_lab_worker_with_database_credentials_is_rejected():
