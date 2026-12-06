@@ -8,6 +8,7 @@ The failure-only launcher diagnostic now includes `/proc/self/uid_map` and `/pro
 
 - The focused command regression passes and asserts that both map files are included in the launch diagnostic.
 - The full local suite passed on the prior diagnostic version (249 passed, 23 skipped); the only new behavior here is additional failure-only map text.
-- The next fresh hosted Compose run must expose the actual maps and use them to choose whether UID 65534 is available in the container namespace. No identity mapping or privilege change is inferred before that evidence.
+- Hosted workflow `47650944151` reached the Compose probe but the diagnostic launcher had an escaping error (`SyntaxError: unterminated string literal`), so no map evidence was collected. Bend 137 fixes the generated Python string and adds a compile regression.
+- A fresh hosted Compose run must expose the actual maps and use them to choose whether UID 65534 is available in the container namespace. No identity mapping or privilege change is inferred before that evidence.
 
 The persistent platform goal remains active. The worker boundary acceptance is still open.
