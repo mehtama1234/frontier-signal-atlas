@@ -15,7 +15,7 @@ The trusted Python bootstrap records bounded pre-drop diagnostics, drops every c
 - `docker compose config --quiet`: passed.
 - `python3 -m compileall -q backend/app backend/tests`: passed.
 - `git diff --check`: passed.
-- Hosted workflow `47652719517` passed Studio tests, the measurement re-grade, frontend build, and PostgreSQL recovery, but the Compose boundary probe failed before UID/GID transition: `PR_CAPBSET_DROP` returned `EPERM` on the first capability, which was already absent from the inherited bounding set. Bend 139 skips capabilities already absent and attempts to drop only bits present in the captured `CapBnd` mask.
+- Hosted workflow `47652719517` passed Studio tests, the measurement re-grade, frontend build, and PostgreSQL recovery, but the Compose boundary probe failed before UID/GID transition when `PR_CAPBSET_DROP` returned `EPERM` for capability 0, already absent from the inherited bounding set. Bend 139 skips absent bits; the next hosted run still returned `EPERM` for a present bit, so Bend 140 adds the attempted number and credential masks to the bounded error.
 
 ## Limits and next step
 

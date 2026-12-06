@@ -42,7 +42,7 @@ for number in range(int(open("/proc/sys/kernel/cap_last_cap").read()) + 1):
     if libc.prctl(24, number, 0, 0, 0) != 0:
         error = ctypes.get_errno()
         if error != errno.EINVAL:
-            raise OSError(error, os.strerror(error), "PR_CAPBSET_DROP")
+            raise OSError(error, os.strerror(error), f"PR_CAPBSET_DROP capability={number} CapEff={fields['CapEff']} CapBnd={fields['CapBnd']} NoNewPrivs={fields['NoNewPrivs']}")
 os.setgroups([])
 os.setresgid(65534, 65534, 65534)
 os.setresuid(65534, 65534, 65534)
