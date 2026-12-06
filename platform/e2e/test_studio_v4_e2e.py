@@ -1350,7 +1350,39 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     disposition_review.get_by_text("recorded", exact=True).wait_for()
     disposition_review.get_by_text("Synthetic operations review fixture.", exact=True).wait_for()
     assert disposition_review.get_by_role("link", name="Review frontier-signal-atlas:lab01_verifiable_reasoning_flywheels").get_attribute("href") == "/labs#lab-run-e2e-lab-response-lost"
-    print("   PASS: Operations requires explicit duplicate-risk acknowledgement before the audited replay request")
+    def return_lab_audit(route):
+        payload = {
+            "format": "signal-desk-lab-audit-payload-v1", "schema_version": 1,
+            "tenant_id": "e2e-followup-reviewer", "evidence_class": "deterministic_local_lab_simulation", "entries": [],
+        }
+        canonical = lambda value: json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+        manifest_core = {
+            "format": "signal-desk-lab-audit-manifest-v1", "digest_algorithm": "sha256",
+            "canonicalization": "utf8-json-sort-keys-compact-v1",
+            "payload_sha256": hashlib.sha256(canonical(payload)).hexdigest(),
+            "entries_sha256": hashlib.sha256(canonical(payload["entries"])).hexdigest(),
+            "included_execution_count": 0, "total_tenant_execution_count": 0,
+            "included_event_count": 0, "total_tenant_event_count": 0,
+            "included_disposition_count": 0, "total_tenant_disposition_count": 0,
+            "truncated": False, "execution_limit": 500,
+        }
+        manifest = {**manifest_core, "manifest_sha256": hashlib.sha256(canonical(manifest_core)).hexdigest()}
+        export = {"payload": payload, "manifest": manifest, "generated_at": "2026-12-06T00:00:00+00:00"}
+        route.fulfill(
+            status=200,
+            headers={"Content-Type": "application/json", "Content-Disposition": f'attachment; filename="lab-audit-{manifest["payload_sha256"][:16]}.json"'},
+            body=json.dumps(export),
+        )
+    page.route("**/api/v1/operations/labs/audit-export", return_lab_audit)
+    with page.expect_download() as audit_download:
+        lab_worker.get_by_role("button", name="Download tenant lab audit").click()
+    downloaded = audit_download.value
+    assert downloaded.suggested_filename.startswith("lab-audit-")
+    downloaded_export = json.loads(Path(downloaded.path()).read_text(encoding="utf-8"))
+    assert downloaded_export["manifest"]["payload_sha256"] == hashlib.sha256(json.dumps(
+        downloaded_export["payload"], sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False,
+    ).encode("utf-8")).hexdigest()
+    print("   PASS: Operations acknowledged replay risk, linked disposition review, and downloaded the digest-verifiable tenant audit")
     lab_recovery_link = lab_worker.get_by_role("link", name="Inspect history and retry a lab")
     assert lab_recovery_link.get_attribute("href") == "/labs"
     recovery = page.get_by_role("region", name="Expired AgentOS lease recovery queue")
@@ -1360,6 +1392,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     assert recovery_link.get_attribute("href") == "/agents?run=e2e-expired-recovery-run"
     page.unroute("**/api/v1/operations/summary*", inject_recovery_queue)
     page.unroute("**/api/v1/operations/labs/e2e-lab-response-lost/replay", accept_operator_replay)
+    page.unroute("**/api/v1/operations/labs/audit-export", return_lab_audit)
     page.get_by_text("Tenant concurrency cap · disabled").wait_for()
     page.get_by_role("heading", name="Publication flow").wait_for()
     page.get_by_role("heading", name="Shared review ledger activity").wait_for()

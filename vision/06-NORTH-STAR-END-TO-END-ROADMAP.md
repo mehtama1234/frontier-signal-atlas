@@ -456,3 +456,8 @@ Labs presents original and replay IDs as a linked pair, shows their terminal sta
 ### Review replay dispositions from Operations — Bend 121
 
 The tenant Operations summary now classifies terminal uncertain lab jobs as awaiting replay, awaiting replay completion, awaiting disposition, or recorded. Recorded rows expose the disposition outcome, operator, rationale, timestamp, metric digests, and a deep link back to the Labs comparison. Reads are scoped by tenant and bounded to the newest ten replay pairs. SQLite privacy/state tests and the browser review panel validate the projection; underlying operator decisions remain append-only in Labs. See [Bend 121](121-NORTH-STAR-BEND-OPS-LAB-DISPOSITION-REVIEW.md).
+
+
+### Download a tenant lab audit with stable verification — Bend 122
+
+Operations adds a tenant-authenticated JSON export of the 500 newest lab execution jobs, bounded by an explicit manifest that reports included and total rows and whether any attempt, event, or disposition was omitted. Canonical UTF-8 JSON SHA-256 digests cover each event, each entry, the entries collection, the payload, and the manifest; filenames use the payload digest. Replay links and dispositions remain connected, results retain the `deterministic_local_lab_simulation` label, and export access is scoped to `operations.read`. See [Bend 122](122-NORTH-STAR-BEND-LAB-AUDIT-EXPORT.md).

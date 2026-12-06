@@ -18,4 +18,4 @@ SQLite Operations tests exercise pending and recorded states, receipt details, d
 
 ## Next step
 
-Add a bounded downloadable tenant audit export for lab attempt histories and replay disposition receipts, with stable digest verification and a manifest that preserves the synthetic evidence class.
+Bend 122 adds the bounded downloadable tenant audit export, with stable digest verification and a manifest that preserves the synthetic evidence class.

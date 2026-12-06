@@ -7,7 +7,8 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, StrictBool
 import httpx
-from sqlalchemy import func, select
+from fastapi.responses import Response
+from sqlalchemy import func, or_, select
 
 from ..db.models import (
     AgentRunJobRecord,
@@ -17,6 +18,7 @@ from ..db.models import (
     LabDefinition,
     LabExecutionJobRecord,
     LabExecutionQueueStateRecord,
+    LabExecutionRecord,
     HardwareEvidenceCandidateLinkRecord,
     PublicationOutboxRecord,
     ProviderCallAttemptRecord,
@@ -35,6 +37,15 @@ from ..services.reviewer_auth import atlas_principal_capabilities, atlas_princip
 from ..services.lab_jobs import enqueue_lab_job, set_lab_queue_mode_in_session
 
 router = APIRouter(prefix="/operations")
+MAX_LAB_AUDIT_EXPORT_EXECUTIONS = 500
+
+
+def _canonical_json(value) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+
+
+def _sha256_json(value) -> str:
+    return hashlib.sha256(_canonical_json(value).encode("utf-8")).hexdigest()
 
 
 class LabReplayRequest(BaseModel):
@@ -466,6 +477,146 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
             "Shared review-ledger proposal counts include only proposals created by this mapped principal; delivery events are additionally scoped to this tenant. Legacy proposals with unknown creators are omitted.",
         ],
     }
+
+
+@router.get("/labs/audit-export")
+def export_lab_audit(
+    reviewer: str = Depends(require_atlas_capability("operations.read")),
+    db=Depends(session),
+):
+    """Download a bounded, tenant-owned lab attempt and replay disposition archive."""
+    tenant_id = atlas_principal_tenant(reviewer)
+    total_executions = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
+        LabExecutionJobRecord.tenant_id == tenant_id,
+    )) or 0
+    total_tenant_events = db.scalar(select(func.count()).select_from(LabExecutionEvent).where(
+        LabExecutionEvent.tenant_id == tenant_id,
+    )) or 0
+    total_tenant_dispositions = db.scalar(select(func.count()).select_from(LabExecutionDispositionRecord).where(
+        LabExecutionDispositionRecord.tenant_id == tenant_id,
+    )) or 0
+    jobs = list(db.scalars(
+        select(LabExecutionJobRecord)
+        .where(LabExecutionJobRecord.tenant_id == tenant_id)
+        .order_by(LabExecutionJobRecord.created_at.desc(), LabExecutionJobRecord.id.desc())
+        .limit(MAX_LAB_AUDIT_EXPORT_EXECUTIONS + 1)
+    ))
+    truncated = len(jobs) > MAX_LAB_AUDIT_EXPORT_EXECUTIONS
+    jobs = jobs[:MAX_LAB_AUDIT_EXPORT_EXECUTIONS]
+    job_ids = [job.id for job in jobs]
+    job_id_set = set(job_ids)
+    events_by_execution = {}
+    if job_ids:
+        events = db.scalars(
+            select(LabExecutionEvent)
+            .where(LabExecutionEvent.tenant_id == tenant_id, LabExecutionEvent.execution_id.in_(job_ids))
+            .order_by(LabExecutionEvent.execution_id, LabExecutionEvent.created_at, LabExecutionEvent.id)
+        )
+        for row in events:
+            event_data = {
+                "event_id": row.id, "created_at": row.created_at,
+                "created_by": row.created_by, "status": row.status,
+                "reason": row.reason,
+            }
+            event_data["event_sha256"] = _sha256_json(event_data)
+            events_by_execution.setdefault(row.execution_id, []).append(event_data)
+    results = {row.id: row for row in db.scalars(select(LabExecutionRecord).where(
+        LabExecutionRecord.tenant_id == tenant_id,
+        LabExecutionRecord.id.in_(job_ids) if job_ids else False,
+    ))}
+    dispositions = list(db.scalars(select(LabExecutionDispositionRecord).where(
+        LabExecutionDispositionRecord.tenant_id == tenant_id,
+        or_(
+            LabExecutionDispositionRecord.source_execution_id.in_(job_ids),
+            LabExecutionDispositionRecord.replay_execution_id.in_(job_ids),
+        ) if job_ids else False,
+    ).order_by(LabExecutionDispositionRecord.source_execution_id)))
+    dispositions_by_source = {row.source_execution_id: row for row in dispositions}
+    dispositions_by_replay = {row.replay_execution_id: row for row in dispositions}
+    included_disposition_ids = set()
+    entries = []
+    for job in jobs:
+        result = results.get(job.id)
+        result_data = None
+        if result is not None:
+            result_data = {
+                "metrics": result.metrics_json,
+                "takeaway": result.takeaway,
+                "created_at": result.created_at,
+                "created_by": result.created_by,
+                "evidence_class": "deterministic_local_lab_simulation",
+                "metrics_sha256": _sha256_json(result.metrics_json),
+            }
+        disposition = dispositions_by_source.get(job.id)
+        if disposition is None:
+            candidate_disposition = dispositions_by_replay.get(job.id)
+            if candidate_disposition and candidate_disposition.source_execution_id not in job_id_set:
+                disposition = candidate_disposition
+        disposition_data = ({
+            "id": disposition.id,
+            "source_execution_id": disposition.source_execution_id,
+            "replay_execution_id": disposition.replay_execution_id,
+            "outcome": disposition.outcome,
+            "rationale": disposition.rationale,
+            "created_by": disposition.created_by,
+            "created_at": disposition.created_at,
+            "source_metrics_sha256": disposition.source_metrics_sha256,
+            "replay_metrics_sha256": disposition.replay_metrics_sha256,
+        } if disposition else None)
+        if disposition:
+            included_disposition_ids.add(disposition.id)
+        entry = {
+            "execution_id": job.id,
+            "tenant_id": tenant_id,
+            "lab_id": job.lab_id,
+            "created_by": job.created_by,
+            "created_at": job.created_at,
+            "status": job.status,
+            "attempts": job.attempts,
+            "last_failure_class": job.last_failure_class,
+            "recovery_state": job.recovery_state,
+            "replay_of_execution_id": job.replay_of_execution_id,
+            "events": events_by_execution.get(job.id, []),
+            "result": result_data,
+            "disposition": disposition_data,
+        }
+        entry["entry_sha256"] = _sha256_json(entry)
+        entries.append(entry)
+    payload = {
+        "format": "signal-desk-lab-audit-payload-v1",
+        "schema_version": 1,
+        "tenant_id": tenant_id,
+        "evidence_class": "deterministic_local_lab_simulation",
+        "entries": entries,
+    }
+    included_event_count = sum(len(entry["events"]) for entry in entries)
+    truncated = truncated or total_tenant_events > included_event_count or total_tenant_dispositions > len(included_disposition_ids)
+    manifest_core = {
+        "format": "signal-desk-lab-audit-manifest-v1",
+        "digest_algorithm": "sha256",
+        "canonicalization": "utf8-json-sort-keys-compact-v1",
+        "payload_sha256": _sha256_json(payload),
+        "entries_sha256": _sha256_json(entries),
+        "included_execution_count": len(entries),
+        "total_tenant_execution_count": total_executions,
+        "included_event_count": included_event_count,
+        "total_tenant_event_count": total_tenant_events,
+        "included_disposition_count": len(included_disposition_ids),
+        "total_tenant_disposition_count": total_tenant_dispositions,
+        "truncated": truncated,
+        "execution_limit": MAX_LAB_AUDIT_EXPORT_EXECUTIONS,
+    }
+    manifest = {**manifest_core, "manifest_sha256": _sha256_json(manifest_core)}
+    export = {
+        "payload": payload,
+        "manifest": manifest,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    return Response(
+        content=_canonical_json(export),
+        media_type="application/json",
+        headers={"Content-Disposition": f'attachment; filename="lab-audit-{manifest["payload_sha256"][:16]}.json"'},
+    )
 
 
 @router.post("/labs/drain")

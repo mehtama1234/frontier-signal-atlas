@@ -237,6 +237,8 @@ export default function Operations() {
   const [localKpiBusy, setLocalKpiBusy] = useState(false);
   const [queueControlBusy, setQueueControlBusy] = useState(false);
   const [queueControlError, setQueueControlError] = useState("");
+  const [labAuditBusy, setLabAuditBusy] = useState(false);
+  const [labAuditError, setLabAuditError] = useState("");
   const jobs = data?.agent_jobs;
   const publication = data?.publication;
   const evidence = data?.evidence;
@@ -277,6 +279,26 @@ export default function Operations() {
       setQueueControlError(String(error));
     } finally {
       setQueueControlBusy(false);
+    }
+  }
+  async function downloadLabAudit() {
+    setLabAuditBusy(true);
+    setLabAuditError("");
+    try {
+      const audit = await request<{ manifest: { payload_sha256: string } }>("/operations/labs/audit-export");
+      const blob = new Blob([JSON.stringify(audit, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `lab-audit-${audit.manifest.payload_sha256.slice(0, 16)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      setLabAuditError(String(error));
+    } finally {
+      setLabAuditBusy(false);
     }
   }
   return (
@@ -330,6 +352,13 @@ export default function Operations() {
           </section>
           <section className="panel" aria-label="Lab worker operations" style={{ marginTop: "1rem" }}>
             <h2>Lab worker health and recovery</h2>
+            <div className="row" style={{ margin: "0.7rem 0" }}>
+              <button className="action" disabled={labAuditBusy} onClick={() => void downloadLabAudit()}>
+                {labAuditBusy ? "Preparing audit export…" : "Download tenant lab audit"}
+              </button>
+              <span className="muted">Up to 500 latest executions · manifest includes digest and truncation status</span>
+              {labAuditError ? <span className="error" role="alert">{labAuditError}</span> : null}
+            </div>
             <div className="row">
               <span className="tag">Worker · {data.lab_worker.status.replaceAll("_", " ")}</span>
               <span className="tag">Admission · {data.lab_worker.admission}</span>

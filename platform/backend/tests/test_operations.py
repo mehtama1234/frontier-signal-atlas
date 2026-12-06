@@ -503,6 +503,21 @@ def test_labs_compare_replay_pair_and_record_immutable_final_disposition(client,
     assert replay_view["replay_of_execution_id"] == "disposition-source"
     assert replay_view["result"]["metrics"] == {"quality": 0.97, "samples": 40}
     assert client.get("/api/v1/labs/runs", headers=other).json() == []
+    with client.sessions() as db:
+        beta_job = LabExecutionJobRecord(
+            id="disposition-beta-private", lab_id=lab.id, tenant_id="beta", created_by="beta.operator",
+            created_at=(now + timedelta(seconds=2)).isoformat(), status="failed", attempts=1,
+            available_at=time.time(), lease_expires_at=None, lease_token=None, updated_at=time.time(),
+            last_error="tenant private", last_failure_class="lab_verification_failed",
+            recovery_state="terminal_failure", replay_of_execution_id=None,
+        )
+        db.add(beta_job)
+        db.add(LabExecutionEvent(
+            id="disposition-beta-event", execution_id=beta_job.id, lab_id=lab.id, tenant_id="beta",
+            created_by="beta.operator", created_at=(now + timedelta(seconds=2)).isoformat(),
+            status="failed", reason="tenant private event",
+        ))
+        db.commit()
     pending_summary = client.get("/api/v1/operations/summary", headers=manager).json()
     pending_disposition = next(item for item in pending_summary["lab_worker"]["queue"]["replay_disposition_items"]
                                 if item["source_execution_id"] == "disposition-source")
@@ -537,6 +552,43 @@ def test_labs_compare_replay_pair_and_record_immutable_final_disposition(client,
     assert disposition["replay_metrics_sha256"] == receipt["replay_metrics_sha256"]
     other_dispositions = client.get("/api/v1/operations/summary", headers=other).json()["lab_worker"]["queue"]["replay_disposition_items"]
     assert not any(item["source_execution_id"] == "disposition-source" for item in other_dispositions)
+    audit_response = client.get("/api/v1/operations/labs/audit-export", headers=manager)
+    assert audit_response.status_code == 200, audit_response.text
+    assert audit_response.headers["content-type"].startswith("application/json")
+    audit_export = audit_response.json()
+    payload = audit_export["payload"]
+    manifest = audit_export["manifest"]
+    assert payload["evidence_class"] == "deterministic_local_lab_simulation"
+    assert {entry["execution_id"] for entry in payload["entries"]} == {"disposition-source", "disposition-replay"}
+    assert all(entry["tenant_id"] == "alpha" for entry in payload["entries"])
+    source_entry = next(entry for entry in payload["entries"] if entry["execution_id"] == "disposition-source")
+    replay_entry = next(entry for entry in payload["entries"] if entry["execution_id"] == "disposition-replay")
+    assert source_entry["disposition"]["id"] == receipt["id"]
+    assert replay_entry["replay_of_execution_id"] == source_entry["execution_id"]
+    assert replay_entry["result"]["metrics_sha256"]
+    assert manifest["included_execution_count"] == 2
+    assert manifest["truncated"] is False
+    canonical = lambda value: json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode()
+    assert manifest["payload_sha256"] == hashlib.sha256(canonical(payload)).hexdigest()
+    assert manifest["entries_sha256"] == hashlib.sha256(canonical(payload["entries"])).hexdigest()
+    manifest_core = {key: value for key, value in manifest.items() if key != "manifest_sha256"}
+    assert manifest["manifest_sha256"] == hashlib.sha256(canonical(manifest_core)).hexdigest()
+    for entry in payload["entries"]:
+        entry_core = {key: value for key, value in entry.items() if key != "entry_sha256"}
+        assert entry["entry_sha256"] == hashlib.sha256(canonical(entry_core)).hexdigest()
+        for event_item in entry["events"]:
+            event_core = {key: value for key, value in event_item.items() if key != "event_sha256"}
+            assert event_item["event_sha256"] == hashlib.sha256(canonical(event_core)).hexdigest()
+    assert f'lab-audit-{manifest["payload_sha256"][:16]}.json' in audit_response.headers["content-disposition"]
+    beta_audit = client.get("/api/v1/operations/labs/audit-export", headers=other).json()
+    assert [entry["execution_id"] for entry in beta_audit["payload"]["entries"]] == ["disposition-beta-private"]
+    assert "disposition-source" not in json.dumps(beta_audit)
+    from app.routers import operations as operations_router
+    monkeypatch.setattr(operations_router, "MAX_LAB_AUDIT_EXPORT_EXECUTIONS", 1)
+    bounded_export = client.get("/api/v1/operations/labs/audit-export", headers=manager).json()
+    assert bounded_export["manifest"]["included_execution_count"] == 1
+    assert bounded_export["manifest"]["total_tenant_execution_count"] == 2
+    assert bounded_export["manifest"]["truncated"] is True
     with client.sessions() as db:
         record = db.get(LabExecutionDispositionRecord, receipt["id"])
         record.rationale = "forged"
