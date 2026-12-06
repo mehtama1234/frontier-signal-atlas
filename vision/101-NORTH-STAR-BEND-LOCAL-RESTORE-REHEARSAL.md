@@ -14,7 +14,7 @@ Bend 100 adds authenticated database backups, but the documented recovery sequen
 
 ## Validation
 
-The focused backup, bootstrap, and CLI suites pass (8 passed total), including the rehearsal and rejection of a PostgreSQL URL. A real `make restore-rehearsal` invocation against a disposable migrated SQLite database passes and leaves the source intact. `make -C platform validate`, `python3 scripts/validate_all.py`, and `git diff --check` pass. PostgreSQL-only tests remain unavailable in the local workspace.
+The focused SQLite backup, bootstrap, and CLI suites pass (8 passed total), including the rehearsal and rejection of a PostgreSQL URL. A real `make restore-rehearsal` invocation against a disposable migrated SQLite database passes and leaves the source intact. All six PostgreSQL 16 backup/recovery tests also pass against a separate disposable database. `make -C platform validate`, `python3 scripts/validate_all.py`, and `git diff --check` pass. The rehearsal command itself intentionally remains SQLite-only.
 
 ## Limits
 

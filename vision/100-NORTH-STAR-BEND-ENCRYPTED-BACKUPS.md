@@ -14,7 +14,7 @@ Verified backup and restore existed, but artifacts contained raw database bytes.
 
 ## Validation
 
-The focused backup, bootstrap, and CLI suites pass (7 passed total), including ciphertext-only output, valid-key verification and restore, wrong-key and tamper rejection, no-overwrite behavior, configured-key CLI operation, and private bootstrap-key permissions. The six PostgreSQL-only backup/recovery cases are skipped locally because this workspace has no PostgreSQL test service; the PostgreSQL round-trip test is updated for hosted recovery CI. `make -C platform validate`, `python3 scripts/validate_all.py`, and `git diff --check` pass.
+The focused SQLite backup, bootstrap, and CLI suites pass (7 passed total), including ciphertext-only output, valid-key verification and restore, wrong-key and tamper rejection, no-overwrite behavior, configured-key CLI operation, and private bootstrap-key permissions. All six PostgreSQL 16 backup/recovery tests also pass against a disposable local database, including encrypted dump verification, restore, and AgentOS history recovery. The temporary database and role were removed. `make -C platform validate`, `python3 scripts/validate_all.py`, and `git diff --check` pass.
 
 ## Limits
 
