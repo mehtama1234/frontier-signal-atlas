@@ -1,6 +1,9 @@
 from datetime import datetime, timezone
+import hashlib
+import json
+import uuid
 
-from sqlalchemy import JSON, Float, ForeignKey, LargeBinary, Text, UniqueConstraint, event, inspect as sa_inspect
+from sqlalchemy import JSON, Float, ForeignKey, LargeBinary, Text, UniqueConstraint, event, inspect as sa_inspect, select
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .session import Base
@@ -72,14 +75,25 @@ class WatchlistSignal(Base):
 
 
 class WatchlistStatusReviewRecord(Base):
-    """Append-only audit of authenticated manual watchlist status changes."""
+    """Append-only tenant-scoped override of shared Watchlist status."""
     __tablename__ = "watchlist_status_reviews"
     id: Mapped[str] = mapped_column(primary_key=True)
     signal_id: Mapped[str] = mapped_column(ForeignKey("watchlist_signals.id"), index=True)
+    tenant_id: Mapped[str | None] = mapped_column(nullable=True, index=True)
     previous_status: Mapped[str]
     new_status: Mapped[str]
     reviewer: Mapped[str]
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(WatchlistStatusReviewRecord, "before_update")
+def _reject_watchlist_status_review_update(_mapper, _connection, _target):
+    raise ValueError("Watchlist status review records are append-only")
+
+
+@event.listens_for(WatchlistStatusReviewRecord, "before_delete")
+def _reject_watchlist_status_review_delete(_mapper, _connection, _target):
+    raise ValueError("Watchlist status review records are append-only")
 
 
 class WatchlistObservationRecord(Base):
@@ -139,10 +153,198 @@ class LabDefinition(Base):
     last_takeaway: Mapped[str | None]
 
 
+class LabExecutionRecord(Base):
+    """Tenant-private, append-only result from one isolated lab execution."""
+    __tablename__ = "lab_execution_records"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    lab_id: Mapped[str] = mapped_column(ForeignKey("lab_definitions.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str]
+    created_at: Mapped[str]
+    metrics_json: Mapped[dict] = mapped_column(JSON)
+    takeaway: Mapped[str | None]
+
+
+class LabExecutionEvent(Base):
+    """Append-only lifecycle event for one tenant-owned lab attempt."""
+    __tablename__ = "lab_execution_events"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    execution_id: Mapped[str] = mapped_column(index=True)
+    lab_id: Mapped[str] = mapped_column(ForeignKey("lab_definitions.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str]
+    created_at: Mapped[str]
+    status: Mapped[str]
+    reason: Mapped[str | None]
+
+
+class LabExecutionJobRecord(Base):
+    """Mutable queue/lease projection; the immutable lifecycle ledger is authoritative history."""
+    __tablename__ = "lab_execution_jobs"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    lab_id: Mapped[str] = mapped_column(ForeignKey("lab_definitions.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str]
+    created_at: Mapped[str]
+    status: Mapped[str] = mapped_column(index=True)
+    attempts: Mapped[int]
+    available_at: Mapped[float] = mapped_column(index=True)
+    lease_expires_at: Mapped[float | None] = mapped_column(index=True)
+    lease_token: Mapped[str | None]
+    updated_at: Mapped[float]
+    last_error: Mapped[str | None]
+    last_failure_class: Mapped[str | None]
+    recovery_state: Mapped[str] = mapped_column(default="none")
+    replay_of_execution_id: Mapped[str | None] = mapped_column(index=True)
+
+
+class LabExecutionDispositionRecord(Base):
+    """Append-only operator conclusion for one uncertain replay pair."""
+    __tablename__ = "lab_execution_dispositions"
+    __table_args__ = (UniqueConstraint("source_execution_id", name="uq_lab_disposition_source_execution"),)
+    id: Mapped[str] = mapped_column(primary_key=True)
+    source_execution_id: Mapped[str] = mapped_column(ForeignKey("lab_execution_jobs.id"), index=True)
+    replay_execution_id: Mapped[str] = mapped_column(ForeignKey("lab_execution_jobs.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str]
+    created_at: Mapped[str]
+    outcome: Mapped[str]
+    rationale: Mapped[str]
+    source_metrics_sha256: Mapped[str | None]
+    replay_metrics_sha256: Mapped[str | None]
+
+
+class LabAuditReviewPacketRecord(Base):
+    """Tenant-private verified audit archive retained as review evidence."""
+    __tablename__ = "lab_audit_review_packets"
+    __table_args__ = (UniqueConstraint("tenant_id", "archive_sha256", name="uq_lab_audit_packet_tenant_archive"),)
+    id: Mapped[str] = mapped_column(primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    uploaded_by: Mapped[str]
+    created_at: Mapped[str]
+    archive_sha256: Mapped[str]
+    payload_sha256: Mapped[str]
+    manifest_sha256: Mapped[str]
+    evidence_class: Mapped[str]
+    report_json: Mapped[dict] = mapped_column(JSON)
+    report_sha256: Mapped[str]
+    archive_json: Mapped[str] = mapped_column(Text)
+    entry_count: Mapped[int]
+    truncated: Mapped[bool]
+
+
+@event.listens_for(LabAuditReviewPacketRecord, "before_update")
+def _reject_lab_audit_packet_update(_mapper, _connection, _target):
+    raise ValueError("Lab audit review packets are append-only")
+
+
+@event.listens_for(LabAuditReviewPacketRecord, "before_delete")
+def _reject_lab_audit_packet_delete(_mapper, _connection, _target):
+    raise ValueError("Lab audit review packets are append-only")
+
+
+class LabAuditReviewDecisionRecord(Base):
+    """Append-only independent disposition of a digest-verified audit packet."""
+    __tablename__ = "lab_audit_review_decisions"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    packet_id: Mapped[str] = mapped_column(ForeignKey("lab_audit_review_packets.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    reviewer: Mapped[str]
+    decision: Mapped[str]
+    rationale: Mapped[str] = mapped_column(Text)
+    packet_sha256: Mapped[str]
+    report_sha256: Mapped[str]
+    created_at: Mapped[str]
+
+
+@event.listens_for(LabAuditReviewDecisionRecord, "before_update")
+def _reject_lab_audit_review_update(_mapper, _connection, _target):
+    raise ValueError("Lab audit review decisions are append-only")
+
+
+@event.listens_for(LabAuditReviewDecisionRecord, "before_delete")
+def _reject_lab_audit_review_delete(_mapper, _connection, _target):
+    raise ValueError("Lab audit review decisions are append-only")
+
+
+class LabAuditDispositionLinkRecord(Base):
+    """Immutable provenance link from a verified audit packet to a lab resolution."""
+    __tablename__ = "lab_audit_disposition_links"
+    __table_args__ = (UniqueConstraint("tenant_id", "packet_id", "disposition_id", name="uq_lab_audit_disposition_link"),)
+    id: Mapped[str] = mapped_column(primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    packet_id: Mapped[str] = mapped_column(ForeignKey("lab_audit_review_packets.id"), index=True)
+    disposition_id: Mapped[str] = mapped_column(ForeignKey("lab_execution_dispositions.id"), index=True)
+    source_execution_id: Mapped[str]
+    replay_execution_id: Mapped[str]
+    linked_by: Mapped[str]
+    created_at: Mapped[str]
+    packet_sha256: Mapped[str]
+    report_sha256: Mapped[str]
+    review_decision_id: Mapped[str] = mapped_column(ForeignKey("lab_audit_review_decisions.id"), index=True)
+    review_decision_sha256: Mapped[str]
+    disposition_sha256: Mapped[str]
+    link_sha256: Mapped[str]
+
+
+@event.listens_for(LabAuditDispositionLinkRecord, "before_update")
+def _reject_lab_audit_disposition_link_update(_mapper, _connection, _target):
+    raise ValueError("Lab audit disposition links are append-only")
+
+
+@event.listens_for(LabAuditDispositionLinkRecord, "before_delete")
+def _reject_lab_audit_disposition_link_delete(_mapper, _connection, _target):
+    raise ValueError("Lab audit disposition links are append-only")
+
+
+class LabExecutionQueueStateRecord(Base):
+    """Singleton row used to serialize bounded queue admission across database users."""
+    __tablename__ = "lab_execution_queue_state"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    updated_at: Mapped[float]
+    active_execution_id: Mapped[str | None]
+    active_lease_expires_at: Mapped[float | None]
+    last_served_tenant_id: Mapped[str | None]
+    drain_mode: Mapped[str] = mapped_column(default="serving")
+    drain_requested_at: Mapped[float | None]
+    drain_requested_by: Mapped[str | None]
+
+
+@event.listens_for(LabExecutionRecord, "before_update")
+def _reject_lab_execution_update(_mapper, _connection, _target):
+    raise ValueError("Lab execution records are append-only")
+
+
+@event.listens_for(LabExecutionRecord, "before_delete")
+def _reject_lab_execution_delete(_mapper, _connection, _target):
+    raise ValueError("Lab execution records are append-only")
+
+
+@event.listens_for(LabExecutionEvent, "before_update")
+def _reject_lab_execution_event_update(_mapper, _connection, _target):
+    raise ValueError("Lab execution events are append-only")
+
+
+@event.listens_for(LabExecutionEvent, "before_delete")
+def _reject_lab_execution_event_delete(_mapper, _connection, _target):
+    raise ValueError("Lab execution events are append-only")
+
+
+@event.listens_for(LabExecutionDispositionRecord, "before_update")
+def _reject_lab_execution_disposition_update(_mapper, _connection, _target):
+    raise ValueError("Lab execution dispositions are append-only")
+
+
+@event.listens_for(LabExecutionDispositionRecord, "before_delete")
+def _reject_lab_execution_disposition_delete(_mapper, _connection, _target):
+    raise ValueError("Lab execution dispositions are append-only")
+
+
 class DepartmentRun(Base):
     __tablename__ = "department_runs"
     id: Mapped[str] = mapped_column(primary_key=True)
     tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str | None] = mapped_column(nullable=True)
     name: Mapped[str]
     blueprint_id: Mapped[str]
     status: Mapped[str]
@@ -152,6 +354,128 @@ class DepartmentRun(Base):
         default=lambda: datetime.now(timezone.utc)
     )
     events: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class AgentRunEventRecord(Base):
+    """Tenant-bound immutable event in a DepartmentRun's durable timeline."""
+    __tablename__ = "agent_run_events"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    run_id: Mapped[str] = mapped_column(index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    sequence: Mapped[int]
+    event_json: Mapped[dict] = mapped_column(JSON)
+    previous_sha256: Mapped[str]
+    event_sha256: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+    __table_args__ = (UniqueConstraint("run_id", "sequence"),)
+
+
+def _agent_event_digest(run_id: str, tenant_id: str, sequence: int, event_json: dict, previous: str) -> str:
+    payload = json.dumps({"run_id": run_id, "tenant_id": tenant_id, "sequence": sequence,
+                          "event": event_json, "previous_sha256": previous},
+                         sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _append_agent_run_events(connection, run_id: str, tenant_id: str, events: list, start: int, previous: str) -> None:
+    if not events:
+        return
+    from sqlalchemy import insert
+    rows = []
+    for sequence, item in enumerate(events, start=start):
+        if not isinstance(item, dict):
+            raise ValueError("AgentOS run events must be JSON objects")
+        digest = _agent_event_digest(run_id, tenant_id, sequence, item, previous)
+        rows.append({"id": str(uuid.uuid4()), "run_id": run_id, "tenant_id": tenant_id,
+                     "sequence": sequence, "event_json": item, "previous_sha256": previous,
+                     "event_sha256": digest, "created_at": datetime.now(timezone.utc)})
+        previous = digest
+    connection.execute(insert(AgentRunEventRecord.__table__), rows)
+
+
+def verified_agent_run_event_records(db, run: DepartmentRun) -> list[AgentRunEventRecord]:
+    """Return ledger records only after sequence, tenant, hash-chain, and mirror checks."""
+    rows = db.query(AgentRunEventRecord).filter_by(run_id=run.id).order_by(AgentRunEventRecord.sequence).all()
+    previous = "0" * 64
+    events = []
+    for sequence, row in enumerate(rows):
+        digest = _agent_event_digest(run.id, run.tenant_id, sequence, row.event_json, previous)
+        if (row.sequence != sequence or row.tenant_id != run.tenant_id or row.previous_sha256 != previous
+                or row.event_sha256 != digest):
+            raise ValueError("AgentOS run event ledger verification failed")
+        previous = digest
+        events.append(row.event_json)
+    mirror = run.events or []
+    if events[:len(mirror)] != mirror:
+        mismatch = next((index for index, pair in enumerate(zip(events, mirror)) if pair[0] != pair[1]), None)
+        ledger_tail = events[-1].get("event_type") if events and isinstance(events[-1], dict) else None
+        mirror_tail = mirror[-1].get("event_type") if mirror and isinstance(mirror[-1], dict) else None
+        raise ValueError(
+            "AgentOS run event ledger does not match the compatibility timeline "
+            f"(ledger_count={len(events)}, mirror_count={len(mirror)}, first_difference={mismatch}, "
+            f"ledger_tail={ledger_tail}, mirror_tail={mirror_tail})"
+        )
+    return rows
+
+
+def verified_agent_run_events(db, run: DepartmentRun) -> list[dict]:
+    """Return event payloads only after sequence, tenant, hash-chain, and mirror checks."""
+    return [row.event_json for row in verified_agent_run_event_records(db, run)]
+
+
+@event.listens_for(DepartmentRun, "before_insert")
+def _ledger_initial_agent_run_events(_mapper, connection, target):
+    _append_agent_run_events(connection, target.id, target.tenant_id, target.events or [], 0, "0" * 64)
+
+
+@event.listens_for(DepartmentRun, "before_update")
+def _ledger_appended_agent_run_events(_mapper, connection, target):
+    state = sa_inspect(target)
+    if state.attrs.tenant_id.history.has_changes():
+        raise ValueError("AgentOS run tenant ownership is immutable")
+    history = state.attrs.events.history
+    if not history.has_changes():
+        return
+    old_events = history.deleted[0] if history.deleted else []
+    new_events = history.added[0] if history.added else target.events or []
+    if new_events[:len(old_events)] != old_events:
+        raise ValueError("AgentOS run events are append-only; existing history cannot be rewritten")
+    if connection.dialect.name == "postgresql":
+        connection.execute(
+            select(DepartmentRun.id).where(DepartmentRun.id == target.id).with_for_update()
+        )
+    rows = connection.execute(
+        AgentRunEventRecord.__table__.select().where(AgentRunEventRecord.run_id == target.id)
+        .order_by(AgentRunEventRecord.sequence)
+    ).mappings().all()
+    if len(rows) < len(old_events):
+        raise ValueError("AgentOS run event ledger is incomplete; refusing event append")
+    previous = "0" * 64
+    ledger_events = []
+    for sequence, row in enumerate(rows):
+        expected = _agent_event_digest(target.id, target.tenant_id, sequence, row["event_json"], previous)
+        if row["sequence"] != sequence or row["tenant_id"] != target.tenant_id or row["previous_sha256"] != previous or row["event_sha256"] != expected:
+            raise ValueError("AgentOS run event ledger verification failed; refusing event append")
+        previous = expected
+        ledger_events.append(row["event_json"])
+    if ledger_events[:len(old_events)] != old_events:
+        raise ValueError("AgentOS run event ledger prefix verification failed; refusing event append")
+    suffix = new_events[len(old_events):]
+    if suffix and ledger_events[-len(suffix):] == suffix:
+        suffix = []
+    target.events = [*ledger_events, *suffix]
+    _append_agent_run_events(connection, target.id, target.tenant_id,
+                              suffix, len(ledger_events), previous)
+
+
+@event.listens_for(AgentRunEventRecord, "before_update")
+def _reject_agent_run_event_update(_mapper, _connection, _target):
+    raise ValueError("AgentOS run event ledger records are append-only")
+
+
+@event.listens_for(AgentRunEventRecord, "before_delete")
+def _reject_agent_run_event_delete(_mapper, _connection, _target):
+    raise ValueError("AgentOS run event ledger records are append-only")
 
 
 class AgentRunJobRecord(Base):
@@ -176,12 +500,20 @@ class AgentJobCoordinatorRecord(Base):
     lock_id: Mapped[int] = mapped_column(primary_key=True)
 
 
+class AgentTenantJobCoordinatorRecord(Base):
+    """A tenant-scoped lockable slot for optional PostgreSQL quotas."""
+    __tablename__ = "agent_tenant_job_coordinator"
+    tenant_id: Mapped[str] = mapped_column(primary_key=True)
+    lock_id: Mapped[int] = mapped_column(primary_key=True)
+
+
 class AgentSchedulerStateRecord(Base):
     """Mutable singleton cursor used to fairly rotate eligible tenant queues."""
     __tablename__ = "agent_scheduler_state"
     id: Mapped[int] = mapped_column(primary_key=True)
     last_tenant_id: Mapped[str | None] = mapped_column(nullable=True)
     updated_at: Mapped[float] = mapped_column(Float)
+    tenant_concurrency_limit: Mapped[int] = mapped_column(default=0)
 
 
 class AgentRunCancellationRecord(Base):
@@ -189,6 +521,7 @@ class AgentRunCancellationRecord(Base):
     __tablename__ = "agent_run_cancellation_requests"
     run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), primary_key=True)
     tenant_id: Mapped[str] = mapped_column(index=True)
+    requested_by: Mapped[str | None] = mapped_column(nullable=True)
     requested_at: Mapped[str] = mapped_column(default=lambda: datetime.now(timezone.utc).isoformat())
 
 
@@ -208,6 +541,9 @@ class PlatformContractRecord(Base):
     id: Mapped[str] = mapped_column(primary_key=True)
     run_id: Mapped[str] = mapped_column(ForeignKey("department_runs.id"), index=True)
     tenant_id: Mapped[str] = mapped_column(index=True)
+    # Populated for contracts written by an authenticated human gate; NULL is
+    # retained for machine-produced contracts and historical unknown actors.
+    authenticated_actor_id: Mapped[str | None] = mapped_column(nullable=True)
     contract_type: Mapped[str]
     sha256: Mapped[str]
     contract_json: Mapped[dict] = mapped_column(JSON)
@@ -299,6 +635,7 @@ class WorkNodeRecord(Base):
 class MeaningReviewRecord(Base):
     __tablename__ = "meaning_reviews"
     id: Mapped[str] = mapped_column(primary_key=True)
+    created_by: Mapped[str | None] = mapped_column(nullable=True)
     theme_id: Mapped[str] = mapped_column(ForeignKey("themes.id"))
     decision: Mapped[str]
     reviewer: Mapped[str]
@@ -310,6 +647,16 @@ class MeaningReviewRecord(Base):
     created_at: Mapped[datetime] = mapped_column(
         default=lambda: datetime.now(timezone.utc)
     )
+
+
+@event.listens_for(MeaningReviewRecord, "before_update")
+def _reject_meaning_review_update(_mapper, _connection, _target):
+    raise ValueError("Meaning review records are append-only")
+
+
+@event.listens_for(MeaningReviewRecord, "before_delete")
+def _reject_meaning_review_delete(_mapper, _connection, _target):
+    raise ValueError("Meaning review records are append-only")
 
 
 class HardwareEvidenceBundleRecord(Base):
@@ -394,6 +741,7 @@ class PublicationOutboxRecord(Base):
     """Immutable ledger proposal awaiting a separate local Git/PR publisher."""
     __tablename__ = "publication_outbox"
     id: Mapped[str] = mapped_column(primary_key=True)
+    created_by: Mapped[str | None] = mapped_column(nullable=True)
     request_key: Mapped[str] = mapped_column(unique=True, index=True)
     snapshot_sha256: Mapped[str] = mapped_column(unique=True, index=True)
     payload_sha256: Mapped[str]
@@ -424,6 +772,7 @@ class WatchlistPublicationOutboxRecord(Base):
     )
     id: Mapped[str] = mapped_column(primary_key=True)
     tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str | None] = mapped_column(nullable=True)
     request_key: Mapped[str]
     snapshot_sha256: Mapped[str]
     payload_sha256: Mapped[str]
@@ -451,12 +800,23 @@ class PublicationDeliveryEventRecord(Base):
     __table_args__ = (UniqueConstraint("tenant_id", "report_key", name="uq_delivery_tenant_report"),)
     id: Mapped[str] = mapped_column(primary_key=True)
     tenant_id: Mapped[str] = mapped_column(index=True)
+    recorded_by: Mapped[str | None] = mapped_column(nullable=True)
     proposal_type: Mapped[str] = mapped_column(index=True)
     proposal_id: Mapped[str] = mapped_column(index=True)
     report_key: Mapped[str]
     event_sha256: Mapped[str]
     event_json: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+@event.listens_for(PublicationDeliveryEventRecord, "before_update")
+def _reject_publication_delivery_event_update(_mapper, _connection, _target):
+    raise ValueError("Publication delivery events are append-only")
+
+
+@event.listens_for(PublicationDeliveryEventRecord, "before_delete")
+def _reject_publication_delivery_event_delete(_mapper, _connection, _target):
+    raise ValueError("Publication delivery events are append-only")
 
 
 class GitHubWorkflowDeliveryRecord(Base):

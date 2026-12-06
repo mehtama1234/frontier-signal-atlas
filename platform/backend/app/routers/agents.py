@@ -2,6 +2,7 @@ import asyncio
 import hashlib
 import hmac
 import json
+import logging
 import math
 import time
 from datetime import datetime, timezone
@@ -23,6 +24,7 @@ from ..db.models import (
     ProviderCallAttemptRecord,
     ProviderCallResultRecord,
     WorkNodeRecord,
+    verified_agent_run_event_records,
 )
 from ..config import settings
 from ..db.session import Base, Session, session
@@ -40,6 +42,7 @@ from ..services.agent_dag import (
     nodes,
 )
 from ..services.agent_jobs import (
+    _stored_tenant_limit,
     enqueue_agent_job,
     execute_next_fair_agent_job,
     requeue_approved_run,
@@ -64,6 +67,19 @@ from .decisions import DecisionRun
 
 router = APIRouter(prefix="/departments")
 MAX_EXTERNAL_SOURCE_BYTES = 16 * 1024
+logger = logging.getLogger(__name__)
+
+
+def _verified_run_events(db, run: DepartmentRun) -> list[dict]:
+    return [item.event_json for item in _verified_run_event_records(db, run)]
+
+
+def _verified_run_event_records(db, run: DepartmentRun):
+    try:
+        return verified_agent_run_event_records(db, run)
+    except ValueError as exc:
+        logger.error("AgentOS event history verification failed for run %s: %s", run.id, exc)
+        raise HTTPException(409, "AgentOS run event history failed integrity verification") from exc
 
 
 class AgentPlanReviewDecisionRecord(Base):
@@ -72,6 +88,8 @@ class AgentPlanReviewDecisionRecord(Base):
     id: Mapped[str] = mapped_column(String, primary_key=True)
     run_id: Mapped[str] = mapped_column(String, nullable=False)
     tenant_id: Mapped[str] = mapped_column(String, nullable=False)
+    # NULL means migration could not establish the authenticated principal.
+    reviewed_by_actor: Mapped[str | None] = mapped_column(String, nullable=True)
     created_at: Mapped[str] = mapped_column(String, nullable=False)
     payload: Mapped[dict] = mapped_column(JSON, nullable=False)
 
@@ -127,7 +145,7 @@ def launch(
         linked_decision = db.get(DecisionRun, w.decision_run_id)
         if linked_decision is None or linked_decision.tenant_id != tenant_id:
             raise HTTPException(404, "Unknown linked DecisionRun")
-        if not linked_decision.review:
+        if not linked_decision.signed_review:
             raise HTTPException(409, "A signed DecisionRun review is required before linking outcomes")
     if w.blueprint_id == "decision-outcome-replan":
         if (
@@ -165,7 +183,7 @@ def launch(
             raise HTTPException(409, "Reopening is missing its pinned origin or evidence requirement")
         decision_snapshot_sha256 = _canonical_digest({
             "evidence": linked_decision.evidence,
-            "review": linked_decision.review,
+            "review": linked_decision.signed_review,
         })
         opening_sha256 = _canonical_digest(snapshot(opening))
         resolved_input_contract = {
@@ -320,9 +338,11 @@ def launch(
     if existing_run is not None:
         if existing_run.tenant_id != tenant_id or existing_run.blueprint_id != w.blueprint_id:
             raise HTTPException(409, "Deterministic AgentOS follow-up run ID is already occupied")
-        return {"id": id, "status": existing_run.status, "execution_authorized": False}
+        return {"id": id, "status": existing_run.status, "created_by": existing_run.created_by,
+                "execution_authorized": False}
     created_at = datetime.now(timezone.utc)
-    run = DepartmentRun(id=id, tenant_id=tenant_id, name=w.blueprint_id, blueprint_id=w.blueprint_id, status="running", created_at=created_at)
+    run = DepartmentRun(id=id, tenant_id=tenant_id, created_by=reviewer, name=w.blueprint_id,
+                        blueprint_id=w.blueprint_id, status="running", created_at=created_at)
     provider_budget_contract = None
     provider_budget_sha256 = None
     if w.blueprint_id == "roofline-plan-review":
@@ -463,7 +483,7 @@ def launch(
     if linked_decision is not None:
         evidence_revision = hashlib.sha256(
             json.dumps(
-                {"evidence": linked_decision.evidence, "review": linked_decision.review},
+                {"evidence": linked_decision.evidence, "review": linked_decision.signed_review},
                 sort_keys=True,
                 separators=(",", ":"),
                 ensure_ascii=False,
@@ -523,7 +543,7 @@ def launch(
     }]
     db.commit()
     tasks.add_task(execute_next_fair_agent_job, Session)
-    return {"id": id, "status": "running", "execution_authorized": False}
+    return {"id": id, "status": "running", "created_by": reviewer, "execution_authorized": False}
 
 
 @router.post("/local-kpi-followups/{proposal_id}/runs", status_code=201)
@@ -618,7 +638,7 @@ def telemetry(reviewer: str = Depends(require_atlas_capability("agent.read")), d
         default=0.0,
     )
     for r in runs:
-        events = r.events or []
+        events = _verified_run_events(db, r)
         total_fabric_ms_saved += sum(
             float(e.get("fabric_ms_saved", 0.0))
             for e in events
@@ -631,6 +651,7 @@ def telemetry(reviewer: str = Depends(require_atlas_capability("agent.read")), d
                 watchlist_audits.append(
                     {"run_id": r.id, "blueprint_id": r.blueprint_id, **e}
                 )
+    tenant_concurrency_limit_effective = _stored_tenant_limit(db)
     return {
         "runs_count": len(runs),
         "completed_runs": sum(1 for r in runs if r.status == "completed"),
@@ -646,6 +667,13 @@ def telemetry(reviewer: str = Depends(require_atlas_capability("agent.read")), d
         ),
         "agent_jobs_oldest_queued_age_seconds": round(oldest_queued_age_seconds, 3),
         "agent_jobs_global_concurrency_limit": settings.agentos_global_concurrency_limit,
+        "agent_jobs_tenant_concurrency_limit": settings.agentos_tenant_concurrency_limit,
+        "agent_jobs_tenant_concurrency_limit_effective": tenant_concurrency_limit_effective,
+        "agent_jobs_tenant_concurrency_scope": (
+            "postgresql_database" if tenant_concurrency_limit_effective is not None
+            and db.get_bind().dialect.name == "postgresql" else
+            "current_process" if tenant_concurrency_limit_effective is not None else "disabled"
+        ),
         "agent_jobs_global_concurrency_scope": (
             "postgresql_database" if db.get_bind().dialect.name == "postgresql" else "current_process"
         ),
@@ -668,13 +696,15 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
     r = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
     if not r:
         raise HTTPException(404, "Unknown run")
+    capabilities = atlas_principal_capabilities(reviewer)
     cancellation = db.scalar(select(AgentRunCancellationRecord).where(
         AgentRunCancellationRecord.run_id == id, AgentRunCancellationRecord.tenant_id == tenant_id,
     ))
     agent_job = db.scalar(select(AgentRunJobRecord).where(
         AgentRunJobRecord.run_id == id, AgentRunJobRecord.tenant_id == tenant_id,
     ))
-    events = r.events or []
+    event_records = _verified_run_event_records(db, r)
+    events = [item.event_json for item in event_records]
     fabric_ms_saved = round(
         sum(
             float(e.get("fabric_ms_saved", 0.0))
@@ -704,14 +734,26 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
     plan_review_decision = db.scalar(select(AgentPlanReviewDecisionRecord).where(
         AgentPlanReviewDecisionRecord.run_id == id, AgentPlanReviewDecisionRecord.tenant_id == tenant_id,
     ))
+    if (plan_review_decision is not None and plan_review_decision.reviewed_by_actor is not None
+            and plan_review_decision.payload.get("reviewer_id") != plan_review_decision.reviewed_by_actor):
+        raise HTTPException(500, "Plan review authenticated actor does not match its append-only decision payload")
     return {
         **record(r, ("events",)),
         "fabric_ms_saved": fabric_ms_saved,
         "flywheel_alerts": flywheel_alerts,
         "watchlist_audits": watchlist_audits,
         "events": events,
+        "event_ledger": [{
+            "sequence": item.sequence,
+            "event_json": item.event_json,
+            "previous_sha256": item.previous_sha256,
+            "event_sha256": item.event_sha256,
+            "created_at": item.created_at.isoformat(),
+        } for item in event_records],
         "cancellation_requested": cancellation is not None,
         "cancellation_requested_at": cancellation.requested_at if cancellation else None,
+        "cancellation_requested_by": cancellation.requested_by if cancellation else None,
+        "can_cancel": capabilities is not None and "agent.cancel" in capabilities,
         "agent_job": ({
             "status": agent_job.status,
             "attempts": agent_job.attempts,
@@ -726,6 +768,7 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
         } if agent_job else None),
         "platform_contracts": contract_payloads,
         "plan_review_decision": dict(plan_review_decision.payload) if plan_review_decision else None,
+        "plan_review_decision_authenticated_reviewer_id": plan_review_decision.reviewed_by_actor if plan_review_decision else None,
         "nodes": [record(n) for n in nodes(db, id, tenant_id)],
     }
 
@@ -744,7 +787,7 @@ def decide_plan_review(
         raise HTTPException(404, "Unknown run")
     if run.blueprint_id != "roofline-plan-review" or run.status != "completed":
         raise HTTPException(409, "A completed roofline-plan-review run is required")
-    starter_event = next((item for item in (run.events or []) if item.get("event_type") == "run_started"), None)
+    starter_event = next((item for item in _verified_run_events(db, run) if item.get("event_type") == "run_started"), None)
     if starter_event is None or not starter_event.get("started_by"):
         raise HTTPException(409, "This plan review predates authenticated initiator tracking; start a new review")
     if starter_event["started_by"] == reviewer:
@@ -755,8 +798,10 @@ def decide_plan_review(
     ))
     if existing is not None:
         saved = dict(existing.payload)
+        if existing.reviewed_by_actor is None or saved.get("reviewer_id") != existing.reviewed_by_actor:
+            raise HTTPException(409, "Stored plan review has unknown or inconsistent authenticated reviewer attribution")
         same = (
-            saved.get("reviewer_id") == reviewer
+            existing.reviewed_by_actor == reviewer
             and saved.get("decision") == body.decision
             and saved.get("selected_candidate_id") == body.selected_candidate_id
             and saved.get("rationale") == body.rationale
@@ -771,6 +816,7 @@ def decide_plan_review(
                 raise HTTPException(500, "Stored local benchmark failed its sample and digest integrity checks")
         return {
             "decision": saved,
+            "authenticated_reviewer_id": existing.reviewed_by_actor,
             "simulation": simulation.contract_json if simulation else None,
             "local_benchmark": benchmark.contract_json if benchmark else None,
         }
@@ -927,7 +973,10 @@ def decide_plan_review(
         }
         _validate_platform_contract(simulation_contract)
 
-    db.add(AgentPlanReviewDecisionRecord(id=payload["id"], run_id=id, tenant_id=tenant_id, created_at=now, payload=payload))
+    db.add(AgentPlanReviewDecisionRecord(
+        id=payload["id"], run_id=id, tenant_id=tenant_id,
+        reviewed_by_actor=reviewer, created_at=now, payload=payload,
+    ))
     db.add(PlatformContractRecord(
         id=payload["id"], run_id=id, tenant_id=tenant_id,
         contract_type=payload["contract_type"], sha256=_canonical_digest(payload), contract_json=payload,
@@ -967,7 +1016,10 @@ def decide_plan_review(
     except IntegrityError as exc:
         db.rollback()
         raise HTTPException(409, "Plan review decision conflicted; refresh and inspect the saved decision") from exc
-    return {"decision": payload, "simulation": simulation_contract, "local_benchmark": benchmark_contract}
+    return {
+        "decision": payload, "authenticated_reviewer_id": reviewer,
+        "simulation": simulation_contract, "local_benchmark": benchmark_contract,
+    }
 
 
 @router.post("/runs/{id}/cancel", status_code=202)
@@ -1002,10 +1054,12 @@ def request_run_cancellation(id: str, request: Request, db=Depends(session)):
             "cancel_requested": True,
             "duplicate": True,
             "requested_at": existing.requested_at,
+            "requested_by": existing.requested_by,
+            "cancellation_mode": "cooperative_between_steps_and_interruptible_local_provider_transport",
         }
     if run.status != "running":
         raise HTTPException(409, f"Run is {run.status}; only running jobs can be cancelled")
-    cancellation = AgentRunCancellationRecord(run_id=id, tenant_id=tenant_id)
+    cancellation = AgentRunCancellationRecord(run_id=id, tenant_id=tenant_id, requested_by=actor)
     duplicate = False
     db.add(cancellation)
     try:
@@ -1023,7 +1077,8 @@ def request_run_cancellation(id: str, request: Request, db=Depends(session)):
         "cancel_requested": True,
         "duplicate": duplicate,
         "requested_at": cancellation.requested_at,
-        "cancellation_mode": "cooperative_between_steps_and_provider_calls",
+        "requested_by": cancellation.requested_by,
+        "cancellation_mode": "cooperative_between_steps_and_interruptible_local_provider_transport",
     }
 
 
@@ -1053,7 +1108,7 @@ def replay_plan_review(
     canonical = json.dumps(input_contract, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     input_sha256 = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     original_budget = next(
-        (event.get("budget", {}) for event in (original.events or []) if event.get("event_type") == "budget_configured"),
+        (event.get("budget", {}) for event in _verified_run_events(db, original) if event.get("event_type") == "budget_configured"),
         {},
     )
     result = launch(
@@ -1098,6 +1153,14 @@ def approve(
     run = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
     if run is None:
         raise HTTPException(404, "Unknown run")
+    if run.status != "halted":
+        raise HTTPException(409, "Run is not halted at a human review gate")
+    reached_human_gate = any(
+        entry.get("node_id") == key and entry.get("status") == "verifying"
+        for entry in _verified_run_events(db, run)
+    )
+    if not reached_human_gate:
+        raise HTTPException(409, "The requested human gate has not been reached")
     if run.blueprint_id == "decision-outcome-replan":
         job = db.scalar(select(AgentRunJobRecord).where(
             AgentRunJobRecord.run_id == id,
@@ -1124,7 +1187,7 @@ def approve(
             raise HTTPException(409, "Pinned KPI follow-up inputs changed; create a fresh AgentOS run") from exc
         if body is None:
             raise HTTPException(422, "A rationale is required to approve the local KPI work plan")
-        starter_event = next((item for item in (run.events or []) if item.get("event_type") == "run_started"), None)
+        starter_event = next((item for item in _verified_run_events(db, run) if item.get("event_type") == "run_started"), None)
         if starter_event is None or not starter_event.get("started_by"):
             raise HTTPException(409, "Local KPI follow-up run has no authenticated starter")
         if reviewer in {
@@ -1184,7 +1247,7 @@ def approve(
             WorkNodeRecord.tenant_id == tenant_id,
             WorkNodeRecord.id == key,
             WorkNodeRecord.gate_type == "human",
-            WorkNodeRecord.status == "verifying",
+            WorkNodeRecord.status.in_(["pending", "verifying"]),
         )
         .values(status="passed")
     )
@@ -1230,7 +1293,12 @@ async def stream(id: str, request: Request, reviewer: str = Depends(require_atla
         while not await request.is_disconnected():
             with Session() as db:
                 r = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
-                batch = r.events[cursor:]
+                try:
+                    all_events = _verified_run_events(db, r)
+                except HTTPException as exc:
+                    yield {"event": "integrity_error", "data": str(exc.detail)}
+                    break
+                batch = all_events[cursor:]
                 status = r.status
             for entry in batch:
                 cursor += 1

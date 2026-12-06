@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 import re
 import shutil
@@ -18,25 +19,32 @@ except ImportError:  # pragma: no cover - non-POSIX platforms fail closed below
     resource = None
 
 from fastapi import HTTPException
+import httpx
 
+from ..config import settings
 from ..schemas.labs import Sweep
 from ..services import phase_reference as ref
 
 MAX_LAB_PROCESSES = 32
+logger = logging.getLogger(__name__)
+_SANDBOX_LAUNCHER = """
+import json, resource, runpy
+resource.setrlimit(resource.RLIMIT_NPROC, (32, 32))
+print("ready", flush=True)
+input()
+print(json.dumps(runpy.run_path("/tmp/lab-work/lab.py")["simulate"]()))
+"""
 
 
-def _apply_resource_limits(pid: int) -> None:
-    if (
-        os.name != "posix"
-        or resource is None
-        or not hasattr(resource, "prlimit")
-    ):
+def _set_resource_limits() -> None:
+    """Apply limits before bubblewrap drops to the per-job nobody UID."""
+    if os.name != "posix" or resource is None:
         raise RuntimeError("OS resource limits are unavailable on this platform")
-    resource.prlimit(pid, resource.RLIMIT_CPU, (5, 6))
-    resource.prlimit(pid, resource.RLIMIT_AS, (512 * 1024 * 1024, 512 * 1024 * 1024))
-    resource.prlimit(pid, resource.RLIMIT_FSIZE, (16 * 1024 * 1024, 16 * 1024 * 1024))
-    resource.prlimit(pid, resource.RLIMIT_NOFILE, (64, 64))
-    resource.prlimit(pid, resource.RLIMIT_CORE, (0, 0))
+    resource.setrlimit(resource.RLIMIT_CPU, (5, 6))
+    resource.setrlimit(resource.RLIMIT_AS, (512 * 1024 * 1024, 512 * 1024 * 1024))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (16 * 1024 * 1024, 16 * 1024 * 1024))
+    resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
 
 def _kill_worker_group(proc: subprocess.Popen) -> None:
@@ -81,10 +89,11 @@ def _sandbox_command(path, cwd: str) -> list[str]:
     python_prefix = os.path.dirname(os.path.dirname(python))
     runtime_mounts = _python_runtime_mounts(python, python_prefix)
     command = [
-        bwrap, "--die-with-parent", "--unshare-user", "--uid", "65534", "--gid", "65534",
+        bwrap, "--die-with-parent",
+        "--unshare-user", "--uid", "65534", "--gid", "65534",
         "--unshare-net", "--unshare-pid", "--unshare-ipc", "--unshare-uts",
         "--tmpfs", "/", "--dir", "/dev", "--dir", "/usr", "--dev", "/dev",
-        "--dir", "/proc", "--proc", "/proc",
+        "--dir", "/proc",
     ]
     directories = set()
     for destination, _ in runtime_mounts:
@@ -107,11 +116,10 @@ def _sandbox_command(path, cwd: str) -> list[str]:
         "--chdir", "/tmp/lab-work",
         "--setenv", "HOME", "/tmp/lab-work",
         "--setenv", "PATH", "/usr/bin:/bin",
+        "--setenv", "LD_LIBRARY_PATH", f"{python_prefix}/lib:/opt/postgres-client/lib",
         "--setenv", "PYTHONIOENCODING", "utf-8",
-        python, "-I", "-S",
-        "-c",
-        f"import resource,runpy,json,sys; resource.setrlimit(resource.RLIMIT_NPROC, ({MAX_LAB_PROCESSES}, {MAX_LAB_PROCESSES})); print('ready',flush=True); input(); print(json.dumps(runpy.run_path(sys.argv[1])['simulate']()))",
-        "/tmp/lab-work/lab.py",
+        "--cap-drop", "ALL",
+        python, "-I", "-S", "-c", _SANDBOX_LAUNCHER,
     ])
     return command
 
@@ -119,11 +127,53 @@ def _sandbox_command(path, cwd: str) -> list[str]:
 def execute(path, max_wall_time_s: float = 5.0):
     if max_wall_time_s <= 0:
         raise HTTPException(504, "Lab worker has no execution time remaining")
+    if settings.lab_worker_url:
+        if not settings.lab_worker_token:
+            raise HTTPException(503, "Isolated lab worker is not configured")
+        try:
+            response = httpx.post(
+                settings.lab_worker_url.rstrip("/") + "/internal/run",
+                json={"source_path": str(Path(path).resolve()), "max_wall_time_s": min(max_wall_time_s, 5.0)},
+                headers={"Authorization": f"Bearer {settings.lab_worker_token}"},
+                timeout=max_wall_time_s + 5.0,
+                trust_env=False,
+            )
+        except httpx.HTTPError as exc:
+            connection_not_established = isinstance(exc, (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout))
+            recovery_class = "connection_failed" if connection_not_established else "worker_response_lost"
+            detail = (
+                "Isolated lab worker connection failed before execution was confirmed"
+                if connection_not_established
+                else "Lab worker response was lost; execution outcome is unknown"
+            )
+            raise HTTPException(503, detail, headers={"X-Lab-Recovery-Class": recovery_class}) from exc
+        if response.status_code >= 400:
+            status = response.status_code if response.status_code in {422, 429, 504} else 503
+            headers = {"Retry-After": response.headers["Retry-After"]} if status == 429 and "Retry-After" in response.headers else None
+            if status == 503:
+                headers = {**(headers or {}), "X-Lab-Recovery-Class": "worker_error_response"}
+            raise HTTPException(status, "Isolated lab execution failed", headers=headers)
+        try:
+            result = response.json()
+        except ValueError as exc:
+            raise HTTPException(
+                503, "Lab worker returned an unreadable response; execution outcome is unknown",
+                headers={"X-Lab-Recovery-Class": "invalid_success_response"},
+            ) from exc
+        if not isinstance(result, dict) or not isinstance(result.get("metrics"), dict):
+            raise HTTPException(
+                503, "Lab worker returned an invalid result; execution outcome is unknown",
+                headers={"X-Lab-Recovery-Class": "invalid_success_response"},
+            )
+        return result
     started = monotonic()
     with tempfile.TemporaryDirectory() as cwd:
         try:
-            Path(cwd, "lab.py").touch()
-            command = _sandbox_command(path, cwd)
+            staged_source = Path(cwd, "lab.py")
+            shutil.copyfile(path, staged_source)
+            staged_source.chmod(0o644)
+            os.chmod(cwd, 0o777)
+            command = _sandbox_command(staged_source, cwd)
             with subprocess.Popen(
                 command,
                 cwd=cwd,
@@ -133,6 +183,7 @@ def execute(path, max_wall_time_s: float = 5.0):
                 text=True,
                 env={"PATH": "/usr/bin:/bin", "HOME": cwd, "PYTHONIOENCODING": "utf-8"},
                 start_new_session=True,
+                preexec_fn=_set_resource_limits,
             ) as proc:
                 with ThreadPoolExecutor(max_workers=1) as pool:
                     try:
@@ -141,8 +192,13 @@ def execute(path, max_wall_time_s: float = 5.0):
                         ).strip()
                         if ready != "ready":
                             _kill_worker_group(proc)
+                            startup_stderr = (proc.stderr.read() or "").strip()
+                            if startup_stderr:
+                                logger.warning(
+                                    "Bubblewrap lab worker failed before startup: %s",
+                                    startup_stderr[-500:],
+                                )
                             raise HTTPException(503, "Isolated lab worker could not start")
-                        _apply_resource_limits(proc.pid)
                         remaining_s = max_wall_time_s - (monotonic() - started)
                         if remaining_s <= 0:
                             _kill_worker_group(proc)

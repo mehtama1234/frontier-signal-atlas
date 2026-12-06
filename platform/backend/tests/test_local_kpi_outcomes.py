@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import hashlib
+import time
 from types import SimpleNamespace
 
 import pytest
 from fastapi import HTTPException
-from sqlalchemy import select, update
+from sqlalchemy import select, text, update
 
 from app.db.models import PlatformContractRecord
 from app.routers.agents import AgentPlanReviewDecisionRecord, decide_plan_review
@@ -41,12 +43,14 @@ from app.routers.local_kpis import (
 )
 from app.routers.outcomes import RevisedFabricPlanInput
 from app.services.outcome_replan_planner import build_revised_fabric_plan
+from local_kpi_replan_fixture import deterministic_local_benchmark
 
 
 def _accepted_benchmark(client) -> str:
     source_decision = SimpleNamespace(id="decision-run-local-kpi")
+    requirement = "Compare the pinned source with the unresolved requirement."
     opening = SimpleNamespace(sample_id="sample-local-kpi", payload={
-        "additional_evidence_required": "Compare the pinned source with the unresolved requirement."
+        "additional_evidence_required": requirement
     })
     pin = {
         "id": "atlas:outcome-evidence:local-kpi", "producer": {
@@ -55,7 +59,12 @@ def _accepted_benchmark(client) -> str:
         }, "source_reference": "https://example.test/evidence", "source_revision": "fixture-r1",
         "locator": "section 1", "excerpt_sha256": "a" * 64, "created_at": "2026-12-05T00:00:00Z",
     }
-    review = {"id": "atlas:outcome-evidence-review:local-kpi", "reviewer_id": "evidence-reviewer"}
+    review = {
+        "id": "atlas:outcome-evidence-review:local-kpi", "contract_version": "1.5.0",
+        "reviewer_id": "evidence-reviewer", "requirement_text": requirement,
+        "requirement_sha256": hashlib.sha256(requirement.encode()).hexdigest(),
+        "requirement_assessment": "The cited source passage addresses this comparison requirement.",
+    }
     plan_input = build_revised_fabric_plan(
         source_decision, opening, pin, review, RevisedFabricPlanInput(device_memory_gb=80)
     )
@@ -101,6 +110,8 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
     with client.sessions() as db:
         baseline_record = db.get(PlatformContractRecord, benchmark_id)
         baseline_median = baseline_record.contract_json["benchmark"]["median_ms"]
+        source_run_id = baseline_record.contract_json["run_id"]
+        monkeypatch.setattr(local_kpis, "atlas_principal_tenant", lambda _reviewer: "legacy")
         body = LocalKpiRuleInput(
             name="Local planner timing test",
             target_max_ms=baseline_median * 0.0001,
@@ -132,6 +143,7 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert author_eval.value.status_code == 403
         evaluation_input = LocalKpiEvaluateInput(benchmark_id=benchmark_id, request_key="plan-bench-eval-1")
         outcome = evaluate_local_kpi_rule(rule["id"], evaluation_input, reviewer="evaluator", db=db)
+        assert outcome["evaluated_by"] == "evaluator"
         assert outcome["contract_type"] == "LocalKpiEvaluation"
         assert outcome["interpretation_policy_version"] == "1.0.0"
         assert outcome["interpretation_policy_sha256"] == rule["rule"]["interpretation_policy_sha256"]
@@ -141,7 +153,21 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert outcome["hardware_evidence"] == outcome["model_kpi_evidence"] == "unknown"
         assert outcome["claims_allowed"] is False
         assert outcome["execution_authorized"] is outcome["deployment_authorized"] is False
+        listed = local_kpis.list_local_kpis(reviewer="operations-reader", db=db)
+        listed_outcome = next(item for item in listed["outcomes"] if item["id"] == outcome["id"])
+        assert listed_outcome["source_agentos_run"]["id"] == source_run_id
+        assert listed_outcome["source_agentos_run"]["event_count"] > 0
+        assert listed_outcome["source_agentos_run"]["latest_event_sha256"]
         assert evaluate_local_kpi_rule(rule["id"], evaluation_input, reviewer="evaluator", db=db) == outcome
+        saved_outcome = db.get(LocalKpiOutcomeRecord, outcome["id"])
+        assert saved_outcome.evaluated_by == saved_outcome.payload["evaluator"] == "evaluator"
+        assert local_kpis._local_kpi_outcome_integrity_valid(saved_outcome)
+        from types import SimpleNamespace
+        forged_actor = SimpleNamespace(
+            tenant_id=saved_outcome.tenant_id, payload=saved_outcome.payload,
+            outcome_sha256=saved_outcome.outcome_sha256, evaluated_by="forged-actor",
+        )
+        assert not local_kpis._local_kpi_outcome_integrity_valid(forged_actor)
         with pytest.raises(HTTPException) as premature_resolution:
             review_local_kpi_outcome(outcome["id"], LocalKpiOutcomeReviewInput(
                 decision="accept_as_resolved", rationale="An initial breach cannot be resolved without a repeat measurement."
@@ -153,6 +179,20 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
                 decision="accept_for_internal_followup", rationale="The outcome evaluator cannot review the same result."
             ), reviewer="evaluator", db=db)
         assert self_outcome_review.value.status_code == 403
+        from sqlalchemy import update
+        db.execute(update(LocalKpiOutcomeRecord).where(
+            LocalKpiOutcomeRecord.id == outcome["id"],
+        ).values(evaluated_by=None))
+        db.expire(saved_outcome, ["evaluated_by"])
+        with pytest.raises(HTTPException) as unknown_historical_evaluator:
+            review_local_kpi_outcome(outcome["id"], LocalKpiOutcomeReviewInput(
+                decision="accept_for_internal_followup", rationale="Unknown legacy actor identity cannot authorize a new independent review."
+            ), reviewer="outcome-reviewer", db=db)
+        assert unknown_historical_evaluator.value.status_code == 409
+        db.execute(update(LocalKpiOutcomeRecord).where(
+            LocalKpiOutcomeRecord.id == outcome["id"],
+        ).values(evaluated_by="evaluator"))
+        db.expire(saved_outcome, ["evaluated_by"])
         accepted_outcome = review_local_kpi_outcome(outcome["id"], LocalKpiOutcomeReviewInput(
             decision="accept_for_internal_followup", rationale="The linked local measurement and threshold result support internal follow-up."
         ), reviewer="outcome-reviewer", db=db)
@@ -185,6 +225,18 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             ), reviewer="followup-reviewer", db=db)
         assert conflicting_followup_review.value.status_code == 409
         from app.routers import agents
+        from sqlalchemy import update
+
+        db.execute(update(LocalKpiOutcomeRecord).where(
+            LocalKpiOutcomeRecord.id == outcome["id"],
+        ).values(evaluated_by=None))
+        db.commit()
+        unknown_actor_run = client.post(f"/api/v1/departments/local-kpi-followups/{proposal['id']}/runs")
+        assert unknown_actor_run.status_code == 409
+        db.execute(update(LocalKpiOutcomeRecord).where(
+            LocalKpiOutcomeRecord.id == outcome["id"],
+        ).values(evaluated_by="evaluator"))
+        db.commit()
 
         with monkeypatch.context() as scoped:
             scoped.setattr(agents, "atlas_principal_tenant", lambda _actor: "other-tenant")
@@ -260,22 +312,7 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
 
         repeat_value = body.target_max_ms / 10
 
-        def deterministic_repeat_benchmark(_evaluate):
-            samples = [repeat_value] * 5
-            return {
-                "benchmark_scope": "fabric_plan_candidate_enumeration", "metric": "plan_evaluation_latency",
-                "unit": "ms", "warmup_iterations": 1, "measured_iterations": 5,
-                "samples_ms": samples, "minimum_ms": repeat_value, "median_ms": repeat_value,
-                "maximum_ms": repeat_value, "total_wall_time_seconds": 0.001,
-                "wall_time_cap_seconds": 2.0,
-                "runtime": {"python_implementation": "CPython", "python_version": "test", "system": "test", "machine": "test"},
-                "measurement_class": "local_measured_unattested", "hardware_evidence": "unknown",
-                "model_kpi_evidence": "unknown", "claims_allowed": False,
-                "note": "Deterministic isolated test fixture; not a physical or product KPI measurement.",
-                "sample_range_ms": [repeat_value, repeat_value],
-            }
-
-        monkeypatch.setattr(local_kpis, "benchmark_plan_evaluation", deterministic_repeat_benchmark)
+        monkeypatch.setattr(local_kpis, "benchmark_plan_evaluation", deterministic_local_benchmark(repeat_value))
         measured_followup = authorize_and_measure_local_kpi_followup(proposal["id"], LocalKpiMeasurementAuthorizationInput(
             rationale="Authorize only the pinned five-sample local Fabric planner benchmark and nothing external."
         ), reviewer="local-kpi-measurement-approver", db=db)
@@ -337,6 +374,8 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert listed_repeat["repeat_followup_measurement"] is True
         assert listed_repeat["follow_up_resolution"]["resolution"] == "resolved"
         assert listed_repeat["follow_up_resolution"]["continuation_proposal_ref"] is None
+        assert listed_repeat["follow_up_resolution_agentos_run"]["id"] == followup_run_id
+        assert listed_repeat["follow_up_resolution_agentos_run"]["latest_event_sha256"]
         assert {row["id"] for row in listed["follow_up_proposals"]} == {proposal["id"]}
 
         stale_evidence_outcome = evaluate_local_kpi_rule(rule["id"], LocalKpiEvaluateInput(
@@ -385,6 +424,9 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             comparison="The newer benchmark exceeds the same threshold after the earlier repeat result had resolved it.",
             rationale="Proceed to an independently bounded AgentOS work plan for this reopened KPI outcome.",
         ), reviewer="independent-replan-reviewer", db=db)
+        replan_decision_record = db.get(PlatformContractRecord, replan_decision["id"])
+        assert replan_decision["authenticated_reviewer_id"] == "independent-replan-reviewer"
+        assert replan_decision_record.authenticated_actor_id == "independent-replan-reviewer"
         assert replan_decision["replan_allowed"] is True
         assert replan_decision["execution_authorized"] is replan_decision["claims_allowed"] is False
         assert review_local_kpi_replan_decision(later_proposal["id"], LocalKpiReplanDecisionInput(
@@ -392,6 +434,28 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             comparison="The newer benchmark exceeds the same threshold after the earlier repeat result had resolved it.",
             rationale="Proceed to an independently bounded AgentOS work plan for this reopened KPI outcome.",
         ), reviewer="independent-replan-reviewer", db=db) == replan_decision
+        db.execute(text("UPDATE platform_contract_records SET authenticated_actor_id = NULL WHERE id = :id"),
+            {"id": replan_decision_record.id})
+        db.commit()
+        db.expire(replan_decision_record)
+        from app.services.agent_dag import _verified_local_kpi_followup_input
+        with pytest.raises(ValueError, match="decision actor is missing"):
+            _verified_local_kpi_followup_input(db, {
+                "tenant_id": "legacy", "proposal_ref": later_proposal["id"],
+                "proposal_sha256": later_proposal["sha256"],
+                "proposal_review_ref": f"{later_proposal['id']}:review",
+                "proposal_review_sha256": db.get(PlatformContractRecord, f"{later_proposal['id']}:review").sha256,
+                "replan_decision_ref": replan_decision_record.id,
+                "replan_decision_sha256": replan_decision_record.sha256,
+            }, "legacy")
+        with pytest.raises(HTTPException) as unknown_replan_actor:
+            create_local_kpi_replan_fabric_plan(later_proposal["id"], LocalKpiReplanFabricPlanInput(device_memory_gb=80),
+                reviewer="fabric-plan-author", db=db)
+        assert unknown_replan_actor.value.status_code == 409
+        db.execute(text("UPDATE platform_contract_records SET authenticated_actor_id = :actor WHERE id = :id"),
+            {"actor": "independent-replan-reviewer", "id": replan_decision_record.id})
+        db.commit()
+        db.expire(replan_decision_record)
         plan_input = LocalKpiReplanFabricPlanInput(device_memory_gb=80)
         fabric_plan_result = create_local_kpi_replan_fabric_plan(
             later_proposal["id"], plan_input, reviewer="fabric-plan-author", db=db,
@@ -422,6 +486,8 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         meaning_review = review_local_kpi_replan_fabric_plan(later_proposal["id"], LocalKpiReplanFabricPlanReviewInput(
             decision="accept_plan_meaning", rationale="The pinned scenario assumptions and limits are clear for local simulation review."
         ), reviewer="independent-fabric-reviewer", db=db)
+        meaning_review_record = db.get(PlatformContractRecord, meaning_review["id"])
+        assert meaning_review_record.authenticated_actor_id == "independent-fabric-reviewer"
         assert meaning_review["local_simulation_authorized"] is False
         assert meaning_review["claims_allowed"] is False
         assert create_local_kpi_replan_fabric_plan(later_proposal["id"], plan_input,
@@ -441,6 +507,9 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             selected_candidate_id=candidate_id, rationale="Authorize one bounded deterministic local Fabric simulation of the reviewed candidate."
         ), reviewer="independent-simulation-reviewer", db=db)
         simulation_auth = simulation_result["authorization"]
+        simulation_auth_record = db.get(PlatformContractRecord, simulation_auth["id"])
+        assert simulation_result["authenticated_reviewer_id"] == "independent-simulation-reviewer"
+        assert simulation_auth_record.authenticated_actor_id == "independent-simulation-reviewer"
         experiment = simulation_result["experiment"]
         assert simulation_auth["local_simulation_authorized"] is True
         assert simulation_auth["claims_allowed"] is simulation_auth["execution_authorized"] is False
@@ -461,30 +530,106 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert reused_simulation_reviewer.value.status_code == 403
         measurement_result = authorize_and_measure_local_kpi_replan_fabric(later_proposal["id"], measurement_input,
             reviewer="independent-measurement-reviewer", db=db)
+        measurement_auth_record = db.get(PlatformContractRecord, measurement_result["authorization"]["id"])
+        assert measurement_result["authenticated_reviewer_id"] == "independent-measurement-reviewer"
+        assert measurement_auth_record.authenticated_actor_id == "independent-measurement-reviewer"
         assert measurement_result["authorization"]["measurement_authorized"] is True
         assert measurement_result["authorization"]["claims_allowed"] is False
         assert measurement_result["benchmark"]["benchmark"]["measured_iterations"] == 5
         assert measurement_result["benchmark"]["benchmark"]["measurement_class"] == "local_measured_unattested"
         assert measurement_result["benchmark"]["benchmark"]["model_kpi_evidence"] == "unknown"
+        assert measurement_result["measurement"]["benchmark_ref"] == measurement_result["benchmark"]["id"]
+        assert measurement_result["measurement"]["human_kpi_evaluation_required"] is True
+        with pytest.raises(HTTPException) as outcome_source_reused:
+            review_local_kpi_outcome(
+                evaluate_local_kpi_rule(rule["id"], LocalKpiEvaluateInput(
+                    benchmark_id=measurement_result["benchmark"]["id"], request_key="replan-measurement-kpi-eval"
+                ), reviewer="replan-kpi-evaluator", db=db)["id"],
+                LocalKpiOutcomeReviewInput(decision="accept_as_resolved", rationale="The fresh local planner result is below the accepted KPI threshold and closes this loop."),
+                reviewer="independent-measurement-reviewer", db=db,
+            )
+        assert outcome_source_reused.value.status_code == 403
+        replan_evaluation = evaluate_local_kpi_rule(rule["id"], LocalKpiEvaluateInput(
+            benchmark_id=measurement_result["benchmark"]["id"], request_key="replan-measurement-kpi-eval"
+        ), reviewer="replan-kpi-evaluator", db=db)
+        assert replan_evaluation["state"] == "on_track"
+        reviewed_replan_evaluation = review_local_kpi_outcome(replan_evaluation["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_as_resolved", rationale="The fresh local planner result is below the accepted KPI threshold and closes this loop."
+        ), reviewer="replan-kpi-meaning-reviewer", db=db)
+        assert reviewed_replan_evaluation["review_status"] == "accept_as_resolved"
+        assert reviewed_replan_evaluation["follow_up_resolution"]["repeat_measurement_ref"] == measurement_result["measurement"]["id"]
+        assert reviewed_replan_evaluation["follow_up_resolution"]["repeat_benchmark_ref"] == measurement_result["benchmark"]["id"]
+        assert reviewed_replan_evaluation["follow_up_resolution"]["claims_allowed"] is False
+        assert local_kpis._verified_followup_resolution(db, db.get(LocalKpiOutcomeRecord, replan_evaluation["id"]), "legacy") == reviewed_replan_evaluation["follow_up_resolution"]
+        summary_record = db.get(PlatformContractRecord, measurement_result["measurement"]["id"])
+        saved_summary = summary_record.contract_json
+        tampered_summary = {**saved_summary, "source_outcome_sha256": "f" * 64}
+        db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == summary_record.id).values(
+            contract_json=tampered_summary, sha256=local_kpis._canonical_digest(tampered_summary),
+        ))
+        db.commit()
+        with pytest.raises(HTTPException) as stale_measurement_summary:
+            local_kpis._verified_local_benchmark(db, measurement_result["benchmark"]["id"], "legacy")
+        assert stale_measurement_summary.value.status_code == 409
+        db.execute(update(PlatformContractRecord).where(PlatformContractRecord.id == summary_record.id).values(
+            contract_json=saved_summary, sha256=local_kpis._canonical_digest(saved_summary),
+        ))
+        db.commit()
         assert local_kpis._verified_local_benchmark(db, measurement_result["benchmark"]["id"], "legacy")[0].sha256 == local_kpis._canonical_digest(measurement_result["benchmark"])
+        post_resolution_benchmark = _accepted_benchmark(client)
+        post_resolution_outcome = evaluate_local_kpi_rule(rule["id"], LocalKpiEvaluateInput(
+            benchmark_id=post_resolution_benchmark, request_key="post-replan-resolution-reopen"
+        ), reviewer="post-resolution-evaluator", db=db)
+        assert post_resolution_outcome["state"] == "breach"
+        reopened_replan_outcome = review_local_kpi_outcome(post_resolution_outcome["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_for_internal_followup",
+            rationale="The later same-rule local benchmark breaches after the replan measurement was accepted as resolved.",
+        ), reviewer="post-resolution-meaning-reviewer", db=db)
+        assert reopened_replan_outcome["reopening"]["resolved_outcome_ref"] == replan_evaluation["id"]
+        assert reopened_replan_outcome["reopening"]["trigger_outcome_ref"] == post_resolution_outcome["id"]
+        assert reopened_replan_outcome["reopening"]["claims_allowed"] is False
+        next_proposal = reopened_replan_outcome["follow_up_proposal"]
+        reviewed_next_proposal = review_local_kpi_followup(next_proposal["id"], LocalKpiOutcomeReviewInput(
+            decision="accept_for_internal_followup",
+            rationale="The post-resolution same-rule breach merits another bounded reviewable replan.",
+        ), reviewer="post-resolution-proposal-reviewer", db=db)
+        next_replan_decision = review_local_kpi_replan_decision(next_proposal["id"], LocalKpiReplanDecisionInput(
+            decision="accept_replan",
+            comparison="A fresh same-rule breach followed the accepted resolution of the Fabric replan measurement.",
+            rationale="Continue through the separately reviewed Fabric plan and authorization gates.",
+        ), reviewer="post-resolution-replan-reviewer", db=db)
+        assert next_replan_decision["replan_allowed"] is True
+        next_fabric_plan = create_local_kpi_replan_fabric_plan(
+            next_proposal["id"], LocalKpiReplanFabricPlanInput(device_memory_gb=80),
+            reviewer="post-resolution-fabric-author", db=db,
+        )["plan"]
+        assert next_fabric_plan["selected_candidate_id"] is None
         listed_state = list_local_kpis(reviewer="operations-reader", db=db)
         listed_proposal = next(item for item in listed_state["follow_up_proposals"] if item["id"] == later_proposal["id"])
         assert listed_proposal["replan_benchmark"]["id"] == measurement_result["benchmark"]["id"]
         assert listed_proposal["replan_measurement_authorization"]["reviewer_id"] == "independent-measurement-reviewer"
-        from app.services.agent_dag import _verified_local_kpi_followup_input
         reopened_dag_input = _verified_local_kpi_followup_input(db, {
             "tenant_id": "legacy", "proposal_ref": later_proposal["id"],
             "proposal_sha256": later_proposal["sha256"],
             "proposal_review_ref": f"{later_proposal['id']}:review",
             "proposal_review_sha256": db.get(PlatformContractRecord, f"{later_proposal['id']}:review").sha256,
             "replan_decision_ref": replan_decision["id"],
-            "replan_decision_sha256": local_kpis._canonical_digest(replan_decision),
+            "replan_decision_sha256": replan_decision_record.sha256,
         }, "legacy")
         assert reopened_dag_input["reopening_ref"] == replan_decision["reopening_ref"]
         assert reopened_dag_input["replan_reviewer"] == "independent-replan-reviewer"
         reopened_run_response = client.post(f"/api/v1/departments/local-kpi-followups/{later_proposal['id']}/runs")
         assert reopened_run_response.status_code == 201, reopened_run_response.text
-        reopened_run = client.get(f"/api/v1/departments/runs/{reopened_run_response.json()['id']}").json()
+        reopened_run_id = reopened_run_response.json()["id"]
+        deadline = time.monotonic() + 10
+        while True:
+            reopened_run = client.get(f"/api/v1/departments/runs/{reopened_run_id}").json()
+            if any(item["contract_type"] == "AgentLocalKpiFollowupWorkPlan"
+                   for item in reopened_run["platform_contracts"]):
+                break
+            if time.monotonic() >= deadline:
+                pytest.fail("Reopened KPI follow-up DAG did not persist its WorkPlan within 10 seconds")
+            time.sleep(0.05)
         reopened_event = next(item for item in reopened_run["events"] if item.get("event_type") == "agent_local_kpi_followup")
         assert reopened_event["replan_decision_ref"] == replan_decision["id"]
         reopened_work_plan = next(item["contract"] for item in reopened_run["platform_contracts"]
@@ -508,12 +653,25 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         listed_after_reopen = list_local_kpis(reviewer="outcome-reviewer", db=db)
         listed_resolved = next(row for row in listed_after_reopen["outcomes"] if row["id"] == repeated_evaluation["id"])
         assert listed_resolved["reopened_by"]["trigger_outcome_ref"] == later_outcome["id"]
+        listed_replan_resolved = next(row for row in listed_after_reopen["outcomes"] if row["id"] == replan_evaluation["id"])
+        assert listed_replan_resolved["follow_up_resolution"]["resolution"] == "resolved"
+        assert listed_replan_resolved["repeat_measurement_contract_type"] == "AgentLocalKpiReplanFabricMeasurement"
+        assert listed_replan_resolved["repeat_measurement_plan_ref"] == fabric_plan["id"]
+        assert listed_replan_resolved["reopened_by"]["trigger_outcome_ref"] == post_resolution_outcome["id"]
         listed_replan = next(row for row in listed_after_reopen["follow_up_proposals"] if row["id"] == later_proposal["id"])
         assert listed_replan["replan_decision"]["decision"] == "accept_replan"
+        assert listed_replan["replan_decision_authenticated_reviewer_id"] == "independent-replan-reviewer"
         assert listed_replan["replan_fabric_plan"]["id"] == fabric_plan["id"]
         assert listed_replan["replan_fabric_plan_review"]["decision"] == "accept_plan_meaning"
+        assert listed_replan["replan_fabric_plan_review_authenticated_reviewer_id"] == "independent-fabric-reviewer"
         assert listed_replan["replan_simulation_authorization"]["id"] == simulation_auth["id"]
+        assert listed_replan["replan_simulation_authorization_authenticated_reviewer_id"] == "independent-simulation-reviewer"
+        assert listed_replan["replan_measurement_authorization_authenticated_reviewer_id"] == "independent-measurement-reviewer"
         assert listed_replan["replan_experiment"]["id"] == experiment["id"]
+        listed_next_proposal = next(row for row in listed_after_reopen["follow_up_proposals"] if row["id"] == next_proposal["id"])
+        assert listed_next_proposal["reopening"]["resolved_outcome_ref"] == replan_evaluation["id"]
+        assert listed_next_proposal["replan_decision"]["decision"] == "accept_replan"
+        assert listed_next_proposal["replan_fabric_plan"]["id"] == next_fabric_plan["id"]
         saved_experiment = db.get(PlatformContractRecord, experiment["id"])
         tampered_experiment = {**saved_experiment.contract_json, "observations": [dict(value) for value in saved_experiment.contract_json["observations"]]}
         tampered_experiment["observations"][0]["value"] += 1.0
@@ -541,7 +699,7 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
             contract_json=meaning_review, sha256=local_kpis._canonical_digest(meaning_review),
         ))
         db.commit()
-        assert len(listed_after_reopen["follow_up_proposals"]) == 3
+        assert len(listed_after_reopen["follow_up_proposals"]) == 4
 
         monkeypatch.setattr(local_kpis, "atlas_principal_tenant", lambda _actor: "other-tenant")
         hidden = list_local_kpis(reviewer="other-tenant-reader", db=db)

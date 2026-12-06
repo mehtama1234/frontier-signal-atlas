@@ -2,14 +2,39 @@ from uuid import uuid4
 import hashlib
 
 import pytest
+from fastapi import HTTPException
+from sqlalchemy import update
 
 from app.routers.outcomes import (
     OutcomeEvidenceMeaningReview, OutcomeEvidenceMeaningReviewRecord,
     OutcomeEvidencePinRecord, OutcomeRecord, RevisedFabricPlanInput,
+    _checked_evidence_pin_payload, _checked_evidence_review_payload,
     review_followup_evidence_endpoint, revised_fabric_plan_endpoint,
 )
 from fastapi import BackgroundTasks
 from test_decisions import URL, SIGN
+
+
+def test_outcome_evidence_actor_columns_must_match_contract_payloads():
+    from types import SimpleNamespace
+
+    with pytest.raises(HTTPException) as pin_mismatch:
+        _checked_evidence_pin_payload(SimpleNamespace(
+            payload={"submitted_by": "payload-actor"}, submitted_by_actor="mapped-actor",
+        ))
+    assert pin_mismatch.value.status_code == 409
+    with pytest.raises(HTTPException) as review_mismatch:
+        _checked_evidence_review_payload(SimpleNamespace(
+            payload={"reviewer_id": "payload-reviewer", "requirement_text": "A recorded requirement.", "requirement_sha256": hashlib.sha256(b"A recorded requirement.").hexdigest()},
+            reviewed_by_actor="mapped-reviewer",
+        ))
+    assert review_mismatch.value.status_code == 409
+    with pytest.raises(HTTPException) as requirement_mismatch:
+        _checked_evidence_review_payload(SimpleNamespace(
+            payload={"reviewer_id": "mapped-reviewer", "requirement_text": "A changed requirement.", "requirement_sha256": hashlib.sha256(b"A recorded requirement.").hexdigest(), "contract_version": "1.5.0"},
+            reviewed_by_actor="mapped-reviewer",
+        ))
+    assert requirement_mismatch.value.status_code == 409
 
 
 def test_signed_sample_reopens_without_overwriting_review(client):
@@ -65,13 +90,21 @@ def test_signed_sample_reopens_without_overwriting_review(client):
     assert reopened["origin_observation"]["id"] == origin_case_id
     assert len(reopened["origin_observation"]["sha256"]) == 64
     assert reopened["additional_evidence_required"] == "Re-audit the pinned output against the source span."
+    assert reopened["recorded_by"] == "ci-reviewer"
     assert client.get(path).json()["review"] == signed
 
     assert client.get(URL).json()["history"][0]["status"] == "reopen for review"
 
     with client.sessions() as db:
         record = db.get(OutcomeRecord, (run["id"], sample["sample_id"]))
+        assert record.tenant_id == "legacy"
+        assert record.recorded_by == "ci-reviewer"
         record.payload = {**record.payload, "note": "Attempted overwrite"}
+        with pytest.raises(ValueError, match="append-only"):
+            db.flush()
+        db.rollback()
+        record = db.get(OutcomeRecord, (run["id"], sample["sample_id"]))
+        db.delete(record)
         with pytest.raises(ValueError, match="append-only"):
             db.flush()
 
@@ -206,6 +239,7 @@ def test_followup_evidence_pin_is_tenant_scoped_digest_only_and_append_only(clie
     assert pin["status"] == "awaiting_meaning_review"
     assert pin["evidence_class"] == "operator_supplied"
     assert pin["claims_allowed"] is False and pin["human_review_required"] is True
+    assert pin["authenticated_submitter_id"] == "ci-reviewer"
     assert client.post(pin_path, json=body).json() == pin
     changed = {**body, "source_reference": "https://example.test/changed"}
     assert client.post(pin_path, json=changed).status_code == 409
@@ -213,18 +247,80 @@ def test_followup_evidence_pin_is_tenant_scoped_digest_only_and_append_only(clie
     assert audit["evidence_pins"] == [pin]
 
     with client.sessions() as db:
+        db.execute(update(OutcomeEvidencePinRecord).where(
+            OutcomeEvidencePinRecord.id == pin["id"],
+        ).values(submitted_by_actor=None))
+        db.commit()
+        with pytest.raises(HTTPException) as unknown_submitter:
+            review_followup_evidence_endpoint(
+                run["id"], opening["sample_id"], pin["id"],
+                OutcomeEvidenceMeaningReview(decision="accept_for_planning", rationale="Do not promote legacy actor text into identity.", requirement_assessment="The pinned source is not compared here."),
+                reviewer="second-reviewer", db=db,
+            )
+        assert unknown_submitter.value.status_code == 409
+        db.execute(update(OutcomeEvidencePinRecord).where(
+            OutcomeEvidencePinRecord.id == pin["id"],
+        ).values(submitted_by_actor="ci-reviewer"))
+        db.commit()
         rejected = review_followup_evidence_endpoint(
             run["id"], opening["sample_id"], pin["id"],
-            OutcomeEvidenceMeaningReview(decision="accept_for_planning", rationale="This excerpt directly addresses the requested check."),
+            OutcomeEvidenceMeaningReview(decision="accept_for_planning", rationale="This excerpt directly addresses the requested check.", requirement_assessment="It compares the cited passage with the recorded span."),
             reviewer="second-reviewer", db=db,
         )
         assert rejected["claims_allowed"] is False and rejected["execution_authorized"] is False
         assert rejected["fabric_plan_allowed"] is True
+        assert rejected["authenticated_reviewer_id"] == "second-reviewer"
+        assert rejected["contract_version"] == "1.5.0"
+        assert rejected["requirement_text"] == opening["additional_evidence_required"]
+        assert rejected["requirement_sha256"] == hashlib.sha256(opening["additional_evidence_required"].encode()).hexdigest()
+        assert rejected["requirement_assessment"] == "It compares the cited passage with the recorded span."
+        with pytest.raises(HTTPException) as changed_assessment_retry:
+            review_followup_evidence_endpoint(
+                run["id"], opening["sample_id"], pin["id"],
+                OutcomeEvidenceMeaningReview(decision="accept_for_planning", rationale="This excerpt directly addresses the requested check.", requirement_assessment="A changed comparison should not be idempotent."),
+                reviewer="second-reviewer", db=db,
+            )
+        assert changed_assessment_retry.value.status_code == 409
         assert review_followup_evidence_endpoint(
             run["id"], opening["sample_id"], pin["id"],
-            OutcomeEvidenceMeaningReview(decision="accept_for_planning", rationale="This excerpt directly addresses the requested check."),
+            OutcomeEvidenceMeaningReview(decision="accept_for_planning", rationale="This excerpt directly addresses the requested check.", requirement_assessment="It compares the cited passage with the recorded span."),
             reviewer="second-reviewer", db=db,
         ) == rejected
+        db.execute(update(OutcomeEvidenceMeaningReviewRecord).where(
+            OutcomeEvidenceMeaningReviewRecord.id == rejected["id"],
+        ).values(reviewed_by_actor=None))
+        db.commit()
+        with pytest.raises(HTTPException) as unknown_reviewer:
+            revised_fabric_plan_endpoint(
+                run["id"], opening["sample_id"], pin["id"],
+                RevisedFabricPlanInput(device_memory_gb=80), BackgroundTasks(),
+                reviewer="second-reviewer", db=db,
+            )
+        assert unknown_reviewer.value.status_code == 409
+        db.execute(update(OutcomeEvidenceMeaningReviewRecord).where(
+            OutcomeEvidenceMeaningReviewRecord.id == rejected["id"],
+        ).values(reviewed_by_actor="second-reviewer"))
+        db.commit()
+        legacy_review = dict(rejected)
+        legacy_review["contract_version"] = "1.4.0"
+        legacy_review.pop("requirement_text")
+        legacy_review.pop("requirement_sha256")
+        legacy_review.pop("requirement_assessment")
+        db.execute(update(OutcomeEvidenceMeaningReviewRecord).where(
+            OutcomeEvidenceMeaningReviewRecord.id == rejected["id"],
+        ).values(payload=legacy_review))
+        db.commit()
+        with pytest.raises(HTTPException) as stale_requirement_review:
+            revised_fabric_plan_endpoint(
+                run["id"], opening["sample_id"], pin["id"],
+                RevisedFabricPlanInput(device_memory_gb=80), BackgroundTasks(),
+                reviewer="second-reviewer", db=db,
+            )
+        assert stale_requirement_review.value.status_code == 409
+        db.execute(update(OutcomeEvidenceMeaningReviewRecord).where(
+            OutcomeEvidenceMeaningReviewRecord.id == rejected["id"],
+        ).values(payload=rejected))
+        db.commit()
         tasks = BackgroundTasks()
         plan_run = revised_fabric_plan_endpoint(
             run["id"], opening["sample_id"], pin["id"],
@@ -232,10 +328,21 @@ def test_followup_evidence_pin_is_tenant_scoped_digest_only_and_append_only(clie
             reviewer="second-reviewer", db=db,
         )
         assert plan_run["status"] == "running" and plan_run["execution_authorized"] is False
+        from app.db.models import AgentRunJobRecord
+        job = db.get(AgentRunJobRecord, plan_run["id"])
+        plan_input = job.execution_context_json["input_contract"]
+        claim_text = plan_input["evidence_bundles"][0]["claims"][0]["text"]
+        assert opening["additional_evidence_required"] in claim_text
+        assert rejected["requirement_assessment"] in claim_text
         agent_run = db.get(__import__("app.db.models", fromlist=["DepartmentRun"]).DepartmentRun, plan_run["id"])
         link = next(e for e in agent_run.events if e["event_type"] == "outcome_evidence_fabric_plan")
         assert link["evidence_pin_id"] == pin["id"] and link["meaning_review_id"] == rejected["id"]
         assert db.get(OutcomeEvidenceMeaningReviewRecord, rejected["id"]) is not None
+        assert db.get(OutcomeEvidenceMeaningReviewRecord, rejected["id"]).reviewed_by_actor == "second-reviewer"
+        api_audit = client.get(path + "/outcomes").json()
+        api_pin = next(item for item in api_audit["evidence_pins"] if item["id"] == pin["id"])
+        assert api_pin["authenticated_submitter_id"] == "ci-reviewer"
+        assert api_pin["meaning_review"]["authenticated_reviewer_id"] == "second-reviewer"
 
     resolution = {
         "sample_id": str(uuid4()), "environment": "shadow", "source": "follow-up",
@@ -250,6 +357,16 @@ def test_followup_evidence_pin_is_tenant_scoped_digest_only_and_append_only(clie
     with client.sessions() as db:
         record = db.get(OutcomeEvidencePinRecord, pin["id"])
         record.payload = {**record.payload, "status": "accepted"}
+        with pytest.raises(ValueError, match="append-only"):
+            db.flush()
+    with client.sessions() as db:
+        record = db.get(OutcomeEvidencePinRecord, pin["id"])
+        record.submitted_by_actor = "forged-actor"
+        with pytest.raises(ValueError, match="append-only"):
+            db.flush()
+    with client.sessions() as db:
+        record = db.get(OutcomeEvidenceMeaningReviewRecord, rejected["id"])
+        record.reviewed_by_actor = "forged-actor"
         with pytest.raises(ValueError, match="append-only"):
             db.flush()
 

@@ -62,7 +62,25 @@ def test_retry_and_stream(client):
     assert client.post(path + "/" + rid + "/gates/pytest/approve").status_code == 409
 
 
-def test_human_gate(client):
+def test_run_detail_exposes_cancel_affordance_only_for_authenticated_capability(client, monkeypatch):
+    from app.routers import agents
+
+    run_id = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "research-paper-to-mml",
+    }).json()["id"]
+    monkeypatch.setattr(agents, "atlas_principal_capabilities", lambda reviewer: {"agent.read"})
+    assert client.get(f"/api/v1/departments/runs/{run_id}").json()["can_cancel"] is False
+
+    monkeypatch.setattr(agents, "atlas_principal_capabilities", lambda reviewer: {"agent.read", "agent.cancel"})
+    assert client.get(f"/api/v1/departments/runs/{run_id}").json()["can_cancel"] is True
+
+
+def test_human_gate(client, monkeypatch):
+    from app.services import agent_dag
+
+    monkeypatch.setattr(agent_dag, "execute", lambda _path: {
+        "metrics": {"synthetic_gate_fixture": 1},
+    })
     path = "/api/v1/departments/runs"
     rid = client.post(path, json={"blueprint_id": "research-paper-to-mml"}).json()["id"]
     url = path + "/" + rid
@@ -70,7 +88,8 @@ def test_human_gate(client):
     assert state["status"] == "halted" and state["nodes"][-1]["status"] == "pending"
     paused_active_time = state["agent_job"]["active_wall_time_seconds"]
     assert state["agent_job"]["active_started_at"] is None
-    assert client.post(url + "/gates/meaning_review/approve").status_code == 200
+    approval = client.post(url + "/gates/meaning_review/approve")
+    assert approval.status_code == 200, approval.text
     resumed = client.get(url).json()
     assert resumed["status"] == "completed"
     assert resumed["agent_job"]["active_wall_time_seconds"] >= paused_active_time
@@ -167,8 +186,9 @@ def test_independent_plan_decision_runs_only_the_selected_bounded_local_simulati
     from app.db.models import PlatformContractRecord
 
     decision = SimpleNamespace(id="decision-run-local-sim")
+    requirement = "Check the source against the unresolved requirement."
     opening = SimpleNamespace(sample_id="sample-local-sim", payload={
-        "additional_evidence_required": "Check the source against the unresolved requirement."
+        "additional_evidence_required": requirement
     })
     pin = {
         "id": "atlas:outcome-evidence:local-sim", "producer": {
@@ -177,7 +197,12 @@ def test_independent_plan_decision_runs_only_the_selected_bounded_local_simulati
         }, "source_reference": "https://example.test/evidence", "source_revision": "fixture-r1",
         "locator": "section 2", "excerpt_sha256": "a" * 64, "created_at": "2026-12-05T00:00:00Z",
     }
-    review = {"id": "atlas:outcome-evidence-review:local-sim", "reviewer_id": "evidence-reviewer"}
+    review = {
+        "id": "atlas:outcome-evidence-review:local-sim", "contract_version": "1.5.0",
+        "reviewer_id": "evidence-reviewer", "requirement_text": requirement,
+        "requirement_sha256": hashlib.sha256(requirement.encode()).hexdigest(),
+        "requirement_assessment": "The source locator identifies the relevant evidence span.",
+    }
     payload = build_revised_fabric_plan(decision, opening, pin, review, RevisedFabricPlanInput(device_memory_gb=80))
     response = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "roofline-plan-review", "input_contract": payload,
@@ -208,6 +233,7 @@ def test_independent_plan_decision_runs_only_the_selected_bounded_local_simulati
     )
     with client.sessions() as db:
         result = decide_plan_review(run_id, body, reviewer="independent-plan-reviewer", db=db)
+        assert result["authenticated_reviewer_id"] == "independent-plan-reviewer"
         assert result["decision"]["local_simulation_authorized"] is True
         assert result["decision"]["execution_authorized"] is False
         assert result["decision"]["claims_allowed"] is False
@@ -239,7 +265,28 @@ def test_independent_plan_decision_runs_only_the_selected_bounded_local_simulati
         assert not verify_local_benchmark_contract(tampered_benchmark)
         assert db.get(PlatformContractRecord, benchmark["id"]).contract_json == benchmark
         assert decide_plan_review(run_id, body, reviewer="independent-plan-reviewer", db=db) == result
-        assert db.get(AgentPlanReviewDecisionRecord, result["decision"]["id"]) is not None
+        saved_decision = db.get(AgentPlanReviewDecisionRecord, result["decision"]["id"])
+        assert saved_decision is not None
+        assert saved_decision.reviewed_by_actor == "independent-plan-reviewer"
+        saved_decision.reviewed_by_actor = "forged-reviewer"
+        with pytest.raises(ValueError, match="append-only"):
+            db.commit()
+        db.rollback()
+        from sqlalchemy import update
+        db.execute(update(AgentPlanReviewDecisionRecord).where(
+            AgentPlanReviewDecisionRecord.id == result["decision"]["id"],
+        ).values(reviewed_by_actor=None))
+        db.commit()
+        with pytest.raises(HTTPException) as unknown_historical_actor:
+            decide_plan_review(run_id, body, reviewer="independent-plan-reviewer", db=db)
+        assert unknown_historical_actor.value.status_code == 409
+        db.execute(update(AgentPlanReviewDecisionRecord).where(
+            AgentPlanReviewDecisionRecord.id == result["decision"]["id"],
+        ).values(reviewed_by_actor="independent-plan-reviewer"))
+        db.commit()
+        detail = client.get(f"/api/v1/departments/runs/{run_id}")
+        assert detail.status_code == 200
+        assert detail.json()["plan_review_decision_authenticated_reviewer_id"] == "independent-plan-reviewer"
         stored = db.get(PlatformContractRecord, experiment["id"])
         assert stored.contract_json == experiment
 
@@ -749,10 +796,12 @@ def test_agent_run_cancellation_is_authenticated_durable_and_cooperative(client,
     assert requested.status_code == 202
     assert requested.json()["cancel_requested"] is True
     assert requested.json()["duplicate"] is False
+    assert requested.json()["cancellation_mode"] == "cooperative_between_steps_and_interruptible_local_provider_transport"
     assert client.get(f"/api/v1/departments/runs/{run_id}").json()["cancellation_requested"] is True
 
     repeated = client.post(endpoint, headers={"Authorization": "Bearer operator-test-token"})
     assert repeated.status_code == 202 and repeated.json()["duplicate"] is True
+    assert repeated.json()["cancellation_mode"] == requested.json()["cancellation_mode"]
     with client.sessions() as db:
         assert db.get(AgentRunCancellationRecord, run_id) is not None
 
@@ -765,6 +814,92 @@ def test_agent_run_cancellation_is_authenticated_durable_and_cooperative(client,
     telemetry = client.get("/api/v1/departments/telemetry").json()
     assert telemetry["aborted_runs"] == 1
     assert telemetry["cancellation_requests"] == 1
+
+
+def test_cancellation_terminates_inflight_provider_transport_and_preserves_aborted_run(client, monkeypatch):
+    import threading
+    import time
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    from app.config import settings
+    from app.db.models import AgentRunJobRecord, ProviderCallAttemptRecord, ProviderCallResultRecord
+    from app.routers import agents as agents_router
+    from app.services.agent_jobs import _halt_uncertain_provider_execution, execute_agent_job
+
+    received = threading.Event()
+    requests = []
+
+    class SlowProvider(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            requests.append(self.path)
+            received.set()
+            time.sleep(5)
+            try:
+                body = b'{"choices":[{"message":{"content":"S1"}}]}'
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
+        def log_message(self, *_args):
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), SlowProvider)
+    server.daemon_threads = True
+    server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
+    monkeypatch.setenv("OPENAI_COMPAT_BASE_URL", f"http://127.0.0.1:{server.server_port}/v1")
+    monkeypatch.delenv("OPENAI_COMPAT_API_KEY", raising=False)
+    monkeypatch.setattr(settings, "agentos_operator_token", "operator-test-token")
+    monkeypatch.setattr(agents_router, "execute_next_fair_agent_job", lambda *_args, **_kwargs: None)
+    try:
+        launched = client.post("/api/v1/departments/runs", json={
+            "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
+            "max_provider_calls_per_run": 1,
+            "source_text": "A source paragraph with technical information for the provider to inspect.",
+        })
+        assert launched.status_code == 201, launched.text
+        run_id = launched.json()["id"]
+        worker = threading.Thread(target=execute_agent_job, args=(run_id, client.sessions), daemon=True)
+        started = time.monotonic()
+        worker.start()
+        assert received.wait(5), "provider request did not reach the local server"
+        cancelled = client.post(
+            f"/api/v1/departments/runs/{run_id}/cancel",
+            headers={"Authorization": "Bearer operator-test-token"},
+        )
+        assert cancelled.status_code == 202, cancelled.text
+        worker.join(timeout=4)
+        assert not worker.is_alive(), "worker stayed blocked after cancellation"
+        assert time.monotonic() - started < 4
+
+        detail = client.get(f"/api/v1/departments/runs/{run_id}").json()
+        assert detail["status"] == "aborted"
+        assert detail["agent_job"]["status"] == "completed"
+        assert [event.get("event_type") for event in detail["events"]].count("provider_call_attempt") == 1
+        extract = next(node for node in detail["nodes"] if node["role"] == "extract")
+        assert extract["status"] == "verifying" and extract["retries"] == 0
+        extract_index = detail["nodes"].index(extract)
+        assert all(node["status"] == "pending" for node in detail["nodes"][extract_index + 1:])
+        cancelled_event = next(event for event in detail["events"] if event.get("event_type") == "run_cancelled")
+        assert cancelled_event["cancellation_mode"] == "cooperative_between_steps_and_interruptible_local_provider_transport"
+        assert len(requests) == 1
+        with client.sessions() as db:
+            attempts = list(db.query(ProviderCallAttemptRecord).filter_by(run_id=run_id))
+            results = list(db.query(ProviderCallResultRecord).filter_by(run_id=run_id))
+            job = db.get(AgentRunJobRecord, run_id)
+            assert len(attempts) == len(results) == 1
+            assert results[0].status == "cancelled_local_transport_terminated_remote_outcome_unknown"
+            assert job.status == "completed"
+        assert _halt_uncertain_provider_execution(client.sessions, run_id) is False
+        assert client.get(f"/api/v1/departments/runs/{run_id}").json()["status"] == "aborted"
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 def test_platform_contract_read_detects_tampering(client):

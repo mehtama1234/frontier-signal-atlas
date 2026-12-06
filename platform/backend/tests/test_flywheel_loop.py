@@ -1,11 +1,18 @@
 from datetime import datetime, timezone
+import json
 from uuid import uuid4
 
+from sqlalchemy import text
 from app.db.models import DepartmentRun, WatchlistSignal
 from app.routers.decisions import DecisionRun
 
 
-def test_fabric_telemetry_on_research_paper_to_mml(client):
+def test_fabric_telemetry_on_research_paper_to_mml(client, monkeypatch):
+    from app.services import agent_dag
+
+    monkeypatch.setattr(agent_dag, "execute", lambda _path: {
+        "metrics": {"synthetic_gate_fixture": 1},
+    })
     path = "/api/v1/departments/runs"
     rid = client.post(path, json={"blueprint_id": "research-paper-to-mml"}).json()["id"]
     halted = client.get(f"{path}/{rid}").json()
@@ -152,12 +159,16 @@ def test_halted_verifier_emits_flywheel_alert_and_shadow_observation(client, mon
 
     with client.sessions() as db:
         agent_run = db.get(DepartmentRun, rid)
-        agent_run.events = [
+        forged_events = [
             {**event, "reason": "tampered after recording"}
             if event.get("event_type") == "flywheel_alert"
             else event
             for event in agent_run.events
         ]
+        # Model a database-side edit that bypasses ORM append guards. API readers
+        # must still detect the mismatch against the immutable event ledger.
+        db.execute(text("UPDATE department_runs SET events=:events WHERE id=:run_id"),
+                   {"events": json.dumps(forged_events), "run_id": rid})
         db.commit()
     review_body["sample_id"] = str(uuid4())
     tampered = client.post(

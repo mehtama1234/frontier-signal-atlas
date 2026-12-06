@@ -286,10 +286,10 @@ def test_reviewed_bundle_flows_through_least_privilege_roles_to_draft_site(clien
               "decision": "accept", "rationale": "General mutation is not evidence review."},
     )
     assert general_writer_cannot_review.status_code == 403
-    general_writer_reaches_general_mutation_validation = client.post(
+    general_writer_cannot_author_candidate = client.post(
         "/api/v1/atlas/watchlist/evaluate", headers=auth("general-writer"), json={}
     )
-    assert general_writer_reaches_general_mutation_validation.status_code == 422
+    assert general_writer_cannot_author_candidate.status_code == 403
     reader_cannot_review = client.post(
         f"/api/v1/atlas/hardware-evidence/{bundle['id']}/reviews",
         headers=auth("reader"),

@@ -138,15 +138,16 @@ def evidence_bundle(theme_id: str, db=Depends(session)):
     source_packet.pop("review_status", None)
     source_packet.pop("claims_allowed", None)
     source_matches_reviewed_packet = bool(theme.mml_json) and source_packet == reviewed_packet
-    accepted_review = db.scalar(
-        select(MeaningReviewRecord)
-        .where(MeaningReviewRecord.theme_id == theme.id, MeaningReviewRecord.decision == "accept", MeaningReviewRecord.claims_allowed.is_(True))
-        .order_by(MeaningReviewRecord.created_at.desc())
+    latest_review = _latest_meaning_review(db, theme.id)
+    accepted_review = (
+        latest_review
+        if latest_review and latest_review.decision == "accept" and latest_review.claims_allowed is True
+        else None
     )
     reviewed = (
         source_matches_reviewed_packet
         and accepted_review is not None
-        and theme.mml_json.get("claims_allowed") is True
+        and (accepted_review.review_ledger_entry_json or {}).get("source_sha256") == source_sha256
     )
     now = datetime.now(timezone.utc).isoformat()
     repo_source = db.get(RepoSource, theme.repo_id)
@@ -231,7 +232,7 @@ def theme(id: str, db=Depends(session)):
             LabDefinition.topic.in_([t.title, t.slug]),
         )
     )
-    return {**record(t), "labs": [record(x, ("file_path",)) for x in labs]}
+    return {**_theme_with_review_projection(t, db), "labs": [record(x, ("file_path",)) for x in labs]}
 
 
 @router.get("/papers")
@@ -258,36 +259,81 @@ def claims(db=Depends(session)):
 
 
 @router.get("/watchlist")
-def watchlist(db=Depends(session)):
+def watchlist(reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
+    tenant_id = atlas_principal_tenant(reviewer)
+    latest_status_by_signal = {}
+    for review in db.scalars(
+        select(WatchlistStatusReviewRecord)
+        .where(WatchlistStatusReviewRecord.tenant_id == tenant_id)
+        .order_by(
+            WatchlistStatusReviewRecord.signal_id,
+            WatchlistStatusReviewRecord.created_at.desc(),
+            WatchlistStatusReviewRecord.id.desc(),
+        )
+    ):
+        latest_status_by_signal.setdefault(review.signal_id, review.new_status)
     return [
-        record(x)
-        for x in db.scalars(select(WatchlistSignal).order_by(WatchlistSignal.id))
+        {**record(signal), "status": latest_status_by_signal.get(signal.id, signal.status)}
+        for signal in db.scalars(select(WatchlistSignal).order_by(WatchlistSignal.id))
     ]
 
 
 @router.patch("/watchlist/{id}")
-def update(id: str, body: Update, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+def update(id: str, body: Update, reviewer: str = Depends(require_atlas_capability("candidate.status.review")), db=Depends(session)):
     signal = db.get(WatchlistSignal, id)
     if not signal:
         raise HTTPException(404, "Unknown signal")
-    previous_status = signal.status
+    tenant_id = atlas_principal_tenant(reviewer)
+    previous_review = db.scalar(
+        select(WatchlistStatusReviewRecord)
+        .where(
+            WatchlistStatusReviewRecord.signal_id == id,
+            WatchlistStatusReviewRecord.tenant_id == tenant_id,
+        )
+        .order_by(WatchlistStatusReviewRecord.created_at.desc(), WatchlistStatusReviewRecord.id.desc())
+    )
+    previous_status = previous_review.new_status if previous_review else signal.status
     if previous_status == body.status:
-        return record(signal)
-    signal.status = body.status
+        return {**record(signal), "status": previous_status}
     db.add(WatchlistStatusReviewRecord(
         id=f"wlsr-{uuid4().hex[:16]}", signal_id=id,
-        previous_status=previous_status, new_status=body.status, reviewer=reviewer,
+        tenant_id=tenant_id, previous_status=previous_status,
+        new_status=body.status, reviewer=reviewer,
     ))
     db.commit()
-    return record(signal)
+    return {**record(signal), "status": body.status}
 
 
-def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -> dict:
+def _serialize_watchlist_observation(
+    row: WatchlistObservationRecord, db=None, *, tenant_id: str | None = None,
+) -> dict:
     link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
+    if link:
+        run = db.get(DepartmentRun, link.agent_run_id)
+        replay = db.get(DepartmentRun, link.agent_replay_run_id) if link.agent_replay_run_id else None
+        if (
+            tenant_id is None
+            or run is None
+            or run.tenant_id != tenant_id
+            or (link.agent_replay_run_id is not None and (replay is None or replay.tenant_id != tenant_id))
+        ):
+            link = None
     linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
-    hardware_link = db.get(HardwareEvidenceCandidateLinkRecord, row.id) if db is not None else None
+    hardware_link = db.scalar(select(HardwareEvidenceCandidateLinkRecord).where(
+        HardwareEvidenceCandidateLinkRecord.observation_id == row.id,
+        HardwareEvidenceCandidateLinkRecord.tenant_id == tenant_id,
+    )) if db is not None and tenant_id is not None else None
     hardware_bundle = db.get(HardwareEvidenceBundleRecord, hardware_link.bundle_id) if db is not None and hardware_link else None
     hardware_review = db.get(HardwareEvidenceReviewRecord, hardware_link.review_id) if db is not None and hardware_link else None
+    if hardware_link and (
+        tenant_id is None
+        or hardware_link.tenant_id != tenant_id
+        or hardware_bundle is None
+        or hardware_bundle.tenant_id != tenant_id
+        or hardware_review is None
+        or hardware_review.tenant_id != tenant_id
+    ):
+        hardware_link = hardware_bundle = hardware_review = None
     return {
         "id": row.id,
         "signal_id": row.signal_id,
@@ -303,6 +349,7 @@ def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -
         "evidence_class": row.evidence_class,
         "meaning_review_link": ({
             "review_id": link.meaning_review_id,
+            "theme_id": linked_review.theme_id,
             "reviewer_id": linked_review.reviewer,
             "source_sha256": link.source_sha256,
             "decision": linked_review.decision,
@@ -336,17 +383,18 @@ def _serialize_watchlist_observation(row: WatchlistObservationRecord, db=None) -
 
 @router.get("/watchlist/{id}/observations")
 def list_watchlist_observations(id: str, reviewer: str = Depends(require_atlas_capability("candidate.read")), db=Depends(session)):
+    tenant_id = atlas_principal_tenant(reviewer)
     if not db.get(WatchlistSignal, id):
         raise HTTPException(404, "Unknown signal")
     query = (
         select(WatchlistObservationRecord)
         .where(
             WatchlistObservationRecord.signal_id == id,
-            (WatchlistObservationRecord.tenant_id.is_(None)) | (WatchlistObservationRecord.tenant_id == atlas_principal_tenant(reviewer)),
+            (WatchlistObservationRecord.tenant_id.is_(None)) | (WatchlistObservationRecord.tenant_id == tenant_id),
         )
         .order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc())
     )
-    return [_serialize_watchlist_observation(row, db) for row in db.scalars(query)]
+    return [_serialize_watchlist_observation(row, db, tenant_id=tenant_id) for row in db.scalars(query)]
 
 
 @router.get("/watchlist/observations")
@@ -361,7 +409,7 @@ def list_recent_watchlist_observations(signal_id: str | None = None, observation
     if observation_id is not None:
         query = query.where(WatchlistObservationRecord.id == observation_id)
     query = query.order_by(WatchlistObservationRecord.created_at.desc(), WatchlistObservationRecord.id.desc()).limit(100)
-    return [_serialize_watchlist_observation(row, db) for row in db.scalars(query)]
+    return [_serialize_watchlist_observation(row, db, tenant_id=tenant_id) for row in db.scalars(query)]
 
 
 def _verified_agent_run_link(
@@ -391,21 +439,10 @@ def _verified_agent_run_link(
         if not review or review.decision != "accept" or review.claims_allowed is not True:
             raise HTTPException(422, "Candidate source link requires an accepted Meaning Review")
         theme = db.get(ThemeRecord, review.theme_id)
-        if (
-            not theme or theme.slug != signal.theme_slug
-            or (theme.mml_json or {}).get("claims_allowed") is not True
-        ):
+        if not theme or theme.slug != signal.theme_slug:
             raise HTTPException(422, "Meaning Review must accept the source claim for this watchlist signal")
-        latest_accepted = db.scalar(
-            select(MeaningReviewRecord)
-            .where(
-                MeaningReviewRecord.theme_id == theme.id,
-                MeaningReviewRecord.decision == "accept",
-                MeaningReviewRecord.claims_allowed.is_(True),
-            )
-            .order_by(MeaningReviewRecord.created_at.desc(), MeaningReviewRecord.id.desc())
-        )
-        if latest_accepted is None or latest_accepted.id != review.id:
+        latest_review = _latest_meaning_review(db, theme.id)
+        if latest_review is None or latest_review.id != review.id:
             raise HTTPException(409, "Meaning Review link is not the latest accepted review for this source")
         source_path = (ROOT / theme.repo_id / "mml" / f"{theme.slug}.json").resolve()
         if not source_path.is_relative_to(ROOT.resolve()):
@@ -490,7 +527,7 @@ def _watchlist_evidence_class(source_url: str) -> str:
 
 
 @router.post("/watchlist/evaluate")
-def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(require_atlas_capability("candidate.author")), db=Depends(session)):
     tenant_id = atlas_principal_tenant(reviewer)
     signal = db.get(WatchlistSignal, body.signal_id)
     if not signal:
@@ -505,7 +542,10 @@ def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenti
     previous_status = signal.status
     observation = WatchlistObservationRecord(
         id=f"obs-{uuid4().hex}",
-        tenant_id=tenant_id if run_link else None,
+        # Every newly submitted observation belongs to its authenticated
+        # principal's tenant, whether or not it also has an AgentOS link.
+        # NULL remains reserved for historical shared-reference rows.
+        tenant_id=tenant_id,
         signal_id=signal.id,
         proposed_status=body.status,
         observed_value=body.observed_value,
@@ -529,7 +569,7 @@ def evaluate_watchlist(body: WatchlistEvaluate, reviewer: str = Depends(authenti
     return {
         **record(signal),
         "evaluation": {
-            **_serialize_watchlist_observation(observation, db),
+            **_serialize_watchlist_observation(observation, db, tenant_id=tenant_id),
             "previous_status": previous_status,
         },
     }
@@ -546,6 +586,29 @@ def _serialize_review(row: MeaningReviewRecord) -> dict:
     data = record(row, omit=("review_ledger_entry_json",))
     data["created_at"] = row.created_at.isoformat() if row.created_at else None
     data["review_ledger_entry"] = row.review_ledger_entry_json
+    return data
+
+
+def _latest_meaning_review(db, theme_id: str) -> MeaningReviewRecord | None:
+    return db.scalar(
+        select(MeaningReviewRecord)
+        .where(MeaningReviewRecord.theme_id == theme_id)
+        .order_by(MeaningReviewRecord.created_at.desc(), MeaningReviewRecord.id.desc())
+    )
+
+
+def _theme_with_review_projection(theme: ThemeRecord, db) -> dict:
+    """Return source content with review state projected from immutable review events."""
+    data = record(theme)
+    if theme.mml_json is None:
+        return data
+    packet = dict(theme.mml_json)
+    latest = _latest_meaning_review(db, theme.id)
+    packet["review_status"] = latest.review_status if latest else "draft_awaiting_meaning_review"
+    packet["claims_allowed"] = bool(
+        latest and latest.decision == "accept" and latest.claims_allowed is True
+    )
+    data["mml_json"] = packet
     return data
 
 
@@ -586,13 +649,9 @@ def create_review(body: MeaningReviewInput, reviewer: str = Depends(authenticate
         "source_sha256": source_sha256,
     }
 
-    updated_mml = dict(theme.mml_json or {})
-    updated_mml["review_status"] = review_status
-    updated_mml["claims_allowed"] = claims_allowed
-    theme.mml_json = updated_mml
-
     review = MeaningReviewRecord(
         id=f"rev-{uuid4().hex[:12]}",
+        created_by=reviewer,
         theme_id=theme.id,
         decision=body.decision,
         reviewer=reviewer,
@@ -706,6 +765,8 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
         "status": row.status,
         "created_at": created_at.isoformat() if created_at else None,
     }
+    if row.created_by is not None:
+        record["created_by"] = row.created_by
     record_sha256 = hashlib.sha256(_canonical_json(record).encode("utf-8")).hexdigest()
     if (
         payload_sha256 != row.payload_sha256
@@ -713,7 +774,7 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
         or record_sha256 != row.record_sha256
     ):
         raise HTTPException(500, f"Publication proposal integrity check failed for {row.id}")
-    return {
+    result = {
         "id": row.id,
         "request_key": row.request_key,
         "snapshot_sha256": row.snapshot_sha256,
@@ -725,37 +786,51 @@ def _serialize_publication_proposal(row: PublicationOutboxRecord) -> dict:
         "created_at": created_at.isoformat() if created_at else None,
         "payload": row.payload_json,
     }
+    if row.created_by is not None:
+        result["created_by"] = row.created_by
+    return result
 
 
-def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None) -> dict:
+def _watchlist_proposal_payload(rows: list[WatchlistObservationRecord], db=None, *, tenant_id: str) -> dict:
     entries = []
-    has_hardware_evidence = any(
-        db.get(HardwareEvidenceCandidateLinkRecord, row.id) is not None
-        for row in rows
-    ) if db is not None else False
+    verified_hardware = {}
+    verified_agent_runs = {}
     for row in rows:
-        hardware_link = db.get(HardwareEvidenceCandidateLinkRecord, row.id) if db is not None else None
-        hardware_bundle = db.get(HardwareEvidenceBundleRecord, hardware_link.bundle_id) if db is not None and hardware_link else None
-        hardware_review = db.get(HardwareEvidenceReviewRecord, hardware_link.review_id) if db is not None and hardware_link else None
+        hardware_link = db.scalar(select(HardwareEvidenceCandidateLinkRecord).where(
+            HardwareEvidenceCandidateLinkRecord.observation_id == row.id,
+            HardwareEvidenceCandidateLinkRecord.tenant_id == tenant_id,
+        )) if db is not None else None
+        hardware_bundle = db.get(HardwareEvidenceBundleRecord, hardware_link.bundle_id) if hardware_link else None
+        hardware_review = db.get(HardwareEvidenceReviewRecord, hardware_link.review_id) if hardware_link else None
+        if hardware_link and hardware_bundle and hardware_review and (
+            hardware_bundle.tenant_id == tenant_id
+            and hardware_review.tenant_id == tenant_id
+            and hardware_review.bundle_id == hardware_bundle.id
+            and hardware_review.decision == "accept"
+            and hardware_review.bundle_sha256 == hardware_link.bundle_sha256
+            and hardware_review.verification_report_sha256 == hardware_link.verification_report_sha256
+            and hardware_bundle.bundle_sha256 == hardware_link.bundle_sha256
+            and hardware_bundle.verification_report_sha256 == hardware_link.verification_report_sha256
+        ):
+            verified_hardware[row.id] = (hardware_link, hardware_bundle, hardware_review)
+
+        agent_link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
+        agent_run = db.get(DepartmentRun, agent_link.agent_run_id) if agent_link else None
+        replay_run = db.get(DepartmentRun, agent_link.agent_replay_run_id) if agent_link and agent_link.agent_replay_run_id else None
+        if agent_link and agent_run and agent_run.tenant_id == tenant_id and (
+            agent_link.agent_replay_run_id is None or (replay_run and replay_run.tenant_id == tenant_id)
+        ):
+            verified_agent_runs[row.id] = (agent_link, db.get(MeaningReviewRecord, agent_link.meaning_review_id) if agent_link.meaning_review_id else None)
+
+    has_hardware_evidence = bool(verified_hardware)
+    for row in rows:
+        hardware_link, hardware_bundle, hardware_review = verified_hardware.get(row.id, (None, None, None))
         if (not row.source_url or not row.source_url.startswith("https://")) and not hardware_link:
             raise HTTPException(422, f"Observation {row.id} needs an HTTPS source URL or verified hardware evidence link before publication")
-        if hardware_link and (
-            hardware_bundle is None or hardware_review is None
-            or hardware_link.tenant_id != row.tenant_id
-            or hardware_bundle.tenant_id != hardware_link.tenant_id
-            or hardware_review.tenant_id != hardware_link.tenant_id
-            or hardware_review.decision != "accept"
-            or hardware_review.bundle_sha256 != hardware_link.bundle_sha256
-            or hardware_review.verification_report_sha256 != hardware_link.verification_report_sha256
-            or hardware_bundle.bundle_sha256 != hardware_link.bundle_sha256
-            or hardware_bundle.verification_report_sha256 != hardware_link.verification_report_sha256
-        ):
-            raise HTTPException(409, f"Observation {row.id} has a stale or non-accepted hardware evidence link")
         created_at = row.created_at
         if created_at and created_at.tzinfo is None:
             created_at = created_at.replace(tzinfo=timezone.utc)
-        link = db.get(WatchlistAgentRunLinkRecord, row.id) if db is not None else None
-        linked_review = db.get(MeaningReviewRecord, link.meaning_review_id) if db is not None and link and link.meaning_review_id else None
+        link, linked_review = verified_agent_runs.get(row.id, (None, None))
         entry = {
             "observation_id": row.id,
             "signal_id": row.signal_id,
@@ -836,6 +911,8 @@ def _serialize_watchlist_proposal(row: WatchlistPublicationOutboxRecord) -> dict
     }
     if row.tenant_id != "legacy":
         record_material["tenant_id"] = row.tenant_id
+    if row.created_by is not None:
+        record_material["created_by"] = row.created_by
     record_sha256 = hashlib.sha256(_canonical_json(record_material).encode("utf-8")).hexdigest()
     if (
         payload_sha256 != row.payload_sha256
@@ -848,6 +925,7 @@ def _serialize_watchlist_proposal(row: WatchlistPublicationOutboxRecord) -> dict
         "artifact_type": "watchlist_observation_candidates",
         "source_observation_ids": row.observation_ids,
         "record_sha256": row.record_sha256,
+        "created_by": row.created_by,
     }
 
 
@@ -876,6 +954,8 @@ def _serialize_delivery_events(db, proposal_type: str, proposal_id: str, tenant_
         }
         if row.tenant_id != "legacy":
             material["tenant_id"] = row.tenant_id
+        if row.recorded_by is not None:
+            material["recorded_by"] = row.recorded_by
         digest = hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest()
         if digest != row.event_sha256:
             raise HTTPException(500, f"Publication delivery event integrity check failed for {row.id}")
@@ -886,6 +966,7 @@ def _serialize_delivery_events(db, proposal_type: str, proposal_id: str, tenant_
             "event_sha256": row.event_sha256,
             "event": row.event_json,
             "created_at": created_at.isoformat() if created_at else None,
+            "recorded_by": row.recorded_by,
         })
     return result
 
@@ -940,7 +1021,8 @@ def append_publication_delivery_event(
         PublicationDeliveryEventRecord.tenant_id == tenant_id,
     ))
     if existing:
-        if existing.proposal_type != artifact_type or existing.proposal_id != proposal_id or existing.event_json != event_json:
+        if (existing.proposal_type != artifact_type or existing.proposal_id != proposal_id
+                or existing.event_json != event_json or existing.recorded_by != reviewer):
             raise HTTPException(409, "Publisher report key was already used for a different event")
         return next(event for event in _serialize_delivery_events(db, artifact_type, proposal_id, tenant_id) if event["id"] == existing.id)
     created_at = datetime.now(timezone.utc)
@@ -952,10 +1034,12 @@ def append_publication_delivery_event(
     }
     if tenant_id != "legacy":
         material["tenant_id"] = tenant_id
+    material["recorded_by"] = reviewer
     event_sha256 = hashlib.sha256(_canonical_json(material).encode("utf-8")).hexdigest()
     row = PublicationDeliveryEventRecord(
         id=str(uuid4()), proposal_type=artifact_type, proposal_id=proposal_id,
-        tenant_id=tenant_id, report_key=body.report_key, event_sha256=event_sha256, event_json=event_json,
+        tenant_id=tenant_id, recorded_by=reviewer, report_key=body.report_key,
+        event_sha256=event_sha256, event_json=event_json,
         created_at=created_at,
     )
     db.add(row)
@@ -1255,7 +1339,7 @@ def export_review_ledger(
 
 
 @router.post("/reviews/proposals")
-def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(default=None), db=Depends(session)):
+def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(default=None), reviewer: str = Depends(require_atlas_capability("candidate.publish")), db=Depends(session)):
     payload, reviews = _review_ledger_snapshot(db)
     errors = _validate_ledger_payload(payload)
     if errors:
@@ -1295,8 +1379,10 @@ def create_review_ledger_proposal(body: LedgerProposalRequest | None = Body(defa
         "status": "queued_for_local_pr",
         "created_at": created_at.isoformat(),
     }
+    record_material["created_by"] = reviewer
     proposal = PublicationOutboxRecord(
         id=proposal_id,
+        created_by=reviewer,
         request_key=request_key,
         snapshot_sha256=snapshot_sha256,
         payload_sha256=payload_sha256,
@@ -1364,7 +1450,7 @@ def create_watchlist_observation_proposal(
         raise HTTPException(404, f"Unknown watchlist observations: {', '.join(missing)}")
 
     base_revision = _current_atlas_revision()
-    payload = _watchlist_proposal_payload(rows, db)
+    payload = _watchlist_proposal_payload(rows, db, tenant_id=tenant_id)
     payload_sha256 = hashlib.sha256(_canonical_json(payload).encode("utf-8")).hexdigest()
     snapshot = {
         "base_revision": base_revision,
@@ -1407,9 +1493,11 @@ def create_watchlist_observation_proposal(
     }
     if tenant_id != "legacy":
         record_material["tenant_id"] = tenant_id
+    record_material["created_by"] = _publisher
     proposal = WatchlistPublicationOutboxRecord(
         id=proposal_id,
         tenant_id=tenant_id,
+        created_by=_publisher,
         request_key=request_key,
         snapshot_sha256=snapshot_sha256,
         payload_sha256=payload_sha256,

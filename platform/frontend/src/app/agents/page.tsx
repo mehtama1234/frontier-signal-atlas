@@ -22,19 +22,42 @@ type WatchlistAudit = {
   watchlist_signal_ids: string[];
   fabric_ms_saved: number;
 };
+type RunEvent = {
+  event_type?: string;
+  job_attempt?: number;
+  recovered_from_attempt?: number;
+  run_status?: string;
+};
+type LedgerEvent = {
+  sequence: number;
+  event_json: RunEvent;
+  previous_sha256: string;
+  event_sha256: string;
+  created_at: string;
+};
 type Run = {
   id: string;
   blueprint_id: string;
   status: string;
+  created_by?: string | null;
+  can_cancel?: boolean;
+  cancellation_requested?: boolean;
+  cancellation_requested_at?: string | null;
+  cancellation_requested_by?: string | null;
   nodes: Node[];
   tokens_saved_by_routing: number;
   total_tokens_used: number;
   fabric_ms_saved?: number;
   flywheel_alerts?: FlywheelAlert[];
   watchlist_audits?: WatchlistAudit[];
+  events?: RunEvent[];
+  event_ledger?: LedgerEvent[];
   platform_contracts?: { id: string; contract_type: string; contract: Record<string, any> }[];
   plan_review_decision?: Record<string, any> | null;
   agent_job?: {
+    status: string;
+    attempts: number;
+    context_sha256: string;
     max_run_wall_time_seconds: number;
     active_wall_time_seconds: number;
     remaining_wall_time_seconds: number;
@@ -120,6 +143,8 @@ export default function Agents() {
     [focus, F] = useState(""),
     [err, E] = useState(""),
     [busy, B] = useState(false),
+    [cancelConfirm, CancelConfirm] = useState(false),
+    [cancelBusy, CancelBusy] = useState(false),
     [gateRationale, GateRationale] = useState("The pinned source digests and five-sample local budget are suitable for a future operator-reviewed measurement.");
   const [candidateId, Candidate] = useState("");
   useEffect(() => {
@@ -134,7 +159,10 @@ export default function Agents() {
     const sync = () =>
       request<Run>(url)
         .then((r) => {
-          if (live) R(r);
+          if (live) {
+            R(r);
+            if (r.cancellation_requested || r.status !== "running") CancelConfirm(false);
+          }
         })
         .catch((e) => {
           if (live) E(String(e));
@@ -265,6 +293,7 @@ export default function Agents() {
               );
               R(undefined);
               ID(r.id);
+              CancelConfirm(false);
               F("");
             } catch (e) {
               E(String(e));
@@ -286,6 +315,58 @@ export default function Agents() {
           <p className="muted">
             Active worker budget · {run.agent_job.max_run_wall_time_seconds}s total · {run.agent_job.active_wall_time_seconds.toFixed(2)}s used · {run.agent_job.remaining_wall_time_seconds.toFixed(2)}s remaining
             {run.agent_job.wall_time_budget_exhausted ? " · exhausted and escalated" : ""}
+          </p>
+        )}
+        {run?.agent_job && (
+          <section className="panel" aria-label="Durable AgentOS job history">
+            <h3>Durable job history</h3>
+            <p>Run created by · {run.created_by || "unknown legacy actor"}</p>
+            <p>Job status · {words(run.agent_job.status)}</p>
+            <p>Attempts · {run.agent_job.attempts}</p>
+            <p className="muted">Execution context SHA-256 · {run.agent_job.context_sha256}</p>
+            <p className="muted">Event history integrity · verified</p>
+            <p>{run.event_ledger?.length || 0} verified events · ordered from run start through current state</p>
+            <ol aria-label="Verified AgentOS run events" style={{ maxHeight: "24rem", overflowY: "auto" }}>
+              {(run.event_ledger || []).map(({ sequence, event_json: event, event_sha256: digest, previous_sha256: previous, created_at }) => (
+                <li key={`${event.event_type}-${event.job_attempt}-${sequence}`}>
+                  {event.event_type ? words(event.event_type) : "Legacy event"}
+                  {event.job_attempt !== undefined ? ` · attempt ${event.job_attempt}` : ""}
+                  {event.recovered_from_attempt !== undefined ? ` · recovered after attempt ${event.recovered_from_attempt}` : ""}
+                  {event.run_status ? ` · run ${words(event.run_status)}` : ""}
+                  <div className="muted">Recorded {created_at} · ledger sequence {sequence} · event SHA-256 {digest} · previous SHA-256 {previous}</div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {run?.status === "running" && run.can_cancel && !run.cancellation_requested && (
+          <div className="panel" role="group" aria-label="AgentOS run cancellation">
+            {!cancelConfirm ? (
+              <button className="action" disabled={cancelBusy} onClick={() => CancelConfirm(true)}>
+                Request run cancellation
+              </button>
+            ) : (
+              <>
+                <p>Cancel this run? It will stop progressing. If a provider request is active, the local transport will stop, but remote completion and billing will remain unknown.</p>
+                <div className="row">
+                  <button className="action" disabled={cancelBusy} onClick={async () => {
+                    CancelBusy(true); E("");
+                    try {
+                      await request(`/departments/runs/${encodeURIComponent(id)}/cancel`, "POST");
+                      R(await request<Run>(`/departments/runs/${encodeURIComponent(id)}`));
+                      CancelConfirm(false);
+                    } catch (error) { E(String(error)); } finally { CancelBusy(false); }
+                  }}>{cancelBusy ? "Requesting cancellation…" : "Confirm cancellation"}</button>
+                  <button type="button" disabled={cancelBusy} onClick={() => CancelConfirm(false)}>Keep run active</button>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+        {run?.cancellation_requested && (
+          <p className="muted" role="status">
+            Cancellation requested by {run.cancellation_requested_by || "an unknown legacy actor"}
+            {run.cancellation_requested_at ? ` at ${run.cancellation_requested_at}` : ""}. Waiting for the worker to acknowledge it.
           </p>
         )}
         <DagCanvas nodes={nodes} select={F} />
@@ -428,7 +509,12 @@ export default function Agents() {
               {run.watchlist_audits.map((w, idx) => (
                 <div key={idx} className="mono" style={{ marginTop: "0.25rem" }}>
                   Linked {w.watchlist_count} signals (
-                  {w.watchlist_signal_ids.slice(0, 3).join(", ")}
+                  {w.watchlist_signal_ids.slice(0, 3).map((signalId, signalIndex) => (
+                    <span key={signalId}>
+                      {signalIndex > 0 ? ", " : ""}
+                      <a href={`/atlas?signal=${encodeURIComponent(signalId)}`}>{signalId}</a>
+                    </span>
+                  ))}
                   {w.watchlist_signal_ids.length > 3 ? ", …" : ""})
                 </div>
               ))}

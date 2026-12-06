@@ -25,6 +25,7 @@ from ..db.models import (
     ThemeRecord,
     WatchlistSignal,
     WorkNodeRecord,
+    verified_agent_run_events,
 )
 from ..db.session import ROOT, Session
 from ..routers.decisions import DecisionRun
@@ -41,6 +42,7 @@ from ..services.model_router import (
     ModelRouter,
     ProviderCallAuditError,
     ProviderCallBudgetExceeded,
+    ProviderCallCancelled,
 )
 from ..services.phase_reference import _survival_rate
 from ..services.provenance import producer_revision as _producer_revision
@@ -126,20 +128,20 @@ def _current_replan_context(db, prior: dict) -> dict:
             DecisionRun.tenant_id == agent_run.tenant_id,
         )
     )
-    if decision is None or not decision.review:
+    if decision is None or not decision.signed_review:
         raise ValueError("The linked signed DecisionRun is no longer available in this tenant")
     opening = db.get(OutcomeRecord, (decision.id, context["opening_sample_id"]))
     rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == decision.id)))
     if opening is None or not opening.reopen or opening.sample_id not in unresolved_reopening_ids(rows):
         raise ValueError("The linked DecisionOutcome reopening is no longer unresolved")
     event_ref = next(
-        (event for event in (agent_run.events or [])
+        (event for event in verified_agent_run_events(db, agent_run)
          if event.get("event_type") == "decision_outcome_replan"),
         None,
     )
     opening_snapshot = snapshot(opening)
     opening_sha256 = _canonical_digest(opening_snapshot)
-    decision_sha256 = _canonical_digest({"evidence": decision.evidence, "review": decision.review})
+    decision_sha256 = _canonical_digest({"evidence": decision.evidence, "review": decision.signed_review})
     origin = opening.payload.get("origin_observation")
     if not isinstance(origin, dict) or len(origin.get("sha256", "")) != 64:
         raise ValueError("The reopening has no valid pinned origin")
@@ -204,6 +206,8 @@ def _verified_local_kpi_followup_input(db, value: dict, tenant_id: str) -> dict:
     _validate_platform_contract(proposal.contract_json)
     _validate_platform_contract(review.contract_json)
     outcome = _verified_followup_outcome(db, proposal, tenant_id)
+    if outcome.evaluated_by is None:
+        raise ValueError("The local KPI outcome evaluator identity is unknown; a new independent follow-up cannot be authorized")
     rule = db.get(LocalKpiRuleRecord, outcome.payload["rule_ref"])
     if rule is None or rule.tenant_id != tenant_id:
         raise ValueError("The local KPI follow-up rule is missing from this tenant")
@@ -221,7 +225,7 @@ def _verified_local_kpi_followup_input(db, value: dict, tenant_id: str) -> dict:
         "benchmark_ref": outcome.payload["benchmark_ref"], "benchmark_sha256": outcome.payload["benchmark_sha256"],
         "proposal_author": proposal.contract_json["authored_by"],
         "proposal_reviewer": review.contract_json["reviewer_id"],
-        "outcome_evaluator": outcome.payload["evaluator"],
+        "outcome_evaluator": outcome.evaluated_by,
         "rule_author": rule.authored_by,
     }
     if replan_fields <= value_fields:
@@ -231,6 +235,9 @@ def _verified_local_kpi_followup_input(db, value: dict, tenant_id: str) -> dict:
             or decision_record.sha256 != value["replan_decision_sha256"]
         ):
             raise ValueError("The independent replan decision is missing or changed")
+        if (decision_record.authenticated_actor_id is None
+                or decision_record.authenticated_actor_id != decision_record.contract_json.get("reviewer_id")):
+            raise ValueError("The independent replan decision actor is missing or inconsistent")
         decision = _verified_local_kpi_replan_decision(db, decision_record, tenant_id)
         if (
             decision.get("decision") != "accept_replan" or not decision.get("replan_allowed")
@@ -254,7 +261,7 @@ def _current_local_kpi_followup_context(db, prior: dict) -> dict:
     if run is None or run.blueprint_id != "local-kpi-followup":
         raise ValueError("AgentOS local KPI follow-up run is missing")
     context = _verified_local_kpi_followup_input(db, prior.get("_platform_input"), run.tenant_id)
-    event_ref = next((item for item in (run.events or []) if item.get("event_type") == "agent_local_kpi_followup"), None)
+    event_ref = next((item for item in verified_agent_run_events(db, run) if item.get("event_type") == "agent_local_kpi_followup"), None)
     required_keys = [
         "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
         "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
@@ -268,7 +275,8 @@ def _current_local_kpi_followup_context(db, prior: dict) -> dict:
 
 def _record_plan_review_contracts(db, run, run_nodes):
     """Append shared contracts once imported MissionSpec and PlanBundle are valid."""
-    if any(e.get("event_type") == "platform_contracts_recorded" for e in (run.events or [])):
+    run_events = verified_agent_run_events(db, run)
+    if any(e.get("event_type") == "platform_contracts_recorded" for e in run_events):
         return
     imported = next((n.output_json for n in run_nodes if n.role == "import_plan" and n.status == "passed"), None)
     if not isinstance(imported, dict):
@@ -281,7 +289,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
     execution_id = f"agentos:execution-plan:{run.id}"
     run_id = f"agentos:experiment:{run.id}"
     decision_id = f"agentos:decision:{run.id}"
-    budget_event = next((e for e in (run.events or []) if e.get("event_type") == "budget_configured"), {})
+    budget_event = next((e for e in run_events if e.get("event_type") == "budget_configured"), {})
     configured = budget_event.get("budget", {})
     producer = {
         "system": "agentos", "version": "1.0.0",
@@ -411,7 +419,7 @@ def event(db, r, n, status, log, **extra):
 
 def produce(
     db, role, prior, *, max_provider_calls=None, provider_timeout_seconds=10,
-    before_provider_call=None, after_provider_call=None,
+    before_provider_call=None, after_provider_call=None, cancel_check=None,
 ):
     if role == "pin_local_kpi_followup":
         return {**prior, "local_kpi_followup_context": _current_local_kpi_followup_context(db, prior)}
@@ -709,6 +717,7 @@ def produce(
                     ),
                     before_provider_call=before_provider_call,
                     after_provider_call=after_provider_call,
+                    cancel_check=cancel_check,
                 )
                 ans = res["answer"]
                 if ans != "ABSENT" and ans not in prior["packet_lines"]:
@@ -846,12 +855,12 @@ def _emit_flywheel_alert(db, r, n, reason):
         "attempt": n.retries,
     }
     link = next(
-        (e for e in (r.events or []) if e.get("event_type") == "decision_run_link"),
+        (e for e in verified_agent_run_events(db, r) if e.get("event_type") == "decision_run_link"),
         None,
     )
     decision_run_id = link.get("decision_run_id") if link else None
     decision_run = db.get(DecisionRun, decision_run_id) if decision_run_id else None
-    if decision_run is None or decision_run.tenant_id != r.tenant_id or not decision_run.review:
+    if decision_run is None or decision_run.tenant_id != r.tenant_id or not decision_run.signed_review:
         decision_run_id = None
     alert = {
         "event_type": "flywheel_alert",
@@ -883,7 +892,7 @@ def _emit_flywheel_alert(db, r, n, reason):
         "origin_observation": origin_observation,
         "additional_evidence_required": additional_evidence_required,
     }
-    if decision_run is not None and decision_run.review:
+    if decision_run is not None and decision_run.signed_review:
         existing = db.get(OutcomeRecord, (decision_run.id, sample_id))
         if existing is None:
             db.add(
@@ -920,7 +929,7 @@ def _apply_cancellation_if_requested(db, run: DepartmentRun) -> bool:
     request = db.get(AgentRunCancellationRecord, run.id)
     if request is None:
         return False
-    if not any(item.get("event_type") == "run_cancelled" for item in (run.events or [])):
+    if not any(item.get("event_type") == "run_cancelled" for item in verified_agent_run_events(db, run)):
         run.status = "aborted"
         run.events = [
             *(run.events or []),
@@ -928,7 +937,7 @@ def _apply_cancellation_if_requested(db, run: DepartmentRun) -> bool:
                 "event_type": "run_cancelled",
                 "request_record_id": f"agentos:cancel:{run.id}",
                 "requested_at": request.requested_at,
-                "cancellation_mode": "cooperative_between_steps_and_provider_calls",
+                "cancellation_mode": "cooperative_between_steps_and_interruptible_local_provider_transport",
             },
         ]
         db.commit()
@@ -947,7 +956,7 @@ def advance(
         is_outcome_replan = r.blueprint_id == "decision-outcome-replan"
         is_local_kpi_followup = r.blueprint_id == "local-kpi-followup"
         if is_plan_review and max_verifier_steps is None:
-            budget_event = next((e for e in (r.events or []) if e.get("event_type") == "budget_configured"), {})
+            budget_event = next((e for e in verified_agent_run_events(db, r) if e.get("event_type") == "budget_configured"), {})
             max_verifier_steps = budget_event.get("budget", {}).get("max_verifier_steps", len(PLANS[r.blueprint_id]))
         prior = {"_platform_input": input_contract} if input_contract is not None else (
             {"_live_source_text": source_text, "_router_mode": router_mode}
@@ -960,7 +969,7 @@ def advance(
         advance_started = time.monotonic()
         external_provider_mode = router_mode in {"llamacpp_http", "openai_compat"}
         budget_event = next(
-            (event for event in (r.events or []) if event.get("event_type") == "budget_configured"),
+            (event for event in verified_agent_run_events(db, r) if event.get("event_type") == "budget_configured"),
             {},
         )
         provider_budget_contract = None
@@ -1102,6 +1111,9 @@ def advance(
                 db.rollback()
                 raise
 
+        def provider_cancellation_requested() -> bool:
+            return _apply_cancellation_if_requested(db, r)
+
         def record_provider_call_result(duration_seconds: float, status: str):
             attempt = db.scalar(select(ProviderCallAttemptRecord).where(
                 ProviderCallAttemptRecord.run_id == id,
@@ -1144,7 +1156,7 @@ def advance(
             r._platform_started_monotonic = advance_started
         verifier_step_nodes = {node.id for node in nodes(db, id, r.tenant_id)}
         verifier_steps_used = sum(
-            1 for entry in (r.events or [])
+            1 for entry in verified_agent_run_events(db, r)
             if entry.get("status") == "verifying" and entry.get("node_id") in verifier_step_nodes
         )
         for n in nodes(db, id, r.tenant_id):
@@ -1212,6 +1224,7 @@ def advance(
                             provider_timeout_seconds=request_timeout,
                             before_provider_call=record_provider_call_attempt,
                             after_provider_call=record_provider_call_result,
+                            cancel_check=provider_cancellation_requested,
                         )
                     else:
                         output = produce(db, n.role, prior)
@@ -1260,6 +1273,10 @@ def advance(
                     )
                     break
                 except AgentRunCancelled:
+                    return
+                except ProviderCallCancelled:
+                    # The cancellation callback has already durably marked the
+                    # run aborted; the local child transport was terminated.
                     return
                 except AgentRunWallTimeExceeded:
                     return
@@ -1312,7 +1329,7 @@ def advance(
             total_fabric_ms_saved = round(
                 sum(
                     float(e.get("fabric_ms_saved", 0.0))
-                    for e in (r.events or [])
+                    for e in verified_agent_run_events(db, r)
                     if e.get("status") == "passed"
                 ),
                 2,

@@ -20,6 +20,7 @@ from .services.agent_jobs import (
     quarantine_untracked_running_runs,
     recovery_worker,
 )
+from .services.lab_jobs import lab_recovery_worker, recover_shutdown_drain, set_lab_queue_mode
 from .services.reviewer_auth import atlas_principal_capabilities, authenticated_reviewer
 
 
@@ -31,15 +32,24 @@ async def lifespan(app):
         if db.scalar(select(RepoSource.id).limit(1)) is None:
             seed_all(db, ROOT)
     quarantine_untracked_running_runs(Session)
+    recover_shutdown_drain(Session)
+    lab_stop = asyncio.Event()
     worker = asyncio.create_task(recovery_worker(Session))
+    lab_worker = asyncio.create_task(lab_recovery_worker(Session, lab_stop))
     try:
         yield
     finally:
         worker.cancel()
         try:
+            set_lab_queue_mode(Session, mode="draining", actor="__system_shutdown__")
+        except Exception:
+            logging.getLogger("signal_desk.lab_jobs").exception("Could not persist lab queue shutdown drain")
+        lab_stop.set()
+        try:
             await worker
         except asyncio.CancelledError:
             pass
+        await lab_worker
 
 
 app = FastAPI(title="Signal-Desk Studio", lifespan=lifespan)
@@ -48,6 +58,8 @@ api_logger.setLevel(logging.INFO)
 
 
 def _is_scoped_atlas_write(path: str, method: str) -> bool:
+    if method == "PATCH" and re.fullmatch(r"/api/v1/atlas/watchlist/[^/]+", path):
+        return True
     if method == "POST" and path in {
         "/api/v1/atlas/hardware-evidence",
         "/api/v1/atlas/watchlist/observations/proposals",
@@ -60,9 +72,14 @@ def _is_scoped_atlas_write(path: str, method: str) -> bool:
             re.fullmatch(r"/api/v1/atlas/hardware-evidence/[^/]+/(?:reviews|watchlist-candidates)", path)
             or re.fullmatch(r"/api/v1/atlas/publication/[^/]+/[^/]+/events", path)
             or path == "/api/v1/departments/runs"
+            or path in {"/api/v1/operations/labs/drain", "/api/v1/operations/labs/resume"}
+            or path == "/api/v1/operations/labs/audit-packets"
+            or re.fullmatch(r"/api/v1/operations/labs/audit-packets/[^/]+/review", path)
+            or re.fullmatch(r"/api/v1/operations/labs/audit-packets/[^/]+/dispositions/[^/]+/link", path)
             or re.fullmatch(r"/api/v1/departments/local-kpi-followups/[^/]+/(?:runs|measurements)", path)
             or re.fullmatch(r"/api/v1/departments/runs/[^/]+/(?:replay|gates/[^/]+/approve)", path)
             or re.fullmatch(r"/api/v1/operations/local-kpis/(?:rules/[^/]+/(?:reviews|evaluate)|outcomes/[^/]+/reviews|follow-ups/[^/]+/(?:reviews|measurements))", path)
+            or re.fullmatch(r"/api/v1/operations/local-kpis/outcomes/[^/]+/lab-provenance-links", path)
         )
     )
 

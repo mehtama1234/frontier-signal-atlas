@@ -166,6 +166,7 @@ def test_review_ledger_proposal_outbox_is_durable_and_idempotent(client, tmp_pat
     assert created.status_code == 200
     proposal = created.json()
     assert proposal["status"] == "queued_for_local_pr"
+    assert proposal["created_by"] == "ci-reviewer"
     assert len(proposal["record_sha256"]) == 64
     publisher_spec = importlib.util.spec_from_file_location(
         "review_ledger_publisher", REPO_ROOT / "scripts" / "publish_review_ledger_proposal.py"
@@ -266,12 +267,14 @@ def test_publication_delivery_events_are_append_only_and_snapshot_pinned(client,
         "pull_request_url": "https://github.com/mehtama1234/frontier-signal-atlas/pull/123",
         "ci_status": "pending",
         "ci_observed_at": "2026-12-04T03:00:00Z",
+        "recorded_by": "untrusted-body-label",
     }
     created = client.post(endpoint, json=report)
     assert created.status_code == 200, created.text
     event = created.json()
     assert len(event["event_sha256"]) == 64
     assert event["event"]["observation"] == "operator_reported_publisher_result"
+    assert event["recorded_by"] == "ci-reviewer"
     assert client.post(endpoint, json=report).json() == event
     assert client.get(f"/api/v1/atlas/publication/review_ledger/{proposal['id']}/events").json() == [event]
 
@@ -286,10 +289,18 @@ def test_publication_delivery_events_are_append_only_and_snapshot_pinned(client,
     from sqlalchemy import update
     with client.sessions() as db:
         row = db.get(PublicationDeliveryEventRecord, event["id"])
+        row.recorded_by = "forged-orm-actor"
+        try:
+            db.commit()
+        except ValueError as exc:
+            assert "append-only" in str(exc)
+            db.rollback()
+        else:
+            raise AssertionError("ORM update unexpectedly changed the append-only publication event")
         db.execute(
             update(PublicationDeliveryEventRecord)
             .where(PublicationDeliveryEventRecord.id == row.id)
-            .values(event_json={"tampered": True})
+            .values(event_json={"tampered": True}, recorded_by="forged-actor")
         )
         db.commit()
     assert client.get(f"/api/v1/atlas/publication/review_ledger/{proposal['id']}/events").status_code == 500

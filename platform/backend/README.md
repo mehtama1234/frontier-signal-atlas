@@ -29,6 +29,28 @@ authenticated principal's configured tenant. Cross-tenant run, review, blind
 session, and outcome access returns 404. Tenant labels represent configured
 access policy and are not proof of a natural person's identity.
 
+New blinded extraction sessions persist the owning tenant and mapped reviewer
+separately from the request's reviewer label. Session ownership and reviewer
+attribution cannot be reassigned after creation. Migration `0033` assigns older
+sessions the tenant of their parent DecisionRun and leaves authenticated actor
+identity unknown; those sessions remain unavailable to authenticated API
+reviewers until an operator establishes a supported recovery process.
+
+Local KPI replan Fabric Plan Meaning Reviews, simulation authorizations, and
+measurement authorizations also persist a nullable `authenticated_actor_id`
+on their immutable contract rows (migration `0035`). The API response and KPI
+operator listing expose this mapped actor separately from the contract's
+reviewer label. Historical contract JSON is preserved and its mapped actor
+remains unknown; operators must not infer identity from the label. A review
+with unknown or inconsistent mapped attribution cannot be replayed for a new
+simulation or measurement authorization. New gates require independently
+authenticated actors, and their contract records remain append-only.
+
+The reopened-KPI replan decision uses the same mapped actor field. Its mapped
+reviewer is returned separately and shown in the KPI listing. Existing decision
+contracts remain unchanged with unknown mapped identity; a replan decision
+without known consistent attribution cannot authorize Fabric plan generation.
+
 ## Local database backup and restore
 
 The local adapter can snapshot SQLite and PostgreSQL while the service is
@@ -69,6 +91,36 @@ local recovery paths for the supported database engines. The digest detects
 accidental changes; the unsigned manifest does not authenticate a backup
 against a malicious writer. Encryption, remote retention, production backup
 policy, and recovery objectives remain unverified deployment work.
+
+### Restore and resume AgentOS work
+
+For a local recovery rehearsal, keep the failed database unchanged and restore
+to a new database name or SQLite path. Verify the backup artifact first, then
+start the same checkout against the restored database in an isolated service
+instance. `GET /api/v1/health` only confirms database connectivity; it does not check
+AgentOS history integrity. For each run being recovered, read its tenant-bound
+detail endpoint with the owning reviewer's configured credentials:
+
+```sh
+curl --fail --header "Authorization: Bearer $REVIEWER_TOKEN" \
+  "http://localhost:$PORT/api/v1/departments/runs/$RUN_ID"
+```
+
+The run detail read verifies the hash-linked event history and returns `409`
+if it fails integrity verification. Do not edit run events, the compatibility
+timeline, or job state by hand. When the restored service starts, its recovery
+poller reclaims running jobs after their lease expires (90 seconds by default)
+and old queued jobs; inspect the returned run and tenant-scoped Operations view
+until the job reaches a terminal state. Deterministic DAG steps resume from
+their persisted checkpoints. If a provider call may have completed without a
+checkpoint, AgentOS records an uncertain result and halts instead of retrying
+the external call. Do not treat a healthy `/health` response as proof that
+every run was recovered.
+
+The local PostgreSQL recovery integration test covers a synthetic expired
+lease through backup, restore to a fresh database, actual scheduler recovery,
+and verified event-chain completion. This is a reproducible rehearsal, not a
+production recovery objective or an authenticated backup guarantee.
 
 ## Authoring migrations
 
@@ -113,6 +165,13 @@ demos and ephemeral E2E servers. The Studio shell accepts the token in memory
 and calls `GET /api/v1/reviewer/identity` to validate it; a page reload clears
 the token. External identity-provider integration is not included.
 
+New AgentOS Plan Review decisions record the mapped approving principal in
+`reviewed_by_actor`, separately from the contract's `reviewer_id` label.
+Migration `0034` leaves earlier decision actors unknown instead of inferring
+them from JSON. Unknown or inconsistent actor attribution cannot authorize an
+idempotent replay of a local simulation decision; run details expose the mapped
+actor separately for operator inspection.
+
 For the Atlas hardware-evidence lifecycle, configure versioned
 `ATLAS_ACCESS_POLICY_JSON` principals with explicit capabilities. V2 binds each
 principal to a configured tenant and scopes hardware evidence, derived
@@ -148,15 +207,49 @@ quarantined as halted because their original request context cannot be
 verified. The lease and queue live in the application database. PostgreSQL workers hold a lockable coordinator slot for the full job, enforcing
 a shared-database limit across API processes. Set
 `AGENTOS_GLOBAL_CONCURRENCY_LIMIT` to an integer from 1 to 64; it defaults to
-1. SQLite applies the same configured cap within one process. Dispatch rotates
+1. `AGENTOS_TENANT_CONCURRENCY_LIMIT` optionally sets an additional per-tenant
+ceiling from 1 to 64; it is disabled by default and its effective value is
+clamped to the global cap and persisted in scheduler state. PostgreSQL holds tenant-specific durable slot locks
+for each job, including across separate API processes. Saturated tenants remain
+queued while other eligible tenants receive round-robin turns and FIFO order is
+preserved within each tenant. SQLite applies the tenant ceiling with
+process-local semaphores and does not coordinate across processes. Dispatch rotates
 among eligible tenants in sorted round-robin order and selects each tenant's
 oldest queued job, using run ID for stable ties. PostgreSQL serializes scheduler
 cursor updates and lease claims through a state-row lock; SQLite uses a
-process-local selector lock. Telemetry reports the limit, scope, and policy.
-Broker-backed dispatch, tenant quotas, and safe live limit reductions remain
-open. In-flight HTTP cancellation remains open. Job contexts
-contain the caller-supplied input needed to resume and follow the database's
-access and retention controls.
+process-local selector lock. Tenant Operations reports the effective tenant cap
+and enforcement scope. These are concurrency ceilings, not rate or spend
+quotas. Broker-backed dispatch remains open. At startup, configured
+capacity reductions reconcile excess PostgreSQL coordinator rows away; active
+jobs holding removed slots finish before the reduction completes, and workers
+can only claim rows that remain. SQLite's gate remains process-local.
+For external provider HTTP calls, AgentOS polls the durable cancellation row
+every 100 ms while its killable local transport process waits. Cancellation
+terminates that local process immediately, allows up to one second for process
+exit, then force-kills it if needed. The run becomes aborted and the provider
+attempt result is recorded as
+`cancelled_local_transport_terminated_remote_outcome_unknown`; no fallback or
+retry uses that uncertain response. This cannot establish that the remote
+provider stopped processing or billing. Job contexts contain the
+caller-supplied input needed to resume and follow the database's access and
+retention controls.
+
+Local KPI evaluation rows retain the mapped evaluator in the dedicated
+`evaluated_by` field, checked against the actor in the immutable digest-pinned
+outcome contract. Migration `0031_local_kpi_outcome_actor` leaves existing
+rows `NULL`; historical payload labels are not treated as verified identity.
+The API therefore refuses new independent outcome reviews and follow-up runs
+for a migrated row whose evaluator is unknown; replan, plan meaning,
+simulation, and measurement gates also require that mapped actor. Resume the
+loop with a new evaluation under an authenticated principal rather than relying
+on an old payload label to satisfy an identity gate.
+
+Extraction follow-up evidence pins and their Meaning Reviews also retain
+first-class tenant-local actors in `submitted_by_actor` and `reviewed_by_actor`.
+Migration `0032_outcome_evidence_actors` preserves historic actor identity as
+unknown (`NULL`); a legacy payload label cannot establish that a review is
+independent, and new evidence-review/Fabric-plan authorization fails closed for
+unknown or inconsistent actor records.
 
 ## Passing a Fabric call ceiling into AgentOS
 
@@ -175,3 +268,14 @@ modified, or unverifiable offers. This authenticates possession of the shared
 deployment secret; it does not identify an individual operator. AgentOS enforces the provider-call ceiling
 and applies the per-request HTTP timeout; provider tokens, aggregate run time,
 and spend remain unbounded. This timeout is not a Fabric latency SLA.
+
+## AgentOS run cancellation in Studio
+
+The AgentOS run detail API derives `can_cancel` from the authenticated principal's
+`agent.cancel` capability. The cancellation route enforces that capability and
+tenant ownership. Studio displays its confirmation control only when the detail
+response grants it; the browser uses the existing reviewer credential through
+the API proxy and never receives a global operator token. Run detail shows the
+durable request actor and time and refreshes through the terminal `aborted`
+status. Stopping a local provider transport does not establish whether a remote
+provider completed work or charged for it; that outcome remains unknown.

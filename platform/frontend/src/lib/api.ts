@@ -8,6 +8,16 @@ export function setReviewerToken(token: string) {
 export function clearReviewerToken() {
   reviewerToken = "";
 }
+export class ApiRequestError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly retryAfter: string | null,
+  ) {
+    super(message);
+    this.name = "ApiRequestError";
+  }
+}
 export async function request<T>(
   path: string,
   method = "GET",
@@ -17,13 +27,19 @@ export async function request<T>(
   const r = await fetch(base + path, {
     method,
     signal,
+    cache: "no-store",
     headers: {
       "Content-Type": "application/json",
       ...(reviewerToken ? { Authorization: `Bearer ${reviewerToken}` } : {}),
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  if (!r.ok) throw Error((await r.text()).slice(0, 350));
+  if (!r.ok)
+    throw new ApiRequestError(
+      (await r.text()).slice(0, 350),
+      r.status,
+      r.headers.get("Retry-After"),
+    );
   return r.json();
 }
 export function useData<T>(path: string, body?: unknown, enabled = true) {
@@ -88,4 +104,28 @@ export type Lab = {
   lab_id: string;
   last_metrics_json: Record<string, number>;
   last_takeaway: string;
+};
+export type LabRun = {
+  execution_id: string;
+  lab_id: string;
+  created_by: string;
+  status: "queued" | "running" | "completed" | "rejected" | "failed" | "timed_out" | "interrupted";
+  reason?: string | null;
+  events: Array<{ status: string; at: string; reason?: string | null }>;
+  attempts?: number | null;
+  recovery_state?: string | null;
+  replay_of_execution_id?: string | null;
+  replay_children?: Array<{ execution_id: string; status: string; attempts: number; recovery_state: string }>;
+  result?: { metrics: Record<string, unknown>; takeaway: string | null; evidence_class: string } | null;
+  disposition?: {
+    id: string; replay_execution_id: string; outcome: string; rationale: string;
+    created_by: string; created_at: string; source_metrics_sha256: string | null; replay_metrics_sha256: string | null;
+  } | null;
+  audit_packet_links?: Array<{
+    link_id: string; packet_id: string; packet_sha256: string; payload_sha256: string;
+    manifest_sha256: string; review_decision_id: string; reviewer: string;
+    review_decision_sha256: string; disposition_id: string; disposition_sha256: string;
+    link_sha256: string; integrity_valid: boolean; evidence_class: string;
+    review_href: string;
+  }>;
 };

@@ -1,6 +1,9 @@
 services:
   postgres:
     image: postgres:16
+    cpus: 1.0
+    mem_limit: 768m
+    memswap_limit: 768m
     environment:
       POSTGRES_USER: studio
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-studio}
@@ -15,6 +18,9 @@ services:
 
   redis:
     image: redis:7-alpine
+    cpus: 0.25
+    mem_limit: 128m
+    memswap_limit: 128m
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -24,14 +30,36 @@ services:
   backend:
     build:
       context: ./backend
+    cpus: 1.5
+    mem_limit: 1536m
+    memswap_limit: 1536m
     environment:
       DATABASE_URL: postgresql+psycopg://studio:${POSTGRES_PASSWORD:-studio}@postgres/signal_desk
+      SIGNAL_DESK_BACKUP_KEY: ${SIGNAL_DESK_BACKUP_KEY:-}
+      SIGNAL_DESK_BACKUP_KEYRING_JSON: ${SIGNAL_DESK_BACKUP_KEYRING_JSON:-}
+      SIGNAL_DESK_BACKUP_ACTIVE_KEY_ID: ${SIGNAL_DESK_BACKUP_ACTIVE_KEY_ID:-}
       REPOS_ROOT: /repos
       EXPERIMENTS_ROOT: /experiments
       ATLAS_ACCESS_POLICY_JSON: ${ATLAS_ACCESS_POLICY_JSON:-}
+      REVIEWER_TOKENS_JSON: ${REVIEWER_TOKENS_JSON:-}
+      AGENTOS_OPERATOR_TOKEN: ${AGENTOS_OPERATOR_TOKEN:-}
+      AGENTOS_GLOBAL_CONCURRENCY_LIMIT: ${AGENTOS_GLOBAL_CONCURRENCY_LIMIT:-1}
+      AGENTOS_TENANT_CONCURRENCY_LIMIT:
+      FABRIC_AGENT_BUDGET_HMAC_SECRET: ${FABRIC_AGENT_BUDGET_HMAC_SECRET:-}
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:-}
+      GITHUB_WEBHOOK_REPOSITORY: ${GITHUB_WEBHOOK_REPOSITORY:-mehtama1234/frontier-signal-atlas}
+      LAB_WORKER_URL: http://lab-worker:8001
+      LAB_WORKER_TOKEN: ${LAB_WORKER_TOKEN:-}
+      LAB_EXECUTION_CONCURRENCY_LIMIT: ${LAB_EXECUTION_CONCURRENCY_LIMIT:-1}
+      OPENAI_COMPAT_BASE_URL: ${OPENAI_COMPAT_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_COMPAT_API_KEY: ${OPENAI_COMPAT_API_KEY:-}
+      LLAMACPP_URL: ${LLAMACPP_URL:-http://127.0.0.1:8080}
     volumes:
       - ${REPOS_ROOT:-../..}:/repos:ro
       - ./experiments:/experiments:ro
+    networks:
+      - default
+      - lab_rpc
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:
@@ -51,12 +79,65 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      lab-worker:
+        condition: service_healthy
+
+  lab-worker:
+    build:
+      context: ./backend
+    command: ["uvicorn", "app.lab_worker:app", "--host", "0.0.0.0", "--port", "8001"]
+    cpus: 1.0
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    # RLIMIT_NPROC is not enforced for every user-namespace mapping. Keep a
+    # kernel-enforced process ceiling around the dedicated worker as well.
+    pids_limit: 40
+    environment:
+      LAB_WORKER_TOKEN: ${LAB_WORKER_TOKEN:-}
+      LAB_EXECUTION_CONCURRENCY_LIMIT: ${LAB_EXECUTION_CONCURRENCY_LIMIT:-1}
+      REPOS_ROOT: /repos
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ${REPOS_ROOT:-../..}:/repos:ro
+    networks:
+      - lab_rpc
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+    cap_drop:
+      - ALL
+    cap_add:
+      - SYS_ADMIN
+      - SETUID
+      - SETGID
+      - SETFCAP
+      - DAC_READ_SEARCH
+      - NET_ADMIN
+      - SETPCAP
+    security_opt:
+      - seccomp=unconfined
+      - apparmor=unconfined
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/internal/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
 
   frontend:
     build:
       context: ./frontend
       args:
         API_ORIGIN: http://backend:8000
+    cpus: 1.0
+    mem_limit: 768m
+    memswap_limit: 768m
     environment:
       API_ORIGIN: http://backend:8000
     ports:
@@ -67,3 +148,8 @@ services:
 
 volumes:
   pgdata:
+
+networks:
+  default: {}
+  lab_rpc:
+    internal: true

@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from app.db.models import WatchlistSignal
+from app.db.models import ThemeRecord, WatchlistSignal
 from app.db.seed_from_repos import seed_all
 
 
@@ -182,6 +182,18 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     assert accepted_bundle["claims"][0]["claims_allowed"] is True
     assert accepted_bundle["claims"][0]["review_ref"] == review.json()["id"]
     assert accepted_bundle["sources"][0]["sha256"] == source["sha256"]
+    with client.sessions() as db:
+        theme_row = db.get(ThemeRecord, theme_id)
+        theme_row.mml_json = {
+            **theme_row.mml_json,
+            "claims_allowed": False,
+            "review_status": "draft_awaiting_meaning_review",
+        }
+        db.commit()
+    projected_theme = client.get(f"/api/v1/atlas/themes/{theme_id}").json()
+    assert projected_theme["mml_json"]["claims_allowed"] is True
+    assert projected_theme["mml_json"]["review_status"] == "accepted_after_meaning_review"
+    assert client.get(packet_path).json()["claims"][0]["claims_allowed"] is True
 
     review_proposal_response = client.post("/api/v1/atlas/reviews/proposals", json={
         "idempotency_key": "north-star-synthetic-review-publication",
@@ -260,6 +272,7 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     assert observation_response.json()["status"] == "watch"
     meaning_review_link = observation["meaning_review_link"]
     assert meaning_review_link["review_id"] == review.json()["id"]
+    assert meaning_review_link["theme_id"] == theme_id
     assert meaning_review_link["reviewer_id"] == review.json()["reviewer"]
     assert meaning_review_link["source_sha256"] == source["sha256"]
     assert meaning_review_link["decision"] == "accept" and meaning_review_link["claims_allowed"] is True
@@ -361,7 +374,11 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     proposal_review_link = watchlist_proposal["payload"]["entries"][0]["meaning_review_link"]
     assert proposal_run_link["agent_run_id"] == run["id"]
     assert proposal_run_link["agent_replay_run_id"] == replay_state["id"]
-    assert proposal_review_link == meaning_review_link
+    # The API adds the theme ID only for authenticated UI navigation; the
+    # frozen public proposal retains its existing versioned review-link shape.
+    assert proposal_review_link == {
+        key: value for key, value in meaning_review_link.items() if key != "theme_id"
+    }
     assert proposal_review_link["reviewer_id"] == review.json()["reviewer"]
     legacy_proposal = json.loads(json.dumps(watchlist_proposal))
     legacy_proposal["payload"]["version"] = "1.0"
@@ -386,6 +403,10 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
         "status": legacy_proposal["status"],
         "created_at": legacy_proposal["created_at"],
     }
+    if legacy_proposal.get("tenant_id") is not None:
+        legacy_record["tenant_id"] = legacy_proposal["tenant_id"]
+    if legacy_proposal.get("created_by") is not None:
+        legacy_record["created_by"] = legacy_proposal["created_by"]
     legacy_proposal["record_sha256"] = _canonical_sha256(legacy_record)
     publisher_path = REPO_ROOT / "scripts/publish_review_ledger_proposal.py"
     publisher_spec = importlib.util.spec_from_file_location(

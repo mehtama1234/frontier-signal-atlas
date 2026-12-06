@@ -32,7 +32,7 @@ type OutcomeEvidencePin = {
   claims_allowed: false;
   human_review_required: true;
   submitted_by: string;
-  meaning_review?: { id: string; decision: string; rationale: string; reviewer_id: string; claims_allowed: false; execution_authorized: false };
+  meaning_review?: { id: string; contract_version?: string; decision: string; rationale: string; reviewer_id: string; requirement_text?: string; requirement_sha256?: string; requirement_assessment?: string; claims_allowed: false; execution_authorized: false };
 };
 type Audit = { needs_review: boolean; unresolved_sample_ids: string[]; observations: Observation[]; evidence_pins: OutcomeEvidencePin[] };
 
@@ -128,22 +128,29 @@ export default function DecisionOutcomes({
               <p><code>{pin.source_reference}</code> · {pin.source_revision} · {pin.locator}</p>
               <p>Excerpt SHA-256 · <code>{pin.excerpt_sha256}</code></p>
               <p>Submitter attestation (not independently verified) · {pin.independence_attestation}</p>
-              {pin.meaning_review ? <p>Reviewer · {pin.meaning_review.reviewer_id} · planning permission only; claims and execution remain disabled.</p> : (
+              {pin.meaning_review ? <>
+                <p>Reviewer · {pin.meaning_review.reviewer_id} · planning permission only; claims and execution remain disabled.</p>
+                {pin.meaning_review.requirement_text && <p>Recorded requirement · <code>{pin.meaning_review.requirement_text}</code> · SHA-256 <code>{pin.meaning_review.requirement_sha256}</code></p>}
+                {pin.meaning_review.requirement_assessment && <p>Reviewer comparison · {pin.meaning_review.requirement_assessment}</p>}
+                {pin.meaning_review.decision === "accept_for_planning" && pin.meaning_review.contract_version !== "1.5.0" && <p>This historical review did not record a requirement comparison. Add a new follow-up pin to create a current review before preparing a Fabric plan.</p>}
+              </> : (
                 <form onSubmit={async (ev) => {
                   ev.preventDefault(); if (busy) return; setBusy(true); setError("");
                   const form = ev.currentTarget; const d = new FormData(form);
                   try {
-                    await request(`${path}/${encodeURIComponent(o.sample_id)}/evidence-pins/${encodeURIComponent(pin.id)}/reviews`, "POST", { decision: d.get("meaning_decision"), rationale: d.get("meaning_rationale") });
+                    await request(`${path}/${encodeURIComponent(o.sample_id)}/evidence-pins/${encodeURIComponent(pin.id)}/reviews`, "POST", { decision: d.get("meaning_decision"), rationale: d.get("meaning_rationale"), requirement_assessment: d.get("requirement_assessment") });
                     setAudit(await request<Audit>(path));
                   } catch (e) { setError(String(e)); } finally { setBusy(false); }
                 }}>
-                  <fieldset disabled={busy}><h3>Meaning Review</h3><p>A different signed-in reviewer from the submitter must choose whether this pin can inform planning.</p>
+                  <fieldset disabled={busy || !o.additional_evidence_required}><h3>Meaning Review</h3><p>A different signed-in reviewer from the submitter must compare the pinned source with this exact recorded requirement before deciding whether it can inform planning.</p>
+                    <p>Recorded requirement · <code>{o.additional_evidence_required || "No requirement recorded"}</code></p>
                     <label>Decision<select name="meaning_decision"><option value="accept_for_planning">Accept for planning</option><option value="request_more_evidence">Request more evidence</option><option value="reject">Reject</option></select></label>
+                    <label>How does this source address the requirement?<textarea required minLength={10} name="requirement_assessment" /></label>
                     <label>Rationale<textarea required minLength={10} name="meaning_rationale" /></label><button className="primary">Record review</button>
                   </fieldset>
                 </form>
               )}
-              {pin.meaning_review?.decision === "accept_for_planning" && <form onSubmit={async (ev) => {
+              {pin.meaning_review?.decision === "accept_for_planning" && pin.meaning_review.contract_version === "1.5.0" && <form onSubmit={async (ev) => {
                 ev.preventDefault(); if (busy) return; setBusy(true); setError(""); const d = new FormData(ev.currentTarget);
                 try {
                   const run = await request<{ id: string }>(`${path}/${encodeURIComponent(o.sample_id)}/evidence-pins/${encodeURIComponent(pin.id)}/fabric-plan`, "POST", { seq_len: Number(d.get("seq_len")), batch_size: Number(d.get("batch_size")), output_tokens: Number(d.get("output_tokens")), ttft_sla_ms: Number(d.get("ttft_sla_ms")), tpot_sla_ms: Number(d.get("tpot_sla_ms")), device_memory_gb: Number(d.get("device_memory_gb")) });

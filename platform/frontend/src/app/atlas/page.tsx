@@ -69,6 +69,7 @@ type AgentOSRunLink = {
 };
 type MeaningReviewLink = {
   review_id: string;
+  theme_id: string;
   reviewer_id?: string;
   source_sha256: string;
   decision: string;
@@ -90,12 +91,50 @@ type WatchlistObservation = {
   agentos_run_link?: AgentOSRunLink | null;
   meaning_review_link?: MeaningReviewLink | null;
 };
+type WatchlistProposalEntry = {
+  observation_id: string;
+  signal_id: string;
+  proposed_status: string;
+  observed_value: number;
+  unit: string;
+  evidence_sha256: string;
+  review_status: string;
+  evidence_class: string;
+  agentos_run_link?: { agent_run_id: string; agent_replay_run_id: string | null } | null;
+  meaning_review_link?: { review_id: string; reviewer_id: string; source_sha256: string; decision: string } | null;
+};
 type WatchlistProposal = {
   id: string;
   status: string;
   snapshot_sha256: string;
+  payload_sha256: string;
+  record_sha256: string;
   base_revision: string;
+  created_by: string | null;
+  created_at: string | null;
   source_observation_ids: string[];
+  payload: { version: string; entries: WatchlistProposalEntry[] };
+};
+type WatchlistProposalDeliveryEvent = {
+  id: string;
+  event_sha256: string;
+  created_at: string | null;
+  recorded_by: string | null;
+  event: {
+    source?: "github_signed_webhook";
+    observation?: string;
+    status?: "validated" | "published" | "failed";
+    branch?: string;
+    commit?: string | null;
+    pull_request_url: string | null;
+    changed_paths?: string[];
+    ci_status: "not_observed" | "pending" | "success" | "failure";
+    ci_observed_at: string | null;
+    workflow_run_id?: number;
+    workflow_name?: string | null;
+    workflow_url?: string | null;
+    head_sha?: string;
+  };
 };
 function Fields({ items }: { items: [string, string | undefined][] }) {
   return (
@@ -409,6 +448,7 @@ export default function Atlas() {
     [observationRevision, setObservationRevision] = useState(0),
     [proposalBusy, setProposalBusy] = useState(false),
     [watchlistProposal, setWatchlistProposal] = useState<WatchlistProposal | null>(null),
+    [selectedProposalId, setSelectedProposalId] = useState(""),
     [proposalDownload, setProposalDownload] = useState(""),
     [linkedObservationId, setLinkedObservationId] = useState(""),
     [lastEval, setLastEval] = useState<EvalResult["evaluation"] | null>(null),
@@ -425,10 +465,18 @@ export default function Atlas() {
           : ""),
     );
   useEffect(() => {
-    const observationId = new URLSearchParams(window.location.search).get("observation");
-    if (observationId) {
-      setLinkedObservationId(observationId);
-      T("watchlist");
+    const params = new URLSearchParams(window.location.search);
+    const observationId = params.get("observation");
+    const signalId = params.get("signal");
+    const themeId = params.get("theme");
+    const proposalId = params.get("proposal");
+    if (observationId) setLinkedObservationId(observationId);
+    if (observationId || signalId || proposalId) T("watchlist");
+    if (proposalId) setSelectedProposalId(proposalId);
+    if (signalId) setEvalSignalId(signalId);
+    if (themeId) {
+      T("themes");
+      setReviewThemeId(themeId);
     }
   }, []);
   const displayRows =
@@ -444,6 +492,27 @@ export default function Atlas() {
     undefined,
     tab === "watchlist",
   );
+  const watchlistProposals = useData<WatchlistProposal[]>(
+    "/atlas/watchlist/observations/proposals?limit=20",
+    undefined,
+    tab === "watchlist",
+  );
+  const selectedProposal = useData<WatchlistProposal>(
+    selectedProposalId ? `/atlas/watchlist/observations/proposals/${encodeURIComponent(selectedProposalId)}` : "",
+    undefined,
+    tab === "watchlist" && Boolean(selectedProposalId),
+  );
+  const selectedProposalEvents = useData<WatchlistProposalDeliveryEvent[]>(
+    selectedProposalId
+      ? `/atlas/publication/watchlist_observation_candidates/${encodeURIComponent(selectedProposalId)}/events`
+      : "",
+    undefined,
+    tab === "watchlist" && Boolean(selectedProposalId),
+  );
+  useEffect(() => {
+    if (!linkedObservationId || !observations.data) return;
+    document.getElementById(`watchlist-observation-${linkedObservationId}`)?.scrollIntoView({ block: "center" });
+  }, [linkedObservationId, observations.data]);
   const names = [
     "Themes & 3-lens matrix",
     "Paper findings",
@@ -530,8 +599,9 @@ export default function Atlas() {
           {tab === "watchlist" && (observations.data || []).length > 0 && (
             <section aria-label="Recent candidate observations">
               <h3>Recent candidate observations</h3>
-              {(observations.data || []).map((observation) => (
-                <div className="card" key={observation.id}>
+              {(observations.data || []).map((observation) => {
+                return (
+                <div className="card" id={`watchlist-observation-${observation.id}`} key={observation.id}>
                   <strong>Candidate {words(observation.proposed_status)}</strong>{" "}
                   <code>{observation.id} · {observation.signal_id}</code>{" "}
                   <span className="tag">{words(observation.review_status)}</span>
@@ -541,23 +611,33 @@ export default function Atlas() {
                       ["Evidence note", observation.evidence],
                       ["Evaluator", observation.evaluator || "operator supplied"],
                       ["Recorded at", observation.created_at],
-                      ["AgentOS run", observation.agentos_run_link?.agent_run_id],
-                      ["AgentOS replay", observation.agentos_run_link?.agent_replay_run_id || undefined],
                       ["Decision receipt SHA-256", observation.agentos_run_link?.decision_receipt_sha256],
                       ["Replay comparison SHA-256", observation.agentos_run_link?.replay_comparison_sha256 || undefined],
-                      ["Accepted Meaning Review", observation.meaning_review_link?.review_id],
                       ["Mapped reviewer ID", observation.meaning_review_link?.reviewer_id],
                       ["Meaning Review decision", observation.meaning_review_link?.decision],
                       ["Reviewed source SHA-256", observation.meaning_review_link?.source_sha256],
                     ]}
                   />
+                  {observation.agentos_run_link ? (
+                    <p>
+                      <a href={`/agents?run=${encodeURIComponent(observation.agentos_run_link.agent_run_id)}`}>Inspect linked AgentOS run</a>
+                      {observation.agentos_run_link.agent_replay_run_id && <> · <a href={`/agents?run=${encodeURIComponent(observation.agentos_run_link.agent_replay_run_id)}`}>Inspect matching replay run</a></>}
+                    </p>
+                  ) : <p className="muted">AgentOS provenance not linked</p>}
+                  {observation.meaning_review_link ? (
+                    <p>
+                      <a href={`/atlas?theme=${encodeURIComponent(observation.meaning_review_link.theme_id)}`}>Inspect accepted Meaning Review</a>
+                      {" "}· review {observation.meaning_review_link.review_id}
+                    </p>
+                  ) : <p className="muted">Meaning Review not linked; candidate remains unverified</p>}
                   {observation.source_url && (
                     <a href={observation.source_url} target="_blank" rel="noreferrer">
                       Open evidence source ↗
                     </a>
                   )}
                 </div>
-              ))}
+                );
+              })}
             </section>
           )}
           <section aria-label="Watchlist proposal publication">
@@ -581,6 +661,11 @@ export default function Atlas() {
                     { observation_ids: observationIds },
                   );
                   setWatchlistProposal(proposal);
+                  setSelectedProposalId(proposal.id);
+                  const proposalUrl = new URL(window.location.href);
+                  proposalUrl.searchParams.set("proposal", proposal.id);
+                  proposalUrl.searchParams.delete("observation");
+                  window.history.replaceState({}, "", proposalUrl);
                   setProposalDownload(
                     "data:application/json;charset=utf-8," +
                       encodeURIComponent(JSON.stringify(proposal, null, 2)),
@@ -612,6 +697,64 @@ export default function Atlas() {
               </p>
             )}
           </section>
+          <section aria-label="Frozen Watchlist proposal history">
+            <h3>Frozen Watchlist proposals</h3>
+            {(watchlistProposals.data || []).length === 0 && <p className="muted">No frozen tenant proposals yet.</p>}
+            {(watchlistProposals.data || []).map((proposal) => (
+              <article className="card" key={proposal.id} style={{ marginTop: ".7rem" }}>
+                <strong>{words(proposal.status)}</strong>
+                <p><a href={`/atlas?proposal=${encodeURIComponent(proposal.id)}`}>Inspect frozen proposal and entries</a></p>
+                <p className="muted">Proposal {proposal.id} · {proposal.source_observation_ids.length} observations · SHA-256 {proposal.snapshot_sha256.slice(0, 16)}…</p>
+              </article>
+            ))}
+          </section>
+          {(selectedProposal.data || (watchlistProposal?.id === selectedProposalId ? watchlistProposal : null)) && (
+            <section className="panel" aria-label="Frozen Watchlist proposal details">
+              {(() => {
+                const proposal = selectedProposal.data || watchlistProposal!;
+                return <>
+                  <h3>Frozen proposal · {proposal.status.replaceAll("_", " ")}</h3>
+                  <p>Proposal {proposal.id} · base {proposal.base_revision} · created by {proposal.created_by || "unknown legacy actor"}</p>
+                  <p className="muted">Snapshot SHA-256 {proposal.snapshot_sha256} · payload SHA-256 {proposal.payload_sha256} · record SHA-256 {proposal.record_sha256}</p>
+                  <ol>
+                    {proposal.payload.entries.map((entry) => (
+                      <li key={entry.observation_id}>
+                        <a href={`/atlas?observation=${encodeURIComponent(entry.observation_id)}`}>Inspect observation {entry.observation_id}</a>
+                        {` · ${entry.signal_id} · ${words(entry.proposed_status)} · ${entry.observed_value} ${entry.unit} · ${entry.review_status} · ${entry.evidence_class} · evidence SHA-256 ${entry.evidence_sha256.slice(0, 16)}…`}
+                        {entry.meaning_review_link && ` · Meaning Review ${entry.meaning_review_link.review_id} by ${entry.meaning_review_link.reviewer_id}`}
+                        {entry.agentos_run_link && <> · <a href={`/agents?run=${encodeURIComponent(entry.agentos_run_link.agent_run_id)}`}>Inspect source AgentOS run</a></>}
+                      </li>
+                    ))}
+                  </ol>
+                </>;
+              })()}
+            </section>
+          )}
+          {selectedProposalId && (
+            <section className="panel" aria-label="Frozen proposal delivery history">
+              <h3>Proposal delivery history</h3>
+              {selectedProposalEvents.error && <p className="error">Delivery history unavailable: {selectedProposalEvents.error}</p>}
+              {!selectedProposalEvents.data && !selectedProposalEvents.error && <p className="muted">Loading tenant-scoped delivery reports…</p>}
+              {selectedProposalEvents.data?.length === 0 && <p className="muted">No delivery reports recorded. A queued proposal has not been validated or published by this report ledger.</p>}
+              {selectedProposalEvents.data && selectedProposalEvents.data.length > 0 && (
+                <ol>
+                  {selectedProposalEvents.data.map((delivery) => (
+                    <li key={delivery.id}>
+                      <strong>{delivery.event.source === "github_signed_webhook" ? "GitHub CI" : (delivery.event.status || "publisher report").replaceAll("_", " ")} · CI {delivery.event.ci_status.replaceAll("_", " ")}</strong>
+                      {delivery.event.branch && ` · ${delivery.event.branch}`}
+                      {` · ${delivery.event.source === "github_signed_webhook" ? "authenticated GitHub workflow" : `reported by ${delivery.recorded_by || "unknown legacy actor"}`} · ${delivery.created_at ? new Date(delivery.created_at).toLocaleString() : "unknown time"}`}
+                      {delivery.event.commit && ` · commit ${delivery.event.commit}`}
+                      {delivery.event.pull_request_url && <> · <a href={delivery.event.pull_request_url}>Open reported pull request</a></>}
+                      {delivery.event.workflow_url && <> · <a href={delivery.event.workflow_url}>Inspect workflow {delivery.event.workflow_run_id}</a></>}
+                      {delivery.event.changed_paths && delivery.event.changed_paths.length > 0 && <div className="muted">Changed paths · {delivery.event.changed_paths.join(", ")}</div>}
+                      <div className="muted">Append-only event SHA-256 {delivery.event_sha256}</div>
+                      <div className="muted">Report source · {delivery.event.source === "github_signed_webhook" ? "GitHub HMAC authenticated workflow event." : "operator reported; authenticated GitHub CI events are counted separately."}</div>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
+          )}
           <form
             onSubmit={async (ev) => {
               ev.preventDefault();
