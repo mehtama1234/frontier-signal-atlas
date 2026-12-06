@@ -25,6 +25,7 @@ type WatchlistAudit = {
 type RunEvent = {
   event_type?: string;
   job_attempt?: number;
+  recovered_from_attempt?: number;
   run_status?: string;
 };
 type LedgerEvent = {
@@ -330,6 +331,7 @@ export default function Agents() {
                 <li key={`${event.event_type}-${event.job_attempt}-${sequence}`}>
                   {event.event_type ? words(event.event_type) : "Legacy event"}
                   {event.job_attempt !== undefined ? ` · attempt ${event.job_attempt}` : ""}
+                  {event.recovered_from_attempt !== undefined ? ` · recovered after attempt ${event.recovered_from_attempt}` : ""}
                   {event.run_status ? ` · run ${words(event.run_status)}` : ""}
                   <div className="muted">Recorded {created_at} · ledger sequence {sequence} · event SHA-256 {digest} · previous SHA-256 {previous}</div>
                 </li>

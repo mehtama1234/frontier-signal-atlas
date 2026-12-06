@@ -2,7 +2,7 @@ import time
 
 from sqlalchemy import text
 
-from app.db.models import AgentRunJobRecord, AgentTenantJobCoordinatorRecord, DepartmentRun, WatchlistSignal
+from app.db.models import AgentRunJobRecord, AgentTenantJobCoordinatorRecord, DepartmentRun, WatchlistSignal, verified_agent_run_events
 from app.services.agent_jobs import _claim_fair_queue_job, _tenant_semaphore, execute_agent_job, execute_next_fair_agent_job, enqueue_agent_job, quarantine_untracked_running_runs
 from app.services.agent_jobs import _canonical_digest
 
@@ -86,6 +86,10 @@ def test_expired_job_lease_resumes_from_persisted_node_checkpoints(client):
     assert state["agent_job"]["active_wall_time_seconds"] >= 3.25
     assert state["agent_job"]["active_started_at"] is None
     assert [node["status"] for node in state["nodes"]] == ["passed"] * 4
+    with client.sessions() as db:
+        events = verified_agent_run_events(db, db.get(DepartmentRun, run_id))
+    recovered_claim = next(event for event in events if event.get("event_type") == "agent_job_claimed" and event.get("job_attempt") == 2)
+    assert recovered_claim["recovered_from_attempt"] == 1
 
 
 def test_corrupt_execution_context_fails_closed(client):

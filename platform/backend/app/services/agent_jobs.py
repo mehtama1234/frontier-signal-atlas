@@ -290,6 +290,7 @@ def _execute_agent_job_with_lease(run_id: str, session_factory, *, preclaimed: b
             _append_run_event(run, {
                 "event_type": "agent_job_claimed",
                 "job_attempt": job_attempt,
+                **({"recovered_from_attempt": job_attempt - 1} if job_attempt > 1 else {}),
                 "lease_expires_at": lease_until,
                 "execution_context_sha256": context_sha256,
             })
@@ -517,6 +518,7 @@ def _claim_fair_queue_job(session_factory, *, queued_before: float | None = None
         _append_run_event(run, {
             "event_type": "agent_job_claimed",
             "job_attempt": job.attempts,
+            **({"recovered_from_attempt": job.attempts - 1} if job.attempts > 1 else {}),
             "lease_expires_at": lease_until,
             "execution_context_sha256": job.context_sha256,
             "scheduler_policy": "tenant_round_robin_fifo_v1",

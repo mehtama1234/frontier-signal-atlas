@@ -196,6 +196,9 @@ def test_postgres_restore_resumes_expired_agent_job_with_verified_history(monkey
             assert recovered_job.attempts == 2
             assert [item["job_attempt"] for item in history
                     if item.get("event_type") == "agent_job_claimed"] == [1, 2]
+            recovered_claim = next(item for item in history
+                                   if item.get("event_type") == "agent_job_claimed" and item.get("job_attempt") == 2)
+            assert recovered_claim["recovered_from_attempt"] == 1
             assert [item["job_attempt"] for item in history
                     if item.get("event_type") == "agent_job_completed"] == [2]
     finally:

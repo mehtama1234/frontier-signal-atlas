@@ -187,6 +187,9 @@ agent_jobs.execute_agent_job(sys.argv[1], Session)
         recovered_events = verified_agent_run_events(db, recovered_run)
     assert [item["job_attempt"] for item in recovered_events
             if item.get("event_type") == "agent_job_claimed"] == [1, 2]
+    recovered_claim = next(item for item in recovered_events
+                           if item.get("event_type") == "agent_job_claimed" and item.get("job_attempt") == 2)
+    assert recovered_claim["recovered_from_attempt"] == 1
     assert [item["job_attempt"] for item in recovered_events
             if item.get("event_type") == "agent_job_completed"] == [2]
 

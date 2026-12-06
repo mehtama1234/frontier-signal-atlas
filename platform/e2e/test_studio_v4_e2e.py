@@ -298,7 +298,12 @@ def seed_restored_agent_job(db_path: Path) -> None:
             "event_type": "agent_job_claimed", "job_attempt": 1,
             "lease_expires_at": 0, "execution_context_sha256": _canonical_digest(context),
         },
-        {"event_type": "agent_job_completed", "job_attempt": 1, "run_status": "completed"},
+        {
+            "event_type": "agent_job_claimed", "job_attempt": 2,
+            "recovered_from_attempt": 1, "lease_expires_at": 0,
+            "execution_context_sha256": _canonical_digest(context),
+        },
+        {"event_type": "agent_job_completed", "job_attempt": 2, "run_status": "completed"},
     ]
     try:
         with Session(engine) as db:
@@ -315,7 +320,7 @@ def seed_restored_agent_job(db_path: Path) -> None:
                 db.add(AgentRunJobRecord(
                     run_id=run_id, tenant_id="legacy", status="completed",
                     execution_context_json=context, context_sha256=_canonical_digest(context),
-                    attempts=1, lease_expires_at=None, active_started_at=None,
+                    attempts=2, lease_expires_at=None, active_started_at=None,
                     active_wall_time_seconds=0.25, updated_at=time.time(), last_error=None,
                 ))
                 db.add_all([
@@ -681,9 +686,10 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     restored_history = page.get_by_role("region", name="Durable AgentOS job history")
     restored_history.get_by_text("Run created by · e2e.plan-author", exact=True).wait_for(timeout=15000)
     restored_history.get_by_text("Job status · completed", exact=True).wait_for(timeout=15000)
-    restored_history.get_by_text("Attempts · 1", exact=True).wait_for()
+    restored_history.get_by_text("Attempts · 2", exact=True).wait_for()
     restored_history.get_by_text("agent job claimed · attempt 1", exact=False).wait_for()
-    restored_history.get_by_text("agent job completed · attempt 1", exact=False).wait_for()
+    restored_history.get_by_text("agent job claimed · attempt 2 · recovered after attempt 1", exact=False).wait_for()
+    restored_history.get_by_text("agent job completed · attempt 2", exact=False).wait_for()
     restored_history.get_by_text("Event history integrity · verified", exact=True).wait_for()
     restored_history.get_by_text("run started", exact=False).wait_for()
     restored_history.get_by_text("agent job queued", exact=False).wait_for()
@@ -691,6 +697,7 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     restored_history.get_by_text("Ledger sequence 1 · event SHA-256", exact=False).wait_for()
     restored_history.get_by_text("Ledger sequence 2 · event SHA-256", exact=False).wait_for()
     restored_history.get_by_text("Ledger sequence 3 · event SHA-256", exact=False).wait_for()
+    restored_history.get_by_text("Ledger sequence 4 · event SHA-256", exact=False).wait_for()
     page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_LEGACY_RUN_ID}", wait_until="networkidle")
     legacy_history = page.get_by_role("region", name="Durable AgentOS job history")
     legacy_history.get_by_text("Run created by · unknown legacy actor", exact=True).wait_for(timeout=15000)
