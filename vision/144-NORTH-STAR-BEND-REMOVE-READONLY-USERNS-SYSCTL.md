@@ -16,4 +16,4 @@ The sandbox no longer requests Bubblewrap's nested-userns restriction. It still 
 
 ## Acceptance
 
-The Compose smoke must pass the complete boundary verifier and continue through encrypted backup and PostgreSQL recovery. The persistent goal remains active.
+Hosted workflow `47658972848` moved past the proc sysctl error but the final Python loader could not find `libpython3.12.so.1.0` with the sparse readonly mounts. A local reproduction showed the loader succeeds once `<python-prefix>/lib` is added to `LD_LIBRARY_PATH`. Bend 145 adds that runtime path. The persistent goal remains active.
