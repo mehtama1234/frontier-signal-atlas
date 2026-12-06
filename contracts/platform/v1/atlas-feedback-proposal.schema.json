@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mehtama1234/frontier-signal-atlas/contracts/platform/v1/atlas-feedback-proposal.schema.json",
+  "title": "Atlas Feedback Proposal",
+  "description": "A tenant-scoped draft linking a held AgentOS DecisionReceipt to Atlas curator review. It cannot promote claims or authorize execution.",
+  "type": "object",
+  "required": ["schema_version", "id", "status", "review_required", "reviewed_by", "claims_allowed", "atlas_promotion_authorized", "source", "decision", "task_quality", "observations", "artifacts", "created_at", "review_boundary"],
+  "properties": {
+    "schema_version": { "const": "atlas.feedback-proposal.v1" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "status": { "const": "draft_awaiting_meaning_review" },
+    "review_required": { "const": true },
+    "reviewed_by": { "type": "null" },
+    "claims_allowed": { "const": false },
+    "atlas_promotion_authorized": { "const": false },
+    "source": {
+      "type": "object",
+      "required": ["agentos_run_id", "tenant_id", "submitted_by_subject", "contracts", "mission_ref", "mission_sha256", "plan_ref", "plan_sha256", "evidence_bundles", "source_refs"],
+      "properties": {
+        "agentos_run_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "tenant_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "submitted_by_subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "contracts": {
+          "type": "object",
+          "required": ["ExecutionPlan", "ExperimentRun", "DecisionReceipt"],
+          "properties": {
+            "ExecutionPlan": { "$ref": "#/$defs/contractRef" },
+            "ExperimentRun": { "$ref": "#/$defs/contractRef" },
+            "DecisionReceipt": { "$ref": "#/$defs/contractRef" }
+          },
+          "additionalProperties": false
+        },
+        "mission_ref": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mission_sha256": { "$ref": "#/$defs/sha256" },
+        "plan_ref": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "plan_sha256": { "$ref": "#/$defs/sha256" },
+        "evidence_bundles": { "type": "array", "items": { "$ref": "#/$defs/contractRef" }, "minItems": 1 },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["evidence_bundle_id", "source_id", "repository", "revision", "revision_kind", "source_ref", "source_sha256", "inspection_scope", "access_class"],
+            "properties": {
+              "evidence_bundle_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+              "source_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+              "repository": { "type": "string", "format": "uri" },
+              "revision": { "type": "string", "minLength": 1, "maxLength": 160 },
+              "revision_kind": { "type": "string", "enum": ["git_commit", "tag", "content_hash", "worktree", "unknown"] },
+              "source_ref": { "type": "string", "minLength": 1, "maxLength": 1024 },
+              "source_sha256": { "$ref": "#/$defs/sha256" },
+              "inspection_scope": { "type": "string", "minLength": 1, "maxLength": 200 },
+              "access_class": { "type": "string", "enum": ["public", "private", "restricted", "synthetic"] }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "required": ["value", "gate_status", "rationale"],
+      "properties": {
+        "value": { "const": "hold" },
+          "gate_status": { "enum": ["human_review_required", "incomplete"] },
+        "rationale": { "type": "string", "maxLength": 4000 }
+      },
+      "additionalProperties": false
+    },
+    "task_quality": { "oneOf": [{ "$ref": "#/$defs/observation" }, { "type": "null" }] },
+    "observations": { "type": "array", "items": { "$ref": "#/$defs/observation" } },
+    "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } },
+    "created_at": { "type": "string", "format": "date-time" },
+    "review_boundary": { "const": "Proposal submission does not alter Atlas claims, signals, or publication state." }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "contractRef": {
+      "type": "object",
+      "required": ["id", "sha256"],
+      "properties": { "id": { "type": "string", "minLength": 1, "maxLength": 160 }, "sha256": { "$ref": "#/$defs/sha256" } },
+      "additionalProperties": false
+    },
+    "observation": { "type": "object", "required": ["metric", "evidence_class"], "properties": { "metric": { "type": "string" }, "evidence_class": { "type": "string" } }, "additionalProperties": true },
+    "artifact": { "type": "object", "required": ["artifact_id", "sha256"], "properties": { "artifact_id": { "type": "string" }, "sha256": { "$ref": "#/$defs/sha256" } }, "additionalProperties": true }
+  }
+}

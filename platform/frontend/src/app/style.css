@@ -262,12 +262,20 @@ svg text {
 }
 button,
 select,
-input:not([type="range"]):not([type="checkbox"]) {
+input:not([type="range"]):not([type="checkbox"]),
+textarea {
   background: #192330;
   border: 1px solid #354355;
   color: #e3edf6;
   border-radius: 6px;
   padding: 8px 11px;
+}
+textarea {
+  display: block;
+  min-height: 100px;
+  resize: vertical;
+  width: 100%;
+  font: inherit;
 }
 button {
   cursor: pointer;
@@ -362,6 +370,43 @@ summary {
 }
 .stack > * + * {
   margin-top: 12px;
+}
+.feedback-queue {
+  max-width: 1120px;
+}
+.feedback-intro {
+  background: linear-gradient(130deg, #17252d, #131a26 55%);
+}
+.feedback-intro .tabs {
+  margin: 10px 0 0;
+}
+.feedback-proposal h2 {
+  overflow-wrap: anywhere;
+}
+.feedback-kpis .card {
+  flex: 1;
+  min-width: 185px;
+}
+.feedback-kpis .big {
+  overflow-wrap: anywhere;
+}
+.feedback-decision {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 14px;
+}
+.hash-list {
+  margin: 8px 0 18px;
+  padding-left: 20px;
+}
+.hash-list li + li {
+  margin-top: 10px;
+}
+.hash-list code {
+  display: block;
+  color: #a7b7c8;
+  font-size: 12px;
+  overflow-wrap: anywhere;
 }
 .empty {
   color: var(--muted);
