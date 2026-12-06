@@ -13,8 +13,8 @@ Bend 65 made `DepartmentRun` event appends transactional and rejected ORM update
 
 ## Validation and limits
 
-The focused migration suite passes (20 tests). A disposable local PostgreSQL database also passes the full migration, stale-mirror append repair, and direct update/delete rejection checks. Hosted PostgreSQL migration/recovery validation is pending. Database owners with permission to remove or disable triggers remain trusted administrators; the hash-chain verifier detects missing, reordered, or modified events when consumed. No external identity or provider evidence is inferred by this bend.
+The focused migration suite passes (20 tests). A disposable local PostgreSQL database also passes the full migration, stale-mirror append repair, and direct update/delete rejection checks. Hosted workflow `47588134970` passed Studio/backend, PostgreSQL migration/recovery, and full-stack Playwright on `a7fe147`. Database owners with permission to remove or disable triggers remain trusted administrators; the hash-chain verifier detects missing, reordered, or modified events when consumed. No external identity or provider evidence is inferred by this bend.
 
 ## Remaining end-state work
 
-Validate repeated append behavior under PostgreSQL concurrency and restore/recovery, then continue closing the tenant-safe AtlasOS ↔ FabricOS ↔ AgentOS lifecycle and acceptance map. This is one milestone; the persistent goal stays active.
+The PostgreSQL custom-dump round trip now restores a two-event AgentOS timeline and verifies it through the production reader (focused local PostgreSQL test: 1 passed). Continue with concurrent event append/recovery validation and the remaining tenant-safe AtlasOS ↔ FabricOS ↔ AgentOS lifecycle. This bend does not complete the persistent goal.

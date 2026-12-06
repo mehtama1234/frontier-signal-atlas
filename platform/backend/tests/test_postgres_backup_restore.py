@@ -9,7 +9,7 @@ from sqlalchemy import create_engine, text
 from app import main
 from app.db.backups import create_backup, restore_backup, verify_backup
 from app.db.migrations import upgrade_database
-from app.db.models import RepoSource
+from app.db.models import DepartmentRun, RepoSource, verified_agent_run_events
 
 
 def _require_postgres():
@@ -33,6 +33,7 @@ def test_postgres_custom_dump_round_trip_preserves_revision_and_rows(tmp_path):
     upgrade_database(main.engine)
     source_url = main.engine.url.set(drivername="postgresql")
     marker = "backup-restore-" + uuid4().hex
+    run_id = "backup-run-" + uuid4().hex
     with main.Session() as db:
         db.add(RepoSource(
             id=marker,
@@ -43,6 +44,14 @@ def test_postgres_custom_dump_round_trip_preserves_revision_and_rows(tmp_path):
             lab_count=0,
             mml_count=0,
         ))
+        run = DepartmentRun(
+            id=run_id, tenant_id="backup-tenant", created_by="backup-operator",
+            name="Synthetic AgentOS backup fixture", blueprint_id="demo", status="queued",
+            events=[{"event_type": "created", "source": "backup-test"}],
+        )
+        db.add(run)
+        db.commit()
+        run.events = [*run.events, {"event_type": "resumed", "source": "backup-test"}]
         db.commit()
 
     backup = tmp_path / "postgres-backup"
@@ -57,6 +66,15 @@ def test_postgres_custom_dump_round_trip_preserves_revision_and_rows(tmp_path):
         assert result["alembic_revision"] == manifest["alembic_revision"]
         restored = create_engine(restored_url)
         try:
+            from sqlalchemy.orm import sessionmaker
+            RestoredSession = sessionmaker(bind=restored)
+            with RestoredSession() as session:
+                run = session.get(DepartmentRun, run_id)
+                assert run is not None
+                assert verified_agent_run_events(session, run) == [
+                    {"event_type": "created", "source": "backup-test"},
+                    {"event_type": "resumed", "source": "backup-test"},
+                ]
             with restored.connect() as db:
                 assert db.execute(text("SELECT title FROM repo_sources WHERE id = :id"), {"id": marker}).scalar_one() == "Synthetic PostgreSQL backup fixture"
                 assert db.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == manifest["alembic_revision"]
