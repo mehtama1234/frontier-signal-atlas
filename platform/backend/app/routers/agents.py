@@ -23,6 +23,7 @@ from ..db.models import (
     ProviderCallAttemptRecord,
     ProviderCallResultRecord,
     WorkNodeRecord,
+    verified_agent_run_events,
 )
 from ..config import settings
 from ..db.session import Base, Session, session
@@ -65,6 +66,13 @@ from .decisions import DecisionRun
 
 router = APIRouter(prefix="/departments")
 MAX_EXTERNAL_SOURCE_BYTES = 16 * 1024
+
+
+def _verified_run_events(db, run: DepartmentRun) -> list[dict]:
+    try:
+        return verified_agent_run_events(db, run)
+    except ValueError as exc:
+        raise HTTPException(409, "AgentOS run event history failed integrity verification") from exc
 
 
 class AgentPlanReviewDecisionRecord(Base):
@@ -623,7 +631,7 @@ def telemetry(reviewer: str = Depends(require_atlas_capability("agent.read")), d
         default=0.0,
     )
     for r in runs:
-        events = r.events or []
+        events = _verified_run_events(db, r)
         total_fabric_ms_saved += sum(
             float(e.get("fabric_ms_saved", 0.0))
             for e in events
@@ -688,7 +696,7 @@ def detail(id: str, reviewer: str = Depends(require_atlas_capability("agent.read
     agent_job = db.scalar(select(AgentRunJobRecord).where(
         AgentRunJobRecord.run_id == id, AgentRunJobRecord.tenant_id == tenant_id,
     ))
-    events = r.events or []
+    events = _verified_run_events(db, r)
     fabric_ms_saved = round(
         sum(
             float(e.get("fabric_ms_saved", 0.0))
@@ -764,7 +772,7 @@ def decide_plan_review(
         raise HTTPException(404, "Unknown run")
     if run.blueprint_id != "roofline-plan-review" or run.status != "completed":
         raise HTTPException(409, "A completed roofline-plan-review run is required")
-    starter_event = next((item for item in (run.events or []) if item.get("event_type") == "run_started"), None)
+    starter_event = next((item for item in _verified_run_events(db, run) if item.get("event_type") == "run_started"), None)
     if starter_event is None or not starter_event.get("started_by"):
         raise HTTPException(409, "This plan review predates authenticated initiator tracking; start a new review")
     if starter_event["started_by"] == reviewer:
@@ -1085,7 +1093,7 @@ def replay_plan_review(
     canonical = json.dumps(input_contract, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     input_sha256 = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     original_budget = next(
-        (event.get("budget", {}) for event in (original.events or []) if event.get("event_type") == "budget_configured"),
+        (event.get("budget", {}) for event in _verified_run_events(db, original) if event.get("event_type") == "budget_configured"),
         {},
     )
     result = launch(
@@ -1156,7 +1164,7 @@ def approve(
             raise HTTPException(409, "Pinned KPI follow-up inputs changed; create a fresh AgentOS run") from exc
         if body is None:
             raise HTTPException(422, "A rationale is required to approve the local KPI work plan")
-        starter_event = next((item for item in (run.events or []) if item.get("event_type") == "run_started"), None)
+        starter_event = next((item for item in _verified_run_events(db, run) if item.get("event_type") == "run_started"), None)
         if starter_event is None or not starter_event.get("started_by"):
             raise HTTPException(409, "Local KPI follow-up run has no authenticated starter")
         if reviewer in {
@@ -1262,7 +1270,12 @@ async def stream(id: str, request: Request, reviewer: str = Depends(require_atla
         while not await request.is_disconnected():
             with Session() as db:
                 r = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
-                batch = r.events[cursor:]
+                try:
+                    all_events = _verified_run_events(db, r)
+                except HTTPException as exc:
+                    yield {"event": "integrity_error", "data": str(exc.detail)}
+                    break
+                batch = all_events[cursor:]
                 status = r.status
             for entry in batch:
                 cursor += 1

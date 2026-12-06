@@ -1,5 +1,7 @@
 import time
 
+from sqlalchemy import text
+
 from app.db.models import AgentRunJobRecord, AgentTenantJobCoordinatorRecord, DepartmentRun, WatchlistSignal
 from app.services.agent_jobs import _claim_fair_queue_job, _tenant_semaphore, execute_agent_job, execute_next_fair_agent_job, enqueue_agent_job, quarantine_untracked_running_runs
 from app.services.agent_jobs import _canonical_digest
@@ -36,6 +38,22 @@ def test_run_launch_persists_context_and_job_lease_state(client):
     assert len(detail["agent_job"]["context_sha256"]) == 64
     assert any(event.get("event_type") == "agent_job_claimed" for event in detail["events"])
     assert any(event.get("event_type") == "agent_job_completed" for event in detail["events"])
+
+
+def test_operator_run_reads_reject_corrupt_compatibility_timeline(client):
+    run_id = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "2027-watchlist-audit",
+    }).json()["id"]
+    with client.sessions() as db:
+        db.execute(text("UPDATE department_runs SET events='[{\"event_type\":\"forged\"}]' WHERE id=:run_id"),
+                   {"run_id": run_id})
+        db.commit()
+
+    assert client.get(f"/api/v1/departments/runs/{run_id}").status_code == 409
+    assert client.get("/api/v1/departments/telemetry").status_code == 409
+    stream = client.get(f"/api/v1/departments/runs/{run_id}/stream")
+    assert stream.status_code == 200
+    assert "event: integrity_error" in stream.text
 
 
 def test_expired_job_lease_resumes_from_persisted_node_checkpoints(client):

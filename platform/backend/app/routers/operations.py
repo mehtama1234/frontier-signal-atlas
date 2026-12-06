@@ -4,7 +4,7 @@ import hashlib
 import json
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 
 from ..db.models import (
@@ -19,6 +19,7 @@ from ..db.models import (
     WatchlistObservationRecord,
     WatchlistPublicationOutboxRecord,
     WorkNodeRecord,
+    verified_agent_run_events,
 )
 from ..db.session import session
 from ..config import settings
@@ -106,8 +107,12 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
     run_statuses = {status: sum(run.status == status for run in runs) for status in ("completed", "halted", "aborted", "running")}
     verifier_failures = [node for node in nodes if node.status in {"failed", "escalated"}]
     budget_exhaustions = [node for node in verifier_failures if "budget" in (node.gate_log or "").lower()]
+    try:
+        run_events = {run.id: verified_agent_run_events(db, run) for run in runs}
+    except ValueError as exc:
+        raise HTTPException(409, "AgentOS run event history failed integrity verification") from exc
     wall_time_exhaustions = sum(
-        1 for run in runs for entry in (run.events or [])
+        1 for events in run_events.values() for entry in events
         if entry.get("event_type") == "run_wall_time_budget_exhausted"
     )
     active_budget_remaining = [

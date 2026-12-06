@@ -3,6 +3,8 @@ import json
 import time
 from datetime import datetime, timezone
 
+from sqlalchemy import text
+
 from app.config import settings
 from app.db.models import (
     AgentRunJobRecord,
@@ -186,3 +188,25 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
     assert "must never be returned" not in json.dumps(a)
     assert "tenant_scoped_operational_snapshot" == a["evidence_class"]
     assert client.get("/api/v1/operations/summary", headers=headers("observer")).status_code == 403
+
+
+def test_operations_summary_fails_closed_on_corrupt_agent_run_history(client, monkeypatch):
+    token = "operations-integrity-alpha-token-long-000000000"
+    policy = {"version": 2, "principals": {
+        "alpha": {"token": token, "tenant_id": "alpha", "capabilities": ["operations.read"]},
+    }}
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    client.app.dependency_overrides.pop(authenticated_reviewer, None)
+    with client.sessions() as db:
+        db.add(DepartmentRun(
+            id="ops-integrity-run", tenant_id="alpha", name="integrity fixture",
+            blueprint_id="synthetic", status="completed", events=[],
+        ))
+        db.commit()
+        db.execute(text("UPDATE department_runs SET events='[{\"event_type\":\"forged\"}]' WHERE id='ops-integrity-run'"))
+        db.commit()
+
+    response = client.get("/api/v1/operations/summary", headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code == 409
+    assert response.json()["detail"] == "AgentOS run event history failed integrity verification"

@@ -14,7 +14,7 @@ The end state requires durable AgentOS DAG execution and recovery whose decision
 
 ## Validation and limits
 
-The focused migration suite passes (20 tests); the full backend and experiment suite passes (193 passed, 12 skipped); the production frontend build, clean-checkout synthetic North Star end-to-end test, and workflow/Compose YAML validation pass. Hosted PostgreSQL recovery, clean-checkout hosted CI, and Playwright have not yet validated this bend. App-level ORM writes enforce the append boundary, and the verifier detects database alteration when a replay comparison or verifier-origin review consumes history; direct database administrators with write access remain outside this application integrity boundary. External provider outcomes remain unverified where the platform records them as unknown.
+The focused migration suite passes (20 tests); the full backend and experiment suite passes (193 passed, 12 skipped); the production frontend build, clean-checkout synthetic North Star end-to-end test, and workflow/Compose YAML validation pass. Hosted workflow runs `47584905036` and `47584909165` passed Studio/backend, frontend build, PostgreSQL migration/recovery, and Playwright on `f3ac649`. App-level ORM writes enforce the append boundary, and the verifier detects database alteration when a replay comparison or verifier-origin review consumes history; direct database administrators with write access remain outside this application integrity boundary. External provider outcomes remain unverified where the platform records them as unknown.
 
 ## Remaining end-state work
 

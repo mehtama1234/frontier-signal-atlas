@@ -25,6 +25,7 @@ from ..db.models import (
     ThemeRecord,
     WatchlistSignal,
     WorkNodeRecord,
+    verified_agent_run_events,
 )
 from ..db.session import ROOT, Session
 from ..routers.decisions import DecisionRun
@@ -134,7 +135,7 @@ def _current_replan_context(db, prior: dict) -> dict:
     if opening is None or not opening.reopen or opening.sample_id not in unresolved_reopening_ids(rows):
         raise ValueError("The linked DecisionOutcome reopening is no longer unresolved")
     event_ref = next(
-        (event for event in (agent_run.events or [])
+        (event for event in verified_agent_run_events(db, agent_run)
          if event.get("event_type") == "decision_outcome_replan"),
         None,
     )
@@ -260,7 +261,7 @@ def _current_local_kpi_followup_context(db, prior: dict) -> dict:
     if run is None or run.blueprint_id != "local-kpi-followup":
         raise ValueError("AgentOS local KPI follow-up run is missing")
     context = _verified_local_kpi_followup_input(db, prior.get("_platform_input"), run.tenant_id)
-    event_ref = next((item for item in (run.events or []) if item.get("event_type") == "agent_local_kpi_followup"), None)
+    event_ref = next((item for item in verified_agent_run_events(db, run) if item.get("event_type") == "agent_local_kpi_followup"), None)
     required_keys = [
         "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
         "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
@@ -274,7 +275,8 @@ def _current_local_kpi_followup_context(db, prior: dict) -> dict:
 
 def _record_plan_review_contracts(db, run, run_nodes):
     """Append shared contracts once imported MissionSpec and PlanBundle are valid."""
-    if any(e.get("event_type") == "platform_contracts_recorded" for e in (run.events or [])):
+    run_events = verified_agent_run_events(db, run)
+    if any(e.get("event_type") == "platform_contracts_recorded" for e in run_events):
         return
     imported = next((n.output_json for n in run_nodes if n.role == "import_plan" and n.status == "passed"), None)
     if not isinstance(imported, dict):
@@ -287,7 +289,7 @@ def _record_plan_review_contracts(db, run, run_nodes):
     execution_id = f"agentos:execution-plan:{run.id}"
     run_id = f"agentos:experiment:{run.id}"
     decision_id = f"agentos:decision:{run.id}"
-    budget_event = next((e for e in (run.events or []) if e.get("event_type") == "budget_configured"), {})
+    budget_event = next((e for e in run_events if e.get("event_type") == "budget_configured"), {})
     configured = budget_event.get("budget", {})
     producer = {
         "system": "agentos", "version": "1.0.0",
@@ -853,7 +855,7 @@ def _emit_flywheel_alert(db, r, n, reason):
         "attempt": n.retries,
     }
     link = next(
-        (e for e in (r.events or []) if e.get("event_type") == "decision_run_link"),
+        (e for e in verified_agent_run_events(db, r) if e.get("event_type") == "decision_run_link"),
         None,
     )
     decision_run_id = link.get("decision_run_id") if link else None
@@ -927,7 +929,7 @@ def _apply_cancellation_if_requested(db, run: DepartmentRun) -> bool:
     request = db.get(AgentRunCancellationRecord, run.id)
     if request is None:
         return False
-    if not any(item.get("event_type") == "run_cancelled" for item in (run.events or [])):
+    if not any(item.get("event_type") == "run_cancelled" for item in verified_agent_run_events(db, run)):
         run.status = "aborted"
         run.events = [
             *(run.events or []),
@@ -954,7 +956,7 @@ def advance(
         is_outcome_replan = r.blueprint_id == "decision-outcome-replan"
         is_local_kpi_followup = r.blueprint_id == "local-kpi-followup"
         if is_plan_review and max_verifier_steps is None:
-            budget_event = next((e for e in (r.events or []) if e.get("event_type") == "budget_configured"), {})
+            budget_event = next((e for e in verified_agent_run_events(db, r) if e.get("event_type") == "budget_configured"), {})
             max_verifier_steps = budget_event.get("budget", {}).get("max_verifier_steps", len(PLANS[r.blueprint_id]))
         prior = {"_platform_input": input_contract} if input_contract is not None else (
             {"_live_source_text": source_text, "_router_mode": router_mode}
@@ -967,7 +969,7 @@ def advance(
         advance_started = time.monotonic()
         external_provider_mode = router_mode in {"llamacpp_http", "openai_compat"}
         budget_event = next(
-            (event for event in (r.events or []) if event.get("event_type") == "budget_configured"),
+            (event for event in verified_agent_run_events(db, r) if event.get("event_type") == "budget_configured"),
             {},
         )
         provider_budget_contract = None
@@ -1154,7 +1156,7 @@ def advance(
             r._platform_started_monotonic = advance_started
         verifier_step_nodes = {node.id for node in nodes(db, id, r.tenant_id)}
         verifier_steps_used = sum(
-            1 for entry in (r.events or [])
+            1 for entry in verified_agent_run_events(db, r)
             if entry.get("status") == "verifying" and entry.get("node_id") in verifier_step_nodes
         )
         for n in nodes(db, id, r.tenant_id):
@@ -1327,7 +1329,7 @@ def advance(
             total_fabric_ms_saved = round(
                 sum(
                     float(e.get("fabric_ms_saved", 0.0))
-                    for e in (r.events or [])
+                    for e in verified_agent_run_events(db, r)
                     if e.get("status") == "passed"
                 ),
                 2,
