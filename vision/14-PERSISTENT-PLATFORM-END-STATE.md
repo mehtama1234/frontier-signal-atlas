@@ -41,6 +41,7 @@ Deliver one locally runnable, evidence-first operating loop across AtlasOS, Fabr
 33. Tenant-scoped Watchlist proposal history presents operator reports and HMAC-authenticated GitHub workflow events as distinct, integrity-checked sources, links operators to the workflow run, and preserves cross-tenant isolation.
 34. The supported local Docker Compose deployment forwards configured identity, AgentOS cancellation/capacity, Fabric budget signing, GitHub webhook, and provider settings to the backend without committing credentials; absent integrations remain fail-closed.
 35. Hosted CI builds and boots the Compose deployment from a clean checkout, checks backend database health and frontend service response, captures logs on failure, and removes test volumes on every exit.
+36. A fresh checkout can generate private dev-only credentials for two distinct principals in one local tenant, start the Compose stack without external identity or provider credentials, authenticate both principals to tenant-scoped operator routes, and fail closed for an invalid token. Generated tokens stay ignored and private; this path is continuously exercised by hosted CI.
 
 ## Delivery gates
 
