@@ -394,3 +394,6 @@ The backend runtime carries PostgreSQL 16 backup clients and shared libraries. A
 ### Enforce local Compose resource ceilings — Bend 106
 
 The local Compose stack sets CPU, memory, and swap ceilings for PostgreSQL, Redis, backend, and frontend. Ten focused tests pass; the live verifier confirmed Docker applied the limits on all services. Compose config validation and `make -C platform validate` pass. Hosted runtime confirmation remains pending. See [Bend 106](106-NORTH-STAR-BEND-COMPOSE-RESOURCE-LIMITS.md). These caps are local development defaults; production capacity planning and host-level worker isolation remain open.
+### Prove the lab sandbox runs inside the supported deployment — next Gate F gap
+
+Local four-service Compose health, authentication, encrypted backup/restore, mount, and resource checks passed. A direct bubblewrap preflight in a disposable backend container failed to create the required user namespace under the default Docker security profile, even when the process ran as UID 0. The lab route remains fail-closed. Next, design a dedicated worker or other least-privilege runtime path and add a bounded sandbox smoke; do not claim Compose lab execution from API health alone.
