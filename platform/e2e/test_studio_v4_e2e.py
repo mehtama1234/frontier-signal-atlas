@@ -639,7 +639,7 @@ def test_fabric(page: Page) -> None:
     print(f"   PASS: /fabric Speculative Decoding rendered decode_speedup={decode_card}, regime={regime_tag!r}")
 
 
-def test_lab_worker_backpressure(page: Page, http_errors: list[str]) -> None:
+def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_errors: list[str]) -> None:
     print("-> [4/7] Testing /labs worker backpressure...")
     run_path = "**/api/v1/labs/*/*/run"
     responses = 0
@@ -713,6 +713,11 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str]) -> None:
     expected_429 = f"429 {busy_response.value.url}"
     if expected_429 in http_errors:
         http_errors.remove(expected_429)
+    # Chromium also emits a console error for the expected HTTP 429. The test has
+    # already asserted this exact response and the successful operator retry.
+    expected_console_429 = "[error] Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    if expected_console_429 in console_errors:
+        console_errors.remove(expected_console_429)
     page.unroute(run_path, return_busy_once)
     page.unroute("**/api/v1/labs/runs*", return_history)
     print("   PASS: /labs honored Retry-After and completed the selected lab on retry")
@@ -1557,7 +1562,7 @@ def main() -> int:
                 test_decision_desk(page, token_state)
                 test_blind_review(page)
                 test_fabric(page)
-                test_lab_worker_backpressure(page, http_errors)
+                test_lab_worker_backpressure(page, http_errors, console_errors)
                 test_atlas_watchlist(page, token_state)
                 test_lab_worker_operations(page, token_state)
                 test_agents(page, token_state, provider_stub)
