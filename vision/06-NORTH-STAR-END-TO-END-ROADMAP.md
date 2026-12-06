@@ -346,3 +346,7 @@ Atlas proposal history now understands the separate webhook event shape and iden
 ### Configure the Compose runtime for the full local lifecycle — Bend 94
 
 The backend Compose service now receives configured identity, cancellation, Fabric budget-signing, GitHub webhook, provider, and concurrency settings without source edits. Local `.env` files are ignored by Git, empty optional secrets keep integrations unavailable, and `make -C platform validate` checks that expected settings remain exposed; the Studio hosted workflow runs the same gate. See [Bend 94](94-NORTH-STAR-BEND-COMPOSE-RUNTIME-CONFIGURATION.md). This removes a local deployment configuration gap; it does not provision external credentials or establish production readiness.
+
+### Build and boot the Compose deployment in hosted CI — Bend 95
+
+The Studio workflow now builds and starts the full PostgreSQL/Redis/backend/frontend Compose stack, waits for the database-backed API health endpoint, checks the frontend response, and tears down test volumes. It captures Compose logs on failure. See [Bend 95](95-NORTH-STAR-BEND-COMPOSE-DEPLOYMENT-SMOKE.md). Hosted validation is pending; the Cloud workspace's intercepted TLS chain prevents Docker builds there, so the clean hosted runner provides the end-to-end image/boot check without adding environment-specific CA material to the repository.
