@@ -2157,6 +2157,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
                     raise
                 raise HTTPException(500, f"Local KPI follow-up resolution integrity check failed for {row.id}") from exc
     repeat_measurement_metadata = {}
+    repeat_measurement_runs = {}
     for outcome_id, resolution in resolutions.items():
         measurement_record = db.get(PlatformContractRecord, resolution["repeat_measurement_ref"])
         if measurement_record is None or measurement_record.tenant_id != tenant_id:
@@ -2165,6 +2166,24 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
             "contract_type": measurement_record.contract_type,
             "plan_ref": measurement_record.contract_json.get("plan_ref"),
         }
+        measurement_run = db.scalar(select(DepartmentRun).where(
+            DepartmentRun.id == measurement_record.run_id, DepartmentRun.tenant_id == tenant_id,
+        ))
+        if measurement_run is not None:
+            try:
+                event_records = verified_agent_run_event_records(db, measurement_run)
+            except ValueError as exc:
+                raise HTTPException(409, "AgentOS repeat measurement run event history failed integrity verification") from exc
+            latest_event = event_records[-1] if event_records else None
+            repeat_measurement_runs[outcome_id] = {
+                "id": measurement_run.id,
+                "status": measurement_run.status,
+                "created_by": measurement_run.created_by,
+                "event_count": len(event_records),
+                "latest_event_type": (latest_event.event_json or {}).get("event_type") if latest_event else None,
+                "latest_event_sequence": latest_event.sequence if latest_event else None,
+                "latest_event_sha256": latest_event.event_sha256 if latest_event else None,
+            }
     reopenings_by_resolved = {}
     reopening_rows = db.scalars(select(PlatformContractRecord).where(
         PlatformContractRecord.tenant_id == tenant_id,
@@ -2221,6 +2240,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
              "follow_up_proposal": proposal_by_outcome.get(row.id),
              "repeat_followup_measurement": row.id in repeat_outcomes,
              "follow_up_resolution": resolutions.get(row.id),
+             "follow_up_resolution_agentos_run": repeat_measurement_runs.get(row.id),
              "repeat_measurement_contract_type": repeat_measurement_metadata.get(row.id, {}).get("contract_type"),
              "repeat_measurement_plan_ref": repeat_measurement_metadata.get(row.id, {}).get("plan_ref"),
              "reopened_by": reopenings_by_resolved.get(row.id)}

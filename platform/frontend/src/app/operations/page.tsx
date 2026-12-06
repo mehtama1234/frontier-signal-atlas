@@ -115,6 +115,15 @@ type LocalKpiOutcome = {
     evidence_class: string;
     claims_allowed: boolean;
   } | null;
+  follow_up_resolution_agentos_run: {
+    id: string;
+    status: string;
+    created_by: string | null;
+    event_count: number;
+    latest_event_type: string | null;
+    latest_event_sequence: number | null;
+    latest_event_sha256: string | null;
+  } | null;
   reopened_by: {
     id: string;
     trigger_outcome_ref: string;
@@ -397,6 +406,12 @@ export default function Operations() {
                         <p>Prior proposal · {outcome.follow_up_resolution.preceding_proposal_ref} · SHA-256 {outcome.follow_up_resolution.preceding_proposal_sha256.slice(0, 16)}…</p>
                         <p>Repeat measurement · {outcome.follow_up_resolution.repeat_measurement_ref} · SHA-256 {outcome.follow_up_resolution.repeat_measurement_sha256.slice(0, 16)}…</p>
                         <p>Repeat measurement origin · {outcome.repeat_measurement_contract_type === "AgentLocalKpiReplanFabricMeasurement" ? "reviewed Fabric replan measurement" : "AgentOS follow-up measurement"}{outcome.repeat_measurement_plan_ref ? ` · Fabric plan ${outcome.repeat_measurement_plan_ref}` : ""}</p>
+                        {outcome.follow_up_resolution_agentos_run && (
+                          <p>
+                            <Link href={`/agents?run=${encodeURIComponent(outcome.follow_up_resolution_agentos_run.id)}`}>Inspect repeat measurement AgentOS run</Link>
+                            <span className="muted"> · {words(outcome.follow_up_resolution_agentos_run.status)} · created by {outcome.follow_up_resolution_agentos_run.created_by || "unknown legacy actor"} · {number(outcome.follow_up_resolution_agentos_run.event_count)} verified events · latest {outcome.follow_up_resolution_agentos_run.latest_event_type || "none"}{outcome.follow_up_resolution_agentos_run.latest_event_sequence != null ? ` at sequence ${number(outcome.follow_up_resolution_agentos_run.latest_event_sequence)}` : ""}{outcome.follow_up_resolution_agentos_run.latest_event_sha256 ? ` · SHA-256 ${outcome.follow_up_resolution_agentos_run.latest_event_sha256.slice(0, 16)}…` : ""}</span>
+                          </p>
+                        )}
                         <p>Repeat benchmark · {outcome.follow_up_resolution.repeat_benchmark_ref} · SHA-256 {outcome.follow_up_resolution.repeat_benchmark_sha256.slice(0, 16)}…</p>
                         {outcome.follow_up_resolution.continuation_proposal_ref && <p>Continuation proposal · {outcome.follow_up_resolution.continuation_proposal_ref}</p>}
                         <p>Resolution contract · {outcome.follow_up_resolution.id} · evidence {outcome.follow_up_resolution.evidence_class} · public claims {outcome.follow_up_resolution.claims_allowed ? "allowed" : "disabled"}</p>

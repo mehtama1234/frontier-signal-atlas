@@ -367,6 +367,8 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert listed_repeat["repeat_followup_measurement"] is True
         assert listed_repeat["follow_up_resolution"]["resolution"] == "resolved"
         assert listed_repeat["follow_up_resolution"]["continuation_proposal_ref"] is None
+        assert listed_repeat["follow_up_resolution_agentos_run"]["id"] == followup_run_id
+        assert listed_repeat["follow_up_resolution_agentos_run"]["latest_event_sha256"]
         assert {row["id"] for row in listed["follow_up_proposals"]} == {proposal["id"]}
 
         stale_evidence_outcome = evaluate_local_kpi_rule(rule["id"], LocalKpiEvaluateInput(
