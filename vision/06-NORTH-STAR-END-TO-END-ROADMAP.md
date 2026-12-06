@@ -504,4 +504,8 @@ Hosted workflow `47644591759` surfaced `bwrap: Failed to make / slave: Permissio
 
 ### Drop lab privileges inside Bubblewrap's user namespace — Bend 133
 
-After the AppArmor adjustment, hosted workflow `47645500468` reached the sandbox child but `setpriv` could not transition to UID 65534. The bwrap command now creates a user namespace, selects UID/GID 65534 inside it, and explicitly drops all capabilities before exec; the `setpriv` executable is no longer mounted into the runtime. A focused command regression pins this policy. The full platform suite passes (250 passed, 22 skipped); `make validate`, Compose config parsing, compilation, and whitespace checks pass. This should preserve the zero-capability child boundary without adding outer container privileges; a fresh Compose worker probe must verify the actual UID, capabilities, and filesystem/network constraints. See [Bend 133](133-NORTH-STAR-BEND-DROP-PRIVILEGES-IN-BWRAP-USERNS.md).
+Bend 133 tried a Bubblewrap user namespace with a full capability drop. Hosted workflow `47646614674` showed this dropped capabilities too early: Bubblewrap could not mount `/proc`. See [Bend 133](133-NORTH-STAR-BEND-DROP-PRIVILEGES-IN-BWRAP-USERNS.md) for the tested but unsuccessful iteration.
+
+### Drop setup capabilities at the child exec boundary — Bend 134
+
+The current approach returns UID/GID transition to `setpriv` after Bubblewrap finishes setting up mounts. Bubblewrap explicitly requests `CAP_SETUID` and `CAP_SETGID` for that launcher, which changes to UID/GID 65534 and drops its capability sets before Python exec. The focused command regression passes; the full suite passes (249 passed, 23 skipped), as do `make validate`, Compose config parsing, compilation, and whitespace checks. A fresh Compose boundary probe must verify UID 65534, zero effective/bounding capabilities, namespace and filesystem isolation, and resource limits. See [Bend 134](134-NORTH-STAR-BEND-DROP-SETUP-CAPS-AT-EXEC.md).
