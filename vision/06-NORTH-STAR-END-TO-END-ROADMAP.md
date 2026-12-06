@@ -469,3 +469,7 @@ Operations adds a tenant-authenticated JSON export of the 500 newest lab executi
 ### Retain verified archives for independent tenant review — Bend 124
 
 Operations accepts a bounded JSON audit packet only after re-running the verifier, retains immutable archive/report bytes and digest pins under tenant ownership, and lets a second mapped principal record an append-only review. Uploaders cannot review their own packets; same-tenant authorization is enforced on list, download, and decision routes. Internal packet review leaves evidence class and all claim/publication gates unchanged. The Studio flow covers upload, independent disposition, and retained download. See [Bend 124](124-NORTH-STAR-BEND-VERIFIED-LAB-AUDIT-REVIEW-PACKETS.md).
+
+### Bind accepted audit packets to lab resolutions — Bend 125
+
+An accepted packet can link to a tenant-owned replay disposition only after the server revalidates its archive and report, checks the latest independent acceptance, confirms tenant ownership of both jobs, and finds source and replay IDs inside that archive. An append-only link pins the packet, report, accepted review, disposition, and link digests. Operations surfaces the links and their integrity state; this provenance relation cannot modify or promote the underlying records. See [Bend 125](125-NORTH-STAR-BEND-LAB-AUDIT-DISPOSITION-PROVENANCE.md).

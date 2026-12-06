@@ -115,6 +115,9 @@ type LabAuditPacket = {
   report: { valid: boolean; evidence_class: string; errors: string[] };
   latest_review: { reviewer: string; decision: string; rationale: string; created_at: string } | null;
   review_history: { id: string; reviewer: string; decision: string; rationale: string; created_at: string }[];
+  linked_dispositions: { link_id: string; source_execution_id: string; replay_execution_id: string;
+    disposition_id: string; outcome: string | null; link_sha256: string; disposition_sha256: string;
+    review_decision_sha256: string; integrity_valid: boolean }[];
   limits: string[];
 };
 
@@ -253,6 +256,7 @@ export default function Operations() {
   const [auditPacketBusy, setAuditPacketBusy] = useState(false);
   const [auditPacketError, setAuditPacketError] = useState("");
   const [auditPacketRationale, setAuditPacketRationale] = useState("");
+  const [auditPacketDispositionSelection, setAuditPacketDispositionSelection] = useState<Record<string, string>>({});
   const jobs = data?.agent_jobs;
   const publication = data?.publication;
   const evidence = data?.evidence;
@@ -357,6 +361,18 @@ export default function Operations() {
         decision, rationale: auditPacketRationale,
       });
       setAuditPacketRationale("");
+      setAuditPacketRevision((version) => version + 1);
+    } catch (error) {
+      setAuditPacketError(String(error));
+    } finally {
+      setAuditPacketBusy(false);
+    }
+  }
+  async function linkLabAuditDisposition(packetId: string, sourceExecutionId: string) {
+    setAuditPacketBusy(true);
+    setAuditPacketError("");
+    try {
+      await request(`/operations/labs/audit-packets/${encodeURIComponent(packetId)}/dispositions/${encodeURIComponent(sourceExecutionId)}/link`, "POST", {});
       setAuditPacketRevision((version) => version + 1);
     } catch (error) {
       setAuditPacketError(String(error));
@@ -555,6 +571,22 @@ export default function Operations() {
                     onClick={() => void reviewLabAuditPacket(packet.id, "request_changes")}>Request changes</button></div>
               </> : null}
               {packet.review_history.map((review) => <p className="muted" key={review.id}>{review.decision} · {review.reviewer} · {new Date(review.created_at).toLocaleString()} · {review.rationale}</p>)}
+              {packet.linked_dispositions.map((link) => <div className="card" key={link.link_id}>
+                <p>Linked resolution {link.source_execution_id} → {link.replay_execution_id} · {link.outcome ?? "unknown"}</p>
+                <p className="muted">Integrity {link.integrity_valid ? "verified" : "failed"} · disposition SHA-256 {link.disposition_sha256} · link SHA-256 {link.link_sha256}</p>
+              </div>)}
+              {packet.latest_review?.decision === "accept_for_internal_review" && data.can_manage_lab_queue ? <div className="row">
+                <label>Recorded tenant replay disposition<select value={auditPacketDispositionSelection[packet.id] ?? ""}
+                  onChange={(event) => setAuditPacketDispositionSelection((values) => ({ ...values, [packet.id]: event.target.value }))}>
+                  <option value="">Select a disposition</option>
+                  {data.lab_worker.queue.replay_disposition_items.filter((item) => item.decision_status === "recorded")
+                    .map((item) => <option key={item.source_execution_id} value={item.source_execution_id}>
+                      {item.source_execution_id} → {item.replay_execution_id} · {item.outcome}
+                    </option>)}
+                </select></label>
+                <button className="action" disabled={auditPacketBusy || !auditPacketDispositionSelection[packet.id]}
+                  onClick={() => void linkLabAuditDisposition(packet.id, auditPacketDispositionSelection[packet.id])}>Link reviewed packet to disposition</button>
+              </div> : null}
             </article>)}
           </section>
           <section className="panel" aria-label="Expired AgentOS lease recovery queue" style={{ marginTop: "1rem" }}>

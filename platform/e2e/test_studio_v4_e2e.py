@@ -1349,6 +1349,13 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
                 "rationale": body["rationale"], "created_at": "2026-12-06T00:00:08+00:00"}
             audit_packet["review_history"].append({"id": "e2e-packet-review", **audit_packet["latest_review"]})
             route.fulfill(status=200, content_type="application/json", body=json.dumps(audit_packet))
+        elif path.endswith("/link"):
+            audit_packet["linked_dispositions"].append({"link_id": "e2e-audit-disposition-link",
+                "source_execution_id": "e2e-lab-response-lost", "replay_execution_id": "e2e-lab-operator-replay",
+                "disposition_id": "e2e-lab-disposition", "outcome": "replay_result_accepted",
+                "link_sha256": "c" * 64, "disposition_sha256": "d" * 64,
+                "review_decision_sha256": "e" * 64, "integrity_valid": True})
+            route.fulfill(status=201, content_type="application/json", body=json.dumps(audit_packet))
         elif route.request.method == "POST":
             assert json.loads(route.request.post_data)["archive"] == audit_packet_archive
             audit_packet = {"id": "e2e-lab-audit-packet", "created_at": "2026-12-06T00:00:07+00:00",
@@ -1357,7 +1364,8 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
                 "manifest_sha256": audit_packet_archive["manifest"]["manifest_sha256"], "report_sha256": "b" * 64,
                 "report": {"valid": True, "evidence_class": "deterministic_local_lab_simulation", "errors": []},
                 "evidence_class": "deterministic_local_lab_simulation", "entry_count": 0, "truncated": False,
-                "latest_review": None, "review_history": [], "limits": ["Packet review does not promote synthetic lab results into measurements or public claims."]}
+                "latest_review": None, "review_history": [], "linked_dispositions": [],
+                "limits": ["Packet review does not promote synthetic lab results into measurements or public claims."]}
             route.fulfill(status=201, content_type="application/json", body=json.dumps(audit_packet))
         else:
             route.fulfill(status=200, content_type="application/json", body=json.dumps([audit_packet] if audit_packet else []))
@@ -1429,10 +1437,13 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     packet_section.get_by_label("Independent review rationale").fill("Pinned archive digest and tenant scope checked for review.")
     packet_section.get_by_role("button", name="Accept for internal review").click()
     packet_section.get_by_text("Latest decision: accept_for_internal_review by e2e.independent-reviewer", exact=True).wait_for()
+    packet_section.get_by_label("Recorded tenant replay disposition").select_option("e2e-lab-response-lost")
+    packet_section.get_by_role("button", name="Link reviewed packet to disposition").click()
+    packet_section.get_by_text("Linked resolution e2e-lab-response-lost → e2e-lab-operator-replay", exact=False).wait_for()
     with page.expect_download() as retained_packet_download:
         packet_section.get_by_role("button", name="Download retained archive").click()
     assert json.loads(Path(retained_packet_download.value.path()).read_text(encoding="utf-8")) == audit_packet_archive
-    print("   PASS: Operations downloaded the tenant audit, retained a verified review packet, and recorded an independent decision")
+    print("   PASS: Operations retained a verified audit packet, recorded an independent review, and linked it to a lab disposition")
     lab_recovery_link = lab_worker.get_by_role("link", name="Inspect history and retry a lab")
     assert lab_recovery_link.get_attribute("href") == "/labs"
     recovery = page.get_by_role("region", name="Expired AgentOS lease recovery queue")

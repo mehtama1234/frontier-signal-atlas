@@ -2,7 +2,9 @@ import hashlib
 import json
 
 from app.config import settings
-from app.db.models import LabAuditReviewDecisionRecord, LabAuditReviewPacketRecord
+from app.db.models import (LabAuditDispositionLinkRecord, LabAuditReviewDecisionRecord,
+                           LabAuditReviewPacketRecord, LabDefinition, LabExecutionDispositionRecord,
+                           LabExecutionJobRecord)
 from app.services.lab_audit_verifier import canonical_json
 from app.services.reviewer_auth import authenticated_reviewer
 
@@ -11,19 +13,30 @@ def make_archive():
     event_body = {"event_id": "event-1", "status": "completed"}
     event = {**event_body, "event_sha256": hashlib.sha256(canonical_json(event_body)).hexdigest()}
     metrics = {"tokens_per_second": 12.4}
-    entry_body = {"execution_id": "job-1", "tenant_id": "alpha", "events": [event],
+    disposition = {"id": "audit-disposition", "source_execution_id": "audit-source",
+                   "replay_execution_id": "audit-replay", "outcome": "replay_result_accepted",
+                   "rationale": "Fixture disposition for review", "created_by": "author",
+                   "created_at": "2026-12-06T00:00:00+00:00",
+                   "source_metrics_sha256": hashlib.sha256(canonical_json(metrics)).hexdigest(),
+                   "replay_metrics_sha256": hashlib.sha256(canonical_json(metrics)).hexdigest()}
+    entry_body = {"execution_id": "audit-source", "tenant_id": "alpha", "events": [event],
                   "result": {"metrics": metrics, "metrics_sha256": hashlib.sha256(canonical_json(metrics)).hexdigest(),
                              "evidence_class": "deterministic_local_lab_simulation"},
-                  "disposition": None}
+                  "disposition": disposition}
     entry = {**entry_body, "entry_sha256": hashlib.sha256(canonical_json(entry_body)).hexdigest()}
+    replay_body = {"execution_id": "audit-replay", "tenant_id": "alpha", "events": [],
+                   "result": {"metrics": metrics, "metrics_sha256": hashlib.sha256(canonical_json(metrics)).hexdigest(),
+                              "evidence_class": "deterministic_local_lab_simulation"},
+                   "disposition": disposition}
+    replay_entry = {**replay_body, "entry_sha256": hashlib.sha256(canonical_json(replay_body)).hexdigest()}
     payload = {"format": "signal-desk-lab-audit-payload-v1", "schema_version": 1,
-               "tenant_id": "alpha", "evidence_class": "deterministic_local_lab_simulation", "entries": [entry]}
+               "tenant_id": "alpha", "evidence_class": "deterministic_local_lab_simulation", "entries": [entry, replay_entry]}
     digest = lambda value: hashlib.sha256(canonical_json(value)).hexdigest()
     core = {"format": "signal-desk-lab-audit-manifest-v1", "digest_algorithm": "sha256",
             "canonicalization": "utf8-json-sort-keys-compact-v1", "payload_sha256": digest(payload),
-            "entries_sha256": digest([entry]), "included_execution_count": 1, "total_tenant_execution_count": 1,
-            "included_event_count": 1, "total_tenant_event_count": 1, "included_disposition_count": 0,
-            "total_tenant_disposition_count": 0, "truncated": False, "execution_limit": 500}
+            "entries_sha256": digest([entry, replay_entry]), "included_execution_count": 2, "total_tenant_execution_count": 2,
+            "included_event_count": 1, "total_tenant_event_count": 1, "included_disposition_count": 1,
+            "total_tenant_disposition_count": 1, "truncated": False, "execution_limit": 500}
     manifest = {**core, "manifest_sha256": digest(core)}
     return {"payload": payload, "manifest": manifest, "generated_at": "2026-12-06T00:00:00Z"}
 
@@ -48,6 +61,25 @@ def test_audit_packet_is_verified_tenant_scoped_and_requires_independent_append_
     reader = {"Authorization": f"Bearer {reader_token}"}
     path = "/api/v1/operations/labs/audit-packets"
     archive = make_archive()
+
+    with client.sessions() as db:
+        lab = db.query(LabDefinition).filter(LabDefinition.repo_id == "frontier-signal-atlas").first()
+        for execution_id, replay_of in (("audit-source", None), ("audit-replay", "audit-source")):
+            db.add(LabExecutionJobRecord(
+                id=execution_id, lab_id=lab.id, tenant_id="alpha", created_by="author",
+                created_at="2026-12-06T00:00:00+00:00", status="completed", attempts=1,
+                available_at=0, lease_expires_at=None, lease_token=None, updated_at=0,
+                last_error=None, last_failure_class=None, recovery_state="none", replay_of_execution_id=replay_of,
+            ))
+        db.flush()
+        db.add(LabExecutionDispositionRecord(
+            id="audit-disposition", source_execution_id="audit-source", replay_execution_id="audit-replay",
+            tenant_id="alpha", created_by="author", created_at="2026-12-06T00:00:00+00:00",
+            outcome="replay_result_accepted", rationale="Fixture disposition for review",
+            source_metrics_sha256=hashlib.sha256(canonical_json({"tokens_per_second": 12.4})).hexdigest(),
+            replay_metrics_sha256=hashlib.sha256(canonical_json({"tokens_per_second": 12.4})).hexdigest(),
+        ))
+        db.commit()
 
     invalid = json.loads(json.dumps(archive))
     invalid["payload"]["entries"][0]["result"]["metrics"]["tokens_per_second"] = 99
@@ -77,10 +109,22 @@ def test_audit_packet_is_verified_tenant_scoped_and_requires_independent_append_
     assert reviewed.json()["latest_review"]["decision"] == "accept_for_internal_review"
     assert reviewed.json()["evidence_class"] == "deterministic_local_lab_simulation"
     assert any("does not promote" in text for text in reviewed.json()["limits"])
+    link_path = f"{path}/{packet_id}/dispositions/audit-source/link"
+    assert client.post(f"{path}/{packet_id}/dispositions/audit-source/link", headers=beta, json={}).status_code == 404
+    linked = client.post(link_path, headers=independent, json={})
+    assert linked.status_code == 201, linked.text
+    linked_row = linked.json()["linked_dispositions"][0]
+    assert linked_row["source_execution_id"] == "audit-source"
+    assert linked_row["replay_execution_id"] == "audit-replay"
+    assert linked_row["integrity_valid"] is True
+    assert linked_row["packet_sha256"] == packet["archive_sha256"]
+    assert linked_row["review_decision_id"] == reviewed.json()["latest_review"]["id"]
+    assert len(client.post(link_path, headers=independent, json={}).json()["linked_dispositions"]) == 1
 
     with client.sessions() as db:
         stored = db.get(LabAuditReviewPacketRecord, packet_id)
         decision = db.query(LabAuditReviewDecisionRecord).filter_by(packet_id=packet_id).one()
+        link = db.query(LabAuditDispositionLinkRecord).filter_by(packet_id=packet_id).one()
         assert stored.uploaded_by == "author" and stored.tenant_id == "alpha"
         assert decision.reviewer == "independent" and decision.packet_sha256 == stored.archive_sha256
         stored.evidence_class = "measured_hardware"
@@ -90,4 +134,11 @@ def test_audit_packet_is_verified_tenant_scoped_and_requires_independent_append_
             db.rollback()
         else:
             raise AssertionError("audit packet storage must be append-only")
+        link.linked_by = "tampered"
+        try:
+            db.commit()
+        except Exception:
+            db.rollback()
+        else:
+            raise AssertionError("audit packet links must be append-only")
 

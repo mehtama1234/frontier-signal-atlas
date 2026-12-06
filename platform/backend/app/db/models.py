@@ -267,6 +267,36 @@ def _reject_lab_audit_review_delete(_mapper, _connection, _target):
     raise ValueError("Lab audit review decisions are append-only")
 
 
+class LabAuditDispositionLinkRecord(Base):
+    """Immutable provenance link from a verified audit packet to a lab resolution."""
+    __tablename__ = "lab_audit_disposition_links"
+    __table_args__ = (UniqueConstraint("tenant_id", "packet_id", "disposition_id", name="uq_lab_audit_disposition_link"),)
+    id: Mapped[str] = mapped_column(primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    packet_id: Mapped[str] = mapped_column(ForeignKey("lab_audit_review_packets.id"), index=True)
+    disposition_id: Mapped[str] = mapped_column(ForeignKey("lab_execution_dispositions.id"), index=True)
+    source_execution_id: Mapped[str]
+    replay_execution_id: Mapped[str]
+    linked_by: Mapped[str]
+    created_at: Mapped[str]
+    packet_sha256: Mapped[str]
+    report_sha256: Mapped[str]
+    review_decision_id: Mapped[str] = mapped_column(ForeignKey("lab_audit_review_decisions.id"), index=True)
+    review_decision_sha256: Mapped[str]
+    disposition_sha256: Mapped[str]
+    link_sha256: Mapped[str]
+
+
+@event.listens_for(LabAuditDispositionLinkRecord, "before_update")
+def _reject_lab_audit_disposition_link_update(_mapper, _connection, _target):
+    raise ValueError("Lab audit disposition links are append-only")
+
+
+@event.listens_for(LabAuditDispositionLinkRecord, "before_delete")
+def _reject_lab_audit_disposition_link_delete(_mapper, _connection, _target):
+    raise ValueError("Lab audit disposition links are append-only")
+
+
 class LabExecutionQueueStateRecord(Base):
     """Singleton row used to serialize bounded queue admission across database users."""
     __tablename__ = "lab_execution_queue_state"

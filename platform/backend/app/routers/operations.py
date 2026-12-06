@@ -22,6 +22,7 @@ from ..db.models import (
     LabExecutionQueueStateRecord,
     LabExecutionRecord,
     LabAuditReviewDecisionRecord,
+    LabAuditDispositionLinkRecord,
     LabAuditReviewPacketRecord,
     HardwareEvidenceCandidateLinkRecord,
     PublicationOutboxRecord,
@@ -648,6 +649,44 @@ def _audit_packet_row(db, row: LabAuditReviewPacketRecord, reviewer: str) -> dic
         LabAuditReviewDecisionRecord.tenant_id == row.tenant_id,
     ).order_by(LabAuditReviewDecisionRecord.created_at, LabAuditReviewDecisionRecord.id)))
     latest = decisions[-1] if decisions else None
+    links = list(db.scalars(select(LabAuditDispositionLinkRecord).where(
+        LabAuditDispositionLinkRecord.packet_id == row.id,
+        LabAuditDispositionLinkRecord.tenant_id == row.tenant_id,
+    ).order_by(LabAuditDispositionLinkRecord.created_at, LabAuditDispositionLinkRecord.id)))
+    linked_dispositions = []
+    for link in links:
+        disposition = db.get(LabExecutionDispositionRecord, link.disposition_id)
+        review = db.get(LabAuditReviewDecisionRecord, link.review_decision_id)
+        disposition_digest = _lab_disposition_digest(disposition) if disposition else None
+        review_digest = _lab_audit_review_digest(review) if review else None
+        linked_dispositions.append({
+            "link_id": link.id, "source_execution_id": link.source_execution_id,
+            "replay_execution_id": link.replay_execution_id,
+            "disposition_id": link.disposition_id,
+            "outcome": disposition.outcome if disposition else None,
+            "linked_by": link.linked_by, "created_at": link.created_at,
+            "packet_sha256": link.packet_sha256, "report_sha256": link.report_sha256,
+            "review_decision_id": link.review_decision_id,
+            "review_decision_sha256": link.review_decision_sha256,
+            "disposition_sha256": link.disposition_sha256,
+            "link_sha256": link.link_sha256,
+            "integrity_valid": bool(
+                disposition and review
+                and disposition_digest == link.disposition_sha256
+                and review_digest == link.review_decision_sha256
+                and row.archive_sha256 == link.packet_sha256
+                and row.report_sha256 == link.report_sha256
+                and row.report_sha256 == _sha256_json(row.report_json)
+                and row.evidence_class == "deterministic_local_lab_simulation"
+                and review.decision == "accept_for_internal_review"
+                and review.reviewer != row.uploaded_by
+                and review.packet_sha256 == row.archive_sha256
+                and review.report_sha256 == row.report_sha256
+                and disposition.source_execution_id == link.source_execution_id
+                and disposition.replay_execution_id == link.replay_execution_id
+                and _sha256_json(_lab_audit_link_material(link)) == link.link_sha256
+            ),
+        })
     return {
         "id": row.id, "created_at": row.created_at, "uploaded_by": row.uploaded_by,
         "can_review": reviewer != row.uploaded_by,
@@ -661,9 +700,42 @@ def _audit_packet_row(db, row: LabAuditReviewPacketRecord, reviewer: str) -> dic
         "review_history": [{"id": item.id, "reviewer": item.reviewer, "decision": item.decision,
                             "rationale": item.rationale, "created_at": item.created_at}
                            for item in decisions],
+        "linked_dispositions": linked_dispositions,
         "limits": ["Integrity verification does not authenticate the archive producer or prove source evidence truth.",
                    "Packet review does not promote synthetic lab results into measurements or public claims."],
     }
+
+
+def _lab_audit_review_digest(row: LabAuditReviewDecisionRecord) -> str:
+    return _sha256_json({key: getattr(row, key) for key in (
+        "id", "packet_id", "tenant_id", "reviewer", "decision", "rationale",
+        "packet_sha256", "report_sha256", "created_at",
+    )})
+
+
+def _lab_disposition_digest(row: LabExecutionDispositionRecord) -> str:
+    return _sha256_json(_lab_disposition_material(row))
+
+
+def _lab_disposition_material(row: LabExecutionDispositionRecord) -> dict:
+    return {key: getattr(row, key) for key in (
+        "id", "source_execution_id", "replay_execution_id", "tenant_id", "created_by",
+        "created_at", "outcome", "rationale", "source_metrics_sha256", "replay_metrics_sha256",
+    )}
+
+
+def _lab_disposition_archive_material(row: LabExecutionDispositionRecord) -> dict:
+    material = _lab_disposition_material(row)
+    material.pop("tenant_id")
+    return material
+
+
+def _lab_audit_link_material(row: LabAuditDispositionLinkRecord) -> dict:
+    return {key: getattr(row, key) for key in (
+        "id", "tenant_id", "packet_id", "disposition_id", "source_execution_id",
+        "replay_execution_id", "linked_by", "created_at", "packet_sha256", "report_sha256",
+        "review_decision_id", "review_decision_sha256", "disposition_sha256",
+    )}
 
 
 @router.get("/labs/audit-packets")
@@ -771,6 +843,98 @@ def review_lab_audit_packet(
     db.add(decision)
     db.commit()
     return _audit_packet_row(db, row, reviewer)
+
+
+@router.post("/labs/audit-packets/{packet_id}/dispositions/{source_execution_id}/link", status_code=201)
+def link_lab_audit_packet_to_disposition(
+    packet_id: str,
+    source_execution_id: str,
+    reviewer: str = Depends(require_atlas_capability("operations.manage")),
+    db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(reviewer)
+    packet = db.scalar(select(LabAuditReviewPacketRecord).where(
+        LabAuditReviewPacketRecord.id == packet_id,
+        LabAuditReviewPacketRecord.tenant_id == tenant_id,
+    ))
+    if packet is None:
+        raise HTTPException(404, "Unknown tenant-owned lab audit packet")
+    prior = db.scalars(select(LabAuditReviewDecisionRecord).where(
+        LabAuditReviewDecisionRecord.packet_id == packet.id,
+        LabAuditReviewDecisionRecord.tenant_id == tenant_id,
+    ).order_by(LabAuditReviewDecisionRecord.created_at, LabAuditReviewDecisionRecord.id)).all()
+    accepted = prior[-1] if prior else None
+    if (accepted is None or accepted.decision != "accept_for_internal_review"
+        or accepted.reviewer == packet.uploaded_by
+        or accepted.packet_sha256 != packet.archive_sha256
+        or accepted.report_sha256 != packet.report_sha256):
+        raise HTTPException(409, "The latest packet review must be an independent acceptance before linking")
+    if (packet.evidence_class != "deterministic_local_lab_simulation"
+        or packet.report_sha256 != _sha256_json(packet.report_json)
+        or packet.report_json.get("valid") is not True):
+        raise HTTPException(409, "The retained verification report or evidence class is invalid")
+    try:
+        archive = json.loads(packet.archive_json)
+        current_report = verify_lab_audit(archive)
+    except (json.JSONDecodeError, TypeError, ValueError) as exc:
+        raise HTTPException(409, "The retained audit archive is invalid") from exc
+    if (not current_report.get("valid")
+        or hashlib.sha256(_canonical_json(archive).encode("utf-8")).hexdigest() != packet.archive_sha256
+        or current_report != packet.report_json):
+        raise HTTPException(409, "The retained audit archive no longer matches its verified digest report")
+    disposition = db.scalar(select(LabExecutionDispositionRecord).where(
+        LabExecutionDispositionRecord.source_execution_id == source_execution_id,
+        LabExecutionDispositionRecord.tenant_id == tenant_id,
+    ))
+    if disposition is None:
+        raise HTTPException(404, "Unknown tenant-owned lab replay disposition")
+    source = db.scalar(select(LabExecutionJobRecord).where(
+        LabExecutionJobRecord.id == disposition.source_execution_id,
+        LabExecutionJobRecord.tenant_id == tenant_id,
+    ))
+    replay = db.scalar(select(LabExecutionJobRecord).where(
+        LabExecutionJobRecord.id == disposition.replay_execution_id,
+        LabExecutionJobRecord.tenant_id == tenant_id,
+    ))
+    if source is None or replay is None:
+        raise HTTPException(409, "Disposition replay lineage is incomplete for this tenant")
+    entries = archive.get("payload", {}).get("entries", [])
+    archived_ids = {entry.get("execution_id") for entry in entries if isinstance(entry, dict)}
+    if {source.id, replay.id} - archived_ids:
+        raise HTTPException(409, "The accepted packet does not contain both executions in this disposition pair")
+    expected_disposition = _lab_disposition_archive_material(disposition)
+    archived_dispositions = [entry.get("disposition") for entry in entries if isinstance(entry, dict)]
+    if expected_disposition not in archived_dispositions:
+        raise HTTPException(409, "The accepted packet does not contain the exact reviewed disposition record")
+    existing = db.scalar(select(LabAuditDispositionLinkRecord).where(
+        LabAuditDispositionLinkRecord.tenant_id == tenant_id,
+        LabAuditDispositionLinkRecord.packet_id == packet.id,
+        LabAuditDispositionLinkRecord.disposition_id == disposition.id,
+    ))
+    if existing:
+        return _audit_packet_row(db, packet, reviewer)
+    link = LabAuditDispositionLinkRecord(
+        id=str(uuid4()), tenant_id=tenant_id, packet_id=packet.id, disposition_id=disposition.id,
+        source_execution_id=source.id, replay_execution_id=replay.id,
+        linked_by=reviewer, created_at=datetime.now(timezone.utc).isoformat(),
+        packet_sha256=packet.archive_sha256, report_sha256=packet.report_sha256,
+        review_decision_id=accepted.id, review_decision_sha256=_lab_audit_review_digest(accepted),
+        disposition_sha256=_lab_disposition_digest(disposition), link_sha256="",
+    )
+    link.link_sha256 = _sha256_json(_lab_audit_link_material(link))
+    db.add(link)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        existing = db.scalar(select(LabAuditDispositionLinkRecord).where(
+            LabAuditDispositionLinkRecord.tenant_id == tenant_id,
+            LabAuditDispositionLinkRecord.packet_id == packet.id,
+            LabAuditDispositionLinkRecord.disposition_id == disposition.id,
+        ))
+        if existing is None:
+            raise
+    return _audit_packet_row(db, packet, reviewer)
 
 
 @router.post("/labs/resume")
