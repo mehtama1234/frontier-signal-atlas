@@ -403,7 +403,7 @@ export default function Operations() {
                       <details>
                         <summary>Verified follow-up resolution · {outcome.follow_up_resolution.resolution.replaceAll("_", " ")}</summary>
                         <p>Independent review · {outcome.follow_up_resolution.review_decision.replaceAll("_", " ")} by {outcome.follow_up_resolution.reviewer_id} · review {outcome.follow_up_resolution.outcome_review_id}</p>
-                        <p>Prior proposal · {outcome.follow_up_resolution.preceding_proposal_ref} · SHA-256 {outcome.follow_up_resolution.preceding_proposal_sha256.slice(0, 16)}…</p>
+                        <p>Prior proposal · <Link href={`#proposal-${outcome.follow_up_resolution.preceding_proposal_ref}`}>Inspect reviewed follow-up proposal</Link> · SHA-256 {outcome.follow_up_resolution.preceding_proposal_sha256.slice(0, 16)}…</p>
                         <p>Repeat measurement · {outcome.follow_up_resolution.repeat_measurement_ref} · SHA-256 {outcome.follow_up_resolution.repeat_measurement_sha256.slice(0, 16)}…</p>
                         <p>Repeat measurement origin · {outcome.repeat_measurement_contract_type === "AgentLocalKpiReplanFabricMeasurement" ? "reviewed Fabric replan measurement" : "AgentOS follow-up measurement"}{outcome.repeat_measurement_plan_ref ? ` · Fabric plan ${outcome.repeat_measurement_plan_ref}` : ""}</p>
                         {outcome.follow_up_resolution_agentos_run && (
@@ -448,7 +448,7 @@ export default function Operations() {
                 <p className="muted">An accepted breach creates a digest-pinned proposal. Work-plan approval and measurement authorization are separate human decisions; repeat timings remain local planner evidence and require a separately reviewed KPI evaluation.</p>
                 {localKpi.data.follow_up_proposals.length === 0 && <p className="muted">No accepted breach has created a follow-up proposal.</p>}
                 {localKpi.data.follow_up_proposals.map((proposal) => (
-                  <article className="card" key={proposal.id} style={{ marginTop: ".7rem" }}>
+                  <article className="card" id={`proposal-${proposal.id}`} key={proposal.id} style={{ marginTop: ".7rem" }}>
                     <strong>{proposal.review ? proposal.review.decision.replaceAll("_", " ") : "Awaiting review · local planner breach follow-up"}</strong>
                     <p>{proposal.objective}</p>
                     {proposal.reopening && <p>Reopened KPI outcome · prior resolution {proposal.reopening.resolution_ref} · later breach {proposal.reopening.trigger_outcome_ref} · reviewed by {proposal.reopening.reviewer_id}</p>}
