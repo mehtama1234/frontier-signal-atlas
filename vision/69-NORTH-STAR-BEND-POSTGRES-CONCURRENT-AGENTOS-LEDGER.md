@@ -15,4 +15,4 @@ The full local PostgreSQL backup/recovery integration file passes (5 passed), in
 
 ## Next acceptance
 
-Run the test in hosted PostgreSQL recovery CI, then exercise a worker interruption around the append boundary and continue the remaining end-state lifecycle and operator recovery criteria. The persistent goal remains active.
+Concurrent writes pass hosted PostgreSQL recovery CI. Next, assert that the durable run-event history itself remains verified across worker interruption and lease recovery, then continue the remaining end-state lifecycle and operator recovery criteria. The persistent goal remains active.

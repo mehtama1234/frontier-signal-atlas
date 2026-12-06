@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import event, select, text, update
 
 from app import main
+from app.config import settings
 from app.db.models import (
     AgentRunJobRecord,
     AgentSchedulerStateRecord,
@@ -22,6 +23,7 @@ from app.db.models import (
     ProviderCallResultRecord,
     WatchlistSignal,
     WorkNodeRecord,
+    verified_agent_run_events,
 )
 from app.routers import agents
 
@@ -101,6 +103,7 @@ def test_expired_agent_job_lease_recovers_after_worker_process_kill(monkeypatch,
     """Kill a worker after lease claim, then recover its PostgreSQL job."""
     if not main.engine.url.drivername.startswith("postgresql"):
         pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", True)
 
     execute = agents.execute_next_fair_agent_job
     monkeypatch.setattr(agents, "execute_next_fair_agent_job", lambda *_args, **_kwargs: False)
@@ -156,6 +159,9 @@ agent_jobs.execute_agent_job(sys.argv[1], Session)
         job = db.get(AgentRunJobRecord, run_id)
         run = db.get(DepartmentRun, run_id)
         assert job.status == "running"
+        interrupted_events = verified_agent_run_events(db, run)
+        assert [item["job_attempt"] for item in interrupted_events
+                if item.get("event_type") == "agent_job_claimed"] == [1]
         job.lease_expires_at = time.time() - 1
         job.updated_at = time.time() - 2
         run.status = "running"
@@ -176,6 +182,13 @@ agent_jobs.execute_agent_job(sys.argv[1], Session)
     assert detail["agent_job"]["status"] == "completed"
     assert detail["agent_job"]["attempts"] == 2
     assert [node["status"] for node in detail["nodes"]] == ["passed"] * 4
+    with main.Session() as db:
+        recovered_run = db.get(DepartmentRun, run_id)
+        recovered_events = verified_agent_run_events(db, recovered_run)
+    assert [item["job_attempt"] for item in recovered_events
+            if item.get("event_type") == "agent_job_claimed"] == [1, 2]
+    assert [item["job_attempt"] for item in recovered_events
+            if item.get("event_type") == "agent_job_completed"] == [2]
 
 
 def test_provider_call_process_kill_escalates_without_retry(monkeypatch, tmp_path):
