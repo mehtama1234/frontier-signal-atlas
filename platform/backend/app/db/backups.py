@@ -530,6 +530,34 @@ def restore_backup(backup_dir: Path, destination: Path | str, encryption_key: st
         staging.unlink(missing_ok=True)
 
 
+def rehearse_sqlite_restore(database_url: str | None = None) -> dict:
+    """Run a non-destructive SQLite backup/verify/restore drill in private temp storage."""
+    database_url = database_url or settings.database_url
+    source = _sqlite_path(database_url)
+    if not source.is_file():
+        raise FileNotFoundError(f"SQLite database does not exist: {source}")
+    with tempfile.TemporaryDirectory(prefix="signal-desk-restore-rehearsal-") as temp_dir:
+        workspace = Path(temp_dir)
+        backup = workspace / "backup"
+        manifest = create_backup(database_url, backup)
+        verify_backup(backup)
+        restored = workspace / "restored.sqlite3"
+        restore_backup(backup, restored)
+        restored_inventory = _inventory(restored)
+        for field in ("alembic_revision", "row_counts", "integrity_check", "foreign_key_violations"):
+            if restored_inventory[field] != manifest.get(field):
+                raise ValueError(f"Restore rehearsal did not preserve database inventory ({field}).")
+        return {
+            "status": "passed",
+            "database_type": "sqlite",
+            "alembic_revision": restored_inventory["alembic_revision"],
+            "table_count": len(restored_inventory["row_counts"]),
+            "row_count_total": sum(restored_inventory["row_counts"].values()),
+            "backup_encrypted": manifest["format"] == ENCRYPTED_BACKUP_FORMAT,
+            "artifact_sha256": manifest["sha256"],
+        }
+
+
 def _restore_postgres_backup(backup_dir: Path, destination_url: str, manifest: dict) -> dict:
     target_url = _postgres_url(destination_url)
     database_name = target_url.database
@@ -603,14 +631,17 @@ def main(argv: list[str] | None = None) -> int:
     restore = sub.add_parser("restore", help="Restore a verified backup to a new database file.")
     restore.add_argument("backup", type=Path)
     restore.add_argument("--database", required=True)
+    sub.add_parser("rehearse", help="Run a non-destructive SQLite backup and restore drill in temporary storage.")
     args = parser.parse_args(argv)
     if args.command == "create":
         result = create_backup(settings.database_url, args.output)
         print(json.dumps({"backup": str(args.output.resolve()), **result}, indent=2))
     elif args.command == "verify":
         print(json.dumps(verify_backup(args.backup), indent=2))
-    else:
+    elif args.command == "restore":
         print(json.dumps(restore_backup(args.backup, args.database), indent=2))
+    else:
+        print(json.dumps(rehearse_sqlite_restore(), indent=2))
     return 0
 
 

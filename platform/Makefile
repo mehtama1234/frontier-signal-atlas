@@ -7,7 +7,7 @@ DATABASE_URL ?= sqlite:///$(BACKEND_DIR)/signal_desk.db
 PYTHON ?= python3
 NPM ?= npm
 
-.PHONY: help install init-local verify-local-compose-auth dev dev-docker seed test build e2e north-star-e2e validate clean
+.PHONY: help install init-local verify-local-compose-auth dev dev-docker seed test build e2e north-star-e2e restore-rehearsal validate clean
 
 help:
 	@echo "Signal-Desk Studio targets:"
@@ -21,6 +21,7 @@ help:
 	@echo "  build       Build production Next.js frontend"
 	@echo "  e2e         Build frontend and run live Playwright full-stack E2E suite"
 	@echo "  north-star-e2e Run synthetic source-to-review-to-proposal integration flow"
+	@echo "  restore-rehearsal Verify a local SQLite backup and restore drill"
 	@echo "  validate    Validate CI workflow and Docker Compose YAML syntax"
 	@echo "  clean       Remove build and test caches"
 
@@ -64,6 +65,10 @@ e2e: build
 north-star-e2e:
 	PYTHONPATH="$(BACKEND_DIR)" REPOS_ROOT="$(REPOS_ROOT)" \
 		$(PYTHON) -m pytest -q "$(BACKEND_DIR)/tests/test_north_star_end_to_end.py"
+
+restore-rehearsal:
+	DATABASE_URL="$(DATABASE_URL)" PYTHONPATH="$(BACKEND_DIR)" \
+		$(PYTHON) -m app.db.backups rehearse
 
 validate:
 	$(PYTHON) -c 'import yaml; yaml.safe_load(open("$(ROOT)/.github/workflows/studio.yml")); compose = yaml.safe_load(open("$(CURDIR)/docker-compose.yml")); required = {"ATLAS_ACCESS_POLICY_JSON", "REVIEWER_TOKENS_JSON", "AGENTOS_OPERATOR_TOKEN", "AGENTOS_GLOBAL_CONCURRENCY_LIMIT", "AGENTOS_TENANT_CONCURRENCY_LIMIT", "FABRIC_AGENT_BUDGET_HMAC_SECRET", "GITHUB_WEBHOOK_SECRET", "GITHUB_WEBHOOK_REPOSITORY", "OPENAI_COMPAT_BASE_URL", "OPENAI_COMPAT_API_KEY", "LLAMACPP_URL", "SIGNAL_DESK_BACKUP_KEY"}; exposed = set(compose["services"]["backend"]["environment"]); missing = sorted(required - exposed); assert not missing, f"backend runtime settings are not forwarded by Compose: {missing}"; print("workflow and Compose YAML valid; backend runtime settings are forwarded")'

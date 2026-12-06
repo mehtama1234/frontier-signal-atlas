@@ -12,7 +12,7 @@ from sqlalchemy import create_engine, inspect, select, text
 from sqlalchemy.orm import sessionmaker
 
 from app import main
-from app.db.backups import create_backup, restore_backup, verify_backup
+from app.db.backups import create_backup, rehearse_sqlite_restore, restore_backup, verify_backup
 from app.routers.decisions import DecisionRun
 from app.routers.outcomes import OutcomeRecord, unresolved_reopening_ids
 from test_decisions import URL, SIGN
@@ -147,6 +147,7 @@ def test_backup_cli_uses_configured_key_for_create_verify_and_restore(client, tm
     for args in (
         ["create", "--output", str(backup)],
         ["verify", str(backup)],
+        ["rehearse"],
         ["restore", str(backup), "--database", str(restored)],
     ):
         result = subprocess.run(
@@ -160,3 +161,16 @@ def test_backup_cli_uses_configured_key_for_create_verify_and_restore(client, tm
         assert key not in result.stdout + result.stderr
     assert (backup / "database.enc").is_file()
     assert restored.is_file()
+
+
+def test_restore_rehearsal_is_sqlite_only_and_reports_verified_inventory(client):
+    source = Path(main.engine.url.database)
+    source_digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    result = rehearse_sqlite_restore("sqlite:///" + str(source))
+    assert result["status"] == "passed"
+    assert result["database_type"] == "sqlite"
+    assert result["table_count"] > 0
+    assert len(result["artifact_sha256"]) == 64
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == source_digest
+    with pytest.raises(ValueError, match="file-backed SQLite"):
+        rehearse_sqlite_restore("postgresql://localhost/example")
