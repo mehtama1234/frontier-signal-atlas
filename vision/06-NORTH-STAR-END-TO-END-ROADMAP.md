@@ -451,3 +451,8 @@ Operations now offers one audited replay for a terminal unknown lab outcome. `op
 ### Compare replay outcomes and record a final disposition — Bend 120
 
 Labs presents original and replay IDs as a linked pair, shows their terminal states and recorded deterministic simulation metrics/takeaways, and lets an authorized operator save one immutable final disposition with rationale and digests for both available results. A replay result must be present before it can be accepted; the prior unknown result can remain explicitly unresolved. The endpoint requires `operations.manage` and tenant ownership, and both ORM guards and database triggers protect the final receipt. Focused SQLite tests, PostgreSQL migration/replay-link validation, production frontend build, and the seven-surface browser suite pass. The E2E pair is synthetic UI evidence, not sandbox execution proof. See [Bend 120](120-NORTH-STAR-BEND-LAB-REPLAY-DISPOSITION.md).
+
+
+### Review replay dispositions from Operations — Bend 121
+
+The tenant Operations summary now classifies terminal uncertain lab jobs as awaiting replay, awaiting replay completion, awaiting disposition, or recorded. Recorded rows expose the disposition outcome, operator, rationale, timestamp, metric digests, and a deep link back to the Labs comparison. Reads are scoped by tenant and bounded to the newest ten replay pairs. SQLite privacy/state tests and the browser review panel validate the projection; underlying operator decisions remain append-only in Labs. See [Bend 121](121-NORTH-STAR-BEND-OPS-LAB-DISPOSITION-REVIEW.md).

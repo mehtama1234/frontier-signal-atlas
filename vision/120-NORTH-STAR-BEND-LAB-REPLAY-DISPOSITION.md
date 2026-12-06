@@ -18,4 +18,4 @@ Focused SQLite tests cover lineage, evidence projection, authorization, tenant p
 
 ## Next step
 
-Add tenant-scoped Operations visibility for disposition status and an audit-friendly review view that links each decision back to its replay pair.
+Bend 121 adds tenant-scoped Operations visibility for disposition status and an audit-friendly review link back to each replay pair.

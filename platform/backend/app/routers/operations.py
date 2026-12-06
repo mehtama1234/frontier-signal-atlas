@@ -13,6 +13,7 @@ from ..db.models import (
     AgentRunJobRecord,
     DepartmentRun,
     LabExecutionEvent,
+    LabExecutionDispositionRecord,
     LabDefinition,
     LabExecutionJobRecord,
     LabExecutionQueueStateRecord,
@@ -160,6 +161,47 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
         LabExecutionJobRecord.lease_expires_at > now.timestamp(),
     )) or 0
     replayed_sources = {job.replay_of_execution_id for job in queue_jobs if job.replay_of_execution_id}
+    disposition_by_source = {
+        row.source_execution_id: row for row in db.scalars(select(LabExecutionDispositionRecord).where(
+            LabExecutionDispositionRecord.tenant_id == tenant_id,
+        ))
+    }
+    replays_by_source = {}
+    for job in queue_jobs:
+        if job.replay_of_execution_id:
+            replays_by_source.setdefault(job.replay_of_execution_id, []).append(job)
+    replay_disposition_items = []
+    for source in sorted(queue_jobs, key=lambda job: (job.updated_at, job.id), reverse=True):
+        if source.recovery_state != "terminal_outcome_unknown":
+            continue
+        replays = sorted(replays_by_source.get(source.id, []), key=lambda job: (job.updated_at, job.id), reverse=True)
+        replay = replays[0] if replays else None
+        disposition = disposition_by_source.get(source.id)
+        if disposition:
+            decision_status = "recorded"
+        elif replay is None:
+            decision_status = "awaiting_replay"
+        elif replay.status in {"queued", "running"}:
+            decision_status = "awaiting_replay_completion"
+        else:
+            decision_status = "awaiting_disposition"
+        replay_disposition_items.append({
+            "source_execution_id": source.id,
+            "lab_id": source.lab_id,
+            "source_status": source.status,
+            "replay_execution_id": disposition.replay_execution_id if disposition else (replay.id if replay else None),
+            "replay_status": replay.status if replay else None,
+            "decision_status": decision_status,
+            "outcome": disposition.outcome if disposition else None,
+            "rationale": disposition.rationale if disposition else None,
+            "recorded_by": disposition.created_by if disposition else None,
+            "recorded_at": disposition.created_at if disposition else None,
+            "source_metrics_sha256": disposition.source_metrics_sha256 if disposition else None,
+            "replay_metrics_sha256": disposition.replay_metrics_sha256 if disposition else None,
+            "review_href": f"/labs#lab-run-{source.id}",
+        })
+        if len(replay_disposition_items) >= 10:
+            break
     recovery_items = [
         {
             "execution_id": job.id,
@@ -239,6 +281,7 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
                 if job.status == "running" and job.lease_expires_at is not None and job.lease_expires_at > now.timestamp()
             ],
             "recovery_items": recovery_items,
+            "replay_disposition_items": replay_disposition_items,
             "oldest_queued_age_seconds": round(oldest_queued_age, 3),
             "oldest_queued": oldest_queued,
             "dispatch_policy": "round_robin_tenant_fifo",

@@ -58,6 +58,13 @@ type Summary = {
         decision: string; reason: string | null; available_in_seconds: number | null;
         replay_of_execution_id: string | null; replay_available: boolean;
       }[];
+      replay_disposition_items: {
+        source_execution_id: string; lab_id: string; source_status: string;
+        replay_execution_id: string | null; replay_status: string | null;
+        decision_status: "awaiting_replay" | "awaiting_replay_completion" | "awaiting_disposition" | "recorded";
+        outcome: string | null; rationale: string | null; recorded_by: string | null; recorded_at: string | null;
+        source_metrics_sha256: string | null; replay_metrics_sha256: string | null; review_href: string;
+      }[];
       oldest_queued_age_seconds: number;
       oldest_queued: {
         execution_id: string;
@@ -373,6 +380,29 @@ export default function Operations() {
                 ))}</ul>
               </section>
             ) : null}
+            <section aria-label="Lab replay disposition review" style={{ marginTop: "1rem" }}>
+              <h3>Uncertain lab replay review</h3>
+              {data.lab_worker.queue.replay_disposition_items.length === 0 ? (
+                <p>No terminal uncertain replay pairs need review.</p>
+              ) : (
+                <ul>{data.lab_worker.queue.replay_disposition_items.map((item) => (
+                  <li key={item.source_execution_id}>
+                    <Link href={item.review_href}>Review {item.lab_id}</Link>
+                    <div>Source {item.source_execution_id} · {item.source_status.replaceAll("_", " ")}</div>
+                    <div>Replay {item.replay_execution_id || "not queued"} · {item.replay_status?.replaceAll("_", " ") || "—"}</div>
+                    <strong>{item.decision_status.replaceAll("_", " ")}</strong>
+                    {item.outcome ? <div>Outcome · {item.outcome.replaceAll("_", " ")}</div> : null}
+                    {item.rationale ? <div>{item.rationale}</div> : null}
+                    {item.recorded_by ? <div className="muted">Recorded by {item.recorded_by}{item.recorded_at ? ` · ${new Date(item.recorded_at).toLocaleString()}` : ""}</div> : null}
+                    {item.decision_status === "recorded" ? <details>
+                      <summary>Disposition evidence digests</summary>
+                      <div>Source · {item.source_metrics_sha256 || "no metrics recorded"}</div>
+                      <div>Replay · {item.replay_metrics_sha256 || "no metrics recorded"}</div>
+                    </details> : null}
+                  </li>
+                ))}</ul>
+              )}
+            </section>
             {data.lab_worker.status === "not_configured" ? (
               <p className="muted">No dedicated worker is configured. The backend leases up to {data.lab_worker.queue.execution_limit} lab job(s) at once; sandbox isolation and worker health depend on the deployment.</p>
             ) : data.lab_worker.status !== "healthy" ? (

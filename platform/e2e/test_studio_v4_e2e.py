@@ -1313,6 +1313,16 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
             "replay_of_execution_id": None,
             "replay_available": True,
         }]
+        payload["lab_worker"]["queue"]["replay_disposition_items"] = [{
+            "source_execution_id": "e2e-lab-response-lost",
+            "lab_id": "frontier-signal-atlas:lab01_verifiable_reasoning_flywheels",
+            "source_status": "failed", "replay_execution_id": "e2e-lab-operator-replay",
+            "replay_status": "completed", "decision_status": "recorded",
+            "outcome": "replay_result_accepted", "rationale": "Synthetic operations review fixture.",
+            "recorded_by": "e2e.followup-reviewer", "recorded_at": "2026-12-06T00:00:07+00:00",
+            "source_metrics_sha256": None, "replay_metrics_sha256": "b" * 64,
+            "review_href": "/labs#lab-run-e2e-lab-response-lost",
+        }]
         route.fulfill(response=response, body=json.dumps(payload))
 
     page.route("**/api/v1/operations/summary*", inject_recovery_queue)
@@ -1336,6 +1346,10 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.on("dialog", lambda dialog: dialog.accept())
     page.get_by_role("button", name="Acknowledge duplicate risk and replay").click()
     assert replay_requests == [{"acknowledge_possible_duplicate": True}]
+    disposition_review = page.get_by_role("region", name="Lab replay disposition review")
+    disposition_review.get_by_text("recorded", exact=True).wait_for()
+    disposition_review.get_by_text("Synthetic operations review fixture.", exact=True).wait_for()
+    assert disposition_review.get_by_role("link", name="Review frontier-signal-atlas:lab01_verifiable_reasoning_flywheels").get_attribute("href") == "/labs#lab-run-e2e-lab-response-lost"
     print("   PASS: Operations requires explicit duplicate-risk acknowledgement before the audited replay request")
     lab_recovery_link = lab_worker.get_by_role("link", name="Inspect history and retry a lab")
     assert lab_recovery_link.get_attribute("href") == "/labs"

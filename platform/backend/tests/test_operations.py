@@ -445,12 +445,14 @@ def test_labs_compare_replay_pair_and_record_immutable_final_disposition(client,
     other_token = "lab-disposition-other-token-00000000000000"
     reader_token = "lab-disposition-reader-token-0000000000000"
     policy = {"version": 2, "principals": {
-        "manager": {"token": manager_token, "tenant_id": "alpha", "capabilities": ["api.mutate", "operations.manage"]},
-        "other": {"token": other_token, "tenant_id": "beta", "capabilities": ["api.mutate", "operations.manage"]},
+        "manager": {"token": manager_token, "tenant_id": "alpha", "capabilities": ["api.mutate", "operations.manage", "operations.read"]},
+        "other": {"token": other_token, "tenant_id": "beta", "capabilities": ["api.mutate", "operations.manage", "operations.read"]},
         "reader": {"token": reader_token, "tenant_id": "alpha", "capabilities": ["api.mutate", "operations.read"]},
     }}
     monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
     monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    monkeypatch.setattr(settings, "lab_worker_url", None)
+    monkeypatch.setattr(settings, "lab_worker_token", None)
     client.app.dependency_overrides.pop(authenticated_reviewer, None)
     manager = {"Authorization": f"Bearer {manager_token}"}
     other = {"Authorization": f"Bearer {other_token}"}
@@ -501,6 +503,11 @@ def test_labs_compare_replay_pair_and_record_immutable_final_disposition(client,
     assert replay_view["replay_of_execution_id"] == "disposition-source"
     assert replay_view["result"]["metrics"] == {"quality": 0.97, "samples": 40}
     assert client.get("/api/v1/labs/runs", headers=other).json() == []
+    pending_summary = client.get("/api/v1/operations/summary", headers=manager).json()
+    pending_disposition = next(item for item in pending_summary["lab_worker"]["queue"]["replay_disposition_items"]
+                                if item["source_execution_id"] == "disposition-source")
+    assert pending_disposition["decision_status"] == "awaiting_disposition"
+    assert pending_disposition["replay_execution_id"] == "disposition-replay"
 
     path = "/api/v1/labs/disposition-source/disposition"
     body = {"outcome": "replay_result_accepted", "rationale": "Replay result matches the expected local fixture."}
@@ -519,6 +526,17 @@ def test_labs_compare_replay_pair_and_record_immutable_final_disposition(client,
                         if item["execution_id"] == "disposition-source")
     assert final_source["disposition"]["id"] == receipt["id"]
     assert final_source["disposition"]["outcome"] == "replay_result_accepted"
+    operations = client.get("/api/v1/operations/summary", headers=manager)
+    assert operations.status_code == 200, operations.text
+    disposition = next(item for item in operations.json()["lab_worker"]["queue"]["replay_disposition_items"]
+                       if item["source_execution_id"] == "disposition-source")
+    assert disposition["decision_status"] == "recorded"
+    assert disposition["outcome"] == "replay_result_accepted"
+    assert disposition["recorded_by"] == "manager"
+    assert disposition["review_href"] == "/labs#lab-run-disposition-source"
+    assert disposition["replay_metrics_sha256"] == receipt["replay_metrics_sha256"]
+    other_dispositions = client.get("/api/v1/operations/summary", headers=other).json()["lab_worker"]["queue"]["replay_disposition_items"]
+    assert not any(item["source_execution_id"] == "disposition-source" for item in other_dispositions)
     with client.sessions() as db:
         record = db.get(LabExecutionDispositionRecord, receipt["id"])
         record.rationale = "forged"
