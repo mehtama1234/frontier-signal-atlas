@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     github_webhook_repository: str = "mehtama1234/frontier-signal-atlas"
     lab_worker_url: str | None = None
     lab_worker_token: str | None = None
+    lab_execution_concurrency_limit: int = Field(default=1, ge=1, le=2)
     agentos_operator_token: str | None = None
     fabric_agent_budget_hmac_secret: str | None = None
     reviewer_tokens_json: str | None = None

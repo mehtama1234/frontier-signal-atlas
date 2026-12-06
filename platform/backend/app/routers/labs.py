@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 
-from ..db.models import LabDefinition, LabExecutionEvent, LabExecutionRecord
+from ..db.models import LabDefinition, LabExecutionEvent, LabExecutionJobRecord, LabExecutionRecord
 from ..db.session import ROOT, session
 from ..services.atlas_service import record
 from ..services.lab_jobs import enqueue_lab_job
@@ -56,6 +56,13 @@ def lab_runs(reviewer: str = Depends(authenticated_reviewer), db=Depends(session
             "events": [],
         })
         item["events"].append({"status": row.status, "at": row.created_at, "reason": row.reason})
+    active_lease_ids = set(db.scalars(
+        select(LabExecutionJobRecord.id).where(
+            LabExecutionJobRecord.tenant_id == tenant_id,
+            LabExecutionJobRecord.status == "running",
+            LabExecutionJobRecord.lease_expires_at > datetime.now(timezone.utc).timestamp(),
+        )
+    ))
     cutoff = datetime.now(timezone.utc) - timedelta(seconds=30)
     result = []
     for item in grouped.values():
@@ -64,7 +71,7 @@ def lab_runs(reviewer: str = Depends(authenticated_reviewer), db=Depends(session
         item["reason"] = latest["reason"]
         if latest["status"] == "running":
             started = datetime.fromisoformat(latest["at"])
-            if started < cutoff:
+            if started < cutoff and item["execution_id"] not in active_lease_ids:
                 item["status"] = "interrupted"
                 item["reason"] = "Worker stopped before recording a terminal event"
         item["events"].reverse()

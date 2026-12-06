@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 import httpx
-from sqlalchemy import func, select
+from sqlalchemy import select
 
 from ..db.models import (
     AgentRunJobRecord,
@@ -68,7 +68,7 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
     if not worker_url:
         health = {"status": "not_configured", "admission": "unknown", "active_executions": None,
                   "concurrency_limit": None, "capacity_scope": "unknown",
-                  "capacity_note": "Dedicated sandbox worker is not configured; the durable backend queue still bounds and serializes lab jobs."}
+                  "capacity_note": f"Dedicated sandbox worker is not configured; the durable backend queue allows up to {settings.lab_execution_concurrency_limit} active lease(s)."}
     elif not settings.lab_worker_token:
         health = {"status": "misconfigured", "admission": "unknown", "active_executions": None,
                   "concurrency_limit": 1, "capacity_scope": "single_worker_process",
@@ -94,7 +94,7 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
                       "active_executions": payload.get("active_executions"),
                       "concurrency_limit": payload.get("concurrency_limit"),
                       "capacity_scope": payload["capacity_scope"],
-                      "capacity_note": "Sandbox capacity applies to one worker process; the durable backend queue bounds and schedules admitted jobs."}
+                      "capacity_note": f"Sandbox capacity applies within one worker process; the durable backend queue allows up to {settings.lab_execution_concurrency_limit} active lease(s)."}
         except (httpx.HTTPError, ValueError, TypeError, AttributeError):
             health = {"status": "unavailable", "admission": "unknown", "active_executions": None,
                       "concurrency_limit": 1, "capacity_scope": "single_worker_process",
@@ -114,13 +114,24 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
             "reason": event.reason,
         })
     cutoff = now.timestamp() - 30
+    queue_jobs = list(db.scalars(
+        select(LabExecutionJobRecord)
+        .where(
+            LabExecutionJobRecord.tenant_id == tenant_id,
+            LabExecutionJobRecord.status.in_(["queued", "running"]),
+        )
+    ))
+    valid_running_leases = {
+        job.id for job in queue_jobs
+        if job.status == "running" and job.lease_expires_at is not None and job.lease_expires_at > now.timestamp()
+    }
     for item in attempts.values():
         if item["status"] == "running":
             try:
                 started = datetime.fromisoformat(item["updated_at"])
                 if started.tzinfo is None:
                     started = started.replace(tzinfo=timezone.utc)
-                if started.timestamp() < cutoff:
+                if started.timestamp() < cutoff and item["execution_id"] not in valid_running_leases:
                     item["status"] = "interrupted"
                     item["reason"] = "Worker stopped before recording a terminal event"
             except (TypeError, ValueError):
@@ -129,20 +140,13 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
     recent = sorted(attempts.values(), key=lambda item: item["updated_at"], reverse=True)
     attention = [item for item in recent if item["status"] in {"rejected", "failed", "timed_out", "interrupted", "unknown"}]
     statuses = ("queued", "running", "completed", "rejected", "failed", "timed_out", "interrupted", "unknown")
-    queued_count = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
-        LabExecutionJobRecord.tenant_id == tenant_id,
-        LabExecutionJobRecord.status == "queued",
-    )) or 0
-    running_count = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
-        LabExecutionJobRecord.tenant_id == tenant_id,
-        LabExecutionJobRecord.status == "running",
-    )) or 0
-    oldest_job = db.scalar(
-        select(LabExecutionJobRecord)
-        .where(LabExecutionJobRecord.tenant_id == tenant_id, LabExecutionJobRecord.status == "queued")
-        .order_by(LabExecutionJobRecord.created_at, LabExecutionJobRecord.id)
-        .limit(1)
+    queued_jobs = sorted(
+        (job for job in queue_jobs if job.status == "queued"),
+        key=lambda job: (job.created_at, job.id),
     )
+    queued_count = len(queued_jobs)
+    running_count = sum(job.status == "running" for job in queue_jobs)
+    oldest_job = queued_jobs[0] if queued_jobs else None
     oldest_queued = None
     oldest_queued_age = 0.0
     if oldest_job is not None:
@@ -168,6 +172,7 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
         "queue": {
             "queued": queued_count,
             "running": running_count,
+            "execution_limit": settings.lab_execution_concurrency_limit,
             "oldest_queued_age_seconds": round(oldest_queued_age, 3),
             "oldest_queued": oldest_queued,
             "dispatch_policy": "round_robin_tenant_fifo",

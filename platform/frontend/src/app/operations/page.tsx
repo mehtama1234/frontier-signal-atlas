@@ -46,6 +46,7 @@ type Summary = {
     queue: {
       queued: number;
       running: number;
+      execution_limit: number;
       oldest_queued_age_seconds: number;
       oldest_queued: {
         execution_id: string;
@@ -289,7 +290,7 @@ export default function Operations() {
             </div>
             <p className="muted" style={{ marginTop: "0.6rem" }}>{data.lab_worker.capacity_note}</p>
             {data.lab_worker.status === "not_configured" ? (
-              <p className="muted">No dedicated worker is configured. Jobs remain bounded by the durable backend queue; sandbox isolation and worker health depend on the deployment.</p>
+              <p className="muted">No dedicated worker is configured. The backend leases up to {data.lab_worker.queue.execution_limit} lab job(s) at once; sandbox isolation and worker health depend on the deployment.</p>
             ) : data.lab_worker.status !== "healthy" ? (
               <p className="error">The dedicated worker is not confirmed healthy. Lab runs may be rejected or fail until the local worker deployment is available.</p>
             ) : null}
@@ -307,7 +308,7 @@ export default function Operations() {
                 <div className="card" key={String(label)}><div className="muted">{label}</div><div className="big">{number(value as number)}</div></div>
               ))}
             </div>
-            <p className="muted">Dispatch · round robin across eligible tenants, oldest eligible job first within each tenant. Queue details below are private to your tenant.</p>
+            <p className="muted">Dispatch · round robin across eligible tenants, oldest eligible job first within each tenant. Leases renew during execution. Queue details below are private to your tenant.</p>
             {data.lab_worker.queue.oldest_queued ? (
               <p>Oldest queued · <Link href="/labs">{data.lab_worker.queue.oldest_queued.lab_id}</Link> · {age(data.lab_worker.queue.oldest_queued.age_seconds)} waiting · {data.lab_worker.queue.oldest_queued.attempts} prior attempts</p>
             ) : <p>No queued lab jobs for this tenant.</p>}

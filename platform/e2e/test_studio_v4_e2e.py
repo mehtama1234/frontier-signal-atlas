@@ -1229,7 +1229,7 @@ def test_lab_worker_operations(page: Page, token_state: dict[str, str]) -> None:
     page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
     section = page.get_by_role("region", name="Lab worker operations")
     section.get_by_text("Worker · not configured", exact=True).wait_for()
-    section.get_by_text("Jobs remain bounded by the durable backend queue", exact=False).wait_for()
+    section.get_by_text("The backend leases up to", exact=False).wait_for()
     section.get_by_text("No queued lab jobs for this tenant.", exact=True).wait_for()
     recovery_link = section.get_by_role("link", name="Inspect history and retry a lab")
     assert recovery_link.get_attribute("href") == "/labs"

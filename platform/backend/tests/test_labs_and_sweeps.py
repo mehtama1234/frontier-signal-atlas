@@ -1,9 +1,13 @@
+import asyncio
 import os
+import shutil
 import time
 
 import pytest
-from sqlalchemy import text
+from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
 
 @pytest.mark.parametrize(
@@ -222,7 +226,7 @@ def test_lab_queue_rejects_new_work_at_tenant_capacity(client):
 
 
 def test_lab_queue_does_not_claim_while_a_valid_global_lease_is_active(client):
-    from app.db.models import LabExecutionJobRecord, LabExecutionQueueStateRecord
+    from app.db.models import LabExecutionJobRecord
     from app.services import lab_jobs
     from app.services.reviewer_auth import atlas_principal_tenant
 
@@ -235,9 +239,13 @@ def test_lab_queue_does_not_claim_while_a_valid_global_lease_is_active(client):
             status="queued", attempts=0, available_at=now - 1,
             lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
         ))
-        state = db.get(LabExecutionQueueStateRecord, 1)
-        state.active_execution_id = "other-active-execution"
-        state.active_lease_expires_at = now + 30
+        db.add(LabExecutionJobRecord(
+            id="other-active-execution", lab_id=lab["id"],
+            tenant_id="other-active-tenant", created_by="other-operator",
+            created_at="2026-12-05T23:59:00+00:00", status="running", attempts=1,
+            available_at=now - 100, lease_expires_at=now + 30, lease_token="active-token",
+            updated_at=now - 1, last_error=None,
+        ))
         db.commit()
     assert lab_jobs.process_one_lab_job(client.sessions) is False
     with client.sessions() as db:
@@ -246,7 +254,7 @@ def test_lab_queue_does_not_claim_while_a_valid_global_lease_is_active(client):
 
 
 def test_lab_queue_rotates_tenants_and_keeps_fifo_within_each_tenant(client, monkeypatch):
-    from app.db.models import LabExecutionJobRecord, LabExecutionQueueStateRecord
+    from app.db.models import LabExecutionJobRecord
     from app.services import lab_jobs
 
     # Keep the lifespan recovery coroutine idle so the test controls each claim.
@@ -259,10 +267,6 @@ def test_lab_queue_rotates_tenants_and_keeps_fifo_within_each_tenant(client, mon
         ("fair-b-1", "tenant-b"), ("fair-b-2", "tenant-b"),
     ]
     with client.sessions() as db:
-        state = db.get(LabExecutionQueueStateRecord, 1)
-        state.active_execution_id = None
-        state.active_lease_expires_at = None
-        state.last_served_tenant_id = None
         for index, (job_id, tenant) in enumerate(jobs):
             db.add(LabExecutionJobRecord(
                 id=job_id, lab_id=lab["id"], tenant_id=tenant, created_by=f"{tenant}-operator",
@@ -279,6 +283,201 @@ def test_lab_queue_rotates_tenants_and_keeps_fifo_within_each_tenant(client, mon
         order.append(claim["id"])
         assert lab_jobs._finish(client.sessions, claim, status="completed")
     assert order == ["fair-a-1", "fair-b-1", "fair-a-2", "fair-b-2", "fair-a-3"]
+
+
+def test_lab_queue_claims_only_configured_parallel_capacity(client, monkeypatch):
+    from app.config import settings
+    from app.db.models import LabExecutionJobRecord
+    from app.services import lab_jobs
+
+    monkeypatch.setattr(settings, "lab_execution_concurrency_limit", 2)
+    monkeypatch.setattr(lab_jobs, "process_one_lab_job", lambda *_args: False)
+    lab = client.get("/api/v1/labs").json()[0]
+    now = time.time()
+    with client.sessions() as db:
+        for index in range(3):
+            db.add(LabExecutionJobRecord(
+                id=f"parallel-capacity-{index}", lab_id=lab["id"], tenant_id=f"parallel-tenant-{index}",
+                created_by=f"operator-{index}", created_at=f"2026-12-06T00:00:0{index}+00:00",
+                status="queued", attempts=0, available_at=now - 1,
+                lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+            ))
+        db.commit()
+    first = lab_jobs._claim_one(client.sessions)
+    second = lab_jobs._claim_one(client.sessions)
+    assert first is not None and second is not None
+    assert first["id"] != second["id"]
+    assert lab_jobs._claim_one(client.sessions) is None
+    with client.sessions() as db:
+        running_count = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
+            LabExecutionJobRecord.status == "running",
+            LabExecutionJobRecord.lease_expires_at > time.time(),
+        ))
+    assert running_count == 2
+
+
+def test_lab_execution_renews_lease_until_slow_worker_finishes(tmp_path, seeded_db, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    from app.config import settings
+    from app.db.models import LabDefinition, LabExecutionEvent, LabExecutionJobRecord
+    from app.services import lab_jobs
+
+    path = tmp_path / "lease-heartbeat.db"
+    shutil.copyfile(seeded_db, path)
+    engine = create_engine(f"sqlite:///{path}", connect_args={"check_same_thread": False})
+    maker = sessionmaker(engine, expire_on_commit=False)
+    monkeypatch.setattr(settings, "lab_execution_concurrency_limit", 1)
+    monkeypatch.setattr(lab_jobs, "LEASE_SECONDS", 1)
+    monkeypatch.setattr(lab_jobs, "LEASE_HEARTBEAT_SECONDS", 0.1)
+    entered = Event()
+    release = Event()
+
+    def slow_execute(_path):
+        entered.set()
+        assert release.wait(timeout=5)
+        return {"metrics": {"heartbeat": 1}}
+
+    monkeypatch.setattr(lab_jobs, "execute", slow_execute)
+    try:
+        with maker() as db:
+            lab = db.scalar(select(LabDefinition).where(LabDefinition.repo_id == "frontier-signal-atlas"))
+            now = time.time()
+            created = "2026-12-06T00:00:00+00:00"
+            db.add(LabExecutionJobRecord(
+                id="heartbeat-lab-job", lab_id=lab.id, tenant_id="heartbeat-tenant",
+                created_by="heartbeat-operator", created_at=created, status="queued", attempts=0,
+                available_at=now - 1, lease_expires_at=None, lease_token=None,
+                updated_at=now, last_error=None,
+            ))
+            db.add(LabExecutionEvent(
+                id="heartbeat-lab-queued", execution_id="heartbeat-lab-job", lab_id=lab.id,
+                tenant_id="heartbeat-tenant", created_by="heartbeat-operator",
+                created_at=created, status="queued", reason=None,
+            ))
+            db.commit()
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            execution = pool.submit(lab_jobs.process_one_lab_job, maker)
+            assert entered.wait(timeout=5)
+            time.sleep(1.25)
+            with maker() as db:
+                job = db.get(LabExecutionJobRecord, "heartbeat-lab-job")
+                assert job.lease_expires_at > time.time() + 0.5
+            assert lab_jobs._claim_one(maker) is None
+            release.set()
+            assert execution.result(timeout=5) is True
+        with maker() as db:
+            assert db.get(LabExecutionJobRecord, "heartbeat-lab-job").status == "completed"
+    finally:
+        release.set()
+        engine.dispose()
+
+
+def test_labs_history_keeps_a_renewed_stale_running_event_visible(client):
+    from datetime import datetime, timedelta, timezone
+    from app.db.models import LabExecutionEvent, LabExecutionJobRecord
+    from app.services.reviewer_auth import atlas_principal_tenant
+
+    lab = client.get("/api/v1/labs").json()[0]
+    tenant_id = atlas_principal_tenant("ci-reviewer")
+    started = datetime.now(timezone.utc) - timedelta(seconds=120)
+    with client.sessions() as db:
+        db.add(LabExecutionJobRecord(
+            id="heartbeat-visible-job", lab_id=lab["id"], tenant_id=tenant_id,
+            created_by="ci-reviewer", created_at=started.isoformat(), status="running",
+            attempts=1, available_at=started.timestamp(), lease_expires_at=time.time() + 30,
+            lease_token="live-heartbeat-token", updated_at=time.time(), last_error=None,
+        ))
+        db.add(LabExecutionEvent(
+            id="heartbeat-visible-event", execution_id="heartbeat-visible-job", lab_id=lab["id"],
+            tenant_id=tenant_id, created_by="ci-reviewer", created_at=started.isoformat(),
+            status="running", reason=None,
+        ))
+        db.commit()
+    history = client.get("/api/v1/labs/runs").json()
+    attempt = next(item for item in history if item["execution_id"] == "heartbeat-visible-job")
+    assert attempt["status"] == "running"
+
+
+def test_lab_recovery_worker_runs_configured_consumers_concurrently(tmp_path, seeded_db, monkeypatch):
+    from threading import Event, Lock
+    from app.config import settings
+    from app.db.models import LabDefinition, LabExecutionEvent, LabExecutionJobRecord
+    from app.services import lab_jobs
+
+    path = tmp_path / "multi-slot-worker.db"
+    shutil.copyfile(seeded_db, path)
+    engine = create_engine(f"sqlite:///{path}", connect_args={"check_same_thread": False})
+    maker = sessionmaker(engine, expire_on_commit=False)
+    monkeypatch.setattr(settings, "lab_execution_concurrency_limit", 2)
+    both_started = Event()
+    release = Event()
+    counter_lock = Lock()
+    current = 0
+    maximum = 0
+
+    def concurrent_execute(_path):
+        nonlocal current, maximum
+        with counter_lock:
+            current += 1
+            maximum = max(maximum, current)
+            if current == 2:
+                both_started.set()
+        assert release.wait(timeout=5)
+        with counter_lock:
+            current -= 1
+        return {"metrics": {"parallel": 1}}
+
+    monkeypatch.setattr(lab_jobs, "execute", concurrent_execute)
+    try:
+        with maker() as db:
+            lab = db.scalar(select(LabDefinition).where(LabDefinition.repo_id == "frontier-signal-atlas"))
+            now = time.time()
+            for index in range(3):
+                job_id = f"multi-slot-job-{index}"
+                tenant = f"multi-slot-tenant-{index}"
+                created = f"2026-12-06T00:00:0{index}+00:00"
+                db.add(LabExecutionJobRecord(
+                    id=job_id, lab_id=lab.id, tenant_id=tenant, created_by="multi-slot-test",
+                    created_at=created, status="queued", attempts=0, available_at=now - 1,
+                    lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+                ))
+                db.add(LabExecutionEvent(
+                    id=f"{job_id}-queued", execution_id=job_id, lab_id=lab.id,
+                    tenant_id=tenant, created_by="multi-slot-test", created_at=created,
+                    status="queued", reason=None,
+                ))
+            db.commit()
+
+        async def run_workers():
+            worker = asyncio.create_task(lab_jobs.lab_recovery_worker(maker))
+            try:
+                assert await asyncio.to_thread(both_started.wait, 5)
+                assert lab_jobs._claim_one(maker) is None
+                release.set()
+                deadline = time.monotonic() + 5
+                while time.monotonic() < deadline:
+                    with maker() as db:
+                        completed = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
+                            LabExecutionJobRecord.id.in_([f"multi-slot-job-{index}" for index in range(3)]),
+                            LabExecutionJobRecord.status == "completed",
+                        ))
+                    if completed == 3:
+                        return
+                    await asyncio.sleep(0.05)
+                raise AssertionError("configured lab consumers did not drain the three-job fixture")
+            finally:
+                release.set()
+                worker.cancel()
+                with pytest.raises(asyncio.CancelledError):
+                    await worker
+
+        asyncio.run(run_workers())
+        assert maximum == 2
+    finally:
+        release.set()
+        engine.dispose()
 
 
 def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeypatch):

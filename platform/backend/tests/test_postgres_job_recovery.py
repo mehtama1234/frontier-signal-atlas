@@ -178,7 +178,6 @@ def test_postgres_lab_queue_serializes_workers_fences_stale_finish_and_recovers_
         assert completed.status == "completed"
         assert completed.attempts == 1
         assert completed.lease_token is None
-        assert db.get(LabExecutionQueueStateRecord, 1).active_execution_id is None
 
     # Simulate a process death by persisting an expired running lease. The
     # recovery worker must claim attempt two and add a new append-only event.
@@ -194,9 +193,6 @@ def test_postgres_lab_queue_serializes_workers_fences_stale_finish_and_recovers_
             id=str(uuid4()), execution_id=recovered_id, lab_id=lab.id, tenant_id=tenant,
             created_by="pg-test-operator", created_at=created, status="running", reason=None,
         ))
-        state = db.get(LabExecutionQueueStateRecord, 1)
-        state.active_execution_id = recovered_id
-        state.active_lease_expires_at = now - 1
         db.commit()
 
     monkeypatch.setattr(lab_jobs, "execute", lambda _path: {
@@ -269,6 +265,52 @@ def test_postgres_lab_queue_admission_serializes_tenant_capacity():
     assert count == MAX_QUEUE_PER_TENANT
 
 
+def test_postgres_lab_queue_respects_configured_multi_slot_capacity(monkeypatch):
+    """The singleton scheduler lock bounds concurrent leases across workers."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from uuid import uuid4
+    from app.db.migrations import upgrade_database
+    from app.services import lab_jobs
+
+    monkeypatch.setattr(settings, "lab_execution_concurrency_limit", 2)
+    upgrade_database(main.engine)
+    lab = _ensure_lab(main.Session)
+    suffix = uuid4().hex
+    now = time.time()
+    with main.Session() as db:
+        db.execute(delete(LabExecutionJobRecord))
+        state = db.get(LabExecutionQueueStateRecord, 1)
+        state.last_served_tenant_id = None
+        for index in range(3):
+            job_id = f"pg-slot-{suffix}-{index}"
+            tenant = f"pg-slot-tenant-{index}"
+            created = f"2026-12-06T00:00:0{index}+00:00"
+            db.add(LabExecutionJobRecord(
+                id=job_id, lab_id=lab.id, tenant_id=tenant, created_by="pg-slot-test",
+                created_at=created, status="queued", attempts=0, available_at=now - 1,
+                lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+            ))
+            db.add(LabExecutionEvent(
+                id=str(uuid4()), execution_id=job_id, lab_id=lab.id, tenant_id=tenant,
+                created_by="pg-slot-test", created_at=created, status="queued", reason=None,
+            ))
+        db.commit()
+
+    first = lab_jobs._claim_one(main.Session)
+    second = lab_jobs._claim_one(main.Session)
+    assert first is not None and second is not None
+    assert first["id"] != second["id"]
+    assert lab_jobs._claim_one(main.Session) is None
+    with main.Session() as db:
+        active = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
+            LabExecutionJobRecord.status == "running",
+            LabExecutionJobRecord.lease_expires_at > time.time(),
+        ))
+    assert active == 2
+
+
 def test_postgres_lab_queue_dispatch_rotates_tenants_and_preserves_fifo():
     """The persistent tenant cursor rotates eligible tenants across claims."""
     if not main.engine.url.drivername.startswith("postgresql"):
@@ -289,8 +331,6 @@ def test_postgres_lab_queue_dispatch_rotates_tenants_and_preserves_fifo():
     with main.Session() as db:
         db.execute(delete(LabExecutionJobRecord))
         state = db.get(LabExecutionQueueStateRecord, 1)
-        state.active_execution_id = None
-        state.active_lease_expires_at = None
         state.last_served_tenant_id = None
         for index, (job_id, tenant) in enumerate(jobs):
             created = f"2026-12-06T00:00:{index:02d}+00:00"

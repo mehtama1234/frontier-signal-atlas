@@ -21,12 +21,14 @@ from ..db.models import (
 )
 from ..db.session import ROOT
 from .lab_runner import execute
+from ..config import settings
 
 logger = logging.getLogger("signal_desk.lab_jobs")
 MAX_QUEUE_PER_TENANT = 8
 MAX_QUEUE_GLOBAL = 64
 MAX_ATTEMPTS = 3
 LEASE_SECONDS = 20
+LEASE_HEARTBEAT_SECONDS = 5
 POLL_SECONDS = 0.5
 _sqlite_claim_lock = threading.Lock()
 _sqlite_admission_lock = threading.Lock()
@@ -99,7 +101,11 @@ def _claim_one(session_factory):
         )
         if queue_state is None:
             raise RuntimeError("Lab queue state is missing")
-        if queue_state.active_execution_id and (queue_state.active_lease_expires_at or 0) > now:
+        active_leases = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
+            LabExecutionJobRecord.status == "running",
+            LabExecutionJobRecord.lease_expires_at > now,
+        )) or 0
+        if active_leases >= settings.lab_execution_concurrency_limit:
             return None
         eligible = or_(
             and_(LabExecutionJobRecord.status == "queued", LabExecutionJobRecord.available_at <= now),
@@ -131,8 +137,6 @@ def _claim_one(session_factory):
             job.lease_token = None
             job.updated_at = now
             job.last_error = "Worker lease expired after the maximum recovery attempts"
-            queue_state.active_execution_id = None
-            queue_state.active_lease_expires_at = None
             queue_state.updated_at = now
             append_event(db, job, "failed", job.last_error)
             db.commit()
@@ -144,8 +148,6 @@ def _claim_one(session_factory):
         job.lease_token = token
         job.lease_expires_at = now + LEASE_SECONDS
         job.updated_at = now
-        queue_state.active_execution_id = job.id
-        queue_state.active_lease_expires_at = job.lease_expires_at
         queue_state.last_served_tenant_id = job.tenant_id
         queue_state.updated_at = now
         append_event(db, job, "running", "Recovered an expired worker lease" if reclaimed else None)
@@ -155,17 +157,51 @@ def _claim_one(session_factory):
         return payload
 
 
+def _renew_claim(session_factory, claim: dict) -> bool:
+    """Extend only a still-valid lease owned by this fencing token."""
+    now = time.time()
+    with session_factory() as db:
+        db.scalar(
+            select(LabExecutionQueueStateRecord)
+            .where(LabExecutionQueueStateRecord.id == 1)
+            .with_for_update()
+        )
+        job = db.scalar(
+            select(LabExecutionJobRecord)
+            .where(LabExecutionJobRecord.id == claim["id"])
+            .with_for_update()
+        )
+        if (
+            job is None or job.status != "running" or job.lease_token != claim["lease_token"]
+            or job.lease_expires_at is None or job.lease_expires_at <= now
+        ):
+            return False
+        job.lease_expires_at = now + LEASE_SECONDS
+        job.updated_at = now
+        db.commit()
+        return True
+
+
+def _lease_heartbeat(session_factory, claim: dict, stop: threading.Event) -> None:
+    while not stop.wait(LEASE_HEARTBEAT_SECONDS):
+        try:
+            if not _renew_claim(session_factory, claim):
+                return
+        except Exception:
+            logger.exception("Lab execution lease renewal failed", extra={"execution_id": claim["id"]})
+
+
 def _finish(session_factory, claim: dict, *, status: str, result=None, reason=None, retry_after: float | None = None) -> bool:
     now = time.time()
     with session_factory() as db:
+        db.scalar(
+            select(LabExecutionQueueStateRecord)
+            .where(LabExecutionQueueStateRecord.id == 1)
+            .with_for_update()
+        )
         job = db.get(LabExecutionJobRecord, claim["id"])
         if job is None or job.status != "running" or job.lease_token != claim["lease_token"]:
             return False
-        queue_state = db.get(LabExecutionQueueStateRecord, 1)
-        if queue_state and queue_state.active_execution_id == job.id:
-            queue_state.active_execution_id = None
-            queue_state.active_lease_expires_at = None
-            queue_state.updated_at = now
         if retry_after is not None and job.attempts < MAX_ATTEMPTS:
             job.status = "queued"
             job.available_at = now + max(0.5, min(30.0, retry_after))
@@ -205,6 +241,12 @@ def process_one_lab_job(session_factory) -> bool:
         return False
     if claim.get("exhausted"):
         return True
+    heartbeat_stop = threading.Event()
+    heartbeat = threading.Thread(
+        target=_lease_heartbeat, args=(session_factory, claim, heartbeat_stop),
+        name=f"lab-lease-{claim['id'][:8]}", daemon=True,
+    )
+    heartbeat.start()
     try:
         with session_factory() as db:
             lab = db.get(LabDefinition, claim["lab_id"])
@@ -228,11 +270,14 @@ def process_one_lab_job(session_factory) -> bool:
     except Exception:
         logger.exception("Lab execution job failed", extra={"execution_id": claim["id"]})
         _finish(session_factory, claim, status="failed", reason="Lab worker execution failed")
+    finally:
+        heartbeat_stop.set()
+        heartbeat.join(timeout=max(1.0, LEASE_HEARTBEAT_SECONDS + 1.0))
     return True
 
 
-async def lab_recovery_worker(session_factory) -> None:
-    """Poll the durable queue and recover jobs with expired leases after restart."""
+async def _lab_recovery_loop(session_factory) -> None:
+    """One bounded queue consumer; database leases coordinate across processes."""
     while True:
         try:
             processed = await asyncio.to_thread(process_one_lab_job, session_factory)
@@ -243,3 +288,18 @@ async def lab_recovery_worker(session_factory) -> None:
         except Exception:
             logger.exception("Lab execution queue iteration failed")
         await asyncio.sleep(POLL_SECONDS)
+
+
+async def lab_recovery_worker(session_factory) -> None:
+    """Run the configured number of queue consumers and recover expired leases."""
+    consumers = [
+        asyncio.create_task(_lab_recovery_loop(session_factory), name=f"lab-queue-{index + 1}")
+        for index in range(settings.lab_execution_concurrency_limit)
+    ]
+    try:
+        await asyncio.gather(*consumers)
+    except asyncio.CancelledError:
+        for consumer in consumers:
+            consumer.cancel()
+        await asyncio.gather(*consumers, return_exceptions=True)
+        raise

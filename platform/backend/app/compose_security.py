@@ -10,7 +10,7 @@ EXPECTED_SERVICE_RESOURCES = {
     "redis": {"cpus": 0.25, "memory_bytes": 128 * 1024 * 1024},
     "backend": {"cpus": 1.5, "memory_bytes": 1536 * 1024 * 1024},
     "frontend": {"cpus": 1.0, "memory_bytes": 768 * 1024 * 1024},
-    "lab-worker": {"cpus": 0.5, "memory_bytes": 768 * 1024 * 1024},
+    "lab-worker": {"cpus": 1.0, "memory_bytes": 1536 * 1024 * 1024},
 }
 
 

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import hmac
-from threading import Lock
+from threading import BoundedSemaphore, Lock
 from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException
@@ -12,7 +12,10 @@ from .config import settings
 from .services.lab_runner import execute
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-_execution_lock = Lock()
+_execution_limit = settings.lab_execution_concurrency_limit
+_execution_slots = BoundedSemaphore(_execution_limit)
+_active_lock = Lock()
+_active_executions = 0
 
 
 class LabRequest(BaseModel):
@@ -22,12 +25,13 @@ class LabRequest(BaseModel):
 
 @app.get("/internal/health")
 def health():
-    active = int(_execution_lock.locked())
+    with _active_lock:
+        active = _active_executions
     return {
         "status": "ok",
-        "admission": "busy" if active else "available",
+        "admission": "busy" if active >= _execution_limit else "available",
         "active_executions": active,
-        "concurrency_limit": 1,
+        "concurrency_limit": _execution_limit,
         "capacity_scope": "single_worker_process",
     }
 
@@ -51,9 +55,14 @@ def run_lab(request: LabRequest, authorization: str | None = Header(default=None
         or not source.is_file()
     ):
         raise HTTPException(404, "Lab source is outside the worker allowlist")
-    if not _execution_lock.acquire(blocking=False):
+    if not _execution_slots.acquire(blocking=False):
         raise HTTPException(429, "Lab worker is at its local execution limit", headers={"Retry-After": "1"})
+    global _active_executions
+    with _active_lock:
+        _active_executions += 1
     try:
         return execute(source, max_wall_time_s=request.max_wall_time_s)
     finally:
-        _execution_lock.release()
+        with _active_lock:
+            _active_executions -= 1
+        _execution_slots.release()

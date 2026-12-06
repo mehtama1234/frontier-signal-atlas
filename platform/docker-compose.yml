@@ -50,6 +50,7 @@ services:
       GITHUB_WEBHOOK_REPOSITORY: ${GITHUB_WEBHOOK_REPOSITORY:-mehtama1234/frontier-signal-atlas}
       LAB_WORKER_URL: http://lab-worker:8001
       LAB_WORKER_TOKEN: ${LAB_WORKER_TOKEN:-}
+      LAB_EXECUTION_CONCURRENCY_LIMIT: ${LAB_EXECUTION_CONCURRENCY_LIMIT:-1}
       OPENAI_COMPAT_BASE_URL: ${OPENAI_COMPAT_BASE_URL:-https://api.openai.com/v1}
       OPENAI_COMPAT_API_KEY: ${OPENAI_COMPAT_API_KEY:-}
       LLAMACPP_URL: ${LLAMACPP_URL:-http://127.0.0.1:8080}
@@ -85,11 +86,12 @@ services:
     build:
       context: ./backend
     command: ["uvicorn", "app.lab_worker:app", "--host", "0.0.0.0", "--port", "8001"]
-    cpus: 0.5
-    mem_limit: 768m
-    memswap_limit: 768m
+    cpus: 1.0
+    mem_limit: 1536m
+    memswap_limit: 1536m
     environment:
       LAB_WORKER_TOKEN: ${LAB_WORKER_TOKEN:-}
+      LAB_EXECUTION_CONCURRENCY_LIMIT: ${LAB_EXECUTION_CONCURRENCY_LIMIT:-1}
       REPOS_ROOT: /repos
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONUNBUFFERED: "1"

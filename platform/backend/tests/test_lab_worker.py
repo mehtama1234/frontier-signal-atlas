@@ -1,10 +1,11 @@
 import httpx
 import pytest
+from threading import BoundedSemaphore, Event, Lock
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 from app.config import settings
-from app.lab_worker import _execution_lock, app
+from app.lab_worker import _execution_slots, app
 
 
 def test_worker_rejects_an_invalid_shared_credential(tmp_path, monkeypatch):
@@ -68,7 +69,7 @@ def test_worker_rejects_excess_concurrent_labs_with_retry_hint(tmp_path, monkeyp
     monkeypatch.setattr(settings, "repos_root", tmp_path)
     monkeypatch.setattr(settings, "lab_worker_token", "worker-secret-for-test")
     monkeypatch.setattr("app.lab_worker.execute", lambda *args, **kwargs: pytest.fail("busy worker spawned a lab"))
-    assert _execution_lock.acquire(blocking=False)
+    assert _execution_slots.acquire(blocking=False)
     try:
         response = TestClient(app).post(
             "/internal/run",
@@ -76,7 +77,7 @@ def test_worker_rejects_excess_concurrent_labs_with_retry_hint(tmp_path, monkeyp
             headers={"Authorization": "Bearer worker-secret-for-test"},
         )
     finally:
-        _execution_lock.release()
+        _execution_slots.release()
     assert response.status_code == 429
     assert response.headers["retry-after"] == "1"
 
@@ -97,8 +98,57 @@ def test_worker_releases_capacity_when_execution_raises(tmp_path, monkeypatch):
         headers={"Authorization": "Bearer worker-secret-for-test"},
     )
     assert response.status_code == 500
-    assert _execution_lock.acquire(blocking=False)
-    _execution_lock.release()
+    assert _execution_slots.acquire(blocking=False)
+    _execution_slots.release()
+
+
+def test_worker_admits_configured_bounded_parallelism_and_reports_active_count(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from app import lab_worker
+
+    source = tmp_path / "repo" / "labs" / "fixture.py"
+    source.parent.mkdir(parents=True)
+    source.write_text("def simulate(): return {'metrics': {}}\n")
+    monkeypatch.setattr(settings, "repos_root", tmp_path)
+    monkeypatch.setattr(settings, "lab_worker_token", "worker-secret-for-test")
+    monkeypatch.setattr(lab_worker, "_execution_limit", 2)
+    monkeypatch.setattr(lab_worker, "_execution_slots", BoundedSemaphore(2))
+    monkeypatch.setattr(lab_worker, "_active_executions", 0)
+    both_entered = Event()
+    release = Event()
+    entered_lock = Lock()
+    entered_count = 0
+
+    def slow_execute(*_args, **_kwargs):
+        nonlocal entered_count
+        with entered_lock:
+            entered_count += 1
+            if entered_count == 2:
+                both_entered.set()
+        assert release.wait(timeout=5)
+        return {"metrics": {"fixture": 1}}
+
+    monkeypatch.setattr(lab_worker, "execute", slow_execute)
+
+    def run_once():
+        return TestClient(app).post(
+            "/internal/run", json={"source_path": str(source)},
+            headers={"Authorization": "Bearer worker-secret-for-test"},
+        )
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(run_once)
+        second = pool.submit(run_once)
+        assert both_entered.wait(timeout=5)
+        status = TestClient(app).get("/internal/health").json()
+        assert status["active_executions"] == 2
+        assert status["concurrency_limit"] == 2
+        assert status["admission"] == "busy"
+        third = run_once()
+        assert third.status_code == 429
+        release.set()
+        assert first.result(timeout=5).status_code == 200
+        assert second.result(timeout=5).status_code == 200
 
 
 def test_backend_preserves_worker_capacity_retry_hint(tmp_path, monkeypatch):
