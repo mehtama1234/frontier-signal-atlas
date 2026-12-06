@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -104,8 +105,25 @@ def verify(api_url: str, env_file: Path, credentials_file: Path) -> None:
     lab = labs[0]
     lab_url = f"{api_url.rstrip('/')}/labs/{lab['repo_id']}/{lab['lab_id']}/run"
     status, result = request_json(lab_url, admin_token, method="POST", payload={})
-    if status != 200 or not isinstance(result, dict) or result.get("evidence_class") != "deterministic_local_lab_simulation":
-        raise RuntimeError("the running API did not complete the isolated local lab smoke")
+    if status != 202 or not isinstance(result, dict) or result.get("status") != "queued" or not result.get("execution_id"):
+        raise RuntimeError("the running API did not durably queue the isolated local lab smoke")
+    execution_id = result["execution_id"]
+    runs_url = f"{api_url.rstrip('/')}/labs/runs"
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        status, runs = request_json(runs_url, admin_token)
+        if status != 200 or not isinstance(runs, list):
+            raise RuntimeError("tenant-scoped lab history was unavailable after smoke admission")
+        run = next((item for item in runs if item.get("execution_id") == execution_id), None)
+        if run is not None and run.get("status") == "completed":
+            evidence = (run.get("result") or {}).get("evidence_class")
+            if evidence == "deterministic_local_lab_simulation":
+                return
+            raise RuntimeError("the queued lab smoke completed without its deterministic result evidence")
+        if run is not None and run.get("status") in {"failed", "timed_out", "interrupted"}:
+            raise RuntimeError("the queued isolated local lab smoke did not complete successfully")
+        time.sleep(0.5)
+    raise RuntimeError("the queued isolated local lab smoke did not finish within 30 seconds")
 
 
 def main() -> int:
@@ -118,7 +136,7 @@ def main() -> int:
         verify(args.api_url, args.env_file, args.credentials_file)
     except (OSError, ValueError, RuntimeError, json.JSONDecodeError, urllib.error.URLError) as exc:
         parser.error(str(exc))
-    print("Both local principals authenticated; invalid credentials were rejected; an allowlisted lab ran in the isolated worker.")
+    print("Both local principals authenticated; invalid credentials were rejected; an allowlisted queued lab completed in the isolated worker.")
     return 0
 
 
