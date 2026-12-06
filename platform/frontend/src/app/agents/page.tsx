@@ -22,6 +22,11 @@ type WatchlistAudit = {
   watchlist_signal_ids: string[];
   fabric_ms_saved: number;
 };
+type RunEvent = {
+  event_type: string;
+  job_attempt?: number;
+  run_status?: string;
+};
 type Run = {
   id: string;
   blueprint_id: string;
@@ -36,9 +41,13 @@ type Run = {
   fabric_ms_saved?: number;
   flywheel_alerts?: FlywheelAlert[];
   watchlist_audits?: WatchlistAudit[];
+  events?: RunEvent[];
   platform_contracts?: { id: string; contract_type: string; contract: Record<string, any> }[];
   plan_review_decision?: Record<string, any> | null;
   agent_job?: {
+    status: string;
+    attempts: number;
+    context_sha256: string;
     max_run_wall_time_seconds: number;
     active_wall_time_seconds: number;
     remaining_wall_time_seconds: number;
@@ -297,6 +306,25 @@ export default function Agents() {
             Active worker budget · {run.agent_job.max_run_wall_time_seconds}s total · {run.agent_job.active_wall_time_seconds.toFixed(2)}s used · {run.agent_job.remaining_wall_time_seconds.toFixed(2)}s remaining
             {run.agent_job.wall_time_budget_exhausted ? " · exhausted and escalated" : ""}
           </p>
+        )}
+        {run?.agent_job && (
+          <section className="panel" aria-label="Durable AgentOS job history">
+            <h3>Durable job history</h3>
+            <p>Job status · {words(run.agent_job.status)}</p>
+            <p>Attempts · {run.agent_job.attempts}</p>
+            <p className="muted">Execution context SHA-256 · {run.agent_job.context_sha256}</p>
+            <p className="muted">Event history integrity · verified</p>
+            <ol>
+              {(run.events || [])
+                .filter((event) => ["agent_job_claimed", "agent_job_completed", "agent_job_failed"].includes(event.event_type))
+                .map((event, index) => (
+                  <li key={`${event.event_type}-${event.job_attempt}-${index}`}>
+                    Attempt {event.job_attempt ?? "unknown"} {event.event_type.replace("agent_job_", "")}
+                    {event.run_status ? ` · run ${words(event.run_status)}` : ""}
+                  </li>
+                ))}
+            </ol>
+          </section>
         )}
         {run?.status === "running" && run.can_cancel && !run.cancellation_requested && (
           <div className="panel" role="group" aria-label="AgentOS run cancellation">

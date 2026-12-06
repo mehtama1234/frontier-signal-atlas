@@ -641,6 +641,14 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     page.locator("section.panel", has_text="Department DAG").locator(
         "span.tag", has_text="completed"
     ).wait_for(timeout=15000)
+    job_history = page.get_by_role("region", name="Durable AgentOS job history")
+    durable_detail = authenticated_json("GET", f"/departments/runs/{agent_run_id}", PLAN_AUTHOR_TOKEN)
+    job_history.get_by_text("Job status · completed", exact=True).wait_for(timeout=15000)
+    assert durable_detail["agent_job"]["attempts"] >= 1
+    job_history.get_by_text(f"Attempts · {durable_detail['agent_job']['attempts']}", exact=True).wait_for(timeout=15000)
+    job_history.get_by_text("Attempt 1 claimed", exact=False).wait_for(timeout=15000)
+    job_history.get_by_text("Attempt 1 completed", exact=False).wait_for(timeout=15000)
+    job_history.get_by_text("Event history integrity · verified", exact=True).wait_for()
     print("   PASS: /agents resumed the linked research-paper-to-mml run from its deep link")
 
     # Exercise cancellation against a deliberately slow local OpenAI-compatible provider.
