@@ -58,7 +58,7 @@ north-star-e2e:
 		$(PYTHON) -m pytest -q "$(BACKEND_DIR)/tests/test_north_star_end_to_end.py"
 
 validate:
-	$(PYTHON) -c 'import yaml; yaml.safe_load(open("$(ROOT)/.github/workflows/studio.yml")); compose = yaml.safe_load(open("$(CURDIR)/docker-compose.yml")); required = {"ATLAS_ACCESS_POLICY_JSON", "REVIEWER_TOKENS_JSON", "AGENTOS_OPERATOR_TOKEN", "AGENTOS_GLOBAL_CONCURRENCY_LIMIT", "FABRIC_AGENT_BUDGET_HMAC_SECRET", "GITHUB_WEBHOOK_SECRET", "GITHUB_WEBHOOK_REPOSITORY", "OPENAI_COMPAT_BASE_URL", "OPENAI_COMPAT_API_KEY", "LLAMACPP_URL"}; exposed = set(compose["services"]["backend"]["environment"]); missing = sorted(required - exposed); assert not missing, f"backend runtime settings are not forwarded by Compose: {missing}"; print("workflow and Compose YAML valid; backend runtime settings are forwarded")'
+	$(PYTHON) -c 'import yaml; yaml.safe_load(open("$(ROOT)/.github/workflows/studio.yml")); compose = yaml.safe_load(open("$(CURDIR)/docker-compose.yml")); required = {"ATLAS_ACCESS_POLICY_JSON", "REVIEWER_TOKENS_JSON", "AGENTOS_OPERATOR_TOKEN", "AGENTOS_GLOBAL_CONCURRENCY_LIMIT", "AGENTOS_TENANT_CONCURRENCY_LIMIT", "FABRIC_AGENT_BUDGET_HMAC_SECRET", "GITHUB_WEBHOOK_SECRET", "GITHUB_WEBHOOK_REPOSITORY", "OPENAI_COMPAT_BASE_URL", "OPENAI_COMPAT_API_KEY", "LLAMACPP_URL"}; exposed = set(compose["services"]["backend"]["environment"]); missing = sorted(required - exposed); assert not missing, f"backend runtime settings are not forwarded by Compose: {missing}"; print("workflow and Compose YAML valid; backend runtime settings are forwarded")'
 
 clean:
 	rm -rf "$(FRONTEND_DIR)/.next" "$(BACKEND_DIR)/.pytest_cache" "$(CURDIR)/.pytest_cache"

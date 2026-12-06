@@ -6,7 +6,7 @@ The Docker Compose deployment starts PostgreSQL, FastAPI, and the Studio fronten
 
 ## Shipped
 
-- Compose now forwards Atlas access policy, legacy reviewer tokens, AgentOS cancellation token and global concurrency limit, Fabric budget-signing secret, GitHub webhook secret/repository, and optional OpenAI-compatible/llama.cpp settings.
+- Compose now forwards Atlas access policy, legacy reviewer tokens, AgentOS cancellation token and global/optional tenant concurrency limits, Fabric budget-signing secret, GitHub webhook secret/repository, and optional OpenAI-compatible/llama.cpp settings.
 - Secret values remain supplied by the deployment environment or Compose `.env`; no credential value is committed. `.env` files are now ignored by Git.
 - Empty optional secrets retain fail-closed behavior. Local deterministic workflows do not require a provider API key.
 - `make -C platform validate` parses the workflow and Compose YAML and asserts the backend runtime settings remain exposed. PyYAML is declared as an install dependency so a clean CI checkout can run this gate; the Studio hosted workflow now runs it. Compose's own normalized configuration check also passes.
