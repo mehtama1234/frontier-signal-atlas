@@ -1,13 +1,13 @@
 """Enforce AgentOS run event immutability in the database.
 
-Revision ID: 0037_agent_run_event_db_immutability
+Revision ID: 0037_agent_event_immutable
 Revises: 0036_agent_run_event_ledger
 """
 from typing import Sequence, Union
 
 from alembic import op
 
-revision: str = "0037_agent_run_event_db_immutability"
+revision: str = "0037_agent_event_immutable"
 down_revision: Union[str, None] = "0036_agent_run_event_ledger"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None

@@ -2,6 +2,7 @@ import asyncio
 import hashlib
 import hmac
 import json
+import logging
 import math
 import time
 from datetime import datetime, timezone
@@ -66,12 +67,14 @@ from .decisions import DecisionRun
 
 router = APIRouter(prefix="/departments")
 MAX_EXTERNAL_SOURCE_BYTES = 16 * 1024
+logger = logging.getLogger(__name__)
 
 
 def _verified_run_events(db, run: DepartmentRun) -> list[dict]:
     try:
         return verified_agent_run_events(db, run)
     except ValueError as exc:
+        logger.error("AgentOS event history verification failed for run %s: %s", run.id, exc)
         raise HTTPException(409, "AgentOS run event history failed integrity verification") from exc
 
 

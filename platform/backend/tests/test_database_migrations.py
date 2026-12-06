@@ -7,7 +7,7 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import sessionmaker
 
 from app.db.migrations import MIGRATED_TABLES, NEW_TABLES, _config, stamp_existing_baseline, upgrade_database
-from app.db.models import AgentJobCoordinatorRecord, AgentRunEventRecord, AgentRunJobRecord, AgentSchedulerStateRecord, AgentTenantJobCoordinatorRecord, Base, DepartmentRun
+from app.db.models import AgentJobCoordinatorRecord, AgentRunEventRecord, AgentRunJobRecord, AgentSchedulerStateRecord, AgentTenantJobCoordinatorRecord, Base, DepartmentRun, verified_agent_run_events
 from app.services.agent_jobs import ensure_agent_job_coordinator_slots
 
 
@@ -116,6 +116,38 @@ def test_agent_run_event_migration_backfills_legacy_timeline_in_order(tmp_path):
             assert [json.loads(row.event_json) if isinstance(row.event_json, str) else row.event_json for row in rows] == [
                 {"event_type": "queued"}, {"event_type": "completed"}
             ]
+    finally:
+        engine.dispose()
+
+
+def test_stale_compatibility_timeline_is_repaired_from_verified_event_ledger(tmp_path):
+    engine = _engine(tmp_path / "stale-agent-run-ledger.db")
+    upgrade_database(engine)
+    Session = sessionmaker(bind=engine)
+    try:
+        with Session.begin() as db:
+            db.add(DepartmentRun(id="stale-ledger-run", tenant_id="tenant-ledger", created_by="operator",
+                                 name="ledger", blueprint_id="demo", status="queued",
+                                 events=[{"event_type": "created"}]))
+        with Session.begin() as db:
+            run = db.get(DepartmentRun, "stale-ledger-run")
+            run.events = [*run.events, {"event_type": "recorded"}]
+        with engine.begin() as connection:
+            connection.execute(text("UPDATE department_runs SET events='[{\"event_type\":\"created\"}]' WHERE id='stale-ledger-run'"))
+        with Session.begin() as db:
+            run = db.get(DepartmentRun, "stale-ledger-run")
+            assert verified_agent_run_events(db, run) == [
+                {"event_type": "created"}, {"event_type": "recorded"}
+            ]
+            run.events = [*run.events, {"event_type": "new_append"}]
+        with Session() as db:
+            run = db.get(DepartmentRun, "stale-ledger-run")
+            expected = [
+                {"event_type": "created"}, {"event_type": "recorded"}, {"event_type": "new_append"}
+            ]
+            assert verified_agent_run_events(db, run) == expected
+            rows = db.query(AgentRunEventRecord).filter_by(run_id=run.id).order_by(AgentRunEventRecord.sequence).all()
+            assert [row.event_json for row in rows] == expected
     finally:
         engine.dispose()
 

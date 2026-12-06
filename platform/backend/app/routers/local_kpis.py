@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import math
 import time
 from datetime import datetime, timezone
@@ -28,6 +29,7 @@ from ..schemas.agents import LocalKpiMeasurementAuthorizationInput
 from .agents import AgentPlanReviewDecisionRecord
 
 router = APIRouter(prefix="/operations/local-kpis")
+logger = logging.getLogger(__name__)
 
 LOCAL_KPI_INTERPRETATION_POLICY_V1 = {
     "policy_id": "local-fabric-plan-latency-interpretation",
@@ -2142,6 +2144,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
     try:
         events_by_run = {candidate.id: verified_agent_run_events(db, candidate) for candidate in runs}
     except ValueError as exc:
+        logger.error("AgentOS event history verification failed while listing local KPIs: %s", exc)
         raise HTTPException(409, "AgentOS run event history failed integrity verification") from exc
     for proposal in followup_proposals:
         run = next((candidate for candidate in runs if any(

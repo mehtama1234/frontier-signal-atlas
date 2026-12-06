@@ -3,7 +3,7 @@ import hashlib
 import json
 import uuid
 
-from sqlalchemy import JSON, Float, ForeignKey, LargeBinary, Text, UniqueConstraint, event, inspect as sa_inspect
+from sqlalchemy import JSON, Float, ForeignKey, LargeBinary, Text, UniqueConstraint, event, inspect as sa_inspect, select
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .session import Base
@@ -240,8 +240,16 @@ def verified_agent_run_events(db, run: DepartmentRun) -> list[dict]:
             raise ValueError("AgentOS run event ledger verification failed")
         previous = digest
         events.append(row.event_json)
-    if events != (run.events or []):
-        raise ValueError("AgentOS run event ledger does not match the compatibility timeline")
+    mirror = run.events or []
+    if events[:len(mirror)] != mirror:
+        mismatch = next((index for index, pair in enumerate(zip(events, mirror)) if pair[0] != pair[1]), None)
+        ledger_tail = events[-1].get("event_type") if events and isinstance(events[-1], dict) else None
+        mirror_tail = mirror[-1].get("event_type") if mirror and isinstance(mirror[-1], dict) else None
+        raise ValueError(
+            "AgentOS run event ledger does not match the compatibility timeline "
+            f"(ledger_count={len(events)}, mirror_count={len(mirror)}, first_difference={mismatch}, "
+            f"ledger_tail={ledger_tail}, mirror_tail={mirror_tail})"
+        )
     return events
 
 
@@ -262,20 +270,32 @@ def _ledger_appended_agent_run_events(_mapper, connection, target):
     new_events = history.added[0] if history.added else target.events or []
     if new_events[:len(old_events)] != old_events:
         raise ValueError("AgentOS run events are append-only; existing history cannot be rewritten")
+    if connection.dialect.name == "postgresql":
+        connection.execute(
+            select(DepartmentRun.id).where(DepartmentRun.id == target.id).with_for_update()
+        )
     rows = connection.execute(
         AgentRunEventRecord.__table__.select().where(AgentRunEventRecord.run_id == target.id)
         .order_by(AgentRunEventRecord.sequence)
     ).mappings().all()
-    if len(rows) != len(old_events):
+    if len(rows) < len(old_events):
         raise ValueError("AgentOS run event ledger is incomplete; refusing event append")
     previous = "0" * 64
+    ledger_events = []
     for sequence, row in enumerate(rows):
         expected = _agent_event_digest(target.id, target.tenant_id, sequence, row["event_json"], previous)
-        if row["sequence"] != sequence or row["tenant_id"] != target.tenant_id or row["previous_sha256"] != previous or row["event_sha256"] != expected or row["event_json"] != old_events[sequence]:
+        if row["sequence"] != sequence or row["tenant_id"] != target.tenant_id or row["previous_sha256"] != previous or row["event_sha256"] != expected:
             raise ValueError("AgentOS run event ledger verification failed; refusing event append")
         previous = expected
+        ledger_events.append(row["event_json"])
+    if ledger_events[:len(old_events)] != old_events:
+        raise ValueError("AgentOS run event ledger prefix verification failed; refusing event append")
+    suffix = new_events[len(old_events):]
+    if suffix and ledger_events[-len(suffix):] == suffix:
+        suffix = []
+    target.events = [*ledger_events, *suffix]
     _append_agent_run_events(connection, target.id, target.tenant_id,
-                              new_events[len(old_events):], len(old_events), previous)
+                              suffix, len(ledger_events), previous)
 
 
 @event.listens_for(AgentRunEventRecord, "before_update")

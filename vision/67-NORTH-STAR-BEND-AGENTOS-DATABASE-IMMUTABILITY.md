@@ -6,14 +6,14 @@ Bend 65 made `DepartmentRun` event appends transactional and rejected ORM update
 
 ## Shipped locally
 
-- Added migration `0037_agent_run_event_db_immutability` with SQLite update/delete triggers and a PostgreSQL trigger/function for the same audit boundary.
+- Added revision `0037_agent_event_immutable` with SQLite update/delete triggers and a PostgreSQL trigger/function for the same audit boundary.
 - Both database engines reject direct `UPDATE` and `DELETE` on `agent_run_events`; append inserts remain supported.
 - The migration refuses unsupported dialects and is intentionally irreversible without restoring a verified backup.
 - Migration coverage attempts direct SQL updates and deletions and verifies both fail, while earlier coverage proves append and historical verification still work.
 
 ## Validation and limits
 
-The focused migration suite passes (20 tests). Hosted PostgreSQL migration/recovery validation is pending. Database owners with permission to remove or disable triggers remain trusted administrators; the hash-chain verifier detects missing, reordered, or modified events when consumed. No external identity or provider evidence is inferred by this bend.
+The focused migration suite passes (20 tests). A disposable local PostgreSQL database also passes the full migration, stale-mirror append repair, and direct update/delete rejection checks. Hosted PostgreSQL migration/recovery validation is pending. Database owners with permission to remove or disable triggers remain trusted administrators; the hash-chain verifier detects missing, reordered, or modified events when consumed. No external identity or provider evidence is inferred by this bend.
 
 ## Remaining end-state work
 
