@@ -7,7 +7,12 @@ from app.db.models import DepartmentRun, WatchlistSignal
 from app.routers.decisions import DecisionRun
 
 
-def test_fabric_telemetry_on_research_paper_to_mml(client):
+def test_fabric_telemetry_on_research_paper_to_mml(client, monkeypatch):
+    from app.services import agent_dag
+
+    monkeypatch.setattr(agent_dag, "execute", lambda _path: {
+        "metrics": {"synthetic_gate_fixture": 1},
+    })
     path = "/api/v1/departments/runs"
     rid = client.post(path, json={"blueprint_id": "research-paper-to-mml"}).json()["id"]
     halted = client.get(f"{path}/{rid}").json()

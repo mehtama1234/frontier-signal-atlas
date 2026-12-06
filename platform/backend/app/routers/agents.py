@@ -1153,6 +1153,14 @@ def approve(
     run = db.scalar(select(DepartmentRun).where(DepartmentRun.id == id, DepartmentRun.tenant_id == tenant_id))
     if run is None:
         raise HTTPException(404, "Unknown run")
+    if run.status != "halted":
+        raise HTTPException(409, "Run is not halted at a human review gate")
+    reached_human_gate = any(
+        entry.get("node_id") == key and entry.get("status") == "verifying"
+        for entry in _verified_run_events(db, run)
+    )
+    if not reached_human_gate:
+        raise HTTPException(409, "The requested human gate has not been reached")
     if run.blueprint_id == "decision-outcome-replan":
         job = db.scalar(select(AgentRunJobRecord).where(
             AgentRunJobRecord.run_id == id,
@@ -1239,7 +1247,7 @@ def approve(
             WorkNodeRecord.tenant_id == tenant_id,
             WorkNodeRecord.id == key,
             WorkNodeRecord.gate_type == "human",
-            WorkNodeRecord.status == "verifying",
+            WorkNodeRecord.status.in_(["pending", "verifying"]),
         )
         .values(status="passed")
     )

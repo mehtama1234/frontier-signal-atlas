@@ -173,6 +173,9 @@ jobs:
       - name: Verify the running backend filesystem mounts
         working-directory: platform
         run: python3 scripts/verify_compose_mounts.py
+      - name: Verify the isolated lab worker sandbox boundary
+        working-directory: platform
+        run: docker compose exec -T backend python /repos/frontier-signal-atlas/platform/backend/scripts/verify_lab_worker_sandbox.py
       - name: Create and verify an encrypted PostgreSQL backup in the backend image
         working-directory: platform
         run: |

@@ -75,7 +75,12 @@ def test_run_detail_exposes_cancel_affordance_only_for_authenticated_capability(
     assert client.get(f"/api/v1/departments/runs/{run_id}").json()["can_cancel"] is True
 
 
-def test_human_gate(client):
+def test_human_gate(client, monkeypatch):
+    from app.services import agent_dag
+
+    monkeypatch.setattr(agent_dag, "execute", lambda _path: {
+        "metrics": {"synthetic_gate_fixture": 1},
+    })
     path = "/api/v1/departments/runs"
     rid = client.post(path, json={"blueprint_id": "research-paper-to-mml"}).json()["id"]
     url = path + "/" + rid
@@ -83,7 +88,8 @@ def test_human_gate(client):
     assert state["status"] == "halted" and state["nodes"][-1]["status"] == "pending"
     paused_active_time = state["agent_job"]["active_wall_time_seconds"]
     assert state["agent_job"]["active_started_at"] is None
-    assert client.post(url + "/gates/meaning_review/approve").status_code == 200
+    approval = client.post(url + "/gates/meaning_review/approve")
+    assert approval.status_code == 200, approval.text
     resumed = client.get(url).json()
     assert resumed["status"] == "completed"
     assert resumed["agent_job"]["active_wall_time_seconds"] >= paused_active_time

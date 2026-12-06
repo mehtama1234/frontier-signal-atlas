@@ -120,6 +120,16 @@ def _ensure_lab(session_factory):
         return db.get(LabDefinition, f"{repo_id}:{lab_id}")
 
 
+def _reset_lab_queue(db):
+    """Give each PostgreSQL queue test an isolated, serving queue state."""
+    db.execute(delete(LabExecutionJobRecord))
+    state = db.get(LabExecutionQueueStateRecord, 1)
+    state.drain_mode = "serving"
+    state.drain_requested_at = None
+    state.drain_requested_by = None
+    state.last_served_tenant_id = None
+
+
 def test_postgres_lab_queue_serializes_workers_fences_stale_finish_and_recovers_expired_lease(monkeypatch):
     """Competing PostgreSQL workers claim once; fencing and restart recovery hold."""
     if not main.engine.url.drivername.startswith("postgresql"):
@@ -137,6 +147,7 @@ def test_postgres_lab_queue_serializes_workers_fences_stale_finish_and_recovers_
     now = time.time()
     created = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(now))
     with main.Session() as db:
+        _reset_lab_queue(db)
         db.add(LabExecutionJobRecord(
             id=job_id, lab_id=lab.id, tenant_id=tenant, created_by="pg-test-operator",
             created_at=created, status="queued", attempts=0, available_at=now - 1,
@@ -183,6 +194,7 @@ def test_postgres_lab_queue_serializes_workers_fences_stale_finish_and_recovers_
     # recovery worker must claim attempt two and add a new append-only event.
     recovered_id = str(uuid4())
     with main.Session() as db:
+        _reset_lab_queue(db)
         db.add(LabExecutionJobRecord(
             id=recovered_id, lab_id=lab.id, tenant_id=tenant, created_by="pg-test-operator",
             created_at=created, status="running", attempts=1, available_at=now - 10,
@@ -285,9 +297,7 @@ def test_postgres_lab_queue_respects_configured_multi_slot_capacity(monkeypatch)
     suffix = uuid4().hex
     now = time.time()
     with main.Session() as db:
-        db.execute(delete(LabExecutionJobRecord))
-        state = db.get(LabExecutionQueueStateRecord, 1)
-        state.last_served_tenant_id = None
+        _reset_lab_queue(db)
         for index in range(3):
             job_id = f"pg-slot-{suffix}-{index}"
             tenant = f"pg-slot-tenant-{index}"
