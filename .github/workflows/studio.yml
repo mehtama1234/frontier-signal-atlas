@@ -170,6 +170,12 @@ jobs:
       - name: Verify generated principals against the running API
         working-directory: platform
         run: make verify-local-compose-auth
+      - name: Create and verify an encrypted PostgreSQL backup in the backend image
+        working-directory: platform
+        run: |
+          docker compose exec -T backend python -m app.db.backups create --output /tmp/compose-smoke-backup
+          docker compose exec -T backend python -m app.db.backups verify /tmp/compose-smoke-backup
+          docker compose exec -T backend python -c 'import json, pathlib; p=pathlib.Path("/tmp/compose-smoke-backup"); m=json.loads((p/"manifest.json").read_text()); assert m["format"] == "signal-desk-encrypted-database-backup-v1"; assert m["encryption"]["key_id"] == "local-v1"; assert {x.name for x in p.iterdir()} == {"manifest.json", "database.enc"}'
       - name: Collect Compose logs on failure
         if: failure()
         working-directory: platform

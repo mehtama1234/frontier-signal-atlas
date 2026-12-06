@@ -1,7 +1,27 @@
-FROM python:3.12-slim
+# Keep the backup clients on the same Debian release as the Python runtime so
+# the copied PostgreSQL 16 binaries and their shared libraries stay compatible.
+FROM postgres:16-trixie AS postgres-client
+
+RUN mkdir -p /pg-client/bin /pg-client/lib \
+    && cp /usr/lib/postgresql/16/bin/pg_dump /usr/lib/postgresql/16/bin/pg_restore /pg-client/bin/ \
+    && for binary in /pg-client/bin/pg_dump /pg-client/bin/pg_restore; do \
+         ldd "$binary"; \
+       done \
+       | awk '/=> \// {print $3} /^\// {print $1}' \
+       | sort -u \
+       | xargs -r -n 1 cp -L -t /pg-client/lib/ \
+    && test -x /pg-client/bin/pg_dump \
+    && test -x /pg-client/bin/pg_restore \
+    && test -n "$(find /pg-client/lib -type f -print -quit)"
+
+FROM python:3.12-slim-trixie
+
+COPY --from=postgres-client /pg-client /opt/postgres-client
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PATH="/opt/postgres-client/bin:${PATH}" \
+    LD_LIBRARY_PATH="/opt/postgres-client/lib"
 
 WORKDIR /app
 
@@ -14,6 +34,8 @@ COPY alembic.ini .
 COPY alembic alembic
 COPY app app
 RUN pip install --no-cache-dir .
+RUN pg_dump --version | grep -q ' 16\.' \
+    && pg_restore --version | grep -q ' 16\.'
 COPY tests tests
 
 EXPOSE 8000
