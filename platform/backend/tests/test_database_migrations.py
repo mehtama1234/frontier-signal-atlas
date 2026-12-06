@@ -3,6 +3,7 @@ import json
 import pytest
 from alembic import command
 from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import sessionmaker
 
 from app.db.migrations import MIGRATED_TABLES, NEW_TABLES, _config, stamp_existing_baseline, upgrade_database
@@ -81,7 +82,13 @@ def test_agent_run_event_ledger_is_append_only_and_rejects_tampered_history(tmp_
                 db.flush()
             db.rollback()
         with engine.begin() as connection:
-            connection.execute(text("UPDATE agent_run_events SET event_json = '{\"event_type\":\"forged\"}' WHERE run_id = 'run-ledger' AND sequence = 0"))
+            with pytest.raises(DBAPIError, match="append-only"):
+                connection.execute(text("UPDATE agent_run_events SET event_json = '{\"event_type\":\"forged\"}' WHERE run_id = 'run-ledger' AND sequence = 0"))
+        with engine.begin() as connection:
+            with pytest.raises(DBAPIError, match="append-only"):
+                connection.execute(text("DELETE FROM agent_run_events WHERE run_id = 'run-ledger' AND sequence = 0"))
+        with engine.begin() as connection:
+            connection.execute(text("UPDATE department_runs SET events = '[{\"event_type\":\"forged\"},{\"event_type\":\"started\"}]' WHERE id = 'run-ledger'"))
         with Session.begin() as db:
             run = db.get(DepartmentRun, "run-ledger")
             run.events = [*run.events, {"event_type": "must_fail"}]
