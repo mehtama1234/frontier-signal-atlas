@@ -8,6 +8,16 @@ export function setReviewerToken(token: string) {
 export function clearReviewerToken() {
   reviewerToken = "";
 }
+export class ApiRequestError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly retryAfter: string | null,
+  ) {
+    super(message);
+    this.name = "ApiRequestError";
+  }
+}
 export async function request<T>(
   path: string,
   method = "GET",
@@ -24,7 +34,12 @@ export async function request<T>(
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  if (!r.ok) throw Error((await r.text()).slice(0, 350));
+  if (!r.ok)
+    throw new ApiRequestError(
+      (await r.text()).slice(0, 350),
+      r.status,
+      r.headers.get("Retry-After"),
+    );
   return r.json();
 }
 export function useData<T>(path: string, body?: unknown, enabled = true) {

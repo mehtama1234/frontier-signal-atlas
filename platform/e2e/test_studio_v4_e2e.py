@@ -3,7 +3,7 @@
 
 Spawns isolated backend (uvicorn on :18000 with temp SQLite DB) and
 frontend (next start on :13000 proxying /api/* to :18000), runs headless
-Chromium via Playwright across all 6 surfaces, and tears down cleanly.
+Chromium via Playwright across all 7 surfaces, and tears down cleanly.
 """
 
 from __future__ import annotations
@@ -379,7 +379,7 @@ def seed_restored_agent_job(db_path: Path) -> None:
 
 
 def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
-    print("-> [1/6] Testing / (Decision Desk)...")
+    print("-> [1/7] Testing / (Decision Desk)...")
 
     def connect_browser_reviewer(token: str, principal: str) -> None:
         token_state["token"] = token
@@ -582,7 +582,7 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
 
 
 def test_blind_review(page: Page) -> None:
-    print("-> [2/6] Testing /blind (Blind Review)...")
+    print("-> [2/7] Testing /blind (Blind Review)...")
     page.goto(f"{FRONTEND_URL}/blind", wait_until="networkidle")
     page.get_by_role("heading", name="Blinded extraction review").wait_for()
     comp_input = page.get_by_label("Comparison ID")
@@ -600,7 +600,7 @@ def test_blind_review(page: Page) -> None:
 
 
 def test_fabric(page: Page) -> None:
-    print("-> [3/6] Testing /fabric (FabricOS)...")
+    print("-> [3/7] Testing /fabric (FabricOS)...")
     page.goto(f"{FRONTEND_URL}/fabric", wait_until="networkidle")
     page.get_by_role("heading", name="Inference & rollout fabric").wait_for()
     page.get_by_role("heading", name="Speculative decoding (0.5B→7B vs 1.5B→7B)").wait_for()
@@ -639,8 +639,59 @@ def test_fabric(page: Page) -> None:
     print(f"   PASS: /fabric Speculative Decoding rendered decode_speedup={decode_card}, regime={regime_tag!r}")
 
 
+def test_lab_worker_backpressure(page: Page, http_errors: list[str]) -> None:
+    print("-> [4/7] Testing /labs worker backpressure...")
+    run_path = "**/api/v1/labs/*/*/run"
+    responses = 0
+
+    def return_busy_once(route):
+        nonlocal responses
+        responses += 1
+        if responses == 1:
+            route.fulfill(
+                status=429,
+                headers={"Retry-After": "1"},
+                json={"detail": "Lab worker is at its local execution limit"},
+            )
+        else:
+            route.fulfill(
+                status=200,
+                json={
+                    "metrics": {"fixture": 1},
+                    "takeaway": "Synthetic browser retry fixture.",
+                    "evidence_class": "deterministic_local_lab_simulation",
+                },
+            )
+
+    page.route(run_path, return_busy_once)
+    page.goto(f"{FRONTEND_URL}/labs", wait_until="networkidle")
+    page.get_by_role("heading", name="Repository labs").wait_for()
+    with page.expect_response(
+        lambda response: response.request.method == "POST" and "/api/v1/labs/" in response.url
+    ) as busy_response:
+        page.get_by_role("button", name="Run lab").first.click()
+    assert busy_response.value.status == 429
+    alert = page.get_by_role("alert")
+    alert.get_by_text("The lab worker is busy.", exact=False).wait_for()
+    expect(alert.get_by_role("button", name="Retry in a moment")).to_be_disabled()
+    retry = alert.get_by_role("button", name="Retry lab run")
+    expect(retry).to_be_enabled(timeout=3000)
+    with page.expect_response(
+        lambda response: response.request.method == "POST" and "/api/v1/labs/" in response.url
+    ) as retry_response:
+        retry.click()
+    assert retry_response.value.status == 200
+    page.get_by_text("Execution result").wait_for()
+    assert responses == 2
+    expected_429 = f"429 {busy_response.value.url}"
+    if expected_429 in http_errors:
+        http_errors.remove(expected_429)
+    page.unroute(run_path, return_busy_once)
+    print("   PASS: /labs honored Retry-After and completed the selected lab on retry")
+
+
 def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
-    print("-> [4/6] Testing /atlas (AtlasOS)...")
+    print("-> [5/7] Testing /atlas (AtlasOS)...")
     page.goto(f"{FRONTEND_URL}/atlas", wait_until="networkidle")
     page.get_by_role("heading", name="Evidence radar").wait_for()
     seeded_signals = authenticated_json("GET", "/atlas/watchlist", PLAN_AUTHOR_TOKEN)
@@ -916,7 +967,7 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
 
 
 def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) -> None:
-    print("-> [5/6] Testing /agents (AgentOS)...")
+    print("-> [6/7] Testing /agents (AgentOS)...")
     page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_RUN_ID}", wait_until="networkidle")
     restored_history = page.get_by_role("region", name="Durable AgentOS job history")
     restored_history.get_by_text("Run created by · e2e.plan-author", exact=True).wait_for(timeout=15000)
@@ -1129,7 +1180,7 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
 
 
 def test_operations(page: Page, token_state: dict[str, str]) -> None:
-    print("-> [6/6] Testing /operations (tenant-scoped operations)...")
+    print("-> [7/7] Testing /operations (tenant-scoped operations)...")
     token_state["token"] = FOLLOWUP_REVIEWER_TOKEN
     def inject_recovery_queue(route):
         response = route.fetch(headers={**route.request.headers, "authorization": f"Bearer {token_state['token']}"})
@@ -1459,6 +1510,7 @@ def main() -> int:
                 test_decision_desk(page, token_state)
                 test_blind_review(page)
                 test_fabric(page)
+                test_lab_worker_backpressure(page, http_errors)
                 test_atlas_watchlist(page, token_state)
                 test_agents(page, token_state, provider_stub)
                 test_operations(page, token_state)
@@ -1478,7 +1530,7 @@ def main() -> int:
 
             if console_errors or page_errors or http_errors:
                 return 1
-            print("\nALL 6 SURFACES PASSED WITH 0 CONSOLE/PAGE/NETWORK ERRORS.")
+            print("\nALL 7 SURFACES PASSED WITH 0 CONSOLE/PAGE/NETWORK ERRORS.")
             return 0
 
         except Exception as exc:

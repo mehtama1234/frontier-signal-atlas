@@ -1,7 +1,10 @@
+import httpx
+import pytest
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 from app.config import settings
-from app.lab_worker import app
+from app.lab_worker import _execution_lock, app
 
 
 def test_worker_rejects_an_invalid_shared_credential(tmp_path, monkeypatch):
@@ -47,3 +50,60 @@ def test_worker_runs_only_allowlisted_repository_labs(tmp_path, monkeypatch):
     )
     assert response.status_code == 200
     assert response.json()["metrics"] == {"sample": 1}
+
+
+def test_worker_rejects_excess_concurrent_labs_with_retry_hint(tmp_path, monkeypatch):
+    source = tmp_path / "repo" / "labs" / "fixture.py"
+    source.parent.mkdir(parents=True)
+    source.write_text("def simulate(): return {'metrics': {}}\n")
+    monkeypatch.setattr(settings, "repos_root", tmp_path)
+    monkeypatch.setattr(settings, "lab_worker_token", "worker-secret-for-test")
+    monkeypatch.setattr("app.lab_worker.execute", lambda *args, **kwargs: pytest.fail("busy worker spawned a lab"))
+    assert _execution_lock.acquire(blocking=False)
+    try:
+        response = TestClient(app).post(
+            "/internal/run",
+            json={"source_path": str(source)},
+            headers={"Authorization": "Bearer worker-secret-for-test"},
+        )
+    finally:
+        _execution_lock.release()
+    assert response.status_code == 429
+    assert response.headers["retry-after"] == "1"
+
+
+def test_worker_releases_capacity_when_execution_raises(tmp_path, monkeypatch):
+    source = tmp_path / "repo" / "labs" / "fixture.py"
+    source.parent.mkdir(parents=True)
+    source.write_text("def simulate(): return {'metrics': {}}\n")
+    monkeypatch.setattr(settings, "repos_root", tmp_path)
+    monkeypatch.setattr(settings, "lab_worker_token", "worker-secret-for-test")
+    def raise_execution_error(*args, **kwargs):
+        raise RuntimeError("fixture")
+
+    monkeypatch.setattr("app.lab_worker.execute", raise_execution_error)
+    response = TestClient(app, raise_server_exceptions=False).post(
+        "/internal/run",
+        json={"source_path": str(source)},
+        headers={"Authorization": "Bearer worker-secret-for-test"},
+    )
+    assert response.status_code == 500
+    assert _execution_lock.acquire(blocking=False)
+    _execution_lock.release()
+
+
+def test_backend_preserves_worker_capacity_retry_hint(tmp_path, monkeypatch):
+    from app.services import lab_runner
+
+    monkeypatch.setattr(settings, "lab_worker_url", "http://lab-worker:8001")
+    monkeypatch.setattr(settings, "lab_worker_token", "worker-secret-for-test")
+    request = httpx.Request("POST", "http://lab-worker:8001/internal/run")
+    monkeypatch.setattr(
+        lab_runner.httpx,
+        "post",
+        lambda *args, **kwargs: httpx.Response(429, headers={"Retry-After": "1"}, request=request),
+    )
+    with pytest.raises(HTTPException) as error:
+        lab_runner.execute(tmp_path / "repo" / "labs" / "fixture.py")
+    assert error.value.status_code == 429
+    assert error.value.headers == {"Retry-After": "1"}

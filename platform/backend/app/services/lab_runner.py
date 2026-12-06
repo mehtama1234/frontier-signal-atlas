@@ -142,8 +142,9 @@ def execute(path, max_wall_time_s: float = 5.0):
         except httpx.HTTPError as exc:
             raise HTTPException(503, "Isolated lab worker is unavailable") from exc
         if response.status_code >= 400:
-            status = response.status_code if response.status_code in {422, 504} else 503
-            raise HTTPException(status, "Isolated lab execution failed")
+            status = response.status_code if response.status_code in {422, 429, 504} else 503
+            headers = {"Retry-After": response.headers["Retry-After"]} if status == 429 and "Retry-After" in response.headers else None
+            raise HTTPException(status, "Isolated lab execution failed", headers=headers)
         try:
             result = response.json()
         except ValueError as exc:

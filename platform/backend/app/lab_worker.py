@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hmac
+from threading import Lock
 from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException
@@ -11,6 +12,7 @@ from .config import settings
 from .services.lab_runner import execute
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+_execution_lock = Lock()
 
 
 class LabRequest(BaseModel):
@@ -42,4 +44,9 @@ def run_lab(request: LabRequest, authorization: str | None = Header(default=None
         or not source.is_file()
     ):
         raise HTTPException(404, "Lab source is outside the worker allowlist")
-    return execute(source, max_wall_time_s=request.max_wall_time_s)
+    if not _execution_lock.acquire(blocking=False):
+        raise HTTPException(429, "Lab worker is at its local execution limit", headers={"Retry-After": "1"})
+    try:
+        return execute(source, max_wall_time_s=request.max_wall_time_s)
+    finally:
+        _execution_lock.release()

@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { useData, request, Lab } from "../../lib/api";
+import { useEffect, useState } from "react";
+import { useData, request, Lab, ApiRequestError } from "../../lib/api";
 const models = {
   rsi: {
     name: "RSI · Amdahl ceiling",
@@ -131,7 +131,11 @@ export default function Labs() {
   const [m, M] = useState<Model>("rsi"),
     [v, V] = useState(50),
     [result, S] = useState(""),
-    [busy, B] = useState("");
+    [busy, B] = useState(""),
+    [executionError, setExecutionError] = useState(""),
+    [retryLab, setRetryLab] = useState<Lab>(),
+    [retryUntil, setRetryUntil] = useState(0),
+    [retryClock, setRetryClock] = useState(0);
   const spec = models[m],
     axis = (a: number[], int = false) =>
       Array.from({ length: 11 }, (_, i) =>
@@ -146,6 +150,53 @@ export default function Labs() {
       fixed_params: { [spec.fixed]: v },
     }),
     labs = useData<Lab[]>("/labs");
+
+  useEffect(() => {
+    if (!retryUntil) return;
+    const timer = window.setInterval(() => {
+      const now = Date.now();
+      setRetryClock(now);
+      if (now >= retryUntil) window.clearInterval(timer);
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [retryUntil]);
+
+  async function runLab(lab: Lab) {
+    B(lab.id);
+    S("");
+    setExecutionError("");
+    try {
+      S(
+        JSON.stringify(
+          await request("/labs/" + lab.repo_id + "/" + lab.lab_id + "/run", "POST"),
+          null,
+          2,
+        ),
+      );
+      setRetryLab(undefined);
+      setRetryUntil(0);
+    } catch (error) {
+      if (error instanceof ApiRequestError && error.status === 429) {
+        const hintedSeconds = Number(error.retryAfter);
+        const retrySeconds = Number.isFinite(hintedSeconds)
+          ? Math.max(1, Math.min(60, hintedSeconds))
+          : 1;
+        setRetryLab(lab);
+        setRetryUntil(Date.now() + retrySeconds * 1000);
+        setRetryClock(Date.now());
+        setExecutionError(
+          `The lab worker is busy. Try again in ${retrySeconds} second${retrySeconds === 1 ? "" : "s"}. Your selected lab is saved.`,
+        );
+      } else {
+        setRetryLab(undefined);
+        setRetryUntil(0);
+        setExecutionError(String(error));
+      }
+    } finally {
+      B("");
+    }
+  }
+
   return (
     <>
       <div className="eyebrow">AtlasOS / Labs</div>
@@ -197,6 +248,19 @@ export default function Labs() {
       <section className="panel">
         <h2>Repository labs</h2>
         <p className="error">{labs.error}</p>
+        {executionError && (
+          <div className="error" role="alert">
+            <p>{executionError}</p>
+            {retryLab && (
+              <button
+                disabled={!!busy || retryClock < retryUntil}
+                onClick={() => void runLab(retryLab)}
+              >
+                {retryClock < retryUntil ? "Retry in a moment" : "Retry lab run"}
+              </button>
+            )}
+          </div>
+        )}
         {result && (
           <details open>
             <summary>Execution result</summary>
@@ -220,25 +284,7 @@ export default function Labs() {
                   <td>
                     <button
                       disabled={!!busy}
-                      onClick={async () => {
-                        B(l.id);
-                        try {
-                          S(
-                            JSON.stringify(
-                              await request(
-                                "/labs/" + l.repo_id + "/" + l.lab_id + "/run",
-                                "POST",
-                              ),
-                              null,
-                              2,
-                            ),
-                          );
-                        } catch (e) {
-                          S(String(e));
-                        } finally {
-                          B("");
-                        }
-                      }}
+                      onClick={() => void runLab(l)}
                     >
                       {busy === l.id ? "Running…" : "Run lab"}
                     </button>
