@@ -8,14 +8,15 @@ The encrypted backup adapter and PostgreSQL 16 recovery tests existed, but the s
 
 - The backend image copies PostgreSQL 16 `pg_dump` and `pg_restore`, plus their shared runtime libraries, from the Debian Trixie PostgreSQL 16 image into the matching Python 3.12 Trixie runtime.
 - The image build checks that both clients report major version 16, matching the Compose PostgreSQL service and the adapter's major-version requirement.
-- The hosted Compose smoke creates and verifies a database backup from inside the running backend container, using the privately generated `local-v1` encryption key.
+- The Compose smoke creates and verifies a database backup from inside the running backend container, using the privately generated `local-v1` encryption key.
 - The smoke asserts the backup contains only `database.enc` and `manifest.json`, and that the manifest identifies the active key.
 
 ## Validation
 
-- The Docker `postgres-client` stage builds, and both extracted binaries execute with the copied libraries as PostgreSQL 16.16.
-- `make -C platform validate`, `python3 scripts/validate_all.py`, and `git diff --check` pass.
-- The full backend image build reaches `pip install` but cannot fetch its build dependencies because the Cloud workspace intercepts TLS with an untrusted certificate. Hosted Compose execution remains pending; the end-to-end backup assertion is now in that workflow.
+- The backend image builds with a temporary Dockerfile overlay that mounts the workspace CA as a BuildKit secret for pip. Neither the CA nor the overlay is stored in the repository or image. Both copied tools execute as PostgreSQL 16.16.
+- The full Compose stack starts with the repository Dockerfiles plus temporary CA-only RUN mounts. The backend is healthy, frontend returns HTTP 200, generated principals authenticate, and the runtime mount/resource verifier passes.
+- An encrypted PostgreSQL backup is created and verified in the running backend; its directory contains only `database.enc` and `manifest.json` with key ID `local-v1`. The PostgreSQL restore rehearsal passes.
+- Hosted Compose workflow execution remains pending. `make -C platform validate`, `python3 scripts/validate_all.py`, and `git diff --check` pass.
 
 ## Limits
 

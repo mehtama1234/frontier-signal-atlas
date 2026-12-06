@@ -12,7 +12,7 @@ The supported local stack had no explicit CPU, memory, or swap ceilings. A busy 
 
 ## Validation
 
-The focused Compose security tests pass (`10 passed`). `make -C platform validate`, `docker compose -f platform/docker-compose.yml config --quiet`, and `git diff --check` pass. Resolved limits match the policy for all four services. Hosted runtime confirmation is pending because the current environment does not have a full Compose app stack available for inspection.
+The focused Compose security tests pass (`10 passed`). `make -C platform validate`, `docker compose -f platform/docker-compose.yml config --quiet`, and `git diff --check` pass. The live verifier confirmed Docker applied the configured CPU, memory, and swap ceilings to all four services in the locally running stack. Hosted workflow confirmation remains pending.
 
 ## Limits
 

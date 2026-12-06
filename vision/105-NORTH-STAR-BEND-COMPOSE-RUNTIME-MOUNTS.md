@@ -13,7 +13,7 @@ The Compose file declared source mounts read-only, but no check inspected the ru
 
 ## Validation
 
-The five focused helper tests pass. `make -C platform validate`, `docker compose -f platform/docker-compose.yml config --quiet`, and `git diff --check` pass. Hosted Compose runtime execution remains pending. The live verifier requires a running Compose stack, so the local environment validated fixture logic and Compose configuration but not the backend container's actual mounts.
+The five focused helper tests pass. `make -C platform validate`, `docker compose -f platform/docker-compose.yml config --quiet`, and `git diff --check` pass. The verifier also passed against the locally running four-service Compose stack: exactly two read-only backend source binds, no extra mounts, and no privileged mode. Hosted Compose workflow execution remains pending.
 
 ## Limits
 
