@@ -261,7 +261,8 @@ def seed_watchlist_fallback(db_path: Path) -> None:
                 db.add(
                     WatchlistSignal(
                         id="SIG-CI-01",
-                        theme_slug="ci-fallback-theme",
+                        # This packet is committed in this repository, so Meaning Review can pin its real source bytes in CI.
+                        theme_slug="ai-native-software-factories-and-vericoding",
                         kpi="test_kpi",
                         baseline_dec_2026="10%",
                         bull_confirmation_2027=">= 20%",
@@ -747,6 +748,33 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
     proposal_detail = page.get_by_role("region", name="Frozen Watchlist proposal details")
     proposal_detail.wait_for(state="visible")
     proposal_detail.get_by_text(watchlist_proposal["payload_sha256"], exact=False).wait_for()
+    delivery_path = f"/atlas/publication/watchlist_observation_candidates/{watchlist_proposal_id}/events"
+    delivery = authenticated_json("POST", delivery_path, PLAN_AUTHOR_TOKEN, {
+        "report_key": f"watchlist-e2e-{uuid4().hex}",
+        "snapshot_sha256": watchlist_proposal["snapshot_sha256"],
+        "base_revision": watchlist_proposal["base_revision"],
+        "status": "validated",
+        "branch": "codex/e2e-watchlist-proposal",
+        "changed_paths": ["data/watchlist-observation-candidates.json"],
+        "artifact_sha256": {"data/watchlist-observation-candidates.json": "a" * 64},
+        "ci_status": "not_observed",
+    })
+    assert delivery["event"]["status"] == "validated"
+    owner_delivery_events = authenticated_json("GET", delivery_path, PLAN_AUTHOR_TOKEN)
+    assert [item["id"] for item in owner_delivery_events] == [delivery["id"]]
+    assert owner_delivery_events[0]["event_sha256"] == delivery["event_sha256"]
+    page.reload(wait_until="networkidle")
+    delivery_history = page.get_by_role("region", name="Frozen proposal delivery history")
+    delivery_history.get_by_text("validated · CI not observed", exact=False).wait_for()
+    delivery_history.get_by_text(delivery["event_sha256"], exact=False).wait_for()
+    delivery_history.get_by_text("reported by e2e.plan-author", exact=False).wait_for()
+    other_delivery_status, other_delivery_events = authenticated_status(
+        "GET", delivery_path, OTHER_TENANT_REVIEWER_TOKEN
+    )
+    assert other_delivery_status == 404, (
+        f"A different tenant could inspect delivery history: {other_delivery_status} {other_delivery_events}"
+    )
+    proposal_detail = page.get_by_role("region", name="Frozen Watchlist proposal details")
     proposal_detail.get_by_role("link", name=f"Inspect observation {observation_id}").click()
     assert page.url.endswith(f"/atlas?observation={observation_id}")
     page.locator(f'[id="watchlist-observation-{observation_id}"]').wait_for(state="visible")

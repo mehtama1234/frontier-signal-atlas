@@ -115,6 +115,21 @@ type WatchlistProposal = {
   source_observation_ids: string[];
   payload: { version: string; entries: WatchlistProposalEntry[] };
 };
+type WatchlistProposalDeliveryEvent = {
+  id: string;
+  event_sha256: string;
+  created_at: string | null;
+  recorded_by: string | null;
+  event: {
+    status: "validated" | "published" | "failed";
+    branch: string;
+    commit: string | null;
+    pull_request_url: string | null;
+    changed_paths: string[];
+    ci_status: "not_observed" | "pending" | "success" | "failure";
+    ci_observed_at: string | null;
+  };
+};
 function Fields({ items }: { items: [string, string | undefined][] }) {
   return (
     <dl>
@@ -481,6 +496,13 @@ export default function Atlas() {
     undefined,
     tab === "watchlist" && Boolean(selectedProposalId),
   );
+  const selectedProposalEvents = useData<WatchlistProposalDeliveryEvent[]>(
+    selectedProposalId
+      ? `/atlas/publication/watchlist_observation_candidates/${encodeURIComponent(selectedProposalId)}/events`
+      : "",
+    undefined,
+    tab === "watchlist" && Boolean(selectedProposalId),
+  );
   useEffect(() => {
     if (!linkedObservationId || !observations.data) return;
     document.getElementById(`watchlist-observation-${linkedObservationId}`)?.scrollIntoView({ block: "center" });
@@ -700,6 +722,29 @@ export default function Atlas() {
                   </ol>
                 </>;
               })()}
+            </section>
+          )}
+          {selectedProposalId && (
+            <section className="panel" aria-label="Frozen proposal delivery history">
+              <h3>Proposal delivery history</h3>
+              {selectedProposalEvents.error && <p className="error">Delivery history unavailable: {selectedProposalEvents.error}</p>}
+              {!selectedProposalEvents.data && !selectedProposalEvents.error && <p className="muted">Loading tenant-scoped delivery reports…</p>}
+              {selectedProposalEvents.data?.length === 0 && <p className="muted">No delivery reports recorded. A queued proposal has not been validated or published by this report ledger.</p>}
+              {selectedProposalEvents.data && selectedProposalEvents.data.length > 0 && (
+                <ol>
+                  {selectedProposalEvents.data.map((delivery) => (
+                    <li key={delivery.id}>
+                      <strong>{delivery.event.status.replaceAll("_", " ")} · CI {delivery.event.ci_status.replaceAll("_", " ")}</strong>
+                      {` · ${delivery.event.branch} · reported by ${delivery.recorded_by || "unknown legacy actor"} · ${delivery.created_at ? new Date(delivery.created_at).toLocaleString() : "unknown time"}`}
+                      {delivery.event.commit && ` · commit ${delivery.event.commit}`}
+                      {delivery.event.pull_request_url && <> · <a href={delivery.event.pull_request_url}>Open reported pull request</a></>}
+                      {delivery.event.changed_paths.length > 0 && <div className="muted">Changed paths · {delivery.event.changed_paths.join(", ")}</div>}
+                      <div className="muted">Append-only event SHA-256 {delivery.event_sha256}</div>
+                      <div className="muted">Report source · operator reported; authenticated GitHub CI events are counted separately.</div>
+                    </li>
+                  ))}
+                </ol>
+              )}
             </section>
           )}
           <form
