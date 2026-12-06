@@ -274,6 +274,65 @@ def seed_watchlist_fallback(db_path: Path) -> None:
         engine.dispose()
 
 
+RESTORED_RUN_ID = "e2e-restored-agentos-run"
+
+
+def seed_restored_agent_job(db_path: Path) -> None:
+    """Create a tenant-owned completed run whose backup is restored before API startup."""
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import Session
+
+    from app.db.models import AgentRunJobRecord, DepartmentRun, WorkNodeRecord
+    from app.services.agent_dag import PLANS, _canonical_digest
+
+    engine = create_engine(f"sqlite:///{db_path}", connect_args={"check_same_thread": False})
+    context = {"max_run_wall_time_seconds": 120, "source_text": "synthetic restored fixture"}
+    events = [
+        {
+            "event_type": "agent_job_claimed", "job_attempt": 1,
+            "lease_expires_at": 0, "execution_context_sha256": _canonical_digest(context),
+        },
+        {"event_type": "agent_job_completed", "job_attempt": 1, "run_status": "completed"},
+    ]
+    try:
+        with Session(engine) as db:
+            run = DepartmentRun(
+                id=RESTORED_RUN_ID, tenant_id="legacy", created_by="e2e.plan-author",
+                name="Restored AgentOS recovery fixture", blueprint_id="2027-watchlist-audit",
+                status="completed", events=events,
+            )
+            db.add(run)
+            db.flush()
+            db.add(AgentRunJobRecord(
+                run_id=RESTORED_RUN_ID, tenant_id="legacy", status="completed",
+                execution_context_json=context, context_sha256=_canonical_digest(context),
+                attempts=1, lease_expires_at=None, active_started_at=None,
+                active_wall_time_seconds=0.25, updated_at=time.time(), last_error=None,
+            ))
+            db.add_all([
+                WorkNodeRecord(
+                    id=f"{RESTORED_RUN_ID}:{step}", run_id=RESTORED_RUN_ID,
+                    tenant_id="legacy", step_order=index, role=step, reasoning_mode=mode,
+                    depends_on_json=[], gate_type=gate, gate_spec="{}", status="passed",
+                    retries=0, max_retries=1, output_json={"fixture": "restored"},
+                    gate_log="Completed by deterministic restore fixture.",
+                )
+                for index, (step, mode, gate) in enumerate(PLANS["2027-watchlist-audit"])
+            ])
+            db.commit()
+    finally:
+        engine.dispose()
+
+    from app.db.backups import create_backup, restore_backup
+
+    backup_dir = db_path.parent / "restored-agentos-backup"
+    restored_path = db_path.parent / "signal_desk_restored.db"
+    create_backup(f"sqlite:///{db_path}", backup_dir)
+    restore_backup(backup_dir, restored_path)
+    db_path.unlink()
+    restored_path.replace(db_path)
+
+
 def test_decision_desk(page: Page) -> None:
     print("-> [1/6] Testing / (Decision Desk)...")
     page.goto(f"{FRONTEND_URL}/", wait_until="networkidle")
@@ -609,6 +668,14 @@ def test_atlas_watchlist(page: Page) -> None:
 
 def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) -> None:
     print("-> [5/6] Testing /agents (AgentOS)...")
+    page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_RUN_ID}", wait_until="networkidle")
+    restored_history = page.get_by_role("region", name="Durable AgentOS job history")
+    restored_history.get_by_text("Job status · completed", exact=True).wait_for(timeout=15000)
+    restored_history.get_by_text("Attempts · 1", exact=True).wait_for()
+    restored_history.get_by_text("Attempt 1 claimed", exact=False).wait_for()
+    restored_history.get_by_text("Attempt 1 completed", exact=False).wait_for()
+    restored_history.get_by_text("Event history integrity · verified", exact=True).wait_for()
+    print("   PASS: tenant-scoped AgentOS detail inspected a completed run restored from a fresh SQLite backup")
     page.goto(f"{FRONTEND_URL}/agents", wait_until="networkidle")
     page.get_by_role("heading", name="Virtual departments").wait_for()
 
@@ -969,6 +1036,8 @@ def main() -> int:
                 check=True,
             )
             seed_watchlist_fallback(db_path)
+            seed_restored_agent_job(db_path)
+            backend_env["DATABASE_URL"] = f"sqlite:///{db_path}"
             print(f"Starting uvicorn on {BACKEND_URL} with temp DB {db_path}...")
             with backend_log.open("w") as blog, frontend_log.open("w") as flog:
                 backend_proc = subprocess.Popen(
