@@ -282,6 +282,8 @@ export default function Operations() {
             <div className="kpis">
               {[
                 ["Attempts in snapshot", data.lab_worker.attempts_in_snapshot],
+                ["Queued", data.lab_worker.attempt_counts.queued],
+                ["Running", data.lab_worker.attempt_counts.running],
                 ["Rejected", data.lab_worker.attempt_counts.rejected],
                 ["Timed out", data.lab_worker.attempt_counts.timed_out],
                 ["Failed", data.lab_worker.attempt_counts.failed],

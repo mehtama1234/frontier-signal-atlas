@@ -163,6 +163,12 @@ export default function Labs() {
     return () => window.clearInterval(timer);
   }, [retryUntil]);
 
+  useEffect(() => {
+    if (!runHistory.data?.some((run) => run.status === "queued" || run.status === "running")) return;
+    const timer = window.setTimeout(() => refreshHistory((current) => current + 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [runHistory.data, historyRefresh]);
+
   async function runLab(lab: Lab) {
     B(lab.id);
     S("");

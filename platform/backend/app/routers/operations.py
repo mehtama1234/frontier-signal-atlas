@@ -127,7 +127,7 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
                 item["reason"] = "Lifecycle timestamp could not be interpreted"
     recent = sorted(attempts.values(), key=lambda item: item["updated_at"], reverse=True)
     attention = [item for item in recent if item["status"] in {"rejected", "failed", "timed_out", "interrupted", "unknown"}]
-    statuses = ("running", "completed", "rejected", "failed", "timed_out", "interrupted", "unknown")
+    statuses = ("queued", "running", "completed", "rejected", "failed", "timed_out", "interrupted", "unknown")
     health.update({
         "health_checked_at": now.isoformat(),
         "attempt_counts": {status: sum(item["status"] == status for item in attempts.values()) for status in statuses},

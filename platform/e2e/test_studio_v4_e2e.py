@@ -643,8 +643,10 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
     print("-> [4/7] Testing /labs worker backpressure...")
     run_path = "**/api/v1/labs/*/*/run"
     responses = 0
+    history_polls_after_submit = 0
 
     def return_history(route):
+        nonlocal history_polls_after_submit
         events = []
         if responses >= 1:
             events.append({
@@ -657,13 +659,20 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
                 ],
             })
         if responses >= 2:
+            history_polls_after_submit += 1
+            statuses = (
+                ("queued", [{"status": "queued", "at": "2026-12-06T00:00:02+00:00", "reason": None}])
+                if history_polls_after_submit == 1 else
+                ("completed", [
+                    {"status": "queued", "at": "2026-12-06T00:00:02+00:00", "reason": None},
+                    {"status": "running", "at": "2026-12-06T00:00:03+00:00", "reason": None},
+                    {"status": "completed", "at": "2026-12-06T00:00:04+00:00", "reason": None},
+                ])
+            )
             events.append({
                 "execution_id": "fixture-completed-run", "lab_id": "fixture-lab",
-                "created_by": "e2e.plan-author", "status": "completed", "reason": None,
-                "events": [
-                    {"status": "running", "at": "2026-12-06T00:00:02+00:00", "reason": None},
-                    {"status": "completed", "at": "2026-12-06T00:00:03+00:00", "reason": None},
-                ],
+                "created_by": "e2e.plan-author", "status": statuses[0], "reason": None,
+                "events": statuses[1],
             })
         route.fulfill(status=200, json=events)
 
@@ -678,9 +687,10 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
             )
         else:
             route.fulfill(
-                status=200,
+                status=202,
                 json={
-                    "metrics": {"fixture": 1},
+                    "execution_id": "fixture-completed-run",
+                    "status": "queued",
                     "takeaway": "Synthetic browser retry fixture.",
                     "evidence_class": "deterministic_local_lab_simulation",
                 },
@@ -706,8 +716,9 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
         lambda response: response.request.method == "POST" and "/api/v1/labs/" in response.url
     ) as retry_response:
         retry.click()
-    assert retry_response.value.status == 200
+    assert retry_response.value.status == 202
     page.get_by_text("Execution result").wait_for()
+    history.get_by_text("queued", exact=True).wait_for()
     history.get_by_text("completed", exact=True).wait_for()
     assert responses == 2
     expected_429 = f"429 {busy_response.value.url}"

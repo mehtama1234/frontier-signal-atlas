@@ -1,14 +1,14 @@
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
-from uuid import uuid4
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 
 from ..db.models import LabDefinition, LabExecutionEvent, LabExecutionRecord
 from ..db.session import ROOT, session
 from ..services.atlas_service import record
-from ..services.lab_runner import execute, sweep
+from ..services.lab_jobs import enqueue_lab_job
+from ..services.lab_runner import sweep
 from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer
 
 router = APIRouter(prefix="/labs")
@@ -72,7 +72,7 @@ def lab_runs(reviewer: str = Depends(authenticated_reviewer), db=Depends(session
     return result
 
 
-@router.post("/{repo_id}/{lab_id}/run")
+@router.post("/{repo_id}/{lab_id}/run", status_code=status.HTTP_202_ACCEPTED)
 def run(repo_id: str, lab_id: str, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
     lab = db.get(LabDefinition, f"{repo_id}:{lab_id}")
     if not lab:
@@ -80,41 +80,8 @@ def run(repo_id: str, lab_id: str, reviewer: str = Depends(authenticated_reviewe
     path = Path(lab.file_path).resolve()
     if path != ROOT / repo_id / "labs" / (lab_id + ".py") or not path.is_file():
         raise HTTPException(404, "Missing source")
-    execution_id = str(uuid4())
-    tenant_id = atlas_principal_tenant(reviewer)
-    created_at = datetime.now(timezone.utc).isoformat()
-    def append_event(status: str, reason: str | None = None):
-        db.add(LabExecutionEvent(
-            id=str(uuid4()), execution_id=execution_id, lab_id=lab.id,
-            tenant_id=tenant_id, created_by=reviewer,
-            created_at=datetime.now(timezone.utc).isoformat(), status=status, reason=reason,
-        ))
-        db.commit()
-    append_event("running")
-    try:
-        data = execute(path)
-    except HTTPException as exc:
-        if exc.status_code == 429:
-            status, reason = "rejected", "Lab worker is at its local execution limit"
-        elif exc.status_code == 504:
-            status, reason = "timed_out", "Lab execution exceeded its time budget"
-        elif exc.status_code == 422:
-            status, reason = "failed", "Lab result failed verification"
-        else:
-            status, reason = "failed", "Lab worker execution failed"
-        append_event(status, reason)
-        raise
-    except Exception:
-        append_event("failed", "Lab worker execution failed")
-        raise
-    execution = LabExecutionRecord(
-        id=execution_id, lab_id=lab.id, tenant_id=tenant_id,
-        created_by=reviewer, created_at=created_at,
-        metrics_json=data["metrics"], takeaway=data.get("takeaway"),
-    )
-    db.add(execution)
-    append_event("completed")
-    return {**data, "execution_id": execution.id, "created_at": execution.created_at,
+    job = enqueue_lab_job(db, lab=lab, tenant_id=atlas_principal_tenant(reviewer), actor=reviewer)
+    return {"execution_id": job.id, "status": "queued", "created_at": job.created_at,
             "created_by": reviewer, "evidence_class": "deterministic_local_lab_simulation"}
 
 

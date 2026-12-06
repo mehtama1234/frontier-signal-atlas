@@ -178,6 +178,32 @@ class LabExecutionEvent(Base):
     reason: Mapped[str | None]
 
 
+class LabExecutionJobRecord(Base):
+    """Mutable queue/lease projection; the immutable lifecycle ledger is authoritative history."""
+    __tablename__ = "lab_execution_jobs"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    lab_id: Mapped[str] = mapped_column(ForeignKey("lab_definitions.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str]
+    created_at: Mapped[str]
+    status: Mapped[str] = mapped_column(index=True)
+    attempts: Mapped[int]
+    available_at: Mapped[float] = mapped_column(index=True)
+    lease_expires_at: Mapped[float | None] = mapped_column(index=True)
+    lease_token: Mapped[str | None]
+    updated_at: Mapped[float]
+    last_error: Mapped[str | None]
+
+
+class LabExecutionQueueStateRecord(Base):
+    """Singleton row used to serialize bounded queue admission across database users."""
+    __tablename__ = "lab_execution_queue_state"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    updated_at: Mapped[float]
+    active_execution_id: Mapped[str | None]
+    active_lease_expires_at: Mapped[float | None]
+
+
 @event.listens_for(LabExecutionRecord, "before_update")
 def _reject_lab_execution_update(_mapper, _connection, _target):
     raise ValueError("Lab execution records are append-only")

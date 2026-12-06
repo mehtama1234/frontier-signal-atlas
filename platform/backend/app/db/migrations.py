@@ -28,6 +28,8 @@ NEW_TABLES = {
     "extraction_outcome_evidence_reviews",
     "lab_execution_records",
     "lab_execution_events",
+    "lab_execution_jobs",
+    "lab_execution_queue_state",
     "agent_plan_review_decisions",
     "extraction_decision_review_records",
     "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",

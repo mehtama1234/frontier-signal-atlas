@@ -20,6 +20,7 @@ from .services.agent_jobs import (
     quarantine_untracked_running_runs,
     recovery_worker,
 )
+from .services.lab_jobs import lab_recovery_worker
 from .services.reviewer_auth import atlas_principal_capabilities, authenticated_reviewer
 
 
@@ -32,12 +33,18 @@ async def lifespan(app):
             seed_all(db, ROOT)
     quarantine_untracked_running_runs(Session)
     worker = asyncio.create_task(recovery_worker(Session))
+    lab_worker = asyncio.create_task(lab_recovery_worker(Session))
     try:
         yield
     finally:
         worker.cancel()
+        lab_worker.cancel()
         try:
             await worker
+        except asyncio.CancelledError:
+            pass
+        try:
+            await lab_worker
         except asyncio.CancelledError:
             pass
 

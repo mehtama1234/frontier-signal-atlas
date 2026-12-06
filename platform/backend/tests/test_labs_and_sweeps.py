@@ -1,4 +1,5 @@
 import os
+import time
 
 import pytest
 from sqlalchemy import text
@@ -21,31 +22,45 @@ def test_reference_cell(client, model, x, y, expected):
     assert result["matrix"][0][0] == pytest.approx(expected)
 
 
-def test_live_lab(client):
+def test_live_lab(client, monkeypatch):
+    from app.services import lab_jobs
+
+    monkeypatch.setattr(lab_jobs, "execute", lambda _path: {
+        "metrics": {"fixture": 1}, "takeaway": "Synthetic API queue fixture.",
+    })
     lab = next(
         l
         for l in client.get("/api/v1/labs").json()
         if l["repo_id"] == "frontier-signal-atlas"
     )
     response = client.post("/api/v1/labs/{repo_id}/{lab_id}/run".format(**lab))
-    assert response.status_code == 200, response.text
+    assert response.status_code == 202, response.text
     actual = response.json()
-    assert actual["metrics"]
+    assert actual["status"] == "queued"
     assert actual["execution_id"]
+    deadline = time.monotonic() + 3
+    saved_run = None
+    while time.monotonic() < deadline:
+        saved_run = next((item for item in client.get("/api/v1/labs/runs").json()
+                          if item["execution_id"] == actual["execution_id"]), None)
+        if saved_run and saved_run["status"] == "completed":
+            break
+        time.sleep(0.05)
+    assert saved_run and saved_run["status"] == "completed"
     latest = next(l for l in client.get("/api/v1/labs").json() if l["id"] == lab["id"])
-    assert latest["last_metrics_json"] == actual["metrics"]
+    assert latest["last_metrics_json"] == {"fixture": 1}
     assert latest["last_execution_by"] == "ci-reviewer"
     history = client.get("/api/v1/labs/runs").json()
     saved_run = next(item for item in history if item["execution_id"] == actual["execution_id"])
     assert saved_run["status"] == "completed"
-    assert [event["status"] for event in saved_run["events"]] == ["running", "completed"]
+    assert [event["status"] for event in saved_run["events"]] == ["queued", "running", "completed"]
     assert client.post("/api/v1/labs/no/missing/run").status_code == 404
 
 
 def test_lab_execution_results_are_private_to_authenticated_tenant(client, monkeypatch):
     from app.config import settings
     from app.services import reviewer_auth
-    from app.routers import labs as labs_router
+    from app.services import lab_jobs
 
     principals = {
         "team-a-operator": {"tenant_id": "team-a", "token": "a" * 40, "capabilities": ["api.mutate"]},
@@ -54,14 +69,22 @@ def test_lab_execution_results_are_private_to_authenticated_tenant(client, monke
     monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
     monkeypatch.setattr(reviewer_auth, "_access_policy", lambda: (2, principals))
     client.app.dependency_overrides.pop(reviewer_auth.authenticated_reviewer, None)
-    monkeypatch.setattr(labs_router, "execute", lambda _path: {"metrics": {"score": 17}, "takeaway": "fixture"})
+    monkeypatch.setattr(lab_jobs, "execute", lambda _path: {"metrics": {"score": 17}, "takeaway": "fixture"})
     header_a = {"Authorization": "Bearer " + "a" * 40}
     header_b = {"Authorization": "Bearer " + "b" * 40}
     lab = client.get("/api/v1/labs", headers=header_a).json()[0]
     assert lab["last_metrics_json"] is None
     run = client.post(f"/api/v1/labs/{lab['repo_id']}/{lab['lab_id']}/run", headers=header_a)
-    assert run.status_code == 200, run.text
-    assert run.json()["created_by"] == "team-a-operator"
+    assert run.status_code == 202, run.text
+    deadline = time.monotonic() + 3
+    own_history = []
+    while time.monotonic() < deadline:
+        own_history = client.get("/api/v1/labs/runs", headers=header_a).json()
+        if own_history and own_history[0]["status"] == "completed":
+            break
+        time.sleep(0.05)
+    execution_id = run.json()["execution_id"]
+    assert any(item["execution_id"] == execution_id and item["status"] == "completed" for item in own_history)
     own = next(item for item in client.get("/api/v1/labs", headers=header_a).json() if item["id"] == lab["id"])
     other = next(item for item in client.get("/api/v1/labs", headers=header_b).json() if item["id"] == lab["id"])
     assert own["last_metrics_json"] == {"score": 17}
@@ -78,7 +101,7 @@ def test_lab_worker_rejection_is_persisted_as_tenant_private_event(client, monke
     from fastapi import HTTPException
     from app.config import settings
     from app.services import reviewer_auth
-    from app.routers import labs as labs_router
+    from app.services import lab_jobs
 
     principals = {
         "team-a-operator": {"tenant_id": "team-a", "token": "a" * 40, "capabilities": ["api.mutate"]},
@@ -89,20 +112,30 @@ def test_lab_worker_rejection_is_persisted_as_tenant_private_event(client, monke
     client.app.dependency_overrides.pop(reviewer_auth.authenticated_reviewer, None)
     def busy(_path):
         raise HTTPException(429, "Isolated lab execution failed", headers={"Retry-After": "1"})
-    monkeypatch.setattr(labs_router, "execute", busy)
+    monkeypatch.setattr(lab_jobs, "execute", busy)
     header_a = {"Authorization": "Bearer " + "a" * 40}
     header_b = {"Authorization": "Bearer " + "b" * 40}
     lab = client.get("/api/v1/labs", headers=header_a).json()[0]
-    rejected = client.post(f"/api/v1/labs/{lab['repo_id']}/{lab['lab_id']}/run", headers=header_a)
-    assert rejected.status_code == 429
-    own = client.get("/api/v1/labs/runs", headers=header_a).json()
+    accepted = client.post(f"/api/v1/labs/{lab['repo_id']}/{lab['lab_id']}/run", headers=header_a)
+    assert accepted.status_code == 202
+    execution_id = accepted.json()["execution_id"]
+    deadline = time.monotonic() + 3
+    own = []
+    while time.monotonic() < deadline:
+        own = client.get("/api/v1/labs/runs", headers=header_a).json()
+        attempt = next((item for item in own if item["execution_id"] == execution_id), None)
+        if attempt and attempt["status"] in {"queued", "rejected"} and len(attempt["events"]) >= 3:
+            break
+        time.sleep(0.05)
     other = client.get("/api/v1/labs/runs", headers=header_b).json()
     assert len(own) == 1
-    assert own[0]["status"] == "rejected"
-    assert own[0]["reason"] == "Lab worker is at its local execution limit"
-    assert [event["status"] for event in own[0]["events"]] == ["running", "rejected"]
+    rejected_attempt = own[0]
+    assert rejected_attempt["execution_id"] == execution_id
+    assert rejected_attempt["status"] in {"queued", "rejected"}
+    assert "worker is busy" in (rejected_attempt["reason"] or "").lower()
+    assert [event["status"] for event in rejected_attempt["events"][:3]] == ["queued", "running", "queued"]
     assert not other
-    rejected_id = own[0]["execution_id"]
+    rejected_id = accepted.json()["execution_id"]
 
     from app.db.models import LabExecutionEvent
     stale_id = "stale-running-attempt"
@@ -124,6 +157,92 @@ def test_lab_worker_rejection_is_persisted_as_tenant_private_event(client, monke
                 {"id": rejected_id},
             )
             db.commit()
+
+
+def test_lab_queue_reclaims_expired_lease_after_worker_restart(client, monkeypatch):
+    from datetime import datetime, timezone
+    from app.db.models import LabExecutionEvent, LabExecutionJobRecord
+    from app.services import lab_jobs, reviewer_auth
+
+    monkeypatch.setattr(lab_jobs, "execute", lambda _path: {"metrics": {"recovered": 1}, "takeaway": "fixture"})
+    lab = client.get("/api/v1/labs").json()[0]
+    now = time.time()
+    created = datetime.fromtimestamp(now - 2, timezone.utc).isoformat()
+    with client.sessions() as db:
+        db.add(LabExecutionJobRecord(
+            id="expired-lab-lease", lab_id=lab["id"], tenant_id=reviewer_auth.atlas_principal_tenant("ci-reviewer"),
+            created_by="ci-reviewer", created_at=created, status="running", attempts=1,
+            available_at=now - 5, lease_expires_at=now - 1, lease_token="dead-worker-token",
+            updated_at=now - 1, last_error=None,
+        ))
+        db.add(LabExecutionEvent(
+            id="expired-lab-lease-running", execution_id="expired-lab-lease", lab_id=lab["id"],
+            tenant_id=reviewer_auth.atlas_principal_tenant("ci-reviewer"), created_by="ci-reviewer",
+            created_at=created, status="running", reason=None,
+        ))
+        db.commit()
+    deadline = time.monotonic() + 3
+    history = []
+    while time.monotonic() < deadline:
+        history = client.get("/api/v1/labs/runs").json()
+        attempt = next((item for item in history if item["execution_id"] == "expired-lab-lease"), None)
+        if attempt and attempt["status"] == "completed":
+            break
+        time.sleep(0.05)
+    attempt = next(item for item in history if item["execution_id"] == "expired-lab-lease")
+    assert attempt["status"] == "completed"
+    assert [event["status"] for event in attempt["events"]] == ["running", "running", "completed"]
+    assert attempt["events"][1]["reason"] == "Recovered an expired worker lease"
+    with client.sessions() as db:
+        job = db.get(LabExecutionJobRecord, "expired-lab-lease")
+        assert job.status == "completed"
+        assert job.attempts == 2
+
+
+def test_lab_queue_rejects_new_work_at_tenant_capacity(client):
+    from app.db.models import LabExecutionJobRecord
+    from app.services.lab_jobs import MAX_QUEUE_PER_TENANT
+    from app.services.reviewer_auth import atlas_principal_tenant
+
+    lab = client.get("/api/v1/labs").json()[0]
+    tenant = atlas_principal_tenant("ci-reviewer")
+    now = time.time()
+    with client.sessions() as db:
+        for index in range(MAX_QUEUE_PER_TENANT):
+            db.add(LabExecutionJobRecord(
+                id=f"queued-capacity-{index}", lab_id=lab["id"], tenant_id=tenant,
+                created_by="ci-reviewer", created_at="2026-12-06T00:00:00+00:00",
+                status="queued", attempts=0, available_at=now + 3600,
+                lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+            ))
+        db.commit()
+    response = client.post(f"/api/v1/labs/{lab['repo_id']}/{lab['lab_id']}/run")
+    assert response.status_code == 429
+    assert response.headers["retry-after"] == "1"
+
+
+def test_lab_queue_does_not_claim_while_a_valid_global_lease_is_active(client):
+    from app.db.models import LabExecutionJobRecord, LabExecutionQueueStateRecord
+    from app.services import lab_jobs
+    from app.services.reviewer_auth import atlas_principal_tenant
+
+    lab = client.get("/api/v1/labs").json()[0]
+    now = time.time()
+    with client.sessions() as db:
+        db.add(LabExecutionJobRecord(
+            id="waiting-behind-global-lease", lab_id=lab["id"], tenant_id=atlas_principal_tenant("ci-reviewer"),
+            created_by="ci-reviewer", created_at="2026-12-06T00:00:00+00:00",
+            status="queued", attempts=0, available_at=now - 1,
+            lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+        ))
+        state = db.get(LabExecutionQueueStateRecord, 1)
+        state.active_execution_id = "other-active-execution"
+        state.active_lease_expires_at = now + 30
+        db.commit()
+    assert lab_jobs.process_one_lab_job(client.sessions) is False
+    with client.sessions() as db:
+        waiting = db.get(LabExecutionJobRecord, "waiting-behind-global-lease")
+        assert waiting.status == "queued"
 
 
 def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeypatch):

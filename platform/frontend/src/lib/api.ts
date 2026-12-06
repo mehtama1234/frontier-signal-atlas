@@ -109,7 +109,7 @@ export type LabRun = {
   execution_id: string;
   lab_id: string;
   created_by: string;
-  status: "running" | "completed" | "rejected" | "failed" | "timed_out" | "interrupted";
+  status: "queued" | "running" | "completed" | "rejected" | "failed" | "timed_out" | "interrupted";
   reason?: string | null;
   events: Array<{ status: string; at: string; reason?: string | null }>;
 };

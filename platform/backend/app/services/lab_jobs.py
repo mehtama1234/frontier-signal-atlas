@@ -1,0 +1,234 @@
+"""Durable, bounded lab queue with database-backed leases and recovery."""
+from __future__ import annotations
+
+import asyncio
+import logging
+import threading
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
+
+from fastapi import HTTPException
+from sqlalchemy import and_, func, or_, select
+
+from ..db.models import (
+    LabDefinition,
+    LabExecutionEvent,
+    LabExecutionJobRecord,
+    LabExecutionQueueStateRecord,
+    LabExecutionRecord,
+)
+from ..db.session import ROOT
+from .lab_runner import execute
+
+logger = logging.getLogger("signal_desk.lab_jobs")
+MAX_QUEUE_PER_TENANT = 8
+MAX_QUEUE_GLOBAL = 64
+MAX_ATTEMPTS = 3
+LEASE_SECONDS = 20
+POLL_SECONDS = 0.5
+_sqlite_claim_lock = threading.Lock()
+_sqlite_admission_lock = threading.Lock()
+
+
+def append_event(db, job: LabExecutionJobRecord, status: str, reason: str | None = None) -> None:
+    db.add(LabExecutionEvent(
+        id=str(uuid4()), execution_id=job.id, lab_id=job.lab_id,
+        tenant_id=job.tenant_id, created_by=job.created_by,
+        created_at=datetime.now(timezone.utc).isoformat(),
+        status=status, reason=reason,
+    ))
+
+
+def enqueue_lab_job(db, *, lab: LabDefinition, tenant_id: str, actor: str) -> LabExecutionJobRecord:
+    """Atomically enforce bounded admission and persist one tenant-owned queue entry."""
+    lock = _sqlite_admission_lock if db.get_bind().dialect.name == "sqlite" else _NoopLock()
+    with lock:
+        state = db.scalar(
+            select(LabExecutionQueueStateRecord)
+            .where(LabExecutionQueueStateRecord.id == 1)
+            .with_for_update()
+        )
+        if state is None:
+            raise RuntimeError("Lab queue admission state is missing")
+        state.updated_at = time.time()
+        db.flush()
+        active = and_(LabExecutionJobRecord.status.in_(["queued", "running"]))
+        tenant_count = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
+            LabExecutionJobRecord.tenant_id == tenant_id, active,
+        )) or 0
+        total_count = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(active)) or 0
+        if tenant_count >= MAX_QUEUE_PER_TENANT or total_count >= MAX_QUEUE_GLOBAL:
+            db.rollback()
+            raise HTTPException(429, "Lab execution queue is at capacity", headers={"Retry-After": "1"})
+        now = time.time()
+        job = LabExecutionJobRecord(
+            id=str(uuid4()), lab_id=lab.id, tenant_id=tenant_id, created_by=actor,
+            created_at=datetime.now(timezone.utc).isoformat(),
+            status="queued", attempts=0, available_at=now,
+            lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+        )
+        db.add(job)
+        append_event(db, job, "queued")
+        db.commit()
+        return job
+
+
+class _NoopLock:
+    def acquire(self, blocking=True):
+        return True
+
+    def release(self):
+        return None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+
+def _claim_one(session_factory):
+    now = time.time()
+    with session_factory() as db:
+        queue_state = db.scalar(
+            select(LabExecutionQueueStateRecord)
+            .where(LabExecutionQueueStateRecord.id == 1)
+            .with_for_update()
+        )
+        if queue_state is None:
+            raise RuntimeError("Lab queue state is missing")
+        if queue_state.active_execution_id and (queue_state.active_lease_expires_at or 0) > now:
+            return None
+        eligible = or_(
+            and_(LabExecutionJobRecord.status == "queued", LabExecutionJobRecord.available_at <= now),
+            and_(LabExecutionJobRecord.status == "running", LabExecutionJobRecord.lease_expires_at <= now),
+        )
+        query = (
+            select(LabExecutionJobRecord)
+            .where(eligible)
+            .order_by(LabExecutionJobRecord.created_at, LabExecutionJobRecord.id)
+            .limit(1)
+            .with_for_update(skip_locked=True)
+        )
+        job = db.scalar(query)
+        if job is None:
+            return None
+        if job.status == "running" and job.attempts >= MAX_ATTEMPTS:
+            job.status = "failed"
+            job.lease_expires_at = None
+            job.lease_token = None
+            job.updated_at = now
+            job.last_error = "Worker lease expired after the maximum recovery attempts"
+            queue_state.active_execution_id = None
+            queue_state.active_lease_expires_at = None
+            queue_state.updated_at = now
+            append_event(db, job, "failed", job.last_error)
+            db.commit()
+            return {"exhausted": True}
+        reclaimed = job.status == "running"
+        token = str(uuid4())
+        job.status = "running"
+        job.attempts += 1
+        job.lease_token = token
+        job.lease_expires_at = now + LEASE_SECONDS
+        job.updated_at = now
+        queue_state.active_execution_id = job.id
+        queue_state.active_lease_expires_at = job.lease_expires_at
+        queue_state.updated_at = now
+        append_event(db, job, "running", "Recovered an expired worker lease" if reclaimed else None)
+        payload = {"id": job.id, "lab_id": job.lab_id, "tenant_id": job.tenant_id,
+                   "created_by": job.created_by, "attempts": job.attempts, "lease_token": token}
+        db.commit()
+        return payload
+
+
+def _finish(session_factory, claim: dict, *, status: str, result=None, reason=None, retry_after: float | None = None) -> bool:
+    now = time.time()
+    with session_factory() as db:
+        job = db.get(LabExecutionJobRecord, claim["id"])
+        if job is None or job.status != "running" or job.lease_token != claim["lease_token"]:
+            return False
+        queue_state = db.get(LabExecutionQueueStateRecord, 1)
+        if queue_state and queue_state.active_execution_id == job.id:
+            queue_state.active_execution_id = None
+            queue_state.active_lease_expires_at = None
+            queue_state.updated_at = now
+        if retry_after is not None and job.attempts < MAX_ATTEMPTS:
+            job.status = "queued"
+            job.available_at = now + max(0.5, min(30.0, retry_after))
+            job.lease_expires_at = None
+            job.lease_token = None
+            job.updated_at = now
+            job.last_error = reason
+            append_event(db, job, "queued", reason)
+            db.commit()
+            return True
+        job.status = status
+        job.updated_at = now
+        job.lease_expires_at = None
+        job.lease_token = None
+        job.last_error = reason
+        if status == "completed" and result is not None:
+            db.add(LabExecutionRecord(
+                id=job.id, lab_id=job.lab_id, tenant_id=job.tenant_id,
+                created_by=job.created_by, created_at=job.created_at,
+                metrics_json=result["metrics"], takeaway=result.get("takeaway"),
+            ))
+        append_event(db, job, status, reason)
+        db.commit()
+        return True
+
+
+def process_one_lab_job(session_factory) -> bool:
+    """Claim and execute one queued job; expired leases are safely reclaimed."""
+    claim_lock = _sqlite_claim_lock if session_factory.kw.get("bind").dialect.name == "sqlite" else _NoopLock()
+    if not claim_lock.acquire(blocking=False):
+        return False
+    try:
+        claim = _claim_one(session_factory)
+    finally:
+        claim_lock.release()
+    if claim is None:
+        return False
+    if claim.get("exhausted"):
+        return True
+    try:
+        with session_factory() as db:
+            lab = db.get(LabDefinition, claim["lab_id"])
+            source = Path(lab.file_path).resolve() if lab else None
+        if source is None or source != ROOT / claim["lab_id"].split(":", 1)[0] / "labs" / (claim["lab_id"].split(":", 1)[-1] + ".py") or not source.is_file():
+            raise HTTPException(404, "Lab source is unavailable")
+        result = execute(source)
+        if not isinstance(result, dict) or not isinstance(result.get("metrics"), dict):
+            raise HTTPException(503, "Lab worker returned an invalid result")
+        _finish(session_factory, claim, status="completed", result=result)
+    except HTTPException as exc:
+        if exc.status_code == 429:
+            delay = float((exc.headers or {}).get("Retry-After", "1"))
+            _finish(session_factory, claim, status="rejected", reason="Lab worker is busy; retry scheduled", retry_after=delay)
+        elif exc.status_code == 503 and claim["attempts"] < MAX_ATTEMPTS:
+            _finish(session_factory, claim, status="failed", reason="Lab worker is unavailable; retry scheduled", retry_after=2 ** (claim["attempts"] - 1))
+        elif exc.status_code == 504:
+            _finish(session_factory, claim, status="timed_out", reason="Lab execution exceeded its time budget")
+        else:
+            _finish(session_factory, claim, status="failed", reason="Lab execution failed verification or source checks")
+    except Exception:
+        logger.exception("Lab execution job failed", extra={"execution_id": claim["id"]})
+        _finish(session_factory, claim, status="failed", reason="Lab worker execution failed")
+    return True
+
+
+async def lab_recovery_worker(session_factory) -> None:
+    """Poll the durable queue and recover jobs with expired leases after restart."""
+    while True:
+        try:
+            processed = await asyncio.to_thread(process_one_lab_job, session_factory)
+            if processed:
+                continue
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            logger.exception("Lab execution queue iteration failed")
+        await asyncio.sleep(POLL_SECONDS)
