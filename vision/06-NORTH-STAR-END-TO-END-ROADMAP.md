@@ -461,3 +461,7 @@ The tenant Operations summary now classifies terminal uncertain lab jobs as awai
 ### Download a tenant lab audit with stable verification — Bend 122
 
 Operations adds a tenant-authenticated JSON export of the 500 newest lab execution jobs, bounded by an explicit manifest that reports included and total rows and whether any attempt, event, or disposition was omitted. Canonical UTF-8 JSON SHA-256 digests cover each event, each entry, the entries collection, the payload, and the manifest; filenames use the payload digest. Replay links and dispositions remain connected, results retain the `deterministic_local_lab_simulation` label, and export access is scoped to `operations.read`. See [Bend 122](122-NORTH-STAR-BEND-LAB-AUDIT-EXPORT.md).
+
+### Verify lab audit archives offline — Bend 123
+
+`platform/scripts/verify_lab_audit.py` checks the versioned export and manifest contract, nested event/entry/result digests, payload/entries/manifest digests, tenant consistency, unique replay-pair disposition counts, truncation totals, and evidence labels without contacting the platform. It reports exact JSON paths and a machine-readable status. Invalid archives fail with exit code 1; verification does not authenticate the producer or promote synthetic data into physical evidence. See [Bend 123](123-NORTH-STAR-BEND-OFFLINE-LAB-AUDIT-VERIFIER.md).
