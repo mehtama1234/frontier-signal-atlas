@@ -349,6 +349,7 @@ def _serialize_watchlist_observation(
         "evidence_class": row.evidence_class,
         "meaning_review_link": ({
             "review_id": link.meaning_review_id,
+            "theme_id": linked_review.theme_id,
             "reviewer_id": linked_review.reviewer,
             "source_sha256": link.source_sha256,
             "decision": linked_review.decision,

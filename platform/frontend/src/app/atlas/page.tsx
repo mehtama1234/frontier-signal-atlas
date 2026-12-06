@@ -69,6 +69,7 @@ type AgentOSRunLink = {
 };
 type MeaningReviewLink = {
   review_id: string;
+  theme_id: string;
   reviewer_id?: string;
   source_sha256: string;
   decision: string;
@@ -428,9 +429,14 @@ export default function Atlas() {
     const params = new URLSearchParams(window.location.search);
     const observationId = params.get("observation");
     const signalId = params.get("signal");
+    const themeId = params.get("theme");
     if (observationId) setLinkedObservationId(observationId);
     if (observationId || signalId) T("watchlist");
     if (signalId) setEvalSignalId(signalId);
+    if (themeId) {
+      T("themes");
+      setReviewThemeId(themeId);
+    }
   }, []);
   const displayRows =
     tab === "watchlist" && watchlistOverride ? watchlistOverride : rows.data;
@@ -535,7 +541,8 @@ export default function Atlas() {
           {tab === "watchlist" && (observations.data || []).length > 0 && (
             <section aria-label="Recent candidate observations">
               <h3>Recent candidate observations</h3>
-              {(observations.data || []).map((observation) => (
+              {(observations.data || []).map((observation) => {
+                return (
                 <div className="card" id={`watchlist-observation-${observation.id}`} key={observation.id}>
                   <strong>Candidate {words(observation.proposed_status)}</strong>{" "}
                   <code>{observation.id} · {observation.signal_id}</code>{" "}
@@ -546,23 +553,33 @@ export default function Atlas() {
                       ["Evidence note", observation.evidence],
                       ["Evaluator", observation.evaluator || "operator supplied"],
                       ["Recorded at", observation.created_at],
-                      ["AgentOS run", observation.agentos_run_link?.agent_run_id],
-                      ["AgentOS replay", observation.agentos_run_link?.agent_replay_run_id || undefined],
                       ["Decision receipt SHA-256", observation.agentos_run_link?.decision_receipt_sha256],
                       ["Replay comparison SHA-256", observation.agentos_run_link?.replay_comparison_sha256 || undefined],
-                      ["Accepted Meaning Review", observation.meaning_review_link?.review_id],
                       ["Mapped reviewer ID", observation.meaning_review_link?.reviewer_id],
                       ["Meaning Review decision", observation.meaning_review_link?.decision],
                       ["Reviewed source SHA-256", observation.meaning_review_link?.source_sha256],
                     ]}
                   />
+                  {observation.agentos_run_link ? (
+                    <p>
+                      <a href={`/agents?run=${encodeURIComponent(observation.agentos_run_link.agent_run_id)}`}>Inspect linked AgentOS run</a>
+                      {observation.agentos_run_link.agent_replay_run_id && <> · <a href={`/agents?run=${encodeURIComponent(observation.agentos_run_link.agent_replay_run_id)}`}>Inspect matching replay run</a></>}
+                    </p>
+                  ) : <p className="muted">AgentOS provenance not linked</p>}
+                  {observation.meaning_review_link ? (
+                    <p>
+                      <a href={`/atlas?theme=${encodeURIComponent(observation.meaning_review_link.theme_id)}`}>Inspect accepted Meaning Review</a>
+                      {" "}· review {observation.meaning_review_link.review_id}
+                    </p>
+                  ) : <p className="muted">Meaning Review not linked; candidate remains unverified</p>}
                   {observation.source_url && (
                     <a href={observation.source_url} target="_blank" rel="noreferrer">
                       Open evidence source ↗
                     </a>
                   )}
                 </div>
-              ))}
+                );
+              })}
             </section>
           )}
           <section aria-label="Watchlist proposal publication">

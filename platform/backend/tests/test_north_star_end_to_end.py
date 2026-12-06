@@ -272,6 +272,7 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     assert observation_response.json()["status"] == "watch"
     meaning_review_link = observation["meaning_review_link"]
     assert meaning_review_link["review_id"] == review.json()["id"]
+    assert meaning_review_link["theme_id"] == theme_id
     assert meaning_review_link["reviewer_id"] == review.json()["reviewer"]
     assert meaning_review_link["source_sha256"] == source["sha256"]
     assert meaning_review_link["decision"] == "accept" and meaning_review_link["claims_allowed"] is True
@@ -373,7 +374,11 @@ def test_source_review_fabric_agent_feedback_and_site_proposal(client, monkeypat
     proposal_review_link = watchlist_proposal["payload"]["entries"][0]["meaning_review_link"]
     assert proposal_run_link["agent_run_id"] == run["id"]
     assert proposal_run_link["agent_replay_run_id"] == replay_state["id"]
-    assert proposal_review_link == meaning_review_link
+    # The API adds the theme ID only for authenticated UI navigation; the
+    # frozen public proposal retains its existing versioned review-link shape.
+    assert proposal_review_link == {
+        key: value for key, value in meaning_review_link.items() if key != "theme_id"
+    }
     assert proposal_review_link["reviewer_id"] == review.json()["reviewer"]
     legacy_proposal = json.loads(json.dumps(watchlist_proposal))
     legacy_proposal["payload"]["version"] = "1.0"

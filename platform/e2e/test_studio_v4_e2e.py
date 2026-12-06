@@ -17,6 +17,7 @@ import tempfile
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -547,10 +548,18 @@ def test_fabric(page: Page) -> None:
     print(f"   PASS: /fabric Speculative Decoding rendered decode_speedup={decode_card}, regime={regime_tag!r}")
 
 
-def test_atlas_watchlist(page: Page) -> None:
+def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
     print("-> [4/6] Testing /atlas (AtlasOS)...")
     page.goto(f"{FRONTEND_URL}/atlas", wait_until="networkidle")
     page.get_by_role("heading", name="Evidence radar").wait_for()
+    seeded_signals = authenticated_json("GET", "/atlas/watchlist", PLAN_AUTHOR_TOKEN)
+    assert seeded_signals, "Expected an Atlas Watchlist source signal"
+    first_signal = seeded_signals[0]
+    signal_theme = next(
+        theme for theme in authenticated_json("GET", "/atlas/themes", PLAN_AUTHOR_TOKEN)
+        if theme["slug"] == first_signal["theme_slug"]
+    )
+    page.get_by_label("Review theme").select_option(signal_theme["id"])
 
     # Complete the review-to-Git-proposal path from the human review screen.
     page.get_by_role("heading", name="Meaning Review").wait_for()
@@ -561,6 +570,7 @@ def test_atlas_watchlist(page: Page) -> None:
     ) as review_resp:
         page.get_by_role("button", name="Submit meaning review").click()
     assert review_resp.value.status == 200, f"Meaning Review returned {review_resp.value.status}"
+    meaning_review_id = review_resp.value.json()["id"]
     proposal_button = page.get_by_role("button", name="Prepare reviewed ledger PR")
     proposal_button.wait_for(state="visible")
     with page.expect_response(
@@ -612,7 +622,7 @@ def test_atlas_watchlist(page: Page) -> None:
     signal_select.wait_for(state="visible")
     # Pick the first option's value
     first_signal_id = signal_select.locator("option").first.get_attribute("value")
-    assert first_signal_id, "Expected at least one WatchlistSignal option"
+    assert first_signal_id == first_signal["id"], "Watchlist signal order changed during Atlas test"
     original_status = page.get_by_label(f"Status {first_signal_id}").input_value()
 
     status_select = page.get_by_label("Evaluation status")
@@ -622,6 +632,21 @@ def test_atlas_watchlist(page: Page) -> None:
     page.get_by_role("textbox", name="Evidence", exact=True).fill("E2E verification run")
     page.get_by_label("Evidence source URL").fill("https://example.test/e2e/watchlist")
     page.get_by_label("Evaluator name").fill("atlas-e2e")
+    source_run_id = authenticated_json("POST", "/departments/runs", PLAN_AUTHOR_TOKEN, {
+        "blueprint_id": "roofline-plan-review",
+        "input_contract": revised_plan_input_for_e2e("watchlist-source"),
+    })["id"]
+    token_state["watchlist_source_run_id"] = source_run_id
+    deadline = time.monotonic() + 30
+    while True:
+        source_run = authenticated_json("GET", f"/departments/runs/{source_run_id}", PLAN_AUTHOR_TOKEN)
+        if source_run["status"] == "completed":
+            break
+        if time.monotonic() >= deadline:
+            raise AssertionError(f"Watchlist source AgentOS run did not complete: {source_run['status']}")
+        time.sleep(0.2)
+    page.get_by_label("AgentOS run ID").fill(source_run_id)
+    page.get_by_label("Meaning Review ID").fill(meaning_review_id)
 
     with page.expect_response(
         lambda r: "/api/v1/atlas/watchlist/evaluate" in r.url and r.request.method == "POST"
@@ -644,6 +669,12 @@ def test_atlas_watchlist(page: Page) -> None:
     assert candidate.get_by_role("link", name="Open evidence source").first.get_attribute("href") == (
         "https://example.test/e2e/watchlist"
     )
+    created_observation_card = page.locator(f'[id="watchlist-observation-{observation_id}"]')
+    source_run_link = created_observation_card.get_by_role("link", name="Inspect linked AgentOS run")
+    assert source_run_link.get_attribute("href") == f"/agents?run={source_run_id}"
+    review_link = created_observation_card.get_by_role("link", name="Inspect accepted Meaning Review")
+    assert review_link.get_attribute("href") == f"/atlas?theme={urllib.parse.quote(review_resp.value.json()['theme_id'], safe='')}"
+    assert created_observation_card.get_by_text(f"review {meaning_review_id}", exact=False).count() == 1
 
     # Reload and verify the candidate event persists without promoting its signal.
     page.reload(wait_until="networkidle")
@@ -678,6 +709,19 @@ def test_atlas_watchlist(page: Page) -> None:
     exact_observation.wait_for(state="visible")
     exact_observation.get_by_text("E2E verification run", exact=True).wait_for()
     assert page.locator(f'[id="watchlist-observation-{observation_id}"]').count() == 1
+    assert exact_observation.get_by_role("link", name="Inspect linked AgentOS run").get_attribute("href") == f"/agents?run={source_run_id}"
+    observation_review_link = exact_observation.get_by_role("link", name="Inspect accepted Meaning Review")
+    assert observation_review_link.get_attribute("href") == f"/atlas?theme={urllib.parse.quote(review_resp.value.json()['theme_id'], safe='')}"
+    observation_review_link.click()
+    page.get_by_role("heading", name="Meaning Review").wait_for()
+    assert page.get_by_label("Review theme").input_value() == review_resp.value.json()["theme_id"]
+    page.goto(f"{FRONTEND_URL}/atlas?observation={observation_id}", wait_until="networkidle")
+    exact_observation = page.locator(f'[id="watchlist-observation-{observation_id}"]')
+    exact_observation.wait_for(state="visible")
+    exact_observation.get_by_role("link", name="Inspect linked AgentOS run").click()
+    assert page.url.endswith(f"/agents?run={source_run_id}")
+    page.get_by_role("heading", name="Plan decision and local simulation").wait_for()
+    page.get_by_role("region", name="Durable AgentOS job history").wait_for()
     other_proposal_status, other_proposal = authenticated_status(
         "POST", "/atlas/watchlist/observations/proposals", OTHER_TENANT_REVIEWER_TOKEN,
         {"observation_ids": [observation_id]},
@@ -1223,7 +1267,7 @@ def main() -> int:
                 test_decision_desk(page)
                 test_blind_review(page)
                 test_fabric(page)
-                test_atlas_watchlist(page)
+                test_atlas_watchlist(page, token_state)
                 test_agents(page, token_state, provider_stub)
                 test_operations(page, token_state)
 
