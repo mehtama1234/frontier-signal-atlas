@@ -2075,7 +2075,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
         if not valid:
             raise HTTPException(500, f"Local KPI lab provenance link integrity check failed for {link.id}")
         provenance_by_outcome.setdefault(link.outcome_id, []).append({
-            **pinned, "integrity_valid": True,
+            **pinned, "link_sha256": link.link_sha256, "integrity_valid": True,
             "lab_evidence_class": packet.evidence_class,
             "kpi_evidence_class": outcome.payload.get("evidence_class", "local_measured_unattested"),
         })

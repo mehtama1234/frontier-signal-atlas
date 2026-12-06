@@ -481,3 +481,7 @@ Tenant Lab execution history now projects the link onto the replay source's fina
 ### Connect reviewed lab provenance to KPI investigations — Bend 127
 
 Operations can attach an independently accepted audit packet to an independently reviewed local KPI outcome within the same tenant. The append-only link pins packet archive/report/review and KPI outcome/review digests, shows the two evidence classes separately, and provides a packet deep link. This contextual link does not mix simulated lab metrics into KPI measurement or change claims and resolutions. Packet picker is limited to the newest 20 tenant packets. See [Bend 127](127-NORTH-STAR-BEND-KPI-LAB-PROVENANCE.md).
+
+### Operate KPI-to-lab provenance end to end — Bend 128
+
+The seven-surface browser flow now creates and independently reviews a synthetic packet, links it through the Operations KPI card to a separately reviewed local KPI outcome, and verifies the exact packet anchor, distinct evidence labels, and persisted digest chain. This found and fixed a missing `link_sha256` in the KPI read projection. All seven browser surfaces pass with zero console/page/HTTP errors; focused migration/packet tests pass (22 passed), and the optional PostgreSQL immutability test is present but skipped locally without `TEST_POSTGRES_URL`. Synthetic audit evidence proves the workflow only. See [Bend 128](128-NORTH-STAR-BEND-KPI-LAB-PROVENANCE-BROWSER.md).

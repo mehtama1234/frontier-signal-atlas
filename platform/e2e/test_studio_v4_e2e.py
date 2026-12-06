@@ -1340,7 +1340,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
         route.fulfill(response=response, body=json.dumps(payload))
 
     audit_packet_payload = {"format": "signal-desk-lab-audit-payload-v1", "schema_version": 1,
-                            "tenant_id": "e2e-followup-reviewer", "evidence_class": "deterministic_local_lab_simulation", "entries": []}
+                            "tenant_id": "legacy", "evidence_class": "deterministic_local_lab_simulation", "entries": []}
     audit_packet_canonical = lambda value: json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
     audit_packet_digest = lambda value: hashlib.sha256(audit_packet_canonical(value)).hexdigest()
     audit_packet_manifest_core = {"format": "signal-desk-lab-audit-manifest-v1", "digest_algorithm": "sha256",
@@ -1469,6 +1469,39 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.unroute("**/api/v1/operations/labs/e2e-lab-response-lost/replay", accept_operator_replay)
     page.unroute("**/api/v1/operations/labs/audit-export", return_lab_audit)
     page.unroute("**/api/v1/operations/labs/audit-packets**", handle_audit_packet)
+    # Exercise the real KPI-to-packet API and Operations control after the earlier
+    # packet-review mock has been removed. The UI principal differs from both review actors.
+    retained_packet = authenticated_json("POST", "/operations/labs/audit-packets", PLAN_AUTHOR_TOKEN, {
+        "archive": audit_packet_archive,
+    })
+    retained_packet_id = retained_packet["id"]
+    accepted_packet = authenticated_json("POST", f"/operations/labs/audit-packets/{retained_packet_id}/review",
+        PLAN_REVIEWER_TOKEN, {
+            "decision": "accept_for_internal_review",
+            "rationale": "The digest-verified synthetic archive is suitable for internal provenance inspection.",
+        })
+    assert accepted_packet["latest_review"]["decision"] == "accept_for_internal_review"
+    kpi_state_before_link = authenticated_json("GET", "/operations/local-kpis", FOLLOWUP_REVIEWER_TOKEN)
+    linkable_outcome = next(item for item in kpi_state_before_link["outcomes"]
+                            if item["review_status"] == "accept_for_internal_followup")
+    page.reload(wait_until="networkidle")
+    linkable_outcome_card = page.locator(f'[id="outcome-{linkable_outcome["id"]}"]')
+    linkable_outcome_card.get_by_label("Attach accepted lab provenance").select_option(retained_packet_id)
+    with page.expect_response(lambda response: "/lab-provenance-links" in response.url and response.request.method == "POST") as provenance_link_response:
+        linkable_outcome_card.get_by_role("button", name="Link provenance").click()
+    assert provenance_link_response.value.status == 201, f"KPI lab provenance link returned {provenance_link_response.value.status}: {provenance_link_response.value.text()}"
+    kpi_state_after_link = authenticated_json("GET", "/operations/local-kpis", FOLLOWUP_REVIEWER_TOKEN)
+    linked_outcome = next(item for item in kpi_state_after_link["outcomes"] if item["id"] == linkable_outcome["id"])
+    linked_provenance = linked_outcome["lab_provenance_links"][0]
+    assert linked_provenance["integrity_valid"] is True
+    assert all(linked_provenance.get(key) for key in ("packet_sha256", "packet_review_sha256", "outcome_review_sha256", "link_sha256")), linked_provenance
+    linkable_outcome_card.get_by_text("Lab provenance ·", exact=False).wait_for()
+    provenance_packet_link = linkable_outcome_card.get_by_role("link", name="inspect accepted lab packet")
+    assert provenance_packet_link.get_attribute("href") == f"#lab-audit-packet-{retained_packet_id}"
+    linkable_outcome_card.get_by_text("lab evidence deterministic_local_lab_simulation", exact=False).wait_for()
+    linkable_outcome_card.get_by_text("KPI evidence local_measured_unattested", exact=False).wait_for()
+    assert linked_provenance["packet_id"] == retained_packet_id
+    print("   PASS: Operations linked separately reviewed lab and KPI evidence through the digest-verified provenance path")
     page.get_by_text("Tenant concurrency cap · disabled").wait_for()
     page.get_by_role("heading", name="Publication flow").wait_for()
     page.get_by_role("heading", name="Shared review ledger activity").wait_for()
