@@ -43,6 +43,8 @@ def test_run_launch_persists_context_and_job_lease_state(client):
     assert [entry["event_json"] for entry in ledger] == detail["events"]
     assert all(len(entry["event_sha256"]) == 64 and len(entry["previous_sha256"]) == 64 for entry in ledger)
     assert ledger[0]["previous_sha256"] == "0" * 64
+    event_types = [entry["event_json"].get("event_type") for entry in ledger if entry["event_json"].get("event_type")]
+    assert {"run_started", "agent_job_queued", "agent_job_claimed", "agent_job_completed"} <= set(event_types)
 
 
 def test_operator_run_reads_reject_corrupt_compatibility_timeline(client):

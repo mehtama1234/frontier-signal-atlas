@@ -23,7 +23,7 @@ type WatchlistAudit = {
   fabric_ms_saved: number;
 };
 type RunEvent = {
-  event_type: string;
+  event_type?: string;
   job_attempt?: number;
   run_status?: string;
 };
@@ -324,16 +324,16 @@ export default function Agents() {
             <p>Attempts · {run.agent_job.attempts}</p>
             <p className="muted">Execution context SHA-256 · {run.agent_job.context_sha256}</p>
             <p className="muted">Event history integrity · verified</p>
-            <ol>
-              {(run.event_ledger || [])
-                .filter(({ event_json: event }) => ["agent_job_claimed", "agent_job_completed", "agent_job_failed"].includes(event.event_type))
-                .map(({ sequence, event_json: event, event_sha256: digest, previous_sha256: previous }) => (
-                  <li key={`${event.event_type}-${event.job_attempt}-${sequence}`}>
-                    Attempt {event.job_attempt ?? "unknown"} {event.event_type.replace("agent_job_", "")}
-                    {event.run_status ? ` · run ${words(event.run_status)}` : ""}
-                    <div className="muted">Ledger sequence {sequence} · event SHA-256 {digest} · previous SHA-256 {previous}</div>
-                  </li>
-                ))}
+            <p>{run.event_ledger?.length || 0} verified events · ordered from run start through current state</p>
+            <ol aria-label="Verified AgentOS run events" style={{ maxHeight: "24rem", overflowY: "auto" }}>
+              {(run.event_ledger || []).map(({ sequence, event_json: event, event_sha256: digest, previous_sha256: previous, created_at }) => (
+                <li key={`${event.event_type}-${event.job_attempt}-${sequence}`}>
+                  {event.event_type ? words(event.event_type) : "Legacy event"}
+                  {event.job_attempt !== undefined ? ` · attempt ${event.job_attempt}` : ""}
+                  {event.run_status ? ` · run ${words(event.run_status)}` : ""}
+                  <div className="muted">Recorded {created_at} · ledger sequence {sequence} · event SHA-256 {digest} · previous SHA-256 {previous}</div>
+                </li>
+              ))}
             </ol>
           </section>
         )}

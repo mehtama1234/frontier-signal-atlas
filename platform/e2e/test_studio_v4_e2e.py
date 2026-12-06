@@ -289,6 +289,11 @@ def seed_restored_agent_job(db_path: Path) -> None:
     engine = create_engine(f"sqlite:///{db_path}", connect_args={"check_same_thread": False})
     context = {"max_run_wall_time_seconds": 120, "source_text": "synthetic restored fixture"}
     events = [
+        {"event_type": "run_started"},
+        {
+            "event_type": "agent_job_queued", "job_attempt": 0,
+            "execution_context_sha256": _canonical_digest(context),
+        },
         {
             "event_type": "agent_job_claimed", "job_attempt": 1,
             "lease_expires_at": 0, "execution_context_sha256": _canonical_digest(context),
@@ -456,14 +461,14 @@ def test_decision_desk(page: Page) -> None:
     assert replan_proposal["human_review_required"] is True
     page.get_by_role("link", name="Open AgentOS replan").click()
     page.get_by_role("heading", name="Virtual departments").wait_for()
-    page.goto(FRONTEND_URL, wait_until="networkidle")
+    page.goto(FRONTEND_URL, wait_until="domcontentloaded")
     reopening_card = page.locator("details").filter(has_text="Reopening condition met").first
     reopening_card.locator("summary").click()
     page.get_by_role("link", name="Inspect linked Atlas observation").click()
     page.wait_for_url(f"**/atlas?observation={observation_id}")
     page.get_by_role("heading", name="Watchlist signal evaluator").wait_for()
     page.get_by_text(f"{observation_id} · {signals[0]['id']}", exact=True).wait_for()
-    page.goto(FRONTEND_URL, wait_until="networkidle")
+    page.goto(FRONTEND_URL, wait_until="domcontentloaded")
     page.get_by_role("heading", name="Reopen this decision").wait_for()
     reopening_details = page.locator("details").filter(has_text="Reopening condition met").first
     reopening_details.locator("summary").click()
@@ -677,11 +682,15 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     restored_history.get_by_text("Run created by · e2e.plan-author", exact=True).wait_for(timeout=15000)
     restored_history.get_by_text("Job status · completed", exact=True).wait_for(timeout=15000)
     restored_history.get_by_text("Attempts · 1", exact=True).wait_for()
-    restored_history.get_by_text("Attempt 1 claimed", exact=False).wait_for()
-    restored_history.get_by_text("Attempt 1 completed", exact=False).wait_for()
+    restored_history.get_by_text("agent job claimed · attempt 1", exact=False).wait_for()
+    restored_history.get_by_text("agent job completed · attempt 1", exact=False).wait_for()
     restored_history.get_by_text("Event history integrity · verified", exact=True).wait_for()
+    restored_history.get_by_text("run started", exact=False).wait_for()
+    restored_history.get_by_text("agent job queued", exact=False).wait_for()
     restored_history.get_by_text("Ledger sequence 0 · event SHA-256", exact=False).wait_for()
     restored_history.get_by_text("Ledger sequence 1 · event SHA-256", exact=False).wait_for()
+    restored_history.get_by_text("Ledger sequence 2 · event SHA-256", exact=False).wait_for()
+    restored_history.get_by_text("Ledger sequence 3 · event SHA-256", exact=False).wait_for()
     page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_LEGACY_RUN_ID}", wait_until="networkidle")
     legacy_history = page.get_by_role("region", name="Durable AgentOS job history")
     legacy_history.get_by_text("Run created by · unknown legacy actor", exact=True).wait_for(timeout=15000)
@@ -724,8 +733,8 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     job_history.get_by_text("Job status · completed", exact=True).wait_for(timeout=15000)
     assert durable_detail["agent_job"]["attempts"] >= 1
     job_history.get_by_text(f"Attempts · {durable_detail['agent_job']['attempts']}", exact=True).wait_for(timeout=15000)
-    job_history.get_by_text("Attempt 1 claimed", exact=False).wait_for(timeout=15000)
-    job_history.get_by_text("Attempt 1 completed", exact=False).wait_for(timeout=15000)
+    job_history.get_by_text("agent job claimed · attempt 1", exact=False).wait_for(timeout=15000)
+    job_history.get_by_text("agent job completed · attempt 1", exact=False).wait_for(timeout=15000)
     job_history.get_by_text("Event history integrity · verified", exact=True).wait_for()
     print("   PASS: /agents resumed the linked research-paper-to-mml run from its deep link")
 
