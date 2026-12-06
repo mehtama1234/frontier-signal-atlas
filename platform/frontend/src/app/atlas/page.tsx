@@ -121,13 +121,19 @@ type WatchlistProposalDeliveryEvent = {
   created_at: string | null;
   recorded_by: string | null;
   event: {
-    status: "validated" | "published" | "failed";
-    branch: string;
-    commit: string | null;
+    source?: "github_signed_webhook";
+    observation?: string;
+    status?: "validated" | "published" | "failed";
+    branch?: string;
+    commit?: string | null;
     pull_request_url: string | null;
-    changed_paths: string[];
+    changed_paths?: string[];
     ci_status: "not_observed" | "pending" | "success" | "failure";
     ci_observed_at: string | null;
+    workflow_run_id?: number;
+    workflow_name?: string | null;
+    workflow_url?: string | null;
+    head_sha?: string;
   };
 };
 function Fields({ items }: { items: [string, string | undefined][] }) {
@@ -734,13 +740,15 @@ export default function Atlas() {
                 <ol>
                   {selectedProposalEvents.data.map((delivery) => (
                     <li key={delivery.id}>
-                      <strong>{delivery.event.status.replaceAll("_", " ")} · CI {delivery.event.ci_status.replaceAll("_", " ")}</strong>
-                      {` · ${delivery.event.branch} · reported by ${delivery.recorded_by || "unknown legacy actor"} · ${delivery.created_at ? new Date(delivery.created_at).toLocaleString() : "unknown time"}`}
+                      <strong>{delivery.event.source === "github_signed_webhook" ? "GitHub CI" : (delivery.event.status || "publisher report").replaceAll("_", " ")} · CI {delivery.event.ci_status.replaceAll("_", " ")}</strong>
+                      {delivery.event.branch && ` · ${delivery.event.branch}`}
+                      {` · ${delivery.event.source === "github_signed_webhook" ? "authenticated GitHub workflow" : `reported by ${delivery.recorded_by || "unknown legacy actor"}`} · ${delivery.created_at ? new Date(delivery.created_at).toLocaleString() : "unknown time"}`}
                       {delivery.event.commit && ` · commit ${delivery.event.commit}`}
                       {delivery.event.pull_request_url && <> · <a href={delivery.event.pull_request_url}>Open reported pull request</a></>}
-                      {delivery.event.changed_paths.length > 0 && <div className="muted">Changed paths · {delivery.event.changed_paths.join(", ")}</div>}
+                      {delivery.event.workflow_url && <> · <a href={delivery.event.workflow_url}>Inspect workflow {delivery.event.workflow_run_id}</a></>}
+                      {delivery.event.changed_paths && delivery.event.changed_paths.length > 0 && <div className="muted">Changed paths · {delivery.event.changed_paths.join(", ")}</div>}
                       <div className="muted">Append-only event SHA-256 {delivery.event_sha256}</div>
-                      <div className="muted">Report source · operator reported; authenticated GitHub CI events are counted separately.</div>
+                      <div className="muted">Report source · {delivery.event.source === "github_signed_webhook" ? "GitHub HMAC authenticated workflow event." : "operator reported; authenticated GitHub CI events are counted separately."}</div>
                     </li>
                   ))}
                 </ol>

@@ -338,3 +338,7 @@ Atlas now lists recent tenant-scoped frozen Watchlist proposals and supports dir
 ### Inspect tenant Watchlist proposal delivery lifecycle — Bend 92
 
 Proposal detail now reads the existing tenant-scoped, integrity-checked delivery event API and displays append-only publisher reports with status, CI state, actor, time, digest, and available artifact/PR metadata. Empty state distinguishes `queued_for_local_pr` from work that has been validated or published. E2E creates a report pinned to the frozen proposal snapshot, verifies its owner-visible digest and actor, and checks cross-tenant denial. `make -C platform e2e` passes all six surfaces with zero console, page, or HTTP errors; hosted validation is pending. Operator-reported outcomes remain separate from authenticated GitHub CI events and do not represent a merge.
+
+### Render authenticated CI delivery beside operator reports — Bend 93
+
+Atlas proposal history now understands the separate webhook event shape and identifies authenticated GitHub workflow results distinctly from operator-submitted reports. CI entries link to their workflow run and expose the event digest; the browser fixture signs a deterministic local webhook, verifies the frozen snapshot/PR/commit matching path, and confirms tenant isolation in the proposal UI. See [Bend 93](93-NORTH-STAR-BEND-AUTHENTICATED-WATCHLIST-CI-DELIVERY.md). The fixture is synthetic and does not establish a real GitHub delivery, natural-person identity, merge, or public claim.

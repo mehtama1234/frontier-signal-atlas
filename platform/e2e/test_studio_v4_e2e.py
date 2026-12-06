@@ -9,6 +9,8 @@ Chromium via Playwright across all 6 surfaces, and tears down cleanly.
 from __future__ import annotations
 
 import json
+import hashlib
+import hmac
 import os
 import signal
 import subprocess
@@ -34,6 +36,7 @@ FRONTEND_PORT = int(os.environ.get("E2E_FRONTEND_PORT", "13000"))
 BACKEND_URL = f"http://127.0.0.1:{BACKEND_PORT}"
 FRONTEND_URL = f"http://127.0.0.1:{FRONTEND_PORT}"
 PLAN_AUTHOR_TOKEN = "e2e-plan-author-token-long-enough-0001"
+E2E_GITHUB_WEBHOOK_SECRET = "e2e-only-github-webhook-secret-0000000000000001"
 PLAN_REVIEWER_TOKEN = "e2e-independent-reviewer-token-long-enough-0002"
 FOLLOWUP_REVIEWER_TOKEN = "e2e-followup-reviewer-token-long-enough-0003"
 DAG_APPROVER_TOKEN = "e2e-agent-dag-approver-token-long-enough-0004"
@@ -131,6 +134,26 @@ def authenticated_status(method: str, path: str, token: str, body: dict | None =
             return response.status, json.loads(response.read())
     except urllib.error.HTTPError as exc:
         return exc.code, json.loads(exc.read().decode("utf-8", errors="replace"))
+
+
+def signed_github_workflow(payload: dict) -> dict:
+    raw_body = json.dumps(payload, separators=(",", ":")).encode()
+    signature = "sha256=" + hmac.new(
+        E2E_GITHUB_WEBHOOK_SECRET.encode(), raw_body, hashlib.sha256
+    ).hexdigest()
+    request = urllib.request.Request(
+        f"{BACKEND_URL}/api/v1/atlas/webhooks/github/workflow-run",
+        data=raw_body,
+        headers={
+            "Content-Type": "application/json",
+            "X-GitHub-Event": "workflow_run",
+            "X-GitHub-Delivery": str(uuid4()),
+            "X-Hub-Signature-256": signature,
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        return json.loads(response.read())
 
 
 def revised_plan_input_for_e2e(label: str) -> dict:
@@ -755,21 +778,52 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
         "report_key": f"watchlist-e2e-{uuid4().hex}",
         "snapshot_sha256": watchlist_proposal["snapshot_sha256"],
         "base_revision": watchlist_proposal["base_revision"],
-        "status": "validated",
+        # Synthetic publication coordinates let the local adapter exercise the
+        # signed CI path; they do not refer to a real GitHub publication.
+        "status": "published",
         "branch": "codex/e2e-watchlist-proposal",
+        "commit": "d" * 40,
+        "pull_request_url": "https://github.com/mehtama1234/frontier-signal-atlas/pull/999",
         "changed_paths": ["data/watchlist-observation-candidates.json"],
         "artifact_sha256": {"data/watchlist-observation-candidates.json": "a" * 64},
         "ci_status": "not_observed",
     })
-    assert delivery["event"]["status"] == "validated"
+    assert delivery["event"]["status"] == "published"
     owner_delivery_events = authenticated_json("GET", delivery_path, PLAN_AUTHOR_TOKEN)
     assert [item["id"] for item in owner_delivery_events] == [delivery["id"]]
     assert owner_delivery_events[0]["event_sha256"] == delivery["event_sha256"]
+    webhook_result = signed_github_workflow({
+        "repository": {"full_name": "mehtama1234/frontier-signal-atlas"},
+        "workflow_run": {
+            "id": 987654321,
+            "name": "Synthetic Atlas delivery validation",
+            "status": "completed",
+            "event": "pull_request",
+            "conclusion": "success",
+            "head_sha": "d" * 40,
+            "html_url": "https://github.com/mehtama1234/frontier-signal-atlas/actions/runs/987654321",
+            "updated_at": "2026-12-06T12:00:00Z",
+            "head_repository": {"full_name": "mehtama1234/frontier-signal-atlas"},
+            "pull_requests": [{
+                "number": 999,
+                "base": {"repo": {"full_name": "mehtama1234/frontier-signal-atlas"}},
+                "head": {"sha": "d" * 40},
+            }],
+        },
+    })
+    assert webhook_result["recorded"] == 1 and webhook_result["ci_status"] == "success"
+    owner_delivery_events = authenticated_json("GET", delivery_path, PLAN_AUTHOR_TOKEN)
+    assert len(owner_delivery_events) == 2
+    ci_event = next(item for item in owner_delivery_events if item["event"].get("source") == "github_signed_webhook")
+    assert ci_event["event"]["observation"] == "github_hmac_authenticated_workflow_run"
     page.reload(wait_until="networkidle")
     delivery_history = page.get_by_role("region", name="Frozen proposal delivery history")
-    delivery_history.get_by_text("validated · CI not observed", exact=False).wait_for()
+    delivery_history.get_by_text("published · CI not observed", exact=False).wait_for()
     delivery_history.get_by_text(delivery["event_sha256"], exact=False).wait_for()
     delivery_history.get_by_text("reported by e2e.plan-author", exact=False).wait_for()
+    delivery_history.get_by_text("GitHub CI · CI success", exact=False).wait_for()
+    delivery_history.get_by_role("link", name="Inspect workflow 987654321").wait_for()
+    delivery_history.get_by_text(ci_event["event_sha256"], exact=False).wait_for()
     other_delivery_status, other_delivery_events = authenticated_status(
         "GET", delivery_path, OTHER_TENANT_REVIEWER_TOKEN
     )
@@ -1229,6 +1283,7 @@ def main() -> int:
         backend_env = os.environ.copy()
         backend_env["DATABASE_URL"] = f"sqlite:///{db_path}"
         backend_env["OPENAI_COMPAT_BASE_URL"] = f"http://127.0.0.1:{provider_server.server_port}/v1"
+        backend_env["GITHUB_WEBHOOK_SECRET"] = E2E_GITHUB_WEBHOOK_SECRET
         # This server is an isolated throwaway test instance; production remains fail-closed.
         backend_env["ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS"] = "false"
         backend_env["ATLAS_ACCESS_POLICY_JSON"] = json.dumps({
