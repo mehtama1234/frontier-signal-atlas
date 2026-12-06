@@ -822,6 +822,8 @@ def test_lab_worker_drops_uid_and_capabilities_before_lab_exec(tmp_path, monkeyp
     assert "GidMap" in launcher
     assert "os.setresuid(65534" in launcher
     assert "capset" in launcher
+    assert 'bounding = int(fields["CapBnd"], 16)' in launcher
+    assert "if not bounding & (1 << number):" in launcher
     compile(launcher, "<sandbox-launcher>", "exec")
 
 

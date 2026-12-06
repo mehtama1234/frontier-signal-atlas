@@ -15,8 +15,8 @@ The trusted Python bootstrap records bounded pre-drop diagnostics, drops every c
 - `docker compose config --quiet`: passed.
 - `python3 -m compileall -q backend/app backend/tests`: passed.
 - `git diff --check`: passed.
-- Hosted worker verification: pending for this bend. Acceptance requires the Compose smoke to confirm the worker process runs as UID/GID 65534 with zero capability sets while preserving mount, network, and resource restrictions.
+- Hosted workflow `47652719517` passed Studio tests, the measurement re-grade, frontend build, and PostgreSQL recovery, but the Compose boundary probe failed before UID/GID transition: `PR_CAPBSET_DROP` returned `EPERM` on the first capability, which was already absent from the inherited bounding set. Bend 139 skips capabilities already absent and attempts to drop only bits present in the captured `CapBnd` mask.
 
 ## Limits and next step
 
-The in-process privilege transition has only been validated by local launcher regressions so far. A hosted runtime may still reject the transition; if it does, use the bounded diagnostic to identify the specific kernel/container constraint and choose a supported isolation design. The persistent platform goal remains active.
+The in-process privilege transition has not yet reached its UID/GID step in hosted Compose. The final boundary is still open and must be verified by the worker probe; the persistent platform goal remains active.

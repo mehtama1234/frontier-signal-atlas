@@ -35,7 +35,10 @@ fields["UidMap"] = open("/proc/self/uid_map").read().strip().replace(chr(10), "|
 fields["GidMap"] = open("/proc/self/gid_map").read().strip().replace(chr(10), "|")
 print("Sandbox pre-drop credentials: " + "; ".join(f"{key}={value}" for key, value in fields.items()), file=sys.stderr, flush=True)
 libc = ctypes.CDLL(None, use_errno=True)
+bounding = int(fields["CapBnd"], 16)
 for number in range(int(open("/proc/sys/kernel/cap_last_cap").read()) + 1):
+    if not bounding & (1 << number):
+        continue
     if libc.prctl(24, number, 0, 0, 0) != 0:
         error = ctypes.get_errno()
         if error != errno.EINVAL:
