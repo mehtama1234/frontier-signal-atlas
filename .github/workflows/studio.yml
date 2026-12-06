@@ -82,6 +82,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -e ./platform/backend
+      - name: Validate workflow and Compose runtime configuration
+        run: make -C platform validate
       - name: Test the backend and frozen experiment
         env:
           REPOS_ROOT: ${{ github.workspace }}/..
