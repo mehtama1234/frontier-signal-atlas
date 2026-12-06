@@ -797,7 +797,7 @@ def test_lab_worker_fails_closed_without_bubblewrap(tmp_path, monkeypatch):
     assert error.value.status_code == 503
 
 
-def test_lab_worker_requests_uid_capabilities_and_logs_pre_drop_state(tmp_path, monkeypatch):
+def test_lab_worker_drops_uid_and_capabilities_before_lab_exec(tmp_path, monkeypatch):
     from app.services import lab_runner
 
     source = tmp_path / "fixture.py"
@@ -805,7 +805,7 @@ def test_lab_worker_requests_uid_capabilities_and_logs_pre_drop_state(tmp_path, 
     monkeypatch.setattr(
         lab_runner.shutil,
         "which",
-        lambda name: {"bwrap": "/usr/bin/bwrap", "setpriv": "/usr/bin/setpriv"}.get(name),
+        lambda name: "/usr/bin/bwrap" if name == "bwrap" else None,
     )
     monkeypatch.setattr(lab_runner, "_python_runtime_mounts", lambda *_args: ())
 
@@ -814,11 +814,15 @@ def test_lab_worker_requests_uid_capabilities_and_logs_pre_drop_state(tmp_path, 
     assert "--unshare-user" not in command
     assert command[command.index("--cap-add") + 1] == "CAP_SETUID"
     assert command[command.index("--cap-add") + 3] == "CAP_SETGID"
-    assert "/usr/bin/setpriv" in command
-    assert "Sandbox pre-drop credentials" in command[command.index("-c") + 1]
-    assert "UidMap" in command[command.index("-c") + 1]
-    assert "GidMap" in command[command.index("-c") + 1]
-    compile(command[command.index("-c") + 1], "<sandbox-launcher>", "exec")
+    assert command[command.index("--cap-add") + 5] == "CAP_SETPCAP"
+    assert not any("setpriv" in item for item in command)
+    launcher = command[command.index("-c") + 1]
+    assert "Sandbox pre-drop credentials" in launcher
+    assert "UidMap" in launcher
+    assert "GidMap" in launcher
+    assert "os.setresuid(65534" in launcher
+    assert "capset" in launcher
+    compile(launcher, "<sandbox-launcher>", "exec")
 
 
 def test_lab_worker_reports_unavailable_sandbox_namespaces(tmp_path, monkeypatch, caplog):

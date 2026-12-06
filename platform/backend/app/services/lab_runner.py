@@ -28,13 +28,37 @@ from ..services import phase_reference as ref
 MAX_LAB_PROCESSES = 32
 logger = logging.getLogger(__name__)
 _SANDBOX_LAUNCHER = """
-import os, sys
+import ctypes, errno, json, os, resource, runpy, sys
 status = open("/proc/self/status").read().splitlines()
 fields = {line.split(":", 1)[0]: line.split(":", 1)[1].strip() for line in status if line.startswith(("Uid:", "Gid:", "CapEff:", "CapPrm:", "CapBnd:", "NoNewPrivs:"))}
 fields["UidMap"] = open("/proc/self/uid_map").read().strip().replace(chr(10), "|")
 fields["GidMap"] = open("/proc/self/gid_map").read().strip().replace(chr(10), "|")
 print("Sandbox pre-drop credentials: " + "; ".join(f"{key}={value}" for key, value in fields.items()), file=sys.stderr, flush=True)
-os.execv(sys.argv[1], sys.argv[1:])
+libc = ctypes.CDLL(None, use_errno=True)
+for number in range(int(open("/proc/sys/kernel/cap_last_cap").read()) + 1):
+    if libc.prctl(24, number, 0, 0, 0) != 0:
+        error = ctypes.get_errno()
+        if error != errno.EINVAL:
+            raise OSError(error, os.strerror(error), "PR_CAPBSET_DROP")
+os.setgroups([])
+os.setresgid(65534, 65534, 65534)
+os.setresuid(65534, 65534, 65534)
+class Header(ctypes.Structure):
+    _fields_ = [("version", ctypes.c_uint32), ("pid", ctypes.c_int)]
+class Capability(ctypes.Structure):
+    _fields_ = [("effective", ctypes.c_uint32), ("permitted", ctypes.c_uint32), ("inheritable", ctypes.c_uint32)]
+header = Header(0x20080522, 0)
+capabilities = (Capability * 2)()
+if libc.capset(ctypes.byref(header), ctypes.byref(capabilities)) != 0:
+    error = ctypes.get_errno()
+    raise OSError(error, os.strerror(error), "capset")
+if libc.prctl(38, 1, 0, 0, 0) != 0:
+    error = ctypes.get_errno()
+    raise OSError(error, os.strerror(error), "PR_SET_NO_NEW_PRIVS")
+resource.setrlimit(resource.RLIMIT_NPROC, (32, 32))
+print("ready", flush=True)
+input()
+print(json.dumps(runpy.run_path("/tmp/lab-work/lab.py")["simulate"]()))
 """
 
 
@@ -62,12 +86,8 @@ def _python_runtime_mounts(python: str, python_prefix: str) -> tuple[tuple[str, 
     ldd = shutil.which("ldd")
     if not ldd:
         raise RuntimeError("ldd is required to construct the isolated Python runtime")
-    setpriv = shutil.which("setpriv")
-    if not setpriv:
-        raise RuntimeError("setpriv is required to drop lab worker privileges")
-    runtime_objects = [python, setpriv, *Path(python_prefix).glob("lib/python*/lib-dynload/*.so")]
+    runtime_objects = [python, *Path(python_prefix).glob("lib/python*/lib-dynload/*.so")]
     mounts = {python_prefix: python_prefix}
-    mounts[setpriv] = os.path.realpath(setpriv)
     for runtime_object in runtime_objects:
         result = subprocess.run(
             [ldd, str(runtime_object)], capture_output=True, text=True, timeout=5
@@ -88,9 +108,6 @@ def _sandbox_command(path, cwd: str) -> list[str]:
     bwrap = shutil.which("bwrap")
     if not bwrap:
         raise RuntimeError("bubblewrap (bwrap) is required for isolated lab execution")
-    setpriv = shutil.which("setpriv")
-    if not setpriv:
-        raise RuntimeError("setpriv is required to drop lab worker privileges")
     source = os.path.realpath(path)
     if not os.path.isfile(source):
         raise RuntimeError("Lab source file is unavailable")
@@ -126,13 +143,8 @@ def _sandbox_command(path, cwd: str) -> list[str]:
         "--setenv", "PATH", "/usr/bin:/bin",
         "--setenv", "LD_LIBRARY_PATH", "/opt/postgres-client/lib",
         "--setenv", "PYTHONIOENCODING", "utf-8",
-        "--cap-add", "CAP_SETUID", "--cap-add", "CAP_SETGID",
-        python, "-I", "-S", "-c", _SANDBOX_LAUNCHER, setpriv,
-        "--bounding-set=-all", "--inh-caps=-all", "--ambient-caps=-all",
-        "--reuid=65534", "--regid=65534", "--clear-groups", "--no-new-privs",
-        python, "-I", "-S", "-c",
-        f"import resource,runpy,json,sys; resource.setrlimit(resource.RLIMIT_NPROC, ({MAX_LAB_PROCESSES}, {MAX_LAB_PROCESSES})); print('ready',flush=True); input(); print(json.dumps(runpy.run_path(sys.argv[1])['simulate']()))",
-        "/tmp/lab-work/lab.py",
+        "--cap-add", "CAP_SETUID", "--cap-add", "CAP_SETGID", "--cap-add", "CAP_SETPCAP",
+        python, "-I", "-S", "-c", _SANDBOX_LAUNCHER,
     ])
     return command
 

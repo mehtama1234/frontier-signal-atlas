@@ -9,5 +9,6 @@ The launcher now flattens `/proc/self/uid_map` and `/proc/self/gid_map` using `c
 - Focused launcher regression: 1 passed.
 - The full suite passed before this small diagnostic correction (249 passed, 23 skipped); current changes are limited to diagnostic source generation and its compile assertion.
 - Hosted workflow `47650944151` passed Studio and PostgreSQL recovery, but its Compose worker smoke failed on the malformed diagnostic before mapping evidence was available. A new hosted run is required.
+- The corrected hosted run `47651547564` emitted full UID/GID maps (`0 0 4294967295`) and showed effective `CAP_SETUID`/`CAP_SETGID`; the separate `setpriv` exec still failed at UID transition with `NoNewPrivs=1`. Bend 138 removes that extra exec boundary.
 
 The persistent platform goal remains active. This fixes observability only; the isolated worker boundary is still open.
