@@ -644,6 +644,7 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
     run_path = "**/api/v1/labs/*/*/run"
     responses = 0
     history_polls_after_submit = 0
+    disposition_saved = False
 
     def return_history(route):
         nonlocal history_polls_after_submit
@@ -674,6 +675,27 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
                 "created_by": "e2e.plan-author", "status": statuses[0], "reason": None,
                 "events": statuses[1],
             })
+            events.extend([
+                {
+                    "execution_id": "fixture-uncertain-source", "lab_id": "fixture-lab",
+                    "created_by": "e2e.plan-author", "status": "failed", "reason": "Worker response lost; outcome unknown.",
+                    "attempts": 3, "recovery_state": "terminal_outcome_unknown", "replay_of_execution_id": None,
+                    "replay_children": [{"execution_id": "fixture-uncertain-replay", "status": "completed", "attempts": 1, "recovery_state": "resolved_after_retry"}],
+                    "result": None, "events": [{"status": "failed", "at": "2026-12-06T00:00:05+00:00", "reason": "Worker response lost; outcome unknown."}],
+                    "disposition": ({"id": "fixture-disposition", "replay_execution_id": "fixture-uncertain-replay",
+                        "outcome": "replay_result_accepted", "rationale": "Synthetic final disposition browser fixture.",
+                        "created_by": "e2e.plan-author", "created_at": "2026-12-06T00:00:07+00:00",
+                        "source_metrics_sha256": None, "replay_metrics_sha256": "b" * 64} if disposition_saved else None),
+                },
+                {
+                    "execution_id": "fixture-uncertain-replay", "lab_id": "fixture-lab",
+                    "created_by": "e2e.plan-author", "status": "completed", "reason": None,
+                    "attempts": 1, "recovery_state": "resolved_after_retry", "replay_of_execution_id": "fixture-uncertain-source",
+                    "replay_children": [], "result": {"metrics": {"quality": 0.97}, "takeaway": "Replay reproduced the fixture result.",
+                        "evidence_class": "deterministic_local_lab_simulation"},
+                    "events": [{"status": "completed", "at": "2026-12-06T00:00:06+00:00", "reason": None}], "disposition": None,
+                },
+            ])
         route.fulfill(status=200, json=events)
 
     def return_busy_once(route):
@@ -720,6 +742,26 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
     page.get_by_text("Execution result").wait_for()
     history.get_by_text("queued", exact=True).wait_for()
     history.get_by_text("completed", exact=True).wait_for()
+    history.get_by_text("Compare original with replay", exact=True).wait_for()
+    history.locator("summary", has_text="Recorded result").click()
+    history.get_by_text("Replay reproduced the fixture result.", exact=True).wait_for()
+    def record_fixture_disposition(route):
+        nonlocal disposition_saved
+        body = json.loads(route.request.post_data or "{}")
+        assert body == {"outcome": "replay_result_accepted", "rationale": "Replay result reproduced the local fixture."}
+        disposition_saved = True
+        route.fulfill(status=201, content_type="application/json", body=json.dumps({
+            "id": "fixture-disposition", "source_execution_id": "fixture-uncertain-source",
+            "replay_execution_id": "fixture-uncertain-replay", **body,
+        }))
+    page.route("**/api/v1/labs/fixture-uncertain-source/disposition", record_fixture_disposition)
+    history.get_by_label("Outcome").select_option("replay_result_accepted")
+    history.get_by_label("Rationale").fill("Replay result reproduced the local fixture.")
+    with page.expect_response(lambda response: response.request.method == "POST" and response.url.endswith("/labs/fixture-uncertain-source/disposition")) as disposition_response:
+        history.get_by_role("button", name="Record final disposition").click()
+    assert disposition_response.value.status == 201
+    history.get_by_text("Final disposition · replay result accepted", exact=True).wait_for()
+    page.unroute("**/api/v1/labs/fixture-uncertain-source/disposition", record_fixture_disposition)
     assert responses == 2
     expected_429 = f"429 {busy_response.value.url}"
     if expected_429 in http_errors:
@@ -731,7 +773,7 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
         console_errors.remove(expected_console_429)
     page.unroute(run_path, return_busy_once)
     page.unroute("**/api/v1/labs/runs*", return_history)
-    print("   PASS: /labs honored Retry-After and completed the selected lab on retry")
+    print("   PASS: /labs retried backpressure and compared a replay pair with a recorded final disposition")
 
 
 def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:

@@ -112,4 +112,13 @@ export type LabRun = {
   status: "queued" | "running" | "completed" | "rejected" | "failed" | "timed_out" | "interrupted";
   reason?: string | null;
   events: Array<{ status: string; at: string; reason?: string | null }>;
+  attempts?: number | null;
+  recovery_state?: string | null;
+  replay_of_execution_id?: string | null;
+  replay_children?: Array<{ execution_id: string; status: string; attempts: number; recovery_state: string }>;
+  result?: { metrics: Record<string, unknown>; takeaway: string | null; evidence_class: string } | null;
+  disposition?: {
+    id: string; replay_execution_id: string; outcome: string; rationale: string;
+    created_by: string; created_at: string; source_metrics_sha256: string | null; replay_metrics_sha256: string | null;
+  } | null;
 };

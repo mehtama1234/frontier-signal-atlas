@@ -198,6 +198,22 @@ class LabExecutionJobRecord(Base):
     replay_of_execution_id: Mapped[str | None] = mapped_column(index=True)
 
 
+class LabExecutionDispositionRecord(Base):
+    """Append-only operator conclusion for one uncertain replay pair."""
+    __tablename__ = "lab_execution_dispositions"
+    __table_args__ = (UniqueConstraint("source_execution_id", name="uq_lab_disposition_source_execution"),)
+    id: Mapped[str] = mapped_column(primary_key=True)
+    source_execution_id: Mapped[str] = mapped_column(ForeignKey("lab_execution_jobs.id"), index=True)
+    replay_execution_id: Mapped[str] = mapped_column(ForeignKey("lab_execution_jobs.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str]
+    created_at: Mapped[str]
+    outcome: Mapped[str]
+    rationale: Mapped[str]
+    source_metrics_sha256: Mapped[str | None]
+    replay_metrics_sha256: Mapped[str | None]
+
+
 class LabExecutionQueueStateRecord(Base):
     """Singleton row used to serialize bounded queue admission across database users."""
     __tablename__ = "lab_execution_queue_state"
@@ -229,6 +245,16 @@ def _reject_lab_execution_event_update(_mapper, _connection, _target):
 @event.listens_for(LabExecutionEvent, "before_delete")
 def _reject_lab_execution_event_delete(_mapper, _connection, _target):
     raise ValueError("Lab execution events are append-only")
+
+
+@event.listens_for(LabExecutionDispositionRecord, "before_update")
+def _reject_lab_execution_disposition_update(_mapper, _connection, _target):
+    raise ValueError("Lab execution dispositions are append-only")
+
+
+@event.listens_for(LabExecutionDispositionRecord, "before_delete")
+def _reject_lab_execution_disposition_delete(_mapper, _connection, _target):
+    raise ValueError("Lab execution dispositions are append-only")
 
 
 class DepartmentRun(Base):

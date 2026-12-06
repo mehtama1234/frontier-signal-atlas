@@ -3,6 +3,7 @@ import json
 import time
 from datetime import datetime, timedelta, timezone
 
+import pytest
 from sqlalchemy import text
 
 from app.config import settings
@@ -431,3 +432,96 @@ def test_operator_replay_requires_duplicate_acknowledgement_and_preserves_tenant
         assert "operator-replay-uncertain" in events[0].reason
     recovery = client.get("/api/v1/operations/summary", headers=alpha).json()["lab_worker"]["queue"]["recovery_items"]
     assert next(item for item in recovery if item["execution_id"] == "operator-replay-uncertain")["replay_available"] is False
+
+
+def test_labs_compare_replay_pair_and_record_immutable_final_disposition(client, monkeypatch):
+    from app.db.models import (
+        LabDefinition, LabExecutionDispositionRecord, LabExecutionEvent,
+        LabExecutionJobRecord, LabExecutionRecord,
+    )
+    from sqlalchemy import select
+
+    manager_token = "lab-disposition-manager-token-000000000000"
+    other_token = "lab-disposition-other-token-00000000000000"
+    reader_token = "lab-disposition-reader-token-0000000000000"
+    policy = {"version": 2, "principals": {
+        "manager": {"token": manager_token, "tenant_id": "alpha", "capabilities": ["api.mutate", "operations.manage"]},
+        "other": {"token": other_token, "tenant_id": "beta", "capabilities": ["api.mutate", "operations.manage"]},
+        "reader": {"token": reader_token, "tenant_id": "alpha", "capabilities": ["api.mutate", "operations.read"]},
+    }}
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    client.app.dependency_overrides.pop(authenticated_reviewer, None)
+    manager = {"Authorization": f"Bearer {manager_token}"}
+    other = {"Authorization": f"Bearer {other_token}"}
+    reader = {"Authorization": f"Bearer {reader_token}"}
+    with client.sessions() as db:
+        lab = db.scalar(select(LabDefinition).where(LabDefinition.repo_id == "frontier-signal-atlas"))
+        now = datetime.now(timezone.utc)
+        source = LabExecutionJobRecord(
+            id="disposition-source", lab_id=lab.id, tenant_id="alpha", created_by="alpha.worker",
+            created_at=now.isoformat(), status="failed", attempts=3, available_at=time.time(),
+            lease_expires_at=None, lease_token=None, updated_at=time.time(), last_error="response lost",
+            last_failure_class="worker_response_lost", recovery_state="terminal_outcome_unknown",
+            replay_of_execution_id=None,
+        )
+        replay = LabExecutionJobRecord(
+            id="disposition-replay", lab_id=lab.id, tenant_id="alpha", created_by="manager",
+            created_at=(now + timedelta(seconds=1)).isoformat(), status="completed", attempts=1,
+            available_at=time.time(), lease_expires_at=None, lease_token=None, updated_at=time.time(),
+            last_error=None, last_failure_class=None, recovery_state="resolved_after_retry",
+            replay_of_execution_id=source.id,
+        )
+        db.add_all([source, replay])
+        db.add_all([
+            LabExecutionEvent(
+                id="disposition-source-event", execution_id=source.id, lab_id=lab.id, tenant_id="alpha",
+                created_by="alpha.worker", created_at=now.isoformat(), status="failed", reason="response lost; outcome unknown",
+            ),
+            LabExecutionEvent(
+                id="disposition-replay-event", execution_id=replay.id, lab_id=lab.id, tenant_id="alpha",
+                created_by="manager", created_at=(now + timedelta(seconds=1)).isoformat(), status="completed", reason=None,
+            ),
+            LabExecutionRecord(
+                id=replay.id, lab_id=lab.id, tenant_id="alpha", created_by="manager",
+                created_at=(now + timedelta(seconds=1)).isoformat(), metrics_json={"quality": 0.97, "samples": 40},
+                takeaway="Replay reproduced the local result.",
+            ),
+        ])
+        db.commit()
+
+    history = client.get("/api/v1/labs/runs", headers=manager)
+    assert history.status_code == 200, history.text
+    source_view = next(item for item in history.json() if item["execution_id"] == "disposition-source")
+    replay_view = next(item for item in history.json() if item["execution_id"] == "disposition-replay")
+    assert source_view["replay_children"] == [{
+        "execution_id": "disposition-replay", "status": "completed", "attempts": 1,
+        "recovery_state": "resolved_after_retry",
+    }]
+    assert replay_view["replay_of_execution_id"] == "disposition-source"
+    assert replay_view["result"]["metrics"] == {"quality": 0.97, "samples": 40}
+    assert client.get("/api/v1/labs/runs", headers=other).json() == []
+
+    path = "/api/v1/labs/disposition-source/disposition"
+    body = {"outcome": "replay_result_accepted", "rationale": "Replay result matches the expected local fixture."}
+    assert client.post(path, headers=reader, json=body).status_code == 403
+    assert client.post(path, headers=other, json=body).status_code == 404
+    accepted = client.post(path, headers=manager, json=body)
+    assert accepted.status_code == 201, accepted.text
+    receipt = accepted.json()
+    assert receipt["source_execution_id"] == "disposition-source"
+    assert receipt["replay_execution_id"] == "disposition-replay"
+    assert receipt["created_by"] == "manager"
+    assert receipt["replay_metrics_sha256"]
+    assert client.post(path, headers=manager, json=body).status_code == 409
+
+    final_source = next(item for item in client.get("/api/v1/labs/runs", headers=manager).json()
+                        if item["execution_id"] == "disposition-source")
+    assert final_source["disposition"]["id"] == receipt["id"]
+    assert final_source["disposition"]["outcome"] == "replay_result_accepted"
+    with client.sessions() as db:
+        record = db.get(LabExecutionDispositionRecord, receipt["id"])
+        record.rationale = "forged"
+        with pytest.raises(ValueError, match="append-only"):
+            db.commit()
+        db.rollback()

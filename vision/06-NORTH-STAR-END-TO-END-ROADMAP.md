@@ -446,3 +446,8 @@ Migration `0042_lab_rpc_recovery` stores a safe failure class and decision state
 ### Require operator approval for replaying an uncertain lab — Bend 119
 
 Operations now offers one audited replay for a terminal unknown lab outcome. `operations.manage` and `api.mutate` are required; the request must affirm possible duplicate execution. The replay is a new queue job with a durable parent link, the original job and attempt ledger remain unchanged, and repeat or cross-tenant replay requests fail closed. The operator view exposes replay lineage and the duplicate-risk action. See [Bend 119](119-NORTH-STAR-BEND-OPERATOR-LAB-REPLAY.md).
+
+
+### Compare replay outcomes and record a final disposition — Bend 120
+
+Labs presents original and replay IDs as a linked pair, shows their terminal states and recorded deterministic simulation metrics/takeaways, and lets an authorized operator save one immutable final disposition with rationale and digests for both available results. A replay result must be present before it can be accepted; the prior unknown result can remain explicitly unresolved. The endpoint requires `operations.manage` and tenant ownership, and both ORM guards and database triggers protect the final receipt. Focused SQLite tests, PostgreSQL migration/replay-link validation, production frontend build, and the seven-surface browser suite pass. The E2E pair is synthetic UI evidence, not sandbox execution proof. See [Bend 120](120-NORTH-STAR-BEND-LAB-REPLAY-DISPOSITION.md).
