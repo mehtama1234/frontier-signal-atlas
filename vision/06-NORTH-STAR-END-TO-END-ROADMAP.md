@@ -508,4 +508,8 @@ Bend 133 tried a Bubblewrap user namespace with a full capability drop. Hosted w
 
 ### Drop setup capabilities at the child exec boundary — Bend 134
 
-Workflow `47647748459` showed Bubblewrap still did not pass the required UID capability to `setpriv`. The revised approach uses a user namespace with only `CAP_SYS_ADMIN` and `CAP_SETPCAP` for setup, selects UID/GID 65534, then runs a trusted Python bootstrap that empties the bounding and effective capability sets and sets `no_new_privs` before the lab is loaded. The focused command regression passes; the full suite passes (250 passed, 22 skipped), as do `make validate`, Compose config parsing, compilation, and whitespace checks. A fresh Compose boundary probe must verify UID 65534, zero capabilities, namespace and filesystem isolation, and resource limits. See [Bend 134](134-NORTH-STAR-BEND-DROP-SETUP-CAPS-AT-EXEC.md).
+The user-namespace variant failed in hosted workflow `47649176336` while mounting `/proc`. See [Bend 134](134-NORTH-STAR-BEND-DROP-SETUP-CAPS-AT-EXEC.md) for the unsuccessful iteration.
+
+### Log the pre-drop sandbox capability state — Bend 135
+
+Hosted workflow `47647748459` showed Bubblewrap still did not pass the required UID capability to `setpriv`; the follow-up user-namespace path then failed during `/proc` setup. Bend 135 logs pre-drop UID/GID and capability masks on worker startup failure while retaining the generic API response and current container policy. The full local suite passes (249 passed, 23 skipped), as do `make validate`, Compose config parsing, compilation, and whitespace checks. A fresh Compose run must provide the runtime credential state before another privilege-policy adjustment. See [Bend 135](135-NORTH-STAR-BEND-LOG-PRIVILEGE-HANDOFF-STATE.md).
