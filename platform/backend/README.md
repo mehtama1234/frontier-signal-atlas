@@ -92,6 +92,36 @@ accidental changes; the unsigned manifest does not authenticate a backup
 against a malicious writer. Encryption, remote retention, production backup
 policy, and recovery objectives remain unverified deployment work.
 
+### Restore and resume AgentOS work
+
+For a local recovery rehearsal, keep the failed database unchanged and restore
+to a new database name or SQLite path. Verify the backup artifact first, then
+start the same checkout against the restored database in an isolated service
+instance. `GET /api/v1/health` only confirms database connectivity; it does not check
+AgentOS history integrity. For each run being recovered, read its tenant-bound
+detail endpoint with the owning reviewer's configured credentials:
+
+```sh
+curl --fail --header "Authorization: Bearer $REVIEWER_TOKEN" \
+  "http://localhost:$PORT/api/v1/departments/runs/$RUN_ID"
+```
+
+The run detail read verifies the hash-linked event history and returns `409`
+if it fails integrity verification. Do not edit run events, the compatibility
+timeline, or job state by hand. When the restored service starts, its recovery
+poller reclaims running jobs after their lease expires (90 seconds by default)
+and old queued jobs; inspect the returned run and tenant-scoped Operations view
+until the job reaches a terminal state. Deterministic DAG steps resume from
+their persisted checkpoints. If a provider call may have completed without a
+checkpoint, AgentOS records an uncertain result and halts instead of retrying
+the external call. Do not treat a healthy `/health` response as proof that
+every run was recovered.
+
+The local PostgreSQL recovery integration test covers a synthetic expired
+lease through backup, restore to a fresh database, actual scheduler recovery,
+and verified event-chain completion. This is a reproducible rehearsal, not a
+production recovery objective or an authenticated backup guarantee.
+
 ## Authoring migrations
 
 Add a new revision under `alembic/versions/`, inspect generated operations, and

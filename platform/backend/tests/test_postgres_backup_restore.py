@@ -1,17 +1,30 @@
 import json
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
+import time
 from uuid import uuid4
 
 import psycopg
 import pytest
+from fastapi.testclient import TestClient
 from psycopg import sql
 from sqlalchemy import create_engine, text
+from sqlalchemy.orm import sessionmaker
 
 from app import main
+from app.config import settings
 from app.db.backups import create_backup, restore_backup, verify_backup
 from app.db.migrations import upgrade_database
-from app.db.models import AgentRunEventRecord, DepartmentRun, RepoSource, verified_agent_run_events
+from app.db.models import (
+    AgentRunEventRecord,
+    AgentRunJobRecord,
+    DepartmentRun,
+    RepoSource,
+    WatchlistSignal,
+    verified_agent_run_events,
+)
+from app.routers import agents
+from app.services import agent_dag, agent_jobs
 
 
 def _require_postgres():
@@ -115,6 +128,80 @@ def test_concurrent_postgres_agent_event_appends_preserve_both_timelines():
         assert {event["event_type"] for event in events[1:]} == {"append-a", "append-b"}
         rows = db.query(AgentRunEventRecord).filter_by(run_id=run_id).order_by(AgentRunEventRecord.sequence).all()
         assert [row.sequence for row in rows] == [0, 1, 2]
+
+
+def test_postgres_restore_resumes_expired_agent_job_with_verified_history(monkeypatch, tmp_path):
+    """A verified PostgreSQL restore can resume work and preserve the event chain."""
+    _require_postgres()
+    upgrade_database(main.engine)
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", True)
+    monkeypatch.setattr(agents, "execute_next_fair_agent_job", lambda *_args, **_kwargs: False)
+
+    with main.Session.begin() as db:
+        if db.get(WatchlistSignal, "POSTGRES-RECOVERY-CI-SIGNAL") is None:
+            db.add(WatchlistSignal(
+                id="POSTGRES-RECOVERY-CI-SIGNAL",
+                theme_slug="postgres-recovery-ci",
+                kpi="fixture_kpi",
+                baseline_dec_2026="10%",
+                bull_confirmation_2027=">= 20%",
+                bear_disproof_2027="< 10%",
+                cadence="monthly",
+            ))
+
+    with TestClient(main.app) as client:
+        response = client.post("/api/v1/departments/runs", json={
+            "blueprint_id": "2027-watchlist-audit",
+        })
+        assert response.status_code == 201, response.text
+        run_id = response.json()["id"]
+
+    # Persist the normal first lease claim, then simulate the process dying
+    # before any DAG step can checkpoint progress.
+    assert agent_jobs._claim_fair_queue_job(main.Session) == run_id
+    with main.Session.begin() as db:
+        job = db.get(AgentRunJobRecord, run_id)
+        run = db.get(DepartmentRun, run_id)
+        assert job.attempts == 1
+        run.status = "running"
+        job.lease_expires_at = time.time() - 1
+        job.updated_at = time.time() - 2
+    with main.Session() as db:
+        run = db.get(DepartmentRun, run_id)
+        before_restore = verified_agent_run_events(db, run)
+        assert [item["job_attempt"] for item in before_restore
+                if item.get("event_type") == "agent_job_claimed"] == [1]
+
+    backup = tmp_path / "agent-recovery-backup"
+    create_backup(main.engine.url.render_as_string(hide_password=False), backup)
+    restored_name = "recovery_" + uuid4().hex
+    restored_url = _postgres_url(restored_name)
+    restored_engine = None
+    try:
+        restore_backup(backup, restored_url.render_as_string(hide_password=False))
+        restored_engine = create_engine(restored_url)
+        RestoredSession = sessionmaker(bind=restored_engine, expire_on_commit=False)
+        with RestoredSession() as db:
+            restored_run = db.get(DepartmentRun, run_id)
+            assert [item["job_attempt"] for item in verified_agent_run_events(db, restored_run)
+                    if item.get("event_type") == "agent_job_claimed"] == [1]
+
+        monkeypatch.setattr(agent_dag, "Session", RestoredSession)
+        assert agent_jobs.execute_next_fair_agent_job(RestoredSession) is True
+        with RestoredSession() as db:
+            recovered_run = db.get(DepartmentRun, run_id)
+            recovered_job = db.get(AgentRunJobRecord, run_id)
+            history = verified_agent_run_events(db, recovered_run)
+            assert recovered_job.status == "completed"
+            assert recovered_job.attempts == 2
+            assert [item["job_attempt"] for item in history
+                    if item.get("event_type") == "agent_job_claimed"] == [1, 2]
+            assert [item["job_attempt"] for item in history
+                    if item.get("event_type") == "agent_job_completed"] == [2]
+    finally:
+        if restored_engine is not None:
+            restored_engine.dispose()
+        _drop_database(restored_name)
 
 
 def test_postgres_restore_refuses_existing_database(tmp_path):
