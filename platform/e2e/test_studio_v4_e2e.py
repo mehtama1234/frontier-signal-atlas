@@ -670,6 +670,7 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     print("-> [5/6] Testing /agents (AgentOS)...")
     page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_RUN_ID}", wait_until="networkidle")
     restored_history = page.get_by_role("region", name="Durable AgentOS job history")
+    restored_history.get_by_text("Run created by · e2e.plan-author", exact=True).wait_for(timeout=15000)
     restored_history.get_by_text("Job status · completed", exact=True).wait_for(timeout=15000)
     restored_history.get_by_text("Attempts · 1", exact=True).wait_for()
     restored_history.get_by_text("Attempt 1 claimed", exact=False).wait_for()

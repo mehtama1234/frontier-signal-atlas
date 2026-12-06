@@ -12,7 +12,7 @@ Bend 71 proved that a restored PostgreSQL database can resume an expired AgentOS
 
 ## Validation and limits
 
-`make e2e` passes, including the frontend production build and all six browser surfaces, with zero console, page, or HTTP errors. The E2E run exercises the locally authenticated SQLite browser fixture; Bend 71 separately exercises actual recovery on restored PostgreSQL. No external identity provider or production restore service is involved.
+`make e2e` passes, including the frontend production build and all six browser surfaces, with zero console, page, or HTTP errors. Hosted workflow `47593978435` passed Studio/backend, PostgreSQL recovery, and Playwright on `609d750`. The E2E run exercises the locally authenticated SQLite browser fixture; Bend 71 separately exercises actual recovery on restored PostgreSQL. No external identity provider or production restore service is involved.
 
 ## Next acceptance
 

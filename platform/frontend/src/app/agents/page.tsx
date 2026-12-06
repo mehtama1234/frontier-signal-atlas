@@ -31,6 +31,7 @@ type Run = {
   id: string;
   blueprint_id: string;
   status: string;
+  created_by?: string | null;
   can_cancel?: boolean;
   cancellation_requested?: boolean;
   cancellation_requested_at?: string | null;
@@ -310,6 +311,7 @@ export default function Agents() {
         {run?.agent_job && (
           <section className="panel" aria-label="Durable AgentOS job history">
             <h3>Durable job history</h3>
+            <p>Run created by · {run.created_by || "unknown legacy actor"}</p>
             <p>Job status · {words(run.agent_job.status)}</p>
             <p>Attempts · {run.agent_job.attempts}</p>
             <p className="muted">Execution context SHA-256 · {run.agent_job.context_sha256}</p>

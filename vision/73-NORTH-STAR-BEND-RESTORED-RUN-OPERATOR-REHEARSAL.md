@@ -13,7 +13,7 @@ Bend 71 validated PostgreSQL backup, restore, lease recovery, and event-chain ve
 
 ## Validation and limits
 
-`python -m py_compile e2e/test_studio_v4_e2e.py` and `make e2e` pass. The production frontend build succeeds; all six browser surfaces pass with zero console, page, or HTTP errors. This rehearsal verifies SQLite backup/restore and tenant-authenticated inspection. PostgreSQL restore and actual expired-lease recovery remain covered separately by Bend 71; the local identity fixture does not attest an external identity provider or production disaster-recovery objectives.
+`python -m py_compile e2e/test_studio_v4_e2e.py` and `make e2e` pass. The production frontend build succeeds; all six browser surfaces pass with zero console, page, or HTTP errors. Hosted workflow `47593978435` passed Studio/backend, PostgreSQL recovery, and Playwright on `609d750`. This rehearsal verifies SQLite backup/restore and tenant-authenticated inspection. PostgreSQL restore and actual expired-lease recovery remain covered separately by Bend 71; the local identity fixture does not attest an external identity provider or production disaster-recovery objectives.
 
 ## Next acceptance
 

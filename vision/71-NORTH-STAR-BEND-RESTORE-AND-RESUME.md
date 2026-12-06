@@ -13,7 +13,7 @@ Bends 68–70 validated database restore, cross-process appends, and recovery af
 
 ## Validation and limits
 
-The focused combined backup/restore integration test passes locally (1 passed); the complete local PostgreSQL backup/restore file passes (6 passed). Hosted validation is pending. The test uses synthetic local identity and data and does not validate production backup retention, encryption, disaster recovery objectives, or uncertain external provider outcomes.
+The focused combined backup/restore integration test passes locally (1 passed); the complete local PostgreSQL backup/restore file passes (6 passed). Hosted workflow `47593978435` passed PostgreSQL recovery, Studio/backend, and Playwright on `609d750`. The test uses synthetic local identity and data and does not validate production backup retention, encryption, disaster recovery objectives, or uncertain external provider outcomes.
 
 ## Next acceptance
 
