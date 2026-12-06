@@ -142,6 +142,7 @@ type LocalKpiOutcome = {
   review_status: string;
   benchmark_ref: string;
   outcome_sha256: string;
+  lab_provenance_links?: { id: string; packet_id: string; packet_sha256: string; report_sha256: string; packet_review_sha256: string; outcome_review_sha256: string; link_sha256: string; integrity_valid: boolean; lab_evidence_class: string; kpi_evidence_class: string }[];
   source_agentos_run: {
     id: string;
     status: string;
@@ -257,6 +258,7 @@ export default function Operations() {
   const [auditPacketError, setAuditPacketError] = useState("");
   const [auditPacketRationale, setAuditPacketRationale] = useState("");
   const [auditPacketDispositionSelection, setAuditPacketDispositionSelection] = useState<Record<string, string>>({});
+  const [kpiLabPacketSelection, setKpiLabPacketSelection] = useState<Record<string, string>>({});
   const jobs = data?.agent_jobs;
   const publication = data?.publication;
   const evidence = data?.evidence;
@@ -755,6 +757,22 @@ export default function Operations() {
                     )}
                     {outcome.reopened_by && <p>Reopened by later reviewed KPI evidence · outcome <Link href={`#outcome-${outcome.reopened_by.trigger_outcome_ref}`}>Inspect later KPI outcome</Link> · follow-up proposal <Link href={`#proposal-${outcome.reopened_by.follow_up_proposal_ref}`}>Inspect reopened proposal</Link> · reviewed by {outcome.reopened_by.reviewer_id}</p>}
                     <p className="muted">Benchmark <Link href={`#benchmark-${outcome.benchmark_ref}`}>Inspect pinned local benchmark</Link> · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
+                    {outcome.lab_provenance_links?.map((link) => <p className="muted" key={link.id}>
+                      Lab provenance · <Link href={`#lab-audit-packet-${link.packet_id}`}>inspect accepted lab packet</Link> · lab evidence {link.lab_evidence_class} · KPI evidence {link.kpi_evidence_class} · packet {link.packet_sha256.slice(0, 16)}… · packet review {link.packet_review_sha256.slice(0, 16)}… · KPI review {link.outcome_review_sha256.slice(0, 16)}… · link {link.link_sha256.slice(0, 16)}… · {link.integrity_valid ? "verified" : "invalid"}
+                    </p>)}
+                    {outcome.review && ["accept_for_internal_followup", "accept_as_resolved"].includes(outcome.review.decision) && data.can_manage_lab_queue && <form className="row" onSubmit={(event) => {
+                      event.preventDefault();
+                      const packetId = kpiLabPacketSelection[outcome.id];
+                      if (packetId) void runLocalKpiAction(`/operations/local-kpis/outcomes/${encodeURIComponent(outcome.id)}/lab-provenance-links`, "POST", { packet_id: packetId });
+                    }}>
+                      <label>Attach accepted lab provenance
+                        <select value={kpiLabPacketSelection[outcome.id] || ""} onChange={(event) => setKpiLabPacketSelection((current) => ({ ...current, [outcome.id]: event.target.value }))}>
+                          <option value="">Choose independently accepted packet</option>
+                          {auditPackets.data?.filter((packet) => packet.latest_review?.decision === "accept_for_internal_review" && packet.report.valid).map((packet) => <option key={packet.id} value={packet.id}>{packet.id.slice(0, 12)} · {packet.evidence_class} · {packet.entry_count} attempts</option>)}
+                        </select>
+                      </label>
+                      <button className="action" disabled={localKpiBusy || !kpiLabPacketSelection[outcome.id]}>Link provenance</button>
+                    </form>}
                     {outcome.source_agentos_run && (
                       <p>
                         <Link href={`/agents?run=${encodeURIComponent(outcome.source_agentos_run.id)}`}>Inspect source AgentOS run</Link>

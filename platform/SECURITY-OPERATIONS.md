@@ -156,3 +156,7 @@ Tenant `operations.manage` operators may upload a locally exported lab audit as 
 An independently accepted packet can be linked to a terminal replay disposition only if both tenant-owned execution IDs appear in the archive. Linking reruns archive verification and pins the archive, report, independent acceptance, and disposition digests in an append-only relation. This relation is provenance only; it does not alter or promote the replay disposition.
 
 The tenant `/labs/runs` projection shows a bounded set of recent packet-to-disposition links and recalculates their digest integrity, archive verification, and replay-job tenant edge before display. The UI deep link targets Operations' tenant packet view; no archive contents are included in the lab history response.
+
+### Local KPI ↔ lab audit provenance
+
+Operations may create a tenant-private, immutable provenance link from an independently accepted local KPI outcome to a lab packet whose latest independent decision accepts it for internal review. Both review digests, the KPI outcome digest, packet archive/report digests, tenant, actor, and link digest are pinned and checked when listing KPIs. The UI exposes lab simulation and local measured KPI evidence labels separately. This relation does not incorporate lab metrics into a KPI, authorize follow-up resolution, or promote a public claim. The picker exposes only the newest 20 packets; older retained packets are not selectable from this UI panel and are not deleted.

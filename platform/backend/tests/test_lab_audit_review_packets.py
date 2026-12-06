@@ -1,12 +1,15 @@
 import hashlib
 import json
+from datetime import datetime, timezone
 
 from app.config import settings
-from app.db.models import (LabAuditDispositionLinkRecord, LabAuditReviewDecisionRecord,
+from app.db.models import (DepartmentRun, PlatformContractRecord, LabAuditDispositionLinkRecord, LabAuditReviewDecisionRecord,
                            LabAuditReviewPacketRecord, LabDefinition, LabExecutionDispositionRecord,
                            LabExecutionEvent, LabExecutionJobRecord)
 from app.services.lab_audit_verifier import canonical_json
 from app.services.reviewer_auth import authenticated_reviewer
+from app.routers.local_kpis import (LocalKpiOutcomeRecord, LocalKpiOutcomeReviewRecord,
+                                    LocalKpiRuleRecord, _canonical_digest)
 
 
 def make_archive():
@@ -51,6 +54,7 @@ def test_audit_packet_is_verified_tenant_scoped_and_requires_independent_append_
         "independent": {"token": reviewer_token, "tenant_id": "alpha", "capabilities": ["api.mutate", "operations.manage", "operations.read"]},
         "beta": {"token": beta_token, "tenant_id": "beta", "capabilities": ["api.mutate", "operations.manage", "operations.read"]},
         "reader": {"token": reader_token, "tenant_id": "alpha", "capabilities": ["api.mutate", "operations.read"]},
+        "linker": {"token": "audit-packet-linker-token-long-0000000000000", "tenant_id": "alpha", "capabilities": ["api.mutate", "operations.manage", "operations.read"]},
     }}
     monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
     monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
@@ -59,6 +63,7 @@ def test_audit_packet_is_verified_tenant_scoped_and_requires_independent_append_
     independent = {"Authorization": f"Bearer {reviewer_token}"}
     beta = {"Authorization": f"Bearer {beta_token}"}
     reader = {"Authorization": f"Bearer {reader_token}"}
+    linker = {"Authorization": "Bearer audit-packet-linker-token-long-0000000000000"}
     path = "/api/v1/operations/labs/audit-packets"
     archive = make_archive()
 
@@ -114,6 +119,35 @@ def test_audit_packet_is_verified_tenant_scoped_and_requires_independent_append_
     assert reviewed.json()["latest_review"]["decision"] == "accept_for_internal_review"
     assert reviewed.json()["evidence_class"] == "deterministic_local_lab_simulation"
     assert any("does not promote" in text for text in reviewed.json()["limits"])
+    # Create a reviewed, locally measured KPI row to exercise the distinct provenance bridge.
+    with client.sessions() as db:
+        db.add(DepartmentRun(id="audit-kpi-run", tenant_id="alpha", created_by="kpi-evaluator",
+                             name="KPI provenance fixture", blueprint_id="local-kpi-followup", status="completed"))
+        db.flush()
+        db.add(PlatformContractRecord(id="audit-kpi-benchmark", run_id="audit-kpi-run", tenant_id="alpha",
+            authenticated_actor_id="kpi-evaluator", contract_type="LocalBenchmarkRun", sha256="b" * 64,
+            contract_json={}, created_at=datetime.now(timezone.utc)))
+        rule_payload = {"name": "fixture"}
+        db.add(LocalKpiRuleRecord(id="audit-kpi-rule", tenant_id="alpha", authored_by="rule-author",
+            created_at="2026-12-06T00:00:00Z", rule_sha256=_canonical_digest(rule_payload), payload=rule_payload))
+        outcome_payload = {"tenant_id": "alpha", "evaluator": "kpi-evaluator",
+                           "evidence_class": "local_measured_unattested"}
+        db.add(LocalKpiOutcomeRecord(id="audit-kpi-outcome", tenant_id="alpha", rule_id="audit-kpi-rule",
+            benchmark_id="audit-kpi-benchmark", evaluated_by="kpi-evaluator", request_key="fixture",
+            created_at="2026-12-06T00:00:00Z", outcome_sha256=_canonical_digest(outcome_payload), payload=outcome_payload))
+        db.add(LocalKpiOutcomeReviewRecord(id="audit-kpi-review", outcome_id="audit-kpi-outcome", tenant_id="alpha",
+            outcome_sha256=_canonical_digest(outcome_payload), decision="accept_for_internal_followup",
+            reviewer="kpi-independent", rationale="The locally measured outcome is suitable for internal follow-up.",
+            created_at="2026-12-06T00:00:00Z"))
+        db.commit()
+    provenance_path = "/api/v1/operations/local-kpis/outcomes/audit-kpi-outcome/lab-provenance-links"
+    assert client.post(provenance_path, headers=beta, json={"packet_id": packet_id}).status_code == 404
+    provenance = client.post(provenance_path, headers=linker, json={"packet_id": packet_id})
+    assert provenance.status_code == 201, provenance.text
+    assert provenance.json()["integrity_valid"] is True
+    assert provenance.json()["lab_evidence_class"] == "deterministic_local_lab_simulation"
+    assert provenance.json()["kpi_evidence_class"] == "local_measured_unattested"
+    assert client.post(provenance_path, headers=linker, json={"packet_id": packet_id}).status_code == 409
     link_path = f"{path}/{packet_id}/dispositions/audit-source/link"
     assert client.post(f"{path}/{packet_id}/dispositions/audit-source/link", headers=beta, json={}).status_code == 404
     linked = client.post(link_path, headers=independent, json={})

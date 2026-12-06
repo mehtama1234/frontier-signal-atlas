@@ -32,6 +32,7 @@ NEW_TABLES = {
     "lab_execution_queue_state",
     "lab_execution_dispositions", "lab_audit_review_packets", "lab_audit_review_decisions",
     "lab_audit_disposition_links",
+    "local_kpi_lab_provenance_links",
     "agent_plan_review_decisions",
     "extraction_decision_review_records",
     "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",

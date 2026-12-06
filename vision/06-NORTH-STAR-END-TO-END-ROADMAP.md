@@ -477,3 +477,7 @@ An accepted packet can link to a tenant-owned replay disposition only after the 
 ### Inspect audit provenance in Labs investigations — Bend 126
 
 Tenant Lab execution history now projects the link onto the replay source's final disposition, recomputes packet/review/disposition/link integrity, verifies both jobs still belong to the tenant and preserves the replay edge. The Labs view shows the pinned digest chain and links to the retained Operations packet; the projection is read-only and capped to the latest ten links. See [Bend 126](126-NORTH-STAR-BEND-LAB-INVESTIGATION-PACKET-LINKS.md).
+
+### Connect reviewed lab provenance to KPI investigations — Bend 127
+
+Operations can attach an independently accepted audit packet to an independently reviewed local KPI outcome within the same tenant. The append-only link pins packet archive/report/review and KPI outcome/review digests, shows the two evidence classes separately, and provides a packet deep link. This contextual link does not mix simulated lab metrics into KPI measurement or change claims and resolutions. Packet picker is limited to the newest 20 tenant packets. See [Bend 127](127-NORTH-STAR-BEND-KPI-LAB-PROVENANCE.md).

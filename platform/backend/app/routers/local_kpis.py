@@ -15,7 +15,7 @@ from sqlalchemy import JSON, ForeignKey, String, UniqueConstraint, event, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ..db.models import AgentRunJobRecord, DepartmentRun, PlatformContractRecord, WorkNodeRecord, verified_agent_run_event_records, verified_agent_run_events
+from ..db.models import AgentRunJobRecord, DepartmentRun, LabAuditReviewPacketRecord, LabAuditReviewDecisionRecord, PlatformContractRecord, WorkNodeRecord, verified_agent_run_event_records, verified_agent_run_events
 from ..db.session import Base, session
 from ..services.agent_dag import (
     _current_local_kpi_followup_context, _producer_revision,
@@ -23,6 +23,7 @@ from ..services.agent_dag import (
 )
 from ..services.fabric_router import plan_cluster
 from ..services.local_benchmark import benchmark_plan_evaluation, verify_local_benchmark_contract
+from ..services.lab_audit_verifier import verify as verify_lab_audit
 from ..services.reviewer_auth import atlas_principal_tenant, require_atlas_capability
 from ..schemas.fabric import ClusterPlanRequest
 from ..schemas.agents import LocalKpiMeasurementAuthorizationInput
@@ -96,6 +97,26 @@ class LocalKpiOutcomeReviewRecord(Base):
     created_at: Mapped[str] = mapped_column(String)
 
 
+class LocalKpiLabProvenanceLinkRecord(Base):
+    """Immutable context link; lab simulation remains distinct from KPI measurement."""
+    __tablename__ = "local_kpi_lab_provenance_links"
+    __table_args__ = (UniqueConstraint("tenant_id", "outcome_id", "packet_id", name="uq_local_kpi_lab_provenance"),)
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String, index=True)
+    outcome_id: Mapped[str] = mapped_column(ForeignKey("local_kpi_outcomes.id"), index=True)
+    packet_id: Mapped[str] = mapped_column(ForeignKey("lab_audit_review_packets.id"), index=True)
+    packet_sha256: Mapped[str] = mapped_column(String)
+    report_sha256: Mapped[str] = mapped_column(String)
+    packet_review_id: Mapped[str] = mapped_column(ForeignKey("lab_audit_review_decisions.id"), index=True)
+    packet_review_sha256: Mapped[str] = mapped_column(String)
+    outcome_sha256: Mapped[str] = mapped_column(String)
+    outcome_review_id: Mapped[str] = mapped_column(ForeignKey("local_kpi_outcome_reviews.id"))
+    outcome_review_sha256: Mapped[str] = mapped_column(String)
+    linked_by: Mapped[str] = mapped_column(String)
+    created_at: Mapped[str] = mapped_column(String)
+    link_sha256: Mapped[str] = mapped_column(String)
+
+
 def _reject_update(_mapper, _connection, _target):
     raise ValueError("Local KPI rules, reviews, and outcomes are append-only")
 
@@ -104,7 +125,7 @@ def _reject_delete(_mapper, _connection, _target):
     raise ValueError("Local KPI rules, reviews, and outcomes are append-only")
 
 
-for _model in (LocalKpiRuleRecord, LocalKpiRuleReviewRecord, LocalKpiOutcomeRecord, LocalKpiOutcomeReviewRecord):
+for _model in (LocalKpiRuleRecord, LocalKpiRuleReviewRecord, LocalKpiOutcomeRecord, LocalKpiOutcomeReviewRecord, LocalKpiLabProvenanceLinkRecord):
     event.listen(_model, "before_update", _reject_update)
     event.listen(_model, "before_delete", _reject_delete)
 
@@ -1993,6 +2014,71 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
             LocalKpiOutcomeReviewRecord.tenant_id == tenant_id,
         ))
     }
+    provenance_rows = list(db.scalars(select(LocalKpiLabProvenanceLinkRecord).where(
+        LocalKpiLabProvenanceLinkRecord.tenant_id == tenant_id,
+    ).order_by(LocalKpiLabProvenanceLinkRecord.created_at)))
+    provenance_by_outcome: dict[str, list[dict]] = {}
+    for link in provenance_rows:
+        packet = db.scalar(select(LabAuditReviewPacketRecord).where(
+            LabAuditReviewPacketRecord.id == link.packet_id,
+            LabAuditReviewPacketRecord.tenant_id == tenant_id,
+        ))
+        try:
+            packet_archive = json.loads(packet.archive_json) if packet else None
+            recomputed_packet_report = verify_lab_audit(packet_archive) if packet_archive is not None else None
+        except (TypeError, ValueError):
+            recomputed_packet_report = None
+        packet_review = db.scalar(select(LabAuditReviewDecisionRecord).where(
+            LabAuditReviewDecisionRecord.id == link.packet_review_id,
+            LabAuditReviewDecisionRecord.tenant_id == tenant_id,
+        ))
+        latest_packet_review = db.scalar(select(LabAuditReviewDecisionRecord).where(
+            LabAuditReviewDecisionRecord.packet_id == link.packet_id,
+            LabAuditReviewDecisionRecord.tenant_id == tenant_id,
+        ).order_by(LabAuditReviewDecisionRecord.created_at.desc(), LabAuditReviewDecisionRecord.id.desc()).limit(1))
+        outcome = next((item for item in outcomes if item.id == link.outcome_id), None)
+        outcome_review = outcome_reviews.get(link.outcome_id)
+        pinned = {"id": link.id, "tenant_id": link.tenant_id, "outcome_id": link.outcome_id,
+                  "packet_id": link.packet_id, "packet_sha256": link.packet_sha256,
+                  "report_sha256": link.report_sha256, "packet_review_id": link.packet_review_id,
+                  "packet_review_sha256": link.packet_review_sha256, "outcome_sha256": link.outcome_sha256,
+                  "outcome_review_id": link.outcome_review_id, "outcome_review_sha256": link.outcome_review_sha256,
+                  "linked_by": link.linked_by, "created_at": link.created_at}
+        valid = bool(packet and packet_review and outcome and outcome_review
+                     and packet_archive is not None
+                     and _canonical_digest(packet_archive) == packet.archive_sha256
+                     and recomputed_packet_report is not None
+                     and recomputed_packet_report.get("valid") is True
+                     and _canonical_digest(recomputed_packet_report) == packet.report_sha256
+                     and packet.evidence_class == "deterministic_local_lab_simulation"
+                     and packet.archive_sha256 == link.packet_sha256 and packet.report_sha256 == link.report_sha256
+                     and packet_review.decision == "accept_for_internal_review"
+                     and packet_review.reviewer != packet.uploaded_by
+                     and latest_packet_review is not None and latest_packet_review.id == packet_review.id
+                     and packet_review.packet_sha256 == link.packet_sha256
+                     and packet_review.report_sha256 == link.report_sha256
+                     and _canonical_digest({"id": packet_review.id, "packet_id": packet_review.packet_id,
+                         "tenant_id": packet_review.tenant_id,
+                         "reviewer": packet_review.reviewer, "decision": packet_review.decision,
+                         "rationale": packet_review.rationale, "packet_sha256": packet_review.packet_sha256,
+                         "report_sha256": packet_review.report_sha256, "created_at": packet_review.created_at}) == link.packet_review_sha256
+                     and outcome.outcome_sha256 == link.outcome_sha256
+                     and outcome_review.id == link.outcome_review_id
+                     and outcome_review.outcome_sha256 == link.outcome_sha256
+                     and outcome_review.decision in {"accept_for_internal_followup", "accept_as_resolved"}
+                     and outcome_review.reviewer != outcome.evaluated_by
+                     and _canonical_digest({"id": outcome_review.id, "outcome_id": outcome_review.outcome_id,
+                         "decision": outcome_review.decision, "reviewer": outcome_review.reviewer,
+                         "rationale": outcome_review.rationale, "outcome_sha256": outcome_review.outcome_sha256,
+                         "created_at": outcome_review.created_at}) == link.outcome_review_sha256
+                     and _canonical_digest(pinned) == link.link_sha256)
+        if not valid:
+            raise HTTPException(500, f"Local KPI lab provenance link integrity check failed for {link.id}")
+        provenance_by_outcome.setdefault(link.outcome_id, []).append({
+            **pinned, "integrity_valid": True,
+            "lab_evidence_class": packet.evidence_class,
+            "kpi_evidence_class": outcome.payload.get("evidence_class", "local_measured_unattested"),
+        })
     for rule in rules:
         if _canonical_digest(rule.payload) != rule.rule_sha256:
             raise HTTPException(500, f"Local KPI rule integrity check failed for {rule.id}")
@@ -2244,6 +2330,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
              "repeat_measurement_contract_type": repeat_measurement_metadata.get(row.id, {}).get("contract_type"),
              "repeat_measurement_plan_ref": repeat_measurement_metadata.get(row.id, {}).get("plan_ref"),
              "reopened_by": reopenings_by_resolved.get(row.id)}
+             | {"lab_provenance_links": provenance_by_outcome.get(row.id, [])}
             for row in outcomes
         ],
         "follow_up_proposals": followup_proposals,
@@ -2253,6 +2340,89 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
             "A breach remains pending human follow-up; this endpoint does not execute or deploy a plan.",
         ],
     }
+
+
+class LocalKpiLabProvenanceInput(BaseModel):
+    packet_id: str = Field(min_length=1, max_length=200)
+
+
+@router.post("/outcomes/{outcome_id}/lab-provenance-links", status_code=201)
+def link_lab_packet_to_local_kpi_outcome(
+    outcome_id: str, body: LocalKpiLabProvenanceInput,
+    actor: str = Depends(require_atlas_capability("operations.manage")), db=Depends(session),
+):
+    tenant_id = atlas_principal_tenant(actor)
+    outcome = db.scalar(select(LocalKpiOutcomeRecord).where(
+        LocalKpiOutcomeRecord.id == outcome_id, LocalKpiOutcomeRecord.tenant_id == tenant_id,
+    ))
+    if outcome is None:
+        raise HTTPException(404, "Unknown tenant-owned local KPI outcome")
+    if not _local_kpi_outcome_integrity_valid(outcome):
+        raise HTTPException(409, "Local KPI outcome failed its stored digest or actor consistency check")
+    outcome_review = db.scalar(select(LocalKpiOutcomeReviewRecord).where(
+        LocalKpiOutcomeReviewRecord.outcome_id == outcome.id,
+        LocalKpiOutcomeReviewRecord.tenant_id == tenant_id,
+    ))
+    if outcome_review is None or outcome_review.outcome_sha256 != outcome.outcome_sha256 or outcome_review.decision not in {"accept_for_internal_followup", "accept_as_resolved"}:
+        raise HTTPException(409, "KPI outcome requires a valid independent acceptance before provenance linking")
+    if actor in {outcome.evaluated_by, outcome_review.reviewer}:
+        raise HTTPException(409, "Outcome evaluator and outcome reviewer cannot author its provenance link")
+    packet = db.scalar(select(LabAuditReviewPacketRecord).where(
+        LabAuditReviewPacketRecord.id == body.packet_id,
+        LabAuditReviewPacketRecord.tenant_id == tenant_id,
+    ))
+    if packet is None:
+        raise HTTPException(404, "Unknown tenant-owned lab audit packet")
+    try:
+        archive = json.loads(packet.archive_json)
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(409, "Retained lab packet archive is not valid JSON") from exc
+    report = verify_lab_audit(archive)
+    if (packet.report_sha256 != _canonical_digest(packet.report_json)
+            or packet.report_sha256 != _canonical_digest(report)
+            or report.get("valid") is not True
+            or packet.evidence_class != "deterministic_local_lab_simulation"):
+        raise HTTPException(409, "Lab packet report failed integrity verification")
+    packet_review = db.scalar(select(LabAuditReviewDecisionRecord).where(
+        LabAuditReviewDecisionRecord.packet_id == packet.id,
+        LabAuditReviewDecisionRecord.tenant_id == tenant_id,
+    ).order_by(LabAuditReviewDecisionRecord.created_at.desc(), LabAuditReviewDecisionRecord.id.desc()).limit(1))
+    if packet_review is None or packet_review.decision != "accept_for_internal_review" or packet_review.packet_sha256 != packet.archive_sha256 or packet_review.report_sha256 != packet.report_sha256:
+        raise HTTPException(409, "Lab packet requires a current independent internal-review acceptance")
+    if actor in {packet.uploaded_by, packet_review.reviewer}:
+        raise HTTPException(409, "Packet uploader and packet reviewer cannot author its provenance link")
+    existing = db.scalar(select(LocalKpiLabProvenanceLinkRecord).where(
+        LocalKpiLabProvenanceLinkRecord.tenant_id == tenant_id,
+        LocalKpiLabProvenanceLinkRecord.outcome_id == outcome.id,
+        LocalKpiLabProvenanceLinkRecord.packet_id == packet.id,
+    ))
+    if existing:
+        raise HTTPException(409, "This KPI outcome is already linked to that packet")
+    now = datetime.now(timezone.utc).isoformat()
+    review_digest = _canonical_digest({"id": packet_review.id, "packet_id": packet_review.packet_id,
+        "tenant_id": packet_review.tenant_id,
+        "reviewer": packet_review.reviewer, "decision": packet_review.decision,
+        "rationale": packet_review.rationale, "packet_sha256": packet_review.packet_sha256,
+        "report_sha256": packet_review.report_sha256, "created_at": packet_review.created_at})
+    values = {"id": str(uuid4()), "tenant_id": tenant_id, "outcome_id": outcome.id,
+        "packet_id": packet.id, "packet_sha256": packet.archive_sha256, "report_sha256": packet.report_sha256,
+        "packet_review_id": packet_review.id, "packet_review_sha256": review_digest,
+        "outcome_sha256": outcome.outcome_sha256, "outcome_review_id": outcome_review.id,
+        "outcome_review_sha256": _canonical_digest({"id": outcome_review.id, "outcome_id": outcome_review.outcome_id,
+            "decision": outcome_review.decision, "reviewer": outcome_review.reviewer,
+            "rationale": outcome_review.rationale, "outcome_sha256": outcome_review.outcome_sha256,
+            "created_at": outcome_review.created_at}), "linked_by": actor, "created_at": now}
+    row = LocalKpiLabProvenanceLinkRecord(**values, link_sha256=_canonical_digest(values))
+    db.add(row)
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(409, "This KPI outcome is already linked to that packet") from exc
+    return {**values, "link_sha256": row.link_sha256,
+        "lab_evidence_class": packet.evidence_class,
+        "kpi_evidence_class": outcome.payload.get("evidence_class", "local_measured_unattested"),
+        "integrity_valid": True}
 
 
 @router.post("/rules", status_code=201)
