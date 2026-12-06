@@ -1,4 +1,4 @@
-"""The Compose authentication smoke follows durable lab admission to completion."""
+"""The Compose auth smoke verifies principals and the tenant-scoped lab catalog."""
 import importlib.util
 from pathlib import Path
 import sys
@@ -13,7 +13,7 @@ def _load_smoke_script():
     return module
 
 
-def test_compose_auth_smoke_polls_durable_lab_result(monkeypatch):
+def test_compose_auth_smoke_checks_principals_and_catalog(monkeypatch):
     smoke = _load_smoke_script()
     credentials = {"local.admin": "admin-token", "local.reviewer": "reviewer-token"}
     principals = {
@@ -22,12 +22,9 @@ def test_compose_auth_smoke_polls_durable_lab_result(monkeypatch):
     }
     monkeypatch.setattr(smoke, "load_credentials", lambda _path: credentials)
     monkeypatch.setattr(smoke, "load_policy", lambda _path: principals)
-    monkeypatch.setattr(smoke.time, "sleep", lambda _seconds: None)
     calls = []
-    polls = 0
 
     def request(url, token, *, method="GET", payload=None):
-        nonlocal polls
         calls.append((url, token, method, payload))
         if url.endswith("/reviewer/identity"):
             if token == "invalid-local-compose-token":
@@ -37,18 +34,9 @@ def test_compose_auth_smoke_polls_durable_lab_result(monkeypatch):
             return 200, {"evidence_class": "tenant_scoped_operational_snapshot"}
         if url.endswith("/labs") and method == "GET":
             return 200, [{"repo_id": "repo", "lab_id": "lab"}]
-        if url.endswith("/labs/repo/lab/run"):
-            return 202, {"execution_id": "execution-1", "status": "queued"}
-        if url.endswith("/labs/runs"):
-            polls += 1
-            status = "running" if polls == 1 else "completed"
-            run = {"execution_id": "execution-1", "status": status}
-            if status == "completed":
-                run["result"] = {"evidence_class": "deterministic_local_lab_simulation"}
-            return 200, [run]
         raise AssertionError(f"unexpected smoke request: {method} {url}")
 
     monkeypatch.setattr(smoke, "request_json", request)
     smoke.verify("http://studio/api/v1", Path("unused.env"), Path("unused.credentials"))
-    assert polls == 2
-    assert any(url.endswith("/labs/repo/lab/run") and method == "POST" for url, _, method, _ in calls)
+    assert any(url.endswith("/labs") and method == "GET" for url, _, method, _ in calls)
+    assert not any(method == "POST" for _, _, method, _ in calls)

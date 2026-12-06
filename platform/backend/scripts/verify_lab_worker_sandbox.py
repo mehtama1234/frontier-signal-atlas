@@ -17,7 +17,8 @@ response = httpx.post(
     timeout=10,
     trust_env=False,
 )
-response.raise_for_status()
+if response.status_code >= 400:
+    raise RuntimeError(f"Compose lab worker rejected the sandbox probe ({response.status_code}): {response.text[:240]}")
 metrics = response.json()["metrics"]
 expected = {
     "provider_secret": None,
