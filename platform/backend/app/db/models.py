@@ -202,6 +202,7 @@ class LabExecutionQueueStateRecord(Base):
     updated_at: Mapped[float]
     active_execution_id: Mapped[str | None]
     active_lease_expires_at: Mapped[float | None]
+    last_served_tenant_id: Mapped[str | None]
 
 
 @event.listens_for(LabExecutionRecord, "before_update")

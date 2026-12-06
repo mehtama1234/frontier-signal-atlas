@@ -1,7 +1,7 @@
 import hashlib
 import json
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import text
 
@@ -10,6 +10,7 @@ from app.db.models import (
     AgentRunJobRecord,
     DepartmentRun,
     LabExecutionEvent,
+    LabExecutionJobRecord,
     PublicationDeliveryEventRecord,
     PublicationOutboxRecord,
     WatchlistAgentRunLinkRecord,
@@ -95,6 +96,13 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
                 depends_on_json=[], gate_type="test_gate", gate_spec="synthetic",
                 status="escalated", retries=0, max_retries=1,
                 output_json={}, gate_log="Verifier-step budget exhausted before retry",
+            ))
+            queued_at = datetime.now(timezone.utc) - timedelta(seconds=120 if tenant == "alpha" else 45)
+            db.add(LabExecutionJobRecord(
+                id=f"ops-{tenant}-queued-lab", lab_id=f"frontier-signal-atlas:{'rsi' if tenant == 'alpha' else 'hpma'}",
+                tenant_id=tenant, created_by=f"{tenant}.operator", created_at=queued_at.isoformat(),
+                status="queued", attempts=1, available_at=time.time() + 300,
+                lease_expires_at=None, lease_token=None, updated_at=time.time(), last_error=None,
             ))
             observation = WatchlistObservationRecord(
                 id=f"ops-{tenant}-observation", tenant_id=tenant, signal_id=signal_id,
@@ -207,7 +215,16 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
     assert a["lab_worker"]["admission"] == "available"
     assert a["lab_worker"]["active_executions"] == 0
     assert a["lab_worker"]["attempt_counts"]["rejected"] == 1
+    assert a["lab_worker"]["queue"]["queued"] == 1
+    assert a["lab_worker"]["queue"]["running"] == 0
+    assert a["lab_worker"]["queue"]["oldest_queued"]["execution_id"] == "ops-alpha-queued-lab"
+    assert a["lab_worker"]["queue"]["oldest_queued_age_seconds"] >= 110
+    assert a["lab_worker"]["queue"]["dispatch_policy"] == "round_robin_tenant_fifo"
     assert a["lab_worker"]["recent_attention"][0]["execution_id"] == "alpha-lab-rejected"
+    assert b["lab_worker"]["queue"]["queued"] == 1
+    assert b["lab_worker"]["queue"]["oldest_queued"]["execution_id"] == "ops-beta-queued-lab"
+    assert 40 <= b["lab_worker"]["queue"]["oldest_queued_age_seconds"] <= 60
+    assert "ops-beta-queued-lab" not in json.dumps(a["lab_worker"])
     assert b["lab_worker"]["attempt_counts"]["timed_out"] == 1
     assert b["lab_worker"]["recent_attention"][0]["execution_id"] == "beta-lab-timeout"
     assert "beta-lab-timeout" not in json.dumps(a["lab_worker"])

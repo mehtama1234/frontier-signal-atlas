@@ -43,6 +43,20 @@ type Summary = {
     health_checked_at: string;
     attempts_in_snapshot: number;
     attempt_counts: Record<string, number>;
+    queue: {
+      queued: number;
+      running: number;
+      oldest_queued_age_seconds: number;
+      oldest_queued: {
+        execution_id: string;
+        lab_id: string;
+        created_at: string;
+        age_seconds: number;
+        attempts: number;
+        available_in_seconds: number;
+      } | null;
+      dispatch_policy: string;
+    };
     recent_attention: { execution_id: string; lab_id: string; status: string; updated_at: string; reason: string | null }[];
   };
   publication: {
@@ -275,15 +289,16 @@ export default function Operations() {
             </div>
             <p className="muted" style={{ marginTop: "0.6rem" }}>{data.lab_worker.capacity_note}</p>
             {data.lab_worker.status === "not_configured" ? (
-              <p className="muted">No dedicated worker is configured. The direct sandbox fallback may run here, but it has no shared admission gate.</p>
+              <p className="muted">No dedicated worker is configured. Jobs remain bounded by the durable backend queue; sandbox isolation and worker health depend on the deployment.</p>
             ) : data.lab_worker.status !== "healthy" ? (
               <p className="error">The dedicated worker is not confirmed healthy. Lab runs may be rejected or fail until the local worker deployment is available.</p>
             ) : null}
             <div className="kpis">
               {[
                 ["Attempts in snapshot", data.lab_worker.attempts_in_snapshot],
-                ["Queued", data.lab_worker.attempt_counts.queued],
-                ["Running", data.lab_worker.attempt_counts.running],
+                ["Queued", data.lab_worker.queue.queued],
+                ["Running", data.lab_worker.queue.running],
+                ["Oldest queue age (sec)", Math.round(data.lab_worker.queue.oldest_queued_age_seconds)],
                 ["Rejected", data.lab_worker.attempt_counts.rejected],
                 ["Timed out", data.lab_worker.attempt_counts.timed_out],
                 ["Failed", data.lab_worker.attempt_counts.failed],
@@ -292,6 +307,10 @@ export default function Operations() {
                 <div className="card" key={String(label)}><div className="muted">{label}</div><div className="big">{number(value as number)}</div></div>
               ))}
             </div>
+            <p className="muted">Dispatch · round robin across eligible tenants, oldest eligible job first within each tenant. Queue details below are private to your tenant.</p>
+            {data.lab_worker.queue.oldest_queued ? (
+              <p>Oldest queued · <Link href="/labs">{data.lab_worker.queue.oldest_queued.lab_id}</Link> · {age(data.lab_worker.queue.oldest_queued.age_seconds)} waiting · {data.lab_worker.queue.oldest_queued.attempts} prior attempts</p>
+            ) : <p>No queued lab jobs for this tenant.</p>}
             <h3>Recent attempts needing attention</h3>
             {data.lab_worker.recent_attention.length === 0 ? (
               <p>No rejected, failed, timed-out, or interrupted lab attempts for this tenant.</p>

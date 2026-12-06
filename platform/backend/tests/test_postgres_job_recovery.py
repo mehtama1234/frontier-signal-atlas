@@ -10,7 +10,7 @@ import time
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import event, func, select, text, update
+from sqlalchemy import delete, event, func, select, text, update
 
 from app import main
 from app.config import settings
@@ -267,6 +267,51 @@ def test_postgres_lab_queue_admission_serializes_tenant_capacity():
             LabExecutionJobRecord.status.in_(["queued", "running"]),
         ))
     assert count == MAX_QUEUE_PER_TENANT
+
+
+def test_postgres_lab_queue_dispatch_rotates_tenants_and_preserves_fifo():
+    """The persistent tenant cursor rotates eligible tenants across claims."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from uuid import uuid4
+    from app.db.migrations import upgrade_database
+    from app.services import lab_jobs
+
+    upgrade_database(main.engine)
+    lab = _ensure_lab(main.Session)
+    suffix = uuid4().hex
+    tenants = (f"pg-fair-a-{suffix}", f"pg-fair-b-{suffix}")
+    jobs = [(f"{tenants[0]}-1", tenants[0]), (f"{tenants[0]}-2", tenants[0]),
+            (f"{tenants[0]}-3", tenants[0]), (f"{tenants[1]}-1", tenants[1]),
+            (f"{tenants[1]}-2", tenants[1])]
+    now = time.time()
+    with main.Session() as db:
+        db.execute(delete(LabExecutionJobRecord))
+        state = db.get(LabExecutionQueueStateRecord, 1)
+        state.active_execution_id = None
+        state.active_lease_expires_at = None
+        state.last_served_tenant_id = None
+        for index, (job_id, tenant) in enumerate(jobs):
+            created = f"2026-12-06T00:00:{index:02d}+00:00"
+            db.add(LabExecutionJobRecord(
+                id=job_id, lab_id=lab.id, tenant_id=tenant, created_by="pg-fair-test",
+                created_at=created, status="queued", attempts=0, available_at=now - 1,
+                lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+            ))
+            db.add(LabExecutionEvent(
+                id=str(uuid4()), execution_id=job_id, lab_id=lab.id, tenant_id=tenant,
+                created_by="pg-fair-test", created_at=created, status="queued", reason=None,
+            ))
+        db.commit()
+
+    order = []
+    for _ in jobs:
+        claim = lab_jobs._claim_one(main.Session)
+        assert claim is not None
+        order.append(claim["id"])
+        assert lab_jobs._finish(main.Session, claim, status="completed")
+    assert order == [jobs[0][0], jobs[3][0], jobs[1][0], jobs[4][0], jobs[2][0]]
 
 
 def test_expired_agent_job_lease_recovers_after_worker_process_kill(monkeypatch, tmp_path):

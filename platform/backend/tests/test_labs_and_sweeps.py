@@ -245,6 +245,42 @@ def test_lab_queue_does_not_claim_while_a_valid_global_lease_is_active(client):
         assert waiting.status == "queued"
 
 
+def test_lab_queue_rotates_tenants_and_keeps_fifo_within_each_tenant(client, monkeypatch):
+    from app.db.models import LabExecutionJobRecord, LabExecutionQueueStateRecord
+    from app.services import lab_jobs
+
+    # Keep the lifespan recovery coroutine idle so the test controls each claim.
+    monkeypatch.setattr(lab_jobs, "process_one_lab_job", lambda *_args: False)
+    lab = client.get("/api/v1/labs").json()[0]
+    now = time.time()
+    created = "2026-12-06T00:00:00+00:00"
+    jobs = [
+        ("fair-a-1", "tenant-a"), ("fair-a-2", "tenant-a"), ("fair-a-3", "tenant-a"),
+        ("fair-b-1", "tenant-b"), ("fair-b-2", "tenant-b"),
+    ]
+    with client.sessions() as db:
+        state = db.get(LabExecutionQueueStateRecord, 1)
+        state.active_execution_id = None
+        state.active_lease_expires_at = None
+        state.last_served_tenant_id = None
+        for index, (job_id, tenant) in enumerate(jobs):
+            db.add(LabExecutionJobRecord(
+                id=job_id, lab_id=lab["id"], tenant_id=tenant, created_by=f"{tenant}-operator",
+                created_at=f"2026-12-06T00:00:{index:02d}+00:00", status="queued", attempts=0,
+                available_at=now - 1, lease_expires_at=None, lease_token=None,
+                updated_at=now, last_error=None,
+            ))
+        db.commit()
+
+    order = []
+    for _ in range(len(jobs)):
+        claim = lab_jobs._claim_one(client.sessions)
+        assert claim is not None
+        order.append(claim["id"])
+        assert lab_jobs._finish(client.sessions, claim, status="completed")
+    assert order == ["fair-a-1", "fair-b-1", "fair-a-2", "fair-b-2", "fair-a-3"]
+
+
 def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeypatch):
     from app.services import lab_runner
 

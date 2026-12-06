@@ -105,9 +105,19 @@ def _claim_one(session_factory):
             and_(LabExecutionJobRecord.status == "queued", LabExecutionJobRecord.available_at <= now),
             and_(LabExecutionJobRecord.status == "running", LabExecutionJobRecord.lease_expires_at <= now),
         )
+        eligible_tenants = db.scalars(
+            select(LabExecutionJobRecord.tenant_id)
+            .where(eligible)
+            .distinct()
+            .order_by(LabExecutionJobRecord.tenant_id)
+        ).all()
+        if not eligible_tenants:
+            return None
+        cursor = queue_state.last_served_tenant_id
+        tenant_id = next((tenant for tenant in eligible_tenants if cursor is None or tenant > cursor), eligible_tenants[0])
         query = (
             select(LabExecutionJobRecord)
-            .where(eligible)
+            .where(eligible, LabExecutionJobRecord.tenant_id == tenant_id)
             .order_by(LabExecutionJobRecord.created_at, LabExecutionJobRecord.id)
             .limit(1)
             .with_for_update(skip_locked=True)
@@ -136,6 +146,7 @@ def _claim_one(session_factory):
         job.updated_at = now
         queue_state.active_execution_id = job.id
         queue_state.active_lease_expires_at = job.lease_expires_at
+        queue_state.last_served_tenant_id = job.tenant_id
         queue_state.updated_at = now
         append_event(db, job, "running", "Recovered an expired worker lease" if reclaimed else None)
         payload = {"id": job.id, "lab_id": job.lab_id, "tenant_id": job.tenant_id,

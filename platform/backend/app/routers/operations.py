@@ -6,12 +6,13 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 import httpx
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from ..db.models import (
     AgentRunJobRecord,
     DepartmentRun,
     LabExecutionEvent,
+    LabExecutionJobRecord,
     HardwareEvidenceCandidateLinkRecord,
     PublicationOutboxRecord,
     ProviderCallAttemptRecord,
@@ -67,7 +68,7 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
     if not worker_url:
         health = {"status": "not_configured", "admission": "unknown", "active_executions": None,
                   "concurrency_limit": None, "capacity_scope": "unknown",
-                  "capacity_note": "Dedicated worker is not configured; the direct sandbox fallback has no shared admission gate."}
+                  "capacity_note": "Dedicated sandbox worker is not configured; the durable backend queue still bounds and serializes lab jobs."}
     elif not settings.lab_worker_token:
         health = {"status": "misconfigured", "admission": "unknown", "active_executions": None,
                   "concurrency_limit": 1, "capacity_scope": "single_worker_process",
@@ -93,7 +94,7 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
                       "active_executions": payload.get("active_executions"),
                       "concurrency_limit": payload.get("concurrency_limit"),
                       "capacity_scope": payload["capacity_scope"],
-                      "capacity_note": "Worker capacity applies only to this single worker process; no durable queue is configured."}
+                      "capacity_note": "Sandbox capacity applies to one worker process; the durable backend queue bounds and schedules admitted jobs."}
         except (httpx.HTTPError, ValueError, TypeError, AttributeError):
             health = {"status": "unavailable", "admission": "unknown", "active_executions": None,
                       "concurrency_limit": 1, "capacity_scope": "single_worker_process",
@@ -128,10 +129,49 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
     recent = sorted(attempts.values(), key=lambda item: item["updated_at"], reverse=True)
     attention = [item for item in recent if item["status"] in {"rejected", "failed", "timed_out", "interrupted", "unknown"}]
     statuses = ("queued", "running", "completed", "rejected", "failed", "timed_out", "interrupted", "unknown")
+    queued_count = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
+        LabExecutionJobRecord.tenant_id == tenant_id,
+        LabExecutionJobRecord.status == "queued",
+    )) or 0
+    running_count = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
+        LabExecutionJobRecord.tenant_id == tenant_id,
+        LabExecutionJobRecord.status == "running",
+    )) or 0
+    oldest_job = db.scalar(
+        select(LabExecutionJobRecord)
+        .where(LabExecutionJobRecord.tenant_id == tenant_id, LabExecutionJobRecord.status == "queued")
+        .order_by(LabExecutionJobRecord.created_at, LabExecutionJobRecord.id)
+        .limit(1)
+    )
+    oldest_queued = None
+    oldest_queued_age = 0.0
+    if oldest_job is not None:
+        try:
+            created_at = datetime.fromisoformat(oldest_job.created_at)
+            if created_at.tzinfo is None:
+                created_at = created_at.replace(tzinfo=timezone.utc)
+            oldest_queued_age = max(0.0, now.timestamp() - created_at.timestamp())
+        except (TypeError, ValueError):
+            oldest_queued_age = 0.0
+        oldest_queued = {
+            "execution_id": oldest_job.id,
+            "lab_id": oldest_job.lab_id,
+            "created_at": oldest_job.created_at,
+            "age_seconds": round(oldest_queued_age, 3),
+            "attempts": oldest_job.attempts,
+            "available_in_seconds": round(max(0.0, oldest_job.available_at - now.timestamp()), 3),
+        }
     health.update({
         "health_checked_at": now.isoformat(),
         "attempt_counts": {status: sum(item["status"] == status for item in attempts.values()) for status in statuses},
         "attempts_in_snapshot": len(attempts),
+        "queue": {
+            "queued": queued_count,
+            "running": running_count,
+            "oldest_queued_age_seconds": round(oldest_queued_age, 3),
+            "oldest_queued": oldest_queued,
+            "dispatch_policy": "round_robin_tenant_fifo",
+        },
         "recent_attention": [
             {"execution_id": item["execution_id"], "lab_id": item["lab_id"], "status": item["status"],
              "updated_at": item["updated_at"], "reason": item["reason"]}
