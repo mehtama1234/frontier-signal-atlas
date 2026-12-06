@@ -349,8 +349,12 @@ The backend Compose service now receives configured identity, cancellation, Fabr
 
 ### Build and boot the Compose deployment in hosted CI — Bend 95
 
-The Studio workflow now builds and starts the full PostgreSQL/Redis/backend/frontend Compose stack, waits for the database-backed API health endpoint, checks the frontend response, and tears down test volumes. It captures Compose logs on failure. See [Bend 95](95-NORTH-STAR-BEND-COMPOSE-DEPLOYMENT-SMOKE.md). Hosted validation is pending; the Cloud workspace's intercepted TLS chain prevents Docker builds there, so the clean hosted runner provides the end-to-end image/boot check without adding environment-specific CA material to the repository.
+The Studio workflow now builds and starts the full PostgreSQL/Redis/backend/frontend Compose stack, waits for the database-backed API health endpoint, checks the frontend response, and tears down test volumes. It captures Compose logs on failure. See [Bend 95](95-NORTH-STAR-BEND-COMPOSE-DEPLOYMENT-SMOKE.md). Hosted workflow `47609142645` built the images and reported the backend healthy, but its single-shot frontend probe ran before Next.js finished starting and received a connection reset. Bend 97 changes that probe to retry for up to 90 seconds; hosted confirmation is pending. The Cloud workspace's intercepted TLS chain still prevents local Docker builds, and no environment-specific CA material is committed.
 
 ### Bootstrap a tenant-safe local Compose demo — Bend 96
 
 A fresh operator can now generate ignored, mode-0600 local Compose settings with distinct admin and reviewer principals in one local tenant, random database/signing/webhook secrets, and no external identity dependency. The setup refuses to overwrite existing credentials and never emits token values. See [Bend 96](96-NORTH-STAR-BEND-LOCAL-COMPOSE-CREDENTIAL-BOOTSTRAP.md). These mapped local identities do not attest a real person or replace shared-deployment identity controls.
+
+### Wait for frontend readiness in Compose smoke — Bend 97
+
+The hosted smoke now retries the frontend root response for up to 90 seconds after backend health succeeds. This addresses a startup race observed in workflow `47609142645`, where image build and backend health passed but the first frontend request was reset. Hosted confirmation is pending. See the cumulative acceptance entry in [Persistent Platform End State](14-PERSISTENT-PLATFORM-END-STATE.md).
