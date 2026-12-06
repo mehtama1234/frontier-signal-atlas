@@ -940,6 +940,9 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     proposal_nav.click()
     proposal_card = page.locator(f'[id="{proposal_anchor[1:]}"]')
     proposal_card.get_by_role("link", name="Open AgentOS work plan").wait_for()
+    source_outcome_link = proposal_card.get_by_role("link", name="Inspect originating outcome")
+    source_outcome_href = source_outcome_link.get_attribute("href")
+    assert source_outcome_href and page.locator(f'[id="{source_outcome_href[1:]}"]').count() == 1
     resolution_lineage.get_by_text("Repeat measurement · agentos:local-kpi-followup-measurement:", exact=False).wait_for()
     resolution_lineage.get_by_text("Repeat measurement origin · AgentOS follow-up measurement", exact=False).wait_for()
     repeat_run_link = resolution_lineage.get_by_role("link", name="Inspect repeat measurement AgentOS run")

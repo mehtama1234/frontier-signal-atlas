@@ -463,7 +463,7 @@ export default function Operations() {
                     <strong>{proposal.review ? proposal.review.decision.replaceAll("_", " ") : "Awaiting review · local planner breach follow-up"}</strong>
                     <p>{proposal.objective}</p>
                     {proposal.reopening && <p>Reopened KPI outcome · prior resolution <Link href={`#outcome-${proposal.reopening.resolved_outcome_ref}`}>Inspect prior resolved outcome</Link> · later breach <Link href={`#outcome-${proposal.reopening.trigger_outcome_ref}`}>Inspect later breach outcome</Link> · reviewed by {proposal.reopening.reviewer_id}</p>}
-                    <p className="muted">Outcome {proposal.outcome_ref} · proposal {proposal.sha256.slice(0, 16)}… · authored by {proposal.authored_by}</p>
+                    <p className="muted">Source KPI outcome <Link href={`#outcome-${proposal.outcome_ref}`}>Inspect originating outcome</Link> · proposal {proposal.sha256.slice(0, 16)}… · authored by {proposal.authored_by}</p>
                     <ol>{proposal.proposed_steps.map((step) => <li key={step}>{step.replaceAll("_", " ")}</li>)}</ol>
                     {proposal.review ? (
                       <p>Reviewed by {proposal.review.reviewer_id} · {proposal.review.decision} · {proposal.review.rationale}</p>
