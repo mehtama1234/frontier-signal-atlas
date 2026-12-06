@@ -797,25 +797,25 @@ def test_lab_worker_fails_closed_without_bubblewrap(tmp_path, monkeypatch):
     assert error.value.status_code == 503
 
 
-def test_lab_worker_explicitly_grants_then_drops_uid_capabilities(tmp_path, monkeypatch):
+def test_lab_worker_uses_inner_user_namespace_and_clears_capabilities(tmp_path, monkeypatch):
     from app.services import lab_runner
 
     source = tmp_path / "fixture.py"
     source.write_text("def simulate(): return {'metrics': {}}\n", encoding="utf-8")
-    monkeypatch.setattr(
-        lab_runner.shutil,
-        "which",
-        lambda name: {"bwrap": "/usr/bin/bwrap", "setpriv": "/usr/bin/setpriv"}.get(name),
-    )
+    monkeypatch.setattr(lab_runner.shutil, "which", lambda name: "/usr/bin/bwrap" if name == "bwrap" else None)
     monkeypatch.setattr(lab_runner, "_python_runtime_mounts", lambda *_args: ())
 
     command = lab_runner._sandbox_command(source, str(tmp_path))
 
-    assert "--unshare-user" not in command
-    assert command[command.index("--cap-add") + 1] == "CAP_SETUID"
-    assert command[command.index("--cap-add") + 3] == "CAP_SETGID"
-    assert command[command.index("--reuid=65534")] == "--reuid=65534"
-    assert command[command.index("--regid=65534")] == "--regid=65534"
+    assert "--unshare-user" in command
+    assert command[command.index("--uid") + 1] == "65534"
+    assert command[command.index("--gid") + 1] == "65534"
+    assert command[command.index("--cap-drop") + 1] == "ALL"
+    assert command[command.index("--cap-add") + 1] == "CAP_SYS_ADMIN"
+    assert command[command.index("--cap-add") + 3] == "CAP_SETPCAP"
+    assert "setpriv" not in command
+    assert "PR_CAPBSET_DROP" in command[command.index("-c") + 1]
+    assert "capset" in command[command.index("-c") + 1]
 
 
 def test_lab_worker_reports_unavailable_sandbox_namespaces(tmp_path, monkeypatch, caplog):
