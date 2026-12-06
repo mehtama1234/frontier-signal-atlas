@@ -945,7 +945,10 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     repeat_run_link = resolution_lineage.get_by_role("link", name="Inspect repeat measurement AgentOS run")
     repeat_run_link.wait_for()
     assert repeat_run_link.get_attribute("href").startswith("/agents?run=")
-    resolution_lineage.get_by_text("Repeat benchmark · agentos:local-kpi-followup-benchmark:", exact=False).wait_for()
+    repeat_benchmark_link = resolution_lineage.get_by_role("link", name="Inspect pinned local benchmark")
+    repeat_benchmark_href = repeat_benchmark_link.get_attribute("href")
+    assert repeat_benchmark_href and page.locator(f'[id="{repeat_benchmark_href[1:]}"]').count() == 1
+    resolution_lineage.get_by_text("Repeat benchmark ·", exact=False).wait_for()
     resolution_lineage.get_by_text("public claims disabled", exact=False).wait_for()
     resolution_lineage.get_by_text("Continuation proposal · agentos:local-kpi-followup:", exact=False).wait_for()
     print("   PASS: Operations authorized a bounded repeat measurement and independently reviewed its KPI outcome")
@@ -1021,7 +1024,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     browser_state = page.evaluate("async () => (await fetch('/api/v1/operations/local-kpis')).json()")
     browser_outcome_ids = [row["id"] for row in browser_state.get("outcomes", [])]
     assert replan_outcome["id"] in browser_outcome_ids, f"Browser API response did not return {replan_outcome['id']}"
-    outcome_card = page.locator("article.card").filter(has_text=replan_benchmark["id"])
+    outcome_card = page.locator(f'[id="outcome-{replan_outcome["id"]}"]')
     assert outcome_card.count() > 0, f"Operations did not render outcome for benchmark {replan_benchmark['id']}"
     connect_reviewer(REPLAN_OUTCOME_REVIEWER_TOKEN, "e2e.replan-outcome-reviewer")
     outcome_card.get_by_label("Outcome review").select_option("accept_as_resolved")

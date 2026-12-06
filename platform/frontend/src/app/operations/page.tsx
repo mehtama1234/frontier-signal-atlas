@@ -164,7 +164,7 @@ type LocalKpiFollowup = {
 type LocalKpiState = {
   metric_scope: string;
   rules: LocalKpiRule[];
-  benchmarks: { id: string; run_id: string; selected_candidate_id: string; median_ms: number; followup_proposal_ref: string | null; measurement_kind: "initial_measurement" | "followup_measurement" | "replan_measurement" }[];
+  benchmarks: { id: string; sha256: string; created_at: string | null; run_id: string; plan_ref: string; selected_candidate_id: string; median_ms: number; followup_proposal_ref: string | null; measurement_kind: "initial_measurement" | "followup_measurement" | "replan_measurement" }[];
   outcomes: LocalKpiOutcome[];
   follow_up_proposals: LocalKpiFollowup[];
   evidence_limits: string[];
@@ -412,13 +412,13 @@ export default function Operations() {
                             <span className="muted"> · {words(outcome.follow_up_resolution_agentos_run.status)} · created by {outcome.follow_up_resolution_agentos_run.created_by || "unknown legacy actor"} · {number(outcome.follow_up_resolution_agentos_run.event_count)} verified events · latest {outcome.follow_up_resolution_agentos_run.latest_event_type || "none"}{outcome.follow_up_resolution_agentos_run.latest_event_sequence != null ? ` at sequence ${number(outcome.follow_up_resolution_agentos_run.latest_event_sequence)}` : ""}{outcome.follow_up_resolution_agentos_run.latest_event_sha256 ? ` · SHA-256 ${outcome.follow_up_resolution_agentos_run.latest_event_sha256.slice(0, 16)}…` : ""}</span>
                           </p>
                         )}
-                        <p>Repeat benchmark · {outcome.follow_up_resolution.repeat_benchmark_ref} · SHA-256 {outcome.follow_up_resolution.repeat_benchmark_sha256.slice(0, 16)}…</p>
+                        <p>Repeat benchmark · <Link href={`#benchmark-${outcome.follow_up_resolution.repeat_benchmark_ref}`}>Inspect pinned local benchmark</Link> · SHA-256 {outcome.follow_up_resolution.repeat_benchmark_sha256.slice(0, 16)}…</p>
                         {outcome.follow_up_resolution.continuation_proposal_ref && <p>Continuation proposal · {outcome.follow_up_resolution.continuation_proposal_ref}</p>}
                         <p>Resolution contract · {outcome.follow_up_resolution.id} · evidence {outcome.follow_up_resolution.evidence_class} · public claims {outcome.follow_up_resolution.claims_allowed ? "allowed" : "disabled"}</p>
                       </details>
                     )}
                     {outcome.reopened_by && <p>Reopened by later reviewed KPI evidence · outcome <Link href={`#outcome-${outcome.reopened_by.trigger_outcome_ref}`}>Inspect later KPI outcome</Link> · follow-up proposal <Link href={`#proposal-${outcome.reopened_by.follow_up_proposal_ref}`}>Inspect reopened proposal</Link> · reviewed by {outcome.reopened_by.reviewer_id}</p>}
-                    <p className="muted">Benchmark {outcome.benchmark_ref} · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
+                    <p className="muted">Benchmark <Link href={`#benchmark-${outcome.benchmark_ref}`}>Inspect pinned local benchmark</Link> · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
                     {outcome.source_agentos_run && (
                       <p>
                         <Link href={`/agents?run=${encodeURIComponent(outcome.source_agentos_run.id)}`}>Inspect source AgentOS run</Link>
@@ -442,6 +442,17 @@ export default function Operations() {
                       </form>
                     )}
                     {outcome.review && <p>Reviewed by {outcome.review.reviewer} · {outcome.review.decision} · {outcome.review.rationale}</p>}
+                  </article>
+                ))}
+                <h3>Pinned local KPI benchmarks</h3>
+                <p className="muted">Tenant-scoped benchmark contracts are integrity-checked by the API before display. Results are local measurement evidence and do not support hardware or public performance claims.</p>
+                {localKpi.data.benchmarks.length === 0 && <p className="muted">No verified local KPI benchmarks yet.</p>}
+                {localKpi.data.benchmarks.map((benchmark) => (
+                  <article className="card" id={`benchmark-${benchmark.id}`} key={benchmark.id} style={{ marginTop: ".7rem" }}>
+                    <strong>{benchmark.measurement_kind.replaceAll("_", " ")} · {number(benchmark.median_ms)} ms median</strong>
+                    <p>Candidate {benchmark.selected_candidate_id} · Fabric plan {benchmark.plan_ref}</p>
+                    <p><Link href={`/agents?run=${encodeURIComponent(benchmark.run_id)}`}>Inspect benchmark AgentOS run</Link></p>
+                    <p className="muted">Benchmark {benchmark.id} · SHA-256 {benchmark.sha256.slice(0, 16)}… · recorded {benchmark.created_at ? new Date(benchmark.created_at).toLocaleString() : "unknown time"}</p>
                   </article>
                 ))}
                 <h3>AgentOS local KPI follow-up proposals</h3>
