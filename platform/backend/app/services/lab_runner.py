@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 import re
 import shutil
@@ -25,6 +26,7 @@ from ..schemas.labs import Sweep
 from ..services import phase_reference as ref
 
 MAX_LAB_PROCESSES = 32
+logger = logging.getLogger(__name__)
 
 
 def _set_resource_limits() -> None:
@@ -193,6 +195,12 @@ def execute(path, max_wall_time_s: float = 5.0):
                         ).strip()
                         if ready != "ready":
                             _kill_worker_group(proc)
+                            startup_stderr = (proc.stderr.read() or "").strip()
+                            if startup_stderr:
+                                logger.warning(
+                                    "Bubblewrap lab worker failed before startup",
+                                    extra={"sandbox_stderr": startup_stderr[-500:]},
+                                )
                             raise HTTPException(503, "Isolated lab worker could not start")
                         remaining_s = max_wall_time_s - (monotonic() - started)
                         if remaining_s <= 0:

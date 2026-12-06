@@ -10,8 +10,9 @@ The gate regression tests use a deterministic synthetic lab-check adapter. This 
 - The complete PostgreSQL job-recovery module passes on a fresh PostgreSQL 16 database after applying migrations (14 passed). This includes worker claim, capacity, drain, FIFO fairness, lease recovery, and tenant-isolated replay coverage.
 - `make validate` and `git diff --check` pass.
 - `make test` now passes (246 passed, 23 skipped). The skips are optional PostgreSQL checks without `TEST_POSTGRES_URL` and the host sandbox boundary where nested namespaces are unavailable; the direct boundary test retains all assertions when the host can launch bubblewrap.
+- Hosted Studio passed with 247 tests and 23 skips on workflow `47642411768`; the extra pass is the Compose principal/catalog regression.
 - Local execution of the backup/restore suite also needs matching `pg_dump` and `pg_restore` clients; hosted CI provisions those clients before running it.
 - The local Compose build could not fetch Python build dependencies because this environment's TLS interception CA is unavailable inside the Docker build. The required hosted Compose sandbox smoke remains pending.
-- Hosted workflow `47642411768` passed Studio and PostgreSQL recovery. Compose startup passed, but its principal smoke then tried to run a lab and got a worker `503`, so the dedicated boundary step could not execute. The principal smoke is now limited to authentication and catalog access; the direct worker probe will expose the sandbox runtime error in the next hosted run.
+- Hosted workflow `47643209142` passed Studio and PostgreSQL recovery, and Compose startup, health, auth, and filesystem checks. Its direct worker boundary probe got `503: Isolated lab worker could not start`. Bubblewrap stderr is now captured in bounded server-side logs while the tenant-facing failure stays generic; the next hosted run will surface the namespace/mount diagnostic.
 
 The gate fix preserves the human review boundary and event integrity check. Synthetic gate-test execution does not claim real sandbox isolation, hardware measurement, external source truth, or production recovery behavior.
