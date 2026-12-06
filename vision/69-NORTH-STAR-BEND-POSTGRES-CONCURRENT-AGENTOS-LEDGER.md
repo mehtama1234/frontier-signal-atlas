@@ -11,7 +11,7 @@ The AgentOS event ledger is now append-only and survives verified PostgreSQL bac
 
 ## Validation and limits
 
-The focused concurrent PostgreSQL integration test passes locally (1 passed). Hosted validation is pending. This covers concurrent append behavior against PostgreSQL; the broader process crash/restart and backup recovery acceptance remains in progress.
+The full local PostgreSQL backup/recovery integration file passes (5 passed), including the concurrent append case. Hosted validation is pending. This covers concurrent append behavior against PostgreSQL; broader process crash/restart acceptance remains in progress.
 
 ## Next acceptance
 
