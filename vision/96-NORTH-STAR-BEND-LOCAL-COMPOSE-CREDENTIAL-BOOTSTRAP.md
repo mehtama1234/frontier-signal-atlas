@@ -13,7 +13,7 @@ Bends 94–95 made Compose settings configurable and added clean-hosted deployme
 
 ## Validation and limits
 
-A temporary-directory verification confirmed mode `0600`, distinct reviewer tokens in the same configured tenant, Compose interpolation of the generated policy/password, and overwrite refusal. No credential files were written into the checkout. The generated mapped identities do not prove natural-person identity or substitute for an identity provider. Hosted end-to-end validation of this bootstrap is pending.
+A temporary-directory verification confirmed mode `0600`, distinct reviewer tokens in the same configured tenant, Compose interpolation of the generated policy/password, and overwrite refusal. No credential files were written into the checkout. The generated mapped identities do not prove natural-person identity or substitute for an identity provider. Hosted end-to-end validation of this bootstrap is pending; Bend 98 adds that generated credentials are exercised against the live Compose API in CI.
 
 ## Acceptance
 

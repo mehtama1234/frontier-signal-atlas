@@ -358,3 +358,7 @@ A fresh operator can now generate ignored, mode-0600 local Compose settings with
 ### Wait for frontend readiness in Compose smoke — Bend 97
 
 The hosted smoke now retries the frontend root response for up to 90 seconds after backend health succeeds. This addresses a startup race observed in workflow `47609142645`, where image build and backend health passed but the first frontend request was reset. Hosted confirmation is pending. See the cumulative acceptance entry in [Persistent Platform End State](14-PERSISTENT-PLATFORM-END-STATE.md).
+
+### Prove generated local principals against the live Compose API — Bend 98
+
+The Compose smoke now runs `make init-local` before startup and calls `make verify-local-compose-auth` after the API is healthy. The verifier checks the generated version-2 policy and token handoff, authenticates both principals to identity and tenant-scoped Operations routes, and confirms an invalid token is rejected without printing credentials. Hosted validation is pending. See [Bend 96](96-NORTH-STAR-BEND-LOCAL-COMPOSE-CREDENTIAL-BOOTSTRAP.md) for the credential design and [Bend 97](14-PERSISTENT-PLATFORM-END-STATE.md) for Compose readiness history.

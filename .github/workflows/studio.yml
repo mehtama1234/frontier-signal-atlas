@@ -145,6 +145,8 @@ jobs:
       REPOS_ROOT: ${{ github.workspace }}/..
     steps:
       - uses: actions/checkout@v7
+      - name: Generate private local Compose credentials
+        run: make -C platform init-local
       - name: Build and start the Compose deployment
         working-directory: platform
         run: docker compose up -d --build
@@ -165,6 +167,9 @@ jobs:
           done
           echo "Frontend did not become ready within 90 seconds" >&2
           exit 1
+      - name: Verify generated principals against the running API
+        working-directory: platform
+        run: make verify-local-compose-auth
       - name: Collect Compose logs on failure
         if: failure()
         working-directory: platform
