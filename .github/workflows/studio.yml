@@ -170,6 +170,9 @@ jobs:
       - name: Verify generated principals against the running API
         working-directory: platform
         run: make verify-local-compose-auth
+      - name: Verify the running backend filesystem mounts
+        working-directory: platform
+        run: python3 scripts/verify_compose_mounts.py
       - name: Create and verify an encrypted PostgreSQL backup in the backend image
         working-directory: platform
         run: |
