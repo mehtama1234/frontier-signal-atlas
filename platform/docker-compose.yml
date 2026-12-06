@@ -48,12 +48,17 @@ services:
       FABRIC_AGENT_BUDGET_HMAC_SECRET: ${FABRIC_AGENT_BUDGET_HMAC_SECRET:-}
       GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:-}
       GITHUB_WEBHOOK_REPOSITORY: ${GITHUB_WEBHOOK_REPOSITORY:-mehtama1234/frontier-signal-atlas}
+      LAB_WORKER_URL: http://lab-worker:8001
+      LAB_WORKER_TOKEN: ${LAB_WORKER_TOKEN:-}
       OPENAI_COMPAT_BASE_URL: ${OPENAI_COMPAT_BASE_URL:-https://api.openai.com/v1}
       OPENAI_COMPAT_API_KEY: ${OPENAI_COMPAT_API_KEY:-}
       LLAMACPP_URL: ${LLAMACPP_URL:-http://127.0.0.1:8080}
     volumes:
       - ${REPOS_ROOT:-../..}:/repos:ro
       - ./experiments:/experiments:ro
+    networks:
+      - default
+      - lab_rpc
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:
@@ -73,6 +78,51 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      lab-worker:
+        condition: service_healthy
+
+  lab-worker:
+    build:
+      context: ./backend
+    command: ["uvicorn", "app.lab_worker:app", "--host", "0.0.0.0", "--port", "8001"]
+    cpus: 0.5
+    mem_limit: 768m
+    memswap_limit: 768m
+    environment:
+      LAB_WORKER_TOKEN: ${LAB_WORKER_TOKEN:-}
+      REPOS_ROOT: /repos
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ${REPOS_ROOT:-../..}:/repos:ro
+    networks:
+      - lab_rpc
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+    cap_drop:
+      - ALL
+    cap_add:
+      - SYS_ADMIN
+      - SETUID
+      - SETGID
+      - SETFCAP
+      - DAC_READ_SEARCH
+      - NET_ADMIN
+      - SETPCAP
+    security_opt:
+      - seccomp=unconfined
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/internal/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
 
   frontend:
     build:
@@ -92,3 +142,8 @@ services:
 
 volumes:
   pgdata:
+
+networks:
+  default: {}
+  lab_rpc:
+    internal: true

@@ -10,6 +10,7 @@ EXPECTED_SERVICE_RESOURCES = {
     "redis": {"cpus": 0.25, "memory_bytes": 128 * 1024 * 1024},
     "backend": {"cpus": 1.5, "memory_bytes": 1536 * 1024 * 1024},
     "frontend": {"cpus": 1.0, "memory_bytes": 768 * 1024 * 1024},
+    "lab-worker": {"cpus": 0.5, "memory_bytes": 768 * 1024 * 1024},
 }
 
 
@@ -76,3 +77,46 @@ def validate_service_resources(service_name: str, compose_service: dict, contain
     if host_config.get("Memory") != memory or host_config.get("MemorySwap") != memory:
         raise ValueError(f"Running {service_name} container does not enforce its declared memory and swap limits.")
     return {"status": "passed", "cpus": cpus, "memory_bytes": memory}
+
+
+def validate_lab_worker_isolation(container: dict) -> dict:
+    """Check the worker's narrow container capabilities, mounts, env, and network."""
+    host_config = container.get("HostConfig") or {}
+    if host_config.get("Privileged") is True:
+        raise ValueError("Lab worker must not run in privileged mode.")
+    expected_caps = {
+        "SYS_ADMIN", "SETUID", "SETGID", "SETFCAP", "DAC_READ_SEARCH", "NET_ADMIN", "SETPCAP",
+    }
+    actual_caps = {cap.removeprefix("CAP_") for cap in (host_config.get("CapAdd") or [])}
+    if actual_caps != expected_caps:
+        raise ValueError("Lab worker capabilities differ from the declared sandbox profile.")
+    if set(host_config.get("CapDrop") or []) != {"ALL"}:
+        raise ValueError("Lab worker must drop all capabilities outside its sandbox profile.")
+    if "seccomp=unconfined" not in (host_config.get("SecurityOpt") or []):
+        raise ValueError("Lab worker sandbox syscall profile is not applied.")
+    if host_config.get("ReadonlyRootfs") is not True:
+        raise ValueError("Lab worker root filesystem must be read-only.")
+    mounts = {mount.get("Destination"): mount for mount in container.get("Mounts") or []}
+    if set(mounts) != {"/repos"}:
+        raise ValueError("Lab worker has unexpected filesystem mounts.")
+    if mounts["/repos"].get("Type") != "bind" or mounts["/repos"].get("RW") is not False:
+        raise ValueError("Lab worker repository mount must be read-only.")
+    tmpfs = host_config.get("Tmpfs") or {}
+    tmpfs_options = tmpfs.get("/tmp", "")
+    if not all(option in tmpfs_options.split(",") for option in ("rw", "noexec", "nosuid", "nodev")):
+        raise ValueError("Lab worker requires a private constrained writable /tmp tmpfs.")
+    networks = container.get("NetworkSettings", {}).get("Networks", {})
+    if len(networks) != 1 or not next(iter(networks), "").endswith("_lab_rpc"):
+        raise ValueError("Lab worker must only join the private internal RPC network.")
+    forbidden_env = {
+        "DATABASE_URL", "REVIEWER_TOKENS_JSON", "ATLAS_ACCESS_POLICY_JSON",
+        "OPENAI_COMPAT_API_KEY", "GITHUB_WEBHOOK_SECRET",
+        "FABRIC_AGENT_BUDGET_HMAC_SECRET", "SIGNAL_DESK_BACKUP_KEY",
+        "SIGNAL_DESK_BACKUP_KEYRING_JSON", "AGENTOS_OPERATOR_TOKEN",
+    }
+    env_names = {entry.split("=", 1)[0] for entry in (container.get("Config", {}).get("Env") or [])}
+    if env_names & forbidden_env:
+        raise ValueError("Lab worker has access to backend credentials.")
+    if container.get("NetworkSettings", {}).get("Ports", {}).get("8001/tcp"):
+        raise ValueError("Lab worker API must not publish a host port.")
+    return {"status": "passed", "network": "private", "mounts": 1, "tmpfs": "/tmp"}

@@ -3,6 +3,7 @@ import pytest
 from app.compose_security import (
     EXPECTED_SERVICE_RESOURCES,
     validate_backend_mounts,
+    validate_lab_worker_isolation,
     validate_service_resources,
 )
 
@@ -88,3 +89,39 @@ def test_service_cpu_limit_must_be_enforced_by_docker():
     }}
     with pytest.raises(ValueError, match="CPU quota"):
         validate_service_resources("backend", service, container)
+
+
+def _worker_container():
+    return {
+        "HostConfig": {
+            "Privileged": False,
+            "CapAdd": ["SYS_ADMIN", "SETUID", "SETGID", "SETFCAP", "DAC_READ_SEARCH", "NET_ADMIN", "SETPCAP"],
+            "CapDrop": ["ALL"],
+            "SecurityOpt": ["seccomp=unconfined"],
+            "ReadonlyRootfs": True,
+            "Tmpfs": {"/tmp": "rw,noexec,nosuid,nodev,size=64m"},
+        },
+        "Mounts": [
+            {"Type": "bind", "Destination": "/repos", "RW": False},
+        ],
+        "NetworkSettings": {"Networks": {"frontier_lab_rpc": {}}, "Ports": {}},
+        "Config": {"Env": ["LAB_WORKER_TOKEN=hidden", "REPOS_ROOT=/repos"]},
+    }
+
+
+def test_isolated_lab_worker_profile_is_accepted():
+    assert validate_lab_worker_isolation(_worker_container())["status"] == "passed"
+
+
+def test_lab_worker_with_database_credentials_is_rejected():
+    worker = _worker_container()
+    worker["Config"]["Env"].append("DATABASE_URL=hidden")
+    with pytest.raises(ValueError, match="backend credentials"):
+        validate_lab_worker_isolation(worker)
+
+
+def test_lab_worker_with_extra_capability_is_rejected():
+    worker = _worker_container()
+    worker["HostConfig"]["CapAdd"].append("SYS_PTRACE")
+    with pytest.raises(ValueError, match="capabilities"):
+        validate_lab_worker_isolation(worker)

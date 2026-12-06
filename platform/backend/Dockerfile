@@ -33,10 +33,11 @@ COPY pyproject.toml .
 COPY alembic.ini .
 COPY alembic alembic
 COPY app app
-RUN pip install --no-cache-dir .
+RUN chmod -R a+rX /app && pip install --no-cache-dir .
 RUN pg_dump --version | grep -q ' 16\.' \
     && pg_restore --version | grep -q ' 16\.'
 COPY tests tests
+RUN chmod -R a+rX /app/tests
 
 EXPOSE 8000
 

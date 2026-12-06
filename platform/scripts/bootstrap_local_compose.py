@@ -70,6 +70,7 @@ def bootstrap(output_dir: Path) -> tuple[Path, Path]:
             f"SIGNAL_DESK_BACKUP_KEYRING_JSON='{{\"local-v1\":\"{secrets.token_hex(32)}\"}}'",
             "SIGNAL_DESK_BACKUP_ACTIVE_KEY_ID=local-v1",
             f"GITHUB_WEBHOOK_SECRET={secrets.token_urlsafe(48)}",
+            f"LAB_WORKER_TOKEN={secrets.token_urlsafe(48)}",
             "GITHUB_WEBHOOK_REPOSITORY=mehtama1234/frontier-signal-atlas",
             "AGENTOS_GLOBAL_CONCURRENCY_LIMIT=1",
             "",

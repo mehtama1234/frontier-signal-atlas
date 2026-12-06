@@ -8,6 +8,7 @@ import json
 import urllib.error
 import urllib.request
 from pathlib import Path
+from typing import Any
 
 
 PRINCIPALS = {"local.admin", "local.reviewer"}
@@ -43,11 +44,21 @@ def load_policy(path: Path) -> dict:
     raise ValueError("version-2 Atlas policy is missing from the Compose environment")
 
 
-def request_json(url: str, token: str | None) -> tuple[int, dict | None]:
+def request_json(
+    url: str,
+    token: str | None,
+    *,
+    method: str = "GET",
+    payload: dict | None = None,
+) -> tuple[int, Any]:
     headers = {"Accept": "application/json"}
     if token is not None:
         headers["Authorization"] = f"Bearer {token}"
-    request = urllib.request.Request(url, headers=headers)
+    body = None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        body = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(url, data=body, headers=headers, method=method)
     try:
         with urllib.request.urlopen(request, timeout=10) as response:
             body = response.read()
@@ -86,6 +97,16 @@ def verify(api_url: str, env_file: Path, credentials_file: Path) -> None:
     if status != 401:
         raise RuntimeError("the running API did not reject an invalid local bearer token")
 
+    admin_token = credentials["local.admin"]
+    status, labs = request_json(f"{api_url.rstrip('/')}/labs", admin_token)
+    if status != 200 or not isinstance(labs, list) or not labs:
+        raise RuntimeError("the running API did not expose the local lab catalog")
+    lab = labs[0]
+    lab_url = f"{api_url.rstrip('/')}/labs/{lab['repo_id']}/{lab['lab_id']}/run"
+    status, result = request_json(lab_url, admin_token, method="POST", payload={})
+    if status != 200 or not isinstance(result, dict) or result.get("evidence_class") != "deterministic_local_lab_simulation":
+        raise RuntimeError("the running API did not complete the isolated local lab smoke")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -97,7 +118,7 @@ def main() -> int:
         verify(args.api_url, args.env_file, args.credentials_file)
     except (OSError, ValueError, RuntimeError, json.JSONDecodeError, urllib.error.URLError) as exc:
         parser.error(str(exc))
-    print("Both local principals authenticated to tenant-scoped Operations; invalid credentials were rejected.")
+    print("Both local principals authenticated; invalid credentials were rejected; an allowlisted lab ran in the isolated worker.")
     return 0
 
 

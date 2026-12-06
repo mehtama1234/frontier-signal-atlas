@@ -75,6 +75,7 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "    import errno\n"
         "    import os\n"
         "    import resource\n"
+        "    import re\n"
         "    import socket\n"
         "    from pathlib import Path\n"
         "    children = []\n"
@@ -99,6 +100,9 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "        network_isolated = True\n"
         "    finally:\n"
         "        probe.close()\n"
+        "    status = Path('/proc/self/status').read_text()\n"
+        "    capability_bounding_set = re.search(r'^CapBnd:\\s+([0-9a-f]+)$', status, re.M).group(1)\n"
+        "    capability_effective_set = re.search(r'^CapEff:\\s+([0-9a-f]+)$', status, re.M).group(1)\n"
         "    try:\n"
         "        Path('/usr/sandbox-write-probe').write_text('bad')\n"
         "        filesystem_read_only = False\n"
@@ -112,6 +116,8 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "        only_scratch_writable = True\n"
         "    return {'metrics': {'provider_secret': os.getenv('OPENAI_COMPAT_API_KEY'),\n"
         "        'worker_uid': os.getuid(),\n"
+        "        'capability_bounding_set': capability_bounding_set,\n"
+        "        'capability_effective_set': capability_effective_set,\n"
         "        'process_limit_enforced': process_limit_enforced,\n"
         "        'host_configuration_hidden': not Path('/etc/passwd').exists(),\n"
         "        'host_state_hidden': not Path('/var/lib').exists(),\n"
@@ -121,22 +127,21 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         "        'filesystem_read_only': filesystem_read_only and bool(os.statvfs('/usr').f_flag & os.ST_RDONLY),\n"
         "        'only_scratch_writable': only_scratch_writable,\n"
         "        'process_limit': resource.getrlimit(resource.RLIMIT_NPROC),\n"
+        "        'cpu_limit': resource.getrlimit(resource.RLIMIT_CPU),\n"
+        "        'memory_limit': resource.getrlimit(resource.RLIMIT_AS),\n"
+        "        'file_limit': resource.getrlimit(resource.RLIMIT_FSIZE),\n"
+        "        'descriptor_limit': resource.getrlimit(resource.RLIMIT_NOFILE),\n"
+        "        'core_limit': resource.getrlimit(resource.RLIMIT_CORE),\n"
         "        'workspace_source_hidden': not Path('/workspace/frontier-signal-atlas').exists(),\n"
         "        'home_hidden': not Path('/home/agent').exists()}}\n",
         encoding="utf-8",
     )
     monkeypatch.setenv("OPENAI_COMPAT_API_KEY", "fixture-secret-must-not-cross")
-    calls = []
-    original_prlimit = lab_runner.resource.prlimit
-
-    def capture(pid, limit, values=None):
-        calls.append((limit, values))
-        return original_prlimit(pid, limit, values)
-
-    monkeypatch.setattr(lab_runner.resource, "prlimit", capture)
     result = lab_runner.execute(source)
     assert result["metrics"]["provider_secret"] is None
     assert result["metrics"]["worker_uid"] == 65534
+    assert result["metrics"]["capability_bounding_set"] == "0000000000000000"
+    assert result["metrics"]["capability_effective_set"] == "0000000000000000"
     assert result["metrics"]["process_limit_enforced"] is True
     assert result["metrics"]["host_configuration_hidden"] is True
     assert result["metrics"]["host_state_hidden"] is True
@@ -146,15 +151,13 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
     assert result["metrics"]["filesystem_read_only"] is True
     assert result["metrics"]["only_scratch_writable"] is True
     assert result["metrics"]["process_limit"] == [lab_runner.MAX_LAB_PROCESSES] * 2
+    assert result["metrics"]["cpu_limit"] == [5, 6]
+    assert result["metrics"]["memory_limit"] == [512 * 1024 * 1024] * 2
+    assert result["metrics"]["file_limit"] == [16 * 1024 * 1024] * 2
+    assert result["metrics"]["descriptor_limit"] == [64, 64]
+    assert result["metrics"]["core_limit"] == [0, 0]
     assert result["metrics"]["workspace_source_hidden"] is True
     assert result["metrics"]["home_hidden"] is True
-    assert {limit for limit, _ in calls} == {
-        lab_runner.resource.RLIMIT_CPU,
-        lab_runner.resource.RLIMIT_AS,
-        lab_runner.resource.RLIMIT_FSIZE,
-        lab_runner.resource.RLIMIT_NOFILE,
-        lab_runner.resource.RLIMIT_CORE,
-    }
 
 
 def test_lab_worker_fails_closed_without_bubblewrap(tmp_path, monkeypatch):

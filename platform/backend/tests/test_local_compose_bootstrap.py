@@ -22,6 +22,8 @@ def test_local_compose_bootstrap_creates_private_backup_key(tmp_path):
     assert set(keyring) == {"local-v1"}
     assert re.fullmatch(r"[0-9a-f]{64}", keyring["local-v1"])
     assert values["SIGNAL_DESK_BACKUP_ACTIVE_KEY_ID"] == "local-v1"
+    assert len(values["LAB_WORKER_TOKEN"]) >= 32
+    assert values["LAB_WORKER_TOKEN"] not in credentials_path.read_text(encoding="utf-8")
     policy = json.loads(values["ATLAS_ACCESS_POLICY_JSON"].strip("'"))
     assert set(policy["principals"]) == {"local.admin", "local.reviewer"}
     assert {path.name for path in tmp_path.iterdir()} == {".env", ".local-credentials"}
