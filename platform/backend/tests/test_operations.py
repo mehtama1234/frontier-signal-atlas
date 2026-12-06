@@ -150,6 +150,22 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
                     decision_receipt_sha256="2" * 64, replay_input_sha256=None,
                     replay_comparison_sha256=None, reviewer="synthetic-ci",
                 ))
+        db.add(DepartmentRun(
+            id="ops-alpha-expired-run", tenant_id="alpha", created_by="alpha.operator",
+            name="synthetic expired recovery fixture", blueprint_id="2027-watchlist-audit",
+            status="running", events=[
+                {"event_type": "run_started", "started_by": "alpha.operator"},
+                {"event_type": "agent_job_queued", "job_attempt": 0},
+                {"event_type": "agent_job_claimed", "job_attempt": 1},
+            ],
+        ))
+        db.flush()
+        recovery_context = {"fixture": "expired-recovery"}
+        db.add(AgentRunJobRecord(
+            run_id="ops-alpha-expired-run", tenant_id="alpha", status="running",
+            execution_context_json=recovery_context, context_sha256=_canonical_digest(recovery_context),
+            attempts=1, lease_expires_at=time.time() - 42, updated_at=time.time(),
+        ))
         db.commit()
 
     alpha = client.get("/api/v1/operations/summary", headers=headers("alpha"))
@@ -163,6 +179,14 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
     assert a["agent_jobs"]["tenant_concurrency_limit"] == 3
     assert a["agent_jobs"]["tenant_concurrency_limit_effective"] == 2
     assert a["agent_jobs"]["tenant_concurrency_scope"] == "current_process"
+    assert len(a["agent_jobs"]["expired_lease_recovery_queue"]) == 1
+    recovery_item = a["agent_jobs"]["expired_lease_recovery_queue"][0]
+    assert recovery_item["run_id"] == "ops-alpha-expired-run"
+    assert recovery_item["created_by"] == "alpha.operator"
+    assert recovery_item["latest_event_type"] == "agent_job_claimed"
+    assert recovery_item["latest_event_sequence"] == 2
+    assert len(recovery_item["latest_event_sha256"]) == 64
+    assert b["agent_jobs"]["expired_lease_recovery_queue"] == []
     assert a["publication"]["publisher_failures"] == 1
     assert a["publication"]["ci_failures"] == 1
     assert a["publication"]["event_integrity_failures"] == 0

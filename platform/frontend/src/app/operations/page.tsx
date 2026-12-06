@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { useData, request } from "../../lib/api";
 
 type Summary = {
@@ -10,6 +11,17 @@ type Summary = {
     running: number;
     failed: number;
     expired_leases: number;
+    expired_lease_recovery_queue: {
+      run_id: string;
+      run_name: string | null;
+      created_by: string | null;
+      attempts: number;
+      expired_for_seconds: number;
+      latest_event_type: string | null;
+      latest_event_sequence: number | null;
+      latest_event_sha256: string | null;
+    }[];
+    expired_lease_recovery_queue_truncated: boolean;
     oldest_queued_age_seconds: number;
     run_statuses: Record<string, number>;
     verifier_failures: number;
@@ -222,6 +234,24 @@ export default function Operations() {
                 ? ` · configured ${jobs!.tenant_concurrency_limit}; shared effective cap ${jobs!.tenant_concurrency_limit_effective ?? "disabled"}`
                 : ""}
             </p>
+          </section>
+          <section className="panel" aria-label="Expired AgentOS lease recovery queue" style={{ marginTop: "1rem" }}>
+            <h2>Expired lease recovery</h2>
+            <p className="muted">These tenant-owned jobs have expired worker leases. The scheduler recovers them automatically; inspect the verified run history to understand prior attempts.</p>
+            {jobs!.expired_lease_recovery_queue.length === 0 ? (
+              <p>No expired leases are waiting for recovery.</p>
+            ) : (
+              <ul>
+                {jobs!.expired_lease_recovery_queue.map((item) => (
+                  <li key={item.run_id} style={{ marginBottom: "0.8rem" }}>
+                    <Link href={`/agents?run=${encodeURIComponent(item.run_id)}`}>{item.run_name || item.run_id}</Link>
+                    <div className="muted">Run {item.run_id} · created by {item.created_by || "unknown legacy actor"} · attempts {number(item.attempts)} · lease expired {age(item.expired_for_seconds)} ago</div>
+                    <div className="muted">Latest verified event · {item.latest_event_type || "none"}{item.latest_event_sequence != null ? ` · sequence ${number(item.latest_event_sequence)}` : ""}{item.latest_event_sha256 ? ` · SHA-256 ${item.latest_event_sha256}` : ""}</div>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {jobs!.expired_lease_recovery_queue_truncated && <p className="muted">Showing the 20 oldest expired leases; additional tenant jobs are omitted from this snapshot.</p>}
           </section>
           <section className="panel" style={{ marginTop: "1rem" }}>
             <h2>Publication flow</h2>

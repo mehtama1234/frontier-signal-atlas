@@ -857,10 +857,34 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
 def test_operations(page: Page, token_state: dict[str, str]) -> None:
     print("-> [6/6] Testing /operations (tenant-scoped operations)...")
     token_state["token"] = FOLLOWUP_REVIEWER_TOKEN
+    def inject_recovery_queue(route):
+        response = route.fetch(headers={**route.request.headers, "authorization": f"Bearer {token_state['token']}"})
+        payload = response.json()
+        payload["agent_jobs"]["expired_leases"] = 1
+        payload["agent_jobs"]["expired_lease_recovery_queue"] = [{
+            "run_id": "e2e-expired-recovery-run",
+            "run_name": "Recovery rehearsal run",
+            "created_by": "e2e.followup-reviewer",
+            "attempts": 1,
+            "expired_for_seconds": 42,
+            "latest_event_type": "agent_job_claimed",
+            "latest_event_sequence": 2,
+            "latest_event_sha256": "a" * 64,
+        }]
+        payload["agent_jobs"]["expired_lease_recovery_queue_truncated"] = False
+        route.fulfill(response=response, body=json.dumps(payload))
+
+    page.route("**/api/v1/operations/summary", inject_recovery_queue)
     page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
     page.get_by_role("heading", name="Operations", exact=True).wait_for()
     page.get_by_text("tenant_scoped_operational_snapshot", exact=True).wait_for()
     page.get_by_role("heading", name="AgentOS work queue").wait_for()
+    recovery = page.get_by_role("region", name="Expired AgentOS lease recovery queue")
+    recovery.get_by_text("agent_job_claimed · sequence 2", exact=False).wait_for()
+    recovery_link = recovery.get_by_role("link", name="Recovery rehearsal run")
+    recovery_link.wait_for()
+    assert recovery_link.get_attribute("href") == "/agents?run=e2e-expired-recovery-run"
+    page.unroute("**/api/v1/operations/summary", inject_recovery_queue)
     page.get_by_text("Tenant concurrency cap · disabled").wait_for()
     page.get_by_role("heading", name="Publication flow").wait_for()
     page.get_by_role("heading", name="Shared review ledger activity").wait_for()

@@ -19,7 +19,7 @@ from ..db.models import (
     WatchlistObservationRecord,
     WatchlistPublicationOutboxRecord,
     WorkNodeRecord,
-    verified_agent_run_events,
+    verified_agent_run_event_records,
 )
 from ..db.session import session
 from ..config import settings
@@ -108,9 +108,29 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
     verifier_failures = [node for node in nodes if node.status in {"failed", "escalated"}]
     budget_exhaustions = [node for node in verifier_failures if "budget" in (node.gate_log or "").lower()]
     try:
-        run_events = {run.id: verified_agent_run_events(db, run) for run in runs}
+        run_event_records = {run.id: verified_agent_run_event_records(db, run) for run in runs}
     except ValueError as exc:
         raise HTTPException(409, "AgentOS run event history failed integrity verification") from exc
+    run_events = {run_id: [record.event_json for record in records] for run_id, records in run_event_records.items()}
+    runs_by_id = {run.id: run for run in runs}
+    recovery_queue = []
+    for job in sorted(expired, key=lambda item: (item.lease_expires_at or 0, item.run_id))[:20]:
+        run = runs_by_id.get(job.run_id)
+        if run is None:
+            continue
+        history = run_event_records.get(run.id, [])
+        latest = history[-1] if history else None
+        recovery_queue.append({
+            "run_id": run.id,
+            "run_name": run.name,
+            "created_by": run.created_by,
+            "attempts": job.attempts,
+            "lease_expires_at": job.lease_expires_at,
+            "expired_for_seconds": round(max(0.0, now_epoch - (job.lease_expires_at or now_epoch)), 3),
+            "latest_event_type": (latest.event_json or {}).get("event_type") if latest else None,
+            "latest_event_sequence": latest.sequence if latest else None,
+            "latest_event_sha256": latest.event_sha256 if latest else None,
+        })
     wall_time_exhaustions = sum(
         1 for events in run_events.values() for entry in events
         if entry.get("event_type") == "run_wall_time_budget_exhausted"
@@ -145,6 +165,8 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
             "running": len(running),
             "failed": sum(job.status == "failed" for job in jobs),
             "expired_leases": len(expired),
+            "expired_lease_recovery_queue": recovery_queue,
+            "expired_lease_recovery_queue_truncated": len(expired) > len(recovery_queue),
             "oldest_queued_age_seconds": round(max(queued_ages, default=0.0), 3),
             "run_statuses": run_statuses,
             "verifier_failures": len(verifier_failures),
