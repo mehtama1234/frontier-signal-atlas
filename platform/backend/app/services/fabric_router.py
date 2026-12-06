@@ -1,6 +1,12 @@
+import hashlib
+import json
 import math
+from datetime import datetime, timezone
+from uuid import uuid4
 
 from ..schemas.fabric import KL, ClusterPlanRequest, SpeculativeWorkload, Workload
+from .fabric_budget_signing import sign_budget_digest
+from ..services.provenance import producer_revision
 
 
 def roofline(w: Workload):
@@ -184,7 +190,7 @@ def _dominates(a: dict, b: dict) -> bool:
     return no_worse and strictly_better
 
 
-def plan_cluster(req: ClusterPlanRequest):
+def plan_cluster(req: ClusterPlanRequest, include_candidate_scenarios: bool = False):
     kl_by_beta = {
         beta: round(
             guard(KL(beta=beta, kl_steps=[1.0], reward_noise=req.reward_noise))["peak_d"],
@@ -300,7 +306,7 @@ def plan_cluster(req: ClusterPlanRequest):
             seen_objectives.add(obj_key)
             pareto_frontier.append(c)
 
-    return {
+    result = {
         "telemetry_mode": "simulated_physics_kernel",
         "claims_allowed": False,
         "request": req.model_dump(),
@@ -326,4 +332,69 @@ def plan_cluster(req: ClusterPlanRequest):
             "not_a_budget_for": ["provider_tokens", "provider_calls", "wall_time", "spend"],
         },
     }
+    if include_candidate_scenarios:
+        result["candidate_scenarios"] = candidates
+    if req.agent_os_budget_policy is not None:
+        plan_request = req.model_dump(mode="json", exclude_none=True)
+        plan_request_sha256 = hashlib.sha256(
+            json.dumps(plan_request, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+        policy = req.agent_os_budget_policy
+        wall_time_provenance = (
+            "operator_supplied_policy"
+            if "max_run_wall_time_seconds" in policy.model_fields_set
+            else "workflow_policy_default"
+        )
+        budget_contract = {
+            "contract_type": "FabricAgentBudget",
+            "contract_version": "1.2.0",
+            "id": f"fabric:agent-budget:{uuid4()}",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "producer": {
+                "system": "fabric",
+                "version": "1.0.0",
+                "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+                "revision": producer_revision(),
+            },
+            "workflow_ref": policy.workflow_ref,
+            "router_mode": policy.router_mode,
+            "provider_calls": {
+                "resource": "provider_calls",
+                "value": policy.max_provider_calls_per_run,
+                "unit": "calls",
+                "scope": "per_run",
+                "classification": "hard_ceiling",
+                "provenance": "operator_supplied_policy",
+                "enforcement_point": "before_provider_call",
+            },
+            "request_limits": {
+                "source_bytes": 16 * 1024,
+                "prompt_chars": 32 * 1024,
+                "calls_per_extraction_attempt": 2,
+                "extraction_attempts_per_run": 2,
+                "request_timeout_seconds": policy.provider_request_timeout_seconds,
+                "timeout_scope": "per_request",
+            },
+            "run_wall_time": {
+                "resource": "active_wall_time",
+                "value": policy.max_run_wall_time_seconds,
+                "unit": "seconds",
+                "scope": "cumulative_active_per_run",
+                "classification": "hard_ceiling",
+                "provenance": wall_time_provenance,
+                "enforcement_point": "before_step_and_provider_attempt",
+            },
+            "plan_request": plan_request,
+            "plan_request_sha256": plan_request_sha256,
+            "derived_from_simulation": False,
+            "unbounded_resources": ["provider_tokens", "total_run_wall_time", "spend"],
+        }
+        canonical_budget = json.dumps(budget_contract, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        budget_sha256 = hashlib.sha256(canonical_budget.encode("utf-8")).hexdigest()
+        result["agent_os_budget"] = {
+            "contract": budget_contract,
+            "sha256": budget_sha256,
+            "signature": sign_budget_digest(budget_sha256),
+        }
+    return result
 

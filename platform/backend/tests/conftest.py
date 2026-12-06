@@ -7,16 +7,19 @@ from sqlalchemy.orm import sessionmaker
 
 from app import main
 from app.db.seed_from_repos import seed_all
-from app.db.session import ROOT, Base, session
+from app.db.migrations import upgrade_database
+from app.db.session import ROOT, session
 from app.routers import agents
 from app.services import agent_dag
+from app.services.reviewer_auth import authenticated_reviewer
+from app.config import settings
 
 
 @pytest.fixture(scope="session")
 def seeded_db(tmp_path_factory):
     path = tmp_path_factory.mktemp("catalog") / "seed.db"
     engine = create_engine("sqlite:///" + str(path))
-    Base.metadata.create_all(engine)
+    upgrade_database(engine)
     with sessionmaker(engine)() as db:
         seed_all(db, ROOT)
     engine.dispose()
@@ -37,6 +40,8 @@ def client(tmp_path, monkeypatch, seeded_db):
             yield db
 
     main.app.dependency_overrides[session] = local
+    main.app.dependency_overrides[authenticated_reviewer] = lambda: "ci-reviewer"
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", True)
     monkeypatch.setattr(main, "engine", engine)
     monkeypatch.setattr(main, "Session", maker)
     monkeypatch.setattr(agents, "Session", maker)

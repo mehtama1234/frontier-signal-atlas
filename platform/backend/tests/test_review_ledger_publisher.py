@@ -1,9 +1,12 @@
 import hashlib
+import importlib.util
 import json
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -78,6 +81,11 @@ def test_proposal_publisher_dry_run_uses_isolated_worktree_and_no_remote_write(t
     assert summary["pull_request_url"] is None
     assert "data/review-ledger.json" in summary["changed_paths"]
     assert all(path == "data/review-ledger.json" or path.startswith("site/") for path in summary["changed_paths"])
+    delivery = summary["delivery_event"]
+    assert delivery["status"] == "validated" and delivery["ci_status"] == "not_observed"
+    assert delivery["snapshot_sha256"] == _proposal()["snapshot_sha256"]
+    assert set(delivery["artifact_sha256"]) == set(summary["changed_paths"])
+    assert all(len(digest) == 64 for digest in delivery["artifact_sha256"].values())
     assert ledger_path.read_bytes() == ledger_before
     worktrees_after = subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=ROOT, check=True, capture_output=True, text=True).stdout
     assert worktrees_after == worktrees_before
@@ -94,3 +102,24 @@ def test_proposal_publisher_rejects_tampered_snapshot_before_worktree(tmp_path):
     )
     assert result.returncode == 1
     assert "payload SHA-256 mismatch" in result.stderr
+
+
+def test_proposal_publisher_rejects_unsafe_report_url_before_publish(tmp_path, monkeypatch, capsys):
+    proposal_path = tmp_path / "proposal.json"
+    proposal_path.write_text(json.dumps(_proposal()), encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("publisher_cli", PUBLISHER)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+
+    def unexpected_publish(*_args, **_kwargs):
+        raise AssertionError("publisher ran before report URL validation")
+
+    monkeypatch.setattr(module, "publish", unexpected_publish)
+    monkeypatch.setattr(sys, "argv", [
+        str(PUBLISHER), str(proposal_path), "--publish",
+        "--report-url",
+        "http://example.com/api/v1/atlas/publication/review_ledger/pub-publisher-fixture/events",
+    ])
+    assert module.main() == 1
+    assert "must use HTTPS or loopback HTTP" in capsys.readouterr().err

@@ -3,17 +3,20 @@
 from datetime import datetime, timezone
 from hashlib import sha256
 import os
+import json
 from pathlib import Path
 from typing import Annotated, Literal
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
-from sqlalchemy import JSON, select, update
+from sqlalchemy import JSON, ForeignKey, String, UniqueConstraint, event, select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..db.session import Base, session
+from ..config import settings
+from ..services.reviewer_auth import atlas_principal_tenant, authenticated_reviewer
 
 router = APIRouter(prefix="/decisions/extraction")
 Label = Annotated[
@@ -23,12 +26,59 @@ Kind = Literal["single_source", "contested", "insufficient"]
 Action = Literal["pilot", "hold", "reject"]
 
 
+class DecisionRunReviewRecord(Base):
+    """Immutable tenant-owned sign-off receipt for one extraction run."""
+    __tablename__ = "extraction_decision_review_records"
+    __table_args__ = (UniqueConstraint("run_id", name="uq_extraction_decision_review_run"),)
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("extraction_decision_runs.id"), nullable=False, index=True)
+    tenant_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    reviewed_by: Mapped[str | None] = mapped_column(String, nullable=True)
+    created_at: Mapped[str] = mapped_column(String, nullable=False)
+    review_sha256: Mapped[str] = mapped_column(String, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    run: Mapped["DecisionRun"] = relationship(back_populates="review_record")
+
+
+def _reject_decision_review_mutation(_mapper, _connection, _target):
+    raise ValueError("Extraction decision review records are append-only")
+
+
+event.listen(DecisionRunReviewRecord, "before_update", _reject_decision_review_mutation)
+event.listen(DecisionRunReviewRecord, "before_delete", _reject_decision_review_mutation)
+
+
 class DecisionRun(Base):
     __tablename__ = "extraction_decision_runs"
     id: Mapped[str] = mapped_column(primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String, nullable=False, default="legacy", index=True)
+    created_by: Mapped[str | None] = mapped_column(String, nullable=True)
     created_at: Mapped[str]
     evidence: Mapped[dict] = mapped_column(JSON)
+    # Retained as a migration-compatible snapshot. All reads use signed_review.
     review: Mapped[dict | None] = mapped_column(JSON(none_as_null=True), nullable=True)
+    review_record: Mapped[DecisionRunReviewRecord | None] = relationship(back_populates="run", uselist=False)
+
+    @property
+    def signed_review(self) -> dict | None:
+        if self.review_record is not None:
+            canonical = json.dumps(self.review_record.payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+            if sha256(canonical.encode("utf-8")).hexdigest() != self.review_record.review_sha256:
+                raise ValueError("Extraction decision review digest does not match its append-only record")
+            return dict(self.review_record.payload)
+        return self.review
+
+
+@event.listens_for(DecisionRun, "before_update")
+def _protect_decision_run_evidence(_mapper, _connection, target):
+    from sqlalchemy import inspect
+
+    state = inspect(target)
+    if state.attrs.evidence.history.has_changes():
+        raise ValueError("Extraction decision evidence is immutable")
+    history = state.attrs.review.history
+    if history.has_changes() and history.deleted and history.deleted[0] is not None:
+        raise ValueError("Extraction decision sign-off is immutable")
 
 
 class Strict(BaseModel):
@@ -363,8 +413,20 @@ def factorial_checks(rows, control, vetoes=()):
 
 def packet(run):
     return dict(
-        id=run.id, created_at=run.created_at, evidence=run.evidence, review=run.review
+        id=run.id, created_at=run.created_at, created_by=run.created_by,
+        evidence=run.evidence, review=run.signed_review
     )
+
+
+def tenant_run(db, run_id: str, tenant_id: str) -> DecisionRun:
+    run = db.scalar(
+        select(DecisionRun).where(
+            DecisionRun.id == run_id, DecisionRun.tenant_id == tenant_id
+        )
+    )
+    if run is None:
+        raise HTTPException(404, "Unknown comparison")
+    return run
 
 
 def _published_from_dir(directory: str, title: str):
@@ -387,49 +449,65 @@ def published_comparison():
     return None, None
 
 
-def _open_published_replay(info, data, db):
+def _open_published_replay(info, data, db, tenant_id="legacy", created_by=None):
     if info is None:
         raise HTTPException(404, "No published comparison is installed.")
-    run_id = info["id"]
+    run_id = info["id"] if tenant_id == "legacy" else str(
+        uuid5(NAMESPACE_URL, f"signal-desk/published/{info['id']}/{tenant_id}")
+    )
     saved = db.get(DecisionRun, run_id)
     if saved:
+        if saved.tenant_id != tenant_id:
+            raise HTTPException(404, "Unknown comparison")
         return packet(saved)
     try:
-        return store_replay(Replay.model_validate_json(data), db, run_id)
+        return store_replay(Replay.model_validate_json(data), db, run_id, tenant_id, created_by)
     except IntegrityError:
         db.rollback()
         saved = db.get(DecisionRun, run_id)
         if saved is None:
             raise
+        if saved.tenant_id != tenant_id:
+            raise HTTPException(404, "Unknown comparison")
         return packet(saved)
 
 
 @router.post("/published")
-def open_published(db=Depends(session)):
+def open_published(
+    reviewer: str = Depends(authenticated_reviewer), db=Depends(session)
+):
     info, data = published_comparison()
-    return _open_published_replay(info, data, db)
+    return _open_published_replay(info, data, db, atlas_principal_tenant(reviewer), reviewer)
 
 
 @router.post("/published-v4")
-def open_published_v4(db=Depends(session)):
+def open_published_v4(
+    reviewer: str = Depends(authenticated_reviewer), db=Depends(session)
+):
     info, data = _published_from_dir(
         "extraction-cascade-v4", "60-question verified cascade v4 comparison"
     )
-    return _open_published_replay(info, data, db)
+    return _open_published_replay(info, data, db, atlas_principal_tenant(reviewer), reviewer)
 
 
 @router.get("")
-def desk(db=Depends(session)):
-    from .outcomes import OutcomeRecord
+def desk(reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    from .outcomes import OutcomeRecord, unresolved_reopening_ids
 
-    reopened = set(
-        db.scalars(
-            select(OutcomeRecord.run_id)
-            .where(OutcomeRecord.reopen.is_(True))
-            .distinct()
-        )
-    )
-    runs = db.scalars(select(DecisionRun).order_by(DecisionRun.created_at.desc())).all()
+    tenant_id = atlas_principal_tenant(reviewer)
+    runs = db.scalars(
+        select(DecisionRun)
+        .where(DecisionRun.tenant_id == tenant_id)
+        .order_by(DecisionRun.created_at.desc())
+    ).all()
+    run_ids = [run.id for run in runs]
+    outcome_rows = db.scalars(
+        select(OutcomeRecord).where(OutcomeRecord.run_id.in_(run_ids))
+    ).all() if run_ids else []
+    by_run = {}
+    for row in outcome_rows:
+        by_run.setdefault(row.run_id, []).append(row)
+    reopened = {run_id for run_id, rows in by_run.items() if unresolved_reopening_ids(rows)}
     return dict(
         claim=CLAIM,
         rules=RULES,
@@ -452,11 +530,15 @@ def desk(db=Depends(session)):
 
 
 @router.post("/runs", status_code=201)
-def replay(body: Replay, db=Depends(session)):
-    return store_replay(body, db, str(uuid4()))
+def replay(
+    body: Replay,
+    reviewer: str = Depends(authenticated_reviewer),
+    db=Depends(session),
+):
+    return store_replay(body, db, str(uuid4()), atlas_principal_tenant(reviewer), reviewer)
 
 
-def store_replay(body, db, run_id):
+def store_replay(body, db, run_id, tenant_id="legacy", created_by=None):
     rows = []
     for case in body.cases or example_cases():
         cheap = body.scope == "all" or case.kind == "single_source"
@@ -518,6 +600,8 @@ def store_replay(body, db, run_id):
         evidence["summary"]["eligible"] = False
     run = DecisionRun(
         id=run_id,
+        tenant_id=tenant_id,
+        created_by=created_by,
         created_at=datetime.now(timezone.utc).isoformat(),
         evidence=evidence,
     )
@@ -527,18 +611,20 @@ def store_replay(body, db, run_id):
 
 
 @router.get("/runs/{id}")
-def get_run(id: str, db=Depends(session)):
-    run = db.get(DecisionRun, id)
-    if not run:
-        raise HTTPException(404, "Unknown comparison")
+def get_run(
+    id: str,
+    reviewer: str = Depends(authenticated_reviewer),
+    db=Depends(session),
+):
+    run = tenant_run(db, id, atlas_principal_tenant(reviewer))
     return packet(run)
 
 
-def priced_review(run, inputs, db):
-    from .blind_review import receipt
+def priced_review(run, inputs, db, reviewer: str | None):
+    from .blind_review import _receipt
     from ..services.review_economics import calculate
 
-    audit = receipt(inputs.session_id, db)
+    audit = _receipt(db, inputs.session_id, reviewer)
     if audit["run_id"] != run.id:
         raise HTTPException(422, "Blinded session belongs to another comparison.")
     result = calculate(packet(run), audit, inputs.hourly_wage_usd, inputs.cpu_hour_usd)
@@ -550,18 +636,28 @@ def priced_review(run, inputs, db):
 
 
 @router.post("/runs/{id}/cost-preview")
-def cost_preview(id: str, body: CostReview, db=Depends(session)):
-    run = db.get(DecisionRun,id)
-    if not run:
-        raise HTTPException(404, "Unknown comparison")
-    return priced_review(run, body, db)
+def cost_preview(id: str, body: CostReview, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    run = tenant_run(db, id, atlas_principal_tenant(reviewer))
+    return priced_review(run, body, db, reviewer)
 
 
 @router.post("/runs/{id}/review")
-def review(id: str, body: Review, db=Depends(session)):
-    run = db.get(DecisionRun, id)
+def review_endpoint(id: str, body: Review, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    return review(id, body, db, reviewer)
+
+
+def review(id: str, body: Review, db, reviewer: str | None = None, *, signed_at: str | None = None):
+    authenticated = reviewer is not None
+    if reviewer is None:
+        reviewer = body.reviewer
+    run = tenant_run(db, id, atlas_principal_tenant(reviewer)) if authenticated else db.get(DecisionRun, id)
     if not run:
         raise HTTPException(404, "Unknown comparison")
+    if run.signed_review is not None:
+        raise HTTPException(409, "A review was already recorded. Start a new comparison to reconsider.")
+    if (authenticated and not settings.allow_unauthenticated_reviewer_actions
+            and run.created_by is not None and reviewer == run.created_by):
+        raise HTTPException(403, "The run creator cannot independently review this comparison.")
     rows = run.evidence["rows"]
     ids = {row["id"] for row in rows}
     inspected = set(body.inspected_cases)
@@ -581,7 +677,7 @@ def review(id: str, body: Review, db=Depends(session)):
         rows, body.vetoes, run.evidence.get("cost_scope", "reported_total")
     )
     if body.cost_review:
-        summary["human_economics"] = priced_review(run, body.cost_review, db)
+        summary["human_economics"] = priced_review(run, body.cost_review, db, reviewer if authenticated else None)
     if run.evidence.get("factorial_control"):
         summary["quality_gates"] = factorial_checks(rows,run.evidence["factorial_control"],body.vetoes)
         summary["eligible"] = all(summary["quality_gates"].values()) and summary.get("human_economics",{}).get("lower_cost",False)
@@ -590,37 +686,46 @@ def review(id: str, body: Review, db=Depends(session)):
             422, "This comparison fails the slice coverage or cost criteria."
         )
     signed = {
-        **body.model_dump(),
-        "at": datetime.now(timezone.utc).isoformat(),
+        **body.model_dump(exclude={"reviewer"}),
+        "reviewer": reviewer,
+        "at": signed_at or datetime.now(timezone.utc).isoformat(),
         "summary": summary,
     }
-    result = db.execute(
-        update(DecisionRun)
-        .where(DecisionRun.id == id, DecisionRun.review.is_(None))
-        .values(review=signed)
+    canonical = json.dumps(signed, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    receipt = DecisionRunReviewRecord(
+        id=f"decision-review:{uuid4().hex}", run_id=run.id, run=run,
+        tenant_id=run.tenant_id, reviewed_by=reviewer if authenticated else None,
+        created_at=signed["at"], review_sha256=sha256(canonical.encode("utf-8")).hexdigest(),
+        payload=signed,
     )
-    if result.rowcount != 1:
-        raise HTTPException(
-            409, "A review was already recorded. Start a new comparison to reconsider."
-        )
-    db.commit()
+    run.review = signed
+    db.add(receipt)
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(409, "A review was already recorded. Start a new comparison to reconsider.") from exc
     db.refresh(run)
     return packet(run)
 
 
 @router.get("/runs/{id}/review-receipt")
-def review_receipt(id: str, db=Depends(session)):
-    from .blind_review import receipt
+def review_receipt_endpoint(id: str, reviewer: str = Depends(authenticated_reviewer), db=Depends(session)):
+    return review_receipt(id, db, reviewer)
 
-    run = db.get(DecisionRun, id)
+
+def review_receipt(id: str, db, reviewer: str | None = None):
+    from .blind_review import _receipt
+
+    run = tenant_run(db, id, atlas_principal_tenant(reviewer)) if reviewer is not None else db.get(DecisionRun, id)
     if run is None:
         raise HTTPException(404, "Unknown comparison")
-    if not run.review:
+    if not run.signed_review:
         raise HTTPException(409, "A signed decision is required.")
     bundle = {"format": "signal-desk-review-v1", "run": packet(run)}
-    timing = run.review.get("cost_review")
+    timing = run.signed_review.get("cost_review")
     if timing:
-        audit = receipt(timing["session_id"], db)
+        audit = _receipt(db, timing["session_id"], reviewer)
         if audit["run_id"] != run.id:
             raise HTTPException(409, "Timing and decision refer to different runs.")
         # The per-item submission tokens have no role in an exported audit.

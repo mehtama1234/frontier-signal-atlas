@@ -1,0 +1,23 @@
+{
+  "contract_type": "AgentLocalKpiFollowupReview",
+  "contract_version": "1.8.0",
+  "id": "agentos:local-kpi-followup-review:example",
+  "created_at": "2026-12-05T00:01:00Z",
+  "producer": {
+    "system": "agentos",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "local-fixture"
+  },
+  "tenant_id": "tenant-demo",
+  "proposal_ref": "agentos:local-kpi-followup:example",
+  "proposal_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "outcome_ref": "local-kpi-outcome:example",
+  "outcome_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "decision": "accept_for_internal_followup",
+  "rationale": "The proposed local sample and review steps are bounded and tied to the accepted breach.",
+  "reviewer_id": "independent-reviewer",
+  "execution_authorized": false,
+  "deployment_authorized": false,
+  "claims_allowed": false
+}

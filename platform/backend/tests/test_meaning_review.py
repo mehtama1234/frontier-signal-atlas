@@ -1,7 +1,11 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from app.db.seed_from_repos import seed_all
+from app.db.models import MeaningReviewRecord, ThemeRecord
+import app.routers.atlas as atlas_router
 
 
 def _write_synthetic_theme_repo(root: Path) -> str:
@@ -51,9 +55,10 @@ def _write_synthetic_theme_repo(root: Path) -> str:
     return "synthetic-review-repo:synthetic-review-theme"
 
 
-def test_meaning_review_accept_revise_reject_and_list(client, tmp_path):
+def test_meaning_review_accept_revise_reject_and_list(client, tmp_path, monkeypatch):
     repos_root = tmp_path / "repos"
     theme_id = _write_synthetic_theme_repo(repos_root)
+    monkeypatch.setattr(atlas_router, "ROOT", repos_root)
 
     with client.sessions() as db:
         seed_all(db, repos_root)
@@ -77,6 +82,7 @@ def test_meaning_review_accept_revise_reject_and_list(client, tmp_path):
     assert res_accept.status_code == 200
     body_accept = res_accept.json()
     assert body_accept["theme_id"] == theme_id
+    assert body_accept["created_by"] == "ci-reviewer"
     assert body_accept["decision"] == "accept"
     assert body_accept["review_status"] == "accepted_after_meaning_review"
     assert body_accept["claims_allowed"] is True
@@ -90,12 +96,25 @@ def test_meaning_review_accept_revise_reject_and_list(client, tmp_path):
     assert ledger["timestamp_utc"].endswith("Z")
     assert ledger["next_revisit_utc"].endswith("Z")
 
+    # Simulate an old seeded snapshot overwriting review flags: the append-only
+    # event remains authoritative for both reads and evidence authorization.
+    with client.sessions() as db:
+        theme_row = db.get(ThemeRecord, theme_id)
+        theme_row.mml_json = {
+            **theme_row.mml_json,
+            "claims_allowed": False,
+            "review_status": "draft_awaiting_meaning_review",
+        }
+        db.commit()
     theme_after_accept = client.get(f"/api/v1/atlas/themes/{theme_id}").json()
     assert theme_after_accept["mml_json"]["claims_allowed"] is True
     assert (
         theme_after_accept["mml_json"]["review_status"]
         == "accepted_after_meaning_review"
     )
+    bundle_after_accept = client.get(f"/api/v1/atlas/contracts/evidence-bundles/{theme_id}").json()
+    assert bundle_after_accept["claims"][0]["claims_allowed"] is True
+    assert bundle_after_accept["claims"][0]["review_ref"] == body_accept["id"]
 
     # 2. Revise -> claims_allowed=False
     res_revise = client.post(
@@ -115,9 +134,21 @@ def test_meaning_review_accept_revise_reject_and_list(client, tmp_path):
     assert body_revise["claims_allowed"] is False
     assert body_revise["review_ledger_entry"]["self_grade"] == "partial"
 
+    # A stale accepted cache also cannot override the newer revise event.
+    with client.sessions() as db:
+        theme_row = db.get(ThemeRecord, theme_id)
+        theme_row.mml_json = {
+            **theme_row.mml_json,
+            "claims_allowed": True,
+            "review_status": "accepted_after_meaning_review",
+        }
+        db.commit()
     theme_after_revise = client.get(f"/api/v1/atlas/themes/{theme_id}").json()
     assert theme_after_revise["mml_json"]["claims_allowed"] is False
     assert theme_after_revise["mml_json"]["review_status"] == "needs_revision"
+    bundle_after_revise = client.get(f"/api/v1/atlas/contracts/evidence-bundles/{theme_id}").json()
+    assert bundle_after_revise["claims"][0]["claims_allowed"] is False
+    assert bundle_after_revise["claims"][0]["review_ref"] is None
 
     # 3. GET /api/v1/atlas/reviews returns persisted reviews
     res_list = client.get("/api/v1/atlas/reviews")
@@ -126,6 +157,19 @@ def test_meaning_review_accept_revise_reject_and_list(client, tmp_path):
     assert len(reviews) == 2
     assert {r["decision"] for r in reviews} == {"accept", "revise"}
     assert all("review_ledger_entry" in r for r in reviews)
+
+    # Historical decisions stay addressable and cannot be rewritten or removed.
+    with client.sessions() as db:
+        accepted = db.get(MeaningReviewRecord, body_accept["id"])
+        accepted.rationale = "rewritten"
+        with pytest.raises(ValueError, match="append-only"):
+            db.commit()
+        db.rollback()
+        accepted = db.get(MeaningReviewRecord, body_accept["id"])
+        db.delete(accepted)
+        with pytest.raises(ValueError, match="append-only"):
+            db.commit()
+        db.rollback()
 
 
 def test_meaning_review_unknown_theme_returns_404(client):

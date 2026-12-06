@@ -1,0 +1,31 @@
+{
+  "contract_type": "AgentLocalKpiReplanFabricSimulationAuthorization",
+  "contract_version": "1.9.0",
+  "id": "agentos:local-kpi-fabric-sim-auth:example",
+  "created_at": "2026-12-05T00:00:00Z",
+  "producer": {
+    "system": "agentos",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "example"
+  },
+  "tenant_id": "legacy",
+  "proposal_ref": "agentos:local-kpi-followup:trigger-example",
+  "proposal_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "replan_decision_ref": "agentos:local-kpi-outcome-replan-decision:proposal-example",
+  "replan_decision_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "plan_ref": "fabric:local-kpi-replan-plan:example",
+  "plan_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "plan_review_ref": "agentos:local-kpi-plan-meaning-review:example",
+  "plan_review_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "selected_candidate_id": "fabric:kpi-replan-candidate:example",
+  "decision": "authorize_bounded_local_simulation",
+  "rationale": "This candidate is suitable for one deterministic, local-only simulation.",
+  "reviewer_id": "independent-simulation-reviewer",
+  "local_simulation_authorized": true,
+  "provider_calls": 0,
+  "external_writes": 0,
+  "execution_authorized": false,
+  "deployment_authorized": false,
+  "claims_allowed": false
+}

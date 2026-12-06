@@ -430,7 +430,13 @@ def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict
     return shell("Meaning-Review Workbench", "workbench", hero, main, depth=0)
 
 
-def build_watchlist(taxonomy: dict, trends: dict[str, dict], signal_data: dict, drift_report: dict | None = None) -> str:
+def build_watchlist(
+    taxonomy: dict,
+    trends: dict[str, dict],
+    signal_data: dict,
+    drift_report: dict | None = None,
+    observation_candidates: dict | None = None,
+) -> str:
     signals = signal_data["signals"]
     status_by_slug = compute_trend_status(signals)
     by_slug: dict[str, list[dict]] = defaultdict(list)
@@ -505,7 +511,67 @@ document.querySelectorAll('#mat-filters .pill').forEach(btn => {
   });
 });
 </script>"""
-    main = f'{triage_html}<div class="filters" id="mat-filters">{"".join(mat_pills)}</div>{cli_help}{"".join(cards)}{script}'
+    candidate_rows = []
+    for candidate in (observation_candidates or {}).get("entries", []):
+        source = candidate.get("source_url")
+        hardware_link = candidate.get("hardware_evidence_link")
+        source_html = (
+            f'<a href="{esc(source)}" target="_blank" rel="noopener">Open evidence source ↗</a>'
+            if isinstance(source, str) and source.startswith("https://")
+            else ("Source is an authenticated hardware evidence bundle" if isinstance(hardware_link, dict) else "Source unavailable")
+        )
+        hardware_html = (
+            f' · bundle <code>{esc(hardware_link.get("bundle_id", "unknown"))}</code>'
+            f' · bundle sha256 <code>{esc(hardware_link.get("bundle_sha256", ""))}</code>'
+            f' · report sha256 <code>{esc(hardware_link.get("verification_report_sha256", ""))}</code>'
+            f' · measurement review <code>{esc(hardware_link.get("review_id", "unknown"))}</code>'
+            f' · mapped reviewer <code>{esc(hardware_link.get("reviewer_id", "unknown"))}</code>'
+            f' · evidence class <code>{esc(hardware_link.get("evidence_class", "unknown"))}</code>'
+            if isinstance(hardware_link, dict)
+            else ""
+        )
+        agentos_link = candidate.get("agentos_run_link")
+        agentos_html = (
+            f' · evidence class <code>{esc(candidate.get("evidence_class", "unknown"))}</code>'
+            f' · AgentOS run <code>{esc(agentos_link.get("agent_run_id", "unknown"))}</code>'
+            f' · receipt <code>sha256:{esc(agentos_link.get("decision_receipt_sha256", ""))}</code>'
+            + (
+                f' · replay <code>{esc(agentos_link.get("agent_replay_run_id", ""))}</code>'
+                f' · comparison <code>sha256:{esc(agentos_link.get("replay_comparison_sha256", ""))}</code>'
+                if agentos_link and agentos_link.get("agent_replay_run_id") else ""
+            )
+            if isinstance(agentos_link, dict)
+            else " · no linked AgentOS run"
+        )
+        review_link = candidate.get("meaning_review_link")
+        if isinstance(review_link, dict):
+            reviewer_html = (
+                f' · mapped reviewer ID <code>{esc(review_link.get("reviewer_id", "unknown"))}</code>'
+                if review_link.get("reviewer_id") else ""
+            )
+            review_html = (
+                f' · Meaning Review <code>{esc(review_link.get("review_id", "unknown"))}</code>'
+                + reviewer_html
+                + f' ({esc(review_link.get("review_status", "unknown"))}; claims_allowed: {esc(str(review_link.get("claims_allowed", False)).lower())})'
+                + f' · source <code>sha256:{esc(review_link.get("source_sha256", ""))}</code>'
+            )
+        else:
+            review_html = " · no linked Meaning Review"
+        candidate_rows.append(
+            f'<li><strong>{esc(candidate.get("signal_id", "unknown signal"))}</strong> · '
+            f'candidate {esc(candidate.get("proposed_status", "unknown"))} · '
+            f'{esc(str(candidate.get("observed_value", "unknown")))} {esc(candidate.get("unit", ""))} · '
+            f'operator label: {esc(candidate.get("evaluator") or "unattributed")} (unverified) · '
+            f'<code>{esc(candidate.get("recorded_at", "unknown"))}</code> · '
+            f'<code>sha256:{esc(candidate.get("evidence_sha256", ""))}</code> · {source_html}{hardware_html}{review_html}{agentos_html}</li>'
+        )
+    observation_html = f'''<section class="panel" id="reviewable-watchlist-candidates">
+  <p class="eyebrow">Merged proposals remain candidates</p>
+  <h2>Watchlist Observations for Human Review</h2>
+  <p>These evidence-linked observations do not change canonical signal status. A human must review any proposed status change.</p>
+  <ul>{"".join(candidate_rows) or "<li>No published observation candidates.</li>"}</ul>
+</section>'''
+    main = f'{triage_html}{observation_html}<div class="filters" id="mat-filters">{"".join(mat_pills)}</div>{cli_help}{"".join(cards)}{script}'
     return shell("Watchlist & Signal Ledger", "watchlist", hero, main, depth=0)
 
 
@@ -870,6 +936,17 @@ def main() -> int:
     bet_results = json.loads(bet_results_path.read_text(encoding="utf-8")) if bet_results_path.exists() else {}
     drift_path = ROOT / "data" / "signal-candidates.json"
     drift_report = json.loads(drift_path.read_text(encoding="utf-8")) if drift_path.exists() else {}
+    observation_candidates_path = ROOT / "data" / "watchlist-observation-candidates.json"
+    observation_candidates = (
+        json.loads(observation_candidates_path.read_text(encoding="utf-8"))
+        if observation_candidates_path.exists()
+        else {"version": "1.0", "entries": []}
+    )
+    if (
+        observation_candidates.get("version") not in {"1.0", "1.1", "1.2"}
+        or not isinstance(observation_candidates.get("entries"), list)
+    ):
+        raise ValueError("watchlist-observation-candidates.json has an invalid version or entries list")
 
     trends: dict[str, dict] = {}
     for theme in taxonomy["themes"]:
@@ -890,7 +967,10 @@ def main() -> int:
     (SITE / "matrix.html").write_text(build_matrix(taxonomy, trends), encoding="utf-8")
     (SITE / "labs.html").write_text(build_labs_page(), encoding="utf-8")
     (SITE / "workbench.html").write_text(build_workbench(taxonomy, trends, review_ledger), encoding="utf-8")
-    (SITE / "watchlist.html").write_text(build_watchlist(taxonomy, trends, signal_data, drift_report), encoding="utf-8")
+    (SITE / "watchlist.html").write_text(
+        build_watchlist(taxonomy, trends, signal_data, drift_report, observation_candidates),
+        encoding="utf-8",
+    )
     (SITE / "opportunities.html").write_text(build_opportunities(bets, trends, bet_results), encoding="utf-8")
     (SITE / "digest.html").write_text(build_digest(taxonomy, trends, signal_data, review_ledger, bets, bet_results), encoding="utf-8")
     (SITE / "course-bridge.html").write_text(build_course_bridge(graph), encoding="utf-8")

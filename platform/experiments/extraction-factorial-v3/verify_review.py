@@ -55,19 +55,21 @@ def verify_signed(results_bytes, bundle, restore_new=None):
                 assignments.append(dict(token=str(i), policy=policy, index=idx))
             if any(n != 10 for n in counts.values()) or len(counts) != 6:
                 raise ValueError("Timed assignments differ from the balanced protocol")
-            db.add(BlindSession(id=timing["session_id"], run_id=saved["id"], reviewer=timing["reviewer"],
+            db.add(BlindSession(id=timing["session_id"], run_id=saved["id"],
+                                tenant_id=timing.get("tenant_id", "legacy"),
+                                authenticated_reviewer_id=timing.get("authenticated_reviewer_id"),
+                                reviewer=timing["reviewer"],
                                 items=assignments, answers=[], cursor=0))
             db.commit()
             for i, j in enumerate(judgments):
                 fields = {k: v for k, v in j.items() if k in Judgment.model_fields}
                 record(timing["session_id"], Judgment(item=str(i), **fields), db)
             fields = {k: v for k, v in signed.items() if k in Review.model_fields}
-            review(saved["id"], Review.model_validate(fields), db)
-            # Event times come from the historical receipt. Keep the recalculated
-            # judgments and costs, including the original human attribution.
+            review(saved["id"], Review.model_validate(fields), db, signed_at=signed["at"])
+            # Recreate the immutable receipt with its original event time while
+            # recalculating judgments and costs in this isolated verification DB.
             stored = db.get(DecisionRun, saved["id"])
             stored.created_at = saved["created_at"]
-            stored.review = {**stored.review, "at": signed["at"]}
             session = db.get(BlindSession, timing["session_id"])
             session.answers = [{**answer, "at": original["at"]} for answer, original
                                in zip(session.answers, judgments, strict=True)]

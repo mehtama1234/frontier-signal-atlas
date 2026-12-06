@@ -1,0 +1,27 @@
+{
+  "contract_type": "AgentLocalKpiFollowupPlanReview",
+  "contract_version": "1.9.0",
+  "id": "agentos:local-kpi-followup-plan-review:example-run",
+  "created_at": "2026-12-05T00:03:00Z",
+  "producer": {
+    "system": "agentos",
+    "version": "1.0.0",
+    "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+    "revision": "local-fixture"
+  },
+  "tenant_id": "tenant-demo",
+  "run_id": "example-run",
+  "proposal_ref": "agentos:local-kpi-followup:example",
+  "proposal_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "work_plan_ref": "agentos:local-kpi-followup-work-plan:example-run",
+  "work_plan_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "outcome_ref": "local-kpi-outcome:example",
+  "outcome_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "decision": "accept_work_plan_for_future_measurement",
+  "rationale": "The work plan stays within the local sample and timing bounds and retains human oversight.",
+  "reviewer_id": "different-human-reviewer",
+  "measurement_authorized": false,
+  "execution_authorized": false,
+  "deployment_authorized": false,
+  "claims_allowed": false
+}

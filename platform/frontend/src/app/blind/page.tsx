@@ -102,6 +102,7 @@ export default function BlindReview() {
     } catch (e) { setError(String(e)); } finally { setBusy(false); }
   }
   async function startCascadeV4() {
+    if (!name.trim()) { setError("Enter a reviewer name before starting the session."); return; }
     setBusy(true); setError("");
     try {
       const published = await request<{ id: string }>(endpoint + "/published-v4", "POST");
@@ -109,7 +110,7 @@ export default function BlindReview() {
       const item = await request<Item>(
         endpoint + "/runs/" + encodeURIComponent(published.id) + "/blind",
         "POST",
-        { reviewer: name.trim() || "Human reviewer" }
+        { reviewer: name.trim() }
       );
       localStorage.setItem("blind-session:" + published.id, item.session_id);
       display(item);
@@ -141,7 +142,7 @@ export default function BlindReview() {
         <button disabled={busy || !name.trim()}>Start review</button>
       </form>
       <div style={{ marginTop: "0.75rem" }}>
-        <button type="button" disabled={busy} onClick={() => void startCascadeV4()}>
+        <button type="button" disabled={busy || !name.trim()} onClick={() => void startCascadeV4()}>
           Start Blinded Cascade v4 Session
         </button>
       </div>

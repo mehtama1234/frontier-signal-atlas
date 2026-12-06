@@ -4,6 +4,11 @@ from __future__ import annotations
 
 import os
 import re
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
 from typing import Any, Callable
 
 import httpx
@@ -67,6 +72,74 @@ class ProviderCallBudgetExceeded(RuntimeError):
     def __init__(self, message: str, *, provider_calls: int = 0) -> None:
         super().__init__(message)
         self.provider_calls = provider_calls
+
+
+class ProviderCallAuditError(RuntimeError):
+    """Raised when provider-call provenance cannot be recorded."""
+
+
+class ProviderCallCancelled(RuntimeError):
+    """Raised after terminating a local provider transport on durable cancellation."""
+
+
+class _ProviderProcessResponse:
+    def __init__(self, status_code: int, body: str) -> None:
+        self.status_code = status_code
+        self._body = body
+
+    def raise_for_status(self) -> None:
+        if self.status_code >= 400:
+            raise RuntimeError(f"provider returned HTTP {self.status_code}")
+
+    def json(self) -> Any:
+        return json.loads(self._body)
+
+
+def cancellable_http_post(cancel_check: Callable[[], bool]) -> Callable[..., Any]:
+    """Run a provider request in a killable local process while polling cancellation."""
+    worker = Path(__file__).with_name("provider_call_worker.py")
+
+    def post(url: str, **kwargs: Any) -> _ProviderProcessResponse:
+        request = json.dumps({"url": url, "kwargs": kwargs}, separators=(",", ":")).encode("utf-8")
+        process = subprocess.Popen(
+            [sys.executable, str(worker)], stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        )
+        pending_input: bytes | None = request
+        while True:
+            try:
+                output, _ = process.communicate(input=pending_input, timeout=0.1)
+                break
+            except subprocess.TimeoutExpired:
+                pending_input = None
+                try:
+                    cancelled = cancel_check()
+                except Exception as exc:
+                    process.terminate()
+                    try:
+                        process.communicate(timeout=1.0)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.communicate()
+                    raise ProviderCallAuditError("Could not check durable provider cancellation") from exc
+                if cancelled:
+                    process.terminate()
+                    try:
+                        process.communicate(timeout=1.0)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.communicate()
+                    raise ProviderCallCancelled(
+                        "Local provider transport terminated; remote completion remains unknown"
+                    )
+        if process.returncode != 0:
+            raise RuntimeError("provider transport worker exited without a response")
+        result = json.loads(output.decode("utf-8"))
+        if result.get("error"):
+            raise RuntimeError(str(result["error"]))
+        return _ProviderProcessResponse(int(result["status_code"]), str(result["body"]))
+
+    return post
 
 
 def content_tokens(text: str) -> set[str]:
@@ -221,6 +294,10 @@ class ModelRouter:
             return str(text).strip() or None
         except ProviderCallBudgetExceeded:
             raise
+        except ProviderCallAuditError:
+            raise
+        except ProviderCallCancelled:
+            raise
         except Exception:
             return None
 
@@ -259,6 +336,10 @@ class ModelRouter:
             text = msg.get("content") or choices[0].get("text") or ""
             return str(text).strip() or None
         except ProviderCallBudgetExceeded:
+            raise
+        except ProviderCallAuditError:
+            raise
+        except ProviderCallCancelled:
             raise
         except Exception:
             return None
@@ -313,6 +394,8 @@ class ModelRouter:
         http_post: Callable[..., Any] | None = None,
         max_provider_calls: int = MAX_PROVIDER_CALLS_PER_EXTRACTION,
         before_provider_call: Callable[[], None] | None = None,
+        after_provider_call: Callable[[float, str], None] | None = None,
+        cancel_check: Callable[[], bool] | None = None,
     ) -> dict[str, Any]:
         if mode not in SUPPORTED_MODES:
             raise ValueError(f"Unsupported router mode: {mode}")
@@ -324,7 +407,7 @@ class ModelRouter:
 
         provider_calls = 0
         budget_exhausted = False
-        post = http_post or httpx.post
+        post = http_post or (cancellable_http_post(cancel_check) if cancel_check else httpx.post)
 
         def bounded_post(*args, **kwargs):
             nonlocal provider_calls, budget_exhausted
@@ -332,9 +415,29 @@ class ModelRouter:
                 budget_exhausted = True
                 raise ProviderCallBudgetExceeded("provider-call budget exhausted", provider_calls=provider_calls)
             if before_provider_call is not None:
-                before_provider_call()
+                try:
+                    before_provider_call()
+                except ProviderCallBudgetExceeded:
+                    raise
+                except Exception as exc:
+                    raise ProviderCallAuditError("provider call attempt could not be persisted") from exc
             provider_calls += 1
-            return post(*args, **kwargs)
+            started = time.monotonic()
+            status = "returned"
+            try:
+                return post(*args, **kwargs)
+            except ProviderCallCancelled:
+                status = "cancelled_local_transport_terminated_remote_outcome_unknown"
+                raise
+            except Exception:
+                status = "raised"
+                raise
+            finally:
+                if after_provider_call is not None:
+                    try:
+                        after_provider_call(max(0.0, time.monotonic() - started), status)
+                    except Exception as exc:
+                        raise ProviderCallAuditError("provider call result could not be persisted") from exc
 
         small_out, small_fallback = self._infer(
             self.small_model,
