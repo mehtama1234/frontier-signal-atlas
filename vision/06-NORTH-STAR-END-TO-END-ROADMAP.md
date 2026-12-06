@@ -350,3 +350,7 @@ The backend Compose service now receives configured identity, cancellation, Fabr
 ### Build and boot the Compose deployment in hosted CI — Bend 95
 
 The Studio workflow now builds and starts the full PostgreSQL/Redis/backend/frontend Compose stack, waits for the database-backed API health endpoint, checks the frontend response, and tears down test volumes. It captures Compose logs on failure. See [Bend 95](95-NORTH-STAR-BEND-COMPOSE-DEPLOYMENT-SMOKE.md). Hosted validation is pending; the Cloud workspace's intercepted TLS chain prevents Docker builds there, so the clean hosted runner provides the end-to-end image/boot check without adding environment-specific CA material to the repository.
+
+### Bootstrap a tenant-safe local Compose demo — Bend 96
+
+A fresh operator can now generate ignored, mode-0600 local Compose settings with distinct admin and reviewer principals in one local tenant, random database/signing/webhook secrets, and no external identity dependency. The setup refuses to overwrite existing credentials and never emits token values. See [Bend 96](96-NORTH-STAR-BEND-LOCAL-COMPOSE-CREDENTIAL-BOOTSTRAP.md). These mapped local identities do not attest a real person or replace shared-deployment identity controls.

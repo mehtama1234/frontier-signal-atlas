@@ -7,11 +7,12 @@ DATABASE_URL ?= sqlite:///$(BACKEND_DIR)/signal_desk.db
 PYTHON ?= python3
 NPM ?= npm
 
-.PHONY: help install dev dev-docker seed test build e2e north-star-e2e validate clean
+.PHONY: help install init-local dev dev-docker seed test build e2e north-star-e2e validate clean
 
 help:
 	@echo "Signal-Desk Studio targets:"
 	@echo "  install     Install backend (editable) and frontend dependencies"
+	@echo "  init-local  Generate ignored dev-only credentials for Compose"
 	@echo "  dev         Launch local backend (:8000) + frontend (:3000) together"
 	@echo "  dev-docker  Launch full stack (Postgres, Redis, backend, frontend) via Docker Compose"
 	@echo "  seed        Seed database from $(REPOS_ROOT) via Docker Compose"
@@ -25,6 +26,9 @@ help:
 install:
 	$(PYTHON) -m pip install -e "$(BACKEND_DIR)"
 	$(NPM) --prefix "$(FRONTEND_DIR)" ci
+
+init-local:
+	$(PYTHON) "$(CURDIR)/scripts/bootstrap_local_compose.py"
 
 dev:
 	@echo "Starting Signal-Desk Studio (REPOS_ROOT=$(REPOS_ROOT), DATABASE_URL=$(DATABASE_URL))..."
