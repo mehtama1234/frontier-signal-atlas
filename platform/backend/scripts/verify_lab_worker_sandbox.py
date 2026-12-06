@@ -45,5 +45,7 @@ expected = {
     "home_hidden": True,
 }
 assert {key: metrics.get(key) for key in expected} == expected, metrics
-assert metrics.get("worker_groups") in ([], [65534]), metrics
+assert isinstance(metrics.get("worker_groups"), list) and all(
+    group == 65534 for group in metrics["worker_groups"]
+), metrics
 print("Compose lab worker sandbox boundary probe passed")

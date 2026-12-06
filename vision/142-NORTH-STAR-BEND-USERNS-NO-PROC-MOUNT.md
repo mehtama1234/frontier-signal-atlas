@@ -15,8 +15,10 @@ The boundary probe uses `capget` and `PR_CAPBSET_READ` rather than `/proc/self/s
 - Focused worker command and sandbox tests: **2 passed**.
 - Full backend and frozen experiment suite: **250 passed, 22 skipped**.
 - `make validate`, Compose config parsing, Python compilation, and `git diff --check`: passed.
-- Actual worker boundary fixture executed locally through Bubblewrap: UID/GID 65534, no supplementary groups, all capability sets empty including bounding, `NoNewPrivs=1`, `/proc` hidden, read-only filesystem, scratch-only writes, resource limits, and network isolation all passed.
+- Actual worker boundary fixture executed locally through Bubblewrap: UID/GID 65534, supplementary groups empty, all capability sets empty including bounding, `NoNewPrivs=1`, `/proc` hidden, read-only filesystem, scratch-only writes, resource limits, and network isolation all passed.
 - Hosted Compose boundary verification: pending.
+
+The first hosted attempt reached the worker but failed its group-count assertion: the runner reports multiple supplementary-group entries, all mapped to GID 65534. Bend 143 accepts only an empty list or entries equal to the sandbox GID.
 
 ## Acceptance
 

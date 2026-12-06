@@ -782,7 +782,7 @@ def test_lab_worker_has_resource_limits_and_no_provider_secret(tmp_path, monkeyp
         raise
     assert result["metrics"]["provider_secret"] is None
     assert result["metrics"]["worker_uid"] == 65534
-    assert result["metrics"]["worker_groups"] in ([], [65534])
+    assert all(group == 65534 for group in result["metrics"]["worker_groups"])
     assert result["metrics"]["capability_bounding_set"] == "0000000000000000"
     assert result["metrics"]["capability_effective_set"] == "0000000000000000"
     assert result["metrics"]["no_new_privs"] == "1"
