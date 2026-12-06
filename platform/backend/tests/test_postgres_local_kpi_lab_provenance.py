@@ -58,11 +58,13 @@ def test_postgres_local_kpi_lab_provenance_trigger_rejects_mutation():
             id=rule_id, tenant_id=tenant, authored_by="author", created_at="2026-12-06T00:00:00Z",
             rule_sha256="b" * 64, payload={},
         ))
+        db.flush()
         db.add(LocalKpiOutcomeRecord(
             id=outcome_id, tenant_id=tenant, rule_id=rule_id, benchmark_id=benchmark_id,
             evaluated_by="evaluator", request_key=suffix, created_at="2026-12-06T00:00:00Z",
             outcome_sha256="c" * 64, payload={"tenant_id": tenant, "evaluator": "evaluator"},
         ))
+        db.flush()
         db.add(LocalKpiOutcomeReviewRecord(
             id=outcome_review_id, outcome_id=outcome_id, tenant_id=tenant, outcome_sha256="c" * 64,
             decision="accept_for_internal_followup", reviewer="outcome-reviewer", rationale="accepted",
@@ -74,11 +76,15 @@ def test_postgres_local_kpi_lab_provenance_trigger_rejects_mutation():
             evidence_class="deterministic_local_lab_simulation", report_json={"valid": True},
             report_sha256="1" * 64, archive_json="{}", entry_count=0, truncated=False,
         ))
+        # This test uses independent ORM models without relationships, so make the
+        # packet row visible before inserting its review foreign key on PostgreSQL.
+        db.flush()
         db.add(LabAuditReviewDecisionRecord(
             id=packet_review_id, packet_id=packet_id, tenant_id=tenant, reviewer="packet-reviewer",
             decision="accept_for_internal_review", rationale="accepted", packet_sha256="d" * 64,
             report_sha256="1" * 64, created_at="2026-12-06T00:00:00Z",
         ))
+        db.flush()
         db.add(LocalKpiLabProvenanceLinkRecord(
             id=link_id, tenant_id=tenant, outcome_id=outcome_id, packet_id=packet_id,
             packet_sha256="d" * 64, report_sha256="1" * 64,

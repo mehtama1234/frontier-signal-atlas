@@ -71,7 +71,7 @@ jobs:
           "$RUNNER_TEMP/postgres-client/pg_dump" --version
           "$RUNNER_TEMP/postgres-client/pg_restore" --version
       - name: Verify PostgreSQL migrations and restart recovery
-        run: python -m pytest -q platform/backend/tests/test_postgres_backup_restore.py platform/backend/tests/test_postgres_job_recovery.py
+        run: python -m pytest -q platform/backend/tests/test_postgres_backup_restore.py platform/backend/tests/test_postgres_job_recovery.py platform/backend/tests/test_postgres_local_kpi_lab_provenance.py
 
   studio:
     runs-on: ubuntu-latest

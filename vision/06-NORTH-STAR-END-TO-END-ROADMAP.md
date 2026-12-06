@@ -485,3 +485,7 @@ Operations can attach an independently accepted audit packet to an independently
 ### Operate KPI-to-lab provenance end to end — Bend 128
 
 The seven-surface browser flow now creates and independently reviews a synthetic packet, links it through the Operations KPI card to a separately reviewed local KPI outcome, and verifies the exact packet anchor, distinct evidence labels, and persisted digest chain. This found and fixed a missing `link_sha256` in the KPI read projection. All seven browser surfaces pass with zero console/page/HTTP errors; focused migration/packet tests pass (22 passed), and the optional PostgreSQL immutability test is present but skipped locally without `TEST_POSTGRES_URL`. Synthetic audit evidence proves the workflow only. See [Bend 128](128-NORTH-STAR-BEND-KPI-LAB-PROVENANCE-BROWSER.md).
+
+### Prove KPI/lab provenance immutability on PostgreSQL — Bend 129
+
+The PostgreSQL recovery workflow now runs a dedicated regression for the new KPI/lab provenance table. On a PostgreSQL 16 service, the test creates the referenced records then verifies direct SQL `UPDATE` and `DELETE` attempts are rejected by the migration trigger. The regression passed locally against a disposable PostgreSQL 16 container (1 passed); the migration suite passed (21 passed, 1 skipped). Hosted CI will exercise the new job step after the branch update. See [Bend 129](129-NORTH-STAR-BEND-POSTGRES-KPI-LAB-IMMUTABILITY.md).
