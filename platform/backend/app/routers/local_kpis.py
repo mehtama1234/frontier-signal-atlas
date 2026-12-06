@@ -15,7 +15,7 @@ from sqlalchemy import JSON, ForeignKey, String, UniqueConstraint, event, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ..db.models import AgentRunJobRecord, DepartmentRun, PlatformContractRecord, WorkNodeRecord, verified_agent_run_events
+from ..db.models import AgentRunJobRecord, DepartmentRun, PlatformContractRecord, WorkNodeRecord, verified_agent_run_event_records, verified_agent_run_events
 from ..db.session import Base, session
 from ..services.agent_dag import (
     _current_local_kpi_followup_context, _producer_revision,
@@ -2032,6 +2032,42 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
                 "measurement_kind": measurement_kind,
                 "created_at": row.created_at.isoformat() if row.created_at else None,
             })
+    benchmark_by_id = {item["id"]: item for item in benchmarks}
+    source_runs_by_outcome = {}
+    for outcome in outcomes:
+        benchmark = benchmark_by_id.get(outcome.benchmark_id)
+        if benchmark is None:
+            try:
+                benchmark_record, benchmark_contract = _verified_local_benchmark(db, outcome.benchmark_id, tenant_id)
+            except HTTPException as exc:
+                raise HTTPException(500, f"Local KPI outcome source benchmark failed verification for {outcome.id}") from exc
+            benchmark = {
+                "id": benchmark_record.id,
+                "sha256": benchmark_record.sha256,
+                "run_id": benchmark_contract.get("run_id"),
+            }
+        if (outcome.payload.get("benchmark_sha256") != benchmark["sha256"]
+                or outcome.payload.get("run_id") != benchmark["run_id"]):
+            raise HTTPException(500, f"Local KPI outcome source pins do not match verified benchmark {outcome.benchmark_id}")
+        source_run = db.scalar(select(DepartmentRun).where(
+            DepartmentRun.id == benchmark["run_id"], DepartmentRun.tenant_id == tenant_id,
+        ))
+        if source_run is None:
+            continue
+        try:
+            event_records = verified_agent_run_event_records(db, source_run)
+        except ValueError as exc:
+            raise HTTPException(409, "AgentOS source run event history failed integrity verification") from exc
+        latest_event = event_records[-1] if event_records else None
+        source_runs_by_outcome[outcome.id] = {
+            "id": source_run.id,
+            "status": source_run.status,
+            "created_by": source_run.created_by,
+            "event_count": len(event_records),
+            "latest_event_type": (latest_event.event_json or {}).get("event_type") if latest_event else None,
+            "latest_event_sequence": latest_event.sequence if latest_event else None,
+            "latest_event_sha256": latest_event.event_sha256 if latest_event else None,
+        }
     followup_rows = list(db.scalars(select(PlatformContractRecord).where(
         PlatformContractRecord.tenant_id == tenant_id,
         PlatformContractRecord.contract_type == "AgentLocalKpiFollowupProposal",
@@ -2181,6 +2217,7 @@ def list_local_kpis(reviewer: str = Depends(require_atlas_capability("operations
         "benchmarks": benchmarks,
         "outcomes": [
             {**_serialize_outcome(row, outcome_reviews.get(row.id)),
+             "source_agentos_run": source_runs_by_outcome.get(row.id),
              "follow_up_proposal": proposal_by_outcome.get(row.id),
              "repeat_followup_measurement": row.id in repeat_outcomes,
              "follow_up_resolution": resolutions.get(row.id),

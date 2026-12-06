@@ -103,6 +103,8 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
     with client.sessions() as db:
         baseline_record = db.get(PlatformContractRecord, benchmark_id)
         baseline_median = baseline_record.contract_json["benchmark"]["median_ms"]
+        source_run_id = baseline_record.contract_json["run_id"]
+        monkeypatch.setattr(local_kpis, "atlas_principal_tenant", lambda _reviewer: "legacy")
         body = LocalKpiRuleInput(
             name="Local planner timing test",
             target_max_ms=baseline_median * 0.0001,
@@ -144,6 +146,11 @@ def test_reviewed_local_kpi_rule_creates_private_durable_outcome(client, monkeyp
         assert outcome["hardware_evidence"] == outcome["model_kpi_evidence"] == "unknown"
         assert outcome["claims_allowed"] is False
         assert outcome["execution_authorized"] is outcome["deployment_authorized"] is False
+        listed = local_kpis.list_local_kpis(reviewer="operations-reader", db=db)
+        listed_outcome = next(item for item in listed["outcomes"] if item["id"] == outcome["id"])
+        assert listed_outcome["source_agentos_run"]["id"] == source_run_id
+        assert listed_outcome["source_agentos_run"]["event_count"] > 0
+        assert listed_outcome["source_agentos_run"]["latest_event_sha256"]
         assert evaluate_local_kpi_rule(rule["id"], evaluation_input, reviewer="evaluator", db=db) == outcome
         saved_outcome = db.get(LocalKpiOutcomeRecord, outcome["id"])
         assert saved_outcome.evaluated_by == saved_outcome.payload["evaluator"] == "evaluator"

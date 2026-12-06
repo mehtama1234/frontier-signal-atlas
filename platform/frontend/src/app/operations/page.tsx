@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { useData, request } from "../../lib/api";
+import { useData, request, words } from "../../lib/api";
 
 type Summary = {
   as_of: string;
@@ -85,6 +85,15 @@ type LocalKpiOutcome = {
   review_status: string;
   benchmark_ref: string;
   outcome_sha256: string;
+  source_agentos_run: {
+    id: string;
+    status: string;
+    created_by: string | null;
+    event_count: number;
+    latest_event_type: string | null;
+    latest_event_sequence: number | null;
+    latest_event_sha256: string | null;
+  } | null;
   interpretation_policy_version?: string;
   interpretation_policy_sha256?: string;
   repeat_followup_measurement: boolean;
@@ -395,6 +404,12 @@ export default function Operations() {
                     )}
                     {outcome.reopened_by && <p>Reopened by later reviewed KPI evidence · outcome {outcome.reopened_by.trigger_outcome_ref} · follow-up proposal {outcome.reopened_by.follow_up_proposal_ref} · reviewed by {outcome.reopened_by.reviewer_id}</p>}
                     <p className="muted">Benchmark {outcome.benchmark_ref} · outcome {outcome.outcome_sha256.slice(0, 16)}…</p>
+                    {outcome.source_agentos_run && (
+                      <p>
+                        <Link href={`/agents?run=${encodeURIComponent(outcome.source_agentos_run.id)}`}>Inspect source AgentOS run</Link>
+                        <span className="muted"> · {words(outcome.source_agentos_run.status)} · created by {outcome.source_agentos_run.created_by || "unknown legacy actor"} · {number(outcome.source_agentos_run.event_count)} verified events · latest {outcome.source_agentos_run.latest_event_type || "none"}{outcome.source_agentos_run.latest_event_sequence != null ? ` at sequence ${number(outcome.source_agentos_run.latest_event_sequence)}` : ""}{outcome.source_agentos_run.latest_event_sha256 ? ` · SHA-256 ${outcome.source_agentos_run.latest_event_sha256.slice(0, 16)}…` : ""}</span>
+                      </p>
+                    )}
                     {outcome.interpretation_policy_version && <p className="muted">Evaluated with interpretation policy v{outcome.interpretation_policy_version} · digest {outcome.interpretation_policy_sha256?.slice(0, 16)}…</p>}
                     {!outcome.review && (
                       <form onSubmit={(event) => {

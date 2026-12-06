@@ -902,6 +902,9 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_text("Interpretation policy 1.0.0", exact=False).wait_for()
     page.get_by_text("breach ·", exact=False).wait_for()
     page.get_by_text("Evaluated with interpretation policy v1.0.0", exact=False).wait_for()
+    source_run_link = page.get_by_role("link", name="Inspect source AgentOS run").first
+    source_run_link.wait_for()
+    assert source_run_link.get_attribute("href",).startswith("/agents?run=")
     page.locator("p").filter(has_text="Review · accept_for_internal_followup").wait_for()
     page.get_by_text("AgentOS local KPI follow-up proposals", exact=True).wait_for()
     operations_body = page.locator("body").inner_text()
