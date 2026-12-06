@@ -13,7 +13,7 @@ The operator panel can now inspect the restored job state and verified attempt t
 
 ## Validation and limits
 
-The frontend production build and full `make e2e` pass. The restored-run browser assertions confirm both the creator label and the tenant boundary; the suite reports zero console, page, and HTTP errors. `make north-star-e2e` passed (1 passed) immediately before this UI-only change. Previous commits cover the backend attribution contract. External identity-provider behavior is not attested here.
+The frontend production build and full `make e2e` pass. The restored-run browser assertions confirm both the creator label and the tenant boundary; the suite reports zero console, page, and HTTP errors. `make north-star-e2e` passed (1 passed) immediately before this UI-only change. Hosted workflow `47595199599` passed Studio/backend, PostgreSQL recovery, and Playwright on `fa610a6`. Previous commits cover the backend attribution contract. External identity-provider behavior is not attested here.
 
 ## Next acceptance
 

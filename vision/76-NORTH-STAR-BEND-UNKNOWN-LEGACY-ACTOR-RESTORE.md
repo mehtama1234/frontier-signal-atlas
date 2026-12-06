@@ -12,7 +12,7 @@ Bend 75 displayed the persisted creator for new runs and used an explicit unknow
 
 ## Validation and limits
 
-`python -m py_compile e2e/test_studio_v4_e2e.py` and `make e2e` pass. The production frontend build succeeds, and the full six-surface suite reports zero console, page, and HTTP errors. Local principals and restored fixture rows do not attest an external identity provider or production backup service.
+`python -m py_compile e2e/test_studio_v4_e2e.py` and `make e2e` pass. The production frontend build succeeds, and the full six-surface suite reports zero console, page, and HTTP errors. Hosted workflow `47595199599` passed Studio/backend, PostgreSQL recovery, and Playwright on `fa610a6`. Local principals and restored fixture rows do not attest an external identity provider or production backup service.
 
 ## Next acceptance
 
