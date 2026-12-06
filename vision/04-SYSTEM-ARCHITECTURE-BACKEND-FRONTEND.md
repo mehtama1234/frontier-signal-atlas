@@ -1,10 +1,12 @@
-# Full-Stack System Architecture: Backend & Frontend Space
+# Signal-Desk Studio: Target System Architecture
 
-This document defines the unified **Backend** and **Frontend** architecture powering **AtlasOS**, **FabricOS**, and **AgentOS** as a single cohesive platform (**Signal-Desk Studio**).
+> **Status:** This document sketches a future interoperable architecture. It does not describe deployed services, current API coverage, a live shared persistence layer, production telemetry, or enabled write integrations. See the [North-Star End-to-End Roadmap](06-NORTH-STAR-END-TO-END-ROADMAP.md) for the repository-reviewed baseline and acceptance gates. Keep AtlasOS evidence/review, FabricOS planning, and AgentOS workflow authority separate even when the studio presents them together.
+
+The target is a shared operator experience across **AtlasOS**, **FabricOS**, and **AgentOS**. The planes may remain separate services and repositories; the end-to-end product is formed by explicit, versioned contracts rather than assumed shared authority.
 
 ---
 
-## 1. Backend Architecture (Service Topology & Data Plane)
+## 1. Target Backend Topology (Design Proposal)
 
 ```text
                         ┌────────────────────────────────────┐
@@ -33,18 +35,18 @@ This document defines the unified **Backend** and **Frontend** architecture powe
 └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Key Backend Design Decisions
+### Design Questions and Required Boundaries
 1. **Provenance-First Storage (PostgreSQL + Blob Store):**
    - Core tables: `sources(id, url, sha256, kind, fetched_at)`, `papers_findings(id, source_id, theme_id, limit_type, claims_json, embedding)`, `claim_audits(id, claim, steelman, red_team, flip_condition, watchlist_id)`, `mml_packets(id, json_payload, review_status, claims_allowed)`, `lab_runs(id, lab_id, params_json, metrics_json)`, `department_runs(id, dag_json, status)`, `work_nodes(id, run_id, role, mode, gate_status, retries)`.
-   - Every artifact carries an immutable `source_sha256` foreign key—making ungrounded claims impossible at the schema level.
-2. **Sandboxed Deterministic Lab & Verifier Execution:**
+   - Each artifact should carry source and content provenance where applicable. A schema can require provenance fields but cannot prove that a cited source supports a claim; independent validation and review remain necessary.
+2. **Bounded Lab and Verifier Execution (to implement and verify):**
    - Both `AtlasOS` Zero-GPU phase-transition labs (`labs/*.py`) and `AgentOS` `VerifierGate` checks run inside isolated ephemeral containers/subprocesses with strict CPU/RAM/timeout limits, emitting structured JSON metrics over NATS/SSE.
-3. **Disaggregated Fabric Control Plane:**
+3. **FabricOS Integration (adapter-specific and gated):**
    - `FabricOS` separates **Prefill workers** (high-compute TP) from **Decode/Rollout workers** (high-HBM-BW + MLA KV cache + conditional `EAGLE-3` drafting), exposing a unified OpenAI-compatible + RL-rollout RPC endpoint.
 
 ---
 
-## 2. Frontend Architecture (`Signal-Desk Studio` — Next.js + TypeScript)
+## 2. Target Studio Experience (Framework and routes are proposals)
 
 ### Design Aesthetic & UX Philosophy
 - **Editorial First-Principles Workbench:** Clean high-contrast typography, scannable limit badges (`information`, `waiting_or_movement`, `feedback_or_delay`, `sample_support`, `boundary_constraint`, `incentive_or_proxy_gap`), zero clutter, instant drill-down from high-level North Star thesis down to exact page/SHA-256 evidence.

@@ -36,6 +36,7 @@ NEW_TABLES = {
     "agent_plan_review_decisions",
     "extraction_decision_review_records",
     "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",
+    "atlas_feedback_proposals", "atlas_feedback_reviews",
 }
 MIGRATED_TABLES = NEW_TABLES | {
     "agent_run_cancellation_requests", "watchlist_status_reviews", "watchlist_agent_run_links",
@@ -45,6 +46,7 @@ MIGRATED_TABLES = NEW_TABLES | {
     "agent_plan_review_decisions",
     "extraction_decision_review_records",
     "local_kpi_rules", "local_kpi_rule_reviews", "local_kpi_outcomes", "local_kpi_outcome_reviews",
+    "atlas_feedback_proposals", "atlas_feedback_reviews",
 }
 MIGRATED_COLUMNS = {
     "agent_scheduler_state": {"tenant_concurrency_limit"},

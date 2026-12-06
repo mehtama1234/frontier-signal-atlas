@@ -934,3 +934,38 @@ def test_platform_contract_orm_rows_are_append_only(client):
         else:
             raise AssertionError("ORM update unexpectedly changed an append-only contract")
     assert client.get(f"/api/v1/departments/runs/{run_id}").status_code == 200
+
+
+def test_atlas_feedback_proposal_is_tenant_scoped_and_requires_independent_review(client, agent_auth):
+    operator = agent_auth(subject="user:feedback-author", tenant="legacy", scopes=["agent:run", "atlas:feedback:propose", "atlas:feedback:read"])
+    headers = {"Authorization": f"Bearer {operator}"}
+    launched = client.post("/api/v1/departments/runs", json={
+        "blueprint_id": "roofline-plan-review",
+        "input_contract": _roofline_plan_input(),
+    }, headers=headers)
+    assert launched.status_code == 201, launched.text
+    run_id = launched.json()["id"]
+
+    path = f"/api/v1/platform/feedback/runs/{run_id}/proposals"
+    created = client.post(path, headers=headers)
+    assert created.status_code == 201, created.text
+    proposal = created.json()["proposal"]
+    assert proposal["claims_allowed"] is False
+    assert proposal["atlas_promotion_authorized"] is False
+
+    other_tenant = agent_auth(tenant="tenant:other", scopes=["atlas:feedback:read"])
+    hidden = client.get(
+        f"/api/v1/platform/feedback/proposals/{proposal['id']}",
+        headers={"Authorization": f"Bearer {other_tenant}"},
+    )
+    assert hidden.status_code == 404
+
+    curator = agent_auth(subject="user:independent-curator", tenant="legacy", roles=["atlas_curator"], scopes=["atlas:feedback:review:read", "atlas:feedback:review:record"])
+    review = client.post(
+        f"/api/v1/platform/feedback/proposals/{proposal['id']}/reviews",
+        headers={"Authorization": f"Bearer {curator}"},
+        json={"decision": "accept", "rationale": "Reviewed source pins and held receipt.", "proposal_sha256": created.json()["proposal_sha256"]},
+    )
+    assert review.status_code == 201, review.text
+    assert review.json()["review"]["claims_allowed"] is False
+    assert review.json()["review"]["atlas_promotion_authorized"] is False
