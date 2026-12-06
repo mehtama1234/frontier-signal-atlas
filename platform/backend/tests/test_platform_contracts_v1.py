@@ -26,6 +26,13 @@ def test_platform_contract_schema_is_valid_and_fixtures_cover_all_types() -> Non
         VALIDATOR.validate(document)
 
 
+def test_outcome_evidence_review_example_pins_requirement_comparison() -> None:
+    review = json.loads((CONTRACTS / "examples" / "outcome-evidence-review.json").read_text())
+    assert review["contract_version"] == "1.5.0"
+    assert review["requirement_sha256"] == hashlib.sha256(review["requirement_text"].encode()).hexdigest()
+    assert review["requirement_assessment"]
+
+
 def test_fabric_agent_budget_pins_explicit_policy_without_promoting_estimates() -> None:
     budget = json.loads((CONTRACTS / "examples" / "fabric-agent-budget.json").read_text())
     request = json.dumps(budget["plan_request"], sort_keys=True, separators=(",", ":"), ensure_ascii=False)

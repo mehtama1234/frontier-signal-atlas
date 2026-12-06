@@ -162,10 +162,11 @@ def revised_plan_input_for_e2e(label: str) -> dict:
     from app.routers.outcomes import RevisedFabricPlanInput
     from app.services.outcome_replan_planner import build_revised_fabric_plan
 
+    requirement = "Compare the pinned source with the opening requirement."
     return build_revised_fabric_plan(
         SimpleNamespace(id=f"e2e-decision-{label}"),
         SimpleNamespace(sample_id=f"e2e-opening-{label}", payload={
-            "additional_evidence_required": "Compare the pinned source with the opening requirement."
+            "additional_evidence_required": requirement
         }),
         {
             "id": f"atlas:outcome-evidence:{label}", "producer": {
@@ -174,7 +175,12 @@ def revised_plan_input_for_e2e(label: str) -> dict:
             }, "source_reference": "https://example.test/evidence", "source_revision": "fixture-r1",
             "locator": "section 2", "excerpt_sha256": "a" * 64, "created_at": "2026-12-05T00:00:00Z",
         },
-        {"id": f"atlas:outcome-evidence-review:{label}", "reviewer_id": "e2e.evidence-reviewer"},
+        {
+            "id": f"atlas:outcome-evidence-review:{label}", "contract_version": "1.5.0",
+            "reviewer_id": "e2e.evidence-reviewer", "requirement_text": requirement,
+            "requirement_sha256": hashlib.sha256(requirement.encode()).hexdigest(),
+            "requirement_assessment": "The source span directly addresses this recorded requirement.",
+        },
         RevisedFabricPlanInput(device_memory_gb=80),
     )
 
@@ -372,8 +378,18 @@ def seed_restored_agent_job(db_path: Path) -> None:
     restored_path.replace(db_path)
 
 
-def test_decision_desk(page: Page) -> None:
+def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
     print("-> [1/6] Testing / (Decision Desk)...")
+
+    def connect_browser_reviewer(token: str, principal: str) -> None:
+        token_state["token"] = token
+        sign_out = page.get_by_role("button", name="Sign out")
+        if sign_out.count():
+            sign_out.click()
+        page.get_by_label("Reviewer token").fill(token)
+        page.get_by_role("button", name="Connect").click()
+        page.get_by_text(f"Reviewer · {principal}").wait_for()
+
     page.goto(f"{FRONTEND_URL}/", wait_until="networkidle")
     page.get_by_role("heading", name="Can we route routine extraction to a cheaper model?").wait_for()
 
@@ -463,6 +479,57 @@ def test_decision_desk(page: Page) -> None:
     evidence_pin = evidence_pin_response.value.json()
     assert evidence_pin["excerpt_sha256"] and "excerpt" not in evidence_pin
     page.get_by_text("Follow-up pin · awaiting Meaning Review · operator_supplied").wait_for()
+
+    # Require an independent reviewer to explicitly compare the pinned source
+    # with the exact reopening requirement before it may shape a Fabric plan.
+    connect_browser_reviewer(PLAN_REVIEWER_TOKEN, "e2e.independent-reviewer")
+    page.get_by_label("How does this source address the requirement?").fill(
+        "The pinned source compares the independent result with the cited requirement span."
+    )
+    meaning_review_form = page.locator("form").filter(has=page.get_by_role("heading", name="Meaning Review"))
+    meaning_review_form.get_by_label("Rationale").fill(
+        "The exact source locator is relevant for planning a bounded local simulation."
+    )
+    with page.expect_response(
+        lambda response: urllib.parse.unquote(response.url).endswith(f"/evidence-pins/{evidence_pin['id']}/reviews")
+        and response.request.method == "POST"
+    ) as meaning_review_response:
+        meaning_review_form.get_by_role("button", name="Record review").click()
+    assert meaning_review_response.value.status == 201, meaning_review_response.value.text()
+    meaning_review = meaning_review_response.value.json()
+    assert meaning_review["requirement_text"] == "Compare against an independent pinned source."
+    assert meaning_review["requirement_sha256"]
+    assert "pinned source compares" in meaning_review["requirement_assessment"]
+    page.get_by_text("Reviewer comparison · The pinned source compares the independent result with the cited requirement span.").wait_for()
+
+    plan_form = page.locator("form").filter(has=page.get_by_role("heading", name="Prepare revised Fabric plan"))
+    with page.expect_response(
+        lambda response: urllib.parse.unquote(response.url).endswith(f"/evidence-pins/{evidence_pin['id']}/fabric-plan")
+        and response.request.method == "POST"
+    ) as fabric_plan_response:
+        plan_form.get_by_role("button", name="Create AgentOS plan review").click()
+    assert fabric_plan_response.value.status == 201, fabric_plan_response.value.text()
+    fabric_plan_run_id = fabric_plan_response.value.json()["id"]
+    plan_run_url = f"{FRONTEND_URL}/api/v1/departments/runs/{fabric_plan_run_id}"
+    plan_deadline = time.monotonic() + 15
+    plan_state_response = api.get(plan_run_url, headers={"Authorization": f"Bearer {PLAN_REVIEWER_TOKEN}"})
+    assert plan_state_response.status == 200, plan_state_response.text()
+    plan_state = plan_state_response.json()
+    import_node = next((node for node in plan_state["nodes"] if node["role"] == "import_plan" and node["status"] == "passed"), None)
+    while import_node is None and time.monotonic() < plan_deadline:
+        time.sleep(0.1)
+        plan_state_response = api.get(plan_run_url, headers={"Authorization": f"Bearer {PLAN_REVIEWER_TOKEN}"})
+        assert plan_state_response.status == 200, plan_state_response.text()
+        plan_state = plan_state_response.json()
+        import_node = next((node for node in plan_state["nodes"] if node["role"] == "import_plan" and node["status"] == "passed"), None)
+    assert import_node is not None, "AgentOS did not import the revised evidence-bound Fabric plan"
+    imported_claim = import_node["output_json"]["evidence_bundles"][0]["claims"][0]["text"]
+    assert "Compare against an independent pinned source." in imported_claim
+    assert "The pinned source compares the independent result" in imported_claim
+    page.get_by_text("AgentOS plan review created").wait_for()
+
+    connect_browser_reviewer(PLAN_AUTHOR_TOKEN, "e2e.plan-author")
+
     with page.expect_response(
         lambda response: "/api/v1/departments/decisions/" in response.url
         and response.url.endswith("/replan")
@@ -970,10 +1037,11 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     from app.routers.outcomes import RevisedFabricPlanInput
     from app.services.outcome_replan_planner import build_revised_fabric_plan
 
+    requirement = "Compare this pinned source with the opening requirement."
     plan_input = build_revised_fabric_plan(
         SimpleNamespace(id="e2e-decision-run"),
         SimpleNamespace(sample_id="e2e-opening", payload={
-            "additional_evidence_required": "Compare this pinned source with the opening requirement."
+            "additional_evidence_required": requirement
         }),
         {
             "id": "atlas:outcome-evidence:e2e", "producer": {
@@ -982,7 +1050,12 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
             }, "source_reference": "https://example.test/evidence", "source_revision": "fixture-r1",
             "locator": "section 2", "excerpt_sha256": "a" * 64, "created_at": "2026-12-05T00:00:00Z",
         },
-        {"id": "atlas:outcome-evidence-review:e2e", "reviewer_id": "e2e.evidence-reviewer"},
+        {
+            "id": "atlas:outcome-evidence-review:e2e", "contract_version": "1.5.0",
+            "reviewer_id": "e2e.evidence-reviewer", "requirement_text": requirement,
+            "requirement_sha256": hashlib.sha256(requirement.encode()).hexdigest(),
+            "requirement_assessment": "The source span directly addresses this recorded requirement.",
+        },
         RevisedFabricPlanInput(device_memory_gb=80),
     )
     request = urllib.request.Request(
@@ -1383,7 +1456,7 @@ def main() -> int:
                 test_restored_run_tenant_isolation(page, token_state)
                 console_errors, page_errors, http_errors = attach_error_listeners(page)
 
-                test_decision_desk(page)
+                test_decision_desk(page, token_state)
                 test_blind_review(page)
                 test_fabric(page)
                 test_atlas_watchlist(page, token_state)

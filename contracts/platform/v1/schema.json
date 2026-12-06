@@ -48,7 +48,7 @@
     },
     {
       "if": { "properties": { "contract_type": { "const": "OutcomeEvidenceReview" } }, "required": ["contract_type"] },
-      "then": { "properties": { "contract_version": { "const": "1.4.0" } } }
+      "then": { "properties": { "contract_version": { "const": "1.5.0" } } }
     },
     {
       "if": { "properties": { "contract_type": { "const": "AgentPlanReviewDecision" } }, "required": ["contract_type"] },
@@ -1209,7 +1209,7 @@
         { "$ref": "#/$defs/base" },
         {
           "type": "object",
-          "required": ["contract_type", "evidence_pin_id", "evidence_pin_sha256", "decision_run_id", "decision_snapshot_sha256", "opening_sample_id", "opening_sha256", "origin_observation_sha256", "decision", "rationale", "reviewer_id", "claims_allowed", "execution_authorized", "fabric_plan_allowed", "plan_approval_required"],
+          "required": ["contract_type", "evidence_pin_id", "evidence_pin_sha256", "decision_run_id", "decision_snapshot_sha256", "opening_sample_id", "opening_sha256", "origin_observation_sha256", "requirement_text", "requirement_sha256", "requirement_assessment", "decision", "rationale", "reviewer_id", "claims_allowed", "execution_authorized", "fabric_plan_allowed", "plan_approval_required"],
           "properties": {
             "contract_type": { "const": "OutcomeEvidenceReview" },
             "evidence_pin_id": { "$ref": "#/$defs/id" },
@@ -1219,6 +1219,9 @@
             "opening_sample_id": { "$ref": "#/$defs/id" },
             "opening_sha256": { "$ref": "#/$defs/sha256" },
             "origin_observation_sha256": { "$ref": "#/$defs/sha256" },
+            "requirement_text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+            "requirement_sha256": { "$ref": "#/$defs/sha256" },
+            "requirement_assessment": { "type": "string", "minLength": 10, "maxLength": 2000 },
             "decision": { "enum": ["accept_for_planning", "request_more_evidence", "reject"] },
             "rationale": { "type": "string", "minLength": 10, "maxLength": 2000 },
             "reviewer_id": { "type": "string", "minLength": 1, "maxLength": 200 },

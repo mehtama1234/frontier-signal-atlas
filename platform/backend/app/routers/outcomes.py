@@ -1,11 +1,11 @@
 import hashlib
 import json
 from datetime import datetime, timezone
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
-from pydantic import Field, model_validator
+from pydantic import Field, StringConstraints, model_validator
 from sqlalchemy import JSON, ForeignKey, ForeignKeyConstraint, Index, String, event, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
@@ -137,6 +137,10 @@ def _checked_evidence_review_payload(row: OutcomeEvidenceMeaningReviewRecord) ->
     payload = dict(row.payload)
     if row.reviewed_by_actor is not None and payload.get("reviewer_id") != row.reviewed_by_actor:
         raise HTTPException(409, "Evidence review actor does not match its immutable payload")
+    if payload.get("contract_version") == "1.5.0":
+        requirement = payload.get("requirement_text")
+        if not isinstance(requirement, str) or hashlib.sha256(requirement.encode("utf-8")).hexdigest() != payload.get("requirement_sha256"):
+            raise HTTPException(409, "Evidence review requirement does not match its immutable digest")
     return payload
 
 
@@ -184,6 +188,9 @@ class OutcomeEvidencePin(Strict):
 class OutcomeEvidenceMeaningReview(Strict):
     decision: Literal["accept_for_planning", "request_more_evidence", "reject"]
     rationale: str = Field(min_length=10, max_length=2_000)
+    requirement_assessment: Annotated[
+        str, StringConstraints(min_length=10, max_length=2_000, strip_whitespace=True),
+    ]
 
 
 class RevisedFabricPlanInput(Strict):
@@ -470,6 +477,11 @@ def review_followup_evidence_endpoint(
     rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == run_id)))
     if opening is None or sample_id not in unresolved_reopening_ids(rows):
         raise HTTPException(409, "Evidence can only be reviewed for an unresolved reopening")
+    requirement_text = opening.payload.get("additional_evidence_required")
+    if not isinstance(requirement_text, str) or len(requirement_text.strip()) < 1:
+        raise HTTPException(409, "This reopening has no recorded evidence requirement to compare")
+    requirement_text = requirement_text.strip()
+    requirement_sha = hashlib.sha256(requirement_text.encode("utf-8")).hexdigest()
     decision_sha = hashlib.sha256(json.dumps({"evidence": decision.evidence, "review": decision.signed_review}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     opening_sha = hashlib.sha256(json.dumps(snapshot(opening), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     origin = opening.payload.get("origin_observation")
@@ -484,19 +496,21 @@ def review_followup_evidence_endpoint(
         saved = _checked_evidence_review_payload(existing)
         if existing.reviewed_by_actor is None:
             raise HTTPException(409, "This historical evidence review has unknown actor identity")
-        if existing.tenant_id == tenant_id and existing.reviewed_by_actor == reviewer and saved.get("decision") == body.decision and saved.get("rationale") == body.rationale:
+        if existing.tenant_id == tenant_id and existing.reviewed_by_actor == reviewer and saved.get("decision") == body.decision and saved.get("rationale") == body.rationale and saved.get("requirement_assessment") == body.requirement_assessment and saved.get("requirement_sha256") == requirement_sha:
             return {**saved, "authenticated_reviewer_id": existing.reviewed_by_actor}
         raise HTTPException(409, "This evidence pin already has an append-only Meaning Review")
     from ..services.agent_dag import _validate_platform_contract
     now = datetime.now(timezone.utc).isoformat()
     payload = {
-        "contract_type": "OutcomeEvidenceReview", "contract_version": "1.4.0",
+        "contract_type": "OutcomeEvidenceReview", "contract_version": "1.5.0",
         "id": f"atlas:outcome-evidence-review:{uuid4()}", "created_at": now,
         "producer": {**pin["producer"], "revision": "worktree"},
         "evidence_pin_id": pin_id, "evidence_pin_sha256": hashlib.sha256(json.dumps(pin, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest(),
         "decision_run_id": run_id, "decision_snapshot_sha256": decision_sha,
         "opening_sample_id": sample_id, "opening_sha256": opening_sha,
-        "origin_observation_sha256": origin["sha256"], "decision": body.decision,
+        "origin_observation_sha256": origin["sha256"],
+        "requirement_text": requirement_text, "requirement_sha256": requirement_sha,
+        "requirement_assessment": body.requirement_assessment, "decision": body.decision,
         "rationale": body.rationale, "reviewer_id": reviewer, "claims_allowed": False,
         "execution_authorized": False, "fabric_plan_allowed": body.decision == "accept_for_planning",
         "plan_approval_required": True,
@@ -534,9 +548,17 @@ def revised_fabric_plan_endpoint(
     review = _checked_evidence_review_payload(review_row)
     if review_row.reviewed_by_actor is None:
         raise HTTPException(409, "Cannot plan from an evidence review whose authenticated reviewer is unknown")
+    opening = db.get(OutcomeRecord, (run_id, sample_id))
+    recorded_requirement = opening.payload.get("additional_evidence_required") if opening else None
+    if (
+        review.get("contract_version") != "1.5.0"
+        or not isinstance(recorded_requirement, str)
+        or review.get("requirement_text") != recorded_requirement.strip()
+        or review.get("requirement_sha256") != hashlib.sha256(recorded_requirement.strip().encode("utf-8")).hexdigest()
+    ):
+        raise HTTPException(409, "A current requirement comparison is required before Fabric planning")
     if review_row.reviewed_by_actor == pin_row.submitted_by_actor:
         raise HTTPException(409, "Evidence review is not independent of its authenticated submitter")
-    opening = db.get(OutcomeRecord, (run_id, sample_id))
     rows = list(db.scalars(select(OutcomeRecord).where(OutcomeRecord.run_id == run_id)))
     if opening is None or sample_id not in unresolved_reopening_ids(rows):
         raise HTTPException(409, "Fabric planning requires an unresolved reopening")

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import time
 from types import SimpleNamespace
 
@@ -47,8 +48,9 @@ from local_kpi_replan_fixture import deterministic_local_benchmark
 
 def _accepted_benchmark(client) -> str:
     source_decision = SimpleNamespace(id="decision-run-local-kpi")
+    requirement = "Compare the pinned source with the unresolved requirement."
     opening = SimpleNamespace(sample_id="sample-local-kpi", payload={
-        "additional_evidence_required": "Compare the pinned source with the unresolved requirement."
+        "additional_evidence_required": requirement
     })
     pin = {
         "id": "atlas:outcome-evidence:local-kpi", "producer": {
@@ -57,7 +59,12 @@ def _accepted_benchmark(client) -> str:
         }, "source_reference": "https://example.test/evidence", "source_revision": "fixture-r1",
         "locator": "section 1", "excerpt_sha256": "a" * 64, "created_at": "2026-12-05T00:00:00Z",
     }
-    review = {"id": "atlas:outcome-evidence-review:local-kpi", "reviewer_id": "evidence-reviewer"}
+    review = {
+        "id": "atlas:outcome-evidence-review:local-kpi", "contract_version": "1.5.0",
+        "reviewer_id": "evidence-reviewer", "requirement_text": requirement,
+        "requirement_sha256": hashlib.sha256(requirement.encode()).hexdigest(),
+        "requirement_assessment": "The cited source passage addresses this comparison requirement.",
+    }
     plan_input = build_revised_fabric_plan(
         source_decision, opening, pin, review, RevisedFabricPlanInput(device_memory_gb=80)
     )

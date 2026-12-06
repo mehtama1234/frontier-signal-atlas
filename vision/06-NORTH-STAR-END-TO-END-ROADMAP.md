@@ -362,3 +362,7 @@ The hosted smoke now retries the frontend root response for up to 90 seconds aft
 ### Prove generated local principals against the live Compose API — Bend 98
 
 The Compose smoke now runs `make init-local` before startup and calls `make verify-local-compose-auth` after the API is healthy. The verifier checks the generated version-2 policy and token handoff, authenticates both principals to identity and tenant-scoped Operations routes, and confirms an invalid token is rejected without printing credentials. Hosted validation is pending. See [Bend 96](96-NORTH-STAR-BEND-LOCAL-COMPOSE-CREDENTIAL-BOOTSTRAP.md) for the credential design and [Bend 97](14-PERSISTENT-PLATFORM-END-STATE.md) for Compose readiness history.
+
+### Compare pinned follow-up evidence with the reopening requirement — Bend 99
+
+OutcomeEvidenceReview v1.5.0 binds the exact recorded requirement and its digest to a distinct reviewer assessment. DecisionDesk presents both the requirement and pin; the revised Fabric EvidenceBundle retains the comparison for later plan review. Historical review rows remain readable, but an older accepted review without this comparison cannot authorize a new plan. See [Bend 99](99-NORTH-STAR-BEND-PIN-REVIEW-REQUIREMENT-COMPARISON.md). This records a human judgment over operator-supplied evidence; it does not verify source truth or authorize claims/execution. Focused backend/contract suites, production frontend build, and all six browser surfaces pass locally with zero console/page/HTTP errors. Hosted validation is pending.

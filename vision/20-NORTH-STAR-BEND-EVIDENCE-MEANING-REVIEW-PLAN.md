@@ -7,7 +7,7 @@ Bend 19 made follow-up evidence durable, tenant-owned, and digest-only. That pin
 ## Shipped slice
 
 - `OutcomeEvidenceReview` is a versioned platform contract. The review records the exact pin, signed decision, unresolved opening, and origin digests, the reviewer, rationale, and a planning-only decision. Claims and execution stay disabled.
-- The API requires `evidence.review`, an unresolved opening, current matching hashes, and a reviewer different from the evidence submitter. Reviews are append-only and idempotent for an identical retry. Tenant boundaries are checked at each read and write.
+- The API requires `evidence.review`, an unresolved opening, current matching hashes, an exact nonempty recorded requirement, an explicit reviewer comparison of the pinned source against that requirement, and a reviewer different from the evidence submitter. The comparison and requirement digest are carried into the revised Fabric EvidenceBundle under OutcomeEvidenceReview v1.5.0. Reviews are append-only and idempotent for an identical retry. Tenant boundaries are checked at each read and write.
 - Only `accept_for_planning` unlocks the revised Fabric plan endpoint. The operator supplies the serving workload and memory ceiling. The deterministic Fabric physics kernel emits diverse candidates whose simulated KV footprint fits that ceiling.
 - MissionSpec, EvidenceBundle, and PlanBundle enter the existing local `roofline-plan-review` AgentOS workflow. Metrics are all `simulated`; candidates remain unselected; no deployment, claim, hardware measurement, or execution is authorized.
 - Decision Outcomes UI supports reviewing a pin and starting the revised plan review from the same unresolved opening.
@@ -30,4 +30,4 @@ The excerpt content is discarded after digesting. A reviewer judges relevance fo
 
 ## Next bend
 
-Record an independent, append-only plan decision and let an accepted decision run one bounded deterministic local simulation. The local physics kernel still produces simulated estimates, not actual model or hardware measurements.
+Bend 21 added an independent, append-only plan decision and bounded deterministic local simulation. Later Bends 32–37 extended independent replan, plan meaning, simulation, measurement, KPI resolution, and reopening gates; those local planner results remain simulated or unattested rather than model/hardware measurements. The remaining program follows the current execution order in [Persistent Platform End State](14-PERSISTENT-PLATFORM-END-STATE.md).

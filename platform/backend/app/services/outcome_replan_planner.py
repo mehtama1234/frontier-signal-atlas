@@ -17,6 +17,12 @@ def canonical_digest(value: dict) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
+def canonical_digest_text(value: str) -> str:
+    import hashlib
+
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
 def build_revised_fabric_plan(decision, opening, pin: dict, review: dict, request) -> dict:
     """Return MissionSpec + EvidenceBundle + unselected simulated PlanBundle.
 
@@ -24,6 +30,18 @@ def build_revised_fabric_plan(decision, opening, pin: dict, review: dict, reques
     solely from Fabric's deterministic physics-kernel simulator and stay marked
     simulated; no measurement, claim, or deployment target is inferred.
     """
+    requirement = opening.payload.get("additional_evidence_required")
+    if not isinstance(requirement, str) or not requirement.strip():
+        raise ValueError("A recorded follow-up requirement is required before planning")
+    requirement = requirement.strip()
+    if (
+        review.get("contract_version") != "1.5.0"
+        or review.get("requirement_text") != requirement
+        or review.get("requirement_sha256") != canonical_digest_text(requirement)
+        or not isinstance(review.get("requirement_assessment"), str)
+        or len(review["requirement_assessment"].strip()) < 10
+    ):
+        raise ValueError("A digest-matched reviewer comparison is required before planning")
     request_data = request.model_dump(mode="json")
     simulation = plan_cluster(
         ClusterPlanRequest(
@@ -102,7 +120,12 @@ def build_revised_fabric_plan(decision, opening, pin: dict, review: dict, reques
         }],
         "claims": [{
             "claim_id": f"planning-context:{canonical_digest({'pin': pin['id']})[:20]}",
-            "text": "A reviewer accepted this pinned source as relevant for preparing a simulation plan. This is not validation of the source contents or the original KPI.",
+            "text": (
+                "A reviewer accepted this pinned source for planning against the recorded requirement. "
+                f"Requirement: {review['requirement_text']} "
+                f"Reviewer comparison: {review['requirement_assessment']} "
+                "This is not validation of the source contents or the original KPI."
+            ),
             "support_source_ids": [source_id],
             "counter_source_ids": [],
             "fundamental_limits": ["sample_support"],

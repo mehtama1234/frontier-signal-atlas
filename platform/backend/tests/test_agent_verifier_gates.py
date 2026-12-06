@@ -180,8 +180,9 @@ def test_independent_plan_decision_runs_only_the_selected_bounded_local_simulati
     from app.db.models import PlatformContractRecord
 
     decision = SimpleNamespace(id="decision-run-local-sim")
+    requirement = "Check the source against the unresolved requirement."
     opening = SimpleNamespace(sample_id="sample-local-sim", payload={
-        "additional_evidence_required": "Check the source against the unresolved requirement."
+        "additional_evidence_required": requirement
     })
     pin = {
         "id": "atlas:outcome-evidence:local-sim", "producer": {
@@ -190,7 +191,12 @@ def test_independent_plan_decision_runs_only_the_selected_bounded_local_simulati
         }, "source_reference": "https://example.test/evidence", "source_revision": "fixture-r1",
         "locator": "section 2", "excerpt_sha256": "a" * 64, "created_at": "2026-12-05T00:00:00Z",
     }
-    review = {"id": "atlas:outcome-evidence-review:local-sim", "reviewer_id": "evidence-reviewer"}
+    review = {
+        "id": "atlas:outcome-evidence-review:local-sim", "contract_version": "1.5.0",
+        "reviewer_id": "evidence-reviewer", "requirement_text": requirement,
+        "requirement_sha256": hashlib.sha256(requirement.encode()).hexdigest(),
+        "requirement_assessment": "The source locator identifies the relevant evidence span.",
+    }
     payload = build_revised_fabric_plan(decision, opening, pin, review, RevisedFabricPlanInput(device_memory_gb=80))
     response = client.post("/api/v1/departments/runs", json={
         "blueprint_id": "roofline-plan-review", "input_contract": payload,
