@@ -1,4 +1,4 @@
-"""Verified online snapshots and non-overwriting local SQLite restore."""
+"""Verified SQLite/PostgreSQL backups with optional authenticated encryption."""
 from __future__ import annotations
 
 import argparse
@@ -15,6 +15,9 @@ from pathlib import Path
 from urllib.parse import quote
 from uuid import uuid4
 
+from cryptography.exceptions import InvalidTag
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
 from alembic.config import Config
 from alembic.script import ScriptDirectory
 import psycopg
@@ -28,6 +31,74 @@ DATABASE_FILENAME = "database.sqlite3"
 MANIFEST_FILENAME = "manifest.json"
 POSTGRES_FORMAT = "signal-desk-postgresql-backup-v1"
 POSTGRES_FILENAME = "database.dump"
+ENCRYPTED_BACKUP_FORMAT = "signal-desk-encrypted-database-backup-v1"
+ENCRYPTED_FILENAME = "database.enc"
+ENCRYPTED_MAGIC = b"SDENC1"
+ENCRYPTION_ALGORITHM = "AES-256-GCM"
+
+
+def _backup_key(value: str | bytes | None) -> bytes | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, bytes):
+        key = value
+    else:
+        try:
+            key = bytes.fromhex(value)
+        except ValueError as exc:
+            raise ValueError("SIGNAL_DESK_BACKUP_KEY must be 64 hexadecimal characters (32 bytes).") from exc
+    if len(key) != 32:
+        raise ValueError("SIGNAL_DESK_BACKUP_KEY must be 64 hexadecimal characters (32 bytes).")
+    return key
+
+
+def _encrypt_file(source: Path, destination: Path, key: bytes) -> None:
+    nonce = os.urandom(12)
+    encryptor = Cipher(algorithms.AES(key), modes.GCM(nonce)).encryptor()
+    encryptor.authenticate_additional_data(ENCRYPTED_MAGIC)
+    with source.open("rb") as src, destination.open("xb") as dst:
+        dst.write(ENCRYPTED_MAGIC + nonce)
+        for block in iter(lambda: src.read(1024 * 1024), b""):
+            dst.write(encryptor.update(block))
+        dst.write(encryptor.finalize())
+        dst.write(encryptor.tag)
+        dst.flush()
+        os.fsync(dst.fileno())
+
+
+def _decrypt_file(source: Path, destination: Path, key: bytes) -> None:
+    size = source.stat().st_size
+    header_size = len(ENCRYPTED_MAGIC) + 12
+    if size < header_size + 16:
+        raise ValueError("Encrypted backup is truncated.")
+    with source.open("rb") as src:
+        if src.read(len(ENCRYPTED_MAGIC)) != ENCRYPTED_MAGIC:
+            raise ValueError("Encrypted backup header is invalid.")
+        nonce = src.read(12)
+        src.seek(-16, os.SEEK_END)
+        tag = src.read(16)
+        src.seek(header_size)
+        decryptor = Cipher(algorithms.AES(key), modes.GCM(nonce, tag)).decryptor()
+        decryptor.authenticate_additional_data(ENCRYPTED_MAGIC)
+        remaining = size - header_size - 16
+        output_fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
+            with os.fdopen(output_fd, "wb") as dst:
+                while remaining:
+                    block = src.read(min(1024 * 1024, remaining))
+                    if not block:
+                        raise ValueError("Encrypted backup is truncated.")
+                    remaining -= len(block)
+                    dst.write(decryptor.update(block))
+                dst.write(decryptor.finalize())
+                dst.flush()
+                os.fsync(dst.fileno())
+        except InvalidTag as exc:
+            destination.unlink(missing_ok=True)
+            raise ValueError("Backup authentication failed; the key or backup is invalid.") from exc
+        except BaseException:
+            destination.unlink(missing_ok=True)
+            raise
 
 
 def _sqlite_path(database_url: str) -> Path:
@@ -185,10 +256,11 @@ def _inventory(path: Path) -> dict:
     }
 
 
-def create_backup(database_url: str, output: Path) -> dict:
+def create_backup(database_url: str, output: Path, encryption_key: str | bytes | None = None) -> dict:
     """Create a consistent SQLite or PostgreSQL backup directory, without overwriting."""
+    key = _backup_key(settings.signal_desk_backup_key if encryption_key is None else encryption_key)
     if make_url(database_url).get_backend_name() == "postgresql":
-        return _create_postgres_backup(database_url, output)
+        return _create_postgres_backup(database_url, output, key)
     source = _sqlite_path(database_url)
     output = output.expanduser()
     if output.is_symlink():
@@ -205,23 +277,40 @@ def create_backup(database_url: str, output: Path) -> dict:
             with sqlite3.connect(snapshot) as target_db:
                 source_db.backup(target_db)
         inventory = _inventory(snapshot)
+        database_digest = _sha256(snapshot)
+        payload = snapshot
+        manifest_format = BACKUP_FORMAT
+        filename = DATABASE_FILENAME
+        if key is not None:
+            payload = staging / ENCRYPTED_FILENAME
+            _encrypt_file(snapshot, payload, key)
+            snapshot.unlink()
+            manifest_format = ENCRYPTED_BACKUP_FORMAT
+            filename = ENCRYPTED_FILENAME
         manifest = {
-            "format": BACKUP_FORMAT,
+            "format": manifest_format,
             "created_at": datetime.now(timezone.utc).isoformat(),
-            "database_file": DATABASE_FILENAME,
-            "size_bytes": snapshot.stat().st_size,
-            "sha256": _sha256(snapshot),
+            "database_file": filename,
+            "size_bytes": payload.stat().st_size,
+            "sha256": _sha256(payload),
             **inventory,
         }
+        if key is not None:
+            manifest["encryption"] = {
+                "algorithm": ENCRYPTION_ALGORITHM,
+                "nonce_bytes": 12,
+                "tag_bytes": 16,
+                "database_sha256": database_digest,
+            }
         manifest_path = staging / MANIFEST_FILENAME
         manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        with snapshot.open("rb") as stream:
+        with payload.open("rb") as stream:
             os.fsync(stream.fileno())
         with manifest_path.open("rb") as stream:
             os.fsync(stream.fileno())
         # Move complete files into the reserved, new directory. An interrupted
         # create remains unverifiable instead of appearing as a valid artifact.
-        os.replace(snapshot, output / DATABASE_FILENAME)
+        os.replace(payload, output / filename)
         os.replace(manifest_path, output / MANIFEST_FILENAME)
         directory_fd = os.open(output, os.O_RDONLY)
         try:
@@ -237,7 +326,7 @@ def create_backup(database_url: str, output: Path) -> dict:
         shutil.rmtree(staging, ignore_errors=True)
 
 
-def _create_postgres_backup(database_url: str, output: Path) -> dict:
+def _create_postgres_backup(database_url: str, output: Path, key: bytes | None = None) -> dict:
     output = output.expanduser()
     if output.is_symlink():
         raise ValueError("Backup output must not be a symlink.")
@@ -279,23 +368,40 @@ def _create_postgres_backup(database_url: str, output: Path) -> dict:
                 ),
                 database_url,
             )
+        payload = dump
+        manifest_format = POSTGRES_FORMAT
+        filename = POSTGRES_FILENAME
+        database_digest = _sha256(dump)
+        if key is not None:
+            payload = staging / ENCRYPTED_FILENAME
+            _encrypt_file(dump, payload, key)
+            dump.unlink()
+            manifest_format = ENCRYPTED_BACKUP_FORMAT
+            filename = ENCRYPTED_FILENAME
         manifest = {
-            "format": POSTGRES_FORMAT,
+            "format": manifest_format,
             "created_at": datetime.now(timezone.utc).isoformat(),
-            "database_file": POSTGRES_FILENAME,
-            "size_bytes": dump.stat().st_size,
-            "sha256": _sha256(dump),
+            "database_file": filename,
+            "size_bytes": payload.stat().st_size,
+            "sha256": _sha256(payload),
             "integrity_check": "pg_restore_listed",
             "alembic_revision": revisions[0],
             "server_version_num": str(version),
             "row_counts": counts,
         }
+        if key is not None:
+            manifest["encryption"] = {
+                "algorithm": ENCRYPTION_ALGORITHM,
+                "nonce_bytes": 12,
+                "tag_bytes": 16,
+                "database_sha256": database_digest,
+            }
         manifest_path = staging / MANIFEST_FILENAME
         manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        for path in (dump, manifest_path):
+        for path in (payload, manifest_path):
             with path.open("rb") as stream:
                 os.fsync(stream.fileno())
-        os.replace(dump, output / POSTGRES_FILENAME)
+        os.replace(payload, output / filename)
         os.replace(manifest_path, output / MANIFEST_FILENAME)
         directory_fd = os.open(output, os.O_RDONLY)
         try:
@@ -311,7 +417,7 @@ def _create_postgres_backup(database_url: str, output: Path) -> dict:
         shutil.rmtree(staging, ignore_errors=True)
 
 
-def verify_backup(backup_dir: Path) -> dict:
+def verify_backup(backup_dir: Path, encryption_key: str | bytes | None = None) -> dict:
     backup_dir = backup_dir.expanduser()
     if backup_dir.is_symlink() or not backup_dir.is_dir():
         raise ValueError("Backup path must be a directory, not a symlink.")
@@ -324,6 +430,7 @@ def verify_backup(backup_dir: Path) -> dict:
     expected_filename = {
         BACKUP_FORMAT: DATABASE_FILENAME,
         POSTGRES_FORMAT: POSTGRES_FILENAME,
+        ENCRYPTED_BACKUP_FORMAT: ENCRYPTED_FILENAME,
     }.get(manifest.get("format"))
     if filename != expected_filename or {path.name for path in backup_dir.iterdir()} != {filename, MANIFEST_FILENAME}:
         raise ValueError("Backup directory is incomplete or contains unexpected files.")
@@ -332,7 +439,30 @@ def verify_backup(backup_dir: Path) -> dict:
         raise ValueError("Backup files must not be symlinks.")
     if snapshot.stat().st_size != manifest.get("size_bytes") or _sha256(snapshot) != manifest.get("sha256"):
         raise ValueError("Backup database digest or size does not match its manifest.")
-    if manifest["format"] == BACKUP_FORMAT:
+    if manifest["format"] == ENCRYPTED_BACKUP_FORMAT:
+        encryption = manifest.get("encryption")
+        if not isinstance(encryption, dict) or encryption.get("algorithm") != ENCRYPTION_ALGORITHM or encryption.get("nonce_bytes") != 12 or encryption.get("tag_bytes") != 16 or not re.fullmatch(r"[0-9a-f]{64}", str(encryption.get("database_sha256", ""))):
+            raise ValueError("Encrypted backup manifest is malformed.")
+        key = _backup_key(settings.signal_desk_backup_key if encryption_key is None else encryption_key)
+        if key is not None:
+            expected_plain_filename = POSTGRES_FILENAME if manifest.get("integrity_check") == "pg_restore_listed" else DATABASE_FILENAME
+            with tempfile.TemporaryDirectory(prefix="signal-desk-backup-verify-") as temp_dir:
+                plaintext = Path(temp_dir) / expected_plain_filename
+                _decrypt_file(snapshot, plaintext, key)
+                if _sha256(plaintext) != encryption["database_sha256"]:
+                    raise ValueError("Decrypted backup database digest does not match its manifest.")
+                if expected_plain_filename == DATABASE_FILENAME:
+                    actual = _inventory(plaintext)
+                    for key_name, value in actual.items():
+                        if manifest.get(key_name) != value:
+                            raise ValueError(f"Backup manifest does not match the database ({key_name}).")
+                else:
+                    if manifest.get("integrity_check") != "pg_restore_listed":
+                        raise ValueError("PostgreSQL backup manifest is malformed.")
+                    if _postgres_client_major() != int(manifest["server_version_num"]) // 10000:
+                        raise RuntimeError("The PostgreSQL backup client major version does not match this archive.")
+                    _run_pg(["pg_restore", "--list", str(plaintext)], "postgresql:///")
+    elif manifest["format"] == BACKUP_FORMAT:
         actual = _inventory(snapshot)
         for key, value in actual.items():
             if manifest.get(key) != value:
@@ -346,10 +476,32 @@ def verify_backup(backup_dir: Path) -> dict:
     return manifest
 
 
-def restore_backup(backup_dir: Path, destination: Path | str) -> dict:
+def restore_backup(backup_dir: Path, destination: Path | str, encryption_key: str | bytes | None = None) -> dict:
     """Verify a backup and atomically install it at a new database path."""
-    manifest = verify_backup(backup_dir)
+    manifest = verify_backup(backup_dir, encryption_key)
     backup_dir = backup_dir.expanduser().resolve()
+    if manifest["format"] == ENCRYPTED_BACKUP_FORMAT:
+        encrypted_key = _backup_key(settings.signal_desk_backup_key if encryption_key is None else encryption_key)
+        if encrypted_key is None:
+            raise ValueError("SIGNAL_DESK_BACKUP_KEY is required to restore this encrypted backup.")
+        plain_format = POSTGRES_FORMAT if manifest.get("integrity_check") == "pg_restore_listed" else BACKUP_FORMAT
+        plain_filename = POSTGRES_FILENAME if plain_format == POSTGRES_FORMAT else DATABASE_FILENAME
+        with tempfile.TemporaryDirectory(prefix="signal-desk-encrypted-restore-") as temp_dir:
+            plain_dir = Path(temp_dir) / "plain-backup"
+            plain_dir.mkdir(mode=0o700)
+            plain_file = plain_dir / plain_filename
+            _decrypt_file(backup_dir / ENCRYPTED_FILENAME, plain_file, encrypted_key)
+            if _sha256(plain_file) != manifest["encryption"]["database_sha256"]:
+                raise ValueError("Decrypted backup database digest does not match its manifest.")
+            plain_manifest = {key: value for key, value in manifest.items() if key not in {"encryption", "database_file", "sha256", "size_bytes"}}
+            plain_manifest.update({
+                "format": plain_format,
+                "database_file": plain_filename,
+                "sha256": manifest["encryption"]["database_sha256"],
+                "size_bytes": plain_file.stat().st_size,
+            })
+            (plain_dir / MANIFEST_FILENAME).write_text(json.dumps(plain_manifest), encoding="utf-8")
+            return restore_backup(plain_dir, destination)
     if manifest["format"] == POSTGRES_FORMAT:
         return _restore_postgres_backup(backup_dir, str(destination), manifest)
     destination = Path(destination).expanduser()
@@ -442,9 +594,9 @@ def _restore_postgres_backup(backup_dir: Path, destination_url: str, manifest: d
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Create and verify local Signal-Desk SQLite backups.")
+    parser = argparse.ArgumentParser(description="Create, verify, and restore Signal-Desk database backups.")
     sub = parser.add_subparsers(dest="command", required=True)
-    create = sub.add_parser("create", help="Create a consistent SQLite snapshot directory.")
+    create = sub.add_parser("create", help="Create a consistent SQLite or PostgreSQL backup directory.")
     create.add_argument("--output", required=True, type=Path)
     verify = sub.add_parser("verify", help="Verify a backup before restoring it.")
     verify.add_argument("backup", type=Path)

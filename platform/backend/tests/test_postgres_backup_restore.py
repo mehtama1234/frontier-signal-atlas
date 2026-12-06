@@ -1,4 +1,5 @@
 import json
+import secrets
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 import time
@@ -70,14 +71,16 @@ def test_postgres_custom_dump_round_trip_preserves_revision_and_rows(tmp_path):
         db.commit()
 
     backup = tmp_path / "postgres-backup"
-    manifest = create_backup(source_url.render_as_string(hide_password=False), backup)
-    assert manifest["format"] == "signal-desk-postgresql-backup-v1"
-    assert verify_backup(backup) == manifest
+    key = secrets.token_hex(32)
+    manifest = create_backup(source_url.render_as_string(hide_password=False), backup, encryption_key=key)
+    assert manifest["format"] == "signal-desk-encrypted-database-backup-v1"
+    assert {path.name for path in backup.iterdir()} == {"database.enc", "manifest.json"}
+    assert verify_backup(backup, encryption_key=key) == manifest
 
     restored_name = "restore_" + uuid4().hex
     restored_url = _postgres_url(restored_name)
     try:
-        result = restore_backup(backup, restored_url.render_as_string(hide_password=False))
+        result = restore_backup(backup, restored_url.render_as_string(hide_password=False), encryption_key=key)
         assert result["alembic_revision"] == manifest["alembic_revision"]
         restored = create_engine(restored_url)
         try:

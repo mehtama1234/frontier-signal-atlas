@@ -67,6 +67,7 @@ def bootstrap(output_dir: Path) -> tuple[Path, Path]:
             f"POSTGRES_PASSWORD={secrets.token_urlsafe(32)}",
             f"ATLAS_ACCESS_POLICY_JSON='{json.dumps(policy, separators=(',', ':'))}'",
             f"FABRIC_AGENT_BUDGET_HMAC_SECRET={secrets.token_urlsafe(48)}",
+            f"SIGNAL_DESK_BACKUP_KEY={secrets.token_hex(32)}",
             f"GITHUB_WEBHOOK_SECRET={secrets.token_urlsafe(48)}",
             "GITHUB_WEBHOOK_REPOSITORY=mehtama1234/frontier-signal-atlas",
             "AGENTOS_GLOBAL_CONCURRENCY_LIMIT=1",

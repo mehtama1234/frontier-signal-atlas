@@ -1,8 +1,14 @@
+import hashlib
+import json
+import os
 from pathlib import Path
+import subprocess
+import secrets
+import sys
 from uuid import uuid4
 
 import pytest
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine, inspect, select, text
 from sqlalchemy.orm import sessionmaker
 
 from app import main
@@ -70,3 +76,87 @@ def test_corrupt_backup_and_existing_targets_are_never_overwritten(client, tmp_p
     with pytest.raises(ValueError, match="digest or size"):
         restore_backup(backup, destination)
     assert destination.read_bytes() == b"keep this file"
+
+
+def test_encrypted_backup_authenticates_key_and_restores_without_plaintext_artifact(client, tmp_path):
+    source = Path(main.engine.url.database)
+    key = secrets.token_hex(32)
+    backup = tmp_path / "encrypted-backup"
+    manifest = create_backup("sqlite:///" + str(source), backup, encryption_key=key)
+    assert manifest["format"] == "signal-desk-encrypted-database-backup-v1"
+    assert manifest["encryption"]["algorithm"] == "AES-256-GCM"
+    assert {path.name for path in backup.iterdir()} == {"database.enc", "manifest.json"}
+    assert not (backup / "database.sqlite3").exists()
+    assert verify_backup(backup)["sha256"] == manifest["sha256"]
+    assert verify_backup(backup, encryption_key=key) == manifest
+    with pytest.raises(ValueError, match="authentication failed"):
+        verify_backup(backup, encryption_key=secrets.token_hex(32))
+    restored = tmp_path / "encrypted-restored.db"
+    restore_backup(backup, restored, encryption_key=key)
+    engine = create_engine("sqlite:///" + str(restored))
+    try:
+        with sessionmaker(engine)() as db:
+            assert set(manifest["row_counts"]) <= set(inspect(engine).get_table_names())
+            assert manifest["alembic_revision"] == db.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
+    finally:
+        engine.dispose()
+
+
+def test_encrypted_backup_requires_key_for_restore_and_rejects_bad_key_format(client, tmp_path):
+    source = Path(main.engine.url.database)
+    backup = tmp_path / "encrypted-backup"
+    create_backup("sqlite:///" + str(source), backup, encryption_key=secrets.token_hex(32))
+    with pytest.raises(ValueError, match="64 hexadecimal"):
+        create_backup("sqlite:///" + str(source), tmp_path / "invalid-key", encryption_key="short")
+    with pytest.raises(ValueError, match="authentication failed"):
+        restore_backup(backup, tmp_path / "restored.db", encryption_key=secrets.token_hex(32))
+    assert not (tmp_path / "restored.db").exists()
+    with pytest.raises(ValueError, match="required to restore"):
+        restore_backup(backup, tmp_path / "keyless.db", encryption_key="")
+    assert not (tmp_path / "keyless.db").exists()
+
+
+def test_encrypted_backup_rejects_tampering_even_if_manifest_digest_is_rewritten(client, tmp_path):
+    source = Path(main.engine.url.database)
+    key = secrets.token_hex(32)
+    backup = tmp_path / "encrypted-backup"
+    create_backup("sqlite:///" + str(source), backup, encryption_key=key)
+    payload = backup / "database.enc"
+    changed = bytearray(payload.read_bytes())
+    changed[20] ^= 1
+    payload.write_bytes(changed)
+    manifest_path = backup / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["sha256"] = hashlib.sha256(changed).hexdigest()
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="authentication failed"):
+        verify_backup(backup, encryption_key=key)
+
+
+def test_backup_cli_uses_configured_key_for_create_verify_and_restore(client, tmp_path):
+    source = Path(main.engine.url.database)
+    key = secrets.token_hex(32)
+    backup = tmp_path / "cli-backup"
+    restored = tmp_path / "cli-restored.db"
+    environment = os.environ.copy()
+    environment.update({
+        "PYTHONPATH": str(Path(__file__).resolve().parents[1]),
+        "DATABASE_URL": "sqlite:///" + str(source),
+        "SIGNAL_DESK_BACKUP_KEY": key,
+    })
+    for args in (
+        ["create", "--output", str(backup)],
+        ["verify", str(backup)],
+        ["restore", str(backup), "--database", str(restored)],
+    ):
+        result = subprocess.run(
+            [sys.executable, "-m", "app.db.backups", *args],
+            cwd=Path(__file__).resolve().parents[1],
+            env=environment,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        assert key not in result.stdout + result.stderr
+    assert (backup / "database.enc").is_file()
+    assert restored.is_file()
