@@ -33,6 +33,18 @@ type Summary = {
     tenant_concurrency_limit_effective: number | null;
     tenant_concurrency_scope: "postgresql_database" | "current_process" | "disabled";
   };
+  lab_worker: {
+    status: "healthy" | "unavailable" | "misconfigured" | "not_configured";
+    admission: "available" | "busy" | "unknown";
+    active_executions: number | null;
+    concurrency_limit: number | null;
+    capacity_scope: string;
+    capacity_note: string;
+    health_checked_at: string;
+    attempts_in_snapshot: number;
+    attempt_counts: Record<string, number>;
+    recent_attention: { execution_id: string; lab_id: string; status: string; updated_at: string; reason: string | null }[];
+  };
   publication: {
     tenant_watchlist_proposals: number;
     proposals_without_delivery_report: number;
@@ -252,6 +264,44 @@ export default function Operations() {
                 ? ` · configured ${jobs!.tenant_concurrency_limit}; shared effective cap ${jobs!.tenant_concurrency_limit_effective ?? "disabled"}`
                 : ""}
             </p>
+          </section>
+          <section className="panel" aria-label="Lab worker operations" style={{ marginTop: "1rem" }}>
+            <h2>Lab worker health and recovery</h2>
+            <div className="row">
+              <span className="tag">Worker · {data.lab_worker.status.replaceAll("_", " ")}</span>
+              <span className="tag">Admission · {data.lab_worker.admission}</span>
+              <span>Sandbox active · {data.lab_worker.active_executions == null ? "unknown" : `${data.lab_worker.active_executions} / ${data.lab_worker.concurrency_limit ?? "?"}`}</span>
+              <span>Health checked · {new Date(data.lab_worker.health_checked_at).toLocaleString()}</span>
+            </div>
+            <p className="muted" style={{ marginTop: "0.6rem" }}>{data.lab_worker.capacity_note}</p>
+            {data.lab_worker.status === "not_configured" ? (
+              <p className="muted">No dedicated worker is configured. The direct sandbox fallback may run here, but it has no shared admission gate.</p>
+            ) : data.lab_worker.status !== "healthy" ? (
+              <p className="error">The dedicated worker is not confirmed healthy. Lab runs may be rejected or fail until the local worker deployment is available.</p>
+            ) : null}
+            <div className="kpis">
+              {[
+                ["Attempts in snapshot", data.lab_worker.attempts_in_snapshot],
+                ["Rejected", data.lab_worker.attempt_counts.rejected],
+                ["Timed out", data.lab_worker.attempt_counts.timed_out],
+                ["Failed", data.lab_worker.attempt_counts.failed],
+                ["Interrupted", data.lab_worker.attempt_counts.interrupted],
+              ].map(([label, value]) => (
+                <div className="card" key={String(label)}><div className="muted">{label}</div><div className="big">{number(value as number)}</div></div>
+              ))}
+            </div>
+            <h3>Recent attempts needing attention</h3>
+            {data.lab_worker.recent_attention.length === 0 ? (
+              <p>No rejected, failed, timed-out, or interrupted lab attempts for this tenant.</p>
+            ) : (
+              <ul>{data.lab_worker.recent_attention.map((attempt) => (
+                <li key={attempt.execution_id}>
+                  <Link href="/labs">{attempt.lab_id}</Link> · {attempt.status.replaceAll("_", " ")} · {new Date(attempt.updated_at).toLocaleString()}
+                  {attempt.reason ? <div className="muted">{attempt.reason}</div> : null}
+                </li>
+              ))}</ul>
+            )}
+            <Link className="action" href="/labs">Inspect history and retry a lab</Link>
           </section>
           <section className="panel" aria-label="Expired AgentOS lease recovery queue" style={{ marginTop: "1rem" }}>
             <h2>Expired lease recovery</h2>

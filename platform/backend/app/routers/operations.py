@@ -5,11 +5,13 @@ import json
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
+import httpx
 from sqlalchemy import select
 
 from ..db.models import (
     AgentRunJobRecord,
     DepartmentRun,
+    LabExecutionEvent,
     HardwareEvidenceCandidateLinkRecord,
     PublicationOutboxRecord,
     ProviderCallAttemptRecord,
@@ -59,12 +61,93 @@ def _delivery_event_is_intact(row) -> bool:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest() == row.event_sha256
 
 
+def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
+    """Probe the private worker and summarize this tenant's most recent attempts."""
+    worker_url = (settings.lab_worker_url or "").strip().rstrip("/")
+    if not worker_url:
+        health = {"status": "not_configured", "admission": "unknown", "active_executions": None,
+                  "concurrency_limit": None, "capacity_scope": "unknown",
+                  "capacity_note": "Dedicated worker is not configured; the direct sandbox fallback has no shared admission gate."}
+    elif not settings.lab_worker_token:
+        health = {"status": "misconfigured", "admission": "unknown", "active_executions": None,
+                  "concurrency_limit": 1, "capacity_scope": "single_worker_process",
+                  "capacity_note": "Worker URL is configured but its service credential is missing."}
+    else:
+        try:
+            response = httpx.get(worker_url + "/internal/health", timeout=1.0, trust_env=False)
+            response.raise_for_status()
+            payload = response.json()
+            if (
+                not isinstance(payload, dict)
+                or payload.get("status") != "ok"
+                or payload.get("capacity_scope") != "single_worker_process"
+                or payload.get("admission") not in {"available", "busy"}
+                or type(payload.get("active_executions")) is not int
+                or type(payload.get("concurrency_limit")) is not int
+                or payload["active_executions"] < 0
+                or payload["concurrency_limit"] < 1
+                or payload["active_executions"] > payload["concurrency_limit"]
+            ):
+                raise ValueError("Unexpected worker health response")
+            health = {"status": "healthy", "admission": payload.get("admission", "unknown"),
+                      "active_executions": payload.get("active_executions"),
+                      "concurrency_limit": payload.get("concurrency_limit"),
+                      "capacity_scope": payload["capacity_scope"],
+                      "capacity_note": "Worker capacity applies only to this single worker process; no durable queue is configured."}
+        except (httpx.HTTPError, ValueError, TypeError, AttributeError):
+            health = {"status": "unavailable", "admission": "unknown", "active_executions": None,
+                      "concurrency_limit": 1, "capacity_scope": "single_worker_process",
+                      "capacity_note": "The configured worker probe failed; capacity is unknown until the worker is reachable."}
+
+    events = db.scalars(
+        select(LabExecutionEvent)
+        .where(LabExecutionEvent.tenant_id == tenant_id)
+        .order_by(LabExecutionEvent.created_at.desc(), LabExecutionEvent.id.desc())
+        .limit(500)
+    )
+    attempts = {}
+    for event in events:
+        item = attempts.setdefault(event.execution_id, {
+            "execution_id": event.execution_id, "lab_id": event.lab_id,
+            "status": event.status, "updated_at": event.created_at,
+            "reason": event.reason,
+        })
+    cutoff = now.timestamp() - 30
+    for item in attempts.values():
+        if item["status"] == "running":
+            try:
+                started = datetime.fromisoformat(item["updated_at"])
+                if started.tzinfo is None:
+                    started = started.replace(tzinfo=timezone.utc)
+                if started.timestamp() < cutoff:
+                    item["status"] = "interrupted"
+                    item["reason"] = "Worker stopped before recording a terminal event"
+            except (TypeError, ValueError):
+                item["status"] = "unknown"
+                item["reason"] = "Lifecycle timestamp could not be interpreted"
+    recent = sorted(attempts.values(), key=lambda item: item["updated_at"], reverse=True)
+    attention = [item for item in recent if item["status"] in {"rejected", "failed", "timed_out", "interrupted", "unknown"}]
+    statuses = ("running", "completed", "rejected", "failed", "timed_out", "interrupted", "unknown")
+    health.update({
+        "health_checked_at": now.isoformat(),
+        "attempt_counts": {status: sum(item["status"] == status for item in attempts.values()) for status in statuses},
+        "attempts_in_snapshot": len(attempts),
+        "recent_attention": [
+            {"execution_id": item["execution_id"], "lab_id": item["lab_id"], "status": item["status"],
+             "updated_at": item["updated_at"], "reason": item["reason"]}
+            for item in attention[:10]
+        ],
+    })
+    return health
+
+
 @router.get("/summary")
 def operations_summary(reviewer: str = Depends(require_atlas_capability("operations.read")), db=Depends(session)):
     """Return tenant-scoped counts plus actor-scoped shared ledger counts, never raw event content."""
     tenant_id = atlas_principal_tenant(reviewer)
     now = datetime.now(timezone.utc)
     now_epoch = now.timestamp()
+    lab_worker = _lab_worker_snapshot(db, tenant_id, now)
 
     jobs = list(db.scalars(select(AgentRunJobRecord).where(AgentRunJobRecord.tenant_id == tenant_id)))
     runs = list(db.scalars(select(DepartmentRun).where(DepartmentRun.tenant_id == tenant_id)))
@@ -185,6 +268,7 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
                 "current_process" if tenant_concurrency_limit_effective is not None else "disabled"
             ),
         },
+        "lab_worker": lab_worker,
         "publication": {
             "tenant_watchlist_proposals": len(proposals),
             "proposals_without_delivery_report": sum(

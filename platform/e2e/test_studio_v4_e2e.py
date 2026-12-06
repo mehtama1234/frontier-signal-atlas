@@ -1207,6 +1207,19 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     print("   PASS: an accepted local KPI breach creates a bounded, digest-pinned AgentOS follow-up proposal")
 
 
+def test_lab_worker_operations(page: Page, token_state: dict[str, str]) -> None:
+    print("-> Testing Operations lab-worker visibility...")
+    token_state["token"] = FOLLOWUP_REVIEWER_TOKEN
+    page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
+    section = page.get_by_role("region", name="Lab worker operations")
+    section.get_by_text("Worker · not configured", exact=True).wait_for()
+    section.get_by_text("direct sandbox fallback has no shared admission gate", exact=False).wait_for()
+    recovery_link = section.get_by_role("link", name="Inspect history and retry a lab")
+    assert recovery_link.get_attribute("href") == "/labs"
+    token_state["token"] = PLAN_AUTHOR_TOKEN
+    print("   PASS: Operations shows worker configuration and links to lab recovery")
+
+
 def test_operations(page: Page, token_state: dict[str, str]) -> None:
     print("-> [7/7] Testing /operations (tenant-scoped operations)...")
     token_state["token"] = FOLLOWUP_REVIEWER_TOKEN
@@ -1232,6 +1245,10 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_role("heading", name="Operations", exact=True).wait_for()
     page.get_by_text("tenant_scoped_operational_snapshot", exact=True).wait_for()
     page.get_by_role("heading", name="AgentOS work queue").wait_for()
+    lab_worker = page.get_by_role("region", name="Lab worker operations")
+    lab_worker.get_by_text("Worker · not configured", exact=True).wait_for()
+    lab_recovery_link = lab_worker.get_by_role("link", name="Inspect history and retry a lab")
+    assert lab_recovery_link.get_attribute("href") == "/labs"
     recovery = page.get_by_role("region", name="Expired AgentOS lease recovery queue")
     recovery.get_by_text("agent_job_claimed · sequence 2", exact=False).wait_for()
     recovery_link = recovery.get_by_role("link", name="Recovery rehearsal run")
@@ -1436,6 +1453,8 @@ def main() -> int:
         backend_env["DATABASE_URL"] = f"sqlite:///{db_path}"
         backend_env["OPENAI_COMPAT_BASE_URL"] = f"http://127.0.0.1:{provider_server.server_port}/v1"
         backend_env["GITHUB_WEBHOOK_SECRET"] = E2E_GITHUB_WEBHOOK_SECRET
+        backend_env["LAB_WORKER_URL"] = ""
+        backend_env["LAB_WORKER_TOKEN"] = ""
         # This server is an isolated throwaway test instance; production remains fail-closed.
         backend_env["ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS"] = "false"
         backend_env["ATLAS_ACCESS_POLICY_JSON"] = json.dumps({
@@ -1540,6 +1559,7 @@ def main() -> int:
                 test_fabric(page)
                 test_lab_worker_backpressure(page, http_errors)
                 test_atlas_watchlist(page, token_state)
+                test_lab_worker_operations(page, token_state)
                 test_agents(page, token_state, provider_stub)
                 test_operations(page, token_state)
 

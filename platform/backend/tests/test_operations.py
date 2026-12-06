@@ -9,6 +9,7 @@ from app.config import settings
 from app.db.models import (
     AgentRunJobRecord,
     DepartmentRun,
+    LabExecutionEvent,
     PublicationDeliveryEventRecord,
     PublicationOutboxRecord,
     WatchlistAgentRunLinkRecord,
@@ -22,6 +23,19 @@ from app.services.reviewer_auth import authenticated_reviewer
 
 
 def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(client, monkeypatch):
+    from app.routers import operations as operations_router
+
+    monkeypatch.setattr(settings, "lab_worker_url", "http://lab-worker:8001")
+    monkeypatch.setattr(settings, "lab_worker_token", "worker-token-that-must-not-be-exposed")
+    class WorkerHealth:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"status": "ok", "admission": "available", "active_executions": 0,
+                    "concurrency_limit": 1, "capacity_scope": "single_worker_process"}
+
+    monkeypatch.setattr(operations_router.httpx, "get", lambda *_args, **_kwargs: WorkerHealth())
     tokens = {
         "alpha": "operations-tenant-alpha-token-long-000000000000",
         "beta": "operations-tenant-beta-token-long-0000000000000",
@@ -166,6 +180,16 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
             execution_context_json=recovery_context, context_sha256=_canonical_digest(recovery_context),
             attempts=1, lease_expires_at=time.time() - 42, updated_at=time.time(),
         ))
+        for execution_id, tenant, lab_id, status, reason in (
+            ("alpha-lab-rejected", "alpha", "rsi", "rejected", "Lab worker is at its local execution limit"),
+            ("beta-lab-timeout", "beta", "hpma", "timed_out", "Lab execution exceeded its time budget"),
+        ):
+            db.add(LabExecutionEvent(
+                id=f"{execution_id}-event", execution_id=execution_id,
+                lab_id=f"frontier-signal-atlas:{lab_id}", tenant_id=tenant,
+                created_by=f"{tenant}.operator", created_at=datetime.now(timezone.utc).isoformat(),
+                status=status, reason=reason,
+            ))
         db.commit()
 
     alpha = client.get("/api/v1/operations/summary", headers=headers("alpha"))
@@ -179,6 +203,15 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
     assert a["agent_jobs"]["tenant_concurrency_limit"] == 3
     assert a["agent_jobs"]["tenant_concurrency_limit_effective"] == 2
     assert a["agent_jobs"]["tenant_concurrency_scope"] == "current_process"
+    assert a["lab_worker"]["status"] == "healthy"
+    assert a["lab_worker"]["admission"] == "available"
+    assert a["lab_worker"]["active_executions"] == 0
+    assert a["lab_worker"]["attempt_counts"]["rejected"] == 1
+    assert a["lab_worker"]["recent_attention"][0]["execution_id"] == "alpha-lab-rejected"
+    assert b["lab_worker"]["attempt_counts"]["timed_out"] == 1
+    assert b["lab_worker"]["recent_attention"][0]["execution_id"] == "beta-lab-timeout"
+    assert "beta-lab-timeout" not in json.dumps(a["lab_worker"])
+    assert "alpha-lab-rejected" not in json.dumps(b["lab_worker"])
     assert len(a["agent_jobs"]["expired_lease_recovery_queue"]) == 1
     recovery_item = a["agent_jobs"]["expired_lease_recovery_queue"][0]
     assert recovery_item["run_id"] == "ops-alpha-expired-run"
@@ -211,6 +244,14 @@ def test_operations_summary_is_tenant_scoped_and_redacts_synthetic_payloads(clie
     assert "alpha-review-event-private-detail" not in json.dumps(b)
     assert "must never be returned" not in json.dumps(a)
     assert "tenant_scoped_operational_snapshot" == a["evidence_class"]
+    assert "worker-token-that-must-not-be-exposed" not in json.dumps(a)
+    def worker_offline(*_args, **_kwargs):
+        raise operations_router.httpx.ConnectError("worker endpoint unavailable")
+    monkeypatch.setattr(operations_router.httpx, "get", worker_offline)
+    offline = client.get("/api/v1/operations/summary", headers=headers("alpha")).json()
+    assert offline["lab_worker"]["status"] == "unavailable"
+    assert offline["lab_worker"]["admission"] == "unknown"
+    assert "lab-worker" not in json.dumps(offline["lab_worker"])
     assert client.get("/api/v1/operations/summary", headers=headers("observer")).status_code == 403
 
 
@@ -221,6 +262,8 @@ def test_operations_summary_fails_closed_on_corrupt_agent_run_history(client, mo
     }}
     monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
     monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    monkeypatch.setattr(settings, "lab_worker_url", None)
+    monkeypatch.setattr(settings, "lab_worker_token", None)
     client.app.dependency_overrides.pop(authenticated_reviewer, None)
     with client.sessions() as db:
         db.add(DepartmentRun(

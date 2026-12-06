@@ -22,7 +22,14 @@ class LabRequest(BaseModel):
 
 @app.get("/internal/health")
 def health():
-    return {"status": "ok"}
+    active = int(_execution_lock.locked())
+    return {
+        "status": "ok",
+        "admission": "busy" if active else "available",
+        "active_executions": active,
+        "concurrency_limit": 1,
+        "capacity_scope": "single_worker_process",
+    }
 
 
 @app.post("/internal/run")

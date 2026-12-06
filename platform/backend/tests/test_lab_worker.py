@@ -18,6 +18,15 @@ def test_worker_rejects_an_invalid_shared_credential(tmp_path, monkeypatch):
     assert response.status_code == 401
 
 
+def test_worker_health_reports_single_process_admission_state():
+    response = TestClient(app).get("/internal/health")
+    assert response.status_code == 200
+    assert response.json() == {
+        "status": "ok", "admission": "available", "active_executions": 0,
+        "concurrency_limit": 1, "capacity_scope": "single_worker_process",
+    }
+
+
 def test_worker_rejects_sources_outside_read_only_lab_tree(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "repos_root", tmp_path)
     monkeypatch.setattr(settings, "lab_worker_token", "worker-secret-for-test")
