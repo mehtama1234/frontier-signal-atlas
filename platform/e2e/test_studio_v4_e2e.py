@@ -644,6 +644,29 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str]) -> None:
     run_path = "**/api/v1/labs/*/*/run"
     responses = 0
 
+    def return_history(route):
+        events = []
+        if responses >= 1:
+            events.append({
+                "execution_id": "fixture-rejected-run", "lab_id": "fixture-lab",
+                "created_by": "e2e.plan-author", "status": "rejected",
+                "reason": "Lab worker is at its local execution limit",
+                "events": [
+                    {"status": "running", "at": "2026-12-06T00:00:00+00:00", "reason": None},
+                    {"status": "rejected", "at": "2026-12-06T00:00:01+00:00", "reason": "Lab worker is at its local execution limit"},
+                ],
+            })
+        if responses >= 2:
+            events.append({
+                "execution_id": "fixture-completed-run", "lab_id": "fixture-lab",
+                "created_by": "e2e.plan-author", "status": "completed", "reason": None,
+                "events": [
+                    {"status": "running", "at": "2026-12-06T00:00:02+00:00", "reason": None},
+                    {"status": "completed", "at": "2026-12-06T00:00:03+00:00", "reason": None},
+                ],
+            })
+        route.fulfill(status=200, json=events)
+
     def return_busy_once(route):
         nonlocal responses
         responses += 1
@@ -664,6 +687,7 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str]) -> None:
             )
 
     page.route(run_path, return_busy_once)
+    page.route("**/api/v1/labs/runs*", return_history)
     page.goto(f"{FRONTEND_URL}/labs", wait_until="networkidle")
     page.get_by_role("heading", name="Repository labs").wait_for()
     with page.expect_response(
@@ -673,6 +697,8 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str]) -> None:
     assert busy_response.value.status == 429
     alert = page.get_by_role("alert")
     alert.get_by_text("The lab worker is busy.", exact=False).wait_for()
+    history = page.get_by_role("region", name="Lab execution history")
+    history.get_by_text("rejected", exact=True).wait_for()
     expect(alert.get_by_role("button", name="Retry in a moment")).to_be_disabled()
     retry = alert.get_by_role("button", name="Retry lab run")
     expect(retry).to_be_enabled(timeout=3000)
@@ -682,11 +708,13 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str]) -> None:
         retry.click()
     assert retry_response.value.status == 200
     page.get_by_text("Execution result").wait_for()
+    history.get_by_text("completed", exact=True).wait_for()
     assert responses == 2
     expected_429 = f"429 {busy_response.value.url}"
     if expected_429 in http_errors:
         http_errors.remove(expected_429)
     page.unroute(run_path, return_busy_once)
+    page.unroute("**/api/v1/labs/runs*", return_history)
     print("   PASS: /labs honored Retry-After and completed the selected lab on retry")
 
 

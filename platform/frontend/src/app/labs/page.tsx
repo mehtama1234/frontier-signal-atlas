@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useData, request, Lab, ApiRequestError } from "../../lib/api";
+import { useData, request, Lab, LabRun, ApiRequestError } from "../../lib/api";
 const models = {
   rsi: {
     name: "RSI · Amdahl ceiling",
@@ -135,7 +135,8 @@ export default function Labs() {
     [executionError, setExecutionError] = useState(""),
     [retryLab, setRetryLab] = useState<Lab>(),
     [retryUntil, setRetryUntil] = useState(0),
-    [retryClock, setRetryClock] = useState(0);
+    [retryClock, setRetryClock] = useState(0),
+    [historyRefresh, refreshHistory] = useState(0);
   const spec = models[m],
     axis = (a: number[], int = false) =>
       Array.from({ length: 11 }, (_, i) =>
@@ -150,6 +151,7 @@ export default function Labs() {
       fixed_params: { [spec.fixed]: v },
     }),
     labs = useData<Lab[]>("/labs");
+  const runHistory = useData<LabRun[]>(`/labs/runs?refresh=${historyRefresh}`);
 
   useEffect(() => {
     if (!retryUntil) return;
@@ -194,6 +196,7 @@ export default function Labs() {
       }
     } finally {
       B("");
+      refreshHistory((current) => current + 1);
     }
   }
 
@@ -294,6 +297,31 @@ export default function Labs() {
             </tbody>
           </table>
         </div>
+      </section>
+      <section className="panel" aria-label="Lab execution history">
+        <h2>Recent lab executions</h2>
+        {runHistory.error && <p className="error">{runHistory.error}</p>}
+        {!runHistory.error && !runHistory.data?.length && <p>No lab executions recorded for this tenant.</p>}
+        {!!runHistory.data?.length && (
+          <div className="scroll">
+            <table>
+              <thead><tr><th>Lab</th><th>Status</th><th>Updated</th><th>Details</th></tr></thead>
+              <tbody>
+                {runHistory.data.map((run) => {
+                  const lastEvent = run.events[run.events.length - 1];
+                  return (
+                    <tr key={run.execution_id}>
+                      <td>{run.lab_id}</td>
+                      <td>{run.status.replaceAll("_", " ")}</td>
+                      <td><time dateTime={lastEvent.at}>{new Date(lastEvent.at).toLocaleString()}</time></td>
+                      <td>{run.reason || "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
     </>
   );

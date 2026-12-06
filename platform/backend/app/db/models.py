@@ -165,6 +165,19 @@ class LabExecutionRecord(Base):
     takeaway: Mapped[str | None]
 
 
+class LabExecutionEvent(Base):
+    """Append-only lifecycle event for one tenant-owned lab attempt."""
+    __tablename__ = "lab_execution_events"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    execution_id: Mapped[str] = mapped_column(index=True)
+    lab_id: Mapped[str] = mapped_column(ForeignKey("lab_definitions.id"), index=True)
+    tenant_id: Mapped[str] = mapped_column(index=True)
+    created_by: Mapped[str]
+    created_at: Mapped[str]
+    status: Mapped[str]
+    reason: Mapped[str | None]
+
+
 @event.listens_for(LabExecutionRecord, "before_update")
 def _reject_lab_execution_update(_mapper, _connection, _target):
     raise ValueError("Lab execution records are append-only")
@@ -173,6 +186,16 @@ def _reject_lab_execution_update(_mapper, _connection, _target):
 @event.listens_for(LabExecutionRecord, "before_delete")
 def _reject_lab_execution_delete(_mapper, _connection, _target):
     raise ValueError("Lab execution records are append-only")
+
+
+@event.listens_for(LabExecutionEvent, "before_update")
+def _reject_lab_execution_event_update(_mapper, _connection, _target):
+    raise ValueError("Lab execution events are append-only")
+
+
+@event.listens_for(LabExecutionEvent, "before_delete")
+def _reject_lab_execution_event_delete(_mapper, _connection, _target):
+    raise ValueError("Lab execution events are append-only")
 
 
 class DepartmentRun(Base):
