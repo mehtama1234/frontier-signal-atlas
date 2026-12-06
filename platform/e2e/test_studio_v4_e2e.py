@@ -44,7 +44,7 @@ MEASUREMENT_APPROVER_TOKEN = "e2e-local-kpi-measurement-approver-token-0005"
 ATLAS_CAPABILITIES = [
     "api.mutate", "evidence.read", "candidate.read", "evidence.submit", "evidence.review",
     "candidate.author", "candidate.publish", "candidate.status.review", "agent.read", "agent.run", "agent.approve",
-    "agent.cancel", "operations.read",
+    "agent.cancel", "operations.read", "operations.manage",
 ]
 REPLAN_KPI_AUTHOR_TOKEN = "e2e-replan-kpi-author-token-long-enough-0006"
 REPLAN_FABRIC_AUTHOR_TOKEN = "e2e-replan-fabric-author-token-long-enough-0007"
@@ -1233,6 +1233,10 @@ def test_lab_worker_operations(page: Page, token_state: dict[str, str]) -> None:
     section.get_by_text("No queued lab jobs for this tenant.", exact=True).wait_for()
     recovery_link = section.get_by_role("link", name="Inspect history and retry a lab")
     assert recovery_link.get_attribute("href") == "/labs"
+    section.get_by_role("button", name="Drain lab queue").click()
+    section.get_by_role("status").get_by_text("Lab queue drained.", exact=False).wait_for()
+    section.get_by_role("button", name="Resume lab claims").click()
+    section.get_by_text("Queue · serving", exact=True).wait_for()
     token_state["token"] = PLAN_AUTHOR_TOKEN
     print("   PASS: Operations shows worker configuration and links to lab recovery")
 
@@ -1257,7 +1261,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
         payload["agent_jobs"]["expired_lease_recovery_queue_truncated"] = False
         route.fulfill(response=response, body=json.dumps(payload))
 
-    page.route("**/api/v1/operations/summary", inject_recovery_queue)
+    page.route("**/api/v1/operations/summary*", inject_recovery_queue)
     page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
     page.get_by_role("heading", name="Operations", exact=True).wait_for()
     page.get_by_text("tenant_scoped_operational_snapshot", exact=True).wait_for()
@@ -1271,7 +1275,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     recovery_link = recovery.get_by_role("link", name="Recovery rehearsal run")
     recovery_link.wait_for()
     assert recovery_link.get_attribute("href") == "/agents?run=e2e-expired-recovery-run"
-    page.unroute("**/api/v1/operations/summary", inject_recovery_queue)
+    page.unroute("**/api/v1/operations/summary*", inject_recovery_queue)
     page.get_by_text("Tenant concurrency cap · disabled").wait_for()
     page.get_by_role("heading", name="Publication flow").wait_for()
     page.get_by_role("heading", name="Shared review ledger activity").wait_for()

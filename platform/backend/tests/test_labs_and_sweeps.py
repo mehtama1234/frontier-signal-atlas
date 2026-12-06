@@ -451,7 +451,8 @@ def test_lab_recovery_worker_runs_configured_consumers_concurrently(tmp_path, se
             db.commit()
 
         async def run_workers():
-            worker = asyncio.create_task(lab_jobs.lab_recovery_worker(maker))
+            stop_requested = asyncio.Event()
+            worker = asyncio.create_task(lab_jobs.lab_recovery_worker(maker, stop_requested))
             try:
                 assert await asyncio.to_thread(both_started.wait, 5)
                 assert lab_jobs._claim_one(maker) is None
@@ -469,12 +470,89 @@ def test_lab_recovery_worker_runs_configured_consumers_concurrently(tmp_path, se
                 raise AssertionError("configured lab consumers did not drain the three-job fixture")
             finally:
                 release.set()
-                worker.cancel()
-                with pytest.raises(asyncio.CancelledError):
-                    await worker
+                stop_requested.set()
+                await worker
 
         asyncio.run(run_workers())
         assert maximum == 2
+    finally:
+        release.set()
+        engine.dispose()
+
+
+def test_lab_worker_shutdown_drain_finishes_active_job_without_claiming_next(tmp_path, seeded_db, monkeypatch):
+    from datetime import datetime, timezone
+    from threading import Event
+    from app.db.models import LabExecutionEvent, LabExecutionJobRecord, LabExecutionQueueStateRecord
+    from app.services import lab_jobs
+    from app.config import settings
+    from sqlalchemy import select
+    from sqlalchemy.orm import sessionmaker
+    from app.db.models import LabDefinition
+    from app.db.migrations import upgrade_database
+    from sqlalchemy import create_engine, func
+    import asyncio
+    import shutil
+
+    engine_url = f"sqlite:///{tmp_path / 'shutdown-drain.db'}"
+    source_path = str(seeded_db)
+    shutil.copyfile(source_path, tmp_path / "shutdown-drain.db")
+    engine = create_engine(engine_url, connect_args={"check_same_thread": False})
+    upgrade_database(engine)
+    maker = sessionmaker(engine, expire_on_commit=False)
+    entered, release = Event(), Event()
+    monkeypatch.setattr(settings, "lab_execution_concurrency_limit", 1)
+
+    def slow_execute(_source):
+        entered.set()
+        assert release.wait(5)
+        return {"metrics": {"drained": True}}
+
+    monkeypatch.setattr(lab_jobs, "execute", slow_execute)
+    try:
+        with maker() as db:
+            lab = db.scalar(select(LabDefinition).where(LabDefinition.repo_id == "frontier-signal-atlas"))
+            now = time.time()
+            for job_id, status in (("shutdown-running", "queued"), ("shutdown-next", "queued")):
+                db.add(LabExecutionJobRecord(
+                    id=job_id, lab_id=lab.id, tenant_id="shutdown-tenant", created_by="shutdown-test",
+                    created_at=datetime.now(timezone.utc).isoformat(), status=status, attempts=0,
+                    available_at=now - 1, lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+                ))
+                db.add(LabExecutionEvent(
+                    id=f"{job_id}-queued", execution_id=job_id, lab_id=lab.id,
+                    tenant_id="shutdown-tenant", created_by="shutdown-test",
+                    created_at=datetime.now(timezone.utc).isoformat(), status="queued", reason=None,
+                ))
+            db.commit()
+
+        async def drain():
+            stop_requested = asyncio.Event()
+            worker = asyncio.create_task(lab_jobs.lab_recovery_worker(maker, stop_requested))
+            assert await asyncio.to_thread(entered.wait, 5)
+            lab_jobs.set_lab_queue_mode(maker, mode="draining", actor="__system_shutdown__")
+            stop_requested.set()
+            await asyncio.sleep(0.05)
+            assert not worker.done(), "shutdown must wait for the in-flight sandbox thread"
+            release.set()
+            await asyncio.wait_for(worker, timeout=5)
+
+        asyncio.run(drain())
+        with maker() as db:
+            first = db.get(LabExecutionJobRecord, "shutdown-running")
+            second = db.get(LabExecutionJobRecord, "shutdown-next")
+            assert first.status == "completed"
+            assert second.status == "queued"
+        lab_jobs.recover_shutdown_drain(maker)
+        with maker() as db:
+            state = db.get(LabExecutionQueueStateRecord, 1)
+            assert state.drain_mode == "serving"
+        lab_jobs.set_lab_queue_mode(maker, mode="draining", actor="manual-operator")
+        lab_jobs.recover_shutdown_drain(maker)
+        with maker() as db:
+            state = db.get(LabExecutionQueueStateRecord, 1)
+            assert state.drain_mode == "draining"
+            assert state.drain_requested_by == "manual-operator"
     finally:
         release.set()
         engine.dispose()

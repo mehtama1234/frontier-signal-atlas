@@ -101,6 +101,8 @@ def _claim_one(session_factory):
         )
         if queue_state is None:
             raise RuntimeError("Lab queue state is missing")
+        if queue_state.drain_mode == "draining":
+            return None
         active_leases = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
             LabExecutionJobRecord.status == "running",
             LabExecutionJobRecord.lease_expires_at > now,
@@ -155,6 +157,57 @@ def _claim_one(session_factory):
                    "created_by": job.created_by, "attempts": job.attempts, "lease_token": token}
         db.commit()
         return payload
+
+
+def set_lab_queue_mode_in_session(db, *, mode: str, actor: str) -> dict:
+    """Durably pause or resume claims under the same coordinator used by workers."""
+    if mode not in {"serving", "draining"}:
+        raise ValueError("Unsupported lab queue mode")
+    state = db.scalar(
+        select(LabExecutionQueueStateRecord)
+        .where(LabExecutionQueueStateRecord.id == 1)
+        .with_for_update()
+    )
+    if state is None:
+        raise RuntimeError("Lab queue state is missing")
+    now = time.time()
+    state.drain_mode = mode
+    state.drain_requested_at = now if mode == "draining" else None
+    state.drain_requested_by = actor if mode == "draining" else None
+    state.updated_at = now
+    running = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
+        LabExecutionJobRecord.status == "running",
+        LabExecutionJobRecord.lease_expires_at > now,
+    )) or 0
+    db.commit()
+    return {
+        "mode": mode,
+        "requested_at": datetime.fromtimestamp(now, timezone.utc).isoformat() if mode == "draining" else None,
+        "requested_by": actor if mode == "draining" else None,
+        "active_leases": running,
+        "drained": mode == "draining" and running == 0,
+    }
+
+
+def set_lab_queue_mode(session_factory, *, mode: str, actor: str) -> dict:
+    with session_factory() as db:
+        return set_lab_queue_mode_in_session(db, mode=mode, actor=actor)
+
+
+def recover_shutdown_drain(session_factory) -> None:
+    """Reopen claims after startup only when the preceding drain was process shutdown."""
+    with session_factory() as db:
+        state = db.scalar(
+            select(LabExecutionQueueStateRecord)
+            .where(LabExecutionQueueStateRecord.id == 1)
+            .with_for_update()
+        )
+        if state and state.drain_mode == "draining" and state.drain_requested_by == "__system_shutdown__":
+            state.drain_mode = "serving"
+            state.drain_requested_at = None
+            state.drain_requested_by = None
+            state.updated_at = time.time()
+            db.commit()
 
 
 def _renew_claim(session_factory, claim: dict) -> bool:
@@ -276,9 +329,9 @@ def process_one_lab_job(session_factory) -> bool:
     return True
 
 
-async def _lab_recovery_loop(session_factory) -> None:
+async def _lab_recovery_loop(session_factory, stop_requested: asyncio.Event) -> None:
     """One bounded queue consumer; database leases coordinate across processes."""
-    while True:
+    while not stop_requested.is_set():
         try:
             processed = await asyncio.to_thread(process_one_lab_job, session_factory)
             if processed:
@@ -290,16 +343,11 @@ async def _lab_recovery_loop(session_factory) -> None:
         await asyncio.sleep(POLL_SECONDS)
 
 
-async def lab_recovery_worker(session_factory) -> None:
+async def lab_recovery_worker(session_factory, stop_requested: asyncio.Event | None = None) -> None:
     """Run the configured number of queue consumers and recover expired leases."""
+    stop_requested = stop_requested or asyncio.Event()
     consumers = [
-        asyncio.create_task(_lab_recovery_loop(session_factory), name=f"lab-queue-{index + 1}")
+        asyncio.create_task(_lab_recovery_loop(session_factory, stop_requested), name=f"lab-queue-{index + 1}")
         for index in range(settings.lab_execution_concurrency_limit)
     ]
-    try:
-        await asyncio.gather(*consumers)
-    except asyncio.CancelledError:
-        for consumer in consumers:
-            consumer.cancel()
-        await asyncio.gather(*consumers, return_exceptions=True)
-        raise
+    await asyncio.gather(*consumers)

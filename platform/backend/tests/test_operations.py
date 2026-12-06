@@ -294,3 +294,69 @@ def test_operations_summary_fails_closed_on_corrupt_agent_run_history(client, mo
     response = client.get("/api/v1/operations/summary", headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 409
     assert response.json()["detail"] == "AgentOS run event history failed integrity verification"
+
+
+def test_operations_lab_queue_drain_is_durable_scoped_and_resumable(client, monkeypatch):
+    from app.db.models import LabDefinition, LabExecutionJobRecord
+    from app.services import lab_jobs
+    from sqlalchemy import select
+
+    manager_token = "operations-lab-manager-token-long-000000000000"
+    reader_token = "operations-lab-reader-token-long-0000000000000"
+    policy = {"version": 2, "principals": {
+        "manager": {"token": manager_token, "tenant_id": "alpha", "capabilities": ["operations.read", "operations.manage"]},
+        "reader": {"token": reader_token, "tenant_id": "alpha", "capabilities": ["operations.read"]},
+    }}
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps(policy))
+    monkeypatch.setattr(settings, "lab_worker_url", None)
+    monkeypatch.setattr(settings, "lab_worker_token", None)
+    client.app.dependency_overrides.pop(authenticated_reviewer, None)
+    manager = {"Authorization": f"Bearer {manager_token}"}
+    reader = {"Authorization": f"Bearer {reader_token}"}
+    with client.sessions() as db:
+        lab = db.scalar(select(LabDefinition).where(LabDefinition.repo_id == "frontier-signal-atlas"))
+        now = time.time()
+        for job_id, tenant, status in (
+            ("drain-alpha-active", "alpha", "running"),
+            ("drain-alpha-queued", "alpha", "queued"),
+            ("drain-beta-active-private", "beta", "running"),
+        ):
+            db.add(LabExecutionJobRecord(
+                id=job_id, lab_id=lab.id, tenant_id=tenant, created_by=f"{tenant}.operator",
+                created_at=datetime.now(timezone.utc).isoformat(), status=status, attempts=1 if status == "running" else 0,
+                available_at=now, lease_expires_at=now + 60 if status == "running" else None,
+                lease_token="active-token" if status == "running" else None, updated_at=now, last_error=None,
+            ))
+        db.commit()
+
+    assert client.post("/api/v1/operations/labs/drain", headers=reader).status_code == 403
+    drained = client.post("/api/v1/operations/labs/drain", headers=manager)
+    assert drained.status_code == 200
+    assert drained.json()["mode"] == "draining"
+    assert drained.json()["active_leases"] == 2
+    assert lab_jobs._claim_one(client.sessions) is None
+
+    summary = client.get("/api/v1/operations/summary", headers=manager).json()
+    queue = summary["lab_worker"]["queue"]
+    assert summary["can_manage_lab_queue"] is True
+    assert queue["drain_mode"] == "draining"
+    assert queue["drained"] is False
+    assert [slot["execution_id"] for slot in queue["active_slots"]] == ["drain-alpha-active"]
+    assert "drain-beta-active-private" not in json.dumps(summary)
+
+    with client.sessions() as db:
+        job = db.get(LabExecutionJobRecord, "drain-alpha-active")
+        job.status = "completed"
+        job.lease_expires_at = None
+        job.lease_token = None
+        beta_job = db.get(LabExecutionJobRecord, "drain-beta-active-private")
+        beta_job.status = "completed"
+        beta_job.lease_expires_at = None
+        beta_job.lease_token = None
+        db.commit()
+    assert client.get("/api/v1/operations/summary", headers=manager).json()["lab_worker"]["queue"]["drained"] is True
+    resumed = client.post("/api/v1/operations/labs/resume", headers=manager)
+    assert resumed.status_code == 200
+    assert resumed.json()["mode"] == "serving"
+    assert client.get("/api/v1/operations/summary", headers=reader).json()["can_manage_lab_queue"] is False

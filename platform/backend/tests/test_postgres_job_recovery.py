@@ -311,6 +311,42 @@ def test_postgres_lab_queue_respects_configured_multi_slot_capacity(monkeypatch)
     assert active == 2
 
 
+def test_postgres_lab_queue_drain_prevents_claims_until_operator_resumes():
+    """Drain state is durable across DB sessions and serializes against every claimant."""
+    if not main.engine.url.drivername.startswith("postgresql"):
+        pytest.fail("TEST_POSTGRES_URL is set, but DATABASE_URL is not PostgreSQL")
+
+    from uuid import uuid4
+    from app.db.migrations import upgrade_database
+    from app.services import lab_jobs
+
+    upgrade_database(main.engine)
+    lab = _ensure_lab(main.Session)
+    job_id = f"pg-drain-{uuid4().hex}"
+    now = time.time()
+    with main.Session() as db:
+        db.execute(delete(LabExecutionJobRecord))
+        state = db.get(LabExecutionQueueStateRecord, 1)
+        state.drain_mode = "draining"
+        state.drain_requested_at = now
+        state.drain_requested_by = "pg-drain-operator"
+        db.add(LabExecutionJobRecord(
+            id=job_id, lab_id=lab.id, tenant_id="pg-drain-tenant", created_by="pg-drain-operator",
+            created_at="2026-12-06T00:00:00+00:00", status="queued", attempts=0,
+            available_at=now - 1, lease_expires_at=None, lease_token=None, updated_at=now, last_error=None,
+        ))
+        db.add(LabExecutionEvent(
+            id=str(uuid4()), execution_id=job_id, lab_id=lab.id, tenant_id="pg-drain-tenant",
+            created_by="pg-drain-operator", created_at="2026-12-06T00:00:00+00:00", status="queued", reason=None,
+        ))
+        db.commit()
+
+    assert lab_jobs._claim_one(main.Session) is None
+    lab_jobs.set_lab_queue_mode(main.Session, mode="serving", actor="pg-resume-operator")
+    claim = lab_jobs._claim_one(main.Session)
+    assert claim and claim["id"] == job_id
+
+
 def test_postgres_lab_queue_dispatch_rotates_tenants_and_preserves_fifo():
     """The persistent tenant cursor rotates eligible tenants across claims."""
     if not main.engine.url.drivername.startswith("postgresql"):

@@ -6,6 +6,7 @@ import { useData, request, words } from "../../lib/api";
 type Summary = {
   as_of: string;
   evidence_class: string;
+  can_manage_lab_queue: boolean;
   agent_jobs: {
     queued: number;
     running: number;
@@ -47,6 +48,11 @@ type Summary = {
       queued: number;
       running: number;
       execution_limit: number;
+      drain_mode: "serving" | "draining" | "unknown";
+      drain_requested_at: string | null;
+      drain_requested_by: string | null;
+      drained: boolean;
+      active_slots: { execution_id: string; lab_id: string; attempt: number; lease_expires_at: string; lease_seconds_remaining: number }[];
       oldest_queued_age_seconds: number;
       oldest_queued: {
         execution_id: string;
@@ -210,12 +216,15 @@ function age(seconds: number | null) {
 }
 
 export default function Operations() {
-  const { data, error } = useData<Summary>("/operations/summary");
+  const [operationsVersion, setOperationsVersion] = useState(0);
+  const { data, error } = useData<Summary>(`/operations/summary?revision=${operationsVersion}`);
   const [localKpiVersion, setLocalKpiVersion] = useState(0);
   const localKpiPath = `/operations/local-kpis?revision=${localKpiVersion}`;
   const localKpi = useData<LocalKpiState>(localKpiPath);
   const [localKpiError, setLocalKpiError] = useState("");
   const [localKpiBusy, setLocalKpiBusy] = useState(false);
+  const [queueControlBusy, setQueueControlBusy] = useState(false);
+  const [queueControlError, setQueueControlError] = useState("");
   const jobs = data?.agent_jobs;
   const publication = data?.publication;
   const evidence = data?.evidence;
@@ -229,6 +238,18 @@ export default function Operations() {
       setLocalKpiError(String(error));
     } finally {
       setLocalKpiBusy(false);
+    }
+  }
+  async function runQueueControl(path: string) {
+    setQueueControlBusy(true);
+    setQueueControlError("");
+    try {
+      await request(path, "POST", {});
+      setOperationsVersion((version) => version + 1);
+    } catch (error) {
+      setQueueControlError(String(error));
+    } finally {
+      setQueueControlBusy(false);
     }
   }
   return (
@@ -285,10 +306,33 @@ export default function Operations() {
             <div className="row">
               <span className="tag">Worker · {data.lab_worker.status.replaceAll("_", " ")}</span>
               <span className="tag">Admission · {data.lab_worker.admission}</span>
+              <span className="tag">Queue · {data.lab_worker.queue.drain_mode}</span>
               <span>Sandbox active · {data.lab_worker.active_executions == null ? "unknown" : `${data.lab_worker.active_executions} / ${data.lab_worker.concurrency_limit ?? "?"}`}</span>
               <span>Health checked · {new Date(data.lab_worker.health_checked_at).toLocaleString()}</span>
             </div>
             <p className="muted" style={{ marginTop: "0.6rem" }}>{data.lab_worker.capacity_note}</p>
+            {data.lab_worker.queue.drain_mode === "draining" ? (
+              <p role="status">{data.lab_worker.queue.drained
+                ? "Lab queue drained. New runs remain paused until resumed."
+                : `Drain requested by ${data.lab_worker.queue.drain_requested_by ?? "operator"}; current sandboxes are finishing.`}</p>
+            ) : null}
+            {data.can_manage_lab_queue ? (
+              <div className="row" style={{ margin: "0.7rem 0" }}>
+                {data.lab_worker.queue.drain_mode === "draining" ? (
+                  <button className="action" disabled={queueControlBusy} onClick={() => runQueueControl("/operations/labs/resume")}>Resume lab claims</button>
+                ) : (
+                  <button className="action" disabled={queueControlBusy} onClick={() => runQueueControl("/operations/labs/drain")}>Drain lab queue</button>
+                )}
+                {queueControlError ? <span className="error" role="alert">{queueControlError}</span> : null}
+              </div>
+            ) : null}
+            {data.lab_worker.queue.active_slots.length > 0 ? (
+              <ul aria-label="Active lab slots">{data.lab_worker.queue.active_slots.map((slot) => (
+                <li key={slot.execution_id}>
+                  Slot · <Link href="/labs">{slot.lab_id}</Link> · attempt {slot.attempt} · lease {slot.lease_seconds_remaining}s remaining
+                </li>
+              ))}</ul>
+            ) : null}
             {data.lab_worker.status === "not_configured" ? (
               <p className="muted">No dedicated worker is configured. The backend leases up to {data.lab_worker.queue.execution_limit} lab job(s) at once; sandbox isolation and worker health depend on the deployment.</p>
             ) : data.lab_worker.status !== "healthy" ? (

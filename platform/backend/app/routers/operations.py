@@ -6,13 +6,14 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 import httpx
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from ..db.models import (
     AgentRunJobRecord,
     DepartmentRun,
     LabExecutionEvent,
     LabExecutionJobRecord,
+    LabExecutionQueueStateRecord,
     HardwareEvidenceCandidateLinkRecord,
     PublicationOutboxRecord,
     ProviderCallAttemptRecord,
@@ -27,7 +28,8 @@ from ..db.models import (
 from ..db.session import session
 from ..config import settings
 from ..services.agent_jobs import _stored_tenant_limit
-from ..services.reviewer_auth import atlas_principal_tenant, require_atlas_capability
+from ..services.reviewer_auth import atlas_principal_capabilities, atlas_principal_tenant, require_atlas_capability
+from ..services.lab_jobs import set_lab_queue_mode_in_session
 
 router = APIRouter(prefix="/operations")
 
@@ -146,6 +148,11 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
     )
     queued_count = len(queued_jobs)
     running_count = sum(job.status == "running" for job in queue_jobs)
+    queue_state = db.get(LabExecutionQueueStateRecord, 1)
+    all_active_leases = db.scalar(select(func.count()).select_from(LabExecutionJobRecord).where(
+        LabExecutionJobRecord.status == "running",
+        LabExecutionJobRecord.lease_expires_at > now.timestamp(),
+    )) or 0
     oldest_job = queued_jobs[0] if queued_jobs else None
     oldest_queued = None
     oldest_queued_age = 0.0
@@ -173,6 +180,22 @@ def _lab_worker_snapshot(db, tenant_id: str, now: datetime):
             "queued": queued_count,
             "running": running_count,
             "execution_limit": settings.lab_execution_concurrency_limit,
+            "drain_mode": queue_state.drain_mode if queue_state else "unknown",
+            "drain_requested_at": datetime.fromtimestamp(queue_state.drain_requested_at, timezone.utc).isoformat()
+                if queue_state and queue_state.drain_requested_at else None,
+            "drain_requested_by": queue_state.drain_requested_by if queue_state else None,
+            "drained": bool(queue_state and queue_state.drain_mode == "draining" and all_active_leases == 0),
+            "active_slots": [
+                {
+                    "execution_id": job.id,
+                    "lab_id": job.lab_id,
+                    "attempt": job.attempts,
+                    "lease_expires_at": datetime.fromtimestamp(job.lease_expires_at, timezone.utc).isoformat(),
+                    "lease_seconds_remaining": round(max(0, job.lease_expires_at - now.timestamp()), 2),
+                }
+                for job in sorted(queue_jobs, key=lambda item: (item.updated_at, item.id))
+                if job.status == "running" and job.lease_expires_at is not None and job.lease_expires_at > now.timestamp()
+            ],
             "oldest_queued_age_seconds": round(oldest_queued_age, 3),
             "oldest_queued": oldest_queued,
             "dispatch_policy": "round_robin_tenant_fifo",
@@ -314,6 +337,10 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
             ),
         },
         "lab_worker": lab_worker,
+        "can_manage_lab_queue": (
+            "operations.manage" in (atlas_principal_capabilities(reviewer) or frozenset())
+            or settings.allow_unauthenticated_reviewer_actions
+        ),
         "publication": {
             "tenant_watchlist_proposals": len(proposals),
             "proposals_without_delivery_report": sum(
@@ -353,3 +380,21 @@ def operations_summary(reviewer: str = Depends(require_atlas_capability("operati
             "Shared review-ledger proposal counts include only proposals created by this mapped principal; delivery events are additionally scoped to this tenant. Legacy proposals with unknown creators are omitted.",
         ],
     }
+
+
+@router.post("/labs/drain")
+def drain_lab_queue(
+    reviewer: str = Depends(require_atlas_capability("operations.manage")),
+    db=Depends(session),
+):
+    """Stop new lab claims and let currently leased sandboxes finish."""
+    return set_lab_queue_mode_in_session(db, mode="draining", actor=reviewer)
+
+
+@router.post("/labs/resume")
+def resume_lab_queue(
+    reviewer: str = Depends(require_atlas_capability("operations.manage")),
+    db=Depends(session),
+):
+    """Resume tenant-fair lab job claims after a controlled drain."""
+    return set_lab_queue_mode_in_session(db, mode="serving", actor=reviewer)

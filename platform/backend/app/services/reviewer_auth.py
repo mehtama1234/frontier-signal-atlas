@@ -27,6 +27,7 @@ _ATLAS_CAPABILITIES = frozenset(
         "agent.approve",
         "agent.cancel",
         "operations.read",
+        "operations.manage",
     }
 )
 

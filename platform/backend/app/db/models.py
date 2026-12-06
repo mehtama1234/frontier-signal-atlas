@@ -203,6 +203,9 @@ class LabExecutionQueueStateRecord(Base):
     active_execution_id: Mapped[str | None]
     active_lease_expires_at: Mapped[float | None]
     last_served_tenant_id: Mapped[str | None]
+    drain_mode: Mapped[str] = mapped_column(default="serving")
+    drain_requested_at: Mapped[float | None]
+    drain_requested_by: Mapped[str | None]
 
 
 @event.listens_for(LabExecutionRecord, "before_update")
