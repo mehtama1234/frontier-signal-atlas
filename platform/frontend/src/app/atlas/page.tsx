@@ -425,11 +425,12 @@ export default function Atlas() {
           : ""),
     );
   useEffect(() => {
-    const observationId = new URLSearchParams(window.location.search).get("observation");
-    if (observationId) {
-      setLinkedObservationId(observationId);
-      T("watchlist");
-    }
+    const params = new URLSearchParams(window.location.search);
+    const observationId = params.get("observation");
+    const signalId = params.get("signal");
+    if (observationId) setLinkedObservationId(observationId);
+    if (observationId || signalId) T("watchlist");
+    if (signalId) setEvalSignalId(signalId);
   }, []);
   const displayRows =
     tab === "watchlist" && watchlistOverride ? watchlistOverride : rows.data;

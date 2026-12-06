@@ -706,6 +706,32 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     page.goto(f"{FRONTEND_URL}/agents", wait_until="networkidle")
     page.get_by_role("heading", name="Virtual departments").wait_for()
 
+    # A durable Watchlist audit must navigate to the exact shared signal in Atlas.
+    audit_select = page.locator("select").first
+    audit_select.select_option("2027-watchlist-audit")
+    with page.expect_response(
+        lambda r: "/api/v1/departments/runs" in r.url and r.request.method == "POST"
+    ) as audit_launch:
+        page.get_by_role("button", name="Launch virtual department").click()
+    assert audit_launch.value.status in (200, 201), f"Watchlist audit launch returned {audit_launch.value.status}"
+    audit_run_id = audit_launch.value.json()["id"]
+    audit_dag = page.locator("section.panel", has_text="Department DAG")
+    audit_dag.locator("span.tag", has_text="completed").wait_for(timeout=30000)
+    page.goto(f"{FRONTEND_URL}/agents?run={audit_run_id}", wait_until="networkidle")
+    audit_detail = authenticated_json("GET", f"/departments/runs/{audit_run_id}", PLAN_AUTHOR_TOKEN)
+    audit_ids = audit_detail["watchlist_audits"][0]["watchlist_signal_ids"]
+    assert audit_ids, "Watchlist audit should reference at least one signal"
+    audit_history = page.locator("section.panel", has_text="2027 Watchlist audit")
+    signal_link = audit_history.get_by_role("link", name=audit_ids[0], exact=True)
+    signal_href = signal_link.get_attribute("href")
+    assert signal_href == f"/atlas?signal={audit_ids[0]}"
+    signal_link.click()
+    page.get_by_role("heading", name="Watchlist signal evaluator").wait_for()
+    page.locator(f'select[aria-label="Evaluate signal"] option[value="{audit_ids[0]}"]').wait_for(state="attached")
+    assert page.get_by_label("Evaluate signal").input_value() == audit_ids[0]
+
+    page.goto(f"{FRONTEND_URL}/agents", wait_until="networkidle")
+    page.get_by_role("heading", name="Virtual departments").wait_for()
     blueprint_select = page.locator("select").first
     blueprint_select.select_option("research-paper-to-mml")
 

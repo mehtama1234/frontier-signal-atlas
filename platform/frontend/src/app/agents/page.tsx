@@ -509,7 +509,12 @@ export default function Agents() {
               {run.watchlist_audits.map((w, idx) => (
                 <div key={idx} className="mono" style={{ marginTop: "0.25rem" }}>
                   Linked {w.watchlist_count} signals (
-                  {w.watchlist_signal_ids.slice(0, 3).join(", ")}
+                  {w.watchlist_signal_ids.slice(0, 3).map((signalId, signalIndex) => (
+                    <span key={signalId}>
+                      {signalIndex > 0 ? ", " : ""}
+                      <a href={`/atlas?signal=${encodeURIComponent(signalId)}`}>{signalId}</a>
+                    </span>
+                  ))}
                   {w.watchlist_signal_ids.length > 3 ? ", …" : ""})
                 </div>
               ))}
