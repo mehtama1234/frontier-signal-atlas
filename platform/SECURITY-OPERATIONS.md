@@ -8,7 +8,7 @@ The FastAPI application does not provide an external login system or a complete 
 
 ### Scoped Atlas evidence capabilities
 
-The hardware-evidence lifecycle and watchlist-proposal path use the versioned `ATLAS_ACCESS_POLICY_JSON` configuration. Docker Compose forwards this variable to the backend; provide it through the deployment environment or secret manager, and do not commit populated policy values. V1 principals have a unique ID, an opaque bearer token (minimum 32 characters), and an explicit capability list. V2 adds a required configured `tenant_id` per principal:
+The hardware-evidence lifecycle and watchlist-proposal path use the versioned `ATLAS_ACCESS_POLICY_JSON` configuration. Docker Compose forwards this variable to the backend along with reviewer tokens, AgentOS operator token and global concurrency limit, Fabric budget-signing secret, GitHub webhook settings, and optional model-provider settings. Supply populated credentials through the deployment environment or secret manager; the root `.gitignore` excludes local `.env` files. Empty optional secrets leave their integrations unavailable and protected routes fail closed. V1 principals have a unique ID, an opaque bearer token (minimum 32 characters), and an explicit capability list. V2 adds a required configured `tenant_id` per principal:
 
 ```json
 {

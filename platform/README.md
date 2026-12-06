@@ -31,7 +31,7 @@ In a second terminal, from `platform/frontend`, run `npm install` followed by `n
 
 ## Docker
 
-From `platform`, run `make dev` (or `docker compose up --build`). The stack includes PostgreSQL 16 with a named data volume, Redis, FastAPI and Next.js. Source checkouts are mounted read-only. Set `POSTGRES_PASSWORD` before initializing a shared installation. PostgreSQL credentials in URLs must be URL-safe.
+From `platform`, run `make dev` (or `docker compose up --build`). The stack includes PostgreSQL 16 with a named data volume, Redis, FastAPI and Next.js. Source checkouts are mounted read-only. Before a shared installation, set `POSTGRES_PASSWORD` and provide reviewer credentials through `REVIEWER_TOKENS_JSON` or `ATLAS_ACCESS_POLICY_JSON`; the backend otherwise fails closed on authenticated routes. `FABRIC_AGENT_BUDGET_HMAC_SECRET` enables signed Fabric-to-AgentOS budgets, `AGENTOS_OPERATOR_TOKEN` enables the legacy operator cancellation path, and `GITHUB_WEBHOOK_SECRET` plus `GITHUB_WEBHOOK_REPOSITORY` enables authenticated workflow receipts. Keep populated values in the deployment environment or secret manager, never in the repository. Empty optional credentials keep those integrations disabled. `OPENAI_COMPAT_BASE_URL` and `OPENAI_COMPAT_API_KEY` configure an optional provider; local deterministic flows need no provider key. `AGENTOS_GLOBAL_CONCURRENCY_LIMIT` defaults to one. PostgreSQL credentials in URLs must be URL-safe.
 
 ## Verification
 

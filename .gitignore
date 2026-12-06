@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
+# Keep local Docker/runtime credentials out of commits.
+.env
+.env.*
+!.env.example
