@@ -554,11 +554,14 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_role("heading", name="Evidence radar").wait_for()
     seeded_signals = authenticated_json("GET", "/atlas/watchlist", PLAN_AUTHOR_TOKEN)
     assert seeded_signals, "Expected an Atlas Watchlist source signal"
-    first_signal = seeded_signals[0]
-    signal_theme = next(
-        theme for theme in authenticated_json("GET", "/atlas/themes", PLAN_AUTHOR_TOKEN)
-        if theme["slug"] == first_signal["theme_slug"]
+    seeded_themes = authenticated_json("GET", "/atlas/themes", PLAN_AUTHOR_TOKEN)
+    themes_by_slug = {theme["slug"]: theme for theme in seeded_themes}
+    first_signal = next(
+        (signal for signal in seeded_signals if signal["theme_slug"] in themes_by_slug),
+        None,
     )
+    assert first_signal is not None, "Expected a Watchlist source signal linked to a seeded Atlas theme"
+    signal_theme = themes_by_slug[first_signal["theme_slug"]]
     page.get_by_label("Review theme").select_option(signal_theme["id"])
 
     # Complete the review-to-Git-proposal path from the human review screen.

@@ -14,7 +14,7 @@ Continue the AtlasOS → FabricOS → AgentOS operator loop by making its frozen
 
 ## Validation and evidence
 
-Pending local E2E and hosted workflow validation for the commit implementing this bend. The proposal remains `queued_for_local_pr`; inspection does not approve publication or merge a PR. Candidate evidence classes and external source verification retain their existing status.
+`make -C platform e2e` passes all six surfaces with zero console, page, or HTTP errors. The browser fixture now selects a Watchlist signal only when its Atlas theme is present in the seeded dataset, avoiding a prior hosted-only fixture mismatch. Hosted validation of this bend is pending. The proposal remains `queued_for_local_pr`; inspection does not approve publication or merge a PR. Candidate evidence classes and external source verification retain their existing status.
 
 ## Remaining north-star work
 
