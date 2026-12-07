@@ -27,7 +27,7 @@ import { WorkspaceErrorBoundary } from "./WorkspaceErrorBoundary";
 type NavItem = readonly [string, string, LucideIcon];
 const navGroups: { label: string; items: NavItem[] }[] = [
   { label: "START", items: [["/overview", "Overview", Orbit], ["/", "Decision desk", PanelsTopLeft]] },
-  { label: "RESEARCH", items: [["/atlas", "AtlasOS", Layers3], ["/courses", "Course library", BookMarked], ["/papers", "Paper findings", BookOpen], ["/constellation", "Constellation", Network], ["/evidence", "Hardware evidence", HardDrive], ["/blind", "Blinded review", Eye]] },
+  { label: "RESEARCH", items: [["/atlas", "AtlasOS", Layers3], ["/studio", "Signal Desk Studio", BookOpen], ["/courses", "Course library", BookMarked], ["/papers", "Paper findings", BookOpen], ["/constellation", "Constellation", Network], ["/evidence", "Hardware evidence", HardDrive], ["/blind", "Blinded review", Eye]] },
   { label: "PLAN & RUN", items: [["/fabric", "FabricOS", Cpu], ["/agents", "AgentOS", Workflow], ["/playground", "Interactive labs", Sliders], ["/labs", "Phase labs", FlaskConical]] },
   { label: "OPERATE", items: [["/operations", "Operations", Gauge]] },
 ];
@@ -44,7 +44,7 @@ const journeyStages: { step: number; label: string; href: string; external?: boo
 
 function activeJourneyStep(path: string): number {
   if (path === "/" || path.startsWith("/overview")) return 1;
-  if (path.startsWith("/atlas") || path.startsWith("/courses") || path.startsWith("/papers") || path.startsWith("/constellation") || path.startsWith("/evidence")) return 2;
+  if (path.startsWith("/studio") || path.startsWith("/atlas") || path.startsWith("/courses") || path.startsWith("/papers") || path.startsWith("/constellation") || path.startsWith("/evidence")) return 2;
   if (path.startsWith("/agents") || path.startsWith("/fabric") || path.startsWith("/playground") || path.startsWith("/labs")) return 3;
   if (path.startsWith("/blind")) return 5;
   if (path.startsWith("/operations")) return 6;

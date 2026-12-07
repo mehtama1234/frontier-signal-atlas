@@ -180,6 +180,7 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("graph", f"{prefix}graph.html", "Concept Graph"),
         ("search", f"{prefix}search.html", "Search"),
         ("studio", f"{prefix}studio.html", "Studio"),
+        ("os_studio", f"{prefix}os/index.html", "OS Studio (39 Courses)"),
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
