@@ -1409,6 +1409,25 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
     print(f"   PASS: /atlas kept candidate writes private and isolated manual Watchlist status '{first_signal_id}' to its tenant")
 
 
+def test_atlas_workspace_navigation(page: Page) -> None:
+    print("-> Testing Atlas workspace deep links and browser history...")
+    page.goto(f"{FRONTEND_URL}/atlas?view=claims", wait_until="networkidle")
+    claims_tab = page.get_by_role("button", name="Red-team claim audit")
+    claims_tab.wait_for()
+    assert claims_tab.get_attribute("aria-pressed") == "true"
+
+    page.get_by_role("button", name="Paper findings").click()
+    page.wait_for_url("**/atlas?view=papers")
+    assert page.get_by_role("button", name="Paper findings").get_attribute("aria-pressed") == "true"
+    page.reload(wait_until="networkidle")
+    assert page.get_by_role("button", name="Paper findings").get_attribute("aria-pressed") == "true"
+
+    page.go_back(wait_until="networkidle")
+    page.wait_for_url("**/atlas?view=claims")
+    assert page.get_by_role("button", name="Red-team claim audit").get_attribute("aria-pressed") == "true"
+    print("   PASS: Atlas section links survive reload and browser back restores the prior workspace")
+
+
 def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) -> str:
     print("-> [6/7] Testing /agents (AgentOS)...")
     page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_RUN_ID}", wait_until="networkidle")
@@ -2640,6 +2659,7 @@ def main() -> int:
                 test_fabric(page)
                 test_lab_worker_backpressure(page, http_errors, console_errors)
                 test_atlas_watchlist(page, token_state)
+                test_atlas_workspace_navigation(page)
                 test_lab_worker_operations(page, token_state)
                 test_agents(page, token_state, provider_stub)
                 test_atlas_feedback_journey(page, token_state, feedback_proposer_jwt, feedback_curator_jwt)
