@@ -1,3 +1,15 @@
+import "@mehtama1234/signal-desk-ui/css/core.css";
+import "@mehtama1234/signal-desk-ui/css/charts.css";
+import "@mehtama1234/signal-desk-ui/css/agent.css";
+import "@mehtama1234/signal-desk-ui/css/admin.css";
+import "@mehtama1234/signal-desk-ui/css/story.css";
+import "@mehtama1234/signal-desk-ui/css/editor.css";
+import "@mehtama1234/signal-desk-ui/css/finance.css";
+import "@mehtama1234/signal-desk-ui/css/flow/Architecture.css";
+import "@mehtama1234/signal-desk-ui/css/exports.css";
+import "@mehtama1234/signal-desk-ui/css/boards/EvSealed.css";
+import "@mehtama1234/signal-desk-ui/css/boards/XrLimit.css";
+import "@mehtama1234/signal-desk-ui/css/boards/CnBeforeAfter.css";
 import Shell from "../components/Shell";
 import "./signal-desk-tokens.css";
 import "./style.css";

@@ -111,22 +111,40 @@ def normalize_packet(repo: str, path: Path, raw: dict[str, Any]) -> dict[str, An
     }
 
 
+def pretty_repo_title(repo_name: str) -> tuple[str, str]:
+    cleaned = repo_name.removesuffix("-concepts-research").replace("-", " ")
+    words = [w.upper() if w in {"mit", "cmu", "lmu", "rl", "ai", "ml", "gpu", "jax", "d2l", "ammi", "upenn", "mlsys", "nvlabs", "nvidia", "salp"} or (len(w) <= 6 and any(ch.isdigit() for ch in w)) else w.capitalize() for w in cleaned.split()]
+    return " ".join(words), "First-Principles Signal-Desk Course & Concept Repo"
+
+
 def main() -> int:
     graph = json.loads((ROOT / "data" / "course-graph.json").read_text(encoding="utf-8"))
     graph_counts = {r["repo"]: r["packets_harvested"] for r in graph.get("repos", [])}
     papers = json.loads((ROOT / "data" / "paper-findings.json").read_text(encoding="utf-8"))["papers"]
 
+    catalog: list[tuple[str, str, str]] = list(COURSE_CATALOG)
+    known_repos = {r for r, _, _ in catalog}
+    skip_repos = {"frontier-signal-atlas", "signal-desk-ui", "first-principles-signal-os", "agent-os-platform", "world-models-os"}
+    for child in sorted(ORG_ROOT.iterdir()):
+        if not child.is_dir() or child.name in known_repos or child.name in skip_repos or child.name.startswith("."):
+            continue
+        if any((child / sub).is_dir() for sub in ("mml", "analysis/mml", "analysis/why-ladder")):
+            title, sub = pretty_repo_title(child.name)
+            catalog.append((child.name, title, sub))
+
     courses = []
     all_featured_packets = []
+    extra_corpus: list[dict[str, str]] = []
+    existing_corpus_ids = {str(e.get("id", "")) for e in graph.get("entries", [])}
 
-    for repo_name, short_title, subtitle in COURSE_CATALOG:
+    for repo_name, short_title, subtitle in catalog:
         repo_dir = ORG_ROOT / repo_name
         if not repo_dir.exists():
             continue
 
-        # Prefer canonical mml/*.json pillars first, then analysis/mml/*.json
+        # Prefer canonical mml/*.json pillars first, then analysis/mml/*.json and analysis/why-ladder/*.json
         candidates: list[Path] = []
-        for pat in ["mml/*.json", "analysis/mml/*.json"]:
+        for pat in ["mml/*.json", "analysis/mml/*.json", "analysis/why-ladder/*.json"]:
             for p in sorted(repo_dir.glob(pat)):
                 if p.name.endswith(".packet.json") or p.name.startswith("_"):
                     continue
@@ -134,6 +152,7 @@ def main() -> int:
 
         seen_slugs: set[str] = set()
         packets = []
+        total_valid_in_repo = 0
         for p in candidates:
             if p.stem in seen_slugs:
                 continue
@@ -141,17 +160,31 @@ def main() -> int:
                 raw = json.loads(p.read_text(encoding="utf-8"))
             except Exception:
                 continue
+            if not isinstance(raw, dict):
+                continue
             norm = normalize_packet(repo_name, p, raw)
             if norm:
-                survey_file = repo_dir / "research" / "deep-surveys" / f"{p.stem}.md"
-                if survey_file.is_file():
-                    norm["deep_survey_md"] = survey_file.read_text(encoding="utf-8")[:6000]
-                else:
-                    norm["deep_survey_md"] = ""
+                total_valid_in_repo += 1
                 seen_slugs.add(p.stem)
-                packets.append(norm)
-            if len(packets) >= 10:
-                break
+                if norm["id"] not in existing_corpus_ids:
+                    existing_corpus_ids.add(norm["id"])
+                    extra_corpus.append({
+                        "id": norm["id"],
+                        "repo": repo_name,
+                        "title": norm["title"],
+                        "fundamental_limit": norm["fundamental_limit"],
+                        "packet_url": f"https://github.com/mehtama1234/{repo_name}/blob/main/{norm['rel_path']}",
+                    })
+                if len(packets) < (10 if repo_name in known_repos else 4):
+                    survey_file = repo_dir / "research" / "deep-surveys" / f"{p.stem}.md"
+                    if survey_file.is_file():
+                        norm["deep_survey_md"] = survey_file.read_text(encoding="utf-8")[:6000]
+                    else:
+                        norm["deep_survey_md"] = ""
+                    packets.append(norm)
+
+        if not packets:
+            continue
 
         limit_counts = Counter(pkt["fundamental_limit"] for pkt in packets)
 
@@ -187,7 +220,7 @@ def main() -> int:
             "title": short_title,
             "subtitle": subtitle,
             "repo_url": f"https://github.com/mehtama1234/{repo_name}",
-            "total_harvested_packets": graph_counts.get(repo_name, len(packets)),
+            "total_harvested_packets": max(graph_counts.get(repo_name, 0), total_valid_in_repo),
             "featured_count": len(packets),
             "limit_counts": dict(limit_counts),
             "drive_folder_url": drive_url,
@@ -224,12 +257,12 @@ def main() -> int:
             "packet_url": str(e.get("packet_url", "")),
         }
         for e in graph.get("entries", [])
-    ]
+    ] + extra_corpus
 
     bundle = {
-        "version": "1.1",
+        "version": "1.2",
         "total_course_repos": len(courses),
-        "total_harvested_packets": graph.get("total_packets", len(all_featured_packets)),
+        "total_harvested_packets": len(corpus_index),
         "total_featured_packets": len(all_featured_packets),
         "total_papers": len(papers),
         "courses": courses,

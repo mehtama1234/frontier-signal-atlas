@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "platform/**"
+      - "scripts/e2e_studio_knowledge.py"
       - ".github/workflows/studio.yml"
   pull_request:
     paths:
       - "platform/**"
+      - "scripts/e2e_studio_knowledge.py"
       - ".github/workflows/studio.yml"
   schedule:
     - cron: "0 6 * * 1"
@@ -138,6 +140,8 @@ jobs:
           REPOS_ROOT: ${{ github.workspace }}/..
           ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS: "true"
         run: python3 platform/e2e/test_studio_v4_e2e.py
+      - name: Run Signal-Desk Knowledge Studio E2E suite (/courses, /playground, /constellation, /papers)
+        run: python3 scripts/e2e_studio_knowledge.py
 
   compose-smoke:
     needs: studio

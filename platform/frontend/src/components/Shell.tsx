@@ -45,6 +45,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       ["/atlas", "AtlasOS", Layers3],
       ["/studio", "Signal Desk Studio", BookOpen],
       ["/courses", "Course library", BookMarked],
+      ["/visionary", "Platform visionary", Compass],
       ["/papers", "Paper findings", BookOpen],
       ["/constellation", "Constellation", Network],
       ["/evidence", "Hardware evidence", HardDrive],
@@ -75,7 +76,7 @@ const journeyStages: { step: number; label: string; href: string; external?: boo
 
 function activeJourneyStep(path: string): number {
   if (path === "/" || path.startsWith("/overview") || path.startsWith("/vision")) return 1;
-  if (path.startsWith("/studio") || path.startsWith("/atlas") || path.startsWith("/courses") || path.startsWith("/papers") || path.startsWith("/constellation") || path.startsWith("/evidence")) return 2;
+  if (path.startsWith("/studio") || path.startsWith("/atlas") || path.startsWith("/courses") || path.startsWith("/visionary") || path.startsWith("/papers") || path.startsWith("/constellation") || path.startsWith("/evidence")) return 2;
   if (path.startsWith("/agents") || path.startsWith("/fabric") || path.startsWith("/playground") || path.startsWith("/labs")) return 3;
   if (path.startsWith("/blind")) return 5;
   if (path.startsWith("/operations")) return 6;
@@ -93,29 +94,31 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   } | null>(null);
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
-  const [theme, setTheme] = useState<StudioTheme>("research-dark");
+  const [studioTheme, setStudioTheme] = useState<StudioTheme>("research-dark");
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY) as StudioTheme | null;
+      const saved = (localStorage.getItem("sd-studio-theme") || localStorage.getItem(THEME_STORAGE_KEY)) as StudioTheme | null;
       if (saved === "research-dark" || saved === "research-light" || saved === "pitch") {
-        setTheme(saved);
-        document.documentElement.setAttribute("data-theme", saved);
+        setStudioTheme(saved);
       }
     } catch {
       /* ignore */
     }
   }, []);
 
-  const applyTheme = (next: StudioTheme) => {
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", studioTheme);
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, next);
+      localStorage.setItem("sd-studio-theme", studioTheme);
+      localStorage.setItem(THEME_STORAGE_KEY, studioTheme);
     } catch {
       /* ignore */
     }
-  };
+  }, [studioTheme]);
+
+  const theme = studioTheme;
+  const applyTheme = (next: StudioTheme) => setStudioTheme(next);
 
   const currentStep = activeJourneyStep(path);
   const workspaceLabel = navItems.find(([url]) => url === path)?.[1] ?? "Workspace";
@@ -196,6 +199,19 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             })}
           </div>
           <div className="journey-actions">
+            <button
+              type="button"
+              className="palette-trigger"
+              data-testid="btn-theme-switcher"
+              onClick={() =>
+                setStudioTheme((prev) =>
+                  prev === "research-dark" ? "research-light" : prev === "research-light" ? "pitch" : "research-dark",
+                )
+              }
+              aria-label="Cycle Signal Desk theme"
+            >
+              <span>Theme: {studioTheme === "research-dark" ? "Dark" : studioTheme === "research-light" ? "Light" : "Pitch"}</span>
+            </button>
             <a
               href={`${ROOFLINEOS_ORIGIN}/`}
               target="_blank"

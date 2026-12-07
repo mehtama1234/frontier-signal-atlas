@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { OperationsGovernancePanel } from "../../components/OperationsGovernancePanel";
 import { useData, request, words } from "../../lib/api";
 import { OpsInstrumentWall } from "../../components/boards/OpsInstrumentWall";
 
@@ -1194,6 +1195,7 @@ export default function Operations() {
           </section>
         </>
       )}
+      <OperationsGovernancePanel />
     </>
   );
 }

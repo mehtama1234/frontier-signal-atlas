@@ -3,10 +3,10 @@ import knowledgeData from "../../data/studio-knowledge.json";
 import paperData from "../../data/paper-findings.json";
 
 describe("Signal-Desk Studio Knowledge Bundle & Paper Registry", () => {
-  it("bundles all 10 course repos with featured 3-layer MML packets", () => {
-    expect(knowledgeData.total_course_repos).toBe(10);
-    expect(knowledgeData.courses.length).toBe(10);
-    expect(knowledgeData.total_featured_packets).toBeGreaterThanOrEqual(20);
+  it("bundles all discovered course repos (>= 19) with featured 3-layer MML packets", () => {
+    expect(knowledgeData.total_course_repos).toBeGreaterThanOrEqual(19);
+    expect(knowledgeData.courses.length).toBe(knowledgeData.total_course_repos);
+    expect(knowledgeData.total_featured_packets).toBeGreaterThanOrEqual(80);
     for (const c of knowledgeData.courses) {
       expect(c.packets.length).toBeGreaterThanOrEqual(1);
       for (const p of c.packets) {

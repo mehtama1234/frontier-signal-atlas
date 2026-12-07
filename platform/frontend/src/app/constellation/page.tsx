@@ -62,7 +62,7 @@ export default function ConstellationPage() {
 
   // Precompute SVG Bézier coordinates for the 4-column interactive visual map
   const W = 980;
-  const H = 520;
+  const H = Math.max(520, courses.length * 30 + 80);
   const colX = [120, 380, 650, 890];
   const yPos = (idx: number, total: number) => 46 + (idx / Math.max(1, total - 1)) * (H - 92);
 
@@ -84,7 +84,7 @@ export default function ConstellationPage() {
           <span>Interactive 4-Column Bézier Causal Path Explorer</span>
         </div>
         <h1 style={{ margin: "0.35rem 0 0.45rem", fontSize: "1.6rem" }}>
-          Limit Constellation: 10 Courses → 6 Limits → 16 Papers → 3 North Stars
+          Limit Constellation: {courses.length} Courses → 6 Limits → {papers.length} Papers → 3 North Stars
         </h1>
         <p style={{ margin: 0, opacity: 0.85, maxWidth: "78ch", lineHeight: 1.5 }}>
           Click any node on the SVG constellation or columns below to illuminate its exact causal paths across all four layers.
@@ -100,6 +100,8 @@ export default function ConstellationPage() {
           </div>
           <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", fontSize: "0.82rem" }}>
             <Link href="/courses" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Course Library <ArrowRight size={13} /></Link>
+            <Link href="/studio" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Fleet Studio <ArrowRight size={13} /></Link>
+            <Link href="/visionary" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Platform Visionary <ArrowRight size={13} /></Link>
             <Link href="/papers" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Paper Findings <ArrowRight size={13} /></Link>
             <Link href="/playground" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Interactive Labs <ArrowRight size={13} /></Link>
             <button type="button" onClick={() => setSelectedNode(null)} style={{ fontSize: "0.76rem", padding: "0.2rem 0.55rem", borderRadius: "4px", cursor: "pointer" }}>
@@ -111,9 +113,9 @@ export default function ConstellationPage() {
 
       <section className="panel" style={{ padding: "1rem", overflowX: "auto" }}>
         <svg viewBox={`0 0 ${W} ${H}`} data-testid="constellation-svg" style={{ width: "100%", minWidth: "700px", height: "auto", display: "block" }}>
-          <text x={colX[0]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">10 COURSE REPOS</text>
+          <text x={colX[0]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">{courses.length} COURSE REPOS</text>
           <text x={colX[1]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">6 FUNDAMENTAL LIMITS</text>
-          <text x={colX[2]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">16 PAPER FINDINGS</text>
+          <text x={colX[2]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">{papers.length} PAPER FINDINGS</text>
           <text x={colX[3]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">3 NORTH STARS</text>
 
           {edges.course_to_limit.map((e, i) => {

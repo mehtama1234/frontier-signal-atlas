@@ -144,6 +144,18 @@ def load_course_bundle(target: Path) -> dict:
         sim_profile = "cs146s"
     elif "cs329a" in domain_id:
         sim_profile = "cs329a"
+    elif "rl-first-principles" in domain_id:
+        sim_profile = "rl"
+    elif "game-theory" in domain_id:
+        sim_profile = "game_theory"
+    elif "geometric-deep-learning" in domain_id:
+        sim_profile = "gdl"
+    elif "eigensteve" in domain_id:
+        sim_profile = "eigensteve"
+    elif "aa203" in domain_id or "control" in domain_id:
+        sim_profile = "control"
+    elif any(k in domain_id for k in ("lmu-physics", "gravity-light", "topology-geometry")):
+        sim_profile = "physics"
 
     return {
         "domain_id": domain_id,
@@ -953,6 +965,159 @@ def render_studio_html(bundle: dict) -> str:
         document.getElementById('c-h50').addEventListener('input', updCliff);
         document.getElementById('c-loc').addEventListener('input', updWatt);
         updPassK(); updCliff(); updWatt();
+      }} else if (STUDIO.sim_profile === 'rl') {{
+        grid.innerHTML = `
+          <div class="st-card">
+            <div class="st-pills"><span class="st-pill">Lab 01 · feedback_or_delay</span><span class="st-pill">Bellman Contraction</span></div>
+            <h3>Discount Factor γ &amp; Value-Iteration Convergence</h3>
+            <div class="st-slider-row"><label for="rl-g">Discount γ: <strong id="rlv-g">0.90</strong></label><input id="rl-g" type="range" min="50" max="98" value="90" /></div>
+            <div class="st-slider-row"><label for="rl-sw">Sweeps k: <strong id="rlv-sw">15</strong></label><input id="rl-sw" type="range" min="1" max="40" value="15" /></div>
+            <div id="chart-bellman"></div>
+          </div>
+          <div class="st-card">
+            <div class="st-pills"><span class="st-pill">Lab 04 &amp; 08 · incentive_or_proxy_gap</span><span class="st-pill">RLVR / RLHF KL Leash</span></div>
+            <h3>Proxy Hacking vs. True Held-Out Quality</h3>
+            <div class="st-slider-row"><label for="rl-b">KL Leash β: <strong id="rlv-b">0.35</strong></label><input id="rl-b" type="range" min="0" max="150" value="35" /></div>
+            <div id="chart-kl"></div>
+          </div>
+        `;
+        const updBell = () => {{
+          const g = +document.getElementById('rl-g').value / 100;
+          const k = +document.getElementById('rl-sw').value;
+          document.getElementById('rlv-g').textContent = g.toFixed(2);
+          document.getElementById('rlv-sw').textContent = k;
+          const remErr = Math.pow(g, k) * 100;
+          document.getElementById('chart-bellman').innerHTML = svgBars([
+            {{ label: 'Remaining Error γ^k', val: remErr, display: remErr.toFixed(2) + '%', color: '#dc2626' }},
+            {{ label: 'Converged Signal', val: 100 - remErr, display: (100 - remErr).toFixed(2) + '%', color: '#0f766e' }},
+          ], 100);
+        }};
+        const updKL = () => {{
+          const b = +document.getElementById('rl-b').value / 100;
+          document.getElementById('rlv-b').textContent = b.toFixed(2);
+          const proxy = Math.min(98, 95 * Math.exp(-0.55 * b) + 38 * (1 - Math.exp(-0.55 * b)));
+          const heldOut = 15.9 + 46 * (1 - Math.exp(-3.4 * b)) * Math.exp(-0.22 * b);
+          document.getElementById('chart-kl').innerHTML = svgBars([
+            {{ label: 'Proxy Reward Score', val: proxy, display: proxy.toFixed(1) + '%', color: '#d97706' }},
+            {{ label: 'True Held-Out Quality', val: heldOut, display: heldOut.toFixed(1) + '%', color: '#0f766e' }},
+          ], 100);
+        }};
+        ['rl-g', 'rl-sw'].forEach(id => document.getElementById(id).addEventListener('input', updBell));
+        document.getElementById('rl-b').addEventListener('input', updKL);
+        updBell(); updKL();
+      }} else if (STUDIO.sim_profile === 'game_theory') {{
+        grid.innerHTML = `
+          <div class="st-card">
+            <div class="st-pills"><span class="st-pill">Lab 03 &amp; 05 · boundary_constraint</span><span class="st-pill">Cournot Cartel</span></div>
+            <h3>N-Firm Cournot Markup &amp; Cartel Patience Threshold</h3>
+            <div class="st-slider-row"><label for="gt-n">Firms n: <strong id="gtv-n">2</strong></label><input id="gt-n" type="range" min="2" max="12" value="2" /></div>
+            <div id="chart-cournot"></div>
+          </div>
+          <div class="st-card">
+            <div class="st-pills"><span class="st-pill">Lab 04 · feedback_or_delay</span><span class="st-pill">Rubinstein Bargaining</span></div>
+            <h3>Patience δ &amp; First-Mover Share</h3>
+            <div class="st-slider-row"><label for="gt-d">Discount δ: <strong id="gtv-d">0.90</strong></label><input id="gt-d" type="range" min="20" max="99" value="90" /></div>
+            <div id="chart-rub"></div>
+          </div>
+        `;
+        const updCournot = () => {{
+          const n = +document.getElementById('gt-n').value;
+          document.getElementById('gtv-n').textContent = n;
+          const markup = (1 / (n + 1)) * 100;
+          const deltaStar = ((n + 1) * (n + 1)) / ((n + 1) * (n + 1) + 4 * n) * 100;
+          document.getElementById('chart-cournot').innerHTML = svgBars([
+            {{ label: 'Cournot Markup (1/(n+1))', val: markup, display: markup.toFixed(1) + '%', color: '#1d4ed8' }},
+            {{ label: 'Min Cartel Patience δ*', val: deltaStar, display: (deltaStar / 100).toFixed(3), color: '#dc2626' }},
+          ], 100);
+        }};
+        const updRub = () => {{
+          const d = +document.getElementById('gt-d').value / 100;
+          document.getElementById('gtv-d').textContent = d.toFixed(2);
+          const p1 = (1 / (1 + d)) * 100;
+          const p2 = 100 - p1;
+          document.getElementById('chart-rub').innerHTML = svgBars([
+            {{ label: 'Proposer Share 1/(1+δ)', val: p1, display: p1.toFixed(1) + '%', color: '#0f766e' }},
+            {{ label: 'Responder Share δ/(1+δ)', val: p2, display: p2.toFixed(1) + '%', color: '#d97706' }},
+          ], 100);
+        }};
+        document.getElementById('gt-n').addEventListener('input', updCournot);
+        document.getElementById('gt-d').addEventListener('input', updRub);
+        updCournot(); updRub();
+      }} else if (STUDIO.sim_profile === 'gdl') {{
+        grid.innerHTML = `
+          <div class="st-card">
+            <div class="st-pills"><span class="st-pill">Lab 02 &amp; 05 · boundary_constraint</span><span class="st-pill">Symmetry Sharing</span></div>
+            <h3>Dense Weights vs. Shift-Equivariant Local Kernel</h3>
+            <div class="st-slider-row"><label for="gdl-n">Grid Pixels N: <strong id="gdlv-n">36</strong></label><input id="gdl-n" type="range" min="9" max="64" value="36" /></div>
+            <div id="chart-gdl-w"></div>
+          </div>
+          <div class="st-card">
+            <div class="st-pills"><span class="st-pill">Lab 06 · information</span><span class="st-pill">Oversquashing</span></div>
+            <h3>Receptive-Field Volume: Binary Tree vs. 2D Grid</h3>
+            <div class="st-slider-row"><label for="gdl-h">Hops r: <strong id="gdlv-h">8</strong></label><input id="gdl-h" type="range" min="2" max="10" value="8" /></div>
+            <div id="chart-gdl-v"></div>
+          </div>
+        `;
+        const updGdlW = () => {{
+          const n = +document.getElementById('gdl-n').value;
+          document.getElementById('gdlv-n').textContent = n;
+          document.getElementById('chart-gdl-w').innerHTML = svgBars([
+            {{ label: 'Unconstrained Linear (N²)', val: n * n, display: (n * n) + ' weights', color: '#dc2626' }},
+            {{ label: '3x3 Equivariant Conv', val: 9, display: '9 weights', color: '#0f766e' }},
+          ], Math.max(100, n * n));
+        }};
+        const updGdlV = () => {{
+          const r = +document.getElementById('gdl-h').value;
+          document.getElementById('gdlv-h').textContent = r;
+          const tree = 3 * (Math.pow(2, r) - 1) + 1;
+          const gridN = 2 * r * (r + 1) + 1;
+          document.getElementById('chart-gdl-v').innerHTML = svgBars([
+            {{ label: 'Tree Volume (exponential)', val: tree, display: tree + ' nodes', color: '#dc2626' }},
+            {{ label: '2D Grid Volume (quadratic)', val: gridN, display: gridN + ' nodes', color: '#0f766e' }},
+          ], Math.max(50, tree));
+        }};
+        document.getElementById('gdl-n').addEventListener('input', updGdlW);
+        document.getElementById('gdl-h').addEventListener('input', updGdlV);
+        updGdlW(); updGdlV();
+      }} else if (STUDIO.sim_profile === 'eigensteve' || STUDIO.sim_profile === 'control' || STUDIO.sim_profile === 'physics') {{
+        grid.innerHTML = `
+          <div class="st-card">
+            <div class="st-pills"><span class="st-pill">First-Principles Tradeoff</span><span class="st-pill">Uncertainty / Stability</span></div>
+            <h3>Window / Horizon Scaling Explorer</h3>
+            <div class="st-slider-row"><label for="ph-w">Scale Parameter s: <strong id="phv-w">4.0</strong></label><input id="ph-w" type="range" min="10" max="100" value="40" /></div>
+            <div id="chart-ph"></div>
+          </div>
+          <div class="st-card">
+            <div class="st-pills"><span class="st-pill">Noise &amp; Feedback</span><span class="st-pill">Weak-Form vs. Raw Diff</span></div>
+            <h3>Measurement Noise Amplification Explorer</h3>
+            <div class="st-slider-row"><label for="ph-n">Sensor Noise σ: <strong id="phv-n">5%</strong></label><input id="ph-n" type="range" min="1" max="15" value="5" /></div>
+            <div id="chart-ph-n"></div>
+          </div>
+        `;
+        const updPh = () => {{
+          const s = +document.getElementById('ph-w').value / 10;
+          document.getElementById('phv-w').textContent = s.toFixed(1);
+          const dt = 1 / s;
+          const dw = 0.5 / dt;
+          document.getElementById('chart-ph').innerHTML = svgBars([
+            {{ label: 'Time Spread Δt', val: dt * 100, display: dt.toFixed(3), color: '#1d4ed8' }},
+            {{ label: 'Frequency Spread Δω', val: dw * 20, display: dw.toFixed(3), color: '#d97706' }},
+            {{ label: 'Uncertainty Product Δt·Δω', val: 50, display: (dt * dw).toFixed(4) + ' (>=0.5)', color: '#0f766e' }},
+          ], 100);
+        }};
+        const updPhN = () => {{
+          const n = +document.getElementById('ph-n').value;
+          document.getElementById('phv-n').textContent = n + '%';
+          const fd = n * n * 40;
+          const weak = n * 0.082;
+          document.getElementById('chart-ph-n').innerHTML = svgBars([
+            {{ label: 'Finite-Diff Error', val: fd, display: fd.toFixed(1) + '%', color: '#dc2626' }},
+            {{ label: 'Weak-Form Integral Error', val: weak, display: weak.toFixed(2) + '%', color: '#0f766e' }},
+          ], Math.max(100, fd));
+        }};
+        document.getElementById('ph-w').addEventListener('input', updPh);
+        document.getElementById('ph-n').addEventListener('input', updPhN);
+        updPh(); updPhN();
       }} else {{
         grid.innerHTML = '<div class="st-card">Interactive lab results are summarized in the verified pure-Python lab cards below.</div>';
       }}

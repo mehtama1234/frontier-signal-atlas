@@ -50,7 +50,7 @@ def main() -> int:
     try:
         wait_for_server(base)
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            browser = p.chromium.launch(args=["--disable-dev-shm-usage", "--disable-gpu"])
             for vp_name, vp in [("desktop", {"width": 1280, "height": 900}), ("mobile", {"width": 390, "height": 844})]:
                 page = browser.new_page(viewport=vp)
                 page.on("pageerror", lambda exc: errors.append(f"[{vp_name}] pageerror: {exc}"))
@@ -58,6 +58,7 @@ def main() -> int:
                     resp = page.goto(f"{base}{route}", wait_until="domcontentloaded")
                     if not resp or resp.status != 200:
                         errors.append(f"[{vp_name}] {route}: HTTP {resp.status if resp else 'none'}")
+                page.close()
 
             # Interactive checks on desktop
             page = browser.new_page(viewport={"width": 1280, "height": 900})

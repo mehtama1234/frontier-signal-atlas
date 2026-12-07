@@ -335,7 +335,12 @@ def main() -> int:
     atlas = Path(args.atlas)
     out_json = atlas / "data" / "exports" / "course-constellation.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)
-    out_json.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    payload_str = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    out_json.write_text(payload_str, encoding="utf-8")
+
+    fe_json = atlas / "platform" / "frontend" / "src" / "data" / "course-constellation-visionary.json"
+    fe_json.parent.mkdir(parents=True, exist_ok=True)
+    fe_json.write_text(payload_str, encoding="utf-8")
 
     out_html = atlas / "site" / "courses-hub.html"
     out_html.parent.mkdir(parents=True, exist_ok=True)
