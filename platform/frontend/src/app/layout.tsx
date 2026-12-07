@@ -1,7 +1,3 @@
-import "@mehtama1234/signal-desk-ui/css/core.css";
-import "@mehtama1234/signal-desk-ui/css/editor.css";
-import "@mehtama1234/signal-desk-ui/css/finance.css";
-import "@mehtama1234/signal-desk-ui/css/boards/EvSealed.css";
 import Shell from "../components/Shell";
 import "./style.css";
 

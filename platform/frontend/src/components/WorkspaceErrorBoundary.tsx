@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { PanelBoundary, type PanelBoundaryProps } from "@mehtama1234/signal-desk-ui/editor";
+import { PanelBoundary, type PanelBoundaryProps } from "./signal-desk-ui/PanelBoundary";
 
 interface Props {
   workspaceName: string;
