@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { request, useData, colors, limits, words, Lab } from "../../lib/api";
+import { request, requestWithBearer, useData, colors, limits, words, Lab } from "../../lib/api";
 type Theme = {
   id: string;
   slug: string;
@@ -451,13 +451,25 @@ function MeaningReviewPanel({
 }
 function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
   const [refresh, setRefresh] = useState(0);
+  const [tokenDraft, setTokenDraft] = useState("");
+  const [curatorToken, setCuratorToken] = useState("");
+  const [queue, setQueue] = useState<FeedbackQueueItem[] | null>(null);
+  const [queueError, setQueueError] = useState("");
+  const [connecting, setConnecting] = useState(false);
   const [showReviewed, setShowReviewed] = useState(false);
   const [decision, setDecision] = useState<Record<string, FeedbackReview["decision"]>>({});
   const [rationale, setRationale] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState("");
-  const { data, error } = useData<FeedbackQueueItem[]>(
-    "/platform/feedback/proposals?refresh=" + refresh,
-  );
+  useEffect(() => {
+    if (!curatorToken) { setQueue(null); return; }
+    let active = true;
+    requestWithBearer<FeedbackQueueItem[]>("/platform/feedback/proposals?refresh=" + refresh, curatorToken)
+      .then((items) => { if (active) { setQueue(items); setQueueError(""); } })
+      .catch((e: unknown) => { if (active) { setQueue(null); setQueueError(e instanceof Error ? e.message : String(e)); } });
+    return () => { active = false; };
+  }, [curatorToken, refresh]);
+  const data = queue;
+  const error = queueError;
   const all = data || [];
   const pending = all.filter((item) => !item.review);
   const reviewed = all.filter((item) => item.review);
@@ -478,6 +490,34 @@ function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
           Accept means research follow-up only. This queue cannot publish claims or authorize execution.
           The reviewer subject is only as trustworthy as the configured identity provider; local fixture identities do not prove a real person.
         </p>
+        {!curatorToken ? (
+          <form className="columns" onSubmit={async (event) => {
+            event.preventDefault();
+            const credential = tokenDraft.trim();
+            if (!credential) return;
+            setConnecting(true); setQueueError("");
+            try {
+              await requestWithBearer<FeedbackQueueItem[]>("/platform/feedback/proposals", credential);
+              setCuratorToken(credential); setTokenDraft("");
+            } catch (e) {
+              const message = e instanceof Error ? e.message : String(e);
+              setQueueError(message.includes("Reviewer session required") || message.includes("identity")
+                ? "This credential is not a valid signed Atlas curator identity."
+                : message);
+            } finally { setConnecting(false); }
+          }}>
+            <label>
+              Atlas curator bearer token
+              <input aria-label="Atlas curator bearer token" type="password" autoComplete="off" value={tokenDraft}
+                onChange={(event) => setTokenDraft(event.target.value)} placeholder="Signed curator identity token" />
+              <small className="muted">Requires Atlas feedback read and review permissions. Kept in memory for this page only.</small>
+            </label>
+            <button className="primary" disabled={connecting || !tokenDraft.trim()}>{connecting ? "Checking access…" : "Connect curator identity"}</button>
+          </form>
+        ) : (
+          <div className="row"><span className="muted" role="status">Curator identity connected for this page.</span>
+            <button onClick={() => { setCuratorToken(""); setQueue(null); setQueueError(""); }}>Disconnect curator</button></div>
+        )}
         <div className="row">
           <div className="tabs" role="group" aria-label="Proposal review filter">
             <button className={!showReviewed ? "sel" : ""} onClick={() => setShowReviewed(false)}>
@@ -501,7 +541,7 @@ function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
               : error}
         </p>
       )}
-      {!data && !error && <p className="muted" role="status">Loading Atlas feedback proposals…</p>}
+      {curatorToken && !data && !error && <p className="muted" role="status">Loading Atlas feedback proposals…</p>}
       {data && visible.length === 0 && (
         <p className="empty">
           {showReviewed ? "No review decisions have been recorded." : "No proposals are awaiting review."}
@@ -617,8 +657,10 @@ function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
                     setBusyId(item.id);
                     onError("");
                     try {
-                      await request(
+                      if (!curatorToken) throw new Error("Connect an Atlas curator identity before recording a decision.");
+                      await requestWithBearer(
                         "/platform/feedback/proposals/" + encodeURIComponent(item.id) + "/reviews",
+                        curatorToken,
                         "POST",
                         {
                           decision: selectedDecision,

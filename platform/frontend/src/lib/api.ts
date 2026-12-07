@@ -105,6 +105,25 @@ export async function request<T>(
   if (!r.ok) await throwApiFailure(r);
   return r.json();
 }
+/** Sends a request using a feature-specific bearer credential kept by its caller. */
+export async function requestWithBearer<T>(
+  path: string,
+  token: string,
+  method = "GET",
+  body?: unknown,
+): Promise<T> {
+  const r = await fetch(base + path, {
+    method,
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!r.ok) await throwApiFailure(r);
+  return r.json();
+}
 export function useData<T>(path: string, body?: unknown, enabled = true) {
   const reviewerSessionVersion = useSyncExternalStore(
     subscribeReviewerSession,
