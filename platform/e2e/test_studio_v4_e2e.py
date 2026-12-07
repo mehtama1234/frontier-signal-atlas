@@ -1440,6 +1440,7 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     # Exercise cancellation against a deliberately slow local OpenAI-compatible provider.
     provider_stub["started"].clear()
     provider_stub["requests"] = 0
+    agent_detail_requests = []
     cancellable = authenticated_json("POST", "/departments/runs", PLAN_AUTHOR_TOKEN, {
         "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
         "max_provider_calls_per_run": 1,
@@ -1447,6 +1448,11 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     })
     cancellation_run_id = cancellable["id"]
     assert provider_stub["started"].wait(20), "The slow local provider did not receive the run request"
+    def track_agent_detail_request(request) -> None:
+        if request.method == "GET" and request.url.endswith(f"/api/v1/departments/runs/{cancellation_run_id}"):
+            agent_detail_requests.append(request.url)
+
+    page.on("request", track_agent_detail_request)
     page.goto(f"{FRONTEND_URL}/agents?run={cancellation_run_id}", wait_until="networkidle")
     cancel_button = page.get_by_role("button", name="Request run cancellation")
     cancel_button.wait_for(state="visible", timeout=15000)
@@ -1460,6 +1466,11 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     assert cancelled_detail["status"] == "aborted"
     assert cancelled_detail["cancellation_requested_by"] == "e2e.plan-author"
     assert provider_stub["requests"] == 1, f"Expected one local provider request, got {provider_stub['requests']}"
+    page.wait_for_timeout(2000)
+    settled_poll_count = len(agent_detail_requests)
+    page.wait_for_timeout(2000)
+    assert len(agent_detail_requests) == settled_poll_count, "AgentOS kept polling a terminal aborted run"
+    page.remove_listener("request", track_agent_detail_request)
     print("   PASS: /agents requested cancellation in flight and showed the attributed aborted run")
 
     # Exercise the reviewed Atlas -> Fabric plan -> AgentOS local simulation UI.

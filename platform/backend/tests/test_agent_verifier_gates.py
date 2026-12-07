@@ -897,6 +897,8 @@ def test_cancellation_terminates_inflight_provider_transport_and_preserves_abort
             assert job.status == "completed"
         assert _halt_uncertain_provider_execution(client.sessions, run_id) is False
         assert client.get(f"/api/v1/departments/runs/{run_id}").json()["status"] == "aborted"
+        aborted_stream = client.get(f"/api/v1/departments/runs/{run_id}/stream").text
+        assert "event: settled\ndata: aborted" in aborted_stream.replace("\r\n", "\n")
     finally:
         server.shutdown()
         server.server_close()
