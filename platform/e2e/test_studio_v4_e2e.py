@@ -749,18 +749,44 @@ def test_blind_review(page: Page) -> None:
     print("-> [2/7] Testing /blind (Blind Review)...")
     page.goto(f"{FRONTEND_URL}/blind", wait_until="networkidle")
     page.get_by_role("heading", name="Blinded extraction review").wait_for()
-    comp_input = page.get_by_label("Comparison ID")
     reviewer_input = page.get_by_label("Reviewer name")
-    start_btn = page.get_by_role("button", name="Start review")
-
-    comp_input.wait_for(state="visible")
     reviewer_input.wait_for(state="visible")
-    start_btn.wait_for(state="visible")
-    assert start_btn.is_disabled(), "Start review should be disabled before reviewer name is entered"
-
     reviewer_input.fill("E2E Reviewer")
-    assert not start_btn.is_disabled(), "Start review should enable once reviewer name is entered"
-    print("   PASS: /blind loaded cleanly with blind review controls")
+    start_btn = page.get_by_role("button", name="Start Blinded Cascade v4 Session")
+    assert not start_btn.is_disabled(), "Published blinded session should enable once reviewer name is entered"
+    start_btn.click()
+
+    page.get_by_text("Question 1 of 60", exact=True).wait_for(timeout=15000)
+    assert "run=" in page.url, "Published comparison ID was not saved in the session URL"
+    page.get_by_role("button", name="Resume timed verification").click()
+    accept = page.get_by_role("button", name="Accept as supplied")
+    expect(accept).to_be_enabled(timeout=5000)
+    accept.click()
+    page.get_by_text("Question 2 of 60", exact=True).wait_for(timeout=15000)
+
+    # A reload must recover the same tenant-scoped session and the next masked item.
+    page.reload(wait_until="networkidle")
+    page.get_by_text("Question 2 of 60", exact=True).wait_for(timeout=15000)
+    page.get_by_role("progressbar", name="Review progress").wait_for()
+    for completed in range(1, 60):
+        page.get_by_role("button", name="Resume timed verification").click()
+        if completed == 1:
+            page.get_by_role("button", name="Pause timer").click()
+            page.get_by_role("button", name="Resume timed verification").click()
+        accept = page.get_by_role("button", name="Accept as supplied")
+        expect(accept).to_be_enabled(timeout=5000)
+        accept.click()
+        if completed < 59:
+            page.get_by_text(f"Question {completed + 2} of 60", exact=True).wait_for(timeout=15000)
+
+    page.get_by_role("heading", name="Review complete").wait_for(timeout=15000)
+    expect(page.get_by_text("60 judgments recorded.", exact=True)).to_be_visible()
+    with page.expect_response(lambda response: "/blind/" in response.url and response.url.endswith("/receipt") and response.status == 200) as receipt_response:
+        page.get_by_role("link", name="Open review receipt").click()
+    receipt = receipt_response.value.json()
+    assert len(receipt["judgments"]) == 60, "Completed blinded receipt did not contain every judgment"
+    assert all("item" not in judgment for judgment in receipt["judgments"]), "Receipt exposed masked item tokens"
+    print("   PASS: reviewer completed all 60 judgments, resumed after reload, and opened the blinded receipt")
 
 
 def test_fabric(page: Page) -> None:

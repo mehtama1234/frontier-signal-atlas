@@ -98,6 +98,7 @@ export default function BlindReview() {
       const item = await request<Item>(endpoint + "/runs/" + encodeURIComponent(run) + "/blind",
         "POST", { reviewer: name.trim() });
       localStorage.setItem("blind-session:" + run, item.session_id);
+      window.history.replaceState(null, "", `/blind?run=${encodeURIComponent(run)}`);
       display(item);
     } catch (e) { setError(String(e)); } finally { setBusy(false); }
   }
@@ -113,6 +114,7 @@ export default function BlindReview() {
         { reviewer: name.trim() }
       );
       localStorage.setItem("blind-session:" + published.id, item.session_id);
+      window.history.replaceState(null, "", `/blind?run=${encodeURIComponent(published.id)}`);
       display(item);
     } catch (e) { setError(String(e)); } finally { setBusy(false); }
   }
@@ -134,6 +136,7 @@ export default function BlindReview() {
   }
   return <main className="panel">
     <h1>Blinded extraction review</h1>
+    <p className="intro">Review a frozen comparison without seeing which system produced each answer. Your judgments stay tied to this reviewer session; system assignments appear only in the completed receipt.</p>
     {error && <p role="alert">{error}</p>}
     {!view && <>
       <form onSubmit={ev => { ev.preventDefault(); void start(); }}>
@@ -151,6 +154,10 @@ export default function BlindReview() {
       <p>Use session ID <code>{view.session_id}</code> to attach the timed judgments to this comparison.</p>
       <a href={"/api/v1"+endpoint+"/blind/"+view.session_id+"/receipt"}>Open review receipt</a> · <a href="/">Return to decision desk</a></>}
     {view?.item && <><p>Question {view.completed + 1} of {view.total}</p>
+      <div className="blind-progress">
+        <progress value={view.completed} max={view.total} aria-label="Review progress" />
+        <span className="muted">{view.completed} of {view.total} recorded</span>
+      </div>
       {!live && <button disabled={busy || !!pending.current} onClick={()=>begin(phase)}>Resume timed {phase === "verify" ? "verification" : phase === "correct" ? "correction" : "escalation"}</button>}
       {live && <><button onClick={pause}>Pause timer</button><h2>{view.question}</h2>
         <p>Extractor selection <strong>{view.selection}</strong></p>
