@@ -2098,6 +2098,7 @@ def test_responsive_navigation(
     token_state["token"] = REPLAN_OUTCOME_REVIEWER_TOKEN
     token_state["inject_auth"] = True
     overview_attempts = 0
+    overview_operations_attempts = 0
 
     def fail_first_overview_request(route):
         nonlocal overview_attempts
@@ -2111,9 +2112,27 @@ def test_responsive_navigation(
         else:
             route.continue_()
 
+    def fail_first_overview_operations_request(route):
+        nonlocal overview_operations_attempts
+        overview_operations_attempts += 1
+        if overview_operations_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary overview operations outage"}),
+            )
+        else:
+            response = route.fetch(headers={
+                **route.request.headers,
+                "authorization": f"Bearer {token_state['token']}",
+            })
+            route.fulfill(response=response)
+
     page.route("**/api/v1/atlas/overview", fail_first_overview_request)
+    page.route("**/api/v1/operations/summary**", fail_first_overview_operations_request)
     with page.expect_response(lambda response: response.url.endswith("/api/v1/atlas/overview")) as failed_overview:
-        page.goto(f"{FRONTEND_URL}/overview", wait_until="domcontentloaded")
+        with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as failed_overview_operations:
+            page.goto(f"{FRONTEND_URL}/overview", wait_until="domcontentloaded")
     assert failed_overview.value.status == 503
     page.get_by_role("heading", name="Workspace overview").wait_for()
     page.get_by_text("Overview metrics unavailable: Temporary overview outage", exact=True).wait_for()
@@ -2129,6 +2148,18 @@ def test_responsive_navigation(
     assert expected_http_503 in http_errors, f"Expected the simulated overview outage to be recorded: {http_errors}"
     http_errors.remove(expected_http_503)
     expected_console_503 = "[error] Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
+    page.get_by_text("Tenant operations unavailable: Temporary overview operations outage", exact=True).wait_for()
+    with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as retried_overview_operations:
+        page.get_by_role("button", name="Retry tenant operations").click()
+    assert retried_overview_operations.value.status == 200
+    page.get_by_role("heading", name="Work that may need attention").wait_for()
+    page.unroute("**/api/v1/operations/summary**", fail_first_overview_operations_request)
+    expected_http_503 = f"503 {failed_overview_operations.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated overview operations outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
     if expected_console_503 in console_errors:
         console_errors.remove(expected_console_503)
 
@@ -2292,8 +2323,13 @@ def test_responsive_navigation(
 
     page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
     page.get_by_role("heading", name="Move evidence toward action").wait_for()
+    page.get_by_role("heading", name="Work that may need attention").wait_for()
     for name, href in (("Open AtlasOS", "/atlas"), ("Open FabricOS", "/fabric"),
                        ("Open AgentOS", "/agents"), ("Open Operations", "/operations")):
+        assert page.get_by_role("link", name=name).get_attribute("href") == href
+    for name, href in (("Review AgentOS recovery", "/operations#expired-leases"),
+                       ("Review lab recovery", "/operations#lab-worker-recovery"),
+                       ("Review publication activity", "/operations#publication-flow")):
         assert page.get_by_role("link", name=name).get_attribute("href") == href
     for name, href in (("Open evidence review", "/evidence"), ("Open phase labs", "/labs")):
         assert page.get_by_role("link", name=name).get_attribute("href") == href

@@ -23,9 +23,29 @@ type FlywheelTelemetry = {
     fabric_ms_saved: number;
   }[];
 };
+type OperationsAttention = {
+  agent_jobs: { expired_leases: number; failed: number };
+  lab_worker: {
+    status: string;
+    queue: { recovery_items: unknown[] };
+  };
+  publication: {
+    proposals_without_delivery_report: number;
+    publisher_failures: number;
+    ci_pending: number;
+    ci_failures: number;
+    event_integrity_failures: number;
+    shared_review_ledger_proposals_without_tenant_delivery_report: number;
+    shared_review_ledger_publisher_failures: number;
+    shared_review_ledger_ci_pending: number;
+    shared_review_ledger_ci_failures: number;
+    shared_review_ledger_event_integrity_failures: number;
+  };
+};
 export default function Home() {
   const { data: d, error, retry: retryOverview } = useData<Overview>("/atlas/overview");
   const { data: fw, error: flywheelError, retry: retryFlywheel } = useData<FlywheelTelemetry>("/departments/telemetry");
+  const { data: ops, error: operationsError, retry: retryOperations } = useData<OperationsAttention>("/operations/summary?view=overview");
   return (
     <>
       <div className="eyebrow">Signal-Desk Studio</div>
@@ -89,6 +109,45 @@ export default function Home() {
             <span className="journey-link">Open phase labs →</span>
           </Link>
         </div>
+      </section>
+      <section className="overview-attention" aria-labelledby="overview-attention-heading">
+        <div className="row overview-attention-heading">
+          <div>
+            <div className="eyebrow">Tenant-scoped status</div>
+            <h2 id="overview-attention-heading">Work that may need attention</h2>
+          </div>
+          <Link className="journey-link" href="/operations">Open full Operations →</Link>
+        </div>
+        {operationsError && <div className="error request-error" role="alert">
+          <span>Tenant operations unavailable: {operationsError}</span>
+          <button type="button" onClick={retryOperations}>Retry tenant operations</button>
+        </div>}
+        {!ops && !operationsError && <p className="muted" role="status">Loading tenant operations…</p>}
+        {ops && <div className="attention-grid">
+          <article className="attention-card">
+            <div className="eyebrow">AgentOS · recovery</div>
+            <h3>{ops.agent_jobs.expired_leases} expired leases</h3>
+            <p>{ops.agent_jobs.failed} failed runs in this tenant snapshot. Open the lease list to inspect the verified run history.</p>
+            <Link href="/operations#expired-leases">Review AgentOS recovery →</Link>
+          </article>
+          <article className="attention-card">
+            <div className="eyebrow">Labs · worker</div>
+            <h3>{ops.lab_worker.queue.recovery_items.length} recovery items</h3>
+            <p>Worker {ops.lab_worker.status.replaceAll("_", " ")}. Review queue recovery and recent attempts before retrying work.</p>
+            <Link href="/operations#lab-worker-recovery">Review lab recovery →</Link>
+          </article>
+          <article className="attention-card">
+            <div className="eyebrow">Atlas · publication</div>
+            <h3>Delivery and CI status</h3>
+            <dl>
+              <div><dt>Missing delivery reports</dt><dd>{ops.publication.proposals_without_delivery_report + ops.publication.shared_review_ledger_proposals_without_tenant_delivery_report}</dd></div>
+              <div><dt>Publisher failures</dt><dd>{ops.publication.publisher_failures + ops.publication.shared_review_ledger_publisher_failures}</dd></div>
+              <div><dt>CI pending / failed</dt><dd>{ops.publication.ci_pending + ops.publication.shared_review_ledger_ci_pending} / {ops.publication.ci_failures + ops.publication.shared_review_ledger_ci_failures}</dd></div>
+              <div><dt>Integrity failures</dt><dd>{ops.publication.event_integrity_failures + ops.publication.shared_review_ledger_event_integrity_failures}</dd></div>
+            </dl>
+            <Link href="/operations#publication-flow">Review publication activity →</Link>
+          </article>
+        </div>}
       </section>
       <div className="kpis">
         {(
