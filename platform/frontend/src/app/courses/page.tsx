@@ -266,6 +266,23 @@ export default function CourseLibraryPage() {
         <p style={{ margin: 0, opacity: 0.85, maxWidth: "78ch", lineHeight: 1.5 }}>
           Keys: <code>1/2/3/4</code> switch layers · <code>Space</code> unlocks transfer rubric · <code>J/K</code> next/prev pillar.
         </p>
+        <div style={{ marginTop: "0.65rem", display: "flex", flexWrap: "wrap", gap: "0.5rem", fontSize: "0.78rem" }}>
+          <Link href="/studio" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
+            Fleet Studio (/studio) ↗
+          </Link>
+          <Link href="/visionary" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
+            Platform Visionary ↗
+          </Link>
+          <Link href="/constellation" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
+            Bézier Constellation ↗
+          </Link>
+          <Link href="/playground" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
+            6 SVG Simulators ↗
+          </Link>
+          <Link href="/blind" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
+            Human Meaning Review (/blind) ↗
+          </Link>
+        </div>
 
         <div style={{ marginTop: "0.9rem", display: "grid", gap: "0.45rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
