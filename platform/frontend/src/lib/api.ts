@@ -133,14 +133,15 @@ export function useData<T>(path: string, body?: unknown, enabled = true) {
   const [result, setResult] = useState<{
     path: string;
     key: string;
+    sessionVersion: number;
     data?: T;
     error: string;
-  }>({ path: "", key: "", error: "" });
+  }>({ path: "", key: "", sessionVersion: 0, error: "" });
   const [retryVersion, setRetryVersion] = useState(0);
   const key = JSON.stringify(body) ?? "";
   useEffect(() => {
     const c = new AbortController();
-    setResult({ path, key, error: "" });
+    setResult({ path, key, sessionVersion: reviewerSessionVersion, error: "" });
     if (!enabled) return () => c.abort();
     request<T>(
       path,
@@ -148,17 +149,23 @@ export function useData<T>(path: string, body?: unknown, enabled = true) {
       key ? JSON.parse(key) : undefined,
       c.signal,
     )
-      .then((data) => setResult({ path, key, data, error: "" }))
+      .then((data) => setResult({ path, key, sessionVersion: reviewerSessionVersion, data, error: "" }))
       .catch((e) => {
-        if (!c.signal.aborted) setResult({ path, key, error: e.message });
+        if (!c.signal.aborted) setResult({ path, key, sessionVersion: reviewerSessionVersion, error: e.message });
       });
     return () => c.abort();
   }, [path, key, enabled, reviewerSessionVersion, retryVersion]);
   const retry = () => setRetryVersion((version) => version + 1);
-  if (!enabled) return { data: undefined, error: "", retry };
-  return result.path === path && result.key === key
-    ? { data: result.data, error: result.error, retry }
-    : { data: undefined, error: "", retry };
+  if (!enabled) return { data: undefined, error: "", loading: false, retry };
+  const matchesCurrentRequest =
+    result.path === path && result.key === key && result.sessionVersion === reviewerSessionVersion;
+  if (!matchesCurrentRequest) return { data: undefined, error: "", loading: true, retry };
+  return {
+    data: result.data,
+    error: result.error,
+    loading: !result.error && result.data === undefined,
+    retry,
+  };
 }
 export const limits = [
   "information",

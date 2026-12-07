@@ -386,7 +386,12 @@ def seed_restored_agent_job(db_path: Path) -> None:
     restored_path.replace(db_path)
 
 
-def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
+def test_decision_desk(
+    page: Page,
+    token_state: dict[str, str],
+    http_errors: list[str],
+    console_errors: list[str],
+) -> None:
     print("-> [1/7] Testing / (Decision Desk)...")
 
     def connect_browser_reviewer(token: str, principal: str) -> None:
@@ -470,7 +475,53 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
         headers=auth_headers,
     )
     assert outcome_response.status == 200, outcome_response.text()
-    page.reload(wait_until="networkidle")
+    outcome_history_attempts = 0
+    def fail_first_outcome_history(route) -> None:
+        nonlocal outcome_history_attempts
+        outcome_history_attempts += 1
+        if route.request.method == "GET" and outcome_history_attempts == 1:
+            route.fulfill(status=503, json={"detail": "Temporary outcome history outage"})
+        else:
+            route.continue_()
+
+    page.route(f"**/api/v1/decisions/extraction/runs/{decision_id}/outcomes*", fail_first_outcome_history)
+    with page.expect_response(
+        lambda response: response.request.method == "GET"
+        and f"/api/v1/decisions/extraction/runs/{decision_id}/outcomes" in response.url
+        and response.status == 503
+    ) as failed_outcome_history:
+        page.reload(wait_until="networkidle")
+    page.get_by_text("Outcome history unavailable: Temporary outcome history outage", exact=True).wait_for()
+    page.unroute(f"**/api/v1/decisions/extraction/runs/{decision_id}/outcomes*", fail_first_outcome_history)
+    with page.expect_response(
+        lambda response: response.request.method == "GET"
+        and f"/api/v1/decisions/extraction/runs/{decision_id}/outcomes" in response.url
+        and response.status == 200
+    ) as retried_outcome_history:
+        page.get_by_role("button", name="Retry outcome history").click()
+    expected_503 = f"503 {failed_outcome_history.value.url}"
+    if expected_503 in http_errors:
+        http_errors.remove(expected_503)
+    expected_console_503 = "[error] Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+    assert retried_outcome_history.value.status == 200
+    page.get_by_role("heading", name="Reopen this decision").wait_for()
+    page.get_by_text("Reopening condition met", exact=False).click()
+    page.get_by_text("Additional evidence needed · Compare against an independent pinned source.").wait_for()
+
+    # Protected audit data must refetch and clear the previous tenant's details
+    # when the reviewer changes in the shared workspace shell.
+    with page.expect_response(
+        lambda response: response.request.method == "GET"
+        and response.url.endswith("/api/v1/decisions/extraction")
+        and response.status == 200
+    ) as other_tenant_desk:
+        connect_browser_reviewer(OTHER_TENANT_REVIEWER_TOKEN, "e2e.other-tenant-reviewer")
+    assert other_tenant_desk.value.status == 200
+    assert page.get_by_text("Reopening condition met", exact=False).count() == 0, "Outcome data from the previous reviewer remained visible"
+    assert decision_id not in page.locator("body").inner_text(), "Decision details from the previous reviewer remained visible"
+    connect_browser_reviewer(PLAN_AUTHOR_TOKEN, "e2e.plan-author")
     page.get_by_role("heading", name="Reopen this decision").wait_for()
     page.get_by_text("Reopening condition met", exact=False).click()
     page.get_by_text("Additional evidence needed · Compare against an independent pinned source.").wait_for()
@@ -492,6 +543,7 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
     # Require an independent reviewer to explicitly compare the pinned source
     # with the exact reopening requirement before it may shape a Fabric plan.
     connect_browser_reviewer(PLAN_REVIEWER_TOKEN, "e2e.independent-reviewer")
+    page.get_by_text("Reopening condition met", exact=False).click()
     page.get_by_label("How does this source address the requirement?").fill(
         "The pinned source compares the independent result with the cited requirement span."
     )
@@ -538,6 +590,7 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_text("AgentOS plan review created").wait_for()
 
     connect_browser_reviewer(PLAN_AUTHOR_TOKEN, "e2e.plan-author")
+    page.get_by_text("Reopening condition met", exact=False).click()
 
     with page.expect_response(
         lambda response: "/api/v1/departments/decisions/" in response.url
@@ -2478,7 +2531,7 @@ def main() -> int:
                 test_hardware_evidence_user_journey(page, token_state)
                 console_errors, page_errors, http_errors = attach_error_listeners(page)
 
-                test_decision_desk(page, token_state)
+                test_decision_desk(page, token_state, http_errors, console_errors)
                 test_blind_review(page, token_state, http_errors, console_errors)
                 test_fabric(page)
                 test_lab_worker_backpressure(page, http_errors, console_errors)

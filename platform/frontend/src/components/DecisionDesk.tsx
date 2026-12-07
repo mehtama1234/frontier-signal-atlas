@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { BookOpen, GitBranch, Play, Scale } from "lucide-react";
-import { request } from "../lib/api";
+import { request, useData } from "../lib/api";
 import "./decision.css";
 import { CostPreview, CostReceipt, CostTable, ReviewCosts } from "./ReviewCosts";
 import DecisionOutcomes from "./DecisionOutcomes";
@@ -116,6 +116,7 @@ function sourceSelection(row: Row, selection: string) {
 }
 
 export default function DecisionDesk() {
+  const deskQuery = useData<Desk>(url);
   const [desk, D] = useState<Desk>(),
     [run, R] = useState<Run | null>(null),
     [scope, S] = useState("routine"),
@@ -153,8 +154,24 @@ export default function DecisionDesk() {
     I("");
   }
   useEffect(() => {
-    load().catch((e) => E(String(e)));
-  }, []);
+    if (deskQuery.loading) {
+      D(undefined);
+      select(null);
+    } else if (deskQuery.data) {
+      D(deskQuery.data);
+      select(deskQuery.data.latest);
+      I("");
+    }
+  }, [deskQuery.data, deskQuery.loading]);
+  if (deskQuery.loading) return <section className="panel" aria-label="Decision desk loading">
+    <h1>Decision desk</h1><p className="muted" role="status">Loading decision workspace…</p>
+  </section>;
+  if (deskQuery.error) return <section className="panel" aria-label="Decision desk unavailable">
+    <h1>Decision desk</h1><div className="error request-error" role="alert">
+      <span>Decision workspace unavailable: {deskQuery.error}</span>
+      <button type="button" onClick={deskQuery.retry}>Retry decision workspace</button>
+    </div>
+  </section>;
   async function perform(fn: () => Promise<void>) {
     B(true);
     E("");
