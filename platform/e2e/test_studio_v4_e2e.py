@@ -851,7 +851,7 @@ def test_hardware_evidence_user_journey(page: Page, token_state: dict[str, str |
     with page.expect_response(lambda response: "/api/v1/atlas/hardware-evidence?refresh=1" in response.url) as failed_bundles:
         page.get_by_role("button", name="Refresh", exact=True).click()
     assert failed_bundles.value.status == 503
-    page.get_by_role("heading", name="Hardware evidence").wait_for()
+    page.get_by_role("heading", name="Hardware evidence", level=1).wait_for()
     page.get_by_text("Bundle list unavailable: Temporary evidence list outage Check your reviewer access, then retry.", exact=True).wait_for()
     page.unroute("**/api/v1/atlas/hardware-evidence?refresh=1", fail_first_bundle_list_request)
     with page.expect_response(lambda response: "/api/v1/atlas/hardware-evidence?refresh=1" in response.url) as retried_bundles:
