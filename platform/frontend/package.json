@@ -9,6 +9,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@mehtama1234/signal-desk-ui": "file:../../../signal-desk-ui",
     "lucide-react": "^0.468.0",
     "next": "15",
     "react": "19",
