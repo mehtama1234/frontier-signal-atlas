@@ -98,32 +98,11 @@ jobs:
           else
             python deployment_calls.py deployment-calls.jsonl
           fi
-      - name: Check out pinned signal-desk-ui sibling kit
-        uses: actions/checkout@v4
-        with:
-          repository: mehtama1234/signal-desk-ui
-          ref: 86c6dbc7d61cbd35a5ffb1551f329d1df1dfe05d
-          path: .signal-desk-ui
-          token: ${{ secrets.SIGNAL_DESK_UI_TOKEN || github.token }}
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: platform/frontend/package-lock.json
-      - name: Cache built signal-desk-ui dist
-        id: cache-sdui
-        uses: actions/cache@v4
-        with:
-          path: .signal-desk-ui/dist
-          key: signal-desk-ui-dist-86c6dbc7d61cbd35a5ffb1551f329d1df1dfe05d
-      - name: Build signal-desk-ui kit (on cache miss) and link sibling path
-        run: |
-          if [ "${{ steps.cache-sdui.outputs.cache-hit }}" != "true" ]; then
-            cd .signal-desk-ui
-            npm ci --ignore-scripts
-            NODE_OPTIONS="--max-old-space-size=6144" npm run build
-          fi
-          ln -sfn "${{ github.workspace }}/.signal-desk-ui" "${{ github.workspace }}/../signal-desk-ui"
       - name: Build the frontend from the lockfile
         working-directory: platform/frontend
         run: |
@@ -138,13 +117,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - name: Check out pinned signal-desk-ui sibling kit
-        uses: actions/checkout@v4
-        with:
-          repository: mehtama1234/signal-desk-ui
-          ref: 86c6dbc7d61cbd35a5ffb1551f329d1df1dfe05d
-          path: .signal-desk-ui
-          token: ${{ secrets.SIGNAL_DESK_UI_TOKEN || github.token }}
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -153,20 +125,6 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: platform/frontend/package-lock.json
-      - name: Cache built signal-desk-ui dist
-        id: cache-sdui
-        uses: actions/cache@v4
-        with:
-          path: .signal-desk-ui/dist
-          key: signal-desk-ui-dist-86c6dbc7d61cbd35a5ffb1551f329d1df1dfe05d
-      - name: Build signal-desk-ui kit (on cache miss) and link sibling path
-        run: |
-          if [ "${{ steps.cache-sdui.outputs.cache-hit }}" != "true" ]; then
-            cd .signal-desk-ui
-            npm ci --ignore-scripts
-            NODE_OPTIONS="--max-old-space-size=6144" npm run build
-          fi
-          ln -sfn "${{ github.workspace }}/.signal-desk-ui" "${{ github.workspace }}/../signal-desk-ui"
       - name: Install backend and Playwright
         run: |
           python -m pip install -e "./platform/backend[dev]"
