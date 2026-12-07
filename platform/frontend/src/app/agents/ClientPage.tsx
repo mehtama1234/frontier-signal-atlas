@@ -199,6 +199,14 @@ export default function Agents() {
   useEffect(() => {
     if (!id) return;
     let live = true;
+    let settled = false;
+    let timer: number | undefined;
+    let stream: EventSource | undefined;
+    const stopUpdates = () => {
+      settled = true;
+      if (timer !== undefined) window.clearInterval(timer);
+      stream?.close();
+    };
     const url = "/departments/runs/" + id;
     const sync = () =>
       request<Run>(url)
@@ -206,15 +214,16 @@ export default function Agents() {
           if (live) {
             R(r);
             if (r.cancellation_requested || r.status !== "running") CancelConfirm(false);
+            if (r.status !== "running" && r.status !== "queued") stopUpdates();
           }
         })
         .catch((e) => {
           if (live) E(String(e));
         });
     void sync();
-    const timer = window.setInterval(() => void sync(), 1500);
-    const s = new EventSource(base + url + "/stream");
-    s.onmessage = (e) => {
+    timer = window.setInterval(() => { if (!settled) void sync(); }, 1500);
+    stream = new EventSource(base + url + "/stream");
+    stream.onmessage = (e) => {
       const msg = JSON.parse(e.data);
       R(
         (old) =>
@@ -252,14 +261,13 @@ export default function Agents() {
           },
       );
     };
-    s.addEventListener("settled", () => {
-      s.close();
+    stream.addEventListener("settled", () => {
       void sync();
+      stopUpdates();
     });
     return () => {
       live = false;
-      window.clearInterval(timer);
-      s.close();
+      stopUpdates();
     };
   }, [id, rev]);
   const nodes =

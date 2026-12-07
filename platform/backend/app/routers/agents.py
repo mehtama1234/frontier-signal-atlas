@@ -1303,7 +1303,7 @@ async def stream(id: str, request: Request, reviewer: str = Depends(require_atla
             for entry in batch:
                 cursor += 1
                 yield {"id": str(cursor), "data": json.dumps(entry)}
-            if status in ("completed", "halted"):
+            if status in ("completed", "halted", "aborted"):
                 yield {"event": "settled", "data": status}
                 break
             await asyncio.sleep(0.08)
