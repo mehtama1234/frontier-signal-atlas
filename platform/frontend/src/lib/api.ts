@@ -8,6 +8,29 @@ export function setReviewerToken(token: string) {
 export function clearReviewerToken() {
   reviewerToken = "";
 }
+export async function uploadArchive(file: File) {
+  const response = await fetch(`${base}/atlas/hardware-evidence`, {
+    method: "POST",
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/zip",
+      ...(reviewerToken ? { Authorization: `Bearer ${reviewerToken}` } : {}),
+    },
+    body: file,
+  });
+  if (!response.ok)
+    throw new ApiRequestError((await response.text()).slice(0, 500), response.status, response.headers.get("Retry-After"));
+  return response.json();
+}
+export async function downloadArchive(bundleId: string) {
+  const response = await fetch(`${base}/atlas/hardware-evidence/${encodeURIComponent(bundleId)}/archive`, {
+    cache: "no-store",
+    headers: reviewerToken ? { Authorization: `Bearer ${reviewerToken}` } : {},
+  });
+  if (!response.ok)
+    throw new ApiRequestError((await response.text()).slice(0, 350), response.status, response.headers.get("Retry-After"));
+  return response.blob();
+}
 export class ApiRequestError extends Error {
   constructor(
     message: string,
