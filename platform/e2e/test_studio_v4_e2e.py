@@ -745,15 +745,31 @@ def test_hardware_evidence_user_journey(page: Page, token_state: dict[str, str |
     print("   PASS: the reviewer UI persisted the verified bundle, independent review, and unverified candidate")
 
 
-def test_blind_review(page: Page) -> None:
+def test_blind_review(
+    page: Page,
+    token_state: dict[str, str],
+    http_errors: list[str],
+    console_errors: list[str],
+) -> None:
     print("-> [2/7] Testing /blind (Blind Review)...")
     page.goto(f"{FRONTEND_URL}/blind", wait_until="networkidle")
     page.get_by_role("heading", name="Blinded extraction review").wait_for()
-    reviewer_input = page.get_by_label("Reviewer name")
-    reviewer_input.wait_for(state="visible")
-    reviewer_input.fill("E2E Reviewer")
     start_btn = page.get_by_role("button", name="Start Blinded Cascade v4 Session")
-    assert not start_btn.is_disabled(), "Published blinded session should enable once reviewer name is entered"
+    token_state["token"] = "invalid-blinded-review-token"
+    page.reload(wait_until="networkidle")
+    page.get_by_text("Reviewer session required", exact=False).wait_for(timeout=15000)
+    expect(start_btn).to_be_disabled()
+    # Invalid reviewer access is the expected denial this journey is asserting.
+    expected_401 = f"401 {FRONTEND_URL}/api/v1/reviewer/identity"
+    while expected_401 in http_errors:
+        http_errors.remove(expected_401)
+    expected_console_401 = "[error] Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    while expected_console_401 in console_errors:
+        console_errors.remove(expected_console_401)
+    token_state["token"] = PLAN_AUTHOR_TOKEN
+    page.reload(wait_until="networkidle")
+    page.get_by_text("Signed in as e2e.plan-author; this account is recorded as the reviewer.", exact=True).wait_for(timeout=15000)
+    assert not start_btn.is_disabled(), "Published blinded session should enable for the connected reviewer"
     start_btn.click()
 
     page.get_by_text("Question 1 of 60", exact=True).wait_for(timeout=15000)
@@ -2050,7 +2066,7 @@ def main() -> int:
                 console_errors, page_errors, http_errors = attach_error_listeners(page)
 
                 test_decision_desk(page, token_state)
-                test_blind_review(page)
+                test_blind_review(page, token_state, http_errors, console_errors)
                 test_fabric(page)
                 test_lab_worker_backpressure(page, http_errors, console_errors)
                 test_atlas_watchlist(page, token_state)
