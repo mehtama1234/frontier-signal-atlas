@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ApiRequestError, request, requestWithBearer, useData, colors, limits, words, Lab } from "../../lib/api";
+import { WatchlistRulerBoard } from "../../components/boards/WatchlistRulerBoard";
 type Theme = {
   id: string;
   slug: string;
@@ -1004,6 +1005,16 @@ export default function Atlas() {
               </span>
             )}
           </div>
+          <WatchlistRulerBoard
+            signals={(displayRows || []).map((r) => ({
+              ...r,
+              id: r.id,
+              status: edited[r.id] || r.status,
+            }))}
+            observations={observations.data || []}
+            selectedSignalId={selectedSignalId}
+            onSelectSignal={(id) => setEvalSignalId(id)}
+          />
           {tab === "watchlist" && (observations.data || []).length > 0 && (
             <section aria-label="Recent candidate observations">
               <h3>Recent candidate observations</h3>
