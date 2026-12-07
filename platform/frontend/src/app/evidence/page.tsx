@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { downloadArchive, request, uploadArchive, useData } from "../../lib/api";
 
 type Review = { id: string; decision: string; reviewer: string; rationale: string; created_at: string };
@@ -17,6 +18,15 @@ type Bundle = {
   created_at: string;
 };
 type Signal = { id: string; title?: string; status?: string; claim?: string; description?: string };
+type Candidate = {
+  id: string;
+  signal_id: string;
+  proposed_status: string;
+  observed_value: number;
+  unit: string;
+  review_status: string;
+  hardware_evidence_link: { bundle_id: string; bundle_sha256: string; review_id: string; evidence_class: string };
+};
 const metrics = ["mean_elapsed_s", "quality_passes", "quality_failures", "successes", "failures", "attempts"] as const;
 
 function Digest({ label, value }: { label: string; value: string }) {
@@ -38,6 +48,7 @@ export default function HardwareEvidencePage() {
   const [metric, setMetric] = useState<(typeof metrics)[number]>("mean_elapsed_s");
   const [candidateStatus, setCandidateStatus] = useState("watching");
   const [candidateRationale, setCandidateRationale] = useState("");
+  const [candidateResult, setCandidateResult] = useState<Candidate | null>(null);
   const selected = bundles?.find((bundle) => bundle.id === selectedId) ?? bundles?.[0];
   const refreshed = () => setRefresh((value) => value + 1);
   const perform = async (label: string, action: () => Promise<unknown>, success: string) => {
@@ -101,7 +112,21 @@ export default function HardwareEvidencePage() {
         <label>Proposed status<select value={candidateStatus} onChange={(event) => setCandidateStatus(event.target.value)}>{["watching", "confirmed", "falsified", "inconclusive"].map((status) => <option key={status}>{status}</option>)}</select></label>
         <div className="row evidence-selects"><label>Condition<select value={condition} onChange={(event) => setCondition(event.target.value as typeof condition)}><option>baseline</option><option>speculative</option></select></label><label>Metric<select value={metric} onChange={(event) => setMetric(event.target.value as typeof metric)}>{metrics.map((value) => <option key={value}>{value}</option>)}</select></label></div>
         <label>Candidate rationale<textarea value={candidateRationale} onChange={(event) => setCandidateRationale(event.target.value)} maxLength={2000} placeholder="Describe how this value bears on the selected signal." /></label>
-        <button disabled={Boolean(busy) || !signalId || !candidateRationale.trim()} onClick={() => void perform("candidate", () => request(`/atlas/hardware-evidence/${encodeURIComponent(selected.id)}/watchlist-candidates`, "POST", { signal_id: signalId, proposed_status: candidateStatus, condition, metric, rationale: candidateRationale }), "Unverified Watchlist candidate created.")}>{busy === "candidate" ? "Creating…" : "Create unverified candidate"}</button>
+        <button disabled={Boolean(busy) || !signalId || !candidateRationale.trim()} onClick={() => {
+          setCandidateResult(null);
+          void perform("candidate", async () => {
+            const result = await request<Candidate>(`/atlas/hardware-evidence/${encodeURIComponent(selected.id)}/watchlist-candidates`, "POST", { signal_id: signalId, proposed_status: candidateStatus, condition, metric, rationale: candidateRationale });
+            setCandidateResult(result);
+            return result;
+          }, "Unverified Watchlist candidate created.");
+        }}>{busy === "candidate" ? "Creating…" : "Create unverified candidate"}</button>
+        {candidateResult && <div className="card evidence-candidate-result" role="status">
+          <div className="eyebrow">Candidate saved</div>
+          <strong>{candidateResult.observed_value} {candidateResult.unit} · {candidateResult.proposed_status}</strong>
+          <p className="muted">{candidateResult.id} · {candidateResult.review_status}</p>
+          <p className="muted">Linked review {candidateResult.hardware_evidence_link.review_id} and bundle {candidateResult.hardware_evidence_link.bundle_id} · {candidateResult.hardware_evidence_link.evidence_class}</p>
+          <Link className="action evidence-link" href={`/atlas?observation=${encodeURIComponent(candidateResult.id)}`}>Inspect this Watchlist candidate →</Link>
+        </div>}
       </div>
     </section>}
   </>;

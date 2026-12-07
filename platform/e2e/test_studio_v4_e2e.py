@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import hashlib
 import hmac
+import io
 import os
 import signal
 import subprocess
@@ -21,6 +22,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from uuid import uuid4
@@ -56,6 +58,7 @@ REPLAN_TRIGGER_EVALUATOR_TOKEN = "e2e-replan-trigger-evaluator-token-long-enough
 REPLAN_PROPOSAL_REVIEWER_TOKEN = "e2e-replan-proposal-reviewer-token-long-enough-0013"
 REPLAN_OUTCOME_REVIEWER_TOKEN = "e2e-replan-outcome-reviewer-token-long-enough-0014"
 OTHER_TENANT_REVIEWER_TOKEN = "e2e-other-tenant-reviewer-token-long-enough-0015"
+HARDWARE_REVIEWER_TOKEN = "e2e-hardware-independent-reviewer-token-0016"
 
 
 def wait_for_http(url: str, timeout_s: float = 45.0) -> None:
@@ -408,6 +411,7 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
     result_cards = [el.inner_text().replace("\n", " | ") for el in page.locator(".decision-grid .result").all()]
     print(f"   PASS: / rendered Cascade v4 ('59 of 60 passed', 62.3%_present={has_savings_pct}): {result_cards[:2]}")
 
+
     # Record a synthetic Atlas observation and prove a reopening keeps a usable link to it.
     api = page.request
     auth_headers = {"Authorization": f"Bearer {PLAN_AUTHOR_TOKEN}"}
@@ -579,6 +583,133 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_role("heading", name="Follow-up observations").wait_for()
     page.get_by_text("Resolution recorded", exact=False).wait_for()
     print("   PASS: / reopened a decision with a navigable, hash-pinned Atlas observation")
+
+
+def test_reviewer_session_refresh(page: Page, token_state: dict[str, str | bool]) -> None:
+    """Protected data recovers on the current route as soon as a reviewer signs in."""
+    print("-> Testing reviewer session refresh on /evidence...")
+    token_state["inject_auth"] = False
+    sign_out = page.get_by_role("button", name="Sign out")
+    if sign_out.count():
+        sign_out.click()
+    page.goto(f"{FRONTEND_URL}/evidence", wait_until="networkidle")
+    page.locator(".panel[role='alert']").wait_for()
+    page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
+    page.get_by_role("button", name="Connect").click()
+    page.get_by_text("Reviewer · e2e.plan-author").wait_for()
+    page.get_by_text("No bundles are retained for this reviewer yet.").wait_for(timeout=10000)
+    token_state["inject_auth"] = True
+    print("   PASS: signing in refetched protected evidence data without navigating away")
+
+
+def _hardware_bundle_zip() -> bytes:
+    run_id = "e2e-hardware-run"
+    digest = lambda value: hashlib.sha256(value).hexdigest()
+    stdout, stderr = b"fixture output\n", b""
+    measurements = {
+        "manifest_run_id": run_id,
+        "summary": {
+            "baseline": {"mean_elapsed_s": 2.0, "quality_passes": 1, "quality_failures": 0,
+                         "successes": 1, "failures": 0, "attempts": 1},
+            "speculative": {"mean_elapsed_s": 1.5, "quality_passes": 1, "quality_failures": 0,
+                            "successes": 1, "failures": 0, "attempts": 1},
+        },
+        "runs": [{
+            "condition": "baseline", "phase": "measured", "status": "ok",
+            "stdout_path": "raw/measured-baseline-primary-001.stdout.txt",
+            "stdout_sha256": digest(stdout),
+            "stderr_path": "raw/measured-baseline-primary-001.stderr.txt",
+            "stderr_sha256": digest(stderr),
+        }],
+    }
+    manifest = {
+        "schema_version": "signal-desk-hardware-run-v1", "run_id": run_id,
+        "evidence_class": "unknown", "host_attestation": "unknown",
+        "runtime": {"source_code": {"script_sha256": "a" * 64,
+                    "repository_revision": None, "repository_clean": None}},
+        "workload": {"source": {"sha256": "b" * 64}},
+        "models": {"target": {"sha256": "c" * 64, "bytes": 10},
+                   "draft": {"sha256": "d" * 64, "bytes": 11}},
+    }
+    members = {
+        "manifest.json": json.dumps(manifest).encode(),
+        "measurements.json": json.dumps(measurements).encode(),
+        "raw/measured-baseline-primary-001.stdout.txt": stdout,
+        "raw/measured-baseline-primary-001.stderr.txt": stderr,
+    }
+    index = {
+        "schema_version": "signal-desk-artifact-index-v1", "manifest_run_id": run_id,
+        "evidence_class": "unknown",
+        "artifacts": {name: {"sha256": digest(value), "bytes": len(value)}
+                      for name, value in members.items()},
+    }
+    members["artifact-index.json"] = json.dumps(index).encode()
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, value in members.items():
+            archive.writestr(name, value)
+    return output.getvalue()
+
+
+def test_hardware_evidence_user_journey(page: Page, token_state: dict[str, str | bool]) -> None:
+    """Exercise ZIP intake, independent review, and candidate creation through the UI."""
+    print("-> Testing /evidence intake → independent review → Watchlist candidate...")
+    token_state["inject_auth"] = False
+    token_state["token"] = PLAN_AUTHOR_TOKEN
+    if page.get_by_role("button", name="Sign out").count():
+        page.get_by_role("button", name="Sign out").click()
+    page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
+    page.get_by_role("button", name="Connect").click()
+    page.get_by_text("Reviewer · e2e.plan-author").wait_for()
+    page.get_by_role("link", name="Hardware evidence").click()
+    page.get_by_role("heading", name="Hardware evidence").wait_for()
+    archive = _hardware_bundle_zip()
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith("/api/v1/atlas/hardware-evidence")
+    ) as upload_response:
+        page.get_by_label("Measurement bundle (.zip)").set_input_files({
+            "name": "e2e-hardware-bundle.zip", "mimeType": "application/zip", "buffer": archive,
+        })
+    assert upload_response.value.status == 200, upload_response.value.text()
+    bundle = upload_response.value.json()
+    page.get_by_text(bundle["id"], exact=True).wait_for()
+    page.get_by_text("Verification: integrity_valid", exact=True).wait_for()
+
+    page.get_by_role("button", name="Sign out").click()
+    page.get_by_label("Reviewer token").fill(HARDWARE_REVIEWER_TOKEN)
+    page.get_by_role("button", name="Connect").click()
+    page.get_by_text("Reviewer · e2e.hardware-independent-reviewer").wait_for()
+    page.get_by_text(bundle["id"], exact=True).wait_for()
+    page.get_by_label("Rationale", exact=True).fill("Inspected the digest-bound synthetic fixture bundle.")
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith(f"/api/v1/atlas/hardware-evidence/{bundle['id']}/reviews")
+    ) as review_response:
+        page.get_by_role("button", name="Record review").click()
+    assert review_response.value.status == 200, review_response.value.text()
+    assert review_response.value.json()["decision"] == "accept"
+
+    signals = authenticated_json("GET", "/atlas/watchlist", PLAN_AUTHOR_TOKEN)
+    assert signals, "Expected at least one seeded Watchlist signal for the evidence journey"
+    signal_id = signals[0]["id"]
+    page.get_by_label("Watchlist signal").select_option(signal_id)
+    page.get_by_label("Candidate rationale").fill("Synthetic E2E check of a reviewed bundle metric.")
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith(f"/api/v1/atlas/hardware-evidence/{bundle['id']}/watchlist-candidates")
+    ) as candidate_response:
+        page.get_by_role("button", name="Create unverified candidate").click()
+    assert candidate_response.value.status == 200, candidate_response.value.text()
+    candidate = candidate_response.value.json()
+    assert candidate["review_status"] == "candidate_unverified"
+    page.get_by_text("Unverified Watchlist candidate created.").wait_for()
+    inspect_candidate = page.get_by_role("link", name="Inspect this Watchlist candidate")
+    inspect_candidate.wait_for()
+    assert inspect_candidate.get_attribute("href") == f"/atlas?observation={candidate['id']}"
+    token_state["inject_auth"] = True
+    token_state["token"] = PLAN_AUTHOR_TOKEN
+    print("   PASS: the reviewer UI persisted the verified bundle, independent review, and unverified candidate")
 
 
 def test_blind_review(page: Page) -> None:
@@ -1282,7 +1413,7 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
 def test_lab_worker_operations(page: Page, token_state: dict[str, str]) -> None:
     print("-> Testing Operations lab-worker visibility...")
     token_state["token"] = FOLLOWUP_REVIEWER_TOKEN
-    page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
+    page.goto(f"{FRONTEND_URL}/operations", wait_until="domcontentloaded")
     section = page.get_by_role("region", name="Lab worker operations")
     section.get_by_text("Worker · not configured", exact=True).wait_for()
     section.get_by_text("The backend leases up to", exact=False).wait_for()
@@ -1386,7 +1517,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
 
     page.route("**/api/v1/operations/labs/audit-packets**", handle_audit_packet)
     page.route("**/api/v1/operations/summary*", inject_recovery_queue)
-    page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
+    page.goto(f"{FRONTEND_URL}/operations", wait_until="domcontentloaded")
     page.get_by_role("heading", name="Operations", exact=True).wait_for()
     page.get_by_text("tenant_scoped_operational_snapshot", exact=True).wait_for()
     page.get_by_role("heading", name="AgentOS work queue").wait_for()
@@ -1530,7 +1661,8 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_role("button", name="Approve human gate").click()
     page.get_by_text("Work plan review · accept_work_plan_for_future_measurement", exact=False).wait_for()
     token_state["token"] = MEASUREMENT_APPROVER_TOKEN
-    page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
+    page.goto(f"{FRONTEND_URL}/operations", wait_until="domcontentloaded")
+    page.get_by_role("button", name="Authorize and run repeat measurement").wait_for()
     page.get_by_role("button", name="Authorize and run repeat measurement").click()
     page.get_by_text("Repeat measurement ·", exact=False).wait_for()
     page.get_by_role("button", name="Evaluate local KPI").click()
@@ -1666,6 +1798,20 @@ def test_restored_run_tenant_isolation(page: Page, token_state: dict[str, str]) 
     print("PASS: the restored run is visible to its tenant and hidden from a different tenant")
 
 
+def test_responsive_navigation(page: Page) -> None:
+    """Verify the task-grouped shell fits narrow screens and preserves route context."""
+    page.goto(f"{FRONTEND_URL}/overview", wait_until="domcontentloaded")
+    page.get_by_role("heading", name="Workspace overview").wait_for()
+    for width in (360, 768, 1440):
+        page.set_viewport_size({"width": width, "height": 900})
+        active = page.locator("nav a[aria-current='page']")
+        assert active.get_attribute("href") == "/overview", f"Overview navigation context missing at {width}px"
+        page.get_by_role("link", name="Blinded review").wait_for(state="visible")
+        document_width = page.evaluate("document.documentElement.scrollWidth")
+        assert document_width <= width, f"Page overflows horizontally at {width}px: {document_width}px"
+    print("PASS: grouped navigation stays usable without page overflow at 360, 768, and 1440px")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="signal_desk_e2e_") as tmpdir:
         db_path = Path(tmpdir) / "signal_desk_e2e.db"
@@ -1722,6 +1868,7 @@ def main() -> int:
                 "e2e.replan-proposal-reviewer": {"token": REPLAN_PROPOSAL_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.replan-outcome-reviewer": {"token": REPLAN_OUTCOME_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.other-tenant-reviewer": {"token": OTHER_TENANT_REVIEWER_TOKEN, "tenant_id": "e2e-isolated-tenant", "capabilities": ATLAS_CAPABILITIES},
+                "e2e.hardware-independent-reviewer": {"token": HARDWARE_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
             },
         })
         backend_env["PYTHONPATH"] = os.pathsep.join([
@@ -1789,6 +1936,9 @@ def main() -> int:
                 context = browser.new_context(viewport={"width": 1440, "height": 900})
                 token_state = {"token": PLAN_AUTHOR_TOKEN}
                 def inject_test_reviewer(route):
+                    if token_state.get("inject_auth", True) is False:
+                        route.continue_()
+                        return
                     headers = dict(route.request.headers)
                     headers["authorization"] = f"Bearer {token_state['token']}"
                     route.continue_(headers=headers)
@@ -1799,6 +1949,8 @@ def main() -> int:
                 page.get_by_role("button", name="Connect").click()
                 page.get_by_text("Reviewer · e2e.plan-author").wait_for()
                 test_restored_run_tenant_isolation(page, token_state)
+                test_reviewer_session_refresh(page, token_state)
+                test_hardware_evidence_user_journey(page, token_state)
                 console_errors, page_errors, http_errors = attach_error_listeners(page)
 
                 test_decision_desk(page, token_state)
@@ -1809,6 +1961,7 @@ def main() -> int:
                 test_lab_worker_operations(page, token_state)
                 test_agents(page, token_state, provider_stub)
                 test_operations(page, token_state)
+                test_responsive_navigation(page)
 
                 browser.close()
 
