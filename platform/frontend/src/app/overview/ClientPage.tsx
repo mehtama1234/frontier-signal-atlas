@@ -313,7 +313,7 @@ export default function Home() {
             <div className="muted">Recent halted verifier escalations</div>
             {fw.flywheel_alerts.slice(0, 3).map((a, i) => (
               <div key={i} className="mono" style={{ marginTop: "0.25rem" }}>
-                {a.blueprint_id} · {a.role} ({a.gate_type}): {a.reason}
+                <Link href={`/agents?run=${encodeURIComponent(a.run_id)}`}>Inspect {a.blueprint_id} run</Link> · {a.role} ({a.gate_type}): {a.reason}
                 {a.decision_run_id ? ` · shadow -> ${a.decision_run_id}` : ""}
               </div>
             ))}
@@ -323,10 +323,11 @@ export default function Home() {
           <div style={{ marginTop: "0.75rem" }}>
             <div className="muted">Latest 2027 watchlist audit</div>
             <div className="mono" style={{ marginTop: "0.25rem" }}>
+              <Link href={`/agents?run=${encodeURIComponent(fw.watchlist_audits[0].run_id)}`}>Inspect source AgentOS run</Link> · {" "}
               {fw.watchlist_audits[0].watchlist_count} signals linked (
               {fw.watchlist_audits[0].watchlist_signal_ids
                 .slice(0, 3)
-                .join(", ")}
+                .map((signalId, index) => <span key={signalId}>{index > 0 ? ", " : ""}<Link href={`/atlas?signal=${encodeURIComponent(signalId)}`}>{signalId}</Link></span>)}
               {fw.watchlist_audits[0].watchlist_signal_ids.length > 3
                 ? ", …"
                 : ""}
