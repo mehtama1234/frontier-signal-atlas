@@ -260,6 +260,20 @@ main {
 .overview-attention-heading h2 {
   margin: 4px 0 0;
 }
+.overview-operations-state {
+  margin: 0 0 12px;
+  padding: 9px 11px;
+  border-left: 3px solid var(--teal);
+  border-radius: 4px;
+  background: #10241f;
+  color: #b8d8cc;
+  font-size: 12px;
+}
+.overview-operations-state.needs-attention {
+  border-left-color: #eebc72;
+  background: #281f16;
+  color: #f1d6ae;
+}
 .attention-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -272,8 +286,29 @@ main {
   border-radius: 8px;
   background: #0d151d;
 }
+.attention-card-label {
+  align-items: center;
+  margin-bottom: 5px;
+}
+.attention-state {
+  padding: 3px 7px;
+  border: 1px solid #35594e;
+  border-radius: 999px;
+  color: #9ee2c7;
+  font-size: 10px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.attention-state.needs-attention {
+  border-color: #8a6332;
+  color: #f1c984;
+}
+.attention-state.in-progress {
+  border-color: #50699a;
+  color: #bdceff;
+}
 .attention-card h3 {
-  margin: 7px 0;
+  margin: 5px 0 7px;
   font-size: 16px;
 }
 .attention-card p {

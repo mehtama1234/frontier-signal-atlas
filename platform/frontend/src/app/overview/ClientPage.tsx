@@ -46,6 +46,26 @@ export default function Home() {
   const { data: d, error, retry: retryOverview } = useData<Overview>("/atlas/overview");
   const { data: fw, error: flywheelError, retry: retryFlywheel } = useData<FlywheelTelemetry>("/departments/telemetry");
   const { data: ops, error: operationsError, retry: retryOperations } = useData<OperationsAttention>("/operations/summary?view=overview");
+  const publication = ops?.publication;
+  const missingReports = publication
+    ? publication.proposals_without_delivery_report + publication.shared_review_ledger_proposals_without_tenant_delivery_report
+    : 0;
+  const publisherFailures = publication
+    ? publication.publisher_failures + publication.shared_review_ledger_publisher_failures
+    : 0;
+  const ciPending = publication
+    ? publication.ci_pending + publication.shared_review_ledger_ci_pending
+    : 0;
+  const ciFailures = publication
+    ? publication.ci_failures + publication.shared_review_ledger_ci_failures
+    : 0;
+  const integrityFailures = publication
+    ? publication.event_integrity_failures + publication.shared_review_ledger_event_integrity_failures
+    : 0;
+  const agentNeedsReview = Boolean(ops && (ops.agent_jobs.expired_leases > 0 || ops.agent_jobs.failed > 0));
+  const labNeedsReview = Boolean(ops && (ops.lab_worker.status !== "healthy" || ops.lab_worker.queue.recovery_items.length > 0));
+  const publicationNeedsReview = missingReports + publisherFailures + ciFailures + integrityFailures > 0;
+  const attentionAreas = Number(agentNeedsReview) + Number(labNeedsReview) + Number(publicationNeedsReview);
   return (
     <>
       <div className="eyebrow">Signal-Desk Studio</div>
@@ -114,7 +134,7 @@ export default function Home() {
         <div className="row overview-attention-heading">
           <div>
             <div className="eyebrow">Tenant-scoped status</div>
-            <h2 id="overview-attention-heading">Work that may need attention</h2>
+          <h2 id="overview-attention-heading">Tenant operations</h2>
           </div>
           <Link className="journey-link" href="/operations">Open full Operations →</Link>
         </div>
@@ -123,31 +143,40 @@ export default function Home() {
           <button type="button" onClick={retryOperations}>Retry tenant operations</button>
         </div>}
         {!ops && !operationsError && <p className="muted" role="status">Loading tenant operations…</p>}
-        {ops && <div className="attention-grid">
+        {ops && <>
+          <p className={`overview-operations-state ${attentionAreas ? "needs-attention" : "all-clear"}`} role="status" data-testid="overview-operations-status">
+            {attentionAreas
+              ? `${attentionAreas} of 3 areas need review in this tenant snapshot.`
+              : ciPending
+                ? `No recovery or failed publication checks. ${ciPending} CI ${ciPending === 1 ? "check is" : "checks are"} still in progress.`
+                : "No recovery items or failed publication checks in this tenant snapshot."}
+          </p>
+          <div className="attention-grid">
           <article className="attention-card">
-            <div className="eyebrow">AgentOS · recovery</div>
+            <div className="row attention-card-label"><div className="eyebrow">AgentOS · recovery</div><span className={`attention-state ${agentNeedsReview ? "needs-attention" : "all-clear"}`}>{agentNeedsReview ? "Needs review" : "Clear"}</span></div>
             <h3>{ops.agent_jobs.expired_leases} expired leases</h3>
             <p>{ops.agent_jobs.failed} failed runs in this tenant snapshot. Open the lease list to inspect the verified run history.</p>
             <Link href="/operations#expired-leases">Review AgentOS recovery →</Link>
           </article>
           <article className="attention-card">
-            <div className="eyebrow">Labs · worker</div>
+            <div className="row attention-card-label"><div className="eyebrow">Labs · worker</div><span className={`attention-state ${labNeedsReview ? "needs-attention" : "all-clear"}`}>{labNeedsReview ? "Needs review" : "Healthy"}</span></div>
             <h3>{ops.lab_worker.queue.recovery_items.length} recovery items</h3>
             <p>Worker {ops.lab_worker.status.replaceAll("_", " ")}. Review queue recovery and recent attempts before retrying work.</p>
             <Link href="/operations#lab-worker-recovery">Review lab recovery →</Link>
           </article>
           <article className="attention-card">
-            <div className="eyebrow">Atlas · publication</div>
+            <div className="row attention-card-label"><div className="eyebrow">Atlas · publication</div><span className={`attention-state ${publicationNeedsReview ? "needs-attention" : ciPending ? "in-progress" : "all-clear"}`}>{publicationNeedsReview ? "Needs review" : ciPending ? "In progress" : "Clear"}</span></div>
             <h3>Delivery and CI status</h3>
             <dl>
-              <div><dt>Missing delivery reports</dt><dd>{ops.publication.proposals_without_delivery_report + ops.publication.shared_review_ledger_proposals_without_tenant_delivery_report}</dd></div>
-              <div><dt>Publisher failures</dt><dd>{ops.publication.publisher_failures + ops.publication.shared_review_ledger_publisher_failures}</dd></div>
-              <div><dt>CI pending / failed</dt><dd>{ops.publication.ci_pending + ops.publication.shared_review_ledger_ci_pending} / {ops.publication.ci_failures + ops.publication.shared_review_ledger_ci_failures}</dd></div>
-              <div><dt>Integrity failures</dt><dd>{ops.publication.event_integrity_failures + ops.publication.shared_review_ledger_event_integrity_failures}</dd></div>
+              <div><dt>Missing delivery reports</dt><dd>{missingReports}</dd></div>
+              <div><dt>Publisher failures</dt><dd>{publisherFailures}</dd></div>
+              <div><dt>CI pending / failed</dt><dd>{ciPending} / {ciFailures}</dd></div>
+              <div><dt>Integrity failures</dt><dd>{integrityFailures}</dd></div>
             </dl>
             <Link href="/operations#publication-flow">Review publication activity →</Link>
           </article>
-        </div>}
+          </div>
+        </>}
       </section>
       <div className="kpis">
         {(
