@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { base, useData, request, requestWithBearer, words } from "../../lib/api";
+import { ApiRequestError, base, useData, request, requestWithBearer, words } from "../../lib/api";
 type Node = {
   id: string;
   role: string;
@@ -596,7 +596,11 @@ export default function Agents() {
                 FeedbackProposal(submitted);
                 FeedbackToken("");
               } catch (error) {
-                FeedbackError(error instanceof Error ? error.message : String(error));
+                FeedbackError(error instanceof ApiRequestError && error.status === 401
+                  ? "This signed proposer identity is invalid or expired. Connect a current operator or agent service identity."
+                  : error instanceof ApiRequestError && error.status === 403
+                    ? "This identity cannot submit Atlas proposals. It needs the operator or agent_service role and atlas:feedback:propose permission."
+                    : error instanceof Error ? error.message : String(error));
               } finally { FeedbackBusy(false); }
             }}>
               <label>
