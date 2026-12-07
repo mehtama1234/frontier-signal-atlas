@@ -100,6 +100,14 @@ const STUDIO_ROUTES: PaletteItem[] = [
     keywords: "courses library game theory rl control physics topology mml podcast notebooklm",
   },
   {
+    id: "route:/visionary",
+    category: "Route",
+    title: "Platform visionary portfolio (16 Products)",
+    subtitle: "Cross-course Product North Stars (ForgeOS, VeriLoopOS, WorldOS) & kill criteria",
+    href: "/visionary",
+    keywords: "visionary products north star forgeos veriloopos worldos portfolio kill criteria",
+  },
+  {
     id: "route:/papers",
     category: "Route",
     title: "Paper findings & North Stars",
