@@ -2180,7 +2180,9 @@ def test_responsive_navigation(
     with page.expect_response(lambda response: response.url.endswith("/api/v1/departments/blueprints")) as retried_blueprints:
         page.get_by_role("button", name="Retry blueprint catalog").click()
     assert retried_blueprints.value.status == 200
-    assert page.get_by_label("Blueprint").locator("option").count() > 0
+    blueprint_options = page.get_by_label("Blueprint").locator("option")
+    blueprint_options.first.wait_for(state="attached")
+    assert blueprint_options.count() > 0
     expected_http_503 = f"503 {failed_blueprints.value.url}"
     assert expected_http_503 in http_errors, f"Expected the simulated AgentOS outage to be recorded: {http_errors}"
     http_errors.remove(expected_http_503)
