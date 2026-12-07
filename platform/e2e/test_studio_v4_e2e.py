@@ -2080,6 +2080,36 @@ def test_responsive_navigation(
     if expected_console_503 in console_errors:
         console_errors.remove(expected_console_503)
 
+    theme_attempts = 0
+    def fail_first_theme_list_request(route):
+        nonlocal theme_attempts
+        theme_attempts += 1
+        if theme_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary themes outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/atlas/themes?repo_id=**", fail_first_theme_list_request)
+    with page.expect_response(lambda response: "/api/v1/atlas/themes?repo_id=" in response.url) as failed_theme_list:
+        page.goto(f"{FRONTEND_URL}/atlas", wait_until="domcontentloaded")
+    assert failed_theme_list.value.status == 503
+    page.get_by_role("heading", name="Evidence radar").wait_for()
+    page.get_by_text("Theme list unavailable: Temporary themes outage", exact=True).wait_for()
+    page.unroute("**/api/v1/atlas/themes?repo_id=**", fail_first_theme_list_request)
+    with page.expect_response(lambda response: "/api/v1/atlas/themes?repo_id=" in response.url) as retried_theme_list:
+        page.get_by_role("button", name="Retry theme list").click()
+    assert retried_theme_list.value.status == 200
+    page.locator(".grid .card.click").first.wait_for()
+    expected_http_503 = f"503 {failed_theme_list.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated Atlas outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
     page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
     page.get_by_role("heading", name="Move evidence toward action").wait_for()
     for name, href in (("Open AtlasOS", "/atlas"), ("Open FabricOS", "/fabric"),
