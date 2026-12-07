@@ -1551,7 +1551,18 @@ def test_atlas_workspace_navigation(page: Page) -> None:
 
 def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) -> str:
     print("-> [6/7] Testing /agents (AgentOS)...")
+    stream_requests = []
+    page.on(
+        "request",
+        lambda request: stream_requests.append(request)
+        if request.url.endswith(f"/api/v1/departments/runs/{RESTORED_RUN_ID}/stream")
+        else None,
+    )
     page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_RUN_ID}", wait_until="networkidle")
+    assert stream_requests, "AgentOS run detail did not open its live event stream"
+    assert stream_requests[-1].headers.get("authorization") == f"Bearer {PLAN_AUTHOR_TOKEN}", (
+        "AgentOS live event stream must use the connected workspace reviewer token"
+    )
     restored_history = page.get_by_role("region", name="Durable AgentOS job history")
     restored_history.get_by_text("Run created by · e2e.plan-author", exact=True).wait_for(timeout=15000)
     restored_history.get_by_text("Job status · completed", exact=True).wait_for(timeout=15000)
@@ -1656,7 +1667,9 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
             agent_detail_requests.append(request.url)
 
     page.on("request", track_agent_detail_request)
-    page.goto(f"{FRONTEND_URL}/agents?run={cancellation_run_id}", wait_until="networkidle")
+    # A live authenticated SSE response stays open until the run settles, so wait for
+    # document navigation here and interact with the run while its stream is active.
+    page.goto(f"{FRONTEND_URL}/agents?run={cancellation_run_id}", wait_until="domcontentloaded")
     cancel_button = page.get_by_role("button", name="Request run cancellation")
     cancel_button.wait_for(state="visible", timeout=15000)
     with page.expect_response(lambda r: r.url.endswith(f"/departments/runs/{cancellation_run_id}/cancel") and r.request.method == "POST") as cancel_resp:
