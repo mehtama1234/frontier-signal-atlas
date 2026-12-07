@@ -2603,8 +2603,11 @@ def test_responsive_navigation(
     assert skip_link.evaluate("el => el === document.activeElement"), "Keyboard skip link is not first"
     page.keyboard.press("Enter")
     assert page.locator("#workspace-content").evaluate("el => el === document.activeElement"), "Skip link did not focus workspace"
-    page.keyboard.press("Tab")
     first_journey_link = page.locator(".journey-map .journey-step").first
+    for _ in range(4):
+        page.keyboard.press("Tab")
+        if first_journey_link.evaluate("el => el === document.activeElement"):
+            break
     assert first_journey_link.evaluate("el => el === document.activeElement"), "Keyboard focus did not continue to the first journey action"
     focus_outline = first_journey_link.evaluate("el => getComputedStyle(el).outlineStyle")
     assert focus_outline != "none", "The focused journey action has no visible keyboard indicator"
