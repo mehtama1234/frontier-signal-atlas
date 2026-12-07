@@ -1,0 +1,34 @@
+{
+  "slug": "quorum-consensus-idempotent-agent-state",
+  "title": "Idempotent Raft Quorum Ledgers for Lossy Multi-Step Agent State",
+  "venue_or_source": "MIT 6.5840 Distributed Systems & Parallel Silicon Literature",
+  "year": 2026,
+  "lens": "academia",
+  "source_ref": "mit-65840-distributed-systems-concepts-research/analysis/why-ladder/raft-majority-quorum-split-brain.json",
+  "source_sha256": "311e8eda33b8d503a6f8b1353175e097ce853729184398e6a421452d1544ff1b",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "information",
+  "core_claim": "Stamping every external agent mutation with an idempotency key inside a Raft quorum ledger eliminates duplicate side effects under packet drops.",
+  "mechanism_delta": "Commits external tool intents through an append-only quorum log before execution so retries replay the recorded receipt.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes 0 duplicate external mutations under 15% packet drop with <10% quorum latency overhead.",
+    "does_not_establish": "Does not protect external third-party APIs that lack idempotency keys or compensating rollback semantics."
+  },
+  "product_implication": "Directly backs AgentOS durable run event ledgers and FabricOS state guarantees.",
+  "theme_ids": [
+    "distributed_consensus_parallel_silicon_and_production_ai"
+  ],
+  "trend_slugs": [
+    "quorum-consensus-idempotency-and-agent-state",
+    "sharded-training-and-surface-to-volume-locality"
+  ],
+  "bet_slugs": [
+    "roofline-fused-serving-with-idempotent-quorum-state"
+  ],
+  "north_star_ids": [
+    "fabric-os",
+    "agent-os"
+  ]
+}

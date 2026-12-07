@@ -1,0 +1,36 @@
+{
+  "slug": "deterministic-locks-vs-interp-probes",
+  "title": "Least-Privilege Deterministic Tool Locks vs. Mechanistic Activation Probes",
+  "venue_or_source": "AI Safety, Mechanistic Interpretability & Agent Sandboxing Literature",
+  "year": 2026,
+  "lens": "industrial_lab",
+  "source_ref": "ai-safety-mechanistic-interp-concepts-research/analysis/why-ladder/causal-activation-patching.json",
+  "source_sha256": "0bebfa68c7ba036ae2dd29e0987651b5322ef051a9eb1c004cc3bf4b0865de59",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "information",
+  "core_claim": "Hard permission boundaries guarantee zero unauthorized tool execution, whereas activation probes remain secondary monitors requiring strict false-alarm calibration.",
+  "mechanism_delta": "Separates hard capability enforcement (scoped credentials/sandboxes) from probabilistic causal-patched internal monitoring.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes 0% unauthorized tool execution under hard locks while flagging probe false-refusal calibration as an active WATCH bottleneck.",
+    "does_not_establish": "Does not solve semantic misuse inside already-authorized read-only queries."
+  },
+  "product_implication": "Mandates hard least-privilege boundaries in AgentOS and AtlasOS security policies.",
+  "theme_ids": [
+    "end_to_end_ai_agents_systems_safety_and_trust",
+    "preference_alignment_interpretability_and_safety"
+  ],
+  "trend_slugs": [
+    "superposition-saes-and-causal-patching",
+    "defense-in-depth-and-elicitation-evals",
+    "agentic-sandboxing-credentials-monitoring"
+  ],
+  "bet_slugs": [
+    "interpretability-probes-vs-deterministic-locks"
+  ],
+  "north_star_ids": [
+    "agent-os",
+    "atlas-os"
+  ]
+}
