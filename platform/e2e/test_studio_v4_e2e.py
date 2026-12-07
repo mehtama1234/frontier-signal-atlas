@@ -2162,7 +2162,11 @@ def test_responsive_navigation(
     with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as retried_overview_operations:
         page.get_by_role("button", name="Retry tenant operations").click()
     assert retried_overview_operations.value.status == 200
-    page.get_by_role("heading", name="Work that may need attention").wait_for()
+    page.get_by_role("heading", name="Tenant operations").wait_for()
+    operations_status = page.get_by_test_id("overview-operations-status")
+    expect(operations_status).to_be_visible()
+    expect(operations_status).to_contain_text("tenant snapshot")
+    assert page.locator(".attention-state").count() == 3
     page.unroute("**/api/v1/operations/summary**", fail_first_overview_operations_request)
     expected_http_503 = f"503 {failed_overview_operations.value.url}"
     assert expected_http_503 in http_errors, f"Expected the simulated overview operations outage to be recorded: {http_errors}"
@@ -2330,7 +2334,7 @@ def test_responsive_navigation(
 
     page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
     page.get_by_role("heading", name="Move evidence toward action").wait_for()
-    page.get_by_role("heading", name="Work that may need attention").wait_for()
+    page.get_by_role("heading", name="Tenant operations").wait_for()
     for name, href in (("Open AtlasOS", "/atlas"), ("Open FabricOS", "/fabric"),
                        ("Open AgentOS", "/agents"), ("Open Operations", "/operations")):
         assert page.get_by_role("link", name=name).get_attribute("href") == href
