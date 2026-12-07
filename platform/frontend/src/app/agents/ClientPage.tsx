@@ -708,7 +708,7 @@ export default function Agents() {
               {run.flywheel_alerts.map((a, idx) => (
                 <div key={idx} className="mono" style={{ marginTop: "0.25rem" }}>
                   [{a.role}/{a.gate_type}] {a.reason}
-                  {a.decision_run_id ? ` · shadow -> ${a.decision_run_id}` : ""}
+                  {a.decision_run_id ? <> · Shadow decision <a href={`/?run=${encodeURIComponent(a.decision_run_id)}`}>open {a.decision_run_id.slice(0, 8)}</a></> : ""}
                 </div>
               ))}
             </div>
