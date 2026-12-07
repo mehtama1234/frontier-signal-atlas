@@ -24,8 +24,8 @@ type FlywheelTelemetry = {
   }[];
 };
 export default function Home() {
-  const { data: d, error } = useData<Overview>("/atlas/overview");
-  const { data: fw, error: flywheelError } = useData<FlywheelTelemetry>("/departments/telemetry");
+  const { data: d, error, retry: retryOverview } = useData<Overview>("/atlas/overview");
+  const { data: fw, error: flywheelError, retry: retryFlywheel } = useData<FlywheelTelemetry>("/departments/telemetry");
   return (
     <>
       <div className="eyebrow">Signal-Desk Studio</div>
@@ -106,7 +106,11 @@ export default function Home() {
           </div>
         ))}
       </div>
-      {error && <p className="error" role="alert">Overview metrics unavailable: {error}</p>}
+      {!d && !error && <p className="muted" role="status">Loading overview metrics…</p>}
+      {error && <div className="error request-error" role="alert">
+        <span>Overview metrics unavailable: {error}</span>
+        <button type="button" onClick={retryOverview}>Retry overview metrics</button>
+      </div>}
       <div className="columns">
         <section className="panel hero" style={{ flex: 1.7 }}>
           <h2>North Star flywheel</h2>
@@ -242,7 +246,10 @@ export default function Home() {
             </div>
           </div>
         )}
-        {flywheelError && <p className="error" role="alert">Live flywheel telemetry unavailable: {flywheelError}</p>}
+        {flywheelError && <div className="error request-error" role="alert">
+          <span>Live flywheel telemetry unavailable: {flywheelError}</span>
+          <button type="button" onClick={retryFlywheel}>Retry flywheel telemetry</button>
+        </div>}
         {!fw && !flywheelError && <p className="muted" role="status">Loading live flywheel telemetry…</p>}
       </section>
       <Link className="action" href="/labs">
