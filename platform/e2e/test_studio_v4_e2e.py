@@ -1538,12 +1538,23 @@ def test_atlas_feedback_journey(page: Page, token_state: dict[str, str], operato
         time.sleep(0.25)
     else:
         raise AssertionError("Atlas feedback fixture run did not complete")
-    created = authenticated_json("POST", f"/platform/feedback/runs/{run_id}/proposals", operator_jwt)
-    assert created["proposal"]["source"]["agentos_run_id"] == run_id
-    assert created["proposal"]["claims_allowed"] is False
-    assert created["proposal"]["atlas_promotion_authorized"] is False
     token_state["preserve_feedback_auth"] = True  # preserve curator bearer only on these dedicated routes
     try:
+        token_state["token"] = PLAN_AUTHOR_TOKEN
+        page.goto(f"{FRONTEND_URL}/agents?run={run_id}", wait_until="networkidle")
+        page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
+        page.get_by_role("button", name="Connect", exact=True).click()
+        page.get_by_text("Reviewer · e2e.plan-author", exact=True).wait_for()
+        page.get_by_label("Atlas proposal bearer token").fill(operator_jwt)
+        with page.expect_response(lambda response: f"/platform/feedback/runs/{run_id}/proposals" in response.url and response.request.method == "POST") as proposal_response:
+            page.get_by_role("button", name="Submit to Atlas curator queue").click()
+        assert proposal_response.value.status == 201
+        created = proposal_response.value.json()
+        assert created["proposal"]["source"]["agentos_run_id"] == run_id
+        assert created["proposal"]["claims_allowed"] is False
+        assert created["proposal"]["atlas_promotion_authorized"] is False
+        page.get_by_text("Proposal submitted for independent curator review", exact=False).wait_for()
+        token_state["token"] = PLAN_REVIEWER_TOKEN
         page.goto(f"{FRONTEND_URL}/atlas", wait_until="networkidle")
         page.get_by_label("Reviewer token").fill(PLAN_REVIEWER_TOKEN)
         page.get_by_role("button", name="Connect", exact=True).click()

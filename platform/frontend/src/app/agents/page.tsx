@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { base, useData, request, words } from "../../lib/api";
+import { base, useData, request, requestWithBearer, words } from "../../lib/api";
 type Node = {
   id: string;
   role: string;
@@ -164,6 +164,10 @@ export default function Agents() {
     [cancelBusy, CancelBusy] = useState(false),
     [gateRationale, GateRationale] = useState("The pinned source digests and five-sample local budget are suitable for a future operator-reviewed measurement.");
   const [candidateId, Candidate] = useState("");
+  const [feedbackToken, FeedbackToken] = useState("");
+  const [feedbackBusy, FeedbackBusy] = useState(false);
+  const [feedbackProposal, FeedbackProposal] = useState<{ id: string; proposal_sha256: string }>();
+  const [feedbackError, FeedbackError] = useState("");
   useEffect(() => {
     const runId = new URLSearchParams(window.location.search).get("run");
     if (runId) ID(runId);
@@ -566,6 +570,47 @@ export default function Agents() {
               </fieldset>
             </form>
           )}
+        </section>
+      )}
+      {run?.blueprint_id === "roofline-plan-review" && run.status === "completed" && (
+        <section className="panel" aria-label="Atlas feedback handoff">
+          <h2>Send completed run to Atlas review</h2>
+          <p>
+            Submit the verified run contracts and pinned source evidence to the Atlas curator queue.
+            Submission does not publish claims, promote an Atlas signal, or authorize execution.
+          </p>
+          {feedbackProposal ? (
+            <p className="success" role="status">
+              Proposal submitted for independent curator review · <code>{feedbackProposal.id}</code> · SHA-256 <code>{feedbackProposal.proposal_sha256}</code>
+            </p>
+          ) : (
+            <form className="columns" onSubmit={async (event) => {
+              event.preventDefault();
+              const credential = feedbackToken.trim();
+              if (!credential || feedbackBusy) return;
+              FeedbackBusy(true); FeedbackError("");
+              try {
+                const submitted = await requestWithBearer<{ id: string; proposal_sha256: string }>(
+                  `/platform/feedback/runs/${encodeURIComponent(run.id)}/proposals`, credential, "POST",
+                );
+                FeedbackProposal(submitted);
+                FeedbackToken("");
+              } catch (error) {
+                FeedbackError(error instanceof Error ? error.message : String(error));
+              } finally { FeedbackBusy(false); }
+            }}>
+              <label>
+                Atlas proposal bearer token
+                <input aria-label="Atlas proposal bearer token" type="password" autoComplete="off" required
+                  value={feedbackToken} onChange={(event) => FeedbackToken(event.target.value)} />
+                <small className="muted">Requires a signed operator or agent service identity with Atlas feedback proposal permission. Used for this submission only.</small>
+              </label>
+              <button className="action" disabled={feedbackBusy || !feedbackToken.trim()}>
+                {feedbackBusy ? "Submitting verified run…" : "Submit to Atlas curator queue"}
+              </button>
+            </form>
+          )}
+          {feedbackError && <p role="alert" className="error">{feedbackError}</p>}
         </section>
       )}
       {run?.blueprint_id === "local-kpi-followup" && localKpiWorkPlan && (
