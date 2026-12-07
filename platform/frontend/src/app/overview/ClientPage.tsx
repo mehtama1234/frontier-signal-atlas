@@ -75,7 +75,6 @@ export default function Home() {
         Trace research evidence into serving decisions and verified department
         runs.
       </p>
-      <StudioFloorPlan overview={d} flywheel={fw} operations={ops} />
       <section className="journey-map" aria-labelledby="journey-heading">
         <div className="row journey-heading">
           <div>
@@ -111,6 +110,7 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      <StudioFloorPlan overview={d} flywheel={fw} operations={ops} />
       <section className="specialist-workflows" aria-labelledby="specialist-workflows-heading">
         <div>
           <div className="eyebrow">Focused workflows</div>
