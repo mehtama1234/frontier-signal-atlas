@@ -101,12 +101,15 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                   autoComplete="off"
                   value={tokenDraft}
                   onChange={(event) => setTokenDraft(event.target.value)}
-                  placeholder="Memory only"
-                  aria-label="Reviewer token"
+                  placeholder="Paste reviewer token"
+                  aria-describedby="reviewer-token-help"
                 />
                 <button type="submit" disabled={!tokenDraft.trim() || authBusy}>
                   {authBusy ? "Checking…" : "Connect"}
                 </button>
+                <small className="reviewer-auth-help" id="reviewer-token-help">
+                  Use a token provisioned for your workspace. Local setup: <code>make init-local</code> in <code>platform/</code>. Kept in memory; cleared on reload.
+                </small>
               </>
             )}
           </form>
