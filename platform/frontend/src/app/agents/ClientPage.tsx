@@ -183,12 +183,89 @@ export default function Agents() {
   const [feedbackBusy, FeedbackBusy] = useState(false);
   const [feedbackProposal, FeedbackProposal] = useState<{ id: string; proposal_sha256: string }>();
   const [feedbackError, FeedbackError] = useState("");
+  const [fabricParams, setFabricParams] = useState({
+    fromFabric: false,
+    batch_size: 8,
+    seq_len: 2048,
+    kv_compression: "gqa",
+    precision: "bf16",
+    disaggregate: true,
+    eagle3_enabled: true,
+    output_tokens: 128,
+    ttft_sla_ms: 3000,
+    tpot_sla_ms: 50,
+    rl_rollout_fraction: 0.25,
+    reward_noise: 0,
+  });
+  const [fabricContractBusy, setFabricContractBusy] = useState(false);
+  const [fabricContractStatus, setFabricContractStatus] = useState("");
   useEffect(() => {
-    const runId = new URLSearchParams(window.location.search).get("run");
-    if (runId) ID(runId);
+    const syncFromUrl = () => {
+      const sp = new URLSearchParams(window.location.search);
+      const runId = sp.get("run");
+      if (runId) ID(runId);
+      const bpParam = sp.get("blueprint");
+      if (bpParam) P(bpParam);
+      if (sp.has("batch_size") || sp.has("seq_len") || sp.has("kv")) {
+        setFabricParams({
+          fromFabric: true,
+          batch_size: Number(sp.get("batch_size")) || 8,
+          seq_len: Number(sp.get("seq_len")) || 2048,
+          kv_compression: sp.get("kv") || "gqa",
+          precision: sp.get("precision") || "bf16",
+          disaggregate: sp.get("disaggregate") !== "false",
+          eagle3_enabled: sp.get("eagle3") !== "false",
+          output_tokens: Number(sp.get("output_tokens")) || 128,
+          ttft_sla_ms: Number(sp.get("ttft_sla_ms")) || 3000,
+          tpot_sla_ms: Number(sp.get("tpot_sla_ms")) || 50,
+          rl_rollout_fraction: Number(sp.get("rl_rollout_fraction")) || 0.25,
+          reward_noise: Number(sp.get("reward_noise")) || 0,
+        });
+      }
+    };
+    syncFromUrl();
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
   }, []);
   const bp = plans.data?.find((p) => p.id === plan);
   const isPlanReview = plan === "roofline-plan-review";
+  async function buildFabricContract(themeId: string) {
+    if (!themeId) return;
+    setFabricContractBusy(true);
+    setFabricContractStatus("");
+    E("");
+    try {
+      const payload = await request<Record<string, unknown>>(
+        "/fabric/plan-review-contract",
+        "POST",
+        {
+          theme_id: themeId,
+          batch_size: fabricParams.batch_size,
+          seq_len: fabricParams.seq_len,
+          kv_compression: fabricParams.kv_compression,
+          precision: fabricParams.precision,
+          disaggregate: fabricParams.disaggregate,
+          eagle3_enabled: fabricParams.eagle3_enabled,
+          output_tokens: fabricParams.output_tokens,
+          ttft_sla_ms: fabricParams.ttft_sla_ms,
+          tpot_sla_ms: fabricParams.tpot_sla_ms,
+          rl_rollout_fraction: fabricParams.rl_rollout_fraction,
+          reward_noise: fabricParams.reward_noise,
+        },
+      );
+      if (Array.isArray(payload.evidence_bundles) && payload.evidence_bundles[0]) {
+        AE(payload.evidence_bundles[0] as EvidenceBundle);
+      }
+      C(JSON.stringify(payload, null, 2));
+      setFabricContractStatus(
+        `Built digest-pinned simulated Fabric plan contract for ${themeId}.`,
+      );
+    } catch (e) {
+      E(String(e));
+    } finally {
+      setFabricContractBusy(false);
+    }
+  }
   useEffect(() => {
     if (!isPlanReview || !atlasThemeId) {
       AE(undefined);
@@ -403,7 +480,9 @@ export default function Agents() {
                 }
                 launchBody.input_contract = {
                   ...contract,
-                  evidence_bundles: [atlasEvidence],
+                  evidence_bundles: evidenceBundles.every((bundle) => "sources" in bundle && "claims" in bundle)
+                    ? evidenceBundles
+                    : [atlasEvidence],
                 };
                 delete launchBody.inject_failure_on_node;
               }
@@ -414,6 +493,7 @@ export default function Agents() {
               );
               R(undefined);
               ID(r.id);
+              window.history.pushState(null, "", `?run=${encodeURIComponent(r.id)}`);
               CancelConfirm(false);
               F("");
             } catch (e) {
@@ -519,9 +599,28 @@ export default function Agents() {
             )}
           </div>
           <div>
-            <label htmlFor="plan-review-input-contract">
-              Mission review input (JSON)
-            </label>
+            <div className="row" style={{ gap: 8, alignItems: "center", justifyContent: "space-between" }}>
+              <label htmlFor="plan-review-input-contract">
+                Mission review input (JSON)
+              </label>
+              <button
+                type="button"
+                disabled={!atlasThemeId || !atlasEvidence || evidenceLoading || fabricContractBusy}
+                onClick={() => void buildFabricContract(atlasThemeId)}
+              >
+                {fabricContractBusy ? "Building contract…" : "Build Fabric plan contract"}
+              </button>
+            </div>
+            {fabricParams.fromFabric && (
+              <p className="muted" style={{ marginTop: "0.4rem" }}>
+                Fabric policy (simulated) · batch {fabricParams.batch_size} · seq {fabricParams.seq_len} · {fabricParams.kv_compression.toUpperCase()} · {fabricParams.precision.toUpperCase()} · {fabricParams.disaggregate ? "DistServe" : "Colocated"} · TTFT ≤ {fabricParams.ttft_sla_ms} ms
+              </p>
+            )}
+            {fabricContractStatus && (
+              <p className="muted" role="status" aria-live="polite" style={{ marginTop: "0.4rem" }}>
+                {fabricContractStatus}
+              </p>
+            )}
             <textarea
               id="plan-review-input-contract"
               aria-label="Mission review input JSON"
