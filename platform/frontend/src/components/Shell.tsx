@@ -14,16 +14,37 @@ import {
   HardDrive,
   Eye,
   BookOpen,
+  Compass,
+  GraduationCap,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { clearReviewerToken, request, setReviewerToken, useData } from "../lib/api";
 import { CommandPalette, ROOFLINEOS_ORIGIN } from "./CommandPalette";
 import { WorkspaceErrorBoundary } from "./WorkspaceErrorBoundary";
 
+type StudioTheme = "research-dark" | "research-light" | "pitch";
+const THEME_STORAGE_KEY = "signal_desk_studio_theme_v1";
+
 type NavItem = readonly [string, string, LucideIcon];
 const navGroups: { label: string; items: NavItem[] }[] = [
-  { label: "START", items: [["/overview", "Overview", Orbit], ["/", "Decision desk", PanelsTopLeft]] },
-  { label: "RESEARCH", items: [["/atlas", "AtlasOS", Layers3], ["/papers", "Paper findings", BookOpen], ["/evidence", "Hardware evidence", HardDrive], ["/blind", "Blinded review", Eye]] },
+  {
+    label: "START",
+    items: [
+      ["/overview", "Overview", Orbit],
+      ["/vision", "Visionary OS", Compass],
+      ["/", "Decision desk", PanelsTopLeft],
+    ],
+  },
+  {
+    label: "RESEARCH",
+    items: [
+      ["/atlas", "AtlasOS", Layers3],
+      ["/courses", "Course academy", GraduationCap],
+      ["/papers", "Paper findings", BookOpen],
+      ["/evidence", "Hardware evidence", HardDrive],
+      ["/blind", "Blinded review", Eye],
+    ],
+  },
   { label: "PLAN & RUN", items: [["/fabric", "FabricOS", Cpu], ["/agents", "AgentOS", Workflow], ["/labs", "Phase labs", FlaskConical]] },
   { label: "OPERATE", items: [["/operations", "Operations", Gauge]] },
 ];
@@ -39,8 +60,8 @@ const journeyStages: { step: number; label: string; href: string; external?: boo
 ];
 
 function activeJourneyStep(path: string): number {
-  if (path === "/" || path.startsWith("/overview")) return 1;
-  if (path.startsWith("/atlas") || path.startsWith("/papers") || path.startsWith("/evidence")) return 2;
+  if (path === "/" || path.startsWith("/overview") || path.startsWith("/vision")) return 1;
+  if (path.startsWith("/atlas") || path.startsWith("/courses") || path.startsWith("/papers") || path.startsWith("/evidence")) return 2;
   if (path.startsWith("/agents") || path.startsWith("/fabric") || path.startsWith("/labs")) return 3;
   if (path.startsWith("/blind")) return 5;
   if (path.startsWith("/operations")) return 6;
@@ -59,6 +80,29 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [theme, setTheme] = useState<StudioTheme>("research-dark");
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY) as StudioTheme | null;
+      if (saved === "research-dark" || saved === "research-light" || saved === "pitch") {
+        setTheme(saved);
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const applyTheme = (next: StudioTheme) => {
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      /* ignore */
+    }
+  };
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -93,6 +137,25 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             })}</div>
           </div>)}
         </nav>
+        <div className="sd-theme-bar" role="group" aria-label="Editorial theme switcher">
+          {(
+            [
+              ["research-dark", "Dark"],
+              ["research-light", "Paper"],
+              ["pitch", "Pitch"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className={`sd-theme-btn ${theme === id ? "active" : ""}`}
+              onClick={() => applyTheme(id)}
+              data-testid={`theme-btn-${id}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         <div className="health" role="status" aria-live="polite">
           <Activity size={14} />{" "}
           {data ? "API connected" : error ? "API unavailable" : "Connecting"}

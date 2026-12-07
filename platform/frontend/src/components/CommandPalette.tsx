@@ -3,6 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import visionData from "../data/vision-map.json";
+import academyData from "../data/course-academy.json";
+
 export const ROOFLINEOS_ORIGIN = (
   process.env.NEXT_PUBLIC_ROOFLINEOS_ORIGIN || "http://127.0.0.1:8090"
 ).replace(/\/+$/, "");
@@ -30,6 +33,8 @@ export function CommandPalette({
   const items = useMemo<CommandItem[]>(
     () => [
       { id: "route-overview", group: "Signal-Desk Studio", label: "Overview", hint: "Platform status & research starting point", action: () => router.push("/overview") },
+      { id: "route-vision", group: "Signal-Desk Studio", label: "Visionary OS (5 Product North Stars)", hint: "Interactive dependency canvas, 20/20 bet benchmarks & signal-desk-ui architecture", action: () => router.push("/vision") },
+      { id: "route-courses", group: "Signal-Desk Studio", label: "Course Academy (31 Repos / 709 Packets)", hint: "First-principles Why-Ladder reader, mastery tracker & NotebookLM podcast kits", action: () => router.push("/courses") },
       { id: "route-decision", group: "Signal-Desk Studio", label: "Decision Desk", hint: "Questions, criteria & outcomes", action: () => router.push("/") },
       { id: "route-atlas", group: "Signal-Desk Studio", label: "AtlasOS", hint: "Frontier trends, signals & Why-Ladder briefs", action: () => router.push("/atlas") },
       { id: "route-papers", group: "Signal-Desk Studio", label: "Paper Findings & North Stars", hint: "Papers mapped to 6 limits, Zero-GPU labs & AgentOS/FabricOS/AtlasOS", action: () => router.push("/papers") },
@@ -39,6 +44,20 @@ export function CommandPalette({
       { id: "route-agents", group: "Signal-Desk Studio", label: "AgentOS", hint: "Run planning & RooflineOS MissionSpec handoff", action: () => router.push("/agents") },
       { id: "route-labs", group: "Signal-Desk Studio", label: "Phase Labs", hint: "Deterministic verification labs", action: () => router.push("/labs") },
       { id: "route-operations", group: "Signal-Desk Studio", label: "Operations", hint: "Runtime telemetry & governance posture", action: () => router.push("/operations") },
+      ...(visionData.north_stars ?? []).map((ns) => ({
+        id: `ns-${ns.id}`,
+        group: "Product North Stars",
+        label: ns.name,
+        hint: `${ns.counts.papers} papers · ${ns.counts.proceed_bets} PROCEED / ${ns.counts.watch_bets} WATCH bets`,
+        action: () => router.push("/vision"),
+      })),
+      ...(academyData.repos ?? []).map((r) => ({
+        id: `repo-${r.repo}`,
+        group: "Course Repositories",
+        label: r.repo,
+        hint: `${r.packets_harvested} validated Why-Ladder & MML packets`,
+        action: () => router.push("/courses"),
+      })),
       {
         id: "roofline-mission",
         group: "RooflineOS",
