@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ApiRequestError, base, useData, request, requestWithBearer, words } from "../../lib/api";
+import { ApiRequestError, useData, request, requestWithBearer, streamEvents, words } from "../../lib/api";
 type Node = {
   id: string;
   role: string;
@@ -27,6 +27,20 @@ type RunEvent = {
   job_attempt?: number;
   recovered_from_attempt?: number;
   run_status?: string;
+};
+type LiveRunEvent = RunEvent & {
+  status?: string;
+  node_id?: string;
+  tokens_used?: number;
+  fabric_ms_saved?: number;
+  retries?: number;
+  gate_log?: string;
+  role?: string;
+  gate_type?: string;
+  reason?: string;
+  decision_run_id?: string | null;
+  watchlist_count?: number;
+  watchlist_signal_ids?: string[];
 };
 type LedgerEvent = {
   sequence: number;
@@ -201,11 +215,11 @@ export default function Agents() {
     let live = true;
     let settled = false;
     let timer: number | undefined;
-    let stream: EventSource | undefined;
+    const streamController = new AbortController();
     const stopUpdates = () => {
       settled = true;
       if (timer !== undefined) window.clearInterval(timer);
-      stream?.close();
+      streamController.abort();
     };
     const url = "/departments/runs/" + id;
     const sync = () =>
@@ -222,9 +236,20 @@ export default function Agents() {
         });
     void sync();
     timer = window.setInterval(() => { if (!settled) void sync(); }, 1500);
-    stream = new EventSource(base + url + "/stream");
-    stream.onmessage = (e) => {
-      const msg = JSON.parse(e.data);
+    void streamEvents(url + "/stream", (event) => {
+      if (event.type === "settled") {
+        void sync();
+        stopUpdates();
+        return;
+      }
+      if (event.type !== "message") return;
+      let msg: LiveRunEvent;
+      try {
+        msg = JSON.parse(event.data);
+      } catch {
+        E("The live AgentOS event could not be read. Run status will continue to refresh.");
+        return;
+      }
       R(
         (old) =>
           old && {
@@ -239,31 +264,36 @@ export default function Agents() {
                   )
                 : old.fabric_ms_saved,
             flywheel_alerts:
-              msg.event_type === "flywheel_alert"
-                ? [...(old.flywheel_alerts || []), msg]
+              msg.event_type === "flywheel_alert" && msg.role && msg.gate_type && msg.reason
+                ? [...(old.flywheel_alerts || []), {
+                  role: msg.role, gate_type: msg.gate_type, reason: msg.reason,
+                  decision_run_id: msg.decision_run_id,
+                }]
                 : old.flywheel_alerts,
             watchlist_audits:
-              msg.event_type === "watchlist_audit"
-                ? [...(old.watchlist_audits || []), msg]
+              msg.event_type === "watchlist_audit" && msg.watchlist_count !== undefined && msg.watchlist_signal_ids && msg.fabric_ms_saved !== undefined
+                ? [...(old.watchlist_audits || []), {
+                  watchlist_count: msg.watchlist_count,
+                  watchlist_signal_ids: msg.watchlist_signal_ids,
+                  fabric_ms_saved: msg.fabric_ms_saved,
+                }]
                 : old.watchlist_audits,
             nodes: msg.node_id
               ? old.nodes.map((n) =>
                   n.id === msg.node_id
                     ? {
                         ...n,
-                        status: msg.status,
-                        retries: msg.retries,
-                        gate_log: n.gate_log + "\n" + msg.gate_log,
+                        status: msg.status ?? n.status,
+                        retries: msg.retries ?? n.retries,
+                        gate_log: msg.gate_log ? n.gate_log + "\n" + msg.gate_log : n.gate_log,
                       }
                     : n,
                 )
               : old.nodes,
           },
       );
-    };
-    stream.addEventListener("settled", () => {
-      void sync();
-      stopUpdates();
+    }, streamController.signal).catch((e) => {
+      if (live && !streamController.signal.aborted) E(String(e));
     });
     return () => {
       live = false;

@@ -105,6 +105,59 @@ export async function request<T>(
   if (!r.ok) await throwApiFailure(r);
   return r.json();
 }
+/** Opens an authenticated server-sent event stream using the current workspace reviewer. */
+export async function streamEvents(
+  path: string,
+  onEvent: (event: { type: string; data: string; id?: string }) => void,
+  signal: AbortSignal,
+): Promise<void> {
+  const response = await fetch(base + path, {
+    cache: "no-store",
+    signal,
+    headers: {
+      Accept: "text/event-stream",
+      ...(reviewerToken ? { Authorization: `Bearer ${reviewerToken}` } : {}),
+    },
+  });
+  if (!response.ok) await throwApiFailure(response);
+  if (!response.body) throw new Error("The live run stream is unavailable in this browser.");
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  const dispatch = (block: string) => {
+    let type = "message";
+    let data = "";
+    let id: string | undefined;
+    for (const line of block.split(/\r?\n/)) {
+      if (!line || line.startsWith(":")) continue;
+      const separator = line.indexOf(":");
+      const field = separator < 0 ? line : line.slice(0, separator);
+      const value = separator < 0 ? "" : line.slice(separator + 1).replace(/^ /, "");
+      if (field === "event") type = value;
+      else if (field === "data") data += (data ? "\n" : "") + value;
+      else if (field === "id") id = value;
+    }
+    if (data) onEvent({ type, data, id });
+  };
+  try {
+    while (!signal.aborted) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let boundary: number;
+      while ((boundary = buffer.search(/\r?\n\r?\n/)) >= 0) {
+        const block = buffer.slice(0, boundary);
+        const separatorLength = buffer.slice(boundary).startsWith("\r\n\r\n") ? 4 : 2;
+        buffer = buffer.slice(boundary + separatorLength);
+        dispatch(block);
+      }
+    }
+    buffer += decoder.decode();
+    if (buffer.trim()) dispatch(buffer);
+  } finally {
+    await reader.cancel().catch(() => undefined);
+  }
+}
 /** Sends a request using a feature-specific bearer credential kept by its caller. */
 export async function requestWithBearer<T>(
   path: string,
