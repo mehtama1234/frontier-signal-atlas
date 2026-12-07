@@ -8,7 +8,8 @@ ENV API_ORIGIN=${API_ORIGIN} \
     NEXT_TELEMETRY_DISABLED=1
 
 COPY package*.json ./
-RUN npm ci
+COPY vendor ./vendor
+RUN npm ci --ignore-scripts
 COPY . .
 RUN npm run build
 

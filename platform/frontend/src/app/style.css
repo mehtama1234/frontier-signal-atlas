@@ -2000,3 +2000,7 @@ code {
     transition: none;
   }
 }
+
+[data-testid="workspace-error-boundary"] > .sd-pb:not(.is-down) > .sd-pb__top {
+  display: none;
+}
