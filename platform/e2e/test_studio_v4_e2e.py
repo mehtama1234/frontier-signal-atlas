@@ -1042,7 +1042,7 @@ def test_fabric(page: Page) -> None:
     plan_result = plan_response.value.json()
     assert plan_result["agent_os_planning_context"]["ttft_sla_ms"] == 50
     assert plan_result["total_candidates_evaluated"] > 0
-    expect(planner.get_by_text("SLA FAIL", exact=True)).to_be_visible(timeout=15000)
+    expect(planner.locator("span.tag")).to_have_text("SLA FAIL", timeout=15000)
     copy_button = planner.get_by_role("button", name="Copy planning context")
     copy_button.click()
     page.get_by_text("Planning context copied to clipboard.", exact=True).wait_for(timeout=5000)
