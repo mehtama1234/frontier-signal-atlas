@@ -106,6 +106,8 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Run frontend component tests
+        run: npm --prefix platform/frontend test
 
   e2e-playwright:
     needs: studio

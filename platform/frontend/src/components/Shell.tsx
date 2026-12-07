@@ -14,12 +14,13 @@ import {
   HardDrive,
   Eye,
   BookOpen,
+  Search,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { clearReviewerToken, request, setReviewerToken, useData } from "../lib/api";
-import { CommandPalette, ROOFLINEOS_ORIGIN } from "./CommandPalette";
+import CommandPalette, { ROOFLINEOS_ORIGIN } from "./CommandPalette";
+import LineageDrawer from "./LineageDrawer";
 import { WorkspaceErrorBoundary } from "./WorkspaceErrorBoundary";
-
 type NavItem = readonly [string, string, LucideIcon];
 const navGroups: { label: string; items: NavItem[] }[] = [
   { label: "START", items: [["/overview", "Overview", Orbit], ["/", "Decision desk", PanelsTopLeft]] },
@@ -58,18 +59,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   } | null>(null);
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setPaletteOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
 
   const currentStep = activeJourneyStep(path);
   const workspaceLabel = navItems.find(([url]) => url === path)?.[1] ?? "Workspace";
@@ -144,7 +133,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               type="button"
               className="palette-trigger"
               data-testid="btn-atlas-command-palette"
-              onClick={() => setPaletteOpen(true)}
+              onClick={() => window.dispatchEvent(new CustomEvent("signal-desk:open-command-palette"))}
               aria-label="Open command palette"
             >
               <span>Jump</span>
@@ -153,8 +142,21 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
         <header className="workspace-header">
-          Workspace <span>/</span> {workspaceLabel}
-          <form
+          <div className="workspace-crumb">
+            Workspace <span>/</span> {workspaceLabel}
+          </div>
+          <div className="workspace-header-actions">
+            <button
+              type="button"
+              className="cmdk-trigger"
+              onClick={() => window.dispatchEvent(new CustomEvent("signal-desk:open-command-palette"))}
+              aria-label="Open command palette"
+            >
+              <Search size={14} />
+              <span>Search</span>
+              <kbd>⌘K</kbd>
+            </button>
+            <form
             className="reviewer-auth"
             onSubmit={async (event) => {
               event.preventDefault();
@@ -233,13 +235,15 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               </>
             )}
           </form>
+          </div>
         </header>
         {authError && <div className="reviewer-auth-error" role="alert">Reviewer access: {authError}</div>}
         <article id="workspace-content" tabIndex={-1}>
           <WorkspaceErrorBoundary workspaceName={workspaceLabel}>{children}</WorkspaceErrorBoundary>
         </article>
       </main>
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <CommandPalette />
+      <LineageDrawer />
     </div>
   );
 }
