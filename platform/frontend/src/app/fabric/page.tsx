@@ -241,7 +241,8 @@ export default function Fabric() {
     [ttftSlaMs, setTtftSlaMs] = useState(3000),
     [tpotSlaMs, setTpotSlaMs] = useState(50),
     [rlRolloutFraction, setRlRolloutFraction] = useState(0.25),
-    [copiedBudget, setCopiedBudget] = useState(false);
+    [copiedBudget, setCopiedBudget] = useState(false),
+    [copyError, setCopyError] = useState("");
   const roof = useData<Roof>("/fabric/roofline/simulate", {
       batch_size: batch,
       seq_len: seq,
@@ -286,6 +287,18 @@ export default function Fabric() {
   const sp = spec.data;
   const spAlt = specAlt.data;
   const cp = plan.data;
+  async function copyPlanningContext() {
+    setCopiedBudget(false);
+    setCopyError("");
+    if (!cp) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard access is unavailable.");
+      await navigator.clipboard.writeText(JSON.stringify(cp.agent_os_planning_context, null, 2));
+      setCopiedBudget(true);
+    } catch {
+      setCopyError("Clipboard access is unavailable. Select and copy the planning JSON shown below.");
+    }
+  }
   return (
     <>
       <div className="eyebrow">FabricOS</div>
@@ -640,15 +653,15 @@ export default function Fabric() {
                 <div className="row">
                   <small>Simulated RL rollout planning context (not an execution budget)</small>
                   <button
-                    onClick={() => {
-                      navigator.clipboard?.writeText(JSON.stringify(cp.agent_os_planning_context, null, 2));
-                      setCopiedBudget(true);
-                      setTimeout(() => setCopiedBudget(false), 1500);
-                    }}
+                    aria-label="Copy planning context"
+                    onClick={() => void copyPlanningContext()}
                   >
                     {copiedBudget ? "Copied JSON" : "Copy planning context"}
                   </button>
                 </div>
+                <p className="muted" role="status" aria-live="polite">
+                  {copiedBudget ? "Planning context copied to clipboard." : copyError}
+                </p>
                 <pre
                   style={{
                     marginTop: 6,
