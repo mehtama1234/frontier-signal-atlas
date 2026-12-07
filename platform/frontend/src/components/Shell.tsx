@@ -63,6 +63,27 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   } | null>(null);
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
+  const [studioTheme, setStudioTheme] = useState<"research-dark" | "research-light" | "pitch">("research-dark");
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("sd-studio-theme");
+      if (saved === "research-dark" || saved === "research-light" || saved === "pitch") {
+        setStudioTheme(saved);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", studioTheme);
+    try {
+      localStorage.setItem("sd-studio-theme", studioTheme);
+    } catch {
+      // ignore
+    }
+  }, [studioTheme]);
 
   const currentStep = activeJourneyStep(path);
   const workspaceLabel = navItems.find(([url]) => url === path)?.[1] ?? "Workspace";
@@ -124,6 +145,19 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             })}
           </div>
           <div className="journey-actions">
+            <button
+              type="button"
+              className="palette-trigger"
+              data-testid="btn-theme-switcher"
+              onClick={() =>
+                setStudioTheme((prev) =>
+                  prev === "research-dark" ? "research-light" : prev === "research-light" ? "pitch" : "research-dark",
+                )
+              }
+              aria-label="Cycle Signal Desk theme"
+            >
+              <span>Theme: {studioTheme === "research-dark" ? "Dark" : studioTheme === "research-light" ? "Light" : "Pitch"}</span>
+            </button>
             <a
               href={`${ROOFLINEOS_ORIGIN}/`}
               target="_blank"
