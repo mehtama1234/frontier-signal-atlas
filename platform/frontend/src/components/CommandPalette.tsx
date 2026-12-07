@@ -32,6 +32,7 @@ export function CommandPalette({
       { id: "route-overview", group: "Signal-Desk Studio", label: "Overview", hint: "Platform status & research starting point", action: () => router.push("/overview") },
       { id: "route-decision", group: "Signal-Desk Studio", label: "Decision Desk", hint: "Questions, criteria & outcomes", action: () => router.push("/") },
       { id: "route-atlas", group: "Signal-Desk Studio", label: "AtlasOS", hint: "Frontier trends, signals & Why-Ladder briefs", action: () => router.push("/atlas") },
+      { id: "route-papers", group: "Signal-Desk Studio", label: "Paper Findings & North Stars", hint: "Papers mapped to 6 limits, Zero-GPU labs & AgentOS/FabricOS/AtlasOS", action: () => router.push("/papers") },
       { id: "route-evidence", group: "Signal-Desk Studio", label: "Hardware Evidence", hint: "SHA-256 pinned archives & provenance", action: () => router.push("/evidence") },
       { id: "route-blind", group: "Signal-Desk Studio", label: "Blinded Review", hint: "Independent human Meaning Review & drift adjudication", action: () => router.push("/blind") },
       { id: "route-fabric", group: "Signal-Desk Studio", label: "FabricOS", hint: "Compute fabric & routing plans", action: () => router.push("/fabric") },
