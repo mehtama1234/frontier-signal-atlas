@@ -1222,6 +1222,17 @@
       "source_sha256": "b44d4e7965ee3928713d1c6d4d353dcc01054d399e829748699bd0ad443bc08a",
       "summary": "Baseline mechanism pinned from jax-ml-scaling-book-concepts-research (feedback_or_delay): jax.jit async host dispatch, XLA fusion, and explicit shard_map collective overlap.",
       "falsification_note": "Simulate a 100-step loop comparing eager un-fused ops plus per-step host sync against JIT-fused async dispatch (logging every 50 steps) with 80% collective overlap; if stall time does not drop sharply, the dispatch-delay explanation is falsified."
+    },
+    {
+      "signal_id": "sig:physics-and-counterfactual-wm-evaluation:nvidia-rl-for-real-2026",
+      "trend_slug": "physics-and-counterfactual-wm-evaluation",
+      "date": "2026-12-07",
+      "institution_type": "course_anchor",
+      "direction": "strengthens",
+      "source": "data/sources/world-models/nvidia-rl-for-real-2026.txt",
+      "source_sha256": "2eabca791500bef841332a6f2ef7ac130df80ed8e9af02ae4a5d42f2b21feeac",
+      "summary": "NVIDIA RL for Real (2026, 12 lectures / 8 deterministic Zero-GPU labs) verifies proxy-gaming and feedback-delay walls across deployment domains: unregularized RLHF hits 95.22% gibberish (0.0916 true quality) vs KL-regularized 7.53% (0.7285), slow MLP-CC incurs 108.63 packet drops vs 0.0 for sub-RTT Tree-CC, and 500 Hz PD + domain randomization cuts shifted-dynamics RMSE from 0.4557 to 0.1559.",
+      "falsification_note": "If unregularized proxy optimization maintains high true task quality without KL anchoring or per-turn credit (reset-GRPO), or if slow multi-millisecond controllers match sub-RTT/500 Hz inner-loop tracking under shifted dynamics without packet drops or RMSE collapse, then these feedback-delay and verifier-gaming constraints are overstated."
     }
   ]
 }
