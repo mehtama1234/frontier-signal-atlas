@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { AgentGovernancePanel } from "../../components/AgentGovernancePanel";
 import { ApiRequestError, useData, request, requestWithBearer, streamEvents, words } from "../../lib/api";
 type Node = {
   id: string;
@@ -903,6 +904,7 @@ export default function Agents() {
           )}
         </section>
       </div>
+      <AgentGovernancePanel runId={run?.id} planId={plan} runState={run?.status} />
     </>
   );
 }

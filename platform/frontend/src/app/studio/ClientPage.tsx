@@ -5,10 +5,63 @@ import { Badge, BoundaryNote, OpeningBand, StatusTag } from "@mehtama1234/signal
 import { StateBanner } from "@mehtama1234/signal-desk-ui/finance";
 import { ArchitectureDiagram, type ArchBlock, type ArchFlow, type TrustZone } from "@mehtama1234/signal-desk-ui/flow/Architecture";
 import { DoesNotShowSlide, ExportChecklist, TitleSlide } from "@mehtama1234/signal-desk-ui/exports";
+import { Storyboard } from "@mehtama1234/signal-desk-ui/story";
 import { XrLimitBoard } from "@mehtama1234/signal-desk-ui/boards/XrLimit";
 import { CnBeforeAfterBoard } from "@mehtama1234/signal-desk-ui/boards/CnBeforeAfter";
 import constellationData from "../../data/course-constellation.json";
 import { ROOFLINEOS_ORIGIN } from "../../components/CommandPalette";
+import { StudioAnalyticsPanel } from "../../components/StudioAnalyticsPanel";
+
+function encodeBase64Url(obj: Record<string, unknown>): string {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function buildRooflineHandoffUrl(pkt: CoursePacket): string {
+  const family =
+    pkt.fundamental_limit === "waiting_or_movement"
+      ? "serving"
+      : pkt.fundamental_limit === "boundary_constraint"
+        ? "edge"
+        : "quant";
+  const payload = {
+    mission_spec: {
+      contract_type: "MissionSpec",
+      contract_version: "1.0.0",
+      id: `mission:course:${pkt.slug}`,
+      title: `${pkt.repo_label}: ${pkt.title}`,
+      outcome: pkt.mml.layer_1_plain_answer.slice(0, 220),
+      workload: {
+        family,
+        profile: {
+          profile_version: `rooflineos.${family}.v1`,
+          hardware_id: "h100_sxm_80gb",
+          model_params_b: 70,
+          target_bits: 4,
+          source_repo: pkt.repo,
+          fundamental_limit: pkt.fundamental_limit,
+        },
+      },
+      constraints: [
+        { name: "ttft_ms", operator: "lte", value: 500, unit: "ms", hard_limit: true },
+        { name: "tpot_ms", operator: "lte", value: 35, unit: "ms", hard_limit: true },
+      ],
+    },
+    evidence_bundles: [
+      {
+        contract_type: "EvidenceBundle",
+        contract_version: "1.0.0",
+        id: `evidence:${pkt.repo}:${pkt.slug}`,
+        source: pkt.provenance.source,
+        sha256: pkt.provenance.sha256,
+        claims_allowed: false,
+      },
+    ],
+  };
+  return `${ROOFLINEOS_ORIGIN}/?handoff_b64=${encodeBase64Url(payload)}`;
+}
 
 interface CoursePacket {
   id: string;
@@ -109,7 +162,9 @@ export default function CoursesClientPage() {
   const [selectedRepo, setSelectedRepo] = useState<string>("all");
   const [search, setSearch] = useState<string>("");
   const [activeId, setActiveId] = useState<string>(DATA.packets[0]?.id ?? "");
-  const [readerTab, setReaderTab] = useState<"layer1" | "layer2" | "layer3" | "ladder" | "deck">("layer1");
+  const [compareId, setCompareId] = useState<string>("");
+  const [readerTab, setReaderTab] = useState<"layer1" | "layer2" | "layer3" | "ladder" | "story" | "deck">("layer1");
+  const [showAnalytics, setShowAnalytics] = useState<boolean>(false);
   const [showArch, setShowArch] = useState<boolean>(false);
   const [showReference, setShowReference] = useState<"none" | "limit" | "beforeAfter">("none");
 
@@ -128,8 +183,26 @@ export default function CoursesClientPage() {
       if (Array.isArray(savedPins)) setPinnedIds(savedPins);
       const savedNotes = JSON.parse(localStorage.getItem("sd-study-notes") || "{}") as Record<string, string>;
       if (savedNotes && typeof savedNotes === "object") setNotesById(savedNotes);
+
+      const params = new URLSearchParams(window.location.search);
+      const urlRepo = params.get("repo");
+      const urlSlug = params.get("slug");
+      const urlTab = params.get("tab");
+      const urlCompare = params.get("compare");
+      if (urlRepo) setSelectedRepo(urlRepo);
+      if (urlSlug) {
+        const match = DATA.packets.find((p) => p.slug === urlSlug && (!urlRepo || p.repo === urlRepo));
+        if (match) setActiveId(match.id);
+      }
+      if (urlCompare) {
+        const cmpMatch = DATA.packets.find((p) => p.slug === urlCompare || p.id === urlCompare);
+        if (cmpMatch) setCompareId(cmpMatch.id);
+      }
+      if (urlTab && ["layer1", "layer2", "layer3", "ladder", "story", "deck"].includes(urlTab)) {
+        setReaderTab(urlTab as typeof readerTab);
+      }
     } catch {
-      // ignore storage errors
+      // ignore storage/url errors
     }
   }, []);
 
@@ -152,6 +225,26 @@ export default function CoursesClientPage() {
     () => DATA.packets.find((p) => p.id === activeId) || filteredPackets[0] || DATA.packets[0] || null,
     [activeId, filteredPackets],
   );
+
+  const comparePacket = useMemo(
+    () => (compareId ? DATA.packets.find((p) => p.id === compareId) || null : null),
+    [compareId],
+  );
+
+  useEffect(() => {
+    if (!activePacket) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("repo", activePacket.repo);
+      url.searchParams.set("slug", activePacket.slug);
+      url.searchParams.set("tab", readerTab);
+      if (comparePacket) url.searchParams.set("compare", comparePacket.slug);
+      else url.searchParams.delete("compare");
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      // ignore
+    }
+  }, [activePacket, readerTab, comparePacket]);
 
   const togglePin = (id: string) => {
     setPinnedIds((prev) => {
@@ -235,6 +328,14 @@ export default function CoursesClientPage() {
             <button
               type="button"
               className="btn-inline"
+              data-testid="btn-toggle-studio-analytics"
+              onClick={() => setShowAnalytics((v) => !v)}
+            >
+              {showAnalytics ? "Hide Evidence & Collision Analytics" : "Evidence Matrix, Graph & Gauges"}
+            </button>
+            <button
+              type="button"
+              className="btn-inline"
               data-testid="btn-toggle-arch-canvas"
               onClick={() => setShowArch((v) => !v)}
             >
@@ -296,6 +397,14 @@ export default function CoursesClientPage() {
           )}
         </div>
       </section>
+
+      {showAnalytics && (
+        <StudioAnalyticsPanel
+          repos={DATA.repos}
+          packets={DATA.packets}
+          onSelectLimit={(lim) => setSelectedLimit(lim)}
+        />
+      )}
 
       {/* Goal C: Interactive System Architecture Canvas & Reference Boards */}
       {showArch && (
@@ -399,15 +508,87 @@ export default function CoursesClientPage() {
                     Export JSON
                   </button>
                   <a
-                    href={`${ROOFLINEOS_ORIGIN}/?tab=knowledge`}
+                    href={buildRooflineHandoffUrl(activePacket)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="journey-switch"
+                    data-testid="btn-compile-course-in-rooflineos"
                   >
-                    Open in RooflineOS ↗
+                    Compile in RooflineOS →
                   </a>
                 </div>
               </div>
+
+              {/* Goal 2: Side-by-Side Cross-Course Collision Selector */}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center", marginBottom: "12px" }}>
+                <label htmlFor="studio-compare-select" style={{ fontSize: "12px", color: "var(--muted)" }}>
+                  Compare side-by-side:
+                </label>
+                <select
+                  id="studio-compare-select"
+                  data-testid="studio-compare-select"
+                  className="palette-input"
+                  style={{ maxWidth: "360px", padding: "5px 8px", fontSize: "12px" }}
+                  value={compareId}
+                  onChange={(e) => setCompareId(e.target.value)}
+                >
+                  <option value="">None (single concept reader)</option>
+                  {DATA.packets
+                    .filter((p) => p.id !== activePacket.id)
+                    .slice(0, 60)
+                    .map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.repo_label} — {p.title}
+                      </option>
+                    ))}
+                </select>
+                {comparePacket && (
+                  <button type="button" className="btn-inline" onClick={() => setCompareId("")}>
+                    Clear comparison
+                  </button>
+                )}
+              </div>
+
+              {comparePacket && (
+                <div className="drift-banner" data-testid="studio-compare-panel" style={{ marginBottom: "14px" }}>
+                  <div style={{ fontWeight: 700, marginBottom: "8px" }}>
+                    Cross-Course Collision Compare: {activePacket.repo_label} vs {comparePacket.repo_label}
+                  </div>
+                  <div style={{ overflowX: "auto" }}>
+                    <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12px" }}>
+                      <thead>
+                        <tr>
+                          <th style={{ textAlign: "left", padding: "6px" }}>Dimension</th>
+                          <th style={{ textAlign: "left", padding: "6px" }}>{activePacket.title}</th>
+                          <th style={{ textAlign: "left", padding: "6px" }}>{comparePacket.title}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr style={{ borderTop: "1px solid var(--line)" }}>
+                          <td style={{ padding: "6px", fontWeight: 600 }}>Fundamental Limit</td>
+                          <td style={{ padding: "6px" }}><code>{activePacket.fundamental_limit}</code></td>
+                          <td style={{ padding: "6px" }}><code>{comparePacket.fundamental_limit}</code></td>
+                        </tr>
+                        <tr style={{ borderTop: "1px solid var(--line)" }}>
+                          <td style={{ padding: "6px", fontWeight: 600 }}>What Changed</td>
+                          <td style={{ padding: "6px" }}>{activePacket.why_ladder.what_changed}</td>
+                          <td style={{ padding: "6px" }}>{comparePacket.why_ladder.what_changed}</td>
+                        </tr>
+                        <tr style={{ borderTop: "1px solid var(--line)" }}>
+                          <td style={{ padding: "6px", fontWeight: 600 }}>Analogy Limit</td>
+                          <td style={{ padding: "6px" }}>{activePacket.mml.what_analogy_does_not_preserve}</td>
+                          <td style={{ padding: "6px" }}>{comparePacket.mml.what_analogy_does_not_preserve}</td>
+                        </tr>
+                        <tr style={{ borderTop: "1px solid var(--line)" }}>
+                          <td style={{ padding: "6px", fontWeight: 600 }}>Disproof Test</td>
+                          <td style={{ padding: "6px" }}>{activePacket.why_ladder.disproof_test}</td>
+                          <td style={{ padding: "6px" }}>{comparePacket.why_ladder.disproof_test}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
 
               {/* Reader Layer Tabs */}
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "14px" }} role="tablist" aria-label="Reading layers">
@@ -417,6 +598,7 @@ export default function CoursesClientPage() {
                     ["layer2", "Layer 2 · Analogy & Transfer Puzzle"],
                     ["layer3", "Layer 3 · Precise Terms & Provenance"],
                     ["ladder", "5-Rung Why-Ladder"],
+                    ["story", "Guided Storyboard"],
                     ["deck", "Slide Deck & Export"],
                   ] as const
                 ).map(([id, label]) => (
@@ -540,6 +722,56 @@ export default function CoursesClientPage() {
                     <li><strong>4. Simple Physical Picture:</strong> {activePacket.why_ladder.simple_picture}</li>
                     <li><strong>5. Disproof Test:</strong> {activePacket.why_ladder.disproof_test}</li>
                   </ol>
+                </div>
+              )}
+
+              {readerTab === "story" && (
+                <div data-testid="reader-panel-story">
+                  <Storyboard
+                    title={`Guided Walkthrough: ${activePacket.title}`}
+                    scale="4 progressive frames from everyday puzzle to disproof test"
+                    legend={
+                      <StatusTag kind={activePacket.claims_allowed ? "company" : "reading"}>
+                        {activePacket.repo_label} · {LIMIT_LABELS[activePacket.fundamental_limit] || activePacket.fundamental_limit}
+                      </StatusTag>
+                    }
+                    frames={[
+                      {
+                        caption: `1. Everyday Puzzle: ${activePacket.mml.question_and_purpose || activePacket.title}`,
+                        picture: (
+                          <div style={{ padding: "12px", fontSize: "13px" }}>
+                            {activePacket.mml.layer_1_plain_answer}
+                          </div>
+                        ),
+                      },
+                      {
+                        caption: `2. What Changed & Causal Mechanism`,
+                        picture: (
+                          <div style={{ padding: "12px", fontSize: "13px" }}>
+                            <strong>Changed:</strong> {activePacket.why_ladder.what_changed}
+                            <br />
+                            <strong>Mechanism:</strong> {activePacket.why_ladder.why_it_helps}
+                          </div>
+                        ),
+                      },
+                      {
+                        caption: `3. Fundamental Limit (${LIMIT_LABELS[activePacket.fundamental_limit] || activePacket.fundamental_limit})`,
+                        picture: (
+                          <div style={{ padding: "12px", fontSize: "13px" }}>
+                            {activePacket.why_ladder.why_that_matters}
+                          </div>
+                        ),
+                      },
+                      {
+                        caption: `4. Disproof Test & Governance Status (claims_allowed: ${String(activePacket.claims_allowed)})`,
+                        picture: (
+                          <div style={{ padding: "12px", fontSize: "13px" }}>
+                            {activePacket.why_ladder.disproof_test}
+                          </div>
+                        ),
+                      },
+                    ]}
+                  />
                 </div>
               )}
 
