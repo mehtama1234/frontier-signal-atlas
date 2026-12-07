@@ -33,9 +33,9 @@ Frontend progress merged immediately before this handoff:
 
 This handoff itself was added alongside a small follow-up fixing AgentOS's authenticated live event stream; verify its final git/PR state before treating that last change as merged.
 
-## Current UI/API change in progress
+## Most recent merged UI/API increment
 
-AgentOS detail polling used the workspace bearer token, but native browser `EventSource` cannot set the `Authorization` header. That left the live stream at `/api/v1/departments/runs/{id}/stream` unauthenticated and made polling obscure the broken timeline. The change replaces it with an abortable authenticated fetch-based SSE reader in `platform/frontend/src/lib/api.ts`, consumes the existing `message` and `settled` events, and closes the stream when the run settles or the screen changes. Complete the production build and full browser journey, then commit/push/open PR and merge only after required checks pass. Update this paragraph with the actual result and PR URL.
+AgentOS detail polling used the workspace bearer token, but native browser `EventSource` cannot set the `Authorization` header. That left the live stream at `/api/v1/departments/runs/{id}/stream` unauthenticated and made polling obscure the broken timeline. PR [#82](https://github.com/mehtama1234/frontier-signal-atlas/pull/82) replaced it with an abortable authenticated fetch-based SSE reader in `platform/frontend/src/lib/api.ts`, consumes the existing `message` and `settled` events, and closes the stream when the run settles or the screen changes. The browser regression verifies the reviewer bearer token and cancellation while the stream is live. Production build, all nine route checks and seven full-stack surfaces passed locally; hosted Studio, PostgreSQL recovery, Playwright and Compose checks passed. PR #82 is merged to `main` as `bf54cb7`.
 
 ## Continue from here
 
