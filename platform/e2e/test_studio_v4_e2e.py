@@ -806,8 +806,26 @@ def test_blind_review(
     accept.click()
     page.get_by_text("Question 2 of 60", exact=True).wait_for(timeout=15000)
 
-    # A reload must recover the same tenant-scoped session and the next masked item.
-    page.reload(wait_until="networkidle")
+    # A temporary outage while restoring a saved session must leave a direct retry action.
+    def fail_saved_session_restore(route) -> None:
+        if route.request.method == "GET":
+            route.fulfill(status=503, json={"detail": "Temporary session-store outage"})
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/decisions/extraction/blind/*", fail_saved_session_restore)
+    with page.expect_response(lambda response: "/blind/" in response.url and response.request.method == "GET" and response.status == 503):
+        page.reload(wait_until="networkidle")
+    page.get_by_role("alert").get_by_text("Temporary session-store outage").wait_for()
+    page.get_by_role("button", name="Retry restoring saved review").wait_for()
+    expected_restore_503 = next(error for error in http_errors if error.startswith("503 ") and "/decisions/extraction/blind/" in error)
+    http_errors.remove(expected_restore_503)
+    expected_console_503 = "[error] Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+    page.unroute("**/api/v1/decisions/extraction/blind/*", fail_saved_session_restore)
+    with page.expect_response(lambda response: "/blind/" in response.url and response.request.method == "GET" and response.status == 200):
+        page.get_by_role("button", name="Retry restoring saved review").click()
     page.get_by_text("Question 2 of 60", exact=True).wait_for(timeout=15000)
     page.get_by_role("progressbar", name="Review progress").wait_for()
     for completed in range(1, 60):
