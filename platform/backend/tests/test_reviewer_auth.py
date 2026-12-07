@@ -106,7 +106,11 @@ def test_consequential_review_route_fails_closed_without_auth_config(client, mon
 def test_studio_reviewer_identity_endpoint_returns_mapped_id(client):
     response = client.get("/api/v1/reviewer/identity")
     assert response.status_code == 200
-    assert response.json() == {"reviewer_id": "ci-reviewer"}
+    assert response.json() == {
+        "reviewer_id": "ci-reviewer",
+        "tenant_id": "legacy",
+        "atlas_capabilities": None,
+    }
 
 
 def test_studio_reviewer_identity_validates_real_bearer_token(client, monkeypatch):
@@ -118,7 +122,38 @@ def test_studio_reviewer_identity_validates_real_bearer_token(client, monkeypatc
     monkeypatch.setattr(settings, "reviewer_tokens_json", json.dumps({"reviewer.alice": token}))
     response = client.get("/api/v1/reviewer/identity", headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 200
-    assert response.json() == {"reviewer_id": "reviewer.alice"}
+    assert response.json() == {
+        "reviewer_id": "reviewer.alice",
+        "tenant_id": "legacy",
+        "atlas_capabilities": None,
+    }
+
+
+def test_studio_reviewer_identity_exposes_tenant_and_atlas_capabilities(client, monkeypatch):
+    from app.services.reviewer_auth import authenticated_reviewer as dependency
+
+    token = "atlas-profile-token-long-enough-for-policy"
+    client.app.dependency_overrides.pop(dependency, None)
+    monkeypatch.setattr(settings, "allow_unauthenticated_reviewer_actions", False)
+    monkeypatch.setattr(settings, "reviewer_tokens_json", None)
+    monkeypatch.setattr(settings, "atlas_access_policy_json", json.dumps({
+        "version": 2,
+        "principals": {
+            "workspace.curator": {
+                "token": token,
+                "tenant_id": "northstar_team",
+                "capabilities": ["evidence.read", "evidence.review", "operations.read"],
+            },
+        },
+    }))
+
+    response = client.get("/api/v1/reviewer/identity", headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code == 200
+    assert response.json() == {
+        "reviewer_id": "workspace.curator",
+        "tenant_id": "northstar_team",
+        "atlas_capabilities": ["evidence.read", "evidence.review", "operations.read"],
+    }
 
 
 def test_all_api_mutations_require_a_reviewer_credential(client, monkeypatch):
