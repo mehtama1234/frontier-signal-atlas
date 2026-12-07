@@ -1730,8 +1730,17 @@ def test_atlas_feedback_journey(page: Page, token_state: dict[str, str], operato
             queue_item.get_by_role("button", name="Record curator decision").click()
         assert review_response.value.status == 201
         page.get_by_role("button", name="Decisions recorded (1)").click()
+        page.wait_for_url("**/atlas?view=feedback&review=recorded")
+        assert page.get_by_role("button", name="Decisions recorded (1)").get_attribute("aria-pressed") == "true"
         queue_item = page.locator("article.feedback-proposal").first
         queue_item.get_by_text("Accepted for research follow-up", exact=True).wait_for(timeout=15000)
+        page.go_back(wait_until="networkidle")
+        page.wait_for_url("**/atlas?view=feedback")
+        assert page.get_by_role("button", name="Awaiting review (0)").get_attribute("aria-pressed") == "true"
+        page.go_forward(wait_until="networkidle")
+        page.wait_for_url("**/atlas?view=feedback&review=recorded")
+        assert page.get_by_role("button", name="Decisions recorded (1)").get_attribute("aria-pressed") == "true"
+        page.locator("article.feedback-proposal").first.get_by_text("Accepted for research follow-up", exact=True).wait_for()
         assert page.locator(".reviewer-status").inner_text() == workspace_reviewer, "Curator login must not replace the workspace reviewer session"
         verified = authenticated_json("GET", "/platform/feedback/proposals?refresh=verification", curator_jwt)
         reviewed = next(item for item in verified if item["proposal"]["id"] == created["id"])

@@ -473,6 +473,21 @@ function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
   const [rationale, setRationale] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState("");
   useEffect(() => {
+    const syncReviewFilter = () => {
+      setShowReviewed(new URLSearchParams(window.location.search).get("review") === "recorded");
+    };
+    syncReviewFilter();
+    window.addEventListener("popstate", syncReviewFilter);
+    return () => window.removeEventListener("popstate", syncReviewFilter);
+  }, []);
+  function selectReviewFilter(reviewed: boolean) {
+    const url = new URL(window.location.href);
+    if (reviewed) url.searchParams.set("review", "recorded");
+    else url.searchParams.delete("review");
+    window.history.pushState({}, "", url);
+    setShowReviewed(reviewed);
+  }
+  useEffect(() => {
     if (!curatorToken) { setQueue(null); return; }
     let active = true;
     requestWithBearer<FeedbackQueueItem[]>("/platform/feedback/proposals?refresh=" + refresh, curatorToken)
@@ -532,10 +547,10 @@ function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
         )}
         <div className="row">
           <div className="tabs" role="group" aria-label="Proposal review filter">
-            <button aria-pressed={!showReviewed} className={!showReviewed ? "sel" : ""} onClick={() => setShowReviewed(false)}>
+            <button aria-pressed={!showReviewed} className={!showReviewed ? "sel" : ""} onClick={() => selectReviewFilter(false)}>
               Awaiting review ({pending.length})
             </button>
-            <button aria-pressed={showReviewed} className={showReviewed ? "sel" : ""} onClick={() => setShowReviewed(true)}>
+            <button aria-pressed={showReviewed} className={showReviewed ? "sel" : ""} onClick={() => selectReviewFilter(true)}>
               Decisions recorded ({reviewed.length})
             </button>
           </div>
@@ -840,6 +855,7 @@ export default function Atlas() {
     const url = new URL(window.location.href);
     if (view === "themes") url.searchParams.delete("view");
     else url.searchParams.set("view", view);
+    if (view !== "feedback") url.searchParams.delete("review");
     for (const key of ["observation", "signal", "theme", "proposal"]) url.searchParams.delete(key);
     window.history.pushState({}, "", url);
     setTab(view);
