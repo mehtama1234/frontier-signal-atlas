@@ -27,6 +27,8 @@ def main() -> int:
         SITE / "digest.html",
         SITE / "course-bridge.html",
         SITE / "studio.html",
+        SITE / "os" / "index.html",
+        SITE / "os" / "fleet-catalog.json",
         *[SITE / "trends" / f"{s}.html" for s in expected_slugs],
     ]
     errors: list[str] = []
