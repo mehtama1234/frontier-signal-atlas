@@ -164,6 +164,7 @@ export default function Agents() {
     [cancelBusy, CancelBusy] = useState(false),
     [gateRationale, GateRationale] = useState("The pinned source digests and five-sample local budget are suitable for a future operator-reviewed measurement.");
   const [candidateId, Candidate] = useState("");
+  const [evidenceRequestVersion, setEvidenceRequestVersion] = useState(0);
   const [feedbackToken, FeedbackToken] = useState("");
   const [feedbackBusy, FeedbackBusy] = useState(false);
   const [feedbackProposal, FeedbackProposal] = useState<{ id: string; proposal_sha256: string }>();
@@ -194,7 +195,7 @@ export default function Agents() {
       if (!controller.signal.aborted) EL(false);
     });
     return () => controller.abort();
-  }, [atlasThemeId, isPlanReview]);
+  }, [atlasThemeId, isPlanReview, evidenceRequestVersion]);
   useEffect(() => {
     if (!id) return;
     let live = true;
@@ -311,6 +312,11 @@ export default function Agents() {
             ))}
           </select>
         </label>
+        {plans.error && <div className="error request-error" role="alert">
+          <span>Blueprint catalog unavailable: {plans.error}</span>
+          <button type="button" onClick={plans.retry}>Retry blueprint catalog</button>
+        </div>}
+        {!plans.data && !plans.error && <p className="muted" role="status">Loading AgentOS blueprints…</p>}
         {!isPlanReview && (
           <label>
             <input
@@ -401,12 +407,18 @@ export default function Agents() {
                 ))}
               </select>
             </label>
-            {atlasThemes.error && <p className="error" role="alert">{atlasThemes.error}</p>}
+            {atlasThemes.error && <div className="error request-error" role="alert">
+              <span>Atlas themes unavailable: {atlasThemes.error}</span>
+              <button type="button" onClick={atlasThemes.retry}>Retry Atlas themes</button>
+            </div>}
             <p className="muted">
               Atlas reads the packet bytes and exports their source hash, revision, review state, and disproof test.
             </p>
             {evidenceLoading && <p role="status">Loading source-pinned bundle…</p>}
-            {evidenceError && <p className="error" role="alert">{evidenceError}</p>}
+            {evidenceError && <div className="error request-error" role="alert">
+              <span>{evidenceError}</span>
+              <button type="button" disabled={evidenceLoading} onClick={() => setEvidenceRequestVersion((version) => version + 1)}>Retry source evidence</button>
+            </div>}
             {atlasEvidence && (
               <div className="mono" aria-label="Selected Atlas evidence bundle">
                 <div>Bundle: {atlasEvidence.id}</div>
@@ -450,7 +462,7 @@ export default function Agents() {
           </div>
         </section>
       )}
-      {(err || plans.error) && <p className="error" role="alert">{err || plans.error}</p>}
+      {err && <p className="error" role="alert">{err}</p>}
       <section className="panel">
         <div className="row">
           <h2>Department DAG</h2>
