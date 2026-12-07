@@ -184,6 +184,11 @@ article {
   margin: auto;
   padding: 35px 4vw 60px;
 }
+article p,
+article code,
+article .mono {
+  overflow-wrap: anywhere;
+}
 h1 {
   font-size: clamp(30px, 3.25vw, 48px);
   line-height: 1.12;
@@ -293,6 +298,14 @@ textarea {
   border-radius: 6px;
   padding: 8px 11px;
 }
+select {
+  max-width: 100%;
+  min-width: 0;
+}
+label > select {
+  display: block;
+  width: 100%;
+}
 textarea {
   display: block;
   min-height: 100px;
@@ -370,10 +383,10 @@ input[type="checkbox"] {
 .evidence-bundle { width: 100%; color: inherit; }
 .evidence-bundle p { margin: 10px 0 4px; }
 .evidence-bundle.sel { border-color: var(--teal); }
-.evidence-detail { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 15px; }
+.evidence-detail { min-width: 0; max-width: 100%; overflow-x: auto; border-top: 1px solid var(--line); margin-top: 20px; padding-top: 15px; }
 .evidence-detail h3 { margin-top: 18px; }
 .digest { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #202b38; font-size: 12px; }
-.digest code { overflow-wrap: anywhere; color: #cbd7e4; }
+.digest code { min-width: 0; overflow-wrap: anywhere; word-break: break-word; color: #cbd7e4; }
 .evidence-tags { justify-content: flex-start; margin: 14px 0; }
 .evidence-columns { align-items: flex-start; }
 .evidence-columns > * { flex: 1; }
@@ -385,7 +398,7 @@ input[type="checkbox"] {
 .evidence-link { display: inline-block; margin-top: 8px; }
 summary { cursor: pointer; color: var(--teal); }
 @media (max-width: 700px) {
-  .digest { grid-template-columns: 1fr; gap: 3px; }
+  .digest { grid-template-columns: minmax(0, 1fr); gap: 3px; }
   .evidence-inline { display: block; margin: 8px 0; }
 }
 pre {
@@ -525,6 +538,17 @@ article:focus-visible {
 }
 @media (max-width: 800px) {
   .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workspace-header {
+    height: auto;
+    min-height: 55px;
+    flex-wrap: wrap;
+    padding: 10px 17px;
+  }
+  .reviewer-auth {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .reviewer-auth input { width: min(200px, 48vw); }
   aside {
     width: 210px;
   }
