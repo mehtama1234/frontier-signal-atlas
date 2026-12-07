@@ -519,6 +519,21 @@ summary {
 .journey-step strong { margin: 9px 0 4px; font-size: 14px; }
 .journey-step > span:not(.journey-number):not(.journey-link) { color: var(--muted); font-size: 12px; }
 .journey-link { margin-top: auto; padding-top: 12px; color: var(--teal); font-size: 12px; }
+.specialist-workflows {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr);
+  align-items: stretch;
+  gap: 18px;
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #141e27;
+}
+.specialist-workflows h2 { margin: 4px 0 8px; }
+.specialist-workflows p { margin: 0; font-size: 13px; }
+.specialist-workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.specialist-workflow-steps .journey-step { min-height: 140px; }
 .metric {
   font:
     600 23px/1.3 ui-monospace,
@@ -550,6 +565,7 @@ article:focus-visible {
 }
 @media (max-width: 800px) {
   .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .specialist-workflows { grid-template-columns: 1fr; }
   .workspace-header {
     height: auto;
     min-height: 55px;
@@ -579,6 +595,7 @@ article:focus-visible {
 }
 @media (max-width: 600px) {
   .journey-map { padding: 14px; }
+  .specialist-workflows { padding: 14px; }
   .journey-heading { align-items: flex-start; }
   .journey-heading > .muted { display: none; }
   .journey-steps { grid-template-columns: 1fr; }

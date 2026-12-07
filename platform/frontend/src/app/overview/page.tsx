@@ -69,6 +69,27 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      <section className="specialist-workflows" aria-labelledby="specialist-workflows-heading">
+        <div>
+          <div className="eyebrow">Focused workflows</div>
+          <h2 id="specialist-workflows-heading">Review evidence and recover experiments</h2>
+          <p className="muted">These routes handle evidence intake and durable experiment recovery alongside the main research-to-action path.</p>
+        </div>
+        <div className="journey-steps specialist-workflow-steps">
+          <Link className="journey-step" href="/evidence">
+            <span className="journey-number">EVIDENCE · INTAKE</span>
+            <strong>Review hardware evidence</strong>
+            <span>Verify uploaded bundles, record an independent review, and propose a private Watchlist candidate.</span>
+            <span className="journey-link">Open evidence review →</span>
+          </Link>
+          <Link className="journey-step" href="/labs">
+            <span className="journey-number">EXPERIMENTS · RECOVERY</span>
+            <strong>Run and recover experiments</strong>
+            <span>Inspect run history, handle queue backpressure, compare retries, and record an operator disposition.</span>
+            <span className="journey-link">Open phase labs →</span>
+          </Link>
+        </div>
+      </section>
       <div className="kpis">
         {(
           ["repos", "themes", "papers", "claims", "labs", "watchlist"] as const
