@@ -10,6 +10,8 @@ Select **Open published** to load the latest measured comparison into the local 
 
 Run the worked example with single-source routing, then repeat with the all-cases stress test. Each run freezes the tested outputs, source notes, criteria, routing scope and reviewer rate. Inspect a case to compare both outputs against its source. Flag unsupported outputs even when their wording passes the automatic check. Before approving a scoped pilot, the reviewer must inspect every pair and record a rationale and a reopening condition. Signed reviews can be revisited in Decision history.
 
+For blinded timing, open **Blinded review** from the navigation. Enter a reviewer name and either start a new published Cascade v4 session or enter an existing comparison ID. The comparison ID stays in the URL and the session ID stays in that browser so the reviewer can resume after a reload. Start, pause, and resume the verification, correction, or escalation timer as work changes; each saved judgment advances the progress indicator. The receipt reveals system assignments only after all judgments are recorded, and omits temporary per-item submission tokens.
+
 For a deployment review, select **Team traces**, download the example format and paste a paired JSON dataset containing the team’s measured outputs. Each case supplies its source note, expected citation, required qualifiers and one output for each model. Charges include all attempts, and review time is in minutes. Cost per accepted brief includes spend on rejected outputs. The example uses authored traces and illustrative costs. Its signed result is a rehearsal. Recording a pilot leaves rollout to the accountable team.
 
 The catalog counts and flywheel remain accessible from **Overview** at `/overview`.

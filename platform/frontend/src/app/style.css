@@ -484,6 +484,18 @@ summary {
   border-radius: 12px;
   background: linear-gradient(115deg, #17232c, #121a25 70%);
 }
+.blind-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.blind-progress progress {
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+  accent-color: var(--teal);
+}
 .journey-heading { align-items: end; margin-bottom: 15px; }
 .journey-heading h2 { margin: 3px 0 0; }
 .journey-steps {

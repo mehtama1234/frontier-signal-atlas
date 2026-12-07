@@ -191,7 +191,9 @@ def _receipt(db, sid, reviewer: str | None = None, *, require_authenticated_acto
     for assignment,answer in zip(s.items,s.answers,strict=True):
         row = rows[assignment["index"]]
         expected = row["span_key"]["sufficient_line"]
-        items.append({**answer, "case": row["id"], "policy": assignment["policy"],
+        # Submission tokens only fence in-flight writes; they are not part of the audit.
+        judgment = {key: value for key, value in answer.items() if key != "item"}
+        items.append({**judgment, "case": row["id"], "policy": assignment["policy"],
                       "accepted_answerable": bool(expected and answer["resolution"] != "unresolved"
                                                   and answer["final_selection"] == expected)})
     return dict(run_id=s.run_id, reviewer=s.reviewer, session_id=s.id, tenant_id=s.tenant_id,
