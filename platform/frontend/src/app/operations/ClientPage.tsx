@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useData, request, words } from "../../lib/api";
 
@@ -259,6 +259,15 @@ export default function Operations() {
   const [auditPacketRationale, setAuditPacketRationale] = useState("");
   const [auditPacketDispositionSelection, setAuditPacketDispositionSelection] = useState<Record<string, string>>({});
   const [kpiLabPacketSelection, setKpiLabPacketSelection] = useState<Record<string, string>>({});
+  const [leaseTickSeconds, setLeaseTickSeconds] = useState(0);
+  useEffect(() => {
+    setLeaseTickSeconds(0);
+    if (!data?.lab_worker.queue.active_slots.length) return;
+    const timer = window.setInterval(() => {
+      setLeaseTickSeconds((seconds) => seconds + 1);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [data]);
   const jobs = data?.agent_jobs;
   const publication = data?.publication;
   const evidence = data?.evidence;
@@ -479,12 +488,61 @@ export default function Operations() {
                 {queueControlError ? <span className="error" role="alert">{queueControlError}</span> : null}
               </div>
             ) : null}
+            {(() => {
+              const slotLimit = Math.max(1, data.lab_worker.queue.execution_limit || data.lab_worker.concurrency_limit || 1);
+              const runningCount = data.lab_worker.queue.running;
+              const queuedCount = data.lab_worker.queue.queued;
+              const utilPct = Math.min(100, Math.round((runningCount / slotLimit) * 100));
+              const queuePct = Math.min(100, Math.round((queuedCount / Math.max(slotLimit, runningCount + queuedCount, 1)) * 100));
+              return (
+                <div className="card" style={{ margin: "0.7rem 0", padding: "0.75rem" }} aria-label="Queue depth and worker utilization">
+                  <div className="row" style={{ justifyContent: "space-between", marginBottom: "0.35rem" }}>
+                    <small>Queue-depth &amp; slot meter</small>
+                    <small className="muted">
+                      Running {runningCount}/{slotLimit} ({utilPct}%) · Queued {queuedCount} · {data.lab_worker.queue.drain_mode}
+                    </small>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-label="Active lab worker slot utilization"
+                    aria-valuenow={runningCount}
+                    aria-valuemin={0}
+                    aria-valuemax={slotLimit}
+                    style={{ height: 8, background: "#1b2631", borderRadius: 999, overflow: "hidden", display: "flex" }}
+                  >
+                    <div style={{ width: `${utilPct}%`, background: utilPct >= 90 ? "#efc98d" : "#78e4c1", transition: "width 0.3s ease" }} />
+                    {queuedCount > 0 && (
+                      <div style={{ width: `${Math.min(100 - utilPct, queuePct)}%`, background: "#7ca8d6", opacity: 0.75 }} />
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
             {data.lab_worker.queue.active_slots.length > 0 ? (
-              <ul aria-label="Active lab slots">{data.lab_worker.queue.active_slots.map((slot) => (
-                <li key={slot.execution_id}>
-                  Slot · <Link href="/labs">{slot.lab_id}</Link> · attempt {slot.attempt} · lease {slot.lease_seconds_remaining}s remaining
-                </li>
-              ))}</ul>
+              <ul aria-label="Active lab slots" style={{ listStyle: "none", paddingLeft: 0 }}>{data.lab_worker.queue.active_slots.map((slot) => {
+                const initialRemaining = Math.max(1, Math.round(slot.lease_seconds_remaining));
+                const remaining = Math.max(0, Math.round(slot.lease_seconds_remaining - leaseTickSeconds));
+                const pct = Math.max(0, Math.min(100, Math.round((remaining / initialRemaining) * 100)));
+                const barColor = remaining <= 15 ? "#fb9892" : remaining <= 30 ? "#efc98d" : "#78e4c1";
+                return (
+                  <li key={slot.execution_id} style={{ marginBottom: "0.55rem" }}>
+                    <div className="row" style={{ justifyContent: "space-between", marginBottom: "0.2rem" }}>
+                      <span>Slot · <Link href="/labs">{slot.lab_id}</Link> · attempt {slot.attempt}</span>
+                      <span className="muted">lease {remaining}s remaining</span>
+                    </div>
+                    <div
+                      role="progressbar"
+                      aria-label={`Lease remaining for ${slot.lab_id}`}
+                      aria-valuenow={remaining}
+                      aria-valuemin={0}
+                      aria-valuemax={initialRemaining}
+                      style={{ height: 6, background: "#1b2631", borderRadius: 999, overflow: "hidden" }}
+                    >
+                      <div style={{ width: `${pct}%`, height: "100%", background: barColor, transition: "width 0.4s linear" }} />
+                    </div>
+                  </li>
+                );
+              })}</ul>
             ) : null}
             {data.lab_worker.queue.recovery_items.length > 0 ? (
               <section aria-label="Lab RPC recovery decisions">
@@ -759,7 +817,73 @@ export default function Operations() {
                 {localKpi.data.outcomes.length === 0 && <p className="muted">No local KPI outcomes yet.</p>}
                 {localKpi.data.outcomes.map((outcome) => (
                   <article className="card" id={`outcome-${outcome.id}`} key={outcome.id} style={{ marginTop: ".7rem" }}>
-                    <strong>{outcome.state.replaceAll("_", " ")} · {outcome.value.toFixed(3)} {outcome.unit}</strong>
+                    <div className="row" style={{ justifyContent: "space-between", alignItems: "center" }}>
+                      <strong>{outcome.state.replaceAll("_", " ")} · {outcome.value.toFixed(3)} {outcome.unit}</strong>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          window.dispatchEvent(
+                            new CustomEvent("signal-desk:inspect-lineage", {
+                              detail: {
+                                title: `KPI Outcome · ${outcome.state.replaceAll("_", " ")} (${outcome.value.toFixed(3)} ${outcome.unit})`,
+                                evidenceClass: outcome.follow_up_resolution?.evidence_class ?? "local_measurement_only",
+                                sha256: outcome.outcome_sha256,
+                                payload: outcome,
+                                chain: [
+                                  {
+                                    stage: "Benchmark",
+                                    label: outcome.benchmark_ref,
+                                    href: `#benchmark-${outcome.benchmark_ref}`,
+                                  },
+                                  {
+                                    stage: "KPI Outcome",
+                                    label: `${outcome.id} (${outcome.value.toFixed(3)} ${outcome.unit})`,
+                                    href: `#outcome-${outcome.id}`,
+                                    status: `${outcome.state.replaceAll("_", " ")} · ${outcome.review_status}`,
+                                    sha256: outcome.outcome_sha256,
+                                  },
+                                  ...(outcome.follow_up_resolution
+                                    ? [{
+                                        stage: "Proposal",
+                                        label: outcome.follow_up_resolution.preceding_proposal_ref,
+                                        href: `#proposal-${outcome.follow_up_resolution.preceding_proposal_ref}`,
+                                        sha256: outcome.follow_up_resolution.preceding_proposal_sha256,
+                                      }]
+                                    : []),
+                                  ...(outcome.source_agentos_run
+                                    ? [{
+                                        stage: "AgentOS Run",
+                                        label: `${outcome.source_agentos_run.id} (${outcome.source_agentos_run.event_count} events)`,
+                                        href: `/agents?run=${encodeURIComponent(outcome.source_agentos_run.id)}`,
+                                        status: outcome.source_agentos_run.status,
+                                        sha256: outcome.source_agentos_run.latest_event_sha256 ?? undefined,
+                                      }]
+                                    : []),
+                                  ...(outcome.follow_up_resolution_agentos_run
+                                    ? [{
+                                        stage: "Repeat AgentOS Run",
+                                        label: `${outcome.follow_up_resolution_agentos_run.id} (${outcome.follow_up_resolution_agentos_run.event_count} events)`,
+                                        href: `/agents?run=${encodeURIComponent(outcome.follow_up_resolution_agentos_run.id)}`,
+                                        status: outcome.follow_up_resolution_agentos_run.status,
+                                        sha256: outcome.follow_up_resolution_agentos_run.latest_event_sha256 ?? undefined,
+                                      }]
+                                    : []),
+                                  {
+                                    stage: "Resolution",
+                                    label: outcome.follow_up_resolution
+                                      ? `${outcome.follow_up_resolution.resolution.replaceAll("_", " ")} · ${outcome.follow_up_resolution.review_decision.replaceAll("_", " ")} by ${outcome.follow_up_resolution.reviewer_id}`
+                                      : `Follow-up state: ${outcome.follow_up_state}`,
+                                    status: outcome.follow_up_resolution?.resolution ?? outcome.follow_up_state,
+                                  },
+                                ],
+                              },
+                            })
+                          );
+                        }}
+                      >
+                        Inspect lineage
+                      </button>
+                    </div>
                     <p>Review · {outcome.review_status} · follow-up · {outcome.follow_up_state}</p>
                     {outcome.follow_up_resolution && (
                       <details>
@@ -838,7 +962,64 @@ export default function Operations() {
                 {localKpi.data.follow_up_proposals.length === 0 && <p className="muted">No accepted breach has created a follow-up proposal.</p>}
                 {localKpi.data.follow_up_proposals.map((proposal) => (
                   <article className="card" id={`proposal-${proposal.id}`} key={proposal.id} style={{ marginTop: ".7rem" }}>
-                    <strong>{proposal.review ? proposal.review.decision.replaceAll("_", " ") : "Awaiting review · local planner breach follow-up"}</strong>
+                    <div className="row" style={{ justifyContent: "space-between", alignItems: "center" }}>
+                      <strong>{proposal.review ? proposal.review.decision.replaceAll("_", " ") : "Awaiting review · local planner breach follow-up"}</strong>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          window.dispatchEvent(
+                            new CustomEvent("signal-desk:inspect-lineage", {
+                              detail: {
+                                title: `Follow-up Proposal · ${proposal.id}`,
+                                evidenceClass: "local_measurement_only",
+                                sha256: proposal.sha256,
+                                payload: proposal,
+                                chain: [
+                                  {
+                                    stage: "Benchmark",
+                                    label: proposal.measurement
+                                      ? `${proposal.measurement.measured_median_ms} ms vs ${proposal.measurement.baseline_median_ms} ms baseline`
+                                      : proposal.replan_benchmark?.id ?? "Pinned local benchmark",
+                                  },
+                                  {
+                                    stage: "KPI Outcome",
+                                    label: proposal.outcome_ref,
+                                    href: `#outcome-${proposal.outcome_ref}`,
+                                    sha256: proposal.outcome_sha256,
+                                  },
+                                  {
+                                    stage: "Proposal",
+                                    label: proposal.id,
+                                    href: `#proposal-${proposal.id}`,
+                                    status: proposal.review ? proposal.review.decision : "awaiting review",
+                                    sha256: proposal.sha256,
+                                  },
+                                  ...(proposal.agentos_run
+                                    ? [{
+                                        stage: "AgentOS Run",
+                                        label: `${proposal.agentos_run.id} (gate ${proposal.agentos_run.human_gate_status ?? "pending"})`,
+                                        href: `/agents?run=${encodeURIComponent(proposal.agentos_run.id)}`,
+                                        status: proposal.agentos_run.status,
+                                      }]
+                                    : []),
+                                  {
+                                    stage: "Resolution",
+                                    label: proposal.replan_decision
+                                      ? `Replan ${proposal.replan_decision.decision.replaceAll("_", " ")} (${proposal.replan_decision.comparison})`
+                                      : proposal.review
+                                        ? `Reviewed: ${proposal.review.decision.replaceAll("_", " ")}`
+                                        : "Awaiting independent review / resolution",
+                                    status: proposal.state,
+                                  },
+                                ],
+                              },
+                            })
+                          );
+                        }}
+                      >
+                        Inspect lineage
+                      </button>
+                    </div>
                     <p>{proposal.objective}</p>
                     {proposal.reopening && <p>Reopened KPI outcome · prior resolution <Link href={`#outcome-${proposal.reopening.resolved_outcome_ref}`}>Inspect prior resolved outcome</Link> · later breach <Link href={`#outcome-${proposal.reopening.trigger_outcome_ref}`}>Inspect later breach outcome</Link> · reviewed by {proposal.reopening.reviewer_id}</p>}
                     <p className="muted">Source KPI outcome <Link href={`#outcome-${proposal.outcome_ref}`}>Inspect originating outcome</Link> · proposal {proposal.sha256.slice(0, 16)}… · authored by {proposal.authored_by}</p>

@@ -223,6 +223,139 @@ function KLPlot({ d }: { d: Curve }) {
     </>
   );
 }
+function paretoKey(c: PlanCandidate) {
+  return `${c.precision}-${c.kv_compression}-${c.disaggregate}-${c.draft_model}`;
+}
+function ParetoScatterPlot({
+  frontier,
+  selected,
+  onSelect,
+}: {
+  frontier: PlanCandidate[];
+  selected: PlanCandidate | null;
+  onSelect: (candidate: PlanCandidate) => void;
+}) {
+  if (frontier.length === 0) {
+    return <p className="muted">No Pareto candidates available for this configuration.</p>;
+  }
+  const minMs = Math.min(...frontier.map((c) => c.total_ms));
+  const maxMs = Math.max(...frontier.map((c) => c.total_ms));
+  const spanMs = maxMs - minMs || Math.max(1, minMs * 0.1);
+  const minTok = Math.min(...frontier.map((c) => c.tokens_per_sec));
+  const maxTok = Math.max(...frontier.map((c) => c.tokens_per_sec));
+  const spanTok = maxTok - minTok || Math.max(1, minTok * 0.1);
+  const minKv = Math.min(...frontier.map((c) => c.kv_gb_per_step));
+  const maxKv = Math.max(...frontier.map((c) => c.kv_gb_per_step));
+  const spanKv = maxKv - minKv || 1;
+  const x = (ms: number) => 56 + ((ms - minMs) / spanMs) * 434;
+  const y = (tok: number) => 172 - ((tok - minTok) / spanTok) * 140;
+  const r = (kvGb: number) => 5 + ((kvGb - minKv) / spanKv) * 8;
+  const sorted = [...frontier].sort((a, b) => a.total_ms - b.total_ms);
+  const passCount = frontier.filter((c) => c.sla_met).length;
+  const failCount = frontier.length - passCount;
+  const selectedKey = selected ? paretoKey(selected) : null;
+  return (
+    <svg
+      className="chart"
+      viewBox="0 0 530 220"
+      role="img"
+      aria-label={`Pareto frontier scatter plot of ${frontier.length} simulated serving candidates: ${passCount} SLA pass and ${failCount} SLA fail. X-axis total latency in milliseconds from ${minMs.toFixed(1)} to ${maxMs.toFixed(1)} ms; Y-axis throughput from ${minTok.toFixed(1)} to ${maxTok.toFixed(1)} tokens per second; circle radius scaled by KV GB per step.${selected ? ` Selected candidate: ${selected.precision.toUpperCase()} ${selected.kv_compression.toUpperCase()} ${selected.disaggregate ? "disaggregated" : "colocated"} draft ${selected.draft_model}.` : ""}`}
+      style={{ marginTop: 6 }}
+    >
+      <g stroke="#334252">
+        {[0.2, 0.5, 0.8].map((frac) => (
+          <path key={`h-${frac}`} d={`M52 ${172 - frac * 140} H500`} />
+        ))}
+        {[0.25, 0.5, 0.75].map((frac) => (
+          <path key={`v-${frac}`} d={`M${56 + frac * 434} 22 V176`} />
+        ))}
+      </g>
+      {sorted.length > 1 && (
+        <polyline
+          fill="none"
+          stroke="#5f7388"
+          strokeDasharray="4 3"
+          strokeWidth="1.5"
+          points={sorted.map((c) => `${x(c.total_ms)},${y(c.tokens_per_sec)}`).join(" ")}
+        />
+      )}
+      {frontier.map((c, idx) => {
+        const cx = x(c.total_ms);
+        const cy = y(c.tokens_per_sec);
+        const radius = r(c.kv_gb_per_step);
+        const isSel = selectedKey === paretoKey(c);
+        const fill = c.sla_met ? "#78e4c1" : "#fb9892";
+        return (
+          <g
+            key={`${paretoKey(c)}-${idx}`}
+            role="button"
+            tabIndex={0}
+            aria-pressed={isSel}
+            aria-label={`Select ${c.precision.toUpperCase()} ${c.kv_compression.toUpperCase()} ${c.disaggregate ? "disaggregated" : "colocated"} draft ${c.draft_model}: ${c.total_ms.toFixed(1)} ms, ${c.tokens_per_sec.toFixed(1)} tok/s, ${c.kv_gb_per_step.toFixed(2)} GB/step, ${c.sla_met ? "SLA PASS" : "SLA FAIL"}`}
+            style={{ cursor: "pointer" }}
+            onClick={() => onSelect(c)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelect(c);
+              }
+            }}
+          >
+            {isSel && (
+              <circle
+                cx={cx}
+                cy={cy}
+                r={radius + 4}
+                fill="none"
+                stroke="#efc98d"
+                strokeWidth="2"
+              />
+            )}
+            <circle
+              cx={cx}
+              cy={cy}
+              r={radius}
+              fill={fill}
+              fillOpacity={isSel ? 1 : 0.78}
+              stroke={isSel ? "#ffffff" : "#0f1720"}
+              strokeWidth={isSel ? 2 : 1.2}
+            />
+          </g>
+        );
+      })}
+      <g fill="#aebfcb" fontSize="10">
+        <text x="6" y="16">
+          Tok/s
+        </text>
+        <text x="6" y="34">
+          {maxTok.toFixed(0)}
+        </text>
+        <text x="6" y="174">
+          {minTok.toFixed(0)}
+        </text>
+        <text x="52" y="194">
+          {minMs.toFixed(0)} ms
+        </text>
+        <text x="210" y="212">
+          Total latency (ms) · size = KV GB/step
+        </text>
+        <text x="462" y="194">
+          {maxMs.toFixed(0)} ms
+        </text>
+      </g>
+      <g fontSize="10" fill="#aebfcb">
+        <circle cx="355" cy="12" r="4" fill="#78e4c1" />
+        <text x="363" y="16">
+          SLA PASS
+        </text>
+        <circle cx="425" cy="12" r="4" fill="#fb9892" />
+        <text x="433" y="16">
+          SLA FAIL
+        </text>
+      </g>
+    </svg>
+  );
+}
 export default function Fabric() {
   const [batch, A] = useState(8),
     [seq, S] = useState(2048),
@@ -242,6 +375,7 @@ export default function Fabric() {
     [ttftSlaMs, setTtftSlaMs] = useState(3000),
     [tpotSlaMs, setTpotSlaMs] = useState(50),
     [rlRolloutFraction, setRlRolloutFraction] = useState(0.25),
+    [selectedPareto, setSelectedPareto] = useState<PlanCandidate | null>(null),
     [copiedBudget, setCopiedBudget] = useState(false),
     [copyError, setCopyError] = useState("");
   const roof = useData<Roof>("/fabric/roofline/simulate", {
@@ -619,83 +753,166 @@ export default function Fabric() {
           </div>
           <div style={{ flex: 1.6 }}>
             <small>Pareto frontier (total ms vs tokens/sec vs KV GB/step)</small>
-            {cp && (
-              <div style={{ overflowX: "auto", marginTop: 6 }}>
-                <table
-                  style={{
-                    width: "100%",
-                    borderCollapse: "collapse",
-                    fontSize: "0.85rem",
-                  }}
-                >
-                  <thead>
-                    <tr style={{ textAlign: "left", borderBottom: "1px solid #334252" }}>
-                      <th style={{ padding: "6px 8px" }}>Prec</th>
-                      <th style={{ padding: "6px 8px" }}>KV</th>
-                      <th style={{ padding: "6px 8px" }}>Disagg</th>
-                      <th style={{ padding: "6px 8px" }}>Draft</th>
-                      <th style={{ padding: "6px 8px" }}>Total ms</th>
-                      <th style={{ padding: "6px 8px" }}>Tok/s</th>
-                      <th style={{ padding: "6px 8px" }}>KV GB</th>
-                      <th style={{ padding: "6px 8px" }}>SLA</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {cp.pareto_frontier.map((row, idx) => (
-                      <tr
-                        key={`${row.precision}-${row.kv_compression}-${row.disaggregate}-${row.draft_model}-${idx}`}
-                        style={{ borderBottom: "1px solid #24303c" }}
-                      >
-                        <td style={{ padding: "6px 8px" }}>
-                          {row.precision.toUpperCase()}
-                        </td>
-                        <td style={{ padding: "6px 8px" }}>
-                          {row.kv_compression.toUpperCase()}
-                        </td>
-                        <td style={{ padding: "6px 8px" }}>
-                          {row.disaggregate ? "Yes" : "No"}
-                        </td>
-                        <td style={{ padding: "6px 8px" }}>{row.draft_model}</td>
-                        <td style={{ padding: "6px 8px" }}>
-                          {row.total_ms.toFixed(1)}
-                        </td>
-                        <td style={{ padding: "6px 8px" }}>
-                          {row.tokens_per_sec.toFixed(1)}
-                        </td>
-                        <td style={{ padding: "6px 8px" }}>
-                          {row.kv_gb_per_step.toFixed(2)}
-                        </td>
-                        <td style={{ padding: "6px 8px" }}>
-                          {row.sla_met ? "PASS" : "FAIL"}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            {cp && (
-              <div style={{ marginTop: 14 }}>
-                <div className="row">
-                  <small>Simulated RL rollout planning context (not an execution budget)</small>
-                  <div className="row" style={{ gap: 8 }}>
-                    <button
-                      aria-label="Copy planning context"
-                      onClick={() => void copyPlanningContext()}
+            {cp && (() => {
+              const activePareto = selectedPareto
+                ? cp.pareto_frontier.find((row) => paretoKey(row) === paretoKey(selectedPareto)) ?? null
+                : null;
+              const togglePareto = (candidate: PlanCandidate) => {
+                setSelectedPareto((current) =>
+                  current && paretoKey(current) === paretoKey(candidate) ? null : candidate
+                );
+              };
+              const linkPrec = activePareto ? activePareto.precision : prec;
+              const linkKv = activePareto ? activePareto.kv_compression : kv;
+              const linkDis = activePareto ? activePareto.disaggregate : dis;
+              const linkEagle = activePareto ? activePareto.draft_model !== "none" : eagle;
+              return (
+                <>
+                  <ParetoScatterPlot
+                    frontier={cp.pareto_frontier}
+                    selected={activePareto}
+                    onSelect={togglePareto}
+                  />
+                  {activePareto && (
+                    <div className="row" style={{ marginTop: 6, gap: 8, alignItems: "center" }}>
+                      <small style={{ color: "#efc98d" }}>
+                        Selected Pareto policy: {activePareto.precision.toUpperCase()} · {activePareto.kv_compression.toUpperCase()} · {activePareto.disaggregate ? "DistServe" : "Colocated"} · draft {activePareto.draft_model} ({activePareto.sla_met ? "SLA PASS" : "SLA FAIL"})
+                      </small>
+                      <button type="button" onClick={() => setSelectedPareto(null)}>
+                        Clear selection
+                      </button>
+                    </div>
+                  )}
+                  <div style={{ overflowX: "auto", marginTop: 6 }}>
+                    <table
+                      style={{
+                        width: "100%",
+                        borderCollapse: "collapse",
+                        fontSize: "0.85rem",
+                      }}
                     >
-                      {copiedBudget ? "Copied JSON" : "Copy planning context"}
-                    </button>
-                    <Link
-                      className="action"
-                      href={`/agents?blueprint=roofline-plan-review&batch_size=${batch}&seq_len=${seq}&kv=${encodeURIComponent(kv)}&precision=${encodeURIComponent(prec)}&disaggregate=${dis}&eagle3=${eagle}&output_tokens=${outputTokens}&ttft_sla_ms=${ttftSlaMs}&tpot_sla_ms=${tpotSlaMs}&rl_rollout_fraction=${rlRolloutFraction}&reward_noise=${noise}`}
-                    >
-                      Review plan in AgentOS →
-                    </Link>
+                      <thead>
+                        <tr style={{ textAlign: "left", borderBottom: "1px solid #334252" }}>
+                          <th style={{ padding: "6px 8px" }}>Prec</th>
+                          <th style={{ padding: "6px 8px" }}>KV</th>
+                          <th style={{ padding: "6px 8px" }}>Disagg</th>
+                          <th style={{ padding: "6px 8px" }}>Draft</th>
+                          <th style={{ padding: "6px 8px" }}>Total ms</th>
+                          <th style={{ padding: "6px 8px" }}>Tok/s</th>
+                          <th style={{ padding: "6px 8px" }}>KV GB</th>
+                          <th style={{ padding: "6px 8px" }}>SLA</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {cp.pareto_frontier.map((row, idx) => {
+                          const isSel = activePareto ? paretoKey(activePareto) === paretoKey(row) : false;
+                          return (
+                            <tr
+                              key={`${paretoKey(row)}-${idx}`}
+                              onClick={() => togglePareto(row)}
+                              style={{
+                                borderBottom: "1px solid #24303c",
+                                background: isSel ? "rgba(239, 201, 141, 0.14)" : undefined,
+                                cursor: "pointer",
+                              }}
+                            >
+                              <td style={{ padding: "6px 8px" }}>
+                                {row.precision.toUpperCase()}
+                              </td>
+                              <td style={{ padding: "6px 8px" }}>
+                                {row.kv_compression.toUpperCase()}
+                              </td>
+                              <td style={{ padding: "6px 8px" }}>
+                                {row.disaggregate ? "Yes" : "No"}
+                              </td>
+                              <td style={{ padding: "6px 8px" }}>{row.draft_model}</td>
+                              <td style={{ padding: "6px 8px" }}>
+                                {row.total_ms.toFixed(1)}
+                              </td>
+                              <td style={{ padding: "6px 8px" }}>
+                                {row.tokens_per_sec.toFixed(1)}
+                              </td>
+                              <td style={{ padding: "6px 8px" }}>
+                                {row.kv_gb_per_step.toFixed(2)}
+                              </td>
+                              <td style={{ padding: "6px 8px" }}>
+                                {row.sla_met ? "PASS" : "FAIL"}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
                   </div>
-                </div>
-                <p className="muted" role="status" aria-live="polite">
-                  {copiedBudget ? "Planning context copied to clipboard." : copyError}
-                </p>
+                  <div style={{ marginTop: 14 }}>
+                    <div className="row">
+                      <small>Simulated RL rollout planning context (not an execution budget)</small>
+                      <div className="row" style={{ gap: 8 }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const target = activePareto ?? cp.recommended;
+                            window.dispatchEvent(
+                              new CustomEvent("signal-desk:inspect-lineage", {
+                                detail: {
+                                  title: `Simulated Fabric Plan (${target.precision.toUpperCase()} · ${target.kv_compression.toUpperCase()})`,
+                                  evidenceClass: "simulated_planning_only",
+                                  payload: cp.agent_os_planning_context,
+                                  chain: [
+                                    {
+                                      stage: "Workload & SLA Inputs",
+                                      label: `Batch ${batch}, seq ${seq}, output ${outputTokens}, TTFT ≤ ${ttftSlaMs} ms, TPOT ≤ ${tpotSlaMs} ms`,
+                                    },
+                                    {
+                                      stage: "Roofline & Speculative Model",
+                                      label: `Precision ${target.precision.toUpperCase()}, KV ${target.kv_compression.toUpperCase()}, ${target.disaggregate ? "DistServe disaggregated" : "Colocated"}, draft ${target.draft_model}`,
+                                    },
+                                    {
+                                      stage: "KL Guardrail",
+                                      label: `KL safe max d = ${cp.kl_safe_max_d.toFixed(2)}, RL rollout fraction = ${rlRolloutFraction}`,
+                                    },
+                                    {
+                                      stage: "Pareto Candidate",
+                                      label: `${target.total_ms.toFixed(1)} ms total, ${target.tokens_per_sec.toFixed(1)} tok/s, ${target.kv_gb_per_step.toFixed(2)} GB/step`,
+                                      status: target.sla_met ? "SLA PASS" : "SLA FAIL",
+                                    },
+                                    {
+                                      stage: "AgentOS Planning Handoff",
+                                      label: `blueprint=roofline-plan-review (precision=${linkPrec}, kv=${linkKv}, disaggregate=${linkDis}, eagle3=${linkEagle})`,
+                                      href: `/agents?blueprint=roofline-plan-review&batch_size=${batch}&seq_len=${seq}&kv=${encodeURIComponent(linkKv)}&precision=${encodeURIComponent(linkPrec)}&disaggregate=${linkDis}&eagle3=${linkEagle}&output_tokens=${outputTokens}&ttft_sla_ms=${ttftSlaMs}&tpot_sla_ms=${tpotSlaMs}&rl_rollout_fraction=${rlRolloutFraction}&reward_noise=${noise}`,
+                                      status: "non-enforceable",
+                                    },
+                                  ],
+                                },
+                              })
+                            );
+                          }}
+                        >
+                          Inspect lineage
+                        </button>
+                        <button
+                          aria-label="Copy planning context"
+                          onClick={() => void copyPlanningContext()}
+                        >
+                          {copiedBudget ? "Copied JSON" : "Copy planning context"}
+                        </button>
+                        <Link
+                          className="action"
+                          href={`/agents?blueprint=roofline-plan-review&batch_size=${batch}&seq_len=${seq}&kv=${encodeURIComponent(linkKv)}&precision=${encodeURIComponent(linkPrec)}&disaggregate=${linkDis}&eagle3=${linkEagle}&output_tokens=${outputTokens}&ttft_sla_ms=${ttftSlaMs}&tpot_sla_ms=${tpotSlaMs}&rl_rollout_fraction=${rlRolloutFraction}&reward_noise=${noise}`}
+                        >
+                          Review plan in AgentOS →
+                        </Link>
+                      </div>
+                    </div>
+                    <p className="muted" role="status" aria-live="polite">
+                      {copiedBudget ? "Planning context copied to clipboard." : copyError}
+                    </p>
+                  </div>
+                </>
+              );
+            })()}
+            {cp && (
+              <div style={{ marginTop: 6 }}>
                 <pre
                   style={{
                     marginTop: 6,

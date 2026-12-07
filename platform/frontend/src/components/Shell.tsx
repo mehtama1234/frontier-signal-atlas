@@ -13,9 +13,12 @@ import {
   Gauge,
   HardDrive,
   Eye,
+  Search,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { clearReviewerToken, request, setReviewerToken, useData } from "../lib/api";
+import CommandPalette from "./CommandPalette";
+import LineageDrawer from "./LineageDrawer";
 type NavItem = readonly [string, string, LucideIcon];
 const navGroups: { label: string; items: NavItem[] }[] = [
   { label: "START", items: [["/overview", "Overview", Orbit], ["/", "Decision desk", PanelsTopLeft]] },
@@ -61,8 +64,21 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </aside>
       <main>
         <header className="workspace-header">
-          Workspace <span>/</span> {navItems.find(([url]) => url === path)?.[1] ?? "Workspace"}
-          <form
+          <div className="workspace-crumb">
+            Workspace <span>/</span> {navItems.find(([url]) => url === path)?.[1] ?? "Workspace"}
+          </div>
+          <div className="workspace-header-actions">
+            <button
+              type="button"
+              className="cmdk-trigger"
+              onClick={() => window.dispatchEvent(new CustomEvent("signal-desk:open-command-palette"))}
+              aria-label="Open command palette"
+            >
+              <Search size={14} />
+              <span>Search</span>
+              <kbd>⌘K</kbd>
+            </button>
+            <form
             className="reviewer-auth"
             onSubmit={async (event) => {
               event.preventDefault();
@@ -141,10 +157,13 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               </>
             )}
           </form>
+          </div>
         </header>
         {authError && <div className="reviewer-auth-error" role="alert">Reviewer access: {authError}</div>}
         <article id="workspace-content" tabIndex={-1}>{children}</article>
       </main>
+      <CommandPalette />
+      <LineageDrawer />
     </div>
   );
 }
