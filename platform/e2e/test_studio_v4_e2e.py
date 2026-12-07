@@ -2003,7 +2003,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.route("**/api/v1/operations/labs/audit-packets**", handle_audit_packet)
     page.route("**/api/v1/operations/summary*", inject_recovery_queue)
     page.goto(f"{FRONTEND_URL}/operations", wait_until="domcontentloaded")
-    page.get_by_role("heading", name="Operations", exact=True).wait_for()
+    page.get_by_role("heading", name="Operations", exact=True, level=1).wait_for()
     page.get_by_text("tenant_scoped_operational_snapshot", exact=True).wait_for()
     page.get_by_role("heading", name="AgentOS work queue").wait_for()
     jump_nav = page.get_by_role("navigation", name="Operations sections")
@@ -2384,7 +2384,7 @@ def test_responsive_navigation(
     with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as failed_operations:
         page.get_by_role("link", name="Open Operations").click()
     assert failed_operations.value.status == 503
-    page.get_by_role("heading", name="Operations", exact=True).wait_for()
+    page.get_by_role("heading", name="Operations", exact=True, level=1).wait_for()
     page.get_by_text("Operations access unavailable: Temporary operations outage", exact=True).wait_for()
     page.unroute("**/api/v1/operations/summary**", fail_first_operations_request)
     with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as retried_operations:
