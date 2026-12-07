@@ -113,7 +113,12 @@ function RooflinePlot({ r }: { r: Roof }) {
     y = (n: number) => 180 - 25 * (Math.log10(n) + 3);
   const v = r.arithmetic_intensity;
   return (
-    <svg className="chart" viewBox="0 0 530 220">
+    <svg
+      className="chart"
+      viewBox="0 0 530 220"
+      role="img"
+      aria-label={`Decode roofline, idealized model. Arithmetic intensity ${v.toFixed(3)} FLOP per byte, ridge point ${r.ridge_point.toFixed(2)}, regime ${r.regime}, TTFT ${r.ttft_ms.toFixed(2)} ms, TPOT ${r.tpot_ms.toFixed(2)} ms, throughput ${r.tokens_per_sec.toFixed(2)} tokens per second.`}
+    >
       <g stroke="#334252">
         {[0.001, 0.1, 10, 1000].map((v) => (
           <path key={v} d={`M47 ${y(v)} H505`} />
@@ -156,13 +161,21 @@ function RooflinePlot({ r }: { r: Roof }) {
   );
 }
 function KLPlot({ d }: { d: Curve }) {
+  const first = d.points[0],
+    last = d.points.at(-1)!;
   const max = d.points.at(-1)!.d,
     lo = Math.min(0, ...d.points.map((p) => p.gold)),
     hi = Math.max(1, max),
     x = (n: number) => 40 + (420 * n) / max,
     y = (n: number) => 160 - (140 * (n - lo)) / (hi - lo);
   return (
-    <svg className="chart" viewBox="0 0 490 194">
+    <>
+    <svg
+      className="chart"
+      viewBox="0 0 490 194"
+      role="img"
+      aria-label={`KL guard across ${d.points.length} points, status ${words(d.status)}. Gold utility changes from ${first.gold.toFixed(3)} to ${last.gold.toFixed(3)}; proxy reward changes from ${first.proxy.toFixed(3)} to ${last.proxy.toFixed(3)}. Peak distance ${d.peak_d.toFixed(2)}; stop threshold ${d.trigger_stop_d?.toFixed(2) ?? "not set"}.`}
+    >
       <path d={`M40 ${y(0)}H464`} stroke="#526176" />
       {(["gold", "proxy"] as const).map((k) => (
         <polyline
@@ -198,6 +211,15 @@ function KLPlot({ d }: { d: Curve }) {
         </text>
       </g>
     </svg>
+    <details className="scroll">
+      <summary>Inspect all KL guard values</summary>
+      <table>
+        <caption>KL guard curve values ({words(d.status)}); peak distance {d.peak_d.toFixed(2)}; stop threshold {d.trigger_stop_d?.toFixed(2) ?? "not set"}</caption>
+        <thead><tr><th scope="col">KL distance (√KL)</th><th scope="col">Gold utility</th><th scope="col">Proxy reward</th></tr></thead>
+        <tbody>{d.points.map((point) => <tr key={point.d}><th scope="row">{point.d.toFixed(3)}</th><td>{point.gold.toFixed(4)}</td><td>{point.proxy.toFixed(4)}</td></tr>)}</tbody>
+      </table>
+    </details>
+    </>
   );
 }
 export default function Fabric() {

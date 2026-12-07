@@ -768,6 +768,11 @@ def test_fabric(page: Page) -> None:
     page.goto(f"{FRONTEND_URL}/fabric", wait_until="networkidle")
     page.get_by_role("heading", name="Inference & rollout fabric").wait_for()
     page.get_by_role("heading", name="Speculative decoding (0.5B→7B vs 1.5B→7B)").wait_for()
+    page.get_by_role("img", name="Decode roofline, idealized model.").wait_for()
+    page.get_by_role("img", name="KL guard across").wait_for()
+    page.get_by_text("Inspect all KL guard values", exact=True).click()
+    kl_table = page.get_by_role("table", name="KL guard curve values")
+    assert kl_table.locator("tbody tr").count() >= 2, "KL curve data alternative is empty"
 
     # Trigger 1.5B->7B simulation and wait for backend response
     btn_15b = page.get_by_role("button", name="1.5B→7B")
@@ -896,6 +901,10 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
     page.route("**/api/v1/labs/runs*", return_history)
     page.goto(f"{FRONTEND_URL}/labs", wait_until="networkidle")
     page.get_by_role("heading", name="Repository labs").wait_for()
+    page.locator("svg[role='img'][aria-label*='phase sweep across']").wait_for()
+    page.get_by_text("Inspect all phase-sweep values", exact=True).click()
+    heatmap_table = page.get_by_role("table", name="values over")
+    assert heatmap_table.locator("tbody tr").count() == 11, "Phase-sweep data alternative should expose every row"
     with page.expect_response(
         lambda response: response.request.method == "POST" and "/api/v1/labs/" in response.url
     ) as busy_response:
