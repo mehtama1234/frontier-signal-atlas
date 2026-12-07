@@ -105,6 +105,19 @@ nav a.active {
   margin: auto 10px 0;
   font-size: 12px;
 }
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 9px 13px;
+  border: 1px solid var(--teal);
+  border-radius: 6px;
+  color: #08120f;
+  background: var(--teal);
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: translateY(0); }
 main {
   min-width: 0;
   flex: 1;
@@ -451,6 +464,36 @@ summary {
   color: var(--muted);
   padding: 20px 0;
 }
+.journey-map {
+  margin: 0 0 22px;
+  padding: 20px;
+  border: 1px solid #34434b;
+  border-radius: 12px;
+  background: linear-gradient(115deg, #17232c, #121a25 70%);
+}
+.journey-heading { align-items: end; margin-bottom: 15px; }
+.journey-heading h2 { margin: 3px 0 0; }
+.journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.journey-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 158px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #111923;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.journey-step:hover { border-color: var(--teal); transform: translateY(-2px); }
+.journey-number { color: #8ea4b2; font: 10px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .8px; }
+.journey-step strong { margin: 9px 0 4px; font-size: 14px; }
+.journey-step > span:not(.journey-number):not(.journey-link) { color: var(--muted); font-size: 12px; }
+.journey-link { margin-top: auto; padding-top: 12px; color: var(--teal); font-size: 12px; }
 .metric {
   font:
     600 23px/1.3 ui-monospace,
@@ -468,11 +511,20 @@ summary {
   margin: 15px 0;
 }
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+article:focus-visible {
   outline: 2px solid var(--teal);
   outline-offset: 3px;
 }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
 @media (max-width: 800px) {
+  .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   aside {
     width: 210px;
   }
@@ -490,6 +542,11 @@ button:focus-visible {
   }
 }
 @media (max-width: 600px) {
+  .journey-map { padding: 14px; }
+  .journey-heading { align-items: flex-start; }
+  .journey-heading > .muted { display: none; }
+  .journey-steps { grid-template-columns: 1fr; }
+  .journey-step { min-height: 130px; }
   .shell {
     display: block;
   }

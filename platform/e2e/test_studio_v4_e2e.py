@@ -1799,9 +1799,18 @@ def test_restored_run_tenant_isolation(page: Page, token_state: dict[str, str]) 
 
 
 def test_responsive_navigation(page: Page) -> None:
-    """Verify the task-grouped shell fits narrow screens and preserves route context."""
+    """Verify the shell, platform journey, and keyboard entry point across screen sizes."""
     page.goto(f"{FRONTEND_URL}/overview", wait_until="domcontentloaded")
     page.get_by_role("heading", name="Workspace overview").wait_for()
+    page.get_by_role("heading", name="Move evidence toward action").wait_for()
+    for name, href in (("Open AtlasOS", "/atlas"), ("Open FabricOS", "/fabric"),
+                       ("Open AgentOS", "/agents"), ("Open Operations", "/operations")):
+        assert page.get_by_role("link", name=name).get_attribute("href") == href
+    page.keyboard.press("Tab")
+    skip_link = page.get_by_role("link", name="Skip to workspace content")
+    assert skip_link.evaluate("el => el === document.activeElement"), "Keyboard skip link is not first"
+    page.keyboard.press("Enter")
+    assert page.locator("#workspace-content").evaluate("el => el === document.activeElement"), "Skip link did not focus workspace"
     for width in (360, 768, 1440):
         page.set_viewport_size({"width": width, "height": 900})
         active = page.locator("nav a[aria-current='page']")

@@ -33,6 +33,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const [authBusy, setAuthBusy] = useState(false);
   return (
     <div className="shell">
+      <a className="skip-link" href="#workspace-content">Skip to workspace content</a>
       <aside>
         <Link className="brand" href="/overview" aria-label="Signal-Desk home">
           <Orbit size={30} /> Signal-Desk <small>STUDIO</small>
@@ -49,7 +50,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             })}</div>
           </div>)}
         </nav>
-        <div className="health">
+        <div className="health" role="status" aria-live="polite">
           <Activity size={14} />{" "}
           {data ? "API connected" : error ? "API unavailable" : "Connecting"}
         </div>
@@ -110,8 +111,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             )}
           </form>
         </header>
-        {authError && <div className="reviewer-auth-error">Reviewer access: {authError}</div>}
-        <article>{children}</article>
+        {authError && <div className="reviewer-auth-error" role="alert">Reviewer access: {authError}</div>}
+        <article id="workspace-content" tabIndex={-1}>{children}</article>
       </main>
     </div>
   );
