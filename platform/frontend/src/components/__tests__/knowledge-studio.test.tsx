@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import knowledgeData from "../../data/studio-knowledge.json";
+import paperData from "../../data/paper-findings.json";
+
+describe("Signal-Desk Studio Knowledge Bundle & Paper Registry", () => {
+  it("bundles all 10 course repos with featured 3-layer MML packets", () => {
+    expect(knowledgeData.total_course_repos).toBe(10);
+    expect(knowledgeData.courses.length).toBe(10);
+    expect(knowledgeData.total_featured_packets).toBeGreaterThanOrEqual(20);
+    for (const c of knowledgeData.courses) {
+      expect(c.packets.length).toBeGreaterThanOrEqual(1);
+      for (const p of c.packets) {
+        expect(p.review_status).toBe("draft_awaiting_meaning_review");
+        expect(p.claims_allowed).toBe(false);
+        expect(p.layer_1.plain_answer.length).toBeGreaterThan(20);
+        expect(p.layer_2.what_analogy_does_not_preserve.length).toBeGreaterThan(10);
+      }
+    }
+  });
+
+  it("includes MIT 14.12 verified labs (8/8 PASS) and Google Drive NotebookLM folder", () => {
+    const gt = knowledgeData.courses.find((c) => c.repo === "mit-game-theory-concepts-research");
+    expect(gt).toBeDefined();
+    expect(gt!.verified_labs.length).toBe(8);
+    expect(gt!.verified_labs.every((lb) => lb.passed)).toBe(true);
+    expect(gt!.drive_folder_url).toContain("drive.google.com/drive/folders/");
+  });
+
+  it("maps all 16 paper findings across AgentOS, FabricOS, and AtlasOS with draft gates intact", () => {
+    expect(paperData.papers.length).toBe(16);
+    const owners = new Set(paperData.papers.map((p) => p.north_star_owner));
+    expect(owners).toEqual(new Set(["AgentOS", "FabricOS", "AtlasOS"]));
+    expect(paperData.papers.every((p) => p.claims_allowed === false)).toBe(true);
+  });
+});
