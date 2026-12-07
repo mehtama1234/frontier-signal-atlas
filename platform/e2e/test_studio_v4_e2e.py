@@ -2344,6 +2344,53 @@ def test_responsive_navigation(
         assert page.get_by_role("link", name=name).get_attribute("href") == href
     for name, href in (("Open evidence review", "/evidence"), ("Open phase labs", "/labs")):
         assert page.get_by_role("link", name=name).get_attribute("href") == href
+
+    triage_snapshot = {
+        "agent_jobs": {"expired_leases": 0, "failed": 0},
+        "lab_worker": {"status": "healthy", "queue": {"recovery_items": []}},
+        "publication": {
+            "proposals_without_delivery_report": 0,
+            "publisher_failures": 0,
+            "ci_pending": 0,
+            "ci_failures": 0,
+            "event_integrity_failures": 0,
+            "shared_review_ledger_proposals_without_tenant_delivery_report": 0,
+            "shared_review_ledger_publisher_failures": 0,
+            "shared_review_ledger_ci_pending": 0,
+            "shared_review_ledger_ci_failures": 0,
+            "shared_review_ledger_event_integrity_failures": 0,
+        },
+    }
+
+    def serve_overview_triage(route):
+        route.fulfill(status=200, content_type="application/json", body=json.dumps(triage_snapshot))
+
+    page.route("**/api/v1/operations/summary*", serve_overview_triage)
+    page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
+    expect(page.get_by_test_id("overview-operations-status")).to_have_text(
+        "No recovery items or failed publication checks in this tenant snapshot."
+    )
+    assert page.locator(".attention-state").all_text_contents() == ["Clear", "Healthy", "Clear"]
+
+    triage_snapshot["publication"]["ci_pending"] = 1
+    page.reload(wait_until="networkidle")
+    expect(page.get_by_test_id("overview-operations-status")).to_have_text(
+        "No recovery or failed publication checks. 1 CI check is still in progress."
+    )
+    assert page.locator(".attention-state").all_text_contents() == ["Clear", "Healthy", "In progress"]
+
+    triage_snapshot["agent_jobs"]["expired_leases"] = 1
+    triage_snapshot["lab_worker"]["status"] = "unavailable"
+    triage_snapshot["lab_worker"]["queue"]["recovery_items"] = [{"execution_id": "e2e-recovery"}]
+    triage_snapshot["publication"]["ci_failures"] = 1
+    page.reload(wait_until="networkidle")
+    expect(page.get_by_test_id("overview-operations-status")).to_have_text(
+        "3 of 3 areas need review in this tenant snapshot."
+    )
+    assert page.locator(".attention-state").all_text_contents() == ["Needs review"] * 3
+    page.unroute("**/api/v1/operations/summary*", serve_overview_triage)
+    page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
+
     page.keyboard.press("Tab")
     skip_link = page.get_by_role("link", name="Skip to workspace content")
     assert skip_link.evaluate("el => el === document.activeElement"), "Keyboard skip link is not first"
