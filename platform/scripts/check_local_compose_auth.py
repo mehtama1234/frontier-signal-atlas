@@ -87,7 +87,12 @@ def verify(api_url: str, env_file: Path, credentials_file: Path) -> None:
     summary_url = f"{api_url.rstrip('/')}/operations/summary"
     for principal, token in credentials.items():
         status, identity = request_json(identity_url, token)
-        if status != 200 or identity != {"reviewer_id": principal}:
+        expected_identity = {
+            "reviewer_id": principal,
+            "tenant_id": policy[principal]["tenant_id"],
+            "atlas_capabilities": sorted(policy[principal]["capabilities"]),
+        }
+        if status != 200 or identity != expected_identity:
             raise RuntimeError(f"configured API authentication failed for {principal}")
         status, summary = request_json(summary_url, token)
         if status != 200 or summary.get("evidence_class") != "tenant_scoped_operational_snapshot":

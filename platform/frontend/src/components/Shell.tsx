@@ -28,7 +28,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname(),
     { data, error } = useData<{ status: string }>("/health");
   const [tokenDraft, setTokenDraft] = useState("");
-  const [reviewerId, setReviewerId] = useState("");
+  const [reviewerProfile, setReviewerProfile] = useState<{
+    reviewer_id: string;
+    tenant_id: string;
+    atlas_capabilities: string[] | null;
+  } | null>(null);
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
   return (
@@ -66,26 +70,50 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               setAuthError("");
               setReviewerToken(tokenDraft);
               try {
-                const identity = await request<{ reviewer_id: string }>("/reviewer/identity");
-                setReviewerId(identity.reviewer_id);
+                const identity = await request<{
+                  reviewer_id: string;
+                  tenant_id: string;
+                  atlas_capabilities: string[] | null;
+                }>("/reviewer/identity");
+                setReviewerProfile(identity);
                 setTokenDraft("");
               } catch (error) {
                 clearReviewerToken();
-                setReviewerId("");
+                setReviewerProfile(null);
                 setAuthError(error instanceof Error ? error.message : String(error));
               } finally {
                 setAuthBusy(false);
               }
             }}
           >
-            {reviewerId ? (
+            {reviewerProfile ? (
               <>
-                <span className="reviewer-status">Reviewer · {reviewerId}</span>
+                <div className="reviewer-connected">
+                  <span className="reviewer-status">Reviewer · {reviewerProfile.reviewer_id}</span>
+                  <span className="workspace-status">Tenant · {reviewerProfile.tenant_id}</span>
+                  <details className="reviewer-access">
+                    <summary>
+                      Atlas access · {reviewerProfile.atlas_capabilities === null
+                        ? "not configured"
+                        : `${reviewerProfile.atlas_capabilities.length} capabilities`}
+                    </summary>
+                    <div className="reviewer-access-popover">
+                      {reviewerProfile.atlas_capabilities === null ? (
+                        <p>Atlas capabilities are not exposed for this legacy or local reviewer configuration.</p>
+                      ) : reviewerProfile.atlas_capabilities.length ? (
+                        <ul>{reviewerProfile.atlas_capabilities.map((capability) => <li key={capability}><code>{capability}</code></li>)}</ul>
+                      ) : (
+                        <p>This reviewer has no configured Atlas capabilities.</p>
+                      )}
+                      <p>AgentOS operator permissions are configured separately.</p>
+                    </div>
+                  </details>
+                </div>
                 <button
                   type="button"
                   onClick={() => {
                     clearReviewerToken();
-                    setReviewerId("");
+                    setReviewerProfile(null);
                     setAuthError("");
                   }}
                 >

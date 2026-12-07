@@ -659,6 +659,10 @@ def test_reviewer_session_refresh(page: Page, token_state: dict[str, str | bool]
     page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
     page.get_by_role("button", name="Connect", exact=True).click()
     page.get_by_text("Reviewer · e2e.plan-author").wait_for()
+    expect(page.get_by_text("Tenant · legacy", exact=True)).to_be_visible()
+    page.get_by_text("Atlas access · 14 capabilities", exact=True).click()
+    expect(page.get_by_text("evidence.submit", exact=True)).to_be_visible()
+    expect(page.get_by_text("AgentOS operator permissions are configured separately.", exact=True)).to_be_visible()
     page.get_by_text("No bundles are retained for this reviewer yet.", exact=True).wait_for(timeout=10000)
     token_state["inject_auth"] = True
     print("   PASS: signing in refetched protected evidence data without navigating away")
@@ -673,6 +677,9 @@ def test_reviewer_scope_denial(page: Page, token_state: dict[str, str | bool]) -
     page.get_by_label("Reviewer token").fill(READ_ONLY_REVIEWER_TOKEN)
     page.get_by_role("button", name="Connect", exact=True).click()
     page.get_by_text("Reviewer · e2e.read-only-reviewer").wait_for()
+    page.get_by_text("Atlas access · 2 capabilities", exact=True).click()
+    expect(page.get_by_text("evidence.read", exact=True)).to_be_visible()
+    expect(page.get_by_text("evidence.submit", exact=True)).to_have_count(0)
     with page.expect_response(
         lambda response: response.request.method == "POST"
         and response.url.endswith("/api/v1/atlas/hardware-evidence")

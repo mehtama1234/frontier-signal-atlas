@@ -140,6 +140,57 @@ main {
   color: var(--muted);
   white-space: nowrap;
 }
+.reviewer-connected {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px 10px;
+}
+.workspace-status {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.reviewer-access {
+  position: relative;
+  color: var(--muted);
+}
+.reviewer-access summary {
+  color: var(--teal);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.reviewer-access[open] {
+  z-index: 5;
+}
+.reviewer-access-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(440px, 82vw);
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #111923;
+  box-shadow: 0 14px 38px #0008;
+  color: var(--text);
+}
+.reviewer-access-popover ul,
+.reviewer-access-popover p {
+  margin: 7px 0 0;
+}
+.reviewer-access-popover ul {
+  padding-left: 20px;
+  columns: 2;
+}
+.reviewer-access-popover li {
+  break-inside: avoid;
+  line-height: 1.6;
+}
+.reviewer-access-popover p {
+  max-width: 340px;
+  line-height: 1.45;
+}
 .reviewer-auth input {
   width: min(240px, 24vw);
   padding: 7px 9px;
