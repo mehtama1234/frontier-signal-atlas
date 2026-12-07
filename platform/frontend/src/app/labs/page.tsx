@@ -54,7 +54,7 @@ function PhaseHeatmap({ d, x, y }: { d: Sweep; x: number[]; y: number[] }) {
         className="chart"
         viewBox="0 0 470 240"
         role="img"
-        aria-label={d.z_label + " phase boundary"}
+        aria-label={`${d.z_label} phase sweep across ${d.x_label} and ${d.y_label}. Threshold ${d.threshold}; selected point ${x[cell[0]]} by ${y[cell[1]]} is ${d.matrix[cell[1]][cell[0]] >= d.threshold ? "bull" : "bear"} at ${d.matrix[cell[1]][cell[0]].toFixed(3)}.`}
       >
         {d.matrix.map((row, j) =>
           row.map((v, i) => {
@@ -65,8 +65,6 @@ function PhaseHeatmap({ d, x, y }: { d: Sweep; x: number[]; y: number[] }) {
               <g
                 key={i + "-" + j}
                 onMouseEnter={() => S([i, j])}
-                onFocus={() => S([i, j])}
-                tabIndex={0}
               >
                 <rect
                   x={px}
@@ -124,6 +122,18 @@ function PhaseHeatmap({ d, x, y }: { d: Sweep; x: number[]; y: number[] }) {
           {d.z_label}
         </small>
       </div>
+      <details className="scroll">
+        <summary>Inspect all phase-sweep values</summary>
+        <table>
+          <caption>{d.z_label} values over {d.x_label} and {d.y_label}; bullish threshold {d.threshold}</caption>
+          <thead><tr><th scope="col">{d.y_label} / {d.x_label}</th>{x.map((value) => <th scope="col" key={value}>{value}</th>)}</tr></thead>
+          <tbody>{d.matrix.map((row, j) => (
+            <tr key={y[j]}><th scope="row">{y[j]}</th>{row.map((value, i) => (
+              <td key={`${j}-${i}`}>{value.toFixed(3)} · {value >= d.threshold ? "Bull" : "Bear"}</td>
+            ))}</tr>
+          ))}</tbody>
+        </table>
+      </details>
     </>
   );
 }
