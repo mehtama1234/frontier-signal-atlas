@@ -2050,6 +2050,36 @@ def test_responsive_navigation(
     if expected_console_503 in console_errors:
         console_errors.remove(expected_console_503)
 
+    blueprint_attempts = 0
+    def fail_first_blueprint_request(route):
+        nonlocal blueprint_attempts
+        blueprint_attempts += 1
+        if blueprint_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary blueprint outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/departments/blueprints", fail_first_blueprint_request)
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/departments/blueprints")) as failed_blueprints:
+        page.goto(f"{FRONTEND_URL}/agents", wait_until="domcontentloaded")
+    assert failed_blueprints.value.status == 503
+    page.get_by_role("heading", name="Virtual departments").wait_for()
+    page.get_by_text("Blueprint catalog unavailable: Temporary blueprint outage", exact=True).wait_for()
+    page.unroute("**/api/v1/departments/blueprints", fail_first_blueprint_request)
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/departments/blueprints")) as retried_blueprints:
+        page.get_by_role("button", name="Retry blueprint catalog").click()
+    assert retried_blueprints.value.status == 200
+    assert page.get_by_label("Blueprint").locator("option").count() > 0
+    expected_http_503 = f"503 {failed_blueprints.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated AgentOS outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
     page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
     page.get_by_role("heading", name="Move evidence toward action").wait_for()
     for name, href in (("Open AtlasOS", "/atlas"), ("Open FabricOS", "/fabric"),
