@@ -2162,6 +2162,42 @@ def test_responsive_navigation(
     if expected_console_503 in console_errors:
         console_errors.remove(expected_console_503)
 
+    roofline_attempts = 0
+    def fail_first_roofline_request(route):
+        nonlocal roofline_attempts
+        roofline_attempts += 1
+        if roofline_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary Fabric outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/fabric/roofline/simulate", fail_first_roofline_request)
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith("/api/v1/fabric/roofline/simulate")
+    ) as failed_roofline:
+        page.goto(f"{FRONTEND_URL}/fabric", wait_until="domcontentloaded")
+    assert failed_roofline.value.status == 503
+    page.get_by_role("heading", name="Inference & rollout fabric").wait_for()
+    page.get_by_text("Decode roofline unavailable: Temporary Fabric outage", exact=True).wait_for()
+    page.unroute("**/api/v1/fabric/roofline/simulate", fail_first_roofline_request)
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith("/api/v1/fabric/roofline/simulate")
+    ) as retried_roofline:
+        page.get_by_role("button", name="Retry decode roofline").click()
+    assert retried_roofline.value.status == 200
+    page.locator("svg[aria-label^='Decode roofline']").wait_for()
+    expected_http_503 = f"503 {failed_roofline.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated Fabric outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
     page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
     page.get_by_role("heading", name="Move evidence toward action").wait_for()
     for name, href in (("Open AtlasOS", "/atlas"), ("Open FabricOS", "/fabric"),
