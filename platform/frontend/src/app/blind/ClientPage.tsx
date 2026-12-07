@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { StateBanner } from "@mehtama1234/signal-desk-ui/finance";
-import { EvSealedBoard } from "@mehtama1234/signal-desk-ui/boards/EvSealed";
+import { StateBanner } from "../../components/signal-desk-ui/StateBanner";
+import { EvSealedBoard } from "../../components/signal-desk-ui/EvSealedBoard";
 import { request, useData } from "../../lib/api";
 import { ROOFLINEOS_ORIGIN } from "../../components/CommandPalette";
 
