@@ -367,6 +367,11 @@ export default function Fabric() {
             <span className="tag">{words(r?.regime || "Calculating")}</span>
           </div>
           {r && <RooflinePlot r={r} />}
+          {roof.error && <div className="error request-error" role="alert">
+            <span>Decode roofline unavailable: {roof.error}</span>
+            <button type="button" onClick={roof.retry}>Retry decode roofline</button>
+          </div>}
+          {!r && !roof.error && <p className="muted" role="status">Calculating decode roofline…</p>}
           <small>
             70B model · 989 TFLOP/s · 3.35 TB/s · idealized latency estimates
           </small>
@@ -394,6 +399,11 @@ export default function Fabric() {
             {words(curve.data?.status || "Calculating")}
           </span>
         </div>
+        {curve.error && <div className="error request-error" role="alert">
+          <span>KL guard simulation unavailable: {curve.error}</span>
+          <button type="button" onClick={curve.retry}>Retry KL guard simulation</button>
+        </div>}
+        {!curve.data && !curve.error && <p className="muted" role="status">Calculating KL guard simulation…</p>}
         <div className="columns">
           <div>
             <Range
@@ -436,6 +446,16 @@ export default function Fabric() {
           <h2>Speculative decoding (0.5B→7B vs 1.5B→7B)</h2>
           <span className="tag">{words(sp?.regime || "Calculating")}</span>
         </div>
+        {spec.error && <div className="error request-error" role="alert">
+          <span>Selected draft simulation unavailable: {spec.error}</span>
+          <button type="button" onClick={spec.retry}>Retry selected draft simulation</button>
+        </div>}
+        {specAlt.error && <div className="error request-error" role="alert">
+          <span>Comparison draft simulation unavailable: {specAlt.error}</span>
+          <button type="button" onClick={specAlt.retry}>Retry comparison draft simulation</button>
+        </div>}
+        {!sp && !spec.error && <p className="muted" role="status">Calculating selected draft simulation…</p>}
+        {!spAlt && !specAlt.error && <p className="muted" role="status">Calculating comparison draft simulation…</p>}
         <div className="columns">
           <div>
             <div className="pills">
@@ -535,6 +555,11 @@ export default function Fabric() {
             {cp ? (cp.sla_met ? "SLA PASS" : "SLA FAIL") : "Calculating"}
           </span>
         </div>
+        {plan.error && <div className="error request-error" role="alert">
+          <span>Serving plan unavailable: {plan.error}</span>
+          <button type="button" onClick={plan.retry}>Retry serving plan</button>
+        </div>}
+        {!cp && !plan.error && <p className="muted" role="status">Calculating the unified serving plan…</p>}
         <div className="columns">
           <div>
             <Range
@@ -679,9 +704,6 @@ export default function Fabric() {
           </div>
         </div>
       </section>
-      {(roof.error || curve.error || spec.error || specAlt.error || plan.error) && (
-        <p className="error" role="alert">{roof.error || curve.error || spec.error || specAlt.error || plan.error}</p>
-      )}
     </>
   );
 }
