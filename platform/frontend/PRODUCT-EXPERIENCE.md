@@ -22,14 +22,14 @@ An operator can follow evidence through AtlasOS, compare or plan resource choice
 ## Interaction and design acceptance
 
 - **Auth is a real browser-to-API path.** The token entered in the shell is the bearer credential used by requests. Page queries refetch when the reviewer session changes. Tokens stay in memory; sign-out clears them.
-- **Permissions are explained at the point of action.** The UI separates read, author, review, publish, run, cancel, and operations capabilities. A 401 asks the user to connect; a 403 says which permission is missing; neither appears as an unexplained raw server response.
+- **Permissions are explained at the point of action.** The UI separates read, author, review, publish, run, cancel, and operations capabilities. A 401 asks the user to connect again; a 403 preserves the backend reason and directs the user to check required scope and reviewer independence. Neither appears as an unexplained raw server response.
 - **Every request has a designed state.** Each data-backed view has loading, empty, retryable error, and populated states. Mutations have pending, success, and recoverable failure states, with duplicate submissions prevented.
 - **Workflow transitions are linked.** IDs, evidence digests, review decisions, candidate status, CI delivery, run history, replays, and outcomes link to their exact next screen. Deep links preserve the selected record after reload.
 - **The evidence boundary stays visible.** Simulation is not measurement; integrity verification is not scientific validation; an observation is not canonical status; a proposal is not a merge; and an approval gate is not execution authority.
 - **Screens work at desktop and mobile widths.** Navigation, dense evidence, review forms, tables, plots, dialogs, and sticky controls reflow without horizontal page overflow at 360, 768, and 1440 CSS pixels.
 - **Keyboard and assistive technology paths work.** Focus is visible, controls have labels, status changes are announced, semantic headings are ordered, and interactive charts have textual summaries or data alternatives.
 - **A coherent system spans every route.** Shared type, spacing, color, status, field, alert, table, and button patterns are used across `/`, `/overview`, `/atlas`, `/evidence`, `/blind`, `/fabric`, `/agents`, `/labs`, and `/operations`.
-- **Journeys are verified end to end.** Playwright covers the critical browser-to-backend transitions, real reviewer token switching, and evidence/review gates with no uncaught page or console errors. Focused component behavior and the production build run in CI.
+- **Journeys are verified end to end.** Playwright covers the critical browser-to-backend transitions, real reviewer token switching, 401 recovery, 403 scope denial, and evidence/review gates with no uncaught page or console errors. Focused component behavior and the production build run in CI.
 
 ## Delivery order
 
