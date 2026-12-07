@@ -1977,7 +1977,7 @@ def test_restored_run_tenant_isolation(page: Page, token_state: dict[str, str]) 
 
 
 def test_responsive_navigation(page: Page) -> None:
-    """Check all primary screens for responsive overflow and preserve keyboard navigation."""
+    """Check route orientation, responsive layout, and basic accessible controls."""
     page.goto(f"{FRONTEND_URL}/overview", wait_until="domcontentloaded")
     page.get_by_role("heading", name="Workspace overview").wait_for()
     page.get_by_role("heading", name="Move evidence toward action").wait_for()
@@ -1999,6 +1999,28 @@ def test_responsive_navigation(page: Page) -> None:
             expected_active = route if route != "/" else "/"
             assert active.get_attribute("href") == expected_active, f"Navigation context missing at {route} / {width}px"
             page.get_by_role("link", name="Blinded review").wait_for(state="visible")
+            if width == 1440:
+                accessibility_issues = page.evaluate("""() => {
+                  const visible = el => {
+                    const style = getComputedStyle(el);
+                    const rect = el.getBoundingClientRect();
+                    return style.visibility !== 'hidden' && style.display !== 'none' &&
+                      rect.width > 0 && rect.height > 0 && el.getAttribute('aria-hidden') !== 'true';
+                  };
+                  const nameOf = el => {
+                    const labelledBy = el.getAttribute('aria-labelledby');
+                    const referenced = labelledBy && labelledBy.split(/\\s+/)
+                      .map(id => document.getElementById(id)?.textContent || '').join(' ');
+                    const labelText = el.labels ? [...el.labels].map(label => label.textContent || '').join(' ') : '';
+                    return (el.getAttribute('aria-label') || referenced || labelText ||
+                      el.getAttribute('alt') || el.getAttribute('title') || el.innerText ||
+                      el.value || el.textContent || '').trim();
+                  };
+                  return [...document.querySelectorAll('a, button, input:not([type=hidden]), select, textarea, [role=button]')]
+                    .filter(visible).filter(el => !nameOf(el))
+                    .map(el => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${el.className ? `.${String(el.className).split(' ').join('.')}` : ''}`);
+                }""")
+                assert not accessibility_issues, f"Unnamed interactive controls at {route}: {accessibility_issues}"
             document_width = page.evaluate("document.documentElement.scrollWidth")
             if document_width > width:
                 offenders = page.evaluate("""() => [...document.body.querySelectorAll('*')]
