@@ -143,6 +143,11 @@ def main() -> int:
                 continue
             norm = normalize_packet(repo_name, p, raw)
             if norm:
+                survey_file = repo_dir / "research" / "deep-surveys" / f"{p.stem}.md"
+                if survey_file.is_file():
+                    norm["deep_survey_md"] = survey_file.read_text(encoding="utf-8")[:6000]
+                else:
+                    norm["deep_survey_md"] = ""
                 seen_slugs.add(p.stem)
                 packets.append(norm)
             if len(packets) >= 10:
@@ -210,13 +215,25 @@ def main() -> int:
     limit_to_paper = [{"from": p["fundamental_limit"], "to": p["id"]} for p in papers]
     paper_to_north_star = [{"from": p["id"], "to": p["north_star_owner"]} for p in papers]
 
+    corpus_index = [
+        {
+            "id": str(e.get("id", "")),
+            "repo": str(e.get("repo", "")),
+            "title": str(e.get("title", "")),
+            "fundamental_limit": str(e.get("fundamental_limit", "")),
+            "packet_url": str(e.get("packet_url", "")),
+        }
+        for e in graph.get("entries", [])
+    ]
+
     bundle = {
-        "version": "1.0",
+        "version": "1.1",
         "total_course_repos": len(courses),
         "total_harvested_packets": graph.get("total_packets", len(all_featured_packets)),
         "total_featured_packets": len(all_featured_packets),
         "total_papers": len(papers),
         "courses": courses,
+        "corpus_index": corpus_index,
         "constellation": {
             "course_to_limit": course_to_limit,
             "limit_to_paper": limit_to_paper,
@@ -226,8 +243,8 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(bundle, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(
-        f"built studio-knowledge.json: {len(courses)} courses, {len(all_featured_packets)} featured 3-layer packets "
-        f"(of {bundle['total_harvested_packets']} total), {len(papers)} papers -> {OUT.relative_to(ROOT)}"
+        f"built studio-knowledge.json: {len(courses)} courses, {len(all_featured_packets)} featured 3-layer packets, "
+        f"{len(corpus_index)} corpus index entries, {len(papers)} papers -> {OUT.relative_to(ROOT)}"
     )
     return 0
 

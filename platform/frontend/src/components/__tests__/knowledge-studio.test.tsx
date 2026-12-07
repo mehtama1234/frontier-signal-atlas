@@ -32,4 +32,14 @@ describe("Signal-Desk Studio Knowledge Bundle & Paper Registry", () => {
     expect(owners).toEqual(new Set(["AgentOS", "FabricOS", "AtlasOS"]));
     expect(paperData.papers.every((p) => p.claims_allowed === false)).toBe(true);
   });
+
+  it("bundles the full-corpus search index (>= 700 packets) and inline deep surveys for MIT 14.12", () => {
+    expect(knowledgeData.corpus_index.length).toBeGreaterThanOrEqual(700);
+    const gt = knowledgeData.courses.find((c) => c.repo === "mit-game-theory-concepts-research");
+    expect(gt).toBeDefined();
+    const withSurveys = gt!.packets.filter(
+      (p) => typeof p.deep_survey_md === "string" && p.deep_survey_md.length > 200
+    );
+    expect(withSurveys.length).toBeGreaterThanOrEqual(1);
+  });
 });
