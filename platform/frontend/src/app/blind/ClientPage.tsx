@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { StateBanner } from "@mehtama1234/signal-desk-ui/finance";
+import { EvSealedBoard } from "@mehtama1234/signal-desk-ui/boards/EvSealed";
 import { request, useData } from "../../lib/api";
 import { ROOFLINEOS_ORIGIN } from "../../components/CommandPalette";
 
@@ -198,17 +200,13 @@ export default function BlindReview() {
     <p className="intro">Review a frozen comparison without seeing which system produced each answer. Your judgments stay tied to this reviewer session; system assignments appear only in the completed receipt.</p>
     {incomingDrift && (
       <section className="drift-banner" data-testid="incoming-drift-feedback-banner" role="region" aria-label="Incoming RooflineOS drift feedback proposal">
-        <div className="drift-banner-head">
-          <strong>Incoming RooflineOS Drift Proposal · <code>{incomingDrift.proposal_id}</code></strong>
-          <span className="palette-group">{incomingDrift.status} · claims_allowed: false</span>
-        </div>
-        <p style={{ margin: "4px 0 6px" }}>{incomingDrift.reason}</p>
-        <div className="drift-banner-meta">
-          Source Run: <code>#{incomingDrift.source_run_id}</code> ({incomingDrift.source_module} on <code>{incomingDrift.hardware_id}</code>) ·
-          Signal: <code>{incomingDrift.disproof_signal}</code> ·
-          Target Trend: <code>{incomingDrift.target_atlas_slug || "unspecified"}</code> ·
-          SHA-256: <code>{incomingDrift.proposal_sha256}</code>
-        </div>
+        <StateBanner
+          tone="hold"
+          label={incomingDrift.status}
+          meaning="claims_allowed: false"
+          head={`Incoming RooflineOS Drift Proposal · ${incomingDrift.proposal_id}`}
+          line={`${incomingDrift.reason} (Source Run #${incomingDrift.source_run_id} · ${incomingDrift.source_module} on ${incomingDrift.hardware_id} · Signal: ${incomingDrift.disproof_signal} · Target: ${incomingDrift.target_atlas_slug || "unspecified"} · SHA-256: ${incomingDrift.proposal_sha256})`}
+        />
         <div className="drift-banner-actions">
           <a
             href={`${ROOFLINEOS_ORIGIN}/?tab=mission&run_id=${incomingDrift.source_run_id}`}
@@ -224,6 +222,14 @@ export default function BlindReview() {
         </div>
       </section>
     )}
+    <details style={{ margin: "10px 0 16px" }} data-testid="atlas-evsealed-reference">
+      <summary className="btn-inline" style={{ display: "inline-block" }}>
+        Signal Desk Reference Board: Sealed Predictions (EvSealed)
+      </summary>
+      <div style={{ marginTop: "10px", overflowX: "auto" }}>
+        <EvSealedBoard />
+      </div>
+    </details>
     {reviewer?.reviewer_id
       ? <p className="tag" role="status">Signed in as {reviewer.reviewer_id}; this account is recorded as the reviewer.</p>
       : <p className={reviewerError ? "error" : "muted"} role={reviewerError ? "alert" : "status"}>{reviewerError || "Checking reviewer access…"}</p>}
