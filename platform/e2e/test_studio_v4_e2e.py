@@ -487,10 +487,17 @@ def test_decision_desk(
     page.route(f"**/api/v1/decisions/extraction/runs/{decision_id}/outcomes*", fail_first_outcome_history)
     with page.expect_response(
         lambda response: response.request.method == "GET"
-        and f"/api/v1/decisions/extraction/runs/{decision_id}/outcomes" in response.url
-        and response.status == 503
-    ) as failed_outcome_history:
-        page.reload(wait_until="networkidle")
+        and response.url.endswith(f"/api/v1/decisions/extraction/runs/{decision_id}")
+        and response.status == 200
+    ) as opened_decision_run:
+        with page.expect_response(
+            lambda response: response.request.method == "GET"
+            and f"/api/v1/decisions/extraction/runs/{decision_id}/outcomes" in response.url
+            and response.status == 503
+        ) as failed_outcome_history:
+            page.goto(f"{FRONTEND_URL}/?run={decision_id}", wait_until="networkidle")
+    assert opened_decision_run.value.status == 200
+    assert page.url.endswith(f"/?run={decision_id}")
     page.get_by_text("Outcome history unavailable: Temporary outcome history outage", exact=True).wait_for()
     page.unroute(f"**/api/v1/decisions/extraction/runs/{decision_id}/outcomes*", fail_first_outcome_history)
     with page.expect_response(
@@ -510,17 +517,83 @@ def test_decision_desk(
     page.get_by_text("Reopening condition met", exact=False).click()
     page.get_by_text("Additional evidence needed · Compare against an independent pinned source.").wait_for()
 
+    # Selecting a different history record updates the URL and browser history restores the linked run.
+    history_rows = authenticated_json("GET", "/decisions/extraction", PLAN_AUTHOR_TOKEN)["history"]
+    other_decision_id = next(row["id"] for row in history_rows if row["id"] != decision_id)
+    page.get_by_role("button", name=f"Open decision {other_decision_id}", exact=True).click()
+    page.wait_for_url(f"**/?run={other_decision_id}")
+    with page.expect_response(
+        lambda response: response.request.method == "GET"
+        and response.url.endswith(f"/api/v1/decisions/extraction/runs/{decision_id}")
+        and response.status == 200
+    ) as restored_decision_back:
+        page.go_back(wait_until="networkidle")
+    assert restored_decision_back.value.status == 200
+    assert page.url.endswith(f"/?run={decision_id}")
+    page.get_by_role("heading", name="Reopen this decision").wait_for()
+    with page.expect_response(
+        lambda response: response.request.method == "GET"
+        and response.url.endswith(f"/api/v1/decisions/extraction/runs/{other_decision_id}")
+        and response.status == 200
+    ) as restored_decision_forward:
+        page.go_forward(wait_until="networkidle")
+    assert restored_decision_forward.value.status == 200
+    assert page.url.endswith(f"/?run={other_decision_id}")
+    expect(page.get_by_test_id("decision-run-id")).to_contain_text(other_decision_id[:8])
+
+    linked_telemetry = {
+        "runs_count": 1,
+        "completed_runs": 1,
+        "halted_runs": 0,
+        "total_tokens_used": 20,
+        "total_tokens_saved": 5,
+        "total_fabric_ms_saved": 2.5,
+        "flywheel_alerts": [{
+            "run_id": "e2e-agent-run",
+            "blueprint_id": "e2e-shadow-review",
+            "role": "review",
+            "gate_type": "shadow",
+            "reason": "Synthetic link journey.",
+            "decision_run_id": decision_id,
+        }],
+        "watchlist_audits": [],
+    }
+    page.route(
+        "**/api/v1/departments/telemetry",
+        lambda route: route.fulfill(status=200, json=linked_telemetry),
+    )
+    page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
+    shadow_link = page.get_by_role("link", name=f"open {decision_id[:8]}")
+    assert shadow_link.get_attribute("href") == f"/?run={decision_id}"
+    shadow_link.click()
+    page.wait_for_url(f"**/?run={decision_id}")
+    page.get_by_role("heading", name="Reopen this decision").wait_for()
+    page.unroute("**/api/v1/departments/telemetry")
+
     # Protected audit data must refetch and clear the previous tenant's details
     # when the reviewer changes in the shared workspace shell.
     with page.expect_response(
         lambda response: response.request.method == "GET"
-        and response.url.endswith("/api/v1/decisions/extraction")
-        and response.status == 200
-    ) as other_tenant_desk:
-        connect_browser_reviewer(OTHER_TENANT_REVIEWER_TOKEN, "e2e.other-tenant-reviewer")
+        and response.url.endswith(f"/api/v1/decisions/extraction/runs/{decision_id}")
+        and response.status == 404
+    ) as hidden_decision_run:
+        with page.expect_response(
+            lambda response: response.request.method == "GET"
+            and response.url.endswith("/api/v1/decisions/extraction")
+            and response.status == 200
+        ) as other_tenant_desk:
+            connect_browser_reviewer(OTHER_TENANT_REVIEWER_TOKEN, "e2e.other-tenant-reviewer")
     assert other_tenant_desk.value.status == 200
+    assert hidden_decision_run.value.status == 404, "A linked decision run must remain tenant-private"
     assert page.get_by_text("Reopening condition met", exact=False).count() == 0, "Outcome data from the previous reviewer remained visible"
     assert decision_id not in page.locator("body").inner_text(), "Decision details from the previous reviewer remained visible"
+    expected_http_404 = f"404 {hidden_decision_run.value.url}"
+    assert expected_http_404 in http_errors, f"Expected cross-tenant decision denial: {http_errors}"
+    while expected_http_404 in http_errors:
+        http_errors.remove(expected_http_404)
+    expected_console_404 = "[error] Failed to load resource: the server responded with a status of 404 (Not Found)"
+    while expected_console_404 in console_errors:
+        console_errors.remove(expected_console_404)
     connect_browser_reviewer(PLAN_AUTHOR_TOKEN, "e2e.plan-author")
     page.get_by_role("heading", name="Reopen this decision").wait_for()
     page.get_by_text("Reopening condition met", exact=False).click()

@@ -314,7 +314,7 @@ export default function Home() {
             {fw.flywheel_alerts.slice(0, 3).map((a, i) => (
               <div key={i} className="mono" style={{ marginTop: "0.25rem" }}>
                 <Link href={`/agents?run=${encodeURIComponent(a.run_id)}`}>Inspect {a.blueprint_id} run</Link> · {a.role} ({a.gate_type}): {a.reason}
-                {a.decision_run_id ? ` · shadow -> ${a.decision_run_id}` : ""}
+                {a.decision_run_id ? <> · Shadow decision <Link href={`/?run=${encodeURIComponent(a.decision_run_id)}`}>open {a.decision_run_id.slice(0, 8)}</Link></> : ""}
               </div>
             ))}
           </div>

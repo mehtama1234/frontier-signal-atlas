@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookOpen, GitBranch, Play, Scale } from "lucide-react";
 import { request, useData } from "../lib/api";
 import "./decision.css";
@@ -136,7 +136,19 @@ export default function DecisionDesk() {
     [veto, V] = useState<string[]>([]);
   const [costPreview, setCostPreview] = useState<CostPreview | null>(null);
   const [inspected, mark] = useState<string[]>([]);
-  function select(r: Run | null) {
+  const [linkedRunId, setLinkedRunId] = useState<string | null>(null);
+  const [routeReady, setRouteReady] = useState(false);
+  const [openingLinkedRun, setOpeningLinkedRun] = useState(false);
+  const selectedRunId = useRef<string | null>(null);
+  useEffect(() => {
+    const readRunFromLocation = () => setLinkedRunId(new URLSearchParams(window.location.search).get("run"));
+    readRunFromLocation();
+    setRouteReady(true);
+    window.addEventListener("popstate", readRunFromLocation);
+    return () => window.removeEventListener("popstate", readRunFromLocation);
+  }, []);
+  function select(r: Run | null, updateLocation = false) {
+    selectedRunId.current = r?.id ?? null;
     setCostPreview(null);
     mark(r?.review?.inspected_cases || []);
     R(r);
@@ -146,23 +158,59 @@ export default function DecisionDesk() {
     T("");
     setThreshold("");
     A("hold");
+    if (updateLocation) {
+      const next = new URL(window.location.href);
+      if (r) next.searchParams.set("run", r.id);
+      else next.searchParams.delete("run");
+      window.history.pushState({}, "", next.pathname + next.search + next.hash);
+      setLinkedRunId(r?.id ?? null);
+    }
   }
   async function load() {
     const d = await request<Desk>(url);
     D(d);
-    select(d.latest);
+    select(d.latest, true);
     I("");
   }
   useEffect(() => {
+    if (!routeReady) return;
     if (deskQuery.loading) {
       D(undefined);
       select(null);
-    } else if (deskQuery.data) {
-      D(deskQuery.data);
-      select(deskQuery.data.latest);
-      I("");
+      setOpeningLinkedRun(Boolean(linkedRunId));
+      return;
     }
-  }, [deskQuery.data, deskQuery.loading]);
+    if (!deskQuery.data) return;
+    D(deskQuery.data);
+    I("");
+    if (!linkedRunId) {
+      setOpeningLinkedRun(false);
+      E("");
+      select(deskQuery.data.latest);
+      return;
+    }
+    if (selectedRunId.current === linkedRunId) {
+      setOpeningLinkedRun(false);
+      return;
+    }
+    let current = true;
+    setOpeningLinkedRun(true);
+    E("");
+    select(null);
+    request<Run>(url + "/runs/" + encodeURIComponent(linkedRunId))
+      .then((selected) => {
+        if (!current) return;
+        select(selected);
+        setOpeningLinkedRun(false);
+      })
+      .catch(() => {
+        if (!current) return;
+        select(null);
+        setOpeningLinkedRun(false);
+        E("This decision run is unavailable to the connected reviewer. Choose a run from Decision history.");
+      });
+    return () => { current = false; };
+  }, [deskQuery.data, deskQuery.loading, linkedRunId, routeReady]);
   if (deskQuery.loading) return <section className="panel" aria-label="Decision desk loading">
     <h1>Decision desk</h1><p className="muted" role="status">Loading decision workspace…</p>
   </section>;
@@ -241,11 +289,12 @@ export default function DecisionDesk() {
         less per accepted brief while preserving the qualifications in each
         source.
       </p>
+      {openingLinkedRun && <p className="muted" role="status">Opening linked decision run…</p>}
       <div className="row" style={{ gap: "10px", flexWrap: "wrap", justifyContent: "flex-start", marginBottom: "14px" }}>
         {desk?.published && desk.published.id !== run?.id && (
           <button disabled={busy} onClick={()=>perform(async()=>{
             const opened = await request<Run>(url + "/published", "POST", {});
-            await load(); select(opened);
+            await load(); select(opened, true);
           })}>Open published {desk.published.title}</button>
         )}
         <button
@@ -254,7 +303,7 @@ export default function DecisionDesk() {
             perform(async () => {
               const opened = await request<Run>(url + "/published-v4", "POST", {});
               await load();
-              select(opened);
+              select(opened, true);
             })
           }
         >
@@ -339,7 +388,7 @@ export default function DecisionDesk() {
                 cheaper_model: origin === "team" ? cheap : null,
                 cases: origin === "team" ? JSON.parse(input) : null,
               });
-              select(r);
+              select(r, true);
               D(await request<Desk>(url));
             });
           }}
@@ -460,7 +509,7 @@ export default function DecisionDesk() {
                 {e.dataset} · {e.baseline_model} → {e.cheaper_model}
               </p>
             )}
-            <p className="note">
+            <p className="note" data-testid="decision-run-id">
               {e.cost_scope === "provider_fees_only"
                 ? "Human correction cost unmeasured"
                 : "Reviewer rate · $" + e.rate + "/hour"}{" "}
@@ -672,7 +721,7 @@ export default function DecisionDesk() {
                         cost_review: costPreview?.inputs ?? null,
                       },
                     );
-                    select(r);
+                    select(r, true);
                     D(await request<Desk>(url));
                   });
                 }}
@@ -769,9 +818,10 @@ export default function DecisionDesk() {
               className="history"
               disabled={busy}
               key={h.id}
+              aria-label={`Open decision ${h.id}`}
               onClick={() =>
                 perform(async () =>
-                  select(await request<Run>(url + "/runs/" + h.id)),
+                  select(await request<Run>(url + "/runs/" + h.id), true),
                 )
               }
             >
