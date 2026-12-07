@@ -2420,6 +2420,20 @@ def test_responsive_navigation(
         assert page.get_by_role("link", name=name).get_attribute("href") == href
     for name, href in (("Open evidence review", "/evidence"), ("Open phase labs", "/labs")):
         assert page.get_by_role("link", name=name).get_attribute("href") == href
+    telemetry = authenticated_json("GET", "/departments/telemetry", str(token_state["token"]))
+    if telemetry["flywheel_alerts"]:
+        alert = telemetry["flywheel_alerts"][0]
+        run_link = page.get_by_role("link", name=f"Inspect {alert['blueprint_id']} run")
+        expect(run_link).to_have_attribute("href", f"/agents?run={urllib.parse.quote(alert['run_id'])}")
+    if telemetry["watchlist_audits"]:
+        audit = telemetry["watchlist_audits"][0]
+        expect(page.get_by_role("link", name="Inspect source AgentOS run")).to_have_attribute(
+            "href", f"/agents?run={urllib.parse.quote(audit['run_id'])}"
+        )
+        for signal_id in audit["watchlist_signal_ids"][:3]:
+            expect(page.get_by_role("link", name=signal_id, exact=True)).to_have_attribute(
+                "href", f"/atlas?signal={urllib.parse.quote(signal_id)}"
+            )
 
     triage_snapshot = {
         "agent_jobs": {"expired_leases": 0, "failed": 0},
