@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Activity,
   Orbit,
@@ -16,6 +16,9 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { clearReviewerToken, request, setReviewerToken, useData } from "../lib/api";
+import { CommandPalette, ROOFLINEOS_ORIGIN } from "./CommandPalette";
+import { WorkspaceErrorBoundary } from "./WorkspaceErrorBoundary";
+
 type NavItem = readonly [string, string, LucideIcon];
 const navGroups: { label: string; items: NavItem[] }[] = [
   { label: "START", items: [["/overview", "Overview", Orbit], ["/", "Decision desk", PanelsTopLeft]] },
@@ -24,6 +27,25 @@ const navGroups: { label: string; items: NavItem[] }[] = [
   { label: "OPERATE", items: [["/operations", "Operations", Gauge]] },
 ];
 const navItems = navGroups.flatMap((group) => group.items);
+
+const journeyStages: { step: number; label: string; href: string; external?: boolean }[] = [
+  { step: 1, label: "Question", href: "/overview" },
+  { step: 2, label: "Evidence", href: "/evidence" },
+  { step: 3, label: "Plan & Compile", href: `${ROOFLINEOS_ORIGIN}/`, external: true },
+  { step: 4, label: "Execute & Rollout", href: `${ROOFLINEOS_ORIGIN}/?tab=serving`, external: true },
+  { step: 5, label: "Blind Review", href: "/blind" },
+  { step: 6, label: "Audit Ledger", href: `${ROOFLINEOS_ORIGIN}/`, external: true },
+];
+
+function activeJourneyStep(path: string): number {
+  if (path === "/" || path.startsWith("/overview")) return 1;
+  if (path.startsWith("/atlas") || path.startsWith("/evidence")) return 2;
+  if (path.startsWith("/agents") || path.startsWith("/fabric") || path.startsWith("/labs")) return 3;
+  if (path.startsWith("/blind")) return 5;
+  if (path.startsWith("/operations")) return 6;
+  return 1;
+}
+
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname(),
     { data, error } = useData<{ status: string }>("/health");
@@ -35,6 +57,22 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   } | null>(null);
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const currentStep = activeJourneyStep(path);
+  const workspaceLabel = navItems.find(([url]) => url === path)?.[1] ?? "Workspace";
+
   return (
     <div className="shell">
       <a className="skip-link" href="#workspace-content">Skip to workspace content</a>
@@ -60,8 +98,61 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
       <main>
+        <div className="journey-bar" data-testid="atlas-platform-journey-bar" role="region" aria-label="Platform workflow and switcher">
+          <div className="journey-rail" aria-label="Research-to-execution stages">
+            {journeyStages.map((stage) => {
+              const active = stage.step === currentStep;
+              if (stage.external) {
+                return (
+                  <a
+                    key={stage.step}
+                    href={stage.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`journey-step ${active ? "active" : ""}`}
+                  >
+                    <span className="journey-num">{stage.step}</span>
+                    <span>{stage.label}</span>
+                  </a>
+                );
+              }
+              return (
+                <Link
+                  key={stage.step}
+                  href={stage.href}
+                  className={`journey-step ${active ? "active" : ""}`}
+                  aria-current={active ? "step" : undefined}
+                >
+                  <span className="journey-num">{stage.step}</span>
+                  <span>{stage.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+          <div className="journey-actions">
+            <a
+              href={`${ROOFLINEOS_ORIGIN}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="journey-switch"
+              data-testid="link-rooflineos-platform"
+            >
+              RooflineOS ↗
+            </a>
+            <button
+              type="button"
+              className="palette-trigger"
+              data-testid="btn-atlas-command-palette"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Open command palette"
+            >
+              <span>Jump</span>
+              <kbd>⌘K</kbd>
+            </button>
+          </div>
+        </div>
         <header className="workspace-header">
-          Workspace <span>/</span> {navItems.find(([url]) => url === path)?.[1] ?? "Workspace"}
+          Workspace <span>/</span> {workspaceLabel}
           <form
             className="reviewer-auth"
             onSubmit={async (event) => {
@@ -143,8 +234,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           </form>
         </header>
         {authError && <div className="reviewer-auth-error" role="alert">Reviewer access: {authError}</div>}
-        <article id="workspace-content" tabIndex={-1}>{children}</article>
+        <article id="workspace-content" tabIndex={-1}>
+          <WorkspaceErrorBoundary workspaceName={workspaceLabel}>{children}</WorkspaceErrorBoundary>
+        </article>
       </main>
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { request, useData } from "../../lib/api";
+import { ROOFLINEOS_ORIGIN } from "../../components/CommandPalette";
 
 type Phase = "verify" | "correct" | "escalate";
 type Item = {
@@ -13,6 +14,46 @@ type Item = {
   lines?: Record<string, string>;
   selection?: string;
 };
+type IncomingDriftProposal = {
+  proposal_id: string;
+  proposal_sha256: string;
+  source_run_id: number;
+  source_module: string;
+  hardware_id: string;
+  disproof_signal: string;
+  target_atlas_slug: string;
+  reason: string;
+  status: string;
+  claims_allowed: boolean;
+};
+
+function decodeBase64UrlJson(encoded: string): IncomingDriftProposal | null {
+  try {
+    const normalized = encoded.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = normalized.length % 4 === 0 ? "" : "=".repeat(4 - (normalized.length % 4));
+    const binary = atob(normalized + pad);
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    const parsed = JSON.parse(new TextDecoder().decode(bytes)) as Partial<IncomingDriftProposal>;
+    if (!parsed || typeof parsed.proposal_id !== "string" || typeof parsed.proposal_sha256 !== "string") {
+      return null;
+    }
+    return {
+      proposal_id: parsed.proposal_id,
+      proposal_sha256: parsed.proposal_sha256,
+      source_run_id: Number(parsed.source_run_id || 0),
+      source_module: String(parsed.source_module || "unknown"),
+      hardware_id: String(parsed.hardware_id || "unknown"),
+      disproof_signal: String(parsed.disproof_signal || "triggers_disproof"),
+      target_atlas_slug: String(parsed.target_atlas_slug || ""),
+      reason: String(parsed.reason || ""),
+      status: String(parsed.status || "draft_awaiting_meaning_review"),
+      claims_allowed: Boolean(parsed.claims_allowed),
+    };
+  } catch {
+    return null;
+  }
+}
+
 const endpoint = "/decisions/extraction";
 const empty = () => ({ verify: 0, correct: 0, escalate: 0 });
 
@@ -27,6 +68,7 @@ export default function BlindReview() {
   const [busy, setBusy] = useState(false);
   const [restoreStatus, setRestoreStatus] = useState<"idle" | "loading" | "failed">("idle");
   const [error, setError] = useState("");
+  const [incomingDrift, setIncomingDrift] = useState<IncomingDriftProposal | null>(null);
   const stamp = useRef<number | null>(null);
   const elapsed = useRef(empty());
   const activePhase = useRef<Phase>("verify");
@@ -91,9 +133,15 @@ export default function BlindReview() {
     }
   }
   useEffect(() => {
-    const id = new URLSearchParams(location.search).get("run") || "";
+    const params = new URLSearchParams(location.search);
+    const id = params.get("run") || "";
     setRun(id);
     void restoreSavedSession(id);
+    const driftEncoded = params.get("drift_b64");
+    if (driftEncoded) {
+      const decoded = decodeBase64UrlJson(driftEncoded);
+      if (decoded) setIncomingDrift(decoded);
+    }
     const hidden = () => { if (document.hidden) pause(); };
     window.addEventListener("blur", pause);
     window.addEventListener("pagehide", pause);
@@ -148,6 +196,34 @@ export default function BlindReview() {
   return <main className="panel">
     <h1>Blinded extraction review</h1>
     <p className="intro">Review a frozen comparison without seeing which system produced each answer. Your judgments stay tied to this reviewer session; system assignments appear only in the completed receipt.</p>
+    {incomingDrift && (
+      <section className="drift-banner" data-testid="incoming-drift-feedback-banner" role="region" aria-label="Incoming RooflineOS drift feedback proposal">
+        <div className="drift-banner-head">
+          <strong>Incoming RooflineOS Drift Proposal · <code>{incomingDrift.proposal_id}</code></strong>
+          <span className="palette-group">{incomingDrift.status} · claims_allowed: false</span>
+        </div>
+        <p style={{ margin: "4px 0 6px" }}>{incomingDrift.reason}</p>
+        <div className="drift-banner-meta">
+          Source Run: <code>#{incomingDrift.source_run_id}</code> ({incomingDrift.source_module} on <code>{incomingDrift.hardware_id}</code>) ·
+          Signal: <code>{incomingDrift.disproof_signal}</code> ·
+          Target Trend: <code>{incomingDrift.target_atlas_slug || "unspecified"}</code> ·
+          SHA-256: <code>{incomingDrift.proposal_sha256}</code>
+        </div>
+        <div className="drift-banner-actions">
+          <a
+            href={`${ROOFLINEOS_ORIGIN}/?tab=mission&run_id=${incomingDrift.source_run_id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="journey-switch"
+          >
+            Inspect Run #{incomingDrift.source_run_id} in RooflineOS ↗
+          </a>
+          <button type="button" className="btn-inline" onClick={() => setIncomingDrift(null)}>
+            Dismiss banner
+          </button>
+        </div>
+      </section>
+    )}
     {reviewer?.reviewer_id
       ? <p className="tag" role="status">Signed in as {reviewer.reviewer_id}; this account is recorded as the reviewer.</p>
       : <p className={reviewerError ? "error" : "muted"} role={reviewerError ? "alert" : "status"}>{reviewerError || "Checking reviewer access…"}</p>}
