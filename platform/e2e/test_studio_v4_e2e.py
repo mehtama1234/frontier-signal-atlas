@@ -13,6 +13,7 @@ import hashlib
 import hmac
 import io
 import os
+from datetime import datetime, timedelta, timezone
 import signal
 import subprocess
 import sys
@@ -26,6 +27,9 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from uuid import uuid4
+import jwt
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
 
 from playwright.sync_api import Page, expect, sync_playwright
 
@@ -391,7 +395,7 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
         if sign_out.count():
             sign_out.click()
         page.get_by_label("Reviewer token").fill(token)
-        page.get_by_role("button", name="Connect").click()
+        page.get_by_role("button", name="Connect", exact=True).click()
         page.get_by_text(f"Reviewer · {principal}").wait_for()
 
     page.goto(f"{FRONTEND_URL}/", wait_until="networkidle")
@@ -597,7 +601,7 @@ def test_reviewer_session_refresh(page: Page, token_state: dict[str, str | bool]
     page.locator(".panel[role='alert']").wait_for()
     assert "Reviewer session required" in page.locator(".panel[role='alert']").inner_text()
     page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
-    page.get_by_role("button", name="Connect").click()
+    page.get_by_role("button", name="Connect", exact=True).click()
     page.get_by_text("Reviewer · e2e.plan-author").wait_for()
     page.get_by_text("No bundles are retained for this reviewer yet.", exact=True).wait_for(timeout=10000)
     token_state["inject_auth"] = True
@@ -611,7 +615,7 @@ def test_reviewer_scope_denial(page: Page, token_state: dict[str, str | bool]) -
     if page.get_by_role("button", name="Sign out").count():
         page.get_by_role("button", name="Sign out").click()
     page.get_by_label("Reviewer token").fill(READ_ONLY_REVIEWER_TOKEN)
-    page.get_by_role("button", name="Connect").click()
+    page.get_by_role("button", name="Connect", exact=True).click()
     page.get_by_text("Reviewer · e2e.read-only-reviewer").wait_for()
     with page.expect_response(
         lambda response: response.request.method == "POST"
@@ -628,7 +632,7 @@ def test_reviewer_scope_denial(page: Page, token_state: dict[str, str | bool]) -
     assert "required permission" in denial
     page.get_by_role("button", name="Sign out").click()
     page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
-    page.get_by_role("button", name="Connect").click()
+    page.get_by_role("button", name="Connect", exact=True).click()
     page.get_by_text("Reviewer · e2e.plan-author").wait_for()
     token_state["token"] = PLAN_AUTHOR_TOKEN
     token_state["inject_auth"] = True
@@ -692,7 +696,7 @@ def test_hardware_evidence_user_journey(page: Page, token_state: dict[str, str |
     if page.get_by_role("button", name="Sign out").count():
         page.get_by_role("button", name="Sign out").click()
     page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
-    page.get_by_role("button", name="Connect").click()
+    page.get_by_role("button", name="Connect", exact=True).click()
     page.get_by_text("Reviewer · e2e.plan-author").wait_for()
     page.get_by_role("link", name="Hardware evidence").click()
     page.get_by_role("heading", name="Hardware evidence").wait_for()
@@ -711,7 +715,7 @@ def test_hardware_evidence_user_journey(page: Page, token_state: dict[str, str |
 
     page.get_by_role("button", name="Sign out").click()
     page.get_by_label("Reviewer token").fill(HARDWARE_REVIEWER_TOKEN)
-    page.get_by_role("button", name="Connect").click()
+    page.get_by_role("button", name="Connect", exact=True).click()
     page.get_by_text("Reviewer · e2e.hardware-independent-reviewer").wait_for()
     page.get_by_text(bundle["id"], exact=True).wait_for()
     page.get_by_label("Rationale", exact=True).fill("Inspected the digest-bound synthetic fixture bundle.")
@@ -1302,7 +1306,7 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
     print(f"   PASS: /atlas kept candidate writes private and isolated manual Watchlist status '{first_signal_id}' to its tenant")
 
 
-def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) -> None:
+def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) -> str:
     print("-> [6/7] Testing /agents (AgentOS)...")
     page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_RUN_ID}", wait_until="networkidle")
     restored_history = page.get_by_role("region", name="Durable AgentOS job history")
@@ -1480,8 +1484,8 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     # A distinct authenticated reviewer can authorize only the bounded local simulator.
     token_state["token"] = PLAN_REVIEWER_TOKEN
     page.get_by_label("Reviewer token").fill(PLAN_REVIEWER_TOKEN)
-    page.get_by_role("button", name="Connect").click()
-    page.get_by_text("Reviewer · e2e.independent-reviewer").wait_for()
+    page.get_by_role("button", name="Connect", exact=True).click()
+    page.get_by_text("Reviewer · e2e.independent-reviewer", exact=True).wait_for()
     with page.expect_response(lambda r: "/plan-review-decisions" in r.url and r.request.method == "POST") as plan_decision:
         page.get_by_role("button", name="Record independent plan decision").click()
     assert plan_decision.value.status == 201, f"Plan decision returned {plan_decision.value.status}"
@@ -1513,6 +1517,64 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     })
     assert accepted_outcome["follow_up_proposal"]["contract_type"] == "AgentLocalKpiFollowupProposal"
     print("   PASS: an accepted local KPI breach creates a bounded, digest-pinned AgentOS follow-up proposal")
+    return plan_run_id
+
+
+def test_atlas_feedback_journey(page: Page, token_state: dict[str, str], operator_jwt: str, curator_jwt: str) -> None:
+    print("-> Testing AgentOS run → Atlas curator feedback journey...")
+    sys.path.insert(0, str(BACKEND_DIR / "tests"))
+    from test_agent_verifier_gates import _roofline_plan_input
+    run = authenticated_json("POST", "/departments/runs", PLAN_AUTHOR_TOKEN, {
+        "blueprint_id": "roofline-plan-review", "input_contract": _roofline_plan_input(),
+    })
+    run_id = run["id"]
+    deadline = time.monotonic() + 45
+    while time.monotonic() < deadline:
+        detail = authenticated_json("GET", f"/departments/runs/{run_id}", PLAN_AUTHOR_TOKEN)
+        if detail["status"] == "completed":
+            break
+        if detail["status"] in {"failed", "aborted", "rejected"}:
+            raise AssertionError(f"Atlas feedback fixture run ended as {detail['status']}")
+        time.sleep(0.25)
+    else:
+        raise AssertionError("Atlas feedback fixture run did not complete")
+    created = authenticated_json("POST", f"/platform/feedback/runs/{run_id}/proposals", operator_jwt)
+    assert created["proposal"]["source"]["agentos_run_id"] == run_id
+    assert created["proposal"]["claims_allowed"] is False
+    assert created["proposal"]["atlas_promotion_authorized"] is False
+    token_state["preserve_feedback_auth"] = True  # preserve curator bearer only on these dedicated routes
+    try:
+        page.goto(f"{FRONTEND_URL}/atlas", wait_until="networkidle")
+        page.get_by_label("Reviewer token").fill(PLAN_REVIEWER_TOKEN)
+        page.get_by_role("button", name="Connect", exact=True).click()
+        page.get_by_text("Reviewer · e2e.independent-reviewer", exact=True).wait_for()
+        workspace_reviewer = page.locator(".reviewer-status").inner_text()
+        page.get_by_role("button", name="Feedback proposals").click()
+        page.get_by_label("Atlas curator bearer token").fill(curator_jwt)
+        page.get_by_role("button", name="Connect curator identity").click()
+        page.get_by_text("Curator identity connected for this page.").wait_for()
+        queue_item = page.locator("article.feedback-proposal").first
+        queue_item.wait_for(timeout=15000)
+        queue_item.get_by_role("button", name="Record curator decision").wait_for()
+        queue_item.get_by_label(f"Rationale for {created['id']}").fill(
+            "Reviewed the pinned source, held run receipt, and evidence boundaries; accept for research follow-up only."
+        )
+        with page.expect_response(lambda response: f"/platform/feedback/proposals/{created['id']}/reviews" in response.url and response.request.method == "POST") as review_response:
+            queue_item.get_by_role("button", name="Record curator decision").click()
+        assert review_response.value.status == 201
+        page.get_by_role("button", name="Decisions recorded (1)").click()
+        queue_item = page.locator("article.feedback-proposal").first
+        queue_item.get_by_text("Accepted for research follow-up", exact=True).wait_for(timeout=15000)
+        assert page.locator(".reviewer-status").inner_text() == workspace_reviewer, "Curator login must not replace the workspace reviewer session"
+        verified = authenticated_json("GET", "/platform/feedback/proposals?refresh=verification", curator_jwt)
+        reviewed = next(item for item in verified if item["proposal"]["id"] == created["id"])
+        assert reviewed["review"]["reviewed_by"] == "e2e.feedback-curator"
+        assert reviewed["review"]["claims_allowed"] is False
+        assert reviewed["review"]["atlas_promotion_authorized"] is False
+        print("   PASS: signed curator identity reviewed a run proposal in Atlas without changing workspace auth or promotion boundaries")
+    finally:
+        token_state["preserve_feedback_auth"] = False
+        token_state["token"] = PLAN_REVIEWER_TOKEN
 
 
 def test_lab_worker_operations(page: Page, token_state: dict[str, str]) -> None:
@@ -1828,7 +1890,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
         if sign_out.count():
             sign_out.click()
         page.get_by_label("Reviewer token").fill(token)
-        page.get_by_role("button", name="Connect").click()
+        page.get_by_role("button", name="Connect", exact=True).click()
         page.get_by_text(f"Reviewer · {principal}", exact=True).wait_for()
 
     connect_reviewer(REPLAN_PROPOSAL_REVIEWER_TOKEN, "e2e.replan-proposal-reviewer")
@@ -1973,6 +2035,32 @@ def main() -> int:
         provider_thread = threading.Thread(target=provider_server.serve_forever, daemon=True)
         provider_thread.start()
 
+        identity_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        identity_private_pem = identity_key.private_bytes(
+            serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption(),
+        ).decode()
+        identity_public_pem = identity_key.public_key().public_bytes(
+            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo,
+        ).decode()
+        identity_issuer, identity_audience = "https://identity.atlas.test", "agentos-test"
+
+        def issue_identity(subject: str, roles: list[str], scopes: list[str]) -> str:
+            now = datetime.now(timezone.utc)
+            return jwt.encode({
+                "iss": identity_issuer, "aud": identity_audience, "sub": subject,
+                "tenant_id": "legacy", "roles": roles, "scopes": scopes,
+                "iat": now, "exp": now + timedelta(minutes=30),
+            }, identity_private_pem, algorithm="RS256")
+
+        feedback_proposer_jwt = issue_identity(
+            "e2e.feedback-proposer", ["operator", "agent_service"],
+            ["atlas:feedback:propose", "atlas:feedback:read"],
+        )
+        feedback_curator_jwt = issue_identity(
+            "e2e.feedback-curator", ["atlas_curator"],
+            ["atlas:feedback:review:read", "atlas:feedback:review:record"],
+        )
+
         backend_env = os.environ.copy()
         backend_env["DATABASE_URL"] = f"sqlite:///{db_path}"
         backend_env["OPENAI_COMPAT_BASE_URL"] = f"http://127.0.0.1:{provider_server.server_port}/v1"
@@ -1981,6 +2069,12 @@ def main() -> int:
         backend_env["LAB_WORKER_TOKEN"] = ""
         # This server is an isolated throwaway test instance; production remains fail-closed.
         backend_env["ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS"] = "false"
+        backend_env["PLATFORM_ENVIRONMENT"] = "test"
+        backend_env["PLATFORM_AUTH_ISSUER"] = identity_issuer
+        backend_env["PLATFORM_AUTH_AUDIENCE"] = identity_audience
+        backend_env["PLATFORM_AUTH_PUBLIC_KEY_PEM"] = identity_public_pem
+        backend_env.pop("PLATFORM_AUTH_PUBLIC_KEYS_JSON", None)
+        backend_env.pop("PLATFORM_AUTH_JWKS_URL", None)
         backend_env["ATLAS_ACCESS_POLICY_JSON"] = json.dumps({
             "version": 2,
             "principals": {
@@ -2068,6 +2162,9 @@ def main() -> int:
                 context = browser.new_context(viewport={"width": 1440, "height": 900})
                 token_state = {"token": PLAN_AUTHOR_TOKEN}
                 def inject_test_reviewer(route):
+                    if token_state.get("preserve_feedback_auth") and "/platform/feedback/" in route.request.url:
+                        route.continue_()
+                        return
                     if token_state.get("inject_auth", True) is False:
                         route.continue_()
                         return
@@ -2078,7 +2175,7 @@ def main() -> int:
                 page = context.new_page()
                 page.goto(FRONTEND_URL, wait_until="networkidle")
                 page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
-                page.get_by_role("button", name="Connect").click()
+                page.get_by_role("button", name="Connect", exact=True).click()
                 page.get_by_text("Reviewer · e2e.plan-author").wait_for()
                 test_restored_run_tenant_isolation(page, token_state)
                 test_reviewer_session_refresh(page, token_state)
@@ -2093,6 +2190,7 @@ def main() -> int:
                 test_atlas_watchlist(page, token_state)
                 test_lab_worker_operations(page, token_state)
                 test_agents(page, token_state, provider_stub)
+                test_atlas_feedback_journey(page, token_state, feedback_proposer_jwt, feedback_curator_jwt)
                 test_operations(page, token_state)
                 test_responsive_navigation(page)
 
