@@ -1976,8 +1976,15 @@ def test_restored_run_tenant_isolation(page: Page, token_state: dict[str, str]) 
     print("PASS: the restored run is visible to its tenant and hidden from a different tenant")
 
 
-def test_responsive_navigation(page: Page, http_errors: list[str], console_errors: list[str]) -> None:
+def test_responsive_navigation(
+    page: Page,
+    token_state: dict[str, str | bool],
+    http_errors: list[str],
+    console_errors: list[str],
+) -> None:
     """Check route orientation, responsive layout, and basic accessible controls."""
+    token_state["token"] = REPLAN_OUTCOME_REVIEWER_TOKEN
+    token_state["inject_auth"] = True
     overview_attempts = 0
 
     def fail_first_overview_request(route):
@@ -2012,6 +2019,37 @@ def test_responsive_navigation(page: Page, http_errors: list[str], console_error
     expected_console_503 = "[error] Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
     if expected_console_503 in console_errors:
         console_errors.remove(expected_console_503)
+
+    operations_attempts = 0
+    def fail_first_operations_request(route):
+        nonlocal operations_attempts
+        operations_attempts += 1
+        if operations_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary operations outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/operations/summary**", fail_first_operations_request)
+    with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as failed_operations:
+        page.get_by_role("link", name="Open Operations").click()
+    assert failed_operations.value.status == 503
+    page.get_by_role("heading", name="Operations", exact=True).wait_for()
+    page.get_by_text("Operations access unavailable: Temporary operations outage", exact=True).wait_for()
+    page.unroute("**/api/v1/operations/summary**", fail_first_operations_request)
+    with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as retried_operations:
+        page.get_by_role("button", name="Retry operations data").click()
+    assert retried_operations.value.status == 200
+    page.get_by_text("AgentOS work queue", exact=True).wait_for()
+    expected_http_503 = f"503 {failed_operations.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated Operations outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
     page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
     page.get_by_role("heading", name="Move evidence toward action").wait_for()
     for name, href in (("Open AtlasOS", "/atlas"), ("Open FabricOS", "/fabric"),
@@ -2272,7 +2310,7 @@ def main() -> int:
                 test_agents(page, token_state, provider_stub)
                 test_atlas_feedback_journey(page, token_state, feedback_proposer_jwt, feedback_curator_jwt)
                 test_operations(page, token_state)
-                test_responsive_navigation(page, http_errors, console_errors)
+                test_responsive_navigation(page, token_state, http_errors, console_errors)
 
                 browser.close()
 
