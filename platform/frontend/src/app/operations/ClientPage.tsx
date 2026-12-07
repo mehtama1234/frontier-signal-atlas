@@ -401,7 +401,20 @@ export default function Operations() {
             <span className="tag">{data.evidence_class}</span>
             <span className="muted">Snapshot: {new Date(data.as_of).toLocaleString()}</span>
           </div>
-          <section className="panel">
+          <nav className="operations-jumps" aria-label="Operations sections">
+            {[
+              ["agentos-work-queue", "AgentOS queue"],
+              ["lab-worker-recovery", "Lab recovery"],
+              ["lab-audit-packets", "Audit packets"],
+              ["expired-leases", "Expired leases"],
+              ["publication-flow", "Publication"],
+              ["review-ledger-activity", "Review ledger"],
+              ["evidence-freshness", "Evidence"],
+              ["local-kpi-rules", "Local KPIs"],
+              ["snapshot-notes", "Snapshot notes"],
+            ].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+          </nav>
+          <section className="panel" id="agentos-work-queue">
             <h2>AgentOS work queue</h2>
             <div className="kpis">
               {[
@@ -434,7 +447,7 @@ export default function Operations() {
                 : ""}
             </p>
           </section>
-          <section className="panel" aria-label="Lab worker operations" style={{ marginTop: "1rem" }}>
+          <section className="panel" id="lab-worker-recovery" aria-label="Lab worker operations" style={{ marginTop: "1rem" }}>
             <h2>Lab worker health and recovery</h2>
             <div className="row" style={{ margin: "0.7rem 0" }}>
               <button className="action" disabled={labAuditBusy} onClick={() => void downloadLabAudit()}>
@@ -552,7 +565,7 @@ export default function Operations() {
             )}
             <Link className="action" href="/labs">Inspect history and retry a lab</Link>
           </section>
-          <section className="panel" aria-label="Lab audit review packets" style={{ marginTop: "1rem" }}>
+          <section className="panel" id="lab-audit-packets" aria-label="Lab audit review packets" style={{ marginTop: "1rem" }}>
             <h2>Verified lab audit review packets</h2>
             <p className="muted">Upload a locally verified archive. The server recomputes its digest report; an independent tenant reviewer can record an immutable decision. This does not promote synthetic results into measured evidence.</p>
             {auditPackets.error && <div className="error request-error" role="alert">
@@ -599,7 +612,7 @@ export default function Operations() {
               </div> : null}
             </article>)}
           </section>
-          <section className="panel" aria-label="Expired AgentOS lease recovery queue" style={{ marginTop: "1rem" }}>
+          <section className="panel" id="expired-leases" aria-label="Expired AgentOS lease recovery queue" style={{ marginTop: "1rem" }}>
             <h2>Expired lease recovery</h2>
             <p className="muted">These tenant-owned jobs have expired worker leases. The scheduler recovers them automatically; inspect the verified run history to understand prior attempts.</p>
             {jobs!.expired_lease_recovery_queue.length === 0 ? (
@@ -617,7 +630,7 @@ export default function Operations() {
             )}
             {jobs!.expired_lease_recovery_queue_truncated && <p className="muted">Showing the 20 oldest expired leases; additional tenant jobs are omitted from this snapshot.</p>}
           </section>
-          <section className="panel" style={{ marginTop: "1rem" }}>
+          <section className="panel" id="publication-flow" style={{ marginTop: "1rem" }}>
             <h2>Publication flow</h2>
             <div className="kpis">
               {[
@@ -641,7 +654,7 @@ export default function Operations() {
               Publisher outcomes are {publication!.publisher_result_source}. Authenticated CI events are counted separately.
             </p>
           </section>
-          <section className="panel" style={{ marginTop: "1rem" }}>
+          <section className="panel" id="review-ledger-activity" style={{ marginTop: "1rem" }}>
             <h2>Shared review ledger activity</h2>
             <div className="kpis">
               {[
@@ -664,7 +677,7 @@ export default function Operations() {
               The ledger is a shared Atlas artifact. These counts show only proposals created by your mapped principal; delivery reports are filtered to this tenant. Legacy proposals with unknown creators are omitted.
             </p>
           </section>
-          <section className="panel" style={{ marginTop: "1rem" }}>
+          <section className="panel" id="evidence-freshness" style={{ marginTop: "1rem" }}>
             <h2>Evidence freshness and links</h2>
             <div className="kpis">
               <div className="card"><div className="muted">Candidate observations</div><div className="big">{number(evidence!.tenant_candidate_observations)}</div></div>
@@ -677,7 +690,7 @@ export default function Operations() {
               {" · "}Latest publication event: {evidence!.latest_publication_event_at ? new Date(evidence!.latest_publication_event_at).toLocaleString() : "none"}
             </p>
           </section>
-          <section className="panel" style={{ marginTop: "1rem" }}>
+          <section className="panel" id="local-kpi-rules" style={{ marginTop: "1rem" }}>
             <h2>Tenant local KPI rules and outcomes</h2>
             <p className="muted">Review a rule that maps measured Fabric plan-calculation latency to local operational thresholds. It cannot change public Atlas watchlist status.</p>
             {localKpiError && <p className="error" role="alert">Local KPI action failed: {localKpiError}</p>}
@@ -992,7 +1005,7 @@ export default function Operations() {
               </>
             )}
           </section>
-          <section className="panel" style={{ marginTop: "1rem" }}>
+          <section className="panel" id="snapshot-notes" style={{ marginTop: "1rem" }}>
             <h2>How to read this snapshot</h2>
             <ul>{data.limits.map((limit) => <li key={limit}>{limit}</li>)}</ul>
           </section>

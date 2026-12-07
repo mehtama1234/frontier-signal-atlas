@@ -172,6 +172,40 @@ main {
 .reviewer-auth-help code {
   color: #c5d2df;
 }
+.operations-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 16px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #101923;
+}
+.operations-jumps a {
+  padding: 6px 9px;
+  border: 1px solid #334252;
+  border-radius: 999px;
+  color: #c7d5e1;
+  font-size: 12px;
+  text-decoration: none;
+}
+.operations-jumps a:hover,
+.operations-jumps a:focus-visible {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+#agentos-work-queue,
+#lab-worker-recovery,
+#lab-audit-packets,
+#expired-leases,
+#publication-flow,
+#review-ledger-activity,
+#evidence-freshness,
+#local-kpi-rules,
+#snapshot-notes {
+  scroll-margin-top: 16px;
+}
 .reviewer-auth-error {
   padding: 8px 18px;
   color: #ffb0a8;
