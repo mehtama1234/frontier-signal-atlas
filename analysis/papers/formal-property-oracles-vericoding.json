@@ -1,0 +1,35 @@
+{
+  "slug": "formal-property-oracles-vericoding",
+  "title": "Zero-False-Positive Formal Property Oracles for High-Risk Agent Diffs",
+  "venue_or_source": "CS146S & Topology/Verification Neuro-Symbolic Coding Literature",
+  "year": 2026,
+  "lens": "academia",
+  "source_ref": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json",
+  "source_sha256": "7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "boundary_constraint",
+  "core_claim": "Encoding core state-machine invariants as executable property oracles lets coding agents self-repair before a human ever reads the PR.",
+  "mechanism_delta": "Pairs LLM patch generation with formal invariant/property checkers (Dafny/Verus/Hypothesis) that emit concrete counterexamples.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes that deterministic counterexamples cut human review time sharply on retry and idempotency state machines.",
+    "does_not_establish": "Does not establish low authoring cost for UI-heavy or loosely specified business logic."
+  },
+  "product_implication": "Defines the verification oracle contract for high-risk AgentOS state transitions.",
+  "theme_ids": [
+    "ai_native_software_engineering",
+    "scientific_discovery_and_structure_recovery"
+  ],
+  "trend_slugs": [
+    "formal-verification-types-neuro-symbolic-code",
+    "automated-conjecture-verification"
+  ],
+  "bet_slugs": [
+    "formal-property-oracles-for-coding-agents"
+  ],
+  "north_star_ids": [
+    "agent-os",
+    "atlas-os"
+  ]
+}

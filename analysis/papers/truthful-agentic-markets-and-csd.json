@@ -1,0 +1,37 @@
+{
+  "slug": "truthful-agentic-markets-and-csd",
+  "title": "Truthful Multi-Agent Compute Clearing & Critical-Slowing-Down Cascade Monitors",
+  "venue_or_source": "MIT Game Theory & LMU Statistical Physics Phase-Transition Literature",
+  "year": 2026,
+  "lens": "academia",
+  "source_ref": "mit-game-theory-concepts-research/analysis/deep/auctions.json",
+  "source_sha256": "60cfb440e55e35f324d62411e5bd2bc7d57352991850a920786d4febc44d66d1",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "incentive_or_proxy_gap",
+  "core_claim": "Replacing cheap-talk agent negotiation with incentive-compatible clearing and lag-1 autocorrelation monitors prevents silent collusion and herd lock-in.",
+  "mechanism_delta": "Combines VCG-style truthful allocation rules with critical-slowing-down early-warning telemetry across coupled agent loops.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes that rising autocorrelation and variance warn of approaching cascade lock-in steps before macroscopic failure.",
+    "does_not_establish": "Does not eliminate false alarms during sudden exogenous demand shocks unrelated to internal coupling."
+  },
+  "product_implication": "Informs AgentOS multi-agent resource allocation and Operations cascade alerts.",
+  "theme_ids": [
+    "collective_dynamics_and_phase_transitions",
+    "strategic_agents_and_market_mechanisms"
+  ],
+  "trend_slugs": [
+    "agentic-auctions-compute-markets",
+    "multi-agent-synchronization-cascades",
+    "repeated-trust-reputation-collusion"
+  ],
+  "bet_slugs": [
+    "verifiable-multi-agent-markets",
+    "early-warning-synchronization-monitors"
+  ],
+  "north_star_ids": [
+    "agent-os",
+    "fabric-os"
+  ]
+}

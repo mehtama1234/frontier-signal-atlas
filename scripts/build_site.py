@@ -9,7 +9,7 @@ from pathlib import Path
 
 from labs_bundle import LAB_META, LABS_JS, THEME_TO_LAB, lab_container_html
 from studio_builder import build_studio_page
-from atlas_views import build_graph_page, build_search_page
+from atlas_views import build_graph_page, build_papers_page, build_search_page, build_vision_page
 from signal_cli import compute_trend_status
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -173,6 +173,8 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("workbench", f"{prefix}workbench.html", "Review Workbench"),
         ("watchlist", f"{prefix}watchlist.html", "Watchlist"),
         ("opportunities", f"{prefix}opportunities.html", "Collision Bets"),
+        ("papers", f"{prefix}papers.html", "Papers"),
+        ("vision", f"{prefix}vision.html", "Vision"),
         ("digest", f"{prefix}digest.html", "Digest"),
         ("bridge", f"{prefix}course-bridge.html", "27-Repo Portal"),
         ("graph", f"{prefix}graph.html", "Concept Graph"),
@@ -971,7 +973,14 @@ def main() -> int:
         build_watchlist(taxonomy, trends, signal_data, drift_report, observation_candidates),
         encoding="utf-8",
     )
+    papers_dir = ROOT / "analysis" / "papers"
+    papers = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(papers_dir.glob("*.json"))] if papers_dir.exists() else []
+    vision_map_path = ROOT / "data" / "vision-map.json"
+    vision_map = json.loads(vision_map_path.read_text(encoding="utf-8")) if vision_map_path.exists() else {}
+
     (SITE / "opportunities.html").write_text(build_opportunities(bets, trends, bet_results), encoding="utf-8")
+    (SITE / "papers.html").write_text(build_papers_page(papers, trends, bets, vision_map, shell), encoding="utf-8")
+    (SITE / "vision.html").write_text(build_vision_page(vision_map, trends, shell), encoding="utf-8")
     (SITE / "digest.html").write_text(build_digest(taxonomy, trends, signal_data, review_ledger, bets, bet_results), encoding="utf-8")
     (SITE / "course-bridge.html").write_text(build_course_bridge(graph), encoding="utf-8")
     (SITE / "graph.html").write_text(build_graph_page(taxonomy, trends, graph, bets, bet_results, shell), encoding="utf-8")
@@ -983,7 +992,7 @@ def main() -> int:
             (SITE / "trends" / f"{slug}.html").write_text(
                 build_trend_page(theme, trends[slug], by_slug_sigs[slug]), encoding="utf-8"
             )
-    print(f"built Signal Desk v2 site -> {SITE} (12 hub pages + {len(trends)} trend pages + {len(LAB_META)} Zero-GPU labs)")
+    print(f"built Signal Desk v2 site -> {SITE} (14 hub pages + {len(trends)} trend pages + {len(LAB_META)} Zero-GPU labs)")
     return 0
 
 

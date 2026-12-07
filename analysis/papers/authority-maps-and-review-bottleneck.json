@@ -1,0 +1,36 @@
+{
+  "slug": "authority-maps-and-review-bottleneck",
+  "title": "Authority Maps, MicroVM Replay Cages & the Agentic Code-Review Bottleneck",
+  "venue_or_source": "Stanford CS146S Modern Software Development & Production Studies",
+  "year": 2026,
+  "lens": "industry",
+  "source_ref": "stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/ai-security-scanning-false-positive-trap.json",
+  "source_sha256": "47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "incentive_or_proxy_gap",
+  "core_claim": "Generating code faster shifts the delivery bottleneck directly onto human diff comprehension unless machine-checked authority boundaries filter patches first.",
+  "mechanism_delta": "Adds machine-checked authority maps and immutable MicroVM replay cages upstream of human code review.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes that shrinking reviewer scope to verified invariant-preserving diffs cuts review time and escaped defects.",
+    "does_not_establish": "Does not eliminate human architectural review for unstated product requirements or breaking schema changes."
+  },
+  "product_implication": "Forms the core execution gate of AgentOS (`/agents`) software factories.",
+  "theme_ids": [
+    "ai_native_software_engineering",
+    "autonomous_software_factories_and_ops"
+  ],
+  "trend_slugs": [
+    "agentic-code-review-understanding-bottleneck",
+    "context-engineering-authority-maps",
+    "background-agents-software-factories"
+  ],
+  "bet_slugs": [
+    "ai-swe-verifier-cage-and-authority-maps",
+    "cache-aware-microvm-sre-factories"
+  ],
+  "north_star_ids": [
+    "agent-os"
+  ]
+}

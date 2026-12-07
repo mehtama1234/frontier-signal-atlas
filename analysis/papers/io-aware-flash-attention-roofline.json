@@ -1,0 +1,36 @@
+{
+  "slug": "io-aware-flash-attention-roofline",
+  "title": "IO-Aware Tiled Attention & Roofline Bandwidth Limits in Long-Context Serving",
+  "venue_or_source": "Stanford CS336 / CMU 10-714 / MIT 6.5940 Systems Literature",
+  "year": 2026,
+  "lens": "academia",
+  "source_ref": "stanford-course-concepts-research/analysis/lectures/cme295-01.md",
+  "source_sha256": "715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "waiting_or_movement",
+  "core_claim": "Single-user decode and long-context attention are capped by off-chip HBM byte movement rather than arithmetic FLOPs.",
+  "mechanism_delta": "Tiles attention blocks inside fast on-chip SRAM so intermediate matrices never round-trip to slow HBM.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes that fusing memory-bound kernels and paging KV blocks cuts wall-clock latency proportionally to bytes avoided.",
+    "does_not_establish": "Does not remove compute saturation when batch sizes or dense prefills push arithmetic intensity past the chip ridge point."
+  },
+  "product_implication": "Defines the core roofline planner equations inside FabricOS (`/fabric`).",
+  "theme_ids": [
+    "distributed_consensus_parallel_silicon_and_production_ai",
+    "efficient_ai_systems_and_hardware_codesign",
+    "representation_geometry_and_efficient_models"
+  ],
+  "trend_slugs": [
+    "attention-memory-movement-wall",
+    "io-aware-kernels-and-roofline-tiling",
+    "paged-kv-and-sparse-long-context-serving"
+  ],
+  "bet_slugs": [
+    "roofline-fused-serving-with-idempotent-quorum-state"
+  ],
+  "north_star_ids": [
+    "fabric-os"
+  ]
+}
