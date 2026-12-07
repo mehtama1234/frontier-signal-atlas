@@ -270,14 +270,16 @@ export default function Labs() {
           <h2>Phase boundary</h2>
           {data ? (
             <PhaseHeatmap d={data} x={x} y={y} />
+          ) : error ? (
+            <p className="error" role="alert">{error}</p>
           ) : (
-            error || "Calculating sweep…"
+            <p className="muted" role="status">Calculating sweep…</p>
           )}
         </section>
       </div>
       <section className="panel">
         <h2>Repository labs</h2>
-        <p className="error">{labs.error}</p>
+        {labs.error && <p className="error" role="alert">{labs.error}</p>}
         {executionError && (
           <div className="error" role="alert">
             <p>{executionError}</p>
@@ -328,8 +330,9 @@ export default function Labs() {
       <section className="panel" aria-label="Lab execution history">
         <h2>Recent lab executions</h2>
         {dispositionError ? <p className="error" role="alert">{dispositionError}</p> : null}
-        {runHistory.error && <p className="error">{runHistory.error}</p>}
-        {!runHistory.error && !runHistory.data?.length && <p>No lab executions recorded for this tenant.</p>}
+        {runHistory.error && <p className="error" role="alert">{runHistory.error}</p>}
+        {!runHistory.data && !runHistory.error && <p className="muted" role="status">Loading recent lab executions…</p>}
+        {runHistory.data?.length === 0 && <p className="empty" role="status">No lab executions recorded for this tenant.</p>}
         {!!runHistory.data?.length && (
           <div className="scroll">
             <table>

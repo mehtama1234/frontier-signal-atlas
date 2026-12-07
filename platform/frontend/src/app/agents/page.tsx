@@ -397,12 +397,12 @@ export default function Agents() {
                 ))}
               </select>
             </label>
-            {atlasThemes.error && <p className="error">{atlasThemes.error}</p>}
+            {atlasThemes.error && <p className="error" role="alert">{atlasThemes.error}</p>}
             <p className="muted">
               Atlas reads the packet bytes and exports their source hash, revision, review state, and disproof test.
             </p>
-            {evidenceLoading && <p>Loading source-pinned bundle…</p>}
-            {evidenceError && <p className="error">{evidenceError}</p>}
+            {evidenceLoading && <p role="status">Loading source-pinned bundle…</p>}
+            {evidenceError && <p className="error" role="alert">{evidenceError}</p>}
             {atlasEvidence && (
               <div className="mono" aria-label="Selected Atlas evidence bundle">
                 <div>Bundle: {atlasEvidence.id}</div>
@@ -446,7 +446,7 @@ export default function Agents() {
           </div>
         </section>
       )}
-      <p className="error">{err || plans.error}</p>
+      {(err || plans.error) && <p className="error" role="alert">{err || plans.error}</p>}
       <section className="panel">
         <div className="row">
           <h2>Department DAG</h2>

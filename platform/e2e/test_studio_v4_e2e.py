@@ -599,7 +599,7 @@ def test_reviewer_session_refresh(page: Page, token_state: dict[str, str | bool]
     page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
     page.get_by_role("button", name="Connect").click()
     page.get_by_text("Reviewer · e2e.plan-author").wait_for()
-    page.get_by_text("No bundles are retained for this reviewer yet.").wait_for(timeout=10000)
+    page.get_by_text("No bundles are retained for this reviewer yet.", exact=True).wait_for(timeout=10000)
     token_state["inject_auth"] = True
     print("   PASS: signing in refetched protected evidence data without navigating away")
 
