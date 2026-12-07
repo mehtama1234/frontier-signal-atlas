@@ -275,7 +275,7 @@ function MeaningReviewPanel({
           )}
         </div>
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <label>
         Theme to review
         <select
@@ -501,7 +501,7 @@ function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
               : error}
         </p>
       )}
-      {!data && !error && <p className="muted">Loading Atlas feedback proposals…</p>}
+      {!data && !error && <p className="muted" role="status">Loading Atlas feedback proposals…</p>}
       {data && visible.length === 0 && (
         <p className="empty">
           {showReviewed ? "No review decisions have been recorded." : "No proposals are awaiting review."}
@@ -690,7 +690,7 @@ function PaperDrawer({ id, close }: { id: string; close: () => void }) {
         <div className="eyebrow">Theme evidence</div>
         <button onClick={close}>Close ×</button>
       </div>
-      {error}
+      {error && <p className="error" role="alert">{error}</p>}
       <h2>{t?.title}</h2>
       <Fields
         items={[
@@ -1030,8 +1030,8 @@ export default function Atlas() {
           {selectedProposalId && (
             <section className="panel" aria-label="Frozen proposal delivery history">
               <h3>Proposal delivery history</h3>
-              {selectedProposalEvents.error && <p className="error">Delivery history unavailable: {selectedProposalEvents.error}</p>}
-              {!selectedProposalEvents.data && !selectedProposalEvents.error && <p className="muted">Loading tenant-scoped delivery reports…</p>}
+              {selectedProposalEvents.error && <p className="error" role="alert">Delivery history unavailable: {selectedProposalEvents.error}</p>}
+              {!selectedProposalEvents.data && !selectedProposalEvents.error && <p className="muted" role="status">Loading tenant-scoped delivery reports…</p>}
               {selectedProposalEvents.data?.length === 0 && <p className="muted">No delivery reports recorded. A queued proposal has not been validated or published by this report ledger.</p>}
               {selectedProposalEvents.data && selectedProposalEvents.data.length > 0 && (
                 <ol>
@@ -1240,7 +1240,7 @@ export default function Atlas() {
           </form>
         </section>
       )}
-      <p className="error">{err || (tab === "feedback" ? "" : rows.error || theme.error)}</p>
+      {(err || (tab === "feedback" ? "" : rows.error || theme.error)) && <p className="error" role="alert">{err || (tab === "feedback" ? "" : rows.error || theme.error)}</p>}
       {tab !== "feedback" && <div className="grid">
         {tab === "themes"
           ? theme.data?.map((t) => (

@@ -85,7 +85,13 @@ export default function HardwareEvidencePage() {
         <div className="row"><strong>{bundle.id}</strong><span className="pill">{bundle.review_status}</span></div>
         <p className="muted">{bundle.evidence_class} · host attestation: {bundle.host_attestation}</p>
         <small>{new Date(bundle.created_at).toLocaleString()}</small>
-      </button>)}</div> : <p className="muted">{bundleError ? "Connect a reviewer with evidence.read to load bundles." : "No bundles are retained for this reviewer yet."}</p>}
+      </button>)}</div> : bundleError ? (
+        <p className="muted">Bundle list unavailable. Check your reviewer access above, then refresh.</p>
+      ) : !bundles ? (
+        <p className="muted" role="status">Loading retained evidence bundles…</p>
+      ) : (
+        <p className="empty" role="status">No bundles are retained for this reviewer yet.</p>
+      )}
       {selected && <div className="evidence-detail">
         <div className="row"><h3>Bundle details</h3><button disabled={Boolean(busy)} onClick={() => void perform("download", async () => {
           const blob = await downloadArchive(selected.id); const href = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = href; anchor.download = `${selected.archive_sha256}.zip`; anchor.click(); URL.revokeObjectURL(href);
@@ -108,7 +114,7 @@ export default function HardwareEvidencePage() {
       <div className="panel"><div className="eyebrow">04 · Candidate</div><h2>Derive a Watchlist candidate</h2>
         <p className="muted">Requires the latest independent review to accept. The candidate remains <code>candidate_unverified</code> and cannot change the canonical signal status.</p>
         <label>Watchlist signal<select value={signalId} onChange={(event) => setSignalId(event.target.value)}><option value="">Choose a signal</option>{signals?.map((signal) => <option key={signal.id} value={signal.id}>{signal.id}{signal.title ? ` · ${signal.title}` : ""}</option>)}</select></label>
-        {signalError && <p className="error">Watchlist signals require candidate.read.</p>}
+        {signalError && <p className="error" role="alert">Watchlist signals require candidate.read.</p>}
         <label>Proposed status<select value={candidateStatus} onChange={(event) => setCandidateStatus(event.target.value)}>{["watching", "confirmed", "falsified", "inconclusive"].map((status) => <option key={status}>{status}</option>)}</select></label>
         <div className="row evidence-selects"><label>Condition<select value={condition} onChange={(event) => setCondition(event.target.value as typeof condition)}><option>baseline</option><option>speculative</option></select></label><label>Metric<select value={metric} onChange={(event) => setMetric(event.target.value as typeof metric)}>{metrics.map((value) => <option key={value}>{value}</option>)}</select></label></div>
         <label>Candidate rationale<textarea value={candidateRationale} onChange={(event) => setCandidateRationale(event.target.value)} maxLength={2000} placeholder="Describe how this value bears on the selected signal." /></label>

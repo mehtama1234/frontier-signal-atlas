@@ -644,9 +644,9 @@ export default function Fabric() {
           </div>
         </div>
       </section>
-      <p className="error">
-        {roof.error || curve.error || spec.error || specAlt.error || plan.error}
-      </p>
+      {(roof.error || curve.error || spec.error || specAlt.error || plan.error) && (
+        <p className="error" role="alert">{roof.error || curve.error || spec.error || specAlt.error || plan.error}</p>
+      )}
     </>
   );
 }

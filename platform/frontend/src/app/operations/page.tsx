@@ -390,8 +390,8 @@ export default function Operations() {
         Tenant-scoped durable work and evidence, plus your mapped principal's activity on the shared review ledger.
         Counts describe stored records; they are not service-level guarantees.
       </p>
-      {error && <p className="error">Operations access unavailable: {error}</p>}
-      {!data && !error && <p className="muted">Loading tenant operations…</p>}
+      {error && <p className="error" role="alert">Operations access unavailable: {error}</p>}
+      {!data && !error && <p className="muted" role="status">Loading tenant operations…</p>}
       {data && (
         <>
           <div className="row" style={{ margin: "1rem 0" }}>
@@ -516,7 +516,7 @@ export default function Operations() {
             {data.lab_worker.status === "not_configured" ? (
               <p className="muted">No dedicated worker is configured. The backend leases up to {data.lab_worker.queue.execution_limit} lab job(s) at once; sandbox isolation and worker health depend on the deployment.</p>
             ) : data.lab_worker.status !== "healthy" ? (
-              <p className="error">The dedicated worker is not confirmed healthy. Lab runs may be rejected or fail until the local worker deployment is available.</p>
+              <p className="error" role="status">The dedicated worker is not confirmed healthy. Lab runs may be rejected or fail until the local worker deployment is available.</p>
             ) : null}
             <div className="kpis">
               {[
@@ -672,9 +672,9 @@ export default function Operations() {
           <section className="panel" style={{ marginTop: "1rem" }}>
             <h2>Tenant local KPI rules and outcomes</h2>
             <p className="muted">Review a rule that maps measured Fabric plan-calculation latency to local operational thresholds. It cannot change public Atlas watchlist status.</p>
-            {localKpiError && <p className="error">Local KPI action failed: {localKpiError}</p>}
-            {localKpi.error && <p className="error">Local KPI records unavailable: {localKpi.error}</p>}
-            {!localKpi.data && !localKpi.error && <p className="muted">Loading tenant local KPI records…</p>}
+            {localKpiError && <p className="error" role="alert">Local KPI action failed: {localKpiError}</p>}
+            {localKpi.error && <p className="error" role="alert">Local KPI records unavailable: {localKpi.error}</p>}
+            {!localKpi.data && !localKpi.error && <p className="muted" role="status">Loading tenant local KPI records…</p>}
             {localKpi.data && (
               <>
                 <p className="tag">{localKpi.data.metric_scope}</p>
