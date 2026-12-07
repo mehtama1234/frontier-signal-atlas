@@ -698,8 +698,30 @@ def test_hardware_evidence_user_journey(page: Page, token_state: dict[str, str |
     page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
     page.get_by_role("button", name="Connect", exact=True).click()
     page.get_by_text("Reviewer · e2e.plan-author").wait_for()
-    page.get_by_role("link", name="Hardware evidence").click()
+    bundle_attempts = 0
+    def fail_first_bundle_list_request(route):
+        nonlocal bundle_attempts
+        bundle_attempts += 1
+        if bundle_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary evidence list outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/atlas/hardware-evidence?refresh=1", fail_first_bundle_list_request)
+    with page.expect_response(lambda response: "/api/v1/atlas/hardware-evidence?refresh=1" in response.url) as failed_bundles:
+        page.get_by_role("button", name="Refresh", exact=True).click()
+    assert failed_bundles.value.status == 503
     page.get_by_role("heading", name="Hardware evidence").wait_for()
+    page.get_by_text("Bundle list unavailable: Temporary evidence list outage Check your reviewer access, then retry.", exact=True).wait_for()
+    page.unroute("**/api/v1/atlas/hardware-evidence?refresh=1", fail_first_bundle_list_request)
+    with page.expect_response(lambda response: "/api/v1/atlas/hardware-evidence?refresh=1" in response.url) as retried_bundles:
+        page.get_by_role("button", name="Retry retained bundles").click()
+    assert retried_bundles.value.status == 200
+    page.get_by_text("No bundles are retained for this reviewer yet.", exact=True).wait_for()
     archive = _hardware_bundle_zip()
     with page.expect_response(
         lambda response: response.request.method == "POST"

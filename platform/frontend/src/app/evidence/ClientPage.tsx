@@ -35,8 +35,8 @@ function Digest({ label, value }: { label: string; value: string }) {
 
 export default function HardwareEvidencePage() {
   const [refresh, setRefresh] = useState(0);
-  const { data: bundles, error: bundleError } = useData<Bundle[]>(`/atlas/hardware-evidence?refresh=${refresh}`);
-  const { data: signals, error: signalError } = useData<Signal[]>(`/atlas/watchlist?refresh=${refresh}`);
+  const { data: bundles, error: bundleError, retry: retryBundles } = useData<Bundle[]>(`/atlas/hardware-evidence?refresh=${refresh}`);
+  const { data: signals, error: signalError, retry: retrySignals } = useData<Signal[]>(`/atlas/watchlist?refresh=${refresh}`);
   const [selectedId, setSelectedId] = useState("");
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState("");
@@ -50,6 +50,9 @@ export default function HardwareEvidencePage() {
   const [candidateRationale, setCandidateRationale] = useState("");
   const [candidateResult, setCandidateResult] = useState<Candidate | null>(null);
   const selected = bundles?.find((bundle) => bundle.id === selectedId) ?? bundles?.[0];
+  const accessError = [bundleError, signalError].find((value) =>
+    value && (/reviewer session required|not allowed for the connected reviewer/i.test(value)),
+  );
   const refreshed = () => setRefresh((value) => value + 1);
   const perform = async (label: string, action: () => Promise<unknown>, success: string) => {
     setBusy(label); setError(""); setMessage("");
@@ -65,7 +68,7 @@ export default function HardwareEvidencePage() {
     <div className="panel evidence-boundary"><strong>Evidence boundary</strong><p>Integrity verification checks package structure and hashes. It does not prove scientific validity, physical hardware identity, or the truth of a measurement. Accepted reviews and derived observations do not change canonical Watchlist status or authorize claims.</p></div>
 
     {message && <div className="panel evidence-success" role="status">{message}</div>}
-    {(error || bundleError || signalError) && <div className="panel error" role="alert">{error || bundleError || signalError}</div>}
+    {(error || accessError) && <div className="panel error" role="alert">{error || accessError}</div>}
 
     <section className="panel">
       <div className="eyebrow">01 · Submit</div><h2>Upload a verified bundle</h2>
@@ -86,7 +89,10 @@ export default function HardwareEvidencePage() {
         <p className="muted">{bundle.evidence_class} · host attestation: {bundle.host_attestation}</p>
         <small>{new Date(bundle.created_at).toLocaleString()}</small>
       </button>)}</div> : bundleError ? (
-        <p className="muted">Bundle list unavailable. Check your reviewer access above, then refresh.</p>
+        <div className="error request-error" role="alert">
+          <span>Bundle list unavailable: {bundleError} Check your reviewer access, then retry.</span>
+          <button type="button" onClick={retryBundles}>Retry retained bundles</button>
+        </div>
       ) : !bundles ? (
         <p className="muted" role="status">Loading retained evidence bundles…</p>
       ) : (
@@ -114,7 +120,11 @@ export default function HardwareEvidencePage() {
       <div className="panel"><div className="eyebrow">04 · Candidate</div><h2>Derive a Watchlist candidate</h2>
         <p className="muted">Requires the latest independent review to accept. The candidate remains <code>candidate_unverified</code> and cannot change the canonical signal status.</p>
         <label>Watchlist signal<select value={signalId} onChange={(event) => setSignalId(event.target.value)}><option value="">Choose a signal</option>{signals?.map((signal) => <option key={signal.id} value={signal.id}>{signal.id}{signal.title ? ` · ${signal.title}` : ""}</option>)}</select></label>
-        {signalError && <p className="error" role="alert">Watchlist signals require candidate.read.</p>}
+        {signalError && <div className="error request-error" role="alert">
+          <span>Watchlist signals unavailable: {signalError} Check that the reviewer has candidate.read.</span>
+          <button type="button" onClick={retrySignals}>Retry Watchlist signals</button>
+        </div>}
+        {signals && signals.length === 0 && <p className="muted" role="status">No Watchlist signals are available for this reviewer.</p>}
         <label>Proposed status<select value={candidateStatus} onChange={(event) => setCandidateStatus(event.target.value)}>{["watching", "confirmed", "falsified", "inconclusive"].map((status) => <option key={status}>{status}</option>)}</select></label>
         <div className="row evidence-selects"><label>Condition<select value={condition} onChange={(event) => setCondition(event.target.value as typeof condition)}><option>baseline</option><option>speculative</option></select></label><label>Metric<select value={metric} onChange={(event) => setMetric(event.target.value as typeof metric)}>{metrics.map((value) => <option key={value}>{value}</option>)}</select></label></div>
         <label>Candidate rationale<textarea value={candidateRationale} onChange={(event) => setCandidateRationale(event.target.value)} maxLength={2000} placeholder="Describe how this value bears on the selected signal." /></label>
