@@ -1841,7 +1841,7 @@ def test_restored_run_tenant_isolation(page: Page, token_state: dict[str, str]) 
 
 
 def test_responsive_navigation(page: Page) -> None:
-    """Verify the shell, platform journey, and keyboard entry point across screen sizes."""
+    """Check all primary screens for responsive overflow and preserve keyboard navigation."""
     page.goto(f"{FRONTEND_URL}/overview", wait_until="domcontentloaded")
     page.get_by_role("heading", name="Workspace overview").wait_for()
     page.get_by_role("heading", name="Move evidence toward action").wait_for()
@@ -1853,14 +1853,31 @@ def test_responsive_navigation(page: Page) -> None:
     assert skip_link.evaluate("el => el === document.activeElement"), "Keyboard skip link is not first"
     page.keyboard.press("Enter")
     assert page.locator("#workspace-content").evaluate("el => el === document.activeElement"), "Skip link did not focus workspace"
+    routes = ("/", "/overview", "/atlas", "/evidence", "/blind", "/fabric", "/agents", "/labs", "/operations")
     for width in (360, 768, 1440):
         page.set_viewport_size({"width": width, "height": 900})
-        active = page.locator("nav a[aria-current='page']")
-        assert active.get_attribute("href") == "/overview", f"Overview navigation context missing at {width}px"
-        page.get_by_role("link", name="Blinded review").wait_for(state="visible")
-        document_width = page.evaluate("document.documentElement.scrollWidth")
-        assert document_width <= width, f"Page overflows horizontally at {width}px: {document_width}px"
-    print("PASS: grouped navigation stays usable without page overflow at 360, 768, and 1440px")
+        for route in routes:
+            page.goto(f"{FRONTEND_URL}{route}", wait_until="networkidle")
+            page.locator("article h1").wait_for()
+            active = page.locator("nav a[aria-current='page']")
+            expected_active = route if route != "/" else "/"
+            assert active.get_attribute("href") == expected_active, f"Navigation context missing at {route} / {width}px"
+            page.get_by_role("link", name="Blinded review").wait_for(state="visible")
+            document_width = page.evaluate("document.documentElement.scrollWidth")
+            if document_width > width:
+                offenders = page.evaluate("""() => [...document.body.querySelectorAll('*')]
+                    .filter(el => el.scrollWidth > el.clientWidth + 2)
+                    .map(el => ({tag: el.tagName, className: String(el.className),
+                      text: (el.innerText || '').slice(0, 100), client: el.clientWidth,
+                      scroll: el.scrollWidth, rect: Math.round(el.getBoundingClientRect().width)}))
+                    .sort((a, b) => b.scroll - a.scroll).slice(0, 8)""")
+                outside = page.evaluate("""() => [...document.body.querySelectorAll('*')]
+                    .map(el => ({tag: el.tagName, className: String(el.className),
+                      right: Math.round(el.getBoundingClientRect().right),
+                      text: (el.innerText || '').slice(0, 70)}))
+                    .filter(el => el.right > innerWidth).slice(0, 8)""")
+                assert False, f"{route} overflows horizontally at {width}px: {document_width}px; offenders={offenders}; outside={outside}"
+    print("PASS: all nine routes fit without page overflow at 360, 768, and 1440px")
 
 
 def main() -> int:
