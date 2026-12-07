@@ -1992,11 +1992,18 @@ def test_responsive_navigation(page: Page) -> None:
     page.keyboard.press("Enter")
     assert page.locator("#workspace-content").evaluate("el => el === document.activeElement"), "Skip link did not focus workspace"
     routes = ("/", "/overview", "/atlas", "/evidence", "/blind", "/fabric", "/agents", "/labs", "/operations")
+    page_titles = {
+        "/": "Decision desk", "/overview": "Overview", "/atlas": "AtlasOS",
+        "/evidence": "Hardware evidence", "/blind": "Blinded review",
+        "/fabric": "FabricOS", "/agents": "AgentOS", "/labs": "Phase labs",
+        "/operations": "Operations",
+    }
     for width in (360, 768, 1440):
         page.set_viewport_size({"width": width, "height": 900})
         for route in routes:
             page.goto(f"{FRONTEND_URL}{route}", wait_until="networkidle")
             page.locator("article h1").wait_for()
+            assert page.title() == f"{page_titles[route]} · Signal-Desk Studio", f"Page title missing route context at {route}"
             active = page.locator("nav a[aria-current='page']")
             expected_active = route if route != "/" else "/"
             assert active.get_attribute("href") == expected_active, f"Navigation context missing at {route} / {width}px"
