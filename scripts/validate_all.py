@@ -25,6 +25,7 @@ def main() -> int:
         run(["python3", "scripts/paper_gate.py", "validate-all"])
         run(["python3", "scripts/paper_gate.py", "render-all"])
         run(["python3", "scripts/build_vision_map.py"])
+        run(["python3", "scripts/sync_studio_data.py"])
         run(["python3", "scripts/ingest_signals.py"])
         run(["python3", "scripts/build_site.py"])
         run(["python3", "scripts/validate_site.py"])
