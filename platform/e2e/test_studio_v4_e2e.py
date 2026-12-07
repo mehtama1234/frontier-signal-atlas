@@ -1048,7 +1048,38 @@ def test_fabric(page: Page) -> None:
     page.get_by_text("Planning context copied to clipboard.", exact=True).wait_for(timeout=5000)
     copied = json.loads(page.evaluate("() => navigator.clipboard.readText()"))
     assert copied == plan_result["agent_os_planning_context"], "Copied context did not match the selected planner inputs"
-    print(f"   PASS: /fabric recomputed a failing 50 ms SLA and copied the matching planning context; decode speedup={decode_card}, regime={regime_tag!r}")
+    planner.get_by_role("link", name="Review plan in AgentOS →").click()
+    page.wait_for_url("**/agents?blueprint=roofline-plan-review*", timeout=15000)
+    page.get_by_text("Fabric policy (simulated)", exact=False).wait_for(timeout=10000)
+    atlas_select = page.get_by_label("Atlas evidence source")
+    atlas_select.wait_for(state="visible", timeout=10000)
+    page.wait_for_function(
+        "() => document.querySelectorAll('select[aria-label=\"Atlas evidence source\"] option').length > 1",
+        timeout=15000,
+    )
+    first_theme_value = atlas_select.locator("option").nth(1).get_attribute("value")
+    assert first_theme_value, "Expected at least one Atlas theme option for Fabric plan review"
+    with page.expect_response(
+        lambda r: "/api/v1/atlas/contracts/evidence-bundles/" in r.url and r.status == 200
+    ):
+        atlas_select.select_option(first_theme_value)
+    with page.expect_response(
+        lambda r: "/api/v1/fabric/plan-review-contract" in r.url and r.request.method == "POST" and r.status == 200
+    ):
+        page.get_by_role("button", name="Build Fabric plan contract").click()
+    page.get_by_text("Built digest-pinned simulated Fabric plan contract", exact=False).wait_for(timeout=10000)
+    with page.expect_response(
+        lambda r: "/api/v1/departments/runs" in r.url and r.request.method == "POST" and r.status == 201
+    ) as launch_resp:
+        page.get_by_role("button", name="Launch virtual department").click()
+    launched_run_id = launch_resp.value.json()["id"]
+    page.wait_for_url(f"**/agents?run={launched_run_id}", timeout=10000)
+    dag_panel = page.locator("section.panel", has=page.get_by_role("heading", name="Department DAG"))
+    try:
+        expect(dag_panel.locator("span.tag").first).to_have_text("completed", timeout=20000)
+    except Exception as exc:
+        raise AssertionError(f"roofline-plan-review did not complete; DAG panel:\n{dag_panel.inner_text()}") from exc
+    print(f"   PASS: /fabric -> /agents built digest-pinned contract and completed roofline-plan-review run {launched_run_id}; decode speedup={decode_card}, regime={regime_tag!r}")
 
 
 def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_errors: list[str]) -> None:

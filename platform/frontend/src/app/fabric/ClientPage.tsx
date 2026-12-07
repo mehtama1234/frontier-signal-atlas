@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { useData, words } from "../../lib/api";
 type Roof = {
@@ -677,12 +678,20 @@ export default function Fabric() {
               <div style={{ marginTop: 14 }}>
                 <div className="row">
                   <small>Simulated RL rollout planning context (not an execution budget)</small>
-                  <button
-                    aria-label="Copy planning context"
-                    onClick={() => void copyPlanningContext()}
-                  >
-                    {copiedBudget ? "Copied JSON" : "Copy planning context"}
-                  </button>
+                  <div className="row" style={{ gap: 8 }}>
+                    <button
+                      aria-label="Copy planning context"
+                      onClick={() => void copyPlanningContext()}
+                    >
+                      {copiedBudget ? "Copied JSON" : "Copy planning context"}
+                    </button>
+                    <Link
+                      className="action"
+                      href={`/agents?blueprint=roofline-plan-review&batch_size=${batch}&seq_len=${seq}&kv=${encodeURIComponent(kv)}&precision=${encodeURIComponent(prec)}&disaggregate=${dis}&eagle3=${eagle}&output_tokens=${outputTokens}&ttft_sla_ms=${ttftSlaMs}&tpot_sla_ms=${tpotSlaMs}&rl_rollout_fraction=${rlRolloutFraction}&reward_noise=${noise}`}
+                    >
+                      Review plan in AgentOS →
+                    </Link>
+                  </div>
                 </div>
                 <p className="muted" role="status" aria-live="polite">
                   {copiedBudget ? "Planning context copied to clipboard." : copyError}
