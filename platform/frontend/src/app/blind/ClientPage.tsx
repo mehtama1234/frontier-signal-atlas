@@ -25,6 +25,7 @@ export default function BlindReview() {
   const [fallback, setFallback] = useState("");
   const [live, setLive] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [restoreStatus, setRestoreStatus] = useState<"idle" | "loading" | "failed">("idle");
   const [error, setError] = useState("");
   const stamp = useRef<number | null>(null);
   const elapsed = useRef(empty());
@@ -75,13 +76,24 @@ export default function BlindReview() {
     setChoice(item.selection || "");
     setFallback("");
     setView(item);
+    setRestoreStatus("idle");
     pending.current = null;
+  }
+  async function restoreSavedSession(sessionRun = run) {
+    const saved = localStorage.getItem("blind-session:" + sessionRun);
+    if (!saved) { setRestoreStatus("idle"); return; }
+    setRestoreStatus("loading"); setError("");
+    try {
+      display(await request<Item>(endpoint + "/blind/" + saved));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+      setRestoreStatus("failed");
+    }
   }
   useEffect(() => {
     const id = new URLSearchParams(location.search).get("run") || "";
     setRun(id);
-    const saved = localStorage.getItem("blind-session:" + id);
-    if (saved) request<Item>(endpoint + "/blind/" + saved).then(display).catch(e => setError(String(e)));
+    void restoreSavedSession(id);
     const hidden = () => { if (document.hidden) pause(); };
     window.addEventListener("blur", pause);
     window.addEventListener("pagehide", pause);
@@ -140,7 +152,11 @@ export default function BlindReview() {
       ? <p className="tag" role="status">Signed in as {reviewer.reviewer_id}; this account is recorded as the reviewer.</p>
       : <p className={reviewerError ? "error" : "muted"} role={reviewerError ? "alert" : "status"}>{reviewerError || "Checking reviewer access…"}</p>}
     {error && <p role="alert">{error}</p>}
-    {!view && <>
+    {!view && restoreStatus === "loading" && <p role="status">Restoring your saved review…</p>}
+    {!view && restoreStatus === "failed" && <button type="button" disabled={busy} onClick={() => void restoreSavedSession()}>
+      Retry restoring saved review
+    </button>}
+    {!view && restoreStatus === "idle" && <>
       <form onSubmit={ev => { ev.preventDefault(); void start(); }}>
         <label>Comparison ID<input value={run} required onChange={e=>setRun(e.target.value)}/></label>
         <button disabled={busy || !reviewer?.reviewer_id || !run.trim()}>Start review</button>
