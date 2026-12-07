@@ -749,7 +749,7 @@ function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
   );
 }
 function PaperDrawer({ id, close }: { id: string; close: () => void }) {
-  const { data: t, error } = useData<Detail>(
+  const { data: t, error, retry } = useData<Detail>(
     "/atlas/themes/" + encodeURIComponent(id),
   );
   const m = t?.mml_json;
@@ -759,7 +759,8 @@ function PaperDrawer({ id, close }: { id: string; close: () => void }) {
         <div className="eyebrow">Theme evidence</div>
         <button onClick={close}>Close ×</button>
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && <div className="error request-error" role="alert"><span>Theme evidence unavailable: {error}</span><button type="button" onClick={retry}>Retry theme evidence</button></div>}
+      {!t && !error && <p className="muted" role="status">Loading theme evidence…</p>}
       <h2>{t?.title}</h2>
       <Fields
         items={[
@@ -772,9 +773,11 @@ function PaperDrawer({ id, close }: { id: string; close: () => void }) {
           ["Evidence SHA-256", m?.evidence?.source_sha256],
         ]}
       />
+      {t?.labs.length === 0 && <p className="muted">No repository lab is linked to this theme yet.</p>}
       {t?.labs.map((l) => (
         <div key={l.id}>
           <h3>Zero-GPU lab metrics</h3>
+          <p><a href={`/labs?repo=${encodeURIComponent(l.repo_id)}&lab=${encodeURIComponent(l.lab_id)}#repository-lab-${encodeURIComponent(l.repo_id)}-${encodeURIComponent(l.lab_id)}`}>Open {l.topic || l.lab_id} in Repository labs →</a></p>
           <pre>{JSON.stringify(l.last_metrics_json, null, 2)}</pre>
         </div>
       ))}

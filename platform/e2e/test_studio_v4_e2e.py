@@ -1409,6 +1409,31 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
     print(f"   PASS: /atlas kept candidate writes private and isolated manual Watchlist status '{first_signal_id}' to its tenant")
 
 
+def test_atlas_to_labs_handoff(page: Page) -> None:
+    print("-> Testing Atlas theme to associated repository lab handoff...")
+    catalog = authenticated_json("GET", "/labs", PLAN_AUTHOR_TOKEN)
+    themes = authenticated_json("GET", "/atlas/themes", PLAN_AUTHOR_TOKEN)
+    pair = next(
+        ((theme, lab) for theme in themes for lab in catalog
+         if theme["repo_id"] == lab["repo_id"] and lab["topic"] in (theme["title"], theme["slug"])),
+        None,
+    )
+    assert pair is not None, "Expected a catalog lab associated with an Atlas theme"
+    theme, lab = pair
+    detail = authenticated_json("GET", f"/atlas/themes/{urllib.parse.quote(theme['id'], safe='')}", PLAN_AUTHOR_TOKEN)
+    assert any(item["id"] == lab["id"] for item in detail["labs"]), "Theme detail must expose its associated lab"
+
+    page.goto(f"{FRONTEND_URL}/atlas", wait_until="networkidle")
+    page.locator(".grid .card.click").filter(has_text=theme["title"]).click()
+    page.get_by_role("dialog", name="Theme evidence").wait_for()
+    page.get_by_role("link", name=f"Open {lab['topic'] or lab['lab_id']} in Repository labs →").click()
+    page.wait_for_url(f"**/labs?repo={urllib.parse.quote(lab['repo_id'])}&lab={urllib.parse.quote(lab['lab_id'])}#repository-lab-**")
+    row = page.locator(f"#repository-lab-{urllib.parse.quote(lab['repo_id'], safe='')}-{urllib.parse.quote(lab['lab_id'], safe='')}")
+    expect(row).to_have_class("linked-lab")
+    page.get_by_text("Opened from Atlas. The associated lab is highlighted below; review its repository and topic before running it.", exact=True).wait_for()
+    expect(row.get_by_role("button", name="Run lab")).to_be_enabled()
+
+
 def test_atlas_workspace_navigation(page: Page) -> None:
     print("-> Testing Atlas workspace deep links and browser history...")
     page.goto(f"{FRONTEND_URL}/atlas?view=claims", wait_until="networkidle")
@@ -2691,6 +2716,7 @@ def main() -> int:
                 test_fabric(page)
                 test_lab_worker_backpressure(page, http_errors, console_errors)
                 test_atlas_watchlist(page, token_state)
+                test_atlas_to_labs_handoff(page)
                 test_atlas_workspace_navigation(page)
                 test_lab_worker_operations(page, token_state)
                 test_agents(page, token_state, provider_stub)

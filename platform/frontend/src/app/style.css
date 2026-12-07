@@ -618,6 +618,16 @@ th {
 .scroll {
   overflow-x: auto;
 }
+.linked-lab {
+  outline: 2px solid #74d4b0;
+  outline-offset: -2px;
+  background: rgba(116, 212, 176, 0.1);
+}
+.linked-lab-status {
+  border-left: 3px solid #74d4b0;
+  padding: 10px 12px;
+  background: rgba(116, 212, 176, 0.08);
+}
 details {
   margin: 12px 0;
 }
