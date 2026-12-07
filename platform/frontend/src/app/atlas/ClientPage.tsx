@@ -229,7 +229,7 @@ function MeaningReviewPanel({
   const activeId = themes.some((t) => t.id === selectedId)
     ? selectedId
     : themes[0].id;
-  const { data: fetchedDetail, error } = useData<Detail>(
+  const { data: fetchedDetail, error, retry: retryDetail } = useData<Detail>(
     "/atlas/themes/" + encodeURIComponent(activeId),
   );
   const [detailOverride, setDetailOverride] = useState<Detail | null>(null);
@@ -275,7 +275,10 @@ function MeaningReviewPanel({
           )}
         </div>
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && <div className="error request-error" role="alert">
+        <span>Meaning Review detail unavailable: {error}</span>
+        <button type="button" onClick={retryDetail}>Retry theme detail</button>
+      </div>}
       <label>
         Theme to review
         <select
@@ -898,6 +901,10 @@ export default function Atlas() {
                 <option key={r}>{r}</option>
               ))}
             </select>
+            {all.error && <div className="error request-error" role="alert">
+              <span>Repository filters unavailable: {all.error}</span>
+              <button type="button" onClick={all.retry}>Retry repository filters</button>
+            </div>}
             {tab === "themes" && (
               <input
                 aria-label="Search themes"
@@ -1081,7 +1088,10 @@ export default function Atlas() {
           {selectedProposalId && (
             <section className="panel" aria-label="Frozen proposal delivery history">
               <h3>Proposal delivery history</h3>
-              {selectedProposalEvents.error && <p className="error" role="alert">Delivery history unavailable: {selectedProposalEvents.error}</p>}
+              {selectedProposalEvents.error && <div className="error request-error" role="alert">
+                <span>Delivery history unavailable: {selectedProposalEvents.error}</span>
+                <button type="button" onClick={selectedProposalEvents.retry}>Retry delivery history</button>
+              </div>}
               {!selectedProposalEvents.data && !selectedProposalEvents.error && <p className="muted" role="status">Loading tenant-scoped delivery reports…</p>}
               {selectedProposalEvents.data?.length === 0 && <p className="muted">No delivery reports recorded. A queued proposal has not been validated or published by this report ledger.</p>}
               {selectedProposalEvents.data && selectedProposalEvents.data.length > 0 && (
@@ -1291,7 +1301,15 @@ export default function Atlas() {
           </form>
         </section>
       )}
-      {(err || (tab === "feedback" ? "" : rows.error || theme.error)) && <p className="error" role="alert">{err || (tab === "feedback" ? "" : rows.error || theme.error)}</p>}
+      {err && <p className="error" role="alert">{err}</p>}
+      {tab !== "feedback" && rows.error && <div className="error request-error" role="alert">
+        <span>Atlas records unavailable: {rows.error}</span>
+        <button type="button" onClick={rows.retry}>Retry Atlas records</button>
+      </div>}
+      {tab === "themes" && theme.error && <div className="error request-error" role="alert">
+        <span>Theme list unavailable: {theme.error}</span>
+        <button type="button" onClick={theme.retry}>Retry theme list</button>
+      </div>}
       {tab !== "feedback" && <div className="grid">
         {tab === "themes"
           ? theme.data?.map((t) => (
