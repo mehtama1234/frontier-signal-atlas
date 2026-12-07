@@ -1425,7 +1425,30 @@ def test_atlas_workspace_navigation(page: Page) -> None:
     page.go_back(wait_until="networkidle")
     page.wait_for_url("**/atlas?view=claims")
     assert page.get_by_role("button", name="Red-team claim audit").get_attribute("aria-pressed") == "true"
-    print("   PASS: Atlas section links survive reload and browser back restores the prior workspace")
+
+    page.get_by_role("button", name="Themes & 3-lens matrix").click()
+    repo_filter = page.get_by_label("Repository")
+    repo_filter.wait_for()
+    repo_filter.select_option(index=1)
+    repo_value = repo_filter.input_value()
+    assert page.evaluate("new URLSearchParams(location.search).get('repo')") == repo_value
+    page.get_by_role("button", name="information", exact=True).click()
+    assert page.evaluate("new URLSearchParams(location.search).get('limit')") == "information"
+    search = page.get_by_label("Search themes")
+    search.fill("agent")
+    assert page.evaluate("new URLSearchParams(location.search).get('q')") == "agent"
+    page.reload(wait_until="networkidle")
+    assert repo_filter.input_value() == repo_value
+    assert page.get_by_role("button", name="information", exact=True).get_attribute("aria-pressed") == "true"
+    assert page.get_by_label("Search themes").input_value() == "agent"
+
+    page.go_back(wait_until="networkidle")
+    assert page.evaluate("new URLSearchParams(location.search).get('repo')") == repo_value
+    assert page.evaluate("new URLSearchParams(location.search).get('limit')") is None
+    assert page.get_by_label("Search themes").input_value() == ""
+    page.go_forward(wait_until="networkidle")
+    assert page.get_by_label("Search themes").input_value() == "agent"
+    print("   PASS: Atlas workspaces and repository, limit, and search filters survive reload and browser history")
 
 
 def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) -> str:
