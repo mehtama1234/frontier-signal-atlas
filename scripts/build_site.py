@@ -194,6 +194,8 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{esc(title)} · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="{prefix}style.css" />
+  <link rel="stylesheet" href="{prefix}signal-desk-theme.css" />
+  <script defer src="{prefix}cmd-palette.js"></script>
 </head>
 <body>
   <header class="topbar">
