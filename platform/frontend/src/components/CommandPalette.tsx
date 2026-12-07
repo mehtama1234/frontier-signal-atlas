@@ -52,6 +52,9 @@ type ExtractionDeskSummary = {
   }>;
 };
 
+import visionData from "../data/vision-map.json";
+import academyData from "../data/course-academy.json";
+
 export const ROOFLINEOS_ORIGIN = (
   process.env.NEXT_PUBLIC_ROOFLINEOS_ORIGIN || "http://127.0.0.1:8090"
 ).replace(/\/+$/, "");
@@ -66,6 +69,14 @@ const STUDIO_ROUTES: PaletteItem[] = [
     subtitle: "Studio journey map & system attention summary",
     href: "/overview",
     keywords: "overview home start journey map",
+  },
+  {
+    id: "route:/vision",
+    category: "Route",
+    title: "Visionary OS (5 Product North Stars)",
+    subtitle: "Interactive dependency canvas, 20/20 bet benchmarks & signal-desk-ui architecture",
+    href: "/vision",
+    keywords: "vision visionary north star bets benchmark architecture",
   },
   {
     id: "route:/",
@@ -171,6 +182,22 @@ const STUDIO_ROUTES: PaletteItem[] = [
     href: "/operations",
     keywords: "operations ops telemetry recovery",
   },
+  ...(visionData.north_stars ?? []).map((ns): PaletteItem => ({
+    id: `ns:${ns.id}`,
+    category: "Theme",
+    title: ns.name,
+    subtitle: `${ns.counts.papers} papers · ${ns.counts.proceed_bets} PROCEED / ${ns.counts.watch_bets} WATCH bets`,
+    href: "/vision",
+    keywords: `north star vision ${ns.id} ${ns.name}`,
+  })),
+  ...(academyData.repos ?? []).map((r): PaletteItem => ({
+    id: `repo:${r.repo}`,
+    category: "Theme",
+    title: r.repo,
+    subtitle: `${r.packets_harvested} validated Why-Ladder & MML packets`,
+    href: "/courses",
+    keywords: `course repo academy ${r.repo}`,
+  })),
 ];
 
 const OPERATIONS_ANCHORS: PaletteItem[] = [
