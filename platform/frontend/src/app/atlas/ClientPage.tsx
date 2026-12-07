@@ -827,6 +827,9 @@ export default function Atlas() {
     setSelectedProposalId(proposalId || "");
     setEvalSignalId(signalId || "");
     setReviewThemeId(themeId || "");
+    R(params.get("repo") || "");
+    L(params.get("limit") || "");
+    Q(params.get("q") || "");
   }
   useEffect(() => {
     syncAtlasLocation();
@@ -840,6 +843,19 @@ export default function Atlas() {
     for (const key of ["observation", "signal", "theme", "proposal"]) url.searchParams.delete(key);
     window.history.pushState({}, "", url);
     setTab(view);
+    setLinkedObservationId("");
+    setSelectedProposalId("");
+    setEvalSignalId("");
+    setReviewThemeId("");
+  }
+  function updateAtlasFilter(name: "repo" | "limit" | "q", value: string, replace = false) {
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set(name, value);
+    else url.searchParams.delete(name);
+    window.history[replace ? "replaceState" : "pushState"]({}, "", url);
+    if (name === "repo") R(value);
+    if (name === "limit") L(value);
+    if (name === "q") Q(value);
     setLinkedObservationId("");
     setSelectedProposalId("");
     setEvalSignalId("");
@@ -912,7 +928,7 @@ export default function Atlas() {
             <select
               aria-label="Repository"
               value={repo}
-              onChange={(e) => R(e.target.value)}
+              onChange={(e) => updateAtlasFilter("repo", e.target.value)}
             >
               <option value="">All repositories</option>
               {Array.from(new Set(all.data?.map((t) => t.repo_id))).map((r) => (
@@ -928,7 +944,7 @@ export default function Atlas() {
                 aria-label="Search themes"
                 placeholder="Find a theme…"
                 value={q}
-                onChange={(e) => Q(e.target.value)}
+                onChange={(e) => updateAtlasFilter("q", e.target.value, true)}
               />
             )}
           </div>
@@ -941,7 +957,7 @@ export default function Atlas() {
                   borderColor: limit === v ? colors[i] : undefined,
                 }}
                 aria-pressed={v === limit}
-                onClick={() => L(v === limit ? "" : v)}
+                onClick={() => updateAtlasFilter("limit", v === limit ? "" : v)}
               >
                 {words(v)}
               </button>
