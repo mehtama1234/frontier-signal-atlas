@@ -12,18 +12,18 @@ import {
   PanelsTopLeft,
   Gauge,
   HardDrive,
+  Eye,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { clearReviewerToken, request, setReviewerToken, useData } from "../lib/api";
-const nav = [
-  ["/", "Decision desk", PanelsTopLeft],
-  ["/overview", "Overview", Orbit],
-  ["/atlas", "AtlasOS", Layers3],
-  ["/evidence", "Hardware evidence", HardDrive],
-  ["/labs", "Phase labs", FlaskConical],
-  ["/agents", "AgentOS", Workflow],
-  ["/operations", "Operations", Gauge],
-  ["/fabric", "FabricOS", Cpu],
-] as const;
+type NavItem = readonly [string, string, LucideIcon];
+const navGroups: { label: string; items: NavItem[] }[] = [
+  { label: "START", items: [["/overview", "Overview", Orbit], ["/", "Decision desk", PanelsTopLeft]] },
+  { label: "RESEARCH", items: [["/atlas", "AtlasOS", Layers3], ["/evidence", "Hardware evidence", HardDrive], ["/blind", "Blinded review", Eye]] },
+  { label: "PLAN & RUN", items: [["/fabric", "FabricOS", Cpu], ["/agents", "AgentOS", Workflow], ["/labs", "Phase labs", FlaskConical]] },
+  { label: "OPERATE", items: [["/operations", "Operations", Gauge]] },
+];
+const navItems = navGroups.flatMap((group) => group.items);
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname(),
     { data, error } = useData<{ status: string }>("/health");
@@ -34,17 +34,20 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="shell">
       <aside>
-        <Link className="brand" href="/">
+        <Link className="brand" href="/overview" aria-label="Signal-Desk home">
           <Orbit size={30} /> Signal-Desk <small>STUDIO</small>
         </Link>
-        <div className="navlabel">WORKSPACE</div>
-        <nav>
-          {nav.map(([url, name, Icon]) => (
-            <Link key={url} className={path === url ? "active" : ""} href={url}>
-              <Icon size={17} />
-              {name}
-            </Link>
-          ))}
+        <nav aria-label="Primary navigation">
+          {navGroups.map((group) => <div className="nav-group" key={group.label}>
+            <div className="navlabel">{group.label}</div>
+            <div className="nav-links">{group.items.map(([url, name, Icon]) => {
+              const active = path === url || (url !== "/" && path.startsWith(url + "/"));
+              return <Link key={url} className={active ? "active" : ""} href={url} aria-current={active ? "page" : undefined}>
+                <Icon size={17} />
+                <span>{name}</span>
+              </Link>;
+            })}</div>
+          </div>)}
         </nav>
         <div className="health">
           <Activity size={14} />{" "}
@@ -53,7 +56,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </aside>
       <main>
         <header className="workspace-header">
-          Workspace <span>/</span> {nav.find(([url]) => url === path)?.[1]}
+          Workspace <span>/</span> {navItems.find(([url]) => url === path)?.[1] ?? "Workspace"}
           <form
             className="reviewer-auth"
             onSubmit={async (event) => {

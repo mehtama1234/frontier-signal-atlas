@@ -1,12 +1,30 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 export const base = "/api/v1";
 let reviewerToken = "";
+let reviewerSessionVersion = 0;
+const reviewerSessionListeners = new Set<() => void>();
+function subscribeReviewerSession(listener: () => void) {
+  reviewerSessionListeners.add(listener);
+  return () => reviewerSessionListeners.delete(listener);
+}
+function getReviewerSessionVersion() {
+  return reviewerSessionVersion;
+}
+function notifyReviewerSessionChanged() {
+  reviewerSessionVersion += 1;
+  reviewerSessionListeners.forEach((listener) => listener());
+}
 export function setReviewerToken(token: string) {
-  reviewerToken = token.trim();
+  const nextToken = token.trim();
+  if (reviewerToken === nextToken) return;
+  reviewerToken = nextToken;
+  notifyReviewerSessionChanged();
 }
 export function clearReviewerToken() {
+  if (!reviewerToken) return;
   reviewerToken = "";
+  notifyReviewerSessionChanged();
 }
 export async function uploadArchive(file: File) {
   const response = await fetch(`${base}/atlas/hardware-evidence`, {
@@ -66,6 +84,11 @@ export async function request<T>(
   return r.json();
 }
 export function useData<T>(path: string, body?: unknown, enabled = true) {
+  const reviewerSessionVersion = useSyncExternalStore(
+    subscribeReviewerSession,
+    getReviewerSessionVersion,
+    getReviewerSessionVersion,
+  );
   const [result, setResult] = useState<{
     path: string;
     key: string;
@@ -88,7 +111,7 @@ export function useData<T>(path: string, body?: unknown, enabled = true) {
         if (!c.signal.aborted) setResult({ path, key, error: e.message });
       });
     return () => c.abort();
-  }, [path, key, enabled]);
+  }, [path, key, enabled, reviewerSessionVersion]);
   if (!enabled) return { data: undefined, error: "" };
   return result.path === path && result.key === key
     ? { data: result.data, error: result.error }
