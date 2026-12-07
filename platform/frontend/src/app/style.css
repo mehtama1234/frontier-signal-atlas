@@ -1982,6 +1982,20 @@ code {
 }
 
 @media (max-width: 600px) {
+  html,
+  body,
+  .shell,
+  main,
+  article {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .sd-board,
+  .sd-instrument-panel,
+  .sd-clg {
+    min-width: 0;
+    max-width: 100%;
+  }
   .sd-board {
     padding: 14px;
   }
