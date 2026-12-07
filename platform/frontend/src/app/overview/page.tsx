@@ -25,7 +25,7 @@ type FlywheelTelemetry = {
 };
 export default function Home() {
   const { data: d, error } = useData<Overview>("/atlas/overview");
-  const { data: fw } = useData<FlywheelTelemetry>("/departments/telemetry");
+  const { data: fw, error: flywheelError } = useData<FlywheelTelemetry>("/departments/telemetry");
   return (
     <>
       <div className="eyebrow">Signal-Desk Studio</div>
@@ -34,6 +34,41 @@ export default function Home() {
         Trace research evidence into serving decisions and verified department
         runs.
       </p>
+      <section className="journey-map" aria-labelledby="journey-heading">
+        <div className="row journey-heading">
+          <div>
+            <div className="eyebrow">Connected workflow</div>
+            <h2 id="journey-heading">Move evidence toward action</h2>
+          </div>
+          <span className="muted">Each stage keeps its own review gate</span>
+        </div>
+        <div className="journey-steps">
+          <Link className="journey-step" href="/atlas">
+            <span className="journey-number">01 · RESEARCH</span>
+            <strong>Inspect evidence</strong>
+            <span>Review sources, claims, and open Watchlist signals.</span>
+            <span className="journey-link">Open AtlasOS →</span>
+          </Link>
+          <Link className="journey-step" href="/fabric">
+            <span className="journey-number">02 · PLAN</span>
+            <strong>Compare resource choices</strong>
+            <span>Explore bounded plans and inspect their assumptions.</span>
+            <span className="journey-link">Open FabricOS →</span>
+          </Link>
+          <Link className="journey-step" href="/agents">
+            <span className="journey-number">03 · RUN</span>
+            <strong>Execute verified work</strong>
+            <span>Track runs, human gates, replays, and outcomes.</span>
+            <span className="journey-link">Open AgentOS →</span>
+          </Link>
+          <Link className="journey-step" href="/operations">
+            <span className="journey-number">04 · LEARN</span>
+            <strong>Review and recover</strong>
+            <span>Follow audit history, worker health, and recovery work.</span>
+            <span className="journey-link">Open Operations →</span>
+          </Link>
+        </div>
+      </section>
       <div className="kpis">
         {(
           ["repos", "themes", "papers", "claims", "labs", "watchlist"] as const
@@ -50,7 +85,7 @@ export default function Home() {
           </div>
         ))}
       </div>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">Overview metrics unavailable: {error}</p>}
       <div className="columns">
         <section className="panel hero" style={{ flex: 1.7 }}>
           <h2>North Star flywheel</h2>
@@ -186,6 +221,8 @@ export default function Home() {
             </div>
           </div>
         )}
+        {flywheelError && <p className="error" role="alert">Live flywheel telemetry unavailable: {flywheelError}</p>}
+        {!fw && !flywheelError && <p className="muted" role="status">Loading live flywheel telemetry…</p>}
       </section>
       <Link className="action" href="/labs">
         Explore phase-transition labs →
