@@ -847,7 +847,28 @@ def test_fabric(page: Page) -> None:
 
     decode_card = spec_panel.locator(".card", has_text="Decode speedup").locator(".metric").inner_text().strip()
     assert decode_card.endswith("×") and decode_card != "—", f"Unexpected decode_speedup metric: {decode_card!r}"
-    print(f"   PASS: /fabric Speculative Decoding rendered decode_speedup={decode_card}, regime={regime_tag!r}")
+    planner = page.locator("section.panel", has=page.get_by_role("heading", name="Unified Pareto Cluster & Serving Planner"))
+    expect(planner.locator(".tag")).not_to_have_text("Calculating", timeout=15000)
+    ttft_sla = planner.locator("label").filter(has_text="TTFT SLA (ms)").locator('input[type="range"]')
+    assert ttft_sla.input_value() == "3000"
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"], origin=FRONTEND_URL)
+    with page.expect_response(
+        lambda response: "/api/v1/fabric/plan" in response.url
+        and response.request.method == "POST"
+        and json.loads(response.request.post_data or "{}").get("ttft_sla_ms") == 50
+    ) as plan_response:
+        ttft_sla.press("Home")
+    assert plan_response.value.status == 200, plan_response.value.text()
+    plan_result = plan_response.value.json()
+    assert plan_result["agent_os_planning_context"]["ttft_sla_ms"] == 50
+    assert plan_result["total_candidates_evaluated"] > 0
+    expect(planner.get_by_text("SLA FAIL", exact=True)).to_be_visible(timeout=15000)
+    copy_button = planner.get_by_role("button", name="Copy planning context")
+    copy_button.click()
+    page.get_by_text("Planning context copied to clipboard.", exact=True).wait_for(timeout=5000)
+    copied = json.loads(page.evaluate("() => navigator.clipboard.readText()"))
+    assert copied == plan_result["agent_os_planning_context"], "Copied context did not match the selected planner inputs"
+    print(f"   PASS: /fabric recomputed a failing 50 ms SLA and copied the matching planning context; decode speedup={decode_card}, regime={regime_tag!r}")
 
 
 def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_errors: list[str]) -> None:
