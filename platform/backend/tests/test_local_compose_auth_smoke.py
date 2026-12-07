@@ -17,7 +17,11 @@ def test_compose_auth_smoke_checks_principals_and_catalog(monkeypatch):
     smoke = _load_smoke_script()
     credentials = {"local.admin": "admin-token", "local.reviewer": "reviewer-token"}
     principals = {
-        name: {"token": token, "tenant_id": "local-dev"}
+        name: {
+            "token": token,
+            "tenant_id": "local-dev",
+            "capabilities": ["evidence.read", "operations.read"],
+        }
         for name, token in credentials.items()
     }
     monkeypatch.setattr(smoke, "load_credentials", lambda _path: credentials)
@@ -29,7 +33,12 @@ def test_compose_auth_smoke_checks_principals_and_catalog(monkeypatch):
         if url.endswith("/reviewer/identity"):
             if token == "invalid-local-compose-token":
                 return 401, None
-            return 200, {"reviewer_id": next(key for key, value in credentials.items() if value == token)}
+            principal = next(key for key, value in credentials.items() if value == token)
+            return 200, {
+                "reviewer_id": principal,
+                "tenant_id": principals[principal]["tenant_id"],
+                "atlas_capabilities": sorted(principals[principal]["capabilities"]),
+            }
         if url.endswith("/operations/summary"):
             return 200, {"evidence_class": "tenant_scoped_operational_snapshot"}
         if url.endswith("/labs") and method == "GET":
