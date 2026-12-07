@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { request, requestWithBearer, useData, colors, limits, words, Lab } from "../../lib/api";
+import { ApiRequestError, request, requestWithBearer, useData, colors, limits, words, Lab } from "../../lib/api";
 type Theme = {
   id: string;
   slug: string;
@@ -449,6 +449,15 @@ function MeaningReviewPanel({
     </section>
   );
 }
+function curatorIdentityError(error: unknown) {
+  if (error instanceof ApiRequestError && error.status === 401) {
+    return "This signed curator identity is invalid or expired. Connect a current identity with Atlas curator access.";
+  }
+  if (error instanceof ApiRequestError && error.status === 403) {
+    return "This identity lacks Atlas curator access. It needs the atlas_curator role and feedback review read/record permissions.";
+  }
+  return error instanceof Error ? error.message : String(error);
+}
 function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
   const [refresh, setRefresh] = useState(0);
   const [tokenDraft, setTokenDraft] = useState("");
@@ -465,7 +474,7 @@ function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
     let active = true;
     requestWithBearer<FeedbackQueueItem[]>("/platform/feedback/proposals?refresh=" + refresh, curatorToken)
       .then((items) => { if (active) { setQueue(items); setQueueError(""); } })
-      .catch((e: unknown) => { if (active) { setQueue(null); setQueueError(e instanceof Error ? e.message : String(e)); } });
+      .catch((e: unknown) => { if (active) { setQueue(null); setQueueError(curatorIdentityError(e)); } });
     return () => { active = false; };
   }, [curatorToken, refresh]);
   const data = queue;
@@ -500,7 +509,7 @@ function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
               await requestWithBearer<FeedbackQueueItem[]>("/platform/feedback/proposals", credential);
               setCuratorToken(credential); setTokenDraft("");
             } catch (e) {
-              const message = e instanceof Error ? e.message : String(e);
+              const message = curatorIdentityError(e);
               setQueueError(message.includes("Reviewer session required") || message.includes("identity")
                 ? "This credential is not a valid signed Atlas curator identity."
                 : message);
