@@ -532,10 +532,10 @@ function FeedbackReviewQueue({ onError }: { onError: (msg: string) => void }) {
         )}
         <div className="row">
           <div className="tabs" role="group" aria-label="Proposal review filter">
-            <button className={!showReviewed ? "sel" : ""} onClick={() => setShowReviewed(false)}>
+            <button aria-pressed={!showReviewed} className={!showReviewed ? "sel" : ""} onClick={() => setShowReviewed(false)}>
               Awaiting review ({pending.length})
             </button>
-            <button className={showReviewed ? "sel" : ""} onClick={() => setShowReviewed(true)}>
+            <button aria-pressed={showReviewed} className={showReviewed ? "sel" : ""} onClick={() => setShowReviewed(true)}>
               Decisions recorded ({reviewed.length})
             </button>
           </div>
@@ -773,7 +773,7 @@ function PaperDrawer({ id, close }: { id: string; close: () => void }) {
   );
 }
 export default function Atlas() {
-  const [tab, T] = useState("themes"),
+  const [tab, setTab] = useState("themes"),
     [repo, R] = useState(""),
     [limit, L] = useState(""),
     [q, Q] = useState(""),
@@ -813,21 +813,38 @@ export default function Atlas() {
           ? "?" + new URLSearchParams({ repo_id: repo, limit })
           : ""),
     );
-  useEffect(() => {
+  function syncAtlasLocation() {
     const params = new URLSearchParams(window.location.search);
+    const requestedView = params.get("view");
     const observationId = params.get("observation");
     const signalId = params.get("signal");
     const themeId = params.get("theme");
     const proposalId = params.get("proposal");
-    if (observationId) setLinkedObservationId(observationId);
-    if (observationId || signalId || proposalId) T("watchlist");
-    if (proposalId) setSelectedProposalId(proposalId);
-    if (signalId) setEvalSignalId(signalId);
-    if (themeId) {
-      T("themes");
-      setReviewThemeId(themeId);
-    }
+    const views = ["themes", "papers", "claims", "watchlist", "feedback"];
+    const view = views.includes(requestedView || "") ? requestedView! : "themes";
+    setTab(observationId || signalId || proposalId ? "watchlist" : themeId ? "themes" : view);
+    setLinkedObservationId(observationId || "");
+    setSelectedProposalId(proposalId || "");
+    setEvalSignalId(signalId || "");
+    setReviewThemeId(themeId || "");
+  }
+  useEffect(() => {
+    syncAtlasLocation();
+    window.addEventListener("popstate", syncAtlasLocation);
+    return () => window.removeEventListener("popstate", syncAtlasLocation);
   }, []);
+  function navigateAtlasView(view: string) {
+    const url = new URL(window.location.href);
+    if (view === "themes") url.searchParams.delete("view");
+    else url.searchParams.set("view", view);
+    for (const key of ["observation", "signal", "theme", "proposal"]) url.searchParams.delete(key);
+    window.history.pushState({}, "", url);
+    setTab(view);
+    setLinkedObservationId("");
+    setSelectedProposalId("");
+    setEvalSignalId("");
+    setReviewThemeId("");
+  }
   const displayRows =
     tab === "watchlist" && watchlistOverride ? watchlistOverride : rows.data;
   const selectedSignalId = evalSignalId || displayRows?.[0]?.id || "";
@@ -881,7 +898,8 @@ export default function Atlas() {
         {["themes", "papers", "claims", "watchlist", "feedback"].map((v, i) => (
           <button
             className={v === tab ? "sel" : ""}
-            onClick={() => T(v)}
+            aria-pressed={tab === v}
+            onClick={() => navigateAtlasView(v)}
             key={v}
           >
             {names[i]}
@@ -1018,6 +1036,7 @@ export default function Atlas() {
                   setWatchlistProposal(proposal);
                   setSelectedProposalId(proposal.id);
                   const proposalUrl = new URL(window.location.href);
+                  proposalUrl.searchParams.set("view", "watchlist");
                   proposalUrl.searchParams.set("proposal", proposal.id);
                   proposalUrl.searchParams.delete("observation");
                   window.history.replaceState({}, "", proposalUrl);
