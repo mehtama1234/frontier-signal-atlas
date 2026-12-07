@@ -653,6 +653,9 @@ def test_reviewer_session_refresh(page: Page, token_state: dict[str, str | bool]
     page.goto(f"{FRONTEND_URL}/evidence", wait_until="networkidle")
     page.locator(".panel[role='alert']").wait_for()
     assert "Reviewer session required" in page.locator(".panel[role='alert']").inner_text()
+    expect(page.get_by_text("Use a token provisioned for your workspace.", exact=False)).to_be_visible()
+    expect(page.get_by_text("make init-local", exact=True)).to_be_visible()
+    expect(page.locator("#reviewer-token")).to_have_attribute("aria-describedby", "reviewer-token-help")
     page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
     page.get_by_role("button", name="Connect", exact=True).click()
     page.get_by_text("Reviewer · e2e.plan-author").wait_for()
@@ -2177,7 +2180,9 @@ def test_responsive_navigation(
     with page.expect_response(lambda response: response.url.endswith("/api/v1/departments/blueprints")) as retried_blueprints:
         page.get_by_role("button", name="Retry blueprint catalog").click()
     assert retried_blueprints.value.status == 200
-    assert page.get_by_label("Blueprint").locator("option").count() > 0
+    blueprint_options = page.get_by_label("Blueprint").locator("option")
+    blueprint_options.first.wait_for(state="attached")
+    assert blueprint_options.count() > 0
     expected_http_503 = f"503 {failed_blueprints.value.url}"
     assert expected_http_503 in http_errors, f"Expected the simulated AgentOS outage to be recorded: {http_errors}"
     http_errors.remove(expected_http_503)

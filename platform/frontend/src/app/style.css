@@ -129,7 +129,8 @@ main {
   gap: 16px;
 }
 .reviewer-auth {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(120px, 240px) auto;
   align-items: center;
   gap: 8px;
   font-size: 12px;
@@ -158,6 +159,18 @@ main {
 .reviewer-auth button:disabled {
   opacity: 0.5;
   cursor: wait;
+}
+.reviewer-auth-help {
+  grid-column: 1 / -1;
+  max-width: 460px;
+  justify-self: end;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+  text-align: right;
+}
+.reviewer-auth-help code {
+  color: #c5d2df;
 }
 .reviewer-auth-error {
   padding: 8px 18px;
@@ -581,9 +594,10 @@ article:focus-visible {
   }
   .reviewer-auth {
     width: 100%;
+    grid-template-columns: auto minmax(120px, min(200px, 48vw)) auto;
     justify-content: flex-end;
   }
-  .reviewer-auth input { width: min(200px, 48vw); }
+  .reviewer-auth input { width: 100%; }
   aside {
     width: 210px;
   }
@@ -636,11 +650,10 @@ article:focus-visible {
   }
   .reviewer-auth {
     width: 100%;
+    grid-template-columns: auto minmax(120px, min(200px, 48vw)) auto;
     justify-content: flex-end;
   }
-  .reviewer-auth input {
-    width: min(200px, 48vw);
-  }
+  .reviewer-auth input { width: 100%; }
   nav { overflow: auto; }
   nav a {
     padding: 8px 11px;
