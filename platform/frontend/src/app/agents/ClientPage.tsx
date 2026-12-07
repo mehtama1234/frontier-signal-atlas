@@ -473,6 +473,48 @@ export default function Agents() {
                     <div>Disproof test: {claim.disproof_test}</div>
                   </div>
                 ))}
+                <div style={{ marginTop: "0.75rem" }}>
+                  <a
+                    data-testid="btn-open-rooflineos-handoff"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={(() => {
+                      const origin = (process.env.NEXT_PUBLIC_ROOFLINEOS_ORIGIN || "http://127.0.0.1:8090").replace(/\/$/, "");
+                      let missionSpec: Record<string, unknown> = {
+                        contract_type: "MissionSpec",
+                        contract_version: "1.0.0",
+                        id: `mission:atlas-${atlasEvidence.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
+                        title: `RooflineOS handoff from ${atlasEvidence.id}`,
+                        evidence_bundle_refs: [atlasEvidence.id],
+                        risk_class: "analysis",
+                      };
+                      try {
+                        const parsed = JSON.parse(inputContractJson);
+                        if (parsed && typeof parsed === "object" && "mission_spec" in parsed) {
+                          missionSpec = parsed.mission_spec as Record<string, unknown>;
+                        }
+                      } catch {
+                        // Use minimal source-bound MissionSpec shell when textarea is empty
+                      }
+                      const raw = JSON.stringify({ mission_spec: missionSpec, evidence_bundles: [atlasEvidence] });
+                      const b64 = typeof window !== "undefined"
+                        ? window.btoa(unescape(encodeURIComponent(raw))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")
+                        : "";
+                      return `${origin}/?handoff_b64=${encodeURIComponent(b64)}`;
+                    })()}
+                    style={{
+                      display: "inline-block",
+                      padding: "0.4rem 0.7rem",
+                      borderRadius: "6px",
+                      border: "1px solid #3b82f6",
+                      color: "#93c5fd",
+                      textDecoration: "none",
+                      fontSize: "0.82rem",
+                    }}
+                  >
+                    Open in RooflineOS Mission Control →
+                  </a>
+                </div>
               </div>
             )}
           </div>
