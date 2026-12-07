@@ -242,7 +242,7 @@ function age(seconds: number | null) {
 
 export default function Operations() {
   const [operationsVersion, setOperationsVersion] = useState(0);
-  const { data, error } = useData<Summary>(`/operations/summary?revision=${operationsVersion}`);
+  const { data, error, retry: retryOperations } = useData<Summary>(`/operations/summary?revision=${operationsVersion}`);
   const [localKpiVersion, setLocalKpiVersion] = useState(0);
   const localKpiPath = `/operations/local-kpis?revision=${localKpiVersion}`;
   const localKpi = useData<LocalKpiState>(localKpiPath);
@@ -390,7 +390,10 @@ export default function Operations() {
         Tenant-scoped durable work and evidence, plus your mapped principal's activity on the shared review ledger.
         Counts describe stored records; they are not service-level guarantees.
       </p>
-      {error && <p className="error" role="alert">Operations access unavailable: {error}</p>}
+      {error && <div className="error request-error" role="alert">
+        <span>Operations access unavailable: {error}</span>
+        <button type="button" onClick={retryOperations}>Retry operations data</button>
+      </div>}
       {!data && !error && <p className="muted" role="status">Loading tenant operations…</p>}
       {data && (
         <>
@@ -552,6 +555,11 @@ export default function Operations() {
           <section className="panel" aria-label="Lab audit review packets" style={{ marginTop: "1rem" }}>
             <h2>Verified lab audit review packets</h2>
             <p className="muted">Upload a locally verified archive. The server recomputes its digest report; an independent tenant reviewer can record an immutable decision. This does not promote synthetic results into measured evidence.</p>
+            {auditPackets.error && <div className="error request-error" role="alert">
+              <span>Audit packets unavailable: {auditPackets.error}</span>
+              <button type="button" onClick={auditPackets.retry}>Retry audit packets</button>
+            </div>}
+            {!auditPackets.data && !auditPackets.error && <p className="muted" role="status">Loading verified audit packets…</p>}
             {data.can_manage_lab_queue ? <label className="row">
               <span>Upload audit archive for review</span>
               <input type="file" accept="application/json,.json" disabled={auditPacketBusy}
@@ -673,7 +681,10 @@ export default function Operations() {
             <h2>Tenant local KPI rules and outcomes</h2>
             <p className="muted">Review a rule that maps measured Fabric plan-calculation latency to local operational thresholds. It cannot change public Atlas watchlist status.</p>
             {localKpiError && <p className="error" role="alert">Local KPI action failed: {localKpiError}</p>}
-            {localKpi.error && <p className="error" role="alert">Local KPI records unavailable: {localKpi.error}</p>}
+            {localKpi.error && <div className="error request-error" role="alert">
+              <span>Local KPI records unavailable: {localKpi.error}</span>
+              <button type="button" onClick={localKpi.retry}>Retry local KPI records</button>
+            </div>}
             {!localKpi.data && !localKpi.error && <p className="muted" role="status">Loading tenant local KPI records…</p>}
             {localKpi.data && (
               <>
