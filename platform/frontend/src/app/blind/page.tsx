@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { request } from "../../lib/api";
+import { request, useData } from "../../lib/api";
 
 type Phase = "verify" | "correct" | "escalate";
 type Item = {
@@ -17,8 +17,8 @@ const endpoint = "/decisions/extraction";
 const empty = () => ({ verify: 0, correct: 0, escalate: 0 });
 
 export default function BlindReview() {
+  const { data: reviewer, error: reviewerError } = useData<{ reviewer_id: string }>("/reviewer/identity");
   const [run, setRun] = useState("");
-  const [name, setName] = useState("");
   const [view, setView] = useState<Item>();
   const [choice, setChoice] = useState("");
   const [phase, setPhase] = useState<Phase>("verify");
@@ -96,14 +96,13 @@ export default function BlindReview() {
     setBusy(true); setError("");
     try {
       const item = await request<Item>(endpoint + "/runs/" + encodeURIComponent(run) + "/blind",
-        "POST", { reviewer: name.trim() });
+        "POST", { reviewer: "authenticated reviewer" });
       localStorage.setItem("blind-session:" + run, item.session_id);
       window.history.replaceState(null, "", `/blind?run=${encodeURIComponent(run)}`);
       display(item);
     } catch (e) { setError(String(e)); } finally { setBusy(false); }
   }
   async function startCascadeV4() {
-    if (!name.trim()) { setError("Enter a reviewer name before starting the session."); return; }
     setBusy(true); setError("");
     try {
       const published = await request<{ id: string }>(endpoint + "/published-v4", "POST");
@@ -111,7 +110,7 @@ export default function BlindReview() {
       const item = await request<Item>(
         endpoint + "/runs/" + encodeURIComponent(published.id) + "/blind",
         "POST",
-        { reviewer: name.trim() }
+        { reviewer: "authenticated reviewer" }
       );
       localStorage.setItem("blind-session:" + published.id, item.session_id);
       window.history.replaceState(null, "", `/blind?run=${encodeURIComponent(published.id)}`);
@@ -137,15 +136,17 @@ export default function BlindReview() {
   return <main className="panel">
     <h1>Blinded extraction review</h1>
     <p className="intro">Review a frozen comparison without seeing which system produced each answer. Your judgments stay tied to this reviewer session; system assignments appear only in the completed receipt.</p>
+    {reviewer?.reviewer_id
+      ? <p className="tag" role="status">Signed in as {reviewer.reviewer_id}; this account is recorded as the reviewer.</p>
+      : <p className={reviewerError ? "error" : "muted"} role={reviewerError ? "alert" : "status"}>{reviewerError || "Checking reviewer access…"}</p>}
     {error && <p role="alert">{error}</p>}
     {!view && <>
       <form onSubmit={ev => { ev.preventDefault(); void start(); }}>
         <label>Comparison ID<input value={run} required onChange={e=>setRun(e.target.value)}/></label>
-        <label>Reviewer name<input value={name} required onChange={e=>setName(e.target.value)}/></label>
-        <button disabled={busy || !name.trim()}>Start review</button>
+        <button disabled={busy || !reviewer?.reviewer_id || !run.trim()}>Start review</button>
       </form>
       <div style={{ marginTop: "0.75rem" }}>
-        <button type="button" disabled={busy || !name.trim()} onClick={() => void startCascadeV4()}>
+        <button type="button" disabled={busy || !reviewer?.reviewer_id} onClick={() => void startCascadeV4()}>
           Start Blinded Cascade v4 Session
         </button>
       </div>
