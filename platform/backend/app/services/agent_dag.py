@@ -31,6 +31,7 @@ from ..db.session import ROOT, Session
 from ..routers.decisions import DecisionRun
 from ..routers.outcomes import OutcomeRecord
 from ..services.outcome_provenance import agent_verifier_origin_snapshot
+from ..services.rooflineos_task_evaluation import RooflineTaskEvaluationError, verify_rooflineos_task_evaluation
 from ..schemas.fabric import SpeculativeWorkload
 from ..services.atlas_service import record
 from ..services.fabric_router import speculative_simulate
@@ -324,25 +325,74 @@ def _record_plan_review_contracts(db, run, run_nodes):
         verifier_records.append({"name": node.role, "status": status, "result_ref": node.id})
     artifact_value = summary or {"run_id": run.id, "status": run.status, "verifiers": verifier_records}
     artifacts = [{"artifact_id": f"agentos:verification-summary:{run.id}", "sha256": _canonical_digest(artifact_value), "media_type": "application/json"}]
-    unavailable = lambda metric, unit: {"metric": metric, "unit": unit, "availability": "unavailable", "value": None, "unavailable_reason": "AgentOS reviewed contracts and policy only; no task evaluation or target telemetry was run.", "evidence_class": "unavailable"}
+    unavailable = lambda metric, unit: {"metric": metric, "unit": unit, "availability": "unavailable", "value": None, "unavailable_reason": "No matching target measurement was supplied to AgentOS.", "evidence_class": "unavailable"}
+    source_task_evaluation = imported.get("task_evaluation_run")
+    source_task_validation = imported.get("task_evaluation_validation")
+    observations = [unavailable("task_quality", "score")]
+    source_artifacts = []
+    if isinstance(source_task_evaluation, dict) and isinstance(source_task_validation, dict):
+        source_quality = dict(source_task_validation["task_quality"])
+        observations[0] = source_quality
+        source_run_artifact = source_task_evaluation["artifacts"][0]
+        source_artifacts.append(dict(source_run_artifact))
+        source_latency = next((item for item in source_task_evaluation.get("observations", []) if item.get("metric") == "evaluator_client_round_trip_p95"), None)
+        observations.append(dict(source_latency) if isinstance(source_latency, dict) else unavailable("evaluator_client_round_trip_p95", "ms"))
+    else:
+        observations.append(unavailable("evaluator_client_round_trip_p95", "ms"))
+    observations.extend([unavailable("ttft", "ms"), unavailable("tpot", "ms"), unavailable("goodput", "requests/s"), unavailable("target_hardware_telemetry", "record")])
+    summary_text = "Plan contract verification only; linked RooflineOS task-evaluation evidence is preserved with its original evidence class." if source_task_validation else "No target execution or task evaluation was attached; only plan contract verification ran."
+    source_summary = ({
+        "experiment_run_ref": source_task_validation["experiment_run_ref"],
+        "experiment_run_sha256": source_task_validation["experiment_run_sha256"],
+        "report_sha256": source_task_validation["report_sha256"],
+        "report_signature_verified": source_task_validation["report_signature_verified"],
+        "report_signing_key_id": source_task_validation["report_signing_key_id"],
+        "report_origin": source_task_validation["report_origin"],
+        "task_evaluation_ref": source_task_validation["task_evaluation_ref"],
+        "suite_sha256": source_task_validation["suite_sha256"],
+        "evaluator_revision": source_task_validation["evaluator_revision"],
+        "latency_summary": source_task_validation["latency_summary"],
+        "target_attestation": source_task_validation["target_attestation"],
+        "target_endpoint_attested": source_task_validation["target_attestation"].get("verified") is True,
+        "model_manifest_attested": source_task_validation["target_attestation"].get("model_manifest_attestation", {}).get("verified") is True,
+        "model_identity_verified": False,
+        "hardware_attested": False,
+        "target_identity_verified": False,
+        "claims_allowed": False,
+        "execution_authorized": False,
+    } if source_task_validation else None)
     experiment = {
         "contract_type": "ExperimentRun", "contract_version": "1.0.0", "id": run_id, "created_at": created_at,
         "producer": producer,
         "mission_ref": mission["id"], "plan_ref": plan["id"], "status": terminal_status,
         "environment": {"mode": "sandbox", "host": None},
         "budgets": {"wall_time_seconds": max(0.001, time.monotonic() - getattr(run, "_platform_started_monotonic", time.monotonic())), "tokens": 0, "tool_calls": 0, "cost_usd": 0},
-        "verifiers": verifier_records, "artifacts": artifacts,
-        "observations": [unavailable("task_quality", "score"), unavailable("ttft", "ms"), unavailable("tpot", "ms"), unavailable("goodput", "requests/s"), unavailable("target_hardware_telemetry", "record")],
+        "verifiers": verifier_records, "artifacts": [*artifacts, *source_artifacts],
+        "observations": observations,
         "attempt": 1,
-        "extensions": {"agentos": {"execution_scope": "contract_verification_only", "execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "provider_calls": 0, "external_writes": 0, "summary": "No target execution, task evaluation, deployment, or performance measurement occurred."}},
+        "extensions": {"agentos": {"execution_scope": "contract_verification_only", "execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "provider_calls": 0, "external_writes": 0, "summary": summary_text, **({
+            "source_task_evaluation": source_summary,
+            "declared_task_report_origin": source_summary["report_origin"],
+            "task_report_origin_verified": source_summary["report_signature_verified"],
+            "target_endpoint_attested": source_summary["target_endpoint_attested"],
+            "model_manifest_attested": source_summary["model_manifest_attested"],
+            "model_identity_verified": False,
+            "hardware_attested": False,
+            "target_identity_verified": False,
+            "client_latency_summary": ({
+                **(source_summary.get("latency_summary") or {}),
+                "source_evidence_class": (source_summary.get("latency_summary") or {}).get("evidence_class", "unavailable"),
+                "evidence_class": (source_summary.get("latency_summary") or {}).get("evidence_class", "unavailable"),
+            }),
+        } if source_summary else {})}},
     }
     failed = terminal_status == "failed"
     receipt = {
         "contract_type": "DecisionReceipt", "contract_version": "1.0.0", "id": decision_id, "created_at": created_at,
         "producer": producer, "mission_ref": mission["id"], "plan_ref": plan["id"], "run_refs": [run_id],
-        "decision": "hold", "rationale": "Plan contract verifiers failed; human review is required." if failed else "Plan contract review is incomplete or passed; hold pending human review, task evaluation, and supported target telemetry.",
+        "decision": "hold", "rationale": "Plan contract verifiers failed; human review is required." if failed else "Plan contract review is incomplete or passed; hold pending human review and supported target SLO, identity, and hardware evidence.",
         "gate_status": "failed" if failed else "incomplete", "approvals": [], "claims_allowed": False,
-        "extensions": {"agentos": {"execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "execution_authorized": False, "atlas_promotion_authorized": False}},
+        "extensions": {"agentos": {"execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "execution_authorized": False, "atlas_promotion_authorized": False, **({"source_task_evaluation": source_summary} if source_summary else {})}},
     }
     _validate_platform_contract(execution_plan)
     _validate_platform_contract(experiment)
@@ -561,7 +611,9 @@ def produce(
         }
     if role == "import_plan":
         payload = prior.get("_platform_input")
-        if not isinstance(payload, dict) or set(payload) != {"mission_spec", "evidence_bundles", "plan_bundle"}:
+        required_payload = {"mission_spec", "evidence_bundles", "plan_bundle"}
+        if (not isinstance(payload, dict) or not required_payload.issubset(payload)
+                or set(payload).difference(required_payload | {"task_evaluation_run"})):
             raise ValueError("Expected MissionSpec, EvidenceBundle list, and PlanBundle inputs")
         mission = payload["mission_spec"]
         evidence_bundles = payload["evidence_bundles"]
@@ -579,7 +631,7 @@ def produce(
         bundles = {bundle["id"]: bundle for bundle in evidence_bundles}
         if len(bundles) != len(evidence_bundles) or set(mission["evidence_bundle_refs"]) != set(bundles):
             raise ValueError("EvidenceBundle IDs must uniquely and exactly match MissionSpec references")
-        return {
+        imported = {
             "mission_spec": mission,
             "evidence_bundles": evidence_bundles,
             "plan_bundle": plan,
@@ -587,6 +639,23 @@ def produce(
             "evidence_bundle_sha256": {key: _canonical_digest(bundles[key]) for key in sorted(bundles)},
             "plan_sha256": _canonical_digest(plan),
         }
+        source_run = payload.get("task_evaluation_run")
+        if source_run is not None:
+            if not isinstance(source_run, dict):
+                raise ValueError("RooflineOS task evaluation must be an ExperimentRun contract")
+            _validate_platform_contract(source_run)
+            agent_run = db.get(DepartmentRun, prior.get("_agent_run_id"))
+            if agent_run is None:
+                raise ValueError("AgentOS run context is missing for task-evaluation verification")
+            try:
+                source_validation = verify_rooflineos_task_evaluation(
+                    source_run, mission=mission, plan=plan, tenant_id=agent_run.tenant_id,
+                )
+            except RooflineTaskEvaluationError as exc:
+                raise ValueError(str(exc)) from exc
+            imported["task_evaluation_run"] = source_run
+            imported["task_evaluation_validation"] = source_validation
+        return imported
     if role == "verify_plan_provenance":
         plan = prior.get("plan_bundle", {})
         extension = (plan.get("extensions") or {}).get("rooflineos", {})
@@ -962,7 +1031,7 @@ def advance(
             {"_live_source_text": source_text, "_router_mode": router_mode}
             if source_text is not None else {}
         )
-        if is_outcome_replan:
+        if is_plan_review or is_outcome_replan:
             prior["_agent_run_id"] = id
         if is_local_kpi_followup:
             prior["_agent_run_id"] = id

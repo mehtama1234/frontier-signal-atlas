@@ -101,10 +101,18 @@ async def authenticate_api_mutations(request: Request, call_next):
         path = request.url.path
         is_github_webhook = path == "/api/v1/atlas/webhooks/github/workflow-run"
         is_operator_cancel = bool(re.fullmatch(r"/api/v1/departments/runs/[^/]+/cancel", path))
+        is_agent_feedback_write = bool(
+            re.fullmatch(r"/api/v1/platform/feedback/runs/[^/]+/proposals", path)
+            or re.fullmatch(r"/api/v1/platform/feedback/proposals/[^/]+/reviews", path)
+        )
         if is_github_webhook:
             actor = "github_workflow"
         elif is_operator_cancel:
             actor = "agentos_operator"
+        elif is_agent_feedback_write:
+            # Feedback writes authenticate signed service or curator identities
+            # and enforce tenant ownership in their route handlers.
+            actor = "feedback_identity"
         else:
             try:
                 actor = authenticated_reviewer(request.headers.get("authorization"))
