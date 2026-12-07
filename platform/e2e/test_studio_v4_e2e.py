@@ -59,6 +59,7 @@ REPLAN_PROPOSAL_REVIEWER_TOKEN = "e2e-replan-proposal-reviewer-token-long-enough
 REPLAN_OUTCOME_REVIEWER_TOKEN = "e2e-replan-outcome-reviewer-token-long-enough-0014"
 OTHER_TENANT_REVIEWER_TOKEN = "e2e-other-tenant-reviewer-token-long-enough-0015"
 HARDWARE_REVIEWER_TOKEN = "e2e-hardware-independent-reviewer-token-0016"
+READ_ONLY_REVIEWER_TOKEN = "e2e-read-only-reviewer-token-long-enough-0017"
 
 
 def wait_for_http(url: str, timeout_s: float = 45.0) -> None:
@@ -594,12 +595,44 @@ def test_reviewer_session_refresh(page: Page, token_state: dict[str, str | bool]
         sign_out.click()
     page.goto(f"{FRONTEND_URL}/evidence", wait_until="networkidle")
     page.locator(".panel[role='alert']").wait_for()
+    assert "Reviewer session required" in page.locator(".panel[role='alert']").inner_text()
     page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
     page.get_by_role("button", name="Connect").click()
     page.get_by_text("Reviewer · e2e.plan-author").wait_for()
     page.get_by_text("No bundles are retained for this reviewer yet.").wait_for(timeout=10000)
     token_state["inject_auth"] = True
     print("   PASS: signing in refetched protected evidence data without navigating away")
+
+
+def test_reviewer_scope_denial(page: Page, token_state: dict[str, str | bool]) -> None:
+    """Show a useful, permission-aware message when a connected reviewer lacks scope."""
+    print("-> Testing reviewer permission guidance on /evidence...")
+    token_state["inject_auth"] = False
+    if page.get_by_role("button", name="Sign out").count():
+        page.get_by_role("button", name="Sign out").click()
+    page.get_by_label("Reviewer token").fill(READ_ONLY_REVIEWER_TOKEN)
+    page.get_by_role("button", name="Connect").click()
+    page.get_by_text("Reviewer · e2e.read-only-reviewer").wait_for()
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith("/api/v1/atlas/hardware-evidence")
+    ) as denied_response:
+        page.get_by_label("Measurement bundle (.zip)").set_input_files({
+            "name": "e2e-permission-check.zip", "mimeType": "application/zip", "buffer": _hardware_bundle_zip(),
+        })
+    assert denied_response.value.status == 403
+    denial = page.locator(".panel[role='alert']").inner_text()
+    assert "not allowed for the connected reviewer" in denial
+    assert "lacks the required Atlas capability" in denial
+    assert "evidence.submit" in denial
+    assert "required permission" in denial
+    page.get_by_role("button", name="Sign out").click()
+    page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
+    page.get_by_role("button", name="Connect").click()
+    page.get_by_text("Reviewer · e2e.plan-author").wait_for()
+    token_state["token"] = PLAN_AUTHOR_TOKEN
+    token_state["inject_auth"] = True
+    print("   PASS: 403 explained the missing capability and restored normal access")
 
 
 def _hardware_bundle_zip() -> bytes:
@@ -1878,6 +1911,7 @@ def main() -> int:
                 "e2e.replan-outcome-reviewer": {"token": REPLAN_OUTCOME_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.other-tenant-reviewer": {"token": OTHER_TENANT_REVIEWER_TOKEN, "tenant_id": "e2e-isolated-tenant", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.hardware-independent-reviewer": {"token": HARDWARE_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
+                "e2e.read-only-reviewer": {"token": READ_ONLY_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ["evidence.read", "candidate.read"]},
             },
         })
         backend_env["PYTHONPATH"] = os.pathsep.join([
@@ -1959,6 +1993,7 @@ def main() -> int:
                 page.get_by_text("Reviewer · e2e.plan-author").wait_for()
                 test_restored_run_tenant_isolation(page, token_state)
                 test_reviewer_session_refresh(page, token_state)
+                test_reviewer_scope_denial(page, token_state)
                 test_hardware_evidence_user_journey(page, token_state)
                 console_errors, page_errors, http_errors = attach_error_listeners(page)
 

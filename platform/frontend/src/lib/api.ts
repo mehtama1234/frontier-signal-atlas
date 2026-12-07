@@ -26,6 +26,35 @@ export function clearReviewerToken() {
   reviewerToken = "";
   notifyReviewerSessionChanged();
 }
+function explainApiFailure(status: number, responseBody: string) {
+  let detail = responseBody.trim();
+  try {
+    const payload = JSON.parse(responseBody) as { detail?: unknown };
+    if (typeof payload.detail === "string") detail = payload.detail;
+    else if (Array.isArray(payload.detail)) {
+      detail = payload.detail.map((item) => {
+        if (item && typeof item === "object") {
+          const issue = item as { loc?: unknown[]; msg?: unknown };
+          const location = Array.isArray(issue.loc) ? issue.loc.slice(-1)[0] : undefined;
+          return [location, issue.msg].filter((value) => typeof value === "string").join(": ");
+        }
+        return String(item);
+      }).filter(Boolean).join("; ");
+    } else if (payload.detail !== undefined) detail = JSON.stringify(payload.detail);
+  } catch {
+    // Keep plain-text gateway and proxy errors readable.
+  }
+  detail = detail.slice(0, 350);
+  if (status === 401) return "Reviewer session required. Connect a valid reviewer token in the workspace header, then retry.";
+  if (status === 403) {
+    return `This action is not allowed for the connected reviewer.${detail ? ` ${detail}` : ""} Check the required permission and reviewer-independence rules.`;
+  }
+  return detail || `Request failed (${status}).`;
+}
+async function throwApiFailure(response: Response, limit = 350): Promise<never> {
+  const body = (await response.text()).slice(0, limit);
+  throw new ApiRequestError(explainApiFailure(response.status, body), response.status, response.headers.get("Retry-After"));
+}
 export async function uploadArchive(file: File) {
   const response = await fetch(`${base}/atlas/hardware-evidence`, {
     method: "POST",
@@ -36,8 +65,7 @@ export async function uploadArchive(file: File) {
     },
     body: file,
   });
-  if (!response.ok)
-    throw new ApiRequestError((await response.text()).slice(0, 500), response.status, response.headers.get("Retry-After"));
+  if (!response.ok) await throwApiFailure(response, 500);
   return response.json();
 }
 export async function downloadArchive(bundleId: string) {
@@ -45,8 +73,7 @@ export async function downloadArchive(bundleId: string) {
     cache: "no-store",
     headers: reviewerToken ? { Authorization: `Bearer ${reviewerToken}` } : {},
   });
-  if (!response.ok)
-    throw new ApiRequestError((await response.text()).slice(0, 350), response.status, response.headers.get("Retry-After"));
+  if (!response.ok) await throwApiFailure(response);
   return response.blob();
 }
 export class ApiRequestError extends Error {
@@ -75,12 +102,7 @@ export async function request<T>(
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  if (!r.ok)
-    throw new ApiRequestError(
-      (await r.text()).slice(0, 350),
-      r.status,
-      r.headers.get("Retry-After"),
-    );
+  if (!r.ok) await throwApiFailure(r);
   return r.json();
 }
 export function useData<T>(path: string, body?: unknown, enabled = true) {
