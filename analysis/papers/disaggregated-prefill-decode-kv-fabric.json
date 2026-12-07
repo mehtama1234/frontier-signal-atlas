@@ -1,0 +1,37 @@
+{
+  "slug": "disaggregated-prefill-decode-kv-fabric",
+  "title": "Disaggregated Prefill/Decode Pools & Shared Prefix KV-Cache Fabrics",
+  "venue_or_source": "AI Infrastructure Serving & Async RLVR Systems Literature",
+  "year": 2026,
+  "lens": "industrial_lab",
+  "source_ref": "frontier-signal-atlas/data/frontier-sources-2026.md",
+  "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+  "inspection_scope": "selected_sections_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "waiting_or_movement",
+  "core_claim": "Separating compute-heavy prompt prefill from memory-bound token decode stops long repo prompts from stalling interactive streams.",
+  "mechanism_delta": "Routes prefills and decodes to specialized worker pools connected by a shared prefix KV cache and regime-aware router.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes that shared prefix caches eliminate repeated 32K prompt prefills across parallel coding-agent rollouts.",
+    "does_not_establish": "Does not establish universal gains when interconnect bandwidth makes KV transfer latency exceed >15 ms."
+  },
+  "product_implication": "Guides FabricOS serving topology recommendations and RooflineOS Mission Control handoffs.",
+  "theme_ids": [
+    "ai_infrastructure_training_and_serving",
+    "autonomous_software_factories_and_ops",
+    "efficient_ai_systems_and_hardware_codesign"
+  ],
+  "trend_slugs": [
+    "disaggregated-prefill-decode-kv-fabrics",
+    "speculative-decoding-and-disaggregated-serving",
+    "coding-agent-inference-cache-speculative-economics"
+  ],
+  "bet_slugs": [
+    "disaggregated-rlvr-kv-fabric-co-design",
+    "efficient-serving-disaggregation-speculation"
+  ],
+  "north_star_ids": [
+    "fabric-os"
+  ]
+}

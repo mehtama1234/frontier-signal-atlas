@@ -1,0 +1,34 @@
+{
+  "slug": "straight-ot-flow-matching-compliance",
+  "title": "Straight Optimal-Transport Flow Policies Paired With Soft Impedance Compliance",
+  "venue_or_source": "MIT 6.S184 Flow Matching & MIT 6.4210 Manipulation Literature",
+  "year": 2026,
+  "lens": "academia",
+  "source_ref": "mit-6s184-flow-matching-diffusion-concepts-research/analysis/why-ladder/straight-paths-vs-curved-trajectories.json",
+  "source_sha256": "195b38f24488405dff439f37277e067dd61f64993118aa76a3165a0f8a2375aa",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "waiting_or_movement",
+  "core_claim": "Straightening generative action trajectories to 4 solver steps while commanding compliant spring stiffness eliminates millimeter-jitter contact jams.",
+  "mechanism_delta": "Replaces 50-step curved diffusion + rigid high-gain tracking with 4-step optimal-transport flow + compliant impedance control.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes >10x inference speedup and bounded contact forces under 2 mm sensing jitter in tabletop insertion tasks.",
+    "does_not_establish": "Does not establish full heavy-load precision where ultra-soft gains sag under external gravity disturbances."
+  },
+  "product_implication": "Core policy-and-actuator architecture for World-Action OS.",
+  "theme_ids": [
+    "generative_flows_sdes_and_embodied_manipulation"
+  ],
+  "trend_slugs": [
+    "straight-ot-flow-matching-few-step-sampling",
+    "impedance-compliance-and-friction-closure",
+    "diffusion-policy-multimodal-manipulation"
+  ],
+  "bet_slugs": [
+    "straight-flow-policies-with-impedance-compliance"
+  ],
+  "north_star_ids": [
+    "world-action-os"
+  ]
+}

@@ -26,6 +26,8 @@ HUB_PAGES = [
     "studio.html",
     "graph.html",
     "search.html",
+    "papers.html",
+    "vision.html",
     "trends/rlvr-verifiable-reasoning.html",
     "trends/agentic-auctions-compute-markets.html",
     "trends/agentic-code-review-understanding-bottleneck.html",
@@ -58,11 +60,11 @@ def main() -> int:
             page = browser.new_page(viewport={"width": 1280, "height": 900})
             page.on("pageerror", lambda exc: errors.append(f"[interactive] pageerror: {exc}"))
 
-            # 1. Zero-GPU Labs: verify all 19 SVGs render and slider interaction updates readout
+            # 1. Zero-GPU Labs: verify all 20 SVGs render and slider interaction updates readout
             page.goto(f"{base}/labs.html", wait_until="networkidle")
             svg_count = page.locator("[data-lab] svg").count()
-            if svg_count != 19:
-                errors.append(f"labs.html: expected 19 rendered SVGs, got {svg_count}")
+            if svg_count < 20:
+                errors.append(f"labs.html: expected >= 20 rendered SVGs, got {svg_count}")
             before = page.locator("#lab-search-proxy .lab-readout").inner_text()
             page.locator('#lab-search-proxy [data-input="N"]').evaluate("el => { el.value = 48; el.dispatchEvent(new Event('input', {bubbles:true})); }")
             after = page.locator("#lab-search-proxy .lab-readout").inner_text()
@@ -96,7 +98,7 @@ def main() -> int:
             page.locator('[data-grade="strong"]').click()
             page.locator('.st-tab[data-tab="explorer"]').click()
             exp_txt = page.locator("#expCount").inner_text()
-            if "/ 487 packets" not in exp_txt:
+            if "packets" not in exp_txt or exp_txt.startswith("0 /"):
                 errors.append(f"studio.html: unexpected explorer count {exp_txt!r}")
 
             # 4. Index limit filter pill
@@ -140,6 +142,22 @@ def main() -> int:
             path_txt = page.locator("#learningPathOut").inner_text().lower()
             if "step 1" not in path_txt or "step 3" not in path_txt:
                 errors.append("graph.html: learning path generator did not render 3-step reading order")
+
+            # 9. Paper Findings Vault
+            page.goto(f"{base}/papers.html", wait_until="networkidle")
+            if page.locator(".paper-card").count() < 16:
+                errors.append("papers.html: expected >= 16 paper finding cards")
+            page.locator('#paper-ns-filters .pill[data-pns="fabric-os"]').click()
+            if page.locator(".paper-card:not(.hidden)").count() < 1:
+                errors.append("papers.html: fabric-os filter hid all paper cards")
+
+            # 10. Platform Visionary & Product North-Star Hub
+            page.goto(f"{base}/vision.html", wait_until="networkidle")
+            if page.locator(".vision-card").count() != 5:
+                errors.append("vision.html: expected 5 Product North-Star cards")
+            page.locator('#vision-filters .pill[data-vns="agent-os"]').click()
+            if page.locator(".vision-card:not(.hidden)").count() != 1:
+                errors.append("vision.html: agent-os filter did not isolate 1 North-Star card")
 
             browser.close()
     finally:

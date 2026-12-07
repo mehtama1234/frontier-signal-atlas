@@ -1,0 +1,35 @@
+{
+  "slug": "causal-dags-and-partial-pooling-evals",
+  "title": "Causal DAG Collider Guards & Hierarchical Partial Pooling for Release Evals",
+  "venue_or_source": "Statistical Rethinking 2026 & CMU MLIP Production AI Assurance",
+  "year": 2026,
+  "lens": "academia",
+  "source_ref": "statistical-rethinking-2026-concepts-research/analysis/why-ladder/fork-pipe-collider-confounds.json",
+  "source_sha256": "a074cbcf5f037cef34f396b4071eee259cddccb397c7487545319e77dc810ae7",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "sample_support",
+  "core_claim": "Pooling information across small evaluation slices and checking causal DAGs prevents noisy subgroups from triggering false production rollbacks.",
+  "mechanism_delta": "Replaces independent hard cutoffs on tiny slices (n=6) with hierarchical shrinkage estimators guarded against collider bias.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes 75% fewer false rollbacks on small slices without masking genuine global regressions.",
+    "does_not_establish": "Does not replace hard catastrophic-failure circuit breakers for severe localized outages."
+  },
+  "product_implication": "Powers AtlasOS release evaluation gates and Operations KPI drift checks.",
+  "theme_ids": [
+    "distributed_consensus_parallel_silicon_and_production_ai",
+    "information_limits_convexity_and_causal_rigor"
+  ],
+  "trend_slugs": [
+    "causal-dags-collider-traps-and-partial-pooling",
+    "bayesian-occams-razor-and-measurement-error",
+    "production-ai-assurance-skew-and-closed-loops"
+  ],
+  "bet_slugs": [
+    "causal-dag-and-partial-pooling-eval-engine"
+  ],
+  "north_star_ids": [
+    "atlas-os"
+  ]
+}

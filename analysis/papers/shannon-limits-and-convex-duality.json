@@ -1,0 +1,36 @@
+{
+  "slug": "shannon-limits-and-convex-duality",
+  "title": "Shannon Compression Bounds & Convex Duality Certificates for Model Guarantees",
+  "venue_or_source": "David MacKay Information Theory & Stanford EE364A Convex Optimization",
+  "year": 2026,
+  "lens": "academia",
+  "source_ref": "david-mackay-information-theory-concepts-research/analysis/why-ladder/shannon-source-coding-limit.json",
+  "source_sha256": "8e304f73bfaea6006f0d2b5e4482a2ef8ffed38fc1fae3c9815632fa529fa2a4",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "information",
+  "core_claim": "Information-theoretic bit bounds and convex dual gaps provide hard, checkable certificates of how close compression or resource allocation is to optimal.",
+  "mechanism_delta": "Replaces heuristic stopping criteria with explicit entropy limits and primal-dual optimality gaps.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes verifiable lower bounds on compression distortion and resource scheduling suboptimality.",
+    "does_not_establish": "Does not yield tight certificates for deeply non-convex neural training trajectories without convex relaxations."
+  },
+  "product_implication": "Anchors FabricOS resource-allocation proofs and AtlasOS claim boundaries.",
+  "theme_ids": [
+    "efficient_ai_systems_and_hardware_codesign",
+    "information_limits_convexity_and_causal_rigor"
+  ],
+  "trend_slugs": [
+    "shannon-coding-limits-and-llm-compression",
+    "convex-duality-certificates-and-interior-point",
+    "outlier-aware-low-bit-quantization"
+  ],
+  "bet_slugs": [
+    "efficient-serving-disaggregation-speculation"
+  ],
+  "north_star_ids": [
+    "atlas-os",
+    "fabric-os"
+  ]
+}

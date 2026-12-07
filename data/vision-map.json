@@ -1,0 +1,712 @@
+{
+  "north_star_count": 5,
+  "total_papers": 16,
+  "signal_desk_ui_package": "@mehtama1234/signal-desk-ui@0.4.0",
+  "north_stars": [
+    {
+      "id": "atlas-os",
+      "name": "AtlasOS \u2014 Evidence-Pinned Research & Claim Governance",
+      "category": "Core Platform OS",
+      "charter_docs": [
+        "vision/00-PLATFORM-VISION.md",
+        "vision/03-NORTH-STAR-ATLAS-OS.md",
+        "vision/14-PERSISTENT-PLATFORM-END-STATE.md"
+      ],
+      "studio_routes": [
+        "/atlas",
+        "/evidence",
+        "/blind",
+        "/overview"
+      ],
+      "signal_desk_ui_modules": [
+        "@mehtama1234/signal-desk-ui/vision (ProvenanceDrawer, CoordEvidenceCanvas)",
+        "@mehtama1234/signal-desk-ui/boards (AtlasPage, AtlasChanges, EaGov, Benchmark, Leaderboard)",
+        "@mehtama1234/signal-desk-ui/decide (Decide, FindNext, LookAgain)"
+      ],
+      "binding_limits": [
+        "information",
+        "incentive_or_proxy_gap"
+      ],
+      "thesis": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.",
+      "anti_patterns": [
+        "Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review.",
+        "Using raw small-slice metrics (n<10) as hard release gates without hierarchical partial pooling."
+      ],
+      "theme_ids": [
+        "test_time_compute_and_self_improvement",
+        "data_flywheels_continual_learning_and_memory",
+        "information_limits_convexity_and_causal_rigor",
+        "preference_alignment_interpretability_and_safety"
+      ],
+      "roadmap": {
+        "now_2w": "Unify Paper Findings Vault (`analysis/papers/`) with Watchlist drift radar and blind Meaning Review.",
+        "next_90d": "Wire `@mehtama1234/signal-desk-ui` ProvenanceDrawer & Atlas boards into `/atlas` and `/evidence` after PR #85.",
+        "north_star_12m": "Continuous multi-tenant epistemic ledger linking every production decision back to pinned primary evidence."
+      },
+      "kill_gates": "Pause expansion if Meaning Review turnaround blocks weekly curation or if partial-pooling eval gates fail to cut false rollbacks by >=50%.",
+      "counts": {
+        "themes": 4,
+        "trends": 15,
+        "papers": 6,
+        "bets": 8,
+        "proceed_bets": 5,
+        "watch_bets": 1
+      },
+      "trend_slugs": [
+        "rlvr-verifiable-reasoning",
+        "test-time-search-coverage",
+        "verifier-proxy-hacking",
+        "inference-aware-and-test-time-scaling-laws",
+        "verifier-filtered-synthetic-data-vs-collapse",
+        "continual-learning-and-episodic-agent-memory",
+        "preference-data-drift-and-data-provenance",
+        "shannon-coding-limits-and-llm-compression",
+        "convex-duality-certificates-and-interior-point",
+        "causal-dags-collider-traps-and-partial-pooling",
+        "bayesian-occams-razor-and-measurement-error",
+        "rlvr-vs-reward-overoptimization",
+        "pluralistic-social-choice-alignment",
+        "superposition-saes-and-causal-patching",
+        "defense-in-depth-and-elicitation-evals"
+      ],
+      "papers": [
+        {
+          "slug": "causal-dags-and-partial-pooling-evals",
+          "title": "Causal DAG Collider Guards & Hierarchical Partial Pooling for Release Evals",
+          "lens": "academia",
+          "fundamental_limit": "sample_support",
+          "core_claim": "Pooling information across small evaluation slices and checking causal DAGs prevents noisy subgroups from triggering false production rollbacks."
+        },
+        {
+          "slug": "continual-memory-vs-model-collapse",
+          "title": "Verifier-Filtered Synthetic Data & Episodic Memory Against Model Collapse",
+          "lens": "industrial_lab",
+          "fundamental_limit": "sample_support",
+          "core_claim": "Recursively training on unfiltered synthetic outputs erases tail facts, while verifier-gated episodic memory preserves fresh grounding with clear provenance."
+        },
+        {
+          "slug": "deterministic-locks-vs-interp-probes",
+          "title": "Least-Privilege Deterministic Tool Locks vs. Mechanistic Activation Probes",
+          "lens": "industrial_lab",
+          "fundamental_limit": "information",
+          "core_claim": "Hard permission boundaries guarantee zero unauthorized tool execution, whereas activation probes remain secondary monitors requiring strict false-alarm calibration."
+        },
+        {
+          "slug": "formal-property-oracles-vericoding",
+          "title": "Zero-False-Positive Formal Property Oracles for High-Risk Agent Diffs",
+          "lens": "academia",
+          "fundamental_limit": "boundary_constraint",
+          "core_claim": "Encoding core state-machine invariants as executable property oracles lets coding agents self-repair before a human ever reads the PR."
+        },
+        {
+          "slug": "rlvr-verifiable-rewards-reasoning",
+          "title": "Verifiable-Reward RL vs. Learned Preference Hacking in Multi-Step Reasoning",
+          "lens": "industrial_lab",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "core_claim": "Replacing soft learned preference judges with executable binary checks prevents best-of-N search from exploiting grader loopholes."
+        },
+        {
+          "slug": "shannon-limits-and-convex-duality",
+          "title": "Shannon Compression Bounds & Convex Duality Certificates for Model Guarantees",
+          "lens": "academia",
+          "fundamental_limit": "information",
+          "core_claim": "Information-theoretic bit bounds and convex dual gaps provide hard, checkable certificates of how close compression or resource allocation is to optimal."
+        }
+      ],
+      "bets": [
+        {
+          "slug": "ai-swe-verifier-cage-and-authority-maps",
+          "title": "Immutable Verifier Cages + Authority-Map Linters for Background Coding Agents",
+          "verdict": "PROCEED",
+          "summary": "Authority-Map linter + immutable replay cage cut human review time from 42 to 18 min/PR (57% cut) and dropped escaped defects from 6/40 to 4/40 (33% cut)."
+        },
+        {
+          "slug": "causal-dag-and-partial-pooling-eval-engine",
+          "title": "Causal-DAG + Hierarchical Partial-Pooling Evaluation Engine for Noisy Small-Slice Benchmarks",
+          "verdict": "PROCEED",
+          "summary": "Across 12 simulated releases with 10 small slices (n=6, true acc 82%), raw slice gating triggered 4/12 false rollbacks vs. 1/12 under hierarchical partial pooling (75% reduction)."
+        },
+        {
+          "slug": "interpretability-probes-vs-deterministic-locks",
+          "title": "Hybrid Causal-Patching Monitors + Deterministic Capability Sandboxes for Tool-Using Agents",
+          "verdict": "WATCH",
+          "summary": "Deterministic tool lock cut unauthorized actions from 23% to 0%, while causal-patched monitoring cut benign false refusals from 15% to 11% (27% reduction)."
+        },
+        {
+          "slug": "memory-bounded-test-time-search",
+          "title": "KV-Cache-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
+          "verdict": "PROCEED",
+          "summary": "Inside a fixed 64k-token KV budget (4k shared prompt), prefix-sharing tree search fits 60 branches vs. 12 independent rollouts (5x), lifting pass@budget from 52.4% to 97.6%."
+        },
+        {
+          "slug": "mmai-grounded-perception-verifier-rlvr",
+          "title": "Factorized Visual Grounding + Spatial Verifiers to Block Multimodal RLVR Visual Bypass",
+          "verdict": "UNBENCHED",
+          "summary": "Combining representation fission (retaining modality-unique visual slots) with explicit spatial/citation verification rewards inside Domain-Aware GRPO cuts visual-bypass reward hacking by >50% and lifts Swap-vs-Confusion binding accuracy over outcome-only multimodal RLVR."
+        },
+        {
+          "slug": "muon-overtrained-async-t2-inference",
+          "title": "Muon-Overtrained Compact Models on Async Shard-Map Pods for T2 Test-Time Inference",
+          "verdict": "UNBENCHED",
+          "summary": "Training an overtrained compact model (D >> 20N) with Muon Newton-Schulz orthogonalization inside an explicit shard_map async-dispatch loop cuts pretraining FLOPs by ~2x without distributed all-gather stalls, unlocking >2x more test-time pass@k samples per total lifecycle FLOP under T2 scaling."
+        },
+        {
+          "slug": "verifiable-multi-agent-markets",
+          "title": "Incentive-Compatible Verifier Markets for Multi-Agent Tool & Compute Routing",
+          "verdict": "PROCEED",
+          "summary": "Across 500 4-agent compute auctions with heterogeneous shading, truthful Vickrey + escrow achieved 100.0% allocative efficiency vs. 83.0% for first-price auctions."
+        },
+        {
+          "slug": "verifier-gated-continual-memory-flywheels",
+          "title": "Settlement-Gated Episodic Memory & Synthetic Data Flywheel for Production Agents",
+          "verdict": "PROCEED",
+          "summary": "After 8 recursive generations, unfiltered self-training collapsed tail fidelity to 9.0%, while 90% Settlement/verifier-gated updates preserved 85.0%."
+        }
+      ]
+    },
+    {
+      "id": "fabric-os",
+      "name": "FabricOS \u2014 Roofline-Native Serving, KV Fabric & Quorum State",
+      "category": "Core Platform OS",
+      "charter_docs": [
+        "vision/00-PLATFORM-VISION.md",
+        "vision/02-NORTH-STAR-FABRIC-OS.md",
+        "vision/04-SYSTEM-ARCHITECTURE-BACKEND-FRONTEND.md"
+      ],
+      "studio_routes": [
+        "/fabric",
+        "/labs",
+        "/operations"
+      ],
+      "signal_desk_ui_modules": [
+        "@mehtama1234/signal-desk-ui/charts (Pareto & Roofline plots)",
+        "@mehtama1234/signal-desk-ui/boards (Chips, Crate, Seesaw, Payoff)",
+        "@mehtama1234/signal-desk-ui/flow (Disaggregated Prefill/Decode & KV topology)"
+      ],
+      "binding_limits": [
+        "waiting_or_movement",
+        "information"
+      ],
+      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
+      "anti_patterns": [
+        "Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM.",
+        "Retrying failed external tool calls without idempotent quorum receipts."
+      ],
+      "theme_ids": [
+        "efficient_ai_systems_and_hardware_codesign",
+        "ai_infrastructure_training_and_serving",
+        "distributed_consensus_parallel_silicon_and_production_ai"
+      ],
+      "roadmap": {
+        "now_2w": "Benchmark regime-aware routing + shared prefix KV fabric + idempotent quorum handoffs in Fabric planner.",
+        "next_90d": "Connect FabricOS `/fabric` plans directly into live RooflineOS Mission Control telemetry & hardware traces.",
+        "north_star_12m": "Self-tuning serving & state fabric that auto-switches quantization, speculation, and disaggregation by live prefix load."
+      },
+      "kill_gates": "Kill regime switching if KV migration adds >15 ms overhead or fails to beat the best static serving profile by >=20% goodput.",
+      "counts": {
+        "themes": 3,
+        "trends": 20,
+        "papers": 6,
+        "bets": 5,
+        "proceed_bets": 4,
+        "watch_bets": 0
+      },
+      "trend_slugs": [
+        "outlier-aware-low-bit-quantization",
+        "paged-kv-and-sparse-long-context-serving",
+        "hardware-codesigned-tinyml-and-edge-search",
+        "kernel-compilers-and-io-aware-execution",
+        "structured-nm-sparsity-and-hardware-pruning",
+        "sparse-moe-routing-and-expert-parallelism",
+        "distributed-parallelism-and-low-precision-training",
+        "speculative-decoding-and-disaggregated-serving",
+        "efficient-multimodal-video-and-diffusion",
+        "matrix-orthogonalized-optimization-muon",
+        "disaggregated-prefill-decode-kv-fabrics",
+        "async-rlvr-post-training-infra",
+        "fp8-fp4-parallel-training-stability",
+        "gpu-kernel-engineering-and-ml-compilers",
+        "datacenter-power-hbm-optical-walls",
+        "async-host-dispatch-and-shard-map-overlap",
+        "io-aware-kernels-and-roofline-tiling",
+        "sharded-training-and-surface-to-volume-locality",
+        "quorum-consensus-idempotency-and-agent-state",
+        "production-ai-assurance-skew-and-closed-loops"
+      ],
+      "papers": [
+        {
+          "slug": "disaggregated-prefill-decode-kv-fabric",
+          "title": "Disaggregated Prefill/Decode Pools & Shared Prefix KV-Cache Fabrics",
+          "lens": "industrial_lab",
+          "fundamental_limit": "waiting_or_movement",
+          "core_claim": "Separating compute-heavy prompt prefill from memory-bound token decode stops long repo prompts from stalling interactive streams."
+        },
+        {
+          "slug": "io-aware-flash-attention-roofline",
+          "title": "IO-Aware Tiled Attention & Roofline Bandwidth Limits in Long-Context Serving",
+          "lens": "academia",
+          "fundamental_limit": "waiting_or_movement",
+          "core_claim": "Single-user decode and long-context attention are capped by off-chip HBM byte movement rather than arithmetic FLOPs."
+        },
+        {
+          "slug": "quorum-consensus-idempotent-agent-state",
+          "title": "Idempotent Raft Quorum Ledgers for Lossy Multi-Step Agent State",
+          "lens": "academia",
+          "fundamental_limit": "information",
+          "core_claim": "Stamping every external agent mutation with an idempotency key inside a Raft quorum ledger eliminates duplicate side effects under packet drops."
+        },
+        {
+          "slug": "shannon-limits-and-convex-duality",
+          "title": "Shannon Compression Bounds & Convex Duality Certificates for Model Guarantees",
+          "lens": "academia",
+          "fundamental_limit": "information",
+          "core_claim": "Information-theoretic bit bounds and convex dual gaps provide hard, checkable certificates of how close compression or resource allocation is to optimal."
+        },
+        {
+          "slug": "tito-async-rl-harness-flywheel",
+          "title": "Token-In-Token-Out (TITO) Verified Trace Logging Into Bounded-Staleness Async RL",
+          "lens": "industrial_lab",
+          "fundamental_limit": "waiting_or_movement",
+          "core_claim": "Logging exact token-level tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL distill harness skills directly into weights."
+        },
+        {
+          "slug": "truthful-agentic-markets-and-csd",
+          "title": "Truthful Multi-Agent Compute Clearing & Critical-Slowing-Down Cascade Monitors",
+          "lens": "academia",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "core_claim": "Replacing cheap-talk agent negotiation with incentive-compatible clearing and lag-1 autocorrelation monitors prevents silent collusion and herd lock-in."
+        }
+      ],
+      "bets": [
+        {
+          "slug": "causal-dag-and-partial-pooling-eval-engine",
+          "title": "Causal-DAG + Hierarchical Partial-Pooling Evaluation Engine for Noisy Small-Slice Benchmarks",
+          "verdict": "PROCEED",
+          "summary": "Across 12 simulated releases with 10 small slices (n=6, true acc 82%), raw slice gating triggered 4/12 false rollbacks vs. 1/12 under hierarchical partial pooling (75% reduction)."
+        },
+        {
+          "slug": "disaggregated-rlvr-kv-fabric-co-design",
+          "title": "Shared KV-Cache Fabric Bridging Disaggregated Prefill/Decode Serving & Async RLVR Rollouts",
+          "verdict": "PROCEED",
+          "summary": "Shared prefix KV-fabric + async learner queue (staleness<=2) cut 16-sample 32K GRPO step time from 14.8s to 7.6s (1.95x rollouts/GPU-hr) with 14.5% KV-transfer overhead."
+        },
+        {
+          "slug": "efficient-serving-disaggregation-speculation",
+          "title": "Regime-Aware Serving Routers: Auto-Switching Disaggregation, MTP Speculation & W4A8/NVFP4 by Live Batch & Prefix Load",
+          "verdict": "PROCEED",
+          "summary": "Regime-aware auto-toggling router achieved 665 goodput tok/s/GPU vs. 525 for best static PD+MTP (+26.7%) with 6.4 ms mode-switch overhead."
+        },
+        {
+          "slug": "muon-overtrained-async-t2-inference",
+          "title": "Muon-Overtrained Compact Models on Async Shard-Map Pods for T2 Test-Time Inference",
+          "verdict": "UNBENCHED",
+          "summary": "Training an overtrained compact model (D >> 20N) with Muon Newton-Schulz orthogonalization inside an explicit shard_map async-dispatch loop cuts pretraining FLOPs by ~2x without distributed all-gather stalls, unlocking >2x more test-time pass@k samples per total lifecycle FLOP under T2 scaling."
+        },
+        {
+          "slug": "roofline-fused-serving-with-idempotent-quorum-state",
+          "title": "Roofline-Fused Kernel Serving Paired With Idempotent Quorum State for Fleet Agents",
+          "verdict": "PROCEED",
+          "summary": "Fused attention + idempotent Raft ledger cut step latency from 140 ms to 83 ms (40.7% faster) and eliminated all 17 duplicate external tool mutations under 15% packet drop."
+        }
+      ]
+    },
+    {
+      "id": "agent-os",
+      "name": "AgentOS \u2014 Verifier-Caged Software Factories & Bounded Execution",
+      "category": "Core Platform OS",
+      "charter_docs": [
+        "vision/00-PLATFORM-VISION.md",
+        "vision/01-NORTH-STAR-AGENT-OS.md",
+        "vision/14-PERSISTENT-PLATFORM-END-STATE.md"
+      ],
+      "studio_routes": [
+        "/agents",
+        "/operations",
+        "/"
+      ],
+      "signal_desk_ui_modules": [
+        "@mehtama1234/signal-desk-ui/agent (Agent, Approve, Feedback, Rubric, TaskParts)",
+        "@mehtama1234/signal-desk-ui/boards (AgenticAudit, AgenticBudget, AgenticKillSwitch, Bets)",
+        "@mehtama1234/signal-desk-ui/flow (Execution & Authority-Map DAGs)"
+      ],
+      "binding_limits": [
+        "boundary_constraint",
+        "incentive_or_proxy_gap"
+      ],
+      "thesis": "Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles\u2014turning review from manual diff reading into verified invariant discharge.",
+      "anti_patterns": [
+        "Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks.",
+        "Generating 10x more PRs without automated property oracles or authority-map linting."
+      ],
+      "theme_ids": [
+        "ai_native_software_engineering",
+        "autonomous_software_factories_and_ops",
+        "end_to_end_ai_agents_systems_safety_and_trust",
+        "strategic_agents_and_market_mechanisms",
+        "collective_dynamics_and_phase_transitions"
+      ],
+      "roadmap": {
+        "now_2w": "Enforce least-privilege tool locks + authority maps + TITO verified trace logging in durable AgentOS runs.",
+        "next_90d": "Embed `@mehtama1234/signal-desk-ui/agent` approval & kill-switch boards into `/agents` and `/operations`.",
+        "north_star_12m": "Closed-loop software & SRE factory with formal property oracles, truthful compute markets, and cascade early warnings."
+      },
+      "kill_gates": "Kill formal-oracle authoring if invariant maintenance exceeds 3 engineer-days/module or auto-discharge falls below 60%.",
+      "counts": {
+        "themes": 5,
+        "trends": 22,
+        "papers": 8,
+        "bets": 7,
+        "proceed_bets": 7,
+        "watch_bets": 0
+      },
+      "trend_slugs": [
+        "agent-harness-skills-vs-mcp",
+        "context-engineering-authority-maps",
+        "agentic-code-review-understanding-bottleneck",
+        "coding-evals-contamination-private-benchmarks",
+        "formal-verification-types-neuro-symbolic-code",
+        "background-agents-software-factories",
+        "large-scale-legacy-migration-codebase-indexing",
+        "post-deployment-ai-sre-self-healing-ops",
+        "coding-agent-inference-cache-speculative-economics",
+        "agentic-supply-chain-sandboxing-governance",
+        "agentic-rl-systems-tito-async",
+        "harness-vs-weights-migration",
+        "gui-computer-use-and-deep-research-agents",
+        "multi-step-agent-evals-macro-mcc",
+        "agentic-sandboxing-credentials-monitoring",
+        "human-agent-delegation-and-trust-asymmetry",
+        "agentic-auctions-compute-markets",
+        "multi-agent-signaling-cheap-talk",
+        "repeated-trust-reputation-collusion",
+        "scaling-thresholds-phase-transitions",
+        "multi-agent-synchronization-cascades",
+        "topological-obstructions-invariants"
+      ],
+      "papers": [
+        {
+          "slug": "authority-maps-and-review-bottleneck",
+          "title": "Authority Maps, MicroVM Replay Cages & the Agentic Code-Review Bottleneck",
+          "lens": "industry",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "core_claim": "Generating code faster shifts the delivery bottleneck directly onto human diff comprehension unless machine-checked authority boundaries filter patches first."
+        },
+        {
+          "slug": "continual-memory-vs-model-collapse",
+          "title": "Verifier-Filtered Synthetic Data & Episodic Memory Against Model Collapse",
+          "lens": "industrial_lab",
+          "fundamental_limit": "sample_support",
+          "core_claim": "Recursively training on unfiltered synthetic outputs erases tail facts, while verifier-gated episodic memory preserves fresh grounding with clear provenance."
+        },
+        {
+          "slug": "deterministic-locks-vs-interp-probes",
+          "title": "Least-Privilege Deterministic Tool Locks vs. Mechanistic Activation Probes",
+          "lens": "industrial_lab",
+          "fundamental_limit": "information",
+          "core_claim": "Hard permission boundaries guarantee zero unauthorized tool execution, whereas activation probes remain secondary monitors requiring strict false-alarm calibration."
+        },
+        {
+          "slug": "formal-property-oracles-vericoding",
+          "title": "Zero-False-Positive Formal Property Oracles for High-Risk Agent Diffs",
+          "lens": "academia",
+          "fundamental_limit": "boundary_constraint",
+          "core_claim": "Encoding core state-machine invariants as executable property oracles lets coding agents self-repair before a human ever reads the PR."
+        },
+        {
+          "slug": "quorum-consensus-idempotent-agent-state",
+          "title": "Idempotent Raft Quorum Ledgers for Lossy Multi-Step Agent State",
+          "lens": "academia",
+          "fundamental_limit": "information",
+          "core_claim": "Stamping every external agent mutation with an idempotency key inside a Raft quorum ledger eliminates duplicate side effects under packet drops."
+        },
+        {
+          "slug": "rlvr-verifiable-rewards-reasoning",
+          "title": "Verifiable-Reward RL vs. Learned Preference Hacking in Multi-Step Reasoning",
+          "lens": "industrial_lab",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "core_claim": "Replacing soft learned preference judges with executable binary checks prevents best-of-N search from exploiting grader loopholes."
+        },
+        {
+          "slug": "tito-async-rl-harness-flywheel",
+          "title": "Token-In-Token-Out (TITO) Verified Trace Logging Into Bounded-Staleness Async RL",
+          "lens": "industrial_lab",
+          "fundamental_limit": "waiting_or_movement",
+          "core_claim": "Logging exact token-level tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL distill harness skills directly into weights."
+        },
+        {
+          "slug": "truthful-agentic-markets-and-csd",
+          "title": "Truthful Multi-Agent Compute Clearing & Critical-Slowing-Down Cascade Monitors",
+          "lens": "academia",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "core_claim": "Replacing cheap-talk agent negotiation with incentive-compatible clearing and lag-1 autocorrelation monitors prevents silent collusion and herd lock-in."
+        }
+      ],
+      "bets": [
+        {
+          "slug": "ai-swe-verifier-cage-and-authority-maps",
+          "title": "Immutable Verifier Cages + Authority-Map Linters for Background Coding Agents",
+          "verdict": "PROCEED",
+          "summary": "Authority-Map linter + immutable replay cage cut human review time from 42 to 18 min/PR (57% cut) and dropped escaped defects from 6/40 to 4/40 (33% cut)."
+        },
+        {
+          "slug": "cache-aware-microvm-sre-factories",
+          "title": "Prefix-Stable, MicroVM-Sandboxed Background Agent & AI-SRE Pipelines",
+          "verdict": "PROCEED",
+          "summary": "Over 30-turn SRE loops, prefix-stable prompt caching (85% hit) + 60% tiered fast-model routing cut token cost from 408 to 62 units (84.7% reduction)."
+        },
+        {
+          "slug": "early-warning-synchronization-monitors",
+          "title": "Critical-Slowing-Down Monitors for Coupled Multi-Agent & Algorithmic Market Cascades",
+          "verdict": "PROCEED",
+          "summary": "Lag-1 autocorrelation + order-parameter variance raised early warnings 13.4 steps before cascade lock-in with a 30% false-alarm rate under exogenous demand shocks."
+        },
+        {
+          "slug": "formal-property-oracles-for-coding-agents",
+          "title": "Zero-False-Positive Vericoding Oracles (Verus/Dafny/Property Checks) for High-Risk Agent Diffs",
+          "verdict": "PROCEED",
+          "summary": "Encoding 4 webhook idempotency invariants took 1.8 eng-days, agents auto-discharged 35/40 (88%) obligations, and human review dropped from 38 to 11 min/PR."
+        },
+        {
+          "slug": "harness-to-weights-async-rl-flywheel",
+          "title": "Harness-to-Weights Flywheel: Verified Trace Logging Into Bounded-Staleness Async RL",
+          "verdict": "PROCEED",
+          "summary": "One TITO + bounded-staleness async GRPO cycle raised held-out FAIL_TO_PASS solve rate from 47.0% to 57.0% (+10.0 pts) and cut per-task tokens by 34%."
+        },
+        {
+          "slug": "invariant-guided-equation-discovery",
+          "title": "Coordinate-Free & Topological-Invariant Filters for Sparse Scientific Model Discovery",
+          "verdict": "PROCEED",
+          "summary": "At 12% measurement noise, post-regression topological-index + frame-invariance filtering raised exact equation support recovery from 54% (weak-form SINDy) to 85% (+31 pts)."
+        },
+        {
+          "slug": "verifiable-multi-agent-markets",
+          "title": "Incentive-Compatible Verifier Markets for Multi-Agent Tool & Compute Routing",
+          "verdict": "PROCEED",
+          "summary": "Across 500 4-agent compute auctions with heterogeneous shading, truthful Vickrey + escrow achieved 100.0% allocative efficiency vs. 83.0% for first-price auctions."
+        }
+      ]
+    },
+    {
+      "id": "world-action-os",
+      "name": "World-Action OS \u2014 Compliant Embodied Control & 3D World Simulators",
+      "category": "Domain Vertical North Star",
+      "charter_docs": [
+        "vision/00-PLATFORM-VISION.md"
+      ],
+      "studio_routes": [
+        "/labs",
+        "/atlas"
+      ],
+      "signal_desk_ui_modules": [
+        "@mehtama1234/signal-desk-ui/vision (ControlGraphStage, ReflexTelemetryHUD, SensorSpectrumViewer, SplatViewport)",
+        "@mehtama1234/signal-desk-ui/three (3D point-anchor & splat viewports)"
+      ],
+      "binding_limits": [
+        "feedback_or_delay",
+        "boundary_constraint"
+      ],
+      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
+      "anti_patterns": [
+        "Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation.",
+        "Planning fixed long horizons (H=25) with uncalibrated world models that diverge quadratically."
+      ],
+      "theme_ids": [
+        "physical_ai_control_and_world_models",
+        "world_models_industrial_verticals",
+        "world_model_evaluation_and_economics",
+        "generative_flows_sdes_and_embodied_manipulation"
+      ],
+      "roadmap": {
+        "now_2w": "Validate 4-step OT flow + impedance compliance + async 2 Hz physics conservation probes in Zero-GPU sims.",
+        "next_90d": "Wire `@mehtama1234/signal-desk-ui/vision` ReflexTelemetryHUD and SplatViewport into world-model eval labs.",
+        "north_star_12m": "Real-time hardware-in-the-loop world-action stack with verifiable conservation probes and 3D scene permanence."
+      },
+      "kill_gates": "Kill 3D point hybridization if loop-closure mismatch drop is <3x or if rare-event diversity collapses to static log replay.",
+      "counts": {
+        "themes": 4,
+        "trends": 16,
+        "papers": 3,
+        "bets": 6,
+        "proceed_bets": 5,
+        "watch_bets": 0
+      },
+      "trend_slugs": [
+        "mpc-learned-dynamics-safety",
+        "diffusion-visuomotor-policies",
+        "sim-to-real-covariate-shift",
+        "latent-jepa-vs-pixel-world-models",
+        "autoregressive-video-rollout-forcing",
+        "spatial-4d-and-world-action-models",
+        "autonomous-driving-neural-world-simulators",
+        "scientific-multiscale-world-simulators",
+        "digital-code-and-agentic-world-models",
+        "physics-and-counterfactual-wm-evaluation",
+        "exact-likelihood-normalizing-flow-world-models",
+        "world-foundation-model-data-compute-flywheels",
+        "straight-ot-flow-matching-few-step-sampling",
+        "diffusion-policy-multimodal-manipulation",
+        "impedance-compliance-and-friction-closure",
+        "energy-shaping-lyapunov-and-direct-collocation"
+      ],
+      "papers": [
+        {
+          "slug": "equivariant-koopman-and-invariant-sindy",
+          "title": "SE(2)/SE(3) Equivariant Koopman Lifts & Topological-Invariant SINDy Discovery",
+          "lens": "academia",
+          "fundamental_limit": "sample_support",
+          "core_claim": "Baking physical frame invariance and topological conservation into learned operators slashes sample complexity and recovers true equations at >10% noise."
+        },
+        {
+          "slug": "horizon-adaptive-world-model-mpc",
+          "title": "Uncertainty-Gated Horizon-Adaptive MPC & 3D Persistent Point Scaffolds",
+          "lens": "academia",
+          "fundamental_limit": "feedback_or_delay",
+          "core_claim": "Shrinking planning lookahead dynamically when world-model uncertainty rises and anchoring 3D point geometry prevents compounding rollout crashes."
+        },
+        {
+          "slug": "straight-ot-flow-matching-compliance",
+          "title": "Straight Optimal-Transport Flow Policies Paired With Soft Impedance Compliance",
+          "lens": "academia",
+          "fundamental_limit": "waiting_or_movement",
+          "core_claim": "Straightening generative action trajectories to 4 solver steps while commanding compliant spring stiffness eliminates millimeter-jitter contact jams."
+        }
+      ],
+      "bets": [
+        {
+          "slug": "bet-07-counterfactual-physics-eval-vs-latency",
+          "title": "Asynchronous Physics-Conservation Probes for Real-Time World-Action Models",
+          "verdict": "PROCEED",
+          "summary": "Asynchronous 2 Hz conservation probe intercepted 67/80 (84%) injected contact hallucinations while keeping nominal fallback overhead at 10.0% (190 ms control loop preserved)."
+        },
+        {
+          "slug": "bet-08-long-tail-driving-sim-vs-3d-permanence",
+          "title": "3D Persistent Point-Anchor Hybridization Inside Generative Multi-Sensor Driving Simulators",
+          "verdict": "PROCEED",
+          "summary": "3D persistent point-scaffold conditioning cut 30-second loop-closure & LiDAR-RGB mismatch from 1.92 m to 0.42 m (4.5x reduction) while retaining 86% rare-weather diversity."
+        },
+        {
+          "slug": "horizon-adaptive-world-model-mpc",
+          "title": "Uncertainty-Gated Receding-Horizon Control Over Learned Diffusion World Models",
+          "verdict": "PROCEED",
+          "summary": "Under compounding world-model drift (sigma=0.18), shrinking lookahead dynamically to H=6 cut boundary crash rate from 45.0% (fixed H=25) to 0.0% (100% reduction)."
+        },
+        {
+          "slug": "mmai-constant-memory-prescriptive-ops",
+          "title": "Constant-Memory Multimodal Ops Agents with Mirrored-Tree Prescriptive Guardrails",
+          "verdict": "UNBENCHED",
+          "summary": "Pairing MEM1-style O(1) internal state consolidation with Mirrored Optimal Classification Tree prescriptive rules cuts long-horizon operational cost by >25% while keeping human-operator override rates below 20% in multi-step transit, factory, and clinical workflows."
+        },
+        {
+          "slug": "straight-flow-policies-with-impedance-compliance",
+          "title": "4-Step Optimal-Transport Flow Policies Wrapped in 1 kHz Impedance + Lyapunov Safety Filters",
+          "verdict": "PROCEED",
+          "summary": "4-step OT flow ran 12.5x faster than 50-step diffusion while compliant Kp=500 cut contact jams from 174/200 to 0/200 (100% drop; peak force 100 N -> 1.0 N)."
+        },
+        {
+          "slug": "symmetry-aware-linear-control-lifts",
+          "title": "Equivariant Koopman Lifting for Sample-Lean Nonlinear Control",
+          "verdict": "PROCEED",
+          "summary": "SE(2)-equivariant Koopman lifting cut rotated multi-step rollout error from 0.49 to 0.11 (4.3x lower at 50 trajectories) and kept a 1.75x edge past 200 episodes."
+        }
+      ]
+    },
+    {
+      "id": "autonomous-science-os",
+      "name": "Autonomous Science OS \u2014 Symmetry-Guided Discovery & Wet-Lab Funnels",
+      "category": "Domain Vertical North Star",
+      "charter_docs": [
+        "vision/00-PLATFORM-VISION.md"
+      ],
+      "studio_routes": [
+        "/labs",
+        "/evidence"
+      ],
+      "signal_desk_ui_modules": [
+        "@mehtama1234/signal-desk-ui/boards (Concept, DeckMap, Flagship, Proof, Why)",
+        "@mehtama1234/signal-desk-ui/charts (Active-learning funnel & hit-lift charts)"
+      ],
+      "binding_limits": [
+        "sample_support",
+        "information"
+      ],
+      "thesis": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.",
+      "anti_patterns": [
+        "Training discovery models only on published positive hits while discarding failed bench/furnace outcomes.",
+        "Ignoring SE(3) symmetry and topological conservation when discovering equations from noisy trajectories."
+      ],
+      "theme_ids": [
+        "representation_geometry_and_efficient_models",
+        "scientific_discovery_and_structure_recovery",
+        "ai_for_science_bio_and_materials"
+      ],
+      "roadmap": {
+        "now_2w": "Quantify negative-label active-learning hit lift and invariant-filtered SINDy recovery at 12% noise.",
+        "next_90d": "Integrate equivariant Koopman & wet-lab pass/fail ledgers into AtlasOS evidence intake.",
+        "north_star_12m": "Closed-loop computational-to-wet-lab discovery OS with auditable negative-result provenance."
+      },
+      "kill_gates": "Kill negative-label active filtering if realized physical hit lift is <1.5x per 100 furnace runs.",
+      "counts": {
+        "themes": 3,
+        "trends": 10,
+        "papers": 2,
+        "bets": 4,
+        "proceed_bets": 4,
+        "watch_bets": 0
+      },
+      "trend_slugs": [
+        "attention-memory-movement-wall",
+        "geometric-symmetry-inductive-priors",
+        "linear-operator-koopman-models",
+        "sparse-equation-discovery-sindy",
+        "curvature-invariants-physical-models",
+        "automated-conjecture-verification",
+        "biomolecular-structure-and-de-novo-protein-design",
+        "generative-materials-discovery-and-dft-bottlenecks",
+        "neural-weather-climate-and-pde-surrogates",
+        "self-driving-wet-labs-closed-loop-synthesis"
+      ],
+      "papers": [
+        {
+          "slug": "equivariant-koopman-and-invariant-sindy",
+          "title": "SE(2)/SE(3) Equivariant Koopman Lifts & Topological-Invariant SINDy Discovery",
+          "lens": "academia",
+          "fundamental_limit": "sample_support",
+          "core_claim": "Baking physical frame invariance and topological conservation into learned operators slashes sample complexity and recovers true equations at >10% noise."
+        },
+        {
+          "slug": "negative-label-wetlab-active-funnels",
+          "title": "Synthesizability-Gated Active-Learning Funnels Logging Failed Wet-Lab Runs",
+          "lens": "industrial_lab",
+          "fundamental_limit": "feedback_or_delay",
+          "core_claim": "Recording failed physical synthesis trials alongside successful hits doubles realized physical discoveries per 100 furnace runs."
+        }
+      ],
+      "bets": [
+        {
+          "slug": "closed-loop-dft-wetlab-active-verifiers",
+          "title": "Synthesizability-Gated Active-Learning Funnel for Generative Materials & Protein Design",
+          "verdict": "PROCEED",
+          "summary": "Logging both pass and fail furnace outcomes lifted realized physical hits per 100 runs from 16 (stability-only ranking) to 35 (2.19x lift)."
+        },
+        {
+          "slug": "invariant-guided-equation-discovery",
+          "title": "Coordinate-Free & Topological-Invariant Filters for Sparse Scientific Model Discovery",
+          "verdict": "PROCEED",
+          "summary": "At 12% measurement noise, post-regression topological-index + frame-invariance filtering raised exact equation support recovery from 54% (weak-form SINDy) to 85% (+31 pts)."
+        },
+        {
+          "slug": "memory-bounded-test-time-search",
+          "title": "KV-Cache-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
+          "verdict": "PROCEED",
+          "summary": "Inside a fixed 64k-token KV budget (4k shared prompt), prefix-sharing tree search fits 60 branches vs. 12 independent rollouts (5x), lifting pass@budget from 52.4% to 97.6%."
+        },
+        {
+          "slug": "symmetry-aware-linear-control-lifts",
+          "title": "Equivariant Koopman Lifting for Sample-Lean Nonlinear Control",
+          "verdict": "PROCEED",
+          "summary": "SE(2)-equivariant Koopman lifting cut rotated multi-step rollout error from 0.49 to 0.11 (4.3x lower at 50 trajectories) and kept a 1.75x edge past 200 episodes."
+        }
+      ]
+    }
+  ]
+}
