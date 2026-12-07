@@ -146,6 +146,7 @@ export default function Labs() {
     [retryLab, setRetryLab] = useState<Lab>(),
     [retryUntil, setRetryUntil] = useState(0),
     [retryClock, setRetryClock] = useState(0),
+    [linkedLab, setLinkedLab] = useState<{ repo: string; lab: string } | null>(null),
     [historyRefresh, refreshHistory] = useState(0),
     [dispositionDrafts, setDispositionDrafts] = useState<Record<string, { outcome: string; rationale: string }>>({}),
     [dispositionBusy, setDispositionBusy] = useState(""),
@@ -165,6 +166,19 @@ export default function Labs() {
     }),
     labs = useData<Lab[]>("/labs");
   const runHistory = useData<LabRun[]>(`/labs/runs?refresh=${historyRefresh}`);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const repo = params.get("repo"), lab = params.get("lab");
+    if (repo && lab) setLinkedLab({ repo, lab });
+  }, []);
+
+  useEffect(() => {
+    if (!linkedLab || !labs.data) return;
+    const rowId = `repository-lab-${encodeURIComponent(linkedLab.repo)}-${encodeURIComponent(linkedLab.lab)}`;
+    const row = document.getElementById(rowId);
+    if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [linkedLab, labs.data]);
 
   useEffect(() => {
     if (!retryUntil) return;
@@ -292,6 +306,8 @@ export default function Labs() {
       </div>
       <section className="panel">
         <h2>Repository labs</h2>
+        {linkedLab && labs.data?.some((lab) => lab.repo_id === linkedLab.repo && lab.lab_id === linkedLab.lab) && <p className="linked-lab-status" role="status">Opened from Atlas. The associated lab is highlighted below; review its repository and topic before running it.</p>}
+        {linkedLab && labs.data && !labs.data.some((lab) => lab.repo_id === linkedLab.repo && lab.lab_id === linkedLab.lab) && <p className="muted" role="status">This lab is no longer in the catalog. Browse the available repository labs below.</p>}
         {labs.error && <div className="error request-error" role="alert">
           <span>Lab catalog unavailable: {labs.error}</span>
           <button type="button" onClick={labs.retry}>Retry lab catalog</button>
@@ -327,7 +343,7 @@ export default function Labs() {
             </thead>
             <tbody>
               {labs.data?.map((l) => (
-                <tr key={l.id}>
+                <tr key={l.id} id={`repository-lab-${encodeURIComponent(l.repo_id)}-${encodeURIComponent(l.lab_id)}`} className={linkedLab?.repo === l.repo_id && linkedLab.lab === l.lab_id ? "linked-lab" : undefined}>
                   <td>{l.topic || l.lab_id}</td>
                   <td>{l.repo_id}</td>
                   <td>
