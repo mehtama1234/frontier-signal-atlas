@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useData, words } from "../../lib/api";
+import { FabricGpuBoard } from "../../components/boards/FabricGpuBoard";
 type Roof = {
   arithmetic_intensity: number;
   ridge_point: number;
@@ -527,6 +528,7 @@ export default function Fabric() {
           </div>
         ))}
       </div>
+      <FabricGpuBoard roof={r} precision={prec} kv_compression={kv} />
       <section className="panel">
         <div className="row">
           <h2>GRPO / KL guard</h2>

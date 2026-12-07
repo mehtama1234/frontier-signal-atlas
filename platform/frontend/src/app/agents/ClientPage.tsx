@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ApiRequestError, useData, request, requestWithBearer, streamEvents, words } from "../../lib/api";
+import { HandoffLanesBoard } from "../../components/boards/HandoffLanesBoard";
 type Node = {
   id: string;
   role: string;
@@ -706,6 +707,11 @@ export default function Agents() {
           </p>
         )}
         <DagCanvas nodes={nodes} select={F} />
+        <HandoffLanesBoard
+          nodes={nodes}
+          onSelectNode={F}
+          selectedNodeId={selected?.id}
+        />
       </section>
       {run?.blueprint_id === "roofline-plan-review" && run.status === "completed" && (
         <section className="panel">

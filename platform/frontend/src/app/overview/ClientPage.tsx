@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useData, Overview, limits, colors, words } from "../../lib/api";
+import { StudioFloorPlan } from "../../components/boards/StudioFloorPlan";
 type FlywheelTelemetry = {
   runs_count: number;
   completed_runs: number;
@@ -74,6 +75,7 @@ export default function Home() {
         Trace research evidence into serving decisions and verified department
         runs.
       </p>
+      <StudioFloorPlan overview={d} flywheel={fw} operations={ops} />
       <section className="journey-map" aria-labelledby="journey-heading">
         <div className="row journey-heading">
           <div>

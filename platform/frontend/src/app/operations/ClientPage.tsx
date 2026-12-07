@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useData, request, words } from "../../lib/api";
+import { OpsInstrumentWall } from "../../components/boards/OpsInstrumentWall";
 
 type Summary = {
   as_of: string;
@@ -423,6 +424,7 @@ export default function Operations() {
               ["snapshot-notes", "Snapshot notes"],
             ].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
+          <OpsInstrumentWall summary={data} />
           <section className="panel" id="agentos-work-queue">
             <h2>AgentOS work queue</h2>
             <div className="kpis">
