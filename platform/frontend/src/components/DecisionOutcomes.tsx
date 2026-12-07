@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { request } from "../lib/api";
+import { useRef, useState } from "react";
+import { request, useData } from "../lib/api";
 
 type Observation = {
   sample_id: string;
@@ -48,23 +48,17 @@ export default function DecisionOutcomes({
   condition: string;
 }) {
   const path = "/decisions/extraction/runs/" + id + "/outcomes";
-  const [audit, setAudit] = useState<Audit>(),
-    [err, setError] = useState(""),
+  const [auditRevision, setAuditRevision] = useState(0);
+  const { data: audit, error: auditLoadError, retry: retryAudit } = useData<Audit>(`${path}?refresh=${auditRevision}`);
+  const [err, setError] = useState(""),
     [busy, setBusy] = useState(false);
   const [replanRuns, setReplanRuns] = useState<Record<string, string>>({});
   const [fabricRuns, setFabricRuns] = useState<Record<string, string>>({});
+  const [expandedSamples, setExpandedSamples] = useState<Record<string, boolean>>({});
   const submission = useRef<string | null>(null);
   const activeResolutions = useRef<Record<string, string>>({});
   const activeEvidencePins = useRef<Record<string, string>>({});
-  useEffect(() => {
-    const c = new AbortController();
-    request<Audit>(path, "GET", undefined, c.signal)
-      .then(setAudit)
-      .catch((e) => {
-        if (!c.signal.aborted) setError(String(e));
-      });
-    return () => c.abort();
-  }, [path]);
+  const refreshAudit = () => setAuditRevision((revision) => revision + 1);
   return (
     <section className="panel">
       <div className="eyebrow">Outcome monitoring</div>
@@ -85,11 +79,23 @@ export default function DecisionOutcomes({
           {err}
         </p>
       )}
+      {auditLoadError && <div className="error request-error" role="alert">
+        <span>Outcome history unavailable: {auditLoadError}</span>
+        <button type="button" onClick={retryAudit}>Retry outcome history</button>
+      </div>}
+      {!audit && !auditLoadError && <p className="muted" role="status">Loading outcome history…</p>}
       {audit?.observations.length === 0 && (
         <p className="note">No follow-up samples recorded.</p>
       )}
       {audit?.observations.map((o) => (
-        <details key={o.sample_id}>
+        <details
+          key={o.sample_id}
+          open={expandedSamples[o.sample_id] ?? false}
+          onToggle={(event) => {
+            const open = event.currentTarget.open;
+            setExpandedSamples((current) => current[o.sample_id] === open ? current : { ...current, [o.sample_id]: open });
+          }}
+        >
           <summary>
             {o.resolves_sample_id ? "Resolution recorded" : o.reopen ? "Reopening condition met" : "Sample recorded"} ·{" "}
             {o.environment} · {o.unsupported}/{o.audited} unsupported
@@ -139,7 +145,7 @@ export default function DecisionOutcomes({
                   const form = ev.currentTarget; const d = new FormData(form);
                   try {
                     await request(`${path}/${encodeURIComponent(o.sample_id)}/evidence-pins/${encodeURIComponent(pin.id)}/reviews`, "POST", { decision: d.get("meaning_decision"), rationale: d.get("meaning_rationale"), requirement_assessment: d.get("requirement_assessment") });
-                    setAudit(await request<Audit>(path));
+                    refreshAudit();
                   } catch (e) { setError(String(e)); } finally { setBusy(false); }
                 }}>
                   <fieldset disabled={busy || !o.additional_evidence_required}><h3>Meaning Review</h3><p>A different signed-in reviewer from the submitter must compare the pinned source with this exact recorded requirement before deciding whether it can inform planning.</p>
@@ -191,7 +197,7 @@ export default function DecisionOutcomes({
                     independent_source_attested: true,
                     independence_attestation: d.get("independence_attestation"),
                   });
-                  setAudit(await request<Audit>(path));
+                  refreshAudit();
                   delete activeEvidencePins.current[o.sample_id];
                   form.reset();
                 } catch (e) {
@@ -263,7 +269,7 @@ export default function DecisionOutcomes({
                   resolution_evidence: d.get("resolution_evidence"),
                   note: d.get("resolution_note"),
                 });
-                setAudit(await request<Audit>(path));
+                refreshAudit();
                 delete activeResolutions.current[o.sample_id];
                 form.reset();
               } catch (e) {
@@ -293,7 +299,7 @@ export default function DecisionOutcomes({
           </small>
         </details>
       ))}
-      <details>
+      {audit && <details>
         <summary>Record an audited sample</summary>
         <form
           onSubmit={async (ev) => {
@@ -317,8 +323,7 @@ export default function DecisionOutcomes({
                 note: d.get("note"),
                 condition_observed: d.has("condition"),
               });
-              const state = await request<Audit>(path);
-              setAudit(state);
+              refreshAudit();
               submission.current = null;
               form.reset();
             } catch (e) {
@@ -371,7 +376,7 @@ export default function DecisionOutcomes({
             <button className="primary">Save observation</button>
           </fieldset>
         </form>
-      </details>
+      </details>}
     </section>
   );
 }
