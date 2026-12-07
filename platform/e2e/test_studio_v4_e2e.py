@@ -2110,6 +2110,36 @@ def test_responsive_navigation(
     if expected_console_503 in console_errors:
         console_errors.remove(expected_console_503)
 
+    labs_attempts = 0
+    def fail_first_lab_catalog_request(route):
+        nonlocal labs_attempts
+        labs_attempts += 1
+        if labs_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary lab catalog outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/labs", fail_first_lab_catalog_request)
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/labs")) as failed_lab_catalog:
+        page.goto(f"{FRONTEND_URL}/labs", wait_until="domcontentloaded")
+    assert failed_lab_catalog.value.status == 503
+    page.get_by_role("heading", name="Phase-transition sandbox").wait_for()
+    page.get_by_text("Lab catalog unavailable: Temporary lab catalog outage", exact=True).wait_for()
+    page.unroute("**/api/v1/labs", fail_first_lab_catalog_request)
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/labs")) as retried_lab_catalog:
+        page.get_by_role("button", name="Retry lab catalog").click()
+    assert retried_lab_catalog.value.status == 200
+    page.get_by_role("button", name="Run lab").first.wait_for()
+    expected_http_503 = f"503 {failed_lab_catalog.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated Labs outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
     page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
     page.get_by_role("heading", name="Move evidence toward action").wait_for()
     for name, href in (("Open AtlasOS", "/atlas"), ("Open FabricOS", "/fabric"),

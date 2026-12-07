@@ -157,7 +157,7 @@ export default function Labs() {
       );
   const x = axis(spec.x, m === "hpma"),
     y = axis(spec.y),
-    { data, error } = useData<Sweep>("/labs/phase-sweep", {
+    { data, error, retry: retrySweep } = useData<Sweep>("/labs/phase-sweep", {
       model: m,
       x_values: x,
       y_values: y,
@@ -281,7 +281,10 @@ export default function Labs() {
           {data ? (
             <PhaseHeatmap d={data} x={x} y={y} />
           ) : error ? (
-            <p className="error" role="alert">{error}</p>
+            <div className="error request-error" role="alert">
+              <span>Phase sweep unavailable: {error}</span>
+              <button type="button" onClick={retrySweep}>Retry phase sweep</button>
+            </div>
           ) : (
             <p className="muted" role="status">Calculating sweep…</p>
           )}
@@ -289,7 +292,11 @@ export default function Labs() {
       </div>
       <section className="panel">
         <h2>Repository labs</h2>
-        {labs.error && <p className="error" role="alert">{labs.error}</p>}
+        {labs.error && <div className="error request-error" role="alert">
+          <span>Lab catalog unavailable: {labs.error}</span>
+          <button type="button" onClick={labs.retry}>Retry lab catalog</button>
+        </div>}
+        {!labs.data && !labs.error && <p className="muted" role="status">Loading repository labs…</p>}
         {executionError && (
           <div className="error" role="alert">
             <p>{executionError}</p>
@@ -340,7 +347,10 @@ export default function Labs() {
       <section className="panel" aria-label="Lab execution history">
         <h2>Recent lab executions</h2>
         {dispositionError ? <p className="error" role="alert">{dispositionError}</p> : null}
-        {runHistory.error && <p className="error" role="alert">{runHistory.error}</p>}
+        {runHistory.error && <div className="error request-error" role="alert">
+          <span>Recent lab executions unavailable: {runHistory.error}</span>
+          <button type="button" onClick={runHistory.retry}>Retry lab history</button>
+        </div>}
         {!runHistory.data && !runHistory.error && <p className="muted" role="status">Loading recent lab executions…</p>}
         {runHistory.data?.length === 0 && <p className="empty" role="status">No lab executions recorded for this tenant.</p>}
         {!!runHistory.data?.length && (
