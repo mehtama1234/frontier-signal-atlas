@@ -76,6 +76,14 @@ const STUDIO_ROUTES: PaletteItem[] = [
     keywords: "decision desk extraction policy review costs",
   },
   {
+    id: "route:/studio",
+    category: "Route",
+    title: "Signal Desk Studio (41 repos)",
+    subtitle: "277 Why-Ladder MML briefs, 6-limit filter, architecture canvas & slide deck exporter",
+    href: "/studio",
+    keywords: "studio courses constellation mml why ladder 41 repos architecture deck",
+  },
+  {
     id: "route:/atlas",
     category: "Route",
     title: "AtlasOS",
