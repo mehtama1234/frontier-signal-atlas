@@ -3,7 +3,7 @@
 import React from "react";
 
 export interface StateBannerProps {
-  tone?: "hold" | "pass" | "fail" | "info";
+  tone?: "hold" | "pass" | "calm" | "fail" | "info";
   label: string;
   meaning?: string;
   head?: string;
@@ -15,7 +15,7 @@ export function StateBanner({ tone = "info", label, meaning, head, line, childre
   const color =
     tone === "hold"
       ? "#edbd79"
-      : tone === "pass"
+      : tone === "pass" || tone === "calm"
         ? "#78e4c1"
         : tone === "fail"
           ? "#fb9892"

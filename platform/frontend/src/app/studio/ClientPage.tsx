@@ -1,12 +1,22 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Badge, BoundaryNote, OpeningBand, StatusTag } from "@mehtama1234/signal-desk-ui";
-import { StateBanner } from "@mehtama1234/signal-desk-ui/finance";
-import { ArchitectureDiagram, type ArchBlock, type ArchFlow, type TrustZone } from "@mehtama1234/signal-desk-ui/flow/Architecture";
-import { DoesNotShowSlide, ExportChecklist, TitleSlide } from "@mehtama1234/signal-desk-ui/exports";
-import { XrLimitBoard } from "@mehtama1234/signal-desk-ui/boards/XrLimit";
-import { CnBeforeAfterBoard } from "@mehtama1234/signal-desk-ui/boards/CnBeforeAfter";
+import {
+  ArchitectureDiagram,
+  Badge,
+  BoundaryNote,
+  CnBeforeAfterBoard,
+  DoesNotShowSlide,
+  ExportChecklist,
+  OpeningBand,
+  StatusTag,
+  TitleSlide,
+  XrLimitBoard,
+  type ArchBlock,
+  type ArchFlow,
+  type TrustZone,
+} from "../../components/signal-desk-ui/StudioPrimitives";
+import { StateBanner } from "../../components/signal-desk-ui/StateBanner";
 import constellationData from "../../data/course-constellation.json";
 import { ROOFLINEOS_ORIGIN } from "../../components/CommandPalette";
 
