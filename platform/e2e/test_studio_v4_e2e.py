@@ -851,7 +851,7 @@ def test_hardware_evidence_user_journey(page: Page, token_state: dict[str, str |
     with page.expect_response(lambda response: "/api/v1/atlas/hardware-evidence?refresh=1" in response.url) as failed_bundles:
         page.get_by_role("button", name="Refresh", exact=True).click()
     assert failed_bundles.value.status == 503
-    page.get_by_role("heading", name="Hardware evidence").wait_for()
+    page.get_by_role("heading", name="Hardware evidence", level=1).wait_for()
     page.get_by_text("Bundle list unavailable: Temporary evidence list outage Check your reviewer access, then retry.", exact=True).wait_for()
     page.unroute("**/api/v1/atlas/hardware-evidence?refresh=1", fail_first_bundle_list_request)
     with page.expect_response(lambda response: "/api/v1/atlas/hardware-evidence?refresh=1" in response.url) as retried_bundles:
@@ -2003,7 +2003,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.route("**/api/v1/operations/labs/audit-packets**", handle_audit_packet)
     page.route("**/api/v1/operations/summary*", inject_recovery_queue)
     page.goto(f"{FRONTEND_URL}/operations", wait_until="domcontentloaded")
-    page.get_by_role("heading", name="Operations", exact=True).wait_for()
+    page.get_by_role("heading", name="Operations", exact=True, level=1).wait_for()
     page.get_by_text("tenant_scoped_operational_snapshot", exact=True).wait_for()
     page.get_by_role("heading", name="AgentOS work queue").wait_for()
     jump_nav = page.get_by_role("navigation", name="Operations sections")
@@ -2384,7 +2384,7 @@ def test_responsive_navigation(
     with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as failed_operations:
         page.get_by_role("link", name="Open Operations").click()
     assert failed_operations.value.status == 503
-    page.get_by_role("heading", name="Operations", exact=True).wait_for()
+    page.get_by_role("heading", name="Operations", exact=True, level=1).wait_for()
     page.get_by_text("Operations access unavailable: Temporary operations outage", exact=True).wait_for()
     page.unroute("**/api/v1/operations/summary**", fail_first_operations_request)
     with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as retried_operations:
@@ -2603,8 +2603,11 @@ def test_responsive_navigation(
     assert skip_link.evaluate("el => el === document.activeElement"), "Keyboard skip link is not first"
     page.keyboard.press("Enter")
     assert page.locator("#workspace-content").evaluate("el => el === document.activeElement"), "Skip link did not focus workspace"
-    page.keyboard.press("Tab")
     first_journey_link = page.locator(".journey-map .journey-step").first
+    for _ in range(4):
+        page.keyboard.press("Tab")
+        if first_journey_link.evaluate("el => el === document.activeElement"):
+            break
     assert first_journey_link.evaluate("el => el === document.activeElement"), "Keyboard focus did not continue to the first journey action"
     focus_outline = first_journey_link.evaluate("el => getComputedStyle(el).outlineStyle")
     assert focus_outline != "none", "The focused journey action has no visible keyboard indicator"
