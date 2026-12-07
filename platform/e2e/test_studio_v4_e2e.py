@@ -1976,10 +1976,43 @@ def test_restored_run_tenant_isolation(page: Page, token_state: dict[str, str]) 
     print("PASS: the restored run is visible to its tenant and hidden from a different tenant")
 
 
-def test_responsive_navigation(page: Page) -> None:
+def test_responsive_navigation(page: Page, http_errors: list[str], console_errors: list[str]) -> None:
     """Check route orientation, responsive layout, and basic accessible controls."""
-    page.goto(f"{FRONTEND_URL}/overview", wait_until="domcontentloaded")
+    overview_attempts = 0
+
+    def fail_first_overview_request(route):
+        nonlocal overview_attempts
+        overview_attempts += 1
+        if overview_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary overview outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/atlas/overview", fail_first_overview_request)
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/atlas/overview")) as failed_overview:
+        page.goto(f"{FRONTEND_URL}/overview", wait_until="domcontentloaded")
+    assert failed_overview.value.status == 503
     page.get_by_role("heading", name="Workspace overview").wait_for()
+    page.get_by_text("Overview metrics unavailable: Temporary overview outage", exact=True).wait_for()
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/atlas/overview")) as retried_overview:
+        page.get_by_role("button", name="Retry overview metrics").click()
+    assert retried_overview.value.status == 200
+    page.wait_for_function("""() => {
+      const value = document.querySelector('.kpis .card .big');
+      return value && value.textContent.trim() !== '—';
+    }""")
+    page.unroute("**/api/v1/atlas/overview", fail_first_overview_request)
+    expected_http_503 = f"503 {failed_overview.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated overview outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    expected_console_503 = "[error] Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+    page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
     page.get_by_role("heading", name="Move evidence toward action").wait_for()
     for name, href in (("Open AtlasOS", "/atlas"), ("Open FabricOS", "/fabric"),
                        ("Open AgentOS", "/agents"), ("Open Operations", "/operations")):
@@ -2239,7 +2272,7 @@ def main() -> int:
                 test_agents(page, token_state, provider_stub)
                 test_atlas_feedback_journey(page, token_state, feedback_proposer_jwt, feedback_curator_jwt)
                 test_operations(page, token_state)
-                test_responsive_navigation(page)
+                test_responsive_navigation(page, http_errors, console_errors)
 
                 browser.close()
 

@@ -41,6 +41,6 @@ An operator can follow evidence through AtlasOS, compare or plan resource choice
 
 ## Current journey coverage
 
-The browser suite covers the AgentOS-to-Atlas handoff with a valid, completed run: the workspace reviewer loads the run, a signed proposer submits its verified contracts, a separate curator records a hash-bound decision, and the suite verifies that the workspace identity and no-promotion boundary remain intact. The same suite exercises the other listed product surfaces, error recovery, and nine-route responsive layouts at 360, 768, and 1440 CSS pixels. It does not replace a production identity provider, browser-based SSO, or deployment acceptance testing.
+The browser suite covers the AgentOS-to-Atlas handoff with a valid, completed run: the workspace reviewer loads the run, a signed proposer submits its verified contracts, a separate curator records a hash-bound decision, and the suite verifies that the workspace identity and no-promotion boundary remain intact. It also forces the overview metrics request to fail once, recovers through the screen's retry action, and exercises the other listed product surfaces and nine-route responsive layouts at 360, 768, and 1440 CSS pixels. It does not replace a production identity provider, browser-based SSO, or deployment acceptance testing.
 
 This is an incremental completion contract. A single screen, feature, or successful build does not complete the persistent frontend goal.

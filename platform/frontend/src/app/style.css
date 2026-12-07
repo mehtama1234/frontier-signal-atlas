@@ -372,6 +372,13 @@ input[type="checkbox"] {
   color: #ffada4;
   overflow-wrap: anywhere;
 }
+.request-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0.75rem 0;
+}
 .evidence-boundary {
   border-color: #74613b;
   background: linear-gradient(110deg, #292317, var(--panel) 70%);

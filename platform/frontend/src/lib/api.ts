@@ -136,6 +136,7 @@ export function useData<T>(path: string, body?: unknown, enabled = true) {
     data?: T;
     error: string;
   }>({ path: "", key: "", error: "" });
+  const [retryVersion, setRetryVersion] = useState(0);
   const key = JSON.stringify(body) ?? "";
   useEffect(() => {
     const c = new AbortController();
@@ -152,11 +153,12 @@ export function useData<T>(path: string, body?: unknown, enabled = true) {
         if (!c.signal.aborted) setResult({ path, key, error: e.message });
       });
     return () => c.abort();
-  }, [path, key, enabled, reviewerSessionVersion]);
-  if (!enabled) return { data: undefined, error: "" };
+  }, [path, key, enabled, reviewerSessionVersion, retryVersion]);
+  const retry = () => setRetryVersion((version) => version + 1);
+  if (!enabled) return { data: undefined, error: "", retry };
   return result.path === path && result.key === key
-    ? { data: result.data, error: result.error }
-    : { data: undefined, error: "" };
+    ? { data: result.data, error: result.error, retry }
+    : { data: undefined, error: "", retry };
 }
 export const limits = [
   "information",
