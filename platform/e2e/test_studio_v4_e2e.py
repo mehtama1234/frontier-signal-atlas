@@ -1984,6 +1984,8 @@ def test_responsive_navigation(page: Page) -> None:
     for name, href in (("Open AtlasOS", "/atlas"), ("Open FabricOS", "/fabric"),
                        ("Open AgentOS", "/agents"), ("Open Operations", "/operations")):
         assert page.get_by_role("link", name=name).get_attribute("href") == href
+    for name, href in (("Open evidence review", "/evidence"), ("Open phase labs", "/labs")):
+        assert page.get_by_role("link", name=name).get_attribute("href") == href
     page.keyboard.press("Tab")
     skip_link = page.get_by_role("link", name="Skip to workspace content")
     assert skip_link.evaluate("el => el === document.activeElement"), "Keyboard skip link is not first"
