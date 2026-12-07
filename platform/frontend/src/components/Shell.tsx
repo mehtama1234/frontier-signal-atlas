@@ -11,12 +11,14 @@ import {
   Cpu,
   PanelsTopLeft,
   Gauge,
+  HardDrive,
 } from "lucide-react";
 import { clearReviewerToken, request, setReviewerToken, useData } from "../lib/api";
 const nav = [
   ["/", "Decision desk", PanelsTopLeft],
   ["/overview", "Overview", Orbit],
   ["/atlas", "AtlasOS", Layers3],
+  ["/evidence", "Hardware evidence", HardDrive],
   ["/labs", "Phase labs", FlaskConical],
   ["/agents", "AgentOS", Workflow],
   ["/operations", "Operations", Gauge],
