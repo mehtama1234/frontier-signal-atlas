@@ -8,7 +8,7 @@
     "stale_trend_count": 3,
     "single_signal_bottlenecks": 12,
     "bet_watch_alerts": 1,
-    "candidate_signal_count": 0
+    "candidate_signal_count": 8
   },
   "bet_watch_alerts": [
     {
@@ -117,5 +117,78 @@
       "signal_count": 0
     }
   ],
-  "candidate_signals": []
+  "candidate_signals": [
+    {
+      "trend_slug": "rlvr-verifiable-reasoning",
+      "title": "VeriLogic: Reinforcement Learning over Verifiable Logical Reasoning Traces",
+      "url": "http://arxiv.org/abs/2611.29147v1",
+      "published": "2026-11-22",
+      "feed_sha256": "83fc6c2cd25b36657707cc841b8a467e5aa134b7ab0dc01f171f8129a3544516",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "rlvr-verifiable-reasoning",
+      "title": "Flat-RLVR: Sharpness-Aware Reinforcement Learning with Verifiable Rewards for Reasoning Capacity in LLMs",
+      "url": "http://arxiv.org/abs/2610.29281v1",
+      "published": "2026-10-21",
+      "feed_sha256": "83fc6c2cd25b36657707cc841b8a467e5aa134b7ab0dc01f171f8129a3544516",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "flow-matching-ot-speedup",
+      "title": "Flow-Matching-Based Wireless Video Transmission With Late-Information Integration",
+      "url": "http://arxiv.org/abs/2612.05718v1",
+      "published": "2026-12-03",
+      "feed_sha256": "5f75aade9687fb6db4e427b62b3bd5e03c63ad23670f0ee71f6f8c910c31fff9",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "flow-matching-ot-speedup",
+      "title": "Trustworthy and Efficient Map-Free LiDAR Localization via Scan-Pose Alignment and Flow-Matching",
+      "url": "http://arxiv.org/abs/2612.05240v1",
+      "published": "2026-12-03",
+      "feed_sha256": "5f75aade9687fb6db4e427b62b3bd5e03c63ad23670f0ee71f6f8c910c31fff9",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "mechanistic-interp-circuits",
+      "title": "From Observation to Explanation: Mechanistic Interpretability of LLM-Generated Code for Principled Repair",
+      "url": "http://arxiv.org/abs/2611.28153v1",
+      "published": "2026-11-19",
+      "feed_sha256": "d11ff60e5b2fe710cb9530e93910be9c7c333c0c06c85a7320b19713ade367e5",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "mechanistic-interp-circuits",
+      "title": "Can Mechanistic Interpretability Help Explain LLM Agent Failures? A Case Study on Web Element Hallucination",
+      "url": "http://arxiv.org/abs/2611.18514v1",
+      "published": "2026-11-13",
+      "feed_sha256": "d11ff60e5b2fe710cb9530e93910be9c7c333c0c06c85a7320b19713ade367e5",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "disaggregated-kv-serving",
+      "title": "Callo: Serving Cache-Miss Requests with Speculative Decoding on Invalidated KV under Prefill-Decode Disaggregation",
+      "url": "http://arxiv.org/abs/2611.18459v1",
+      "published": "2026-11-13",
+      "feed_sha256": "12f9b9cd5b8847787916144b0cc3f8f127ee39ceb25b77ad95ced3a4b41bb9cf",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "disaggregated-kv-serving",
+      "title": "BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation",
+      "url": "http://arxiv.org/abs/2611.11761v1",
+      "published": "2026-11-09",
+      "feed_sha256": "12f9b9cd5b8847787916144b0cc3f8f127ee39ceb25b77ad95ced3a4b41bb9cf",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    }
+  ]
 }
