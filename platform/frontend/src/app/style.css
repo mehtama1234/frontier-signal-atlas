@@ -1982,7 +1982,6 @@ code {
 }
 
 @media (max-width: 600px) {
-  html,
   body,
   .shell,
   main,
@@ -1996,6 +1995,13 @@ code {
   .sd-clg__wrap {
     min-width: 0;
     max-width: 100%;
+  }
+  .sd-clg__wrap {
+    position: relative;
+  }
+  .sd-vh {
+    left: 0 !important;
+    top: 0 !important;
   }
   .sd-board {
     padding: 14px;
