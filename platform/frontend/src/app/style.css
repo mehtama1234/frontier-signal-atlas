@@ -1988,11 +1988,12 @@ code {
   main,
   article {
     max-width: 100%;
-    overflow-x: clip;
+    overflow-x: hidden;
   }
   .sd-board,
   .sd-instrument-panel,
-  .sd-clg {
+  .sd-clg,
+  .sd-clg__wrap {
     min-width: 0;
     max-width: 100%;
   }
