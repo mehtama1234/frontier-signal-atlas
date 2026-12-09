@@ -2627,7 +2627,7 @@ def test_responsive_navigation(
             active = page.locator("nav a[aria-current='page']")
             expected_active = route if route != "/" else "/"
             assert active.get_attribute("href") == expected_active, f"Navigation context missing at {route} / {width}px"
-            page.get_by_role("link", name="Blinded review").wait_for(state="visible")
+            page.get_by_role("link", name="Blinded review", exact=True).wait_for(state="visible")
             if width == 1440:
                 accessibility_issues = page.evaluate("""() => {
                   const visible = el => {
