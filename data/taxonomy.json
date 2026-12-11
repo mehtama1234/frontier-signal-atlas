@@ -49,6 +49,14 @@
           "fundamental_limit": "boundary_constraint",
           "anchor_repo": "berkeley-ee290-scalable-ai-concepts-research",
           "anchor_path": "raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md"
+        },
+        {
+          "slug": "recursive-self-improvement-mfl-pivot-gap",
+          "title": "Recursive Self-Improvement & the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "sources/mini-frontier-lab-2612.17333v1.md"
         }
       ]
     },

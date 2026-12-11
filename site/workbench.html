@@ -18,7 +18,7 @@
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 90</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 91</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -136,6 +136,39 @@
       <p><strong>Strong:</strong> Chooses the overtrained 8B model because 2B serving traces dominate lifecycle FLOPs and smaller weights allow k=16 test-time search within the fixed budget.</p>
       <p><strong>Partial:</strong> Picks the 8B model for cheaper serving without linking smaller per-sample cost to higher pass@k test-time coverage.</p>
       <p><strong>Misconception:</strong> Picks the 70B Chinchilla-optimal model assuming lowest pretraining validation loss guarantees lowest total system cost.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:recursive-self-improvement-mfl-pivot-gap" data-slug="recursive-self-improvement-mfl-pivot-gap">
+  <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · <code>trend:recursive-self-improvement-mfl-pivot-gap</code></p>
+  <h3><a href="trends/recursive-self-improvement-mfl-pivot-gap.html">Recursive Self-Improvement &amp; the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> Why can AI research agents ace complex GPU setup jobs yet stall when asked to invent a new model from scratch?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A biotech team uses an autonomous lab agent to optimize a 12-hour cell-culture protocol. The agent automates pipetting and temperature scripts cleanly, but after five 12-hour runs with poor yield it keeps nudging pH by 0.1 instead of testing a different growth medium. Diagnose the failure mode and propose one structural change to the agent loop.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Identifies the delayed-feedback rerun-vs-pivot trap: with 12-hour turnaround times, minor pH tweaks exhaust the experiment budget inside a dead hypothesis; recommends an explicit post-mortem gate that forces the agent to list falsified assumptions and propose a structurally distinct hypothesis (such as changing growth medium) after one or two flat runs.</p>
+      <p><strong>Partial:</strong> Notes that the agent is stuck adjusting pH instead of trying a new growth medium, but does not link this behavior to the long feedback delay or propose a structured pivot rule.</p>
+      <p><strong>Misconception:</strong> Suggests giving the agent ten times more tokens or running narrower pH increments of 0.02 so it can search the pH range more carefully.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -3005,7 +3038,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 90</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 91</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

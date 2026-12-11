@@ -46,7 +46,7 @@
       "kill_gates": "Pause expansion if Meaning Review turnaround blocks weekly curation or if partial-pooling eval gates fail to cut false rollbacks by >=50%.",
       "counts": {
         "themes": 4,
-        "trends": 15,
+        "trends": 16,
         "papers": 6,
         "bets": 8,
         "proceed_bets": 5,
@@ -57,6 +57,7 @@
         "test-time-search-coverage",
         "verifier-proxy-hacking",
         "inference-aware-and-test-time-scaling-laws",
+        "recursive-self-improvement-mfl-pivot-gap",
         "verifier-filtered-synthetic-data-vs-collapse",
         "continual-learning-and-episodic-agent-memory",
         "preference-data-drift-and-data-provenance",

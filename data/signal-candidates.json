@@ -1,12 +1,12 @@
 {
-  "reference_signal_date": "2026-12-07",
+  "reference_signal_date": "2026-12-10",
   "mode": "deterministic_audit",
   "summary": {
-    "total_trends": 93,
-    "total_signals": 112,
-    "unreviewed_drafts": 93,
+    "total_trends": 94,
+    "total_signals": 113,
+    "unreviewed_drafts": 94,
     "stale_trend_count": 3,
-    "single_signal_bottlenecks": 12,
+    "single_signal_bottlenecks": 13,
     "bet_watch_alerts": 1,
     "candidate_signal_count": 0
   },
@@ -71,6 +71,12 @@
       "title": "Preference-Data Drift, Sycophancy & Enterprise Data Provenance",
       "signal_count": 1,
       "gap_diagnosis": "Raw user thumbs-up/down clicks optimize for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels."
+    },
+    {
+      "slug": "recursive-self-improvement-mfl-pivot-gap",
+      "title": "Recursive Self-Improvement & the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)",
+      "signal_count": 1,
+      "gap_diagnosis": "Narratives of autonomous recursive self-improvement assume that extra agent hours and tokens automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long delayed training feedback, agents burn GPU budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs."
     },
     {
       "slug": "sim-to-real-covariate-shift",

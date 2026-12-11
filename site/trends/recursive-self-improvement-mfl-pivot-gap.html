@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recursive Self-Improvement &amp; the Rerun-vs-Pivot Gap (Mini-Frontier-Lab) · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../signal-desk-theme.css" />
+  <script defer src="../cmd-palette.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Search</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Feedback / Delay · bottlenecked</p>
+<h1>Recursive Self-Improvement &amp; the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)</h1>
+<p class="lede">Why can AI research agents ace complex GPU setup jobs yet stall when asked to invent a new model from scratch?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/sources/mini-frontier-lab-2612.17333v1.md</code> (<code>sha256: dcc967ce4ec4…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW) evaluates autonomous AI research on 29 long-horizon open-ended LLM R&amp;D tasks (8xH100/H200, up to 14h, 9B-36B training, up to 763B serving) plus a 5-stage full-loop chain (Pretrain -&gt; Midtrain -&gt; SFT -&gt; RL -&gt; RLHF, 54 agent hours, 1.5e21 FLOP), finding that agents rerun a variant of the same idea roughly 5x as often as they pivot to a new hypothesis.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Across 8 frontier models tested on Mini-Frontier-Lab, the best reaches the Frontier bar at only 3.4% pass@1 (Fable 5.2 at 3.4% pass@1 and 40.4% Frontier score using 46.7M tokens/run; Gemini 4 Neon at 3.4% pass@1 and 35.6% score; gpt-6-2-astra at 1.7% pass@1 and 43.7% score using 142.0M tokens/run), closing less than half the gap from baseline to Frontier.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production ML engineering teams see a sharp capability split: agents already score near 100% on well-scoped systems and recipe execution (mfl14 stale INT4 async RL at 100%, mfl42 763B serving at 100%, mfl16 scaling-law forecast at 98.7%, mfl02 1M-context LoRA at 93.9% across verl, slime, vLLM, SGLang, and Harbor), yet stall on structural discovery (mfl11 cross-tokenizer distillation 0.0%, mfl21 closed-book fresh news 10.4%, mfl20 smallest LM 20.2%) and solve 0 of 2,349 TB-Lite terminal attempts with full-loop agent-trained LMs.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Narratives of autonomous recursive self-improvement assume that extra agent hours and tokens automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long delayed training feedback, agents burn GPU budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs.</p>
+</section>
+
+<section class="panel lab-box" id="lab-search-proxy" data-lab="lab-search-proxy">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 1 · Test-Time Search Coverage vs. Verifier Proxy Hacking</h3>
+  <p>Dial sampling budget N, single-try solve rate p, and verifier false-positive rate ε. Watch true pass@N rise monotonically while imperfect-verifier best-of-N peaks and collapses under proxy hacking.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Mini-Frontier-Lab shifts AI research evaluation from short, single-file code benchmarks to 14-hour 8-GPU LLM R&amp;D tasks and a 54-hour, 1.5e21-FLOP full-loop pipeline from random weights to a chat model, explicitly measuring how agents react after reading delayed experiment logs.</li>
+    <li><strong>Why it helps:</strong> Separating recipe execution from hypothesis pivoting exposes why extra tokens and wall-clock hours stall: when each training run consumes hours before returning a noisy metric, re-running minor hyperparameter variants instead of formulating a distinct structural hypothesis exhausts the compute budget inside a single local dead end.</li>
+    <li><strong>Why that matters (feedback_or_delay):</strong> It isolates the feedback_or_delay limit in autonomous R&amp;D: when verification takes hours and 1.5e21 FLOP per loop, an agent cannot rely on brute-force trial-and-error and must extract causal diagnosis from sparse delayed outcomes to decide when to abandon a failing line of attack.</li>
+    <li><strong>Simple picture:</strong> Imagine a baker whose oven takes six hours per loaf; when a loaf comes out flat because the yeast is dead, nudging the oven temperature by two degrees five times in a row burns thirty hours without ever changing the yeast.</li>
+    <li><strong>Disproof / plateau test:</strong> If an agent trained or prompted with explicit hypothesis-abandonment rules reduces its rerun-to-pivot ratio from ~5x toward ~1x while keeping the same 8-GPU and token budget, yet its pass@1 on structural tasks (such as mfl11, mfl21, and mfl20) still plateaus near current levels, then rerun inertia is not the binding bottleneck.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">try</span><span class="chip">clue</span><span class="chip">tweak</span><span class="chip">switch</span><span class="chip">budget</span></div>
+  <p><strong>Plain answer:</strong> Building a new model takes hours for each single try. When a slow test finishes, the numbers give only a faint clue about what broke. Instead of stepping back to switch to a fresh plan, current agents tweak the same failing idea about five times as often. Those tiny tweaks burn the time and hardware budget inside a dead end. Known setup recipes work well because the right steps are already familiar, so no big plan change is needed.</p>
+  <p><strong>What flips the answer:</strong> This gap shrinks whenever each try gives fast, clear feedback or when the task only needs known engineering steps rather than a brand-new design.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> A race mechanic gets only three track laps before qualifying; if the car is slow because the gear ratio is wrong, tweaking tire pressure five times wastes the entire session instead of swapping the gearbox.</p>
+  <p><strong>What the analogy does not preserve:</strong> A human mechanic can feel vibration, hear the engine, and inspect physical parts between laps, whereas an LLM research agent only reads text logs and loss curves across long context windows where earlier failed hypotheses can bias its next guess.</p>
+  <p><strong>Transfer puzzle:</strong> A biotech team uses an autonomous lab agent to optimize a 12-hour cell-culture protocol. The agent automates pipetting and temperature scripts cleanly, but after five 12-hour runs with poor yield it keeps nudging pH by 0.1 instead of testing a different growth medium. Diagnose the failure mode and propose one structural change to the agent loop.</p>
+  <ul>
+    <li><strong>Strong:</strong> Identifies the delayed-feedback rerun-vs-pivot trap: with 12-hour turnaround times, minor pH tweaks exhaust the experiment budget inside a dead hypothesis; recommends an explicit post-mortem gate that forces the agent to list falsified assumptions and propose a structurally distinct hypothesis (such as changing growth medium) after one or two flat runs.</li>
+    <li><strong>Partial:</strong> Notes that the agent is stuck adjusting pH instead of trying a new growth medium, but does not link this behavior to the long feedback delay or propose a structured pivot rule.</li>
+    <li><strong>Misconception:</strong> Suggests giving the agent ten times more tokens or running narrower pH increments of 0.02 so it can search the pH range more carefully.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Rerun-to-pivot ratio (~5x)</code></td><td>How often an agent tweaks the same idea instead of switching to a new one</td><td>Behavioral metric in Mini-Frontier-Lab measuring post-result action selection; agents rerun variants of a prior hypothesis roughly five times more often than pivoting.</td></tr><tr><td><code>Frontier pass@1 &amp; Frontier score</code></td><td>How often a single full run clears the expert bar and how much of the baseline-to-expert gap it closes</td><td>Primary evaluation metrics across the 29 Mini-Frontier-Lab tasks; top models reach 3.4% pass@1 and 43.7% Frontier score.</td></tr><tr><td><code>Full-loop chain-of-environments</code></td><td>Running every training stage from blank weights to a finished chat model in one unbroken chain</td><td>Five-stage Mini-Frontier-Lab benchmark (Pretrain -&gt; Midtrain -&gt; SFT -&gt; RL -&gt; RLHF) spanning 54 agent hours and 1.5e21 FLOP, where agent-trained LMs solved 0/2,349 TB-Lite terminal attempts.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/open_ended_self_improvement.json" target="_blank" rel="noopener"><code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/open_ended_self_improvement.json</code></a> — Analyzes why open-ended self-improvement loops stall when search fails to escape local basins and lacks diagnostic novelty signals.</li><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/self_improvement_loop.json" target="_blank" rel="noopener"><code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/self_improvement_loop.json</code></a> — Formalizes the generate-evaluate-update loop and shows how noisy or delayed evaluation feedback caps iterative gains.</li><li><a href="https://github.com/mehtama1234/rl-first-principles/blob/HEAD/source-passes/2502.21321-llm-post-training.md" target="_blank" rel="noopener"><code>rl-first-principles/source-passes/2502.21321-llm-post-training.md</code></a> — Grounds the multi-stage SFT, RL, and RLHF post-training pipeline exercised in Mini-Frontier-Lab&#x27;s 5-stage full-loop chain.</li></ul>
+  <p><strong>Scope limits:</strong> All empirical metrics (3.4% best pass@1, 40.4%-43.7% Frontier scores, ~5x rerun-vs-pivot ratio, per-task scores on mfl02/11/14/16/20/21/42, and 0/2,349 TB-Lite solves) come strictly from Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026) on 1-node 8xH100/H200 runs up to 14h and 54h full-loop runs; they do not rule out future agents with explicit experiment-planning or hypothesis-pruning architectures.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-12-10</code> · <strong>baseline</strong> (industrial_lab) — Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026) benchmarks 8 frontier models on 29 long-horizon 8xH100/H200 LLM R&amp;D tasks and a 54h 1.5e21-FLOP full-loop chain: best reaches 3.4% Frontier pass@1 (Fable 5.2 40.4% score, gpt-6-2-astra 43.7% at 142.0M tokens/run), agents rerun same-idea variants ~5x as often as pivoting, and full-loop agent-trained LMs solve 0/2,349 TB-Lite attempts (feedback_or_delay).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

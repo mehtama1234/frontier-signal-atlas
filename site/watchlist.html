@@ -14,13 +14,13 @@
     <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="active">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="papers.html" class="">Papers</a><a href="vision.html" class="">Vision</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">27-Repo Portal</a><a href="graph.html" class="">Concept Graph</a><a href="search.html" class="">Search</a><a href="studio.html" class="">Studio</a><a href="os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
-<h1>Watchlist &amp; Signal Ledger (112 Pinned Signals)</h1>
+<h1>Watchlist &amp; Signal Ledger (113 Pinned Signals)</h1>
 <p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code> or run <code>scripts/ingest_signals.py --fetch-live</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="signal-triage">
   <p class="eyebrow">Automated Frontier Drift &amp; Signal Triage · <code>scripts/ingest_signals.py</code></p>
-  <h2>Signal Triage &amp; Drift Radar (Ref: 2026-12-07)</h2>
+  <h2>Signal Triage &amp; Drift Radar (Ref: 2026-12-10)</h2>
   <div class="chips" style="margin-bottom:0.8rem">
-    <span class="chip"><strong>12</strong> single-signal bottlenecks</span>
+    <span class="chip"><strong>13</strong> single-signal bottlenecks</span>
     <span class="chip"><strong>3</strong> stale trends (&ge;30d)</span>
     <span class="verdict-badge verdict-WATCH">Bet WATCH alerts: 1</span>
     <span class="chip"><strong>0</strong> unverified arXiv candidates</span>
@@ -55,6 +55,11 @@
   <h3><a href="trends/inference-aware-and-test-time-scaling-laws.html">Inference-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</a></h3>
   <p><strong>Disproof trigger to watch:</strong> If total inference demand is tiny (fewer than a few million tokens served) or repeated sampling k=1 is fixed with zero search, Chinchilla&#x27;s 20N training-optimal sizing remains cheaper than heavy overtraining.</p>
   <ul><li><code>2026-12-03</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from berkeley-ee290-scalable-ai-concepts-research (boundary_constraint): Sardana et al. 10,000 tokens/param overtraining and T2 joint (N, D, k) scaling (arXiv:2604.01411v1). <code>sha256:146c76d0</code></li></ul>
+</article><article class="panel watch-card" data-mat="bottlenecked">
+  <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Drift: <code>baseline_pinned</code> · Maturity: <code>bottlenecked</code></p>
+  <h3><a href="trends/recursive-self-improvement-mfl-pivot-gap.html">Recursive Self-Improvement &amp; the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If an agent trained or prompted with explicit hypothesis-abandonment rules reduces its rerun-to-pivot ratio from ~5x toward ~1x while keeping the same 8-GPU and token budget, yet its pass@1 on structural tasks (such as mfl11, mfl21, and mfl20) still plateaus near current levels, then rerun inertia is not the binding bottleneck.</p>
+  <ul><li><code>2026-12-10</code> · <strong>baseline</strong> (industrial_lab) — Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026) benchmarks 8 frontier models on 29 long-horizon 8xH100/H200 LLM R&amp;D tasks and a 54h 1.5e21-FLOP full-loop chain: best reaches 3.4% Frontier pass@1 (Fable 5.2 40.4% score, gpt-6-2-astra 43.7% at 142.0M tokens/run), agents rerun same-idea variants ~5x as often as pivoting, and full-loop agent-trained LMs solve 0/2,349 TB-Lite attempts (feedback_or_delay). <code>sha256:dcc967ce</code></li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
   <h3><a href="trends/agentic-auctions-compute-markets.html">Ad, Attention &amp; Compute Auctions for Automated Bidders</a></h3>
