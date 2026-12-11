@@ -1244,6 +1244,17 @@
       "source_sha256": "dcc967ce4ec4a97af440c80b721e8c96ecdb11d3f05b815c4724ea5ea028e749",
       "summary": "Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026) benchmarks 8 frontier models on 29 long-horizon 8xH100/H200 LLM R&D tasks and a 54h 1.5e21-FLOP full-loop chain: best reaches 3.4% Frontier pass@1 (Fable 5.2 40.4% score, gpt-6-2-astra 43.7% at 142.0M tokens/run), agents rerun same-idea variants ~5x as often as pivoting, and full-loop agent-trained LMs solve 0/2,349 TB-Lite attempts (feedback_or_delay).",
       "falsification_note": "If an agent trained or prompted with explicit hypothesis-abandonment rules reduces its rerun-to-pivot ratio from ~5x toward ~1x while keeping the same 8-GPU and token budget, yet its pass@1 on structural tasks (such as mfl11, mfl21, and mfl20) still plateaus near current levels, then rerun inertia is not the binding bottleneck."
+    },
+    {
+      "signal_id": "sig:multi-agent-single-writer-dual-ledger-and-in-model-swarms:001",
+      "trend_slug": "multi-agent-single-writer-dual-ledger-and-in-model-swarms",
+      "date": "2026-12-11",
+      "institution_type": "industry",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/sources/multi-agent-convergence-2026.md",
+      "source_sha256": "9bc19ffede75fc1975dc4029d37637427c94dca475f0350e675982d4b989b8a4",
+      "summary": "2025-2026 Multi-Agent Architecture Convergence across 6 primary sources: Cognition single-threaded writes + parallel read-only intelligence & zero-shared-context review (June 2025, April 2026); Anthropic orchestrator-worker read-only research (~15x token multiplier, June 2025); LangChain context-boundary guidance (June 2025); Microsoft Research Magentic-One dual-ledger Orchestrator (arXiv:2411.04468); OpenAI Routines and typed stateful handoffs; and xAI Grok 4.20 Multi-Agent (grok-4.20-multi-agent-0309, ~4x lower throughput at 9 RPS / 2.5M TPM vs 37 RPS / 10M TPM) (information).",
+      "falsification_note": "If an unconstrained parallel-writer agent swarm editing coupled software modules without a single-writer lock or shared decision ledger matches the merge-conflict-free defect rate of a single-writer plus zero-shared-context reviewer pipeline at equal token cost—or if removing Magentic-One's Progress Ledger stall counter leaves long-horizon task completion unchanged—then hidden-context write conflict is not the binding limit."
     }
   ]
 }

@@ -591,6 +591,14 @@
           "fundamental_limit": "information",
           "anchor_repo": "cmu-11768-ai-agents-concepts-research",
           "anchor_path": "analysis/why-ladder/human_multi_agent_trust_and_delegation.json"
+        },
+        {
+          "slug": "multi-agent-single-writer-dual-ledger-and-in-model-swarms",
+          "title": "Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers & In-Model Swarms",
+          "maturity": "inflecting",
+          "fundamental_limit": "information",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "sources/multi-agent-convergence-2026.md"
         }
       ]
     },

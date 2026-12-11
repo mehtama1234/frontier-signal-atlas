@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers &amp; In-Model Swarms · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../signal-desk-theme.css" />
+  <script defer src="../cmd-palette.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Search</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Information · inflecting</p>
+<h1>Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers &amp; In-Model Swarms</h1>
+<p class="lede">Why do teams of AI helpers break down when they edit the same work at once, yet succeed when they split reading, writing, and checking?</p></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/sources/multi-agent-convergence-2026.md</code> (<code>sha256: 9bc19ffede75…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+<section class="panel">
+  <p class="eyebrow">Three-Lens Triangulation</p>
+  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <div class="lens-grid">
+    <div class="lens"><h3>Academia Signal</h3><p>Microsoft Research&#x27;s Magentic-One (arXiv:2411.04468) formalizes generalist multi-agent control with a dual-ledger Orchestrator that separates an outer-loop Task Ledger (given_facts, facts_to_lookup, facts_to_derive, educated_guesses, plan) from an inner-loop Progress Ledger with a stall counter that triggers outer-loop replanning when execution loops.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier labs diverged into two clear patterns across 2025-2026: external orchestrators with scoped boundaries (Anthropic&#x27;s June 2025 orchestrator-worker read-only research system at a ~15x token multiplier over single-agent chat; OpenAI&#x27;s Routines and Handoffs with scoped instructions, scoped tools, and typed stateful handoffs) versus xAI&#x27;s Grok 4.20 Multi-Agent (grok-4.20-multi-agent-0309, 2026), which runs 4-agent parallel debate and synthesis inside a single API call at ~4x lower throughput (9 RPS / 2.5M TPM vs. 37 RPS / 10M TPM).</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production agent builders converged on strict read/write separation: Cognition (Walden Yan, June 12, 2025 and April 22, 2026) documented that parallel-writer swarms fail from conflicting implicit write decisions and that reliable deployments pair single-threaded writes with parallel read-only intelligence and zero-shared-context review agents, matching LangChain&#x27;s June 2025 guidance (Harrison Chase) on explicit context-passing boundaries.</p></div>
+  </div>
+  <p><strong>Gap diagnosis:</strong> Marketing narratives treat multi-agent swarms as free parallelism, whereas primary 2025-2026 engineering evidence shows that uncoordinated parallel writers corrupt shared state, read-only swarms carry a ~15x token multiplier, and in-model multi-agent calls trade ~4x throughput and external auditability for opaque internal debate.</p>
+</section>
+
+<section class="panel lab-box" id="lab-agent-trust" data-lab="lab-agent-trust">
+  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <h3>Lab 12 · Multi-Step Agent Horizon Reliability & Safety-Gate Recall</h3>
+  <p>Dial task steps K, per-step success p, and deterministic safety-gate recall r. Watch end-to-end reliability decay as p^K while high-recall boundary gates bound catastrophic failure rates.</p>
+  <div class="lab-controls"></div>
+  <div class="lab-stage"></div>
+  <p class="lab-readout"></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Information)</h2>
+  <ol>
+    <li><strong>What changed:</strong> Production multi-agent architectures shifted from free-form parallel-writer swarms to explicit read/write separation (single-threaded writes + parallel read-only scouts + zero-shared-context reviewers), structured dual-ledger orchestration (Task Ledger vs. Progress Ledger), typed stateful handoffs, and—at the model layer—single-call in-model 4-agent debate.</li>
+    <li><strong>Why it helps:</strong> Restricting state mutation to one writer eliminates conflicting implicit write decisions across isolated context windows, while parallel read-only workers gather independent evidence without mutating shared artifacts, zero-shared-context reviewers avoid inheriting the writer&#x27;s reasoning bias, and dual ledgers expose stalls so the outer loop revises facts and plans instead of looping.</li>
+    <li><strong>Why that matters (information):</strong> It directly confronts the information limit in distributed agent coordination: every subagent runs in a partial context window, so unless architecture governs what information is shared across writes, isolated during review, or persisted across typed handoffs and ledgers, hidden assumptions silently collide.</li>
+    <li><strong>Simple picture:</strong> Picture a newsroom publishing a breaking story: ten reporters can search records in parallel, one lead editor writes the single master draft so facts do not contradict each other, a fresh copy editor who never sat in the drafting room checks the final text, and a wall board lists verified facts versus open questions.</li>
+    <li><strong>Disproof / plateau test:</strong> If an unconstrained parallel-writer agent swarm editing coupled software modules without a single-writer lock or shared decision ledger matches the merge-conflict-free defect rate of a single-writer plus zero-shared-context reviewer pipeline at equal token cost—or if removing Magentic-One&#x27;s Progress Ledger stall counter leaves long-horizon task completion unchanged—then hidden-context write conflict is not the binding limit.</li>
+  </ol>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
+  <div class="chips"><span class="chip">notes</span><span class="chip">draft</span><span class="chip">check</span><span class="chip">split</span><span class="chip">ledger</span></div>
+  <p><strong>Plain answer:</strong> When two helpers edit the same draft at the same time, each one makes hidden choices the other cannot see. Their changes clash because key notes never crossed the gap. Teams fix this by letting one writer change the draft while extra helpers gather notes in parallel. A fresh helper with no shared notes then runs a clean check on the result. A two-part ledger tracks facts and stalls so the team knows when to change plans.</p>
+  <p><strong>What flips the answer:</strong> If the work can be split into separate parts with zero shared rules, parallel writers stop clashing because no hidden choice crosses from one part to another.</p>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <p><strong>Familiar situation:</strong> An architectural firm sends several junior researchers to check zoning codes and site measurements in parallel, keeps one lead architect editing the master blueprint, tracks verified facts and stalled permits on two separate boards, and brings in an independent code inspector who was not part of the design meetings to audit the final plans.</p>
+  <p><strong>What the analogy does not preserve:</strong> Human architects share broad tacit background knowledge and can glance across a table in seconds, whereas LLM subagents lose every unspoken assumption at context boundaries, incur ~15x token multipliers when fanning out read-only research, and can hide internal debate inside an opaque ~4x-slower single API call.</p>
+  <p><strong>Transfer puzzle:</strong> A fintech team deploys five parallel coding agents to refactor a shared payment-ledger service simultaneously; each agent edits overlapping files and reviews its own pull request using the same conversation history. Integration tests keep failing with subtle schema mismatches and agents loop on the same broken fix. Redesign the workflow using the 2025-2026 convergence principles.</p>
+  <ul>
+    <li><strong>Strong:</strong> Eliminates parallel writers on the coupled payment-ledger files in favor of a single-threaded writer, moves the other agents to parallel read-only codebase intelligence, introduces a zero-shared-context review agent to audit diffs without inheriting writer bias, and adds an explicit dual-ledger controller (facts/plan ledger plus a progress ledger with a stall counter) and typed stateful handoffs to break loops.</li>
+    <li><strong>Partial:</strong> Suggests having fewer agents edit the same files or adding a second reviewer agent, but omits zero-shared-context isolation, parallel read-only separation, or explicit stall-triggered outer-loop replanning.</li>
+    <li><strong>Misconception:</strong> Recommends adding more parallel writer agents or switching blindly to an opaque in-model multi-agent API call to resolve schema conflicts without changing write ownership or adding auditable state ledgers.</li>
+  </ul>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Single-writer + parallel read-only intelligence &amp; zero-shared-context review</code></td><td>One writer edits the master draft while parallel helpers gather notes and a fresh outsider runs the check</td><td>Cognition&#x27;s 2025-2026 production architecture (Walden Yan): avoids conflicting implicit write decisions from parallel-writer swarms while capturing parallel read-only breadth and unbiased diff inspection.</td></tr><tr><td><code>Dual-ledger Orchestrator (Task Ledger &amp; Progress Ledger)</code></td><td>A two-part wall ledger separating what is known and planned from whether the current step is stuck</td><td>Microsoft Research Magentic-One (arXiv:2411.04468) pattern separating outer-loop fact/plan state (given_facts, facts_to_lookup, facts_to_derive, educated_guesses, plan) from inner-loop stall counting and replanning.</td></tr><tr><td><code>Typed stateful handoffs &amp; scoped routines</code></td><td>Passing a clean written slip with exact fields and limited tools when handing work to the next specialist</td><td>OpenAI Routines and Handoffs pattern pairing scoped instructions and scoped tools with explicit typed state transitions between agents.</td></tr><tr><td><code>In-model multi-agent debate vs. external auditable orchestration</code></td><td>Hidden debate inside one black-box call versus visible step-by-step coordination outside the model</td><td>Trade-off highlighted by xAI Grok 4.20 Multi-Agent (grok-4.20-multi-agent-0309, 9 RPS / 2.5M TPM vs. 37 RPS / 10M TPM single-agent) against Anthropic&#x27;s ~15x-token external orchestrator-worker and Cognition&#x27;s auditable Single-Writer pipeline.</td></tr></tbody></table></div>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/four-context-failure-modes.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/four-context-failure-modes.json</code></a> — Diagnoses context poisoning, distraction, confusion, and clash—the exact information-boundary failures that cause parallel-writer swarms to diverge.</li><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/agentic-code-review-faros-paradox.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agentic-code-review-faros-paradox.json</code></a> — Grounds why independent, zero-shared-context review gates are required to catch defects when agent-generated changes scale faster than human verification.</li><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/inference_budgeting.json" target="_blank" rel="noopener"><code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/inference_budgeting.json</code></a> — Formalizes the token-budget and throughput allocation trade-offs seen in Anthropic&#x27;s ~15x read-only research multiplier and xAI&#x27;s ~4x in-model multi-agent throughput drop.</li></ul>
+  <p><strong>Scope limits:</strong> All architectural claims and quantitative trade-offs (~15x token multiplier in Anthropic&#x27;s June 2025 multi-agent research system; 9 RPS / 2.5M TPM vs. 37 RPS / 10M TPM in xAI&#x27;s grok-4.20-multi-agent-0309; Cognition&#x27;s June 2025 and April 2026 write-conflict findings; Magentic-One arXiv:2411.04468 dual-ledger fields; OpenAI Routines and Handoffs; LangChain June 2025 guidance) are pinned strictly to sources/multi-agent-convergence-2026.md and do not cover future shared-memory neural architectures that might synchronize latent write states natively.</p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Signal Timeline</p>
+  <h3>Pinned Evidence Signals</h3>
+  <ul><li><code>2026-12-11</code> · <strong>baseline</strong> (industry) — 2025-2026 Multi-Agent Architecture Convergence across 6 primary sources: Cognition single-threaded writes + parallel read-only intelligence &amp; zero-shared-context review (June 2025, April 2026); Anthropic orchestrator-worker read-only research (~15x token multiplier, June 2025); LangChain context-boundary guidance (June 2025); Microsoft Research Magentic-One dual-ledger Orchestrator (arXiv:2411.04468); OpenAI Routines and typed stateful handoffs; and xAI Grok 4.20 Multi-Agent (grok-4.20-multi-agent-0309, ~4x lower throughput at 9 RPS / 2.5M TPM vs 37 RPS / 10M TPM) (information).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+</section></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+  <script src="../labs.js"></script>
+</body>
+</html>

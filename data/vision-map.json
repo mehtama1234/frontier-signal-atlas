@@ -354,7 +354,7 @@
       "kill_gates": "Kill formal-oracle authoring if invariant maintenance exceeds 3 engineer-days/module or auto-discharge falls below 60%.",
       "counts": {
         "themes": 5,
-        "trends": 22,
+        "trends": 23,
         "papers": 8,
         "bets": 7,
         "proceed_bets": 7,
@@ -377,6 +377,7 @@
         "multi-step-agent-evals-macro-mcc",
         "agentic-sandboxing-credentials-monitoring",
         "human-agent-delegation-and-trust-asymmetry",
+        "multi-agent-single-writer-dual-ledger-and-in-model-swarms",
         "agentic-auctions-compute-markets",
         "multi-agent-signaling-cheap-talk",
         "repeated-trust-reputation-collusion",
