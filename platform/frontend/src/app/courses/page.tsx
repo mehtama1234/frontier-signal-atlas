@@ -20,6 +20,7 @@ import {
 import knowledgeData from "../../data/studio-knowledge.json";
 import ConceptMechanismDiagram from "../../components/ConceptMechanismDiagram";
 import { ConceptIllustration } from "../../components/ConceptIllustration";
+import EditorialMarkdown from "../../components/EditorialMarkdown";
 
 type LayerTab = 1 | 2 | 3 | 4;
 type MasteryGrade = "strong" | "partial" | "misconception";
@@ -460,7 +461,7 @@ export default function CourseLibraryPage() {
             </div>
 
             {layer === 1 && (
-              <div data-testid="layer-1-panel" style={{ display: "grid", gap: "0.95rem", fontFamily: "Georgia, serif", lineHeight: 1.68 }}>
+              <div data-testid="layer-1-panel" style={{ display: "grid", gap: "0.95rem", fontFamily: "Georgia, serif", lineHeight: 1.7 }}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", fontFamily: "sans-serif" }}>
                   <span style={{ fontSize: "0.76rem", opacity: 0.7 }}>Declared everyday words:</span>
                   {packet.layer_1.everyday_words.map((w) => <code key={w}>{w}</code>)}
@@ -472,10 +473,10 @@ export default function CourseLibraryPage() {
                   flipCondition={packet.layer_1.answer_changing_condition || packet.layer_3.disproof_test}
                   editorialCream={readerTheme === "cream"}
                 />
-                <p style={{ margin: 0 }}><strong>Everyday puzzle:</strong> {packet.layer_1.question_and_purpose}</p>
-                <p style={{ margin: 0 }}><strong>Plain-language answer:</strong> {packet.layer_1.plain_answer}</p>
+                <p style={{ margin: 0, fontSize: "1.02rem" }}><strong>Everyday puzzle:</strong> {packet.layer_1.question_and_purpose}</p>
+                <p style={{ margin: 0, fontSize: "1.02rem" }}><strong>Plain-language answer:</strong> {packet.layer_1.plain_answer}</p>
                 {packet.layer_1.answer_changing_condition && (
-                  <p style={{ margin: 0, padding: "0.7rem 0.9rem", borderRadius: "6px", borderLeft: "3px solid var(--accent, #a64b2a)", background: "rgba(166,75,42,0.08)" }}>
+                  <p style={{ margin: 0, padding: "0.75rem 0.95rem", borderRadius: "6px", borderLeft: "3px solid var(--accent, #a64b2a)", background: "rgba(166,75,42,0.08)" }}>
                     <strong>What flips the answer:</strong> {packet.layer_1.answer_changing_condition}
                   </p>
                 )}
@@ -483,7 +484,7 @@ export default function CourseLibraryPage() {
             )}
 
             {layer === 2 && (
-              <div data-testid="layer-2-panel" style={{ display: "grid", gap: "0.9rem", lineHeight: 1.6 }}>
+              <div data-testid="layer-2-panel" style={{ display: "grid", gap: "0.9rem", lineHeight: 1.65 }}>
                 <p style={{ margin: 0 }}><strong>Familiar analogy:</strong> {packet.layer_2.analogy}</p>
                 <p style={{ margin: 0, padding: "0.7rem 0.9rem", borderRadius: "6px", border: "1px solid rgba(180,120,20,0.4)", background: "rgba(180,120,20,0.08)" }}>
                   <ShieldAlert size={14} style={{ display: "inline", marginRight: "6px" }} />
@@ -519,28 +520,28 @@ export default function CourseLibraryPage() {
             )}
 
             {layer === 3 && (
-              <div data-testid="layer-3-panel" style={{ display: "grid", gap: "0.9rem", lineHeight: 1.6 }}>
-                <div style={{ fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "0.06em", opacity: 0.72 }}>
-                  5-Rung Deep &ldquo;Why?&rdquo; Ladder · Bottoming out in {packet.fundamental_limit.replaceAll("_", " ")}
-                </div>
-                <div style={{ display: "grid", gap: "0.6rem" }}>
+              <div data-testid="layer-3-panel" style={{ display: "grid", gap: "1rem", lineHeight: 1.65 }}>
+                <div className="sd-why-ladder" data-testid="deep-why-ladder">
                   {[
-                    ["Rung 1 · What changed?", packet.layer_3.what_changed],
-                    ["Rung 2 · Why does that help (causal mechanism, no vague result words)?", packet.layer_3.why_it_helps],
-                    [`Rung 3 · Why does that matter (${packet.fundamental_limit.replaceAll("_", " ")})?`, packet.layer_3.why_that_matters],
-                    ["Rung 4 · What concrete everyday picture makes it stick?", packet.layer_3.simple_picture],
-                    ["Rung 5 · What observation would prove this explanation wrong?", packet.layer_3.disproof_test],
-                  ].map(([q, ans]) => (
-                    <div key={q} style={{ padding: "0.65rem 0.85rem", borderRadius: "8px", border: "1px solid var(--border, #333)", borderLeft: "3px solid var(--teal, #2a9d8f)" }}>
-                      <div style={{ fontSize: "0.78rem", fontWeight: 700, opacity: 0.85, marginBottom: "0.2rem" }}>{q}</div>
-                      <div style={{ fontSize: "0.9rem" }}>{ans}</div>
+                    { n: 1, q: "What actually changed?", body: packet.layer_3.what_changed },
+                    { n: 2, q: "Why does that cause a real difference? (No vague words)", body: packet.layer_3.why_it_helps },
+                    { n: 3, q: `Why does that matter at the ${packet.fundamental_limit.replaceAll("_", " ")} limit?`, body: packet.layer_3.why_that_matters },
+                    { n: 4, q: "What everyday picture makes it obvious?", body: packet.layer_3.simple_picture },
+                    { n: 5, q: "What concrete test would prove this explanation wrong?", body: packet.layer_3.disproof_test },
+                  ].map((r) => (
+                    <div key={r.n} className="sd-why-rung">
+                      <div className="sd-why-num">{r.n}</div>
+                      <div>
+                        <div className="sd-why-q">{r.q}</div>
+                        <p className="sd-why-body">{r.body}</p>
+                      </div>
                     </div>
                   ))}
                 </div>
                 {packet.layer_3.precise_terms.length > 0 && (
                   <div>
-                    <h3 style={{ margin: "0 0 0.4rem", fontSize: "0.95rem" }}>Anchored Technical Terms</h3>
-                    <ul style={{ margin: 0, paddingLeft: "1.2rem", display: "grid", gap: "0.3rem", fontSize: "0.88rem" }}>
+                    <h3 style={{ margin: "0 0 0.4rem", fontSize: "0.95rem" }}>Anchored Technical Terms (Plain Meaning First)</h3>
+                    <ul style={{ margin: 0, paddingLeft: "1.2rem", display: "grid", gap: "0.35rem", fontSize: "0.9rem" }}>
                       {packet.layer_3.precise_terms.map((t) => (
                         <li key={t.term}><code>{t.term}</code> — <em>{t.plain_anchor}</em>: {t.role}</li>
                       ))}
@@ -561,11 +562,11 @@ export default function CourseLibraryPage() {
             )}
 
             {layer === 4 && packet.deep_survey_md && (
-              <div data-testid="layer-4-panel" style={{ display: "grid", gap: "0.65rem" }}>
+              <div data-testid="layer-4-panel" style={{ display: "grid", gap: "0.75rem" }}>
                 <div style={{ fontSize: "0.78rem", opacity: 0.75 }}>Evidence-pinned Deep Survey ({packet.repo}/research/deep-surveys/{packet.slug}.md)</div>
-                <pre style={{ margin: 0, whiteSpace: "pre-wrap", fontFamily: "Georgia, serif", fontSize: "0.9rem", lineHeight: 1.6, padding: "0.9rem", borderRadius: "6px", border: "1px solid var(--border, #333)", maxHeight: "520px", overflowY: "auto" }}>
-                  {packet.deep_survey_md}
-                </pre>
+                <div className="sd-editorial-box">
+                  <EditorialMarkdown markdown={packet.deep_survey_md} />
+                </div>
               </div>
             )}
 

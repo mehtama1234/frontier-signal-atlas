@@ -1,10 +1,11 @@
 "use client";
 
 interface ConceptIllustrationProps {
-  title: string;
+  title?: string;
   limit: string;
   simplePicture?: string;
   whatChanged?: string;
+  caption?: string;
 }
 
 const LIMIT_META: Record<string, { label: string; subtitle: string }> = {
@@ -40,12 +41,12 @@ function clip(text: string | undefined, max = 72): string {
   return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
 }
 
-export function ConceptIllustration({ title, limit, simplePicture, whatChanged }: ConceptIllustrationProps) {
+export function ConceptIllustration({ title, limit, simplePicture, whatChanged, caption: captionProp }: ConceptIllustrationProps) {
   const meta = LIMIT_META[limit] || LIMIT_META.boundary_constraint;
-  const caption = clip(simplePicture || whatChanged, 110);
+  const caption = clip(captionProp || simplePicture || whatChanged, 110);
 
   return (
-    <figure className="concept-illustration" data-testid="concept-illustration" aria-label={`Conceptual illustration for ${title}: ${meta.label}`}>
+    <figure className="concept-illustration" data-testid="concept-illustration" aria-label={`Conceptual illustration for ${title || meta.label}: ${meta.label}`}>
       <div className="concept-illustration-head">
         <span className="eyebrow" style={{ color: "var(--teal)" }}>
           Visual Mental Model · {meta.label}
@@ -208,3 +209,5 @@ export function ConceptIllustration({ title, limit, simplePicture, whatChanged }
     </figure>
   );
 }
+
+export default ConceptIllustration;
