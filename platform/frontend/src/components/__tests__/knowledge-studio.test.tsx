@@ -42,4 +42,14 @@ describe("Signal-Desk Studio Knowledge Bundle & Paper Registry", () => {
     );
     expect(withSurveys.length).toBeGreaterThanOrEqual(1);
   });
+
+  it("enforces zero marketing clichés and zero circular result-words in Layer 1 and why_it_helps", () => {
+    const banned = /\b(revolutionary|paradigm shift|state-of-the-art|holistic|unlocks|seamless|game-changer|synergy|more robust|more efficient|works better|better performance|higher accuracy|more scalable)\b/i;
+    for (const c of knowledgeData.courses) {
+      for (const p of c.packets) {
+        expect(p.layer_1.plain_answer).not.toMatch(banned);
+        expect(p.layer_3.why_it_helps).not.toMatch(banned);
+      }
+    }
+  });
 });

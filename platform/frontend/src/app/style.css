@@ -350,7 +350,7 @@ main {
   border-bottom: 1px solid #6d3841;
   font-size: 12px;
 }
-header {
+main > header {
   height: 55px;
   display: flex;
   align-items: center;
@@ -360,7 +360,7 @@ header {
   font-size: 13px;
   color: #b8c5d2;
 }
-header span {
+main > header span {
   color: #58697e;
 }
 article {
@@ -704,7 +704,7 @@ summary {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 9px;
 }
-.journey-step {
+.journey-steps .journey-step {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -713,12 +713,13 @@ summary {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #111923;
+  white-space: normal;
   transition: border-color .15s ease, transform .15s ease;
 }
-.journey-step:hover { border-color: var(--teal); transform: translateY(-2px); }
+.journey-steps .journey-step:hover { border-color: var(--teal); transform: translateY(-2px); }
 .journey-number { color: #8ea4b2; font: 10px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .8px; }
-.journey-step strong { margin: 9px 0 4px; font-size: 14px; }
-.journey-step > span:not(.journey-number):not(.journey-link) { color: var(--muted); font-size: 12px; }
+.journey-steps .journey-step strong { margin: 9px 0 4px; font-size: 14px; }
+.journey-steps .journey-step > span:not(.journey-number):not(.journey-link) { color: var(--muted); font-size: 12px; }
 .journey-link { margin-top: auto; padding-top: 12px; color: var(--teal); font-size: 12px; }
 .specialist-workflows {
   display: grid;
@@ -807,7 +808,7 @@ article:focus-visible {
   .journey-heading { align-items: flex-start; }
   .journey-heading > .muted { display: none; }
   .journey-steps { grid-template-columns: 1fr; }
-  .journey-step { min-height: 130px; }
+  .journey-steps .journey-step { min-height: 130px; }
   .shell {
     display: block;
   }
@@ -879,15 +880,18 @@ article:focus-visible {
 }
 .journey-step {
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
+  min-height: 0;
   gap: 6px;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 }
 .journey-step:hover {
   color: #e6edf5;

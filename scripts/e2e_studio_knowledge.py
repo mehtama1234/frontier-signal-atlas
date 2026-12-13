@@ -64,8 +64,10 @@ def main() -> int:
             page = browser.new_page(viewport={"width": 1280, "height": 900})
             page.on("pageerror", lambda exc: errors.append(f"[interactive] pageerror: {exc}"))
 
-            # 1. /courses: Editorial theme toggle, Deep Survey tab, 709-packet corpus search, Layer 2 rubric unlock + Layer 3
+            # 1. /courses: Editorial theme toggle, SVG Concept Illustration, Deep Survey tab, corpus search, Layer 2 rubric + Layer 3
             page.goto(f"{base}/courses", wait_until="domcontentloaded")
+            if page.get_by_test_id("concept-mechanism-diagram").count() != 1:
+                errors.append("/courses: ConceptMechanismDiagram SVG illustration did not render on Layer 1")
             page.get_by_test_id("toggle-editorial-theme").click()
             page.get_by_test_id("corpus-search-input").fill("minimax")
             if page.get_by_test_id("corpus-search-results").count() != 1:
