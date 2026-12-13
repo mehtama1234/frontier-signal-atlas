@@ -28,19 +28,24 @@ interface Station {
   summary: string;
 }
 
+interface LandscapeSubtopic {
+  slug: string;
+  title: string;
+  fundamental_limit: string;
+  anchor_repo: string;
+  claims_allowed: boolean;
+  source_sha256: string;
+  research_problem?: string;
+  solution_approach?: string;
+  disproof_test?: string;
+}
+
 interface LandscapeTopic {
   id: string;
   title: string;
   subtopic_count: number;
   limits: string[];
-  subtopics: {
-    slug: string;
-    title: string;
-    fundamental_limit: string;
-    anchor_repo: string;
-    claims_allowed: boolean;
-    source_sha256: string;
-  }[];
+  subtopics: LandscapeSubtopic[];
 }
 
 const CONSTELLATION = constellationData as {
@@ -62,6 +67,13 @@ const LANDSCAPE = landscapeData as {
   topics: LandscapeTopic[];
 };
 
+function encodeBase64Url(obj: Record<string, unknown>): string {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
 function mapTopicToHardwareFamily(topicId: string): Exclude<HardwareFamily, "all"> {
   if (topicId.includes("serving") || topicId.includes("infrastructure") || topicId.includes("test_time") || topicId.includes("agents")) return "serving";
   if (topicId.includes("efficient") || topicId.includes("representation") || topicId.includes("information")) return "quant";
@@ -77,6 +89,54 @@ const FAMILY_LABELS: Record<Exclude<HardwareFamily, "all">, { label: string; wor
   cluster: { label: "Cluster", workspace: "ClusterCoPilot", tab: "cluster" },
   visual: { label: "Visual / Multimodal", workspace: "FastGen", tab: "visual" },
 };
+
+const HARDWARE_SPECS = {
+  h100_sxm_80gb: { label: "NVIDIA H100 SXM (80 GB HBM3)", memGb: 80, bwTbs: 3.35, tflops: 989 },
+  b200_sxm_192gb: { label: "NVIDIA B200 SXM (192 GB HBM3e)", memGb: 192, bwTbs: 8.0, tflops: 2250 },
+  a100_sxm_80gb: { label: "NVIDIA A100 SXM (80 GB HBM2e)", memGb: 80, bwTbs: 2.0, tflops: 312 },
+  edge_jetson_16gb: { label: "Edge Orin Module (16 GB LPDDR5)", memGb: 16, bwTbs: 0.204, tflops: 40 },
+} as const;
+
+type HardwareKey = keyof typeof HARDWARE_SPECS;
+
+const PLATFORM_PLANES = [
+  {
+    id: "signal-desk-studio",
+    name: "Signal-Desk Studio",
+    repo: "frontier-signal-atlas",
+    role: "Research, 3-Lens Triangulation & Human Meaning Review Control Plane",
+    metrics: `${CONSTELLATION.summary.total_repos} repos · ${CONSTELLATION.summary.total_packets} MML briefs · ${LANDSCAPE.summary.total_subtopics} trends`,
+    href: "/studio",
+    external: false,
+  },
+  {
+    id: "rooflineos",
+    name: "RooflineOS",
+    repo: "mit-65940-efficient-ai-concepts-research",
+    role: "Hardware-Bounded Compilation, Preflight Gate & Governed Canary Rollout",
+    metrics: "5 hardware families · SQLite audit ledger · ?handoff_b64= / ?drift_b64=",
+    href: `${ROOFLINEOS_ORIGIN}/`,
+    external: true,
+  },
+  {
+    id: "agent-os",
+    name: "AgentOS Platform",
+    repo: "agent-os-platform + /agents",
+    role: "Multi-Step Agent Execution, Verifier Gates & Approval Workflows",
+    metrics: "Digest-pinned MissionSpecs · TaskProgress · Consent Ledger",
+    href: "/agents",
+    external: false,
+  },
+  {
+    id: "world-models-os",
+    name: "World Models & Physical AI OS",
+    repo: "world-models-os + /landscape",
+    role: "Learned Dynamics, MPC Safety Envelopes & Physics Verification",
+    metrics: "Driving, robotics & PDE surrogates · Disproof-gated claims",
+    href: "/landscape",
+    external: false,
+  },
+];
 
 const EVIDENCE_REGISTER = [
   {
@@ -98,7 +158,7 @@ const EVIDENCE_REGISTER = [
     claim: "Zero-copy-paste Atlas -> RooflineOS (?handoff_b64=) and RooflineOS -> Atlas (?drift_b64=) round-trip",
     source: "mit-65940/platform/deploy/verify_unified_stack.py + frontier-signal-atlas/platform/frontend/src/app/blind/ClientPage.tsx",
     status: "Verified in Chromium E2E",
-    gate: "Passes desktop + mobile",
+    gate: "Passes desktop + tablet + mobile",
   },
   {
     id: "EV-04",
@@ -121,6 +181,84 @@ export default function FloorClientPage() {
   const [floorState, setFloorState] = useState<FloorState>("populated");
   const [selectedStationId, setSelectedStationId] = useState<string>("gate");
   const [familyFilter, setFamilyFilter] = useState<HardwareFamily>("all");
+  const [expandedTopicId, setExpandedTopicId] = useState<string>(LANDSCAPE.topics[0]?.id ?? "");
+
+  // Sheet 03: Interactive First-Principles Hardware & Budget Simulator
+  const [simParamsB, setSimParamsB] = useState<number>(70);
+  const [simBits, setSimBits] = useState<number>(4);
+  const [simContextK, setSimContextK] = useState<number>(32);
+  const [simBatch, setSimBatch] = useState<number>(16);
+  const [simHw, setSimHw] = useState<HardwareKey>("h100_sxm_80gb");
+
+  const simSpec = HARDWARE_SPECS[simHw];
+  const simCalc = useMemo(() => {
+    const weightGb = Number(((simParamsB * simBits) / 8).toFixed(1));
+    // Approximate GQA KV cache per token (~0.00016 GB per 1K tokens * (paramsB/70) * batch)
+    const kvGb = Number((0.00016 * simContextK * 1024 * (simParamsB / 70) * (simBatch / 16) * (simBits <= 4 ? 0.5 : 1)).toFixed(1));
+    const totalGb = Number((weightGb + kvGb).toFixed(1));
+    const ridgeFlopsPerByte = Math.round((simSpec.tflops * 1e12) / (simSpec.bwTbs * 1e12));
+    // Decode arithmetic intensity scales roughly with batch * (16 / bits)
+    const decodeIntensity = Math.round(simBatch * (16 / Math.max(4, simBits)));
+    const regime = decodeIntensity < ridgeFlopsPerByte ? "Memory-Bandwidth Bound (Decode)" : "Compute Bound";
+    const fits = totalGb <= simSpec.memGb;
+    const minDevices = Math.max(1, Math.ceil(totalGb / (simSpec.memGb * 0.85)));
+    return { weightGb, kvGb, totalGb, ridgeFlopsPerByte, decodeIntensity, regime, fits, minDevices };
+  }, [simParamsB, simBits, simContextK, simBatch, simSpec]);
+
+  const simHandoffUrl = useMemo(() => {
+    const payload = {
+      mission_spec: {
+        contract_type: "MissionSpec",
+        contract_version: "1.0.0",
+        id: `mission:s2s-floor:${simParamsB}b-int${simBits}-${simHw}`,
+        title: `S2S Floor Budget: ${simParamsB}B INT${simBits} on ${simCalc.minDevices}x ${simSpec.label}`,
+        outcome: `Simulated ${simCalc.totalGb} GB footprint (${simCalc.regime}); verify against hardware SLOs.`,
+        workload: {
+          family: "serving",
+          profile: {
+            profile_version: "rooflineos.serving.v1",
+            hardware_id: simHw,
+            model_params_b: simParamsB,
+            num_devices: simCalc.minDevices,
+            target_bits: simBits,
+            context_tokens: simContextK * 1024,
+          },
+        },
+        constraints: [
+          { name: "ttft_ms", operator: "lte", value: 500, unit: "ms", hard_limit: true },
+          { name: "tpot_ms", operator: "lte", value: 35, unit: "ms", hard_limit: true },
+        ],
+      },
+      evidence_bundles: [
+        {
+          contract_type: "EvidenceBundle",
+          contract_version: "1.0.0",
+          id: `evidence:s2s-floor:${simHw}`,
+          source: "frontier-signal-atlas/platform/frontend/src/app/floor/ClientPage.tsx",
+          claims_allowed: false,
+        },
+      ],
+    };
+    return `${ROOFLINEOS_ORIGIN}/?handoff_b64=${encodeBase64Url(payload)}`;
+  }, [simParamsB, simBits, simContextK, simHw, simCalc, simSpec.label]);
+
+  const exportDrawingSetJson = () => {
+    const snapshot = {
+      sheet_set: "FSA-000..FSA-003",
+      claims_allowed: false,
+      constellation: CONSTELLATION.summary,
+      landscape: LANDSCAPE.summary,
+      simulator_state: { simParamsB, simBits, simContextK, simBatch, simHw, ...simCalc },
+      evidence_register: EVIDENCE_REGISTER,
+    };
+    const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "signal-desk-platform-drawing-set.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const stations = useMemo<Station[]>(
     () => [
@@ -258,6 +396,11 @@ export default function FloorClientPage() {
       .filter((row) => familyFilter === "all" || row.family === familyFilter);
   }, [familyFilter, repoLabLookup]);
 
+  const expandedTopic = useMemo(
+    () => coverageRows.find((r) => r.id === expandedTopicId) || coverageRows[0] || null,
+    [coverageRows, expandedTopicId],
+  );
+
   return (
     <div className="s2s-platform-floor" data-testid="s2s-platform-floor-page">
       {/* SHEET 00: THE 2.5D PLATFORM FLOOR */}
@@ -272,7 +415,7 @@ export default function FloorClientPage() {
               <em>one human gate.</em>
             </h1>
             <p className="muted" style={{ margin: 0, maxWidth: "68ch" }}>
-              Breadth across 44 repositories and 20 frontier topics; depth down to 5 hardware families, Zero-GPU labs, and SHA-256 disproof tests. Click any station on the floor to inspect its contract and jump directly in.
+              Breadth across 44 repositories, 4 platform planes, and 20 frontier topics; depth down to 5 hardware families, 145 Zero-GPU labs, interactive roofline physics, and SHA-256 disproof tests.
             </p>
           </div>
           <div className="s2s-controls">
@@ -309,7 +452,36 @@ export default function FloorClientPage() {
               <option value="rollback">State: Canary Rollback</option>
               <option value="empty">State: Empty Queue</option>
             </select>
+            <button type="button" className="btn-inline" data-testid="btn-export-drawing-set" onClick={exportDrawingSetJson}>
+              Export Spec JSON
+            </button>
           </div>
+        </div>
+
+        {/* 4-Plane Platform Breadth Strip */}
+        <div
+          data-testid="s2s-four-planes"
+          style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "10px", marginBottom: "14px" }}
+        >
+          {PLATFORM_PLANES.map((plane) => (
+            <div key={plane.id} className="why-rung-card" style={{ cursor: "default" }}>
+              <div className="eyebrow" style={{ color: "var(--teal)" }}>{plane.repo}</div>
+              <div style={{ fontWeight: 700, fontSize: "14px", margin: "3px 0" }}>{plane.name}</div>
+              <div className="muted" style={{ fontSize: "12px", marginBottom: "6px" }}>{plane.role}</div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+                <span className="mono" style={{ fontSize: "10.5px", color: "var(--muted)" }}>{plane.metrics}</span>
+                {plane.external ? (
+                  <a href={plane.href} target="_blank" rel="noopener noreferrer" className="journey-switch" style={{ fontSize: "11px" }}>
+                    Open ↗
+                  </a>
+                ) : (
+                  <Link href={plane.href} className="journey-switch" style={{ fontSize: "11px" }}>
+                    Open →
+                  </Link>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Desktop 2.5D Isometric Architectural Floor SVG */}
@@ -327,11 +499,9 @@ export default function FloorClientPage() {
               </marker>
             </defs>
 
-            {/* Floor grid lines */}
             <line x1="20" y1="226" x2="1010" y2="226" className="s2s-grid-line" />
             <line x1="20" y1="54" x2="1010" y2="54" className="s2s-grid-line" strokeDasharray="4 6" />
 
-            {/* Return feedback arc: Station 05 Fleet & Ledger -> Station 06 Human Gate */}
             <path
               d="M 654 205 C 654 246, 794 246, 794 205"
               fill="none"
@@ -367,11 +537,8 @@ export default function FloorClientPage() {
                     }
                   }}
                 >
-                  {/* 2.5D Isometric Top Face */}
                   <polygon points={topPts} className="s2s-face-top" />
-                  {/* 2.5D Isometric Right Depth Face */}
                   <polygon points={rightPts} className="s2s-face-right" />
-                  {/* 2.5D Isometric Front Face */}
                   <rect x={st.x} y={st.y} width="112" height="76" rx="2" className="s2s-face-front" />
                   <text x={st.x + 10} y={st.y + 19} className="s2s-num-txt">
                     {st.num}
@@ -453,25 +620,24 @@ export default function FloorClientPage() {
           </div>
         </div>
 
-        {/* Architectural Title Block */}
         <div className="s2s-title-block">
           <span>FIG. 1 — Unified Signal-Desk Studio &amp; RooflineOS pipeline. Rust: Human Meaning Review Gate. Dashed: Ghost external GPU promotion.</span>
-          <span className="mono">FSA-000 PLATFORM FLOOR · DRAFT · REV A</span>
+          <span className="mono">FSA-000 PLATFORM FLOOR · DRAFT · REV B</span>
         </div>
       </section>
 
-      {/* SHEET 01: BREADTH x DEPTH COVERAGE MATRIX */}
+      {/* SHEET 01: BREADTH x DEPTH COVERAGE MATRIX + INLINE TOPIC DEPTH DRILLDOWN */}
       <section className="s2s-sheet panel" data-testid="s2s-sheet-01" style={{ marginTop: "18px" }}>
         <div className="s2s-sheet-head">
           <div>
             <div className="eyebrow" style={{ color: "var(--teal)" }}>
-              Sheet 01 · Breadth × Depth Coverage Matrix
+              Sheet 01 · Breadth × Depth Coverage Matrix (Click any topic to drill down)
             </div>
             <h2 style={{ margin: "4px 0 6px" }}>
               20 Frontier Topics × 5 RooflineOS Hardware Families
             </h2>
             <p className="muted" style={{ margin: 0, fontSize: "13px" }}>
-              Every row maps topic breadth (subtopics + SHA-256 pinning) to execution depth (Zero-GPU labs + RooflineOS hardware family + human review gate).
+              Every row maps topic breadth (subtopics + SHA-256 pinning) to execution depth (Zero-GPU labs + RooflineOS hardware family + clickable subtopic drilldown).
             </p>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }} role="group" aria-label="Filter by hardware family">
@@ -512,12 +678,29 @@ export default function FloorClientPage() {
             <tbody>
               {coverageRows.map((row) => {
                 const fam = FAMILY_LABELS[row.family];
+                const isExpanded = expandedTopic?.id === row.id;
                 return (
-                  <tr key={row.id}>
+                  <tr key={row.id} style={isExpanded ? { background: "rgba(120, 228, 193, 0.08)" } : undefined}>
                     <td>
-                      <Link href={`/landscape`} style={{ fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                      <button
+                        type="button"
+                        data-testid={`s2s-topic-row-${row.id}`}
+                        onClick={() => setExpandedTopicId(row.id)}
+                        style={{
+                          background: "transparent",
+                          border: 0,
+                          color: isExpanded ? "var(--teal)" : "inherit",
+                          fontWeight: 600,
+                          textAlign: "left",
+                          cursor: "pointer",
+                          padding: 0,
+                          textDecoration: "underline",
+                          textUnderlineOffset: "3px",
+                        }}
+                      >
+                        {isExpanded ? "▾ " : "▸ "}
                         {row.title}
-                      </Link>
+                      </button>
                     </td>
                     <td className="mono">{row.subtopic_count}</td>
                     <td className="mono">{row.labsCount}</td>
@@ -546,16 +729,161 @@ export default function FloorClientPage() {
           </table>
         </div>
 
+        {expandedTopic && (
+          <div className="s2s-station-detail" data-testid="s2s-topic-depth-drawer">
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
+              <div>
+                <div className="eyebrow" style={{ color: "var(--teal)" }}>
+                  Topic Depth Drilldown · {expandedTopic.subtopic_count} Subtopics · {expandedTopic.labsCount} Zero-GPU Labs
+                </div>
+                <strong style={{ fontSize: "15px" }}>{expandedTopic.title}</strong>
+              </div>
+              <Link href="/landscape" className="journey-switch">
+                Open Full 3-Lens Landscape →
+              </Link>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "8px" }}>
+              {expandedTopic.subtopics.map((sub) => (
+                <div key={sub.slug} className="why-rung-card" style={{ cursor: "default" }}>
+                  <div style={{ fontWeight: 700, fontSize: "13px", marginBottom: "4px" }}>{sub.title}</div>
+                  <div className="muted" style={{ fontSize: "12px", marginBottom: "6px" }}>
+                    {sub.research_problem || sub.solution_approach || "Source-pinned trend packet"}
+                  </div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "5px", alignItems: "center" }}>
+                    <span className="palette-group">{sub.fundamental_limit}</span>
+                    {sub.anchor_repo && (
+                      <Link href={`/studio?repo=${encodeURIComponent(sub.anchor_repo)}`} className="journey-switch" style={{ fontSize: "11px" }}>
+                        Course Briefs →
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="s2s-title-block">
-          <span>FIG. 2 — Breadth × Depth coverage across all 20 frontier topics. Dashed hold cells await independent human Meaning Review.</span>
-          <span className="mono">FSA-001 COVERAGE MATRIX · DRAFT · REV A</span>
+          <span>FIG. 2 — Breadth × Depth coverage across all 20 frontier topics with live subtopic drilldown.</span>
+          <span className="mono">FSA-001 COVERAGE MATRIX · DRAFT · REV B</span>
         </div>
       </section>
 
-      {/* SHEET 02: LIVE EVIDENCE REGISTER */}
+      {/* SHEET 02: LIVE INTERACTIVE HARDWARE & ROOFLINE BUDGET SIMULATOR */}
+      <section className="s2s-sheet panel" data-testid="s2s-sheet-03" style={{ marginTop: "18px" }}>
+        <div className="s2s-sheet-head">
+          <div>
+            <div className="eyebrow" style={{ color: "var(--teal)" }}>
+              Sheet 02 · Interactive Roofline &amp; Hardware Budget Simulator (Zero-GPU Physics Kernel)
+            </div>
+            <h2 style={{ margin: "4px 0 6px" }}>Test memory ceilings &amp; hand off directly to RooflineOS</h2>
+            <p className="muted" style={{ margin: 0, fontSize: "13px" }}>
+              Adjust model scale, quantization bits, context length, and target silicon to inspect HBM fit and arithmetic intensity before compiling a governed MissionSpec.
+            </p>
+          </div>
+          <a
+            href={simHandoffUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="journey-switch"
+            data-testid="btn-sim-handoff-rooflineos"
+          >
+            Send Budget to RooflineOS (?handoff_b64=) →
+          </a>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px", marginBottom: "14px" }}>
+          <label style={{ display: "grid", gap: "4px", fontSize: "12px" }}>
+            <span>Target Silicon</span>
+            <select
+              data-testid="sim-hw-select"
+              className="palette-input"
+              value={simHw}
+              onChange={(e) => setSimHw(e.target.value as HardwareKey)}
+            >
+              {(Object.keys(HARDWARE_SPECS) as HardwareKey[]).map((k) => (
+                <option key={k} value={k}>
+                  {HARDWARE_SPECS[k].label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label style={{ display: "grid", gap: "4px", fontSize: "12px" }}>
+            <span>Model Parameters: <strong>{simParamsB}B</strong></span>
+            <input
+              type="range"
+              data-testid="sim-params-slider"
+              min={7}
+              max={405}
+              step={1}
+              value={simParamsB}
+              onChange={(e) => setSimParamsB(Number(e.target.value))}
+            />
+          </label>
+          <label style={{ display: "grid", gap: "4px", fontSize: "12px" }}>
+            <span>Weight Precision: <strong>INT{simBits}</strong></span>
+            <select
+              data-testid="sim-bits-select"
+              className="palette-input"
+              value={simBits}
+              onChange={(e) => setSimBits(Number(e.target.value))}
+            >
+              <option value={16}>FP16 / BF16 (16-bit)</option>
+              <option value={8}>INT8 / FP8 (8-bit)</option>
+              <option value={4}>AWQ / GPTQ / FP4 (4-bit)</option>
+            </select>
+          </label>
+          <label style={{ display: "grid", gap: "4px", fontSize: "12px" }}>
+            <span>Context: <strong>{simContextK}K tokens</strong> (Batch {simBatch})</span>
+            <input
+              type="range"
+              min={4}
+              max={128}
+              step={4}
+              value={simContextK}
+              onChange={(e) => setSimContextK(Number(e.target.value))}
+            />
+          </label>
+        </div>
+
+        <div
+          data-testid="s2s-sim-readout"
+          style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "10px" }}
+        >
+          <div className="why-rung-card" style={{ cursor: "default" }}>
+            <div className="eyebrow" style={{ color: "var(--teal)" }}>Weights + KV Cache</div>
+            <div style={{ fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>{simCalc.totalGb} GB</div>
+            <div className="muted" style={{ fontSize: "11.5px" }}>{simCalc.weightGb} GB weights · {simCalc.kvGb} GB KV</div>
+          </div>
+          <div className="why-rung-card" style={{ cursor: "default" }}>
+            <div className="eyebrow" style={{ color: "var(--teal)" }}>Roofline Ridge Point</div>
+            <div style={{ fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>{simCalc.ridgeFlopsPerByte} FLOP/B</div>
+            <div className="muted" style={{ fontSize: "11.5px" }}>Decode intensity ~{simCalc.decodeIntensity} FLOP/B</div>
+          </div>
+          <div className="why-rung-card" style={{ cursor: "default" }}>
+            <div className="eyebrow" style={{ color: "var(--teal)" }}>Active Bottleneck</div>
+            <div style={{ fontSize: "14px", fontWeight: 700, marginTop: "6px" }}>{simCalc.regime}</div>
+            <div className="muted" style={{ fontSize: "11.5px" }}>Limit: waiting_or_movement</div>
+          </div>
+          <div className="why-rung-card" style={{ cursor: "default", borderColor: simCalc.fits ? "var(--teal)" : "#ef8a57" }}>
+            <div className="eyebrow" style={{ color: simCalc.fits ? "var(--teal)" : "#f5b995" }}>Single-Device Fit</div>
+            <div style={{ fontSize: "16px", fontWeight: 700, marginTop: "4px" }}>
+              {simCalc.fits ? `FITS 1× (${simSpec.memGb} GB)` : `NEEDS ${simCalc.minDevices}× DEVICES`}
+            </div>
+            <div className="muted" style={{ fontSize: "11.5px" }}>Simulated physics · claims_allowed: false</div>
+          </div>
+        </div>
+
+        <div className="s2s-title-block">
+          <span>FIG. 3 — Zero-GPU roofline budget calculator wired directly to RooflineOS Mission Control via ?handoff_b64=.</span>
+          <span className="mono">FSA-002 HARDWARE SIMULATOR · DRAFT · REV A</span>
+        </div>
+      </section>
+
+      {/* SHEET 03: LIVE EVIDENCE REGISTER */}
       <section className="s2s-sheet panel" data-testid="s2s-sheet-02" style={{ marginTop: "18px" }}>
         <div className="eyebrow" style={{ color: "var(--teal)" }}>
-          Sheet 02 · Live Evidence Register
+          Sheet 03 · Live Evidence Register
         </div>
         <h2 style={{ margin: "4px 0 10px" }}>Every platform number names its file and gate</h2>
         <div className="s2s-table-scroll">
@@ -586,8 +914,8 @@ export default function FloorClientPage() {
         </div>
 
         <div className="s2s-title-block">
-          <span>FIG. 3 — Contract-to-code register. Static Sense-to-Silicon drawing prototype also lives at site/s2s/index.html.</span>
-          <span className="mono">FSA-002 EVIDENCE REGISTER · DRAFT · REV A</span>
+          <span>FIG. 4 — Contract-to-code register. Static Sense-to-Silicon drawing prototype also lives at site/s2s/index.html.</span>
+          <span className="mono">FSA-003 EVIDENCE REGISTER · DRAFT · REV B</span>
         </div>
       </section>
     </div>
