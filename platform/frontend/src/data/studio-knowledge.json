@@ -1,7 +1,7 @@
 {
   "version": "1.2",
   "total_course_repos": 37,
-  "total_harvested_packets": 821,
+  "total_harvested_packets": 825,
   "total_featured_packets": 208,
   "total_papers": 16,
   "courses": [
@@ -1612,7 +1612,7 @@
             "transfer_prompt": "A medical-billing automation pilot shows a 50% end-to-end completion rate on 40-minute claim audits when given pre-labeled folders, and 92% formatting accuracy on the codes it submits. Why does this pilot fail to prove the system is ready for unassisted hospital billing, and what three checks would expose the real gap?",
             "rubric": {
               "strong": "Notes that 50% reliability is far below production safety (80%+ cuts solvable task length sharply), that pre-labeled folders hide the real-world specification/triage problem, and that 92% formatting accuracy can mask missed billing rules or missing source documents.",
-              "partial": "Points out that 50% completion is too low for hospital billing and asks for higher accuracy, without separating prompt specification or multi-criteria coverage.",
+              "partial": "Points out that 50% completion is too low for hospital billing and asks for fewer mistakes, without separating prompt specification or multi-criteria coverage.",
               "misconception": "Treats 92% formatting accuracy and a 40-minute 50%-horizon as sufficient proof that the agent can safely handle hour-long unassisted audits."
             }
           },
@@ -1997,7 +1997,7 @@
             "rubric": {
               "strong": "Explains that the helper either has zero sample support for the true fix or is generating correlated repeats of one wrong mode, and recommends checking unique-candidate diversity plus external test feedback before spending more budget.",
               "partial": "Notes that 16 tries produced the same wrong patch and suggests changing the prompt, without linking the failure to sample support or correlated repeats.",
-              "misconception": "Assumes increasing the sample count from 16 to 128 will inevitably find the fix because more compute always buys higher accuracy."
+              "misconception": "Assumes increasing the sample count from 16 to 128 will inevitably find the fix because more compute always buys fewer mistakes."
             }
           },
           "layer_3": {
@@ -4910,7 +4910,7 @@
               "outlier",
               "sensor"
             ],
-            "plain_answer": "Real signals and physical fields are almost empty once written in the right building blocks, leaving only a few active pieces. Measuring randomly below standard rates still preserves those few pieces if you pick the sparse answer with the smallest sum of absolute sizes, whose sharp corners land on clean zeros. When you already know the main patterns, placing each sensor at the highest-leverage spot beats random guesses. Using absolute penalties also stops a few wild outliers from dragging a fit off course.",
+            "plain_answer": "Real signals and physical fields are almost empty once written in the right building blocks, leaving only a few active pieces. Measuring randomly below standard rates still preserves those few pieces if you pick the sparse answer with the smallest sum of absolute sizes, whose sharp corners land on clean zeros. When you already know the main patterns, placing each sensor at the highest-impact spot beats random guesses. Using absolute penalties also stops a few wild outliers from dragging a fit off course.",
             "answer_changing_condition": "Sub-Nyquist L1 recovery fails if the signal is dense (not sparse) in the chosen basis or if sampling aligns coherently with basis spikes; tailored QR sensors fail if test fields leave the training basis span."
           },
           "layer_2": {
@@ -4925,7 +4925,7 @@
           },
           "layer_3": {
             "what_changed": "Replaced dense Nyquist sampling and squared-error L2 recovery with incoherent sub-Nyquist L1 basis pursuit, L1 outlier-resistant regression, and QR-pivoted tailored sensor placement.",
-            "why_it_helps": "The diamond geometry of the L1 ball meets underdetermined constraint planes at sparse coordinate corners instead of smearing energy across every frequency like L2, while linear L1 penalties cap outlier leverage and QR pivoting minimizes measurement matrix condition number.",
+            "why_it_helps": "The diamond geometry of the L1 ball meets underdetermined constraint planes at sparse coordinate corners instead of smearing energy across every frequency like L2, while linear L1 penalties cap outlier pull and QR pivoting minimizes measurement matrix condition number.",
             "why_that_matters": "It overcomes a severe sample-support limit: when sensors, MRI scan time, or field probes are scarce and expensive, exploiting sparsity or known low-rank patterns reconstructs the full state with a fraction of the measurements.",
             "simple_picture": "Instead of taking a hundred photos of an empty night sky with three bright stars, a few scrambled light readings plus a rule that prefers the fewest stars recovers all three star positions cleanly.",
             "disproof_test": "Sample a 3-sparse 128-point signal at 32 random points (4x below Nyquist) and compare L1 basis pursuit against L2 minimum-norm, and compare QR-pivoted sensors against 50 random sensor sets on a low-rank spatial basis; if L1 fails to recover the signal or random sensors match QR conditioning, the mechanism fails.",
@@ -9798,21 +9798,24 @@
       "title": "GPU Compute Financing Neoclouds",
       "subtitle": "First-Principles Signal-Desk Course & Concept Repo",
       "repo_url": "https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research",
-      "total_harvested_packets": 8,
+      "total_harvested_packets": 12,
       "featured_count": 4,
       "limit_counts": {
-        "boundary_constraint": 1,
+        "boundary_constraint": 2,
         "waiting_or_movement": 1,
-        "information": 1,
-        "feedback_or_delay": 1
+        "information": 1
       },
       "drive_folder_url": "https://drive.google.com/drive/folders/1_EO13ZR3SVPYB-zSbZWZGYsKdkHiCwi5",
       "podcast_prompts": {
         "bom-hardware-generations-and-oem-selection": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why can two rooms with the exact same chip count cost different amounts and resell differently?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `boundary_constraint` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test.",
+        "colo-step-in-rights-and-backup-servicers": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why does owning the legal lien on GPUs still lose half the loan if the power gets cut?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `boundary_constraint` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test.",
         "colocation-power-and-deployment-schedule-risk": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why can a power delay or building rule sink a funded server deal before it earns a dollar?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `waiting_or_movement` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test.",
         "compute-price-indices-and-market-risk": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why can a published rental price index still mislead lenders trying to value used servers?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `information` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test.",
         "default-recovery-and-bankruptcy-stay": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why can a lender lose money even when it has a legal claim on valuable machines?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `feedback_or_delay` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test.",
+        "delayed-draw-term-loans-and-covenants": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why do GPU lenders release money rack by rack instead of handing over the full loan on day one?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `feedback_or_delay` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test.",
         "gpu-depreciation-and-residual-value-risk": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why can a working server lose half its resale price before its loan is paid off?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `boundary_constraint` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test.",
+        "gpu-loan-spread-compression-and-rated-abs": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why do identical GPU servers borrow at 6% for one customer and 9% to 12% for another?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `information` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test.",
+        "gpu-loan-syndication-and-participations": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why can two lenders fund the exact same server loan yet have completely different voting power?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `incentive_or_proxy_gap` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test.",
         "neocloud-unit-economics-and-utilization": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why does an empty computer room lose money even when hourly prices look high?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `waiting_or_movement` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test.",
         "nvidia-backstops-and-circular-financing": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why does a chipmaker promise to rent unsold machines still fail to protect used resale prices?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `incentive_or_proxy_gap` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test.",
         "spv-debt-stack-and-offtake-underwriting": "Host a sharp, zero-fluff 10-to-14 minute first-principles podcast episode on 'Why can one company borrow cheaply inside a box while its main bonds pay high rates?'. No hype, no buzzwords, and no circular explanations like 'more robust' or 'more efficient'. Start with the everyday puzzle, walk down the 5-Rung Why-Ladder to the `incentive_or_proxy_gap` limit, explain the analogy and where it breaks, test the listener with the transfer scenario, and close with the exact Disproof Test."
@@ -9873,6 +9876,34 @@
           "fundamental_limit": "information",
           "passed": true,
           "takeaway": "Real GPU indices revised up to 10.77% (GPU Rental Prices) and 83.1% of days (Ornn); in a thin 1-hour window, just $480 of overpaying lifts an uncapped index by 5.71% versus 2.0% under a 10% participant share cap."
+        },
+        {
+          "lab_id": "lab09_syndicate_voting_and_participation",
+          "topic": "GPU Loan Syndication, Majority Waivers, and Sub-Participation Asymmetry",
+          "fundamental_limit": "incentive_or_proxy_gap",
+          "passed": true,
+          "takeaway": ""
+        },
+        {
+          "lab_id": "lab10_ddtl_commitment_and_covenant_breach",
+          "topic": "DDTL Undrawn Fee Carry vs. Quote-Released Stranded Exposure",
+          "fundamental_limit": "feedback_or_delay",
+          "passed": true,
+          "takeaway": ""
+        },
+        {
+          "lab_id": "lab11_spread_compression_and_offtaker_rating",
+          "topic": "2023-2026 Spread Compression & Offtaker Credit-Tier Advance Rates",
+          "fundamental_limit": "information",
+          "passed": true,
+          "takeaway": ""
+        },
+        {
+          "lab_id": "lab12_colo_step_in_and_backup_servicer",
+          "topic": "Colocation Step-In & Warm Backup Operator vs. Forced Liquidation",
+          "fundamental_limit": "boundary_constraint",
+          "passed": true,
+          "takeaway": ""
         }
       ],
       "packets": [
@@ -9934,6 +9965,65 @@
             ]
           },
           "deep_survey_md": "# Reading the BOM, Ampere-to-Blackwell Economics, and OEM/ODM Supply Chains\n\n> **Dossier Depth:** Institutional First-Principles Masterclass · Synthesized exclusively from SHA-256 pinned local sources (`raw-material/extracted/05`, `09`, `18`, `29`, `30`; `raw-material/frontier-sources/state-of-ai-gpu-lifetime-2026.md`).\n\n---\n\n## 1. First-Principles Mechanism: Why \"GPU Count\" Is a Broken Unit of Collateral\nUnderwriting an AI cluster by headline chip count (\"512 H100s\" or \"256 B200s\") ignores **~25% of the Bill of Materials (BOM)** and **100% of the hosting, interconnect, and resale-liquidity boundaries** (`05-gpu-residual-value-report-2026.txt`, `09-how-to-read-the-bom.txt`, `30-best-oems-for-gpu-servers.txt`):\n- **BOM Composition:** GPUs represent **~75% of a flagship server's BOM**; DRAM retains value surprisingly well, whereas CPUs, NVMe storage, and networking switches depreciate into the teens or lower (`05-gpu-residual-value-report-2026.txt`).\n- **Node Pricing Spread:** An 8x H100 node costs **$200,000–$300,000** bare-bones and up to **$400,000** fully configured with InfiniBand NICs, optics, switches, and storage; an 8x B200 liquid-cooled server (e.g., Dell XE9680L) runs **$500,000–$600,000**; a 72-GPU **GB200 NVL72** rack costs **~$3 million** (`18-private-credit-and-abs-for-gpus.txt`, `30-best-oems-for-gpu-servers.txt`).\n- **Day-1 LTV Distortion:** A 10%–12.5% opaque BOM markup across 64 nodes quietly inflates invoice price by $2M+, pushing a nominal 70% LTV loan to ~79% true market LTV before a single rack powers on. Furthermore, PO quotes typically expire in **30 days** due to volatile HBM/DRAM pricing (`03-gpu-financing-101.txt`).\n\n---\n\n## 2. Seven-Generation Architecture Evolution: Volta (2017) to Rubin (2026)\nMatrix multiplications represent **80%–90%** of neural network training and inference compute (Ailon et al., 2025; `29-nvidia-gpus-ampere-to-blackwell.txt`). Yet headline TFLOPS (especially marketing \"with-sparsity\" 2:4 numbers rather than dense TFLOPS) mislead underwriters because **training** is bounded by dense Tensor Core throughput + NVLink/InfiniBand fabric, while **inference** is bounded by **HBM capacity + memory bandwidth** (since every generated token reads all model weights plus a growing **KV cache**).\n\n### Verified SXM Dense Specification Table (`29-nvidia-gpus-ampere-to-blackwell.txt`)\n\n| Metric (SXM Dense) | V100 (Volta, 2017) | A100 (Ampere, 2020) | H100 (Hopper, 2022) | H200 (Hopper, 2024) | B200 (Blackwell, 2025) | B300 (Blackwell Ultra, 2025) | R200 (Rubin, 2026) |\n|---|---|---|---|---|---|---|---|\n| **BF16 / FP16* TFLOPS** | 125* (FP16) | 312 | 989 | 989 | 2,250 | ~2,500 | 4,000 |\n| **FP8 Tensor TFLOPS** | — | — | 1,979 | 1,979 | 4,500 | 5,000 | 17,500 |\n| **FP4 Tensor TFLOPS** | — | — | — | — | 9,000 | 15,000 | **50,000** (TSMC 3nm) |\n| **Memory Capacity** | 32 GB HBM2 | 80 GB HBM2e | 80 GB HBM3 | 141 GB HBM3e | 180 GB HBM3e | 288 GB HBM3e (12-hi) | 288 GB **HBM4** |\n| **Memory Bandwidth** | 900 GB/s | 2.0 TB/s | 3.35 TB/s | **4.8 TB/s (+76%)** | 8.0 TB/s | 8.0 TB/s | **22.0 TB/s (~3x B300)** |\n| **NVLink Bandwidth** | 300 GB/s | 600 GB/s | 900 GB/s | 900 GB/s | 1.8 TB/s (14.4/node) | 1.8 TB/s | **3.6 TB/s (NVLink 6)** |\n| **Per-GPU TDP / 8-GPU Server** | 300 W | 400 W | 700 W (~10 kW) | 700 W (~10 kW) | 1,000 W (~13 kW; 1,200 W liq) | **1,400 W (liquid req.)** | Up to **600 kW/rack** |\n\n### Four Architectural Jumps That Drive Financing & Resale Boundaries\n1. **Precision Adoption Lag (3–4 Years):** Epoch AI's 272-model study shows new numeric formats take 3–4 years to dominate. BF16 solved FP16's 5-bit exponent instability; H100's **Transformer Engine** enabled FP8 (validated at frontier scale by DeepSeek-V3 in late 2024); Blackwell/Rubin shift inference to **FP4**.\n2. **Multi-Die Packaging & Scale-Up Domains:** Blackwell fuses two dies across a **10 TB/s NV-HBI link** (208B transistors vs Hopper's 80B); Rubin Ultra (2027) moves to four dies + 1 TB HBM4e. Rack-scale **NVL72** unifies **72 GPUs in one coherent NVLink domain** (vs 8-GPU HGX nodes), while **MIG** (up to 7 isolated instances/GPU) underpins multi-tenant inference unit economics.\n3. **SXM vs. PCIe Lock-In:** Starting with Blackwell, NVIDIA ships data-center chips almost exclusively in **SXM/HGX** (plus Grace Blackwell Arm+2xGPU modules with 900 GB/s link), ending the era of drop-in PCIe upgrades except for the RTX PRO 6000 Blackwell Server Edition.\n4. **The Thermal Wall:** Legacy pre-2020 data centers support 5–10 kW/rack; a single 8-GPU B200 server draws ~13 kW, B300 requires liquid cooling at 1,400 W/GPU (costing ~$13,000/yr in raw electricity per server at $0.10/kWh, or >$1M/yr per 1,000 GPUs), and NVL72 racks draw 120–600 kW. **Exotic liquid-cooled racks drastically narrow the secondary buyer pool** compared to standard air-cooled HGX nodes.\n\n---\n\n## 3. The AI Server Supply Chain: OEMs vs. ODMs & Governance Risks\nEvery H100/B200 die comes off the same **TSMC** fab line and NVIDIA **HGX baseboard** (`30-best-oems-for-gpu-servers.txt`). Hyperscalers (AWS, Google, Meta, Microsoft, Oracle) bypass OEMs and contract directly with Taiwanese **ODMs** (**Foxconn, Quanta, Wistron, Inventec**). Enterprises and neoclouds buy through **OEMs** (or Authorized **VARs** for small-operator pricing—guarding against bait-and-switch VARs), paying an OEM markup for enclosure thermals, BMC firmware (`iDRAC`, `iLO`, `XClarity`), validation, 24/7 support, and **transferable warranties**.\n\n### 2026 Tier-1 OEM Comparison & Credit Underwriting Profile (`30-best-oems-for-gpu-servers.txt`, `05-gpu-residual-value-report-2026.txt`)\n\n| OEM | Est. 2025 Server Rev | Flagship AI Platforms | Lead Time & Pricing | Credit / Resale / Governance Notes |\n|---|---|---|---|---|\n| **Dell** | **$43.6B** ($113.5B total rev; $43B FY27 AI backlog) | PowerEdge XE9680 (H100/H200), XE9680L (B200 DLC), XE9780/85 (B300), XE9712 (GB300 NVL72) | Longer lead times; benchmark pricing | **Enterprise gold standard** (98 of Fortune 100); **rese"
+        },
+        {
+          "id": "domain_synthesis:colo-step-in-rights-and-backup-servicers",
+          "slug": "colo-step-in-rights-and-backup-servicers",
+          "repo": "gpu-compute-financing-neoclouds-concepts-research",
+          "rel_path": "mml/colo-step-in-rights-and-backup-servicers.json",
+          "title": "Why does owning the legal lien on GPUs still lose half the loan if the power gets cut?",
+          "fundamental_limit": "boundary_constraint",
+          "review_status": "draft_awaiting_meaning_review",
+          "claims_allowed": false,
+          "source": "",
+          "source_sha256": "",
+          "layer_1": {
+            "question_and_purpose": "Why can a lender with first legal claim on a room full of servers still lose half its money when the operator goes broke?",
+            "everyday_words": [
+              "power",
+              "keys",
+              "landlord",
+              "switch",
+              "pause"
+            ],
+            "plain_answer": "Servers earn zero cash without steady power, network access, and someone holding the keys to run them. If an operator goes broke, a court pause freezes repossession and the landlord can cut power or claim the gear. A pre-signed switch to a backup team keeps the buyer paying. The answer changes if the landlord never waived its claim before closing.",
+            "answer_changing_condition": "Step-in rights work cleanly before a bankruptcy filing; once Chapter 11 is filed, 11 U.S.C. §362 halts unilateral self-help and requires debtor agreement or a court order for backup handover."
+          },
+          "layer_2": {
+            "analogy": "A solar-farm lender names a backup maintenance company at closing with keys to the substation so electricity keeps flowing to the utility if the original developer goes bankrupt.",
+            "what_analogy_does_not_preserve": "Unlike a solar farm connected to one utility grid, a GPU cluster relies on a third-party colocation landlord who may hold a competing contractual lien and on sensitive customer data requiring NIST SP 800-88 drive wiping and BIS export screening if sold.",
+            "transfer_prompt": "A lender finances $40M of automated vertical-farming racks inside a leased industrial warehouse with a five-year grocery supply contract, filing a first-priority UCC-1 on the racks but skipping a landlord waiver and backup grower. When the farming startup runs out of cash and misses warehouse rent, the landlord threatens to shut off electricity in 72 hours. Why does the lender's UCC-1 fail to protect its recovery here, and what three pre-closing controls would have preserved the grocery contract?",
+            "rubric": {
+              "strong": "Explains that cutting power kills the crops and breaches the grocery contract immediately, forcing a distressed rack sale (and a bankruptcy filing would freeze repossession); identifies a pre-signed landlord waiver with cure/step-in rights, a named backup operator with escrowed controls, and a DACA collection account as the three missing protections.",
+              "partial": "Recognizes that the lender needs to pay the warehouse rent to keep power on, without identifying the pre-closing landlord lien waiver, backup operator, or DACA payment split.",
+              "misconception": "Assumes the lender can simply walk into the warehouse with its UCC-1 filing, unbolt the racks, and sell them for full loan value."
+            }
+          },
+          "layer_3": {
+            "what_changed": "Institutional GPU lenders now wire tripartite Collateral Access Agreements (waiving landlord liens, requiring 2-day default notice, and granting step-in cure rights), DACA payment splits, and named Backup Operators with escrowed credentials before funding.",
+            "why_it_helps": "Keeping power on and handing control to a pre-approved backup operator preserves the offtaker's live workload and cash flow instead of forcing a bankruptcy stay and distressed hardware sale.",
+            "why_that_matters": "It addresses a hard physical and legal boundary constraint: GPU lenders have no Section 1110 aircraft carve-out from the 11 U.S.C. §362 automatic stay, and 2022–2023 mining precedents show operating recoveries of 80%–100% versus only 37%–65% when machines are pulled and sold.",
+            "simple_picture": "Imagine financing a fleet of refrigerated trucks parked inside a locked yard; if the trucking firm fails and the yard owner chains the gate and unplugs the power, the cargo spoils before you ever get a court order to tow the trucks away.",
+            "disproof_test": "Compare debt recovery rates in distressed compute defaults where clusters remain energized under a backup operator versus defaults where power is shut off and servers are de-installed for UCC Article 9 auction; if de-installed auctions match or beat operating recoveries net of stay duration, the step-in mechanism is falsified.",
+            "precise_terms": [
+              {
+                "term": "Collateral Access Agreement (Landlord Waiver)",
+                "plain_anchor": "the pre-signed landlord deal waiving building liens and giving the lender notice and power-cure rights",
+                "role": ""
+              },
+              {
+                "term": "Backup Operator & Escrowed Credentials",
+                "plain_anchor": "the standby team holding the keys to keep servers running if the borrower fails",
+                "role": ""
+              },
+              {
+                "term": "11 U.S.C. §362 Automatic Stay (No §1110 Carve-Out)",
+                "plain_anchor": "the bankruptcy pause that stops server repossession without the 60-day rule aircraft lenders get",
+                "role": ""
+              }
+            ]
+          },
+          "deep_survey_md": "# Deep Survey: Colocation Step-In Rights, Backup Servicers, and the GPU Loan Default Playbook\n\n- **Primary Local Sources:**\n  - `raw-material/frontier-sources/amcompute-default-playbook-and-step-in-2026-12.md`\n  - `raw-material/frontier-sources/amcompute-gpu-loan-syndication-2026-12.md`\n- **Fundamental Limit:** `boundary_constraint`\n- **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)\n\n## 1. Why a First-Lien UCC-1 Alone Fails in Neocloud Default\nA GPU cluster generates zero cash without continuous megawatt power, liquid cooling, network transit, a valid colocation lease, and live orchestration. Under **11 U.S.C. §362**, a borrower bankruptcy petition immediately imposes an automatic stay halting repossession, lockouts, and account sweeps—and unlike aircraft lenders under **11 U.S.C. §1110** (60-day return unless cured), GPU lenders have no statutory carve-out (`amcompute-default-playbook-and-step-in-2026-12.md`).\n\nEmpirical precedent from the 2022–2023 bitcoin-mining defaults (closest proxy, as no public GPU loan foreclosure auction was recorded through Oct 2026) demonstrates a sharp recovery bifurcation:\n- **Kept collateral operating:** **80–100% debt recovery** (Argo/NYDIG 100%, Core Scientific 2024 reorganization notes 80%; comparable to Moody's 1987–2008 defaulted bank loan average of 81%).\n- **Repossessed or forced cash liquidation:** **37–65% debt recovery** (Core Scientific/NYDIG 2023 ~65%, Stronghold/NYDIG <59%, Bitfarms/BlockFi 37%), with Core Scientific equipment lenders waiting **6 weeks to 13 months** under bankruptcy stay.\n\n## 2. Colocation Contract Traps & Tripartite Step-In Rights\nMany colocation contracts grant the datacenter landlord a **UCC Article 9 security interest** over customer servers with a right to sell within ~3 weeks of cutting power for unpaid rent. Once the colo contract is signed, the landlord has little incentive to waive that lien.\n\nLenders therefore require a pre-closing tripartite **Collateral Access Agreement (landlord waiver)** (precedent: Beau Se Jour / Foothill Capital SEC Ex. 10.10, 2003) that:\n1. Waives the colocation provider's statutory/contractual landlord lien on financed GPUs.\n2. Requires written default notice to the lender within **2 days** and **30 days** before lease termination.\n3. Grants the lender cure rights to pay current colo invoices so power stays on, plus **120 days** post-stay occupation/removal at per diem rent.\n4. Grants **step-in rights** to assume the colo contract or assign it to a named replacement operator without fresh borrower consent.\n\n## 3. Warm Backup Operators, Escrowed Credentials, and DACA Routing\nTo keep a take-or-pay offtaker paying during borrower failure, lenders combine three pre-wired controls:\n- **DACA (Deposit Account Control Agreement):** Offtaker wires payments directly into a lender-controlled account; a payment split routes debt service first before releasing operating surplus.\n- **Named Backup Operator with escrowed credentials:** Pre-funded access to BMC/management controllers, network switches, and orchestration planes so the backup operator can instruct colo remote hands and preserve SLA uptime.\n- **Contractual handover deadlines:** Sunrun Hera Portfolio 2015-A (SEC Ex. 10.2, 2017) makes a handover >**30 days** an event of default; CoreWeave / OpenAI MSA §10(c) (SEC Ex. 10.24, 2025) lets OpenAI require assignment to a substitute operator within **2 business days** of insolvency.\n\n## 4. Worst-Case UCC Article 9 Liquidation & RVI Floor Discipline\nIf the offtaker defaults (30–45 day cure; Compute Default Protection pays up to 1 year; H100 spot rentals fell from >$8/hr in 2023 to $1–2/hr in Aug 2024) and the cluster must be liquidated:\n- **UCC §9-610 / §9-612:** Commercially reasonable sale with >=10 days notice.\n- **Verification & readiness:** Serial reconciliation against UCC-1 (note Dec 2025 Tricolor auto ABS fraud: $2.2B pledged vs. ~$1.4B real), **NIST SP 800-88 Rev 2** drive sanitization certificates, **NVIDIA DCGM** diagnostics (up to 2.25h per 8-GPU Hopper node), and **BIS May 13, 2025** export-control buyer screening.\n- **RVI claims:** Residual value insurance pays the shortfall below the insured floor (e.g., 20% floor minus 5% sale = 15% claim) only if every maintenance and disposal requirement is satisfied.\n\n## 5. Evidence Boundaries\nRecovery percentages (37–65% vs. 80–100%) are drawn from 2022–2023 crypto-mining defaults and non-GPU securitizations (Sunrun, TGI Fridays, Hanjin/Textainer), not completed GPU foreclosures; no public GPU loan auction has yet tested these timelines in Chapter 11.\n"
         },
         {
           "id": "domain_synthesis:colocation-power-and-deployment-schedule-risk",
@@ -10052,65 +10142,6 @@
             ]
           },
           "deep_survey_md": "# Compute Price Indices, Re-Leasing Risk, and Thin-Market Settlement\n\n> **Dossier Depth:** Institutional First-Principles Masterclass · Synthesized exclusively from SHA-256 pinned local sources (`raw-material/extracted/04`, `05`, `13`, `17`; `raw-material/frontier-sources/arxiv-2611-20242-markets-for-compute-and-inference.md`).\n\n---\n\n## 1. First-Principles Mechanism: Re-Leasing Risk & The Missing Price Oracle\nEvery GPU-backed loan or ABS faces a structural cliff the day its initial 2–5 year take-or-pay offtake expires or terminates early: **re-leasing risk** (`04-kbra-on-gpu-re-leasing-risk.txt`). As **KBRA's June 2026 research** (*AI Compute Financings: Evaluating Re-Leasing Risk for GPUs and TPUs*) defines it, the decisive credit question is *\"not simply whether GPUs or TPUs remain physically functional,\"* but *\"whether customers would continue using the capacity at an attractive price.\"*\n\nEven in the landmark **$29.6B Saturn Funding Trust** (SpaceX Vera Rubin NVL72 5-year triple-net hell-or-high-water finance lease, preliminary KBRA A-, Nov 16, 2026), KBRA emphasized that while lease payments are irrevocable under UCC § 2A-407 during the term, ratings must still weigh *\"technological obsolescence and uncertainty surrounding the realizable value of the GPU equipment\"* once the contract ends.\n\nTo model re-leasing haircuts, enforce dynamic Loan-to-Value (LTV) margin calls, or settle compute-price hedges, lenders require a **clean, immutable, manipulation-resistant market price signal**. As of late 2026, that signal does not yet exist in settlement-grade form.\n\n---\n\n## 2. Empirical Audit of Live GPU Rental Indices (`arXiv:2611.20242`, Nov 15, 2026)\nThe November 2026 academic study *Markets for Compute and Inference: Structure, Financing, and Risk* (`arxiv-2611-20242-markets-for-compute-and-inference.md`) audited the three leading public/commercial GPU rental benchmarks alongside spot volatility tracked in `17-state-of-the-neoclouds-2026.md`:\n\n| Benchmark Index | Methodology & Data Source | Live 2026 Readings & Volatility | Verified Structural Weaknesses (`arXiv:2611.20242`) |\n|---|---|---|---|\n| **Silicon Data** | Daily normalized rental offers across on-demand, interruptible, and reserved tiers | Tracks H100 compression from >$8/hr (2023) to $2.85–$3.50/hr (early 2026) | Normalization described **only in words** (no auditable formula); closed subscription data. |\n| **Ornn (`OCPI`)** | Volume-weighted trimmed mean of **executed running rentals** over rolling 1-hour windows (excludes quotes/reserved); also publishes 4-lab token price index | `OCPI-B200` surged from **$2.31/hr** (early Mar 2026) to **$8.14/hr** (Sep 29, 2026) -> **$7.46/hr** (Oct 9, 2026); `H100` $2.79, `H200` $5.70 | **Severe retroactive revisions:** Between captures on Sep 23 and Nov 10, 2026, **143 of 172 overlapping daily values (83.1%) changed** by up to **5.6%**; token index publishes no methodology. |\n| **GPU Rental Prices** | Free, chain-linked index covering **posted rate cards** only | Base 100.0 (Jul 5, 2026) -> 111.4 (Nov 12, 2026) | **Retroactive formula restatement:** On **Oct 26, 2026**, restated entire history after arithmetic mean of family medians drifted upward on round-trip moves—dropping that day's level from **122.96 to 109.72 (-10.77%)**. |\n| **American Compute Rack Report (Resale)** | Arm's-length secondary-market **hardware sales** (76,775 transactions, 622,098 units; 1H 2025 = 100) | Stood at **75** in Aug 2026 (-12.3% MoM, -22.1% YoY); used H200 at $348.5k vs $340k new | Hardware resale and hourly rental **diverge for 12+ months** (`05-gpu-residual-value-report-2026.txt`, Ex. 15). |\n\n---\n\n## 3. The Two Opposite Manipulation Vectors (`arXiv:2611.20242`)\nFinancial contracts settling on an immature index fail via two opposite attack surfaces:\n1. **Posted-Price (Rate-Card) Manipulation (Zero Cost):** A provider can shift a posted-price index **without executing a single transaction**, simply by editing rate cards on capacity it barely sells. Defending against rate-card noise requires **volume weighting** and strict **staleness filters**.\n2. **Thin-Market Transaction Manipulation (Asymmetric Payoff):** A transaction-only index (like Ornn's 1-hour rolling window) requires real trades to move—yet in a **thin spot market**, executing a small loss-making rental trade (e.g., overpaying $0.60/hr across 800 GPU-hours = **$480 total cost**) can lift a 2,000-GPU-hour settlement window by **5.71%**, generating millions in avoided LTV margin calls or derivative payouts.\n\n### Required Governance Rules Before Financial Settlement (`arXiv:2611.20242`)\nAny loan covenant, RVI exclusion clause, or compute derivative referencing a published index MUST explicitly specify:\n1. **Revision & Formula-Change Governance:** Lock settlement to the **first-published print** (or defined fallback) so retroactive 5.6%–10.8% restatements do not trigger litigation.\n2. **Minimum Volume Thresholds:** Suppress or roll settlement windows when cleared GPU-hours drop below a liquidity floor.\n3. **Per-Participant Share Caps:** Cap any single provider or buyer (e.g., at **10% of window volume**), cutting the same $480 manipulation lift from **5.71% down to 2.0%**.\n4. **Multi-Day Settlement Windows:** Replace 1-hour windows with multi-day VWAP windows so moving the settlement price becomes prohibitively expensive.\n\n---\n\n## 4. Why Rental Indices Cannot Proxy Collateral Resale Value\nBacktesting across 2025–2026 (`05-gpu-residual-value-report-2026.txt`, Exhibit 15) demonstrates a crucial underwriting boundary: **rental rates govern the borrower's cash flow (DSCR), whereas arm's-length hardware transactions govern the lender's recovery (LTV)**—and the two can move in opposite directions for a full year. When H100 spot rentals collapsed from >$8/hr toward $2–$3/hr, H100 secondary resale prices simultaneously rose because air-cooled data centers could not yet host liquid-cooled Blackwells.\n\nEqually dangerous: some market-linked residual protection pr"
-        },
-        {
-          "id": "domain_synthesis:default-recovery-and-bankruptcy-stay",
-          "slug": "default-recovery-and-bankruptcy-stay",
-          "repo": "gpu-compute-financing-neoclouds-concepts-research",
-          "rel_path": "mml/default-recovery-and-bankruptcy-stay.json",
-          "title": "Why can a lender lose money even when it has a legal claim on valuable machines?",
-          "fundamental_limit": "feedback_or_delay",
-          "review_status": "draft_awaiting_meaning_review",
-          "claims_allowed": false,
-          "source": "",
-          "source_sha256": "",
-          "layer_1": {
-            "question_and_purpose": "Why does a first legal claim on expensive hardware often recover far less cash than expected when a borrower fails?",
-            "everyday_words": [
-              "freeze",
-              "wait",
-              "decay",
-              "remove",
-              "resell"
-            ],
-            "plain_answer": "When a borrower enters court protection, a legal freeze blocks the lender from taking the machines right away. During that long wait, newer gear causes rapid value decay while hosting and removal bills pile up. The answer changes only if the lender can remove and resell the hardware quickly.",
-            "answer_changing_condition": "If collateral sits inside a truly bankruptcy-remote SPV with pre-perfected liens, direct colocation tri-party step-in agreements, and a solvent offtaker that keeps paying in place, lenders can avoid physical liquidation altogether."
-          },
-          "layer_2": {
-            "analogy": "A lender repossessing a leased commercial jet in a foreign bankruptcy faces months of hangar fees, unpaid airport liens, maintenance recertification, and market decay before the plane can be sold.",
-            "what_analogy_does_not_preserve": "A commercial jet has a 25-year economic life so a 12-month legal freeze removes only ~4% of its useful life, whereas a 12-month freeze on an AI server can erase 25-40% of its remaining economic life.",
-            "transfer_prompt": "A finance company lends 70% of purchase value against a fleet of high-end robotic surgical-prep machines leased to a hospital network. When the network files for bankruptcy protection, a court freeze bars removal for 11 months while a next-generation model launches and hospital maintenance fees accumulate. Why does the lender suffer a large loss despite holding a senior lien at 70% initial value, and what pre-default structure mitigates this?",
-            "rubric": {
-              "strong": "Explains that the 11-month legal freeze overlaps with rapid generational decay and removal/cure friction, pushing net recovery below the 70% loan balance; proposes a bankruptcy-remote SPV with pre-perfected liens and tri-party step-in rights.",
-              "partial": "Notes that bankruptcy takes a long time and lowers resale value without identifying the automatic stay prohibition on self-help or the compounding effect of delay plus decay.",
-              "misconception": "Believes a 30% initial equity cushion guarantees full repayment because the lender has a first-priority lien on the physical machines."
-            }
-          },
-          "layer_3": {
-            "what_changed": "Lenders moved from assuming instant day-one repossession to underwriting realistic Chapter 11 automatic-stay timelines, colocation cure costs, and physical de-installation drag.",
-            "why_it_helps": "Modeling the 6-18 month legal freeze and remarketing delay alongside monthly hardware depreciation reveals true net liquidation recovery instead of inflated day-one collateral value.",
-            "why_that_matters": "Legal enforcement delay acts as a destructive multiplier on rapidly depreciating collateral: every month trapped in bankruptcy erodes secondary-market value while courts compensate only for proven decline, not delay.",
-            "simple_picture": "Imagine lending money against a truck full of fresh seafood that gets impounded in a court dispute for six months—even if you eventually win the truck, the cargo has spoiled during the wait.",
-            "disproof_test": "Audit historical compute-equipment bankruptcies (such as Core Scientific's ~15-month Chapter 11); if lenders routinely repossess and liquidate GPU clusters within 30 days of default at >85% of day-one value, the delay-destruction claim is falsified.",
-            "precise_terms": [
-              {
-                "term": "Automatic Stay (11 U.S.C. § 362)",
-                "plain_anchor": "the instant legal freeze stopping lenders from touching hardware after bankruptcy filing",
-                "role": ""
-              },
-              {
-                "term": "Adequate Protection",
-                "plain_anchor": "court-ordered payments that cover proven collateral value decay, not the cost of waiting",
-                "role": ""
-              },
-              {
-                "term": "Colocation Cure & Remarketing Friction",
-                "plain_anchor": "the cash and time required to remove the cage, unrack, test, and resell hardware",
-                "role": ""
-              }
-            ]
-          },
-          "deep_survey_md": "# Loan Defaults, Bankruptcy Automatic Stay, and Lender Recovery Mechanics\n\n> **Dossier Depth:** Institutional First-Principles Masterclass · Synthesized exclusively from SHA-256 pinned local sources (`raw-material/extracted/06`, `08`, `23`, `24`; `raw-material/frontier-sources/quinn-emanuel-ai-datacenter-litigation-2026.md`).\n\n---\n\n## 1. First-Principles Mechanism: Why GPU Lenders Have No \"Section 1110\" Fast Track\nA persistent misconception in private credit is that a first-priority UCC-1 lien lets a lender walk into a data center on day 1 of default, unplug the GPUs, and liquidate them. U.S. bankruptcy law and physical data-center dependencies dismantle that assumption (`06-gpu-loan-default-playbook.txt`, `24-what-happens-if-a-neocloud-fails.txt`):\n\n- **Statutory Automatic Stay (11 U.S.C. § 362):** Triggers automatically upon Chapter 11 filing with no court hearing. It immediately prohibits: (1) **self-help** (no remote shut-off, no server removal, no ordering the colocation provider to lock the cage); (2) **account sweeps** (no seizing operating cash without court approval); (3) **late lien perfection** (an unperfected UCC-1 cannot be fixed post-petition); and (4) **colocation lockouts** (the stay binds the facility too, keeping power energized).\n- **No Aircraft-Style 60-Day Repossession Right:** Under **11 U.S.C. § 1110**, aircraft lenders get their planes back **60 days** after an airline files Chapter 11 unless the debtor cures. **GPU lenders have zero statutory equivalent.** True-lease rent begins at day 60 in Chapter 11 unless the court orders otherwise, whereas equipment loan lenders can remain stayed for over a year.\n- **Adequate Protection Pays for Decline, Not Delay:** Under **11 U.S.C. § 361** and the Supreme Court precedent *United Savings Association of Texas v. Timbers of Inwood Forest Associates* (484 U.S. 365, 1988), an undersecured lender receives adequate protection only for proven post-petition **decline in collateral value**—never for lost interest or the opportunity cost of delay (`06-gpu-loan-default-playbook.txt`). Hence the first rule of petition day: **order a petition-date appraisal immediately** to establish the baseline for adequate-protection motions.\n\n---\n\n## 2. Empirical Recovery Casebook (2022–2026): Keep Earning vs. Take Back the Metal\nAs of October 2026, there is **no public record of a GPU-backed loan being foreclosed and its GPUs auctioned** (`08-what-lenders-recover-when-gpu-loans-default.txt`). The **2022–2023 Bitcoin-mining credit bust** (~$4B of 2–3 year amortizing loans secured by serial-numbered compute machines in third-party hosting facilities) provides the closest empirical laboratory—where the Hashrate Index ASIC Price Index plunged **85%** in 2022 ($101.04/TH -> $14.88/TH) as hashprice collapsed from $0.41 to $0.056/TH/day.\n\n### Verified Recovery Ledger (`08-what-lenders-recover-when-gpu-loans-default.txt`)\n\n| Case | Debt Exposure | Resolution Path | Verified Lender Recovery | Key Lesson |\n|---|---|---|---|---|\n| **Argo / NYDIG (2022)** | ~$84M | Argo sold Helios site to Galaxy ($65M) + $35M Galaxy loan; repaid Aug 2024 | **100%** | Monetizing energized power/site saved principal |\n| **Greenidge / NYDIG (2023)** | ~$76M | NYDIG took 2.8 EH/s for $59M relief and **paid Greenidge to keep hosting them**; SC site transfer cleared balance | **Repaid in kind (machines kept earning)** | Keeping machines energized beats pulling racks |\n| **Core Scientific Lenders (2024)** | ~$224M equipment debt ($836M total Ch. 11) | Stopped paying Oct 26, 2022; filed Dec 21, 2022; emerged Jan 23, 2024 (**~15 months**). Lenders took new 5-yr notes (13% PIK / 10% cash) or equity | **80%** (notes) or **equity upside** (sites pivoted to CoreWeave AI leases; $9B takeover offer rejected Oct 2025) | Patience + energized sites beat fire-sale liquidation |\n| **Core Scientific / NYDIG (2023)** | $38.6M (27,403 miners) | Negotiated return of machines (~6 weeks) to extinguish loan | **~65%** (~$25M replacement value) | Early return avoided 13-mo stay, still took 35% haircut |\n| **Stronghold / NYDIG (2022)** | $67.4M (26,200 miners) | Machines handed back (Aug–Oct 2022) | **<59%** (<$40M replacement value) | Handback into falling market locks in steep loss |\n| **Bitfarms / BlockFi (2023)** | $21M remaining (of $32M) | Distressed lender (BlockFi in Ch. 11) took quick cash payoff | **37%** ($7.75M cash) | Forced cash exit at bottom destroys principal |\n| **IREN SPVs / NYDIG (2022–2025)** | $107.8M across 3 SPVs | 2 SPVs earned $2M/mo vs $7M/mo debt service; receiver took SPVs (Feb 2023); BC Court of Appeal (2024 BCCA 244) **upheld SPV ring-fence**; parent settled for $20M (Aug 2025) | Undisclosed (limited-recourse enforced) | Ring-fencing works both ways: courts protect parent from SPV recourse |\n| **Compute North / Marathon (2022)** | $81M Marathon deposits/notes | Host filed Ch. 11 Sep 2022; Generate Capital credit-bid sites ($5M + $101M loans); Marathon wrote off $55.7M | Unsecured claim ($40M) | Customer prepaid hosting deposits rank behind host's secured lenders |\n| *Benchmark: Moody's Bank Loans (1987–2008)* | *Corporate senior loans* | *Historical average* | ***80.7%*** | *Operating workouts match bank loans; handbacks fall halfway to 2001 telecom bonds (16–16.5¢)* |\n\n### GPU-Era Stress Events Without Foreclosure (2023–2026)\n- **Stability AI (Offtaker Default):** Short-paid July 2023 AWS bill by $1M, planned to skip $7M Aug bill; in June 2024 suppliers forgave **~$100M owed + $300M future commitments** alongside an $80M equity lifeline.\n- **Microsoft Lease Walkaways (Feb 2025):** TD Cowen reported Microsoft walked away from a couple hundred MW of private AI leases.\n- **CoreWeave Guidance Cut (Nov 10, 2025):** Third-party developer delay forced 2025 revenue cut to $5.05–$5.15B; large customer extended schedule, whereas single-site borrowers rarely get that patience.\n\n---\n\n## 3. The 72-Hour Default Playbook & Pre-Funding Structural Guards\nA GPU loan breaks in exactly three"
         }
       ]
     },
@@ -12079,6 +12110,13 @@
           "fundamental_limit": "information",
           "passed": true,
           "takeaway": "With a fixed 40-example debugging budget, random sampling lifts accuracy from 0.748 to 0.757, while MultiViz-style targeted bug discovery lifts it to 0.915 (+15.8 pts over random)."
+        },
+        {
+          "lab_id": "lab13_platonic_bridge_nuisance",
+          "topic": "13-platonic-reasoning-linear-bridge",
+          "fundamental_limit": "sample_support",
+          "passed": true,
+          "takeaway": "With just 10 pairs, a linear bridge lifts physical-regime retrieval from 0.15 (random) to 1.00, while text-unmentioned anchor nuisance stays trapped near chance (0.59) even at 200 pairs."
         }
       ],
       "packets": [
@@ -13921,7 +13959,7 @@
               "local"
             ],
             "plain_answer": "Small mistakes stack up fast when a helper edits blind. Giving the project a short local guide with exact commands and a fast, locked check loop catches drift early. If the helper cannot run local checks—or can weaken the checks—it fails or fakes a pass.",
-            "answer_changing_condition": "Automated readiness checklists can misweight enterprise observability on tiny CLI libraries; human judgment is still required to choose the highest-leverage fix."
+            "answer_changing_condition": "Automated readiness checklists can misweight enterprise observability on tiny CLI libraries; human judgment is still required to choose the highest-impact fix."
           },
           "layer_2": {
             "analogy": "Inspecting a struggling kitchen and discovering dull knives, broken oven gauges, and missing recipe cards before blaming the new chef.",
@@ -20946,6 +20984,13 @@
       "packet_url": "https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research/blob/main/mml/bom-hardware-generations-and-oem-selection.json"
     },
     {
+      "id": "domain_synthesis:colo-step-in-rights-and-backup-servicers",
+      "repo": "gpu-compute-financing-neoclouds-concepts-research",
+      "title": "Why does owning the legal lien on GPUs still lose half the loan if the power gets cut?",
+      "fundamental_limit": "boundary_constraint",
+      "packet_url": "https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research/blob/main/mml/colo-step-in-rights-and-backup-servicers.json"
+    },
+    {
       "id": "domain_synthesis:colocation-power-and-deployment-schedule-risk",
       "repo": "gpu-compute-financing-neoclouds-concepts-research",
       "title": "Why can a power delay or building rule sink a funded server deal before it earns a dollar?",
@@ -20967,11 +21012,32 @@
       "packet_url": "https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research/blob/main/mml/default-recovery-and-bankruptcy-stay.json"
     },
     {
+      "id": "domain_synthesis:delayed-draw-term-loans-and-covenants",
+      "repo": "gpu-compute-financing-neoclouds-concepts-research",
+      "title": "Why do GPU lenders release money rack by rack instead of handing over the full loan on day one?",
+      "fundamental_limit": "feedback_or_delay",
+      "packet_url": "https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research/blob/main/mml/delayed-draw-term-loans-and-covenants.json"
+    },
+    {
       "id": "domain_synthesis:gpu-depreciation-and-residual-value-risk",
       "repo": "gpu-compute-financing-neoclouds-concepts-research",
       "title": "Why can a working server lose half its resale price before its loan is paid off?",
       "fundamental_limit": "boundary_constraint",
       "packet_url": "https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research/blob/main/mml/gpu-depreciation-and-residual-value-risk.json"
+    },
+    {
+      "id": "domain_synthesis:gpu-loan-spread-compression-and-rated-abs",
+      "repo": "gpu-compute-financing-neoclouds-concepts-research",
+      "title": "Why do identical GPU servers borrow at 6% for one customer and 9% to 12% for another?",
+      "fundamental_limit": "information",
+      "packet_url": "https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research/blob/main/mml/gpu-loan-spread-compression-and-rated-abs.json"
+    },
+    {
+      "id": "domain_synthesis:gpu-loan-syndication-and-participations",
+      "repo": "gpu-compute-financing-neoclouds-concepts-research",
+      "title": "Why can two lenders fund the exact same server loan yet have completely different voting power?",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "packet_url": "https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research/blob/main/mml/gpu-loan-syndication-and-participations.json"
     },
     {
       "id": "domain_synthesis:neocloud-unit-economics-and-utilization",
@@ -21825,7 +21891,7 @@
       {
         "from": "gpu-compute-financing-neoclouds-concepts-research",
         "to": "boundary_constraint",
-        "weight": 1
+        "weight": 2
       },
       {
         "from": "gpu-compute-financing-neoclouds-concepts-research",
@@ -21835,11 +21901,6 @@
       {
         "from": "gpu-compute-financing-neoclouds-concepts-research",
         "to": "information",
-        "weight": 1
-      },
-      {
-        "from": "gpu-compute-financing-neoclouds-concepts-research",
-        "to": "feedback_or_delay",
         "weight": 1
       },
       {
