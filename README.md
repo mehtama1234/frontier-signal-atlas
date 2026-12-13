@@ -4,18 +4,18 @@ Cross-domain **Themes, Subthemes & Frontier Trends Decision Engine** connecting 
 
 ## What Is Inside (v2)
 
-- **11-Repo First-Principles Graph** (`data/course-graph.json`): 361 harvested Why-Ladder & MML packets across 11 sibling course repos (including UPenn CIS 6280: World Models), indexed by the **6 fundamental limits**.
-- **8 Cross-Cutting Themes × 27 3-Lens Trend Briefs** (`data/taxonomy.json`, `analysis/trends/`): Validated by `scripts/trend_gate.py` (Academia · Industrial Lab · Industry · Gap Diagnosis + 5-Rung Why-Ladder + 3-Layer MML + SHA-256 provenance), including **12 end-to-end World Models & Control trends** spanning mechanisms, production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore).
+- **31-Repo First-Principles Graph** (`data/course-graph.json`): 709 harvested Why-Ladder & MML packets across 31 sibling course repos (including UPenn CIS 6280: World Models), indexed by the **6 fundamental limits**.
+- **20 Cross-Cutting Themes × 95 3-Lens Trend Briefs** (`data/taxonomy.json`, `analysis/trends/`): Validated by `scripts/trend_gate.py` (Academia · Industrial Lab · Industry · Gap Diagnosis + 5-Rung Why-Ladder + 3-Layer MML + SHA-256 provenance), including **12 end-to-end World Models & Control trends** spanning mechanisms, production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore).
 - **End-to-End World Models Radar** (`site/world-models.html`): Single cockpit view unifying all 3 World-Model themes, 12 3-lens trends, live evidence signals, and World-Model collision bets.
 - **Module 1 — Meaning-Review & Recall-First Workbench** (`site/workbench.html`, `scripts/review_ledger.py`, `data/review-ledger.json`): Hidden-rubric transfer puzzle attempts, `Accept / Revise / Reject` review decisions, spaced-revisit queue (`+3d / +14d / +45d`), and CLI export.
-- **Module 2 — Live Evidence & Falsification Watchlist** (`site/watchlist.html`, `site/digest.html`, `scripts/signal_cli.py`, `data/signal-ledger.json`): 31 append-only pinned signals (`baseline | strengthens | weakens | triggers_disproof`) and executive digest.
-- **Module 3 — 6 Zero-GPU Interactive Micro-Labs** (`site/labs.html`, `site/labs.js`, embedded in `site/trends/*.html`): Pure JS + SVG live simulators demonstrating each theme's `answer_changing_condition` and `disproof_test`.
-- **Module 4 — 6×6 Limit-Collision Radar & Bet Memos** (`site/opportunities.html`, `analysis/bets/`, `scripts/bet_gate.py`): 8 structured Research/Product Bet Memos crossing colliding fundamental limits with bounding course theorems, 2-week prototypes, and explicit kill criteria.
+- **Module 2 — Live Evidence & Falsification Watchlist** (`site/watchlist.html`, `site/digest.html`, `scripts/signal_cli.py`, `data/signal-ledger.json`): 114 append-only pinned signals (`baseline | strengthens | weakens | triggers_disproof`) and executive digest.
+- **Module 3 — 20 Zero-GPU Interactive Micro-Labs** (`site/labs.html`, `site/labs.js`, embedded in `site/trends/*.html`): Pure JS + SVG live simulators demonstrating each theme's `answer_changing_condition` and `disproof_test`.
+- **Module 4 — 6×6 Limit-Collision Radar & Bet Memos** (`site/opportunities.html`, `analysis/bets/`, `scripts/bet_gate.py`): 23 structured Research/Product Bet Memos crossing colliding fundamental limits with bounding course theorems, 2-week prototypes, and explicit kill criteria.
 
 ## Workflow & Validation
 
 ```bash
-python3 scripts/harvest_courses.py          # Refresh 10-repo course graph
+python3 scripts/harvest_courses.py          # Refresh 31-repo course graph
 python3 scripts/validate_all.py             # Validate trends, signals, review ledger, bets, and rebuild site/
 python3 scripts/e2e_site.py                 # Playwright desktop+mobile interactive E2E test
 python3 scripts/review_ledger.py status     # Check human Meaning Review progress

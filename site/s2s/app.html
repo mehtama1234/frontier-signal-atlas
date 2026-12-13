@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review queue</title>
+<meta name="description" content="The meaning-review queue: 95 trend drafts waiting, 0 reviewed. Empty, loading, error and populated states.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="kit/fsa.css">
+<script src="kit/data.js" defer></script>
+<script src="kit/trends.js" defer></script>
+<script src="kit/s2s-kit.js" defer></script>
+<script src="kit/fsa.js" defer></script>
+</head>
+<body data-page="app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+<div class="wrap">
+<a class="brand" href="index.html">SIGNAL ATLAS</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav aria-label="Primary"><ul class="nav" id="nav"><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html" aria-current="page">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li></ul></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="sec" style="padding-top:28px">
+<div class="wrap">
+<p class="eyebrow">Sheet 04 · meaning-review queue</p>
+<h1 style="margin-top:8px;font-size:clamp(30px,3.2vw,44px)">Review queue. <em>95 waiting, 0 reviewed.</em></h1>
+<nav class="tabs" aria-label="Queue"><a href="app.html" data-tab="waiting">Waiting · 95</a><a href="app.html?tab=reviewed" data-tab="reviewed">Reviewed · 0</a></nav>
+<div class="app-bar">
+<div class="field" style="flex:1 1 240px"><label for="qq">Search drafts</label><input type="search" id="qq" autocomplete="off" placeholder="control, trust, verifier"></div>
+<div class="field" style="flex:0 1 260px"><label for="qlim">Fundamental limit</label><select id="qlim"></select></div>
+<div class="field" style="flex:0 1 200px"><label for="qstate">Prototype state</label><select id="qstate"><option value="populated">Populated</option><option value="empty">Empty</option><option value="loading">Loading</option><option value="error">Error</option></select></div>
+</div>
+<p class="mono" id="qstatus" role="status" style="font-size:13px;color:#54493f;margin:0 0 10px"></p>
+<div class="app-grid">
+<div class="qlist" id="qlist"></div>
+<div class="panel" id="qdetail"></div>
+</div>
+<p class="cap" style="margin-top:16px">Internal page: all 95 drafts with titles as written, read from analysis/trends/*.json at build time. The decision form runs in this tab only: prototype · nothing sent. To record a real decision, use scripts/review_ledger.py record.</p>
+</div>
+</section>
+</main>
+<footer class="ft dk">
+<div class="wrap">
+<div><p class="eyebrow">Frontier Signal Atlas · prototype · v2</p><p style="margin:8px 0 0;max-width:52ch">Trend drafts, evidence signals and bet memos, all held at one human review gate. Every number names its file and line, computed from the repo by scripts/s2s_site.py.</p></div>
+<nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li><li><a href="404.html">404 page</a></li><li><a href="../index.html">Signal Desk site</a></li></ul></nav>
+</div>
+</footer>
+<div class="proto-tag">prototype · v2</div>
+</body>
+</html>
