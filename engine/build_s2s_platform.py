@@ -22,6 +22,8 @@ Honesty discipline:
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import html
 import json
 import re
@@ -665,6 +667,18 @@ def render_index(data: dict) -> str:
     if not prods_cards:
         prods_cards.append('<article class="card"><span class="ghost-tag">— · vision/PRODUCTS-A-B-C-D-SPECS.md not wired</span></article>')
 
+    mission = data.get("mission_handoff") or {}
+    b64_token = mission.get("handoff_b64", "")
+    target_prod = (mission.get("handoff") or {}).get("target_product", "citedesk")
+    figfoot_buttons = f"""
+        <div class="btn-row">
+          <a class="cta rust" href="app.html">Open Review Queue ({len(data["mml"])})</a>
+          <a class="cta ghost" href="evidence.html">Inspect Evidence ({len(data["papers"])})</a>
+          <a class="cta ghost" href="deck.html">Executive Deck</a>
+          <button class="cta ghost" id="copy-handoff" type="button" data-b64="{_esc(b64_token)}" title="Copy SHA-256 signed MissionSpecHandoff token for Agent OS ({_esc(target_prod)})">Copy MissionSpec (?handoff_b64=)</button>
+          <a class="cta ghost" href="mission-handoff.json">MissionSpec JSON</a>
+        </div>"""
+
     main = f"""
 <section class="sec" aria-labelledby="h1-model">
   <div class="wrap">
@@ -688,11 +702,7 @@ def render_index(data: dict) -> str:
       {svg}
       <div class="figfoot">
         <p class="cap">Click any layer or product tower in the scale model to inspect its underlying evidence, causal mechanics, or Meaning Review queue. The Meaning Review Gate is highlighted in rust: no draft ships as an approved claim without human sign-off.</p>
-        <div class="btn-row">
-          <a class="cta rust" href="app.html">Open Review Queue ({len(data["mml"])})</a>
-          <a class="cta ghost" href="evidence.html">Inspect Evidence ({len(data["papers"])})</a>
-          <a class="cta ghost" href="deck.html">Executive Deck</a>
-        </div>
+        {figfoot_buttons}
       </div>
     </div>
   </div>
@@ -708,7 +718,24 @@ def render_index(data: dict) -> str:
   </div>
 </section>
 """
-    return _chrome(data, "index.html", "Sheet 00 · Model", f"2.5D Sense-to-Silicon scale model for {data['platform_name']}.", main)
+    copy_script = """<script>
+(function(){
+  const btn = document.getElementById("copy-handoff");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    const tok = btn.getAttribute("data-b64") || "";
+    try {
+      await navigator.clipboard.writeText("?handoff_b64=" + tok);
+      const prev = btn.textContent;
+      btn.textContent = "Copied ?handoff_b64= ✓";
+      setTimeout(() => { btn.textContent = prev; }, 1800);
+    } catch {
+      window.location.href = "mission-handoff.json";
+    }
+  });
+})();
+</script>"""
+    return _chrome(data, "index.html", "Sheet 00 · Model", f"2.5D Sense-to-Silicon scale model for {data['platform_name']}.", main, extra_script=copy_script)
 
 
 def render_how(data: dict) -> str:
@@ -1211,8 +1238,73 @@ def render_404(data: dict) -> str:
     return _chrome(data, "404.html", "404 · Not Found", "Sheet not found.", main)
 
 
+def _canonical_sha256(payload: object) -> str:
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def build_signed_mission_handoff(target: Path, data: dict) -> dict:
+    """Build a SHA-256 signed mission-spec-handoff.v1 compatible with agent-os-platform MissionSpecHandoff."""
+    ledger_path = target / "papers" / "findings-ledger.json"
+    vision_path = target / "vision" / "NORTH-STAR-VISION.md"
+    if ledger_path.is_file():
+        src_rel = "papers/findings-ledger.json"
+        src_sha = hashlib.sha256(ledger_path.read_bytes()).hexdigest()
+    elif vision_path.is_file():
+        src_rel = "vision/NORTH-STAR-VISION.md"
+        src_sha = hashlib.sha256(vision_path.read_bytes()).hexdigest()
+    else:
+        src_rel = "signal-desk.json"
+        src_sha = _canonical_sha256({"repo": data["repo"]})
+
+    # Dominant fundamental limit from verified counts
+    valid_limits = {k for k, _ in LIMITS}
+    top_limit = "information"
+    best_count = -1
+    for k, c in sorted(data["limit_counts"].items()):
+        if k in valid_limits and c > best_count:
+            top_limit, best_count = k, c
+
+    # Map course platform to its primary Agent OS built-in product
+    repo_low = data["repo"].lower()
+    if "cs146s" in repo_low:
+        target_product = "forgeproof"
+    elif "cs329a" in repo_low or "rl-" in repo_low:
+        target_product = "scottystudio"
+    elif "game-theory" in repo_low:
+        target_product = "vaultops"
+    else:
+        target_product = "citedesk"
+
+    slug = re.sub(r"[^a-z0-9-]+", "-", data["platform_name"].lower()).strip("-") or "platform"
+    objective = (data["thesis"] or f"Verify {data['platform_name']} first-principles invariants.")[:240]
+    body = {
+        "schema_version": "mission-spec-handoff.v1",
+        "mission_id": f"mission-{slug}-s2s",
+        "source_repo": data["repo"],
+        "source_path": src_rel,
+        "source_sha256": src_sha,
+        "target_product": target_product,
+        "fundamental_limit": top_limit,
+        "objective": objective,
+        "max_budget_usd": 25.0,
+        "max_latency_ms": 5000,
+    }
+    signed = {**body, "payload_sha256": _canonical_sha256(body)}
+    raw = json.dumps(signed, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    handoff_b64 = base64.urlsafe_b64encode(raw).decode("ascii")
+    return {
+        "handoff": signed,
+        "handoff_b64": handoff_b64,
+        "review_status": "draft_awaiting_meaning_review",
+        "claims_allowed": False,
+    }
+
+
 def build_s2s_platform(target: Path, assets_dir: Path) -> dict:
     data = load_repo_data(target)
+    mission = build_signed_mission_handoff(target, data)
+    data["mission_handoff"] = mission
     out_dir = target / "site" / "s2s"
     fonts_out = out_dir / "fonts"
     kit_out = out_dir / "kit"
@@ -1232,6 +1324,7 @@ def build_s2s_platform(target: Path, assets_dir: Path) -> dict:
 
     (kit_out / "s2s-platform.css").write_text(S2S_PLATFORM_CSS, encoding="utf-8")
     (kit_out / "s2s-platform.js").write_text(S2S_PLATFORM_JS, encoding="utf-8")
+    (out_dir / "mission-handoff.json").write_text(json.dumps(mission, indent=2) + "\n", encoding="utf-8")
 
     pages = {
         "index.html": render_index(data),
@@ -1254,6 +1347,8 @@ def build_s2s_platform(target: Path, assets_dir: Path) -> dict:
         "labs": len(data["labs"]),
         "mml": len(data["mml"]),
         "products": len(data["products"]),
+        "mission_id": mission["handoff"]["mission_id"],
+        "target_product": mission["handoff"]["target_product"],
     }
 
 
