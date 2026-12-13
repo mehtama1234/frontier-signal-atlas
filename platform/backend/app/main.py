@@ -84,6 +84,15 @@ def _is_scoped_atlas_write(path: str, method: str) -> bool:
     )
 
 
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+}
+_REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9._:-]{1,128}$")
+
+
 @app.middleware("http")
 async def authenticate_api_mutations(request: Request, call_next):
     """Require a provisioned reviewer credential for API writes by default.
@@ -92,7 +101,8 @@ async def authenticate_api_mutations(request: Request, call_next):
     AgentOS cancellation validates its separate operator credential.
     """
     is_api = request.url.path.startswith("/api/v1/")
-    request_id = str(uuid4())
+    incoming_request_id = request.headers.get("x-request-id", "").strip()
+    request_id = incoming_request_id if _REQUEST_ID_RE.fullmatch(incoming_request_id) else str(uuid4())
     request.state.request_id = request_id
     actor = "anonymous"
     started = time.perf_counter()
@@ -152,6 +162,8 @@ async def authenticate_api_mutations(request: Request, call_next):
                                 )
     if response is None:
         response = await call_next(request)
+    for header_name, header_value in SECURITY_HEADERS.items():
+        response.headers[header_name] = header_value
     if is_api:
         response.headers["X-Request-ID"] = request_id
         authorization = getattr(request.state, "authorization", None)
@@ -171,6 +183,19 @@ async def authenticate_api_mutations(request: Request, call_next):
                 entry["authorization"] = authorization
             api_logger.info(json.dumps(entry, separators=(",", ":"), sort_keys=True))
     return response
+
+
+@app.get("/api/v1/ready")
+def ready():
+    try:
+        with Session() as db:
+            db.execute(select(1))
+    except Exception:
+        return JSONResponse(
+            status_code=503,
+            content={"status": "not_ready", "database": "error"},
+        )
+    return {"status": "ready", "database": "ok"}
 
 
 for module in (health, atlas, labs, agents, operations, local_kpis, fabric, decisions, outcomes, blind_review, reviewer, hardware_evidence, platform_feedback):
