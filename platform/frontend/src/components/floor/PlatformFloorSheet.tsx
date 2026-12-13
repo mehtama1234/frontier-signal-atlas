@@ -1,0 +1,249 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import {
+  CONSTELLATION,
+  LANDSCAPE,
+  PLATFORM_PLANES,
+  buildFloorStations,
+  type CountMode,
+  type FloorState,
+} from "./floorData";
+
+interface PlatformFloorSheetProps {
+  onExportSpecJson: () => void;
+}
+
+export function PlatformFloorSheet({ onExportSpecJson }: PlatformFloorSheetProps) {
+  const [countMode, setCountMode] = useState<CountMode>("data");
+  const [floorState, setFloorState] = useState<FloorState>("populated");
+  const [selectedStationId, setSelectedStationId] = useState<string>("gate");
+
+  const stations = useMemo(() => buildFloorStations(), []);
+  const activeStation = stations.find((s) => s.id === selectedStationId) || stations[5];
+
+  return (
+    <section className="s2s-sheet panel" data-testid="s2s-sheet-00">
+      <div className="s2s-sheet-head">
+        <div>
+          <div className="eyebrow" style={{ color: "var(--teal)" }}>
+            Sheet 00 · Platform Floor Model (Sense-to-Silicon Drawing Set)
+          </div>
+          <h1 style={{ margin: "6px 0 8px", fontFamily: "var(--font-display, Georgia, serif)" }}>
+            {CONSTELLATION.summary.total_packets} course briefs &amp; {LANDSCAPE.summary.total_subtopics} frontier subtopics flow to{" "}
+            <em>one human gate.</em>
+          </h1>
+          <p className="muted" style={{ margin: 0, maxWidth: "68ch" }}>
+            Breadth across 44 repositories, 4 platform planes, and 20 frontier topics; depth down to 5 hardware families, 145 Zero-GPU labs, interactive roofline physics, and SHA-256 disproof tests.
+          </p>
+        </div>
+        <div className="s2s-controls">
+          <div role="group" aria-label="Show counts as" className="s2s-seg">
+            <button
+              type="button"
+              data-testid="s2s-count-mode-repo"
+              aria-pressed={countMode === "data"}
+              className={countMode === "data" ? "active" : ""}
+              onClick={() => setCountMode("data")}
+            >
+              In the data
+            </button>
+            <button
+              type="button"
+              data-testid="s2s-count-mode-docs"
+              aria-pressed={countMode === "docs"}
+              className={countMode === "docs" ? "active" : ""}
+              onClick={() => setCountMode("docs")}
+            >
+              Docs say
+            </button>
+          </div>
+          <select
+            aria-label="Inspect platform state"
+            data-testid="s2s-state-select"
+            className="palette-input"
+            style={{ width: "auto", minWidth: "150px", padding: "6px 10px", fontSize: "12px" }}
+            value={floorState}
+            onChange={(e) => setFloorState(e.target.value as FloorState)}
+          >
+            <option value="populated">State: Populated</option>
+            <option value="blocked">State: Preflight Blocked</option>
+            <option value="rollback">State: Canary Rollback</option>
+            <option value="empty">State: Empty Queue</option>
+          </select>
+          <button type="button" className="btn-inline" data-testid="btn-export-drawing-set" onClick={onExportSpecJson}>
+            Export Spec JSON
+          </button>
+        </div>
+      </div>
+
+      {/* 4-Plane Platform Breadth Strip */}
+      <div
+        data-testid="s2s-four-planes"
+        style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "10px", marginBottom: "14px" }}
+      >
+        {PLATFORM_PLANES.map((plane) => (
+          <div key={plane.id} className="why-rung-card" style={{ cursor: "default" }}>
+            <div className="eyebrow" style={{ color: "var(--teal)" }}>{plane.repo}</div>
+            <div style={{ fontWeight: 700, fontSize: "14px", margin: "3px 0" }}>{plane.name}</div>
+            <div className="muted" style={{ fontSize: "12px", marginBottom: "6px" }}>{plane.role}</div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+              <span className="mono" style={{ fontSize: "10.5px", color: "var(--muted)" }}>{plane.metrics}</span>
+              {plane.external ? (
+                <a href={plane.href} target="_blank" rel="noopener noreferrer" className="journey-switch" style={{ fontSize: "11px" }}>
+                  Open ↗
+                </a>
+              ) : (
+                <Link href={plane.href} className="journey-switch" style={{ fontSize: "11px" }}>
+                  Open →
+                </Link>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop 2.5D Isometric Architectural Floor SVG */}
+      <div className="s2s-floor-desk" data-testid="s2s-floor-svg-wrap">
+        <svg
+          viewBox="0 0 1030 270"
+          role="img"
+          aria-label="2.5D architectural floor model of the Signal-Desk Studio and RooflineOS platform"
+          className="s2s-floor-svg"
+        >
+          <title>FSA-000 Platform Floor — 6 Active Stations and 1 Ghost External GPU Station</title>
+          <defs>
+            <marker id="s2s-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+            </marker>
+          </defs>
+
+          <line x1="20" y1="226" x2="1010" y2="226" className="s2s-grid-line" />
+          <line x1="20" y1="54" x2="1010" y2="54" className="s2s-grid-line" strokeDasharray="4 6" />
+
+          <path
+            d="M 654 205 C 654 246, 794 246, 794 205"
+            fill="none"
+            className="s2s-return-arc"
+            markerEnd="url(#s2s-arr)"
+          />
+          <text x="724" y="254" textAnchor="middle" className="s2s-sub-txt">
+            ?drift_b64= immutable draft proposal
+          </text>
+
+          {stations.map((st, idx) => {
+            const isSelected = st.id === activeStation.id;
+            const topPts = `${st.x + 14},${st.y - 24} ${st.x + 126},${st.y - 24} ${st.x + 112},${st.y} ${st.x},${st.y}`;
+            const rightPts = `${st.x + 112},${st.y} ${st.x + 126},${st.y - 24} ${st.x + 126},${st.y + 52} ${st.x + 112},${st.y + 76}`;
+            const cls = st.isGhost
+              ? "s2s-station ghost"
+              : st.isGate || (floorState === "blocked" && st.id === "roofline") || (floorState === "rollback" && st.id === "fleet")
+                ? "s2s-station gate"
+                : "s2s-station";
+            return (
+              <g
+                key={st.id}
+                className={`${cls} ${isSelected ? "selected" : ""}`}
+                tabIndex={0}
+                role="button"
+                aria-label={`Station ${st.num}: ${st.name}`}
+                data-testid={`s2s-station-${st.id}`}
+                onClick={() => setSelectedStationId(st.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedStationId(st.id);
+                  }
+                }}
+              >
+                <polygon points={topPts} className="s2s-face-top" />
+                <polygon points={rightPts} className="s2s-face-right" />
+                <rect x={st.x} y={st.y} width="112" height="76" rx="2" className="s2s-face-front" />
+                <text x={st.x + 10} y={st.y + 19} className="s2s-num-txt">
+                  {st.num}
+                </text>
+                <text x={st.x + 10} y={st.y + 39} className="s2s-name-txt">
+                  {st.short}
+                </text>
+                <text x={st.x + 10} y={st.y + 58} className="s2s-sub-txt">
+                  {floorState === "empty"
+                    ? "0 queued"
+                    : (countMode === "data" ? st.dataCount : st.docsCount).slice(0, 17)}
+                </text>
+                {idx < stations.length - 1 && (
+                  <line
+                    x1={st.x + 126}
+                    y1={st.y + 26}
+                    x2={st.x + 140}
+                    y2={st.y + 26}
+                    className="s2s-flow-arrow"
+                    markerEnd="url(#s2s-arr)"
+                  />
+                )}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      {/* Mobile DETAIL A 2:1 Cropped Callout List */}
+      <div className="s2s-floor-mobile" data-testid="s2s-floor-mobile">
+        <p className="eyebrow" style={{ color: "var(--teal)", margin: "0 0 8px" }}>
+          DETAIL A · 2:1 — Platform Stations &amp; Human Gate
+        </p>
+        <ol className="s2s-crop-key">
+          {stations.map((st) => (
+            <li key={st.id}>
+              <button
+                type="button"
+                className={`s2s-mobile-station ${st.id === activeStation.id ? "active" : ""} ${st.isGate ? "gate" : ""} ${st.isGhost ? "ghost" : ""}`}
+                onClick={() => setSelectedStationId(st.id)}
+              >
+                <span className="journey-num">{st.num}</span>
+                <span>
+                  <strong>{st.name}</strong> · {countMode === "data" ? st.dataCount : st.docsCount}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {/* Active Station Deep Inspector */}
+      <div className="s2s-station-detail" data-testid="s2s-station-detail">
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "10px" }}>
+          <div>
+            <div className="eyebrow" style={{ color: activeStation.isGate ? "#ef8a57" : "var(--teal)" }}>
+              Station {activeStation.num} · {activeStation.repo} · {countMode === "data" ? activeStation.dataCount : activeStation.docsCount}
+            </div>
+            <h2 style={{ margin: "4px 0 6px" }}>{activeStation.name}</h2>
+            <p style={{ margin: "0 0 6px", fontSize: "13.5px" }}>{activeStation.summary}</p>
+            <div className="muted" style={{ fontSize: "12px" }}>
+              Source file: <code>{activeStation.fileRef}</code>
+              {floorState === "blocked" && " · Simulation: Preflight Gate blocked on missing external OIDC/JWKS & GPU."}
+              {floorState === "rollback" && " · Simulation: Canary latency breached SLA; automatic rollback restored prior policy."}
+              {floorState === "empty" && " · Simulation: Queue empty — zero pending drafts."}
+            </div>
+          </div>
+          <div>
+            {activeStation.external ? (
+              <a href={activeStation.href} target="_blank" rel="noopener noreferrer" className="journey-switch">
+                Open {activeStation.short} ↗
+              </a>
+            ) : (
+              <Link href={activeStation.href} className="journey-switch">
+                Open {activeStation.short} →
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="s2s-title-block">
+        <span>FIG. 1 — Unified Signal-Desk Studio &amp; RooflineOS pipeline. Rust: Human Meaning Review Gate. Dashed: Ghost external GPU promotion.</span>
+        <span className="mono">FSA-000 PLATFORM FLOOR · DRAFT · REV B</span>
+      </div>
+    </section>
+  );
+}
