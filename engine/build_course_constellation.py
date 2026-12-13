@@ -102,6 +102,7 @@ def scan_workspace(workspace_root: Path) -> dict:
             "github_url": f"https://github.com/mehtama1234/{name}",
             "pages_url": f"https://mehtama1234.github.io/{name}/",
             "has_studio": (repo_dir / "site" / "studio.html").is_file(),
+            "has_s2s": (repo_dir / "site" / "s2s" / "index.html").is_file(),
             "has_sd_kit": (repo_dir / "site" / "sd-kit" / "site.css").is_file(),
             "drive_url": drive_url,
             "vision_title": vision_title,
@@ -271,6 +272,7 @@ def render_hub_html(data: dict) -> str:
             ${{c.papers_count ? `<span class="h-pill h-pill--pro">${{esc(c.papers_count)}} Pinned Papers</span>` : ''}}
             ${{c.products.length ? `<span class="h-pill h-pill--pro">${{esc(c.products.length)}} Products</span>` : ''}}
             ${{c.has_studio ? `<span class="h-pill h-pill--pro">5-Tab Studio ✓</span>` : ''}}
+            ${{c.has_s2s ? `<span class="h-pill h-pill--pro">S2S Drawing Set ✓</span>` : ''}}
           </div>
           <h3>${{esc(c.repo)}}</h3>
           ${{c.vision_title ? `<div style="font-size:0.9rem; color:var(--h-muted);">${{esc(c.vision_title)}}</div>` : ''}}
@@ -279,6 +281,7 @@ def render_hub_html(data: dict) -> str:
           <div class="h-links">
             <a href="${{esc(c.github_url)}}" target="_blank" rel="noopener">GitHub ↗</a>
             ${{c.has_studio ? `<a href="${{esc(c.pages_url)}}studio.html" target="_blank" rel="noopener">5-Tab Studio ↗</a>` : ''}}
+            ${{c.has_s2s ? `<a href="${{esc(c.pages_url)}}s2s/index.html" target="_blank" rel="noopener">S2S Drawing Set ↗</a>` : ''}}
             ${{c.drive_url ? `<a href="${{esc(c.drive_url)}}" target="_blank" rel="noopener">NotebookLM Drive ↗</a>` : ''}}
           </div>
         </article>

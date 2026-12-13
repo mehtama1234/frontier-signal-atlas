@@ -133,6 +133,7 @@ def load_course_bundle(target: Path) -> dict:
     platform_name, platform_sub = _extract_vision_title(target / "vision" / "NORTH-STAR-VISION.md", domain_id)
 
     has_sd_kit = (target / "site" / "sd-kit" / "site.css").is_file()
+    has_s2s = (target / "site" / "s2s" / "index.html").is_file()
     drive_state = _read_json(target / "data" / "state" / "gdrive_sync_state.json") or {}
     drive_fid = drive_state.get("subfolder_id") or drive_state.get("folder_id") or ""
     drive_url = drive_state.get("folder_url") or (
@@ -163,6 +164,7 @@ def load_course_bundle(target: Path) -> dict:
         "platform_sub": platform_sub,
         "sim_profile": sim_profile,
         "has_sd_kit": has_sd_kit,
+        "has_s2s": has_s2s,
         "drive_url": drive_url,
         "ledger": ledger,
         "labs": labs,
@@ -194,6 +196,7 @@ def render_studio_html(bundle: dict) -> str:
         if bundle["drive_url"]
         else ""
     )
+    s2s_link = '<a href="s2s/index.html">S2S Drawing Set</a>' if bundle.get("has_s2s") else ""
 
     return f"""<!doctype html>
 <html lang="en" data-theme="paper">
@@ -547,6 +550,7 @@ def render_studio_html(bundle: dict) -> str:
       <a href="index.html">← Course Home</a>
       <a href="learn.html">Workbench</a>
       <a href="sources.html">Sources</a>
+      {s2s_link}
       {drive_link}
     </div>
     <div class="st-topbar-right">
