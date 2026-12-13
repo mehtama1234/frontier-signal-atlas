@@ -1210,6 +1210,19 @@ window.FSA_TRENDS = [
 "lDisproof": 25
 },
 {
+"slug": "train-only-plugin-visual-experts-wam",
+"title": "Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)",
+"theme": "Physical AI, Control & World Models",
+"maturity": "emerging",
+"limit": "sample_support",
+"status": "draft_awaiting_meaning_review",
+"claims": false,
+"disproof": "If removing the train-only plug-in visual expert while keeping the same MoT backbone and 1,000 additional hours of unlabeled driving video still raises NAVSIM navhard EPDMS from 41.0 to 43.9, or if zero-shot nuScenes and closed-loop HUGSIM planning fail to hold up under visual corruptions without keeping an inference-time geometric checker like ReCoSplat active, then train-only visual supervision is not the active mechanism.",
+"file": "analysis/trends/train-only-plugin-visual-experts-wam.json",
+"lStatus": 11,
+"lDisproof": 25
+},
+{
 "slug": "verifier-filtered-synthetic-data-vs-collapse",
 "title": "Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse",
 "theme": "Data Flywheels, Synthetic Data, Continual Learning & Memory",

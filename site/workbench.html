@@ -18,7 +18,7 @@
 <p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 93</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / 94</strong> · Committed in repo ledger: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -499,6 +499,39 @@
       <p><strong>Strong:</strong> Combines closed-loop render-and-compare conditioning (rendering the accumulated explicit 3D scene at the estimated assembly pose and comparing it against each incoming frame to fix pose mismatch) with hybrid KV-cache compression (early-layer truncation plus chunk-level selective retention) so peak memory stays bounded while the explicit 3D scene carries long-horizon geometry.</p>
       <p><strong>Partial:</strong> Proposes truncating or pruning the KV cache to stay within GPU memory limits, but omits rendering the accumulated 3D scene back against the incoming frame to correct unposed camera pose drift.</p>
       <p><strong>Misconception:</strong> Assumes the only solution is to cap the capture length below 64 frames or fall back to slow offline global optimization after recording ends.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
+      <label>Self-grade:
+        <select class="wb-grade">
+          <option value="strong">Strong (+45d revisit)</option>
+          <option value="partial">Partial (+14d revisit)</option>
+          <option value="misconception">Misconception (+3d revisit)</option>
+        </select>
+      </label>
+      <label>Decision:
+        <select class="wb-decision">
+          <option value="accept">Accept (promote claims_allowed)</option>
+          <option value="revise">Revise</option>
+          <option value="reject">Reject</option>
+        </select>
+      </label>
+      <input type="text" class="wb-note" placeholder="Reviewer note (e.g. Verified source + limit)" style="min-width:240px;flex:1" />
+      <button type="button" class="btn primary wb-save">Save Review</button>
+    </div>
+    <pre class="wb-cli hidden"></pre>
+  </div>
+</article><article class="panel wb-card" data-pid="trend:train-only-plugin-visual-experts-wam" data-slug="train-only-plugin-visual-experts-wam">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · <code>trend:train-only-plugin-visual-experts-wam</code></p>
+  <h3><a href="trends/train-only-plugin-visual-experts-wam.html">Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <p><strong>Layer 1 puzzle:</strong> How can a driving planner learn sharper road sense from raw video without adding extra delay on the road?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A warehouse robot planner has limited teleoperated trajectory logs, thousands of hours of unlabeled floor video, and a strict onboard latency cap that blocks running a heavy depth or vision foundation model during control. Compare using a train-only plug-in visual expert against an inference-time render-and-compare 3D loop (like ReCoSplat), and state when each design is needed.</p>
+  <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
+  <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
+  <div class="wb-stage2 hidden">
+    <div class="lens">
+      <p><strong>Strong:</strong> Uses a train-only plug-in visual expert supervised by a frozen visual or depth teacher so the control backbone absorbs geometric and semantic priors from unlabeled video with zero added inference latency (matching DriveMoT), and reserves inference-time render-and-compare geometric checks (like ReCoSplat) for regimes where live pose or map drift cannot be solved by baked-in weights alone.</p>
+      <p><strong>Partial:</strong> Recommends distilling a frozen vision teacher into the planner to avoid test-time latency, but overlooks how unlabeled video scales sample support or when live inference-time geometric verification becomes necessary.</p>
+      <p><strong>Misconception:</strong> Assumes the robot must either run the frozen vision teacher inside the live control loop or abandon unlabeled video because it lacks human trajectory labels.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -1223,7 +1256,7 @@
   <div class="wb-stage2 hidden">
     <div class="lens">
       <p><strong>Strong:</strong> Explains that batch=1 decode is memory-bandwidth bound with spare compute to verify drafted tokens almost for free, whereas at concurrency 64 the GPU is already compute-bound so verifying rejected draft tokens wastes arithmetic and lowers speed.</p>
-      <p><strong>Partial:</strong> Notes that speculative decoding works better for small batches than large batches without tying it to memory-bound vs compute-bound roofline regimes.</p>
+      <p><strong>Partial:</strong> Notes that speculative decoding produces larger speedups for small batches than large batches without tying it to memory-bound vs compute-bound roofline regimes.</p>
       <p><strong>Misconception:</strong> Assumes EAGLE-3 acceptance rates dropped at high concurrency or blames a serving bug instead of compute saturation.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -2181,7 +2214,7 @@
     <div class="lens">
       <p><strong>Strong:</strong> Identifies out-of-distribution shockwave physics and conservation-law violations (boundary_constraint), and recommends using the neural surrogate for fast design-space screening inside its trained regime while reserving the certified CFD solver for boundary cases and final sign-off.</p>
       <p><strong>Partial:</strong> Warns that the model was not trained on supersonic data, but misses the hybrid screening-plus-certified-solver workflow.</p>
-      <p><strong>Misconception:</strong> Assumes higher accuracy on subsonic test logs guarantees safe extrapolation to supersonic shockwaves.</p>
+      <p><strong>Misconception:</strong> Assumes lower error on subsonic test logs guarantees safe extrapolation to supersonic shockwaves.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -3104,7 +3137,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 93</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 94</strong> · Committed in repo ledger: <strong>0</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

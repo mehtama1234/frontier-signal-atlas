@@ -39,7 +39,7 @@
 
 **Familiar situation**: A carpenter who builds spatial intuition over years of measuring and cutting wood, then adjusts a saw cut in milliseconds by feel without stopping to draft a new blueprint mid-stroke.
 
-**What the analogy does not preserve**: A human carpenter seamlessly switches between fast reflex and deliberate mental simulation, whereas current WAM architectures must explicitly choose or overlap separate action and future-prediction compute paths at inference time.
+**What the analogy does not preserve**: A human carpenter smoothly switches between fast reflex and deliberate mental simulation, whereas current WAM architectures must explicitly choose or overlap separate action and future-prediction compute paths at inference time.
 
 **Transfer puzzle**: A robotics team upgrades their grasping controller from a fast reactive policy to a joint video-and-action model. In offline benchmarks, accuracy rises sharply, yet on the real conveyor belt the gripper repeatedly misses moving packages because control latency jumped from 190 ms to 810 ms. Explain how to keep the physical understanding gained from future-prediction training without paying the live latency penalty.
 

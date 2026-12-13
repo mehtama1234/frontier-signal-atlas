@@ -45,7 +45,7 @@
 
 - **Strong**: Identifies out-of-distribution shockwave physics and conservation-law violations (boundary_constraint), and recommends using the neural surrogate for fast design-space screening inside its trained regime while reserving the certified CFD solver for boundary cases and final sign-off.
 - **Partial**: Warns that the model was not trained on supersonic data, but misses the hybrid screening-plus-certified-solver workflow.
-- **Misconception**: Assumes higher accuracy on subsonic test logs guarantees safe extrapolation to supersonic shockwaves.
+- **Misconception**: Assumes lower error on subsonic test logs guarantees safe extrapolation to supersonic shockwaves.
 
 ### Layer 3 — Precise Terms, Course Anchors & Scope Limits
 

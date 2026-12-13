@@ -171,6 +171,14 @@
           "fundamental_limit": "feedback_or_delay",
           "anchor_repo": "frontier-signal-atlas",
           "anchor_path": "sources/recosplat-arXiv-2603.09968.md"
+        },
+        {
+          "slug": "train-only-plugin-visual-experts-wam",
+          "title": "Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)",
+          "maturity": "emerging",
+          "fundamental_limit": "sample_support",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "sources/drivemot-arXiv-2612.12541.md"
         }
       ]
     },

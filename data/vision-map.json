@@ -526,7 +526,7 @@
       "kill_gates": "Kill 3D point hybridization if loop-closure mismatch drop is <3x or if rare-event diversity collapses to static log replay.",
       "counts": {
         "themes": 4,
-        "trends": 17,
+        "trends": 18,
         "papers": 3,
         "bets": 6,
         "proceed_bets": 5,
@@ -540,6 +540,7 @@
         "autoregressive-video-rollout-forcing",
         "spatial-4d-and-world-action-models",
         "online-render-and-compare-3d-kv-compression",
+        "train-only-plugin-visual-experts-wam",
         "autonomous-driving-neural-world-simulators",
         "scientific-multiscale-world-simulators",
         "digital-code-and-agentic-world-models",

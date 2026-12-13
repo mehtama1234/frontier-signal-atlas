@@ -1266,6 +1266,17 @@
       "source_sha256": "ea1d914d31c4a0cf96e242ea0e0399e2fa330815840c04f6d9fb3d43eac7fa8f",
       "summary": "Baseline mechanism pinned from ReCoSplat (arXiv:2603.09968, Cheng et al., 2026): causal online feed-forward 3DGS with render-and-compare conditioning and >90% hybrid KV-cache compression (feedback_or_delay).",
       "falsification_note": "If removing render-and-compare conditioning while keeping the same hybrid KV-cache compression causes no PSNR drop on DL3DV unposed-uncalibrated streams across 32 to 256 views, or if long-stream PSNR falls below the uncompressed KV-cache baseline beyond 600 views, then render-and-compare feedback is not what closes the pose-drift gap."
+    },
+    {
+      "signal_id": "sig:train-only-plugin-visual-experts-wam:001",
+      "trend_slug": "train-only-plugin-visual-experts-wam",
+      "date": "2026-12-13",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/sources/drivemot-arXiv-2612.12541.md",
+      "source_sha256": "d2d2b278c03c4cbeed21575e42f2ddc61412e1179249f043b6c7a53dfd4a46bb",
+      "summary": "Baseline mechanism pinned from DriveMoT (arXiv:2612.12541, Dec 2026): MoT driving WAM with train-only plug-in visual expert (DINOv3 or metric depth) omitted at inference for zero added planning latency; DriveMoT-DINO reaches 41.0 EPDMS (+7.6%) on NAVSIM navhard and 43.9 (+7.1%) with 1,000 additional hours of unlabeled driving video (sample_support).",
+      "falsification_note": "If removing the train-only plug-in visual expert while keeping the same MoT backbone and 1,000 additional hours of unlabeled driving video still raises NAVSIM navhard EPDMS from 41.0 to 43.9, or if zero-shot nuScenes and closed-loop HUGSIM planning fail to hold up under visual corruptions without keeping an inference-time geometric checker like ReCoSplat active, then train-only visual supervision is not the active mechanism."
     }
   ]
 }

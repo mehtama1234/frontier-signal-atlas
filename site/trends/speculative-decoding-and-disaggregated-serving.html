@@ -62,7 +62,7 @@
   <p><strong>Transfer puzzle:</strong> An API team enables EAGLE-3 speculative decoding on a busy 64-user endpoint and sees throughput drop 35%, while a single-user local RTX 5090 sees a 1.7x speedup. Explain the opposite outcomes.</p>
   <ul>
     <li><strong>Strong:</strong> Explains that batch=1 decode is memory-bandwidth bound with spare compute to verify drafted tokens almost for free, whereas at concurrency 64 the GPU is already compute-bound so verifying rejected draft tokens wastes arithmetic and lowers speed.</li>
-    <li><strong>Partial:</strong> Notes that speculative decoding works better for small batches than large batches without tying it to memory-bound vs compute-bound roofline regimes.</li>
+    <li><strong>Partial:</strong> Notes that speculative decoding produces larger speedups for small batches than large batches without tying it to memory-bound vs compute-bound roofline regimes.</li>
     <li><strong>Misconception:</strong> Assumes EAGLE-3 acceptance rates dropped at high concurrency or blames a serving bug instead of compute saturation.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>

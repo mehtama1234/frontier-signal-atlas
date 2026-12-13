@@ -18,8 +18,8 @@
 <p class="lede">Unifies core world-model mechanisms (UPenn CIS 6280, AA203, RL), industrial-lab &amp; production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore) into one living 3-lens radar.</p>
 <div class="stats">
   <div class="stat"><strong>3</strong><span>World-Model Themes</span></div>
-  <div class="stat"><strong>13</strong><span>End-to-End 3-Lens Trends</span></div>
-  <div class="stat"><strong>19</strong><span>Pinned Signals</span></div>
+  <div class="stat"><strong>14</strong><span>End-to-End 3-Lens Trends</span></div>
+  <div class="stat"><strong>20</strong><span>Pinned Signals</span></div>
   <div class="stat"><strong>6</strong><span>World-Model Bet Memos</span></div>
 </div></div></section>
   <main class="wrap"><div class="banner"><strong>Two-Repo Architecture:</strong> First-principles lecture derivations &amp; 35 syllabus resources live in <a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research</code></a>; this Radar tracks cross-ecosystem Academia · Industrial Lab · Industry signals and falsification tests.</div>
@@ -108,6 +108,17 @@
   <td>Combining render-and-compare conditioning with hybrid KV-cache compression (early-layer truncation plus chunk-level selective retention, cutting KV-cache size by &gt;90% for 100+ frame streams) sustains 45.1 FPS average across 256 views (41.1 FPS at the end of 256 views) and &lt;12 GiB average peak memory at 600 views on an RTX 6000 Ada at 224x224 (chunk size 8), reaching DL3DV unposed-uncalibrated PSNR of 22.097 / 21.774 / 21.284 / 20.220 dB at 32 / 64 / 128 / 256 views versus 21.705 / 21.302 / 20.784 / 19.819 dB for the KV-cache baseline while AnySplat exceeds 48 GB at 256 views.</td>
   <td>Robotics, AR/VR, and spatial-mapping teams deploying live 3D capture on single-GPU hardware face two hard walls simultaneously: unbounded attention-cache growth that blows past 48 GB memory budgets on long streams and open-loop pose drift that smears unposed reconstructions unless bounded-memory scene updates run above 40 FPS.</td>
   <td><strong>Feed-forward 3D reconstruction demos often rely on short view windows, offline global refinement, or full-history attention caches, whereas long unposed streams still show gradual quality decay (ReCoSplat moves from 22.097 dB at 32 views to 20.220 dB at 256 views at 224x224) and require explicit scene-render feedback plus aggressive cache pruning inside the live loop.</strong></td>
+</tr><tr>
+  <td>
+    <strong><a href="trends/train-only-plugin-visual-experts-wam.html">Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)</a></strong><br/>
+    <span class="chip limit">Sample Support</span>
+    <span class="chip maturity">emerging</span>
+    <span class="chip">1 signals</span>
+  </td>
+  <td>DriveMoT (arXiv:2612.12541, Dec 2026) pairs a Mixture-of-Transformers (MoT) driving World Action Model that jointly denoises future video latents and ego trajectories with a train-only plug-in visual expert supervised by a frozen teacher (DINOv3 features or metric depth), shaping future planning representations without the backbone ever reading the expert.</td>
+  <td>On NAVSIM navhard, DriveMoT-DINO reaches 41.0 EPDMS (+7.6% above the strongest compared driving WAM), and scaling to 1,000 additional hours of driving videos without human annotations or trajectory supervision raises navhard EPDMS by +7.1% to 43.9 while omitting the visual expert at inference for zero added planning latency; the work also evaluates zero-shot planning on nuScenes, closed-loop HUGSIM driving, and robustness under visual corruptions.</td>
+  <td>Autonomous driving teams face scarce labeled trajectory logs alongside strict onboard planning latency budgets, creating a sharp design split between train-only representation supervision (DriveMoT, which drops the visual expert at inference) and live inference-time geometric checks (such as ReCoSplat in online-render-and-compare-3d-kv-compression, which pays continuous closed-loop render-and-compare compute to correct unposed drift).</td>
+  <td><strong>Train-only visual experts absorb semantic and depth priors into weights at zero test-time cost and scale with unlabeled driving video, but unlike inference-time geometric loops such as ReCoSplat (online-render-and-compare-3d-kv-compression), dropping the expert at inference leaves no live external geometric verifier when closed-loop driving encounters severe distribution shift or novel visual corruptions.</strong></td>
 </tr></tbody>
     </table>
   </div>
