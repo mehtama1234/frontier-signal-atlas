@@ -2,71 +2,32 @@
 import Link from "next/link";
 import { useData, Overview, limits, colors, words } from "../../lib/api";
 import { StudioFloorPlan } from "../../components/boards/StudioFloorPlan";
-type FlywheelTelemetry = {
-  runs_count: number;
-  completed_runs: number;
-  halted_runs: number;
-  total_tokens_used: number;
-  total_tokens_saved: number;
-  total_fabric_ms_saved: number;
-  flywheel_alerts: {
-    run_id: string;
-    blueprint_id: string;
-    role: string;
-    gate_type: string;
-    reason: string;
-    decision_run_id?: string | null;
-  }[];
-  watchlist_audits: {
-    run_id: string;
-    watchlist_count: number;
-    watchlist_signal_ids: string[];
-    fabric_ms_saved: number;
-  }[];
-};
-type OperationsAttention = {
-  agent_jobs: { expired_leases: number; failed: number };
-  lab_worker: {
-    status: string;
-    queue: { recovery_items: unknown[] };
-  };
-  publication: {
-    proposals_without_delivery_report: number;
-    publisher_failures: number;
-    ci_pending: number;
-    ci_failures: number;
-    event_integrity_failures: number;
-    shared_review_ledger_proposals_without_tenant_delivery_report: number;
-    shared_review_ledger_publisher_failures: number;
-    shared_review_ledger_ci_pending: number;
-    shared_review_ledger_ci_failures: number;
-    shared_review_ledger_event_integrity_failures: number;
-  };
-};
+import { CrossPlaneHealthMatrix } from "../../components/overview/CrossPlaneHealthMatrix";
+import {
+  computeLimitBarWidth,
+  formatOverviewKpiLabel,
+  getOverviewKpiCount,
+  OVERVIEW_KPI_KEYS,
+  summarizeOperationsAttention,
+  type FlywheelTelemetry,
+  type OperationsAttention,
+} from "../../components/overview/overviewHelpers";
 export default function Home() {
   const { data: d, error, retry: retryOverview } = useData<Overview>("/atlas/overview");
   const { data: fw, error: flywheelError, retry: retryFlywheel } = useData<FlywheelTelemetry>("/departments/telemetry");
   const { data: ops, error: operationsError, retry: retryOperations } = useData<OperationsAttention>("/operations/summary?view=overview");
-  const publication = ops?.publication;
-  const missingReports = publication
-    ? publication.proposals_without_delivery_report + publication.shared_review_ledger_proposals_without_tenant_delivery_report
-    : 0;
-  const publisherFailures = publication
-    ? publication.publisher_failures + publication.shared_review_ledger_publisher_failures
-    : 0;
-  const ciPending = publication
-    ? publication.ci_pending + publication.shared_review_ledger_ci_pending
-    : 0;
-  const ciFailures = publication
-    ? publication.ci_failures + publication.shared_review_ledger_ci_failures
-    : 0;
-  const integrityFailures = publication
-    ? publication.event_integrity_failures + publication.shared_review_ledger_event_integrity_failures
-    : 0;
-  const agentNeedsReview = Boolean(ops && (ops.agent_jobs.expired_leases > 0 || ops.agent_jobs.failed > 0));
-  const labNeedsReview = Boolean(ops && (ops.lab_worker.status !== "healthy" || ops.lab_worker.queue.recovery_items.length > 0));
-  const publicationNeedsReview = missingReports + publisherFailures + ciFailures + integrityFailures > 0;
-  const attentionAreas = Number(agentNeedsReview) + Number(labNeedsReview) + Number(publicationNeedsReview);
+  const {
+    missingReports,
+    publisherFailures,
+    ciPending,
+    ciFailures,
+    integrityFailures,
+    agentNeedsReview,
+    labNeedsReview,
+    publicationNeedsReview,
+    attentionAreas,
+    statusMessage,
+  } = summarizeOperationsAttention(ops);
   return (
     <>
       <div className="eyebrow">Signal-Desk Studio</div>
@@ -147,11 +108,7 @@ export default function Home() {
         {!ops && !operationsError && <p className="muted" role="status">Loading tenant operations…</p>}
         {ops && <>
           <p className={`overview-operations-state ${attentionAreas ? "needs-attention" : "all-clear"}`} role="status" data-testid="overview-operations-status">
-            {attentionAreas
-              ? `${attentionAreas} of 3 areas need review in this tenant snapshot.`
-              : ciPending
-                ? `No recovery or failed publication checks. ${ciPending} CI ${ciPending === 1 ? "check is" : "checks are"} still in progress.`
-                : "No recovery items or failed publication checks in this tenant snapshot."}
+            {statusMessage}
           </p>
           <div className="attention-grid">
           <article className="attention-card">
@@ -180,18 +137,15 @@ export default function Home() {
           </div>
         </>}
       </section>
+      <CrossPlaneHealthMatrix />
       <div className="kpis">
-        {(
-          ["repos", "themes", "papers", "claims", "labs", "watchlist"] as const
-        ).map((k) => (
+        {OVERVIEW_KPI_KEYS.map((k) => (
           <div className="card" key={k}>
             <div className="muted">
-              {k === "repos" ? "Repositories" : k[0].toUpperCase() + k.slice(1)}
+              {formatOverviewKpiLabel(k)}
             </div>
             <div className="big">
-              {d?.[
-                (k + "_count") as keyof Omit<Overview, "limit_distribution">
-              ] ?? "—"}
+              {getOverviewKpiCount(d, k)}
             </div>
           </div>
         ))}
@@ -269,13 +223,10 @@ export default function Home() {
                 <i
                   style={{
                     background: colors[i],
-                    width:
-                      (100 * (d?.limit_distribution[l] || 0)) /
-                        Math.max(
-                          1,
-                          ...Object.values(d?.limit_distribution || {}),
-                        ) +
-                      "%",
+                    width: computeLimitBarWidth(
+                      d?.limit_distribution[l],
+                      d?.limit_distribution,
+                    ),
                   }}
                 />
               </div>

@@ -1,139 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Badge, BoundaryNote, OpeningBand, StatusTag } from "@mehtama1234/signal-desk-ui";
 import { StateBanner } from "@mehtama1234/signal-desk-ui/finance";
 import { ConceptIllustration } from "../../components/ConceptIllustration";
 import { WhyLadderDiagram } from "../../components/WhyLadderDiagram";
+import {
+  LIMIT_LABELS,
+  buildAnchorCourseHref,
+  countMatchingSubtopics,
+  filterLandscapeTopics,
+  flattenSubtopics,
+  formatLimitLabel,
+  formatPinnedSourceHead,
+  formatPinnedSourceLine,
+  resolveActiveSubtopic,
+  type LandscapeDataset,
+} from "../../components/landscape/landscapeHelpers";
 
-interface Subtopic {
-  slug: string;
-  topic_id: string;
-  topic_title: string;
-  title: string;
-  maturity: string;
-  fundamental_limit: string;
-  anchor_repo: string;
-  anchor_path: string;
-  source_sha256: string;
-  review_status: string;
-  claims_allowed: boolean;
-  research_problem: string;
-  plain_answer: string;
-  solution_approach: string;
-  mechanism: string;
-  why_matters: string;
-  simple_picture: string;
-  disproof_test: string;
-  answer_changing_condition: string;
-  three_lenses: {
-    academia_signal: string;
-    industrial_lab_signal: string;
-    industry_signal: string;
-    gap_diagnosis: string;
-  };
-  plain_language_audit: {
-    cliche_count: number;
-    circular_why_count: number;
-    avg_sentence_words: number;
-    has_sha256: boolean;
-    has_disproof_test: boolean;
-  };
+interface LandscapeClientPageProps {
+  data: LandscapeDataset;
 }
 
-interface Topic {
-  id: string;
-  title: string;
-  subtopic_count: number;
-  limits: string[];
-  subtopics: Subtopic[];
-}
-
-interface LandscapeData {
-  summary: {
-    total_topics: number;
-    total_subtopics: number;
-    limit_counts: Record<string, number>;
-    maturity_counts: Record<string, number>;
-  };
-  topics: Topic[];
-}
-
-const EMPTY_DATA: LandscapeData = {
-  summary: {
-    total_topics: 0,
-    total_subtopics: 0,
-    limit_counts: {},
-    maturity_counts: {},
-  },
-  topics: [],
-};
-
-const LIMIT_LABELS: Record<string, string> = {
-  information: "Information",
-  waiting_or_movement: "Waiting or Movement",
-  feedback_or_delay: "Feedback or Delay",
-  sample_support: "Sample Support",
-  boundary_constraint: "Boundary Constraint",
-  incentive_or_proxy_gap: "Incentive or Proxy Gap",
-};
-
-export default function LandscapeClientPage() {
-  const [data, setData] = useState<LandscapeData>(EMPTY_DATA);
-  const [loadingData, setLoadingData] = useState<boolean>(true);
+export default function LandscapeClientPage({ data }: LandscapeClientPageProps) {
   const [selectedTopic, setSelectedTopic] = useState<string>("all");
   const [selectedLimit, setSelectedLimit] = useState<string>("all");
   const [search, setSearch] = useState<string>("");
-  const allSubtopics = useMemo(() => data.topics.flatMap((t) => t.subtopics), [data]);
-  const [activeSlug, setActiveSlug] = useState<string>("");
+  const allSubtopics = useMemo(() => flattenSubtopics(data.topics), [data.topics]);
+  const [activeSlug, setActiveSlug] = useState<string>(allSubtopics[0]?.slug ?? "");
 
-  useEffect(() => {
-    let cancelled = false;
-    import("../../data/frontier-landscape.json")
-      .then((mod) => {
-        if (cancelled) return;
-        const loaded = (mod.default ?? mod) as unknown as LandscapeData;
-        setData(loaded);
-        setActiveSlug((prev) => prev || loaded.topics[0]?.subtopics[0]?.slug || "");
-        setLoadingData(false);
-      })
-      .catch(() => {
-        if (!cancelled) setLoadingData(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const filteredTopics = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return data.topics
-      .filter((t) => selectedTopic === "all" || t.id === selectedTopic)
-      .map((t) => ({
-        ...t,
-        subtopics: t.subtopics.filter((s) => {
-          if (selectedLimit !== "all" && s.fundamental_limit !== selectedLimit) return false;
-          if (!q) return true;
-          return (
-            s.title.toLowerCase().includes(q) ||
-            s.topic_title.toLowerCase().includes(q) ||
-            s.research_problem.toLowerCase().includes(q) ||
-            s.solution_approach.toLowerCase().includes(q) ||
-            s.mechanism.toLowerCase().includes(q)
-          );
-        }),
-      }))
-      .filter((t) => t.subtopics.length > 0);
-  }, [data, selectedTopic, selectedLimit, search]);
+  const filteredTopics = useMemo(
+    () =>
+      filterLandscapeTopics(data.topics, {
+        selectedTopic,
+        selectedLimit,
+        search,
+      }),
+    [data.topics, selectedTopic, selectedLimit, search],
+  );
 
   const matchingCount = useMemo(
-    () => filteredTopics.reduce((acc, t) => acc + t.subtopics.length, 0),
+    () => countMatchingSubtopics(filteredTopics),
     [filteredTopics],
   );
 
   const activeSubtopic = useMemo(
-    () => allSubtopics.find((s) => s.slug === activeSlug) || filteredTopics[0]?.subtopics[0] || allSubtopics[0] || null,
+    () => resolveActiveSubtopic(allSubtopics, filteredTopics, activeSlug),
     [allSubtopics, activeSlug, filteredTopics],
   );
 
@@ -142,17 +55,10 @@ export default function LandscapeClientPage() {
       <OpeningBand
         kicker="Frontier Taxonomy · Topics, Subtopics, Research Problems & Solution Approaches"
         title={
-          loadingData ? (
-            <>
-              Loading frontier topics &amp; subtopics —{" "}
-              <em>every problem mapped to its solution and physical limit</em>
-            </>
-          ) : (
-            <>
-              {data.summary.total_topics} frontier topics, {data.summary.total_subtopics} subtopics —{" "}
-              <em>every problem mapped to its solution and physical limit</em>
-            </>
-          )
+          <>
+            {data.summary.total_topics} frontier topics, {data.summary.total_subtopics} subtopics —{" "}
+            <em>every problem mapped to its solution and physical limit</em>
+          </>
         }
         dek="A plain-language, source-pinned map across AI systems, agents, world models, control, optimization, and alignment: what breaks, what changed, why it helps, and what test would disprove it."
       />
@@ -222,53 +128,47 @@ export default function LandscapeClientPage() {
       <div className="courses-split">
         <aside className="courses-list panel" aria-label="Topics and subtopics" data-testid="landscape-tree">
           <div style={{ fontWeight: 700, marginBottom: "8px", fontSize: "13px" }}>
-            {loadingData ? "Loading taxonomy…" : `${filteredTopics.length} Topics · ${matchingCount} Subtopics`}
+            {filteredTopics.length} Topics · {matchingCount} Subtopics
           </div>
           <div className="courses-list-scroll" style={{ maxHeight: "76vh" }}>
-            {loadingData ? (
-              <p className="muted" style={{ fontSize: "13px" }}>Loading frontier topics and subtopics…</p>
-            ) : (
-              filteredTopics.map((topic) => (
-                <div key={topic.id} style={{ marginBottom: "10px" }}>
-                  <div className="eyebrow" style={{ color: "var(--teal)", margin: "6px 2px 6px", fontWeight: 700 }}>
-                    {topic.title} ({topic.subtopics.length})
-                  </div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-                    {topic.subtopics.map((sub) => {
-                      const selected = activeSubtopic?.slug === sub.slug;
-                      return (
-                        <button
-                          key={sub.slug}
-                          type="button"
-                          data-testid={`landscape-subtopic-${sub.slug}`}
-                          className={`course-row ${selected ? "active" : ""}`}
-                          onClick={() => setActiveSlug(sub.slug)}
-                        >
-                          <div className="course-row-title">{sub.title}</div>
-                          <div className="course-row-meta">
-                            <span>{LIMIT_LABELS[sub.fundamental_limit] || sub.fundamental_limit}</span>
-                            <span>·</span>
-                            <span>{sub.maturity}</span>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
+            {filteredTopics.map((topic) => (
+              <div key={topic.id} style={{ marginBottom: "10px" }}>
+                <div className="eyebrow" style={{ color: "var(--teal)", margin: "6px 2px 6px", fontWeight: 700 }}>
+                  {topic.title} ({topic.subtopics.length})
                 </div>
-              ))
-            )}
+                <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+                  {topic.subtopics.map((sub) => {
+                    const selected = activeSubtopic?.slug === sub.slug;
+                    return (
+                      <button
+                        key={sub.slug}
+                        type="button"
+                        data-testid={`landscape-subtopic-${sub.slug}`}
+                        className={`course-row ${selected ? "active" : ""}`}
+                        onClick={() => setActiveSlug(sub.slug)}
+                      >
+                        <div className="course-row-title">{sub.title}</div>
+                        <div className="course-row-meta">
+                          <span>{formatLimitLabel(sub.fundamental_limit)}</span>
+                          <span>·</span>
+                          <span>{sub.maturity}</span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         </aside>
 
         <section className="courses-reader panel" data-testid="landscape-inspector" aria-label="Selected subtopic research problem and solution approach">
-          {loadingData ? (
-            <p className="muted">Loading frontier landscape data…</p>
-          ) : activeSubtopic ? (
+          {activeSubtopic ? (
             <>
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "10px", marginBottom: "12px" }}>
                 <div>
                   <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                    {activeSubtopic.topic_title} · {LIMIT_LABELS[activeSubtopic.fundamental_limit] || activeSubtopic.fundamental_limit}
+                    {activeSubtopic.topic_title} · {formatLimitLabel(activeSubtopic.fundamental_limit)}
                   </div>
                   <h2 style={{ margin: "4px 0 6px" }}>{activeSubtopic.title}</h2>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
@@ -283,7 +183,7 @@ export default function LandscapeClientPage() {
                 </div>
                 {activeSubtopic.anchor_repo && (
                   <Link
-                    href={`/studio?repo=${encodeURIComponent(activeSubtopic.anchor_repo)}`}
+                    href={buildAnchorCourseHref(activeSubtopic.anchor_repo)}
                     className="journey-switch"
                     data-testid="btn-open-anchor-course"
                   >
@@ -345,7 +245,7 @@ export default function LandscapeClientPage() {
               <div style={{ marginBottom: "16px" }}>
                 <h3 style={{ margin: "0 0 8px" }}>5-Rung Deep Why-Ladder &amp; Disproof Test</h3>
                 <WhyLadderDiagram
-                  fundamentalLimitLabel={LIMIT_LABELS[activeSubtopic.fundamental_limit] || activeSubtopic.fundamental_limit}
+                  fundamentalLimitLabel={formatLimitLabel(activeSubtopic.fundamental_limit)}
                   whatChanged={activeSubtopic.solution_approach}
                   whyItHelps={activeSubtopic.mechanism}
                   whyThatMatters={activeSubtopic.why_matters}
@@ -360,8 +260,8 @@ export default function LandscapeClientPage() {
                 tone={activeSubtopic.claims_allowed ? "calm" : "hold"}
                 label={activeSubtopic.review_status}
                 meaning={activeSubtopic.claims_allowed ? "claims_allowed: true" : "claims_allowed: false"}
-                head={`Pinned Source: ${activeSubtopic.anchor_repo}/${activeSubtopic.anchor_path}`}
-                line={`SHA-256: ${activeSubtopic.source_sha256 || "not recorded"} · Condition that changes the answer: ${activeSubtopic.answer_changing_condition || "see disproof test"}`}
+                head={formatPinnedSourceHead(activeSubtopic.anchor_repo, activeSubtopic.anchor_path)}
+                line={formatPinnedSourceLine(activeSubtopic.source_sha256, activeSubtopic.answer_changing_condition)}
               />
             </>
           ) : (
