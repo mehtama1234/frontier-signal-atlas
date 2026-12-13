@@ -255,6 +255,9 @@ def build_pages(F: dict, N: list[dict]) -> None:
     n, rv = F["n"], F["reviewed"]
     conflicts = [x for x in N if x["ev"] == "conflict" and x["src"].startswith("README")]
     n_readme = sum(2 if "·" in x["v"] or "×" in x["v"] else 1 for x in conflicts)
+    corrected = F["corrected"]
+    corrected_html = ("<div class=\"notice\" style=\"margin-top:28px;flex-direction:column;align-items:flex-start\"><p class=\"eyebrow\">Corrected in the docs · now match the data</p><ul class=\"focus-list\" style=\"margin:0;list-style:none;padding:0\">"
+                      + "".join(f'<li>{esc(x["what"])}: <strong>{esc(x["v"])}</strong> <span class="mono">{esc(x["src"])}</span></li>' for x in corrected) + "</ul></div>") if corrected else ""
     promo_ghost = not F["promotion"]
     rec = f"{rel(F['rl_p'])}:{F['rec'][0]}-{F['rec'][1]}" if F["rec"][0] and F["rec"][1] else rel(F["rl_p"])
     L = F["led_p"]
@@ -367,13 +370,16 @@ def build_pages(F: dict, N: list[dict]) -> None:
 </figure>"""
         ev_h1 = "Every number, with its file and line. <em>An accept promotes nothing.</em>"
     else:
-        focus, ev_h1 = "", f"Every number, with its file and line. <em>{n_readme} README counts disagree with the data.</em>"
+        focus = ""
+        ev_h1 = (f"Every number, with its file and line. <em>{n_readme} README counts disagree with the data.</em>" if n_readme
+                 else "Every number, with its file and line. <em>The README matches the data.</em>")
     page("evidence.html", "Evidence register", "Every number on these pages with the repo file and line it comes from.", "evidence", f"""<section class="sec" style="padding-top:32px">
 <div class="wrap">
 <p class="eyebrow">Sheet 03 · evidence register</p>
 <h1 style="margin-top:8px;max-width:24ch;font-size:clamp(30px,3.4vw,48px)">{ev_h1}</h1>
 <p class="lead">Each row names where the number lives. Sourced means the line holds it. Worked out means it was counted from the files named. Conflict means two repo texts disagree.</p>
 {focus}
+{corrected_html}
 <div class="ev-grid" style="margin-top:28px">
 <div>
 <div class="tbl-wrap"><table class="stack"><caption class="sr-only">Numbers used on these pages and their sources</caption><thead><tr><th scope="col">ID</th><th scope="col">Number</th><th scope="col">What it counts</th><th scope="col">Source</th><th scope="col">How we know</th></tr></thead><tbody id="cbody"></tbody></table></div>
@@ -419,9 +425,9 @@ def build_pages(F: dict, N: list[dict]) -> None:
              lines=["Scripts check the format.", "A person checks the meaning.", "Route: harvest · draft · format · review · watch · bet."],
              cap="FIG. D2 — Six stations, one route, then a ghost. Rust: step 4, meaning review.", dwg="FSA-DK-02"),
         dict(t="Evidence", c="ltS", art="pairs",
-             text=f'<h2>The README and the data <em>disagree on {n_readme} counts.</em></h2><p class="row52" style="margin:0;color:#54493f">{pair_txt}</p>',
-             lines=[f"The README and the data disagree on {n_readme} counts."] + [f"{lab}: README {a}, data {b}." for lab, (a, b) in zip(("Packets", "Trend briefs", "Signals"), pairs)],
-             cap="FIG. D3 — Pairs of blocks, README (dotted) beside data (solid), each pair to its own scale. Rust: trend briefs. Sources: README.md and the data files (evidence register).", dwg="FSA-DK-03"),
+             text=(f'<h2>The README and the data <em>disagree on {n_readme} counts.</em></h2>' if n_readme else f'<h2>The README now matches the data. <em>{len(F["no_page"])} drafts have no page.</em></h2>') + f'<p class="row52" style="margin:0;color:#54493f">{pair_txt}</p>',
+             lines=([f"The README and the data disagree on {n_readme} counts."] if n_readme else ["The README now matches the data.", f"{len(F['no_page'])} trend drafts have no taxonomy subtheme, so no trend page (N-26)."]) + [f"{lab}: README {a}, data {b}." for lab, (a, b) in zip(("Packets", "Trend briefs", "Signals"), pairs)],
+             cap=("FIG. D3 — Pairs of blocks, README (dotted) beside data (solid), each pair to its own scale." if n_readme else "FIG. D3 — Pairs of blocks, README (dotted) beside data (solid): each pair now matches.") + " Rust: trend briefs. Sources: README.md and the data files (evidence register).", dwg="FSA-DK-03"),
         dict(t="What is not built", c="ltS", art="gap",
              text=f'<h2>An accept <em>promotes nothing.</em></h2><p class="row52" style="margin:0;color:#54493f">Policy at {ref(L, chr(34) + "promotion_rule" + chr(34))} · no code</p>' if promo_ghost else "<h2>An accept <em>promotes the draft.</em></h2>",
              lines=(["An accept promotes nothing.", f"The policy is written down: {ref(L, chr(34) + 'promotion_rule' + chr(34))}.", f"No script sets claims_allowed to true ({rec} only appends)."] if promo_ghost else ["An accept promotes the draft.", f"Code: {F['promotion']}."]),
@@ -532,6 +538,9 @@ def build() -> int:
                   [rm["themes"][0][1] if rm["themes"][0] else 0, F["n"], True],
                   [rm["sigs"][0][0] if rm["sigs"][0] else 0, F["signals"], False]]
     N = numbers(F)
+    doc_rows = {"N-06", "N-07", "N-09", "N-11", "N-14"}
+    F["corrected"] = [x for x in N if x["id"] in doc_rows and x["ev"] == "sourced"]
+    N = [x for x in N if x not in F["corrected"]]
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)

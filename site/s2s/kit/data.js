@@ -42,22 +42,6 @@ window.FSA = {
    "note": ""
   },
   {
-   "id": "N-06",
-   "v": "361 · 11",
-   "what": "Packets and repositories the README states",
-   "ev": "conflict",
-   "src": "README.md:7",
-   "note": "The graph file says 709 packets across 31 repos (N-04, N-05)."
-  },
-  {
-   "id": "N-07",
-   "v": "10",
-   "what": "Course repositories AGENTS.md names",
-   "ev": "conflict",
-   "src": "AGENTS.md:26",
-   "note": "The graph file says 31 (N-05)."
-  },
-  {
    "id": "N-08",
    "v": "20",
    "what": "Themes in the taxonomy",
@@ -66,28 +50,12 @@ window.FSA = {
    "note": "The themes array holds 20 entries."
   },
   {
-   "id": "N-09",
-   "v": "8 × 27",
-   "what": "Themes × trend briefs the README states",
-   "ev": "conflict",
-   "src": "README.md:8",
-   "note": "The repo holds 20 themes (N-08) and 95 trend drafts (N-01)."
-  },
-  {
    "id": "N-10",
    "v": "114",
    "what": "Evidence signals logged",
    "ev": "worked out",
    "src": "data/signal-ledger.json:4",
    "note": "The signals array holds 114 entries."
-  },
-  {
-   "id": "N-11",
-   "v": "31",
-   "what": "Signals the README states",
-   "ev": "conflict",
-   "src": "README.md:11",
-   "note": "The ledger holds 114 (N-10)."
   },
   {
    "id": "N-12",
@@ -104,14 +72,6 @@ window.FSA = {
    "ev": "worked out",
    "src": "analysis/bets/*.json",
    "note": "23 files counted."
-  },
-  {
-   "id": "N-14",
-   "v": "8",
-   "what": "Bet memos the README states",
-   "ev": "conflict",
-   "src": "README.md:13",
-   "note": "The folder holds 23 (N-13)."
   },
   {
    "id": "N-15",
@@ -215,14 +175,14 @@ window.FSA = {
    "tag": "01",
    "name": "Course packets",
    "repo": "709",
-   "readme": "361",
+   "readme": "709",
    "href": "evidence.html?n=N-04"
   },
   {
    "tag": "02",
    "name": "Trend drafts",
    "repo": "95",
-   "readme": "27",
+   "readme": "95",
    "href": "app.html"
   },
   {
@@ -244,14 +204,14 @@ window.FSA = {
    "tag": "05",
    "name": "Evidence signals",
    "repo": "114",
-   "readme": "31",
+   "readme": "114",
    "href": "evidence.html?n=N-10"
   },
   {
    "tag": "06",
    "name": "Bet memos",
    "repo": "23",
-   "readme": "8",
+   "readme": "23",
    "href": "evidence.html?n=N-13"
   }
  ],
@@ -311,17 +271,17 @@ window.FSA = {
  },
  "pairs": [
   [
-   361,
+   709,
    709,
    false
   ],
   [
-   27,
+   95,
    95,
    true
   ],
   [
-   31,
+   114,
    114,
    false
   ]
