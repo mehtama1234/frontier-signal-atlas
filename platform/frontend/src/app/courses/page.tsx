@@ -269,6 +269,9 @@ export default function CourseLibraryPage() {
           Keys: <code>1/2/3/4</code> switch layers · <code>Space</code> reveals transfer rubric · <code>J/K</code> next/prev pillar.
         </p>
         <div style={{ marginTop: "0.65rem", display: "flex", flexWrap: "wrap", gap: "0.5rem", fontSize: "0.78rem" }}>
+          <Link href="/landscape" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
+            SOTA Frontier Landscape (20 Topics · 95 Subtopics) ↗
+          </Link>
           <Link href="/studio" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
             Fleet Studio (/studio) ↗
           </Link>
