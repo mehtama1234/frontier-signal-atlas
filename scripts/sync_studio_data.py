@@ -63,9 +63,69 @@ def main() -> int:
         json.dumps(academy, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
+
+    # 4. SOTA Landscape Taxonomy (20 Topics -> 92 Subtopics -> Research Problems, 3-Lens Solution Approaches, Open Gaps & Disproof Tests)
+    tax_path = ROOT / "data" / "taxonomy.json"
+    trends_dir = ROOT / "analysis" / "trends"
+    sota_themes = []
+    total_subtopics = 0
+    if tax_path.exists():
+        tax = json.loads(tax_path.read_text(encoding="utf-8"))
+        for th in tax.get("themes", []):
+            subs = []
+            for sub in th.get("subthemes", []):
+                tpath = trends_dir / f"{sub['slug']}.json"
+                if not tpath.exists():
+                    continue
+                t = json.loads(tpath.read_text(encoding="utf-8"))
+                tl = t.get("three_lenses", {})
+                wl = t.get("why_ladder", {})
+                l1 = t.get("mml", {}).get("layer_1", {})
+                subs.append(
+                    {
+                        "slug": t["slug"],
+                        "title": t["title"],
+                        "maturity": t.get("maturity", "emerging"),
+                        "fundamental_limit": wl.get("fundamental_limit", "information"),
+                        "research_problem": l1.get("question_and_purpose", ""),
+                        "plain_answer": l1.get("layer_1_plain_answer", ""),
+                        "what_changed": wl.get("what_changed", ""),
+                        "solution_academia": tl.get("academia_signal", ""),
+                        "solution_lab": tl.get("industrial_lab_signal", ""),
+                        "solution_industry": tl.get("industry_signal", ""),
+                        "open_gap": tl.get("gap_diagnosis", ""),
+                        "disproof_test": wl.get("disproof_test", ""),
+                        "source_repo": t.get("source_repo", ""),
+                        "source_sha256": str(t.get("source_sha256", ""))[:12],
+                    }
+                )
+                total_subtopics += 1
+            sota_themes.append(
+                {
+                    "id": th["id"],
+                    "title": th["title"],
+                    "plain_question": th.get("plain_question", ""),
+                    "subtopics": subs,
+                }
+            )
+    (FRONTEND_DATA / "sota-taxonomy.json").write_text(
+        json.dumps(
+            {
+                "theme_count": len(sota_themes),
+                "subtopic_count": total_subtopics,
+                "themes": sota_themes,
+            },
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
     print(
-        f"sync_studio_data: synced vision-map.json, bet-results.json, and course-academy.json "
-        f"({academy['repo_count']} repos, {academy['total_packets']} packets, {len(podcasts)} podcast kits) -> {FRONTEND_DATA}"
+        f"sync_studio_data: synced vision-map.json, bet-results.json, course-academy.json "
+        f"({academy['repo_count']} repos, {academy['total_packets']} packets), and sota-taxonomy.json "
+        f"({len(sota_themes)} topics, {total_subtopics} subtopics) -> {FRONTEND_DATA}"
     )
     return 0
 

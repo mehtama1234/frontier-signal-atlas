@@ -19,6 +19,7 @@ import betResultsData from "../../data/bet-results.json";
 import academyData from "../../data/course-academy.json";
 import constellationVisionary from "../../data/course-constellation-visionary.json";
 import ConceptIllustration from "../../components/ConceptIllustration";
+import SotaLandscapeMap from "../../components/SotaLandscapeMap";
 
 interface CourseVisionaryItem {
   repo: string;
@@ -148,7 +149,7 @@ function BetMiniBarChart({ bars }: { bars: BetBar[] }) {
 }
 
 export default function VisionaryNorthStarPage() {
-  const [viewTab, setViewTab] = useState<"platform" | "course-products">("platform");
+  const [viewTab, setViewTab] = useState<"platform" | "sota-landscape" | "course-products">("platform");
   const [selectedId, setSelectedId] = useState<string>(NORTH_STARS[0]?.id ?? "atlas-os");
   const [courseFilter, setCourseFilter] = useState<string>("");
   const active = useMemo(
@@ -170,18 +171,18 @@ export default function VisionaryNorthStarPage() {
     <div className="sd-page-stack" data-testid="vision-page">
       <header className="sd-hero-card">
         <div className="eyebrow">
-          UNIFIED PLATFORM VISIONARY · {NORTH_STARS.length} PLATFORM OSES · {COURSE_NORTH_STARS.length} COURSE PRODUCT NORTH STARS
+          UNIFIED PLATFORM VISIONARY · 20 TOPICS · 92 SUBTOPICS · {NORTH_STARS.length} PLATFORM OSES
         </div>
-        <h1 className="sd-h1">Product North-Star Command Center</h1>
+        <h1 className="sd-h1">Product North-Star &amp; SOTA Landscape Command Center</h1>
         <p className="sd-lede">
-          Every course writeup, 5-Rung Why-Ladder, and Zero-GPU benchmark rolled up into {NORTH_STARS.length} composable
-          Platform OS architectures and {COURSE_NORTH_STARS.length} domain Product North Stars—plain language first,
-          backed by hard physical and information limits.
+          Every topic, subtopic, open research problem, 3-lens solution approach, and Zero-GPU benchmark laid out in
+          plain language and rolled up into {NORTH_STARS.length} composable Platform OS architectures and{" "}
+          {COURSE_NORTH_STARS.length} domain Product North Stars.
         </p>
         <div className="sd-kpi-row">
           <div className="sd-kpi">
-            <strong>{NORTH_STARS.length} + {COURSE_NORTH_STARS.length}</strong>
-            <span>Platform &amp; Course North Stars</span>
+            <strong>20 / 92</strong>
+            <span>Topics &amp; SOTA Subtopics</span>
           </div>
           <div className="sd-kpi">
             <strong>
@@ -216,6 +217,16 @@ export default function VisionaryNorthStarPage() {
         <button
           type="button"
           role="tab"
+          aria-selected={viewTab === "sota-landscape"}
+          className={`sd-pill ${viewTab === "sota-landscape" ? "active" : ""}`}
+          onClick={() => setViewTab("sota-landscape")}
+          data-testid="vision-tab-sota"
+        >
+          <Layers3 size={14} /> SOTA Landscape: 20 Topics · 92 Subtopics
+        </button>
+        <button
+          type="button"
+          role="tab"
           aria-selected={viewTab === "course-products"}
           className={`sd-pill ${viewTab === "course-products" ? "active" : ""}`}
           onClick={() => setViewTab("course-products")}
@@ -225,7 +236,9 @@ export default function VisionaryNorthStarPage() {
         </button>
       </div>
 
-      {viewTab === "course-products" ? (
+      {viewTab === "sota-landscape" ? (
+        <SotaLandscapeMap />
+      ) : viewTab === "course-products" ? (
         <section className="sd-card" data-testid="vision-course-products-panel">
           <div className="sd-card-head">
             <div>
