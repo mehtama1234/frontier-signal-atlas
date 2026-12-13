@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import knowledgeData from "../../data/studio-knowledge.json";
 import paperData from "../../data/paper-findings.json";
+import landscapeData from "../../data/frontier-landscape.json";
 import sotaData from "../../data/sota-landscape.json";
 
 describe("Signal-Desk Studio Knowledge Bundle & Paper Registry", () => {
@@ -50,6 +51,22 @@ describe("Signal-Desk Studio Knowledge Bundle & Paper Registry", () => {
       for (const p of c.packets) {
         expect(p.layer_1.plain_answer).not.toMatch(banned);
         expect(p.layer_3.why_it_helps).not.toMatch(banned);
+      }
+    }
+  });
+
+  it("maps all 20 SOTA frontier topics and 95 subtopics with populated research problems, solution approaches, and zero clichés", () => {
+    expect(landscapeData.summary.total_topics).toBeGreaterThanOrEqual(20);
+    expect(landscapeData.summary.total_subtopics).toBeGreaterThanOrEqual(95);
+    for (const topic of landscapeData.topics) {
+      for (const sub of topic.subtopics) {
+        expect(sub.research_problem.length).toBeGreaterThan(15);
+        expect(sub.plain_answer.length).toBeGreaterThan(15);
+        expect(sub.solution_approach.length).toBeGreaterThan(15);
+        expect(sub.plain_language_audit.cliche_count).toBe(0);
+        expect(sub.plain_language_audit.circular_why_count).toBe(0);
+        expect(sub.plain_language_audit.has_sha256).toBe(true);
+        expect(sub.plain_language_audit.has_disproof_test).toBe(true);
       }
     }
   });

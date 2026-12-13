@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "platform" / "frontend"
-ROUTES = ["/courses", "/playground", "/constellation", "/papers"]
+ROUTES = ["/courses", "/landscape", "/playground", "/constellation", "/papers"]
 
 
 def pick_free_port() -> int:

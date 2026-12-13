@@ -87,6 +87,7 @@ def main() -> int:
             tr = trends_by_slug.get(slug, {})
             wl = tr.get("why_ladder") if isinstance(tr.get("why_ladder"), dict) else {}
             mml = tr.get("mml") if isinstance(tr.get("mml"), dict) else {}
+            l1 = mml.get("layer_1") if isinstance(mml.get("layer_1"), dict) else mml
             lenses = tr.get("three_lenses") if isinstance(tr.get("three_lenses"), dict) else {}
 
             title = str(tr.get("title") or sub_meta.get("title") or slug.replace("-", " ").title())
@@ -96,8 +97,9 @@ def main() -> int:
             anchor_path = str(tr.get("source_path") or sub_meta.get("anchor_path") or "")
             sha256 = str(tr.get("source_sha256") or "")
 
-            research_problem = str(mml.get("question_and_purpose") or "").strip()
-            plain_answer = str(mml.get("layer_1_plain_answer") or "").strip()
+            research_problem = str(l1.get("question_and_purpose") or tr.get("question_and_purpose") or "").strip()
+            plain_answer = str(l1.get("layer_1_plain_answer") or tr.get("layer_1_plain_answer") or "").strip()
+            answer_changing = str(l1.get("answer_changing_condition") or tr.get("answer_changing_condition") or "").strip()
             solution_approach = str(wl.get("what_changed") or "").strip()
             mechanism = str(wl.get("why_it_helps") or "").strip()
             why_matters = str(wl.get("why_that_matters") or "").strip()
@@ -123,7 +125,7 @@ def main() -> int:
                 "why_matters": why_matters,
                 "simple_picture": simple_picture,
                 "disproof_test": disproof_test,
-                "answer_changing_condition": str(mml.get("answer_changing_condition") or ""),
+                "answer_changing_condition": answer_changing,
                 "three_lenses": {
                     "academia_signal": str(lenses.get("academia_signal") or ""),
                     "industrial_lab_signal": str(lenses.get("industrial_lab_signal") or ""),
