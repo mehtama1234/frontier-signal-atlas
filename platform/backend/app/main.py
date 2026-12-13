@@ -173,9 +173,6 @@ async def authenticate_api_mutations(request: Request, call_next):
         route_path = getattr(route, "path", request.url.path)
         record_request(request.method, route_path, response.status_code, duration_ms)
         response.headers["X-Request-ID"] = request_id
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Cache-Control"] = "no-store"
         authorization = getattr(request.state, "authorization", None)
         if request.method in {"POST", "PUT", "PATCH", "DELETE"} or response.status_code >= 500 or authorization:

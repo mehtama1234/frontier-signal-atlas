@@ -10,7 +10,7 @@ def test_liveness_readiness_and_security_headers():
         assert live.json() == {"status": "live"}
         assert live.headers.get("x-content-type-options") == "nosniff"
         assert live.headers.get("x-frame-options") == "DENY"
-        assert live.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
+        assert live.headers.get("referrer-policy") == "no-referrer"
         assert live.headers.get("cache-control") == "no-store"
 
         ready = client.get("/api/v1/health/ready")
