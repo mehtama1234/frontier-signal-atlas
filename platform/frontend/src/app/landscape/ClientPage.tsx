@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Badge, BoundaryNote, OpeningBand, StatusTag } from "@mehtama1234/signal-desk-ui";
 import { StateBanner } from "@mehtama1234/signal-desk-ui/finance";
-import landscapeData from "../../data/frontier-landscape.json";
 import { ConceptIllustration } from "../../components/ConceptIllustration";
 import { WhyLadderDiagram } from "../../components/WhyLadderDiagram";
 
@@ -51,7 +50,7 @@ interface Topic {
   subtopics: Subtopic[];
 }
 
-const DATA = landscapeData as {
+interface LandscapeData {
   summary: {
     total_topics: number;
     total_subtopics: number;
@@ -59,6 +58,16 @@ const DATA = landscapeData as {
     maturity_counts: Record<string, number>;
   };
   topics: Topic[];
+}
+
+const EMPTY_DATA: LandscapeData = {
+  summary: {
+    total_topics: 0,
+    total_subtopics: 0,
+    limit_counts: {},
+    maturity_counts: {},
+  },
+  topics: [],
 };
 
 const LIMIT_LABELS: Record<string, string> = {
@@ -71,15 +80,35 @@ const LIMIT_LABELS: Record<string, string> = {
 };
 
 export default function LandscapeClientPage() {
+  const [data, setData] = useState<LandscapeData>(EMPTY_DATA);
+  const [loadingData, setLoadingData] = useState<boolean>(true);
   const [selectedTopic, setSelectedTopic] = useState<string>("all");
   const [selectedLimit, setSelectedLimit] = useState<string>("all");
   const [search, setSearch] = useState<string>("");
-  const allSubtopics = useMemo(() => DATA.topics.flatMap((t) => t.subtopics), []);
-  const [activeSlug, setActiveSlug] = useState<string>(allSubtopics[0]?.slug ?? "");
+  const allSubtopics = useMemo(() => data.topics.flatMap((t) => t.subtopics), [data]);
+  const [activeSlug, setActiveSlug] = useState<string>("");
+
+  useEffect(() => {
+    let cancelled = false;
+    import("../../data/frontier-landscape.json")
+      .then((mod) => {
+        if (cancelled) return;
+        const loaded = (mod.default ?? mod) as unknown as LandscapeData;
+        setData(loaded);
+        setActiveSlug((prev) => prev || loaded.topics[0]?.subtopics[0]?.slug || "");
+        setLoadingData(false);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadingData(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const filteredTopics = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return DATA.topics
+    return data.topics
       .filter((t) => selectedTopic === "all" || t.id === selectedTopic)
       .map((t) => ({
         ...t,
@@ -96,7 +125,7 @@ export default function LandscapeClientPage() {
         }),
       }))
       .filter((t) => t.subtopics.length > 0);
-  }, [selectedTopic, selectedLimit, search]);
+  }, [data, selectedTopic, selectedLimit, search]);
 
   const matchingCount = useMemo(
     () => filteredTopics.reduce((acc, t) => acc + t.subtopics.length, 0),
@@ -113,10 +142,17 @@ export default function LandscapeClientPage() {
       <OpeningBand
         kicker="Frontier Taxonomy · Topics, Subtopics, Research Problems & Solution Approaches"
         title={
-          <>
-            {DATA.summary.total_topics} frontier topics, {DATA.summary.total_subtopics} subtopics —{" "}
-            <em>every problem mapped to its solution and physical limit</em>
-          </>
+          loadingData ? (
+            <>
+              Loading frontier topics &amp; subtopics —{" "}
+              <em>every problem mapped to its solution and physical limit</em>
+            </>
+          ) : (
+            <>
+              {data.summary.total_topics} frontier topics, {data.summary.total_subtopics} subtopics —{" "}
+              <em>every problem mapped to its solution and physical limit</em>
+            </>
+          )
         }
         dek="A plain-language, source-pinned map across AI systems, agents, world models, control, optimization, and alignment: what breaks, what changed, why it helps, and what test would disprove it."
       />
@@ -136,7 +172,7 @@ export default function LandscapeClientPage() {
             data-testid="landscape-limit-all"
             onClick={() => setSelectedLimit("all")}
           >
-            All Limits ({DATA.summary.total_subtopics})
+            All Limits ({data.summary.total_subtopics})
           </button>
           {Object.entries(LIMIT_LABELS).map(([key, label]) => (
             <button
@@ -146,7 +182,7 @@ export default function LandscapeClientPage() {
               data-testid={`landscape-limit-${key}`}
               onClick={() => setSelectedLimit(key)}
             >
-              {label} ({DATA.summary.limit_counts[key] ?? 0})
+              {label} ({data.summary.limit_counts[key] ?? 0})
             </button>
           ))}
         </div>
@@ -169,8 +205,8 @@ export default function LandscapeClientPage() {
             value={selectedTopic}
             onChange={(e) => setSelectedTopic(e.target.value)}
           >
-            <option value="all">All {DATA.summary.total_topics} Frontier Topics</option>
-            {DATA.topics.map((t) => (
+            <option value="all">All {data.summary.total_topics} Frontier Topics</option>
+            {data.topics.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.title} ({t.subtopic_count})
               </option>
@@ -186,42 +222,48 @@ export default function LandscapeClientPage() {
       <div className="courses-split">
         <aside className="courses-list panel" aria-label="Topics and subtopics" data-testid="landscape-tree">
           <div style={{ fontWeight: 700, marginBottom: "8px", fontSize: "13px" }}>
-            {filteredTopics.length} Topics · {matchingCount} Subtopics
+            {loadingData ? "Loading taxonomy…" : `${filteredTopics.length} Topics · ${matchingCount} Subtopics`}
           </div>
           <div className="courses-list-scroll" style={{ maxHeight: "76vh" }}>
-            {filteredTopics.map((topic) => (
-              <div key={topic.id} style={{ marginBottom: "10px" }}>
-                <div className="eyebrow" style={{ color: "var(--teal)", margin: "6px 2px 6px", fontWeight: 700 }}>
-                  {topic.title} ({topic.subtopics.length})
+            {loadingData ? (
+              <p className="muted" style={{ fontSize: "13px" }}>Loading frontier topics and subtopics…</p>
+            ) : (
+              filteredTopics.map((topic) => (
+                <div key={topic.id} style={{ marginBottom: "10px" }}>
+                  <div className="eyebrow" style={{ color: "var(--teal)", margin: "6px 2px 6px", fontWeight: 700 }}>
+                    {topic.title} ({topic.subtopics.length})
+                  </div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+                    {topic.subtopics.map((sub) => {
+                      const selected = activeSubtopic?.slug === sub.slug;
+                      return (
+                        <button
+                          key={sub.slug}
+                          type="button"
+                          data-testid={`landscape-subtopic-${sub.slug}`}
+                          className={`course-row ${selected ? "active" : ""}`}
+                          onClick={() => setActiveSlug(sub.slug)}
+                        >
+                          <div className="course-row-title">{sub.title}</div>
+                          <div className="course-row-meta">
+                            <span>{LIMIT_LABELS[sub.fundamental_limit] || sub.fundamental_limit}</span>
+                            <span>·</span>
+                            <span>{sub.maturity}</span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-                  {topic.subtopics.map((sub) => {
-                    const selected = activeSubtopic?.slug === sub.slug;
-                    return (
-                      <button
-                        key={sub.slug}
-                        type="button"
-                        data-testid={`landscape-subtopic-${sub.slug}`}
-                        className={`course-row ${selected ? "active" : ""}`}
-                        onClick={() => setActiveSlug(sub.slug)}
-                      >
-                        <div className="course-row-title">{sub.title}</div>
-                        <div className="course-row-meta">
-                          <span>{LIMIT_LABELS[sub.fundamental_limit] || sub.fundamental_limit}</span>
-                          <span>·</span>
-                          <span>{sub.maturity}</span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </aside>
 
         <section className="courses-reader panel" data-testid="landscape-inspector" aria-label="Selected subtopic research problem and solution approach">
-          {activeSubtopic ? (
+          {loadingData ? (
+            <p className="muted">Loading frontier landscape data…</p>
+          ) : activeSubtopic ? (
             <>
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "10px", marginBottom: "12px" }}>
                 <div>

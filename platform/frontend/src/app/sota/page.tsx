@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, BookOpen, Cpu, Factory, FlaskConical, Layers3, Search } from "lucide-react";
-import sotaData from "../../data/sota-landscape.json";
 import { LimitIllustration } from "../../components/LimitIllustration";
 import { WhyLadderExplorer } from "../../components/WhyLadderExplorer";
 
@@ -49,7 +48,7 @@ interface Theme {
   subtopics: Subtopic[];
 }
 
-const DATA = sotaData as {
+interface SotaData {
   summary: {
     total_themes: number;
     total_subtopics: number;
@@ -57,6 +56,16 @@ const DATA = sotaData as {
     limit_counts: Record<string, number>;
   };
   themes: Theme[];
+}
+
+const EMPTY_DATA: SotaData = {
+  summary: {
+    total_themes: 0,
+    total_subtopics: 0,
+    maturity_counts: {},
+    limit_counts: {},
+  },
+  themes: [],
 };
 
 const MATURITY_COLORS: Record<string, string> = {
@@ -80,14 +89,34 @@ const LIMITS = [
 const MATURITIES = ["all", "emerging", "inflecting", "deploying", "bottlenecked", "maturing"] as const;
 
 export default function SotaLandscapePage() {
-  const [selectedThemeId, setSelectedThemeId] = useState<string>(DATA.themes[0]?.id ?? "all");
+  const [data, setData] = useState<SotaData>(EMPTY_DATA);
+  const [loadingData, setLoadingData] = useState<boolean>(true);
+  const [selectedThemeId, setSelectedThemeId] = useState<string>("");
   const [limitFilter, setLimitFilter] = useState<string>("all");
   const [maturityFilter, setMaturityFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
 
+  useEffect(() => {
+    let cancelled = false;
+    import("../../data/sota-landscape.json")
+      .then((mod) => {
+        if (cancelled) return;
+        const loaded = (mod.default ?? mod) as unknown as SotaData;
+        setData(loaded);
+        setSelectedThemeId((prev) => prev || loaded.themes[0]?.id || "all");
+        setLoadingData(false);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadingData(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const filteredThemes = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return DATA.themes
+    return data.themes
       .filter((th) => selectedThemeId === "all" || th.id === selectedThemeId)
       .map((th) => {
         const subs = th.subtopics.filter((s) => {
@@ -112,7 +141,7 @@ export default function SotaLandscapePage() {
         return { ...th, subtopics: subs };
       })
       .filter((th) => th.subtopics.length > 0);
-  }, [selectedThemeId, limitFilter, maturityFilter, query]);
+  }, [data, selectedThemeId, limitFilter, maturityFilter, query]);
 
   const visibleCount = useMemo(
     () => filteredThemes.reduce((acc, th) => acc + th.subtopics.length, 0),
@@ -127,7 +156,9 @@ export default function SotaLandscapePage() {
           <span>SOTA Frontier Taxonomy · Topics → Subtopics → Research Problems → Solution Approaches</span>
         </div>
         <h1 style={{ margin: 0, fontSize: "1.65rem", fontFamily: "'Fraunces', Georgia, serif" }}>
-          State-of-the-Art Research Map ({DATA.summary.total_themes} Themes · {DATA.summary.total_subtopics} Subtopics)
+          {loadingData
+            ? "State-of-the-Art Research Map (Loading…)"
+            : `State-of-the-Art Research Map (${data.summary.total_themes} Themes · ${data.summary.total_subtopics} Subtopics)`}
         </h1>
         <p style={{ margin: 0, maxWidth: "80ch", lineHeight: 1.55, opacity: 0.88 }}>
           Every topic below lays out the exact <strong>research problem</strong> (where theory and practice clash),
@@ -189,8 +220,8 @@ export default function SotaLandscapePage() {
                 onClick={() => setMaturityFilter(mat)}
               >
                 {mat === "all"
-                  ? `All (${DATA.summary.total_subtopics})`
-                  : `${mat} (${DATA.summary.maturity_counts[mat] ?? 0})`}
+                  ? `All (${data.summary.total_subtopics})`
+                  : `${mat} (${data.summary.maturity_counts[mat] ?? 0})`}
               </button>
             ))}
           </div>
@@ -199,7 +230,7 @@ export default function SotaLandscapePage() {
 
       <section aria-label="20 SOTA Themes" style={{ display: "grid", gap: "0.65rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
-          <h2 style={{ margin: 0, fontSize: "1.05rem" }}>1. Choose a Theme ({DATA.themes.length} Topics)</h2>
+          <h2 style={{ margin: 0, fontSize: "1.05rem" }}>1. Choose a Theme ({data.themes.length} Topics)</h2>
           <button
             type="button"
             className="sd-board-chip"
@@ -211,7 +242,7 @@ export default function SotaLandscapePage() {
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "0.6rem" }}>
-          {DATA.themes.map((th, idx) => {
+          {data.themes.map((th, idx) => {
             const active = selectedThemeId === th.id;
             return (
               <button
@@ -244,10 +275,16 @@ export default function SotaLandscapePage() {
       </section>
 
       <section aria-label="Subtopics, Research Problems, and Solution Approaches" style={{ display: "grid", gap: "1.1rem" }}>
-        {filteredThemes.length === 0 && (
+        {loadingData ? (
           <div className="panel" style={{ padding: "1.25rem" }}>
-            No subtopics match the current filter. Try clearing the search box or switching to &ldquo;Show all 20 themes&rdquo;.
+            Loading SOTA frontier taxonomy…
           </div>
+        ) : (
+          filteredThemes.length === 0 && (
+            <div className="panel" style={{ padding: "1.25rem" }}>
+              No subtopics match the current filter. Try clearing the search box or switching to &ldquo;Show all 20 themes&rdquo;.
+            </div>
+          )
         )}
 
         {filteredThemes.map((th) => (

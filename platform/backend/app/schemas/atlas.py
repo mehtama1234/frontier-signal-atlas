@@ -48,3 +48,11 @@ class MeaningReviewInput(BaseModel):
     rationale: str
     disproof_verified: bool = False
 
+
+class ExportLedgerRequest(BaseModel):
+    output_path: str | None = None
+    write_disk: bool = False
+
+
+class LedgerProposalRequest(BaseModel):
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=200)
