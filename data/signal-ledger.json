@@ -1255,6 +1255,17 @@
       "source_sha256": "9bc19ffede75fc1975dc4029d37637427c94dca475f0350e675982d4b989b8a4",
       "summary": "2025-2026 Multi-Agent Architecture Convergence across 6 primary sources: Cognition single-threaded writes + parallel read-only intelligence & zero-shared-context review (June 2025, April 2026); Anthropic orchestrator-worker read-only research (~15x token multiplier, June 2025); LangChain context-boundary guidance (June 2025); Microsoft Research Magentic-One dual-ledger Orchestrator (arXiv:2411.04468); OpenAI Routines and typed stateful handoffs; and xAI Grok 4.20 Multi-Agent (grok-4.20-multi-agent-0309, ~4x lower throughput at 9 RPS / 2.5M TPM vs 37 RPS / 10M TPM) (information).",
       "falsification_note": "If an unconstrained parallel-writer agent swarm editing coupled software modules without a single-writer lock or shared decision ledger matches the merge-conflict-free defect rate of a single-writer plus zero-shared-context reviewer pipeline at equal token cost—or if removing Magentic-One's Progress Ledger stall counter leaves long-horizon task completion unchanged—then hidden-context write conflict is not the binding limit."
+    },
+    {
+      "signal_id": "sig:online-render-and-compare-3d-kv-compression:001",
+      "trend_slug": "online-render-and-compare-3d-kv-compression",
+      "date": "2026-12-13",
+      "institution_type": "academia",
+      "direction": "baseline",
+      "source": "frontier-signal-atlas/sources/recosplat-arXiv-2603.09968.md",
+      "source_sha256": "ea1d914d31c4a0cf96e242ea0e0399e2fa330815840c04f6d9fb3d43eac7fa8f",
+      "summary": "Baseline mechanism pinned from ReCoSplat (arXiv:2603.09968, Cheng et al., 2026): causal online feed-forward 3DGS with render-and-compare conditioning and >90% hybrid KV-cache compression (feedback_or_delay).",
+      "falsification_note": "If removing render-and-compare conditioning while keeping the same hybrid KV-cache compression causes no PSNR drop on DL3DV unposed-uncalibrated streams across 32 to 256 views, or if long-stream PSNR falls below the uncompressed KV-cache baseline beyond 600 views, then render-and-compare feedback is not what closes the pose-drift gap."
     }
   ]
 }

@@ -163,6 +163,14 @@
           "fundamental_limit": "waiting_or_movement",
           "anchor_repo": "upenn-cis6280-world-models-concepts-research",
           "anchor_path": "analysis/why-ladder/l18-robotics-vla-world-action-models.json"
+        },
+        {
+          "slug": "online-render-and-compare-3d-kv-compression",
+          "title": "Online Feed-Forward 3D Reconstruction via Render-and-Compare & KV Compression (ReCoSplat)",
+          "maturity": "emerging",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "sources/recosplat-arXiv-2603.09968.md"
         }
       ]
     },

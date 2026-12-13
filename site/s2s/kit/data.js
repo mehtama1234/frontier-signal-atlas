@@ -3,11 +3,11 @@ window.FSA = {
  "numbers": [
   {
    "id": "N-01",
-   "v": "95",
+   "v": "96",
    "what": "Trend drafts on file",
    "ev": "worked out",
    "src": "analysis/trends/*.json",
-   "note": "95 files counted. Each states its review_status on line 11."
+   "note": "96 files counted. Each states its review_status on line 11."
   },
   {
    "id": "N-02",
@@ -19,7 +19,7 @@ window.FSA = {
   },
   {
    "id": "N-03",
-   "v": "95 of 95",
+   "v": "96 of 96",
    "what": "Drafts still marked claims_allowed: false",
    "ev": "worked out",
    "src": "analysis/trends/*.json (claims_allowed)",
@@ -50,20 +50,36 @@ window.FSA = {
    "note": "The themes array holds 20 entries."
   },
   {
+   "id": "N-09",
+   "v": "20 × 95",
+   "what": "Themes × trend briefs the README states",
+   "ev": "conflict",
+   "src": "README.md:8",
+   "note": "The repo holds 20 themes (N-08) and 96 trend drafts (N-01)."
+  },
+  {
    "id": "N-10",
-   "v": "114",
+   "v": "115",
    "what": "Evidence signals logged",
    "ev": "worked out",
    "src": "data/signal-ledger.json:4",
-   "note": "The signals array holds 114 entries."
+   "note": "The signals array holds 115 entries."
+  },
+  {
+   "id": "N-11",
+   "v": "114",
+   "what": "Signals the README states",
+   "ev": "conflict",
+   "src": "README.md:11",
+   "note": "The ledger holds 115 (N-10)."
   },
   {
    "id": "N-12",
-   "v": "76 · 35 · 3 · 0",
+   "v": "77 · 35 · 3 · 0",
    "what": "Signals that are baseline · strengthen · weaken · trigger a disproof",
    "ev": "worked out",
    "src": "data/signal-ledger.json (direction fields)",
-   "note": "Counted across all 114 entries."
+   "note": "Counted across all 115 entries."
   },
   {
    "id": "N-13",
@@ -123,11 +139,11 @@ window.FSA = {
   },
   {
    "id": "N-21",
-   "v": "32 · 28 · 18 · 15 · 2",
+   "v": "32 · 28 · 19 · 15 · 2",
    "what": "Drafts that are deploying · inflecting · emerging · bottlenecked · maturing",
    "ev": "worked out",
    "src": "analysis/trends/*.json (maturity)",
-   "note": "Counted across the 95 drafts."
+   "note": "Counted across the 96 drafts."
   },
   {
    "id": "N-22",
@@ -163,7 +179,7 @@ window.FSA = {
   },
   {
    "id": "N-26",
-   "v": "92",
+   "v": "93",
    "what": "Trend pages the site builds (taxonomy subthemes)",
    "ev": "conflict",
    "src": "data/taxonomy.json:20",
@@ -181,7 +197,7 @@ window.FSA = {
   {
    "tag": "02",
    "name": "Trend drafts",
-   "repo": "95",
+   "repo": "96",
    "readme": "95",
    "href": "app.html"
   },
@@ -203,7 +219,7 @@ window.FSA = {
   {
    "tag": "05",
    "name": "Evidence signals",
-   "repo": "114",
+   "repo": "115",
    "readme": "114",
    "href": "evidence.html?n=N-10"
   },
@@ -258,8 +274,8 @@ window.FSA = {
   "misconception": 7
  },
  "counts": {
-  "trends": 95,
-  "awaiting": 95,
+  "trends": 96,
+  "awaiting": 96,
   "reviewed": 0,
   "entries": 0
  },
@@ -277,12 +293,12 @@ window.FSA = {
   ],
   [
    95,
-   95,
+   96,
    true
   ],
   [
    114,
-   114,
+   115,
    false
   ]
  ],

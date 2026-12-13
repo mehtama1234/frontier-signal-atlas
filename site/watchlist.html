@@ -14,11 +14,11 @@
     <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="active">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="papers.html" class="">Papers</a><a href="vision.html" class="">Vision</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">27-Repo Portal</a><a href="graph.html" class="">Concept Graph</a><a href="search.html" class="">Search</a><a href="studio.html" class="">Studio</a><a href="os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
-<h1>Watchlist &amp; Signal Ledger (114 Pinned Signals)</h1>
+<h1>Watchlist &amp; Signal Ledger (115 Pinned Signals)</h1>
 <p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code> or run <code>scripts/ingest_signals.py --fetch-live</code>.</p></div></section>
   <main class="wrap"><section class="panel" id="signal-triage">
   <p class="eyebrow">Automated Frontier Drift &amp; Signal Triage · <code>scripts/ingest_signals.py</code></p>
-  <h2>Signal Triage &amp; Drift Radar (Ref: 2026-12-11)</h2>
+  <h2>Signal Triage &amp; Drift Radar (Ref: 2026-12-13)</h2>
   <div class="chips" style="margin-bottom:0.8rem">
     <span class="chip"><strong>13</strong> single-signal bottlenecks</span>
     <span class="chip"><strong>3</strong> stale trends (&ge;30d)</span>
@@ -105,6 +105,11 @@
   <h3><a href="trends/spatial-4d-and-world-action-models.html">3D/4D Spatial Worlds &amp; Real-Time World-Action Models (WAMs)</a></h3>
   <p><strong>Disproof trigger to watch:</strong> If a World-Action Model that skips visual rollout at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.</p>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (waiting_or_movement). <code>sha256:1e317a6e</code></li><li><code>2026-12-02</code> · <strong>strengthens</strong> (industry) — Mandred009/Cosmo_Small_WAM (MIT, 52M DiT WAM + 41M VAE + frozen DINOv2-small) achieves 81.4% on 36 LIBERO tasks and ~50% real SO-101 cube stacking at ~100 ms per 8-action chunk (10 DDIM steps, 15 Hz on RTX 3090), while 43 logged ablations confirm that offline action MSE and sharper imagined frames fail to predict real-robot grasping. <code>sha256:6623c69d</code></li></ul>
+</article><article class="panel watch-card" data-mat="emerging">
+  <p class="eyebrow">Physical AI, Control &amp; World Models · Drift: <code>baseline_pinned</code> · Maturity: <code>emerging</code></p>
+  <h3><a href="trends/online-render-and-compare-3d-kv-compression.html">Online Feed-Forward 3D Reconstruction via Render-and-Compare &amp; KV Compression (ReCoSplat)</a></h3>
+  <p><strong>Disproof trigger to watch:</strong> If removing render-and-compare conditioning while keeping the same hybrid KV-cache compression causes no PSNR drop on DL3DV unposed-uncalibrated streams across 32 to 256 views, or if long-stream PSNR falls below the uncompressed KV-cache baseline beyond 600 views, then render-and-compare feedback is not what closes the pose-drift gap.</p>
+  <ul><li><code>2026-12-13</code> · <strong>baseline</strong> (academia) — Baseline mechanism pinned from ReCoSplat (arXiv:2603.09968, Cheng et al., 2026): causal online feed-forward 3DGS with render-and-compare conditioning and &gt;90% hybrid KV-cache compression (feedback_or_delay). <code>sha256:ea1d914d</code></li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Drift: <code>baseline_pinned</code> · Maturity: <code>deploying</code></p>
   <h3><a href="trends/attention-memory-movement-wall.html">Long-Context Attention &amp; Hardware Memory-Movement Walls</a></h3>

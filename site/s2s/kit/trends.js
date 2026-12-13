@@ -833,6 +833,19 @@ window.FSA_TRENDS = [
 "lDisproof": 25
 },
 {
+"slug": "online-render-and-compare-3d-kv-compression",
+"title": "Online Feed-Forward 3D Reconstruction via Render-and-Compare & KV Compression (ReCoSplat)",
+"theme": "Physical AI, Control & World Models",
+"maturity": "emerging",
+"limit": "feedback_or_delay",
+"status": "draft_awaiting_meaning_review",
+"claims": false,
+"disproof": "If removing render-and-compare conditioning while keeping the same hybrid KV-cache compression causes no PSNR drop on DL3DV unposed-uncalibrated streams across 32 to 256 views, or if long-stream PSNR falls below the uncompressed KV-cache baseline beyond 600 views, then render-and-compare feedback is not what closes the pose-drift gap.",
+"file": "analysis/trends/online-render-and-compare-3d-kv-compression.json",
+"lStatus": 11,
+"lDisproof": 25
+},
+{
 "slug": "outlier-aware-low-bit-quantization",
 "title": "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant)",
 "theme": "Efficient AI Systems, Compression & Hardware Co-Design",
