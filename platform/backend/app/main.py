@@ -7,9 +7,11 @@ from contextlib import asynccontextmanager
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
 
+from .core.observability import record_request
 from .db.models import RepoSource
 from .db.migrations import upgrade_database
 from .db.seed_from_repos import seed_all
@@ -53,6 +55,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Signal-Desk Studio", lifespan=lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 api_logger = logging.getLogger("signal_desk.api")
 api_logger.setLevel(logging.INFO)
 
@@ -165,18 +168,24 @@ async def authenticate_api_mutations(request: Request, call_next):
     for header_name, header_value in SECURITY_HEADERS.items():
         response.headers[header_name] = header_value
     if is_api:
+        duration_ms = round((time.perf_counter() - started) * 1000, 3)
+        route = request.scope.get("route")
+        route_path = getattr(route, "path", request.url.path)
+        record_request(request.method, route_path, response.status_code, duration_ms)
         response.headers["X-Request-ID"] = request_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Cache-Control"] = "no-store"
         authorization = getattr(request.state, "authorization", None)
         if request.method in {"POST", "PUT", "PATCH", "DELETE"} or response.status_code >= 500 or authorization:
-            route = request.scope.get("route")
-            route_path = getattr(route, "path", request.url.path)
             entry = {
                 "event": "api_request",
                 "request_id": request_id,
                 "method": request.method,
                 "route": route_path,
                 "status": response.status_code,
-                "duration_ms": round((time.perf_counter() - started) * 1000, 3),
+                "duration_ms": duration_ms,
                 "actor": getattr(request.state, "authorization_actor", actor),
             }
             if authorization:
