@@ -65,16 +65,17 @@ def main() -> int:
 
             nav = page.get_by_role("navigation", name="Studio workspaces")
 
-            # 3. Verify 6-Limits Heatmap & drill-down to Reader
+            # 3. Verify 6-Limits Heatmap & drill-down to Reader + conceptual SVG illustration
             nav.get_by_role("button", name="6-Limits Heatmap", exact=False).click()
             page.get_by_text("Cross-repo limit matrix").wait_for(timeout=10000)
             page.locator(".sd-os-heatcell:not([disabled])").first.click()
+            page.locator(".sd-os-plate svg").first.wait_for(state="visible", timeout=10000)
             page.get_by_role("tab", name="Layer 2 · Analogy & Transfer Puzzle").wait_for(timeout=10000)
             page.get_by_role("tab", name="Layer 2 · Analogy & Transfer Puzzle").click()
             page.get_by_text("What the analogy does NOT preserve").wait_for(timeout=10000)
             page.get_by_role("tab", name="Layer 3 · Formal Terms & SHA-256 Provenance").click()
             page.get_by_text("Pinned source provenance").wait_for(timeout=10000)
-            print("PASS /os/index.html 6-Limits Heatmap + 3-Layer MML Reader", flush=True)
+            print("PASS /os/index.html 6-Limits Heatmap + Illustrated 3-Layer MML Reader", flush=True)
 
             # 4. Verify Transfer Practice Studio
             nav.get_by_role("button", name="Transfer Practice", exact=False).click()
@@ -103,9 +104,12 @@ def main() -> int:
             res2 = page.goto(f"{base_url}/learn.html", wait_until="networkidle", timeout=30000)
             assert res2 and res2.status == 200, f"/learn.html status={res2 and res2.status}"
             page.get_by_role("heading", name="Active Learning Workbench", exact=False).wait_for(timeout=10000)
+            assert page.locator(".plate svg").count() >= 1, "Expected conceptual SVG plates in /learn.html"
             page.get_by_role("tab", name="Layer 2 · Analogy & Transfer Check").first.click()
-            page.get_by_text("Where the analogy breaks:").first.wait_for(timeout=10000)
-            print("PASS /learn.html upgraded Signal-Desk Active Learning Workbench", flush=True)
+            page.get_by_text("Where the analogy breaks").first.wait_for(timeout=10000)
+            page.get_by_role("tab", name="Layer 3 · Formal Terms & Provenance").first.click()
+            page.get_by_text("Formal terms anchored to plain meanings").first.wait_for(timeout=10000)
+            print("PASS /learn.html upgraded Illustrated Signal-Desk Active Learning Workbench", flush=True)
 
             browser.close()
     finally:

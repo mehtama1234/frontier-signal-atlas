@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import knowledgeData from "../../data/studio-knowledge.json";
 import paperData from "../../data/paper-findings.json";
 import landscapeData from "../../data/frontier-landscape.json";
+import sotaData from "../../data/sota-landscape.json";
 
 describe("Signal-Desk Studio Knowledge Bundle & Paper Registry", () => {
   it("bundles all discovered course repos (>= 19) with featured 3-layer MML packets", () => {
@@ -66,6 +67,22 @@ describe("Signal-Desk Studio Knowledge Bundle & Paper Registry", () => {
         expect(sub.plain_language_audit.circular_why_count).toBe(0);
         expect(sub.plain_language_audit.has_sha256).toBe(true);
         expect(sub.plain_language_audit.has_disproof_test).toBe(true);
+      }
+    }
+  });
+
+  it("bundles the SOTA Landscape (20 themes, 95 subtopics) with research problems, 3-lens solutions, and zero cliches", () => {
+    expect(sotaData.summary.total_themes).toBe(20);
+    expect(sotaData.summary.total_subtopics).toBe(95);
+    for (const th of sotaData.themes) {
+      expect(th.subtopics.length).toBeGreaterThanOrEqual(1);
+      for (const s of th.subtopics) {
+        expect(s.research_problem.length).toBeGreaterThan(20);
+        expect(s.solution_approaches.academia.length).toBeGreaterThan(20);
+        expect(s.solution_approaches.industrial_lab.length).toBeGreaterThan(20);
+        expect(s.solution_approaches.industry.length).toBeGreaterThan(20);
+        expect(s.why_ladder.disproof_test.length).toBeGreaterThan(10);
+        expect(s.claims_allowed).toBe(false);
       }
     }
   });
