@@ -17,6 +17,27 @@ import {
 import visionData from "../../data/vision-map.json";
 import betResultsData from "../../data/bet-results.json";
 import academyData from "../../data/course-academy.json";
+import constellationVisionary from "../../data/course-constellation-visionary.json";
+import ConceptIllustration from "../../components/ConceptIllustration";
+
+interface CourseVisionaryItem {
+  repo: string;
+  vision_title: string;
+  github_url: string;
+  pages_url: string;
+  products: Array<{ code: string; name: string; subtitle: string; limits: string }>;
+}
+
+const COURSE_NORTH_STARS = (
+  (constellationVisionary as { courses?: CourseVisionaryItem[] }).courses ?? []
+).flatMap((c) =>
+  (c.products ?? []).map((p) => ({
+    repo: c.repo,
+    githubUrl: c.github_url,
+    pagesUrl: c.pages_url,
+    ...p,
+  })),
+);
 
 interface BetBar {
   label: string;
@@ -127,11 +148,20 @@ function BetMiniBarChart({ bars }: { bars: BetBar[] }) {
 }
 
 export default function VisionaryNorthStarPage() {
+  const [viewTab, setViewTab] = useState<"platform" | "course-products">("platform");
   const [selectedId, setSelectedId] = useState<string>(NORTH_STARS[0]?.id ?? "atlas-os");
+  const [courseFilter, setCourseFilter] = useState<string>("");
   const active = useMemo(
     () => NORTH_STARS.find((n) => n.id === selectedId) ?? NORTH_STARS[0],
     [selectedId],
   );
+  const filteredCourseProducts = useMemo(() => {
+    const q = courseFilter.trim().toLowerCase();
+    if (!q) return COURSE_NORTH_STARS;
+    return COURSE_NORTH_STARS.filter((p) =>
+      [p.name, p.subtitle, p.repo, p.limits, p.code].join(" ").toLowerCase().includes(q),
+    );
+  }, [courseFilter]);
 
   const totalProceed = betResultsData.verdicts?.PROCEED ?? 0;
   const totalWatch = betResultsData.verdicts?.WATCH ?? 0;
@@ -140,18 +170,18 @@ export default function VisionaryNorthStarPage() {
     <div className="sd-page-stack" data-testid="vision-page">
       <header className="sd-hero-card">
         <div className="eyebrow">
-          PLATFORM VISIONARY · {visionData.signal_desk_ui_package} · {NORTH_STARS.length} COMPOSABLE NORTH STARS
+          UNIFIED PLATFORM VISIONARY · {NORTH_STARS.length} PLATFORM OSES · {COURSE_NORTH_STARS.length} COURSE PRODUCT NORTH STARS
         </div>
         <h1 className="sd-h1">Product North-Star Command Center</h1>
         <p className="sd-lede">
-          Unifying {academyData.repo_count} first-principles course repositories ({academyData.total_packets} validated
-          packets), {visionData.total_papers} pinned Paper Findings, 90 3-lens trends, and{" "}
-          {betResultsData.benchmark_count} Zero-GPU Collision Bet benchmarks into composable Platform OS architectures.
+          Every course writeup, 5-Rung Why-Ladder, and Zero-GPU benchmark rolled up into {NORTH_STARS.length} composable
+          Platform OS architectures and {COURSE_NORTH_STARS.length} domain Product North Stars—plain language first,
+          backed by hard physical and information limits.
         </p>
         <div className="sd-kpi-row">
           <div className="sd-kpi">
-            <strong>{NORTH_STARS.length}</strong>
-            <span>Product North Stars</span>
+            <strong>{NORTH_STARS.length} + {COURSE_NORTH_STARS.length}</strong>
+            <span>Platform &amp; Course North Stars</span>
           </div>
           <div className="sd-kpi">
             <strong>
@@ -172,6 +202,68 @@ export default function VisionaryNorthStarPage() {
         </div>
       </header>
 
+      <div className="sd-pill-row" role="tablist" aria-label="Unified Visionary Views">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={viewTab === "platform"}
+          className={`sd-pill ${viewTab === "platform" ? "active" : ""}`}
+          onClick={() => setViewTab("platform")}
+          data-testid="vision-tab-platform"
+        >
+          <Compass size={14} /> 5 Platform OS North Stars &amp; 20/20 Benchmarks
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={viewTab === "course-products"}
+          className={`sd-pill ${viewTab === "course-products" ? "active" : ""}`}
+          onClick={() => setViewTab("course-products")}
+          data-testid="vision-tab-course-products"
+        >
+          <Sparkles size={14} /> {COURSE_NORTH_STARS.length} Course Product North Stars
+        </button>
+      </div>
+
+      {viewTab === "course-products" ? (
+        <section className="sd-card" data-testid="vision-course-products-panel">
+          <div className="sd-card-head">
+            <div>
+              <div className="eyebrow">CROSS-COURSE PRODUCT CONSTELLATION</div>
+              <h2 className="sd-h2">All {COURSE_NORTH_STARS.length} First-Principles Product North Stars</h2>
+            </div>
+            <input
+              type="search"
+              value={courseFilter}
+              onChange={(e) => setCourseFilter(e.target.value)}
+              placeholder="Filter by product, course repo, or fundamental limit..."
+              style={{ minWidth: 280, padding: "7px 11px", borderRadius: 7, border: "1px solid var(--line)", background: "transparent", color: "inherit" }}
+              data-testid="vision-course-filter"
+            />
+          </div>
+          <div className="sd-grid-2">
+            {filteredCourseProducts.map((item) => (
+              <article key={`${item.repo}-${item.code}`} className="sd-subcard">
+                <div className="sd-card-head" style={{ marginBottom: 4 }}>
+                  <span className="eyebrow">{item.repo} · {item.code}</span>
+                  <span className="sd-badge">{item.limits}</span>
+                </div>
+                <strong style={{ display: "block", fontSize: 15, marginBottom: 4 }}>{item.name}</strong>
+                <p style={{ fontSize: 13, opacity: 0.85, margin: "0 0 10px", lineHeight: 1.55 }}>{item.subtitle}</p>
+                <div className="sd-pill-row">
+                  <a href={item.pagesUrl} target="_blank" rel="noopener noreferrer" className="sd-action-link">
+                    Live Course Desk <ArrowRight size={12} />
+                  </a>
+                  <a href={item.githubUrl} target="_blank" rel="noopener noreferrer" className="sd-badge">
+                    GitHub Repo
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : (
+        <>
       {/* Interactive 3-Tier Dependency Flow Canvas */}
       <section className="sd-card" aria-label="Interactive North-Star dependency flow">
         <div className="sd-card-head">
@@ -442,6 +534,9 @@ export default function VisionaryNorthStarPage() {
 
           {/* Linked Paper Findings */}
           <div style={{ marginTop: 22 }}>
+            <ConceptIllustration limit={active.binding_limits[0] ?? "information"} />
+          </div>
+          <div style={{ marginTop: 22 }}>
             <div className="sd-card-head">
               <div className="eyebrow">PINNED PAPER FINDINGS ({active.papers.length})</div>
               <div className="sd-pill-row">
@@ -449,7 +544,7 @@ export default function VisionaryNorthStarPage() {
                   <BookOpen size={13} /> Open Paper Findings Vault
                 </Link>
                 <Link href="/courses" className="sd-action-link">
-                  <Layers3 size={13} /> Explore 31-Repo Course Academy
+                  <Layers3 size={13} /> Open Editorial Course Reader
                 </Link>
               </div>
             </div>
@@ -466,6 +561,8 @@ export default function VisionaryNorthStarPage() {
             </div>
           </div>
         </section>
+      )}
+        </>
       )}
     </div>
   );

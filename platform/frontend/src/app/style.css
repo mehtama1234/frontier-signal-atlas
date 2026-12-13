@@ -2338,3 +2338,137 @@ html[data-theme="pitch"] aside {
   max-height: 280px;
   overflow-y: auto;
 }
+
+/* === Editorial Illustrations, 5-Rung Deep-Why Ladder & Prose === */
+.sd-illust-frame {
+  margin: 4px 0 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(127, 127, 127, 0.045);
+  display: grid;
+  gap: 10px;
+}
+.sd-illust-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.sd-illust-why {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--teal);
+}
+.sd-illust-svg {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.sd-illust-caption {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
+  opacity: 0.85;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.sd-why-ladder {
+  display: grid;
+  gap: 10px;
+}
+.sd-why-rung {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(127, 127, 127, 0.045);
+}
+.sd-why-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  background: rgba(120, 228, 193, 0.16);
+  color: var(--teal);
+  border: 1px solid var(--teal);
+}
+.sd-why-q {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+.sd-why-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+}
+.sd-editorial-box {
+  padding: 18px 22px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(127, 127, 127, 0.035);
+  max-height: 580px;
+  overflow-y: auto;
+}
+.sd-editorial-prose {
+  max-width: 68ch;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 15px;
+  line-height: 1.72;
+  display: grid;
+  gap: 10px;
+}
+.sd-md-h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 12px 0 4px;
+  letter-spacing: -0.3px;
+}
+.sd-md-h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  margin: 10px 0 2px;
+  color: var(--teal);
+}
+.sd-md-h4 {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 8px 0 2px;
+}
+.sd-md-p {
+  margin: 0;
+}
+.sd-md-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.sd-md-quote {
+  margin: 4px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--teal);
+  background: rgba(120, 228, 193, 0.08);
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+}
+.sd-md-hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 8px 0;
+}
+
