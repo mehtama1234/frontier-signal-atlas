@@ -164,7 +164,15 @@ async def authenticate_api_mutations(request: Request, call_next):
                                     content={"detail": "The authenticated principal lacks the required Atlas capability"},
                                 )
     if response is None:
-        response = await call_next(request)
+        try:
+            response = await call_next(request)
+        except Exception:
+            if is_api:
+                duration_ms = round((time.perf_counter() - started) * 1000, 3)
+                route = request.scope.get("route")
+                route_path = getattr(route, "path", request.url.path)
+                record_request(request.method, route_path, 500, duration_ms)
+            raise
     for header_name, header_value in SECURITY_HEADERS.items():
         response.headers[header_name] = header_value
     if is_api:

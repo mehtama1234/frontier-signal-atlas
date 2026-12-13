@@ -35,6 +35,7 @@ def health_ready(db=Depends(session)):
 
 @router.get("/metrics", response_class=PlainTextResponse)
 def metrics(db=Depends(session)):
+    """Expose Signal-Desk health gauges and bounded-cardinality Atlas HTTP RED metrics in Prometheus text format."""
     db_up = True
     lab_queued = 0
     lab_running = 0
