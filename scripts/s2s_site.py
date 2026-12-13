@@ -24,6 +24,11 @@ OUT = ROOT / "site" / "s2s"
 TAG = "prototype · v2"
 NAV = [("index.html", "Model"), ("how.html", "How it works"), ("evidence.html", "Evidence"),
        ("app.html", "Review queue"), ("deck.html", "Deck"), ("test.html", "Test")]
+# Public pages carry no AI model or method names from draft titles; only the internal review queue (app.html) loads
+# the titles as written. check_public() fails the build if a name reaches a public page or data.js.
+PUBLIC_NAMES = re.compile(r"Chinchilla|GEPA|Muon|JEPA|TITO|GRPO|AWQ|SmoothQuant|SVDQuant|SANA|DC-AE|XLA|CUDA|\bMCP\b|Mini-Frontier-Lab|WAMs")
+
+
 LIMITS = ["information", "boundary_constraint", "waiting_or_movement", "feedback_or_delay", "sample_support", "incentive_or_proxy_gap"]
 
 
@@ -201,7 +206,7 @@ def tb(dwg, status="DRAFT", rev="A", w=400):
     return f'<div class="tb" data-tb="{esc(dwg)}" data-status="{esc(status)}" data-rev="{rev}" data-w="{w}"></div>'
 
 
-def page(name, title, desc, body_page, main, current=None):
+def page(name, title, desc, body_page, main, current=None, internal=False):
     nav = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
     doc = f"""<!doctype html>
 <html lang="en">
@@ -218,8 +223,7 @@ def page(name, title, desc, body_page, main, current=None):
 <link rel="stylesheet" href="kit/site.css">
 <link rel="stylesheet" href="kit/fsa.css">
 <script src="kit/data.js" defer></script>
-<script src="kit/trends.js" defer></script>
-<script src="kit/s2s-kit.js" defer></script>
+{'<script src="kit/trends.js" defer></script>' + chr(10) if internal else ''}<script src="kit/s2s-kit.js" defer></script>
 <script src="kit/fsa.js" defer></script>
 </head>
 <body data-page="{body_page}">
@@ -400,9 +404,9 @@ def build_pages(F: dict, N: list[dict]) -> None:
 <div class="qlist" id="qlist"></div>
 <div class="panel" id="qdetail"></div>
 </div>
-<p class="cap" style="margin-top:16px">All {n} drafts, read from analysis/trends/*.json at build time. The decision form runs in this tab only: prototype · nothing sent. To record a real decision, use scripts/review_ledger.py record.</p>
+<p class="cap" style="margin-top:16px">Internal page: all {n} drafts with titles as written, read from analysis/trends/*.json at build time. The decision form runs in this tab only: prototype · nothing sent. To record a real decision, use scripts/review_ledger.py record.</p>
 </div>
-</section>""", "app.html")
+</section>""", "app.html", internal=True)
 
     pairs = [(x[0], x[1]) for x in F["pairs"]]
     pair_txt = " · ".join(f"{lab} {a} → {b}" for lab, (a, b) in zip(("Packets", "Briefs", "Signals"), pairs))
@@ -509,6 +513,18 @@ def write_data(F: dict, N: list[dict]) -> None:
     (OUT / "kit" / "trends.js").write_text(hdr + "window.FSA_TRENDS = " + json.dumps(trs, ensure_ascii=False, indent=0) + ";\n", encoding="utf-8")
 
 
+def check_public() -> None:
+    """Fail the build if a page for public reading, or a file every page loads, carries a model or method name."""
+    bad = []
+    for p in sorted(OUT.glob("*.html")) + [OUT / "kit" / "data.js"]:
+        if p.name == "app.html":
+            continue
+        for m in sorted(set(PUBLIC_NAMES.findall(p.read_text(encoding="utf-8")))):
+            bad.append(f"{rel(p)}: {m}")
+    if bad:
+        raise SystemExit("s2s_site: model or method names on public pages:\n  " + "\n  ".join(bad))
+
+
 def build() -> int:
     F = facts()
     rm = F["rm"]
@@ -521,6 +537,7 @@ def build() -> int:
     shutil.copytree(SRC, OUT)
     write_data(F, N)
     build_pages(F, N)
+    check_public()
     return len(list(OUT.glob("*.html")))
 
 
