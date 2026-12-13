@@ -3,24 +3,25 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
-  CONSTELLATION,
-  LANDSCAPE,
-  PLATFORM_PLANES,
   buildFloorStations,
+  buildPlatformPlanes,
   type CountMode,
+  type FloorPageData,
   type FloorState,
 } from "./floorData";
 
 interface PlatformFloorSheetProps {
+  data: FloorPageData;
   onExportSpecJson: () => void;
 }
 
-export function PlatformFloorSheet({ onExportSpecJson }: PlatformFloorSheetProps) {
+export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorSheetProps) {
   const [countMode, setCountMode] = useState<CountMode>("data");
   const [floorState, setFloorState] = useState<FloorState>("populated");
   const [selectedStationId, setSelectedStationId] = useState<string>("gate");
 
-  const stations = useMemo(() => buildFloorStations(), []);
+  const stations = useMemo(() => buildFloorStations(data), [data]);
+  const platformPlanes = useMemo(() => buildPlatformPlanes(data), [data]);
   const activeStation = stations.find((s) => s.id === selectedStationId) || stations[5];
 
   return (
@@ -31,7 +32,7 @@ export function PlatformFloorSheet({ onExportSpecJson }: PlatformFloorSheetProps
             Sheet 00 · Platform Floor Model (Sense-to-Silicon Drawing Set)
           </div>
           <h1 style={{ margin: "6px 0 8px", fontFamily: "var(--font-display, Georgia, serif)" }}>
-            {CONSTELLATION.summary.total_packets} course briefs &amp; {LANDSCAPE.summary.total_subtopics} frontier subtopics flow to{" "}
+            {data.constellationSummary.total_packets} course briefs &amp; {data.landscapeSummary.total_subtopics} frontier subtopics flow to{" "}
             <em>one human gate.</em>
           </h1>
           <p className="muted" style={{ margin: 0, maxWidth: "68ch" }}>
@@ -83,7 +84,7 @@ export function PlatformFloorSheet({ onExportSpecJson }: PlatformFloorSheetProps
         data-testid="s2s-four-planes"
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "10px", marginBottom: "14px" }}
       >
-        {PLATFORM_PLANES.map((plane) => (
+        {platformPlanes.map((plane) => (
           <div key={plane.id} className="why-rung-card" style={{ cursor: "default" }}>
             <div className="eyebrow" style={{ color: "var(--teal)" }}>{plane.repo}</div>
             <div style={{ fontWeight: 700, fontSize: "14px", margin: "3px 0" }}>{plane.name}</div>

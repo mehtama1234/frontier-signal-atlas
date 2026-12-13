@@ -1,10 +1,52 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildEvidenceRegister,
   buildFloorStations,
   buildMissionSpecHandoffUrl,
+  buildPlatformPlanes,
   computeHardwareBudget,
   mapTopicToHardwareFamily,
+  type FloorPageData,
 } from "../floor/floorData";
+
+const SAMPLE_FLOOR_DATA: FloorPageData = {
+  constellationSummary: {
+    total_repos: 44,
+    total_packets: 582,
+    total_labs: 378,
+    deep_surveys_count: 188,
+  },
+  repoLabCounts: {
+    "mit-65940-efficient-ai-concepts-research": 12,
+  },
+  landscapeSummary: {
+    total_topics: 20,
+    total_subtopics: 95,
+    limit_counts: {
+      waiting_or_movement: 18,
+    },
+  },
+  topics: [
+    {
+      id: "llm_serving_systems",
+      title: "LLM Serving Systems",
+      subtopic_count: 1,
+      limits: ["waiting_or_movement"],
+      subtopics: [
+        {
+          slug: "prefill-decode-disaggregation",
+          title: "Prefill-Decode Disaggregation",
+          fundamental_limit: "waiting_or_movement",
+          anchor_repo: "mit-65940-efficient-ai-concepts-research",
+          claims_allowed: false,
+          source_sha256: "a".repeat(64),
+          research_problem: "Prefill batches stall active decode tokens on shared GPUs.",
+          solution_approach: "Split prefill and decode pools with KV transfer.",
+        },
+      ],
+    },
+  ],
+};
 
 describe("Platform Floor modular physics & contract helpers", () => {
   it("computes H100 70B INT4 memory fit and roofline regime", () => {
@@ -43,10 +85,32 @@ describe("Platform Floor modular physics & contract helpers", () => {
     expect(mapTopicToHardwareFamily("multimodal_generation")).toBe("visual");
   });
 
-  it("builds 7 floor stations ending in Human Gate and Ghost External GPU Promotion", () => {
-    const stations = buildFloorStations();
-    expect(stations).toHaveLength(7);
-    expect(stations[5].isGate).toBe(true);
-    expect(stations[6].isGhost).toBe(true);
+  it("builds 7 floor stations with safe defaults and custom FloorPageData", () => {
+    const defaultStations = buildFloorStations();
+    expect(defaultStations).toHaveLength(7);
+    expect(defaultStations[5].isGate).toBe(true);
+    expect(defaultStations[6].isGhost).toBe(true);
+    expect(defaultStations[0].dataCount).toBe("0 MML briefs · 0 labs");
+
+    const stations = buildFloorStations(SAMPLE_FLOOR_DATA);
+    expect(stations[0].dataCount).toBe("582 MML briefs · 378 labs");
+    expect(stations[1].dataCount).toBe("20 topics · 95 subtopics");
+  });
+
+  it("builds 4 platform planes from slim FloorPageData", () => {
+    const planes = buildPlatformPlanes(SAMPLE_FLOOR_DATA);
+    expect(planes).toHaveLength(4);
+    expect(planes[0].id).toBe("signal-desk-studio");
+    expect(planes[0].metrics).toBe("44 repos · 582 MML briefs · 95 trends");
+    expect(planes[1].external).toBe(true);
+  });
+
+  it("builds 5 evidence register entries from slim FloorPageData", () => {
+    const register = buildEvidenceRegister(SAMPLE_FLOOR_DATA);
+    expect(register).toHaveLength(5);
+    expect(register[0].id).toBe("EV-01");
+    expect(register[0].claim).toContain("44 course & systems repos, 582 Why-Ladder MML packets, 378 Zero-GPU labs");
+    expect(register[1].claim).toContain("20 frontier topics and 95 source-pinned subtopics");
+    expect(register[4].status).toContain("Open");
   });
 });

@@ -4,10 +4,9 @@ import { useMemo, useState } from "react";
 import { CoverageMatrixSheet } from "../../components/floor/CoverageMatrixSheet";
 import { EvidenceRegisterSheet } from "../../components/floor/EvidenceRegisterSheet";
 import {
-  CONSTELLATION,
-  EVIDENCE_REGISTER,
-  LANDSCAPE,
+  buildEvidenceRegister,
   computeHardwareBudget,
+  type FloorPageData,
 } from "../../components/floor/floorData";
 import {
   HardwareBudgetSimulator,
@@ -15,7 +14,11 @@ import {
 } from "../../components/floor/HardwareBudgetSimulator";
 import { PlatformFloorSheet } from "../../components/floor/PlatformFloorSheet";
 
-export default function FloorClientPage() {
+interface FloorClientPageProps {
+  data: FloorPageData;
+}
+
+export default function FloorClientPage({ data }: FloorClientPageProps) {
   const [simState, setSimState] = useState<SimulatorState>({
     simParamsB: 70,
     simBits: 4,
@@ -36,14 +39,16 @@ export default function FloorClientPage() {
     [simState],
   );
 
+  const evidenceRegister = useMemo(() => buildEvidenceRegister(data), [data]);
+
   const exportDrawingSetJson = () => {
     const snapshot = {
       sheet_set: "FSA-000..FSA-003",
       claims_allowed: false,
-      constellation: CONSTELLATION.summary,
-      landscape: LANDSCAPE.summary,
+      constellation: data.constellationSummary,
+      landscape: data.landscapeSummary,
       simulator_state: { ...simState, ...simCalc },
-      evidence_register: EVIDENCE_REGISTER,
+      evidence_register: evidenceRegister,
     };
     const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -56,10 +61,10 @@ export default function FloorClientPage() {
 
   return (
     <div className="s2s-platform-floor" data-testid="s2s-platform-floor-page">
-      <PlatformFloorSheet onExportSpecJson={exportDrawingSetJson} />
-      <CoverageMatrixSheet />
+      <PlatformFloorSheet data={data} onExportSpecJson={exportDrawingSetJson} />
+      <CoverageMatrixSheet data={data} />
       <HardwareBudgetSimulator state={simState} onChange={setSimState} />
-      <EvidenceRegisterSheet />
+      <EvidenceRegisterSheet data={data} />
     </div>
   );
 }

@@ -1,6 +1,4 @@
 import { ROOFLINEOS_ORIGIN } from "../CommandPalette";
-import constellationData from "../../data/course-constellation.json";
-import landscapeData from "../../data/frontier-landscape.json";
 
 export type CountMode = "data" | "docs";
 export type FloorState = "populated" | "empty" | "blocked" | "rollback";
@@ -24,6 +22,37 @@ export interface Station {
   summary: string;
 }
 
+export interface PlatformPlane {
+  id: string;
+  name: string;
+  repo: string;
+  role: string;
+  metrics: string;
+  href: string;
+  external: boolean;
+}
+
+export interface EvidenceRegisterEntry {
+  id: string;
+  claim: string;
+  source: string;
+  status: string;
+  gate: string;
+}
+
+export interface FloorConstellationSummary {
+  total_repos: number;
+  total_packets: number;
+  total_labs: number;
+  deep_surveys_count?: number;
+}
+
+export interface FloorLandscapeSummary {
+  total_topics: number;
+  total_subtopics: number;
+  limit_counts: Record<string, number>;
+}
+
 export interface LandscapeSubtopic {
   slug: string;
   title: string;
@@ -33,7 +62,6 @@ export interface LandscapeSubtopic {
   source_sha256: string;
   research_problem?: string;
   solution_approach?: string;
-  disproof_test?: string;
 }
 
 export interface LandscapeTopic {
@@ -44,23 +72,26 @@ export interface LandscapeTopic {
   subtopics: LandscapeSubtopic[];
 }
 
-export const CONSTELLATION = constellationData as {
-  summary: {
-    total_repos: number;
-    total_packets: number;
-    total_labs: number;
-    deep_surveys_count?: number;
-  };
-  repos: { name: string; labs_count: number; packet_count: number }[];
-};
-
-export const LANDSCAPE = landscapeData as {
-  summary: {
-    total_topics: number;
-    total_subtopics: number;
-    limit_counts: Record<string, number>;
-  };
+export interface FloorPageData {
+  constellationSummary: FloorConstellationSummary;
+  repoLabCounts: Record<string, number>;
+  landscapeSummary: FloorLandscapeSummary;
   topics: LandscapeTopic[];
+}
+
+export const DEFAULT_FLOOR_DATA: FloorPageData = {
+  constellationSummary: {
+    total_repos: 0,
+    total_packets: 0,
+    total_labs: 0,
+  },
+  repoLabCounts: {},
+  landscapeSummary: {
+    total_topics: 0,
+    total_subtopics: 0,
+    limit_counts: {},
+  },
+  topics: [],
 };
 
 export const FAMILY_LABELS: Record<Exclude<HardwareFamily, "all">, { label: string; workspace: string; tab: string }> = {
@@ -169,84 +200,88 @@ export function buildMissionSpecHandoffUrl(
   return `${ROOFLINEOS_ORIGIN}/?handoff_b64=${encodeBase64Url(payload)}`;
 }
 
-export const PLATFORM_PLANES = [
-  {
-    id: "signal-desk-studio",
-    name: "Signal-Desk Studio",
-    repo: "frontier-signal-atlas",
-    role: "Research, 3-Lens Triangulation & Human Meaning Review Control Plane",
-    metrics: `${CONSTELLATION.summary.total_repos} repos · ${CONSTELLATION.summary.total_packets} MML briefs · ${LANDSCAPE.summary.total_subtopics} trends`,
-    href: "/studio",
-    external: false,
-  },
-  {
-    id: "rooflineos",
-    name: "RooflineOS",
-    repo: "mit-65940-efficient-ai-concepts-research",
-    role: "Hardware-Bounded Compilation, Preflight Gate & Governed Canary Rollout",
-    metrics: "5 hardware families · SQLite WAL audit ledger · ?handoff_b64= / ?drift_b64=",
-    href: `${ROOFLINEOS_ORIGIN}/`,
-    external: true,
-  },
-  {
-    id: "agent-os",
-    name: "AgentOS Platform",
-    repo: "agent-os-platform + /agents",
-    role: "Multi-Step Agent Execution, Verifier Gates & Approval Workflows",
-    metrics: "Digest-pinned MissionSpecs · TaskProgress · Consent Ledger",
-    href: "/agents",
-    external: false,
-  },
-  {
-    id: "world-models-os",
-    name: "World Models & Physical AI OS",
-    repo: "world-models-os + /landscape",
-    role: "Learned Dynamics, MPC Safety Envelopes & Physics Verification",
-    metrics: "Driving, robotics & PDE surrogates · Disproof-gated claims",
-    href: "/landscape",
-    external: false,
-  },
-];
+export function buildPlatformPlanes(data: FloorPageData = DEFAULT_FLOOR_DATA): PlatformPlane[] {
+  return [
+    {
+      id: "signal-desk-studio",
+      name: "Signal-Desk Studio",
+      repo: "frontier-signal-atlas",
+      role: "Research, 3-Lens Triangulation & Human Meaning Review Control Plane",
+      metrics: `${data.constellationSummary.total_repos} repos · ${data.constellationSummary.total_packets} MML briefs · ${data.landscapeSummary.total_subtopics} trends`,
+      href: "/studio",
+      external: false,
+    },
+    {
+      id: "rooflineos",
+      name: "RooflineOS",
+      repo: "mit-65940-efficient-ai-concepts-research",
+      role: "Hardware-Bounded Compilation, Preflight Gate & Governed Canary Rollout",
+      metrics: "5 hardware families · SQLite WAL audit ledger · ?handoff_b64= / ?drift_b64=",
+      href: `${ROOFLINEOS_ORIGIN}/`,
+      external: true,
+    },
+    {
+      id: "agent-os",
+      name: "AgentOS Platform",
+      repo: "agent-os-platform + /agents",
+      role: "Multi-Step Agent Execution, Verifier Gates & Approval Workflows",
+      metrics: "Digest-pinned MissionSpecs · TaskProgress · Consent Ledger",
+      href: "/agents",
+      external: false,
+    },
+    {
+      id: "world-models-os",
+      name: "World Models & Physical AI OS",
+      repo: "world-models-os + /landscape",
+      role: "Learned Dynamics, MPC Safety Envelopes & Physics Verification",
+      metrics: "Driving, robotics & PDE surrogates · Disproof-gated claims",
+      href: "/landscape",
+      external: false,
+    },
+  ];
+}
 
-export const EVIDENCE_REGISTER = [
-  {
-    id: "EV-01",
-    claim: `${CONSTELLATION.summary.total_repos} course & systems repos, ${CONSTELLATION.summary.total_packets} Why-Ladder MML packets, ${CONSTELLATION.summary.total_labs} Zero-GPU labs`,
-    source: "scripts/build_course_constellation.py -> platform/frontend/src/data/course-constellation.json",
-    status: "Verified in repo",
-    gate: "0 Layer-1 clichés · 0 circular why-words",
-  },
-  {
-    id: "EV-02",
-    claim: `${LANDSCAPE.summary.total_topics} frontier topics and ${LANDSCAPE.summary.total_subtopics} source-pinned subtopics with 3-Lens triangulation`,
-    source: "data/taxonomy.json + analysis/trends/*.json -> scripts/build_frontier_landscape.py",
-    status: "Verified in repo",
-    gate: "SHA-256 pinned · claims_allowed: false",
-  },
-  {
-    id: "EV-03",
-    claim: "Zero-copy-paste Atlas -> RooflineOS (?handoff_b64=) and RooflineOS -> Atlas (?drift_b64=) round-trip",
-    source: "mit-65940/platform/deploy/verify_unified_stack.py + frontier-signal-atlas/platform/frontend/src/app/blind/ClientPage.tsx",
-    status: "Verified in Chromium E2E",
-    gate: "Passes desktop + tablet + mobile",
-  },
-  {
-    id: "EV-04",
-    claim: "Governed canary policy rollout + automatic latency rollback on roofline-router",
-    source: "mit-65940/platform/backend/app/services/router_fleet.py + tests/test_governed_rollout.py",
-    status: "Verified in local rehearsal",
-    gate: "Fails closed without ROOFLINE_ADMIN_TOKEN",
-  },
-  {
-    id: "EV-05",
-    claim: "External GPU serving acceptance & independent human Meaning Review promotion",
-    source: "mit-65940/vision/acceptance/platform-family-acceptance-matrix.md",
-    status: "Open external gate (hold)",
-    gate: "Requires external GPU + OIDC/JWKS + human reviewer",
-  },
-];
+export function buildEvidenceRegister(data: FloorPageData = DEFAULT_FLOOR_DATA): EvidenceRegisterEntry[] {
+  return [
+    {
+      id: "EV-01",
+      claim: `${data.constellationSummary.total_repos} course & systems repos, ${data.constellationSummary.total_packets} Why-Ladder MML packets, ${data.constellationSummary.total_labs} Zero-GPU labs`,
+      source: "scripts/build_course_constellation.py -> platform/frontend/src/data/course-constellation.json",
+      status: "Verified in repo",
+      gate: "0 Layer-1 clichés · 0 circular why-words",
+    },
+    {
+      id: "EV-02",
+      claim: `${data.landscapeSummary.total_topics} frontier topics and ${data.landscapeSummary.total_subtopics} source-pinned subtopics with 3-Lens triangulation`,
+      source: "data/taxonomy.json + analysis/trends/*.json -> scripts/build_frontier_landscape.py",
+      status: "Verified in repo",
+      gate: "SHA-256 pinned · claims_allowed: false",
+    },
+    {
+      id: "EV-03",
+      claim: "Zero-copy-paste Atlas -> RooflineOS (?handoff_b64=) and RooflineOS -> Atlas (?drift_b64=) round-trip",
+      source: "mit-65940/platform/deploy/verify_unified_stack.py + frontier-signal-atlas/platform/frontend/src/app/blind/ClientPage.tsx",
+      status: "Verified in Chromium E2E",
+      gate: "Passes desktop + tablet + mobile",
+    },
+    {
+      id: "EV-04",
+      claim: "Governed canary policy rollout + automatic latency rollback on roofline-router",
+      source: "mit-65940/platform/backend/app/services/router_fleet.py + tests/test_governed_rollout.py",
+      status: "Verified in local rehearsal",
+      gate: "Fails closed without ROOFLINE_ADMIN_TOKEN",
+    },
+    {
+      id: "EV-05",
+      claim: "External GPU serving acceptance & independent human Meaning Review promotion",
+      source: "mit-65940/vision/acceptance/platform-family-acceptance-matrix.md",
+      status: "Open external gate (hold)",
+      gate: "Requires external GPU + OIDC/JWKS + human reviewer",
+    },
+  ];
+}
 
-export function buildFloorStations(): Station[] {
+export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): Station[] {
   return [
     {
       id: "constellation",
@@ -254,7 +289,7 @@ export function buildFloorStations(): Station[] {
       name: "Research Constellation",
       short: "Constellation",
       repo: "44 sibling repos",
-      dataCount: `${CONSTELLATION.summary.total_packets} MML briefs · ${CONSTELLATION.summary.total_labs} labs`,
+      dataCount: `${data.constellationSummary.total_packets} MML briefs · ${data.constellationSummary.total_labs} labs`,
       docsCount: "44 course & systems repos",
       fileRef: "scripts/build_course_constellation.py",
       href: "/studio",
@@ -268,7 +303,7 @@ export function buildFloorStations(): Station[] {
       name: "Frontier Landscape & AtlasOS",
       short: "Landscape",
       repo: "frontier-signal-atlas",
-      dataCount: `${LANDSCAPE.summary.total_topics} topics · ${LANDSCAPE.summary.total_subtopics} subtopics`,
+      dataCount: `${data.landscapeSummary.total_topics} topics · ${data.landscapeSummary.total_subtopics} subtopics`,
       docsCount: "20 topics · 95 trends",
       fileRef: "data/taxonomy.json",
       href: "/landscape",

@@ -4,35 +4,32 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ROOFLINEOS_ORIGIN } from "../CommandPalette";
 import {
-  CONSTELLATION,
   FAMILY_LABELS,
-  LANDSCAPE,
   mapTopicToHardwareFamily,
+  type FloorPageData,
   type HardwareFamily,
 } from "./floorData";
 
-export function CoverageMatrixSheet() {
-  const [familyFilter, setFamilyFilter] = useState<HardwareFamily>("all");
-  const [expandedTopicId, setExpandedTopicId] = useState<string>(LANDSCAPE.topics[0]?.id ?? "");
+interface CoverageMatrixSheetProps {
+  data: FloorPageData;
+}
 
-  const repoLabLookup = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const r of CONSTELLATION.repos) map.set(r.name, r.labs_count);
-    return map;
-  }, []);
+export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
+  const [familyFilter, setFamilyFilter] = useState<HardwareFamily>("all");
+  const [expandedTopicId, setExpandedTopicId] = useState<string>(data.topics[0]?.id ?? "");
 
   const coverageRows = useMemo(() => {
-    return LANDSCAPE.topics
+    return data.topics
       .map((topic) => {
         const family = mapTopicToHardwareFamily(topic.id);
         const anchorRepos = Array.from(new Set(topic.subtopics.map((s) => s.anchor_repo).filter(Boolean)));
-        const labsCount = anchorRepos.reduce((sum, r) => sum + (repoLabLookup.get(r) || 0), 0);
+        const labsCount = anchorRepos.reduce((sum, r) => sum + (data.repoLabCounts[r] || 0), 0);
         const pinnedCount = topic.subtopics.filter((s) => s.source_sha256.length >= 32).length;
         const reviewedCount = topic.subtopics.filter((s) => s.claims_allowed).length;
         return { ...topic, family, anchorRepos, labsCount, pinnedCount, reviewedCount };
       })
       .filter((row) => familyFilter === "all" || row.family === familyFilter);
-  }, [familyFilter, repoLabLookup]);
+  }, [data.repoLabCounts, data.topics, familyFilter]);
 
   const expandedTopic = useMemo(
     () => coverageRows.find((r) => r.id === expandedTopicId) || coverageRows[0] || null,

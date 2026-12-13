@@ -1,8 +1,15 @@
 "use client";
 
-import { EVIDENCE_REGISTER } from "./floorData";
+import { useMemo } from "react";
+import { buildEvidenceRegister, type FloorPageData } from "./floorData";
 
-export function EvidenceRegisterSheet() {
+interface EvidenceRegisterSheetProps {
+  data: FloorPageData;
+}
+
+export function EvidenceRegisterSheet({ data }: EvidenceRegisterSheetProps) {
+  const evidenceRegister = useMemo(() => buildEvidenceRegister(data), [data]);
+
   return (
     <section className="s2s-sheet panel" data-testid="s2s-sheet-02" style={{ marginTop: "18px" }}>
       <div className="eyebrow" style={{ color: "var(--teal)" }}>
@@ -20,7 +27,7 @@ export function EvidenceRegisterSheet() {
             </tr>
           </thead>
           <tbody>
-            {EVIDENCE_REGISTER.map((ev) => (
+            {evidenceRegister.map((ev) => (
               <tr key={ev.id}>
                 <td className="mono">{ev.id}</td>
                 <td>{ev.claim}</td>
