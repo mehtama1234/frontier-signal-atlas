@@ -18,6 +18,7 @@ import {
   Unlock,
 } from "lucide-react";
 import knowledgeData from "../../data/studio-knowledge.json";
+import { ConceptIllustration } from "../../components/ConceptIllustration";
 
 type LayerTab = 1 | 2 | 3 | 4;
 type MasteryGrade = "strong" | "partial" | "misconception";
@@ -138,7 +139,7 @@ export default function CourseLibraryPage() {
     [course, selectedSlug],
   );
 
-  // Keyboard shortcuts: 1/2/3/4 switch layers, Space unlocks rubric, J/K navigates pillars
+  // Keyboard shortcuts: 1/2/3/4 switch layers, Space reveals rubric, J/K navigates pillars
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -264,7 +265,7 @@ export default function CourseLibraryPage() {
           First-Principles Course Library ({knowledgeData.total_course_repos} Repos · {CORPUS.length || knowledgeData.total_harvested_packets} Packets)
         </h1>
         <p style={{ margin: 0, opacity: 0.85, maxWidth: "78ch", lineHeight: 1.5 }}>
-          Keys: <code>1/2/3/4</code> switch layers · <code>Space</code> unlocks transfer rubric · <code>J/K</code> next/prev pillar.
+          Keys: <code>1/2/3/4</code> switch layers · <code>Space</code> reveals transfer rubric · <code>J/K</code> next/prev pillar.
         </p>
         <div style={{ marginTop: "0.65rem", display: "flex", flexWrap: "wrap", gap: "0.5rem", fontSize: "0.78rem" }}>
           <Link href="/studio" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
@@ -415,6 +416,13 @@ export default function CourseLibraryPage() {
                 <Eye size={13} /> Send to Blinded Review →
               </Link>
             </div>
+
+            <ConceptIllustration
+              title={packet.title}
+              limit={packet.fundamental_limit}
+              simplePicture={packet.layer_3.simple_picture}
+              whatChanged={packet.layer_3.what_changed}
+            />
 
             <div role="tablist" aria-label="3-Layer Progressive Disclosure" style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
               {([

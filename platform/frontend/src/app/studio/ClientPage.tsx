@@ -10,7 +10,9 @@ import { XrLimitBoard } from "@mehtama1234/signal-desk-ui/boards/XrLimit";
 import { CnBeforeAfterBoard } from "@mehtama1234/signal-desk-ui/boards/CnBeforeAfter";
 import constellationData from "../../data/course-constellation.json";
 import { ROOFLINEOS_ORIGIN } from "../../components/CommandPalette";
+import { ConceptIllustration } from "../../components/ConceptIllustration";
 import { StudioAnalyticsPanel } from "../../components/StudioAnalyticsPanel";
+import { WhyLadderDiagram } from "../../components/WhyLadderDiagram";
 
 function encodeBase64Url(obj: Record<string, unknown>): string {
   const bytes = new TextEncoder().encode(JSON.stringify(obj));
@@ -77,6 +79,15 @@ interface CoursePacket {
     sha256: string;
     inspection_scope: string;
   };
+  plain_language_audit?: {
+    cliche_count: number;
+    circular_why_count: number;
+    avg_sentence_words: number;
+    has_sha256: boolean;
+    has_disproof_test: boolean;
+  };
+  deep_survey_md?: string;
+  verified_labs?: { lab_id: string; passed: boolean; takeaway: string }[];
   why_ladder: {
     what_changed: string;
     why_it_helps: string;
@@ -163,7 +174,7 @@ export default function CoursesClientPage() {
   const [search, setSearch] = useState<string>("");
   const [activeId, setActiveId] = useState<string>(DATA.packets[0]?.id ?? "");
   const [compareId, setCompareId] = useState<string>("");
-  const [readerTab, setReaderTab] = useState<"layer1" | "layer2" | "layer3" | "ladder" | "story" | "deck">("layer1");
+  const [readerTab, setReaderTab] = useState<"layer1" | "layer2" | "layer3" | "ladder" | "deep" | "story" | "deck">("layer1");
   const [showAnalytics, setShowAnalytics] = useState<boolean>(false);
   const [showArch, setShowArch] = useState<boolean>(false);
   const [showReference, setShowReference] = useState<"none" | "limit" | "beforeAfter">("none");
@@ -198,7 +209,7 @@ export default function CoursesClientPage() {
         const cmpMatch = DATA.packets.find((p) => p.slug === urlCompare || p.id === urlCompare);
         if (cmpMatch) setCompareId(cmpMatch.id);
       }
-      if (urlTab && ["layer1", "layer2", "layer3", "ladder", "story", "deck"].includes(urlTab)) {
+      if (urlTab && ["layer1", "layer2", "layer3", "ladder", "deep", "story", "deck"].includes(urlTab)) {
         setReaderTab(urlTab as typeof readerTab);
       }
     } catch {
@@ -590,6 +601,14 @@ export default function CoursesClientPage() {
                 </div>
               )}
 
+              {/* Visual Mental Model Illustration */}
+              <ConceptIllustration
+                title={activePacket.title}
+                limit={activePacket.fundamental_limit}
+                simplePicture={activePacket.why_ladder.simple_picture}
+                whatChanged={activePacket.why_ladder.what_changed}
+              />
+
               {/* Reader Layer Tabs */}
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "14px" }} role="tablist" aria-label="Reading layers">
                 {(
@@ -598,6 +617,7 @@ export default function CoursesClientPage() {
                     ["layer2", "Layer 2 · Analogy & Transfer Puzzle"],
                     ["layer3", "Layer 3 · Precise Terms & Provenance"],
                     ["ladder", "5-Rung Why-Ladder"],
+                    ["deep", "Deep Writeup & Labs"],
                     ["story", "Guided Storyboard"],
                     ["deck", "Slide Deck & Export"],
                   ] as const
@@ -712,16 +732,59 @@ export default function CoursesClientPage() {
 
               {readerTab === "ladder" && (
                 <div data-testid="reader-panel-ladder">
-                  <ol className="ladder-list">
-                    <li><strong>1. What Changed:</strong> {activePacket.why_ladder.what_changed}</li>
-                    <li><strong>2. Why It Helps (Causal Mechanism):</strong> {activePacket.why_ladder.why_it_helps}</li>
-                    <li>
-                      <strong>3. Why That Matters ({LIMIT_LABELS[activePacket.fundamental_limit] || activePacket.fundamental_limit}):</strong>{" "}
-                      {activePacket.why_ladder.why_that_matters}
-                    </li>
-                    <li><strong>4. Simple Physical Picture:</strong> {activePacket.why_ladder.simple_picture}</li>
-                    <li><strong>5. Disproof Test:</strong> {activePacket.why_ladder.disproof_test}</li>
-                  </ol>
+                  <WhyLadderDiagram
+                    fundamentalLimitLabel={LIMIT_LABELS[activePacket.fundamental_limit] || activePacket.fundamental_limit}
+                    whatChanged={activePacket.why_ladder.what_changed}
+                    whyItHelps={activePacket.why_ladder.why_it_helps}
+                    whyThatMatters={activePacket.why_ladder.why_that_matters}
+                    simplePicture={activePacket.why_ladder.simple_picture}
+                    disproofTest={activePacket.why_ladder.disproof_test}
+                    audit={activePacket.plain_language_audit}
+                  />
+                </div>
+              )}
+
+              {readerTab === "deep" && (
+                <div data-testid="reader-panel-deep">
+                  <h3>Detailed Conceptual Writeup &amp; Verified Labs</h3>
+                  {activePacket.deep_survey_md ? (
+                    <pre
+                      style={{
+                        whiteSpace: "pre-wrap",
+                        fontFamily: "var(--font-body, Georgia, serif)",
+                        fontSize: "14px",
+                        lineHeight: 1.65,
+                        padding: "14px 16px",
+                        borderRadius: "8px",
+                        border: "1px solid var(--line)",
+                        background: "rgba(128, 145, 168, 0.06)",
+                        maxHeight: "480px",
+                        overflowY: "auto",
+                      }}
+                    >
+                      {activePacket.deep_survey_md}
+                    </pre>
+                  ) : (
+                    <div style={{ display: "grid", gap: "10px" }}>
+                      <p><strong>Core Puzzle:</strong> {activePacket.mml.question_and_purpose}</p>
+                      <p><strong>Plain Explanation:</strong> {activePacket.mml.layer_1_plain_answer}</p>
+                      <p><strong>Causal Mechanism:</strong> {activePacket.why_ladder.why_it_helps}</p>
+                      <p><strong>Physical Limit ({LIMIT_LABELS[activePacket.fundamental_limit] || activePacket.fundamental_limit}):</strong> {activePacket.why_ladder.why_that_matters}</p>
+                      <p><strong>Disproof Test:</strong> {activePacket.why_ladder.disproof_test}</p>
+                    </div>
+                  )}
+                  {activePacket.verified_labs && activePacket.verified_labs.length > 0 && (
+                    <div style={{ marginTop: "14px" }}>
+                      <h4>Verified Zero-GPU Labs ({activePacket.repo_label})</h4>
+                      <ul style={{ margin: "6px 0 0", paddingLeft: "18px", display: "grid", gap: "6px" }}>
+                        {activePacket.verified_labs.map((lab) => (
+                          <li key={lab.lab_id}>
+                            <code>{lab.lab_id}</code> ({lab.passed ? "PASS" : "FAIL"}) — {lab.takeaway}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               )}
 
