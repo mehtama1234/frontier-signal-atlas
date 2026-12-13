@@ -1138,6 +1138,131 @@ article:focus-visible {
   }
 }
 
+.concept-illustration {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--paper, #0f1622);
+}
+.concept-illustration-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.concept-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: var(--teal);
+}
+.concept-svg .svg-box-muted {
+  fill: rgba(128, 145, 168, 0.12);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.concept-svg .svg-box-accent {
+  fill: rgba(120, 228, 193, 0.14);
+  stroke: var(--teal);
+  stroke-width: 1.8;
+}
+.concept-svg .svg-title {
+  fill: currentColor;
+  font-size: 13px;
+  font-weight: 700;
+}
+.concept-svg .svg-sub {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.concept-svg .svg-edge-ok {
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+.concept-svg .svg-edge-warn {
+  stroke: #d97745;
+  stroke-width: 2;
+}
+.concept-svg .svg-pill-warn {
+  fill: rgba(217, 119, 69, 0.22);
+  stroke: #d97745;
+  stroke-width: 1;
+}
+.concept-svg .svg-pill-txt {
+  fill: #f5b995;
+  font-size: 11px;
+  font-weight: 700;
+}
+.concept-svg .svg-dot {
+  fill: var(--teal);
+}
+.concept-illustration-caption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.plain-audit-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.why-rungs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.why-rung-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.why-rung-card {
+  text-align: left;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(128, 145, 168, 0.06);
+  color: inherit;
+  cursor: pointer;
+}
+.why-rung-card:hover,
+.why-rung-card.focused {
+  border-color: var(--teal);
+  background: rgba(120, 228, 193, 0.08);
+}
+.why-rung-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.why-rung-q {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.why-rung-a {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.why-rung-connector {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  padding: 2px 0;
+}
+
+
 
 .workspace-crumb {
   display: flex;

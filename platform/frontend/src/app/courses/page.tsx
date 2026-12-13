@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import knowledgeData from "../../data/studio-knowledge.json";
 import ConceptMechanismDiagram from "../../components/ConceptMechanismDiagram";
+import { ConceptIllustration } from "../../components/ConceptIllustration";
 
 type LayerTab = 1 | 2 | 3 | 4;
 type MasteryGrade = "strong" | "partial" | "misconception";
@@ -139,7 +140,7 @@ export default function CourseLibraryPage() {
     [course, selectedSlug],
   );
 
-  // Keyboard shortcuts: 1/2/3/4 switch layers, Space unlocks rubric, J/K navigates pillars
+  // Keyboard shortcuts: 1/2/3/4 switch layers, Space reveals rubric, J/K navigates pillars
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -416,6 +417,13 @@ export default function CourseLibraryPage() {
                 <Eye size={13} /> Send to Blinded Review →
               </Link>
             </div>
+
+            <ConceptIllustration
+              title={packet.title}
+              limit={packet.fundamental_limit}
+              simplePicture={packet.layer_3.simple_picture}
+              whatChanged={packet.layer_3.what_changed}
+            />
 
             <div role="tablist" aria-label="3-Layer Progressive Disclosure" style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
               {([
