@@ -350,7 +350,7 @@ main {
   border-bottom: 1px solid #6d3841;
   font-size: 12px;
 }
-header {
+main > header {
   height: 55px;
   display: flex;
   align-items: center;
@@ -360,7 +360,7 @@ header {
   font-size: 13px;
   color: #b8c5d2;
 }
-header span {
+main > header span {
   color: #58697e;
 }
 article {
@@ -704,7 +704,7 @@ summary {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 9px;
 }
-.journey-step {
+.journey-steps .journey-step {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -713,12 +713,13 @@ summary {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #111923;
+  white-space: normal;
   transition: border-color .15s ease, transform .15s ease;
 }
-.journey-step:hover { border-color: var(--teal); transform: translateY(-2px); }
+.journey-steps .journey-step:hover { border-color: var(--teal); transform: translateY(-2px); }
 .journey-number { color: #8ea4b2; font: 10px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .8px; }
-.journey-step strong { margin: 9px 0 4px; font-size: 14px; }
-.journey-step > span:not(.journey-number):not(.journey-link) { color: var(--muted); font-size: 12px; }
+.journey-steps .journey-step strong { margin: 9px 0 4px; font-size: 14px; }
+.journey-steps .journey-step > span:not(.journey-number):not(.journey-link) { color: var(--muted); font-size: 12px; }
 .journey-link { margin-top: auto; padding-top: 12px; color: var(--teal); font-size: 12px; }
 .specialist-workflows {
   display: grid;
@@ -807,7 +808,7 @@ article:focus-visible {
   .journey-heading { align-items: flex-start; }
   .journey-heading > .muted { display: none; }
   .journey-steps { grid-template-columns: 1fr; }
-  .journey-step { min-height: 130px; }
+  .journey-steps .journey-step { min-height: 130px; }
   .shell {
     display: block;
   }
@@ -879,15 +880,18 @@ article:focus-visible {
 }
 .journey-step {
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
+  min-height: 0;
   gap: 6px;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 }
 .journey-step:hover {
   color: #e6edf5;
@@ -1133,6 +1137,131 @@ article:focus-visible {
     max-height: 300px;
   }
 }
+
+.concept-illustration {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--paper, #0f1622);
+}
+.concept-illustration-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.concept-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: var(--teal);
+}
+.concept-svg .svg-box-muted {
+  fill: rgba(128, 145, 168, 0.12);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.concept-svg .svg-box-accent {
+  fill: rgba(120, 228, 193, 0.14);
+  stroke: var(--teal);
+  stroke-width: 1.8;
+}
+.concept-svg .svg-title {
+  fill: currentColor;
+  font-size: 13px;
+  font-weight: 700;
+}
+.concept-svg .svg-sub {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.concept-svg .svg-edge-ok {
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+.concept-svg .svg-edge-warn {
+  stroke: #d97745;
+  stroke-width: 2;
+}
+.concept-svg .svg-pill-warn {
+  fill: rgba(217, 119, 69, 0.22);
+  stroke: #d97745;
+  stroke-width: 1;
+}
+.concept-svg .svg-pill-txt {
+  fill: #f5b995;
+  font-size: 11px;
+  font-weight: 700;
+}
+.concept-svg .svg-dot {
+  fill: var(--teal);
+}
+.concept-illustration-caption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.plain-audit-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.why-rungs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.why-rung-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.why-rung-card {
+  text-align: left;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(128, 145, 168, 0.06);
+  color: inherit;
+  cursor: pointer;
+}
+.why-rung-card:hover,
+.why-rung-card.focused {
+  border-color: var(--teal);
+  background: rgba(120, 228, 193, 0.08);
+}
+.why-rung-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.why-rung-q {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.why-rung-a {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.why-rung-connector {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  padding: 2px 0;
+}
+
 
 
 .workspace-crumb {
@@ -2365,6 +2494,9 @@ html[data-theme="pitch"] aside {
 .sd-illust-svg {
   width: 100%;
   max-width: 680px;
+.sd-limit-svg {
+  width: 100%;
+  max-width: 520px;
   height: auto;
   display: block;
   margin: 0 auto;
@@ -2472,3 +2604,82 @@ html[data-theme="pitch"] aside {
   margin: 8px 0;
 }
 
+
+.sd-survey-reader {
+  display: grid;
+  gap: 0.75rem;
+  font-family: var(--font-body, "Source Serif 4", Georgia, serif);
+  line-height: 1.68;
+  font-size: 0.98rem;
+}
+
+.sd-survey-h2 {
+  margin: 0.5rem 0 0.1rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.28rem;
+  letter-spacing: -0.02em;
+}
+
+.sd-survey-h3 {
+  margin: 0.65rem 0 0.1rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.08rem;
+  color: var(--teal);
+}
+
+.sd-survey-h4 {
+  margin: 0.45rem 0 0.05rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.sd-survey-p {
+  margin: 0;
+}
+
+.sd-survey-list {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.32rem;
+}
+
+.sd-survey-quote {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--teal);
+  background: rgba(45, 212, 191, 0.07);
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+}
+
+.sd-survey-code {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: rgba(8, 12, 18, 0.72);
+  border: 1px solid var(--line, #2a3947);
+  overflow-x: auto;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.sd-survey-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: sans-serif;
+  font-size: 0.85rem;
+}
+
+.sd-survey-table th,
+.sd-survey-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line, #2a3947);
+  text-align: left;
+}
+
+.sd-survey-table th {
+  font-weight: 700;
+  opacity: 0.85;
+}

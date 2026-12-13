@@ -176,24 +176,37 @@ function renderDiagram(limit: string) {
   }
 }
 
-export default function ConceptIllustration({
+export function ConceptIllustration({
   limit,
   caption,
+  title,
+  simplePicture,
+  whatChanged,
 }: {
   limit: string;
   caption?: string;
+  title?: string;
+  simplePicture?: string;
+  whatChanged?: string;
 }) {
   const meta = LIMIT_META[limit] ?? LIMIT_META.information;
+  const resolvedCaption = caption || simplePicture || whatChanged || meta.everydayLabel;
   return (
-    <figure className="sd-illust-frame" data-testid={`concept-illustration-${limit}`}>
+    <figure
+      className="sd-illust-frame"
+      data-testid={`concept-illustration-${limit}`}
+      aria-label={title ? `Conceptual illustration for ${title}: ${meta.heading}` : meta.heading}
+    >
       <div className="sd-illust-head">
         <span className="eyebrow">{meta.heading}</span>
         <span className="sd-illust-why">{meta.deepWhy}</span>
       </div>
       {renderDiagram(limit)}
       <figcaption className="sd-illust-caption">
-        <strong>Everyday mental picture:</strong> {caption || meta.everydayLabel}
+        <strong>Everyday mental picture:</strong> {resolvedCaption}
       </figcaption>
     </figure>
   );
 }
+
+export default ConceptIllustration;

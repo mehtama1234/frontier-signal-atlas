@@ -1,0 +1,266 @@
+/* VOICE work: a drawing set for a review pipeline, read by the people who run it
+   IDEA a scale model on a drafting sheet: stations on one plate, one gate in rust
+   PICTURE the 2.5D floor of the pipeline with four leaders on the review gate
+   COLOUR page #f4ede1, paper #fbf8f2, espresso bands, rust for the one focus part, peach on dark
+   TYPE Fraunces headlines with an italic turn, Inter Tight body, JetBrains Mono labels
+   LAYOUT laptop: title + legend across the top, the model sheet under it, all above the fold; phone: title, 2x detail crop, legend */
+
+/* Self-hosted fonts (OFL, from the Fontsource packages). */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url(../fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+
+/* The drawing set is one printed palette: it stays light whatever the viewer's theme. */
+:root,:root[data-theme="dark"],:root[data-theme="light"]{color-scheme:light}
+html,body{background:#f4ede1}
+body{color:#211a16}
+*{min-width:0}
+
+/* Labels never below 13 px. */
+.eyebrow,.cap,.legend .tm,.vcard .meta,.vcard .tm,th,.fn{font-size:13px}
+.cap{line-height:1.5}
+
+/* Header: 64 px, one line from 700 px up; menu button below 700 px. */
+.hd .wrap{min-height:64px;flex-wrap:nowrap;gap:8px 20px}
+.brand{white-space:nowrap}
+.nav{flex-wrap:nowrap;gap:4px 18px}
+.nav a{font-size:15px;white-space:nowrap}
+@media (max-width:899px){
+  .menu-btn{display:none}
+  .nav{display:flex;width:auto;flex-direction:row;align-items:center;padding:0}
+  .nav a{font-size:14px}
+  .nav{gap:4px 14px}
+}
+@media (max-width:699px){
+  .hd .wrap{flex-wrap:wrap}
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:4px 0 12px}
+  .nav.open{display:flex}
+  .nav a{font-size:17px}
+}
+.nav a[aria-current=page]{color:#e3b98f}
+
+/* Buttons on dark: peach fill, ink text. */
+.dk .cta,.deck-bar .cta,.dk .nav .cta{background:#e3b98f;color:#211a16;border-color:#e3b98f}
+.dk .cta:hover,.deck-bar .cta:hover{background:#ece4d5;color:#211a16;border-color:#ece4d5}
+.dk .cta.ghost{background:transparent;color:#fbf8f2;border-color:#e3b98f}
+.deck-bar .dot[aria-current=true]{background:#e3b98f;color:#211a16}
+.cta[disabled]{opacity:.55;cursor:not-allowed}
+
+/* Focus: 2 px ink ring everywhere. */
+:focus-visible{outline:2px solid #211a16;outline-offset:2px}
+.dk :focus-visible{outline-color:#fbf8f2}
+.dk .sheet :focus-visible{outline-color:#211a16}
+.s2s-floor a.s2s-st:focus-visible .s2s-tag path{stroke:#211a16;stroke-width:2.5}
+.s2s-floor a.s2s-st:focus-visible{outline:2px solid #211a16;outline-offset:2px}
+
+/* Prototype corner tag. */
+.proto-tag{font-size:13px;padding:8px 10px;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px))}
+
+/* Hero: title + legend, then the sheet. Fully above the fold at 1440×900 and 1200×800. */
+.hero{padding:16px 0 20px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 40px;align-items:end}
+.hero h1{font-size:clamp(28px,2.7vw,40px);line-height:1.08;max-width:28ch;margin-top:6px}
+.hero .lead{font-size:16px;margin-top:8px;max-width:60ch}
+.hero .sheet{margin-top:14px;padding:12px 16px 10px;box-shadow:6px 6px 0 rgba(58,46,38,.08);border:1px solid #dccfba}
+.hero .figfoot{margin-top:8px;padding-top:10px}
+.hero-legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;font:400 13px/1.35 'JetBrains Mono',monospace}
+.hero-legend li{display:flex;gap:8px;align-items:baseline;justify-content:space-between;border-bottom:1px solid #dccfba;padding:2px 0}
+.hero-legend a{text-decoration:none;display:flex;gap:8px;min-height:24px;align-items:baseline}
+.hero-legend a:hover{text-decoration:underline}
+.hero-legend .tg{color:#54493f}
+.hero-legend .v{font-weight:500;white-space:nowrap}
+.hero-legend .focus,.hero-legend .focus .tg,.hero-legend .focus .v{color:#9b4019}
+.hero-legend .v.conflict{text-decoration:underline double;text-underline-offset:3px}
+.seg{display:inline-flex;border:1.5px solid #211a16;border-radius:6px;overflow:hidden}
+.seg button{font:500 13px/1 'JetBrains Mono',monospace;min-height:44px;padding:0 14px;border:0;background:#fbf8f2;color:#211a16;cursor:pointer}
+.seg button+button{border-left:1.5px solid #211a16}
+.seg button[aria-pressed=true]{background:#211a16;color:#fbf8f2}
+.seg-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.seg-row .note{font-size:13px;color:#54493f}
+.floor-desk svg{display:block;width:100%;height:auto;max-height:calc(100vh - 414px);min-height:300px}
+@media (max-width:1099px){.hero-top{grid-template-columns:minmax(0,1fr)}.hero-legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:899px){.floor-desk svg{max-height:none}}
+@media (max-width:699px){.hero-legend{grid-template-columns:minmax(0,1fr)}}
+/* Floor label visibility: the kit hides labels under 1200 px; here the desktop model shows them from 900 px and phones get the 2x crop. */
+@media (max-width:1199px){.floor-desk .s2s-floor .s2s-lbl,.floor-desk .s2s-floor .s2s-tag,.floor-desk .s2s-floor .s2s-leaders{display:inline}}
+.floor-mobile .crop-box{border:1.5px dashed #9b4019;border-radius:6px;overflow:hidden;background:#fbf8f2}
+.floor-mobile .crop-box svg{display:block;width:100%;height:auto}
+.floor-mobile .ov svg{display:block;width:100%;height:auto}
+.crop-key{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:14px}
+.crop-key li{display:flex;gap:10px;align-items:baseline}
+.crop-key .n{font:500 13px 'JetBrains Mono',monospace;color:#9b4019;min-width:22px}
+
+/* Ghost tag: names the missing source. */
+.ghost-tag{display:inline-flex;align-items:center;gap:6px;font:500 13px/1.3 'JetBrains Mono',monospace;color:#54493f;border:1.5px dashed #8f7d69;border-radius:6px;padding:4px 8px;background:#f4ede1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M-2 10L10 -2M6 10L10 6M-2 2L2 -2' stroke='%238f7d69' stroke-opacity='.35'/%3E%3C/svg%3E")}
+
+/* Steps (how it works). */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,300px);gap:8px 24px;padding:20px 0;border-top:1px solid #dccfba;align-items:start}
+.steps .k{font:italic 400 48px/1 'Fraunces',serif;color:#54493f}
+.steps .focus .k{color:#9b4019}
+.steps h3{font-size:24px}
+.steps p{margin:6px 0 0;max-width:62ch}
+.steps .src{font:13px/1.6 'JetBrains Mono',monospace;color:#54493f;overflow-wrap:anywhere}
+@media (max-width:799px){.steps li{grid-template-columns:48px minmax(0,1fr)}.steps .src{grid-column:2}.steps .k{font-size:36px}}
+
+/* Evidence table. */
+.ev-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px;align-items:start}
+@media (max-width:999px){.ev-grid{grid-template-columns:minmax(0,1fr)}}
+.ev-ins{position:sticky;top:16px;background:#fbf8f2;border:1.5px solid #211a16;border-radius:6px;padding:20px}
+.ev-ins:focus{outline:2px solid #211a16;outline-offset:2px}
+td.src{font:13px/1.5 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+td.n{font-size:18px}
+.rowbtn{font:500 13px 'JetBrains Mono',monospace;min-height:24px;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:699px){
+  .stack thead{display:none}
+  .stack tr{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 12px;border-bottom:1px solid #dccfba}
+  .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}
+  .stack td::before{content:attr(data-l);font:500 13px 'JetBrains Mono',monospace;color:#54493f;flex:none}
+  .stack td.n{white-space:normal}
+}
+
+/* App: review queue. */
+.app-bar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin:16px 0}
+.tabs{display:flex;gap:0;border-bottom:1.5px solid #211a16;margin-top:20px;flex-wrap:wrap}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;text-decoration:none;font-weight:500;border:1.5px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;margin-bottom:-1.5px}
+.tabs a[aria-current=page]{border-color:#211a16;background:#fbf8f2}
+.app-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px;align-items:start}
+@media (max-width:999px){.app-grid{grid-template-columns:minmax(0,1fr)}}
+.qrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;padding:12px 14px;border-bottom:1px solid #dccfba;cursor:pointer;background:#fbf8f2}
+.qrow:hover{background:#ece4d5}
+.qrow[aria-current=true]{background:#ece4d5;box-shadow:inset 3px 0 0 #211a16}
+.qrow:focus-visible{outline:2px solid #211a16;outline-offset:-2px}
+.qrow .t{font-weight:500}
+.qrow .m{font:13px 'JetBrains Mono',monospace;color:#54493f;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px}
+.qrow .s{font:500 13px 'JetBrains Mono',monospace;white-space:nowrap}
+.qlist{border:1.5px solid #211a16;border-radius:6px;overflow:hidden;background:#fbf8f2}
+.qhead{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1.5px solid #211a16;font:500 13px 'JetBrains Mono',monospace;color:#54493f;flex-wrap:wrap}
+.skel-row{height:68px;border-bottom:1px solid #dccfba;background:#f4ede1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M-2 10L10 -2M6 10L10 6M-2 2L2 -2' stroke='%238f7d69' stroke-opacity='.4'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:no-preference){.skel-row{animation:pulse 1.4s ease-in-out infinite}}
+.panel{background:#fbf8f2;border:1.5px solid #211a16;border-radius:6px;padding:20px}
+.panel h2{font-size:26px;line-height:1.15}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px;font-size:14px;margin:14px 0 0}
+.kv dt{font:500 13px 'JetBrains Mono',monospace;color:#54493f}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.kv .mono{font-size:13px}
+fieldset{border:1.5px solid #dccfba;border-radius:6px;padding:10px 14px 12px;margin:0}
+legend{font:500 13px 'JetBrains Mono',monospace;padding:0 6px}
+.radios{display:flex;flex-wrap:wrap;gap:4px 16px}
+.radios label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.radios input{width:20px;height:20px;accent-color:#211a16;margin:0}
+.form-grid{display:grid;gap:14px;margin-top:16px}
+.sent-tag{font:500 13px 'JetBrains Mono',monospace;color:#54493f;border:1.5px dashed #8f7d69;border-radius:6px;padding:6px 10px}
+.done-box{border:1.5px solid #211a16;border-radius:6px;padding:16px;background:#f4ede1;margin-top:16px}
+.done-box:focus{outline:2px solid #211a16;outline-offset:2px}
+
+/* Deck: 16:9 at every width, arrow keys. */
+.deck-shell{min-height:0;background:#0f0b09}
+.deck-frame{padding:16px max(16px,3vw) 0;display:flex;justify-content:center}
+.stage-box{position:relative;width:100%;max-width:calc((100vh - 64px - 230px) * 16 / 9);min-width:0;aspect-ratio:16/9;height:auto;min-height:0;overflow:hidden;border-radius:6px}
+.stage{width:1280px;height:720px;transform-origin:0 0;position:absolute;left:0;top:0;transform:scale(.5)}
+.slide{padding:64px 80px;gap:28px}
+.slide h2{font-size:76px;line-height:1.04;max-width:20ch}
+.slide p.big{font-size:52px;line-height:1.2;max-width:none}
+.slide .art{display:flex;gap:28px;align-items:flex-end}
+.slide .fig-big{font:400 200px/0.9 'Fraunces',serif;font-variant-numeric:tabular-nums lining-nums}
+.slide .row52{font:400 52px/1.2 'Inter Tight',sans-serif}
+.slide.dkS .art{background:transparent;padding:0}
+.deck-notes{background:#3a2e26;color:#fbf8f2;padding:12px max(16px,3vw)}
+.deck-notes .in{max-width:1312px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.deck-notes .cap{color:#ece4d5;max-width:70ch}
+.deck-notes .eyebrow{color:#e3b98f}
+.deck-bar{gap:8px 12px}
+@media (max-width:699px){.stage-box{max-width:none}}
+
+/* Test page. */
+.tbl-wrap .st{white-space:nowrap}
+
+/* Footer. */
+.ft{padding:32px 0 72px}
+.ft .eyebrow{color:#e3b98f}
+
+/* Toast above the corner tag. */
+.toast{bottom:64px}
+
+/* Utilities and kit overrides for slides. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.slide .part-station svg{height:auto!important;width:100%!important;max-width:100%!important}
+.slide a{color:inherit}
+.slide.dkS a{color:#fbf8f2}
+.deck-shell:focus{outline:none}
+.deck-shell:focus-visible{outline:2px solid #fbf8f2;outline-offset:-4px}
+
+/* Title block fallback when the drawn one would shrink below 13 px. */
+.tb-html{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border:1.5px solid #211a16;background:#fbf8f2;color:#211a16;font-family:'JetBrains Mono',monospace;min-width:240px}
+.tb-html div{padding:6px 8px;border-right:1px solid #211a16;border-bottom:1px solid #211a16}
+.tb-html div:nth-child(2n){border-right:0}
+.tb-html div:nth-child(n+3){border-bottom:0}
+.tb-html dt{font-size:13px;color:#54493f;letter-spacing:.06em}
+.tb-html dd{margin:2px 0 0;font:500 13px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.figfoot .tb{flex:0 1 auto}
+/* Evidence key in table cells. */
+.evk{display:inline-flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.evk svg{width:48px;height:auto;flex:none}
+/* Wide kit drawings keep their 1:1 size and scroll inside their own box on narrow screens. */
+.bars{overflow-x:auto}
+.bars svg{max-width:none!important}
+.hero-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:4px}
+.hero-head .seg button{min-height:40px}
+@media (max-width:899px){
+  .hero .wrap{display:flex;flex-direction:column}
+  .hero-top{display:contents}
+  .hero-title{order:1}
+  .hero .sheet{order:2}
+  .hero-side{order:3;margin-top:16px}
+  .hero-head .seg button{min-height:44px}
+}
+.figfoot .cap{flex:1 1 280px;max-width:62ch}
+.hero .figfoot{flex-wrap:nowrap}
+@media (max-width:899px){.hero .figfoot{flex-wrap:wrap}}
+
+.rowbtn{white-space:nowrap}
+.route svg{display:block;width:100%;height:auto;max-height:480px}
+.slide .art{min-height:0}
+
+/* v2 deck: text + large drawn model; on phones the model fills the slide and the text sits below in HTML. */
+.slide{display:none;flex-direction:column;gap:20px}
+.slide.on{display:flex}
+.s-text{display:flex;flex-direction:column;gap:14px;flex:none}
+.s-art{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.s-art>svg{width:100%;height:100%;max-width:100%;max-height:100%}
+.s-art .pairs{display:flex;gap:56px;align-items:flex-end;height:100%;justify-content:center}
+.s-art .pair{display:flex;gap:4px;align-items:flex-end;height:100%}
+.s-art .pair svg{width:auto!important;max-height:100%}
+.s-art .duo{display:flex;gap:40px;align-items:flex-end;justify-content:center;height:100%}
+.s-art .duo svg{height:100%!important;width:auto!important}
+.stage-box.phone .s-text{display:none}
+.stage-box.phone .slide{padding:36px 48px}
+.slide-text{display:none;margin:0 0 12px;padding:0 0 0 24px;font-size:15px;line-height:1.5;color:#fbf8f2}
+.slide-text li{margin:2px 0}
+.slide-text li::marker{font:500 13px 'JetBrains Mono',monospace;color:#e3b98f}
+.deck-shell.phone .slide-text{display:block}
+.deck-notes .slide-note .in{max-width:1312px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.deck-shell.full::before{content:"";position:fixed;inset:0;background:#0f0b09;z-index:100}
+.deck-shell.full #dfull{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:max(12px,env(safe-area-inset-top,0px));z-index:102;background:#e3b98f;color:#211a16}
+.deck-shell.full #dprev,.deck-shell.full #dnext{position:fixed;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:102}
+.deck-shell.full #dprev{left:12px}.deck-shell.full #dnext{right:12px}
+
+/* v2 evidence focus. */
+.focus-sheet{border:1.5px solid #9b4019;box-shadow:6px 6px 0 rgba(155,64,25,.10)}
+.focus-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px 32px;align-items:center}
+.focus-art{display:flex;gap:8px;align-items:flex-end;justify-content:center}
+.focus-art>div{flex:0 1 170px}
+.focus-big{font:400 clamp(22px,2.2vw,30px)/1.2 'Fraunces',serif;margin:8px 0 0;max-width:30ch}
+.focus-list{margin:12px 0 0;padding-left:22px;display:grid;gap:6px;font-size:15px}
+.focus-list .mono{font-size:13px;color:#54493f;overflow-wrap:anywhere}
+.focus-list code{font:13px 'JetBrains Mono',monospace}
+@media (max-width:799px){.focus-grid{grid-template-columns:minmax(0,1fr)}}
+tr.focusrow td:first-child{box-shadow:inset 3px 0 0 #9b4019}
+.focus-art{flex-wrap:wrap}
+.focus-art>div{flex:none;width:150px}
+.focus-art>div.part-ghost{width:auto}
+.focus-art>div.part-ghost svg{max-width:none!important}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import knowledgeData from "../../data/studio-knowledge.json";
 import paperData from "../../data/paper-findings.json";
+import sotaData from "../../data/sota-landscape.json";
 
 describe("Signal-Desk Studio Knowledge Bundle & Paper Registry", () => {
   it("bundles all discovered course repos (>= 19) with featured 3-layer MML packets", () => {
@@ -41,5 +42,31 @@ describe("Signal-Desk Studio Knowledge Bundle & Paper Registry", () => {
       (p) => typeof p.deep_survey_md === "string" && p.deep_survey_md.length > 200
     );
     expect(withSurveys.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("enforces zero marketing clichés and zero circular result-words in Layer 1 and why_it_helps", () => {
+    const banned = /\b(revolutionary|paradigm shift|state-of-the-art|holistic|unlocks|seamless|game-changer|synergy|more robust|more efficient|works better|better performance|higher accuracy|more scalable)\b/i;
+    for (const c of knowledgeData.courses) {
+      for (const p of c.packets) {
+        expect(p.layer_1.plain_answer).not.toMatch(banned);
+        expect(p.layer_3.why_it_helps).not.toMatch(banned);
+      }
+    }
+  });
+
+  it("bundles the SOTA Landscape (20 themes, 95 subtopics) with research problems, 3-lens solutions, and zero cliches", () => {
+    expect(sotaData.summary.total_themes).toBe(20);
+    expect(sotaData.summary.total_subtopics).toBe(95);
+    for (const th of sotaData.themes) {
+      expect(th.subtopics.length).toBeGreaterThanOrEqual(1);
+      for (const s of th.subtopics) {
+        expect(s.research_problem.length).toBeGreaterThan(20);
+        expect(s.solution_approaches.academia.length).toBeGreaterThan(20);
+        expect(s.solution_approaches.industrial_lab.length).toBeGreaterThan(20);
+        expect(s.solution_approaches.industry.length).toBeGreaterThan(20);
+        expect(s.why_ladder.disproof_test.length).toBeGreaterThan(10);
+        expect(s.claims_allowed).toBe(false);
+      }
+    }
   });
 });

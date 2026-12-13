@@ -104,14 +104,34 @@ export function LabExplorer({ labs, selectedRepo, onClearRepo }: Props) {
               </div>
               <span className="sd-os-code">{lab.lab_id}.py</span>
               {entries.length > 0 ? (
-                <div className="sd-os-metrics">
-                  {entries.slice(0, 6).map(([k, v]) => (
-                    <div key={k} className="sd-os-metric">
-                      <span className="sd-os-metric__k">{k.replace(/_/g, " ")}</span>
-                      <span className="sd-os-metric__v">{formatVal(v)}</span>
+                (() => {
+                  const slice = entries.slice(0, 6);
+                  const maxVal = Math.max(
+                    ...slice.map(([, v]) => (typeof v === "number" && Number.isFinite(v) ? Math.abs(v) : 0)),
+                    1,
+                  );
+                  return (
+                    <div className="sd-os-metrics">
+                      {slice.map(([k, v]) => {
+                        const pct =
+                          typeof v === "number" && Number.isFinite(v)
+                            ? Math.max(6, Math.round((Math.abs(v) / maxVal) * 100))
+                            : 0;
+                        return (
+                          <div key={k} className="sd-os-metric">
+                            <span className="sd-os-metric__k">{k.replace(/_/g, " ")}</span>
+                            <span className="sd-os-metric__v">{formatVal(v)}</span>
+                            {pct > 0 && (
+                              <div className="sd-os-metric__bar" aria-hidden="true">
+                                <span style={{ width: `${pct}%` }} />
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
-                  ))}
-                </div>
+                  );
+                })()
               ) : (
                 <p className="sd-os-muted" style={{ margin: 0 }}>
                   Lab executed; no scalar metrics exported.

@@ -87,6 +87,14 @@ const STUDIO_ROUTES: PaletteItem[] = [
     keywords: "decision desk extraction policy review costs",
   },
   {
+    id: "route:/landscape",
+    category: "Route",
+    title: "Frontier Landscape (20 topics · 95 subtopics)",
+    subtitle: "Structured map of research problems, solution approaches, 3-Lens triangulation & limits",
+    href: "/landscape",
+    keywords: "landscape taxonomy topics subtopics research problems solutions 3-lens frontier",
+  },
+  {
     id: "route:/studio",
     category: "Route",
     title: "Signal Desk Studio (41 repos)",

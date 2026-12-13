@@ -4,21 +4,128 @@
   "claims_allowed": false,
   "totals": {
     "courses": 43,
-    "papers": 50,
-    "mml": 311,
-    "labs": 286,
-    "products": 4,
+    "papers": 208,
+    "mml": 315,
+    "labs": 291,
+    "products": 24,
     "drive_folders": 38
   },
   "limit_counts": {
-    "information": 57,
+    "information": 58,
     "waiting_or_movement": 45,
-    "feedback_or_delay": 36,
-    "sample_support": 32,
-    "boundary_constraint": 64,
-    "incentive_or_proxy_gap": 34
+    "feedback_or_delay": 37,
+    "sample_support": 33,
+    "boundary_constraint": 65,
+    "incentive_or_proxy_gap": 35
   },
   "courses": [
+    {
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "source_type": "course",
+      "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "pages_url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/",
+      "has_studio": false,
+      "has_sd_kit": true,
+      "drive_url": "https://drive.google.com/drive/folders/1NcQj4260-GdC6cPpT0KgbaIRLkaFQKWU",
+      "vision_title": "WorldOS — Platform Vision & North-Star Strategy",
+      "papers_count": 18,
+      "mml_count": 8,
+      "labs_count": 8,
+      "products": [
+        {
+          "code": "Product A",
+          "name": "Counterfactual Safety & Long-Tail Sim Cloud",
+          "subtitle": "",
+          "limits": "`sample_support` × `boundary_constraint` (rare emergencies never appear enough in fleet logs, while 2D video generators drift in 3D geometry across turns)."
+        },
+        {
+          "code": "Product B",
+          "name": "Dual-Speed Embodied WAM Runtime",
+          "subtitle": "",
+          "limits": "`waiting_or_movement` × `incentive_or_proxy_gap` (synchronous video imagination at `810 ms` breaks live robot control clocks, while pure fast policies miss contact hallucinations)."
+        },
+        {
+          "code": "Product C",
+          "name": "Executable Digital & Enterprise World Sandbox",
+          "subtitle": "",
+          "limits": "`incentive_or_proxy_gap` × `information` (LLM prose self-evaluation hallucinates valid state transitions and silently breaks production permissions/schemas)."
+        },
+        {
+          "code": "Product D",
+          "name": "TruthBench",
+          "subtitle": "World-Model Physics & Utility Certification Cloud",
+          "limits": "`incentive_or_proxy_gap` (aesthetic benchmarks like FID/VBench correlate weakly with physical conservation and closed-loop control utility — Physics-IQ Verified showed Kendall's $\\tau = 0.46$ ranking shifts after sample cleanup)."
+        }
+      ],
+      "fundamental_limits": [
+        "boundary_constraint",
+        "feedback_or_delay",
+        "incentive_or_proxy_gap",
+        "information",
+        "sample_support",
+        "waiting_or_movement"
+      ],
+      "sample_labs": [
+        {
+          "lab_id": "lab01_latent_jepa",
+          "limit": "incentive_or_proxy_gap",
+          "takeaway": "With 18.6x distractor variance, pixel reconstruction captures 0/2 controllable dimensions (MSE 1.0) while action-conditioned latent prediction captures 2/2 (MSE 0.0001)."
+        },
+        {
+          "lab_id": "lab02_video_self_forcing",
+          "limit": "feedback_or_delay",
+          "takeaway": "Self Forcing cuts 50-step autoregressive drift from 4.2374 to 0.3806, while a 2-step Flow Map reaches 0.0064 error (25x fewer steps than 50-step Euler)."
+        },
+        {
+          "lab_id": "lab03_spatial_3d_loop_closure",
+          "limit": "boundary_constraint",
+          "takeaway": "Persistent 3D point anchors cut 360-degree loop-closure reprojection error by ~11x compared to unanchored 2D frame-by-frame rollouts."
+        },
+        {
+          "lab_id": "lab04_wam_latency_sim2real",
+          "limit": "waiting_or_movement",
+          "takeaway": "Adding 3 control ticks of synchronous imagination delay degrades WAM tracking cost severely, whereas decoupling test-time direct decoding (Fast-WAM) keeps cost at 0.0162 under 0.45x friction shift."
+        }
+      ],
+      "sample_papers": [
+        {
+          "paper_id": "ha-schmidhuber-2018-world-models",
+          "title": "World Models (VAE + MDN-RNN + CMA-ES)",
+          "lens": "academia",
+          "limit": "information"
+        },
+        {
+          "paper_id": "hafner-dreamerv3",
+          "title": "DreamerV3 (RSSM + Imagined Actor-Critic)",
+          "lens": "industrial_lab",
+          "limit": "boundary_constraint"
+        },
+        {
+          "paper_id": "meta-vjepa2-ac",
+          "title": "V-JEPA 2 / V-JEPA 2-AC & LeWorldModel (SIGReg)",
+          "lens": "industrial_lab",
+          "limit": "incentive_or_proxy_gap"
+        },
+        {
+          "paper_id": "zhou-dino-wm-2025",
+          "title": "DINO-WM: World Models on Pre-trained Visual Features",
+          "lens": "academia",
+          "limit": "sample_support"
+        },
+        {
+          "paper_id": "diffusion-forcing-meanflow-2025",
+          "title": "Diffusion Forcing, Flow Maps & MeanFlow / iMF",
+          "lens": "academia",
+          "limit": "waiting_or_movement"
+        },
+        {
+          "paper_id": "self-forcing-plus-plus-2025",
+          "title": "Self Forcing, Causal Forcing & Self-Forcing++",
+          "lens": "academia",
+          "limit": "feedback_or_delay"
+        }
+      ]
+    },
     {
       "repo": "world-models-os",
       "source_type": "course",
@@ -123,6 +230,512 @@
           "title": "Self Forcing, Causal Forcing & Self-Forcing++",
           "lens": "academia",
           "limit": "feedback_or_delay"
+        }
+      ]
+    },
+    {
+      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
+      "source_type": "course",
+      "github_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
+      "pages_url": "https://mehtama1234.github.io/stanford-cs146s-modern-software-dev-concepts-research/",
+      "has_studio": true,
+      "has_sd_kit": true,
+      "drive_url": "https://drive.google.com/drive/folders/1BN9Y3Ix4Wltr5SDhNFFf1bCv3JFjsEv-",
+      "vision_title": "ForgeOS — CS146S Platform Visionary & North Star",
+      "papers_count": 16,
+      "mml_count": 8,
+      "labs_count": 8,
+      "products": [
+        {
+          "code": "Product A",
+          "name": "AuthorityFabric",
+          "subtitle": "Conflict-Free Context & Repo-Readiness Compiler",
+          "limits": "`information` × `waiting_or_movement` (contradictory `README.md`/`AGENTS.md` files cause Context Conflict, while always-on tool/runbook dumps blow up per-turn token movement and invalidate KV caches)."
+        },
+        {
+          "code": "Product B",
+          "name": "CageRunner",
+          "subtitle": "Immutable Verification & Fault-Injection Sandbox",
+          "limits": "`feedback_or_delay` × `boundary_constraint` (open-loop 10-step edits collapse to `19.8%` at 15% per-step fault rate, while tamperable tests let stuck agents manufacture `9.3%` false-green passes and public benchmarks suffer `59.4%` flawed tests / `~50%` unmergeable PRs)."
+        },
+        {
+          "code": "Product C",
+          "name": "ExplainGate",
+          "subtitle": "Semantic Diff Comprehension & Hybrid SAST Review Desk",
+          "limits": "`incentive_or_proxy_gap` × `information` (optimizing AI code-generation volume floods human comprehension, while raw LLM security scanners emit `82%–86%` false positives non-deterministically on identical code)."
+        },
+        {
+          "code": "Product D",
+          "name": "PinGate",
+          "subtitle": "Cryptographically Pinned MCP Portal, LLM Gateway & AI SRE Loop",
+          "limits": "`boundary_constraint` × `waiting_or_movement` (unpinned MCP servers enable `OWASP MCP03:2025` rug pulls, Trail of Bits line jumping, and Invariant Labs SSH-key exfiltration; unshaped tools and uncached frontier loops burn `10×` unnecessary inference spend)."
+        }
+      ],
+      "fundamental_limits": [
+        "boundary_constraint",
+        "feedback_or_delay",
+        "incentive_or_proxy_gap",
+        "information",
+        "waiting_or_movement"
+      ],
+      "sample_labs": [
+        {
+          "lab_id": "lab01_agent_harness_trace_and_tools",
+          "limit": "information",
+          "takeaway": "Typed schemas, shaped outputs (4200->380 tokens), and structured retryable errors lift tool-chain completion from 53.4% to 89.8%."
+        },
+        {
+          "lab_id": "lab02_skills_hooks_and_progressive_disclosure",
+          "limit": "waiting_or_movement",
+          "takeaway": "At 120 capabilities, lazy skills cut per-turn overhead by 83.4% (22800->3780 tokens) while deterministic hooks cut safety violations from 41/500 to 0/500."
+        },
+        {
+          "lab_id": "lab03_context_engineering_specs_and_authority_maps",
+          "limit": "information",
+          "takeaway": "At 30 distracting files, an explicit Authority Map lifts Switchyard ADR-0009 invariant accuracy from 12.6% to 89.7%."
+        },
+        {
+          "lab_id": "lab04_agent_ready_repos_and_loop_engineering",
+          "limit": "feedback_or_delay",
+          "takeaway": "Over 10 steps at 15% fault rate, open-loop collapses to 19.8% vs. 100.0% for an immutable cage (tamperable tests yield 9.3% false-green passes)."
+        }
+      ],
+      "sample_papers": [
+        {
+          "paper_id": "cs146s-2026-w1-wire-trace-dissection",
+          "title": "CS146S Week 1: Reverse-Proxy Coding-Agent Harness Trace Dissection",
+          "lens": "academia",
+          "limit": "information"
+        },
+        {
+          "paper_id": "cs146s-2026-w2-fastmcp-oauth-ergonomics",
+          "title": "CS146S Week 2: Production MCP Tool Ergonomics & Silent OAuth 2.0",
+          "lens": "industry",
+          "limit": "information"
+        },
+        {
+          "paper_id": "agentskills-2026-progressive-disclosure",
+          "title": "CS146S Week 3: agentskills.io Progressive-Disclosure Skills & Trigger Testing",
+          "lens": "industrial_lab",
+          "limit": "waiting_or_movement"
+        },
+        {
+          "paper_id": "cherny-2026-deterministic-hooks-context-bar",
+          "title": "CS146S Week 4: ~1-Page Repo Context Bar & Deterministic Lifecycle Hooks",
+          "lens": "industrial_lab",
+          "limit": "waiting_or_movement"
+        },
+        {
+          "paper_id": "factory-2026-eight-pillar-agent-readiness",
+          "title": "CS146S Week 5: Factory 8-Pillar / 60+ Criteria Agent Readiness Audit",
+          "lens": "industry",
+          "limit": "feedback_or_delay"
+        },
+        {
+          "paper_id": "switchyard-2026-adr0009-authority-conflict",
+          "title": "Switchyard ADR-0009 & Postmortems INC-1907 / INC-2188: Authority Maps vs. Stale Docs",
+          "lens": "industry",
+          "limit": "information"
+        }
+      ]
+    },
+    {
+      "repo": "eigensteve-concepts-research",
+      "source_type": "course",
+      "github_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
+      "pages_url": "https://mehtama1234.github.io/eigensteve-concepts-research/",
+      "has_studio": true,
+      "has_sd_kit": true,
+      "drive_url": "https://drive.google.com/drive/folders/1P6KICNxCBDwcm4KSh0sLcKxEdaodLQXE",
+      "vision_title": "TwinOS — Eigensteve Platform Visionary & North Star",
+      "papers_count": 12,
+      "mml_count": 8,
+      "labs_count": 8,
+      "products": [
+        {
+          "code": "Product A",
+          "name": "CoordForge",
+          "subtitle": "Aligned Coordinates, Sparse Sensor Placement & Weak-Form Law Compiler",
+          "limits": "`information` × `sample_support` (unaligned traveling waves and finite-difference noise blow up coordinate rank and derivative error, while dense Nyquist grids waste sensing bandwidth and L2 fits break under gross outliers)."
+        },
+        {
+          "code": "Product B",
+          "name": "KoopmanCore",
+          "subtitle": "Control-Disambiguated Linear Lifting & DEIM Surrogate Engine",
+          "limits": "`waiting_or_movement` × `information` (full-mesh PDE solves choke outer design/control loops in sequential grid sweeps, while naive DMD confounds actuator forcing with natural dynamics and fails on unseen control policies)."
+        },
+        {
+          "code": "Product C",
+          "name": "WaterbedShield",
+          "subtitle": "Loop-Shaping Diagnostics, Convex Planner & CBF-QP Safety Filter",
+          "limits": "`feedback_or_delay` × `boundary_constraint` (Bode's sensitivity integral guarantees that crushing disturbances at one frequency bulges amplification elsewhere—worsened by unstable poles—while non-convex actuator limits and hard physical walls cause naive controllers to breach safety boundaries)."
+        },
+        {
+          "code": "Product D",
+          "name": "DriftAudit",
+          "subtitle": "Observability-Gated Kalman Tracking, NEES Calibration & Validation Gate",
+          "limits": "`incentive_or_proxy_gap` × `feedback_or_delay` (over-trusting tidy models with `Q=0` collapses Kalman covariance and blinds trackers to fresh sensor fixes, while leaky preprocessing and in-distribution test scores mask catastrophic distribution drift)."
+        }
+      ],
+      "fundamental_limits": [
+        "boundary_constraint",
+        "feedback_or_delay",
+        "incentive_or_proxy_gap",
+        "information",
+        "sample_support",
+        "waiting_or_movement"
+      ],
+      "sample_labs": [
+        {
+          "lab_id": "lab01_svd_low_rank_coordinates",
+          "limit": "information",
+          "takeaway": "A translating pulse captures only 20.1% energy in rank-1 SVD on a fixed grid, but jumps to 100.00% once aligned in a co-moving frame."
+        },
+        {
+          "lab_id": "lab02_fourier_wavelets_multiscale",
+          "limit": "boundary_constraint",
+          "takeaway": "Narrowing the Gabor window by 4.00x in time forces an exact 4.00x widening in pitch spread, pinning the uncertainty product at 0.5000 (bound >= 0.500)."
+        },
+        {
+          "lab_id": "lab03_sparsity_compressed_sensing",
+          "limit": "sample_support",
+          "takeaway": "Under 10% gross outliers, squaring errors drags L2 slope off by 75.0%, while linear L1 penalties keep slope error to 0.50%."
+        },
+        {
+          "lab_id": "lab04_sindy_governing_equations",
+          "limit": "information",
+          "takeaway": "Under 5% measurement noise on a 2nd-order oscillator, shifting derivatives onto smooth bump test functions cuts coefficient error from 1006.7% (finite diff) to 0.41% (weak form)."
+        }
+      ],
+      "sample_papers": [
+        {
+          "paper_id": "eigensteve-svd-optimal-truncation-alignment",
+          "title": "SVD, Gavish-Donoho Optimal Truncation & Co-Moving Coordinate Alignment",
+          "lens": "academia",
+          "limit": "information"
+        },
+        {
+          "paper_id": "eigensteve-fourier-gabor-wavelets-uncertainty",
+          "title": "Fourier Diagonalization, Gabor Spectrograms & Multiresolution Wavelet Bounds",
+          "lens": "academia",
+          "limit": "boundary_constraint"
+        },
+        {
+          "paper_id": "eigensteve-sparsity-compressed-sensing-qr-sensors",
+          "title": "L1 Compressed Sensing, Outlier-Immune Regression & QR-Pivoted Optimal Sensors",
+          "lens": "academia",
+          "limit": "sample_support"
+        },
+        {
+          "paper_id": "eigensteve-weak-sindy-parsimonious-laws",
+          "title": "SINDy & Weak-Form Integration by Parts for Noisy Governing-Equation Discovery",
+          "lens": "academia",
+          "limit": "information"
+        },
+        {
+          "paper_id": "eigensteve-dmdc-koopman-linear-lifting",
+          "title": "DMDc Forcing Disambiguation & Extended DMD / HAVOK Koopman Linear Lifting",
+          "lens": "academia",
+          "limit": "information"
+        },
+        {
+          "paper_id": "eigensteve-pod-deim-fluid-roms",
+          "title": "POD-Galerkin, DEIM Nonlinear Hyper-Reduction & Symmetry-Aware Fluid ROMs",
+          "lens": "industrial_lab",
+          "limit": "waiting_or_movement"
+        }
+      ]
+    },
+    {
+      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
+      "source_type": "course",
+      "github_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
+      "pages_url": "https://mehtama1234.github.io/stanford-cs329a-self-improving-ai-agents-concepts-research/",
+      "has_studio": true,
+      "has_sd_kit": true,
+      "drive_url": "https://drive.google.com/drive/folders/1I_NPkgzUVr12jzvbiUoyMLTFmeP5ORMn",
+      "vision_title": "VeriLoopOS — CS329A Platform Visionary & North Star",
+      "papers_count": 12,
+      "mml_count": 8,
+      "labs_count": 8,
+      "products": [
+        {
+          "code": "Product A",
+          "name": "BudgetSearch",
+          "subtitle": "Adaptive Test-Time Compute & Behavioral Curation Router",
+          "limits": "`sample_support` × `information` (extra parallel samples plateau once outputs repeat, sequential traces ramble to the 2048-token cap as in 12/30 S2 runs, and raw search pasting distracts reasoning)."
+        },
+        {
+          "code": "Product B",
+          "name": "StepCritic",
+          "subtitle": "Process-Supervised & Meta-Verified Oracle Engine",
+          "limits": "`incentive_or_proxy_gap` × `boundary_constraint` (strict exact-match starves learning at `0%`, lenient outcome graders accept `66.7%` shortcuts/lucky errors, and single verifiers hallucinate false criticisms)."
+        },
+        {
+          "code": "Product C",
+          "name": "AntiCollapseTrainer",
+          "subtitle": "KL-Leashed Self-Play & Rationale Distillation Flywheel",
+          "limits": "`feedback_or_delay` × `sample_support` (unconstrained sparse RL collapses reasoning length `377 -> 7` tokens and accuracy `50% -> 15%`, small-sample distillation overfits after epoch 2, and single-model loops collapse to `1.0` strategy)."
+        },
+        {
+          "code": "Product D",
+          "name": "HorizonMeter",
+          "subtitle": "Long-Horizon Reliability Eval & Intelligence-per-Watt Router",
+          "limits": "`incentive_or_proxy_gap` × `waiting_or_movement` (50%-horizon benchmarks hide a `3.9×` drop at 80% reliability, high citation precision masks `12.1%` document importance, and sending `77%` routine queries to cloud frontier models wastes `3.5×` energy)."
+        }
+      ],
+      "fundamental_limits": [
+        "boundary_constraint",
+        "feedback_or_delay",
+        "incentive_or_proxy_gap",
+        "information",
+        "sample_support",
+        "waiting_or_movement"
+      ],
+      "sample_labs": [
+        {
+          "lab_id": "lab01_test_time_compute_coverage",
+          "limit": "sample_support",
+          "takeaway": "Independent sampling lifted majority-vote accuracy from 38.0% (K=1) to 73.0% (K=16) with 99.8% pass@16 coverage; high sample redundancy (c=0.75) capped K=16 voting at 48.8%, and zero-support problems remained at 0.0%."
+        },
+        {
+          "lab_id": "lab02_verifier_selection_process_supervision",
+          "limit": "incentive_or_proxy_gap",
+          "takeaway": "Oracle pass@16 coverage reached 97.3%, but lenient outcome checking selected sound reasoning only 33.3% of the time (accepting shortcuts/lucky errors 66.7%); careful boxed ORM reached 56.0%, while step-level PRM reached 97.3% (gap 0.0%)."
+        },
+        {
+          "lab_id": "lab03_self_improvement_rl_collapse",
+          "limit": "feedback_or_delay",
+          "takeaway": "Naive RL peaked at 57.0% (step 18, 253.3 avg tokens) then collapsed to 19.3% (45.7 avg tokens); KL-leashed RL prevented collapse (final 16.8%, 168.5 avg tokens), while teacher distillation climbed steadily to 50.2% (348.8 avg tokens)."
+        },
+        {
+          "lab_id": "lab04_planning_search_tool_feedback",
+          "limit": "information",
+          "takeaway": "Greedy local choice dead-ended at [2, 5] in 7 steps (success=False), while BFS found a 12-step detour (expanded 28 cells). Over a 20-step task at r=0.92, open-loop success fell to 18.5%, whereas tool-checked backtracking lifted success to 90.2%."
+        }
+      ],
+      "sample_papers": [
+        {
+          "paper_id": "cs329a-s1-s3-test-time-compute-coverage",
+          "title": "CS329A Test-Time Compute Scaling & Repeated Sampling Coverage (Qwen3-0.6B S1-S3)",
+          "lens": "academia",
+          "limit": "sample_support"
+        },
+        {
+          "paper_id": "cs329a-s5-verifier-selection-process-supervision",
+          "title": "CS329A Lecture 3 & S5: Verifier Selection Gap, Grading Sensitivity & Process Reward Models",
+          "lens": "academia",
+          "limit": "incentive_or_proxy_gap"
+        },
+        {
+          "paper_id": "cs329a-s8-rl-length-collapse-kl-leash",
+          "title": "CS329A S8: Naive RL Length Collapse vs. KL-Leashed RL & Format Anchors",
+          "lens": "industrial_lab",
+          "limit": "feedback_or_delay"
+        },
+        {
+          "paper_id": "cs329a-planning-search-tool-feedback",
+          "title": "CS329A Planning, Explicit Search & Tool-Checked Backtracking",
+          "lens": "academia",
+          "limit": "information"
+        },
+        {
+          "paper_id": "cs329a-rationale-distillation-domain-data",
+          "title": "CS329A Teacher-Trace Rationale Distillation vs. Small-Sample Overfitting",
+          "lens": "industrial_lab",
+          "limit": "sample_support"
+        },
+        {
+          "paper_id": "cs329a-search-space-curation-clustering",
+          "title": "CS329A Search-Space Curation: Behavioral Clustering & Trained Candidate Scoring",
+          "lens": "industrial_lab",
+          "limit": "information"
+        }
+      ]
+    },
+    {
+      "repo": "topology-geometry-course-concepts-research",
+      "source_type": "course",
+      "github_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
+      "pages_url": "https://mehtama1234.github.io/topology-geometry-course-concepts-research/",
+      "has_studio": true,
+      "has_sd_kit": true,
+      "drive_url": "https://drive.google.com/drive/folders/1zc57m00kGCX-iZSA5fiPn49RokbGODh1",
+      "vision_title": "InvariantOS — Topology & Geometry Platform Visionary & North Star",
+      "papers_count": 12,
+      "mml_count": 8,
+      "labs_count": 8,
+      "products": [
+        {
+          "code": "Product A",
+          "name": "PlanarRoute",
+          "subtitle": "Planarity-First Hardware, Circuit & QEC Layout Compiler",
+          "limits": "`waiting_or_movement` × `information` (forcing non-planar logical graphs such as `K_5` or `K_{3,3}` onto planar chip substrates triggers SWAP/bridge routing cascades that can incur up to a `69.14%` logical-error penalty, erasing gains from higher theoretical code distance)."
+        },
+        {
+          "code": "Product B",
+          "name": "BoundaryLock",
+          "subtitle": "Closed-Domain Equilibrium & Defect-Conservation Verifier",
+          "limits": "`boundary_constraint` × `feedback_or_delay` (missing a single boundary point on `(0, 1]` lets continuous updates like `x -> x/2` drift to `8.88e-16` with no fixed point, while ignoring closed-surface Poincaré–Hopf index sums `chi = 2 - 2g` wastes compute searching for zero-free flows on spheres where singularities are mathematically forced)."
+        },
+        {
+          "code": "Product C",
+          "name": "SpectralSheaf",
+          "subtitle": "Curvature-Aware Topological & Sheaf Representation Engine",
+          "limits": "`information` × `sample_support` (pure Betti numbers remain blind even when local Gaussian curvature shifts by `121.967x` from sphere to stretched pebble, forcing downstream ML models to burn excessive training samples rediscovering local geometry)."
+        },
+        {
+          "code": "Product D",
+          "name": "EntangleGate",
+          "subtitle": "Linking, Knot-Invariant & QEC Overhead Certifier",
+          "limits": "`boundary_constraint` × `incentive_or_proxy_gap` (teams mistake single one-way invariants—like Fox 3-colorability giving `0` for both the unknot and figure-eight knot—or lab-scale below-threshold QEC demos for production readiness while ignoring the `20x–100x` physical-to-logical qubit overhead wall)."
+        }
+      ],
+      "fundamental_limits": [
+        "boundary_constraint",
+        "information",
+        "waiting_or_movement"
+      ],
+      "sample_labs": [
+        {
+          "lab_id": "lab01_mobius_twists",
+          "limit": "boundary_constraint",
+          "takeaway": "Odd half-twist parity merges the strip's two rims into 1 boundary circle, so a centre cut leaves 1 double-cover loop with 4 half-twists, while even parity (n=2) splits into 2 rings; perturbing d in (0, 1/2) consistently yields one short 1-twist band linked with one long 4-twist band."
+        },
+        {
+          "lab_id": "lab02_surface_surgery",
+          "limit": "boundary_constraint",
+          "takeaway": "Flipping one pair of glued square edges preserves chi=0 while destroying orientability (Torus -> Klein bottle = N_2). Each attached handle shifts chi by exactly -2, a cube-edge tube has genus 5 (chi = -8), and sliding a handle through a Möbius lid converts Sigma_1 # N_1 into N_3 while preserving chi = -1."
+        },
+        {
+          "lab_id": "lab03_euler_planarity",
+          "limit": "information",
+          "takeaway": "V - E + F = 2 holds across every legal ball-cell subdivision of the sphere (tetrahedron, cube, and refined meshes), fails on illegal ring cells (0 - 2 + 3 = 1), and compresses into hard edge ceilings that disqualify K_5 (10 > 9) and triangle-free K_{3,3} (9 > 8) on the plane while permitting both on a torus (chi = 0)."
+        },
+        {
+          "lab_id": "lab04_signed_crossings",
+          "limit": "boundary_constraint",
+          "takeaway": "Closed oriented loops in R^2 always maintain signed crossing total 0 across isotopies and tangency shakes (bowl: 0 vs +1-1=0; cubic: +1 vs +1-1+1=+1), which forbids a single-crossing loop and forces Jordan separation—whereas an open boundary lets a crossing fall off (1 -> 0) and a torus permits a single +1 crossing so its tube loop does not separate."
+        }
+      ],
+      "sample_papers": [
+        {
+          "paper_id": "tokieda-01-mobius-twists-perturbation",
+          "title": "Tokieda Lectures 01–02: Möbius Half-Twist Parity, Double Covers & Cut-Offset Perturbation",
+          "lens": "academia",
+          "limit": "boundary_constraint"
+        },
+        {
+          "paper_id": "tokieda-02-deformations-gluing-surgery",
+          "title": "Tokieda Lectures 03–04: Edge-Gluing Classification, Klein Bottles & Handle Surgery",
+          "lens": "academia",
+          "limit": "boundary_constraint"
+        },
+        {
+          "paper_id": "tokieda-03-euler-characteristic-planarity",
+          "title": "Tokieda Lectures 05–06: Euler Characteristic Invariance & Graph Planarity Ceilings",
+          "lens": "academia",
+          "limit": "information"
+        },
+        {
+          "paper_id": "tokieda-04-isotopy-signed-crossings",
+          "title": "Tokieda Lectures 07–08: Ambient Isotopy, Signed Crossing Conservation & Jordan Separation",
+          "lens": "academia",
+          "limit": "boundary_constraint"
+        },
+        {
+          "paper_id": "tokieda-05-brouwer-fixed-points",
+          "title": "Tokieda Lectures 08–10: Brouwer Fixed-Point Theorem & Closed-Simplex Equilibrium",
+          "lens": "academia",
+          "limit": "boundary_constraint"
+        },
+        {
+          "paper_id": "tokieda-06-vector-field-index-poincare-hopf",
+          "title": "Tokieda Lectures 11–13: Vector-Field Index & Poincaré–Hopf Defect Conservation",
+          "lens": "academia",
+          "limit": "boundary_constraint"
+        }
+      ]
+    },
+    {
+      "repo": "mit-mmai-concepts-research",
+      "source_type": "course",
+      "github_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
+      "pages_url": "https://mehtama1234.github.io/mit-mmai-concepts-research/",
+      "has_studio": false,
+      "has_sd_kit": true,
+      "drive_url": "https://drive.google.com/drive/folders/1CxS-9BkcXm2-jSVm9cYaE2u5rd4qXt1W",
+      "vision_title": "",
+      "papers_count": 88,
+      "mml_count": 12,
+      "labs_count": 13,
+      "products": [],
+      "fundamental_limits": [
+        "boundary_constraint",
+        "feedback_or_delay",
+        "incentive_or_proxy_gap",
+        "information",
+        "sample_support",
+        "waiting_or_movement"
+      ],
+      "sample_labs": [
+        {
+          "lab_id": "lab01_heterogeneity_symmetry",
+          "limit": "sample_support",
+          "takeaway": "Slot-indexed weights incur MSE=0.0682 under random 5-item permutations (5!=120 orderings), whereas shared-weight symmetric pooling hits 0.0000."
+        },
+        {
+          "lab_id": "lab02_multimodal_fusion_pid",
+          "limit": "information",
+          "takeaway": "Late additive fusion solves redundant tasks (1.00) but hits a hard 0.50 ceiling on pure joint-only XOR; early interaction recovers 1.00."
+        },
+        {
+          "lab_id": "lab03_alignment_fission_bow",
+          "limit": "information",
+          "takeaway": "Bag-of-words pooling assigns 1.000 cosine similarity (identical) to swapped captions, while position-bound encoding separates them (0.789)."
+        },
+        {
+          "lab_id": "lab04_modality_starvation_ogr",
+          "limit": "waiting_or_movement",
+          "takeaway": "Without rebalancing, the fast stream starves the slow stream (dropout MSE=0.2122); adaptive masking cuts slow-stream MSE to 0.0104 (-95.1%)."
+        }
+      ],
+      "sample_papers": [
+        {
+          "paper_id": "",
+          "title": "Foundations and Trends in Multimodal Machine Learning: Principles, Challenges, and Open Questions",
+          "lens": "",
+          "limit": ""
+        },
+        {
+          "paper_id": "",
+          "title": "Multimodal Machine Learning: A Survey and Taxonomy",
+          "lens": "",
+          "limit": ""
+        },
+        {
+          "paper_id": "",
+          "title": "Representation Learning: A Review and New Perspectives",
+          "lens": "",
+          "limit": ""
+        },
+        {
+          "paper_id": "",
+          "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+          "lens": "",
+          "limit": ""
+        },
+        {
+          "paper_id": "",
+          "title": "Machine learning: Trends, Perspectives, and Prospects",
+          "lens": "",
+          "limit": ""
+        },
+        {
+          "paper_id": "",
+          "title": "A Recipe for Training Neural Networks",
+          "lens": "",
+          "limit": ""
         }
       ]
     },
@@ -335,6 +948,50 @@
       "sample_papers": []
     },
     {
+      "repo": "gpu-compute-financing-neoclouds-concepts-research",
+      "source_type": "course",
+      "github_url": "https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research",
+      "pages_url": "https://mehtama1234.github.io/gpu-compute-financing-neoclouds-concepts-research/",
+      "has_studio": true,
+      "has_sd_kit": true,
+      "drive_url": "https://drive.google.com/drive/folders/1_EO13ZR3SVPYB-zSbZWZGYsKdkHiCwi5",
+      "vision_title": "",
+      "papers_count": 0,
+      "mml_count": 12,
+      "labs_count": 12,
+      "products": [],
+      "fundamental_limits": [
+        "boundary_constraint",
+        "feedback_or_delay",
+        "incentive_or_proxy_gap",
+        "information",
+        "waiting_or_movement"
+      ],
+      "sample_labs": [
+        {
+          "lab_id": "lab01_spv_debt_stack",
+          "limit": "incentive_or_proxy_gap",
+          "takeaway": "Ring-fencing an investment-grade offtake compresses spreads by 625 bps (saving $11.25M interest per $100M loan), but missing a delivery cure window drops DSCR from 1.29x to 0.58x."
+        },
+        {
+          "lab_id": "lab02_gpu_depreciation_ltv",
+          "limit": "boundary_constraint",
+          "takeaway": "A 70% LTV 5-year loan climbs to 93.5% economic LTV mid-life because year-3 market resale ($3.01M) trails 6-year straight-line book value ($5.0M) by $1.99M."
+        },
+        {
+          "lab_id": "lab03_neocloud_utilization_cliff",
+          "limit": "waiting_or_movement",
+          "takeaway": "Fixed debt and hosting meters set breakeven at 69.79% utilization; moving a 1,024-GPU cluster from 55% to 85% utilization swings monthly cash flow by $672,768 ($-331,592 to +$341,176)."
+        },
+        {
+          "lab_id": "lab04_bankruptcy_stay_recovery",
+          "limit": "feedback_or_delay",
+          "takeaway": "A 15-month Chapter 11 stay (matching Core Scientific's duration) slashes lender recovery from 88.0% (2-month step-in) down to 56.6%, adding $9.41M in delay-driven principal loss."
+        }
+      ],
+      "sample_papers": []
+    },
+    {
       "repo": "jax-ml-scaling-book-concepts-research",
       "source_type": "course",
       "github_url": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research",
@@ -373,51 +1030,6 @@
           "lab_id": "lab04_transformer_hbm_budget",
           "limit": "boundary_constraint",
           "takeaway": "A 70B model's BF16 weights take 140 GB, yet mixed-precision AdamW multiplies static state 8.0x to 1,120 GB plus 730 GB of un-checkpointed activations; activation checkpointing cuts activations 17x, and 64-way FSDP brings per-chip HBM down to 18.2 GB."
-        }
-      ],
-      "sample_papers": []
-    },
-    {
-      "repo": "mit-mmai-concepts-research",
-      "source_type": "course",
-      "github_url": "https://github.com/mehtama1234/mit-mmai-concepts-research",
-      "pages_url": "https://mehtama1234.github.io/mit-mmai-concepts-research/",
-      "has_studio": false,
-      "has_sd_kit": false,
-      "drive_url": "https://drive.google.com/drive/folders/1CxS-9BkcXm2-jSVm9cYaE2u5rd4qXt1W",
-      "vision_title": "",
-      "papers_count": 0,
-      "mml_count": 12,
-      "labs_count": 12,
-      "products": [],
-      "fundamental_limits": [
-        "boundary_constraint",
-        "feedback_or_delay",
-        "incentive_or_proxy_gap",
-        "information",
-        "sample_support",
-        "waiting_or_movement"
-      ],
-      "sample_labs": [
-        {
-          "lab_id": "lab01_heterogeneity_symmetry",
-          "limit": "sample_support",
-          "takeaway": "Slot-indexed weights incur MSE=0.0682 under random 5-item permutations (5!=120 orderings), whereas shared-weight symmetric pooling hits 0.0000."
-        },
-        {
-          "lab_id": "lab02_multimodal_fusion_pid",
-          "limit": "information",
-          "takeaway": "Late additive fusion solves redundant tasks (1.00) but hits a hard 0.50 ceiling on pure joint-only XOR; early interaction recovers 1.00."
-        },
-        {
-          "lab_id": "lab03_alignment_fission_bow",
-          "limit": "information",
-          "takeaway": "Bag-of-words pooling assigns 1.000 cosine similarity (identical) to swapped captions, while position-bound encoding separates them (0.789)."
-        },
-        {
-          "lab_id": "lab04_modality_starvation_ogr",
-          "limit": "waiting_or_movement",
-          "takeaway": "Without rebalancing, the fast stream starves the slow stream (dropout MSE=0.2122); adaptive masking cuts slow-stream MSE to 0.0104 (-95.1%)."
         }
       ],
       "sample_papers": []
@@ -471,7 +1083,7 @@
       "source_type": "notes",
       "github_url": "https://github.com/mehtama1234/salp-letter-5-q3-2026-concepts-research",
       "pages_url": "https://mehtama1234.github.io/salp-letter-5-q3-2026-concepts-research/",
-      "has_studio": false,
+      "has_studio": true,
       "has_sd_kit": false,
       "drive_url": "https://drive.google.com/drive/folders/1I1xkzfYIBG_WIN_Zbq1625D1Vs19aJ70",
       "vision_title": "",
@@ -643,51 +1255,6 @@
       "sample_papers": []
     },
     {
-      "repo": "eigensteve-concepts-research",
-      "source_type": "course",
-      "github_url": "https://github.com/mehtama1234/eigensteve-concepts-research",
-      "pages_url": "https://mehtama1234.github.io/eigensteve-concepts-research/",
-      "has_studio": false,
-      "has_sd_kit": false,
-      "drive_url": "https://drive.google.com/drive/folders/1P6KICNxCBDwcm4KSh0sLcKxEdaodLQXE",
-      "vision_title": "",
-      "papers_count": 0,
-      "mml_count": 8,
-      "labs_count": 8,
-      "products": [],
-      "fundamental_limits": [
-        "boundary_constraint",
-        "feedback_or_delay",
-        "incentive_or_proxy_gap",
-        "information",
-        "sample_support",
-        "waiting_or_movement"
-      ],
-      "sample_labs": [
-        {
-          "lab_id": "lab01_svd_low_rank_coordinates",
-          "limit": "information",
-          "takeaway": "A translating pulse captures only 20.1% energy in rank-1 SVD on a fixed grid, but jumps to 100.00% once aligned in a co-moving frame."
-        },
-        {
-          "lab_id": "lab02_fourier_wavelets_multiscale",
-          "limit": "boundary_constraint",
-          "takeaway": "Narrowing the Gabor window by 4.00x in time forces an exact 4.00x widening in pitch spread, pinning the uncertainty product at 0.5000 (bound >= 0.500)."
-        },
-        {
-          "lab_id": "lab03_sparsity_compressed_sensing",
-          "limit": "sample_support",
-          "takeaway": "Under 10% gross outliers, squaring errors drags L2 slope off by 75.0%, while linear L1 penalties keep slope error to 0.50%."
-        },
-        {
-          "lab_id": "lab04_sindy_governing_equations",
-          "limit": "information",
-          "takeaway": "Under 5% measurement noise on a 2nd-order oscillator, shifting derivatives onto smooth bump test functions cuts coefficient error from 1006.7% (finite diff) to 0.41% (weak form)."
-        }
-      ],
-      "sample_papers": []
-    },
-    {
       "repo": "frontier-signal-atlas",
       "source_type": "repo",
       "github_url": "https://github.com/mehtama1234/frontier-signal-atlas",
@@ -728,50 +1295,6 @@
           "lab_id": "lab04_compliant_flow_mpc",
           "limit": "feedback_or_delay",
           "takeaway": "Compliant impedance eliminates millimeter-jitter contact jams while uncertainty-gated short horizons prevent compounding world-model drift crashes."
-        }
-      ],
-      "sample_papers": []
-    },
-    {
-      "repo": "gpu-compute-financing-neoclouds-concepts-research",
-      "source_type": "course",
-      "github_url": "https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research",
-      "pages_url": "https://mehtama1234.github.io/gpu-compute-financing-neoclouds-concepts-research/",
-      "has_studio": false,
-      "has_sd_kit": false,
-      "drive_url": "https://drive.google.com/drive/folders/1_EO13ZR3SVPYB-zSbZWZGYsKdkHiCwi5",
-      "vision_title": "",
-      "papers_count": 0,
-      "mml_count": 8,
-      "labs_count": 8,
-      "products": [],
-      "fundamental_limits": [
-        "boundary_constraint",
-        "feedback_or_delay",
-        "incentive_or_proxy_gap",
-        "information",
-        "waiting_or_movement"
-      ],
-      "sample_labs": [
-        {
-          "lab_id": "lab01_spv_debt_stack",
-          "limit": "incentive_or_proxy_gap",
-          "takeaway": "Ring-fencing an investment-grade offtake compresses spreads by 625 bps (saving $11.25M interest per $100M loan), but missing a delivery cure window drops DSCR from 1.29x to 0.58x."
-        },
-        {
-          "lab_id": "lab02_gpu_depreciation_ltv",
-          "limit": "boundary_constraint",
-          "takeaway": "A 70% LTV 5-year loan climbs to 93.5% economic LTV mid-life because year-3 market resale ($3.01M) trails 6-year straight-line book value ($5.0M) by $1.99M."
-        },
-        {
-          "lab_id": "lab03_neocloud_utilization_cliff",
-          "limit": "waiting_or_movement",
-          "takeaway": "Fixed debt and hosting meters set breakeven at 69.79% utilization; moving a 1,024-GPU cluster from 55% to 85% utilization swings monthly cash flow by $672,768 ($-331,592 to +$341,176)."
-        },
-        {
-          "lab_id": "lab04_bankruptcy_stay_recovery",
-          "limit": "feedback_or_delay",
-          "takeaway": "A 15-month Chapter 11 stay (matching Core Scientific's duration) slashes lender recovery from 88.0% (2-month step-in) down to 56.6%, adding $9.41M in delay-driven principal loss."
         }
       ],
       "sample_papers": []
@@ -1039,94 +1562,6 @@
       "sample_papers": []
     },
     {
-      "repo": "stanford-cs146s-modern-software-dev-concepts-research",
-      "source_type": "course",
-      "github_url": "https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research",
-      "pages_url": "https://mehtama1234.github.io/stanford-cs146s-modern-software-dev-concepts-research/",
-      "has_studio": false,
-      "has_sd_kit": false,
-      "drive_url": "https://drive.google.com/drive/folders/1BN9Y3Ix4Wltr5SDhNFFf1bCv3JFjsEv-",
-      "vision_title": "",
-      "papers_count": 0,
-      "mml_count": 8,
-      "labs_count": 8,
-      "products": [],
-      "fundamental_limits": [
-        "boundary_constraint",
-        "feedback_or_delay",
-        "incentive_or_proxy_gap",
-        "information",
-        "waiting_or_movement"
-      ],
-      "sample_labs": [
-        {
-          "lab_id": "lab01_agent_harness_trace_and_tools",
-          "limit": "information",
-          "takeaway": "Typed schemas, shaped outputs (4200->380 tokens), and structured retryable errors lift tool-chain completion from 53.4% to 89.8%."
-        },
-        {
-          "lab_id": "lab02_skills_hooks_and_progressive_disclosure",
-          "limit": "waiting_or_movement",
-          "takeaway": "At 120 capabilities, lazy skills cut per-turn overhead by 83.4% (22800->3780 tokens) while deterministic hooks cut safety violations from 41/500 to 0/500."
-        },
-        {
-          "lab_id": "lab03_context_engineering_specs_and_authority_maps",
-          "limit": "information",
-          "takeaway": "At 30 distracting files, an explicit Authority Map lifts Switchyard ADR-0009 invariant accuracy from 12.6% to 89.7%."
-        },
-        {
-          "lab_id": "lab04_agent_ready_repos_and_loop_engineering",
-          "limit": "feedback_or_delay",
-          "takeaway": "Over 10 steps at 15% fault rate, open-loop collapses to 19.8% vs. 100.0% for an immutable cage (tamperable tests yield 9.3% false-green passes)."
-        }
-      ],
-      "sample_papers": []
-    },
-    {
-      "repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "source_type": "course",
-      "github_url": "https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research",
-      "pages_url": "https://mehtama1234.github.io/stanford-cs329a-self-improving-ai-agents-concepts-research/",
-      "has_studio": false,
-      "has_sd_kit": false,
-      "drive_url": "https://drive.google.com/drive/folders/1I_NPkgzUVr12jzvbiUoyMLTFmeP5ORMn",
-      "vision_title": "",
-      "papers_count": 0,
-      "mml_count": 8,
-      "labs_count": 8,
-      "products": [],
-      "fundamental_limits": [
-        "boundary_constraint",
-        "feedback_or_delay",
-        "incentive_or_proxy_gap",
-        "information",
-        "sample_support"
-      ],
-      "sample_labs": [
-        {
-          "lab_id": "lab01_test_time_compute_coverage",
-          "limit": "sample_support",
-          "takeaway": "Independent sampling lifted majority-vote accuracy from 38.0% (K=1) to 73.0% (K=16) with 99.8% pass@16 coverage; high sample redundancy (c=0.75) capped K=16 voting at 48.8%, and zero-support problems remained at 0.0%."
-        },
-        {
-          "lab_id": "lab02_verifier_selection_process_supervision",
-          "limit": "incentive_or_proxy_gap",
-          "takeaway": "Oracle pass@16 coverage reached 97.3%, but lenient outcome checking selected sound reasoning only 33.3% of the time (accepting shortcuts/lucky errors 66.7%); careful boxed ORM reached 56.0%, while step-level PRM reached 97.3% (gap 0.0%)."
-        },
-        {
-          "lab_id": "lab03_self_improvement_rl_collapse",
-          "limit": "feedback_or_delay",
-          "takeaway": "Naive RL peaked at 57.0% (step 18, 253.3 avg tokens) then collapsed to 19.3% (45.7 avg tokens); KL-leashed RL prevented collapse (final 16.8%, 168.5 avg tokens), while teacher distillation climbed steadily to 50.2% (348.8 avg tokens)."
-        },
-        {
-          "lab_id": "lab04_planning_search_tool_feedback",
-          "limit": "information",
-          "takeaway": "Greedy local choice dead-ended at [2, 5] in 7 steps (success=False), while BFS found a 12-step detour (expanded 28 cells). Over a 20-step task at r=0.92, open-loop success fell to 18.5%, whereas tool-checked backtracking lifted success to 90.2%."
-        }
-      ],
-      "sample_papers": []
-    },
-    {
       "repo": "stanford-cs329h-human-preferences-concepts-research",
       "source_type": "course",
       "github_url": "https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research",
@@ -1251,91 +1686,6 @@
           "lab_id": "lab04_log_barrier_interior_point",
           "limit": "boundary_constraint",
           "takeaway": "Following the smooth central path with a shrinking log barrier reaches the boundary optimum with exact certified gap m/t."
-        }
-      ],
-      "sample_papers": []
-    },
-    {
-      "repo": "topology-geometry-course-concepts-research",
-      "source_type": "course",
-      "github_url": "https://github.com/mehtama1234/topology-geometry-course-concepts-research",
-      "pages_url": "https://mehtama1234.github.io/topology-geometry-course-concepts-research/",
-      "has_studio": false,
-      "has_sd_kit": false,
-      "drive_url": "https://drive.google.com/drive/folders/1zc57m00kGCX-iZSA5fiPn49RokbGODh1",
-      "vision_title": "",
-      "papers_count": 0,
-      "mml_count": 8,
-      "labs_count": 8,
-      "products": [],
-      "fundamental_limits": [
-        "boundary_constraint",
-        "information"
-      ],
-      "sample_labs": [
-        {
-          "lab_id": "lab01_mobius_twists",
-          "limit": "boundary_constraint",
-          "takeaway": "Odd half-twist parity merges the strip's two rims into 1 boundary circle, so a centre cut leaves 1 double-cover loop with 4 half-twists, while even parity (n=2) splits into 2 rings; perturbing d in (0, 1/2) consistently yields one short 1-twist band linked with one long 4-twist band."
-        },
-        {
-          "lab_id": "lab02_surface_surgery",
-          "limit": "boundary_constraint",
-          "takeaway": "Flipping one pair of glued square edges preserves chi=0 while destroying orientability (Torus -> Klein bottle = N_2). Each attached handle shifts chi by exactly -2, a cube-edge tube has genus 5 (chi = -8), and sliding a handle through a Möbius lid converts Sigma_1 # N_1 into N_3 while preserving chi = -1."
-        },
-        {
-          "lab_id": "lab03_euler_planarity",
-          "limit": "information",
-          "takeaway": "V - E + F = 2 holds across every legal ball-cell subdivision of the sphere (tetrahedron, cube, and refined meshes), fails on illegal ring cells (0 - 2 + 3 = 1), and compresses into hard edge ceilings that disqualify K_5 (10 > 9) and triangle-free K_{3,3} (9 > 8) on the plane while permitting both on a torus (chi = 0)."
-        },
-        {
-          "lab_id": "lab04_signed_crossings",
-          "limit": "boundary_constraint",
-          "takeaway": "Closed oriented loops in R^2 always maintain signed crossing total 0 across isotopies and tangency shakes (bowl: 0 vs +1-1=0; cubic: +1 vs +1-1+1=+1), which forbids a single-crossing loop and forces Jordan separation—whereas an open boundary lets a crossing fall off (1 -> 0) and a torus permits a single +1 crossing so its tube loop does not separate."
-        }
-      ],
-      "sample_papers": []
-    },
-    {
-      "repo": "upenn-cis6280-world-models-concepts-research",
-      "source_type": "course",
-      "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
-      "pages_url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/",
-      "has_studio": false,
-      "has_sd_kit": false,
-      "drive_url": "https://drive.google.com/drive/folders/1NcQj4260-GdC6cPpT0KgbaIRLkaFQKWU",
-      "vision_title": "",
-      "papers_count": 0,
-      "mml_count": 8,
-      "labs_count": 8,
-      "products": [],
-      "fundamental_limits": [
-        "boundary_constraint",
-        "feedback_or_delay",
-        "incentive_or_proxy_gap",
-        "information",
-        "waiting_or_movement"
-      ],
-      "sample_labs": [
-        {
-          "lab_id": "lab01_latent_jepa",
-          "limit": "incentive_or_proxy_gap",
-          "takeaway": "With 18.6x distractor variance, pixel reconstruction captures 0/2 controllable dimensions (MSE 1.0) while action-conditioned latent prediction captures 2/2 (MSE 0.0001)."
-        },
-        {
-          "lab_id": "lab02_video_self_forcing",
-          "limit": "feedback_or_delay",
-          "takeaway": "Self Forcing cuts 50-step autoregressive drift from 4.2374 to 0.3806, while a 2-step Flow Map reaches 0.0064 error (25x fewer steps than 50-step Euler)."
-        },
-        {
-          "lab_id": "lab03_spatial_3d_loop_closure",
-          "limit": "boundary_constraint",
-          "takeaway": "Persistent 3D point anchors cut 360-degree loop-closure reprojection error by ~11x compared to unanchored 2D frame-by-frame rollouts."
-        },
-        {
-          "lab_id": "lab04_wam_latency_sim2real",
-          "limit": "waiting_or_movement",
-          "takeaway": "Adding 3 control ticks of synchronous imagination delay degrades WAM tracking cost severely, whereas decoupling test-time direct decoding (Fast-WAM) keeps cost at 0.0162 under 0.45x friction shift."
         }
       ],
       "sample_papers": []

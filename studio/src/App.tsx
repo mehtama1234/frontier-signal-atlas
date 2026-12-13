@@ -174,7 +174,11 @@ export function App() {
             onClick={() => setPaletteOpen(true)}
           >
             <Search size={15} aria-hidden="true" />
-            <span>Search 39 courses &amp; 634 briefs</span>
+            <span>
+              {catalog
+                ? `Search ${catalog.summary.repos} courses & ${catalog.summary.concepts} briefs`
+                : "Search courses & briefs"}
+            </span>
             <kbd>⌘K</kbd>
           </button>
 
@@ -202,6 +206,9 @@ export function App() {
             </button>
           </div>
 
+          <a href="../s2s/index.html" className="sd-os-pill" style={{ textDecoration: "none" }}>
+            S2S Drawing Set
+          </a>
           <a href="../index.html" className="sd-os-pill" style={{ textDecoration: "none" }}>
             ← Atlas Home
           </a>

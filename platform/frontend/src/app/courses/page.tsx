@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import knowledgeData from "../../data/studio-knowledge.json";
 import ConceptIllustration from "../../components/ConceptIllustration";
+import ConceptMechanismDiagram from "../../components/ConceptMechanismDiagram";
 import EditorialMarkdown from "../../components/EditorialMarkdown";
 
 type LayerTab = 1 | 2 | 3 | 4;
@@ -140,7 +141,7 @@ export default function CourseLibraryPage() {
     [course, selectedSlug],
   );
 
-  // Keyboard shortcuts: 1/2/3/4 switch layers, Space unlocks rubric, J/K navigates pillars
+  // Keyboard shortcuts: 1/2/3/4 switch layers, Space reveals rubric, J/K navigates pillars
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -266,7 +267,7 @@ export default function CourseLibraryPage() {
           First-Principles Course Library ({knowledgeData.total_course_repos} Repos · {CORPUS.length || knowledgeData.total_harvested_packets} Packets)
         </h1>
         <p style={{ margin: 0, opacity: 0.85, maxWidth: "78ch", lineHeight: 1.5 }}>
-          Keys: <code>1/2/3/4</code> switch layers · <code>Space</code> unlocks transfer rubric · <code>J/K</code> next/prev pillar.
+          Keys: <code>1/2/3/4</code> switch layers · <code>Space</code> reveals transfer rubric · <code>J/K</code> next/prev pillar.
         </p>
         <div style={{ marginTop: "0.65rem", display: "flex", flexWrap: "wrap", gap: "0.5rem", fontSize: "0.78rem" }}>
           <Link href="/studio" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
@@ -294,7 +295,7 @@ export default function CourseLibraryPage() {
               data-testid="corpus-search-input"
               value={corpusQuery}
               onChange={(e) => setCorpusQuery(e.target.value)}
-              placeholder={`Search all ${CORPUS.length} harvested packets across 10 course repos (e.g. minimax, bellman, kuramoto, mpc)...`}
+              placeholder={`Search all ${CORPUS.length} harvested packets across ${knowledgeData.total_course_repos} course repos (e.g. minimax, bellman, kuramoto, mpc)...`}
               style={{ width: "100%", padding: "0.45rem 0.7rem", borderRadius: "6px" }}
             />
           </div>
@@ -418,6 +419,13 @@ export default function CourseLibraryPage() {
               </Link>
             </div>
 
+            <ConceptIllustration
+              title={packet.title}
+              limit={packet.fundamental_limit}
+              simplePicture={packet.layer_3.simple_picture}
+              whatChanged={packet.layer_3.what_changed}
+            />
+
             <div role="tablist" aria-label="3-Layer Progressive Disclosure" style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
               {([
                 [1, "Layer 1 · Everyday Words"],
@@ -455,6 +463,13 @@ export default function CourseLibraryPage() {
                   <span style={{ fontSize: "0.76rem", opacity: 0.7 }}>Declared everyday words:</span>
                   {packet.layer_1.everyday_words.map((w) => <code key={w}>{w}</code>)}
                 </div>
+                <ConceptMechanismDiagram
+                  limit={packet.fundamental_limit}
+                  title={packet.title}
+                  everydayWords={packet.layer_1.everyday_words}
+                  flipCondition={packet.layer_1.answer_changing_condition || packet.layer_3.disproof_test}
+                  editorialCream={readerTheme === "cream"}
+                />
                 <p style={{ margin: 0, fontSize: "1.02rem" }}><strong>Everyday puzzle:</strong> {packet.layer_1.question_and_purpose}</p>
                 <p style={{ margin: 0, fontSize: "1.02rem" }}><strong>Plain-language answer:</strong> {packet.layer_1.plain_answer}</p>
                 {packet.layer_1.answer_changing_condition && (
@@ -476,11 +491,11 @@ export default function CourseLibraryPage() {
                 <div style={{ padding: "0.95rem 1.05rem", borderRadius: "8px", border: "1px solid var(--border, #333)", display: "grid", gap: "0.65rem" }}>
                   <strong>Recall-First Transfer Puzzle:</strong>
                   <p style={{ margin: 0 }}>{packet.layer_2.transfer_prompt}</p>
-                  <textarea value={attempt} onChange={(e) => setAttempt(e.target.value)} placeholder="Write your prediction in plain words before unlocking the grading rubric..." style={{ width: "100%", minHeight: "72px", padding: "0.55rem", borderRadius: "6px" }} />
+                  <textarea value={attempt} onChange={(e) => setAttempt(e.target.value)} placeholder="Write your prediction in plain words before revealing the grading rubric..." style={{ width: "100%", minHeight: "72px", padding: "0.55rem", borderRadius: "6px" }} />
                   <div>
                     <button type="button" data-testid="btn-unlock-rubric" onClick={() => setRubricUnlocked(true)} style={{ padding: "0.45rem 0.85rem", borderRadius: "6px", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "0.4rem", fontWeight: 600 }}>
                       {rubricUnlocked ? <Unlock size={14} /> : <Lock size={14} />}
-                      {rubricUnlocked ? "Rubric Unlocked" : "Reveal Grading Rubric (Space)"}
+                      {rubricUnlocked ? "Rubric Revealed" : "Reveal Grading Rubric (Space)"}
                     </button>
                   </div>
                   {rubricUnlocked && (
