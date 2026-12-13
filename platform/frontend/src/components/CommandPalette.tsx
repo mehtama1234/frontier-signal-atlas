@@ -71,6 +71,14 @@ const STUDIO_ROUTES: PaletteItem[] = [
     keywords: "overview home start journey map",
   },
   {
+    id: "route:/floor",
+    category: "Route",
+    title: "Platform Floor (S2S Drawing Set)",
+    subtitle: "2.5D architectural floor, 20x5 Breadth x Depth matrix & file-and-line evidence register",
+    href: "/floor",
+    keywords: "floor s2s sense to silicon architecture breadth depth matrix evidence register",
+  },
+  {
     id: "route:/vision",
     category: "Route",
     title: "Visionary OS (5 Product North Stars)",
