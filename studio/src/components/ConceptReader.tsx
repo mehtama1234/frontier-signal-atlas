@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ClaimMark } from "../sd-ui/finance";
+import { LimitIllustration } from "./LimitIllustration";
 import { FUNDAMENTAL_LIMITS } from "../types";
 import type { ConceptRecord, FundamentalLimit, RepoRecord } from "../types";
 
@@ -209,6 +210,8 @@ export function ConceptReader({
 
             {layer === "l1" && (
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                <LimitIllustration limit={active.fundamental_limit} title={active.title} />
+
                 {active.layer_1.puzzle && (
                   <div>
                     <p className="sd-os-eyebrow">Everyday puzzle</p>
@@ -247,36 +250,36 @@ export function ConceptReader({
                       borderLeft: "3px solid var(--rust)",
                     }}
                   >
-                    <strong>Answer-changing condition:</strong>{" "}
+                    <strong>When the answer changes:</strong>{" "}
                     {active.layer_1.answer_changing_condition}
                   </div>
                 )}
 
                 <div>
                   <p className="sd-os-eyebrow" style={{ marginBottom: "10px" }}>
-                    5-Rung Why-Ladder → {active.why_ladder.fundamental_limit}
+                    Deep Why-Ladder (5 questions down to {active.why_ladder.fundamental_limit.replace(/_/g, " ")})
                   </p>
                   <ol className="sd-os-ladder">
                     <li>
-                      <span className="sd-os-ladder__rung">1 · What changed</span>
+                      <span className="sd-os-ladder__rung">1 · What actually changed?</span>
                       <span>{active.why_ladder.what_changed || "—"}</span>
                     </li>
                     <li>
-                      <span className="sd-os-ladder__rung">2 · Why it helps</span>
+                      <span className="sd-os-ladder__rung">2 · Why does that help?</span>
                       <span>{active.why_ladder.why_it_helps || "—"}</span>
                     </li>
                     <li>
                       <span className="sd-os-ladder__rung">
-                        3 · Why that matters ({active.why_ladder.fundamental_limit})
+                        3 · Why does that matter? ({active.why_ladder.fundamental_limit.replace(/_/g, " ")})
                       </span>
                       <span>{active.why_ladder.why_that_matters || "—"}</span>
                     </li>
                     <li>
-                      <span className="sd-os-ladder__rung">4 · Simple picture</span>
+                      <span className="sd-os-ladder__rung">4 · What simple picture shows it?</span>
                       <span>{active.why_ladder.simple_picture || "—"}</span>
                     </li>
                     <li>
-                      <span className="sd-os-ladder__rung">5 · Disproof test</span>
+                      <span className="sd-os-ladder__rung">5 · What test would prove this wrong?</span>
                       <span>{active.why_ladder.disproof_test || "—"}</span>
                     </li>
                   </ol>

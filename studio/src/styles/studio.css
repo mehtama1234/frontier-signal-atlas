@@ -683,3 +683,43 @@ a {
   color: var(--ink);
   overflow-wrap: anywhere;
 }
+
+/* Conceptual architectural SVG plate */
+.sd-os-plate {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--page);
+}
+
+.sd-os-plate svg {
+  width: 100%;
+  height: auto;
+  max-height: 156px;
+  display: block;
+}
+
+.sd-os-plate__cap {
+  margin-top: 8px;
+  font: 500 11.5px/1.4 var(--font-mono);
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sd-os-metric__bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--sand);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.sd-os-metric__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--rust);
+}
