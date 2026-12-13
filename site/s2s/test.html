@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test this prototype</title>
+<meta name="description" content="Five end-user tasks to try, each with a start link and a clear success state.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="kit/fsa.css">
+<script src="kit/data.js" defer></script>
+<script src="kit/trends.js" defer></script>
+<script src="kit/s2s-kit.js" defer></script>
+<script src="kit/fsa.js" defer></script>
+</head>
+<body data-page="test">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+<div class="wrap">
+<a class="brand" href="index.html">SIGNAL ATLAS</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav aria-label="Primary"><ul class="nav" id="nav"><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html" aria-current="page">Test</a></li></ul></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="sec" style="padding-top:32px">
+<div class="wrap">
+<p class="eyebrow">Sheet 05 · test this prototype</p>
+<h1 style="margin-top:8px;max-width:22ch;font-size:clamp(30px,3.4vw,48px)">Five tasks, no hints. <em>Note where you got stuck.</em></h1>
+<p class="lead">Start a task and do it as you would. “Task complete” shows when you are done. Results stay in this browser tab only; nothing is sent.</p>
+<div class="grid g2" style="margin-top:28px;align-items:start">
+<div class="tbl-wrap"><table class="stack"><thead><tr><th scope="col">ID</th><th scope="col">Task</th><th scope="col">Start</th><th scope="col">Result</th></tr></thead><tbody><tr data-task="1"><td class="mono" data-l="ID">T1</td><td data-l="Task">From the scale model on the home page, open the station where a person decides.<br><span class="mono" style="font-size:13px;color:#54493f">Success: Review queue opens from station 04</span></td><td data-l="Start"><a href="index.html?task=1">Start task 1</a></td><td class="st mono" data-l="Result">—</td></tr><tr data-task="2"><td class="mono" data-l="ID">T2</td><td data-l="Task">Find the file and line that show how many human reviews have been recorded.<br><span class="mono" style="font-size:13px;color:#54493f">Success: N-02 opens in the number inspector</span></td><td data-l="Start"><a href="index.html?task=2">Start task 2</a></td><td class="st mono" data-l="Result">—</td></tr><tr data-task="3"><td class="mono" data-l="ID">T3</td><td data-l="Task">In the review queue, show only drafts that bottom out in incentive_or_proxy_gap, then open “Verifier Selection Gaps &amp; Reward Hacking”.<br><span class="mono" style="font-size:13px;color:#54493f">Success: That draft opens with the filter on</span></td><td data-l="Start"><a href="app.html?task=3">Start task 3</a></td><td class="st mono" data-l="Result">—</td></tr><tr data-task="4"><td class="mono" data-l="ID">T4</td><td data-l="Task">Record a Revise decision with a partial grade on any draft. Fix anything the form flags.<br><span class="mono" style="font-size:13px;color:#54493f">Success: “prototype · nothing sent” shows with a 14-day revisit</span></td><td data-l="Start"><a href="app.html?task=4">Start task 4</a></td><td class="st mono" data-l="Result">—</td></tr><tr data-task="5"><td class="mono" data-l="ID">T5</td><td data-l="Task">The review queue failed to load. Get it back.<br><span class="mono" style="font-size:13px;color:#54493f">Success: The list loads after “Try again”</span></td><td data-l="Start"><a href="app.html?state=error&amp;task=5">Start task 5</a></td><td class="st mono" data-l="Result">—</td></tr></tbody></table></div>
+<figure class="sheet" style="margin:0;box-shadow:none;border:1px solid #dccfba"><div style="display:flex;justify-content:center" id="tdial"></div>
+<p style="margin:12px 0 0">The bar is worked out: 70% of the tasks, rounded up, is <span id="tneed" class="num"></span>. <button class="cta ghost" id="treset" type="button" style="margin-left:8px">Reset results</button></p>
+<figcaption class="figfoot"><p class="cap">FIG. 6 — Tasks passed against the bar. Rust: your count.</p><div class="tb" data-tb="FSA-TEST" data-status="LIVE IN TAB" data-rev="A" data-w="340"></div></figcaption></figure>
+</div>
+<div class="notice ghostbox" style="margin-top:28px"><span><strong>What we don't know yet:</strong> how real reviewers do on these tasks. — · 0 sessions recorded.</span><span class="ghost-tag">source: no test sessions run</span></div>
+</div>
+</section>
+</main>
+<footer class="ft dk">
+<div class="wrap">
+<div><p class="eyebrow">Frontier Signal Atlas · prototype · v2</p><p style="margin:8px 0 0;max-width:52ch">Trend drafts, evidence signals and bet memos, all held at one human review gate. Every number names its file and line, computed from the repo by scripts/s2s_site.py.</p></div>
+<nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li><li><a href="404.html">404 page</a></li><li><a href="../index.html">Signal Desk site</a></li></ul></nav>
+</div>
+</footer>
+<div class="proto-tag">prototype · v2</div>
+</body>
+</html>
