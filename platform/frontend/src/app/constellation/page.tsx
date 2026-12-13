@@ -1,10 +1,51 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Compass, Network } from "lucide-react";
-import knowledgeData from "../../data/studio-knowledge.json";
-import paperData from "../../data/paper-findings.json";
+
+interface ConstellationCourse {
+  repo: string;
+  title: string;
+  total_harvested_packets: number;
+}
+
+interface ConstellationPaper {
+  id: string;
+  title: string;
+  authors_year: string;
+}
+
+interface ConstellationEdge {
+  from: string;
+  to: string;
+}
+
+interface ConstellationKnowledgeData {
+  courses: ConstellationCourse[];
+  constellation: {
+    course_to_limit: ConstellationEdge[];
+    limit_to_paper: ConstellationEdge[];
+    paper_to_north_star: ConstellationEdge[];
+  };
+}
+
+interface PaperFindingsData {
+  papers: ConstellationPaper[];
+}
+
+const EMPTY_KNOWLEDGE: ConstellationKnowledgeData = {
+  courses: [],
+  constellation: {
+    course_to_limit: [],
+    limit_to_paper: [],
+    paper_to_north_star: [],
+  },
+};
+
+const EMPTY_PAPERS: PaperFindingsData = {
+  papers: [],
+};
 
 const LIMITS = [
   "information",
@@ -24,11 +65,34 @@ const NORTH_STAR_ROUTES: Record<string, string> = {
 };
 
 export default function ConstellationPage() {
+  const [knowledgeData, setKnowledgeData] = useState<ConstellationKnowledgeData>(EMPTY_KNOWLEDGE);
+  const [paperData, setPaperData] = useState<PaperFindingsData>(EMPTY_PAPERS);
+  const [loadingData, setLoadingData] = useState<boolean>(true);
   const [selectedNode, setSelectedNode] = useState<{ col: number; id: string; label: string } | null>({
     col: 2,
     id: "incentive_or_proxy_gap",
     label: "incentive or proxy gap",
   });
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      import("../../data/studio-knowledge.json"),
+      import("../../data/paper-findings.json"),
+    ])
+      .then(([kMod, pMod]) => {
+        if (cancelled) return;
+        setKnowledgeData((kMod.default ?? kMod) as unknown as ConstellationKnowledgeData);
+        setPaperData((pMod.default ?? pMod) as unknown as PaperFindingsData);
+        setLoadingData(false);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadingData(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const courses = knowledgeData.courses;
   const papers = paperData.papers;
@@ -84,10 +148,14 @@ export default function ConstellationPage() {
           <span>Interactive 4-Column Bézier Causal Path Explorer</span>
         </div>
         <h1 style={{ margin: "0.35rem 0 0.45rem", fontSize: "1.6rem" }}>
-          Limit Constellation: {courses.length} Courses → 6 Limits → {papers.length} Papers → 3 North Stars
+          {loadingData
+            ? "Loading Limit Constellation (Courses → 6 Limits → Papers → 3 North Stars)…"
+            : `Limit Constellation: ${courses.length} Courses → 6 Limits → ${papers.length} Papers → 3 North Stars`}
         </h1>
         <p style={{ margin: 0, opacity: 0.85, maxWidth: "78ch", lineHeight: 1.5 }}>
-          Click any node on the SVG constellation or columns below to illuminate its exact causal paths across all four layers.
+          {loadingData
+            ? "Fetching course repository graph and paper findings…"
+            : "Click any node on the SVG constellation or columns below to illuminate its exact causal paths across all four layers."}
         </p>
       </header>
 

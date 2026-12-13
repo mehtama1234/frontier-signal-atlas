@@ -17,7 +17,6 @@ import {
   ShieldAlert,
   Unlock,
 } from "lucide-react";
-import knowledgeData from "../../data/studio-knowledge.json";
 import ConceptMechanismDiagram from "../../components/ConceptMechanismDiagram";
 import { ConceptIllustration } from "../../components/ConceptIllustration";
 import EditorialMarkdown from "../../components/EditorialMarkdown";
@@ -90,8 +89,20 @@ interface CorpusHit {
   packet_url: string;
 }
 
-const COURSES = knowledgeData.courses as unknown as CourseEntry[];
-const CORPUS = ((knowledgeData as unknown as { corpus_index?: CorpusHit[] }).corpus_index ?? []) as CorpusHit[];
+interface StudioKnowledgeData {
+  total_course_repos: number;
+  total_harvested_packets: number;
+  courses: CourseEntry[];
+  corpus_index?: CorpusHit[];
+}
+
+const EMPTY_KNOWLEDGE: StudioKnowledgeData = {
+  total_course_repos: 0,
+  total_harvested_packets: 0,
+  courses: [],
+  corpus_index: [],
+};
+
 const STORAGE_KEY = "signal_desk_course_mastery_v1";
 const ALL_LIMITS = [
   "information",
@@ -112,12 +123,16 @@ const LIMIT_TO_PLAYGROUND: Record<string, string> = {
 };
 
 export default function CourseLibraryPage() {
-  const [selectedRepo, setSelectedRepo] = useState<string>(COURSES[0]?.repo ?? "");
+  const [knowledgeData, setKnowledgeData] = useState<StudioKnowledgeData>(EMPTY_KNOWLEDGE);
+  const [loadingData, setLoadingData] = useState<boolean>(true);
+  const [selectedRepo, setSelectedRepo] = useState<string>("");
+  const courses = useMemo(() => knowledgeData.courses, [knowledgeData]);
+  const corpus = useMemo(() => knowledgeData.corpus_index ?? [], [knowledgeData]);
   const course = useMemo(
-    () => COURSES.find((c) => c.repo === selectedRepo) ?? COURSES[0],
-    [selectedRepo],
+    () => courses.find((c) => c.repo === selectedRepo) ?? courses[0],
+    [courses, selectedRepo],
   );
-  const [selectedSlug, setSelectedSlug] = useState<string>(COURSES[0]?.packets[0]?.slug ?? "");
+  const [selectedSlug, setSelectedSlug] = useState<string>("");
   const [layer, setLayer] = useState<LayerTab>(1);
   const [readerTheme, setReaderTheme] = useState<ReaderTheme>("studio");
   const [focusMode, setFocusMode] = useState(false);
@@ -126,6 +141,25 @@ export default function CourseLibraryPage() {
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [corpusQuery, setCorpusQuery] = useState("");
   const [mastery, setMastery] = useState<Record<string, MasteryGrade>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    import("../../data/studio-knowledge.json")
+      .then((mod) => {
+        if (cancelled) return;
+        const loaded = (mod.default ?? mod) as unknown as StudioKnowledgeData;
+        setKnowledgeData(loaded);
+        setSelectedRepo((prev) => prev || loaded.courses[0]?.repo || "");
+        setSelectedSlug((prev) => prev || loaded.courses[0]?.packets[0]?.slug || "");
+        setLoadingData(false);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadingData(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -170,7 +204,7 @@ export default function CourseLibraryPage() {
 
   function selectCourse(repo: string) {
     setSelectedRepo(repo);
-    const nextCourse = COURSES.find((c) => c.repo === repo);
+    const nextCourse = courses.find((c) => c.repo === repo);
     setSelectedSlug(nextCourse?.packets[0]?.slug ?? "");
     setLayer(1);
     setRubricUnlocked(false);
@@ -200,7 +234,7 @@ export default function CourseLibraryPage() {
   const heatmap = useMemo(() => {
     const counts: Record<string, { total: number; strong: number; partial: number; misconception: number }> = {};
     for (const lim of ALL_LIMITS) counts[lim] = { total: 0, strong: 0, partial: 0, misconception: 0 };
-    for (const c of COURSES) {
+    for (const c of courses) {
       for (const p of c.packets) {
         const bucket = counts[p.fundamental_limit];
         if (!bucket) continue;
@@ -210,18 +244,18 @@ export default function CourseLibraryPage() {
       }
     }
     return counts;
-  }, [mastery]);
+  }, [courses, mastery]);
 
   const corpusMatches = useMemo(() => {
     const q = corpusQuery.trim().toLowerCase();
     if (!q) return [];
-    return CORPUS.filter(
+    return corpus.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||
         item.repo.toLowerCase().includes(q) ||
         item.fundamental_limit.toLowerCase().includes(q),
     ).slice(0, 12);
-  }, [corpusQuery]);
+  }, [corpus, corpusQuery]);
 
   const currentPrompt = packet ? course?.podcast_prompts?.[packet.slug] : "";
   const matchingLab = packet
@@ -264,7 +298,9 @@ export default function CourseLibraryPage() {
           </div>
         </div>
         <h1 style={{ margin: "0.35rem 0 0.45rem", fontSize: "1.6rem" }}>
-          First-Principles Course Library ({knowledgeData.total_course_repos} Repos · {CORPUS.length || knowledgeData.total_harvested_packets} Packets)
+          {loadingData
+            ? "Loading First-Principles Course Library…"
+            : `First-Principles Course Library (${knowledgeData.total_course_repos} Repos · ${corpus.length || knowledgeData.total_harvested_packets} Packets)`}
         </h1>
         <p style={{ margin: 0, opacity: 0.85, maxWidth: "78ch", lineHeight: 1.5 }}>
           Keys: <code>1/2/3/4</code> switch layers · <code>Space</code> reveals transfer rubric · <code>J/K</code> next/prev pillar.
@@ -298,13 +334,17 @@ export default function CourseLibraryPage() {
               data-testid="corpus-search-input"
               value={corpusQuery}
               onChange={(e) => setCorpusQuery(e.target.value)}
-              placeholder={`Search all ${CORPUS.length} harvested packets across ${knowledgeData.total_course_repos} course repos (e.g. minimax, bellman, kuramoto, mpc)...`}
+              placeholder={
+                loadingData
+                  ? "Loading course corpus index…"
+                  : `Search all ${corpus.length} harvested packets across ${knowledgeData.total_course_repos} course repos (e.g. minimax, bellman, kuramoto, mpc)...`
+              }
               style={{ width: "100%", padding: "0.45rem 0.7rem", borderRadius: "6px" }}
             />
           </div>
           {corpusMatches.length > 0 && (
             <div data-testid="corpus-search-results" style={{ padding: "0.65rem 0.85rem", borderRadius: "6px", border: "1px solid var(--border, #333)", display: "grid", gap: "0.35rem", fontSize: "0.82rem" }}>
-              <div style={{ opacity: 0.72 }}>Top {corpusMatches.length} matches across full {CORPUS.length}-packet corpus:</div>
+              <div style={{ opacity: 0.72 }}>Top {corpusMatches.length} matches across full {corpus.length}-packet corpus:</div>
               {corpusMatches.map((m) => (
                 <a key={m.id} href={m.packet_url} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem", alignItems: "center" }}>
                   <strong>{m.title}</strong>
@@ -333,9 +373,15 @@ export default function CourseLibraryPage() {
         </div>
       </header>
 
-      {!focusMode && (
+      {loadingData && (
+        <section className="panel" data-testid="courses-loading" style={{ padding: "1.25rem 1.5rem", opacity: 0.8 }}>
+          Loading course repositories and 3-layer MML packets…
+        </section>
+      )}
+
+      {!focusMode && !loadingData && (
         <section aria-label="Course selector" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "0.65rem" }}>
-          {COURSES.map((c) => {
+          {courses.map((c) => {
             const active = c.repo === course?.repo;
             return (
               <button

@@ -10,13 +10,22 @@ from datetime import datetime, timezone
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field, model_validator
-from sqlalchemy import JSON, ForeignKey, String, UniqueConstraint, event, select
+from pydantic import BaseModel, Field
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Mapped, mapped_column
 
+from ..db.local_kpis_models import (
+    LOCAL_KPI_INTERPRETATION_POLICY_V1,
+    LocalKpiLabProvenanceLinkRecord,
+    LocalKpiOutcomeRecord,
+    LocalKpiOutcomeReviewRecord,
+    LocalKpiRuleRecord,
+    LocalKpiRuleReviewRecord,
+    _reject_delete,
+    _reject_update,
+)
 from ..db.models import AgentRunJobRecord, DepartmentRun, LabAuditReviewPacketRecord, LabAuditReviewDecisionRecord, PlatformContractRecord, WorkNodeRecord, verified_agent_run_event_records, verified_agent_run_events
-from ..db.session import Base, session
+from ..db.session import session
 from ..services.agent_dag import (
     _current_local_kpi_followup_context, _producer_revision,
     _validate_platform_contract,
@@ -27,130 +36,21 @@ from ..services.lab_audit_verifier import verify as verify_lab_audit
 from ..services.reviewer_auth import atlas_principal_tenant, require_atlas_capability
 from ..schemas.fabric import ClusterPlanRequest
 from ..schemas.agents import LocalKpiMeasurementAuthorizationInput
+from ..schemas.local_kpis import (
+    LocalKpiEvaluateInput,
+    LocalKpiOutcomeReviewInput,
+    LocalKpiReplanDecisionInput,
+    LocalKpiReplanFabricMeasurementAuthorizationInput,
+    LocalKpiReplanFabricPlanInput,
+    LocalKpiReplanFabricPlanReviewInput,
+    LocalKpiReplanFabricSimulationAuthorizationInput,
+    LocalKpiRuleInput,
+    LocalKpiRuleReviewInput,
+)
 from .agents import AgentPlanReviewDecisionRecord
 
 router = APIRouter(prefix="/operations/local-kpis")
 logger = logging.getLogger(__name__)
-
-LOCAL_KPI_INTERPRETATION_POLICY_V1 = {
-    "policy_id": "local-fabric-plan-latency-interpretation",
-    "policy_version": "1.0.0",
-    "measurement_statistic": "five_sample_median_ms",
-    "on_track_boundary": "value <= target_max_ms",
-    "watch_boundary": "target_max_ms < value <= breach_above_ms",
-    "breach_boundary": "value > breach_above_ms",
-    "equality_rule": "threshold_equality_uses_lower_severity_class",
-    "invalid_measurement": "reject_missing_nonfinite_or_nonpositive_median",
-    "meaning_review_required": True,
-    "claims_allowed": False,
-}
-
-
-class LocalKpiRuleRecord(Base):
-    __tablename__ = "local_kpi_rules"
-    id: Mapped[str] = mapped_column(String, primary_key=True)
-    tenant_id: Mapped[str] = mapped_column(String, index=True)
-    authored_by: Mapped[str] = mapped_column(String)
-    created_at: Mapped[str] = mapped_column(String)
-    rule_sha256: Mapped[str] = mapped_column(String)
-    payload: Mapped[dict] = mapped_column(JSON)
-
-
-class LocalKpiRuleReviewRecord(Base):
-    __tablename__ = "local_kpi_rule_reviews"
-    __table_args__ = (UniqueConstraint("rule_id", name="uq_local_kpi_rule_review"),)
-    id: Mapped[str] = mapped_column(String, primary_key=True)
-    rule_id: Mapped[str] = mapped_column(ForeignKey("local_kpi_rules.id"), nullable=False, index=True)
-    tenant_id: Mapped[str] = mapped_column(String, index=True)
-    rule_sha256: Mapped[str] = mapped_column(String)
-    decision: Mapped[str] = mapped_column(String)
-    reviewer: Mapped[str] = mapped_column(String)
-    rationale: Mapped[str] = mapped_column(String)
-    created_at: Mapped[str] = mapped_column(String)
-
-
-class LocalKpiOutcomeRecord(Base):
-    __tablename__ = "local_kpi_outcomes"
-    __table_args__ = (UniqueConstraint("tenant_id", "request_key", name="uq_local_kpi_outcome_request"),)
-    id: Mapped[str] = mapped_column(String, primary_key=True)
-    tenant_id: Mapped[str] = mapped_column(String, index=True)
-    rule_id: Mapped[str] = mapped_column(ForeignKey("local_kpi_rules.id"), nullable=False, index=True)
-    benchmark_id: Mapped[str] = mapped_column(ForeignKey("platform_contract_records.id"), nullable=False)
-    # NULL is retained for historical rows; actor identity is never inferred during migration.
-    evaluated_by: Mapped[str | None] = mapped_column(String, nullable=True)
-    request_key: Mapped[str] = mapped_column(String, nullable=False)
-    created_at: Mapped[str] = mapped_column(String)
-    outcome_sha256: Mapped[str] = mapped_column(String)
-    payload: Mapped[dict] = mapped_column(JSON)
-
-
-class LocalKpiOutcomeReviewRecord(Base):
-    __tablename__ = "local_kpi_outcome_reviews"
-    __table_args__ = (UniqueConstraint("outcome_id", name="uq_local_kpi_outcome_review"),)
-    id: Mapped[str] = mapped_column(String, primary_key=True)
-    outcome_id: Mapped[str] = mapped_column(ForeignKey("local_kpi_outcomes.id"), nullable=False, index=True)
-    tenant_id: Mapped[str] = mapped_column(String, index=True)
-    outcome_sha256: Mapped[str] = mapped_column(String)
-    decision: Mapped[str] = mapped_column(String)
-    reviewer: Mapped[str] = mapped_column(String)
-    rationale: Mapped[str] = mapped_column(String)
-    created_at: Mapped[str] = mapped_column(String)
-
-
-class LocalKpiLabProvenanceLinkRecord(Base):
-    """Immutable context link; lab simulation remains distinct from KPI measurement."""
-    __tablename__ = "local_kpi_lab_provenance_links"
-    __table_args__ = (UniqueConstraint("tenant_id", "outcome_id", "packet_id", name="uq_local_kpi_lab_provenance"),)
-    id: Mapped[str] = mapped_column(String, primary_key=True)
-    tenant_id: Mapped[str] = mapped_column(String, index=True)
-    outcome_id: Mapped[str] = mapped_column(ForeignKey("local_kpi_outcomes.id"), index=True)
-    packet_id: Mapped[str] = mapped_column(ForeignKey("lab_audit_review_packets.id"), index=True)
-    packet_sha256: Mapped[str] = mapped_column(String)
-    report_sha256: Mapped[str] = mapped_column(String)
-    packet_review_id: Mapped[str] = mapped_column(ForeignKey("lab_audit_review_decisions.id"), index=True)
-    packet_review_sha256: Mapped[str] = mapped_column(String)
-    outcome_sha256: Mapped[str] = mapped_column(String)
-    outcome_review_id: Mapped[str] = mapped_column(ForeignKey("local_kpi_outcome_reviews.id"))
-    outcome_review_sha256: Mapped[str] = mapped_column(String)
-    linked_by: Mapped[str] = mapped_column(String)
-    created_at: Mapped[str] = mapped_column(String)
-    link_sha256: Mapped[str] = mapped_column(String)
-
-
-def _reject_update(_mapper, _connection, _target):
-    raise ValueError("Local KPI rules, reviews, and outcomes are append-only")
-
-
-def _reject_delete(_mapper, _connection, _target):
-    raise ValueError("Local KPI rules, reviews, and outcomes are append-only")
-
-
-for _model in (LocalKpiRuleRecord, LocalKpiRuleReviewRecord, LocalKpiOutcomeRecord, LocalKpiOutcomeReviewRecord, LocalKpiLabProvenanceLinkRecord):
-    event.listen(_model, "before_update", _reject_update)
-    event.listen(_model, "before_delete", _reject_delete)
-
-
-class LocalKpiRuleInput(BaseModel):
-    name: str = Field(min_length=3, max_length=120)
-    target_max_ms: float = Field(gt=0, le=100_000, allow_inf_nan=False)
-    breach_above_ms: float = Field(gt=0, le=100_000, allow_inf_nan=False)
-    rationale: str = Field(min_length=10, max_length=2000)
-
-    @model_validator(mode="after")
-    def ordered_thresholds(self):
-        if self.breach_above_ms <= self.target_max_ms:
-            raise ValueError("breach_above_ms must be greater than target_max_ms")
-        return self
-
-
-class LocalKpiRuleReviewInput(BaseModel):
-    decision: str = Field(pattern="^(accept|reject)$")
-    rationale: str = Field(min_length=10, max_length=2000)
-
-
-class LocalKpiEvaluateInput(BaseModel):
-    benchmark_id: str = Field(min_length=1, max_length=200)
-    request_key: str = Field(pattern="^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$")
 
 
 def _followup_measurement_records(db, run_id: str, tenant_id: str):
@@ -181,42 +81,6 @@ def _followup_measurement_records(db, run_id: str, tenant_id: str):
         ):
             raise HTTPException(500, "Stored follow-up measurement lost its benchmark link")
     return authorization, measurement
-
-
-class LocalKpiOutcomeReviewInput(BaseModel):
-    decision: str = Field(pattern="^(accept_for_internal_followup|accept_as_resolved|request_revision|reject)$")
-    rationale: str = Field(min_length=10, max_length=2000)
-
-
-class LocalKpiReplanDecisionInput(BaseModel):
-    decision: str = Field(pattern="^(accept_replan|request_more_evidence|reject)$")
-    comparison: str = Field(min_length=20, max_length=2000)
-    rationale: str = Field(min_length=10, max_length=2000)
-
-
-class LocalKpiReplanFabricPlanInput(BaseModel):
-    seq_len: int = Field(default=2048, ge=1, le=262144)
-    batch_size: int = Field(default=8, ge=1, le=8192)
-    output_tokens: int = Field(default=128, ge=1, le=32768)
-    ttft_sla_ms: float = Field(default=3000.0, gt=0, allow_inf_nan=False)
-    tpot_sla_ms: float = Field(default=50.0, gt=0, allow_inf_nan=False)
-    rl_rollout_fraction: float = Field(default=0.25, ge=0, le=1, allow_inf_nan=False)
-    reward_noise: float = Field(default=0.0, ge=0, le=1, allow_inf_nan=False)
-    device_memory_gb: float = Field(default=80.0, gt=0, le=512, allow_inf_nan=False)
-
-
-class LocalKpiReplanFabricPlanReviewInput(BaseModel):
-    decision: str = Field(pattern="^(accept_plan_meaning|request_revision|reject)$")
-    rationale: str = Field(min_length=10, max_length=2000)
-
-
-class LocalKpiReplanFabricSimulationAuthorizationInput(BaseModel):
-    selected_candidate_id: str = Field(min_length=1, max_length=160)
-    rationale: str = Field(min_length=10, max_length=2000)
-
-
-class LocalKpiReplanFabricMeasurementAuthorizationInput(BaseModel):
-    rationale: str = Field(min_length=10, max_length=2000)
 
 
 def _canonical_digest(value: dict) -> str:
