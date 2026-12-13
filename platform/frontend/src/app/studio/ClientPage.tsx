@@ -5,7 +5,6 @@ import { Badge, BoundaryNote, OpeningBand } from "@mehtama1234/signal-desk-ui";
 import { ArchitectureDiagram } from "@mehtama1234/signal-desk-ui/flow/Architecture";
 import { XrLimitBoard } from "@mehtama1234/signal-desk-ui/boards/XrLimit";
 import { CnBeforeAfterBoard } from "@mehtama1234/signal-desk-ui/boards/CnBeforeAfter";
-import constellationData from "../../data/course-constellation.json";
 import { StudioAnalyticsPanel } from "../../components/StudioAnalyticsPanel";
 import { StudioBriefDetail } from "../../components/studio/StudioBriefDetail";
 import {
@@ -21,13 +20,19 @@ import {
   type ReaderTab,
 } from "../../components/studio/studioHelpers";
 
-const DATA = constellationData as CourseConstellationData;
+const EMPTY_DATA: CourseConstellationData = {
+  summary: { total_repos: 0, repos_with_packets: 0, total_packets: 0, total_labs: 0, limit_counts: {} },
+  repos: [],
+  packets: [],
+};
 
 export default function CoursesClientPage() {
+  const [data, setData] = useState<CourseConstellationData>(EMPTY_DATA);
+  const [loadingData, setLoadingData] = useState<boolean>(true);
   const [selectedLimit, setSelectedLimit] = useState<string>("all");
   const [selectedRepo, setSelectedRepo] = useState<string>("all");
   const [search, setSearch] = useState<string>("");
-  const [activeId, setActiveId] = useState<string>(DATA.packets[0]?.id ?? "");
+  const [activeId, setActiveId] = useState<string>("");
   const [compareId, setCompareId] = useState<string>("");
   const [readerTab, setReaderTab] = useState<ReaderTab>("layer1");
   const [showAnalytics, setShowAnalytics] = useState<boolean>(false);
@@ -44,47 +49,63 @@ export default function CoursesClientPage() {
   const [exportReceipt, setExportReceipt] = useState<string>("");
 
   useEffect(() => {
-    try {
-      const savedPins = JSON.parse(localStorage.getItem("sd-study-queue") || "[]") as string[];
-      if (Array.isArray(savedPins)) setPinnedIds(savedPins);
-      const savedNotes = JSON.parse(localStorage.getItem("sd-study-notes") || "{}") as Record<string, string>;
-      if (savedNotes && typeof savedNotes === "object") setNotesById(savedNotes);
+    let cancelled = false;
+    import("../../data/course-constellation.json")
+      .then((mod) => {
+        if (cancelled) return;
+        const loaded = (mod.default ?? mod) as CourseConstellationData;
+        setData(loaded);
+        setLoadingData(false);
+        try {
+          const savedPins = JSON.parse(localStorage.getItem("sd-study-queue") || "[]") as string[];
+          if (Array.isArray(savedPins)) setPinnedIds(savedPins);
+          const savedNotes = JSON.parse(localStorage.getItem("sd-study-notes") || "{}") as Record<string, string>;
+          if (savedNotes && typeof savedNotes === "object") setNotesById(savedNotes);
 
-      const params = new URLSearchParams(window.location.search);
-      const urlRepo = params.get("repo");
-      const urlSlug = params.get("slug");
-      const urlTab = params.get("tab");
-      const urlCompare = params.get("compare");
-      if (urlRepo) setSelectedRepo(urlRepo);
-      if (urlSlug) {
-        const match = DATA.packets.find((p) => p.slug === urlSlug && (!urlRepo || p.repo === urlRepo));
-        if (match) setActiveId(match.id);
-      }
-      if (urlCompare) {
-        const cmpMatch = DATA.packets.find((p) => p.slug === urlCompare || p.id === urlCompare);
-        if (cmpMatch) setCompareId(cmpMatch.id);
-      }
-      if (urlTab && VALID_READER_TABS.has(urlTab)) {
-        setReaderTab(urlTab as ReaderTab);
-      }
-    } catch {
-      // ignore storage/url errors
-    }
+          const params = new URLSearchParams(window.location.search);
+          const urlRepo = params.get("repo");
+          const urlSlug = params.get("slug");
+          const urlTab = params.get("tab");
+          const urlCompare = params.get("compare");
+          if (urlRepo) setSelectedRepo(urlRepo);
+          if (urlSlug) {
+            const match = loaded.packets.find((p) => p.slug === urlSlug && (!urlRepo || p.repo === urlRepo));
+            if (match) setActiveId(match.id);
+          } else if (loaded.packets[0]) {
+            setActiveId((prev) => prev || loaded.packets[0].id);
+          }
+          if (urlCompare) {
+            const cmpMatch = loaded.packets.find((p) => p.slug === urlCompare || p.id === urlCompare);
+            if (cmpMatch) setCompareId(cmpMatch.id);
+          }
+          if (urlTab && VALID_READER_TABS.has(urlTab)) {
+            setReaderTab(urlTab as ReaderTab);
+          }
+        } catch {
+          // ignore storage/url errors
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setLoadingData(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const filteredPackets = useMemo(
-    () => filterCoursePackets(DATA.packets, { selectedLimit, selectedRepo, search }),
-    [selectedLimit, selectedRepo, search],
+    () => filterCoursePackets(data.packets, { selectedLimit, selectedRepo, search }),
+    [data.packets, selectedLimit, selectedRepo, search],
   );
 
   const activePacket = useMemo(
-    () => DATA.packets.find((p) => p.id === activeId) || filteredPackets[0] || DATA.packets[0] || null,
-    [activeId, filteredPackets],
+    () => data.packets.find((p) => p.id === activeId) || filteredPackets[0] || data.packets[0] || null,
+    [data.packets, activeId, filteredPackets],
   );
 
   const comparePacket = useMemo(
-    () => (compareId ? DATA.packets.find((p) => p.id === compareId) || null : null),
-    [compareId],
+    () => (compareId ? data.packets.find((p) => p.id === compareId) || null : null),
+    [data.packets, compareId],
   );
 
   useEffect(() => {
@@ -146,12 +167,16 @@ export default function CoursesClientPage() {
       <OpeningBand
         kicker="Signal-Desk Course & Project Constellation"
         title={
-          <>
-            {DATA.summary.total_repos} repositories, {DATA.summary.total_packets} Why-Ladder briefs,{" "}
-            <em>six fundamental limits</em>
-          </>
+          loadingData ? (
+            <>Loading repository constellation, Why-Ladder briefs, and <em>six fundamental limits</em>…</>
+          ) : (
+            <>
+              {data.summary.total_repos} repositories, {data.summary.total_packets} Why-Ladder briefs,{" "}
+              <em>six fundamental limits</em>
+            </>
+          )
         }
-        dek={`Explore every first-principles course writeup, Zero-GPU verification lab (${DATA.summary.total_labs} scripts), and cross-repo system architecture in one interactive reader powered by @mehtama1234/signal-desk-ui.`}
+        dek={`Explore every first-principles course writeup, Zero-GPU verification lab (${data.summary.total_labs} scripts), and cross-repo system architecture in one interactive reader powered by @mehtama1234/signal-desk-ui.`}
       />
 
       <div style={{ margin: "14px 0" }}>
@@ -171,7 +196,7 @@ export default function CoursesClientPage() {
               data-testid="limit-filter-all"
               onClick={() => setSelectedLimit("all")}
             >
-              All Limits ({DATA.summary.total_packets})
+              All Limits ({data.summary.total_packets})
             </button>
             {Object.entries(LIMIT_LABELS).map(([key, label]) => (
               <button
@@ -181,7 +206,7 @@ export default function CoursesClientPage() {
                 data-testid={`limit-filter-${key}`}
                 onClick={() => setSelectedLimit(key)}
               >
-                {label} ({DATA.summary.limit_counts[key] ?? 0})
+                {label} ({data.summary.limit_counts[key] ?? 0})
               </button>
             ))}
           </div>
@@ -239,8 +264,8 @@ export default function CoursesClientPage() {
             className="palette-input"
             style={{ maxWidth: "320px" }}
           >
-            <option value="all">All {DATA.summary.repos_with_packets} repositories with MML briefs</option>
-            {DATA.repos
+            <option value="all">All {data.summary.repos_with_packets} repositories with MML briefs</option>
+            {data.repos
               .filter((r) => r.packet_count > 0)
               .map((r) => (
                 <option key={r.name} value={r.name}>
@@ -261,8 +286,8 @@ export default function CoursesClientPage() {
 
       {showAnalytics && (
         <StudioAnalyticsPanel
-          repos={DATA.repos}
-          packets={DATA.packets}
+          repos={data.repos}
+          packets={data.packets}
           onSelectLimit={(lim) => setSelectedLimit(lim)}
         />
       )}
@@ -329,15 +354,18 @@ export default function CoursesClientPage() {
                 </button>
               );
             })}
-            {filteredPackets.length === 0 && (
+            {!loadingData && filteredPackets.length === 0 && (
               <p className="muted">No briefs match your current filter. Clear search or choose All Limits.</p>
+            )}
+            {loadingData && (
+              <p className="muted">Loading briefs…</p>
             )}
           </div>
         </aside>
 
         <StudioBriefDetail
           activePacket={activePacket}
-          allPackets={DATA.packets}
+          allPackets={data.packets}
           compareId={compareId}
           comparePacket={comparePacket}
           onChangeCompareId={setCompareId}
