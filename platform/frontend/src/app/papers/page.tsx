@@ -40,17 +40,27 @@ const LIMITS = [
 
 const OWNERS: readonly ("all" | NorthStarOwner)[] = ["all", "AgentOS", "FabricOS", "AtlasOS"];
 
+const LIMIT_PLAIN: Record<string, string> = {
+  all: "All 6 Limits",
+  information: "Missing Information",
+  waiting_or_movement: "Waiting on Data Movement",
+  feedback_or_delay: "Late Feedback & Delay",
+  sample_support: "Too Few Examples",
+  boundary_constraint: "Hard Physical Ceiling",
+  incentive_or_proxy_gap: "Score vs. Real Goal",
+};
+
 const NORTH_STAR_META: Record<NorthStarOwner, { subtitle: string; route: string }> = {
   AgentOS: {
-    subtitle: "Verifiable Virtual Department OS — gated handoffs, VCG routing, signaling & reputation",
+    subtitle: "Software teams that check every handoff, verify work before passing it on, and keep honest pricing and trust records.",
     route: "/agents",
   },
   FabricOS: {
-    subtitle: "Memory-First Train & Serve Engine — DistServe, MLA, EAGLE-3, Muon & RLVR",
+    subtitle: "Computers that split reading from writing, keep memory traffic small, and train models using checkable answers.",
     route: "/fabric",
   },
   AtlasOS: {
-    subtitle: "Decision & Signal Radar — evidence pinning, minimax red-teaming & non-ergodic sizing",
+    subtitle: "Decision tools that pin every claim to a real source, test what could go wrong first, and size bets so one loss cannot wipe you out.",
     route: "/atlas",
   },
 };
@@ -93,15 +103,15 @@ export default function PaperFindingsPage() {
       <header className="panel" style={{ padding: "1.25rem 1.5rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", opacity: 0.75, fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>
           <BookOpen size={15} />
-          <span>Research &amp; Platform North Star Bridge</span>
+          <span>Research Papers in Plain Everyday Language</span>
         </div>
         <h1 style={{ margin: "0.35rem 0 0.5rem", fontSize: "1.6rem" }}>
-          Paper Findings → Fundamental Limits → North Star Products
+          Research Papers → 6 Real-World Limits → Working Software Tools
         </h1>
-        <p style={{ margin: 0, opacity: 0.85, maxWidth: "74ch", lineHeight: 1.5 }}>
-          Unified registry connecting frontier AI systems papers and foundational MIT 14.12 Game Theory theorems
-          to the six fundamental limits, Zero-GPU verification labs, and the three cooperating platform North Stars
-          (<strong>AgentOS</strong>, <strong>FabricOS</strong>, and <strong>AtlasOS</strong>).
+        <p style={{ margin: 0, opacity: 0.85, maxWidth: "74ch", lineHeight: 1.55 }}>
+          Every paper below is broken down into three plain facts: what changed, why that change works, and what test
+          breaks it — with zero assumed background and direct links to the tools that use it (<strong>AgentOS</strong>,{" "}
+          <strong>FabricOS</strong>, and <strong>AtlasOS</strong>).
         </p>
         <div
           style={{

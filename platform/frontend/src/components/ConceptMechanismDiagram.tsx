@@ -147,8 +147,8 @@ export default function ConceptMechanismDiagram({
             <path d="M 258 118 Q 330 56 422 50" fill="none" stroke="#2a9d8f" strokeWidth="2.4" />
             <path d="M 258 118 Q 320 68 355 82 T 422 114" fill="none" stroke="#a64b2a" strokeWidth="2.4" />
             <line x1="340" y1="48" x2="340" y2="126" stroke={meta.color} strokeWidth="1.2" strokeDasharray="3 3" />
-            <text x="262" y="60" fontSize="9.5" fill="#2a9d8f" fontFamily="monospace">Proxy score</text>
-            <text x="346" y="106" fontSize="9.5" fill="#a64b2a" fontFamily="monospace">True goal</text>
+            <text x="262" y="60" fontSize="9.5" fill="#2a9d8f" fontFamily="monospace">Test score</text>
+            <text x="346" y="106" fontSize="9.5" fill="#a64b2a" fontFamily="monospace">Real goal</text>
           </g>
         )}
 
@@ -158,23 +158,23 @@ export default function ConceptMechanismDiagram({
             <rect x="252" y="54" width="66" height="32" rx="6" fill="none" stroke={fg} strokeWidth="1.4" />
             <text x="285" y="74" textAnchor="middle" fontSize="10" fill={fg} fontFamily="sans-serif">Action</text>
             <rect x="358" y="54" width="70" height="32" rx="6" fill="none" stroke={meta.color} strokeWidth="1.6" />
-            <text x="393" y="74" textAnchor="middle" fontSize="10" fill={meta.color} fontFamily="sans-serif">Delay τ</text>
+            <text x="393" y="74" textAnchor="middle" fontSize="10" fill={meta.color} fontFamily="sans-serif">Wait / Lag</text>
             <line x1="318" y1="70" x2="354" y2="70" stroke={meta.color} strokeWidth="1.8" markerEnd="url(#arrow-mech)" />
             <path d="M 393 86 L 393 116 L 285 116 L 285 90" fill="none" stroke={meta.color} strokeWidth="1.8" markerEnd="url(#arrow-mech)" />
-            <text x="340" y="131" textAnchor="middle" fontSize="9.5" fill={muted} fontFamily="monospace">Late feedback → drift</text>
+            <text x="340" y="131" textAnchor="middle" fontSize="9.5" fill={muted} fontFamily="monospace">Late news → drift</text>
           </g>
         )}
 
         {limit === "waiting_or_movement" && (
           <g>
-            {/* Wide memory tank -> narrow bus -> fast compute */}
+            {/* Wide memory tank -> narrow wire -> fast math */}
             <rect x="248" y="52" width="54" height="58" rx="5" fill="none" stroke={fg} strokeWidth="1.4" />
-            <text x="275" y="84" textAnchor="middle" fontSize="9.5" fill={fg} fontFamily="monospace">Store</text>
+            <text x="275" y="84" textAnchor="middle" fontSize="9.5" fill={fg} fontFamily="monospace">Memory</text>
             <path d="M 302 68 L 330 76 L 358 76 L 374 68 M 302 94 L 330 86 L 358 86 L 374 94" fill="none" stroke={meta.color} strokeWidth="2" />
-            <text x="344" y="64" textAnchor="middle" fontSize="9" fill={meta.color} fontFamily="monospace">Bus wall</text>
+            <text x="344" y="64" textAnchor="middle" fontSize="9" fill={meta.color} fontFamily="monospace">Narrow wire</text>
             <rect x="374" y="52" width="58" height="58" rx="5" fill="none" stroke="#2a9d8f" strokeWidth="1.4" />
-            <text x="403" y="84" textAnchor="middle" fontSize="9.5" fill="#2a9d8f" fontFamily="monospace">Work</text>
-            <text x="340" y="128" textAnchor="middle" fontSize="9.5" fill={muted} fontFamily="monospace">Hauling bytes dominates</text>
+            <text x="403" y="84" textAnchor="middle" fontSize="9.5" fill="#2a9d8f" fontFamily="monospace">Math</text>
+            <text x="340" y="128" textAnchor="middle" fontSize="9.5" fill={muted} fontFamily="monospace">Moving data takes longest</text>
           </g>
         )}
 
@@ -183,10 +183,10 @@ export default function ConceptMechanismDiagram({
             {/* Signal wave through noisy channel */}
             <path d="M 248 84 Q 262 54 276 84 T 304 84" fill="none" stroke="#2a9d8f" strokeWidth="2.2" />
             <rect x="316" y="54" width="48" height="58" rx="6" fill="none" stroke={meta.color} strokeWidth="1.5" />
-            <text x="340" y="80" textAnchor="middle" fontSize="9.5" fill={meta.color} fontFamily="monospace">Filter</text>
+            <text x="340" y="80" textAnchor="middle" fontSize="9.5" fill={meta.color} fontFamily="monospace">Squeeze</text>
             <text x="340" y="94" textAnchor="middle" fontSize="8.5" fill={muted} fontFamily="monospace">+ Noise</text>
             <path d="M 374 84 Q 388 64 402 84 T 430 84" fill="none" stroke={fg} strokeWidth="2" strokeDasharray="3 2" />
-            <text x="340" y="128" textAnchor="middle" fontSize="9.5" fill={muted} fontFamily="monospace">Bits lost cannot be guessed</text>
+            <text x="340" y="128" textAnchor="middle" fontSize="9.5" fill={muted} fontFamily="monospace">Lost details stay lost</text>
           </g>
         )}
 
@@ -198,8 +198,8 @@ export default function ConceptMechanismDiagram({
             {[264, 276, 286, 298, 310].map((cx, i) => (
               <circle key={cx} cx={cx} cy={88 + ((i % 2) * 6 - 3)} r="3.2" fill={fg} />
             ))}
-            <text x="386" y="76" textAnchor="middle" fontSize="9" fill={meta.color} fontFamily="monospace">Sparse zone</text>
-            <text x="340" y="131" textAnchor="middle" fontSize="9.5" fill={muted} fontFamily="monospace">Thin data → wide error</text>
+            <text x="386" y="76" textAnchor="middle" fontSize="9" fill={meta.color} fontFamily="monospace">Unseen area</text>
+            <text x="340" y="131" textAnchor="middle" fontSize="9.5" fill={muted} fontFamily="monospace">Few examples → wide guess</text>
           </g>
         )}
 
@@ -210,7 +210,7 @@ export default function ConceptMechanismDiagram({
             <line x1="344" y1="46" x2="422" y2="104" stroke="#e76f51" strokeWidth="2.2" />
             <circle cx="344" cy="54" r="4.5" fill="#e76f51" />
             <text x="388" y="64" fontSize="9" fill="#e76f51" fontFamily="monospace">Hard wall</text>
-            <text x="340" y="133" textAnchor="middle" fontSize="9.5" fill={muted} fontFamily="monospace">Best point sits on the edge</text>
+            <text x="340" y="133" textAnchor="middle" fontSize="9.5" fill={muted} fontFamily="monospace">Best choice sits on the edge</text>
           </g>
         )}
 

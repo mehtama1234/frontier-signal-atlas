@@ -145,33 +145,32 @@ export default function ConstellationPage() {
       <header className="panel" style={{ padding: "1.25rem 1.5rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", opacity: 0.75, fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>
           <Network size={15} />
-          <span>Interactive 4-Column Bézier Causal Path Explorer</span>
+          <span>Visual Map · How Everything Connects</span>
         </div>
         <h1 style={{ margin: "0.35rem 0 0.45rem", fontSize: "1.6rem" }}>
           {loadingData
-            ? "Loading Limit Constellation (Courses → 6 Limits → Papers → 3 North Stars)…"
-            : `Limit Constellation: ${courses.length} Courses → 6 Limits → ${papers.length} Papers → 3 North Stars`}
+            ? "Loading Connection Map…"
+            : `How ${courses.length} Courses Connect to 6 Real-World Limits, ${papers.length} Papers, and 3 Working Tools`}
         </h1>
-        <p style={{ margin: 0, opacity: 0.85, maxWidth: "78ch", lineHeight: 1.5 }}>
+        <p style={{ margin: 0, opacity: 0.85, maxWidth: "78ch", lineHeight: 1.55 }}>
           {loadingData
-            ? "Fetching course repository graph and paper findings…"
-            : "Click any node on the SVG constellation or columns below to illuminate its exact causal paths across all four layers."}
+            ? "Loading courses and research papers…"
+            : "Click any item below to trace one direct chain: what basic idea a course teaches → which hard real-world limit it hits → which paper solves it → which tool puts it to work."}
         </p>
       </header>
 
       {selectedNode && (
         <section className="panel" data-testid="constellation-inspector" style={{ padding: "0.9rem 1.2rem", display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center", justifyContent: "space-between" }}>
           <div>
-            <span style={{ fontSize: "0.76rem", opacity: 0.7, textTransform: "uppercase" }}>Active Causal Focus: </span>
+            <span style={{ fontSize: "0.76rem", opacity: 0.7, textTransform: "uppercase" }}>Selected: </span>
             <strong>{selectedNode.label}</strong>{" "}
-            <span style={{ fontSize: "0.82rem", opacity: 0.78 }}>({connectedSet.size} connected nodes lit across all 4 columns)</span>
+            <span style={{ fontSize: "0.82rem", opacity: 0.78 }}>({connectedSet.size} connected items highlighted across all 4 columns)</span>
           </div>
           <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", fontSize: "0.82rem" }}>
             <Link href="/courses" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Course Library <ArrowRight size={13} /></Link>
-            <Link href="/studio" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Fleet Studio <ArrowRight size={13} /></Link>
-            <Link href="/visionary" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Platform Visionary <ArrowRight size={13} /></Link>
-            <Link href="/papers" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Paper Findings <ArrowRight size={13} /></Link>
-            <Link href="/playground" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Interactive Labs <ArrowRight size={13} /></Link>
+            <Link href="/landscape" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Topic Map <ArrowRight size={13} /></Link>
+            <Link href="/papers" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Papers <ArrowRight size={13} /></Link>
+            <Link href="/playground" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Experiments <ArrowRight size={13} /></Link>
             <button type="button" onClick={() => setSelectedNode(null)} style={{ fontSize: "0.76rem", padding: "0.2rem 0.55rem", borderRadius: "4px", cursor: "pointer" }}>
               Clear focus
             </button>
@@ -181,10 +180,10 @@ export default function ConstellationPage() {
 
       <section className="panel" style={{ padding: "1rem", overflowX: "auto" }}>
         <svg viewBox={`0 0 ${W} ${H}`} data-testid="constellation-svg" style={{ width: "100%", minWidth: "700px", height: "auto", display: "block" }}>
-          <text x={colX[0]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">{courses.length} COURSE REPOS</text>
-          <text x={colX[1]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">6 FUNDAMENTAL LIMITS</text>
-          <text x={colX[2]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">{papers.length} PAPER FINDINGS</text>
-          <text x={colX[3]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">3 NORTH STARS</text>
+          <text x={colX[0]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">{courses.length} COURSES</text>
+          <text x={colX[1]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">6 HARD LIMITS</text>
+          <text x={colX[2]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">{papers.length} PAPERS</text>
+          <text x={colX[3]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">3 WORKING TOOLS</text>
 
           {edges.course_to_limit.map((e, i) => {
             const lit = isHighlighted(e.from) && isHighlighted(e.to);

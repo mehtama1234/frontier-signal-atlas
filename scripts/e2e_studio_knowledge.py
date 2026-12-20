@@ -66,10 +66,12 @@ def main() -> int:
 
             # 1. /courses: Editorial theme toggle, SVG Concept Illustration, Deep Survey tab, corpus search, Layer 2 rubric + Layer 3
             page.goto(f"{base}/courses", wait_until="domcontentloaded")
+            page.wait_for_selector('[data-testid="concept-mechanism-diagram"]', timeout=10000)
             if page.get_by_test_id("concept-mechanism-diagram").count() != 1:
                 errors.append("/courses: ConceptMechanismDiagram SVG illustration did not render on Layer 1")
             page.get_by_test_id("toggle-editorial-theme").click()
             page.get_by_test_id("corpus-search-input").fill("minimax")
+            page.wait_for_selector('[data-testid="corpus-search-results"]', timeout=5000)
             if page.get_by_test_id("corpus-search-results").count() != 1:
                 errors.append("/courses: corpus search did not return results for 'minimax'")
             page.get_by_test_id("corpus-search-input").fill("")
@@ -105,6 +107,7 @@ def main() -> int:
 
             # 3. /constellation: verify SVG Bezier causal curves (> 20 paths) + AgentOS inspector update
             page.goto(f"{base}/constellation", wait_until="domcontentloaded")
+            page.wait_for_selector('[data-testid="constellation-svg"] path', state="attached", timeout=10000)
             svg_paths = page.locator('[data-testid="constellation-svg"] path').count()
             if svg_paths <= 20:
                 errors.append(f"/constellation: expected > 20 Bezier SVG paths, got {svg_paths}")

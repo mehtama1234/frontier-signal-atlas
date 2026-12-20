@@ -276,7 +276,7 @@ export default function CourseLibraryPage() {
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", opacity: 0.75, fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>
             <BookMarked size={15} />
-            <span>Unified Editorial Course &amp; 3-Layer MML Reader</span>
+            <span>Plain-Language First-Principles Course Reader · Zero Background Needed</span>
           </div>
           <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", fontSize: "0.76rem" }}>
             <button
@@ -300,14 +300,14 @@ export default function CourseLibraryPage() {
         <h1 style={{ margin: "0.35rem 0 0.45rem", fontSize: "1.6rem" }}>
           {loadingData
             ? "Loading First-Principles Course Library…"
-            : `First-Principles Course Library (${knowledgeData.total_course_repos} Repos · ${corpus.length || knowledgeData.total_harvested_packets} Packets)`}
+            : `First-Principles Course Library (${knowledgeData.total_course_repos} Courses · ${corpus.length || knowledgeData.total_harvested_packets} Lessons)`}
         </h1>
         <p style={{ margin: 0, opacity: 0.85, maxWidth: "78ch", lineHeight: 1.5 }}>
-          Keys: <code>1/2/3/4</code> switch layers · <code>Space</code> reveals transfer rubric · <code>J/K</code> next/prev pillar.
+          Direct cause-and-effect explanations in everyday words — no clichés, no jargon, no analogies. Keys: <code>1/2/3/4</code> switch views · <code>Space</code> reveals grading guide · <code>J/K</code> next/prev lesson.
         </p>
         <div style={{ marginTop: "0.65rem", display: "flex", flexWrap: "wrap", gap: "0.5rem", fontSize: "0.78rem" }}>
           <Link href="/landscape" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
-            SOTA Frontier Landscape (20 Topics · 95 Subtopics) ↗
+            Full Topic Map (20 Topics · 95 Subtopics) ↗
           </Link>
           <Link href="/studio" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
             Fleet Studio (/studio) ↗
@@ -475,12 +475,12 @@ export default function CourseLibraryPage() {
               whatChanged={packet.layer_3.what_changed}
             />
 
-            <div role="tablist" aria-label="3-Layer Progressive Disclosure" style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
+            <div role="tablist" aria-label="Progressive First-Principles Views" style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
               {([
-                [1, "Layer 1 · Everyday Words"],
-                [2, "Layer 2 · Analogy & Recall"],
-                [3, "Layer 3 · Why-Ladder & Math"],
-                ...(packet.deep_survey_md ? ([[4, "Full Deep Survey"]] as const) : []),
+                [1, "1 · Plain Principle"],
+                [2, "2 · Limits & Real-World Test"],
+                [3, "3 · Deep Why-Ladder"],
+                ...(packet.deep_survey_md ? ([[4, "4 · Full Writeup"]] as const) : []),
               ] as const).map(([tabId, label]) => (
                 <button
                   key={tabId}
@@ -509,7 +509,7 @@ export default function CourseLibraryPage() {
             {layer === 1 && (
               <div data-testid="layer-1-panel" style={{ display: "grid", gap: "0.95rem", fontFamily: "Georgia, serif", lineHeight: 1.7 }}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", fontFamily: "sans-serif" }}>
-                  <span style={{ fontSize: "0.76rem", opacity: 0.7 }}>Declared everyday words:</span>
+                  <span style={{ fontSize: "0.76rem", opacity: 0.7 }}>Everyday words used here:</span>
                   {packet.layer_1.everyday_words.map((w) => <code key={w}>{w}</code>)}
                 </div>
                 <ConceptMechanismDiagram
@@ -519,8 +519,8 @@ export default function CourseLibraryPage() {
                   flipCondition={packet.layer_1.answer_changing_condition || packet.layer_3.disproof_test}
                   editorialCream={readerTheme === "cream"}
                 />
-                <p style={{ margin: 0, fontSize: "1.02rem" }}><strong>Everyday puzzle:</strong> {packet.layer_1.question_and_purpose}</p>
-                <p style={{ margin: 0, fontSize: "1.02rem" }}><strong>Plain-language answer:</strong> {packet.layer_1.plain_answer}</p>
+                <p style={{ margin: 0, fontSize: "1.02rem" }}><strong>The question:</strong> {packet.layer_1.question_and_purpose}</p>
+                <p style={{ margin: 0, fontSize: "1.02rem" }}><strong>Direct answer (plain words):</strong> {packet.layer_1.plain_answer}</p>
                 {packet.layer_1.answer_changing_condition && (
                   <p style={{ margin: 0, padding: "0.75rem 0.95rem", borderRadius: "6px", borderLeft: "3px solid var(--accent, #a64b2a)", background: "rgba(166,75,42,0.08)" }}>
                     <strong>What flips the answer:</strong> {packet.layer_1.answer_changing_condition}
@@ -531,19 +531,18 @@ export default function CourseLibraryPage() {
 
             {layer === 2 && (
               <div data-testid="layer-2-panel" style={{ display: "grid", gap: "0.9rem", lineHeight: 1.65 }}>
-                <p style={{ margin: 0 }}><strong>Familiar analogy:</strong> {packet.layer_2.analogy}</p>
-                <p style={{ margin: 0, padding: "0.7rem 0.9rem", borderRadius: "6px", border: "1px solid rgba(180,120,20,0.4)", background: "rgba(180,120,20,0.08)" }}>
+                <p style={{ margin: 0, padding: "0.75rem 0.95rem", borderRadius: "6px", border: "1px solid rgba(180,120,20,0.4)", background: "rgba(180,120,20,0.08)" }}>
                   <ShieldAlert size={14} style={{ display: "inline", marginRight: "6px" }} />
-                  <strong>What the analogy does not preserve:</strong> {packet.layer_2.what_analogy_does_not_preserve}
+                  <strong>Where simple shortcuts fail (no analogies — exact boundary):</strong> {packet.layer_2.what_analogy_does_not_preserve}
                 </p>
                 <div style={{ padding: "0.95rem 1.05rem", borderRadius: "8px", border: "1px solid var(--border, #333)", display: "grid", gap: "0.65rem" }}>
-                  <strong>Recall-First Transfer Puzzle:</strong>
+                  <strong>Test Your Understanding on a New Situation:</strong>
                   <p style={{ margin: 0 }}>{packet.layer_2.transfer_prompt}</p>
-                  <textarea value={attempt} onChange={(e) => setAttempt(e.target.value)} placeholder="Write your prediction in plain words before revealing the grading rubric..." style={{ width: "100%", minHeight: "72px", padding: "0.55rem", borderRadius: "6px" }} />
+                  <textarea value={attempt} onChange={(e) => setAttempt(e.target.value)} placeholder="Write your prediction in plain everyday words before revealing the grading guide..." style={{ width: "100%", minHeight: "72px", padding: "0.55rem", borderRadius: "6px" }} />
                   <div>
                     <button type="button" data-testid="btn-unlock-rubric" onClick={() => setRubricUnlocked(true)} style={{ padding: "0.45rem 0.85rem", borderRadius: "6px", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "0.4rem", fontWeight: 600 }}>
                       {rubricUnlocked ? <Unlock size={14} /> : <Lock size={14} />}
-                      {rubricUnlocked ? "Rubric Revealed" : "Reveal Grading Rubric (Space)"}
+                      {rubricUnlocked ? "Grading Guide Revealed" : "Reveal Grading Guide (Space)"}
                     </button>
                   </div>
                   {rubricUnlocked && (
