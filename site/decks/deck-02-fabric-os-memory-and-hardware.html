@@ -66,12 +66,12 @@
     <div class="slide-text"><ul><li>Binding Fundamental Limit: Waiting Or Movement</li><li>Covers 2 SOTA themes &amp; 16 evidence-pinned trends</li><li>Backed by Zero-GPU lab `lab02_memory_bandwidth_roofline` &amp; 6 pinned papers</li><li>All claims remain draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-99201" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-61753" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-99201)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-61753)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
@@ -135,12 +135,12 @@
     <div class="slide-text"><ul><li>Modern chips can finish billions of math steps in a blink, yet live text generation still feels slow and costly per user. Most of the chip&#x27;s math units sit idle during single-user token generation.</li><li>Each new output word forces the chip to haul gigabytes of model weights and past conversation memory across narrow wires from off-chip RAM. Buying faster math circuits does not speed up a system that spends its time waiting for bytes to arrive.</li><li>Everyday words: kitchen, shelf, trip, batch, wait</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-92617" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-63382" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-92617)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-63382)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
@@ -207,12 +207,12 @@
     <div class="slide-text"><ul><li>Why 1: Why does generating one word at a time leave expensive chips mostly idle? -&gt; The chip reads the entire model from slow memory just to compute a tiny vector for one word.</li><li>Why 2: Why is reading memory slower than doing the math on the chip? -&gt; Moving electrical charges across chip pins and memory stacks takes far more time and energy than multiplying numbers already in local registers.</li><li>Why 3: Why do long conversations make this slowdown much worse? -&gt; Every earlier word leaves behind a stored key-value record that must also be fetched on every new step.</li><li>Why 4: Why does mixing prompt reading and word generation on one machine cause latency spikes? -&gt; Long prompt reads hog compute while word-by-word users wait in line for memory lanes.</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-99201" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-61753" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-99201)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-61753)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
@@ -276,12 +276,12 @@
     <div class="slide-text"><ul><li>What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.</li><li>Causal mechanism: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.</li><li>Physical picture: A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-99201" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-61753" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-99201)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-61753)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
@@ -345,12 +345,12 @@
     <div class="slide-text"><ul><li>Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-</li><li>Paged KV-Cache, Attention Sinks &amp; Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless retrieval and strea</li><li>Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen: Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, caus</li><li>Kernel Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth, so handwritten or compiler-fused IO-aware </li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-99201" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-61753" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-99201)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-61753)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
@@ -435,12 +435,12 @@
     <div class="slide-text"><ul><li>Studio routes: /fabric, /labs, /operations</li><li>signal-desk-ui modules: @mehtama1234/signal-desk-ui/charts (Pareto &amp; Roofline plots), @mehtama1234/signal-desk-ui/boards (Chips, Crate, Seesaw, Payoff)</li><li>Anti-pattern avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM.</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-99201" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-61753" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-99201)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-61753)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
@@ -553,12 +553,12 @@
     <div class="slide-text"><ul><li>Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips</li><li>Inspect all 16 trend packets and 6 pinned papers</li><li>Run Zero-GPU lab `lab02_memory_bandwidth_roofline` locally in Python</li><li>Complete Human Meaning Review in the Workbench before publishing claims</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-92617" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-63382" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-92617)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-63382)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>

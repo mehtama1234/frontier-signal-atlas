@@ -95,12 +95,12 @@ def build_whitepapers_index(
   <div style="margin:0.2rem 0;">{svg}</div>
   <p style="margin:0;font-size:0.86rem;"><strong>Why it works:</strong> {esc(wp['why_sota_works'][:190])}</p>
   <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;padding-top:0.5rem;border-top:1px solid var(--border);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-    <span>{tcnt} pinned trends · {esc(wp['north_star_name'].split('—')[0].strip())}</span>
+    <span>{tcnt} pinned trends · <a href="pdf/whitepapers/{esc(wp['slug'])}.pdf" target="_blank" rel="noopener"><strong>PDF</strong></a></span>
     <a href="whitepapers/{esc(wp['slug'])}.html"><strong>Read Whitepaper &rarr;</strong></a>
   </div>
 </article>""")
 
-    body = f"""<div class="banner"><strong>Review Gate &amp; Print Export:</strong> All {len(whitepapers)} whitepapers are evidence-pinned and remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>). Open any whitepaper and press <code>Ctrl+P</code> / <code>Cmd+P</code> for a clean print-ready PDF.</div>
+    body = f"""<div class="banner"><strong>Review Gate &amp; Direct PDFs:</strong> All {len(whitepapers)} whitepapers are evidence-pinned (<code>claims_allowed: false</code>) and pre-rendered as Coffee &amp; Cream PDFs in <code>site/pdf/whitepapers/</code>.</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin-bottom:1.6rem;">
   <div>{svg_limit_distribution_chart(limit_counts)}</div>
   <div>{svg_lab_verification_chart(labs)}</div>
@@ -119,7 +119,8 @@ def build_whitepaper_detail(
 <h1>{esc(wp['title'])}</h1>
 <p class="lede">{esc(wp['subtitle'])}</p>
 <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <button class="btn primary" onclick="window.print()">Print / Save PDF</button>
+  <a class="pill active" href="../pdf/whitepapers/{esc(wp['slug'])}.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="btn primary" onclick="window.print()">Print Page</button>
   <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
   <a class="pill" href="../decks.html">Conference Decks &rarr;</a>
 </div>"""
@@ -276,12 +277,12 @@ def build_decks_index(
   <p style="margin:0;font-size:0.86rem;color:var(--muted);">{esc(d['subtitle'])}</p>
   <div>{preview}</div>
   <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;padding-top:0.5rem;border-top:1px solid var(--border);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-    <span>Audience: {esc(d['audience'][:42])}</span>
+    <span><a href="pdf/decks/{esc(d['slug'])}.pdf" target="_blank" rel="noopener"><strong>Download 16:9 PDF</strong></a></span>
     <a href="decks/{esc(d['slug'])}.html"><strong>Launch Deck &rarr;</strong></a>
   </div>
 </article>""")
 
-    body = f"""<div class="banner"><strong>Presenter Controls:</strong> Open any deck and press <code>&larr;</code>/<code>&rarr;</code> or <code>Space</code> to advance slides, <code>N</code> for speaker notes, <code>G</code> for slide grid overview, <code>F</code> for fullscreen, and <code>P</code> to export 16:9 PDF slides.</div>
+    body = f"""<div class="banner"><strong>Direct 16:9 PDFs &amp; Presenter Controls:</strong> Download any deck directly as a 16:9 Coffee &amp; Cream PDF or launch interactive mode (<code>&larr;</code>/<code>&rarr;</code>, <code>N</code> notes, <code>G</code> grid, <code>F</code> fullscreen).</div>
 <div class="grid">{"".join(cards)}</div>"""
     return shell_fn("Conference Slide Decks", "decks", hero, body, depth=0)
 
