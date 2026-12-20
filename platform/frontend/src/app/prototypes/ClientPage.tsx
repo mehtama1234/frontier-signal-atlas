@@ -1,8 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { Terminal, ShieldCheck, Cpu, CheckCircle2, Copy, Play, Activity } from "lucide-react";
 import { Iso25DIllustration } from "../../components/Iso25DIllustration";
+import { IsometricTopicIllustration } from "../../components/conference/IsometricTopicIllustration";
+import {
+  buildPrototypeConferenceHref,
+  buildPrototypeRooflineHandoffUrl,
+  getPrototypeMetadata,
+} from "../../components/prototypes/prototypesHelpers";
 import { Badge, BoundaryNote, OpeningBand, XrLimitBoard } from "../../components/signal-desk-ui/StudioPrimitives";
 import { EvSealedBoard } from "../../components/signal-desk-ui/EvSealedBoard";
 
@@ -340,30 +347,53 @@ export default function PrototypesClientPage({ payload }: { payload: PrototypePa
       </section>
 
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(330px, 1fr))", gap: "14px" }}>
-        {filtered.map((p) => (
-          <article key={p.prototype_id} className="panel" style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" }}>
-              <Badge kind="status">{p.north_star}</Badge>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "12px", color: "#5eead4", fontWeight: 700 }}>
-                <CheckCircle2 size={14} /> {p.status}
-              </span>
-            </div>
-            <h3 style={{ margin: 0, fontSize: "16px" }}>{p.prototype_id.replace(/_/g, " ")}</h3>
-            <p className="muted" style={{ margin: 0, fontSize: "13px", lineHeight: 1.5 }}>{p.takeaway}</p>
-            <Iso25DIllustration mode="pillar" topicKey={NS_TO_PILLAR[p.north_star] ?? "verifiable-reasoning-and-data-flywheels"} />
-            <div style={{ display: "flex", alignItems: "center", gap: "6px", background: "#0d1320", padding: "8px 10px", borderRadius: "6px", fontFamily: "ui-monospace,monospace", fontSize: "12px", color: "#7dd3fc" }}>
-              <Terminal size={13} />
-              <code style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.cli_command}</code>
-              <button type="button" className="btn" style={{ padding: "3px 7px", fontSize: "11px" }} onClick={() => copyCli(p.prototype_id, p.cli_command)}>
-                <Copy size={12} /> {copiedId === p.prototype_id ? "Copied" : "Copy"}
-              </button>
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11.5px", fontFamily: "ui-monospace,monospace", color: "var(--muted)" }}>
-              <span><ShieldCheck size={12} style={{ verticalAlign: "-2px" }} /> {p.fundamental_limit}</span>
-              <span>sha256: {p.receipt_sha256}</span>
-            </div>
-          </article>
-        ))}
+        {filtered.map((p) => {
+          const meta = getPrototypeMetadata(p.prototype_id, p.fundamental_limit);
+          const displayTitle = p.prototype_id.replace(/_/g, " ");
+          return (
+            <article key={p.prototype_id} className="panel" style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" }}>
+                <Badge kind="status">{p.north_star}</Badge>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "12px", color: "#5eead4", fontWeight: 700 }}>
+                  <CheckCircle2 size={14} /> {p.status}
+                </span>
+              </div>
+              <h3 style={{ margin: 0, fontSize: "16px" }}>{displayTitle}</h3>
+              <p className="muted" style={{ margin: 0, fontSize: "13px", lineHeight: 1.5 }}>{p.takeaway}</p>
+              <Iso25DIllustration mode="pillar" topicKey={NS_TO_PILLAR[p.north_star] ?? "verifiable-reasoning-and-data-flywheels"} />
+              <IsometricTopicIllustration limit={meta.fundamentalLimit} topicTitle={displayTitle} compact />
+              <div style={{ display: "flex", alignItems: "center", gap: "6px", background: "#0d1320", padding: "8px 10px", borderRadius: "6px", fontFamily: "ui-monospace,monospace", fontSize: "12px", color: "#7dd3fc" }}>
+                <Terminal size={13} />
+                <code style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.cli_command}</code>
+                <button type="button" className="btn" style={{ padding: "3px 7px", fontSize: "11px" }} onClick={() => copyCli(p.prototype_id, p.cli_command)}>
+                  <Copy size={12} /> {copiedId === p.prototype_id ? "Copied" : "Copy"}
+                </button>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11.5px", fontFamily: "ui-monospace,monospace", color: "var(--muted)" }}>
+                <span><ShieldCheck size={12} style={{ verticalAlign: "-2px" }} /> {p.fundamental_limit}</span>
+                <span>sha256: {p.receipt_sha256}</span>
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "2px" }}>
+                <Link
+                  href={buildPrototypeConferenceHref(p.prototype_id)}
+                  className="btn-inline"
+                  data-testid="btn-prototype-open-conference"
+                >
+                  Conference Whitepaper &amp; Deck →
+                </Link>
+                <a
+                  href={buildPrototypeRooflineHandoffUrl(p.prototype_id, displayTitle, undefined, p.receipt_sha256)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-inline"
+                  data-testid="btn-prototype-roofline-handoff"
+                >
+                  Compile in RooflineOS (?handoff_b64=) ↗
+                </a>
+              </div>
+            </article>
+          );
+        })}
       </section>
 
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "12px" }}>

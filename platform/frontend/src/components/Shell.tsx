@@ -52,6 +52,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       ["/studio", "Signal Desk Studio", BookOpen],
       ["/conference", "Conference", Presentation],
       ["/courses", "Course library", BookMarked],
+      ["/curriculum", "Curriculum", BookMarked],
       ["/visionary", "Platform visionary", Compass],
       ["/papers", "Paper findings", BookOpen],
       ["/whitepapers", "Whitepapers", FileText],
@@ -86,7 +87,7 @@ const journeyStages: { step: number; label: string; href: string; external?: boo
 
 function activeJourneyStep(path: string): number {
   if (path === "/" || path.startsWith("/overview") || path.startsWith("/vision")) return 1;
-  if (path.startsWith("/sota") || path.startsWith("/studio") || path.startsWith("/conference") || path.startsWith("/atlas") || path.startsWith("/courses") || path.startsWith("/visionary") || path.startsWith("/papers") || path.startsWith("/constellation") || path.startsWith("/evidence")) return 2;
+  if (path.startsWith("/sota") || path.startsWith("/studio") || path.startsWith("/conference") || path.startsWith("/atlas") || path.startsWith("/courses") || path.startsWith("/curriculum") || path.startsWith("/visionary") || path.startsWith("/papers") || path.startsWith("/constellation") || path.startsWith("/evidence")) return 2;
   if (path.startsWith("/agents") || path.startsWith("/fabric") || path.startsWith("/playground") || path.startsWith("/labs")) return 3;
   if (path.startsWith("/blind")) return 5;
   if (path.startsWith("/operations")) return 6;

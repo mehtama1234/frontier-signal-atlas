@@ -135,6 +135,14 @@ const STUDIO_ROUTES: PaletteItem[] = [
     keywords: "courses library game theory rl control physics topology mml podcast notebooklm",
   },
   {
+    id: "route:/curriculum",
+    category: "Route",
+    title: "Curriculum · 6-Module Master Course Syllabus",
+    subtitle: "6 fundamental limits, 44 course repositories & structured study guide",
+    href: "/curriculum",
+    keywords: "curriculum syllabus modules study guide 6 limits 44 courses mastery",
+  },
+  {
     id: "route:/visionary",
     category: "Route",
     title: "Platform visionary portfolio (16 Products)",
@@ -197,6 +205,14 @@ const STUDIO_ROUTES: PaletteItem[] = [
     subtitle: "Autonomous agent runs, leases & work queues",
     href: "/agents",
     keywords: "agents agentos runs leases",
+  },
+  {
+    id: "route:/prototypes",
+    category: "Route",
+    title: "OS prototypes",
+    subtitle: "Interactive OS prototype sandboxes & working system demonstrations",
+    href: "/prototypes",
+    keywords: "prototypes os sandboxes demos system architecture",
   },
   {
     id: "route:/labs",
