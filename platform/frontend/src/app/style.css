@@ -1934,6 +1934,31 @@ html[data-theme="pitch"] aside {
   background: #f3ede2;
   color: #1a1613;
 }
+html[data-theme="coffee-cream"] {
+  color-scheme: light;
+  --bg: #faf6f0;
+  --panel: #fffdf9;
+  --line: #d5c7b4;
+  --muted: #66584f;
+  --teal: #a64b2a;
+}
+html[data-theme="coffee-cream"] body {
+  background: #faf6f0;
+  color: #261e1a;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+html[data-theme="coffee-cream"] aside {
+  background: #1f1714;
+  color: #faf6f0;
+}
+html[data-theme="coffee-cream"] aside a {
+  color: #e8ddd0;
+}
+html[data-theme="coffee-cream"] aside a.active {
+  background: #2c221e;
+  color: #fffdf9;
+  border-left: 3px solid #a64b2a;
+}
 .sd-theme-bar {
   display: flex;
   gap: 4px;

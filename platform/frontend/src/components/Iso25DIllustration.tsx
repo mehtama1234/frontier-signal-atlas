@@ -18,45 +18,45 @@ const PALETTES: Record<
   { top: string; left: string; right: string; accent: string; label: string }
 > = {
   information: {
-    top: "#60a5fa",
-    left: "#2563eb",
-    right: "#1e3a8a",
-    accent: "#93c5fd",
+    top: "#4c7296",
+    left: "#345270",
+    right: "#22384e",
+    accent: "#2b4d6e",
     label: "Information Wall",
   },
   waiting_or_movement: {
-    top: "#2dd4bf",
-    left: "#0d9488",
-    right: "#115e59",
-    accent: "#5eead4",
+    top: "#2d7a74",
+    left: "#1f5f5b",
+    right: "#15423f",
+    accent: "#1f5f5b",
     label: "Waiting & Movement Wall",
   },
   feedback_or_delay: {
-    top: "#fbbf24",
-    left: "#d97706",
-    right: "#78350f",
-    accent: "#fde68a",
+    top: "#c78624",
+    left: "#9b6412",
+    right: "#6e4408",
+    accent: "#8a5a00",
     label: "Feedback & Delay Wall",
   },
   sample_support: {
-    top: "#a78bfa",
-    left: "#7c3aed",
-    right: "#4c1d95",
-    accent: "#ddd6fe",
+    top: "#856294",
+    left: "#644672",
+    right: "#463052",
+    accent: "#5f416d",
     label: "Sample Support Wall",
   },
   boundary_constraint: {
-    top: "#f87171",
-    left: "#dc2626",
-    right: "#7f1d1d",
-    accent: "#fecaca",
+    top: "#c25b3a",
+    left: "#a64b2a",
+    right: "#75321a",
+    accent: "#a64b2a",
     label: "Hard Boundary Wall",
   },
   incentive_or_proxy_gap: {
-    top: "#fb923c",
-    left: "#ea580c",
-    right: "#7c2d12",
-    accent: "#fed7aa",
+    top: "#b5692b",
+    left: "#8c4d1b",
+    right: "#5f320f",
+    accent: "#8c4d1b",
     label: "Incentive & Proxy Gap Wall",
   },
 };
@@ -320,51 +320,51 @@ export function Iso25DIllustration({
         height: "auto",
         display: "block",
         borderRadius: "10px",
-        background: "linear-gradient(155deg,#131824 0%,#1b2334 55%,#121722 100%)",
-        border: "1px solid rgba(148,163,184,0.22)",
+        background: "linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%)",
+        border: "1px solid #d5c7b4",
       }}
     >
-      <rect x={14} y={12} width={156} height={22} rx={11} fill="rgba(255,255,255,0.06)" stroke={p.top} strokeOpacity={0.55} strokeWidth={0.9} />
-      <text x={92} y={26.5} textAnchor="middle" fontSize={9.2} fontWeight={700} fill={p.top}>
+      <rect x={14} y={12} width={156} height={22} rx={11} fill="#efe7dc" stroke={p.top} strokeOpacity={0.65} strokeWidth={0.9} />
+      <text x={92} y={26.5} textAnchor="middle" fontSize={9.2} fontWeight={700} fill={p.accent}>
         {badge}
       </text>
-      <text x={182} y={26} fontSize={11.5} fontWeight={700} fill="#f8fafc">
+      <text x={182} y={26} fontSize={11.5} fontWeight={700} fill="#2c221e">
         {title.slice(0, 44)}
       </text>
-      <text x={544} y={25} textAnchor="end" fontSize={9.2} fill="#94a3b8" fontFamily="ui-monospace,monospace">
-        2.5D PLATE
+      <text x={544} y={25} textAnchor="end" fontSize={9.0} fill="#66584f" fontFamily="ui-monospace,monospace">
+        2.5D COFFEE &amp; CREAM
       </text>
 
       <IsoFloorGrid />
 
       {scene ? (
         <g>
-          <IsoBox x={-3.8} y={-1.6} z={0} dx={1.7} dy={2.8} dz={2.2} top="#38bdf8" left="#0284c7" right="#075985" />
-          <IsoBox x={-3.4} y={-1.2} z={2.2} dx={0.9} dy={1.8} dz={0.5} top="#bae6fd" left="#38bdf8" right="#0284c7" shadow={false} />
+          <IsoBox x={-3.8} y={-1.6} z={0} dx={1.7} dy={2.8} dz={2.2} top="#4c7296" left="#345270" right="#22384e" />
+          <IsoBox x={-3.4} y={-1.2} z={2.2} dx={0.9} dy={1.8} dz={0.5} top="#7a9bb8" left="#4c7296" right="#345270" shadow={false} />
           <IsoBox x={-0.9} y={-2.0} z={0} dx={1.8} dy={3.6} dz={3.4} top={p.top} left={p.left} right={p.right} />
-          <IsoBox x={-0.5} y={-1.5} z={3.4} dx={1.0} dy={2.6} dz={0.55} top={p.accent} left={p.top} right={p.left} shadow={false} />
-          <IsoBox x={2.0} y={-1.4} z={0} dx={1.7} dy={2.6} dz={2.6} top="#34d399" left="#059669" right="#065f46" />
-          <IsoPipe from={[-2.1, -0.2, 1.7]} to={[-0.9, -0.2, 2.2]} color="#7dd3fc" />
-          <IsoPipe from={[0.9, -0.2, 2.2]} to={[2.0, -0.2, 1.9]} color="#6ee7b7" />
+          <IsoBox x={-0.5} y={-1.5} z={3.4} dx={1.0} dy={2.6} dz={0.55} top="#e8c7aa" left={p.top} right={p.left} shadow={false} />
+          <IsoBox x={2.0} y={-1.4} z={0} dx={1.7} dy={2.6} dz={2.6} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+          <IsoPipe from={[-2.1, -0.2, 1.7]} to={[-0.9, -0.2, 2.2]} color="#345270" />
+          <IsoPipe from={[0.9, -0.2, 2.2]} to={[2.0, -0.2, 1.9]} color="#1f5f5b" />
           <IsoPipe from={[2.8, 1.3, 0.9]} to={[-2.9, 1.3, 0.9]} color={p.accent} dashed width={1.8} />
-          <Callout x={138} y={92} title={scene.b1[0]} subtitle={scene.b1[1]} color="#7dd3fc" />
+          <Callout x={138} y={92} title={scene.b1[0]} subtitle={scene.b1[1]} color="#2b4d6e" />
           <Callout x={284} y={68} title={scene.b2[0]} subtitle={scene.b2[1]} color={p.accent} />
-          <Callout x={430} y={96} title={scene.b3[0]} subtitle={scene.b3[1]} color="#6ee7b7" />
+          <Callout x={430} y={96} title={scene.b3[0]} subtitle={scene.b3[1]} color="#1f5f5b" />
         </g>
       ) : (
         <g>
           <IsoBox x={-3.6} y={-1.6} z={0} dx={1.7} dy={2.8} dz={3.6} top={p.top} left={p.left} right={p.right} />
-          <IsoBox x={-0.6} y={-2.2} z={0} dx={0.85} dy={4.2} dz={3.3} top="#475569" left="#334155" right="#1e293b" />
-          <IsoBox x={1.8} y={-1.2} z={0} dx={1.7} dy={2.2} dz={1.6} top={p.accent} left={p.top} right={p.left} />
+          <IsoBox x={-0.6} y={-2.2} z={0} dx={0.85} dy={4.2} dz={3.3} top="#4a3b34" left="#2c221e" right="#1f1714" />
+          <IsoBox x={1.8} y={-1.2} z={0} dx={1.7} dy={2.2} dz={1.6} top="#c78624" left="#9b6412" right="#6e4408" />
           <IsoPipe from={[-1.9, -0.2, 2.0]} to={[1.8, -0.2, 1.3]} color={p.accent} dashed />
           <Callout x={144} y={88} title="Unconstrained Input" subtitle="Raw signal / demand" color={p.accent} />
-          <Callout x={286} y={72} title={p.label} subtitle="Binding physical wall" color="#fca5a5" />
-          <Callout x={428} y={128} title="Bounded Output" subtitle="Capped without structural fix" color="#e2e8f0" />
+          <Callout x={286} y={72} title={p.label} subtitle="Binding physical wall" color="#a64b2a" />
+          <Callout x={428} y={128} title="Bounded Output" subtitle="Capped without structural fix" color="#2c221e" />
         </g>
       )}
 
-      <line x1={16} y1={280} x2={544} y2={280} stroke="rgba(148,163,184,0.16)" strokeWidth={0.8} />
-      <text x={18} y={297} fontSize={10} fill="#cbd5e1">
+      <line x1={16} y1={280} x2={544} y2={280} stroke="#d5c7b4" strokeWidth={0.9} />
+      <text x={18} y={297} fontSize={10} fill="#4f433b">
         {subtitle}
       </text>
     </svg>
@@ -391,14 +391,14 @@ export function LimitDistributionChart({ limitCounts }: { limitCounts: Record<st
         height: "auto",
         display: "block",
         borderRadius: "10px",
-        background: "#131824",
-        border: "1px solid rgba(148,163,184,0.22)",
+        background: "#faf6f0",
+        border: "1px solid #d5c7b4",
       }}
     >
-      <text x={18} y={28} fontSize={13} fontWeight={700} fill="#f8fafc">
+      <text x={18} y={28} fontSize={13} fontWeight={700} fill="#2c221e">
         Where Modern AI Hits Walls (94 Verified SOTA Trends)
       </text>
-      <line x1={18} y1={38} x2={542} y2={38} stroke="rgba(148,163,184,0.2)" strokeWidth={1} />
+      <line x1={18} y1={38} x2={542} y2={38} stroke="#d5c7b4" strokeWidth={1} />
       {order.map((lim, i) => {
         const cnt = limitCounts[lim] ?? 0;
         const pal = PALETTES[lim];
@@ -406,10 +406,10 @@ export function LimitDistributionChart({ limitCounts }: { limitCounts: Record<st
         const barW = Math.max(8, Math.round((cnt / maxVal) * 285));
         return (
           <g key={lim}>
-            <text x={18} y={y + 13} fontSize={11} fontWeight={600} fill="#e2e8f0">
+            <text x={18} y={y + 13} fontSize={11} fontWeight={600} fill="#2c221e">
               {pal.label}
             </text>
-            <rect x={198} y={y + 1} width={295} height={17} rx={4} fill="rgba(255,255,255,0.06)" />
+            <rect x={198} y={y + 1} width={295} height={17} rx={4} fill="#efe7dc" />
             <rect x={198} y={y + 1} width={barW} height={17} rx={4} fill={pal.top} />
             <text x={198 + barW + 8} y={y + 13.5} fontSize={11} fontWeight={700} fill={pal.accent} fontFamily="ui-monospace,monospace">
               {cnt}
@@ -417,7 +417,7 @@ export function LimitDistributionChart({ limitCounts }: { limitCounts: Record<st
           </g>
         );
       })}
-      <text x={18} y={252} fontSize={9.5} fill="#94a3b8" fontFamily="ui-monospace,monospace">
+      <text x={18} y={252} fontSize={9.5} fill="#66584f" fontFamily="ui-monospace,monospace">
         Source: verified analysis/trends/*.json · Deterministic count
       </text>
     </svg>

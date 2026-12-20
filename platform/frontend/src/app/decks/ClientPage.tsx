@@ -124,8 +124,9 @@ export default function DecksClientPage({
         className="panel"
         style={{
           padding: "22px 24px",
-          background: "linear-gradient(155deg, rgba(19,25,38,0.96) 0%, rgba(26,34,51,0.96) 100%)",
-          color: "#f8fafc",
+          background: "linear-gradient(155deg, #fffdf9 0%, #faf6f0 60%, #f3eadc 100%)",
+          color: "#261e1a",
+          border: "1px solid #d5c7b4",
           display: "flex",
           flexDirection: "column",
           gap: "16px",
@@ -135,7 +136,7 @@ export default function DecksClientPage({
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
           <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
             <Badge kind="count">{deck.code}</Badge>
-            <span style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.08em", color: "#5eead4", fontWeight: 700 }}>
+            <span style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.08em", color: "#a64b2a", fontWeight: 700 }}>
               {slide.kicker}
             </span>
           </div>
@@ -143,7 +144,7 @@ export default function DecksClientPage({
             <button type="button" className="btn" onClick={() => setSlideIdx((i) => Math.max(0, i - 1))} disabled={slideIdx === 0}>
               <ChevronLeft size={14} /> Prev
             </button>
-            <span style={{ fontFamily: "ui-monospace,monospace", fontSize: "12px", padding: "0 6px" }}>
+            <span style={{ fontFamily: "ui-monospace,monospace", fontSize: "12px", padding: "0 6px", color: "#66584f" }}>
               {slide.number} / {deck.slide_count} (~{slide.timing_min}m)
             </span>
             <button type="button" className="btn" onClick={() => setSlideIdx((i) => Math.min(slides.length - 1, i + 1))} disabled={slideIdx >= slides.length - 1}>
@@ -161,12 +162,12 @@ export default function DecksClientPage({
           </div>
         </div>
 
-        <div style={{ height: "4px", background: "rgba(255,255,255,0.1)", borderRadius: "999px", overflow: "hidden" }}>
+        <div style={{ height: "4px", background: "#e6dac9", borderRadius: "999px", overflow: "hidden" }}>
           <div
             style={{
               height: "100%",
               width: `${((slideIdx + 1) / deck.slide_count) * 100}%`,
-              background: "#2dd4bf",
+              background: "#a64b2a",
               transition: "width 0.2s ease",
             }}
           />
@@ -186,14 +187,14 @@ export default function DecksClientPage({
                   textAlign: "left",
                   padding: "10px 12px",
                   borderRadius: "8px",
-                  border: idx === slideIdx ? "1px solid #2dd4bf" : "1px solid rgba(148,163,184,0.22)",
-                  background: "rgba(15,23,42,0.7)",
-                  color: "#f8fafc",
+                  border: idx === slideIdx ? "1px solid #a64b2a" : "1px solid #d5c7b4",
+                  background: "#fffdf9",
+                  color: "#261e1a",
                   cursor: "pointer",
                   fontSize: "12.5px",
                 }}
               >
-                <strong style={{ color: "#5eead4" }}>{s.number}.</strong> {s.title}
+                <strong style={{ color: "#a64b2a" }}>{s.number}.</strong> {s.title}
               </button>
             ))}
           </div>
@@ -204,11 +205,11 @@ export default function DecksClientPage({
                 <TitleSlide title={slide.title} subtitle={slide.subtitle} area={slide.kicker} />
               ) : (
                 <>
-                  <h2 style={{ margin: "0 0 8px", fontSize: "26px", lineHeight: 1.2, color: "#fff" }}>{slide.title}</h2>
-                  <p style={{ margin: "0 0 14px", color: "#cbd5e1", lineHeight: 1.5 }}>{slide.subtitle}</p>
+                  <h2 style={{ margin: "0 0 8px", fontSize: "26px", lineHeight: 1.2, color: "#2c221e", fontFamily: 'Georgia, "Iowan Old Style", serif' }}>{slide.title}</h2>
+                  <p style={{ margin: "0 0 14px", color: "#66584f", lineHeight: 1.5 }}>{slide.subtitle}</p>
                 </>
               )}
-              <ul style={{ margin: "12px 0 0", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "10px", lineHeight: 1.55, color: "#e2e8f0" }}>
+              <ul style={{ margin: "12px 0 0", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "10px", lineHeight: 1.55, color: "#261e1a" }}>
                 {slide.bullets.map((b, i) => (
                   <li key={i}>{b}</li>
                 ))}
@@ -247,11 +248,11 @@ export default function DecksClientPage({
             style={{
               padding: "12px 14px",
               borderRadius: "8px",
-              borderLeft: "3px solid #2dd4bf",
-              background: "rgba(45,212,191,0.09)",
+              borderLeft: "3px solid #a64b2a",
+              background: "#efe7dc",
               fontSize: "13.5px",
               lineHeight: 1.55,
-              color: "#e2e8f0",
+              color: "#261e1a",
             }}
           >
             <strong>Speaker Notes (~{slide.timing_min} min):</strong> {slide.speaker_notes}

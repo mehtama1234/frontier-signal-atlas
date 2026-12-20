@@ -326,32 +326,32 @@ def build_deck_presenter(
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{esc(deck['code'])}: {esc(deck['title'])} · Conference Deck</title>
   <style>
-    :root {{ --bg:#0d111a; --stage:#141a26; --ink:#f8fafc; --muted:#94a3b8; --accent:#2dd4bf; --border:rgba(148,163,184,0.22); }}
+    :root {{ --espresso:#2c221e; --espresso-deep:#1f1714; --cream:#faf6f0; --paper:#fffdf9; --sand:#efe7dc; --ink:#261e1a; --muted:#66584f; --accent:#a64b2a; --teal:#1f5f5b; --border:#d5c7b4; }}
     * {{ box-sizing:border-box; }}
-    body {{ margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }}
-    .deck-bar {{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.65rem 1.2rem; background:#090c12; border-bottom:1px solid var(--border); font-size:0.82rem; }}
-    .deck-bar a {{ color:#7dd3fc; text-decoration:none; font-weight:600; }}
+    body {{ margin:0; background:var(--sand); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }}
+    .deck-bar {{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.7rem 1.2rem; background:var(--espresso-deep); color:var(--cream); border-bottom:1px solid rgba(255,255,255,0.12); font-size:0.82rem; }}
+    .deck-bar a {{ color:#e8c7aa; text-decoration:none; font-weight:600; }}
     .controls {{ display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; }}
-    .controls button {{ background:#1e293b; color:#f8fafc; border:1px solid var(--border); border-radius:6px; padding:0.35rem 0.7rem; cursor:pointer; font-size:0.8rem; }}
-    .controls button:hover {{ border-color:var(--accent); }}
-    .stage-wrap {{ max-width:1180px; margin:1.2rem auto; padding:0 1rem 2rem; }}
-    .slide {{ display:none; background:linear-gradient(155deg,#131926 0%,#1a2233 100%); border:1px solid var(--border); border-radius:14px; padding:2rem 2.2rem 1.5rem; min-height:610px; flex-direction:column; box-shadow:0 24px 60px rgba(0,0,0,0.45); }}
+    .controls button {{ background:var(--espresso); color:var(--cream); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.35rem 0.7rem; cursor:pointer; font-size:0.8rem; }}
+    .controls button:hover {{ border-color:#e8c7aa; background:#3a2d27; }}
+    .stage-wrap {{ max-width:1180px; margin:1.3rem auto; padding:0 1rem 2rem; }}
+    .slide {{ display:none; background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 60%,#f3eadc 100%); border:1px solid var(--border); border-radius:14px; padding:2.1rem 2.3rem 1.5rem; min-height:610px; flex-direction:column; box-shadow:0 18px 46px rgba(44,34,30,0.12); }}
     .slide.active {{ display:flex; }}
     .slide-meta {{ display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); font-weight:700; margin-bottom:0.7rem; }}
     .counter {{ color:var(--muted); font-family:ui-monospace,monospace; }}
-    .slide-title {{ font-family:Georgia,serif; font-size:clamp(1.5rem,2.7vw,2.2rem); margin:0 0 0.4rem; line-height:1.2; color:#fff; }}
-    .slide-sub {{ color:#cbd5e1; font-size:1rem; margin:0 0 1.2rem; max-width:85ch; }}
+    .slide-title {{ font-family:Georgia,"Iowan Old Style",serif; font-size:clamp(1.5rem,2.7vw,2.2rem); margin:0 0 0.4rem; line-height:1.2; color:var(--espresso); }}
+    .slide-sub {{ color:var(--muted); font-size:1rem; margin:0 0 1.2rem; max-width:85ch; }}
     .slide-grid {{ display:grid; grid-template-columns:1.05fr 1.15fr; gap:1.5rem; align-items:center; flex:1; }}
     @media (max-width:860px) {{ .slide-grid {{ grid-template-columns:1fr; }} }}
-    .slide-text ul {{ margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:0.75rem; font-size:0.98rem; line-height:1.52; color:#e2e8f0; }}
+    .slide-text ul {{ margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:0.75rem; font-size:0.98rem; line-height:1.55; color:var(--ink); }}
     .slide-footer {{ display:flex; justify-content:space-between; gap:1rem; margin-top:1.2rem; padding-top:0.7rem; border-top:1px solid var(--border); font-size:0.74rem; color:var(--muted); font-family:ui-monospace,monospace; }}
-    .speaker-notes {{ display:none; margin-top:0.9rem; padding:0.85rem 1rem; background:rgba(45,212,191,0.09); border-left:3px solid var(--accent); border-radius:6px; font-size:0.88rem; color:#e2e8f0; line-height:1.5; }}
+    .speaker-notes {{ display:none; margin-top:0.9rem; padding:0.85rem 1rem; background:var(--sand); border-left:3px solid var(--accent); border-radius:6px; font-size:0.88rem; color:var(--ink); line-height:1.5; }}
     body.show-notes .speaker-notes {{ display:block; }}
     .grid-drawer {{ display:none; max-width:1180px; margin:0 auto 1.2rem; padding:0 1rem; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:0.5rem; }}
     body.show-grid .grid-drawer {{ display:grid; }}
-    .grid-thumb {{ text-align:left; background:#141a26; color:#e2e8f0; border:1px solid var(--border); border-radius:8px; padding:0.65rem 0.8rem; cursor:pointer; font-size:0.8rem; }}
+    .grid-thumb {{ text-align:left; background:var(--paper); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:0.65rem 0.8rem; cursor:pointer; font-size:0.8rem; }}
     .grid-thumb span {{ color:var(--accent); font-weight:700; }}
-    .progress {{ height:4px; background:#1e293b; width:100%; }}
+    .progress {{ height:4px; background:#3b2e28; width:100%; }}
     .progress-fill {{ height:100%; background:var(--accent); width:0%; transition:width 0.2s ease; }}
     @media print {{
       body {{ background:#fff; color:#111; }}

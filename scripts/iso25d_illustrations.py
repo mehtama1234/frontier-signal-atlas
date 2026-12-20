@@ -19,51 +19,51 @@ SIN30 = 0.5
 
 PALETTES: dict[str, dict[str, str]] = {
     "information": {
-        "top": "#60a5fa",
-        "left": "#2563eb",
-        "right": "#1e3a8a",
-        "accent": "#93c5fd",
-        "glow": "rgba(96,165,250,0.22)",
+        "top": "#4c7296",
+        "left": "#345270",
+        "right": "#22384e",
+        "accent": "#2b4d6e",
+        "glow": "rgba(76,114,150,0.12)",
         "label": "Information Wall",
     },
     "waiting_or_movement": {
-        "top": "#2dd4bf",
-        "left": "#0d9488",
-        "right": "#115e59",
-        "accent": "#5eead4",
-        "glow": "rgba(45,212,191,0.22)",
+        "top": "#2d7a74",
+        "left": "#1f5f5b",
+        "right": "#15423f",
+        "accent": "#1f5f5b",
+        "glow": "rgba(31,95,91,0.12)",
         "label": "Waiting & Movement Wall",
     },
     "feedback_or_delay": {
-        "top": "#fbbf24",
-        "left": "#d97706",
-        "right": "#78350f",
-        "accent": "#fde68a",
-        "glow": "rgba(251,191,36,0.22)",
+        "top": "#c78624",
+        "left": "#9b6412",
+        "right": "#6e4408",
+        "accent": "#8a5a00",
+        "glow": "rgba(138,90,0,0.12)",
         "label": "Feedback & Delay Wall",
     },
     "sample_support": {
-        "top": "#a78bfa",
-        "left": "#7c3aed",
-        "right": "#4c1d95",
-        "accent": "#ddd6fe",
-        "glow": "rgba(167,139,250,0.22)",
+        "top": "#856294",
+        "left": "#644672",
+        "right": "#463052",
+        "accent": "#5f416d",
+        "glow": "rgba(100,70,114,0.12)",
         "label": "Sample Support Wall",
     },
     "boundary_constraint": {
-        "top": "#f87171",
-        "left": "#dc2626",
-        "right": "#7f1d1d",
-        "accent": "#fecaca",
-        "glow": "rgba(248,113,113,0.22)",
+        "top": "#c25b3a",
+        "left": "#a64b2a",
+        "right": "#75321a",
+        "accent": "#a64b2a",
+        "glow": "rgba(166,75,42,0.14)",
         "label": "Hard Boundary Wall",
     },
     "incentive_or_proxy_gap": {
-        "top": "#fb923c",
-        "left": "#ea580c",
-        "right": "#7c2d12",
-        "accent": "#fed7aa",
-        "glow": "rgba(251,146,60,0.22)",
+        "top": "#b5692b",
+        "left": "#8c4d1b",
+        "right": "#5f320f",
+        "accent": "#8c4d1b",
+        "glow": "rgba(140,77,27,0.13)",
         "label": "Incentive & Proxy Gap Wall",
     },
 }
@@ -94,11 +94,11 @@ def iso_box(
     ox: float = 280.0,
     oy: float = 195.0,
     scale: float = 18.0,
-    stroke: str = "rgba(15,23,42,0.55)",
+    stroke: str = "rgba(44,34,30,0.45)",
     opacity: float = 1.0,
     shadow: bool = True,
 ) -> str:
-    """Render an extruded 2.5D isometric box with optional floor shadow."""
+    """Render an extruded 2.5D isometric box with warm espresso floor shadow."""
     parts: list[str] = []
     if shadow and z >= 0:
         sh = [
@@ -107,7 +107,7 @@ def iso_box(
             iso_pt(x + dx + 0.25, y + dy + 0.25, 0, ox, oy, scale),
             iso_pt(x + 0.25, y + dy + 0.25, 0, ox, oy, scale),
         ]
-        parts.append(f'<polygon points="{_pts(sh)}" fill="rgba(15,23,42,0.28)" />')
+        parts.append(f'<polygon points="{_pts(sh)}" fill="rgba(44,34,30,0.14)" />')
 
     # Top face (z + dz)
     f_top = [
@@ -145,7 +145,7 @@ def iso_floor_grid(
     oy: float = 195.0,
     scale: float = 18.0,
 ) -> str:
-    """Draw a subtle architectural 2.5D isometric floor baseplate and coordinate grid."""
+    """Draw a warm Coffee & Cream architectural 2.5D isometric drafting floor grid."""
     x0, y0 = -nx / 2, -ny / 2
     corners = [
         iso_pt(x0, y0, 0, ox, oy, scale),
@@ -154,16 +154,16 @@ def iso_floor_grid(
         iso_pt(x0, y0 + ny, 0, ox, oy, scale),
     ]
     lines = [
-        f'<polygon points="{_pts(corners)}" fill="rgba(255,255,255,0.03)" stroke="rgba(148,163,184,0.22)" stroke-width="1" />'
+        f'<polygon points="{_pts(corners)}" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />'
     ]
     for i in range(1, nx):
         p1 = iso_pt(x0 + i, y0, 0, ox, oy, scale)
         p2 = iso_pt(x0 + i, y0 + ny, 0, ox, oy, scale)
-        lines.append(f'<line x1="{p1[0]}" y1="{p1[1]}" x2="{p2[0]}" y2="{p2[1]}" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />')
+        lines.append(f'<line x1="{p1[0]}" y1="{p1[1]}" x2="{p2[0]}" y2="{p2[1]}" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />')
     for j in range(1, ny):
         p1 = iso_pt(x0, y0 + j, 0, ox, oy, scale)
         p2 = iso_pt(x0 + nx, y0 + j, 0, ox, oy, scale)
-        lines.append(f'<line x1="{p1[0]}" y1="{p1[1]}" x2="{p2[0]}" y2="{p2[1]}" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />')
+        lines.append(f'<line x1="{p1[0]}" y1="{p1[1]}" x2="{p2[0]}" y2="{p2[1]}" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />')
     return "\n  ".join(lines)
 
 
@@ -188,9 +188,9 @@ def iso_pipe(
     )
 
 
-def _callout(x: float, y: float, title: str, subtitle: str = "", color: str = "#e2e8f0") -> str:
+def _callout(x: float, y: float, title: str, subtitle: str = "", color: str = "#2c221e") -> str:
     sub = (
-        f'<text x="{x}" y="{y + 13}" text-anchor="middle" font-size="9.5" fill="#94a3b8" '
+        f'<text x="{x}" y="{y + 13}" text-anchor="middle" font-size="9.5" fill="#66584f" '
         f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(subtitle)}</text>'
         if subtitle
         else ""
@@ -202,21 +202,21 @@ def _callout(x: float, y: float, title: str, subtitle: str = "", color: str = "#
 
 
 def _svg_frame(title: str, subtitle: str, badge: str, accent: str, body: str, width: int = 560, height: int = 310) -> str:
-    return f"""<svg viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(title)}" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#131824 0%,#1b2334 55%,#121722 100%);border:1px solid rgba(148,163,184,0.22);">
+    return f"""<svg viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(title)}" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-{abs(hash(title)) % 99999}" cx="50%" cy="46%" r="52%">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="0.18" />
+    <radialGradient id="isoGlow-{abs(hash(title)) % 99999}" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.11" />
       <stop offset="100%" stop-color="{accent}" stop-opacity="0" />
     </radialGradient>
   </defs>
   <rect x="0" y="0" width="{width}" height="{height}" fill="url(#isoGlow-{abs(hash(title)) % 99999})" />
-  <rect x="14" y="12" width="128" height="22" rx="11" fill="rgba(255,255,255,0.06)" stroke="{accent}" stroke-opacity="0.55" stroke-width="0.9" />
-  <text x="78" y="26.5" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="{accent}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(badge.upper())}</text>
-  <text x="154" y="26" font-size="12.5" font-weight="700" fill="#f8fafc" font-family="Georgia,serif">{html.escape(title)}</text>
-  <text x="{width - 16}" y="25" text-anchor="end" font-size="9.5" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,monospace">2.5D ISOMETRIC PLATE</text>
+  <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="{accent}" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="{accent}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(badge.upper())}</text>
+  <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">{html.escape(title)}</text>
+  <text x="{width - 16}" y="25" text-anchor="end" font-size="9.2" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D COFFEE &amp; CREAM PLATE</text>
   {body}
-  <line x1="16" y1="{height - 30}" x2="{width - 16}" y2="{height - 30}" stroke="rgba(148,163,184,0.16)" stroke-width="0.8" />
-  <text x="18" y="{height - 13}" font-size="10" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(subtitle)}</text>
+  <line x1="16" y1="{height - 30}" x2="{width - 16}" y2="{height - 30}" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="{height - 13}" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(subtitle)}</text>
 </svg>"""
 
 
@@ -492,29 +492,28 @@ def svg_limit_distribution_chart(limit_counts: dict[str, int], total_label: str 
         p = PALETTES[lim]
         bar_w = max(8, round((cnt / max_val) * 285))
         rows.append(
-            f'<text x="18" y="{y + 14}" font-size="11" font-weight="600" fill="#e2e8f0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(p["label"])}</text>'
-            f'<rect x="195" y="{y + 2}" width="295" height="17" rx="4" fill="rgba(255,255,255,0.06)" />'
+            f'<text x="18" y="{y + 14}" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(p["label"])}</text>'
+            f'<rect x="195" y="{y + 2}" width="295" height="17" rx="4" fill="#efe7dc" />'
             f'<rect x="195" y="{y + 2}" width="{bar_w}" height="17" rx="4" fill="{p["top"]}" />'
             f'<text x="{195 + bar_w + 8}" y="{y + 14.5}" font-size="11" font-weight="700" fill="{p["accent"]}" font-family="ui-monospace,monospace">{cnt}</text>'
         )
         y += 33
-    return f"""<svg viewBox="0 0 560 272" role="img" aria-label="Fundamental limit distribution chart" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#131824;border:1px solid rgba(148,163,184,0.22);">
-  <text x="18" y="28" font-size="13" font-weight="700" fill="#f8fafc" font-family="Georgia,serif">Where Modern AI Hits Walls ({html.escape(total_label)} by Fundamental Limit)</text>
-  <line x1="18" y1="38" x2="542" y2="38" stroke="rgba(148,163,184,0.2)" stroke-width="1" />
+    return f"""<svg viewBox="0 0 560 272" role="img" aria-label="Fundamental limit distribution chart" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <text x="18" y="28" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Where Modern AI Hits Walls ({html.escape(total_label)} by Fundamental Limit)</text>
+  <line x1="18" y1="38" x2="542" y2="38" stroke="#d5c7b4" stroke-width="1" />
   {"".join(rows)}
-  <text x="18" y="258" font-size="9.5" fill="#94a3b8" font-family="ui-monospace,monospace">Source: verified analysis/trends/*.json · Deterministic count, zero invented figures</text>
+  <text x="18" y="258" font-size="9.5" fill="#66584f" font-family="ui-monospace,monospace">Source: verified analysis/trends/*.json · Deterministic count, zero invented figures</text>
 </svg>"""
 
 
 def svg_lab_verification_chart(labs: list[dict[str, Any]]) -> str:
-    """Quantitative SVG bar chart of the 8 passing Zero-GPU pillar verification labs."""
+    """Quantitative SVG bar chart of the 8 passing Zero-GPU pillar verification labs (Coffee & Cream)."""
     rows = []
     y = 52
     for lab in labs[:8]:
         lim = lab.get("fundamental_limit", "information")
         p = PALETTES.get(lim, PALETTES["information"])
         metrics = lab.get("metrics", {})
-        # Pick the primary headline numeric ratio/percentage from real metrics
         headline_k, headline_v = "", 0.0
         for k, v in metrics.items():
             if isinstance(v, (int, float)) and any(tok in k for tok in ("ratio", "speedup", "reduction", "gain", "drop", "saving", "factor")):
@@ -529,14 +528,14 @@ def svg_lab_verification_chart(labs: list[dict[str, Any]]) -> str:
         bar_w = max(18, min(210, int(math.log1p(abs(headline_v)) * 52 + 24)))
         val_str = f"{headline_v:g} ({headline_k.replace('_', ' ')[:22]})"
         rows.append(
-            f'<text x="16" y="{y + 13}" font-size="10.2" font-weight="600" fill="#e2e8f0" font-family="ui-monospace,monospace">{html.escape(label)}</text>'
+            f'<text x="16" y="{y + 13}" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">{html.escape(label)}</text>'
             f'<rect x="218" y="{y + 2}" width="{bar_w}" height="15" rx="3" fill="{p["top"]}" />'
-            f'<text x="{218 + bar_w + 7}" y="{y + 13}" font-size="9.8" fill="{p["accent"]}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(val_str)}</text>'
+            f'<text x="{218 + bar_w + 7}" y="{y + 13}" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(val_str)}</text>'
         )
         y += 27
-    return f"""<svg viewBox="0 0 560 284" role="img" aria-label="Zero-GPU lab verification results" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#131824;border:1px solid rgba(148,163,184,0.22);">
-  <text x="16" y="27" font-size="13" font-weight="700" fill="#f8fafc" font-family="Georgia,serif">8/8 Deterministic Zero-GPU Pillar Labs — Measured Headline Signals</text>
-  <line x1="16" y1="37" x2="544" y2="37" stroke="rgba(148,163,184,0.2)" stroke-width="1" />
+    return f"""<svg viewBox="0 0 560 284" role="img" aria-label="Zero-GPU lab verification results" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <text x="16" y="27" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">8/8 Deterministic Zero-GPU Pillar Labs — Measured Headline Signals</text>
+  <line x1="16" y1="37" x2="544" y2="37" stroke="#d5c7b4" stroke-width="1" />
   {"".join(rows)}
-  <text x="16" y="272" font-size="9.5" fill="#94a3b8" font-family="ui-monospace,monospace">Source: data/exports/lab-verification-results.json (log-scaled bar widths for readability)</text>
+  <text x="16" y="272" font-size="9.5" fill="#66584f" font-family="ui-monospace,monospace">Source: data/exports/lab-verification-results.json (log-scaled bar widths for readability)</text>
 </svg>"""

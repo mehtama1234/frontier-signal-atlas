@@ -29,7 +29,7 @@ import CommandPalette, { ROOFLINEOS_ORIGIN } from "./CommandPalette";
 import LineageDrawer from "./LineageDrawer";
 import { WorkspaceErrorBoundary } from "./WorkspaceErrorBoundary";
 
-type StudioTheme = "research-dark" | "research-light" | "pitch";
+type StudioTheme = "research-dark" | "research-light" | "coffee-cream" | "pitch";
 const THEME_STORAGE_KEY = "signal_desk_studio_theme_v1";
 
 type NavItem = readonly [string, string, LucideIcon];
@@ -110,7 +110,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = (localStorage.getItem("sd-studio-theme") || localStorage.getItem(THEME_STORAGE_KEY)) as StudioTheme | null;
-      if (saved === "research-dark" || saved === "research-light" || saved === "pitch") {
+      if (saved === "research-dark" || saved === "research-light" || saved === "coffee-cream" || saved === "pitch") {
         setStudioTheme(saved);
       }
     } catch {
@@ -157,6 +157,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           {(
             [
               ["research-dark", "Dark"],
+              ["coffee-cream", "Coffee"],
               ["research-light", "Paper"],
               ["pitch", "Pitch"],
             ] as const
