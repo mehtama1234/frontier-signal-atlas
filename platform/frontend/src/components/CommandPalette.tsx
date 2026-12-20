@@ -111,6 +111,14 @@ const STUDIO_ROUTES: PaletteItem[] = [
     keywords: "studio courses constellation mml why ladder 41 repos architecture deck",
   },
   {
+    id: "route:/conference",
+    category: "Route",
+    title: "Conference · Whitepapers & Conference Decks",
+    subtitle: "Whitepapers, keynote slide decks, 2.5D architecture diagrams & 5 Whys breakdowns",
+    href: "/conference",
+    keywords: "conference whitepaper whitepapers slides deck decks keynote 2.5d 5 whys",
+  },
+  {
     id: "route:/atlas",
     category: "Route",
     title: "AtlasOS",

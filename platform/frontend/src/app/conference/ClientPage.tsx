@@ -1,0 +1,775 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { BoundaryNote, OpeningBand, StatusTag } from "@mehtama1234/signal-desk-ui";
+import { StateBanner } from "@mehtama1234/signal-desk-ui/finance";
+import { DoesNotShowSlide, ExportChecklist, TitleSlide } from "@mehtama1234/signal-desk-ui/exports";
+import { Storyboard } from "@mehtama1234/signal-desk-ui/story";
+import { EvSealedBoard } from "../../components/signal-desk-ui/EvSealedBoard";
+import { PanelBoundary } from "../../components/signal-desk-ui/PanelBoundary";
+import { WhyLadderDiagram } from "../../components/WhyLadderDiagram";
+import { IsometricTopicIllustration } from "../../components/conference/IsometricTopicIllustration";
+import { ConferenceCharts } from "../../components/conference/ConferenceCharts";
+import {
+  buildConferenceSlides,
+  formatLimitLabel,
+  FUNDAMENTAL_LIMIT_ORDER,
+  renderKeynoteMarkdown,
+  renderTopicWhitepaperMarkdown,
+  type ConferencePageData,
+  type ConferenceTopic,
+} from "../../components/conference/conferenceHelpers";
+
+type ConferenceTab = "deck" | "whitepapers" | "visuals";
+
+function downloadMarkdownFile(filename: string, content: string): void {
+  if (typeof window === "undefined") return;
+  const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+
+export default function ConferenceClientPage({ data }: { data: ConferencePageData }) {
+  const [activeTab, setActiveTab] = useState<ConferenceTab>("deck");
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const [showSpeakerNotes, setShowSpeakerNotes] = useState<boolean>(true);
+  const [exportAlt, setExportAlt] = useState<string>(
+    "Frontier Signal Atlas 10-slide keynote figure with six-limit provenance.",
+  );
+  const [exportHand, setExportHand] = useState<[boolean, boolean, boolean]>([false, false, false]);
+  const [exportReceipt, setExportReceipt] = useState<string>("");
+
+  const [selectedTopicId, setSelectedTopicId] = useState<string>(data.topics[0]?.id ?? "");
+  const [topicSearch, setTopicSearch] = useState<string>("");
+  const [showStoryboard, setShowStoryboard] = useState<boolean>(false);
+
+  const slides = useMemo(() => buildConferenceSlides(data), [data]);
+  const currentSlide = slides[slideIndex] ?? slides[0];
+
+  const filteredTopics = useMemo(() => {
+    const q = topicSearch.trim().toLowerCase();
+    if (!q) return data.topics;
+    return data.topics.filter(
+      (t) =>
+        t.title.toLowerCase().includes(q) ||
+        formatLimitLabel(t.primaryLimit).toLowerCase().includes(q) ||
+        t.plainAnswer.toLowerCase().includes(q),
+    );
+  }, [data.topics, topicSearch]);
+
+  const activeTopic: ConferenceTopic | null = useMemo(
+    () =>
+      data.topics.find((t) => t.id === selectedTopicId) ??
+      filteredTopics[0] ??
+      data.topics[0] ??
+      null,
+    [data.topics, selectedTopicId, filteredTopics],
+  );
+
+  const chartTopics = useMemo(
+    () =>
+      data.topics.map((t) => ({
+        id: t.id,
+        title: t.title,
+        subtopicCount: t.subtopicCount,
+      })),
+    [data.topics],
+  );
+
+  useEffect(() => {
+    if (activeTab !== "deck") return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setSlideIndex((prev) => Math.min(slides.length - 1, prev + 1));
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setSlideIndex((prev) => Math.max(0, prev - 1));
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeTab, slides.length]);
+
+  const handleDownloadKeynote = () => {
+    const md = renderKeynoteMarkdown(data, slides);
+    downloadMarkdownFile("frontier-signal-atlas-keynote.md", md);
+  };
+
+  const handleDownloadWhitepaper = (topic: ConferenceTopic) => {
+    const md = renderTopicWhitepaperMarkdown(topic, data);
+    downloadMarkdownFile(`${topic.id}-whitepaper.md`, md);
+  };
+
+  const handlePrintPdf = () => {
+    if (typeof window !== "undefined") window.print();
+  };
+
+  const handleExportChecklist = (format: string, openChecks: number) => {
+    setExportReceipt(
+      `Prepared ${format.toUpperCase()} keynote packet (${openChecks} open manual checks, claims_allowed: false). Opening print dialog.`,
+    );
+    if (typeof window !== "undefined") window.print();
+  };
+
+  return (
+    <div className="courses-studio" data-testid="conference-studio-page">
+      <OpeningBand
+        kicker="Frontier Signal Atlas · Conference Studio"
+        title={
+          <>
+            Keynote Deck, 20 Frontier Whitepapers &amp; <em>2.5D Limit Cutaways</em>
+          </>
+        }
+        dek={`Distilling ${data.constellationSummary.totalRepos} course repositories, ${data.constellationSummary.totalPackets} Why-Ladder briefs, ${data.constellationSummary.totalLabs} Zero-GPU labs, and ${data.landscapeSummary.totalTopics} frontier topics (${data.landscapeSummary.totalSubtopics} subtopics) into plain-language presentation materials.`}
+      />
+
+      <div style={{ margin: "14px 0" }}>
+        <BoundaryNote>
+          All keynote slides, whitepapers, and visual boards remain source-pinned working drafts with{" "}
+          <code>claims_allowed: false</code> until independent human Meaning Review is recorded.
+        </BoundaryNote>
+      </div>
+
+      {/* Top Navigation Tabs */}
+      <section className="panel" aria-label="Conference Studio workspace tabs" style={{ marginBottom: "16px" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "8px",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }} role="tablist" aria-label="Conference views">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "deck"}
+              data-testid="conference-tab-deck"
+              className={`journey-step ${activeTab === "deck" ? "active" : ""}`}
+              onClick={() => setActiveTab("deck")}
+            >
+              1. Keynote Deck Presenter ({slides.length} Slides)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "whitepapers"}
+              data-testid="conference-tab-whitepapers"
+              className={`journey-step ${activeTab === "whitepapers" ? "active" : ""}`}
+              onClick={() => setActiveTab("whitepapers")}
+            >
+              2. 20-Topic Whitepaper Reader ({data.topics.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "visuals"}
+              data-testid="conference-tab-visuals"
+              className={`journey-step ${activeTab === "visuals" ? "active" : ""}`}
+              onClick={() => setActiveTab("visuals")}
+            >
+              3. 2.5D Visuals, Charts &amp; Provenance Boards
+            </button>
+          </div>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
+            <StatusTag kind="reading">claims_allowed: false</StatusTag>
+            <button
+              type="button"
+              className="btn-inline"
+              data-testid="btn-print-conference-pdf"
+              onClick={handlePrintPdf}
+            >
+              Print / Save PDF
+            </button>
+            <button
+              type="button"
+              className="btn-inline"
+              data-testid="btn-download-keynote-md"
+              onClick={handleDownloadKeynote}
+            >
+              Download Keynote (.md)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* TAB 1: KEYNOTE DECK PRESENTER */}
+      {activeTab === "deck" && currentSlide && (
+        <section className="panel" data-testid="conference-panel-deck" aria-label="Keynote Deck Presenter">
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "10px",
+              marginBottom: "14px",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+              <button
+                type="button"
+                className="btn-inline"
+                data-testid="btn-slide-prev"
+                disabled={slideIndex === 0}
+                onClick={() => setSlideIndex((prev) => Math.max(0, prev - 1))}
+              >
+                ← Prev
+              </button>
+              <span className="palette-group" data-testid="slide-counter">
+                Slide {slideIndex + 1} / {slides.length}
+              </span>
+              <button
+                type="button"
+                className="btn-inline"
+                data-testid="btn-slide-next"
+                disabled={slideIndex === slides.length - 1}
+                onClick={() => setSlideIndex((prev) => Math.min(slides.length - 1, prev + 1))}
+              >
+                Next →
+              </button>
+              <span className="muted" style={{ fontSize: "12px" }}>
+                Use ← / → arrow keys to step
+              </span>
+            </div>
+
+            <button
+              type="button"
+              className="btn-inline"
+              data-testid="btn-toggle-speaker-notes"
+              onClick={() => setShowSpeakerNotes((v) => !v)}
+            >
+              {showSpeakerNotes ? "Hide Speaker Notes" : "Show Speaker Notes"}
+            </button>
+          </div>
+
+          {/* Slide Jump Strip */}
+          <div
+            style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "16px" }}
+            role="navigation"
+            aria-label="Slide selector"
+          >
+            {slides.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                className={`journey-step ${idx === slideIndex ? "active" : ""}`}
+                data-testid={`slide-jump-${idx + 1}`}
+                onClick={() => setSlideIndex(idx)}
+                style={{ padding: "4px 10px", fontSize: "12px" }}
+              >
+                {idx + 1}. {s.kind === "limit" ? formatLimitLabel(s.limit) : s.kicker.split("·")[0].trim()}
+              </button>
+            ))}
+          </div>
+
+          {/* Active Slide Canvas */}
+          <article
+            data-testid={`active-slide-${currentSlide.id}`}
+            style={{
+              padding: "18px",
+              borderRadius: "10px",
+              border: "1px solid var(--line)",
+              background: "rgba(128, 145, 168, 0.05)",
+            }}
+          >
+            {currentSlide.kind === "title" && (
+              <div style={{ display: "grid", gap: "16px" }}>
+                <TitleSlide
+                  alt={`Keynote title slide: ${currentSlide.title}`}
+                  area={currentSlide.kicker}
+                  title={currentSlide.title}
+                  subtitle={currentSlide.plainSummary}
+                  footer={`review_status: ${data.reviewStatus} · claims_allowed: false`}
+                />
+                <ul style={{ margin: 0, paddingLeft: "20px", display: "grid", gap: "8px" }}>
+                  {currentSlide.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {currentSlide.kind === "does-not-show" && (
+              <div style={{ display: "grid", gap: "16px" }}>
+                <DoesNotShowSlide
+                  alt={`Honest boundaries slide: ${currentSlide.title}`}
+                  heading={currentSlide.title}
+                  points={currentSlide.doesNotShow ?? currentSlide.bullets}
+                  status="reading"
+                  note={`claims_allowed: false · ${data.reviewStatus}`}
+                />
+                <ExportChecklist
+                  alt={exportAlt}
+                  onAltChange={setExportAlt}
+                  hand={exportHand}
+                  onHandChange={setExportHand}
+                  onExport={handleExportChecklist}
+                />
+                {exportReceipt && (
+                  <p role="status" style={{ margin: 0, color: "var(--teal)" }}>
+                    {exportReceipt}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {(currentSlide.kind === "overview" ||
+              currentSlide.kind === "limit" ||
+              currentSlide.kind === "three-lens") && (
+              <div style={{ display: "grid", gap: "16px" }}>
+                <div>
+                  <div className="eyebrow" style={{ color: "var(--teal)" }}>
+                    {currentSlide.kicker}
+                  </div>
+                  <h2 style={{ margin: "4px 0 8px" }}>{currentSlide.title}</h2>
+                  <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.6 }}>{currentSlide.plainSummary}</p>
+                </div>
+
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+                    gap: "16px",
+                    alignItems: "start",
+                  }}
+                >
+                  <PanelBoundary
+                    title="2.5D Isometric Concept Cutaway"
+                    stillWorks="Slide takeaways and speaker notes remain readable."
+                  >
+                    <IsometricTopicIllustration
+                      limit={currentSlide.limit}
+                      topicTitle={currentSlide.title}
+                    />
+                  </PanelBoundary>
+
+                  <div style={{ display: "grid", gap: "12px" }}>
+                    <ul style={{ margin: 0, paddingLeft: "18px", display: "grid", gap: "8px" }}>
+                      {currentSlide.bullets.map((b) => (
+                        <li key={b} style={{ lineHeight: 1.5 }}>
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+
+                    {currentSlide.whyLadder && (
+                      <div
+                        style={{
+                          display: "grid",
+                          gap: "8px",
+                          padding: "12px",
+                          borderRadius: "8px",
+                          border: "1px solid var(--line)",
+                          background: "rgba(128, 145, 168, 0.06)",
+                        }}
+                      >
+                        <div className="eyebrow" style={{ color: "var(--teal)" }}>
+                          Deep 5-Whys Causal Chain
+                        </div>
+                        <p style={{ margin: 0, fontSize: "13px" }}>
+                          <strong>1. Why it is a problem:</strong> {currentSlide.whyLadder.whyProblem}
+                        </p>
+                        <p style={{ margin: 0, fontSize: "13px" }}>
+                          <strong>2. Why it is hard:</strong> {currentSlide.whyLadder.whyHard}
+                        </p>
+                        <p style={{ margin: 0, fontSize: "13px" }}>
+                          <strong>3. Why the fix works:</strong> {currentSlide.whyLadder.whyFixWorks}
+                        </p>
+                        <p style={{ margin: 0, fontSize: "13px" }}>
+                          <strong>4. Fundamental Limit:</strong> {currentSlide.whyLadder.fundamentalLimit}
+                        </p>
+                        <p style={{ margin: 0, fontSize: "13px" }}>
+                          <strong>5. Disproof Test:</strong> {currentSlide.whyLadder.disproofTest}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div style={{ marginTop: "16px" }}>
+              <StateBanner
+                tone="hold"
+                label={data.reviewStatus}
+                meaning="claims_allowed: false"
+                head={`Slide ${slideIndex + 1} · Limit Focus: ${formatLimitLabel(currentSlide.limit)}`}
+                line={`Grounded in ${data.constellationSummary.totalRepos} courses (${data.constellationSummary.totalPackets} briefs) and ${data.landscapeSummary.totalTopics} frontier topics.`}
+              />
+            </div>
+
+            {showSpeakerNotes && (
+              <div
+                data-testid="speaker-notes-box"
+                style={{
+                  marginTop: "12px",
+                  padding: "12px 14px",
+                  borderRadius: "8px",
+                  borderLeft: "3px solid var(--teal)",
+                  background: "rgba(128, 145, 168, 0.08)",
+                }}
+              >
+                <div className="eyebrow" style={{ color: "var(--teal)", marginBottom: "4px" }}>
+                  Speaker Notes
+                </div>
+                <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.55 }}>{currentSlide.speakerNotes}</p>
+              </div>
+            )}
+          </article>
+        </section>
+      )}
+
+      {/* TAB 2: 20-TOPIC WHITEPAPER READER */}
+      {activeTab === "whitepapers" && (
+        <div
+          data-testid="conference-panel-whitepapers"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "minmax(250px, 310px) minmax(0, 1fr)",
+            gap: "16px",
+            alignItems: "start",
+          }}
+        >
+          {/* Left Rail: 20 Frontier Topics */}
+          <aside className="panel" aria-label="20 Frontier Topics selector">
+            <div className="eyebrow" style={{ color: "var(--teal)", marginBottom: "8px" }}>
+              20 Frontier Topics ({filteredTopics.length})
+            </div>
+            <input
+              type="search"
+              className="palette-input"
+              style={{ width: "100%", marginBottom: "10px" }}
+              placeholder="Filter topics or limits…"
+              aria-label="Filter frontier topics"
+              value={topicSearch}
+              onChange={(e) => setTopicSearch(e.target.value)}
+            />
+            <div style={{ display: "grid", gap: "6px", maxHeight: "680px", overflowY: "auto" }}>
+              {filteredTopics.map((topic, index) => {
+                const isActive = activeTopic?.id === topic.id;
+                return (
+                  <button
+                    key={topic.id}
+                    type="button"
+                    data-testid={`whitepaper-topic-${topic.id}`}
+                    className={`journey-step ${isActive ? "active" : ""}`}
+                    onClick={() => setSelectedTopicId(topic.id)}
+                    style={{
+                      textAlign: "left",
+                      display: "grid",
+                      gap: "2px",
+                      padding: "8px 10px",
+                    }}
+                  >
+                    <span style={{ fontWeight: 600, fontSize: "13px" }}>
+                      {index + 1}. {topic.title}
+                    </span>
+                    <span className="muted" style={{ fontSize: "11px" }}>
+                      {formatLimitLabel(topic.primaryLimit)} · {topic.subtopicCount} subtopics · {topic.maturity}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+
+          {/* Right Panel: Active Topic Whitepaper */}
+          {activeTopic ? (
+            <section className="panel" data-testid="whitepaper-detail-panel" aria-label="Topic Whitepaper">
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "space-between",
+                  alignItems: "flex-start",
+                  gap: "10px",
+                  marginBottom: "14px",
+                }}
+              >
+                <div>
+                  <div className="eyebrow" style={{ color: "var(--teal)" }}>
+                    {formatLimitLabel(activeTopic.primaryLimit)} · {activeTopic.maturity} ·{" "}
+                    {activeTopic.subtopicCount} subtopics
+                  </div>
+                  <h2 style={{ margin: "4px 0 6px" }}>{activeTopic.title}</h2>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
+                    <StatusTag kind={activeTopic.claimsAllowed ? "company" : "reading"}>
+                      claims_allowed: {String(activeTopic.claimsAllowed)}
+                    </StatusTag>
+                    <span className="palette-group">{activeTopic.reviewStatus}</span>
+                  </div>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                  <button
+                    type="button"
+                    className="btn-inline"
+                    onClick={() => setShowStoryboard((v) => !v)}
+                  >
+                    {showStoryboard ? "Hide 4-Frame Storyboard" : "Show 4-Frame Storyboard"}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-inline"
+                    data-testid="btn-download-whitepaper-md"
+                    onClick={() => handleDownloadWhitepaper(activeTopic)}
+                  >
+                    Download Topic Whitepaper (.md)
+                  </button>
+                </div>
+              </div>
+
+              {/* Plain-Language Big Picture + 2.5D Cutaway */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+                  gap: "16px",
+                  marginBottom: "18px",
+                  alignItems: "start",
+                }}
+              >
+                <div style={{ display: "grid", gap: "10px" }}>
+                  <h3 style={{ margin: 0 }}>Plain-Language Big Picture</h3>
+                  <p style={{ margin: 0 }}>
+                    <strong>Core Question:</strong> {activeTopic.researchProblem}
+                  </p>
+                  <p style={{ margin: 0, lineHeight: 1.6 }}>{activeTopic.plainAnswer}</p>
+                  {activeTopic.answerChangingCondition && (
+                    <BoundaryNote>
+                      <strong>Answer-changing condition:</strong> {activeTopic.answerChangingCondition}
+                    </BoundaryNote>
+                  )}
+                </div>
+
+                <PanelBoundary
+                  title="Topic 2.5D Isometric Illustration"
+                  stillWorks="The written whitepaper and 5-Whys remain readable."
+                >
+                  <IsometricTopicIllustration
+                    limit={activeTopic.primaryLimit}
+                    topicTitle={activeTopic.title}
+                  />
+                </PanelBoundary>
+              </div>
+
+              {showStoryboard && (
+                <div style={{ marginBottom: "18px" }}>
+                  <Storyboard
+                    title={`4-Frame Briefing: ${activeTopic.title}`}
+                    scale="From everyday puzzle to falsifiable disproof test"
+                    legend={
+                      <StatusTag kind="reading">{formatLimitLabel(activeTopic.primaryLimit)}</StatusTag>
+                    }
+                    frames={[
+                      {
+                        caption: "1. Everyday Puzzle",
+                        picture: <div style={{ padding: "10px", fontSize: "13px" }}>{activeTopic.researchProblem}</div>,
+                      },
+                      {
+                        caption: "2. Plain Answer & Design Change",
+                        picture: <div style={{ padding: "10px", fontSize: "13px" }}>{activeTopic.solutionApproach}</div>,
+                      },
+                      {
+                        caption: "3. Causal Mechanism & Limit",
+                        picture: <div style={{ padding: "10px", fontSize: "13px" }}>{activeTopic.mechanism}</div>,
+                      },
+                      {
+                        caption: "4. Disproof Test",
+                        picture: <div style={{ padding: "10px", fontSize: "13px" }}>{activeTopic.disproofTest}</div>,
+                      },
+                    ]}
+                  />
+                </div>
+              )}
+
+              {/* Interactive Deep 5-Whys Breakdown */}
+              <div style={{ marginBottom: "18px" }}>
+                <h3 style={{ margin: "0 0 10px" }}>Interactive Deep 5-Whys Breakdown</h3>
+                <WhyLadderDiagram
+                  fundamentalLimitLabel={formatLimitLabel(activeTopic.primaryLimit)}
+                  whatChanged={activeTopic.solutionApproach}
+                  whyItHelps={activeTopic.mechanism}
+                  whyThatMatters={activeTopic.whyMatters}
+                  simplePicture={activeTopic.simplePicture}
+                  disproofTest={activeTopic.disproofTest}
+                  audit={activeTopic.plainLanguageAudit}
+                />
+              </div>
+
+              {/* 3-Lens Triangulation */}
+              <div style={{ marginBottom: "18px" }}>
+                <h3 style={{ margin: "0 0 10px" }}>3-Lens Triangulation</h3>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                    gap: "10px",
+                  }}
+                >
+                  <div className="panel" style={{ padding: "12px" }}>
+                    <div className="eyebrow" style={{ color: "var(--teal)" }}>
+                      Academia Signal
+                    </div>
+                    <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>
+                      {activeTopic.threeLenses.academia_signal}
+                    </p>
+                  </div>
+                  <div className="panel" style={{ padding: "12px" }}>
+                    <div className="eyebrow" style={{ color: "var(--teal)" }}>
+                      Industrial Lab Signal
+                    </div>
+                    <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>
+                      {activeTopic.threeLenses.industrial_lab_signal}
+                    </p>
+                  </div>
+                  <div className="panel" style={{ padding: "12px" }}>
+                    <div className="eyebrow" style={{ color: "var(--teal)" }}>
+                      Industry Signal
+                    </div>
+                    <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>
+                      {activeTopic.threeLenses.industry_signal}
+                    </p>
+                  </div>
+                  <div className="panel" style={{ padding: "12px" }}>
+                    <div className="eyebrow" style={{ color: "var(--teal)" }}>
+                      Gap Diagnosis
+                    </div>
+                    <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>
+                      {activeTopic.threeLenses.gap_diagnosis}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Subtopics in Cluster */}
+              {activeTopic.subtopics.length > 0 && (
+                <div style={{ marginBottom: "18px" }}>
+                  <h3 style={{ margin: "0 0 8px" }}>
+                    Subtopics Covered ({activeTopic.subtopics.length})
+                  </h3>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                    {activeTopic.subtopics.map((sub) => (
+                      <span key={sub.slug} className="palette-group">
+                        {sub.title} · {sub.maturity}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* SHA-256 Source Pin */}
+              <StateBanner
+                tone={activeTopic.claimsAllowed ? "calm" : "hold"}
+                label={activeTopic.reviewStatus}
+                meaning={`claims_allowed: ${String(activeTopic.claimsAllowed)}`}
+                head={`Pinned Source: ${activeTopic.anchorRepo}/${activeTopic.anchorPath}`}
+                line={`SHA-256: ${activeTopic.sourceSha256 || "not recorded"}`}
+              />
+            </section>
+          ) : (
+            <section className="panel">
+              <p className="muted">No matching frontier topic found.</p>
+            </section>
+          )}
+        </div>
+      )}
+
+      {/* TAB 3: 2.5D VISUALS, CHARTS & PROVENANCE BOARDS */}
+      {activeTab === "visuals" && (
+        <div data-testid="conference-panel-visuals" style={{ display: "grid", gap: "18px" }}>
+          <section className="panel" aria-label="6 Fundamental Limits 2.5D Isometric Gallery">
+            <div className="eyebrow" style={{ color: "var(--teal)" }}>
+              2.5D Isometric Cutaway Gallery
+            </div>
+            <h2 style={{ margin: "4px 0 12px" }}>The Six Fundamental Limits</h2>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+                gap: "14px",
+              }}
+            >
+              {FUNDAMENTAL_LIMIT_ORDER.map((limitKey) => {
+                const courseCount = data.constellationSummary.limitCounts[limitKey] ?? 0;
+                const frontierCount = data.landscapeSummary.limitCounts[limitKey] ?? 0;
+                return (
+                  <div
+                    key={limitKey}
+                    className="panel"
+                    data-testid={`visual-limit-card-${limitKey}`}
+                    style={{ padding: "12px", display: "grid", gap: "8px" }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: "8px",
+                      }}
+                    >
+                      <strong>{formatLimitLabel(limitKey)}</strong>
+                      <span className="palette-group">
+                        {courseCount} course · {frontierCount} frontier
+                      </span>
+                    </div>
+                    <IsometricTopicIllustration
+                      limit={limitKey}
+                      topicTitle={formatLimitLabel(limitKey)}
+                      compact
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <PanelBoundary
+            title="Conference Analytics Charts"
+            mode="board"
+            stillWorks="The 2.5D gallery and sealed provenance board remain available."
+          >
+            <section className="panel" aria-label="Conference distribution charts">
+              <div className="eyebrow" style={{ color: "var(--teal)" }}>
+                Quantitative Atlas Summary
+              </div>
+              <h2 style={{ margin: "4px 0 12px" }}>
+                6-Limit Distribution, Maturity Stages &amp; 20-Topic Breadth
+              </h2>
+              <ConferenceCharts
+                courseLimitCounts={data.constellationSummary.limitCounts}
+                frontierLimitCounts={data.landscapeSummary.limitCounts}
+                maturityCounts={data.landscapeSummary.maturityCounts}
+                topics={chartTopics}
+              />
+            </section>
+          </PanelBoundary>
+
+          <section className="panel" aria-label="Sealed Provenance Board">
+            <div style={{ marginBottom: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
+              <div>
+                <div className="eyebrow" style={{ color: "var(--teal)" }}>
+                  Provenance &amp; Blind Review Governance
+                </div>
+                <h2 style={{ margin: "4px 0 0" }}>EvSealed Board (claims_allowed: false)</h2>
+              </div>
+              <StatusTag kind="reading">claims_allowed: false</StatusTag>
+            </div>
+            <EvSealedBoard />
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}

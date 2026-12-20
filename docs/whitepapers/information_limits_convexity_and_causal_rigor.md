@@ -1,0 +1,137 @@
+# Information Theory, Convex Duality & Causal-Bayesian Rigor
+
+> **Topic ID:** `information_limits_convexity_and_causal_rigor` | **Subtopics:** 4 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`)
+
+## 1. Plain-Language Big Picture
+
+This whitepaper breaks down **Information Theory, Convex Duality & Causal-Bayesian Rigor** across **4 pinned frontier subtopics**.
+Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `sample_support` (2).
+Current maturity mix: `deploying`: 3, `emerging`: 1.
+
+### Subtopic Overview
+
+| # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | Shannon Coding Floors, KL Mismatch & Subword Token Compression | `deploying` | `information` | `david-mackay-information-theory-concepts-research` | `8e304f73bfae` |
+| 2 | Convex Duality Certificates, KKT Slackness & Log-Barrier Paths | `deploying` | `boundary_constraint` | `stanford-ee364a-convex-optimization-concepts-research` | `b54fe9279b31` |
+| 3 | Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling | `deploying` | `sample_support` | `statistical-rethinking-2026-concepts-research` | `a074cbcf5f03` |
+| 4 | Marginal-Evidence Occam's Razor & Sensor Attenuation Correction | `emerging` | `sample_support` | `david-mackay-information-theory-concepts-research` | `3d23388eea90` |
+
+## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
+
+### 2.1 Shannon Coding Floors, KL Mismatch & Subword Token Compression
+
+- **Maturity:** `deploying` | **Fundamental Limit:** `information` (Information Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- **Course Anchor:** `david-mackay-information-theory-concepts-research` -> `analysis/why-ladder/shannon-source-coding-limit.json`
+- **Source SHA-256:** `8e304f73bfaea6006f0d2b5e4482a2ef8ffed38fc1fae3c9815632fa529fa2a4`
+
+#### 5-Whys First-Principles Breakdown
+
+1. **Why It Is a Problem:** Why is training a language model the exact same problem as building the shortest possible lossless code?
+2. **Plain-Language Answer:** Giving common patterns short labels and rare patterns longer labels packs messages down toward an unbreakable surprise floor. Whenever your model's guess disagrees with true reality, you pay an exact extra bit tax on every symbol. Better prediction literally means shorter messages and lower compute bills.
+3. **Why It Is Hard (Answer-Changing Condition):** If a stream is pure uniform random noise with zero repeating structure, no code or model can shrink it below raw length.
+4. **What Changed (Solution Approach):** Information-theoretic analysis unifies BPE tokenization and cross-entropy pretraining as optimal variable-length coding approaching the source entropy floor.
+5. **Why the Mechanism Works:** Matching symbol lengths and predicted probabilities to true stream frequencies minimizes both sequence length (quadratic attention cost) and wasted mismatch bits.
+6. **Why That Matters & Fundamental Limit (`information`):** No lossless representation can compress below true source entropy, and every mismatch between model Q and reality P pays a strict non-negative bit penalty.
+7. **Simple Everyday Picture:** Using a French Morse code table to send English telegrams: every word still arrives intact, but common English letters get long codes and triple your telegraph bill.
+8. **Disproof Test:** Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.
+
+#### 3-Lens Triangulation
+
+- **Academia:** David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
+- **Industrial Lab:** Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
+- **Industry:** Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.
+- **Gap Diagnosis:** Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.
+
+### 2.2 Convex Duality Certificates, KKT Slackness & Log-Barrier Paths
+
+- **Maturity:** `deploying` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- **Course Anchor:** `stanford-ee364a-convex-optimization-concepts-research` -> `analysis/why-ladder/lagrange-duality-and-slater.json`
+- **Source SHA-256:** `b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776`
+
+#### 5-Whys First-Principles Breakdown
+
+1. **Why It Is a Problem:** When can an optimizer prove it found the exact best answer on the whole map instead of merely hoping it did not get stuck?
+2. **Plain-Language Answer:** Inside a single smooth bowl, every downhill step heads toward the one true bottom with zero false traps. Turning hard limits into prices builds a guaranteed floor beneath the best possible cost, while any valid plan gives a ceiling. When that gap hits zero, you hold an exact proof and know which walls actually hold you back.
+3. **Why It Is Hard (Answer-Changing Condition):** If the problem has discrete yes-or-no jumps or extra hills, a permanent gap can remain between the best floor and the true answer.
+4. **What Changed (Solution Approach):** Casting resource, control, and safety subproblems as convex programs pairs fast curvature-aware log-barrier solvers with exact primal-dual optimality certificates.
+5. **Why the Mechanism Works:** Every local valley is guaranteed global, KKT complementary slackness identifies exact bottleneck constraints, and the duality gap bounds remaining error to zero.
+6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** Non-convex heuristics can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.
+7. **Simple Everyday Picture:** Weighing a parcel between a guaranteed floor scale and ceiling scale until both needles meet—proving exact optimality with zero guesswork.
+8. **Disproof Test:** Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap.
+
+#### 3-Lens Triangulation
+
+- **Academia:** Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition, and solve hard constraints in polynomial time via log-barrier paths.
+- **Industrial Lab:** Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.
+- **Industry:** Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.
+- **Gap Diagnosis:** Deep-learning engineers often default to heuristic non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.
+
+### 2.3 Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling
+
+- **Maturity:** `deploying` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- **Course Anchor:** `statistical-rethinking-2026-concepts-research` -> `analysis/why-ladder/fork-pipe-collider-confounds.json`
+- **Source SHA-256:** `a074cbcf5f037cef34f396b4071eee259cddccb397c7487545319e77dc810ae7`
+
+#### 5-Whys First-Principles Breakdown
+
+1. **Why It Is a Problem:** Why can adding more control columns to a study invent fake patterns, and why do tiny groups always top raw rankings?
+2. **Plain-Language Answer:** Filtering on a shared effect creates a fake link between two totally separate causes, so adding the wrong control column makes answers worse. Meanwhile, small groups hit extreme scores by pure luck. Drawing causal arrows first and blending tiny groups toward the overall average prevents both traps.
+3. **Why It Is Hard (Answer-Changing Condition):** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias; and when a group has huge data, blending barely moves it.
+4. **What Changed (Solution Approach):** Causal-Bayesian modeling declares the arrow structure (DAG) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution.
+5. **Why the Mechanism Works:** Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.
+6. **Why That Matters & Fundamental Limit (`sample_support`):** Observational tables look identical for forks and colliders, and isolated small-group averages are dominated by random luck.
+7. **Simple Everyday Picture:** Judging a rookie with 5 at-bats by blending toward the league average—and never judging whether talent causes luck by surveying only Oscar winners.
+8. **Disproof Test:** Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling.
+
+#### 3-Lens Triangulation
+
+- **Academia:** Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically.
+- **Industrial Lab:** Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.
+- **Industry:** Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.
+- **Gap Diagnosis:** Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions.
+
+### 2.4 Marginal-Evidence Occam's Razor & Sensor Attenuation Correction
+
+- **Maturity:** `emerging` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- **Course Anchor:** `david-mackay-information-theory-concepts-research` -> `analysis/why-ladder/bayesian-occams-razor.json`
+- **Source SHA-256:** `3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce`
+
+#### 5-Whys First-Principles Breakdown
+
+1. **Why It Is a Problem:** Why do noisy measuring tools shrink real trends toward zero even when you collect millions of readings?
+2. **Plain-Language Answer:** Random blur on an input ruler makes high readings look too high and low readings too low, tilting the fitted trend flat toward zero no matter how many rows you collect. Meanwhile, overly flexible models spread their total credit too thin to beat a simple explanation that predicts the data cleanly.
+3. **Why It Is Hard (Answer-Changing Condition):** When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model—naive slopes stay sharp and richer models earn higher credit.
+4. **What Changed (Solution Approach):** Probabilistic model evaluation integrates likelihood over all plausible parameter settings (marginal evidence) and models noisy inputs as measurements of hidden true variables.
+5. **Why the Mechanism Works:** Probability conservation automatically penalizes vague overly flexible models, while explicit sensor-error modeling restores slopes flattened by input noise.
+6. **Why That Matters & Fundamental Limit (`sample_support`):** With finite data, peak-fit scoring overfits; and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.
+7. **Simple Everyday Picture:** Reading a blurry ruler makes tall and short bars look closer together than they are, flattening the real trend no matter how many bars you measure.
+8. **Disproof Test:** If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.
+
+#### 3-Lens Triangulation
+
+- **Academia:** David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.
+- **Industrial Lab:** Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.
+- **Industry:** Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.
+- **Gap Diagnosis:** Teams assume 'more rows fix noisy sensors' and 'cross-validation alone picks complexity,' missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.
+
+## 3. Course Anchors & SHA-256 Source Pins
+
+| Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
+| --- | --- | --- | --- |
+| Shannon Coding Floors, KL Mismatch & Subword Token Compression | `david-mackay-information-theory-concepts-research` | `analysis/why-ladder/shannon-source-coding-limit.json` | `8e304f73bfaea6006f0d2b5e4482a2ef8ffed38fc1fae3c9815632fa529fa2a4` |
+| Convex Duality Certificates, KKT Slackness & Log-Barrier Paths | `stanford-ee364a-convex-optimization-concepts-research` | `analysis/why-ladder/lagrange-duality-and-slater.json` | `b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776` |
+| Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling | `statistical-rethinking-2026-concepts-research` | `analysis/why-ladder/fork-pipe-collider-confounds.json` | `a074cbcf5f037cef34f396b4071eee259cddccb397c7487545319e77dc810ae7` |
+| Marginal-Evidence Occam's Razor & Sensor Attenuation Correction | `david-mackay-information-theory-concepts-research` | `analysis/why-ladder/bayesian-occams-razor.json` | `3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce` |
+
+## 4. What This Document Does Not Show
+
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+
+---
+
+Back to [Whitepaper Index](./INDEX.md) | [Executive Big-Picture Whitepaper](./00-big-picture-frontier-ai-whitepaper.md)

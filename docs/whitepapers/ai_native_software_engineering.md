@@ -1,0 +1,163 @@
+# AI-Native Coding, Specs, Harnesses & Verification
+
+> **Topic ID:** `ai_native_software_engineering` | **Subtopics:** 5 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`)
+
+## 1. Plain-Language Big Picture
+
+This whitepaper breaks down **AI-Native Coding, Specs, Harnesses & Verification** across **5 pinned frontier subtopics**.
+Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `waiting_or_movement` (1), `incentive_or_proxy_gap` (2).
+Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflecting`: 1.
+
+### Subtopic Overview
+
+| # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills | `inflecting` | `waiting_or_movement` | `stanford-cs146s-modern-software-dev-concepts-research` | `0f343391a961` |
+| 2 | Context Engineering, Spec-Driven Dev & Authority Maps | `deploying` | `information` | `stanford-cs146s-modern-software-dev-concepts-research` | `59a95f9eb00f` |
+| 3 | Agentic Code Review, Security Noise & The Understanding Bottleneck | `bottlenecked` | `incentive_or_proxy_gap` | `stanford-cs146s-modern-software-dev-concepts-research` | `47f2d39a4ff3` |
+| 4 | Coding Evals, Benchmark Contamination & Private Repo Regression Suites | `bottlenecked` | `incentive_or_proxy_gap` | `stanford-cs146s-modern-software-dev-concepts-research` | `77d1f394b6bf` |
+| 5 | Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding) | `emerging` | `boundary_constraint` | `stanford-cs146s-modern-software-dev-concepts-research` | `7fd1eb790c99` |
+
+## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
+
+### 2.1 Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills
+
+- **Maturity:** `inflecting` | **Fundamental Limit:** `waiting_or_movement` (Waiting or Movement Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json`
+- **Source SHA-256:** `0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5`
+
+#### 5-Whys First-Principles Breakdown
+
+1. **Why It Is a Problem:** Why does giving a coding helper fewer tools up front make it pick the right tool and finish faster?
+2. **Plain-Language Answer:** Every tool description you load up front fills limited working space on every turn. When that space gets crowded, the helper slows down and makes the wrong choice. Keeping only a short trigger line visible until a matching job arrives keeps the desk clear.
+3. **Why It Is Hard (Answer-Changing Condition):** If the short trigger line is written poorly, the helper either misses the right skill or triggers it on near-miss tasks where it does not belong.
+4. **What Changed (Solution Approach):** Coding agent harnesses shifted from loading dozens of verbose raw-API tool definitions upfront to pairing typed, minimal-output MCP tools with progressive-disclosure Agent Skills (SKILL.md) that stay tiny until triggered.
+5. **Why the Mechanism Works:** Keeping unused tool schemas and multi-page checklists out of default context eliminates recurring prompt-token overhead, lowers tool-selection crowding, and injects exact commands plus decision judgment only when a matching task arrives.
+6. **Why That Matters & Fundamental Limit (`waiting_or_movement`):** It directly relieves the waiting_or_movement limit of finite context windows and attention budgets: every always-loaded schema pays a token latency and confusion tax on every single turn.
+7. **Simple Everyday Picture:** A paramedic carries a small pocket index card of emergencies and opens the heavy trauma binder to one exact page only after seeing the specific injury.
+8. **Disproof Test:** If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in token latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.
+
+#### 3-Lens Triangulation
+
+- **Academia:** Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design—tool schemas, structured error recovery, and context budget—rather than base-model weights alone.
+- **Industrial Lab:** Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn.
+- **Industry:** Production teams wrapping internal APIs via MCP hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.
+- **Gap Diagnosis:** Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.
+
+### 2.2 Context Engineering, Spec-Driven Dev & Authority Maps
+
+- **Maturity:** `deploying` | **Fundamental Limit:** `information` (Information Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json`
+- **Source SHA-256:** `59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820`
+
+#### 5-Whys First-Principles Breakdown
+
+1. **Why It Is a Problem:** When two files in a real codebase give opposite rules, why does a coding helper often obey the wrong one?
+2. **Plain-Language Answer:** Every aging project holds stale notes that no one cleaned up. When a top-level guide and a newer decision record clash, a helper trusts whichever file sits first in view. Setting a clear rank of truth and a short plan up front stops the helper from building on old rules.
+3. **Why It Is Hard (Answer-Changing Condition):** If the human team itself has not agreed which document is current, no ranking rule can resolve the clash until someone settles and prunes the stale rule.
+4. **What Changed (Solution Approach):** Engineering workflows shifted from ad-hoc chat prompts and unverified root READMEs to spec-driven development plus explicit Authority Maps that rank runtime contracts, tests, and dated accepted ADRs above prose summaries.
+5. **Why the Mechanism Works:** Naming which artifact wins when documents disagree stops the agent from obeying stale instructions, while short one-page specs lock constraints and non-goals before multi-file generation starts.
+6. **Why That Matters & Fundamental Limit (`information`):** It resolves the information limit of contradictory context: without an explicit precedence rule, an agent treats a prominent stale instruction file as ground truth.
+7. **Simple Everyday Picture:** A hospital posts one clear rule on every chart rack: a signed doctor's order from today always overrides last week's printed handover sheet.
+8. **Disproof Test:** If coding agents reliably ignored stale AGENTS.md rules in favor of newer ADRs without an Authority Map, or if bare prompts matched one-page specs in architectural consistency, explicit authority hierarchies and specs would be redundant.
+
+#### 3-Lens Triangulation
+
+- **Academia:** Coursework in CS146S Fall 2026 (Weeks 2, 4, 6) classifies context degradation into four distinct failure modes—poisoning, distraction, confusion, and conflict—and constructs Switchyard to test how stale AGENTS.md rules actively sabotage agents.
+- **Industrial Lab:** Agent builders (Cognition, Anthropic, Basis) promote concise repo context files (~1 page), executable specs (RePPIT), and explicit Authority Maps ranking accepted ADRs and schemas above prose summaries.
+- **Industry:** Real production repositories accumulate years of stale READMEs, outdated wiki pages, and superseded conventions; teams adopting AGENTS.md often copy generic 400-line rules that drift out of sync within weeks.
+- **Gap Diagnosis:** Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6's Switchyard codebase proves the opposite: when AGENTS.md claims 'at-most-once' and 'API assigns IDs' while accepted ADR-0009/0008 require 'at-least-once' and 'router assigns IDs', an unranked root file becomes an active context-poisoning vector.
+
+### 2.3 Agentic Code Review, Security Noise & The Understanding Bottleneck
+
+- **Maturity:** `bottlenecked` | **Fundamental Limit:** `incentive_or_proxy_gap` (Incentive or Proxy Gap) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/ai-security-scanning-false-positive-trap.json`
+- **Source SHA-256:** `47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440`
+
+#### 5-Whys First-Principles Breakdown
+
+1. **Why It Is a Problem:** If AI writes clean-looking code twice as fast, why do reviews take nearly twice as long and still miss bugs?
+2. **Plain-Language Answer:** Sending twice as many changes into the same review queue makes work pile up. Noisy AI security tools raise too many false alarms, which breaks trust and pushes tired people to skim neat diffs. Steady rule checks and short proof quizzes keep real flaws from slipping through.
+3. **Why It Is Hard (Answer-Changing Condition):** If a change is isolated behind complete automated checks that prove every real behavior, humans do not need to read every line by hand.
+4. **What Changed (Solution Approach):** AI-native review pipelines split verification into deterministic low-noise gates (SAST/SCA + locked tests), targeted adversarial AI critique filtered by evidence, and active human comprehension checks (`explain-diff`) instead of raw blocking LLM scanners.
+5. **Why the Mechanism Works:** Removing 80%+ false-alarm noise from the blocking path prevents alert fatigue, shrinking diffs relieves human queue congestion, and behavioral walkthrough quizzes expose uncomprehended side effects before merge.
+6. **Why That Matters & Fundamental Limit (`incentive_or_proxy_gap`):** It confronts the incentive_or_proxy_gap directly: neat AI syntax and noisy proxy scanners create an illusion of safety that collapses under production incidents unless verified by deterministic rules and genuine human ownership.
+7. **Simple Everyday Picture:** A smoke alarm that catches real fires early yet screams five times a day over burnt toast gets unplugged by the whole house—and a factory that doubles assembly speed without adding inspectors ends up shipping unchecked boxes.
+8. **Disproof Test:** If uncalibrated LLM security scanners ran deterministically with under 5% false positives and doubling AI PR volume did not increase human review wait times or escaped defects, verification and understanding would not be the bottleneck.
+
+#### 3-Lens Triangulation
+
+- **Academia:** CS146S Weeks 6–7 and CS329A's verifier-selection-gap work show that generating plausible diffs is now cheap while accurate, low-noise verification and human comprehension remain the hard limits.
+- **Industrial Lab:** Tool builders (Semgrep, Cognition, Graphite) pair deterministic SAST/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt's explain-diff to filter AI-authored patches before humans read them.
+- **Industry:** Empirical production data from Faros shows high-AI-adoption teams merged 98% more PRs while PR review time rose 91%, and Semgrep's 11-repo study found Claude Code caught 46 real vulnerabilities alongside an 82–86% false-positive rate and non-determinism.
+- **Gap Diagnosis:** Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation throughput without deterministic verification gates breaks trust.
+
+### 2.4 Coding Evals, Benchmark Contamination & Private Repo Regression Suites
+
+- **Maturity:** `bottlenecked` | **Fundamental Limit:** `incentive_or_proxy_gap` (Incentive or Proxy Gap) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/coding-evals-contamination-private-benchmarks.json`
+- **Source SHA-256:** `77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4`
+
+#### 5-Whys First-Principles Breakdown
+
+1. **Why It Is a Problem:** Why can a coding agent top a famous public leaderboard yet fail half its real pull requests at work?
+2. **Plain-Language Answer:** Public tests get leaked into training data and often carry a broken ruler. When an agent recalls old fixes or slips past loose checks, its score climbs even though real teams would never merge the patch. Only fresh private tests with audited checks measure real skill.
+3. **Why It Is Hard (Answer-Changing Condition):** If a public benchmark continuously pulls brand-new issues, strips future history, and audits its grading checks, it stays trustworthy for tracking broad progress.
+4. **What Changed (Solution Approach):** Coding evaluation shifted from static public issue benchmarks (SWE-bench Verified) to live refreshed tasks (SWE-bench-Live), history-sanitized offline containers (SWE-bench Pro V2), and private internal PR regression harnesses.
+5. **Why the Mechanism Works:** Removing leaked git commits, auditing test verifiers, and measuring on unindexed private repositories prevents memorized fixes and loose grading scripts from masking poor real-world mergeability.
+6. **Why That Matters & Fundamental Limit (`incentive_or_proxy_gap`):** It exposes the incentive_or_proxy_gap directly: optimizing coding agents against a contaminated or defective benchmark trains and selects models that pass toy checks while failing maintainer review.
+7. **Simple Everyday Picture:** A driving school that posts the exact 10 exam turns online watches pass rates hit 95%, yet graduates still scrape bumpers on unfamiliar neighborhood streets.
+8. **Disproof Test:** If scores on static public coding leaderboards predicted private internal PR merge rates without git-history sanitization or verifier audits, private and live evaluation suites would be redundant.
+
+#### 3-Lens Triangulation
+
+- **Academia:** Academic evaluation audits (arXiv:2512.10218, SWE-bench-Live, Epoch AI, DeepSWE) revealed widespread contamination, >20% scoring defects, and a 32% combined verifier error rate on widely cited coding leaderboards.
+- **Industrial Lab:** In February 2026 OpenAI formally stopped evaluating SWE-bench Verified (citing contamination and 59.4% flawed tests), while Scale AI shipped SWE-bench Pro V2 (642 offline tasks with sanitized git history) after Poolside disclosed future-commit leakage in Docker images.
+- **Industry:** METR demonstrated that roughly half of SWE-bench-passing PRs would never be merged by real maintainers, forcing engineering orgs to build private, history-sanitized internal regression suites from real company PRs.
+- **Gap Diagnosis:** Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public suite (beating a generalist's 64.2%) while losing 22.4% vs. 38.2% on private maintainer merges.
+
+### 2.5 Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding)
+
+- **Maturity:** `emerging` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json`
+- **Source SHA-256:** `7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6`
+
+#### 5-Whys First-Principles Breakdown
+
+1. **Why It Is a Problem:** When agents write code ten times faster, how can a team check critical logic with zero false alarms?
+2. **Plain-Language Answer:** Sample tests miss rare edge cases, and AI reviewers raise too many false alarms. A strict formal check forces the helper to supply a step-by-step proof that its code obeys every rule on every input. Humans then focus on checking the rules instead of hunting bugs line by line.
+3. **Why It Is Hard (Answer-Changing Condition):** If the written rules are too weak or omit a real requirement, a valid proof still certifies the wrong behavior.
+4. **What Changed (Solution Approach):** Verification pipelines pair LLM code generators with machine-checked proof assistants and auto-active SMT verifiers (Dafny, Verus/Rust, Lean 4) in iterative repair loops.
+5. **Why the Mechanism Works:** A formal verifier mathematically rejects every invalid proof with zero false positives, turning cheap LLM retries into certified guarantees over all inputs instead of sampled unit tests or noisy LLM critiques.
+6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** It enforces a hard boundary_constraint that scales cleanly with high-volume agent coding: the checker never fatigues or rubber-stamps, though humans must still validate that the formal spec matches real intent.
+7. **Simple Everyday Picture:** Instead of hiring ten inspectors to eyeball whether a bridge truss looks sturdy, you run the blueprint through a physics checker that refuses sign-off until every load equation balances.
+8. **Disproof Test:** If LLM-generated proofs routinely passed Dafny/Verus/Lean checking while violating the stated invariant, or if formal spec authoring always cost more than production outage risk in critical modules, vericoding would not pay off.
+
+#### 3-Lens Triangulation
+
+- **Academia:** Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure LLM + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.
+- **Industrial Lab:** Research labs pair frontier reasoning models with SMT/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.
+- **Industry:** While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and kernel teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.
+- **Gap Diagnosis:** Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.
+
+## 3. Course Anchors & SHA-256 Source Pins
+
+| Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
+| --- | --- | --- | --- |
+| Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills | `stanford-cs146s-modern-software-dev-concepts-research` | `analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json` | `0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5` |
+| Context Engineering, Spec-Driven Dev & Authority Maps | `stanford-cs146s-modern-software-dev-concepts-research` | `analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json` | `59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820` |
+| Agentic Code Review, Security Noise & The Understanding Bottleneck | `stanford-cs146s-modern-software-dev-concepts-research` | `analysis/why-ladder/ai-security-scanning-false-positive-trap.json` | `47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440` |
+| Coding Evals, Benchmark Contamination & Private Repo Regression Suites | `stanford-cs146s-modern-software-dev-concepts-research` | `analysis/why-ladder/coding-evals-contamination-private-benchmarks.json` | `77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4` |
+| Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding) | `stanford-cs146s-modern-software-dev-concepts-research` | `analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json` | `7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6` |
+
+## 4. What This Document Does Not Show
+
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+
+---
+
+Back to [Whitepaper Index](./INDEX.md) | [Executive Big-Picture Whitepaper](./00-big-picture-frontier-ai-whitepaper.md)
