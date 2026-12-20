@@ -22,6 +22,8 @@ COURSE_CATALOG = [
     ("lmu-physics-course-concepts-research", "LMU Statistical Physics", "Phase Transitions, Ising & Kuramoto"),
     ("gravity-light-course-concepts-research", "Gravity & Light", "Curvature, Geodesics & Invariants"),
     ("topology-geometry-course-concepts-research", "Topology & Geometry", "Fixed Points, Winding & Obstructions"),
+    ("princeton-warren-powell-sda-concepts-research", "Princeton Sequential Decision Analytics", "Universal Modeling, 4 Policy Classes & Optimal Learning"),
+    ("umar-jamil-distributed-training-concepts-research", "Distributed Training from First Principles", "MLA, 5D Parallelism, Zero Bubble & MoE"),
 ]
 
 
