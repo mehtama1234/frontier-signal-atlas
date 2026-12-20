@@ -30,8 +30,36 @@ BANNED_CLICHES = (
     "game-changer",
     "synergy",
 )
+BANNED_ANALOGIES = (
+    "imagine a ",
+    "picture a ",
+    "think of it as",
+    "think of it like",
+    "grading machine",
+    "chef",
+    "kitchen",
+    "pantry",
+    "restaurant",
+    "tall vases",
+)
+BANNED_VAGUE_PHRASES = (
+    "works better",
+    "more robust",
+    "more efficient",
+    "better performance",
+    "higher accuracy",
+    "more scalable",
+)
 BANNED_REGEX = re.compile(
     "|".join(re.escape(w) for w in BANNED_CLICHES),
+    flags=re.IGNORECASE,
+)
+BANNED_ANALOGY_REGEX = re.compile(
+    "|".join(re.escape(w) for w in BANNED_ANALOGIES),
+    flags=re.IGNORECASE,
+)
+BANNED_VAGUE_REGEX = re.compile(
+    "|".join(re.escape(w) for w in BANNED_VAGUE_PHRASES),
     flags=re.IGNORECASE,
 )
 
@@ -68,7 +96,7 @@ def test_all_21_whitepapers_and_21_decks_exist() -> None:
     assert (DECKS_DIR / "INDEX.md").is_file()
 
 
-def test_zero_banned_cliches_across_all_generated_markdown() -> None:
+def test_zero_banned_cliches_analogies_and_vague_phrases_across_all_44_files() -> None:
     md_files = sorted(
         list(WHITEPAPERS_DIR.glob("*.md")) + list(DECKS_DIR.glob("*.md"))
     )
@@ -76,8 +104,31 @@ def test_zero_banned_cliches_across_all_generated_markdown() -> None:
 
     for path in md_files:
         text = path.read_text(encoding="utf-8")
-        hits = BANNED_REGEX.findall(text)
-        assert not hits, f"Banned cliches found in {path.name}: {hits}"
+        cliche_hits = BANNED_REGEX.findall(text)
+        assert not cliche_hits, f"Banned cliches found in {path.name}: {cliche_hits}"
+        analogy_hits = BANNED_ANALOGY_REGEX.findall(text)
+        assert not analogy_hits, f"Banned analogy markers found in {path.name}: {analogy_hits}"
+        vague_hits = BANNED_VAGUE_REGEX.findall(text)
+        assert not vague_hits, f"Banned vague circular phrases found in {path.name}: {vague_hits}"
+        assert "Simple Everyday Picture:" not in text, f"Analogy section found in {path.name}"
+
+
+def test_big_picture_docs_have_no_vision_map_jargon_walls() -> None:
+    jargon_walls = (
+        "rotational equivariance",
+        "topological invariants",
+        "optimal-transport flow policies",
+        "disaggregated prefill/decode",
+        "idempotent Raft state",
+        "hysteresis-gated speculative decoding",
+    )
+    for path in (
+        WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md",
+        DECKS_DIR / "00-big-picture-keynote-deck.md",
+    ):
+        text = path.read_text(encoding="utf-8").lower()
+        for jargon in jargon_walls:
+            assert jargon.lower() not in text, f"Unexplained jargon '{jargon}' found in {path.name}"
 
 
 def test_claims_allowed_false_and_provenance_boundaries_preserved() -> None:

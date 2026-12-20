@@ -5,8 +5,8 @@
 
 ## 1. Plain-Language Big Picture
 
-This whitepaper breaks down **AI-Native Coding, Specs, Harnesses & Verification** across **5 pinned frontier subtopics**.
-Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+This whitepaper explains **AI-Native Coding, Specs, Harnesses & Verification** across **5 pinned frontier subtopics** using direct, everyday language.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `waiting_or_movement` (1), `incentive_or_proxy_gap` (2).
 Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
@@ -30,14 +30,11 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why does giving a coding helper fewer tools up front make it pick the right tool and finish faster?
-2. **Plain-Language Answer:** Every tool description you load up front fills limited working space on every turn. When that space gets crowded, the helper slows down and makes the wrong choice. Keeping only a short trigger line visible until a matching job arrives keeps the desk clear.
-3. **Why It Is Hard (Answer-Changing Condition):** If the short trigger line is written poorly, the helper either misses the right skill or triggers it on near-miss tasks where it does not belong.
-4. **What Changed (Solution Approach):** Coding agent harnesses shifted from loading dozens of verbose raw-API tool definitions upfront to pairing typed, minimal-output MCP tools with progressive-disclosure Agent Skills (SKILL.md) that stay tiny until triggered.
-5. **Why the Mechanism Works:** Keeping unused tool schemas and multi-page checklists out of default context eliminates recurring prompt-token overhead, lowers tool-selection crowding, and injects exact commands plus decision judgment only when a matching task arrives.
-6. **Why That Matters & Fundamental Limit (`waiting_or_movement`):** It directly relieves the waiting_or_movement limit of finite context windows and attention budgets: every always-loaded schema pays a token latency and confusion tax on every single turn.
-7. **Simple Everyday Picture:** A paramedic carries a small pocket index card of emergencies and opens the heavy trauma binder to one exact page only after seeing the specific injury.
-8. **Disproof Test:** If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in token latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.
+1. **Why This Is a Real Problem:** Why does giving a coding helper fewer tools up front make it pick the right tool and finish faster? Every tool description you load up front fills limited working space on every turn. When that space gets crowded, the helper slows down and makes the wrong choice. Keeping only a short trigger line visible until a matching job arrives keeps the desk clear.
+2. **Why It Is Hard:** If the short trigger line is written poorly, the helper either misses the right skill or triggers it on near-miss tasks where it does not belong.
+3. **What Actually Changes & Step-by-Step Mechanism:** Coding agent harnesses shifted from loading dozens of verbose raw-API tool definitions upfront to pairing typed, minimal-output MCP tools with progressive-disclosure Agent Skills (SKILL.md) that stay tiny until triggered. Keeping unused tool schemas and multi-page checklists out of default context eliminates recurring prompt-token overhead, lowers tool-selection crowding, and injects exact commands plus decision judgment only when a matching task arrives.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. It directly relieves the waiting_or_movement limit of finite context windows and attention budgets: every always-loaded schema pays a token latency and confusion tax on every single turn.
+5. **What Test Proves It Wrong (Disproof Test):** If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in token latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.
 
 #### 3-Lens Triangulation
 
@@ -54,14 +51,11 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** When two files in a real codebase give opposite rules, why does a coding helper often obey the wrong one?
-2. **Plain-Language Answer:** Every aging project holds stale notes that no one cleaned up. When a top-level guide and a newer decision record clash, a helper trusts whichever file sits first in view. Setting a clear rank of truth and a short plan up front stops the helper from building on old rules.
-3. **Why It Is Hard (Answer-Changing Condition):** If the human team itself has not agreed which document is current, no ranking rule can resolve the clash until someone settles and prunes the stale rule.
-4. **What Changed (Solution Approach):** Engineering workflows shifted from ad-hoc chat prompts and unverified root READMEs to spec-driven development plus explicit Authority Maps that rank runtime contracts, tests, and dated accepted ADRs above prose summaries.
-5. **Why the Mechanism Works:** Naming which artifact wins when documents disagree stops the agent from obeying stale instructions, while short one-page specs lock constraints and non-goals before multi-file generation starts.
-6. **Why That Matters & Fundamental Limit (`information`):** It resolves the information limit of contradictory context: without an explicit precedence rule, an agent treats a prominent stale instruction file as ground truth.
-7. **Simple Everyday Picture:** A hospital posts one clear rule on every chart rack: a signed doctor's order from today always overrides last week's printed handover sheet.
-8. **Disproof Test:** If coding agents reliably ignored stale AGENTS.md rules in favor of newer ADRs without an Authority Map, or if bare prompts matched one-page specs in architectural consistency, explicit authority hierarchies and specs would be redundant.
+1. **Why This Is a Real Problem:** When two files in a real codebase give opposite rules, why does a coding helper often obey the wrong one? Every aging project holds stale notes that no one cleaned up. When a top-level guide and a newer decision record clash, a helper trusts whichever file sits first in view. Setting a clear rank of truth and a short plan up front stops the helper from building on old rules.
+2. **Why It Is Hard:** If the human team itself has not agreed which document is current, no ranking rule can resolve the clash until someone settles and prunes the stale rule.
+3. **What Actually Changes & Step-by-Step Mechanism:** Engineering workflows shifted from ad-hoc chat prompts and unverified root READMEs to spec-driven development plus explicit Authority Maps that rank runtime contracts, tests, and dated accepted ADRs above prose summaries. Naming which artifact wins when documents disagree stops the agent from obeying stale instructions, while short one-page specs lock constraints and non-goals before multi-file generation starts.
+4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. It resolves the information limit of contradictory context: without an explicit precedence rule, an agent treats a prominent stale instruction file as ground truth.
+5. **What Test Proves It Wrong (Disproof Test):** If coding agents reliably ignored stale AGENTS.md rules in favor of newer ADRs without an Authority Map, or if bare prompts matched one-page specs in architectural consistency, explicit authority hierarchies and specs would be redundant.
 
 #### 3-Lens Triangulation
 
@@ -78,14 +72,11 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** If AI writes clean-looking code twice as fast, why do reviews take nearly twice as long and still miss bugs?
-2. **Plain-Language Answer:** Sending twice as many changes into the same review queue makes work pile up. Noisy AI security tools raise too many false alarms, which breaks trust and pushes tired people to skim neat diffs. Steady rule checks and short proof quizzes keep real flaws from slipping through.
-3. **Why It Is Hard (Answer-Changing Condition):** If a change is isolated behind complete automated checks that prove every real behavior, humans do not need to read every line by hand.
-4. **What Changed (Solution Approach):** AI-native review pipelines split verification into deterministic low-noise gates (SAST/SCA + locked tests), targeted adversarial AI critique filtered by evidence, and active human comprehension checks (`explain-diff`) instead of raw blocking LLM scanners.
-5. **Why the Mechanism Works:** Removing 80%+ false-alarm noise from the blocking path prevents alert fatigue, shrinking diffs relieves human queue congestion, and behavioral walkthrough quizzes expose uncomprehended side effects before merge.
-6. **Why That Matters & Fundamental Limit (`incentive_or_proxy_gap`):** It confronts the incentive_or_proxy_gap directly: neat AI syntax and noisy proxy scanners create an illusion of safety that collapses under production incidents unless verified by deterministic rules and genuine human ownership.
-7. **Simple Everyday Picture:** A smoke alarm that catches real fires early yet screams five times a day over burnt toast gets unplugged by the whole house—and a factory that doubles assembly speed without adding inspectors ends up shipping unchecked boxes.
-8. **Disproof Test:** If uncalibrated LLM security scanners ran deterministically with under 5% false positives and doubling AI PR volume did not increase human review wait times or escaped defects, verification and understanding would not be the bottleneck.
+1. **Why This Is a Real Problem:** If AI writes clean-looking code twice as fast, why do reviews take nearly twice as long and still miss bugs? Sending twice as many changes into the same review queue makes work pile up. Noisy AI security tools raise too many false alarms, which breaks trust and pushes tired people to skim neat diffs. Steady rule checks and short proof quizzes keep real flaws from slipping through.
+2. **Why It Is Hard:** If a change is isolated behind complete automated checks that prove every real behavior, humans do not need to read every line by hand.
+3. **What Actually Changes & Step-by-Step Mechanism:** AI-native review pipelines split verification into deterministic low-noise gates (SAST/SCA + locked tests), targeted adversarial AI critique filtered by evidence, and active human comprehension checks (`explain-diff`) instead of raw blocking LLM scanners. Removing 80%+ false-alarm noise from the blocking path prevents alert fatigue, shrinking diffs relieves human queue congestion, and behavioral walkthrough quizzes expose uncomprehended side effects before merge.
+4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It confronts the incentive_or_proxy_gap directly: neat AI syntax and noisy proxy scanners create an illusion of safety that collapses under production incidents unless verified by deterministic rules and genuine human ownership.
+5. **What Test Proves It Wrong (Disproof Test):** If uncalibrated LLM security scanners ran deterministically with under 5% false positives and doubling AI PR volume did not increase human review wait times or escaped defects, verification and understanding would not be the bottleneck.
 
 #### 3-Lens Triangulation
 
@@ -102,14 +93,11 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why can a coding agent top a famous public leaderboard yet fail half its real pull requests at work?
-2. **Plain-Language Answer:** Public tests get leaked into training data and often carry a broken ruler. When an agent recalls old fixes or slips past loose checks, its score climbs even though real teams would never merge the patch. Only fresh private tests with audited checks measure real skill.
-3. **Why It Is Hard (Answer-Changing Condition):** If a public benchmark continuously pulls brand-new issues, strips future history, and audits its grading checks, it stays trustworthy for tracking broad progress.
-4. **What Changed (Solution Approach):** Coding evaluation shifted from static public issue benchmarks (SWE-bench Verified) to live refreshed tasks (SWE-bench-Live), history-sanitized offline containers (SWE-bench Pro V2), and private internal PR regression harnesses.
-5. **Why the Mechanism Works:** Removing leaked git commits, auditing test verifiers, and measuring on unindexed private repositories prevents memorized fixes and loose grading scripts from masking poor real-world mergeability.
-6. **Why That Matters & Fundamental Limit (`incentive_or_proxy_gap`):** It exposes the incentive_or_proxy_gap directly: optimizing coding agents against a contaminated or defective benchmark trains and selects models that pass toy checks while failing maintainer review.
-7. **Simple Everyday Picture:** A driving school that posts the exact 10 exam turns online watches pass rates hit 95%, yet graduates still scrape bumpers on unfamiliar neighborhood streets.
-8. **Disproof Test:** If scores on static public coding leaderboards predicted private internal PR merge rates without git-history sanitization or verifier audits, private and live evaluation suites would be redundant.
+1. **Why This Is a Real Problem:** Why can a coding agent top a famous public leaderboard yet fail half its real pull requests at work? Public tests get leaked into training data and often carry a broken ruler. When an agent recalls old fixes or slips past loose checks, its score climbs even though real teams would never merge the patch. Only fresh private tests with audited checks measure real skill.
+2. **Why It Is Hard:** If a public benchmark continuously pulls brand-new issues, strips future history, and audits its grading checks, it stays trustworthy for tracking broad progress.
+3. **What Actually Changes & Step-by-Step Mechanism:** Coding evaluation shifted from static public issue benchmarks (SWE-bench Verified) to live refreshed tasks (SWE-bench-Live), history-sanitized offline containers (SWE-bench Pro V2), and private internal PR regression harnesses. Removing leaked git commits, auditing test verifiers, and measuring on unindexed private repositories prevents memorized fixes and loose grading scripts from masking poor real-world mergeability.
+4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It exposes the incentive_or_proxy_gap directly: optimizing coding agents against a contaminated or defective benchmark trains and selects models that pass toy checks while failing maintainer review.
+5. **What Test Proves It Wrong (Disproof Test):** If scores on static public coding leaderboards predicted private internal PR merge rates without git-history sanitization or verifier audits, private and live evaluation suites would be redundant.
 
 #### 3-Lens Triangulation
 
@@ -126,14 +114,11 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** When agents write code ten times faster, how can a team check critical logic with zero false alarms?
-2. **Plain-Language Answer:** Sample tests miss rare edge cases, and AI reviewers raise too many false alarms. A strict formal check forces the helper to supply a step-by-step proof that its code obeys every rule on every input. Humans then focus on checking the rules instead of hunting bugs line by line.
-3. **Why It Is Hard (Answer-Changing Condition):** If the written rules are too weak or omit a real requirement, a valid proof still certifies the wrong behavior.
-4. **What Changed (Solution Approach):** Verification pipelines pair LLM code generators with machine-checked proof assistants and auto-active SMT verifiers (Dafny, Verus/Rust, Lean 4) in iterative repair loops.
-5. **Why the Mechanism Works:** A formal verifier mathematically rejects every invalid proof with zero false positives, turning cheap LLM retries into certified guarantees over all inputs instead of sampled unit tests or noisy LLM critiques.
-6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** It enforces a hard boundary_constraint that scales cleanly with high-volume agent coding: the checker never fatigues or rubber-stamps, though humans must still validate that the formal spec matches real intent.
-7. **Simple Everyday Picture:** Instead of hiring ten inspectors to eyeball whether a bridge truss looks sturdy, you run the blueprint through a physics checker that refuses sign-off until every load equation balances.
-8. **Disproof Test:** If LLM-generated proofs routinely passed Dafny/Verus/Lean checking while violating the stated invariant, or if formal spec authoring always cost more than production outage risk in critical modules, vericoding would not pay off.
+1. **Why This Is a Real Problem:** When agents write code ten times faster, how can a team check critical logic with zero false alarms? Sample tests miss rare edge cases, and AI reviewers raise too many false alarms. A strict formal check forces the helper to supply a step-by-step proof that its code obeys every rule on every input. Humans then focus on checking the rules instead of hunting bugs line by line.
+2. **Why It Is Hard:** If the written rules are too weak or omit a real requirement, a valid proof still certifies the wrong behavior.
+3. **What Actually Changes & Step-by-Step Mechanism:** Verification pipelines pair LLM code generators with machine-checked proof assistants and auto-active SMT verifiers (Dafny, Verus/Rust, Lean 4) in iterative repair loops. A formal verifier mathematically rejects every invalid proof with zero false positives, turning cheap LLM retries into certified guarantees over all inputs instead of sampled unit tests or noisy LLM critiques.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It enforces a hard boundary_constraint that scales cleanly with high-volume agent coding: the checker never fatigues or rubber-stamps, though humans must still validate that the formal spec matches real intent.
+5. **What Test Proves It Wrong (Disproof Test):** If LLM-generated proofs routinely passed Dafny/Verus/Lean checking while violating the stated invariant, or if formal spec authoring always cost more than production outage risk in critical modules, vericoding would not pay off.
 
 #### 3-Lens Triangulation
 
@@ -154,9 +139,9 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
 
 ---
 

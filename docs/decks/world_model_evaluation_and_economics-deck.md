@@ -15,14 +15,14 @@ review_status: draft_awaiting_meaning_review
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 - **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
 
-<!-- Speaker Notes: Welcome to the topic-specific deck for World-Model Evaluation, Physics Verification & Deployment Economics. We cover 3 pinned subtopics anchored to 2 course repositories. Remind the audience that claims_allowed: false holds across every slide until human Meaning Review is completed. -->
+<!-- Speaker Notes: Welcome to the topic deck for World-Model Evaluation, Physics Verification & Deployment Economics. We cover 3 pinned subtopics anchored to 2 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
 ---
 
 # Plain-Language Big Picture: World-Model Evaluation, Physics Verification & Deployment Economics
 
-In everyday terms, **World-Model Evaluation, Physics Verification & Deployment Economics** asks where real systems hit hard physical, data, time, or rule walls across **3 concrete subproblems**.
-The binding walls here are Information Limit (`information`); Waiting or Movement Limit (`waiting_or_movement`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: You cannot recover a hidden signal that was never measured, or that got mixed away before the decision.
+In direct terms, **World-Model Evaluation, Physics Verification & Deployment Economics** maps where real systems hit physical, data, time, or rule limits across **3 concrete subproblems**.
+The binding limits here are Information Limit (`information`); Waiting or Movement Limit (`waiting_or_movement`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -32,12 +32,12 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Slab (First Principles):** Course anchors (`frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`) supplying formal bounds and Zero-GPU checks.
-- **Mid Cutaway (Mechanisms):** 3 parallel tracks showing the exact mechanism and answer-changing condition for each subtopic.
-- **Barrier Wall (Fundamental Limits):** Cross-section walls labeled `information` (1), `waiting_or_movement` (1), `incentive_or_proxy_gap` (1) showing where naive scaling stalls.
-- **Top Callout (Falsification & Gate):** Disproof tests per track plus `claims_allowed: false` human Meaning Review checkpoint.
+- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Middle Layer (Mechanisms):** 3 direct system tracks showing the exact change and failure condition for each subtopic.
+- **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `waiting_or_movement` (1), `incentive_or_proxy_gap` (1) showing where simple scaling stops working.
+- **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame World-Model Evaluation, Physics Verification & Deployment Economics in plain language before diving into mechanisms. Point to the 2.5D Isometric Cutaway spec: start at the course foundation slab, trace each subtopic mechanism up to the binding limit wall, and highlight the disproof test at the top. -->
+<!-- Speaker Notes: Frame World-Model Evaluation, Physics Verification & Deployment Economics in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -46,8 +46,9 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 
 - **Why It Is a Problem:** Why can a video simulator win every beauty contest yet still fail simple real-world physics tests?
 - **Why It Is Hard:** Even strict physics tests stop telling the full story if every model cheats on fixed public test clips instead of facing fresh unseen physical setups.
+- **What Actually Changes:** Instead of ranking world models by visual sharpness or single collapsed path errors, new evaluation suites map heterogeneous models into a shared action vocabulary (WorldMark) and test physical conservation, per-axis command response latency, direction purity, and world memory against controlled real-world recordings (Physics-IQ Verified, WorldModelBench, WorldScore).
 - **Why the Mechanism Works:** Separating action responsiveness, object persistence, and physical conservation from visual polish reveals exact failure modes—such as shrinking objects, sluggish command switches, or forgotten rooms—that aesthetic video scores hide.
-- **Fundamental Limit (`incentive_or_proxy_gap`):** Optimizing models against visual-quality proxies creates a classic proxy gap where generators look photorealistic to human eyes while violating basic physical laws required for planning and control.
+- **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** Optimizing models against visual-quality proxies creates a classic proxy gap where generators look photorealistic to human eyes while violating basic physical laws required for planning and control.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* New 2025–2026 evaluation suites expose a sharp split between visual realism and physical understanding: WorldModelBench (67K human labels across 14 models) flags mass-conservation violations missed by video-quality scores, WorldScore (3,000 test cases) unifies 3D/4D/video controllability, Physics-IQ Verified (refining 57.6% of samples) shifts model rankings (Kendall's tau = 0.46), and WorldMark (500 standardized cases across 10 models) probes interactive response latency, direction purity, and world memory through a control-systems lens.
   - *Industrial Lab:* Labs still market video world models primarily with cherry-picked visual demos and aesthetic leaderboards, yet internal safety and robotics teams increasingly rely on closed-loop downstream task success and bespoke controlled physical-experiment recordings to choose backbones.
@@ -56,7 +57,7 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 - **Disproof Test:** If models ranked highest on visual-realism leaderboards consistently rank highest on controlled real-world physics tests, per-axis command purity, and closed-loop robot success without bespoke physics benchmarks, then the visual-proxy gap is overstated.
 - **SHA-256 Source Pin:** `7e12f9cb3e2ff54c89c610a42d4875c00246b7727d904579c9baac324bca8803` (`frontier-signal-atlas` -> `data/sources/world-models/worldmark-2604.21686.txt`)
 
-<!-- Speaker Notes: Everyday picture for Physics Adherence, Control-Systems Probing & Counterfactual Evaluation: Picture buying a bridge by judging how glossy the paint looks in a brochure instead of driving a heavy truck across it and measuring how much the deck sags. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: 7e12f9cb3e2ff54c... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Physics Adherence, Control-Systems Probing & Counterfactual Evaluation: Most video tests grade how pretty and smooth a clip looks, not whether objects obey real physical rules. A model can earn a top pretty score while a rolling ball quietly shrinks or a hidden chair vanishes when the camera turns back. New world-model tests replace beauty grades with hands-on checks. They send the same steering command to every model, time how fast the scene reacts, check whether shapes keep their size, and test memory when you revisit a room. Highlight the Incentive or Proxy Gap (incentive_or_proxy_gap) and the exact disproof test before moving to the next slide. Provenance pin: 7e12f9cb3e2ff54c... (claims_allowed: false). -->
 
 ---
 
@@ -65,8 +66,9 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 
 - **Why It Is a Problem:** Why does being able to score how believable a predicted future is—not just draw one—matter for safe planning?
 - **Why It Is Hard:** Exact scoring stops helping if the reversible layers are too rigid to represent sharp contact jumps or too slow to run inside a tight real-time control loop.
+- **What Actually Changes:** Instead of approximating log-likelihood with variational bounds (VAEs) or giving up exact densities altogether (diffusion/GANs), Transformer normalizing-flow world models stack invertible autoregressive blocks with triangular Jacobians and inverse-dynamics geometry shaping so every continuous state maps reversibly to a simple base noise space with an exact probability density.
 - **Why the Mechanism Works:** Exact invertibility lets the world model both sample sharp multimodal future branches and compute the exact likelihood of any candidate next state in one pass, flagging out-of-distribution hallucinations and preserving distinct physical branches without mode averaging.
-- **Fundamental Limit (`information`):** Planning under uncertainty requires knowing how much information supports a predicted branch versus whether a planner has wandered into an unsupported hallucination.
+- **Fundamental Limit (`information` — Information Limit):** Planning under uncertainty requires knowing how much information supports a predicted branch versus whether a planner has wandered into an unsupported hallucination.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Recent autoregressive Transformer normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.
   - *Industrial Lab:* While most frontier labs default to latent diffusion or flow matching for video generation, specialized research groups are testing scalable Transformer flows (STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.
@@ -75,7 +77,7 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 - **Disproof Test:** If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution rollout failures or scoring multimodal branching outcomes, then exact density tractability does not translate into a planning advantage.
 - **SHA-256 Source Pin:** `717427433a29a52c9f9d3fee139045672a1dcf1dc00bbe980cf4ffd3d196f145` (`upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/st-normalizing-flows-world-models.json`)
 
-<!-- Speaker Notes: Everyday picture for Exact-Likelihood Normalizing Flows as Probabilistic World Models: Picture a two-way translator who not only writes fluent sentences in a new language, but can also translate any sentence back word-for-word to prove whether it matches a real fact or was made up. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: 717427433a29a52c... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Exact-Likelihood Normalizing Flows as Probabilistic World Models: Most video models can draw a crisp next frame, but they cannot easily score how believable a given future state really is. That blind spot lets a planner chase fake dream states that look neat yet could never happen. A reversible flow model solves this by linking every scene and simple random noise through a clean two-way map. Because every step can run in reverse, the model can both draw distinct branch futures and compute an exact belief score to check whether a planned state stays real. Highlight the Information Limit (information) and the exact disproof test before moving to the next slide. Provenance pin: 717427433a29a52c... (claims_allowed: false). -->
 
 ---
 
@@ -84,8 +86,9 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 
 - **Why It Is a Problem:** Why are physical-AI teams shifting from building tiny custom simulators to adapting giant shared video world models?
 - **Why It Is Hard:** A shared video base hits a ceiling when the task depends on exact touch forces, rare machine quirks, or action logs that passive video clips never show.
+- **What Actually Changes:** Instead of every robotics or driving team training a brittle visual simulator from scratch on tiny in-house logs, World Foundation Model platforms curate hundreds of millions of filtered video clips into a shared flow-based pretrained backbone (2B–14B) and pair it with compressed Sim2Real transfer models (3.5x smaller) and RL post-training.
 - **Why the Mechanism Works:** Centralizing video curation and broad physical pretraining amortizes the steep compute cost across downstream domains, while smaller specialized transfer models cut inference memory traffic and wall-clock latency during synthetic data generation and policy testing.
-- **Fundamental Limit (`waiting_or_movement`):** Video world models face twin bottlenecks of data-curation cost and inference memory movement: uncurated web video wastes training flops on cuts and camera shake, while oversized unpruned models stall real-time simulation loops.
+- **Fundamental Limit (`waiting_or_movement` — Waiting or Movement Limit):** Video world models face twin bottlenecks of data-curation cost and inference memory movement: uncurated web video wastes training flops on cuts and camera shake, while oversized unpruned models stall real-time simulation loops.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and KV-cache memory-movement walls.
   - *Industrial Lab:* NVIDIA's Cosmos platform (Cosmos-Predict1 -> Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation.
@@ -94,19 +97,19 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 - **Disproof Test:** If small domain-specific simulators trained solely on in-house robot or driving logs match the physical generalization and synthetic-data value of 200M-clip pretrained World Foundation Models at lower total compute cost, then general WFM pretraining is not paying off.
 - **SHA-256 Source Pin:** `a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe` (`frontier-signal-atlas` -> `data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt`)
 
-<!-- Speaker Notes: Everyday picture for World Foundation Model Data Flywheels, Video Curation & Compute Walls: Picture building a commercial kitchen: instead of every chef smelting their own steel and forging pans from ore, one foundry stamps durable base cookware and each chef seasons it for their own menu so meals leave the stove on time. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: a4be98c9b07a80f0... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for World Foundation Model Data Flywheels, Video Curation & Compute Walls: Training a strong video simulator from scratch takes huge compute cost and hundreds of millions of carefully filtered clips. Raw internet video is full of quick scene cuts and shaky zooms that teach bad physics, so a strict filter has to clean it first. Few robotics teams can pay that bill alone. Instead, labs release one shared base world model and smaller fast transfer tools so each team can adapt the base to its own robots while keeping live speed high. Highlight the Waiting or Movement Limit (waiting_or_movement) and the exact disproof test before moving to the next slide. Provenance pin: a4be98c9b07a80f0... (claims_allowed: false). -->
 
 ---
 
 # What This Deck Does Not Show
 
-- **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `world_model_evaluation_and_economics` remain in `draft_awaiting_meaning_review` status until a human reviewer completes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is deterministically rendered from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
-- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated `answer_changing_condition`; run each slide's disproof test on local data first.
+- **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `world_model_evaluation_and_economics` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
+- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `frontier-signal-atlas` -> `data/sources/world-models/worldmark-2604.21686.txt` (`7e12f9cb3e2ff54c...`)
   - `upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/st-normalizing-flows-world-models.json` (`717427433a29a52c...`)
   - `frontier-signal-atlas` -> `data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt` (`a4be98c9b07a80f0...`)
 - **Companion Whitepaper:** `docs/whitepapers/world_model_evaluation_and_economics.md`
 
-<!-- Speaker Notes: Close the World-Model Evaluation, Physics Verification & Deployment Economics deck by making the evidence boundaries explicit. None of these slides are human-approved production claims yet (claims_allowed: false). Direct listeners to the listed course anchors and companion whitepaper for primary inspection. -->
+<!-- Speaker Notes: Close the World-Model Evaluation, Physics Verification & Deployment Economics deck by stating its evidence boundaries clearly. None of these slides are human-approved production claims yet (claims_allowed: false). Point listeners to the listed course anchors and companion whitepaper for primary inspection. -->

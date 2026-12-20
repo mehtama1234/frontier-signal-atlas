@@ -15,14 +15,14 @@ review_status: draft_awaiting_meaning_review
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 - **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
 
-<!-- Speaker Notes: Welcome to the topic-specific deck for Distributed Consensus, Parallel Silicon & Production AI Assurance. We cover 4 pinned subtopics anchored to 4 course repositories. Remind the audience that claims_allowed: false holds across every slide until human Meaning Review is completed. -->
+<!-- Speaker Notes: Welcome to the topic deck for Distributed Consensus, Parallel Silicon & Production AI Assurance. We cover 4 pinned subtopics anchored to 4 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
 ---
 
 # Plain-Language Big Picture: Distributed Consensus, Parallel Silicon & Production AI Assurance
 
-In everyday terms, **Distributed Consensus, Parallel Silicon & Production AI Assurance** asks where real systems hit hard physical, data, time, or rule walls across **4 concrete subproblems**.
-The binding walls here are Information Limit (`information`); Waiting or Movement Limit (`waiting_or_movement`); Feedback or Delay Limit (`feedback_or_delay`). For example, **Information Limit**: You cannot recover a hidden signal that was never measured, or that got mixed away before the decision.
+In direct terms, **Distributed Consensus, Parallel Silicon & Production AI Assurance** maps where real systems hit physical, data, time, or rule limits across **4 concrete subproblems**.
+The binding limits here are Information Limit (`information`); Waiting or Movement Limit (`waiting_or_movement`); Feedback or Delay Limit (`feedback_or_delay`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -33,12 +33,12 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Slab (First Principles):** Course anchors (`stanford-cs336-lm-from-scratch-concepts-research`, `stanford-cs149-parallel-computing-concepts-research`, `mit-65840-distributed-systems-concepts-research`, `cmu-mlip-ai-engineering-concepts-research`) supplying formal bounds and Zero-GPU checks.
-- **Mid Cutaway (Mechanisms):** 4 parallel tracks showing the exact mechanism and answer-changing condition for each subtopic.
-- **Barrier Wall (Fundamental Limits):** Cross-section walls labeled `information` (1), `waiting_or_movement` (2), `feedback_or_delay` (1) showing where naive scaling stalls.
-- **Top Callout (Falsification & Gate):** Disproof tests per track plus `claims_allowed: false` human Meaning Review checkpoint.
+- **Base Layer (First Principles):** Course anchors (`stanford-cs336-lm-from-scratch-concepts-research`, `stanford-cs149-parallel-computing-concepts-research`, `mit-65840-distributed-systems-concepts-research`, `cmu-mlip-ai-engineering-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Middle Layer (Mechanisms):** 4 direct system tracks showing the exact change and failure condition for each subtopic.
+- **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `waiting_or_movement` (2), `feedback_or_delay` (1) showing where simple scaling stops working.
+- **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame Distributed Consensus, Parallel Silicon & Production AI Assurance in plain language before diving into mechanisms. Point to the 2.5D Isometric Cutaway spec: start at the course foundation slab, trace each subtopic mechanism up to the binding limit wall, and highlight the disproof test at the top. -->
+<!-- Speaker Notes: Frame Distributed Consensus, Parallel Silicon & Production AI Assurance in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -47,8 +47,9 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 
 - **Why It Is a Problem:** Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster?
 - **Why It Is Hard:** If a block grows too large to fit on the fast desk, numbers spill back to the slow shelf and the speedup vanishes.
+- **What Actually Changes:** Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to HBM.
 - **Why the Mechanism Works:** Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.
-- **Fundamental Limit (`waiting_or_movement`):** GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused kernels starved waiting on data movement.
+- **Fundamental Limit (`waiting_or_movement` — Waiting or Movement Limit):** GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused kernels starved waiting on data movement.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.
   - *Industrial Lab:* AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate HBM round-trips.
@@ -57,7 +58,7 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 - **Disproof Test:** If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.
 - **SHA-256 Source Pin:** `d1dae4cc4f0a1a77a310b8c1bd6711b400a49365427e2768ad252658fbe6a290` (`stanford-cs336-lm-from-scratch-concepts-research` -> `analysis/why-ladder/flash-attention-tiling.json`)
 
-<!-- Speaker Notes: Everyday picture for IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline: Bringing a full tray of ingredients to the cutting board and finishing all prep in one stop instead of walking back to the pantry after slicing every single carrot. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: d1dae4cc4f0a1a77... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline: Modern chips do math far faster than they carry numbers from the main shelf to the desk. Running steps separately or saving giant tables forces endless shelf trips while the math units wait. Combining steps and working on small desk-sized blocks cuts shelf trips dramatically for the exact same math. Highlight the Waiting or Movement Limit (waiting_or_movement) and the exact disproof test before moving to the next slide. Provenance pin: d1dae4cc4f0a1a77... (claims_allowed: false). -->
 
 ---
 
@@ -66,8 +67,9 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 
 - **Why It Is a Problem:** Why does scaling a job from 8 chips to 1,000 chips often hit a frustrating ceiling?
 - **Why It Is Hard:** If you grow the total job size along with the cluster while keeping serial setup tiny, useful throughput scales much further.
+- **What Actually Changes:** Distributed training partitions optimizer states across GPUs (FSDP/ZeRO), overlaps communication with compute, and structures multi-dimensional decompositions to minimize boundary-to-interior traffic.
 - **Why the Mechanism Works:** Sharding removes redundant memory copies per GPU while overlapping collectives and compact partitioning keeps slow inter-node wires from stalling fast compute cores.
-- **Fundamental Limit (`waiting_or_movement`):** Any un-parallelized serial step or slow communication barrier caps cluster-wide utilization regardless of how many GPUs you add.
+- **Fundamental Limit (`waiting_or_movement` — Waiting or Movement Limit):** Any un-parallelized serial step or slow communication barrier caps cluster-wide utilization regardless of how many GPUs you add.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl's serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.
   - *Industrial Lab:* Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.
@@ -76,7 +78,7 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 - **Disproof Test:** If inter-node bandwidth drops below the layer's communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.
 - **SHA-256 Source Pin:** `a0ef5e5f89b62b99efd8c82937057e2e17ba85d5639355729a5501f5bfec4d17` (`stanford-cs149-parallel-computing-concepts-research` -> `analysis/why-ladder/amdahls-law-serial-bottleneck.json`)
 
-<!-- Speaker Notes: Everyday picture for Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality: Opening 100 airport check-in desks while still funneling every passenger through one single metal detector—or fencing square pastures instead of long skinny strips. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: a0ef5e5f89b62b99... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality: Even a tiny ten-percent single-file step puts a hard cap of ten times speedup on a thousand chips. Meanwhile, copying giant states onto every chip overflows memory, and poorly shaped splits force huge edge chatter across slow wires. Sharding slices, shrinking shared edges, and removing single-file waits keep large clusters moving. Highlight the Waiting or Movement Limit (waiting_or_movement) and the exact disproof test before moving to the next slide. Provenance pin: a0ef5e5f89b62b99... (claims_allowed: false). -->
 
 ---
 
@@ -85,8 +87,9 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 
 - **Why It Is a Problem:** Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain?
 - **Why It Is Hard:** If a server forgets its stamp table across a reboot—or if more than half the servers crash—safety or availability breaks until state is recovered.
+- **What Actually Changes:** Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-quorum replicated logs (Raft).
 - **Why the Mechanism Works:** Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.
-- **Fundamental Limit (`information`):** Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.
+- **Fundamental Limit (`information` — Information Limit):** Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.
   - *Industrial Lab:* Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.
@@ -95,7 +98,7 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 - **Disproof Test:** If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.
 - **SHA-256 Source Pin:** `311e8eda33b8d503a6f8b1353175e097ce853729184398e6a421452d1544ff1b` (`mit-65840-distributed-systems-concepts-research` -> `analysis/why-ladder/raft-majority-quorum-split-brain.json`)
 
-<!-- Speaker Notes: Everyday picture for Quorum Consensus, Idempotency Keys & Linearizable Agent State: Writing a unique check number on every bank check so mailing a photocopy twice never pays twice, and needing 3 of 5 board votes so two split rooms cannot pass rival rules. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: 311e8eda33b8d503... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Quorum Consensus, Idempotency Keys & Linearizable Agent State: When a reply drops over a network, the caller cannot tell whether the job ran or never arrived. Stamping every request with a unique ID lets the server hand back the saved answer on any retry instead of running twice. Requiring more than half of servers to agree guarantees rival halves never split the record, keeping state safe. Highlight the Information Limit (information) and the exact disproof test before moving to the next slide. Provenance pin: 311e8eda33b8d503... (claims_allowed: false). -->
 
 ---
 
@@ -104,8 +107,9 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 
 - **Why It Is a Problem:** Why do models that score 95% in offline testing fail silently in live production without crashing once?
 - **Why It Is Hard:** In a static offline batch job with one shared script and external ground-truth labels on every item, skew and closed-loop blindness do not arise.
+- **What Actually Changes:** Production AI engineering enforces shared training/serving transforms, sliced subgroup release gates, deterministic output guardrails, and bounded randomized exploration holdouts.
 - **Why the Mechanism Works:** Shared transforms eliminate silent unit/null skew, sliced evals expose minority-group failures hidden by global averages, and 5% exploration breaks closed-loop blindness.
-- **Fundamental Limit (`feedback_or_delay`):** Probabilistic models never throw a syntax error when fed skewed units or drifted traffic; they emit confident wrong answers until system assurance catches them.
+- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** Probabilistic models never throw a syntax error when fed skewed units or drifted traffic; they emit confident wrong answers until system assurance catches them.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.
   - *Industrial Lab:* AI-engineering and eval-ops teams pair unified feature pipelines with sliced canary gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback).
@@ -114,15 +118,15 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
 - **Disproof Test:** Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees.
 - **SHA-256 Source Pin:** `a5030de55604d54dbd5846c6649f75e26578ad81d2ef87a35bd31b6646217de5` (`cmu-mlip-ai-engineering-concepts-research` -> `analysis/why-ladder/training-serving-skew.json`)
 
-<!-- Speaker Notes: Everyday picture for Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops: Checking that the cockpit altimeter and simulator altimeter both use feet, inspecting every bridge cable instead of average bolts, and keeping a small test window open to spot shifting currents. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: a5030de55604d54d... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops: Separate offline and live data paths introduce silent unit mismatches that never trigger a crash. Global averages hide failing rare slices, and retraining only on past approvals creates a blind loop. Sharing one transform path, checking every critical slice, keeping a small exploration window, and wrapping outputs in hard guards keep live systems dependable. Highlight the Feedback or Delay Limit (feedback_or_delay) and the exact disproof test before moving to the next slide. Provenance pin: a5030de55604d54d... (claims_allowed: false). -->
 
 ---
 
 # What This Deck Does Not Show
 
-- **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `distributed_consensus_parallel_silicon_and_production_ai` remain in `draft_awaiting_meaning_review` status until a human reviewer completes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is deterministically rendered from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
-- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated `answer_changing_condition`; run each slide's disproof test on local data first.
+- **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `distributed_consensus_parallel_silicon_and_production_ai` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
+- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `stanford-cs336-lm-from-scratch-concepts-research` -> `analysis/why-ladder/flash-attention-tiling.json` (`d1dae4cc4f0a1a77...`)
   - `stanford-cs149-parallel-computing-concepts-research` -> `analysis/why-ladder/amdahls-law-serial-bottleneck.json` (`a0ef5e5f89b62b99...`)
@@ -130,4 +134,4 @@ The binding walls here are Information Limit (`information`); Waiting or Movemen
   - `cmu-mlip-ai-engineering-concepts-research` -> `analysis/why-ladder/training-serving-skew.json` (`a5030de55604d54d...`)
 - **Companion Whitepaper:** `docs/whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md`
 
-<!-- Speaker Notes: Close the Distributed Consensus, Parallel Silicon & Production AI Assurance deck by making the evidence boundaries explicit. None of these slides are human-approved production claims yet (claims_allowed: false). Direct listeners to the listed course anchors and companion whitepaper for primary inspection. -->
+<!-- Speaker Notes: Close the Distributed Consensus, Parallel Silicon & Production AI Assurance deck by stating its evidence boundaries clearly. None of these slides are human-approved production claims yet (claims_allowed: false). Point listeners to the listed course anchors and companion whitepaper for primary inspection. -->

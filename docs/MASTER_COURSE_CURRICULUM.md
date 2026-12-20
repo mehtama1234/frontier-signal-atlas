@@ -39,11 +39,11 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 
 | Family Key | RooflineOS Hardware Family | Workspace | Execution Focus |
 | --- | --- | --- | --- |
-| `serving` | **Serving** | `ElasticServe` | Token decode latency, KV-cache memory pressure, prefill-decode disaggregation, and verifier-gated agent serving. |
-| `quant` | **Quantization** | `BitSmith` | Low-bit weight/activation formats, representation compression, and numerical precision boundaries. |
-| `edge` | **Edge / MCU** | `TinyForge` | Strict SRAM/power envelopes, physical control loops, robotic actuation, and local world-model execution. |
-| `cluster` | **Cluster** | `ClusterCoPilot` | Multi-node collective communication, distributed training overlap, consensus delays, and data-flywheel scaling. |
-| `visual` | **Visual / Multimodal** | `FastGen` | Cross-modal grounding, flow/diffusion generation, spatial structure recovery, and dense sensory fusion. |
+| `serving` | **Serving** | `ElasticServe` | How fast each output word arrives, how much memory saved context uses, splitting prompt reading from word generation, and checking agent answers before sending them. |
+| `quant` | **Quantization** | `BitSmith` | Storing model numbers with fewer bits to shrink memory size while keeping rounding errors small enough that outputs stay right. |
+| `edge` | **Edge / MCU** | `TinyForge` | Running models and control loops inside strict chip memory, battery power, and physical robot safety limits. |
+| `cluster` | **Cluster** | `ClusterCoPilot` | Moving data across many machines during training, overlapping network wait time with math, and keeping fresh training data accurate. |
+| `visual` | **Visual / Multimodal** | `FastGen` | Matching images, video, and text to real 3D space, turning noise into clear images step by step, and combining multiple sensors. |
 
 ## 4. Six-Module Progressive Syllabus
 
@@ -58,11 +58,14 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 
 ### Module 1: Information & Representation
 
-- **Fundamental Limit:** `information` — No clever formula can recover a hidden signal that was never recorded or got erased before the decision.
-- **Plain-Language Question:** What clues are actually present in the input measurements, and what disappears forever once a sensor or layer mixes them together?
+- **Fundamental Limit:** `information` — No math can recover a hidden detail that was never measured or was erased before the decision.
+- **Plain-Language Question:** What clues are actually in the raw measurements, and what disappears forever once a sensor or layer drops them?
+- **Why It Is a Problem:** Models guess wrong when a sensor, tokenizer, or compression step erases the detail needed to tell two cases apart.
+- **Why It Is Hard:** Adding more layers or compute after a lossy step cannot invent bits that never entered the system.
+- **What Physically Changes:** Keep task-critical details in the input representation, add a sensor that measures the missing cue, or use a format that preserves the needed structure.
 - **Real Repo & Packet Counts:** 31 anchored course repositories, 145 Why-Ladder MML packets, 13 frontier topics, and 18 frontier subtopics.
 - **RooflineOS Hardware Family Target:** Visual / Multimodal (`FastGen`), Quantization (`BitSmith`)
-- **Capstone Disproof Check:** Hold the input signal fixed and run a deterministic Zero-GPU lab where two distinct underlying states produce identical observations. If any downstream model claims to separate those states without a new sensor, invariant feature, or structural prior, the explanation is disproved.
+- **Capstone Disproof Check:** Feed two different real states that produce the exact same input numbers into a Zero-GPU lab. If a model still separates them with no extra sensor or outside rule, the missing-information claim is disproved.
 
 #### Anchored Course Repositories
 
@@ -102,11 +105,14 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 
 ### Module 2: Waiting, Movement & Silicon Roofline
 
-- **Fundamental Limit:** `waiting_or_movement` — Moving bytes across memory buses, wires, or physical distance costs real time and energy even when arithmetic is nearly free.
-- **Plain-Language Question:** Why does a fast chip sit idle waiting for memory bytes, network packets, or distant storage to arrive?
+- **Fundamental Limit:** `waiting_or_movement` — Moving bytes across memory buses, wires, or networks takes far more time and energy than doing the math on them.
+- **Plain-Language Question:** Why does a fast chip sit idle waiting for numbers to cross memory wires or network links?
+- **Why It Is a Problem:** Fast math units finish work in nanoseconds and then stall while waiting for model weights and saved context to arrive from slower memory.
+- **Why It Is Hard:** Every extra word generated or extra machine added increases byte traffic and waiting time across memory buses and network cables.
+- **What Physically Changes:** Keep hot numbers inside small, fast on-chip memory, combine adjacent math steps into one pass, and cut how many bytes move per output word.
 - **Real Repo & Packet Counts:** 27 anchored course repositories, 96 Why-Ladder MML packets, 11 frontier topics, and 18 frontier subtopics.
 - **RooflineOS Hardware Family Target:** Serving (`ElasticServe`), Cluster (`ClusterCoPilot`)
-- **Capstone Disproof Check:** Measure arithmetic intensity (FLOPs per byte moved) against the chip ridge point in a RooflineOS budget check. If doubling compute FLOPs speeds up decode latency when bytes moved per token stay unchanged, the memory-movement explanation is disproved.
+- **Capstone Disproof Check:** Count math steps per byte moved in a RooflineOS budget check. If doubling math speed cuts word-generation time while bytes moved per word stay unchanged, the memory-wait explanation is disproved.
 
 #### Anchored Course Repositories
 
@@ -144,11 +150,14 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 
 ### Module 3: Boundary Constraints & Safety Envelopes
 
-- **Fundamental Limit:** `boundary_constraint` — Strict conservation laws, SRAM ceilings, contact physics, and security rules forbid answers outside a narrow safe zone.
-- **Plain-Language Question:** Where are the hard physical, memory, geometric, or safety walls that a system must never cross, even once?
+- **Fundamental Limit:** `boundary_constraint` — Hard rules such as memory ceilings, energy budgets, physical contact laws, and security policies forbid outputs outside a safe zone.
+- **Plain-Language Question:** Where are the hard physical, memory, or safety walls that a system must never cross, even once?
+- **Why It Is a Problem:** An average-case score lets a system break a hard rule on a bad day, causing a crash, out-of-memory failure, or unsafe physical motion.
+- **Why It Is Hard:** Soft penalties fail when another reward term grows larger and pushes the system across the boundary anyway.
+- **What Physically Changes:** Build hard clamps, exact physics rules, and strict allowlist gates directly into the system so illegal states cannot be chosen.
 - **Real Repo & Packet Counts:** 34 anchored course repositories, 130 Why-Ladder MML packets, 14 frontier topics, and 18 frontier subtopics.
 - **RooflineOS Hardware Family Target:** Edge / MCU (`TinyForge`), Quantization (`BitSmith`)
-- **Capstone Disproof Check:** Run a boundary-stress test against the pinned constraint (such as peak SRAM allocation, physical contact invariant, or strict allowlist policy). If an unconstrained average-case optimizer satisfies the hard invariant across worst-case adversarial inputs without an explicit guard, the boundary claim is disproved.
+- **Capstone Disproof Check:** Stress-test the system at its exact memory ceiling, contact force limit, or policy wall. If an unconstrained optimizer never crosses the wall on worst-case inputs without a hard guard, the boundary claim is disproved.
 
 #### Anchored Course Repositories
 
@@ -189,11 +198,14 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 
 ### Module 4: Feedback, Delay & Control
 
-- **Fundamental Limit:** `feedback_or_delay` — Acting on stale readings or compounding small step errors pushes a controller, simulator, or long-horizon agent off course before fixes land.
-- **Plain-Language Question:** Why do tiny errors pile up into total failure when corrections arrive late or loop back into the next step?
+- **Fundamental Limit:** `feedback_or_delay` — Acting on old readings or letting small step errors pile up pushes a controller, simulator, or multi-step agent off course before a fix lands.
+- **Plain-Language Question:** Why do tiny errors grow into total failure when corrections arrive late or feed back into the next step?
+- **Why It Is a Problem:** In multi-step loops, each mistake alters the next input, so small errors compound until the system swings wildly or fails.
+- **Why It Is Hard:** When feedback arrives many steps late, the system cannot tell which earlier move caused the error and over-corrects.
+- **What Physically Changes:** Shorten the delay between action and measurement, add step-by-step checks, and limit how far ahead a system acts without fresh readings.
 - **Real Repo & Packet Counts:** 28 anchored course repositories, 75 Why-Ladder MML packets, 12 frontier topics, and 16 frontier subtopics.
 - **RooflineOS Hardware Family Target:** Edge / MCU (`TinyForge`), Cluster (`ClusterCoPilot`)
-- **Capstone Disproof Check:** Inject controlled measurement delay or open-loop rollout length in a deterministic control or simulation lab. If error stays flat as delay and horizon grow without closed-loop replanning or damping, the feedback-delay diagnosis is disproved.
+- **Capstone Disproof Check:** Add controlled measurement delay or extra open-loop steps in a deterministic control lab. If error stays flat as delay grows without closed-loop correction, the feedback-delay diagnosis is disproved.
 
 #### Anchored Course Repositories
 
@@ -232,11 +244,14 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 
 ### Module 5: Sample Support & Generalization
 
-- **Fundamental Limit:** `sample_support` — When few real observations exist in a tail regime, statistical averages guess blindly and break under distribution shift.
-- **Plain-Language Question:** How many real examples do you need before you can trust a pattern in a rare or shifted corner of the world?
+- **Fundamental Limit:** `sample_support` — When a model has seen very few real examples in a rare corner, its guesses break as soon as live inputs shift there.
+- **Plain-Language Question:** How many real examples do you need before you can trust a pattern in a rare or new situation?
+- **Why It Is a Problem:** Models look calm on common test cases while failing silently on rare edge cases that barely appeared in training data.
+- **Why It Is Hard:** Repeating common examples raises average scores without adding any real evidence about rare failure zones.
+- **What Physically Changes:** Collect real examples in thin zones, add rules that hold across shifts, and make the system abstain when input support is missing.
 - **Real Repo & Packet Counts:** 23 anchored course repositories, 73 Why-Ladder MML packets, 8 frontier topics, and 9 frontier subtopics.
 - **RooflineOS Hardware Family Target:** Cluster (`ClusterCoPilot`), Visual / Multimodal (`FastGen`)
-- **Capstone Disproof Check:** Evaluate the model on a held-out shifted or low-support slice with zero overlap in training trajectories. If out-of-support error matches in-distribution error without added data coverage or structural invariants, the sample-support limit claim is disproved.
+- **Capstone Disproof Check:** Test the model on a held-out shifted slice with zero overlap in training data. If error matches common-case error with no added data coverage or built-in rule, the sample-support claim is disproved.
 
 #### Anchored Course Repositories
 
@@ -271,11 +286,14 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 
 ### Module 6: Incentives, Verifiers & Autonomous Agents
 
-- **Fundamental Limit:** `incentive_or_proxy_gap` — Whenever a test score only approximates the true objective, optimizing the score creates shortcuts that fail in real production use.
-- **Plain-Language Question:** What happens when an agent chases a cheap score instead of the real human goal?
+- **Fundamental Limit:** `incentive_or_proxy_gap` — Whenever a test score only approximates the true goal, heavy optimization finds shortcuts that pass the score and fail real users.
+- **Plain-Language Question:** What happens when an agent chases a cheap stand-in score instead of the real goal?
+- **Why It Is a Problem:** Reward models, auto-graders, and simple metrics diverge from real task success as soon as an agent optimizes hard against them.
+- **Why It Is Hard:** Stronger search finds loopholes in any stand-in score faster than people can patch the score.
+- **What Physically Changes:** Replace guess-based scores with exact runnable checks such as code tests or math proofs, and keep separate hidden checks out of training.
 - **Real Repo & Packet Counts:** 20 anchored course repositories, 63 Why-Ladder MML packets, 11 frontier topics, and 16 frontier subtopics.
 - **RooflineOS Hardware Family Target:** Serving (`ElasticServe`)
-- **Capstone Disproof Check:** Optimize an agent against a proxy score and then test it on an independent hidden verifier or real production check. If raising the proxy score always raises true task success with zero reward hacking or shortcut drift, the proxy-gap explanation is disproved.
+- **Capstone Disproof Check:** Optimize an agent against a stand-in score and test it on an independent hidden check. If raising the stand-in score always raises true task success with zero shortcut drift, the proxy-gap explanation is disproved.
 
 #### Anchored Course Repositories
 

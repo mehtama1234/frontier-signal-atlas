@@ -6,7 +6,7 @@
 
 ## Executive Whitepaper
 
-- [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — Plain-language synthesis of all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-GPU labs, 20 topics, 95 subtopics, 6 fundamental limits, and 3-Lens Gap Diagnosis (`claims_allowed: false`).
+- [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — Direct plain-language map of all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-GPU labs, 20 topics, 95 subtopics, 6 fundamental limits, and 3-Lens Gap Diagnosis (`claims_allowed: false`).
 
 ## 20 Frontier Topic Whitepapers
 

@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
+  BANNED_ANALOGY_PHRASES,
   BANNED_CLICHES,
+  BANNED_VAGUE_WORDS,
   FUNDAMENTAL_LIMIT_ORDER,
   ROOFLINEOS_ORIGIN,
   buildConferenceRooflineHandoffUrl,
   buildConferenceSlides,
   buildTopicDeckSlides,
+  findAnalogyPhrases,
   findBannedCliches,
+  findVagueWords,
   formatLimitLabel,
   projectConferencePageData,
   renderKeynoteMarkdown,
@@ -239,10 +243,12 @@ describe("conferenceHelpers", () => {
         ...(slide.whyLadder ? Object.values(slide.whyLadder) : []),
       ].join(" ");
       expect(findBannedCliches(combined)).toEqual([]);
+      expect(findVagueWords(combined)).toEqual([]);
+      expect(findAnalogyPhrases(combined)).toEqual([]);
     }
   });
 
-  it("renders keynote markdown with all 10 slides, claims_allowed: false, and zero banned clichés", () => {
+  it("renders keynote markdown with all 10 slides, claims_allowed: false, and zero banned clichés, analogies, or vague words", () => {
     const { constellation, landscape, visionMap } = makeFixtureInputs();
     const data = projectConferencePageData(constellation, landscape, visionMap);
     const slides = buildConferenceSlides(data);
@@ -257,9 +263,11 @@ describe("conferenceHelpers", () => {
     expect(md).toContain("Speaker Notes:");
     expect(md).toContain("What This Deck Does Not Show");
     expect(findBannedCliches(md)).toEqual([]);
+    expect(findVagueWords(md)).toEqual([]);
+    expect(findAnalogyPhrases(md)).toEqual([]);
   });
 
-  it("renders topic whitepaper markdown with 5-Whys, 3-Lens, SHA-256 pin, and zero banned clichés", () => {
+  it("renders topic whitepaper markdown with 5-Whys, 3-Lens, SHA-256 pin, and zero banned clichés, analogies, or vague words", () => {
     const { constellation, landscape, visionMap } = makeFixtureInputs();
     const data = projectConferencePageData(constellation, landscape, visionMap);
     const topic = data.topics[0];
@@ -273,13 +281,23 @@ describe("conferenceHelpers", () => {
     expect(md).toContain(topic.disproofTest);
     expect(md).toContain(topic.threeLenses.gap_diagnosis);
     expect(findBannedCliches(md)).toEqual([]);
+    expect(findVagueWords(md)).toEqual([]);
+    expect(findAnalogyPhrases(md)).toEqual([]);
   });
 
-  it("detects banned marketing clichés and formats all 6 limit labels", () => {
+  it("detects banned marketing clichés, vague words, and analogy phrases, and formats all 6 limit labels", () => {
     for (const cliche of BANNED_CLICHES) {
       expect(findBannedCliches(`This ${cliche.toUpperCase()} approach works.`)).toContain(cliche);
     }
+    for (const vague of BANNED_VAGUE_WORDS) {
+      expect(findVagueWords(`This system is ${vague} than before.`)).toContain(vague);
+    }
+    for (const analogy of BANNED_ANALOGY_PHRASES) {
+      expect(findAnalogyPhrases(`Think about ${analogy} running fast.`)).toContain(analogy);
+    }
     expect(findBannedCliches("Moving bytes across slow memory buses stalls arithmetic units.")).toEqual([]);
+    expect(findVagueWords("Moving bytes across slow memory buses stalls arithmetic units.")).toEqual([]);
+    expect(findAnalogyPhrases("Moving bytes across slow memory buses stalls arithmetic units.")).toEqual([]);
     for (const limit of FUNDAMENTAL_LIMIT_ORDER) {
       expect(formatLimitLabel(limit)).not.toBe(limit);
     }
@@ -332,6 +350,8 @@ describe("conferenceHelpers", () => {
           ...(slide.threeLenses ? Object.values(slide.threeLenses) : []),
         ].join(" ");
         expect(findBannedCliches(combined)).toEqual([]);
+        expect(findVagueWords(combined)).toEqual([]);
+        expect(findAnalogyPhrases(combined)).toEqual([]);
       }
 
       const md = renderKeynoteMarkdown(data, slides, `${topic.title} — Frontier Topic Conference Deck`);
@@ -339,6 +359,8 @@ describe("conferenceHelpers", () => {
       expect(md).toContain("Three-Lens Triangulation");
       expect(md).toContain("claims_allowed: false");
       expect(findBannedCliches(md)).toEqual([]);
+      expect(findVagueWords(md)).toEqual([]);
+      expect(findAnalogyPhrases(md)).toEqual([]);
     }
   });
 

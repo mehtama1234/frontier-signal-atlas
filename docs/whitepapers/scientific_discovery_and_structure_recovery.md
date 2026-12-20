@@ -5,8 +5,8 @@
 
 ## 1. Plain-Language Big Picture
 
-This whitepaper breaks down **Scientific Discovery & Structure Recovery** across **3 pinned frontier subtopics**.
-Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+This whitepaper explains **Scientific Discovery & Structure Recovery** across **3 pinned frontier subtopics** using direct, everyday language.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
 Across this topic, the binding limits are: `information` (2), `boundary_constraint` (1).
 Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
@@ -28,14 +28,11 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** How can you pull a short, readable physical rule out of raw measurements instead of a black box you cannot inspect?
-2. **Plain-Language Answer:** First measure how fast each quantity changes over time. Then write a fixed menu of simple building blocks and charge a fee for every block you keep. Because real rules are short, charging for each block strips away noise and leaves the true rule behind.
-3. **Why It Is Hard (Answer-Changing Condition):** If the true block is missing from your menu, you can never find it. If measurements are too noisy or too slow to judge how fast things change, fake blocks sneak into the rule.
-4. **What Changed (Solution Approach):** Replace dense black-box next-step predictors with sparse regression over a curated menu of candidate basis terms, charging a penalty for every nonzero term kept in the rate-of-change equation.
-5. **Why the Mechanism Works:** Penalizing extra candidate terms prevents the fit from absorbing measurement noise into spurious coefficients, leaving only the small set of active terms that actually drive each state's rate of change.
-6. **Why That Matters & Fundamental Limit (`information`):** It confronts an information limit: raw trajectories carry finite signal-to-noise information, so estimating rates of change from noisy or slow samples—or omitting the true basis function from the menu—destroys identifiability of the underlying law.
-7. **Simple Everyday Picture:** Imagine listening to a kitchen recipe only by tasting samples over time: instead of writing a ten-page essay about every crumb, you keep a spice rack of candidate ingredients and charge yourself a fee for each spice until only the three real ingredients remain.
-8. **Disproof Test:** If adding realistic sensor noise or omitting a required nonlinear term from the candidate library causes sparse regression to drop true terms or select fake ones—even when training error stays small—then sparse library recovery fails without cleaner rates or a better library.
+1. **Why This Is a Real Problem:** How can you pull a short, readable physical rule out of raw measurements instead of a black box you cannot inspect? First measure how fast each quantity changes over time. Then write a fixed menu of simple building blocks and charge a fee for every block you keep. Because real rules are short, charging for each block strips away noise and leaves the true rule behind.
+2. **Why It Is Hard:** If the true block is missing from your menu, you can never find it. If measurements are too noisy or too slow to judge how fast things change, fake blocks sneak into the rule.
+3. **What Actually Changes & Step-by-Step Mechanism:** Replace dense black-box next-step predictors with sparse regression over a curated menu of candidate basis terms, charging a penalty for every nonzero term kept in the rate-of-change equation. Penalizing extra candidate terms prevents the fit from absorbing measurement noise into spurious coefficients, leaving only the small set of active terms that actually drive each state's rate of change.
+4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. It confronts an information limit: raw trajectories carry finite signal-to-noise information, so estimating rates of change from noisy or slow samples—or omitting the true basis function from the menu—destroys identifiability of the underlying law.
+5. **What Test Proves It Wrong (Disproof Test):** If adding realistic sensor noise or omitting a required nonlinear term from the candidate library causes sparse regression to drop true terms or select fake ones—even when training error stays small—then sparse library recovery fails without cleaner rates or a better library.
 
 #### 3-Lens Triangulation
 
@@ -52,14 +49,11 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** How can you tell whether the ground or space you live in is curved without ever stepping outside to look at it?
-2. **Plain-Language Answer:** Send two walkers side by side and have both move straight ahead without turning. On flat ground, the gap between them stays fixed forever. On a curved surface, that gap drifts closer or wider on its own, letting you measure the curve from inside.
-3. **Why It Is Hard (Answer-Changing Condition):** If you only check a tiny patch or a uniform pull that moves everything alike, the gap shows no drift and the space looks flat. You need enough distance or travel time for the drift to show.
-4. **What Changed (Solution Approach):** Measure curvature through the relative convergence or divergence of two neighboring straightest paths rather than inspecting a single trajectory or relying on an outside coordinate grid.
-5. **Why the Mechanism Works:** A uniform field or accelerated coordinate frame shifts every nearby object together and disappears in free fall, whereas the changing gap between two separated free-fall paths isolates genuine intrinsic curvature that cannot be transformed away.
-6. **Why That Matters & Fundamental Limit (`information`):** It reflects an information limit: at a single point or across a tiny patch, local flatness hides curvature completely, so extracting curvature information requires a nonzero spatial baseline or long enough travel for relative drift to accumulate.
-7. **Simple Everyday Picture:** Two hikers start side by side on the equator and walk straight north without ever turning: on a round globe their gap shrinks from 100 kilometers to zero at the pole, revealing the Earth's curve from the ground alone.
-8. **Disproof Test:** If two neighboring straightest paths on a curved sphere keep a constant separation regardless of latitude—or if a uniform field produces nonzero relative convergence between side-by-side falling objects—then the geodesic-deviation measure of curvature is falsified.
+1. **Why This Is a Real Problem:** How can you tell whether the ground or space you live in is curved without ever stepping outside to look at it? Send two walkers side by side and have both move straight ahead without turning. On flat ground, the gap between them stays fixed forever. On a curved surface, that gap drifts closer or wider on its own, letting you measure the curve from inside.
+2. **Why It Is Hard:** If you only check a tiny patch or a uniform pull that moves everything alike, the gap shows no drift and the space looks flat. You need enough distance or travel time for the drift to show.
+3. **What Actually Changes & Step-by-Step Mechanism:** Measure curvature through the relative convergence or divergence of two neighboring straightest paths rather than inspecting a single trajectory or relying on an outside coordinate grid. A uniform field or accelerated coordinate frame shifts every nearby object together and disappears in free fall, whereas the changing gap between two separated free-fall paths isolates genuine intrinsic curvature that cannot be transformed away.
+4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. It reflects an information limit: at a single point or across a tiny patch, local flatness hides curvature completely, so extracting curvature information requires a nonzero spatial baseline or long enough travel for relative drift to accumulate.
+5. **What Test Proves It Wrong (Disproof Test):** If two neighboring straightest paths on a curved sphere keep a constant separation regardless of latitude—or if a uniform field produces nonzero relative convergence between side-by-side falling objects—then the geodesic-deviation measure of curvature is falsified.
 
 #### 3-Lens Triangulation
 
@@ -76,14 +70,11 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why can you move a swirl around on a round globe, yet never comb the whole globe smooth with no calm spots?
-2. **Plain-Language Answer:** Walk a tiny circle around each calm spot and count how many times the arrows spin around. When you add every swirl count across a closed shape, the total is locked by the shape itself. A globe locks that count to two, so a zero-free pattern cannot exist.
-3. **Why It Is Hard (Answer-Changing Condition):** Change the shape to a donut and the locked count drops to zero, so a smooth pattern with no calm spots becomes possible. Also, the locked count never tells you where on the globe a calm spot sits.
-4. **What Changed (Solution Approach):** Replace brute-force searching for a defect-free global flow with integer index bookkeeping around isolated zeros, summing their signed winding numbers against the surface's Euler characteristic.
-5. **Why the Mechanism Works:** Because every smooth deformation preserves the total signed spin sum, checking whether the surface's Euler characteristic is nonzero immediately proves whether a zero-free field is forbidden without testing any specific formula.
-6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** It enforces a boundary_constraint limit: the closed global shape locks the sum of all local stagnation indices to a fixed integer (2 on a sphere, 0 on a torus), so no local tweaking can erase the last defect when the invariant is nonzero.
-7. **Simple Everyday Picture:** Try combing all the hair on a round tennis ball flat with no cowlicks or swirls: you can push a swirl to the other side, but the round ball always forces at least one calm or swirling spot to remain.
-8. **Disproof Test:** If a smooth tangent arrow field on a closed sphere has zero stagnation points everywhere—or if the signed winding counts around all isolated zeros sum to any integer other than 2—then the Poincare-Hopf invariant bookkeeping law is refuted.
+1. **Why This Is a Real Problem:** Why can you move a swirl around on a round globe, yet never comb the whole globe smooth with no calm spots? Walk a tiny circle around each calm spot and count how many times the arrows spin around. When you add every swirl count across a closed shape, the total is locked by the shape itself. A globe locks that count to two, so a zero-free pattern cannot exist.
+2. **Why It Is Hard:** Change the shape to a donut and the locked count drops to zero, so a smooth pattern with no calm spots becomes possible. Also, the locked count never tells you where on the globe a calm spot sits.
+3. **What Actually Changes & Step-by-Step Mechanism:** Replace brute-force searching for a defect-free global flow with integer index bookkeeping around isolated zeros, summing their signed winding numbers against the surface's Euler characteristic. Because every smooth deformation preserves the total signed spin sum, checking whether the surface's Euler characteristic is nonzero immediately proves whether a zero-free field is forbidden without testing any specific formula.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It enforces a boundary_constraint limit: the closed global shape locks the sum of all local stagnation indices to a fixed integer (2 on a sphere, 0 on a torus), so no local tweaking can erase the last defect when the invariant is nonzero.
+5. **What Test Proves It Wrong (Disproof Test):** If a smooth tangent arrow field on a closed sphere has zero stagnation points everywhere—or if the signed winding counts around all isolated zeros sum to any integer other than 2—then the Poincare-Hopf invariant bookkeeping law is refuted.
 
 #### 3-Lens Triangulation
 
@@ -102,9 +93,9 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
 
 ---
 

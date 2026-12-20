@@ -5,8 +5,8 @@
 
 ## 1. Plain-Language Big Picture
 
-This whitepaper breaks down **Efficient AI Systems, Compression & Hardware Co-Design** across **10 pinned frontier subtopics**.
-Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+This whitepaper explains **Efficient AI Systems, Compression & Hardware Co-Design** across **10 pinned frontier subtopics** using direct, everyday language.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
 Across this topic, the binding limits are: `information` (2), `boundary_constraint` (2), `waiting_or_movement` (4), `feedback_or_delay` (1), `incentive_or_proxy_gap` (1).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
@@ -35,14 +35,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why does plain 4-bit rounding ruin big language models, and how does shifting scale between inputs and weights save them?
-2. **Plain-Language Answer:** Large models have a few huge input spikes that stretch the rounding scale and crush quiet numbers to zero. Because each input multiplies a matching weight, you can shift part of the spike onto the weight and keep the product exact. That balance lets small whole numbers hold the meaning.
-3. **Why It Is Hard (Answer-Changing Condition):** If every channel in a layer stays flat with no large spikes, plain uniform rounding works without any scale shift.
-4. **What Changed (Solution Approach):** Shifting from naive uniform rounding to mathematically equivalent per-channel scale migration (SmoothQuant), activation-guided salient weight protection (AWQ), and low-rank outlier absorption (SVDQuant).
-5. **Why the Mechanism Works:** Dividing outlier input channels by a scale factor while multiplying matching weights preserves the exact dot product while shrinking activation dynamic range so 4-bit and 8-bit buckets retain signal resolution.
-6. **Why That Matters & Fundamental Limit (`information`):** Low-bit integer formats have very few discrete levels; letting 1% of outlier channels dictate the shared scale crushes the information carried by the remaining 99% of channels.
-7. **Simple Everyday Picture:** Picture splitting a heavy trunk between two hikers crossing a narrow bridge: moving part of the load from the overloaded hiker onto the light hiker keeps total weight identical while letting both cross cleanly.
-8. **Disproof Test:** If uniform per-tensor INT4 quantization matches SmoothQuant or AWQ perplexity on a 7B+ LLM with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.
+1. **Why This Is a Real Problem:** Why does plain 4-bit rounding ruin big language models, and how does shifting scale between inputs and weights save them? Large models have a few huge input spikes that stretch the rounding scale and crush quiet numbers to zero. Because each input multiplies a matching weight, you can shift part of the spike onto the weight and keep the product exact. That balance lets small whole numbers hold the meaning.
+2. **Why It Is Hard:** If every channel in a layer stays flat with no large spikes, plain uniform rounding works without any scale shift.
+3. **What Actually Changes & Step-by-Step Mechanism:** Shifting from naive uniform rounding to mathematically equivalent per-channel scale migration (SmoothQuant), activation-guided salient weight protection (AWQ), and low-rank outlier absorption (SVDQuant). Dividing outlier input channels by a scale factor while multiplying matching weights preserves the exact dot product while shrinking activation dynamic range so 4-bit and 8-bit buckets retain signal resolution.
+4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Low-bit integer formats have very few discrete levels; letting 1% of outlier channels dictate the shared scale crushes the information carried by the remaining 99% of channels.
+5. **What Test Proves It Wrong (Disproof Test):** If uniform per-tensor INT4 quantization matches SmoothQuant or AWQ perplexity on a 7B+ LLM with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.
 
 #### 3-Lens Triangulation
 
@@ -59,14 +56,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** How can serving systems handle book-length chats for many users without running out of GPU memory room?
-2. **Plain-Language Answer:** Reserving one giant empty strip per chat wastes most of the chip memory room. Breaking stored notes into small blocks lets you fill gaps and share common starts across users. In long texts, most heads only need the opening cover and recent lines, so they can skip old pages.
-3. **Why It Is Hard (Answer-Changing Condition):** If every chat is short, fixed-length, and demands all heads to cross-reference every token, static buffers work without paging or skipping.
-4. **What Changed (Solution Approach):** Replacing contiguous max-length KV buffers and dense all-head attention with non-contiguous paged KV blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe).
-5. **Why the Mechanism Works:** Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink tokens plus a recent window cuts KV bytes fetched per generated token.
-6. **Why That Matters & Fundamental Limit (`waiting_or_movement`):** Autoregressive decoding must haul the entire live KV cache from HBM for every single generated token, so memory capacity and bandwidth strictly cap concurrent users and speed.
-7. **Simple Everyday Picture:** Picture a research team reading a 1,000-page binder: two archivists keep the full binder indexed in neat loose-leaf folders, while everyone else only holds the cover page and the last two pages.
-8. **Disproof Test:** If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full KV history, then attention roles are not separable across heads.
+1. **Why This Is a Real Problem:** How can serving systems handle book-length chats for many users without running out of GPU memory room? Reserving one giant empty strip per chat wastes most of the chip memory room. Breaking stored notes into small blocks lets you fill gaps and share common starts across users. In long texts, most heads only need the opening cover and recent lines, so they can skip old pages.
+2. **Why It Is Hard:** If every chat is short, fixed-length, and demands all heads to cross-reference every token, static buffers work without paging or skipping.
+3. **What Actually Changes & Step-by-Step Mechanism:** Replacing contiguous max-length KV buffers and dense all-head attention with non-contiguous paged KV blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe). Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink tokens plus a recent window cuts KV bytes fetched per generated token.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Autoregressive decoding must haul the entire live KV cache from HBM for every single generated token, so memory capacity and bandwidth strictly cap concurrent users and speed.
+5. **What Test Proves It Wrong (Disproof Test):** If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full KV history, then attention roles are not separable across heads.
 
 #### 3-Lens Triangulation
 
@@ -83,14 +77,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why does a tiny model that fits easily in a chip storage shelf still crash when it tries to run?
-2. **Plain-Language Answer:** A tiny chip has a larger storage shelf for weights but a tiny working desk for live sketches. Early image layers draw huge temporary sketches that overflow the desk and crash the run. Running one small patch at a time with custom compiled code shrinks the peak sketch so it can fit.
-3. **Why It Is Hard (Answer-Changing Condition):** If the chip has megabytes of spare working memory or processes tiny low-resolution inputs, standard layer-by-layer execution fits without patch slicing.
-4. **What Changed (Solution Approach):** Co-designing weight-sharing architecture search (OFA / TinyNAS), patch-based early-layer inference (MCUNetV2), and ahead-of-time model-specific codegen with in-place buffers (TinyEngine).
-5. **Why the Mechanism Works:** Slicing early high-resolution feature maps into patches cuts peak live SRAM by 4x to 8x, while ahead-of-time codegen strips generic interpreter metadata and eliminates duplicate activation buffers.
-6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** Microcontrollers and tight edge chips have fixed on-chip SRAM walls with no DRAM swap; exceeding the ceiling on even one layer crashes execution completely.
-7. **Simple Everyday Picture:** Picture painting a giant mural on a tiny desk by unrolling one small square patch at a time with custom stencils instead of spreading the whole canvas and a 200-page generic manual across the floor.
-8. **Disproof Test:** If a standard layer-by-layer interpreter executes a high-resolution vision network inside 256 KB SRAM without patch slicing or ahead-of-time buffer scheduling, then peak activation memory and interpreter overhead are not the binding boundary.
+1. **Why This Is a Real Problem:** Why does a tiny model that fits easily in a chip storage shelf still crash when it tries to run? A tiny chip has a larger storage shelf for weights but a tiny working desk for live sketches. Early image layers draw huge temporary sketches that overflow the desk and crash the run. Running one small patch at a time with custom compiled code shrinks the peak sketch so it can fit.
+2. **Why It Is Hard:** If the chip has megabytes of spare working memory or processes tiny low-resolution inputs, standard layer-by-layer execution fits without patch slicing.
+3. **What Actually Changes & Step-by-Step Mechanism:** Co-designing weight-sharing architecture search (OFA / TinyNAS), patch-based early-layer inference (MCUNetV2), and ahead-of-time model-specific codegen with in-place buffers (TinyEngine). Slicing early high-resolution feature maps into patches cuts peak live SRAM by 4x to 8x, while ahead-of-time codegen strips generic interpreter metadata and eliminates duplicate activation buffers.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Microcontrollers and tight edge chips have fixed on-chip SRAM walls with no DRAM swap; exceeding the ceiling on even one layer crashes execution completely.
+5. **What Test Proves It Wrong (Disproof Test):** If a standard layer-by-layer interpreter executes a high-resolution vision network inside 256 KB SRAM without patch slicing or ahead-of-time buffer scheduling, then peak activation memory and interpreter overhead are not the binding boundary.
 
 #### 3-Lens Triangulation
 
@@ -107,14 +98,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why do two programs running the exact same math finish at totally different speeds on the same chip?
-2. **Plain-Language Answer:** Running the exact same math crawls if the chip pauses before every tiny step and takes extra trips to a distant shed. Keeping small chunks on a fast local desk lets the chip finish a whole bundle before writing back. Cutting pauses and shed trips makes the same math fly.
-3. **Why It Is Hard (Answer-Changing Condition):** If every single math step is already huge enough to hide launch pauses and fits on the local desk, extra bundling and tiling add little speed.
-4. **What Changed (Solution Approach):** Replacing unfused eager kernel launches and HBM-materialized intermediate tables with SRAM-tiled fused kernels (FlashAttention/Triton) and replayable CUDA Graphs.
-5. **Why the Mechanism Works:** Keeping intermediate blocks in on-chip SRAM eliminates redundant off-chip memory round-trips, while CUDA Graph capture removes repeated CPU-to-GPU launch pauses between tiny ops.
-6. **Why That Matters & Fundamental Limit (`waiting_or_movement`):** Off-chip HBM bandwidth grows far slower than chip arithmetic throughput, leaving compute cores idle whenever intermediate tensors spill to main memory.
-7. **Simple Everyday Picture:** Picture a carpenter who stops after every single nail waiting for instructions and walks half-built chairs back to a distant shed between screws, versus keeping all parts on one workbench and following one printed blueprint.
-8. **Disproof Test:** If fusing elementwise ops into SRAM tiles and capturing static CUDA Graphs fails to reduce HBM bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.
+1. **Why This Is a Real Problem:** Why do two programs running the exact same math finish at totally different speeds on the same chip? Running the exact same math crawls if the chip pauses before every tiny step and takes extra trips to a distant shed. Keeping small chunks on a fast local desk lets the chip finish a whole bundle before writing back. Cutting pauses and shed trips makes the same math fly.
+2. **Why It Is Hard:** If every single math step is already huge enough to hide launch pauses and fits on the local desk, extra bundling and tiling add little speed.
+3. **What Actually Changes & Step-by-Step Mechanism:** Replacing unfused eager kernel launches and HBM-materialized intermediate tables with SRAM-tiled fused kernels (FlashAttention/Triton) and replayable CUDA Graphs. Keeping intermediate blocks in on-chip SRAM eliminates redundant off-chip memory round-trips, while CUDA Graph capture removes repeated CPU-to-GPU launch pauses between tiny ops.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Off-chip HBM bandwidth grows far slower than chip arithmetic throughput, leaving compute cores idle whenever intermediate tensors spill to main memory.
+5. **What Test Proves It Wrong (Disproof Test):** If fusing elementwise ops into SRAM tiles and capturing static CUDA Graphs fails to reduce HBM bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.
 
 #### 3-Lens Triangulation
 
@@ -131,14 +119,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why can deleting half the weights in a model fail to make it run any faster on a real chip?
-2. **Plain-Language Answer:** Deleting weights at random scatters zeros across every row. To skip those zeros, the chip must read a bulky map of where each live number hides, breaking fast row reads. Using a neat repeating pattern lets hardware skip zeros cleanly and stay fast.
-3. **Why It Is Hard (Answer-Changing Condition):** If you build custom sparse hardware that decodes compressed columns directly, or reach extreme sparsity above 90%, unstructured skipping can pay off.
-4. **What Changed (Solution Approach):** Replacing arbitrary fine-grained zeroing with hardware-aligned 2:4 N:M block sparsity or coarse channel/layer pruning paired with sparse MMA instructions.
-5. **Why the Mechanism Works:** A fixed 2-in-4 pattern packs non-zeros with tiny 2-bit index masks and streams contiguous rows into Sparse Tensor Cores without pointer chasing.
-6. **Why That Matters & Fundamental Limit (`waiting_or_movement`):** Irregularly scattered zeros break coalesced memory reads and SIMD lockstep execution, so 50% unstructured pruning often runs slower than a dense multiply.
-7. **Simple Everyday Picture:** Picture leaving half the seats empty at random on ten buses versus canceling five full buses: random empty seats still force drivers to haul all ten heavy buses down the highway.
-8. **Disproof Test:** If a standard GPU runs a 50% randomly pruned matrix faster than a 2:4 structured matrix of equal size without custom sparse hardware, then irregular indexing is not the bottleneck.
+1. **Why This Is a Real Problem:** Why can deleting half the weights in a model fail to make it run any faster on a real chip? Deleting weights at random scatters zeros across every row. To skip those zeros, the chip must read a bulky map of where each live number hides, breaking fast row reads. Using a neat repeating pattern lets hardware skip zeros cleanly and stay fast.
+2. **Why It Is Hard:** If you build custom sparse hardware that decodes compressed columns directly, or reach extreme sparsity above 90%, unstructured skipping can pay off.
+3. **What Actually Changes & Step-by-Step Mechanism:** Replacing arbitrary fine-grained zeroing with hardware-aligned 2:4 N:M block sparsity or coarse channel/layer pruning paired with sparse MMA instructions. A fixed 2-in-4 pattern packs non-zeros with tiny 2-bit index masks and streams contiguous rows into Sparse Tensor Cores without pointer chasing.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Irregularly scattered zeros break coalesced memory reads and SIMD lockstep execution, so 50% unstructured pruning often runs slower than a dense multiply.
+5. **What Test Proves It Wrong (Disproof Test):** If a standard GPU runs a 50% randomly pruned matrix faster than a 2:4 structured matrix of equal size without custom sparse hardware, then irregular indexing is not the bottleneck.
 
 #### 3-Lens Triangulation
 
@@ -155,14 +140,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** How can a model hold hundreds of billions of weights while doing the math of a much smaller model, and what slows it down?
-2. **Plain-Language Answer:** A sparse expert model routes each word to just a few small specialist blocks instead of running every weight. Active math drops sharply, but all inactive specialists still take up memory room. If too many words crowd one expert or walk across chips to reach it, the whole step must wait.
-3. **Why It Is Hard (Answer-Changing Condition):** If all experts fit inside one fast chip with balanced traffic, cross-chip walking disappears and active math stays tiny.
-4. **What Changed (Solution Approach):** Replacing dense feed-forward layers (where every token uses 100% of weights) with routed Sparse Mixture-of-Experts sharded across GPUs via Expert Parallelism and overlapped All-to-All communication (DeepEP).
-5. **Why the Mechanism Works:** Routing each token to a tiny subset of specialist experts slashes active arithmetic per token while keeping total stored knowledge huge, and dedicated All-to-All kernels overlap token dispatch with local expert math.
-6. **Why That Matters & Fundamental Limit (`waiting_or_movement`):** Even though active math shrinks, every GPU must still hold large dormant expert weights in HBM and shuffle tokens across interconnects whenever experts live on different chips.
-7. **Simple Everyday Picture:** Picture a giant clinic with sixty specialist doctors where each patient only sees two doctors: each visit is fast, unless everyone lines up at one overloaded doctor or wastes twenty minutes walking between buildings.
-8. **Disproof Test:** If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user HBM footprint flat, then expert movement and capacity walls are not binding.
+1. **Why This Is a Real Problem:** How can a model hold hundreds of billions of weights while doing the math of a much smaller model, and what slows it down? A sparse expert model routes each word to just a few small specialist blocks instead of running every weight. Active math drops sharply, but all inactive specialists still take up memory room. If too many words crowd one expert or walk across chips to reach it, the whole step must wait.
+2. **Why It Is Hard:** If all experts fit inside one fast chip with balanced traffic, cross-chip walking disappears and active math stays tiny.
+3. **What Actually Changes & Step-by-Step Mechanism:** Replacing dense feed-forward layers (where every token uses 100% of weights) with routed Sparse Mixture-of-Experts sharded across GPUs via Expert Parallelism and overlapped All-to-All communication (DeepEP). Routing each token to a tiny subset of specialist experts slashes active arithmetic per token while keeping total stored knowledge huge, and dedicated All-to-All kernels overlap token dispatch with local expert math.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Even though active math shrinks, every GPU must still hold large dormant expert weights in HBM and shuffle tokens across interconnects whenever experts live on different chips.
+5. **What Test Proves It Wrong (Disproof Test):** If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user HBM footprint flat, then expert movement and capacity walls are not binding.
 
 #### 3-Lens Triangulation
 
@@ -179,14 +161,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** How do giant training clusters split work across thousands of chips and shrink training numbers down to 8 or 4 bits without stalling or breaking math?
-2. **Plain-Language Answer:** Splitting a huge training run across chips means every chip must send updates over wires before taking the next step. Sending steady small waves shrinks empty wait bubbles, while keeping fast splits on short local wires cuts delay. Giving each tiny block of numbers its own scale keeps 8-bit and 4-bit math accurate.
-3. **Why It Is Hard (Answer-Changing Condition):** If the full model and its training state fit on one GPU, multi-chip splitting adds pure wire wait with zero gain.
-4. **What Changed (Solution Approach):** Combining 3D/4D parallelism (NVLink TP, microbatched PP, ZeRO/FSDP state sharding, Ring/Recursive-Halving All-Reduce) with selective block-scaled FP8 and experimental NVFP4 native pretraining.
-5. **Why the Mechanism Works:** Matching each split axis to interconnect speed shrinks wire stalls and pipeline bubbles, while fine-grained block scaling (128x128 in FP8, 16-element blocks in NVFP4) preserves gradient precision at 2x to 4x lower bit-width.
-6. **Why That Matters & Fundamental Limit (`feedback_or_delay`):** At thousand-GPU scale, synchronization delay across slow links and biased low-bit rounding directly waste cluster GPU-hours and force millions of extra training tokens.
-7. **Simple Everyday Picture:** Picture an assembly line across two buildings where workers at the same table pass parts every second, shipments across the street move in steady crates, and every ruler is checked so tiny rounding slips never pile up across a million parts.
-8. **Disproof Test:** If unscaled per-tensor FP4 pretraining or cross-Ethernet Tensor Parallelism matches block-scaled FP8/NVFP4 with intra-node NVLink TP in final loss and wall-clock time, then synchronization delay and block-scale bias are not binding.
+1. **Why This Is a Real Problem:** How do giant training clusters split work across thousands of chips and shrink training numbers down to 8 or 4 bits without stalling or breaking math? Splitting a huge training run across chips means every chip must send updates over wires before taking the next step. Sending steady small waves shrinks empty wait bubbles, while keeping fast splits on short local wires cuts delay. Giving each tiny block of numbers its own scale keeps 8-bit and 4-bit math accurate.
+2. **Why It Is Hard:** If the full model and its training state fit on one GPU, multi-chip splitting adds pure wire wait with zero gain.
+3. **What Actually Changes & Step-by-Step Mechanism:** Combining 3D/4D parallelism (NVLink TP, microbatched PP, ZeRO/FSDP state sharding, Ring/Recursive-Halving All-Reduce) with selective block-scaled FP8 and experimental NVFP4 native pretraining. Matching each split axis to interconnect speed shrinks wire stalls and pipeline bubbles, while fine-grained block scaling (128x128 in FP8, 16-element blocks in NVFP4) preserves gradient precision at 2x to 4x lower bit-width.
+4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. At thousand-GPU scale, synchronization delay across slow links and biased low-bit rounding directly waste cluster GPU-hours and force millions of extra training tokens.
+5. **What Test Proves It Wrong (Disproof Test):** If unscaled per-tensor FP4 pretraining or cross-Ethernet Tensor Parallelism matches block-scaled FP8/NVFP4 with intra-node NVLink TP in final loss and wall-clock time, then synchronization delay and block-scale bias are not binding.
 
 #### 3-Lens Triangulation
 
@@ -203,14 +182,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why can a serving setup with great average speed still feel laggy to users, and how do splitting work and guessing ahead fix it?
-2. **Plain-Language Answer:** Reading a long prompt uses heavy math, while writing each reply word mostly waits on memory. Mixing both on one chip makes big prompts pause every live reply line, even when average speed looks fine. Splitting those jobs and letting a small helper guess several words for one quick check keeps replies snappy.
-3. **Why It Is Hard (Answer-Changing Condition):** If many users already fill the chip math units at high batch size, guessing extra words wastes work on wrong guesses and actually slows replies down.
-4. **What Changed (Solution Approach):** Separating compute-bound prompt prefill and memory-bound token decode onto distinct GPU pools (PD disaggregation) and drafting multiple candidate tokens per memory fetch for parallel target verification (MTP / EAGLE-3 / DFlash).
-5. **Why the Mechanism Works:** Isolating prefill stops long prompts from stalling active users mid-sentence, while verifying several drafted tokens in one forward pass turns idle low-batch decode compute into lossless multi-token progress.
-6. **Why That Matters & Fundamental Limit (`incentive_or_proxy_gap`):** Production serving is judged on simultaneous time-to-first-token (TTFT) and time-per-output-token (TPOT) SLOs (goodput), which naive co-located throughput metrics completely hide.
-7. **Simple Everyday Picture:** Picture a bakery that used to bake giant wedding cakes and hand out single coffees at the same counter (stalling every coffee line), splitting into a cake kitchen and an express coffee bar where baristas prep two likely next drinks in parallel.
-8. **Disproof Test:** If a heavily batched decode server (concurrency >= 32) or a small single-replica cluster sees lower goodput or slower decode with speculation and PD splitting turned on, then the overhead of rejected drafts or KV network transfers outweighs the gain.
+1. **Why This Is a Real Problem:** Why can a serving setup with great average speed still feel laggy to users, and how do splitting work and guessing ahead fix it? Reading a long prompt uses heavy math, while writing each reply word mostly waits on memory. Mixing both on one chip makes big prompts pause every live reply line, even when average speed looks fine. Splitting those jobs and letting a small helper guess several words for one quick check keeps replies snappy.
+2. **Why It Is Hard:** If many users already fill the chip math units at high batch size, guessing extra words wastes work on wrong guesses and actually slows replies down.
+3. **What Actually Changes & Step-by-Step Mechanism:** Separating compute-bound prompt prefill and memory-bound token decode onto distinct GPU pools (PD disaggregation) and drafting multiple candidate tokens per memory fetch for parallel target verification (MTP / EAGLE-3 / DFlash). Isolating prefill stops long prompts from stalling active users mid-sentence, while verifying several drafted tokens in one forward pass turns idle low-batch decode compute into lossless multi-token progress.
+4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. Production serving is judged on simultaneous time-to-first-token (TTFT) and time-per-output-token (TPOT) SLOs (goodput), which naive co-located throughput metrics completely hide.
+5. **What Test Proves It Wrong (Disproof Test):** If a heavily batched decode server (concurrency >= 32) or a small single-replica cluster sees lower goodput or slower decode with speculation and PD splitting turned on, then the overhead of rejected drafts or KV network transfers outweighs the gain.
 
 #### 3-Lens Triangulation
 
@@ -227,14 +203,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** How can high-resolution image and video models run in seconds on a laptop instead of minutes on a data-center GPU?
-2. **Plain-Language Answer:** High-resolution pictures and video frames create huge token grids that explode work on every step. Deep compression shrinks each frame into fewer tokens, and sparse checks focus on nearby motion instead of distant pixels. Keeping one tiny clean branch holds sharp detail so 4-bit math stays fast.
-3. **Why It Is Hard (Answer-Changing Condition):** If a scene is packed with tiny text or fine wiring across the whole frame, heavy compression can blur small details.
-4. **What Changed (Solution Approach):** Replacing 8x VAEs and dense quadratic video/image attention with 32x-64x Deep Compression Autoencoders (DC-AE), linear/radial sparse attention (SANA, Sparse VideoGen), and W4A4 quantization with a 16-bit low-rank branch (SVDQuant).
-5. **Why the Mechanism Works:** Shrinking spatial token grids by 64x and focusing attention on local spatial-temporal neighborhoods removes quadratic token scaling, while the low-rank branch absorbs extreme outliers so 4-bit math preserves fine edges.
-6. **Why That Matters & Fundamental Limit (`information`):** Visual generation multiplies tens of thousands of spatial-temporal tokens by dozens of denoising steps, overwhelming compute and memory unless redundant pixel information is compressed first.
-7. **Simple Everyday Picture:** Picture sketching an animated storyboard by shrinking each frame to compact visual shorthand, checking only nearby frames for motion, and keeping one sharp ink pen for tiny crisp lettering.
-8. **Disproof Test:** If 32x-64x latent compression or Radial Attention visibly degrades small text legibility and multi-second object permanence compared to dense 8x latent baselines, then too much spatial information was discarded.
+1. **Why This Is a Real Problem:** How can high-resolution image and video models run in seconds on a laptop instead of minutes on a data-center GPU? High-resolution pictures and video frames create huge token grids that explode work on every step. Deep compression shrinks each frame into fewer tokens, and sparse checks focus on nearby motion instead of distant pixels. Keeping one tiny clean branch holds sharp detail so 4-bit math stays fast.
+2. **Why It Is Hard:** If a scene is packed with tiny text or fine wiring across the whole frame, heavy compression can blur small details.
+3. **What Actually Changes & Step-by-Step Mechanism:** Replacing 8x VAEs and dense quadratic video/image attention with 32x-64x Deep Compression Autoencoders (DC-AE), linear/radial sparse attention (SANA, Sparse VideoGen), and W4A4 quantization with a 16-bit low-rank branch (SVDQuant). Shrinking spatial token grids by 64x and focusing attention on local spatial-temporal neighborhoods removes quadratic token scaling, while the low-rank branch absorbs extreme outliers so 4-bit math preserves fine edges.
+4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Visual generation multiplies tens of thousands of spatial-temporal tokens by dozens of denoising steps, overwhelming compute and memory unless redundant pixel information is compressed first.
+5. **What Test Proves It Wrong (Disproof Test):** If 32x-64x latent compression or Radial Attention visibly degrades small text legibility and multi-second object permanence compared to dense 8x latent baselines, then too much spatial information was discarded.
 
 #### 3-Lens Triangulation
 
@@ -251,14 +224,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why does reshaping a whole table of updates beat tuning each knob one by one?
-2. **Plain-Language Answer:** Training a large model is like walking down a steep, narrow valley where one wall drops sharply while the floor slopes gently. Tuning each knob alone lets strong directions drown out weak ones and causes bounce across the walls. Reshaping the whole update table puts every direction in balance.
-3. **Why It Is Hard (Answer-Changing Condition):** If the weight table is tiny or slow network sharing stalls the cluster, extra math can wipe out the step savings.
-4. **What Changed (Solution Approach):** Muon replaces per-coordinate diagonal rescaling (AdamW) on 2D weight layers with fast Newton-Schulz matrix orthogonalization, matched RMS update scaling, and decoupled weight decay.
-5. **Why the Mechanism Works:** Pushing all nonzero singular values of the momentum update toward one moves weights equally along rare, low-curvature directions instead of letting high-variance directions dominate every step.
-6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** Ill-conditioned curvature boundaries in coupled 2D layers force diagonal optimizers to take tiny steps along flat directions, doubling total training FLOPs.
-7. **Simple Everyday Picture:** Stepping down a slanted canyon where your compass equalizes stride length across both steep canyon walls and the gentle floor at once, instead of taking giant leaps sideways and tiny shuffles forward.
-8. **Disproof Test:** Optimize an ill-conditioned matrix regression loss whose singular values span 1000x using AdamW and Newton-Schulz Muon at matched step budgets; if Muon fails to equalize progress across small singular modes, the explanation is falsified.
+1. **Why This Is a Real Problem:** Why does reshaping a whole table of updates beat tuning each knob one by one? Training a large model is like walking down a steep, narrow valley where one wall drops sharply while the floor slopes gently. Tuning each knob alone lets strong directions drown out weak ones and causes bounce across the walls. Reshaping the whole update table puts every direction in balance.
+2. **Why It Is Hard:** If the weight table is tiny or slow network sharing stalls the cluster, extra math can wipe out the step savings.
+3. **What Actually Changes & Step-by-Step Mechanism:** Muon replaces per-coordinate diagonal rescaling (AdamW) on 2D weight layers with fast Newton-Schulz matrix orthogonalization, matched RMS update scaling, and decoupled weight decay. Pushing all nonzero singular values of the momentum update toward one moves weights equally along rare, low-curvature directions instead of letting high-variance directions dominate every step.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Ill-conditioned curvature boundaries in coupled 2D layers force diagonal optimizers to take tiny steps along flat directions, doubling total training FLOPs.
+5. **What Test Proves It Wrong (Disproof Test):** Optimize an ill-conditioned matrix regression loss whose singular values span 1000x using AdamW and Newton-Schulz Muon at matched step budgets; if Muon fails to equalize progress across small singular modes, the explanation is falsified.
 
 #### 3-Lens Triangulation
 
@@ -284,9 +254,9 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
 
 ---
 

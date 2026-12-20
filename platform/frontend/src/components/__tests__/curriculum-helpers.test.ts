@@ -2,10 +2,14 @@ import { describe, expect, it } from "vitest";
 import rawConstellationData from "../../data/course-constellation.json";
 import rawLandscapeData from "../../data/frontier-landscape.json";
 import {
+  BANNED_ANALOGY_PHRASES,
   BANNED_CLICHES,
+  BANNED_VAGUE_WORDS,
   CURRICULUM_LIMIT_ORDER,
   computeMasteryProgress,
+  findAnalogyPhrases,
   findBannedCliches,
+  findVagueWords,
   projectCurriculumPageData,
   renderCurriculumMarkdown,
   type RawCurriculumConstellationInput,
@@ -166,10 +170,15 @@ describe("projectCurriculumPageData", () => {
       const combinedProse = [
         mod.title,
         mod.plainQuestion,
+        mod.whyProblem,
+        mod.whyHard,
+        mod.whatChanges,
         mod.rooflineFamily,
         mod.capstoneDisproofCheck,
       ].join(" ");
       expect(findBannedCliches(combinedProse)).toEqual([]);
+      expect(findVagueWords(combinedProse)).toEqual([]);
+      expect(findAnalogyPhrases(combinedProse)).toEqual([]);
     }
   });
 });
@@ -204,7 +213,7 @@ describe("computeMasteryProgress", () => {
 });
 
 describe("renderCurriculumMarkdown", () => {
-  it("exports all 6 modules with claims_allowed: false and zero banned marketing cliches", () => {
+  it("exports all 6 modules with claims_allowed: false and zero banned cliches, analogies, or vague words", () => {
     const data = projectCurriculumPageData(
       rawConstellationData as RawCurriculumConstellationInput,
       rawLandscapeData as RawCurriculumLandscapeInput,
@@ -221,10 +230,24 @@ describe("renderCurriculumMarkdown", () => {
     for (const mod of data.modules) {
       expect(md).toContain(`## Module ${mod.number}: ${mod.title}`);
       expect(md).toContain(mod.limit);
+      expect(md).toContain(mod.whyProblem);
+      expect(md).toContain(mod.whyHard);
+      expect(md).toContain(mod.whatChanges);
       expect(md).toContain(mod.capstoneDisproofCheck);
     }
 
     expect(BANNED_CLICHES.length).toBe(8);
+    expect(BANNED_VAGUE_WORDS.length).toBe(6);
+    expect(BANNED_ANALOGY_PHRASES.length).toBeGreaterThan(10);
     expect(findBannedCliches(md)).toEqual([]);
+    expect(findVagueWords(md)).toEqual([]);
+    expect(findAnalogyPhrases(md)).toEqual([]);
+
+    for (const vague of BANNED_VAGUE_WORDS) {
+      expect(findVagueWords(`This model is ${vague} here.`)).toContain(vague);
+    }
+    for (const analogy of BANNED_ANALOGY_PHRASES) {
+      expect(findAnalogyPhrases(`Consider ${analogy} in this case.`)).toContain(analogy);
+    }
   });
 });

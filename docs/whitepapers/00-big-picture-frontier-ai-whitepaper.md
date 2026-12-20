@@ -1,7 +1,7 @@
 # Frontier Signal Atlas: Executive Big-Picture Whitepaper
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Purpose:** Plain-language synthesis of 20 frontier AI topics, 95 subtopics, 44 course repositories, 582 Why-Ladder MML briefs, and 378 Zero-GPU verification labs.
+> **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 95 subtopics, 44 course repositories, 582 Why-Ladder MML briefs, and 378 Zero-GPU verification labs.
 > **Pinned Sources (SHA-256):**
 > - `platform/frontend/src/data/frontier-landscape.json`: `4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`
 > - `platform/frontend/src/data/course-constellation.json`: `fa85d27c33da33fa12be9e10d08ad9302c8944c21828b8ab27ae3e9c97ca4188`
@@ -11,14 +11,14 @@
 
 **Everyday Words Used Here:** `rule`, `check`, `limit`, `gap`, `test`, `proof`.
 
-Modern AI headlines often sound like magic, yet every real system hits one of six stubborn walls.
-Sometimes the wall is a missing clue (`information`). Sometimes it is moving data through slow memory (`waiting_or_movement`).
-Other times a shortcut fools a weak grading rule (`incentive_or_proxy_gap`), or small delays build up into big errors (`feedback_or_delay`).
-When we strip away hype and trace each idea down to its physical or logical limit, a clear map appears.
-Every claim in this atlas stays pinned to a source file hash and a concrete disproof test.
-No claim counts as final truth until a human finishes an independent Meaning Review.
+AI systems do not fail by mystery. Every real AI system hits one of six physical or logical limits.
+Sometimes the missing piece is data that was never measured (`information`). Sometimes the slow step is moving bytes between chip memory and compute units (`waiting_or_movement`).
+Other times a model games a weak score instead of solving the real task (`incentive_or_proxy_gap`), or small errors pile up across delayed steps (`feedback_or_delay`).
+This atlas explains each topic directly in plain words without buzzwords or comparisons.
+Every entry is pinned to a real source file hash and a concrete test that would prove the explanation wrong.
+No claim counts as approved truth until a human finishes an independent Meaning Review.
 
-**Answer-Changing Condition:** This map stops holding if a team ships an unverified model without a strict check, or if a new physical rule removes one of the six limits below.
+**Answer-Changing Condition:** This map changes if a team ships a system without running its disproof test, or if a new hardware or math rule changes which of the six limits binds first.
 
 ## 2. Verified Atlas Scale (Pinned Counts)
 
@@ -35,45 +35,45 @@ No claim counts as final truth until a human finishes an independent Meaning Rev
 
 ## 3. The 6 Fundamental Limits (Exact Counts)
 
-Every one of the 95 frontier subtopics and 582 course packets bottoms out in exactly one of six fundamental limits:
+Every one of the 95 frontier subtopics and 582 course packets bottoms out in exactly one of six hard limits:
 
 | Fundamental Limit | Plain-Language Meaning | Frontier Subtopics (n=95) | Course Packets (n=582) |
 | --- | --- | ---: | ---: |
-| `information` (Information Limit) | You cannot recover a hidden signal that was never measured, or that got mixed away before the decision. | 18 | 145 |
-| `boundary_constraint` (Boundary Constraint) | Hard physical, legal, safety, or logic rules forbid solutions outside a strict safe region. | 18 | 130 |
-| `waiting_or_movement` (Waiting or Movement Limit) | Moving bytes across memory, wires, or physical distance takes real time and energy even when math is fast. | 18 | 96 |
-| `feedback_or_delay` (Feedback or Delay Limit) | Acting on stale measurements or compounding small step errors pushes a system off course before corrections arrive. | 16 | 75 |
-| `incentive_or_proxy_gap` (Incentive or Proxy Gap) | When a cheap score only approximates the real goal, optimizing the score creates shortcuts that fail in real use. | 16 | 63 |
-| `sample_support` (Sample Support Limit) | Too few real examples exist in rare or shifted corners of the world to trust a statistical guess. | 9 | 73 |
+| `information` (Information Limit) | A system cannot recover a hidden fact that was never measured, or that was lost before the decision. | 18 | 145 |
+| `boundary_constraint` (Boundary Constraint) | Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. | 18 | 130 |
+| `waiting_or_movement` (Waiting or Movement Limit) | Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. | 18 | 96 |
+| `feedback_or_delay` (Feedback or Delay Limit) | Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. | 16 | 75 |
+| `incentive_or_proxy_gap` (Incentive or Proxy Gap) | When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. | 16 | 63 |
+| `sample_support` (Sample Support Limit) | Too few real examples exist in rare or shifted cases to trust a statistical guess. | 9 | 73 |
 
 ## 4. Frontier Maturity Distribution (95 Subtopics)
 
 | Maturity Stage | Subtopic Count | Plain Meaning |
 | --- | ---: | --- |
-| `deploying` | 32 | Shipping in production teams today, while exposing real cost and reliability edges. |
-| `inflecting` | 28 | Moving rapidly from lab recipes into early production workflows. |
-| `emerging` | 18 | Active research frontier with open failure modes and narrow checks. |
-| `bottlenecked` | 15 | Held back by a hard physical, data, or verifier ceiling. |
-| `maturing` | 2 | Well-understood mechanics with established engineering trade-offs. |
+| `deploying` | 32 | Running in production teams today, where real cost, speed, and reliability limits show up. |
+| `inflecting` | 28 | Moving quickly from lab code into early production workflows. |
+| `emerging` | 18 | Active research area with open failure modes and narrow automated checks. |
+| `bottlenecked` | 15 | Blocked by a hard physical, data, or automated-checker ceiling. |
+| `maturing` | 2 | Well-understood mechanics with clear engineering trade-offs. |
 
 ## 5. Three-Lens Gap Diagnosis Synthesis
 
-Across all 20 frontier topics, triangulating **Academia**, **Industrial Labs**, and **Industry** exposes four recurring gaps:
+Comparing **Academia**, **Industrial Labs**, and **Industry** across all 20 topics reveals four repeating gaps:
 
-1. **Checker Gap (`incentive_or_proxy_gap`, 16 subtopics / 63 packets):** Frontier labs show sharp gains on tasks with exact automated checkers (unit tests, compilers, formal math). Production teams face messy business workflows where weak proxy scores invite shortcut gaming.
-2. **Memory & Wire Wall (`waiting_or_movement`, 18 subtopics / 96 packets):** Compute speed outpaces memory bandwidth and network latency. Disaggregated serving, KV-cache sharing, and low-bit formats help only when byte movement is actually the binding bottleneck.
-3. **Compounding Rollout Drift (`feedback_or_delay`, 16 subtopics / 75 packets):** Open-loop video, robotics, and long-horizon agent plans look clean on short demos but drift when delayed feedback or contact noise compounds over many steps.
-4. **Sparse Support & Hard Boundaries (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security boundaries cannot be solved by averaging over more common examples; they require explicit guards, invariants, and negative-result logging.
+1. **Missing Checkers (`incentive_or_proxy_gap`, 16 subtopics / 63 packets):** Labs make fast progress on tasks with exact automated pass-fail checks such as code tests and math proofs. Production business tasks often rely on loose scores that models can game without solving the real job.
+2. **Memory and Wire Waits (`waiting_or_movement`, 18 subtopics / 96 packets):** Chips can multiply numbers faster than they can pull weights and saved prompt memory from off-chip RAM. Splitting prompt reading from token writing, reusing shared prefixes, and using smaller number formats only help when memory movement is the actual bottleneck.
+3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 packets):** Video predictors, robot arms, and multi-step software agents look clean over a few steps. Over longer runs, small prediction errors feed into the next step and push the system off course.
+4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be fixed by averaging over common training examples. They require explicit permission locks, physical force limits, and logging of failed runs.
 
 ## 6. Five North-Star Platform Pillars (`vision-map.json`)
 
-| Pillar | Category | Binding Limits | Plain Thesis |
+| Pillar | Category | Binding Limits | Plain-Language Role |
 | --- | --- | --- | --- |
-| **AtlasOS — Evidence-Pinned Research & Claim Governance** | Core Platform OS | `information`, `incentive_or_proxy_gap` | Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift. |
-| **FabricOS — Roofline-Native Serving, KV Fabric & Quorum State** | Core Platform OS | `waiting_or_movement`, `information` | Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects. |
-| **AgentOS — Verifier-Caged Software Factories & Bounded Execution** | Core Platform OS | `boundary_constraint`, `incentive_or_proxy_gap` | Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles—turning review from manual diff reading into verified invariant discharge. |
-| **World-Action OS — Compliant Embodied Control & 3D World Simulators** | Domain Vertical North Star | `feedback_or_delay`, `boundary_constraint` | Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift. |
-| **Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels** | Domain Vertical North Star | `sample_support`, `information` | Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits. |
+| **AtlasOS — Evidence-Pinned Research and Claim Review** | Core Platform OS | `information`, `incentive_or_proxy_gap` | Pins every paper, course proof, and failure report to its exact file hash and holds every claim back until a human checks its meaning. This stops unverified summaries and weak score tricks from guiding real decisions. |
+| **FabricOS — Fast Model Serving and Safe Shared State** | Core Platform OS | `waiting_or_movement`, `information` | Splits long prompt reading from one-token-at-a-time writing, reuses shared prompt memory across requests, stores weights in smaller number formats, and logs every external tool action once in a shared quorum record. This cuts memory waits and stops network retries from running the same action twice. |
+| **AgentOS — Strict Tool Locks and Checked Software Changes** | Core Platform OS | `boundary_constraint`, `incentive_or_proxy_gap` | Runs automated coding and operations tools inside strict permission locks, clear file-ownership rules, replayable sandboxes, and automated rule checks. Engineers review verified pass-fail checks instead of reading huge unverified code dumps. |
+| **World-Action OS — Safe Robot Control and 3D World Simulators** | Domain Vertical North Star | `feedback_or_delay`, `boundary_constraint` | Pairs fast 4-step action plans with force-limiting soft robot joints, fixed 3D scene point maps, and shorter planning steps when predictions grow uncertain. Robots and driving simulators avoid jamming on contact and stop drifting off course. |
+| **Autonomous Science OS — Physics-Guided Discovery and Lab Testing** | Domain Vertical North Star | `sample_support`, `information` | Builds rotation rules and conservation checks directly into scientific models, and logs every failed lab run next to every success. Limited physical test budgets spend fewer runs on impossible candidates and find more working materials. |
 
 ## 7. Complete 20-Topic Frontier Map
 
@@ -124,7 +124,7 @@ Across all 20 frontier topics, triangulating **Academia**, **Industrial Labs**, 
 
 ## 9. What This Whitepaper Does Not Show
 
-- **Not Human-Approved Truth (`claims_allowed: false`):** Every underlying trend and course packet remains in `draft_awaiting_meaning_review` status until a human completes Meaning Review (`Accept / Revise / Reject`).
-- **No Live Telemetry or Invented Benchmarks:** Every number above comes strictly from the three SHA-256-pinned JSON snapshots listed at the top of this document. No external leaderboard scores or live cluster measurements are invented.
-- **No Vendor Endorsement or Deployment Guarantee:** Listing an industrial lab recipe or production pattern does not prove it will meet a specific team's latency, cost, or safety rules without running the subtopic's disproof test on local data.
-- **No Substitute for Primary Sources:** Use the SHA-256 hashes and course anchor links inside each topic whitepaper to inspect the original course packet or source pass directly.
+- **Not Human-Approved Truth (`claims_allowed: false`):** Every underlying trend and course packet stays in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
+- **No Live Telemetry or Invented Benchmarks:** Every number above comes directly from the three SHA-256-pinned JSON files listed at the top. No external leaderboard numbers or live cluster timings are invented.
+- **No Deployment Guarantee:** Listing a lab method or industry pattern does not prove it meets a team's speed, cost, or safety rules. Run the subtopic's disproof test on your own data first.
+- **No Substitute for Primary Sources:** Use the SHA-256 hashes and course anchor paths in each topic whitepaper to inspect the original course packet directly.

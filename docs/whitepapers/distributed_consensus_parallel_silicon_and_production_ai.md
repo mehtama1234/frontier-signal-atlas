@@ -5,8 +5,8 @@
 
 ## 1. Plain-Language Big Picture
 
-This whitepaper breaks down **Distributed Consensus, Parallel Silicon & Production AI Assurance** across **4 pinned frontier subtopics**.
-Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+This whitepaper explains **Distributed Consensus, Parallel Silicon & Production AI Assurance** across **4 pinned frontier subtopics** using direct, everyday language.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `waiting_or_movement` (2), `feedback_or_delay` (1).
 Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
@@ -29,14 +29,11 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster?
-2. **Plain-Language Answer:** Modern chips do math far faster than they carry numbers from the main shelf to the desk. Running steps separately or saving giant tables forces endless shelf trips while the math units wait. Combining steps and working on small desk-sized blocks cuts shelf trips dramatically for the exact same math.
-3. **Why It Is Hard (Answer-Changing Condition):** If a block grows too large to fit on the fast desk, numbers spill back to the slow shelf and the speedup vanishes.
-4. **What Changed (Solution Approach):** Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to HBM.
-5. **Why the Mechanism Works:** Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.
-6. **Why That Matters & Fundamental Limit (`waiting_or_movement`):** GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused kernels starved waiting on data movement.
-7. **Simple Everyday Picture:** Bringing a full tray of ingredients to the cutting board and finishing all prep in one stop instead of walking back to the pantry after slicing every single carrot.
-8. **Disproof Test:** If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.
+1. **Why This Is a Real Problem:** Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster? Modern chips do math far faster than they carry numbers from the main shelf to the desk. Running steps separately or saving giant tables forces endless shelf trips while the math units wait. Combining steps and working on small desk-sized blocks cuts shelf trips dramatically for the exact same math.
+2. **Why It Is Hard:** If a block grows too large to fit on the fast desk, numbers spill back to the slow shelf and the speedup vanishes.
+3. **What Actually Changes & Step-by-Step Mechanism:** Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to HBM. Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused kernels starved waiting on data movement.
+5. **What Test Proves It Wrong (Disproof Test):** If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.
 
 #### 3-Lens Triangulation
 
@@ -53,14 +50,11 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why does scaling a job from 8 chips to 1,000 chips often hit a frustrating ceiling?
-2. **Plain-Language Answer:** Even a tiny ten-percent single-file step puts a hard cap of ten times speedup on a thousand chips. Meanwhile, copying giant states onto every chip overflows memory, and poorly shaped splits force huge edge chatter across slow wires. Sharding slices, shrinking shared edges, and removing single-file waits keep large clusters moving.
-3. **Why It Is Hard (Answer-Changing Condition):** If you grow the total job size along with the cluster while keeping serial setup tiny, useful throughput scales much further.
-4. **What Changed (Solution Approach):** Distributed training partitions optimizer states across GPUs (FSDP/ZeRO), overlaps communication with compute, and structures multi-dimensional decompositions to minimize boundary-to-interior traffic.
-5. **Why the Mechanism Works:** Sharding removes redundant memory copies per GPU while overlapping collectives and compact partitioning keeps slow inter-node wires from stalling fast compute cores.
-6. **Why That Matters & Fundamental Limit (`waiting_or_movement`):** Any un-parallelized serial step or slow communication barrier caps cluster-wide utilization regardless of how many GPUs you add.
-7. **Simple Everyday Picture:** Opening 100 airport check-in desks while still funneling every passenger through one single metal detector—or fencing square pastures instead of long skinny strips.
-8. **Disproof Test:** If inter-node bandwidth drops below the layer's communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.
+1. **Why This Is a Real Problem:** Why does scaling a job from 8 chips to 1,000 chips often hit a frustrating ceiling? Even a tiny ten-percent single-file step puts a hard cap of ten times speedup on a thousand chips. Meanwhile, copying giant states onto every chip overflows memory, and poorly shaped splits force huge edge chatter across slow wires. Sharding slices, shrinking shared edges, and removing single-file waits keep large clusters moving.
+2. **Why It Is Hard:** If you grow the total job size along with the cluster while keeping serial setup tiny, useful throughput scales much further.
+3. **What Actually Changes & Step-by-Step Mechanism:** Distributed training partitions optimizer states across GPUs (FSDP/ZeRO), overlaps communication with compute, and structures multi-dimensional decompositions to minimize boundary-to-interior traffic. Sharding removes redundant memory copies per GPU while overlapping collectives and compact partitioning keeps slow inter-node wires from stalling fast compute cores.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Any un-parallelized serial step or slow communication barrier caps cluster-wide utilization regardless of how many GPUs you add.
+5. **What Test Proves It Wrong (Disproof Test):** If inter-node bandwidth drops below the layer's communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.
 
 #### 3-Lens Triangulation
 
@@ -77,14 +71,11 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain?
-2. **Plain-Language Answer:** When a reply drops over a network, the caller cannot tell whether the job ran or never arrived. Stamping every request with a unique ID lets the server hand back the saved answer on any retry instead of running twice. Requiring more than half of servers to agree guarantees rival halves never split the record, keeping state safe.
-3. **Why It Is Hard (Answer-Changing Condition):** If a server forgets its stamp table across a reboot—or if more than half the servers crash—safety or availability breaks until state is recovered.
-4. **What Changed (Solution Approach):** Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-quorum replicated logs (Raft).
-5. **Why the Mechanism Works:** Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.
-6. **Why That Matters & Fundamental Limit (`information`):** Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.
-7. **Simple Everyday Picture:** Writing a unique check number on every bank check so mailing a photocopy twice never pays twice, and needing 3 of 5 board votes so two split rooms cannot pass rival rules.
-8. **Disproof Test:** If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.
+1. **Why This Is a Real Problem:** Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain? When a reply drops over a network, the caller cannot tell whether the job ran or never arrived. Stamping every request with a unique ID lets the server hand back the saved answer on any retry instead of running twice. Requiring more than half of servers to agree guarantees rival halves never split the record, keeping state safe.
+2. **Why It Is Hard:** If a server forgets its stamp table across a reboot—or if more than half the servers crash—safety or availability breaks until state is recovered.
+3. **What Actually Changes & Step-by-Step Mechanism:** Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-quorum replicated logs (Raft). Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.
+4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.
+5. **What Test Proves It Wrong (Disproof Test):** If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.
 
 #### 3-Lens Triangulation
 
@@ -101,14 +92,11 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why do models that score 95% in offline testing fail silently in live production without crashing once?
-2. **Plain-Language Answer:** Separate offline and live data paths introduce silent unit mismatches that never trigger a crash. Global averages hide failing rare slices, and retraining only on past approvals creates a blind loop. Sharing one transform path, checking every critical slice, keeping a small exploration window, and wrapping outputs in hard guards keep live systems dependable.
-3. **Why It Is Hard (Answer-Changing Condition):** In a static offline batch job with one shared script and external ground-truth labels on every item, skew and closed-loop blindness do not arise.
-4. **What Changed (Solution Approach):** Production AI engineering enforces shared training/serving transforms, sliced subgroup release gates, deterministic output guardrails, and bounded randomized exploration holdouts.
-5. **Why the Mechanism Works:** Shared transforms eliminate silent unit/null skew, sliced evals expose minority-group failures hidden by global averages, and 5% exploration breaks closed-loop blindness.
-6. **Why That Matters & Fundamental Limit (`feedback_or_delay`):** Probabilistic models never throw a syntax error when fed skewed units or drifted traffic; they emit confident wrong answers until system assurance catches them.
-7. **Simple Everyday Picture:** Checking that the cockpit altimeter and simulator altimeter both use feet, inspecting every bridge cable instead of average bolts, and keeping a small test window open to spot shifting currents.
-8. **Disproof Test:** Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees.
+1. **Why This Is a Real Problem:** Why do models that score 95% in offline testing fail silently in live production without crashing once? Separate offline and live data paths introduce silent unit mismatches that never trigger a crash. Global averages hide failing rare slices, and retraining only on past approvals creates a blind loop. Sharing one transform path, checking every critical slice, keeping a small exploration window, and wrapping outputs in hard guards keep live systems dependable.
+2. **Why It Is Hard:** In a static offline batch job with one shared script and external ground-truth labels on every item, skew and closed-loop blindness do not arise.
+3. **What Actually Changes & Step-by-Step Mechanism:** Production AI engineering enforces shared training/serving transforms, sliced subgroup release gates, deterministic output guardrails, and bounded randomized exploration holdouts. Shared transforms eliminate silent unit/null skew, sliced evals expose minority-group failures hidden by global averages, and 5% exploration breaks closed-loop blindness.
+4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. Probabilistic models never throw a syntax error when fed skewed units or drifted traffic; they emit confident wrong answers until system assurance catches them.
+5. **What Test Proves It Wrong (Disproof Test):** Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees.
 
 #### 3-Lens Triangulation
 
@@ -128,9 +116,9 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
 
 ---
 

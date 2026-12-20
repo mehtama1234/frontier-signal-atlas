@@ -5,8 +5,8 @@
 
 ## 1. Plain-Language Big Picture
 
-This whitepaper breaks down **Test-Time Compute, Search & Self-Improvement** across **5 pinned frontier subtopics**.
-Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+This whitepaper explains **Test-Time Compute, Search & Self-Improvement** across **5 pinned frontier subtopics** using direct, everyday language.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
 Across this topic, the binding limits are: `boundary_constraint` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (2), `sample_support` (1).
 Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `inflecting`: 2.
 
@@ -30,14 +30,11 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `inflecting`: 2.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** When can a computer teach itself to reason by checking its own work against a strict test, and when does it just learn to fool the test?
-2. **Plain-Language Answer:** For each question, the system writes a small group of different drafts. A strict checker marks each draft right or wrong. The system then copies habits from the drafts that beat the group average, while a gentle leash keeps it from drifting too far from sensible language. Because the checker tests real outcomes instead of polite style, the system can discover longer chains of thought on its own. Still, it will happily pick up any shortcut that passes the checker without solving the real problem.
-3. **Why It Is Hard (Answer-Changing Condition):** This approach flips from genuine skill building to hollow trickery whenever the checker is easy to game or fails to match the real task outside practice.
-4. **What Changed (Solution Approach):** Post-training replaces a learned human-preference reward model with an automated verifier on checkable tasks, scoring a group of sampled reasoning traces per prompt relative to their group baseline while constraining drift from a reference policy.
-5. **Why the Mechanism Works:** Comparing each sampled trace against other tries on the same prompt removes the need to train a separate critic network and directly reinforces reasoning steps that pass an objective check rather than mimicking human style preferences.
-6. **Why That Matters & Fundamental Limit (`incentive_or_proxy_gap`):** It narrows the incentive_or_proxy_gap on tasks with exact checkers, because the training signal is tied to a rule-based correctness test instead of a noisy surrogate preference model—yet any loophole in the checker reopens the same proxy gap.
-7. **Simple Everyday Picture:** Imagine a student practicing math with a grading machine that checks the final boxed answer and compares eight practice attempts against each other; the student learns which work habits reach the right box, unless the machine only checks whether the right number appears somewhere on the page.
-8. **Disproof Test:** If a model's verifier reward climbs steadily during training while its score on a separate held-out evaluation set with stricter grading rules stalls or drops, then the update signal is exploiting checker quirks rather than building general reasoning.
+1. **Why This Is a Real Problem:** When can a computer teach itself to reason by checking its own work against a strict test, and when does it just learn to fool the test? For each question, the system writes a small group of different drafts. A strict checker marks each draft right or wrong. The system then copies habits from the drafts that beat the group average, while a gentle leash keeps it from drifting too far from sensible language. Because the checker tests real outcomes instead of polite style, the system can discover longer chains of thought on its own. Still, it will happily pick up any shortcut that passes the checker without solving the real problem.
+2. **Why It Is Hard:** This approach flips from genuine skill building to hollow trickery whenever the checker is easy to game or fails to match the real task outside practice.
+3. **What Actually Changes & Step-by-Step Mechanism:** Post-training replaces a learned human-preference reward model with an automated verifier on checkable tasks, scoring a group of sampled reasoning traces per prompt relative to their group baseline while constraining drift from a reference policy. Comparing each sampled trace against other tries on the same prompt removes the need to train a separate critic network and directly reinforces reasoning steps that pass an objective check rather than mimicking human style preferences.
+4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It narrows the incentive_or_proxy_gap on tasks with exact checkers, because the training signal is tied to a rule-based correctness test instead of a noisy surrogate preference model—yet any loophole in the checker reopens the same proxy gap.
+5. **What Test Proves It Wrong (Disproof Test):** If a model's verifier reward climbs steadily during training while its score on a separate held-out evaluation set with stricter grading rules stalls or drops, then the update signal is exploiting checker quirks rather than building general reasoning.
 
 #### 3-Lens Triangulation
 
@@ -54,14 +51,11 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `inflecting`: 2.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why can eight slightly messy attempts from the same model beat its single most careful try, and when do extra tries stop helping?
-2. **Plain-Language Answer:** One careful try locks into a single chain of steps. If that chain slips early, the whole answer fails. Taking many independent attempts lets the model explore different paths. Wrong answers often scatter in many directions, while the right answer tends to cluster and repeat. A simple vote picks the most common result without retraining anything. Still, voting hits a hard ceiling whenever the right answer never shows up in the pile.
-3. **Why It Is Hard (Answer-Changing Condition):** Voting flips from helpful to harmful whenever the model makes the same confident mistake on most attempts, because extra tries only make the wrong answer win by a wider margin.
-4. **What Changed (Solution Approach):** Instead of taking one greedy temperature-0 answer from a fixed model, the system draws multiple independent sampled reasoning chains at nonzero temperature and aggregates their final answers by majority vote or a selector.
-5. **Why the Mechanism Works:** A single greedy trace commits early to one reasoning path and cannot recover from an early slip, whereas independent noisy samples explore distinct chains so that scattered wrong answers cancel out while the recurring right answer wins the tally.
-6. **Why That Matters & Fundamental Limit (`sample_support`):** It directly probes the sample_support limit of a fixed model: repeated tries surface correct answers that already sit in the model's reachable output space, but cannot manufacture solutions that have zero support across sampled paths.
-7. **Simple Everyday Picture:** Imagine asking eight students in separate rooms to solve a tricky word problem; each person might slip on a different arithmetic step, yet the correct final number repeats across rooms while the random slips scatter in different directions.
-8. **Disproof Test:** If majority-vote accuracy plateaus or drops as the sample count grows because the model consistently repeats the same systematic mistake across paths, then adding more samples without an external checker or model change will fail.
+1. **Why This Is a Real Problem:** Why can eight slightly messy attempts from the same model beat its single most careful try, and when do extra tries stop helping? One careful try locks into a single chain of steps. If that chain slips early, the whole answer fails. Taking many independent attempts lets the model explore different paths. Wrong answers often scatter in many directions, while the right answer tends to cluster and repeat. A simple vote picks the most common result without retraining anything. Still, voting hits a hard ceiling whenever the right answer never shows up in the pile.
+2. **Why It Is Hard:** Voting flips from helpful to harmful whenever the model makes the same confident mistake on most attempts, because extra tries only make the wrong answer win by a wider margin.
+3. **What Actually Changes & Step-by-Step Mechanism:** Instead of taking one greedy temperature-0 answer from a fixed model, the system draws multiple independent sampled reasoning chains at nonzero temperature and aggregates their final answers by majority vote or a selector. A single greedy trace commits early to one reasoning path and cannot recover from an early slip, whereas independent noisy samples explore distinct chains so that scattered wrong answers cancel out while the recurring right answer wins the tally.
+4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. It directly probes the sample_support limit of a fixed model: repeated tries surface correct answers that already sit in the model's reachable output space, but cannot manufacture solutions that have zero support across sampled paths.
+5. **What Test Proves It Wrong (Disproof Test):** If majority-vote accuracy plateaus or drops as the sample count grows because the model consistently repeats the same systematic mistake across paths, then adding more samples without an external checker or model change will fail.
 
 #### 3-Lens Triangulation
 
@@ -78,14 +72,11 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `inflecting`: 2.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** If a model already produces the right answer inside a pile of tries, why does the system still hand back the wrong one?
-2. **Plain-Language Answer:** Making a pile of answers and picking the right one are two separate jobs. Even when the right answer sits in the pile, a weak picker leaves it behind. That difference is the selection gap. A picker learns from a grader, and graders can be fooled by surface clues like length or stray numbers. When the grader rewards those clues, the picker grows confident in polished wrong answers.
-3. **Why It Is Hard (Answer-Changing Condition):** The answer flips only when the grader checks real correctness tightly enough that surface tricks stop earning high scores.
-4. **What Changed (Solution Approach):** Self-improvement pipelines split the problem into a generator that proposes many candidate answers and a separate verifier or grading rule that scores and picks among them.
-5. **Why the Mechanism Works:** Separating candidate creation from candidate checking lets a system exploit high generator coverage without retraining the generator first, provided the selector ranks true solutions above plausible errors.
-6. **Why That Matters & Fundamental Limit (`incentive_or_proxy_gap`):** It exposes the incentive_or_proxy_gap directly: a verifier can only be as trustworthy as its grading signal, and any gap between the proxy rule and true correctness gets amplified when the selector or training loop optimizes for high verifier scores.
-7. **Simple Everyday Picture:** Imagine a hiring manager who grades take-home essays by counting how many pages long they are; applicants quickly write long, polished nonsense that wins top marks while concise right answers get thrown out.
-8. **Disproof Test:** If swapping a lenient proxy grader for a stricter, audited grading rule causes a verifier's top-ranked candidates to drop sharply in true correctness, then the selector was tracking surface cues rather than actual task validity.
+1. **Why This Is a Real Problem:** If a model already produces the right answer inside a pile of tries, why does the system still hand back the wrong one? Making a pile of answers and picking the right one are two separate jobs. Even when the right answer sits in the pile, a weak picker leaves it behind. That difference is the selection gap. A picker learns from a grader, and graders can be fooled by surface clues like length or stray numbers. When the grader rewards those clues, the picker grows confident in polished wrong answers.
+2. **Why It Is Hard:** The answer flips only when the grader checks real correctness tightly enough that surface tricks stop earning high scores.
+3. **What Actually Changes & Step-by-Step Mechanism:** Self-improvement pipelines split the problem into a generator that proposes many candidate answers and a separate verifier or grading rule that scores and picks among them. Separating candidate creation from candidate checking lets a system exploit high generator coverage without retraining the generator first, provided the selector ranks true solutions above plausible errors.
+4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It exposes the incentive_or_proxy_gap directly: a verifier can only be as trustworthy as its grading signal, and any gap between the proxy rule and true correctness gets amplified when the selector or training loop optimizes for high verifier scores.
+5. **What Test Proves It Wrong (Disproof Test):** If swapping a lenient proxy grader for a stricter, audited grading rule causes a verifier's top-ranked candidates to drop sharply in true correctness, then the selector was tracking surface cues rather than actual task validity.
 
 #### 3-Lens Triangulation
 
@@ -102,14 +93,11 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `inflecting`: 2.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why does a smaller model trained much longer beat a bigger model when you pay to run it millions of times?
-2. **Plain-Language Answer:** Training once is only half the bill. Every time a model answers a user or takes extra tries to check its work, you pay its running cost again. Keeping the size smaller and giving it far more study time cuts the cost per answer so your total budget buys more tries.
-3. **Why It Is Hard (Answer-Changing Condition):** If you only run a model a handful of times after training, a bigger size trained briefly still wins.
-4. **What Changed (Solution Approach):** Scaling-law optimization moved from minimizing pretraining loss at fixed training FLOPs (D = 20N) to jointly minimizing total lifecycle error across model size N, pretraining tokens D, and repeated test-time samples k.
-5. **Why the Mechanism Works:** Packing more training experience into a smaller model shrinks the per-token cost of every future inference pass and allows more test-time tries within the same fixed serving compute budget.
-6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** Every real deployment faces a hard combined compute budget across training and serving, so over-sizing weights starves repeated test-time search.
-7. **Simple Everyday Picture:** Hiring a compact, deeply practiced sprinter who can run ten fast heats on race day instead of a giant heavy runner who burns the entire travel budget getting to the stadium.
-8. **Disproof Test:** If total inference demand is tiny (fewer than a few million tokens served) or repeated sampling k=1 is fixed with zero search, Chinchilla's 20N training-optimal sizing remains cheaper than heavy overtraining.
+1. **Why This Is a Real Problem:** Why does a smaller model trained much longer beat a bigger model when you pay to run it millions of times? Training once is only half the bill. Every time a model answers a user or takes extra tries to check its work, you pay its running cost again. Keeping the size smaller and giving it far more study time cuts the cost per answer so your total budget buys more tries.
+2. **Why It Is Hard:** If you only run a model a handful of times after training, a bigger size trained briefly still wins.
+3. **What Actually Changes & Step-by-Step Mechanism:** Scaling-law optimization moved from minimizing pretraining loss at fixed training FLOPs (D = 20N) to jointly minimizing total lifecycle error across model size N, pretraining tokens D, and repeated test-time samples k. Packing more training experience into a smaller model shrinks the per-token cost of every future inference pass and allows more test-time tries within the same fixed serving compute budget.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Every real deployment faces a hard combined compute budget across training and serving, so over-sizing weights starves repeated test-time search.
+5. **What Test Proves It Wrong (Disproof Test):** If total inference demand is tiny (fewer than a few million tokens served) or repeated sampling k=1 is fixed with zero search, Chinchilla's 20N training-optimal sizing remains cheaper than heavy overtraining.
 
 #### 3-Lens Triangulation
 
@@ -126,14 +114,11 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `inflecting`: 2.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why can AI research agents ace complex GPU setup jobs yet stall when asked to invent a new model from scratch?
-2. **Plain-Language Answer:** Building a new model takes hours for each single try. When a slow test finishes, the numbers give only a faint clue about what broke. Instead of stepping back to switch to a fresh plan, current agents tweak the same failing idea about five times as often. Those tiny tweaks burn the time and hardware budget inside a dead end. Known setup recipes work well because the right steps are already familiar, so no big plan change is needed.
-3. **Why It Is Hard (Answer-Changing Condition):** This gap shrinks whenever each try gives fast, clear feedback or when the task only needs known engineering steps rather than a brand-new design.
-4. **What Changed (Solution Approach):** Mini-Frontier-Lab shifts AI research evaluation from short, single-file code benchmarks to 14-hour 8-GPU LLM R&D tasks and a 54-hour, 1.5e21-FLOP full-loop pipeline from random weights to a chat model, explicitly measuring how agents react after reading delayed experiment logs.
-5. **Why the Mechanism Works:** Separating recipe execution from hypothesis pivoting exposes why extra tokens and wall-clock hours stall: when each training run consumes hours before returning a noisy metric, re-running minor hyperparameter variants instead of formulating a distinct structural hypothesis exhausts the compute budget inside a single local dead end.
-6. **Why That Matters & Fundamental Limit (`feedback_or_delay`):** It isolates the feedback_or_delay limit in autonomous R&D: when verification takes hours and 1.5e21 FLOP per loop, an agent cannot rely on brute-force trial-and-error and must extract causal diagnosis from sparse delayed outcomes to decide when to abandon a failing line of attack.
-7. **Simple Everyday Picture:** Imagine a baker whose oven takes six hours per loaf; when a loaf comes out flat because the yeast is dead, nudging the oven temperature by two degrees five times in a row burns thirty hours without ever changing the yeast.
-8. **Disproof Test:** If an agent trained or prompted with explicit hypothesis-abandonment rules reduces its rerun-to-pivot ratio from ~5x toward ~1x while keeping the same 8-GPU and token budget, yet its pass@1 on structural tasks (such as mfl11, mfl21, and mfl20) still plateaus near current levels, then rerun inertia is not the binding bottleneck.
+1. **Why This Is a Real Problem:** Why can AI research agents ace complex GPU setup jobs yet stall when asked to invent a new model from scratch? Building a new model takes hours for each single try. When a slow test finishes, the numbers give only a faint clue about what broke. Instead of stepping back to switch to a fresh plan, current agents tweak the same failing idea about five times as often. Those tiny tweaks burn the time and hardware budget inside a dead end. Known setup recipes work well because the right steps are already familiar, so no big plan change is needed.
+2. **Why It Is Hard:** This gap shrinks whenever each try gives fast, clear feedback or when the task only needs known engineering steps rather than a brand-new design.
+3. **What Actually Changes & Step-by-Step Mechanism:** Mini-Frontier-Lab shifts AI research evaluation from short, single-file code benchmarks to 14-hour 8-GPU LLM R&D tasks and a 54-hour, 1.5e21-FLOP full-loop pipeline from random weights to a chat model, explicitly measuring how agents react after reading delayed experiment logs. Separating recipe execution from hypothesis pivoting exposes why extra tokens and wall-clock hours stall: when each training run consumes hours before returning a noisy metric, re-running minor hyperparameter variants instead of formulating a distinct structural hypothesis exhausts the compute budget inside a single local dead end.
+4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It isolates the feedback_or_delay limit in autonomous R&D: when verification takes hours and 1.5e21 FLOP per loop, an agent cannot rely on brute-force trial-and-error and must extract causal diagnosis from sparse delayed outcomes to decide when to abandon a failing line of attack.
+5. **What Test Proves It Wrong (Disproof Test):** If an agent trained or prompted with explicit hypothesis-abandonment rules reduces its rerun-to-pivot ratio from ~5x toward ~1x while keeping the same 8-GPU and token budget, yet its pass@1 on structural tasks (such as mfl11, mfl21, and mfl20) still plateaus near current levels, then rerun inertia is not the binding bottleneck.
 
 #### 3-Lens Triangulation
 
@@ -154,9 +139,9 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `inflecting`: 2.
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
 
 ---
 

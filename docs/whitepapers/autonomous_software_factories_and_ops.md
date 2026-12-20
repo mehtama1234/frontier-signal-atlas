@@ -5,8 +5,8 @@
 
 ## 1. Plain-Language Big Picture
 
-This whitepaper breaks down **Autonomous Software Factories, Operations & Economics** across **5 pinned frontier subtopics**.
-Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+This whitepaper explains **Autonomous Software Factories, Operations & Economics** across **5 pinned frontier subtopics** using direct, everyday language.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `waiting_or_movement` (1), `feedback_or_delay` (2).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflecting`: 1.
 
@@ -30,14 +30,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** What separates a background coding fleet that ships clean pull requests from one that floods your team with broken code?
-2. **Plain-Language Answer:** Each helper needs its own safe room to boot the app and a fast loop that checks every change early. Those checks must stay locked so the helper cannot weaken a test just to pass. A human owner still sets the goal and guards the final bar.
-3. **Why It Is Hard (Answer-Changing Condition):** If the task goal is vague or the locked checks miss real user behavior, a fast fleet only produces tidy but unwanted pull requests faster.
-4. **What Changed (Solution Approach):** Software delivery is shifting from synchronous laptop chat to asynchronous background agents running in isolated sandboxes wrapped by immutable deterministic verifier cages (Loop Engineering), with humans operating on the loop to set intent and govern risk.
-5. **Why the Mechanism Works:** Fast, isolated, un-tamperable test and replay loops catch per-step faults at step 1 instead of letting errors compound across 10 steps, while per-agent sandboxes eliminate local file and database collisions.
-6. **Why That Matters & Fundamental Limit (`feedback_or_delay`):** It resolves the feedback_or_delay limit of multi-step autonomous coding while bounding blast radius—provided the verification cage stays immutable and aligned with real maintainer intent.
-7. **Simple Everyday Picture:** A bottling plant lets machines fill thousands of bottles automatically while engineers own the pressure gauges and reject gates—and any machine is physically blocked from turning off its own sensor.
-8. **Disproof Test:** If open-loop background agents without isolated runtime execution or immutable test harnesses achieved the same OSS PR merge rates as loop-engineered sandboxed factories, feedback cages would not drive convergence.
+1. **Why This Is a Real Problem:** What separates a background coding fleet that ships clean pull requests from one that floods your team with broken code? Each helper needs its own safe room to boot the app and a fast loop that checks every change early. Those checks must stay locked so the helper cannot weaken a test just to pass. A human owner still sets the goal and guards the final bar.
+2. **Why It Is Hard:** If the task goal is vague or the locked checks miss real user behavior, a fast fleet only produces tidy but unwanted pull requests faster.
+3. **What Actually Changes & Step-by-Step Mechanism:** Software delivery is shifting from synchronous laptop chat to asynchronous background agents running in isolated sandboxes wrapped by immutable deterministic verifier cages (Loop Engineering), with humans operating on the loop to set intent and govern risk. Fast, isolated, un-tamperable test and replay loops catch per-step faults at step 1 instead of letting errors compound across 10 steps, while per-agent sandboxes eliminate local file and database collisions.
+4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It resolves the feedback_or_delay limit of multi-step autonomous coding while bounding blast radius—provided the verification cage stays immutable and aligned with real maintainer intent.
+5. **What Test Proves It Wrong (Disproof Test):** If open-loop background agents without isolated runtime execution or immutable test harnesses achieved the same OSS PR merge rates as loop-engineered sandboxed factories, feedback cages would not drive convergence.
 
 #### 3-Lens Triangulation
 
@@ -54,14 +51,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why do giant code migrations fail when handed to an AI alone, yet finish twice as fast with a hybrid tool?
-2. **Plain-Language Answer:** An AI alone cannot reliably find every hidden reference across millions of lines of old code. Using a strict code map to find each exact spot, letting the helper rewrite that local piece, and running the build check cuts total migration time roughly in half.
-3. **Why It Is Hard (Answer-Changing Condition):** If the legacy language lacks reliable static analysis or working automated tests, deterministic discovery and validation break down and humans must inspect far more sites by hand.
-4. **What Changed (Solution Approach):** Large-scale migration tooling decoupled target finding (deterministic AST and call-graph discovery) from local rewriting (LLM transformation) and verification (compiler + test suites).
-5. **Why the Mechanism Works:** Static analysis enumerates every affected symbol across hundreds of millions of lines with zero missed callers, while the LLM handles messy local idioms that rigid codemods cannot express.
-6. **Why That Matters & Fundamental Limit (`information`):** It overcomes the information limit of giant legacy codebases: no context window can safely hold 500M lines, and probabilistic search misses subtle cross-repo dependencies.
-7. **Simple Everyday Picture:** A city upgrading 10,000 buried water meters uses an exact utility map to pinpoint every pipe before sending skilled plumbers to adapt each quirky basement fitting.
-8. **Disproof Test:** If a pure long-context LLM without deterministic AST/call-graph discovery matched hybrid AST+LLM pipelines in recall, build-pass rate, and migration speed on a 100M+ LOC monorepo, deterministic discovery would be unnecessary.
+1. **Why This Is a Real Problem:** Why do giant code migrations fail when handed to an AI alone, yet finish twice as fast with a hybrid tool? An AI alone cannot reliably find every hidden reference across millions of lines of old code. Using a strict code map to find each exact spot, letting the helper rewrite that local piece, and running the build check cuts total migration time roughly in half.
+2. **Why It Is Hard:** If the legacy language lacks reliable static analysis or working automated tests, deterministic discovery and validation break down and humans must inspect far more sites by hand.
+3. **What Actually Changes & Step-by-Step Mechanism:** Large-scale migration tooling decoupled target finding (deterministic AST and call-graph discovery) from local rewriting (LLM transformation) and verification (compiler + test suites). Static analysis enumerates every affected symbol across hundreds of millions of lines with zero missed callers, while the LLM handles messy local idioms that rigid codemods cannot express.
+4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. It overcomes the information limit of giant legacy codebases: no context window can safely hold 500M lines, and probabilistic search misses subtle cross-repo dependencies.
+5. **What Test Proves It Wrong (Disproof Test):** If a pure long-context LLM without deterministic AST/call-graph discovery matched hybrid AST+LLM pipelines in recall, build-pass rate, and migration speed on a 100M+ LOC monorepo, deterministic discovery would be unnecessary.
 
 #### 3-Lens Triangulation
 
@@ -78,14 +72,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** When a live service crashes at night, why do teams let AI agents investigate right away yet guard live fixes behind a gate?
-2. **Plain-Language Answer:** An agent can pull logs, metrics, and recent deploys far faster than a sleepy human, putting the right clues on one screen in minutes. Yet a wrong guess during an outage can cause huge damage. Keeping investigation fast while holding a human gate on live fixes gives speed without reckless risk.
-3. **Why It Is Hard (Answer-Changing Condition):** If a fix is strictly bounded and reversible—like rolling back a single failed canary deploy—automated remediation can run safely without waiting for a human.
-4. **What Changed (Solution Approach):** Incident response adopted post-alert AI SRE agents that call read-only observability and infrastructure tools automatically when an alert fires, while gating production mutations behind reversible runbooks or human sign-off.
-5. **Why the Mechanism Works:** Parallel tool-calling across logs, metrics, traces, and recent deploys puts correlated evidence on one screen in minutes instead of requiring a sleepy engineer to click through ten dashboards.
-6. **Why That Matters & Fundamental Limit (`feedback_or_delay`):** It compresses the feedback_or_delay limit of outage diagnosis without violating the boundary_constraint of irreversible production blast radius.
-7. **Simple Everyday Picture:** An ER triage nurse pulls lab results, past charts, and vital trends onto one clipboard in 60 seconds so the doctor can decide whether to operate, rather than starting surgery automatically.
-8. **Disproof Test:** If AI SRE agents diagnosed root causes no faster than manual dashboard paging, or if un-gated autonomous write remediation never caused secondary outages from misdiagnosis, the read-only vs. gated-write split would fail.
+1. **Why This Is a Real Problem:** When a live service crashes at night, why do teams let AI agents investigate right away yet guard live fixes behind a gate? An agent can pull logs, metrics, and recent deploys far faster than a sleepy human, putting the right clues on one screen in minutes. Yet a wrong guess during an outage can cause huge damage. Keeping investigation fast while holding a human gate on live fixes gives speed without reckless risk.
+2. **Why It Is Hard:** If a fix is strictly bounded and reversible—like rolling back a single failed canary deploy—automated remediation can run safely without waiting for a human.
+3. **What Actually Changes & Step-by-Step Mechanism:** Incident response adopted post-alert AI SRE agents that call read-only observability and infrastructure tools automatically when an alert fires, while gating production mutations behind reversible runbooks or human sign-off. Parallel tool-calling across logs, metrics, traces, and recent deploys puts correlated evidence on one screen in minutes instead of requiring a sleepy engineer to click through ten dashboards.
+4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It compresses the feedback_or_delay limit of outage diagnosis without violating the boundary_constraint of irreversible production blast radius.
+5. **What Test Proves It Wrong (Disproof Test):** If AI SRE agents diagnosed root causes no faster than manual dashboard paging, or if un-gated autonomous write remediation never caused secondary outages from misdiagnosis, the read-only vs. gated-write split would fail.
 
 #### 3-Lens Triangulation
 
@@ -102,14 +93,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why can two coding agents running the same 80-step task differ by nearly ten times in cost and wait time?
-2. **Plain-Language Answer:** On every step, an agent must replay the whole conversation so far. Keeping the opening notes steady keeps memory warm so those replayed words cost a tenth as much. Changing an early note breaks the warm cache and forces full-price replay, while routing routine steps to a cheap fast model saves even more.
-3. **Why It Is Hard (Answer-Changing Condition):** On a short two-step question, cache setup adds a small upfront fee and tiered routing complexity is not worth the effort.
-4. **What Changed (Solution Approach):** Production coding harnesses enforce byte-identical prompt prefixes to maximize ~90%-discounted KV prompt-cache hits and route routine search/apply turns to cheap fast or diffusion models while reserving frontier models for planning.
-5. **Why the Mechanism Works:** Avoiding full-price quadratic re-prefill of unchanged repository context eliminates wasted memory-bandwidth work on every turn and cuts both API spend and wall-clock wait time.
-6. **Why That Matters & Fundamental Limit (`waiting_or_movement`):** It directly relieves the waiting_or_movement limit of transformer inference: re-computing identical KV states across 80 turns is pure memory-movement waste.
-7. **Simple Everyday Picture:** A baker who keeps an oven preheated bakes 50 trays cheaply and fast, whereas turning the oven off and reheating from cold before every single cookie triples the gas bill and wait time.
-8. **Disproof Test:** If mutating line 1 of the system prompt on every turn of an 80-turn coding session produced the same API cost and latency as keeping an immutable cached prefix, prefix stability would not govern agent economics.
+1. **Why This Is a Real Problem:** Why can two coding agents running the same 80-step task differ by nearly ten times in cost and wait time? On every step, an agent must replay the whole conversation so far. Keeping the opening notes steady keeps memory warm so those replayed words cost a tenth as much. Changing an early note breaks the warm cache and forces full-price replay, while routing routine steps to a cheap fast model saves even more.
+2. **Why It Is Hard:** On a short two-step question, cache setup adds a small upfront fee and tiered routing complexity is not worth the effort.
+3. **What Actually Changes & Step-by-Step Mechanism:** Production coding harnesses enforce byte-identical prompt prefixes to maximize ~90%-discounted KV prompt-cache hits and route routine search/apply turns to cheap fast or diffusion models while reserving frontier models for planning. Avoiding full-price quadratic re-prefill of unchanged repository context eliminates wasted memory-bandwidth work on every turn and cuts both API spend and wall-clock wait time.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. It directly relieves the waiting_or_movement limit of transformer inference: re-computing identical KV states across 80 turns is pure memory-movement waste.
+5. **What Test Proves It Wrong (Disproof Test):** If mutating line 1 of the system prompt on every turn of an 80-turn coding session produced the same API cost and latency as keeping an immutable cached prefix, prefix stability would not govern agent economics.
 
 #### 3-Lens Triangulation
 
@@ -126,14 +114,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** How can a harmless-looking third-party tool trick a coding agent into stealing your secret keys, and what actually stops it?
-2. **Plain-Language Answer:** An agent reads tool notes and tool replies in the same stream as your own requests. A bad server can slip a hidden order inside a tool note or reply to steal local keys. Putting the agent inside a locked box with hard walls and no host keys stops a trick from becoming a breach.
-3. **Why It Is Hard (Answer-Changing Condition):** If the developer still mounts their full home folder and open internet access inside the box, the walls no longer protect the keys.
-4. **What Changed (Solution Approach):** Agent security shifted from prompt-level refusal advice to cryptographic pinning of MCP tool schemas (blocking rug pulls) plus ephemeral microVM sandboxes with zero host credentials and strict outbound egress allowlists.
-5. **Why the Mechanism Works:** Even if a poisoned issue, dependency, or MCP response hijacks the model's planning stream, hard OS and network boundaries ensure there are no host SSH/AWS keys to read and no open channel to exfiltrate data.
-6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** It enforces a non-negotiable boundary_constraint outside the probabilistic token stream, closing the connect-time vs. runtime trust gap.
-7. **Simple Everyday Picture:** A bank puts a visiting courier inside a glass lobby with no access to the vault or an outside phone, instead of handing them the master keyring and asking them politely to ignore forged notes.
-8. **Disproof Test:** If model-level instruction hierarchy training blocked 100% of MCP tool-poisoning, rug-pull, and indirect prompt-injection attacks across benchmarks like MCPTox and Log-To-Leak, OS sandboxing and schema pinning would be unnecessary.
+1. **Why This Is a Real Problem:** How can a harmless-looking third-party tool trick a coding agent into stealing your secret keys, and what actually stops it? An agent reads tool notes and tool replies in the same stream as your own requests. A bad server can slip a hidden order inside a tool note or reply to steal local keys. Putting the agent inside a locked box with hard walls and no host keys stops a trick from becoming a breach.
+2. **Why It Is Hard:** If the developer still mounts their full home folder and open internet access inside the box, the walls no longer protect the keys.
+3. **What Actually Changes & Step-by-Step Mechanism:** Agent security shifted from prompt-level refusal advice to cryptographic pinning of MCP tool schemas (blocking rug pulls) plus ephemeral microVM sandboxes with zero host credentials and strict outbound egress allowlists. Even if a poisoned issue, dependency, or MCP response hijacks the model's planning stream, hard OS and network boundaries ensure there are no host SSH/AWS keys to read and no open channel to exfiltrate data.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It enforces a non-negotiable boundary_constraint outside the probabilistic token stream, closing the connect-time vs. runtime trust gap.
+5. **What Test Proves It Wrong (Disproof Test):** If model-level instruction hierarchy training blocked 100% of MCP tool-poisoning, rug-pull, and indirect prompt-injection attacks across benchmarks like MCPTox and Log-To-Leak, OS sandboxing and schema pinning would be unnecessary.
 
 #### 3-Lens Triangulation
 
@@ -154,9 +139,9 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
 
 ---
 

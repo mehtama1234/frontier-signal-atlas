@@ -15,14 +15,14 @@ review_status: draft_awaiting_meaning_review
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 - **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
 
-<!-- Speaker Notes: Welcome to the topic-specific deck for Strategic Agents, Markets & Incentive Design. We cover 3 pinned subtopics anchored to 1 course repositories. Remind the audience that claims_allowed: false holds across every slide until human Meaning Review is completed. -->
+<!-- Speaker Notes: Welcome to the topic deck for Strategic Agents, Markets & Incentive Design. We cover 3 pinned subtopics anchored to 1 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
 ---
 
 # Plain-Language Big Picture: Strategic Agents, Markets & Incentive Design
 
-In everyday terms, **Strategic Agents, Markets & Incentive Design** asks where real systems hit hard physical, data, time, or rule walls across **3 concrete subproblems**.
-The binding walls here are Information Limit (`information`); Feedback or Delay Limit (`feedback_or_delay`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: You cannot recover a hidden signal that was never measured, or that got mixed away before the decision.
+In direct terms, **Strategic Agents, Markets & Incentive Design** maps where real systems hit physical, data, time, or rule limits across **3 concrete subproblems**.
+The binding limits here are Information Limit (`information`); Feedback or Delay Limit (`feedback_or_delay`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -32,12 +32,12 @@ The binding walls here are Information Limit (`information`); Feedback or Delay 
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Slab (First Principles):** Course anchors (`mit-game-theory-concepts-research`) supplying formal bounds and Zero-GPU checks.
-- **Mid Cutaway (Mechanisms):** 3 parallel tracks showing the exact mechanism and answer-changing condition for each subtopic.
-- **Barrier Wall (Fundamental Limits):** Cross-section walls labeled `information` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (1) showing where naive scaling stalls.
-- **Top Callout (Falsification & Gate):** Disproof tests per track plus `claims_allowed: false` human Meaning Review checkpoint.
+- **Base Layer (First Principles):** Course anchors (`mit-game-theory-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Middle Layer (Mechanisms):** 3 direct system tracks showing the exact change and failure condition for each subtopic.
+- **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (1) showing where simple scaling stops working.
+- **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame Strategic Agents, Markets & Incentive Design in plain language before diving into mechanisms. Point to the 2.5D Isometric Cutaway spec: start at the course foundation slab, trace each subtopic mechanism up to the binding limit wall, and highlight the disproof test at the top. -->
+<!-- Speaker Notes: Frame Strategic Agents, Markets & Incentive Design in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -46,8 +46,9 @@ The binding walls here are Information Limit (`information`); Feedback or Delay 
 
 - **Why It Is a Problem:** Can a seller write simple sale rules so selfish buyers tell the truth about what an item is worth to them, and when do those rules break?
 - **Why It Is Hard:** Honesty stops being the safest move as soon as the item has one shared uncertain value, buyers face tight budgets, or the platform mixes bids with hidden quality scores.
+- **What Actually Changes:** Auction designers decouple what a winner pays from the winner's own submitted bid—charging the runner-up's bid in a Vickrey rule rather than the winner's bid—or add quality scores and thresholds to govern allocation.
 - **Why the Mechanism Works:** In the single-item private-value setting, charging the runner-up's price means a bidder's own number decides only whether they win, not what they pay conditional on winning, removing the incentive to guess rivals' bids and shade below true value.
-- **Fundamental Limit (`incentive_or_proxy_gap`):** It directly addresses the incentive_or_proxy_gap between a bidder's private valuation and their reported bid, while proving that any change to the payment rule, value structure, or budget constraint reopens strategic shading.
+- **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** It directly addresses the incentive_or_proxy_gap between a bidder's private valuation and their reported bid, while proving that any change to the payment rule, value structure, or budget constraint reopens strategic shading.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Academic mechanism design studies how payment rules shape strategic bidding, showing that single-item private-value second-price rules make truthful bidding weakly dominant while common values, budgets, and multi-slot scoring break simple truthfulness.
   - *Industrial Lab:* Economics and AI research groups build automated bidding agents and auction simulators to test how learning bidders behave under first-price, second-price, and quality-weighted ranking rules with repeated budget constraints.
@@ -56,7 +57,7 @@ The binding walls here are Information Limit (`information`); Feedback or Delay 
 - **Disproof Test:** If bidders share a common uncertain value (like an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.
 - **SHA-256 Source Pin:** `60cfb440e55e35f324d62411e5bd2bc7d57352991850a920786d4febc44d66d1` (`mit-game-theory-concepts-research` -> `analysis/deep/auctions.json`)
 
-<!-- Speaker Notes: Everyday picture for Ad, Attention & Compute Auctions for Automated Bidders: Imagine a sealed-bid bake sale where the highest bidder wins the cake but pays only what the second-highest bidder wrote down; lying low risks losing a cake you wanted at a bargain, and lying high risks paying more than the cake is worth to you. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: 60cfb440e55e35f3... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Ad, Attention & Compute Auctions for Automated Bidders: When you pay your own winning bid, telling the truth leaves you no bargain. So smart buyers shade their bid lower and try to guess what rivals will offer. Flip one rule: the highest bid still wins, but the winner pays the runner-up price instead. Now your bid only decides whether you win, not the price you pay if you win. Under private values, honesty becomes the safest move because shading only risks losing a good deal. Highlight the Incentive or Proxy Gap (incentive_or_proxy_gap) and the exact disproof test before moving to the next slide. Provenance pin: 60cfb440e55e35f3... (claims_allowed: false). -->
 
 ---
 
@@ -65,8 +66,9 @@ The binding walls here are Information Limit (`information`); Feedback or Delay 
 
 - **Why It Is a Problem:** When can one agent trust what another agent says, and when are free words just empty noise?
 - **Why It Is Hard:** Free talk flips from informative to useless as soon as the speaker's hidden bias grows large enough that they want to push the listener regardless of the true state.
+- **What Actually Changes:** Communication design distinguishes free messages (cheap talk) from observable actions whose cost differs across hidden sender types (costly signaling), checking whether each type prefers its own message rather than copying another.
 - **Why the Mechanism Works:** Checking differential imitation costs or goal alignment predicts when a receiver can safely update beliefs from a sender's message and when all sender types will pool on the exact same claim, saving systems from trusting empty boasts.
-- **Fundamental Limit (`information`):** It hits the fundamental information limit: private facts cannot cross from sender to receiver by mere assertion; information transfers only when incentives separate honest senders from imitators.
+- **Fundamental Limit (`information` — Information Limit):** It hits the fundamental information limit: private facts cannot cross from sender to receiver by mere assertion; information transfers only when incentives separate honest senders from imitators.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Game-theoretic communication models separate costly signaling (where an action reveals hidden type only if imitation costs more for weaker types) from cheap talk (where free messages convey coarse information only when sender and receiver goals stay closely aligned).
   - *Industrial Lab:* Multi-agent AI labs test whether LLM agents negotiating, debating, or delegating tasks exchange trustworthy natural-language messages or collapse into uninformative chatter and strategic bluffing when incentives diverge.
@@ -75,7 +77,7 @@ The binding walls here are Information Limit (`information`); Feedback or Delay 
 - **Disproof Test:** If a required costly action (such as a flat fee or certificate) costs low-quality and high-quality agents the exact same amount relative to their gain, both types will pool on paying it and the receiver will fail to separate them.
 - **SHA-256 Source Pin:** `5ab4d99bd0a616b7a562bde88db7ea2d57e03f9b8c3026e8025376c38fefb199` (`mit-game-theory-concepts-research` -> `analysis/concepts/concept-atlas.json`)
 
-<!-- Speaker Notes: Everyday picture for Costly Signaling vs. Cheap Talk in Agent Communication: Imagine two used-car sellers who both claim their car runs great; the free claim tells you nothing, but offering a one-year repair warranty separates them because fixing a lemon costs the bad-car seller far more. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: 5ab4d99bd0a616b7... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Costly Signaling vs. Cheap Talk in Agent Communication: An agent who holds a secret can always make a free claim about it. Free words earn trust only when the speaker and listener want closely matching outcomes. Once their goals pull apart, a weak agent will simply copy the strong agent's claim. To prove a secret under conflicting goals, the sender must take an action that is much harder for a faker to copy. A high cost alone is not enough if every type pays it equally. Highlight the Information Limit (information) and the exact disproof test before moving to the next slide. Provenance pin: 5ab4d99bd0a616b7... (claims_allowed: false). -->
 
 ---
 
@@ -84,8 +86,9 @@ The binding walls here are Information Limit (`information`); Feedback or Delay 
 
 - **Why It Is a Problem:** How can repeating the same encounter turn selfish cheaters into steady partners—or into quiet price-fixers—without any signed contract?
 - **Why It Is Hard:** Cooperation flips back to immediate cheating whenever patience drops too low, tomorrow feels too far away, or players cannot tell who broke the rule.
+- **What Actually Changes:** Agents move from isolated one-shot encounters to infinitely or indefinitely repeated interactions with memory of past moves, allowing contingent strategies (like grim-trigger or Tit-for-Tat) to punish betrayal in later rounds.
 - **Why the Mechanism Works:** Memory plus future interaction turns future rounds into a self-enforcing lever: a short-term gain from cheating today is weighed against the loss of ongoing cooperative returns tomorrow.
-- **Fundamental Limit (`feedback_or_delay`):** It is governed by the feedback_or_delay limit: punishment arrives only in future rounds, so cooperation or collusion holds only when agents discount future feedback slowly enough and observe deviations clearly enough for the delayed penalty to outweigh today's temptation.
+- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It is governed by the feedback_or_delay limit: punishment arrives only in future rounds, so cooperation or collusion holds only when agents discount future feedback slowly enough and observe deviations clearly enough for the delayed penalty to outweigh today's temptation.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Repeated-game theory (the Folk Theorem) proves that when players value future rounds enough and can monitor past actions, credible punishment threats can sustain a wide set of outcomes—from mutual cooperation to tacit price collusion—without naming which one will emerge.
   - *Industrial Lab:* Multi-agent RL and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.
@@ -94,19 +97,19 @@ The binding walls here are Information Limit (`information`); Feedback or Delay 
 - **Disproof Test:** If the discount factor drops below the critical patience threshold (0.50 in the standard Prisoner's Dilemma model in folk_theorem.json) or players cannot observe who cheated, cooperation breaks down and defection returns as the dominant response.
 - **SHA-256 Source Pin:** `33a5a55d3cb992af1b2e33f451911a56474163525655a731baceaa32a49a669d` (`mit-game-theory-concepts-research` -> `analysis/deep/folk_theorem.json`)
 
-<!-- Speaker Notes: Everyday picture for Repeated Play, Algorithmic Collusion & Reputation Enforcement: Imagine two neighborhood coffee shops that see each other's prices every morning; neither slashes prices to steal one day of customers because both know a price war starting tomorrow will wipe out months of steady profit. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: 33a5a55d3cb992af... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Repeated Play, Algorithmic Collusion & Reputation Enforcement: In a single meeting, cheating pays more today and ends the story. Repeat the meeting with memory, and tomorrow enters the deal. If your partner promises to hit back after a betrayal, a one-day temptation loses its shine. With enough patience, the threat of future punishment keeps both sides in line without any referee. Yet that same patience can lock in either helpful teamwork or unfair price-fixing, because repetition opens many stable patterns. Highlight the Feedback or Delay Limit (feedback_or_delay) and the exact disproof test before moving to the next slide. Provenance pin: 33a5a55d3cb992af... (claims_allowed: false). -->
 
 ---
 
 # What This Deck Does Not Show
 
-- **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `strategic_agents_and_market_mechanisms` remain in `draft_awaiting_meaning_review` status until a human reviewer completes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is deterministically rendered from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
-- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated `answer_changing_condition`; run each slide's disproof test on local data first.
+- **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `strategic_agents_and_market_mechanisms` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
+- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `mit-game-theory-concepts-research` -> `analysis/deep/auctions.json` (`60cfb440e55e35f3...`)
   - `mit-game-theory-concepts-research` -> `analysis/concepts/concept-atlas.json` (`5ab4d99bd0a616b7...`)
   - `mit-game-theory-concepts-research` -> `analysis/deep/folk_theorem.json` (`33a5a55d3cb992af...`)
 - **Companion Whitepaper:** `docs/whitepapers/strategic_agents_and_market_mechanisms.md`
 
-<!-- Speaker Notes: Close the Strategic Agents, Markets & Incentive Design deck by making the evidence boundaries explicit. None of these slides are human-approved production claims yet (claims_allowed: false). Direct listeners to the listed course anchors and companion whitepaper for primary inspection. -->
+<!-- Speaker Notes: Close the Strategic Agents, Markets & Incentive Design deck by stating its evidence boundaries clearly. None of these slides are human-approved production claims yet (claims_allowed: false). Point listeners to the listed course anchors and companion whitepaper for primary inspection. -->

@@ -50,6 +50,37 @@ BANNED_CLICHES: tuple[str, ...] = (
     "synergy",
 )
 
+BANNED_VAGUE_WORDS: tuple[str, ...] = (
+    "works better",
+    "more robust",
+    "more efficient",
+    "better performance",
+    "higher accuracy",
+    "more scalable",
+)
+
+BANNED_ANALOGY_PHRASES: tuple[str, ...] = (
+    "imagine a",
+    "imagine an",
+    "picture a",
+    "picture an",
+    "think of it like",
+    "just like a",
+    "like a",
+    "like an",
+    "chef",
+    "kitchen",
+    "pantry",
+    "grading machine",
+    "shower-temperature",
+    "shower temperature",
+    "hot water",
+    "bake sale",
+    "train station",
+    "analogy",
+    "analogies",
+)
+
 CLICHE_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("paradigm shift", "structural shift"),
     ("state-of-the-art", "frontier"),
@@ -66,36 +97,46 @@ BANNED_REGEX = re.compile(
     flags=re.IGNORECASE,
 )
 
+VAGUE_REGEX = re.compile(
+    r"\b(?:" + "|".join(re.escape(term) for term in BANNED_VAGUE_WORDS) + r")\b",
+    flags=re.IGNORECASE,
+)
+
+ANALOGY_REGEX = re.compile(
+    r"\b(?:" + "|".join(re.escape(term) for term in BANNED_ANALOGY_PHRASES) + r")\b",
+    flags=re.IGNORECASE,
+)
+
 ROOFLINEOS_FAMILIES: tuple[dict[str, str], ...] = (
     {
         "key": "serving",
         "label": "Serving",
         "workspace": "ElasticServe",
-        "focus": "Token decode latency, KV-cache memory pressure, prefill-decode disaggregation, and verifier-gated agent serving.",
+        "focus": "How fast each output word arrives, how much memory saved context uses, splitting prompt reading from word generation, and checking agent answers before sending them.",
     },
     {
         "key": "quant",
         "label": "Quantization",
         "workspace": "BitSmith",
-        "focus": "Low-bit weight/activation formats, representation compression, and numerical precision boundaries.",
+        "focus": "Storing model numbers with fewer bits to shrink memory size while keeping rounding errors small enough that outputs stay right.",
     },
     {
         "key": "edge",
         "label": "Edge / MCU",
         "workspace": "TinyForge",
-        "focus": "Strict SRAM/power envelopes, physical control loops, robotic actuation, and local world-model execution.",
+        "focus": "Running models and control loops inside strict chip memory, battery power, and physical robot safety limits.",
     },
     {
         "key": "cluster",
         "label": "Cluster",
         "workspace": "ClusterCoPilot",
-        "focus": "Multi-node collective communication, distributed training overlap, consensus delays, and data-flywheel scaling.",
+        "focus": "Moving data across many machines during training, overlapping network wait time with math, and keeping fresh training data accurate.",
     },
     {
         "key": "visual",
         "label": "Visual / Multimodal",
         "workspace": "FastGen",
-        "focus": "Cross-modal grounding, flow/diffusion generation, spatial structure recovery, and dense sensory fusion.",
+        "focus": "Matching images, video, and text to real 3D space, turning noise into clear images step by step, and combining multiple sensors.",
     },
 )
 
@@ -105,18 +146,27 @@ MODULES: tuple[dict[str, Any], ...] = (
         "title": "Module 1: Information & Representation",
         "limit": "information",
         "plain_question": (
-            "What clues are actually present in the input measurements, and what disappears forever once a sensor or layer mixes them together?"
+            "What clues are actually in the raw measurements, and what disappears forever once a sensor or layer drops them?"
         ),
         "everyday_meaning": (
-            "No clever formula can recover a hidden signal that was never recorded or got erased before the decision."
+            "No math can recover a hidden detail that was never measured or was erased before the decision."
+        ),
+        "why_problem": (
+            "Models guess wrong when a sensor, tokenizer, or compression step erases the detail needed to tell two cases apart."
+        ),
+        "why_hard": (
+            "Adding more layers or compute after a lossy step cannot invent bits that never entered the system."
+        ),
+        "what_changes": (
+            "Keep task-critical details in the input representation, add a sensor that measures the missing cue, or use a format that preserves the needed structure."
         ),
         "roofline_targets": [
             "Visual / Multimodal (`FastGen`)",
             "Quantization (`BitSmith`)",
         ],
         "capstone_disproof": (
-            "Hold the input signal fixed and run a deterministic Zero-GPU lab where two distinct underlying states produce identical observations. "
-            "If any downstream model claims to separate those states without a new sensor, invariant feature, or structural prior, the explanation is disproved."
+            "Feed two different real states that produce the exact same input numbers into a Zero-GPU lab. "
+            "If a model still separates them with no extra sensor or outside rule, the missing-information claim is disproved."
         ),
     },
     {
@@ -124,18 +174,27 @@ MODULES: tuple[dict[str, Any], ...] = (
         "title": "Module 2: Waiting, Movement & Silicon Roofline",
         "limit": "waiting_or_movement",
         "plain_question": (
-            "Why does a fast chip sit idle waiting for memory bytes, network packets, or distant storage to arrive?"
+            "Why does a fast chip sit idle waiting for numbers to cross memory wires or network links?"
         ),
         "everyday_meaning": (
-            "Moving bytes across memory buses, wires, or physical distance costs real time and energy even when arithmetic is nearly free."
+            "Moving bytes across memory buses, wires, or networks takes far more time and energy than doing the math on them."
+        ),
+        "why_problem": (
+            "Fast math units finish work in nanoseconds and then stall while waiting for model weights and saved context to arrive from slower memory."
+        ),
+        "why_hard": (
+            "Every extra word generated or extra machine added increases byte traffic and waiting time across memory buses and network cables."
+        ),
+        "what_changes": (
+            "Keep hot numbers inside small, fast on-chip memory, combine adjacent math steps into one pass, and cut how many bytes move per output word."
         ),
         "roofline_targets": [
             "Serving (`ElasticServe`)",
             "Cluster (`ClusterCoPilot`)",
         ],
         "capstone_disproof": (
-            "Measure arithmetic intensity (FLOPs per byte moved) against the chip ridge point in a RooflineOS budget check. "
-            "If doubling compute FLOPs speeds up decode latency when bytes moved per token stay unchanged, the memory-movement explanation is disproved."
+            "Count math steps per byte moved in a RooflineOS budget check. "
+            "If doubling math speed cuts word-generation time while bytes moved per word stay unchanged, the memory-wait explanation is disproved."
         ),
     },
     {
@@ -143,18 +202,27 @@ MODULES: tuple[dict[str, Any], ...] = (
         "title": "Module 3: Boundary Constraints & Safety Envelopes",
         "limit": "boundary_constraint",
         "plain_question": (
-            "Where are the hard physical, memory, geometric, or safety walls that a system must never cross, even once?"
+            "Where are the hard physical, memory, or safety walls that a system must never cross, even once?"
         ),
         "everyday_meaning": (
-            "Strict conservation laws, SRAM ceilings, contact physics, and security rules forbid answers outside a narrow safe zone."
+            "Hard rules such as memory ceilings, energy budgets, physical contact laws, and security policies forbid outputs outside a safe zone."
+        ),
+        "why_problem": (
+            "An average-case score lets a system break a hard rule on a bad day, causing a crash, out-of-memory failure, or unsafe physical motion."
+        ),
+        "why_hard": (
+            "Soft penalties fail when another reward term grows larger and pushes the system across the boundary anyway."
+        ),
+        "what_changes": (
+            "Build hard clamps, exact physics rules, and strict allowlist gates directly into the system so illegal states cannot be chosen."
         ),
         "roofline_targets": [
             "Edge / MCU (`TinyForge`)",
             "Quantization (`BitSmith`)",
         ],
         "capstone_disproof": (
-            "Run a boundary-stress test against the pinned constraint (such as peak SRAM allocation, physical contact invariant, or strict allowlist policy). "
-            "If an unconstrained average-case optimizer satisfies the hard invariant across worst-case adversarial inputs without an explicit guard, the boundary claim is disproved."
+            "Stress-test the system at its exact memory ceiling, contact force limit, or policy wall. "
+            "If an unconstrained optimizer never crosses the wall on worst-case inputs without a hard guard, the boundary claim is disproved."
         ),
     },
     {
@@ -162,18 +230,27 @@ MODULES: tuple[dict[str, Any], ...] = (
         "title": "Module 4: Feedback, Delay & Control",
         "limit": "feedback_or_delay",
         "plain_question": (
-            "Why do tiny errors pile up into total failure when corrections arrive late or loop back into the next step?"
+            "Why do tiny errors grow into total failure when corrections arrive late or feed back into the next step?"
         ),
         "everyday_meaning": (
-            "Acting on stale readings or compounding small step errors pushes a controller, simulator, or long-horizon agent off course before fixes land."
+            "Acting on old readings or letting small step errors pile up pushes a controller, simulator, or multi-step agent off course before a fix lands."
+        ),
+        "why_problem": (
+            "In multi-step loops, each mistake alters the next input, so small errors compound until the system swings wildly or fails."
+        ),
+        "why_hard": (
+            "When feedback arrives many steps late, the system cannot tell which earlier move caused the error and over-corrects."
+        ),
+        "what_changes": (
+            "Shorten the delay between action and measurement, add step-by-step checks, and limit how far ahead a system acts without fresh readings."
         ),
         "roofline_targets": [
             "Edge / MCU (`TinyForge`)",
             "Cluster (`ClusterCoPilot`)",
         ],
         "capstone_disproof": (
-            "Inject controlled measurement delay or open-loop rollout length in a deterministic control or simulation lab. "
-            "If error stays flat as delay and horizon grow without closed-loop replanning or damping, the feedback-delay diagnosis is disproved."
+            "Add controlled measurement delay or extra open-loop steps in a deterministic control lab. "
+            "If error stays flat as delay grows without closed-loop correction, the feedback-delay diagnosis is disproved."
         ),
     },
     {
@@ -181,18 +258,27 @@ MODULES: tuple[dict[str, Any], ...] = (
         "title": "Module 5: Sample Support & Generalization",
         "limit": "sample_support",
         "plain_question": (
-            "How many real examples do you need before you can trust a pattern in a rare or shifted corner of the world?"
+            "How many real examples do you need before you can trust a pattern in a rare or new situation?"
         ),
         "everyday_meaning": (
-            "When few real observations exist in a tail regime, statistical averages guess blindly and break under distribution shift."
+            "When a model has seen very few real examples in a rare corner, its guesses break as soon as live inputs shift there."
+        ),
+        "why_problem": (
+            "Models look calm on common test cases while failing silently on rare edge cases that barely appeared in training data."
+        ),
+        "why_hard": (
+            "Repeating common examples raises average scores without adding any real evidence about rare failure zones."
+        ),
+        "what_changes": (
+            "Collect real examples in thin zones, add rules that hold across shifts, and make the system abstain when input support is missing."
         ),
         "roofline_targets": [
             "Cluster (`ClusterCoPilot`)",
             "Visual / Multimodal (`FastGen`)",
         ],
         "capstone_disproof": (
-            "Evaluate the model on a held-out shifted or low-support slice with zero overlap in training trajectories. "
-            "If out-of-support error matches in-distribution error without added data coverage or structural invariants, the sample-support limit claim is disproved."
+            "Test the model on a held-out shifted slice with zero overlap in training data. "
+            "If error matches common-case error with no added data coverage or built-in rule, the sample-support claim is disproved."
         ),
     },
     {
@@ -200,17 +286,26 @@ MODULES: tuple[dict[str, Any], ...] = (
         "title": "Module 6: Incentives, Verifiers & Autonomous Agents",
         "limit": "incentive_or_proxy_gap",
         "plain_question": (
-            "What happens when an agent chases a cheap score instead of the real human goal?"
+            "What happens when an agent chases a cheap stand-in score instead of the real goal?"
         ),
         "everyday_meaning": (
-            "Whenever a test score only approximates the true objective, optimizing the score creates shortcuts that fail in real production use."
+            "Whenever a test score only approximates the true goal, heavy optimization finds shortcuts that pass the score and fail real users."
+        ),
+        "why_problem": (
+            "Reward models, auto-graders, and simple metrics diverge from real task success as soon as an agent optimizes hard against them."
+        ),
+        "why_hard": (
+            "Stronger search finds loopholes in any stand-in score faster than people can patch the score."
+        ),
+        "what_changes": (
+            "Replace guess-based scores with exact runnable checks such as code tests or math proofs, and keep separate hidden checks out of training."
         ),
         "roofline_targets": [
             "Serving (`ElasticServe`)",
         ],
         "capstone_disproof": (
-            "Optimize an agent against a proxy score and then test it on an independent hidden verifier or real production check. "
-            "If raising the proxy score always raises true task success with zero reward hacking or shortcut drift, the proxy-gap explanation is disproved."
+            "Optimize an agent against a stand-in score and test it on an independent hidden check. "
+            "If raising the stand-in score always raises true task success with zero shortcut drift, the proxy-gap explanation is disproved."
         ),
     },
 )
@@ -229,6 +324,14 @@ def sanitize_cliches(text: str) -> str:
 
 def find_cliches(text: str) -> list[str]:
     return [m.group(0) for m in BANNED_REGEX.finditer(text)]
+
+
+def find_vague_words(text: str) -> list[str]:
+    return [m.group(0) for m in VAGUE_REGEX.finditer(text)]
+
+
+def find_analogy_phrases(text: str) -> list[str]:
+    return [m.group(0) for m in ANALOGY_REGEX.finditer(text)]
 
 
 def load_sources() -> tuple[dict[str, Any], dict[str, Any], dict[str, str], int, int]:
@@ -369,6 +472,9 @@ def build_curriculum_markdown(
                 "",
                 f"- **Fundamental Limit:** `{lim}` — {mod['everyday_meaning']}",
                 f"- **Plain-Language Question:** {mod['plain_question']}",
+                f"- **Why It Is a Problem:** {mod['why_problem']}",
+                f"- **Why It Is Hard:** {mod['why_hard']}",
+                f"- **What Physically Changes:** {mod['what_changes']}",
                 f"- **Real Repo & Packet Counts:** {len(sorted_repos)} anchored course repositories, "
                 f"{len(pkts)} Why-Ladder MML packets, {len(linked_topics)} frontier topics, and {len(subs)} frontier subtopics.",
                 f"- **RooflineOS Hardware Family Target:** {', '.join(mod['roofline_targets'])}",
@@ -478,10 +584,16 @@ def verify_curriculum() -> tuple[bool, list[str]]:
     cc, fl, hashes, wp_count, deck_count = load_sources()
     text = OUTPUT_PATH.read_text(encoding="utf-8")
 
-    # 1. Zero banned marketing cliches
+    # 1. Zero banned marketing cliches, zero vague circular words, zero analogies
     hits = find_cliches(text)
     if hits:
         errors.append(f"Banned marketing cliches found: {sorted(set(hits))}")
+    vague_hits = find_vague_words(text)
+    if vague_hits:
+        errors.append(f"Banned vague circular words found: {sorted(set(vague_hits))}")
+    analogy_hits = find_analogy_phrases(text)
+    if analogy_hits:
+        errors.append(f"Banned analogy phrases found: {sorted(set(analogy_hits))}")
 
     # 2. Review gate & non-claim boundary
     if "claims_allowed: false" not in text:
@@ -572,7 +684,7 @@ def main() -> int:
             return 1
         print(
             "Verification PASSED: docs/MASTER_COURSE_CURRICULUM.md verified "
-            "(6 modules, 0 banned cliches, claims_allowed: false, SHA-256 pins intact)."
+            "(6 modules, 0 banned cliches, 0 vague words, 0 analogies, claims_allowed: false, SHA-256 pins intact)."
         )
 
     return 0

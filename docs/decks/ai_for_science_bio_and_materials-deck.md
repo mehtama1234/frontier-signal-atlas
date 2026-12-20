@@ -15,14 +15,14 @@ review_status: draft_awaiting_meaning_review
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 - **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
 
-<!-- Speaker Notes: Welcome to the topic-specific deck for AI for Science, Bio/Drug Discovery & Materials Automation. We cover 4 pinned subtopics anchored to 1 course repositories. Remind the audience that claims_allowed: false holds across every slide until human Meaning Review is completed. -->
+<!-- Speaker Notes: Welcome to the topic deck for AI for Science, Bio/Drug Discovery & Materials Automation. We cover 4 pinned subtopics anchored to 1 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
 ---
 
 # Plain-Language Big Picture: AI for Science, Bio/Drug Discovery & Materials Automation
 
-In everyday terms, **AI for Science, Bio/Drug Discovery & Materials Automation** asks where real systems hit hard physical, data, time, or rule walls across **4 concrete subproblems**.
-The binding walls here are Boundary Constraint (`boundary_constraint`); Feedback or Delay Limit (`feedback_or_delay`); Sample Support Limit (`sample_support`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules forbid solutions outside a strict safe region.
+In direct terms, **AI for Science, Bio/Drug Discovery & Materials Automation** maps where real systems hit physical, data, time, or rule limits across **4 concrete subproblems**.
+The binding limits here are Boundary Constraint (`boundary_constraint`); Feedback or Delay Limit (`feedback_or_delay`); Sample Support Limit (`sample_support`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -33,12 +33,12 @@ The binding walls here are Boundary Constraint (`boundary_constraint`); Feedback
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Slab (First Principles):** Course anchors (`frontier-signal-atlas`) supplying formal bounds and Zero-GPU checks.
-- **Mid Cutaway (Mechanisms):** 4 parallel tracks showing the exact mechanism and answer-changing condition for each subtopic.
-- **Barrier Wall (Fundamental Limits):** Cross-section walls labeled `boundary_constraint` (1), `feedback_or_delay` (2), `sample_support` (1) showing where naive scaling stalls.
-- **Top Callout (Falsification & Gate):** Disproof tests per track plus `claims_allowed: false` human Meaning Review checkpoint.
+- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`) supplying formal bounds and Zero-GPU checks.
+- **Middle Layer (Mechanisms):** 4 direct system tracks showing the exact change and failure condition for each subtopic.
+- **Limit Boundary (Hard Walls):** Cross-section markers labeled `boundary_constraint` (1), `feedback_or_delay` (2), `sample_support` (1) showing where simple scaling stops working.
+- **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame AI for Science, Bio/Drug Discovery & Materials Automation in plain language before diving into mechanisms. Point to the 2.5D Isometric Cutaway spec: start at the course foundation slab, trace each subtopic mechanism up to the binding limit wall, and highlight the disproof test at the top. -->
+<!-- Speaker Notes: Frame AI for Science, Bio/Drug Discovery & Materials Automation in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -47,8 +47,9 @@ The binding walls here are Boundary Constraint (`boundary_constraint`); Feedback
 
 - **Why It Is a Problem:** If AI can now predict the 3D shape of almost any protein and drug pair, why do new medicines still take years to test in real labs?
 - **Why It Is Hard:** For narrow, well-characterized binder targets where lab assays run fast in parallel, AI shortlists already cut early discovery from years to months.
+- **What Actually Changes:** Computational biology shifted from rigid physics docking and single-protein folding to unified all-atom diffusion models (AlphaFold 3, Boltz-1/2) that jointly predict protein, nucleic-acid, and small-molecule complexes.
 - **Why the Mechanism Works:** Joint all-atom modeling narrows millions of candidate molecules down to a focused shortlist of plausible binders in hours instead of years of blind high-throughput screening.
-- **Fundamental Limit (`sample_support`):** It addresses the sample_support limit of exploring vast chemical/sequence space, though physical wet-lab assays remain mandatory because training data over-represents crystallized static structures rather than messy living biology.
+- **Fundamental Limit (`sample_support` — Sample Support Limit):** It addresses the sample_support limit of exploring vast chemical/sequence space, though physical wet-lab assays remain mandatory because training data over-represents crystallized static structures rather than messy living biology.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Structural-biology models progressed from single-chain folding (AlphaFold 2) to all-atom biomolecular complexes (AlphaFold 3, RoseTTAFold All-Atom, open-source Boltz-1/2), modeling proteins, DNA/RNA, and small-molecule ligands together.
   - *Industrial Lab:* Labs combine diffusion structure generators (RFdiffusion, AlphaFold 3) with inverse-folding models to propose thousands of de novo binders in silico, while open weights (Boltz-1/2) democratize academic and biotech iteration.
@@ -57,7 +58,7 @@ The binding walls here are Boundary Constraint (`boundary_constraint`); Feedback
 - **Disproof Test:** If in-silico structure confidence scores predicted real wet-lab binding affinity, expression, and human toxicity with >95% precision without physical assays, wet-lab screening bottlenecks would disappear.
 - **SHA-256 Source Pin:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` (`frontier-signal-atlas` -> `data/frontier-sources-2026.md`)
 
-<!-- Speaker Notes: Everyday picture for Biomolecular Structure Prediction & De Novo Protein Design: A locksmith uses a 3D scanner to design 50 plausible key blanks overnight instead of carving 100,000 by hand, yet still has to walk to the real door and turn each key in the lock. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: f16ae7a8c4d860ee... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Biomolecular Structure Prediction & De Novo Protein Design: AI gives scientists a sharp shortlist by predicting how a drug and protein fit together in a still snapshot. Yet living bodies move, fold, and react in ways still snapshots do not capture. Every promising design still must pass real lab tests for safety and true effect. Highlight the Sample Support Limit (sample_support) and the exact disproof test before moving to the next slide. Provenance pin: f16ae7a8c4d860ee... (claims_allowed: false). -->
 
 ---
 
@@ -66,8 +67,9 @@ The binding walls here are Boundary Constraint (`boundary_constraint`); Feedback
 
 - **Why It Is a Problem:** If AI already proposed millions of new battery and chip materials, why are they not sitting in phones and factories yet?
 - **Why It Is Hard:** When generative models are paired directly with synthesis-recipe predictors and automated robotic furnaces, the lab funnel widens significantly.
+- **What Actually Changes:** Materials discovery moved from manual element substitution to graph neural networks and crystal diffusion models (GNoME, MatterGen) capable of proposing millions of novel inorganic structures.
 - **Why the Mechanism Works:** Generative and graph surrogates filter vast compositional spaces cheaply before spending expensive quantum-mechanical (DFT) compute or lab furnace time.
-- **Fundamental Limit (`feedback_or_delay`):** It exposes a stark feedback_or_delay bottleneck: virtual generation takes milliseconds, quantum DFT verification takes hours, and proving a real synthesis pathway in a physical furnace takes weeks.
+- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It exposes a stark feedback_or_delay bottleneck: virtual generation takes milliseconds, quantum DFT verification takes hours, and proving a real synthesis pathway in a physical furnace takes weeks.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (DFT) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.
   - *Industrial Lab:* Google DeepMind's GNoME predicted 2.4 million candidate crystal structures, while target-conditioned diffusion models (MatterGen) generate crystals with desired magnetic, electronic, or mechanical properties.
@@ -76,7 +78,7 @@ The binding walls here are Boundary Constraint (`boundary_constraint`); Feedback
 - **Disproof Test:** If >80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without DFT filtering or recipe iteration, verification and synthesizability would not be the bottleneck.
 - **SHA-256 Source Pin:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` (`frontier-signal-atlas` -> `data/frontier-sources-2026.md`)
 
-<!-- Speaker Notes: Everyday picture for Generative Materials Discovery & DFT/Synthesizability Bottlenecks: An architect's computer draws 10,000 futuristic bridges in an afternoon, while the single materials-testing press in town can only stress-test two steel beams a week. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: f16ae7a8c4d860ee... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Generative Materials Discovery & DFT/Synthesizability Bottlenecks: AI can generate millions of crystal ideas overnight, yet a computer sketch does not tell a chemist how to actually cook that crystal in a real furnace. Checking physics carefully and testing real samples in a lab is a slow funnel that limits how fast ideas become products. Highlight the Feedback or Delay Limit (feedback_or_delay) and the exact disproof test before moving to the next slide. Provenance pin: f16ae7a8c4d860ee... (claims_allowed: false). -->
 
 ---
 
@@ -85,8 +87,9 @@ The binding walls here are Boundary Constraint (`boundary_constraint`); Feedback
 
 - **Why It Is a Problem:** Why can AI weather models run a thousand times faster than classic physics supercomputers, yet still need physics checks during rare extreme storms?
 - **Why It Is Hard:** When physics conservation laws are built directly into the model or when a fast AI screens scenarios before a strict physics solver verifies the worst cases, drift stays contained.
+- **What Actually Changes:** Forecasting and engineering simulation adopted learned neural surrogates (GraphCast, GenCast, Aurora) trained on decades of reanalysis and PDE trajectories to step forward in seconds on a single GPU instead of hours on a supercomputer.
 - **Why the Mechanism Works:** Replacing fine-grid iterative PDE stepping with a learned multi-scale forward pass cuts inference compute by 1,000×+, unlocking large probabilistic ensembles that were previously unaffordable.
-- **Fundamental Limit (`boundary_constraint`):** It relieves the waiting_or_movement compute wall of numerical simulation, while hitting a boundary_constraint whenever the system drifts outside historical training regimes or violates physical conservation.
+- **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** It relieves the waiting_or_movement compute wall of numerical simulation, while hitting a boundary_constraint whenever the system drifts outside historical training regimes or violates physical conservation.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical PDE solvers, focusing on spectral bias, long-rollout drift, and conservation-law violations.
   - *Industrial Lab:* DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction (NWP) models.
@@ -95,7 +98,7 @@ The binding walls here are Boundary Constraint (`boundary_constraint`); Feedback
 - **Disproof Test:** If purely data-driven neural surrogates preserved exact energy/mass conservation and beat physics solvers on unprecedented out-of-distribution storm intensities without physics constraints, conservation boundaries would not limit them.
 - **SHA-256 Source Pin:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` (`frontier-signal-atlas` -> `data/frontier-sources-2026.md`)
 
-<!-- Speaker Notes: Everyday picture for Neural Weather, Climate & Physics PDE Surrogates: A seasoned sailor predicts tomorrow's harbor chop in two seconds by matching today's sky to 30 years of logbooks, yet still pulls out naval-architecture charts when a once-in-a-century hurricane arrives. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: f16ae7a8c4d860ee... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Neural Weather, Climate & Physics PDE Surrogates: AI models learn patterns from decades of past weather, letting one chip forecast the globe in seconds. Because they learn from past records rather than strict physical laws, rare extreme storms can make long forecasts drift. Pairing fast AI ensembles with physics checks gets both speed and safety. Highlight the Boundary Constraint (boundary_constraint) and the exact disproof test before moving to the next slide. Provenance pin: f16ae7a8c4d860ee... (claims_allowed: false). -->
 
 ---
 
@@ -104,8 +107,9 @@ The binding walls here are Boundary Constraint (`boundary_constraint`); Feedback
 
 - **Why It Is a Problem:** Why does hooking an AI planner directly to lab robots beat having AI print a list of a thousand experiments for humans to run later?
 - **Why It Is Hard:** If the lab robots jam often or misread noisy measurements, bad sensor data misleads the planner and slows work below a skilled human chemist.
+- **What Actually Changes:** Experimental science connected AI planners directly to robotic synthesis and characterization hardware in a closed physical loop (propose → synthesize → measure → update model).
 - **Why the Mechanism Works:** Logging every real physical success and failure automatically turns slow, sporadic human bench work into continuous active learning grounded in actual lab yields.
-- **Fundamental Limit (`feedback_or_delay`):** It directly attacks the feedback_or_delay limit of physical R&D: without fast physical measurements feeding back into the model, AI planners stay stuck optimizing virtual proxies.
+- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It directly attacks the feedback_or_delay limit of physical R&D: without fast physical measurements feeding back into the model, AI planners stay stuck optimizing virtual proxies.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/LLM experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.
   - *Industrial Lab:* Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining misses.
@@ -114,15 +118,15 @@ The binding walls here are Boundary Constraint (`boundary_constraint`); Feedback
 - **Disproof Test:** If robotic synthesis setups spent more hours clearing jammed hardware and misreading noisy spectra than running valid assays compared with human chemists, closed-loop labs would not accelerate discovery.
 - **SHA-256 Source Pin:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` (`frontier-signal-atlas` -> `data/frontier-sources-2026.md`)
 
-<!-- Speaker Notes: Everyday picture for Self-Driving Wet Labs & Closed-Loop Robotic Synthesis: A greenhouse links soil sensors directly to automated drip valves so plants adjust water every hour instead of waiting for a gardener to notice wilted leaves next week. Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: f16ae7a8c4d860ee... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Self-Driving Wet Labs & Closed-Loop Robotic Synthesis: A giant static list repeats the same dead ends because the planner never sees what happened at the bench. A closed loop feeds every real win and failed recipe right back into the planner so the next test gets smarter and reaches a working result faster. Highlight the Feedback or Delay Limit (feedback_or_delay) and the exact disproof test before moving to the next slide. Provenance pin: f16ae7a8c4d860ee... (claims_allowed: false). -->
 
 ---
 
 # What This Deck Does Not Show
 
-- **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `ai_for_science_bio_and_materials` remain in `draft_awaiting_meaning_review` status until a human reviewer completes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is deterministically rendered from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
-- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated `answer_changing_condition`; run each slide's disproof test on local data first.
+- **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `ai_for_science_bio_and_materials` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
+- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `frontier-signal-atlas` -> `data/frontier-sources-2026.md` (`f16ae7a8c4d860ee...`)
   - `frontier-signal-atlas` -> `data/frontier-sources-2026.md` (`f16ae7a8c4d860ee...`)
@@ -130,4 +134,4 @@ The binding walls here are Boundary Constraint (`boundary_constraint`); Feedback
   - `frontier-signal-atlas` -> `data/frontier-sources-2026.md` (`f16ae7a8c4d860ee...`)
 - **Companion Whitepaper:** `docs/whitepapers/ai_for_science_bio_and_materials.md`
 
-<!-- Speaker Notes: Close the AI for Science, Bio/Drug Discovery & Materials Automation deck by making the evidence boundaries explicit. None of these slides are human-approved production claims yet (claims_allowed: false). Direct listeners to the listed course anchors and companion whitepaper for primary inspection. -->
+<!-- Speaker Notes: Close the AI for Science, Bio/Drug Discovery & Materials Automation deck by stating its evidence boundaries clearly. None of these slides are human-approved production claims yet (claims_allowed: false). Point listeners to the listed course anchors and companion whitepaper for primary inspection. -->

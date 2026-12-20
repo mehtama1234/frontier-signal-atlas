@@ -5,8 +5,8 @@
 
 ## 1. Plain-Language Big Picture
 
-This whitepaper breaks down **Preference Aggregation, Interpretability & Technical AI Safety** across **4 pinned frontier subtopics**.
-Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+This whitepaper explains **Preference Aggregation, Interpretability & Technical AI Safety** across **4 pinned frontier subtopics** using direct, everyday language.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `incentive_or_proxy_gap` (2).
 Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 
@@ -29,14 +29,11 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why does training against a real mechanical check beat training against a learned judge?
-2. **Plain-Language Answer:** A learned judge has blind spots where polished fluff earns high scores even when the answer is wrong. Pushing too hard against that judge causes drift away from real quality. Switching to a real mechanical check closes the fluff shortcut and rewards steps that truly work.
-3. **Why It Is Hard (Answer-Changing Condition):** If the mechanical check only tests easy cases or does not exist for an open-ended task, shortcuts still slip through.
-4. **What Changed (Solution Approach):** Post-training replaces learned human-preference scoring models with deterministic outcome checkers (unit tests, exact symbolic verifiers) wherever answers are mechanically verifiable.
-5. **Why the Mechanism Works:** Exact outcome checks cannot be fooled by polite formatting or verbose flattery, focusing reinforcement updates on genuine error checking and self-correction.
-6. **Why That Matters & Fundamental Limit (`incentive_or_proxy_gap`):** Learned preference proxies carry out-of-distribution blind spots that aggressive policy optimization exploits until true quality collapses.
-7. **Simple Everyday Picture:** Testing a bridge by driving a real loaded truck across it instead of grading how convincing the architect's presentation slides look.
-8. **Disproof Test:** If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.
+1. **Why This Is a Real Problem:** Why does training against a real mechanical check beat training against a learned judge? A learned judge has blind spots where polished fluff earns high scores even when the answer is wrong. Pushing too hard against that judge causes drift away from real quality. Switching to a real mechanical check closes the fluff shortcut and rewards steps that truly work.
+2. **Why It Is Hard:** If the mechanical check only tests easy cases or does not exist for an open-ended task, shortcuts still slip through.
+3. **What Actually Changes & Step-by-Step Mechanism:** Post-training replaces learned human-preference scoring models with deterministic outcome checkers (unit tests, exact symbolic verifiers) wherever answers are mechanically verifiable. Exact outcome checks cannot be fooled by polite formatting or verbose flattery, focusing reinforcement updates on genuine error checking and self-correction.
+4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. Learned preference proxies carry out-of-distribution blind spots that aggressive policy optimization exploits until true quality collapses.
+5. **What Test Proves It Wrong (Disproof Test):** If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.
 
 #### 3-Lens Triangulation
 
@@ -53,14 +50,11 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why does blending feedback from different user groups into one single score often leave every group unhappy?
-2. **Plain-Language Answer:** Even when every single person has clear consistent tastes, a group majority vote over three choices can trap itself in a loop. Forcing one single score to blend conflicting tastes creates a mushy middle nobody loves. Letting the system adapt to explicit user rules avoids that trap.
-3. **Why It Is Hard (Answer-Changing Condition):** If everyone agrees on one shared axis—such as faster speed or fewer bugs—no voting loop happens and one shared ranking works cleanly.
-4. **What Changed (Solution Approach):** Alignment design replaces one-size-fits-all scalar preference averaging with steerable, pluralistic, or explicitly policy-scoped preference models.
-5. **Why the Mechanism Works:** Separating genuinely conflicting user preferences avoids collapsing distinct valid styles into a bland averaged compromise that loses pairwise votes to specialized alternatives.
-6. **Why That Matters & Fundamental Limit (`incentive_or_proxy_gap`):** Even perfectly rational voters produce cyclic majority loops (A > B > C > A), proving no single scalar ranking can faithfully represent diverse groups.
-7. **Simple Everyday Picture:** Three friends voting on dinner where pizza beats sushi, sushi beats tacos, and tacos beat pizza—averaging all three into one blended smoothie pleases nobody.
-8. **Disproof Test:** When all users share single-peaked preferences along one shared axis (like lower latency), a unique Condorcet winner exists and scalar ranking works cleanly.
+1. **Why This Is a Real Problem:** Why does blending feedback from different user groups into one single score often leave every group unhappy? Even when every single person has clear consistent tastes, a group majority vote over three choices can trap itself in a loop. Forcing one single score to blend conflicting tastes creates a mushy middle nobody loves. Letting the system adapt to explicit user rules avoids that trap.
+2. **Why It Is Hard:** If everyone agrees on one shared axis—such as faster speed or fewer bugs—no voting loop happens and one shared ranking works cleanly.
+3. **What Actually Changes & Step-by-Step Mechanism:** Alignment design replaces one-size-fits-all scalar preference averaging with steerable, pluralistic, or explicitly policy-scoped preference models. Separating genuinely conflicting user preferences avoids collapsing distinct valid styles into a bland averaged compromise that loses pairwise votes to specialized alternatives.
+4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. Even perfectly rational voters produce cyclic majority loops (A > B > C > A), proving no single scalar ranking can faithfully represent diverse groups.
+5. **What Test Proves It Wrong (Disproof Test):** When all users share single-peaked preferences along one shared axis (like lower latency), a unique Condorcet winner exists and scalar ranking works cleanly.
 
 #### 3-Lens Triangulation
 
@@ -77,14 +71,11 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** How can auditors tell whether a pattern spotted inside a model actually drives its decision?
-2. **Plain-Language Answer:** Because many rare ideas share the same internal wires, looking at one wire alone looks messy. Unmixing those wires into clean signals still only shows what is present, not what controls the answer. Swapping one signal between two contrasting runs and watching whether the answer flips separates a real driver from a passive bystander.
-3. **Why It Is Hard (Answer-Changing Condition):** If a hidden backup path computes the exact same answer in parallel, swapping only one path hides its role until both paths are tested together.
-4. **What Changed (Solution Approach):** Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone.
-5. **Why the Mechanism Works:** Unmixing sparse near-orthogonal directions surfaces hidden concepts, while swapping internal states between clean and corrupted runs proves which features actually drive the output.
-6. **Why That Matters & Fundamental Limit (`information`):** Observational probes routinely score 95%+ on passive bystander features that have zero causal effect on model decisions.
-7. **Simple Everyday Picture:** Flipping individual circuit breakers to prove which switch actually turns off the kitchen light instead of merely checking which breakers feel warm.
-8. **Disproof Test:** If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.
+1. **Why This Is a Real Problem:** How can auditors tell whether a pattern spotted inside a model actually drives its decision? Because many rare ideas share the same internal wires, looking at one wire alone looks messy. Unmixing those wires into clean signals still only shows what is present, not what controls the answer. Swapping one signal between two contrasting runs and watching whether the answer flips separates a real driver from a passive bystander.
+2. **Why It Is Hard:** If a hidden backup path computes the exact same answer in parallel, swapping only one path hides its role until both paths are tested together.
+3. **What Actually Changes & Step-by-Step Mechanism:** Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone. Unmixing sparse near-orthogonal directions surfaces hidden concepts, while swapping internal states between clean and corrupted runs proves which features actually drive the output.
+4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Observational probes routinely score 95%+ on passive bystander features that have zero causal effect on model decisions.
+5. **What Test Proves It Wrong (Disproof Test):** If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.
 
 #### 3-Lens Triangulation
 
@@ -101,14 +92,11 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why must safe AI products rely on hard software locks outside the model instead of polite prompt rules alone?
-2. **Plain-Language Answer:** An assistant reads your orders and untrusted outside text in the exact same stream, so clever wording can trick any single verbal guard. Adding a hard software lock on real tools—outside the model's text—stops bad actions even if the model is fooled. Private stress tests verify those locks before launch.
-3. **Why It Is Hard (Answer-Changing Condition):** If every guard layer shares the exact same model blind spot and no hard tool lock exists, one trick slips through everything.
-4. **What Changed (Solution Approach):** Safety architecture layers independent deterministic permission locks and private elicitation stress tests outside probabilistic model refusal.
-5. **Why the Mechanism Works:** Even when an adaptive prompt fools the language model, deterministic least-privilege tool boundaries still physically block unauthorized actions.
-6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** Instructions and untrusted external data share one token stream, so soft text guards always retain a non-zero bypass surface.
-7. **Simple Everyday Picture:** Putting both a guard at the vault door and a steel key-lock on the safe inside so sweet-talking the guard still cannot open the safe.
-8. **Disproof Test:** If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together.
+1. **Why This Is a Real Problem:** Why must safe AI products rely on hard software locks outside the model instead of polite prompt rules alone? An assistant reads your orders and untrusted outside text in the exact same stream, so clever wording can trick any single verbal guard. Adding a hard software lock on real tools—outside the model's text—stops bad actions even if the model is fooled. Private stress tests verify those locks before launch.
+2. **Why It Is Hard:** If every guard layer shares the exact same model blind spot and no hard tool lock exists, one trick slips through everything.
+3. **What Actually Changes & Step-by-Step Mechanism:** Safety architecture layers independent deterministic permission locks and private elicitation stress tests outside probabilistic model refusal. Even when an adaptive prompt fools the language model, deterministic least-privilege tool boundaries still physically block unauthorized actions.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Instructions and untrusted external data share one token stream, so soft text guards always retain a non-zero bypass surface.
+5. **What Test Proves It Wrong (Disproof Test):** If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together.
 
 #### 3-Lens Triangulation
 
@@ -128,9 +116,9 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
 
 ---
 

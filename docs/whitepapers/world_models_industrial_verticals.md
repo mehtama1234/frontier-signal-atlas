@@ -5,8 +5,8 @@
 
 ## 1. Plain-Language Big Picture
 
-This whitepaper breaks down **World Models in Production: Driving, Scientific & Digital Simulators** across **3 pinned frontier subtopics**.
-Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+This whitepaper explains **World Models in Production: Driving, Scientific & Digital Simulators** across **3 pinned frontier subtopics** using direct, everyday language.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
 Across this topic, the binding limits are: `boundary_constraint` (1), `incentive_or_proxy_gap` (1), `sample_support` (1).
 Current maturity mix: `deploying`: 2, `emerging`: 1.
 
@@ -28,14 +28,11 @@ Current maturity mix: `deploying`: 2, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** How can a self-driving car practice rare road emergencies that almost never happen during normal fleet driving?
-2. **Plain-Language Answer:** Normal road logs hold millions of routine trips but very few rare hazards like wrong-way cars or sudden storms. Plain replay breaks the moment a car chooses to steer differently, because the recorded street cannot react to the new path. A learned driving simulator fixes this by generating fresh camera and depth sensor views that react live to every turn or brake. Starting from broad video knowledge lets engineers stage rare events for safe practice before the car ever faces them on public roads.
-3. **Why It Is Hard (Answer-Changing Condition):** This virtual practice stops protecting real riders if the generated street reacts unrealistically to sudden brakes or fakes depth sensor readings that no real car would see.
-4. **What Changed (Solution Approach):** Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data, AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and LiDAR) rollouts controlled by driving actions, road layouts, and language prompts.
-5. **Why the Mechanism Works:** Broad pretraining supplies visual and physical priors for rare hazards never captured by the fleet, while action and layout conditioning lets the simulator react dynamically when the planner takes a different steering or braking path than the original recording.
-6. **Why That Matters & Fundamental Limit (`sample_support`):** Rare road hazards occur too infrequently in physical fleet logs to test every safety-critical reaction on public streets, creating a severe sample-support gap in the tail of real-world driving.
-7. **Simple Everyday Picture:** Picture a flight simulator for pilots: you cannot wait for real engine fires or rare crosswinds to happen on passenger flights, so you build a responsive virtual cockpit that lets pilots rehearse rare emergencies thousands of times safely.
-8. **Disproof Test:** If a planner validated on synthetic rare-event rollouts fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.
+1. **Why This Is a Real Problem:** How can a self-driving car practice rare road emergencies that almost never happen during normal fleet driving? Normal road logs hold millions of routine trips but very few rare hazards like wrong-way cars or sudden storms. Plain replay breaks the moment a car chooses to steer differently, because the recorded street cannot react to the new path. A learned driving simulator fixes this by generating fresh camera and depth sensor views that react live to every turn or brake. Starting from broad video knowledge lets engineers stage rare events for safe practice before the car ever faces them on public roads.
+2. **Why It Is Hard:** This virtual practice stops protecting real riders if the generated street reacts unrealistically to sudden brakes or fakes depth sensor readings that no real car would see.
+3. **What Actually Changes & Step-by-Step Mechanism:** Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data, AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and LiDAR) rollouts controlled by driving actions, road layouts, and language prompts. Broad pretraining supplies visual and physical priors for rare hazards never captured by the fleet, while action and layout conditioning lets the simulator react dynamically when the planner takes a different steering or braking path than the original recording.
+4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. Rare road hazards occur too infrequently in physical fleet logs to test every safety-critical reaction on public streets, creating a severe sample-support gap in the tail of real-world driving.
+5. **What Test Proves It Wrong (Disproof Test):** If a planner validated on synthetic rare-event rollouts fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.
 
 #### 3-Lens Triangulation
 
@@ -52,14 +49,11 @@ Current maturity mix: `deploying`: 2, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** How can a learned weather or cell simulator run in minutes without blurring away rare extreme storms?
-2. **Plain-Language Answer:** Classical weather code solves tiny physical steps one by one, so running many test futures takes hours. A learned simulator jumps across twelve-hour strides at high speed by learning patterns from decades of past records. If it guesses only one average future, rival storm paths blur together and hide the true danger. Instead, it draws dozens of sharp branch futures so planners can measure real storm risk. The catch is that past records alone do not force every branch to obey every physical law in brand-new climate regimes.
-3. **Why It Is Hard (Answer-Changing Condition):** Speed turns into false confidence if conditions move far outside historical records where learned shortcuts break underlying physical conservation laws.
-4. **What Changed (Solution Approach):** Instead of stepping stiff partial differential equations forward on a fine grid for hours on a supercomputer—or emitting one blurred deterministic average—scientific world models learn a probabilistic transition operator on multi-scale meshes that samples sharp, physically coherent ensemble trajectories in minutes.
-5. **Why the Mechanism Works:** Learning the coarse-to-fine transition directly from decades of reanalysis data bypasses tiny numerical stability time-steps, while diffusion-based ensemble sampling preserves sharp extreme-event tails (such as cyclone tracks) instead of washing them out into a blurry mean.
-6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** Chaotic physical systems obey strict conservation boundaries and amplify small initial uncertainties; if a simulator blurs uncertainty or runs too slowly to sample ensembles, decision makers miss rare extreme tail risks.
-7. **Simple Everyday Picture:** Picture forecasting where a hurricane will make landfall: averaging five possible storm paths into one blurry line right down the middle predicts calm weather everywhere, whereas drawing fifty sharp sample tracks shows every coastal town its real storm risk.
-8. **Disproof Test:** If a learned weather or cellular world model drifts into unphysical energy/mass violations over multi-week rollouts or scores worse than a numerical physics solver on unprecedented out-of-distribution climate regimes, then learned data transitions cannot replace explicit conservation constraints alone.
+1. **Why This Is a Real Problem:** How can a learned weather or cell simulator run in minutes without blurring away rare extreme storms? Classical weather code solves tiny physical steps one by one, so running many test futures takes hours. A learned simulator jumps across twelve-hour strides at high speed by learning patterns from decades of past records. If it guesses only one average future, rival storm paths blur together and hide the true danger. Instead, it draws dozens of sharp branch futures so planners can measure real storm risk. The catch is that past records alone do not force every branch to obey every physical law in brand-new climate regimes.
+2. **Why It Is Hard:** Speed turns into false confidence if conditions move far outside historical records where learned shortcuts break underlying physical conservation laws.
+3. **What Actually Changes & Step-by-Step Mechanism:** Instead of stepping stiff partial differential equations forward on a fine grid for hours on a supercomputer—or emitting one blurred deterministic average—scientific world models learn a probabilistic transition operator on multi-scale meshes that samples sharp, physically coherent ensemble trajectories in minutes. Learning the coarse-to-fine transition directly from decades of reanalysis data bypasses tiny numerical stability time-steps, while diffusion-based ensemble sampling preserves sharp extreme-event tails (such as cyclone tracks) instead of washing them out into a blurry mean.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Chaotic physical systems obey strict conservation boundaries and amplify small initial uncertainties; if a simulator blurs uncertainty or runs too slowly to sample ensembles, decision makers miss rare extreme tail risks.
+5. **What Test Proves It Wrong (Disproof Test):** If a learned weather or cellular world model drifts into unphysical energy/mass violations over multi-week rollouts or scores worse than a numerical physics solver on unprecedented out-of-distribution climate regimes, then learned data transitions cannot replace explicit conservation constraints alone.
 
 #### 3-Lens Triangulation
 
@@ -76,14 +70,11 @@ Current maturity mix: `deploying`: 2, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why do language agents often talk themselves into wrong plans, and how does turning their beliefs into runnable code fix it?
-2. **Plain-Language Answer:** When a language agent predicts what will happen next as a plain text story, a smooth sentence can hide a broken rule. Worse, if the same agent grades its own story, it rarely spots its own mistake. Writing its mental model down as runnable code changes the game. Every step of a plan can be tested against strict rules before acting in the real world. Whenever real feedback disagrees with the code, the mismatch pinpoints the exact bug so the agent can repair its rule.
-3. **Why It Is Hard (Answer-Changing Condition):** This code check stops helping when the real world is messy and unwritten, like human office politics or soft fabrics that cannot be captured in clean rules.
-4. **What Changed (Solution Approach):** Instead of letting a language agent hallucinate future environment outcomes in free-form text or grade its own plans, executable world-model systems synthesize explicit code transitions (or train on execution traces) and revise the model whenever real environment feedback produces a counterexample.
-5. **Why the Mechanism Works:** Running an explicit code transition inside a deterministic interpreter catches logical contradictions, state-tracking slips, and invalid actions immediately rather than letting plausible-sounding prose hide a broken mental model.
-6. **Why That Matters & Fundamental Limit (`incentive_or_proxy_gap`):** Self-evaluation in natural language creates a severe proxy gap: fluent explanations sound convincing even when the predicted next state violates the true rules of the environment.
-7. **Simple Everyday Picture:** Picture checking a tax return by writing a small spreadsheet formula instead of eyeballing a paragraph of math: the moment a real receipt disagrees with the formula, you see the exact bug and fix the rule.
-8. **Disproof Test:** If an agent that compiles and revises executable world-model code fails to catch state-transition bugs more often than a pure prose chain-of-thought planner on multi-step puzzle or software tasks, then executable grounding is not closing the self-evaluation gap.
+1. **Why This Is a Real Problem:** Why do language agents often talk themselves into wrong plans, and how does turning their beliefs into runnable code fix it? When a language agent predicts what will happen next as a plain text story, a smooth sentence can hide a broken rule. Worse, if the same agent grades its own story, it rarely spots its own mistake. Writing its mental model down as runnable code changes the game. Every step of a plan can be tested against strict rules before acting in the real world. Whenever real feedback disagrees with the code, the mismatch pinpoints the exact bug so the agent can repair its rule.
+2. **Why It Is Hard:** This code check stops helping when the real world is messy and unwritten, like human office politics or soft fabrics that cannot be captured in clean rules.
+3. **What Actually Changes & Step-by-Step Mechanism:** Instead of letting a language agent hallucinate future environment outcomes in free-form text or grade its own plans, executable world-model systems synthesize explicit code transitions (or train on execution traces) and revise the model whenever real environment feedback produces a counterexample. Running an explicit code transition inside a deterministic interpreter catches logical contradictions, state-tracking slips, and invalid actions immediately rather than letting plausible-sounding prose hide a broken mental model.
+4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. Self-evaluation in natural language creates a severe proxy gap: fluent explanations sound convincing even when the predicted next state violates the true rules of the environment.
+5. **What Test Proves It Wrong (Disproof Test):** If an agent that compiles and revises executable world-model code fails to catch state-transition bugs more often than a pure prose chain-of-thought planner on multi-step puzzle or software tasks, then executable grounding is not closing the self-evaluation gap.
 
 #### 3-Lens Triangulation
 
@@ -102,9 +93,9 @@ Current maturity mix: `deploying`: 2, `emerging`: 1.
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
 
 ---
 

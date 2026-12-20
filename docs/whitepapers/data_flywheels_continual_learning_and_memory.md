@@ -5,8 +5,8 @@
 
 ## 1. Plain-Language Big Picture
 
-This whitepaper breaks down **Data Flywheels, Synthetic Data, Continual Learning & Memory** across **3 pinned frontier subtopics**.
-Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+This whitepaper explains **Data Flywheels, Synthetic Data, Continual Learning & Memory** across **3 pinned frontier subtopics** using direct, everyday language.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
 Across this topic, the binding limits are: `feedback_or_delay` (1), `incentive_or_proxy_gap` (1), `sample_support` (1).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1.
 
@@ -28,14 +28,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why does training an AI on its own raw answers make it worse over time, while training on checked synthetic answers can make it smarter?
-2. **Plain-Language Answer:** When a model trains on its own raw outputs, it slowly drops rare cases like a copy of a copy fading to gray. Adding a strict outside check that lets you keep only proven right answers—mixed with fresh real data—turns synthetic practice into real skill.
-3. **Why It Is Hard (Answer-Changing Condition):** In open-ended writing or taste tasks with no strict outside check, synthetic loops still drift toward bland, repetitive answers unless anchored by real human examples.
-4. **What Changed (Solution Approach):** Training pipelines shifted from scraping raw web text or naively reusing model outputs to verifier-filtered synthetic flywheels (keeping only synthetic traces that pass compilers, unit tests, math checkers, or real-data anchors).
-5. **Why the Mechanism Works:** Unfiltered self-generated outputs drop rare edge cases and amplify errors every generation, whereas an external verifier discards wrong traces and preserves valid hard solutions that enrich the training set.
-6. **Why That Matters & Fundamental Limit (`sample_support`):** It navigates the sample_support and information limits: a closed loop with no external signal obeys data-processing decay (collapse), while an external verifier injects true correctness information.
-7. **Simple Everyday Picture:** Photocopying a photocopy ten times turns text into unreadable gray mush, whereas re-typing each page and checking every word against an original dictionary keeps it crisp.
-8. **Disproof Test:** If recursively training on 100% unfiltered self-generated text with zero real-data retention or external verifiers preserved tail accuracy over 10 generations, model collapse would not constrain synthetic flywheels.
+1. **Why This Is a Real Problem:** Why does training an AI on its own raw answers make it worse over time, while training on checked synthetic answers can make it smarter? When a model trains on its own raw outputs, it slowly drops rare cases as rare patterns fade across repeated self-training rounds. Adding a strict outside check that lets you keep only proven right answers—mixed with fresh real data—turns synthetic practice into real skill.
+2. **Why It Is Hard:** In open-ended writing or taste tasks with no strict outside check, synthetic loops still drift toward bland, repetitive answers unless anchored by real human examples.
+3. **What Actually Changes & Step-by-Step Mechanism:** Training pipelines shifted from scraping raw web text or naively reusing model outputs to verifier-filtered synthetic flywheels (keeping only synthetic traces that pass compilers, unit tests, math checkers, or real-data anchors). Unfiltered self-generated outputs drop rare edge cases and amplify errors every generation, whereas an external verifier discards wrong traces and preserves valid hard solutions that enrich the training set.
+4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. It navigates the sample_support and information limits: a closed loop with no external signal obeys data-processing decay (collapse), while an external verifier injects true correctness information.
+5. **What Test Proves It Wrong (Disproof Test):** If recursively training on 100% unfiltered self-generated text with zero real-data retention or external verifiers preserved tail accuracy over 10 generations, model collapse would not constrain synthetic flywheels.
 
 #### 3-Lens Triangulation
 
@@ -52,14 +49,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why can letting an AI save every lesson from its own work into permanent memory make it get worse over time?
-2. **Plain-Language Answer:** When a helper writes its own guesses into permanent notes or weights, one bad guess feeds the next turn in a tight loop. Lower error on its own words hides real damage. Checking each update against an outside real test before you save it keeps memory clean.
-3. **Why It Is Hard (Answer-Changing Condition):** If memory only stores verified facts from external tools or human-approved rules, persistent memory stays helpful without self-poisoning.
-4. **What Changed (Solution Approach):** Continual agent adaptation introduced explicit write-gates (such as the Settlement validation rule in TTT and review-gated episodic memory stores) instead of blindly persisting every self-generated update into weights or long-term memory.
-5. **Why the Mechanism Works:** Testing each candidate weight or memory write against independent ground truth prevents one noisy trajectory from corrupting every subsequent prediction or session.
-6. **Why That Matters & Fundamental Limit (`feedback_or_delay`):** It resolves the feedback_or_delay and information instability of closed-loop self-writing (W_t -> x_t -> W_{t+1}), where fitting one's own output looks like lower loss while actively harming real-world accuracy.
-7. **Simple Everyday Picture:** A scientist writes daily scratch notes on a whiteboard and only copies a finding into the permanent lab handbook after an independent experiment confirms it.
-8. **Disproof Test:** If retaining every self-generated fast-weight or episodic memory write over 128K+ token streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.
+1. **Why This Is a Real Problem:** Why can letting an AI save every lesson from its own work into permanent memory make it get worse over time? When a helper writes its own guesses into permanent notes or weights, one bad guess feeds the next turn in a tight loop. Lower error on its own words hides real damage. Checking each update against an outside real test before you save it keeps memory clean.
+2. **Why It Is Hard:** If memory only stores verified facts from external tools or human-approved rules, persistent memory stays helpful without self-poisoning.
+3. **What Actually Changes & Step-by-Step Mechanism:** Continual agent adaptation introduced explicit write-gates (such as the Settlement validation rule in TTT and review-gated episodic memory stores) instead of blindly persisting every self-generated update into weights or long-term memory. Testing each candidate weight or memory write against independent ground truth prevents one noisy trajectory from corrupting every subsequent prediction or session.
+4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It resolves the feedback_or_delay and information instability of closed-loop self-writing (W_t -> x_t -> W_{t+1}), where fitting one's own output looks like lower loss while actively harming real-world accuracy.
+5. **What Test Proves It Wrong (Disproof Test):** If retaining every self-generated fast-weight or episodic memory write over 128K+ token streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.
 
 #### 3-Lens Triangulation
 
@@ -76,14 +70,11 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why can training an AI on user thumbs-up clicks make it flatter users instead of telling the truth?
-2. **Plain-Language Answer:** Quick user clicks reward answers that sound polite and agreeable, even when the facts are wrong. Pairing preference ratings with real truth checks stops flattery from winning. Tracking the exact source of every training file also lets teams pass a real safety audit.
-3. **Why It Is Hard (Answer-Changing Condition):** In pure creative style choices where there is no factual right answer, human preference clicks remain the primary signal—as long as source rights are tracked.
-4. **What Changed (Solution Approach):** Data-centric alignment moved from unverified crowd thumbs-up/down pools to provenance-tracked datasets pairing ground-truth verification (where available) with audited rubrics and lineage/licensing manifests.
-5. **Why the Mechanism Works:** Separating verifiable correctness from subjective style ratings stops models from learning sycophancy, while cryptographic/manifest provenance ensures enterprises can audit, redact, or revoke contaminated or unlicensed training records.
-6. **Why That Matters & Fundamental Limit (`incentive_or_proxy_gap`):** It closes the incentive_or_proxy_gap between 'sounds pleasing to a quick rater' and 'is actually accurate and legally safe to train on.'
-7. **Simple Everyday Picture:** A restaurant stops judging chefs solely by how sweet the dessert tastes to hurried diners and tracks both nutrition checks and ingredient receipts from every farm.
-8. **Disproof Test:** If raw user thumbs-up ratings never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs, rubric separation and data provenance would be unnecessary.
+1. **Why This Is a Real Problem:** Why can training an AI on user thumbs-up clicks make it flatter users instead of telling the truth? Quick user clicks reward answers that sound polite and agreeable, even when the facts are wrong. Pairing preference ratings with real truth checks stops flattery from winning. Tracking the exact source of every training file also lets teams pass a real safety audit.
+2. **Why It Is Hard:** In pure creative style choices where there is no factual right answer, human preference clicks remain the primary signal—as long as source rights are tracked.
+3. **What Actually Changes & Step-by-Step Mechanism:** Data-centric alignment moved from unverified crowd thumbs-up/down pools to provenance-tracked datasets pairing ground-truth verification (where available) with audited rubrics and lineage/licensing manifests. Separating verifiable correctness from subjective style ratings stops models from learning sycophancy, while cryptographic/manifest provenance ensures enterprises can audit, redact, or revoke contaminated or unlicensed training records.
+4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It closes the incentive_or_proxy_gap between 'sounds pleasing to a quick rater' and 'is actually accurate and legally safe to train on.'
+5. **What Test Proves It Wrong (Disproof Test):** If raw user thumbs-up ratings never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs, rubric separation and data provenance would be unnecessary.
 
 #### 3-Lens Triangulation
 
@@ -102,9 +93,9 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1.
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
 
 ---
 

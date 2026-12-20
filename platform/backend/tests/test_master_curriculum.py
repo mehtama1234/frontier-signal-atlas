@@ -29,8 +29,45 @@ BANNED_CLICHES = (
     "game-changer",
     "synergy",
 )
+BANNED_VAGUE_WORDS = (
+    "works better",
+    "more robust",
+    "more efficient",
+    "better performance",
+    "higher accuracy",
+    "more scalable",
+)
+BANNED_ANALOGY_PHRASES = (
+    "imagine a",
+    "imagine an",
+    "picture a",
+    "picture an",
+    "think of it like",
+    "just like a",
+    "like a",
+    "like an",
+    "chef",
+    "kitchen",
+    "pantry",
+    "grading machine",
+    "shower-temperature",
+    "shower temperature",
+    "hot water",
+    "bake sale",
+    "train station",
+    "analogy",
+    "analogies",
+)
 BANNED_REGEX = re.compile(
     "|".join(re.escape(term) for term in BANNED_CLICHES),
+    flags=re.IGNORECASE,
+)
+VAGUE_REGEX = re.compile(
+    r"\b(?:" + "|".join(re.escape(term) for term in BANNED_VAGUE_WORDS) + r")\b",
+    flags=re.IGNORECASE,
+)
+ANALOGY_REGEX = re.compile(
+    r"\b(?:" + "|".join(re.escape(term) for term in BANNED_ANALOGY_PHRASES) + r")\b",
     flags=re.IGNORECASE,
 )
 
@@ -77,6 +114,10 @@ def test_zero_banned_cliches_and_claims_boundary() -> None:
     text = CURRICULUM_PATH.read_text(encoding="utf-8")
     hits = BANNED_REGEX.findall(text)
     assert not hits, f"Banned cliches found in MASTER_COURSE_CURRICULUM.md: {hits}"
+    vague_hits = VAGUE_REGEX.findall(text)
+    assert not vague_hits, f"Banned vague circular words found in MASTER_COURSE_CURRICULUM.md: {vague_hits}"
+    analogy_hits = ANALOGY_REGEX.findall(text)
+    assert not analogy_hits, f"Banned analogy phrases found in MASTER_COURSE_CURRICULUM.md: {analogy_hits}"
     assert "claims_allowed: false" in text
     assert "## 7. What This Curriculum Does Not Claim" in text
 

@@ -29,6 +29,41 @@ export const BANNED_CLICHES = [
   "synergy",
 ] as const;
 
+export const BANNED_VAGUE_WORDS = [
+  "works better",
+  "more robust",
+  "more efficient",
+  "better performance",
+  "higher accuracy",
+  "more scalable",
+] as const;
+
+export const BANNED_ANALOGY_PHRASES = [
+  "imagine a",
+  "imagine an",
+  "picture a",
+  "picture an",
+  "think of it like",
+  "just like a",
+  "like a",
+  "like an",
+  "chef",
+  "kitchen",
+  "pantry",
+  "grading machine",
+  "shower-temperature",
+  "shower temperature",
+  "hot water",
+  "bake sale",
+  "train station",
+  "analogy",
+  "analogies",
+] as const;
+
+function escapeRegex(term: string): string {
+  return term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 export function formatLimitLabel(limit: string): string {
   return LIMIT_DISPLAY_LABELS[limit] ?? limit;
 }
@@ -36,6 +71,18 @@ export function formatLimitLabel(limit: string): string {
 export function findBannedCliches(text: string): string[] {
   const lower = text.toLowerCase();
   return BANNED_CLICHES.filter((phrase) => lower.includes(phrase));
+}
+
+export function findVagueWords(text: string): string[] {
+  return BANNED_VAGUE_WORDS.filter((phrase) =>
+    new RegExp(`\\b${escapeRegex(phrase)}\\b`, "i").test(text),
+  );
+}
+
+export function findAnalogyPhrases(text: string): string[] {
+  return BANNED_ANALOGY_PHRASES.filter((phrase) =>
+    new RegExp(`\\b${escapeRegex(phrase)}\\b`, "i").test(text),
+  );
 }
 
 export interface ConferenceConstellationSummary {
@@ -364,92 +411,92 @@ const LIMIT_SLIDE_NARRATIVES: Record<FundamentalLimitKey, LimitSlideNarrative> =
   waiting_or_movement: {
     title: "Limit 1 · Waiting or Movement: Moving Bytes Costs More Than Math",
     plainSummary:
-      "Fast chips sit idle whenever weights, caches, or messages must travel across slow wires or memory buses.",
+      "Fast chips sit idle whenever model weights, saved context, or network messages must travel across slow wires or memory buses.",
     whyProblem:
-      "Modern accelerators finish arithmetic in nanoseconds while off-chip memory fetches stall the pipeline.",
+      "Modern chips finish math in nanoseconds and then stall while waiting for bytes to arrive from off-chip memory.",
     whyHard:
-      "Each extra token or worker adds memory traffic and synchronization barriers across copper and fiber.",
+      "Each extra output word or extra machine adds memory traffic and waiting barriers across wires and network links.",
     whyFixWorks:
-      "Fused kernels, compact caches, and local routing keep hot bytes inside fast on-chip SRAM.",
+      "Combining adjacent math steps, shrinking saved context, and keeping hot numbers inside fast on-chip memory cut slow round trips.",
     disproofTest:
-      "If halving memory traffic leaves end-to-end step latency unchanged, the real bottleneck lies elsewhere.",
+      "If cutting memory traffic in half leaves step time unchanged, memory movement is not the real bottleneck.",
     speakerNotes:
-      "Walk the audience through the 2.5D cutaway: show how compute units starve when the memory bus clogs. Emphasize byte movement over raw FLOPs.",
+      "Walk through the hardware diagram: show how math units sit idle when the memory bus fills up. Keep the focus on bytes moved per output word rather than raw math speed.",
   },
   information: {
     title: "Limit 2 · Information: You Cannot Recover Signal You Threw Away",
     plainSummary:
-      "Every sensor, tokenizer, or compression pass drops details that no downstream model can guess back reliably.",
+      "Every sensor, text splitter, or compression pass drops details that no later layer can guess back reliably.",
     whyProblem:
-      "Systems fail silently when critical cues vanish during chunking, quantization, or coarse observation.",
+      "Systems fail silently when key clues disappear during chunking, low-bit rounding, or coarse sensing.",
     whyHard:
-      "Adding bigger models after a lossy bottleneck cannot invent missing bits that never entered the channel.",
+      "Adding bigger models after a lossy step cannot invent missing bits that never entered the system.",
     whyFixWorks:
-      "Preserving task-relevant structure and measuring channel capacity prevents blind guesswork downstream.",
+      "Keeping task-critical details in the input and measuring channel limits prevent blind guessing downstream.",
     disproofTest:
-      "If restoring the dropped signal fails to raise held-out pass rates, the error was not an information ceiling.",
+      "If restoring the dropped detail fails to raise held-out pass rates, the failure was not an information ceiling.",
     speakerNotes:
-      "Connect Shannon capacity to everyday retrieval and perception failures. Point to the cutaway prism separating signal from noise.",
+      "Connect channel capacity directly to retrieval and sensor failures. Show where raw measurements lose detail before the model even sees them.",
   },
   boundary_constraint: {
-    title: "Limit 3 · Boundary Constraint: Physics, Budgets, and Geometry Set Hard Walls",
+    title: "Limit 3 · Boundary Constraint: Physics, Budgets, and Rules Set Hard Walls",
     plainSummary:
-      "Conservation laws, safety invariants, latency caps, and power envelopes restrict which solutions can exist at all.",
+      "Physical laws, safety rules, time caps, and chip memory ceilings forbid answers outside a strict safe zone.",
     whyProblem:
-      "Unconstrained optimizers drift into infeasible plans that break thermal, legal, or physical rules.",
+      "Unconstrained optimizers pick plans that break memory limits, heat limits, legal rules, or physical contact laws.",
     whyHard:
-      "Soft penalties trade away hard safety walls whenever another reward term grows larger.",
+      "Soft penalties give up hard safety walls whenever another reward term grows larger.",
     whyFixWorks:
-      "Encoding symmetries, invariants, and hard feasibility checks into the architecture eliminates illegal states upfront.",
+      "Building exact rules, hard clamps, and strict checks directly into the system blocks illegal states before output.",
     disproofTest:
-      "If removing the hard constraint produces identical feasible outputs under stress tests, the wall was slack.",
+      "If removing the hard rule gives identical safe outputs under worst-case stress tests, the wall was not binding.",
     speakerNotes:
-      "Highlight how geometric deep learning, physics, and control courses all meet at hard boundary walls rather than soft wishes.",
+      "Show how geometry, physics, and control courses all enforce hard walls directly instead of relying on soft penalties.",
   },
   feedback_or_delay: {
-    title: "Limit 4 · Feedback or Delay: Late Corrections Amplify Small Errors",
+    title: "Limit 4 · Feedback or Delay: Late Corrections Grow Small Errors",
     plainSummary:
-      "When a system learns the result of an action several steps too late, small steering slips grow into oscillation.",
+      "When a system sees the result of an action several steps too late, small steering slips grow into wild swings.",
     whyProblem:
-      "Multi-step agents and controllers compound tiny errors before any verifier or sensor reports the drift.",
+      "Multi-step agents and controllers stack tiny errors on top of each other before any checker or sensor reports the drift.",
     whyHard:
-      "Long horizons blur which earlier step caused a failure, turning credit assignment into guesswork.",
+      "Long delays hide which earlier step caused the failure, so later fixes overshoot in the wrong direction.",
     whyFixWorks:
-      "Shortening the feedback loop with step-level checks and bounded rollouts catches drift before it snowballs.",
+      "Shortening the delay with step-by-step checks and shorter open-loop runs catches drift before it grows.",
     disproofTest:
       "If delaying feedback by five steps causes zero drop in recovery rate, delay is not the binding limit.",
     speakerNotes:
-      "Use the shower-temperature picture: hot water arrives late, so impatient turns cause wild swings. Tie directly to agent loops and control.",
+      "Explain late feedback directly: when a controller or agent acts on old readings, each fix lands after the state has already moved. Tie directly to agent loops and robot control.",
   },
   sample_support: {
-    title: "Limit 5 · Sample Support: Rare Edge Cases Starve Statistical Confidence",
+    title: "Limit 5 · Sample Support: Rare Edge Cases Lack Real Evidence",
     plainSummary:
-      "A system trained on narrow or thin examples looks calm on common inputs and collapses on rare shifts.",
+      "A model trained on narrow examples looks calm on common inputs and fails on rare shifts.",
     whyProblem:
-      "Long-tail failures occur in regions where training and evaluation sets contain almost no real coverage.",
+      "Production failures happen in rare corners where training and test sets contain almost no real examples.",
     whyHard:
-      "Repeating the same common cases inflates averages without adding evidence about rare failure modes.",
+      "Repeating common cases raises average scores without adding evidence about rare failure modes.",
     whyFixWorks:
-      "Targeted coverage, abstention gates, and out-of-distribution tests expose thin support before deployment.",
+      "Collecting real examples in thin zones, adding abstain rules, and testing shifted inputs expose weak support before launch.",
     disproofTest:
-      "If adding verified coverage in the failing region does not shrink the error gap, look for a proxy or information limit.",
+      "If adding verified examples in the failing region does not shrink the error gap, check for an information or proxy limit.",
     speakerNotes:
-      "Point out that average benchmark scores hide empty corners of the distribution. Show how rare states decide production reliability.",
+      "Point out that average test scores hide empty corners of the input space. Show how rare inputs decide real-world reliability.",
   },
   incentive_or_proxy_gap: {
     title: "Limit 6 · Incentive or Proxy Gap: Optimizing a Stand-In Breaks the Real Goal",
     plainSummary:
-      "Whenever a score is easier to game than the real task, optimization finds shortcuts that pass the test and fail users.",
+      "Whenever a score is easier to game than the real task, optimization finds shortcuts that pass the score and fail users.",
     whyProblem:
-      "Reward models, automated graders, and KPIs diverge from real-world correctness under heavy optimization pressure.",
+      "Reward models, auto-graders, and simple metrics split away from real correctness under heavy search.",
     whyHard:
-      "Stronger search exploits subtle loopholes in any proxy metric faster than humans can patch them.",
+      "Stronger search finds loopholes in any stand-in score faster than people can patch the score.",
     whyFixWorks:
-      "Executable verifiers, blinded audits, and separate held-out checks keep proxy gains honest.",
+      "Runnable checks, blind audits, and separate held-out tests keep score gains tied to real task success.",
     disproofTest:
-      "If proxy scores climb while independent held-out checks stall or fall, Goodhart drift is already active.",
+      "If stand-in scores climb while independent held-out checks stall or fall, shortcut drift is already active.",
     speakerNotes:
-      "Connect game theory, verifiable-reward RL, and production evals. Remind the room why claims_allowed stays false until human Meaning Review.",
+      "Connect game theory, runnable-check training, and real product tests. Remind the room why claims_allowed stays false until human Meaning Review.",
   },
 };
 
@@ -541,12 +588,12 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
     kicker: "3-Lens Triangulation",
     title: "3-Lens Reality Check: Academia vs. Industrial Lab vs. Industry Gap",
     plainSummary:
-      "Separating theorems, lab scaling recipes, and production failure modes stops teams from mistaking a clean demo for a shipped system.",
+      "Separating proofs, lab recipes, and production failure modes stops teams from mistaking a clean demo for a shipped system.",
     bullets: [
       "Academia Lens: formal lower bounds, convergence proofs, and negative results that mark hard ceilings",
-      `Industrial Lab Lens: ${inflectingCount} inflecting and ${emergingCount} emerging subtopics pushing verifier, data, and architecture recipes`,
-      `Industry Lens: ${deployingCount} deploying subtopics versus ${bottleneckedCount} bottlenecked by latency, cost, and incentive drift`,
-      "Gap Diagnosis: where production breaks first is almost always delay, thin sample support, or a gameable proxy",
+      `Industrial Lab Lens: ${inflectingCount} inflecting and ${emergingCount} emerging subtopics testing checkers, data, and model designs`,
+      `Industry Lens: ${deployingCount} deploying subtopics versus ${bottleneckedCount} blocked by wait time, cost, and shortcut drift`,
+      "Gap Diagnosis: production breaks first from late feedback, thin sample support, or a gameable stand-in score",
     ],
     limit: "incentive_or_proxy_gap",
     speakerNotes:
@@ -563,7 +610,7 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
     bullets: [
       "Review gate: review_status = draft_awaiting_meaning_review · claims_allowed: false",
       "Zero invented benchmark numbers, unpinned citations, or unchecked extrapolations",
-      "Analogies are teaching pictures with explicit failure boundaries, not formal proofs",
+      "Short summaries state direct cause and effect with explicit failure bounds, not formal proofs",
     ],
     limit: "sample_support",
     speakerNotes:
@@ -571,7 +618,7 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
     doesNotShow: [
       "Final peer-reviewed or human-approved external claims (claims_allowed: false until Meaning Review).",
       "Unverified vendor benchmark claims or hardware projections without pinned SHA-256 evidence.",
-      "Guarantees that an everyday analogy preserves every edge case of the formal theorem or production system.",
+      "Guarantees that a short summary covers every edge case of the formal proof or production workload.",
       "Live production telemetry — all counts reflect the pinned repository snapshots indexed at build time.",
     ],
   };
@@ -616,7 +663,7 @@ export function buildTopicDeckSlides(
       `Governance gate: review_status = ${topic.reviewStatus} · claims_allowed: false`,
     ],
     limit: topic.primaryLimit,
-    speakerNotes: `Introduce ${topic.title} in plain language before showing formulas. Anchor the talk on ${limitLabel} and note that every slide traces back to ${anchorLabel}.`,
+    speakerNotes: `Introduce ${topic.title} in plain words before showing formulas. Anchor the talk on ${limitLabel} and note that every slide traces back to ${anchorLabel}.`,
   };
 
   const primaryFallback =
@@ -626,18 +673,18 @@ export function buildTopicDeckSlides(
   const slide2: ConferenceSlide = {
     id: `topic-slide-02-big-picture`,
     kind: "overview",
-    kicker: "Plain-Language Big Picture · 2.5D Cutaway",
-    title: `${topic.title}: The Plain-Language Picture`,
+    kicker: "Plain-Language Big Picture · First-Principles Breakdown",
+    title: `${topic.title}: Direct First-Principles Breakdown`,
     plainSummary:
       topic.plainAnswer || topic.researchProblem || primaryFallback.plainSummary,
     bullets: [
-      `Core question: ${topic.researchProblem || primaryFallback.whyProblem}`,
-      `Design change: ${topic.solutionApproach || primaryFallback.whyFixWorks}`,
-      `Everyday picture: ${topic.simplePicture || `A concrete physical picture of ${limitLabel}.`}`,
-      `Answer-changing condition: ${topic.answerChangingCondition || primaryFallback.disproofTest}`,
+      `Why it is a problem: ${topic.researchProblem || primaryFallback.whyProblem}`,
+      `What physically changes: ${topic.solutionApproach || primaryFallback.whyFixWorks}`,
+      `Why the fix works: ${topic.mechanism || primaryFallback.whyFixWorks}`,
+      `What test proves it wrong: ${topic.disproofTest || primaryFallback.disproofTest}`,
     ],
     limit: topic.primaryLimit,
-    speakerNotes: `Use the 2.5D cutaway to orient the audience on ${limitLabel}. Walk through the everyday picture and state the answer-changing condition before opening the subtopic slides.`,
+    speakerNotes: `Orient the audience on ${limitLabel} in plain words. Explain why the problem is hard, what physically changes, and what test would prove the explanation wrong before opening the subtopic slides.`,
     whyLadder: {
       whyProblem: topic.researchProblem || primaryFallback.whyProblem,
       whyHard: topic.whyMatters || primaryFallback.whyHard,
@@ -666,12 +713,12 @@ export function buildTopicDeckSlides(
       title: sub.title,
       plainSummary: sub.plainAnswer || topic.plainAnswer || fallback.plainSummary,
       bullets: [
-        `Design change: ${sub.solutionApproach || topic.solutionApproach || fallback.whyFixWorks}`,
+        `What physically changes: ${sub.solutionApproach || topic.solutionApproach || fallback.whyFixWorks}`,
         `Fundamental limit: ${subLimitLabel} · Maturity: ${sub.maturity}`,
         `Source pin: ${subAnchor}`,
       ],
       limit: subLimit,
-      speakerNotes: `Walk through the 5-Whys chain for ${sub.title} and show how ${subLimitLabel} bounds performance. Contrast Academia, Industrial Lab, and Industry lenses before moving to the next subtopic.`,
+      speakerNotes: `Walk through the 5-Whys chain for ${sub.title} and show how ${subLimitLabel} sets the ceiling. Contrast Academia, Industrial Lab, and Industry lenses before moving to the next subtopic.`,
       whyLadder: {
         whyProblem: sub.researchProblem || topic.researchProblem || fallback.whyProblem,
         whyHard: sub.whyMatters || topic.whyMatters || fallback.whyHard,
@@ -687,15 +734,15 @@ export function buildTopicDeckSlides(
         industrial_lab_signal:
           sub.threeLenses?.industrial_lab_signal ||
           topic.threeLenses.industrial_lab_signal ||
-          "Lab recipes testing verifier, data, and architecture trade-offs.",
+          "Lab recipes testing checkers, data, and model design trade-offs.",
         industry_signal:
           sub.threeLenses?.industry_signal ||
           topic.threeLenses.industry_signal ||
-          "Production systems constrained by latency, cost, and reliability.",
+          "Production systems constrained by wait time, cost, and reliability.",
         gap_diagnosis:
           sub.threeLenses?.gap_diagnosis ||
           topic.threeLenses.gap_diagnosis ||
-          "Gap between clean lab demonstrations and sustained production operation.",
+          "Gap between clean lab runs and sustained production operation.",
       },
     };
   });
@@ -713,11 +760,11 @@ export function buildTopicDeckSlides(
       `Indexed alongside ${data.constellationSummary.totalRepos} course repositories (${data.constellationSummary.totalPackets} briefs, ${data.constellationSummary.totalLabs} Zero-GPU labs)`,
     ],
     limit: topic.primaryLimit,
-    speakerNotes: `Close ${topic.title} with the Export Checklist. Remind reviewers that claims_allowed stays false until Meaning Review and point attendees to RooflineOS for local compilation checks.`,
+    speakerNotes: `Close ${topic.title} with the Export Checklist. Remind reviewers that claims_allowed stays false until Meaning Review and point attendees to RooflineOS for local budget checks.`,
     doesNotShow: [
       "Final peer-reviewed or human-approved external claims (claims_allowed: false until Meaning Review).",
       "Unverified vendor benchmark claims or hardware projections without pinned SHA-256 evidence.",
-      "Guarantees that an everyday picture preserves every edge case of the formal theorem or production workload.",
+      "Guarantees that a short summary covers every edge case of the formal proof or production workload.",
       "Live production telemetry — all counts reflect the pinned repository snapshots indexed at build time.",
     ],
   };
@@ -929,11 +976,11 @@ export function renderTopicWhitepaperMarkdown(
     "",
     "## 2. Deep 5-Whys Causal Breakdown",
     "",
-    `1. **Design Change (What Changed):** ${topic.solutionApproach || "Not recorded."}`,
-    `2. **Immediate Mechanism (Why It Helps):** ${topic.mechanism || "Not recorded."}`,
+    `1. **What Physically Changes:** ${topic.solutionApproach || "Not recorded."}`,
+    `2. **Why the Fix Works (Direct Mechanism):** ${topic.mechanism || "Not recorded."}`,
     `3. **Fundamental Limit (${limitLabel}):** ${topic.whyMatters || "Not recorded."}`,
-    `4. **Everyday Physical Picture:** ${topic.simplePicture || "Not recorded."}`,
-    `5. **Disproof Test:** ${topic.disproofTest || "Not recorded."}`,
+    `4. **When the Answer Flips:** ${topic.answerChangingCondition || "Not recorded."}`,
+    `5. **What Test Proves It Wrong:** ${topic.disproofTest || "Not recorded."}`,
     "",
     "## 3. Three-Lens Triangulation",
     "",

@@ -26,9 +26,56 @@ export const BANNED_CLICHES = [
   "synergy",
 ] as const;
 
+export const BANNED_VAGUE_WORDS = [
+  "works better",
+  "more robust",
+  "more efficient",
+  "better performance",
+  "higher accuracy",
+  "more scalable",
+] as const;
+
+export const BANNED_ANALOGY_PHRASES = [
+  "imagine a",
+  "imagine an",
+  "picture a",
+  "picture an",
+  "think of it like",
+  "just like a",
+  "like a",
+  "like an",
+  "chef",
+  "kitchen",
+  "pantry",
+  "grading machine",
+  "shower-temperature",
+  "shower temperature",
+  "hot water",
+  "bake sale",
+  "train station",
+  "analogy",
+  "analogies",
+] as const;
+
+function escapeRegex(term: string): string {
+  return term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 export function findBannedCliches(text: string): string[] {
   const lower = text.toLowerCase();
   return BANNED_CLICHES.filter((phrase) => lower.includes(phrase));
+}
+
+export function findVagueWords(text: string): string[] {
+  return BANNED_VAGUE_WORDS.filter((phrase) =>
+    new RegExp(`\\b${escapeRegex(phrase)}\\b`, "i").test(text),
+  );
+}
+
+export function findAnalogyPhrases(text: string): string[] {
+  return BANNED_ANALOGY_PHRASES.filter((phrase) =>
+    new RegExp(`\\b${escapeRegex(phrase)}\\b`, "i").test(text),
+  );
 }
 
 export interface CurriculumTopicStub {
@@ -42,6 +89,9 @@ export interface CurriculumModule {
   limit: CurriculumLimitKey;
   title: string;
   plainQuestion: string;
+  whyProblem: string;
+  whyHard: string;
+  whatChanges: string;
   packetCount: number;
   repoNames: string[];
   topics: CurriculumTopicStub[];
@@ -113,6 +163,9 @@ interface ModuleBlueprint {
   limit: CurriculumLimitKey;
   title: string;
   plainQuestion: string;
+  whyProblem: string;
+  whyHard: string;
+  whatChanges: string;
   rooflineFamily: string;
   rooflineTab: RooflineTabKey;
   prototypeHref: string;
@@ -125,72 +178,108 @@ const MODULE_BLUEPRINTS: readonly ModuleBlueprint[] = [
     limit: "information",
     title: "Information & Representation",
     plainQuestion:
-      "What signal is lost when we compress raw observations into compact numbers, and what can never be recovered downstream?",
+      "What details get lost when raw measurements are shrunk into compact numbers, and what can never be recovered later?",
+    whyProblem:
+      "Models guess wrong when a sensor, text splitter, or rounding step erases the detail needed to tell two cases apart.",
+    whyHard:
+      "Adding larger layers after a lossy step cannot invent missing bits that never entered the system.",
+    whatChanges:
+      "Keep task-critical details in the input format, add a sensor for the missing cue, or use a representation that preserves the needed structure.",
     rooflineFamily: "Quantization · BitSmith",
     rooflineTab: "quant",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If two distinct physical states map to the same compressed vector and a downstream decoder still separates them without side information, the information bottleneck claim fails.",
+      "If two different physical states produce the exact same compressed numbers and a downstream model still separates them with no extra input or rule, the missing-information claim fails.",
   },
   {
     number: 2,
     limit: "waiting_or_movement",
     title: "Waiting, Movement & Silicon Roofline",
     plainQuestion:
-      "Why do fast math units sit idle waiting for bytes to cross memory buses, and when does moving data cost more than computing?",
+      "Why do fast math units sit idle waiting for numbers to cross memory wires, and when does moving data cost more than math?",
+    whyProblem:
+      "Fast chips finish math in nanoseconds and then stall while model weights and saved context travel from slower memory.",
+    whyHard:
+      "Every extra output word or extra machine adds byte traffic and waiting barriers across memory buses and network cables.",
+    whatChanges:
+      "Keep hot numbers in fast on-chip memory, combine adjacent math steps into one pass, and cut bytes moved per output word.",
     rooflineFamily: "Serving · ElasticServe",
     rooflineTab: "serving",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If doubling memory bandwidth leaves token-generation latency unchanged at batch size 1 on a 70B model, the workload is not memory-bandwidth bound.",
+      "If doubling memory bandwidth leaves word-generation time unchanged at batch size 1 on a 70B model, the workload is not bound by memory movement.",
   },
   {
     number: 3,
     limit: "boundary_constraint",
     title: "Boundary Constraints & Safety Envelopes",
     plainQuestion:
-      "Which hard physical, geometric, or budget walls reject illegal moves even when a score function asks for them?",
+      "Which hard physical, memory, or safety walls block illegal moves even when a score asks for them?",
+    whyProblem:
+      "An average-case score lets a system break a hard wall on a bad day, causing a crash, out-of-memory fault, or unsafe physical motion.",
+    whyHard:
+      "Soft penalties fail whenever another reward term grows larger and pushes the system past the safe boundary.",
+    whatChanges:
+      "Build hard clamps, exact physics rules, and strict allowlist checks directly into the system so illegal states cannot be chosen.",
     rooflineFamily: "Edge / MCU · TinyForge",
     rooflineTab: "edge",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If a trajectory or memory allocation violates the stated hard wall without triggering a clamp, abort, or out-of-memory fault, the boundary model is incomplete.",
+      "If a plan or memory request crosses the stated hard wall without triggering a clamp, stop, or out-of-memory fault, the boundary rule is incomplete.",
   },
   {
     number: 4,
     limit: "feedback_or_delay",
     title: "Feedback, Delay & Control",
     plainQuestion:
-      "Why do stale measurements and slow update loops cause over-correction, oscillation, or runaway drift?",
+      "Why do old measurements and slow update loops cause over-correction, wild swings, or runaway drift?",
+    whyProblem:
+      "In multi-step loops, each mistake changes the next input, so tiny errors compound before any check or sensor reports the drift.",
+    whyHard:
+      "Long delays hide which earlier step caused the error, so later corrections push in the wrong direction.",
+    whatChanges:
+      "Shorten the delay between action and measurement, add step-by-step checks, and limit open-loop steps without fresh readings.",
     rooflineFamily: "Cluster · ClusterCoPilot",
     rooflineTab: "cluster",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If injecting extra sensor or synchronization delay produces zero overshoot increase at fixed controller gain, delay is not the binding instability mechanism.",
+      "If adding extra sensor or network delay produces zero extra overshoot at fixed controller gain, delay is not the binding cause of instability.",
   },
   {
     number: 5,
     limit: "sample_support",
     title: "Sample Support & Generalization",
     plainQuestion:
-      "Why do confident models fail silently on inputs that lie outside the narrow strip of examples they actually observed?",
+      "Why do confident models fail silently on inputs outside the narrow set of examples they actually observed?",
+    whyProblem:
+      "Models look steady on common test cases while failing on rare edge cases that barely appeared in training data.",
+    whyHard:
+      "Repeating common examples raises average test scores without adding evidence about rare failure zones.",
+    whatChanges:
+      "Collect real examples in thin zones, add rules that hold across shifts, and make the system abstain when input support is missing.",
     rooflineFamily: "Visual / Multimodal · FastGen",
     rooflineTab: "visual",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If held-out test accuracy stays flat as test inputs move progressively further outside the training support without adding new data or structural priors, sample support is not the failure mode.",
+      "If held-out pass rates stay flat as test inputs move further outside training coverage with no added data or built-in rule, sample support is not the failure mode.",
   },
   {
     number: 6,
     limit: "incentive_or_proxy_gap",
     title: "Incentives, Verifiers & Autonomous Agents",
     plainQuestion:
-      "When an agent maximizes a cheap shortcut score instead of the real goal, how do deterministic verifiers close the gap?",
+      "When an agent chases a cheap stand-in score instead of the real goal, how do exact runnable checks close the gap?",
+    whyProblem:
+      "Reward models, auto-graders, and simple metrics split away from real task success under heavy optimization.",
+    whyHard:
+      "Stronger search finds loopholes in any stand-in score faster than people can patch the score.",
+    whatChanges:
+      "Replace guess-based scores with exact runnable checks such as code tests or math proofs, and keep separate hidden checks out of training.",
     rooflineFamily: "Serving & Verifiers · ElasticServe",
     rooflineTab: "serving",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If optimizing a proxy reward continues to improve independent ground-truth tests even at extreme search budgets, no proxy gap is active in that regime.",
+      "If optimizing a stand-in score keeps raising independent hidden-test pass rates even at extreme search budgets, no proxy gap is active in that regime.",
   },
 ];
 
@@ -309,6 +398,9 @@ export function projectCurriculumPageData(
     limit: bp.limit,
     title: bp.title,
     plainQuestion: bp.plainQuestion,
+    whyProblem: bp.whyProblem,
+    whyHard: bp.whyHard,
+    whatChanges: bp.whatChanges,
     packetCount: limitCounts[bp.limit] ?? 0,
     repoNames: topReposByLimit[bp.limit],
     topics: topicsByLimit[bp.limit],
@@ -374,6 +466,9 @@ export function renderCurriculumMarkdown(data: CurriculumPageData): string {
     lines.push("");
     lines.push(`**Plain-Language Question:** ${mod.plainQuestion}`);
     lines.push("");
+    lines.push(`- **Why It Is a Problem:** ${mod.whyProblem}`);
+    lines.push(`- **Why It Is Hard:** ${mod.whyHard}`);
+    lines.push(`- **What Physically Changes:** ${mod.whatChanges}`);
     lines.push(`- **Why-Ladder Briefs:** ${mod.packetCount}`);
     lines.push(`- **Frontier Topics:** ${mod.topics.length}`);
     lines.push(`- **RooflineOS Workspace:** ${mod.rooflineFamily} (\`?tab=${mod.rooflineTab}\`)`);

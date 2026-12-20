@@ -5,8 +5,8 @@
 
 ## 1. Plain-Language Big Picture
 
-This whitepaper breaks down **Information Theory, Convex Duality & Causal-Bayesian Rigor** across **4 pinned frontier subtopics**.
-Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+This whitepaper explains **Information Theory, Convex Duality & Causal-Bayesian Rigor** across **4 pinned frontier subtopics** using direct, everyday language.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `sample_support` (2).
 Current maturity mix: `deploying`: 3, `emerging`: 1.
 
@@ -29,14 +29,11 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why is training a language model the exact same problem as building the shortest possible lossless code?
-2. **Plain-Language Answer:** Giving common patterns short labels and rare patterns longer labels packs messages down toward an unbreakable surprise floor. Whenever your model's guess disagrees with true reality, you pay an exact extra bit tax on every symbol. Better prediction literally means shorter messages and lower compute bills.
-3. **Why It Is Hard (Answer-Changing Condition):** If a stream is pure uniform random noise with zero repeating structure, no code or model can shrink it below raw length.
-4. **What Changed (Solution Approach):** Information-theoretic analysis unifies BPE tokenization and cross-entropy pretraining as optimal variable-length coding approaching the source entropy floor.
-5. **Why the Mechanism Works:** Matching symbol lengths and predicted probabilities to true stream frequencies minimizes both sequence length (quadratic attention cost) and wasted mismatch bits.
-6. **Why That Matters & Fundamental Limit (`information`):** No lossless representation can compress below true source entropy, and every mismatch between model Q and reality P pays a strict non-negative bit penalty.
-7. **Simple Everyday Picture:** Using a French Morse code table to send English telegrams: every word still arrives intact, but common English letters get long codes and triple your telegraph bill.
-8. **Disproof Test:** Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.
+1. **Why This Is a Real Problem:** Why is training a language model the exact same problem as building the shortest possible lossless code? Giving common patterns short labels and rare patterns longer labels packs messages down toward an unbreakable surprise floor. Whenever your model's guess disagrees with true reality, you pay an exact extra bit tax on every symbol. Better prediction literally means shorter messages and lower compute bills.
+2. **Why It Is Hard:** If a stream is pure uniform random noise with zero repeating structure, no code or model can shrink it below raw length.
+3. **What Actually Changes & Step-by-Step Mechanism:** Information-theoretic analysis unifies BPE tokenization and cross-entropy pretraining as optimal variable-length coding approaching the source entropy floor. Matching symbol lengths and predicted probabilities to true stream frequencies minimizes both sequence length (quadratic attention cost) and wasted mismatch bits.
+4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. No lossless representation can compress below true source entropy, and every mismatch between model Q and reality P pays a strict non-negative bit penalty.
+5. **What Test Proves It Wrong (Disproof Test):** Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.
 
 #### 3-Lens Triangulation
 
@@ -53,14 +50,11 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** When can an optimizer prove it found the exact best answer on the whole map instead of merely hoping it did not get stuck?
-2. **Plain-Language Answer:** Inside a single smooth bowl, every downhill step heads toward the one true bottom with zero false traps. Turning hard limits into prices builds a guaranteed floor beneath the best possible cost, while any valid plan gives a ceiling. When that gap hits zero, you hold an exact proof and know which walls actually hold you back.
-3. **Why It Is Hard (Answer-Changing Condition):** If the problem has discrete yes-or-no jumps or extra hills, a permanent gap can remain between the best floor and the true answer.
-4. **What Changed (Solution Approach):** Casting resource, control, and safety subproblems as convex programs pairs fast curvature-aware log-barrier solvers with exact primal-dual optimality certificates.
-5. **Why the Mechanism Works:** Every local valley is guaranteed global, KKT complementary slackness identifies exact bottleneck constraints, and the duality gap bounds remaining error to zero.
-6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** Non-convex heuristics can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.
-7. **Simple Everyday Picture:** Weighing a parcel between a guaranteed floor scale and ceiling scale until both needles meet—proving exact optimality with zero guesswork.
-8. **Disproof Test:** Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap.
+1. **Why This Is a Real Problem:** When can an optimizer prove it found the exact best answer on the whole map instead of merely hoping it did not get stuck? Inside a single smooth bowl, every downhill step heads toward the one true bottom with zero false traps. Turning hard limits into prices builds a guaranteed floor beneath the best possible cost, while any valid plan gives a ceiling. When that gap hits zero, you hold an exact proof and know which walls actually hold you back.
+2. **Why It Is Hard:** If the problem has discrete yes-or-no jumps or extra hills, a permanent gap can remain between the best floor and the true answer.
+3. **What Actually Changes & Step-by-Step Mechanism:** Casting resource, control, and safety subproblems as convex programs pairs fast curvature-aware log-barrier solvers with exact primal-dual optimality certificates. Every local valley is guaranteed global, KKT complementary slackness identifies exact bottleneck constraints, and the duality gap bounds remaining error to zero.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Non-convex heuristics can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.
+5. **What Test Proves It Wrong (Disproof Test):** Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap.
 
 #### 3-Lens Triangulation
 
@@ -77,14 +71,11 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why can adding more control columns to a study invent fake patterns, and why do tiny groups always top raw rankings?
-2. **Plain-Language Answer:** Filtering on a shared effect creates a fake link between two totally separate causes, so adding the wrong control column makes answers worse. Meanwhile, small groups hit extreme scores by pure luck. Drawing causal arrows first and blending tiny groups toward the overall average prevents both traps.
-3. **Why It Is Hard (Answer-Changing Condition):** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias; and when a group has huge data, blending barely moves it.
-4. **What Changed (Solution Approach):** Causal-Bayesian modeling declares the arrow structure (DAG) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution.
-5. **Why the Mechanism Works:** Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.
-6. **Why That Matters & Fundamental Limit (`sample_support`):** Observational tables look identical for forks and colliders, and isolated small-group averages are dominated by random luck.
-7. **Simple Everyday Picture:** Judging a rookie with 5 at-bats by blending toward the league average—and never judging whether talent causes luck by surveying only Oscar winners.
-8. **Disproof Test:** Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling.
+1. **Why This Is a Real Problem:** Why can adding more control columns to a study invent fake patterns, and why do tiny groups always top raw rankings? Filtering on a shared effect creates a fake link between two totally separate causes, so adding the wrong control column makes answers worse. Meanwhile, small groups hit extreme scores by pure luck. Drawing causal arrows first and blending tiny groups toward the overall average prevents both traps.
+2. **Why It Is Hard:** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias; and when a group has huge data, blending barely moves it.
+3. **What Actually Changes & Step-by-Step Mechanism:** Causal-Bayesian modeling declares the arrow structure (DAG) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution. Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.
+4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. Observational tables look identical for forks and colliders, and isolated small-group averages are dominated by random luck.
+5. **What Test Proves It Wrong (Disproof Test):** Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling.
 
 #### 3-Lens Triangulation
 
@@ -101,14 +92,11 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why do noisy measuring tools shrink real trends toward zero even when you collect millions of readings?
-2. **Plain-Language Answer:** Random blur on an input ruler makes high readings look too high and low readings too low, tilting the fitted trend flat toward zero no matter how many rows you collect. Meanwhile, overly flexible models spread their total credit too thin to beat a simple explanation that predicts the data cleanly.
-3. **Why It Is Hard (Answer-Changing Condition):** When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model—naive slopes stay sharp and richer models earn higher credit.
-4. **What Changed (Solution Approach):** Probabilistic model evaluation integrates likelihood over all plausible parameter settings (marginal evidence) and models noisy inputs as measurements of hidden true variables.
-5. **Why the Mechanism Works:** Probability conservation automatically penalizes vague overly flexible models, while explicit sensor-error modeling restores slopes flattened by input noise.
-6. **Why That Matters & Fundamental Limit (`sample_support`):** With finite data, peak-fit scoring overfits; and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.
-7. **Simple Everyday Picture:** Reading a blurry ruler makes tall and short bars look closer together than they are, flattening the real trend no matter how many bars you measure.
-8. **Disproof Test:** If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.
+1. **Why This Is a Real Problem:** Why do noisy measuring tools shrink real trends toward zero even when you collect millions of readings? Random blur on an input ruler makes high readings look too high and low readings too low, tilting the fitted trend flat toward zero no matter how many rows you collect. Meanwhile, overly flexible models spread their total credit too thin to beat a simple explanation that predicts the data cleanly.
+2. **Why It Is Hard:** When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model—naive slopes stay sharp and richer models earn higher credit.
+3. **What Actually Changes & Step-by-Step Mechanism:** Probabilistic model evaluation integrates likelihood over all plausible parameter settings (marginal evidence) and models noisy inputs as measurements of hidden true variables. Probability conservation automatically penalizes vague overly flexible models, while explicit sensor-error modeling restores slopes flattened by input noise.
+4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. With finite data, peak-fit scoring overfits; and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.
+5. **What Test Proves It Wrong (Disproof Test):** If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.
 
 #### 3-Lens Triangulation
 
@@ -128,9 +116,9 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
 
 ---
 

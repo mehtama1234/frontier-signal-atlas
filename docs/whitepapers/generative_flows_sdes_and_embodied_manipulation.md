@@ -5,8 +5,8 @@
 
 ## 1. Plain-Language Big Picture
 
-This whitepaper breaks down **Flow Matching, SDEs & Contact-Rich Embodied Robotics** across **4 pinned frontier subtopics**.
-Instead of repeating marketing claims, each subtopic climbs a 5-rung Why-Ladder until it hits a physical, data, time, or incentive limit.
+This whitepaper explains **Flow Matching, SDEs & Contact-Rich Embodied Robotics** across **4 pinned frontier subtopics** using direct, everyday language.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (2), `waiting_or_movement` (1).
 Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
@@ -29,14 +29,11 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why do straight noise-to-data paths let modern generators draw sharp results in ten steps instead of a hundred?
-2. **Plain-Language Answer:** Every generation step moves in a short straight line along the local direction. On a curved road with tight bends, big steps miss the turn and force many tiny slow steps. Training along straight paths keeps direction steady so a few big steps land on target with far less wait.
-3. **Why It Is Hard (Answer-Changing Condition):** Where many training paths cross each other, the average direction still bends, so dropping all the way to one step still drifts without extra straightening.
-4. **What Changed (Solution Approach):** Generative training replaces curved stochastic diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed latent grids.
-5. **Why the Mechanism Works:** Nearly constant velocity along straight paths keeps coarse numerical solver steps accurate, cutting required neural forward passes from 50–100 down to 4–15.
-6. **Why That Matters & Fundamental Limit (`waiting_or_movement`):** Every extra numerical integration step multiplies inference latency and GPU cost across every generated frame or image.
-7. **Simple Everyday Picture:** Driving down a straight highway with a handful of gentle steering checks instead of creeping through fifty hairpin switchbacks.
-8. **Disproof Test:** Falsified if a 4-step straight-path Euler solver shows higher endpoint error than a 50-step curved schedule on non-crossing paths, or plateaus when random pair crossings remain un-reflowed.
+1. **Why This Is a Real Problem:** Why do straight noise-to-data paths let modern generators draw sharp results in ten steps instead of a hundred? Every generation step moves in a short straight line along the local direction. On a curved road with tight bends, big steps miss the turn and force many tiny slow steps. Training along straight paths keeps direction steady so a few big steps land on target with far less wait.
+2. **Why It Is Hard:** Where many training paths cross each other, the average direction still bends, so dropping all the way to one step still drifts without extra straightening.
+3. **What Actually Changes & Step-by-Step Mechanism:** Generative training replaces curved stochastic diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed latent grids. Nearly constant velocity along straight paths keeps coarse numerical solver steps accurate, cutting required neural forward passes from 50–100 down to 4–15.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Every extra numerical integration step multiplies inference latency and GPU cost across every generated frame or image.
+5. **What Test Proves It Wrong (Disproof Test):** Falsified if a 4-step straight-path Euler solver shows higher endpoint error than a 50-step curved schedule on non-crossing paths, or plateaus when random pair crossings remain un-reflowed.
 
 #### 3-Lens Triangulation
 
@@ -53,21 +50,18 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why does teaching a robot from diverse human demonstrations work better when it samples one full plan instead of predicting the average move?
-2. **Plain-Language Answer:** When half of human teachers go left around a post and half go right, predicting the average steering move points straight into the post and causes a crash. Generating one complete short plan from a set of distinct choices lets the robot commit cleanly to left or right.
-3. **Why It Is Hard (Answer-Changing Condition):** If a task only ever has one single valid path, predicting the plain average works cleanly and reacts faster.
-4. **What Changed (Solution Approach):** Visuomotor policies generate multi-step action chunks from conditional diffusion/flow distributions instead of regressing one mean action per frame.
-5. **Why the Mechanism Works:** Sampling one coherent action sequence commits cleanly to either the left path or the right path instead of averaging both into the obstacle in between.
-6. **Why That Matters & Fundamental Limit (`information`):** Real physical tasks almost always admit multiple valid ways to succeed; unimodal averaging destroys valid demonstrations.
-7. **Simple Everyday Picture:** Choosing either the northern road or the southern road around a lake instead of averaging both routes straight into the water.
-8. **Disproof Test:** Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform MSE on single-solution rail tasks.
+1. **Why This Is a Real Problem:** Why does teaching a robot from diverse human demonstrations work better when it samples one full plan instead of predicting the average move? When half of human teachers go left around a post and half go right, predicting the average steering move points straight into the post and causes a crash. Generating one complete short plan from a set of distinct choices lets the robot commit cleanly to left or right.
+2. **Why It Is Hard:** If a task only ever has one single valid path, predicting the plain average works cleanly and reacts faster.
+3. **What Actually Changes & Step-by-Step Mechanism:** Visuomotor policies generate multi-step action chunks from conditional diffusion/flow distributions instead of regressing one mean action per frame. Sampling one coherent action sequence commits cleanly to either the left path or the right path instead of averaging both into the obstacle in between.
+4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Real physical tasks almost always admit multiple valid ways to succeed; unimodal averaging destroys valid demonstrations.
+5. **What Test Proves It Wrong (Disproof Test):** Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform MSE on single-solution rail tasks.
 
 #### 3-Lens Triangulation
 
 - **Academia:** MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.
 - **Industrial Lab:** Robotics foundation labs combine Vision-Language-Action (VLA) backbones with flow-matching / diffusion action heads predicting 16–50 step chunks at 10–50 Hz.
-- **Industry:** Warehouse and kitchen manipulation pilots see major gains on deformable objects (folding cloth, pouring) from multimodal action chunks, yet still fail sharply outside camera viewpoints and demo support.
-- **Gap Diagnosis:** Demo videos show fluid bimanual dexterity in familiar lab kitchens, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.
+- **Industry:** Warehouse and home manipulation pilots see major gains on deformable objects (folding cloth, pouring) from multimodal action chunks, yet still fail sharply outside camera viewpoints and demo support.
+- **Gap Diagnosis:** Demo videos show fluid bimanual dexterity in familiar lab rooms, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.
 
 ### 2.3 Impedance Compliance & Friction-Cone Force Closure Under Contact
 
@@ -77,14 +71,11 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** Why must a robot hand act like a soft spring when touching solid objects instead of holding rigid exact coordinates?
-2. **Plain-Language Answer:** Cameras always have tiny millimeter errors. A stiff arm fighting a solid wall over a two-millimeter bump cranks motor force until parts jam or snap, and squeezing a steep surface outside its safe grip angle makes it slip out faster. Acting like a tuned spring bounds force safely during every bump.
-3. **Why It Is Hard (Answer-Changing Condition):** In open empty air far from any solid surface, stiff position tracking moves faster and hits targets more accurately without contact force spikes.
-4. **What Changed (Solution Approach):** Low-level robot controllers command virtual spring-damper impedance and verify antipodal friction cones instead of enforcing rigid millimeter coordinates.
-5. **Why the Mechanism Works:** Programmable compliance caps peak contact force to stiffness times position error (100x lower on 2 mm camera noise), while friction-cone closure prevents squeeze-induced ejection.
-6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** Perception will always carry millimeter uncertainty; rigid controllers amplify tiny errors into broken parts or jammed pegs.
-7. **Simple Everyday Picture:** Wiping a glass window with a relaxed springy wrist instead of ramming a rigid steel rod against the pane.
-8. **Disproof Test:** Falsified if increasing rigid position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled taper outside the friction cone stops slipping.
+1. **Why This Is a Real Problem:** Why must a robot hand use soft force-limiting control when touching solid objects instead of holding rigid exact coordinates? Cameras always have tiny millimeter errors. A stiff arm fighting a solid wall over a two-millimeter bump cranks motor force until parts jam or snap, and squeezing a steep surface outside its safe grip angle makes it slip out faster. Using force-limiting stiffness bounds force safely during every bump.
+2. **Why It Is Hard:** In open empty air far from any solid surface, stiff position tracking moves faster and hits targets more accurately without contact force spikes.
+3. **What Actually Changes & Step-by-Step Mechanism:** Low-level robot controllers command virtual spring-damper impedance and verify antipodal friction cones instead of enforcing rigid millimeter coordinates. Programmable compliance caps peak contact force to stiffness times position error (100x lower on 2 mm camera noise), while friction-cone closure prevents squeeze-induced ejection.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Perception will always carry millimeter uncertainty; rigid controllers amplify tiny errors into broken parts or jammed pegs.
+5. **What Test Proves It Wrong (Disproof Test):** Falsified if increasing rigid position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled taper outside the friction cone stops slipping.
 
 #### 3-Lens Triangulation
 
@@ -101,14 +92,11 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why It Is a Problem:** How can agile robots with weak motors move dynamically and prove they will recover from unexpected pushes?
-2. **Plain-Language Answer:** A weak motor cannot brute-force gravity in one stiff push, so it pumps energy in rhythm with natural swing until it coasts near the target. To prove safety against pushes without infinite test runs, engineers build a virtual energy bowl that slopes strictly downhill everywhere inside its safe rim.
-3. **Why It Is Hard (Answer-Changing Condition):** If a gust or heavy load shoves the robot outside that safe rim where motors max out, the recovery proof no longer holds.
-4. **What Changed (Solution Approach):** Control design cooperates with natural momentum (energy shaping, passive limit cycles), transcribes trajectories via direct collocation, and verifies safe recovery via Lyapunov level sets.
-5. **Why the Mechanism Works:** Pumping natural dynamics overcomes actuator torque ceilings, collocation eliminates exponential shooting sensitivity, and Lyapunov bowls certify infinitely many initial states at once.
-6. **Why That Matters & Fundamental Limit (`boundary_constraint`):** Brute-force static control hits actuator/battery ceilings, and finite random test flights can never prove safety across a continuous disturbance region.
-7. **Simple Everyday Picture:** Pumping a playground swing in rhythm with gravity to climb higher than a weak push ever could, while checking that a smooth funnel catches every wobble near the top.
-8. **Disproof Test:** If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and trajectories can escape the safe rim.
+1. **Why This Is a Real Problem:** How can agile robots with weak motors move dynamically and prove they will recover from unexpected pushes? A weak motor cannot brute-force gravity in one stiff push, so it pumps energy in rhythm with natural swing until it coasts near the target. To prove safety against pushes without infinite test runs, engineers build a virtual energy bowl that slopes strictly downhill everywhere inside its safe rim.
+2. **Why It Is Hard:** If a gust or heavy load shoves the robot outside that safe rim where motors max out, the recovery proof no longer holds.
+3. **What Actually Changes & Step-by-Step Mechanism:** Control design cooperates with natural momentum (energy shaping, passive limit cycles), transcribes trajectories via direct collocation, and verifies safe recovery via Lyapunov level sets. Pumping natural dynamics overcomes actuator torque ceilings, collocation eliminates exponential shooting sensitivity, and Lyapunov bowls certify infinitely many initial states at once.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Brute-force static control hits actuator/battery ceilings, and finite random test flights can never prove safety across a continuous disturbance region.
+5. **What Test Proves It Wrong (Disproof Test):** If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and trajectories can escape the safe rim.
 
 #### 3-Lens Triangulation
 
@@ -128,9 +116,9 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper are currently `draft_awaiting_meaning_review` and must not be cited as human-approved claims until Meaning Review is recorded.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark scores, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated answer-changing condition is respected; run the listed disproof test before relying on the pattern in production.
+- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
 
 ---
 
