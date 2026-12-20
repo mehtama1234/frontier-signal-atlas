@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Robot hands picking up solid objects must choose smooth, fast motion plans when several valid grips exist and cameras have millimeter errors. This topic studies straight-path generation methods that compute multi-step action plans in just a few steps, paired with soft force-limiting motor control. If a stiff robot arm pushes against a solid surface using slightly off camera coordinates, forces spike until parts jam or break. Safe physical manipulation combines fast multi-step planning with soft contact control and proven stability bounds.
+
 This whitepaper explains **Flow Matching, SDEs & Contact-Rich Embodied Robotics** across **4 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (2), `waiting_or_movement` (1).
 Current maturity mix: `deploying`: 3, `inflecting`: 1.
 

@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: Representation, Geometry & Efficient Sequence/Field Models
 
-In direct terms, **Representation, Geometry & Efficient Sequence/Field Models** maps where real systems hit physical, data, time, or rule limits across **3 concrete subproblems**.
-The binding limits here are Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`); Sample Support Limit (`sample_support`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
+### Plain-English Topic Primer (Zero Background Needed)
+
+Before an AI program can calculate an answer, it must store text, shapes, molecules, or motion as lists of numbers. This topic studies how the layout of those numbers affects both computer speed and physical accuracy. Reading very long inputs stalls when the chip has to move too many saved numbers back and forth from memory. Building physical symmetry rules (such as knowing a rotated molecule is still the same molecule) directly into the math lets the program learn from far fewer examples.
+
+**Binding Limits Here:** Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`); Sample Support Limit (`sample_support`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -32,12 +35,12 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Waiting
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`stanford-course-concepts-research`, `ammi-geometric-deep-learning-2022`, `eigensteve-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`stanford-course-concepts-research`, `ammi-geometric-deep-learning-2022`, `eigensteve-concepts-research`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 3 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `boundary_constraint` (1), `waiting_or_movement` (1), `sample_support` (1) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame Representation, Geometry & Efficient Sequence/Field Models in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Representation, Geometry & Efficient Sequence/Field Models so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -104,7 +107,7 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Waiting
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `representation_geometry_and_efficient_models` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `stanford-course-concepts-research` -> `analysis/lectures/cme295-01.md` (`715a9984f5decbb8...`)

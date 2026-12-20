@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Real-world conditions change over time, yet most AI programs freeze their stored numbers once training finishes. This topic studies how systems learn from new experience, keep useful long-term memory, and generate practice data without degrading their own quality. If a program repeatedly trains on its own unfiltered outputs, rare facts vanish and errors compound. Keeping a learning loop healthy requires strict outside checks, fresh real-world data, and clear tracking of where every training example came from.
+
 This whitepaper explains **Data Flywheels, Synthetic Data, Continual Learning & Memory** across **3 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `feedback_or_delay` (1), `incentive_or_proxy_gap` (1), `sample_support` (1).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1.
 

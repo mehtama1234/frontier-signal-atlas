@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: AI for Science, Bio/Drug Discovery & Materials Automation
 
-In direct terms, **AI for Science, Bio/Drug Discovery & Materials Automation** maps where real systems hit physical, data, time, or rule limits across **4 concrete subproblems**.
-The binding limits here are Boundary Constraint (`boundary_constraint`); Feedback or Delay Limit (`feedback_or_delay`); Sample Support Limit (`sample_support`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
+### Plain-English Topic Primer (Zero Background Needed)
+
+Designing a new medicine, protein, or battery material requires finding a molecule that both works on paper and can actually be built in a physical lab. This topic studies how AI programs narrow millions of candidate structures down to a small set worth testing with real chemicals and robots. Computer predictions can miss subtle physical forces or suggest compounds that are impossible to manufacture. Closing the loop requires logging every failed lab experiment alongside every success so the next search round avoids dead ends.
+
+**Binding Limits Here:** Boundary Constraint (`boundary_constraint`); Feedback or Delay Limit (`feedback_or_delay`); Sample Support Limit (`sample_support`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -33,12 +36,12 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Feedbac
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 4 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `boundary_constraint` (1), `feedback_or_delay` (2), `sample_support` (1) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame AI for Science, Bio/Drug Discovery & Materials Automation in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for AI for Science, Bio/Drug Discovery & Materials Automation so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -125,7 +128,7 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Feedbac
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `ai_for_science_bio_and_materials` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `frontier-signal-atlas` -> `data/frontier-sources-2026.md` (`f16ae7a8c4d860ee...`)

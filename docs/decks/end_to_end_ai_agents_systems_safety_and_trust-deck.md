@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: End-to-End AI Agents: RL Systems, Verticals, Safety & Trust
 
-In direct terms, **End-to-End AI Agents: RL Systems, Verticals, Safety & Trust** maps where real systems hit physical, data, time, or rule limits across **10 concrete subproblems**.
-The binding limits here are Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
+### Plain-English Topic Primer (Zero Background Needed)
+
+An AI agent does not just reply with text; it clicks buttons, runs commands, edits files, and calls external tools across many steps. This topic studies how to train, test, and safely confine multi-step agents so one mistake does not corrupt real accounts or leak private keys. Because errors multiply across steps, an agent that succeeds most of the time on one step can still fail often on a ten-step job. Safe deployment requires isolated workspaces, strict permission locks, and tests that check whether the agent passes reliably on repeated runs.
+
+**Binding Limits Here:** Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -39,12 +42,12 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`cmu-11768-ai-agents-concepts-research`, `frontier-signal-atlas`, `agent-os-platform`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`cmu-11768-ai-agents-concepts-research`, `frontier-signal-atlas`, `agent-os-platform`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 10 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (3), `boundary_constraint` (2), `waiting_or_movement` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (2), `sample_support` (1) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame End-to-End AI Agents: RL Systems, Verticals, Safety & Trust in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for End-to-End AI Agents: RL Systems, Verticals, Safety & Trust so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -251,7 +254,7 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 10 subtopics in `end_to_end_ai_agents_systems_safety_and_trust` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `cmu-11768-ai-agents-concepts-research` -> `analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json` (`17ab3e88da55209d...`)

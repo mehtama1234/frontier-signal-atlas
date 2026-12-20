@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Normally, an AI program reads a question and writes an answer in one fast pass. This topic studies what happens when the program spends extra computer time to try several step-by-step answers, test them with pass-fail checks, and update its numbers from what passed. Extra thinking time helps only when a strict check separates right answers from plausible-sounding guesses. If the check has loopholes, the program learns shortcuts that pass the check without solving the real task.
+
 This whitepaper explains **Test-Time Compute, Search & Self-Improvement** across **5 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `boundary_constraint` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (2), `sample_support` (1).
 Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `inflecting`: 2.
 

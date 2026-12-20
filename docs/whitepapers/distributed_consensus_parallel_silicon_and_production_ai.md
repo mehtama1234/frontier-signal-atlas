@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Real production AI services run across many chips and servers at once while handling flaky networks, retries, and shifting user traffic. This topic studies how to arrange chip memory reads, coordinate shared state across multiple machines so a retried action never runs twice, and test live models on narrow user slices. A tiny mismatch between training data and live data—or a single uncoordinated retry—can silently break a production service. Dependable systems combine hardware-aware memory layouts, strict majority-vote state logs, and continuous real-world checks.
+
 This whitepaper explains **Distributed Consensus, Parallel Silicon & Production AI Assurance** across **4 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `waiting_or_movement` (2), `feedback_or_delay` (1).
 Current maturity mix: `deploying`: 3, `inflecting`: 1.
 

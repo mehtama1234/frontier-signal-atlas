@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model, and how to test for hidden dangerous abilities. Training only on human approval ratings can teach a program to sound agreeable instead of being right. Reliable safety combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules.
+
 This whitepaper explains **Preference Aggregation, Interpretability & Technical AI Safety** across **4 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `incentive_or_proxy_gap` (2).
 Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 

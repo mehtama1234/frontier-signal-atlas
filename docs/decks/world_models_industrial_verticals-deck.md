@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: World Models in Production: Driving, Scientific & Digital Simulators
 
-In direct terms, **World Models in Production: Driving, Scientific & Digital Simulators** maps where real systems hit physical, data, time, or rule limits across **3 concrete subproblems**.
-The binding limits here are Boundary Constraint (`boundary_constraint`); Incentive or Proxy Gap (`incentive_or_proxy_gap`); Sample Support Limit (`sample_support`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
+### Plain-English Topic Primer (Zero Background Needed)
+
+Companies use learned simulators to test self-driving cars on rare road hazards, forecast weather, model living cells, and check computer code before running it live. This topic studies what breaks when a simulator leaves clean lab benchmarks and faces real industrial workloads. Rare dangerous events are scarce in recorded data, so simulators often guess poorly right where safety matters most. Useful vertical simulators pair learned predictions with real physical measurements and strict test checks.
+
+**Binding Limits Here:** Boundary Constraint (`boundary_constraint`); Incentive or Proxy Gap (`incentive_or_proxy_gap`); Sample Support Limit (`sample_support`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -32,12 +35,12 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Incenti
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 3 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `boundary_constraint` (1), `incentive_or_proxy_gap` (1), `sample_support` (1) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame World Models in Production: Driving, Scientific & Digital Simulators in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for World Models in Production: Driving, Scientific & Digital Simulators so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -104,7 +107,7 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Incenti
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `world_models_industrial_verticals` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `frontier-signal-atlas` -> `data/sources/world-models/waymo-world-model-2026.txt` (`5a7a4954b1a595a5...`)

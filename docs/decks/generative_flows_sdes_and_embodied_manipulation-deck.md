@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: Flow Matching, SDEs & Contact-Rich Embodied Robotics
 
-In direct terms, **Flow Matching, SDEs & Contact-Rich Embodied Robotics** maps where real systems hit physical, data, time, or rule limits across **4 concrete subproblems**.
-The binding limits here are Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
+### Plain-English Topic Primer (Zero Background Needed)
+
+Robot hands picking up solid objects must choose smooth, fast motion plans when several valid grips exist and cameras have millimeter errors. This topic studies straight-path generation methods that compute multi-step action plans in just a few steps, paired with soft force-limiting motor control. If a stiff robot arm pushes against a solid surface using slightly off camera coordinates, forces spike until parts jam or break. Safe physical manipulation combines fast multi-step planning with soft contact control and proven stability bounds.
+
+**Binding Limits Here:** Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -33,12 +36,12 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`mit-6s184-flow-matching-diffusion-concepts-research`, `mit-64210-robotic-manipulation-concepts-research`, `mit-68210-underactuated-robotics-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`mit-6s184-flow-matching-diffusion-concepts-research`, `mit-64210-robotic-manipulation-concepts-research`, `mit-68210-underactuated-robotics-concepts-research`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 4 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `boundary_constraint` (2), `waiting_or_movement` (1) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame Flow Matching, SDEs & Contact-Rich Embodied Robotics in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Flow Matching, SDEs & Contact-Rich Embodied Robotics so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -125,7 +128,7 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `generative_flows_sdes_and_embodied_manipulation` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `mit-6s184-flow-matching-diffusion-concepts-research` -> `analysis/why-ladder/straight-paths-vs-curved-trajectories.json` (`195b38f24488405d...`)

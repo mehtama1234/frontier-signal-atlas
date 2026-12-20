@@ -159,6 +159,24 @@ describe("projectCurriculumPageData", () => {
     expect(assignedSubtopics).toBe(95);
     expect(assignedPackets).toBe(582);
 
+    const UNEXPLAINED_JARGON = [
+      "kv cache",
+      "all-reduce",
+      "prefill",
+      "decode",
+      "rollout drift",
+      "covariate shift",
+      "proxy overoptimization",
+      "actuation",
+      "memory bus",
+      "off-chip",
+      "open-loop",
+      "lossy",
+      "controller gain",
+      "allowlist",
+      "batch size 1",
+    ];
+
     for (const mod of data.modules) {
       expect(mod.repoNames.length).toBeGreaterThan(0);
       expect(mod.topics.length).toBeGreaterThan(0);
@@ -179,6 +197,10 @@ describe("projectCurriculumPageData", () => {
       expect(findBannedCliches(combinedProse)).toEqual([]);
       expect(findVagueWords(combinedProse)).toEqual([]);
       expect(findAnalogyPhrases(combinedProse)).toEqual([]);
+      const lower = combinedProse.toLowerCase();
+      for (const term of UNEXPLAINED_JARGON) {
+        expect(lower).not.toContain(term);
+      }
     }
   });
 });

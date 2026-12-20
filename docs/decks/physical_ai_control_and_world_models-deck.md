@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: Physical AI, Control & World Models
 
-In direct terms, **Physical AI, Control & World Models** maps where real systems hit physical, data, time, or rule limits across **6 concrete subproblems**.
-The binding limits here are Information Limit (`information`); Waiting or Movement Limit (`waiting_or_movement`); Feedback or Delay Limit (`feedback_or_delay`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
+### Plain-English Topic Primer (Zero Background Needed)
+
+A robot arm, self-driving car, or 3D simulator must predict what will happen next in the physical world before choosing a motor command. This topic studies how programs learn forward physics predictors and turn them into step-by-step movement plans. Small prediction errors matter much more here than in text chat because one slightly wrong move puts the robot into a new physical state it never practiced. Safe physical control requires updating plans quickly, limiting contact force, and keeping predictions short when uncertainty grows.
+
+**Binding Limits Here:** Information Limit (`information`); Waiting or Movement Limit (`waiting_or_movement`); Feedback or Delay Limit (`feedback_or_delay`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -35,12 +38,12 @@ The binding limits here are Information Limit (`information`); Waiting or Moveme
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`stanford-aa203-optimal-learning-control-concepts-research`, `stanford-course-concepts-research`, `upenn-cis6280-world-models-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`stanford-aa203-optimal-learning-control-concepts-research`, `stanford-course-concepts-research`, `upenn-cis6280-world-models-concepts-research`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 6 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `waiting_or_movement` (1), `feedback_or_delay` (2), `incentive_or_proxy_gap` (1), `sample_support` (1) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame Physical AI, Control & World Models in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Physical AI, Control & World Models so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -167,7 +170,7 @@ The binding limits here are Information Limit (`information`); Waiting or Moveme
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 6 subtopics in `physical_ai_control_and_world_models` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `stanford-aa203-optimal-learning-control-concepts-research` -> `analysis/lectures/11.md` (`2dfd4cf2bd140695...`)

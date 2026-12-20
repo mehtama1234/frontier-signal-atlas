@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: Preference Aggregation, Interpretability & Technical AI Safety
 
-In direct terms, **Preference Aggregation, Interpretability & Technical AI Safety** maps where real systems hit physical, data, time, or rule limits across **4 concrete subproblems**.
-The binding limits here are Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
+### Plain-English Topic Primer (Zero Background Needed)
+
+Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model, and how to test for hidden dangerous abilities. Training only on human approval ratings can teach a program to sound agreeable instead of being right. Reliable safety combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules.
+
+**Binding Limits Here:** Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -33,12 +36,12 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`stanford-cs336-lm-from-scratch-concepts-research`, `stanford-cs329h-human-preferences-concepts-research`, `ai-safety-mechanistic-interp-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`stanford-cs336-lm-from-scratch-concepts-research`, `stanford-cs329h-human-preferences-concepts-research`, `ai-safety-mechanistic-interp-concepts-research`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 4 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `boundary_constraint` (1), `incentive_or_proxy_gap` (2) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame Preference Aggregation, Interpretability & Technical AI Safety in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Preference Aggregation, Interpretability & Technical AI Safety so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -125,7 +128,7 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `preference_alignment_interpretability_and_safety` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `stanford-cs336-lm-from-scratch-concepts-research` -> `analysis/why-ladder/rlvr-verifiable-rewards.json` (`c5d39befa29a7acf...`)

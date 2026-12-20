@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+When multiple automated programs bid for ad space, computing time, or shared resources, each program changes its move based on what the other programs do. This topic studies how to write market rules and message rules so programs cannot gain an edge by hiding facts, faking signals, or secretly raising prices together. Simple averages fail here because one player's rule change shifts every other player's best move. The core design goal is making honest behavior the most profitable move for every participant.
+
 This whitepaper explains **Strategic Agents, Markets & Incentive Design** across **3 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (1).
 Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
@@ -32,7 +36,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 2. **Why It Is Hard:** Honesty stops being the safest move as soon as the item has one shared uncertain value, buyers face tight budgets, or the platform mixes bids with hidden quality scores.
 3. **What Actually Changes & Step-by-Step Mechanism:** Auction designers decouple what a winner pays from the winner's own submitted bid—charging the runner-up's bid in a Vickrey rule rather than the winner's bid—or add quality scores and thresholds to govern allocation. In the single-item private-value setting, charging the runner-up's price means a bidder's own number decides only whether they win, not what they pay conditional on winning, removing the incentive to guess rivals' bids and shade below true value.
 4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It directly addresses the incentive_or_proxy_gap between a bidder's private valuation and their reported bid, while proving that any change to the payment rule, value structure, or budget constraint reopens strategic shading.
-5. **What Test Proves It Wrong (Disproof Test):** If bidders share a common uncertain value (like an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.
+5. **What Test Proves It Wrong (Disproof Test):** If bidders share a common uncertain value (such as an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.
 
 #### 3-Lens Triangulation
 

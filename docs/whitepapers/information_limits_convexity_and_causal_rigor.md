@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Before building a complex AI system, math and statistics set hard floors on what any program can ever learn from a given dataset. This topic studies the minimum bits needed to compress data, exact mathematical proofs that an optimization reached the best possible answer, and how hidden causes or noisy sensors twist raw averages. No amount of extra computing power can recover information that was never measured or fix a biased cause-and-effect assumption. Checking these math floors first saves teams from chasing impossible targets.
+
 This whitepaper explains **Information Theory, Convex Duality & Causal-Bayesian Rigor** across **4 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `sample_support` (2).
 Current maturity mix: `deploying`: 3, `emerging`: 1.
 

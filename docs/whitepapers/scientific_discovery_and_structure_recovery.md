@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Scientists want more than a black-box guess; they want short, exact math equations that hold across new experiments and different measurement units. This topic studies how programs extract clean physical laws from noisy sensor readings while respecting rules that stay true regardless of how you rotate or measure the system. Checking that a proposed formula stays consistent across coordinate changes prevents the program from memorizing sensor noise. Every proposed law still needs an experiment that can prove it wrong.
+
 This whitepaper explains **Scientific Discovery & Structure Recovery** across **3 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (2), `boundary_constraint` (1).
 Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 

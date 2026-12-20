@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Software teams now run background programs to update old codebases, watch live servers, and propose fixes when an outage starts. This topic studies the full operating loop: finding exact code dependencies, keeping repeated prompt costs low, limiting what an automated fix can touch, and blocking poisoned external tools. Running agents continuously turns small unit costs and rare security slips into major production risks. Safe software factories rely on exact code-structure tools, isolated virtual machines, and bounded rollback rules.
+
 This whitepaper explains **Autonomous Software Factories, Operations & Economics** across **5 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `waiting_or_movement` (1), `feedback_or_delay` (2).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflecting`: 1.
 

@@ -6,7 +6,7 @@
 
 ## Big-Picture Keynote Deck
 
-- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md) — 9-slide Marp/Reveal conference keynote deck with `---` slide breaks and `<!-- Speaker Notes -->` on every slide (`claims_allowed: false`).
+- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md) — 10-slide Marp/Reveal conference keynote deck (starting with a Zero-Background Primer) with `---` slide breaks and `<!-- Speaker Notes -->` on every slide (`claims_allowed: false`).
 
 ## 20 Topic-Specific Conference Slide Decks
 

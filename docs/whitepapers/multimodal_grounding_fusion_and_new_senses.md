@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Real tasks mix text, images, sound, touch, and physical sensor streams rather than text alone. This topic studies how to combine multiple input types inside one model without letting one signal drown out another or letting a hidden image trick bypass text safety rules. Keeping memory usage fixed during long visual or robotic tasks prevents the program from running out of space. Grounding decisions in real sensor checks ensures that combined perception leads to safe physical or digital actions.
+
 This whitepaper explains **Multimodal Grounding, Fusion & New-Sense Intelligence** across **7 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (2), `waiting_or_movement` (2), `feedback_or_delay` (1), `incentive_or_proxy_gap` (2).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflecting`: 3.
 

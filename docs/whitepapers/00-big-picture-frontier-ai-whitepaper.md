@@ -1,43 +1,54 @@
 # Frontier Signal Atlas: Executive Big-Picture Whitepaper
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 95 subtopics, 44 course repositories, 582 Why-Ladder MML briefs, and 378 Zero-GPU verification labs.
-> **Pinned Sources (SHA-256):**
+> **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 95 subtopics, 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs.
+> **Pinned Sources (SHA-256 digital file fingerprints):**
 > - `platform/frontend/src/data/frontier-landscape.json`: `4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`
 > - `platform/frontend/src/data/course-constellation.json`: `fa85d27c33da33fa12be9e10d08ad9302c8944c21828b8ab27ae3e9c97ca4188`
 > - `data/vision-map.json`: `9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967`
+
+## Start Here: Zero-Background Primer
+
+No computer science or AI background is needed to read this whitepaper. Five plain facts cover the entire foundation:
+
+- **What an AI program is:** A program that stores billions of fixed numbers (weights). When you type a question, it multiplies your input with those numbers to pick the next word, image dot, or robot move.
+- **Why computers can still be slow:** Inside a chip, stored numbers sit in memory and travel over wires to a fast calculator. Moving billions of numbers over wires takes much longer than multiplying them.
+- **Training vs. running:** Training adjusts those billions of numbers by checking mistakes on past examples. Running uses the finished numbers to answer new inputs.
+- **Checks vs. guesses:** Some tasks have an exact pass-fail test (such as whether code runs or math equals the right number). Other tasks only have a loose score, which the program can game without solving the real goal.
+- **What a disproof test is:** A clear experiment that would show an explanation is wrong if it fails.
 
 ## 1. Plain-Language Big Picture
 
 **Everyday Words Used Here:** `rule`, `check`, `limit`, `gap`, `test`, `proof`.
 
-AI systems do not fail by mystery. Every real AI system hits one of six physical or logical limits.
-Sometimes the missing piece is data that was never measured (`information`). Sometimes the slow step is moving bytes between chip memory and compute units (`waiting_or_movement`).
-Other times a model games a weak score instead of solving the real task (`incentive_or_proxy_gap`), or small errors pile up across delayed steps (`feedback_or_delay`).
-This atlas explains each topic directly in plain words without buzzwords or comparisons.
-Every entry is pinned to a real source file hash and a concrete test that would prove the explanation wrong.
+AI programs do not fail by mystery. Every real AI system hits one of six physical or logical limits.
+Sometimes the missing piece is a fact that was never measured (`information`).
+Sometimes the slow step is moving billions of stored numbers over wires between chip memory and the chip's calculator (`waiting_or_movement`).
+Other times a program chases a loose score instead of solving the real task (`incentive_or_proxy_gap`), or small errors pile up across delayed steps (`feedback_or_delay`).
+This atlas explains each topic directly in plain everyday words without buzzwords, metaphors, or assumed technical background.
+Every entry is locked to a real source file's digital fingerprint (SHA-256 hash) and a concrete disproof test that would prove the explanation wrong.
 No claim counts as approved truth until a human finishes an independent Meaning Review.
 
-**Answer-Changing Condition:** This map changes if a team ships a system without running its disproof test, or if a new hardware or math rule changes which of the six limits binds first.
+**Answer-Changing Condition:** This map changes if a team ships a system without running its disproof test, or if a new hardware or math rule changes which of the six limits blocks progress first.
 
 ## 2. Verified Atlas Scale (Pinned Counts)
 
 | Metric | Exact Pinned Count | Source Dataset |
 | --- | ---: | --- |
-| Course & Research Repositories | 44 (37 with Why-Ladder packets) | `course-constellation.json` |
-| Why-Ladder MML Briefs | 582 (582/582 zero cliches, 582/582 zero circular whys) | `course-constellation.json` |
-| Deterministic Zero-GPU Labs | 378 | `course-constellation.json` |
+| University Course & Research Repositories | 44 (37 with plain-language study briefs) | `course-constellation.json` |
+| Plain-Language Study Briefs (5-Step Why-Ladder) | 582 (582/582 zero cliches, 582/582 zero circular whys) | `course-constellation.json` |
+| Fast CPU Verification Labs (Zero-GPU) | 378 | `course-constellation.json` |
 | Deep Surveys | 188 | `course-constellation.json` |
 | Frontier AI Topics | 20 | `frontier-landscape.json` |
 | Frontier AI Subtopics | 95 | `frontier-landscape.json` |
 | North-Star Platform Pillars | 5 (16 pinned papers) | `vision-map.json` |
-| Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts gated pending Meaning Review) | Both datasets (`claims_allowed: false`) |
+| Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts held back pending human Meaning Review) | Both datasets (`claims_allowed: false`) |
 
 ## 3. The 6 Fundamental Limits (Exact Counts)
 
-Every one of the 95 frontier subtopics and 582 course packets bottoms out in exactly one of six hard limits:
+Every one of the 95 frontier subtopics and 582 course study briefs bottoms out in one of six hard limits:
 
-| Fundamental Limit | Plain-Language Meaning | Frontier Subtopics (n=95) | Course Packets (n=582) |
+| Fundamental Limit | Plain-Language Meaning | Frontier Subtopics (n=95) | Course Study Briefs (n=582) |
 | --- | --- | ---: | ---: |
 | `information` (Information Limit) | A system cannot recover a hidden fact that was never measured, or that was lost before the decision. | 18 | 145 |
 | `boundary_constraint` (Boundary Constraint) | Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. | 18 | 130 |
@@ -48,32 +59,36 @@ Every one of the 95 frontier subtopics and 582 course packets bottoms out in exa
 
 ## 4. Frontier Maturity Distribution (95 Subtopics)
 
+Each subtopic is tagged with how close it is to everyday real-world use:
+
 | Maturity Stage | Subtopic Count | Plain Meaning |
 | --- | ---: | --- |
-| `deploying` | 32 | Running in production teams today, where real cost, speed, and reliability limits show up. |
-| `inflecting` | 28 | Moving quickly from lab code into early production workflows. |
+| `deploying` | 32 | Running in real company systems today, where actual cost, speed, and reliability limits show up. |
+| `inflecting` | 28 | Moving quickly from research lab tests into early real-world workflows. |
 | `emerging` | 18 | Active research area with open failure modes and narrow automated checks. |
-| `bottlenecked` | 15 | Blocked by a hard physical, data, or automated-checker ceiling. |
-| `maturing` | 2 | Well-understood mechanics with clear engineering trade-offs. |
+| `bottlenecked` | 15 | Stopped by a hard physical, data, or automated-check ceiling. |
+| `maturing` | 2 | Well-understood rules with clear engineering trade-offs. |
 
 ## 5. Three-Lens Gap Diagnosis Synthesis
 
-Comparing **Academia**, **Industrial Labs**, and **Industry** across all 20 topics reveals four repeating gaps:
+Comparing **Academia** (university proofs of what is possible), **Industrial Labs** (large-scale training and testing recipes), and **Industry** (live cost, speed, and failure reality) across all 20 topics reveals four repeating gaps:
 
-1. **Missing Checkers (`incentive_or_proxy_gap`, 16 subtopics / 63 packets):** Labs make fast progress on tasks with exact automated pass-fail checks such as code tests and math proofs. Production business tasks often rely on loose scores that models can game without solving the real job.
-2. **Memory and Wire Waits (`waiting_or_movement`, 18 subtopics / 96 packets):** Chips can multiply numbers faster than they can pull weights and saved prompt memory from off-chip RAM. Splitting prompt reading from token writing, reusing shared prefixes, and using smaller number formats only help when memory movement is the actual bottleneck.
-3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 packets):** Video predictors, robot arms, and multi-step software agents look clean over a few steps. Over longer runs, small prediction errors feed into the next step and push the system off course.
-4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be fixed by averaging over common training examples. They require explicit permission locks, physical force limits, and logging of failed runs.
+1. **Missing Pass-Fail Checks (`incentive_or_proxy_gap`, 16 subtopics / 63 briefs):** Research labs make fast progress on tasks with exact automated pass-fail checks, such as checking whether computer code passes tests or math equals the right number. Real business tasks often rely on loose ratings that programs can game without solving the actual job.
+2. **Memory and Wire Waits (`waiting_or_movement`, 18 subtopics / 96 briefs):** Computer chips can multiply numbers much faster than they can pull billions of stored numbers and saved conversation memory across wires from main chip memory. Separating reading a full question from writing one word-piece at a time, reusing shared question starts, and storing numbers with fewer digits only help when moving data over wires is the real bottleneck.
+3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 briefs):** Video predictors, robot arms, and multi-step software tools look clean over a few steps. Over longer runs, each small mistake becomes the input to the next step and pushes the system further off course.
+4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be solved by averaging over common training examples. They require hard permission locks, physical force limits, and careful logging of failed runs.
 
 ## 6. Five North-Star Platform Pillars (`vision-map.json`)
 
+These five system layers group the 20 frontier topics into clear engineering jobs:
+
 | Pillar | Category | Binding Limits | Plain-Language Role |
 | --- | --- | --- | --- |
-| **AtlasOS — Evidence-Pinned Research and Claim Review** | Core Platform OS | `information`, `incentive_or_proxy_gap` | Pins every paper, course proof, and failure report to its exact file hash and holds every claim back until a human checks its meaning. This stops unverified summaries and weak score tricks from guiding real decisions. |
-| **FabricOS — Fast Model Serving and Safe Shared State** | Core Platform OS | `waiting_or_movement`, `information` | Splits long prompt reading from one-token-at-a-time writing, reuses shared prompt memory across requests, stores weights in smaller number formats, and logs every external tool action once in a shared quorum record. This cuts memory waits and stops network retries from running the same action twice. |
-| **AgentOS — Strict Tool Locks and Checked Software Changes** | Core Platform OS | `boundary_constraint`, `incentive_or_proxy_gap` | Runs automated coding and operations tools inside strict permission locks, clear file-ownership rules, replayable sandboxes, and automated rule checks. Engineers review verified pass-fail checks instead of reading huge unverified code dumps. |
+| **AtlasOS — Evidence-Pinned Research and Claim Review** | Core Platform OS | `information`, `incentive_or_proxy_gap` | Locks every paper, course proof, and failure report to its exact digital file fingerprint (SHA-256 hash) and holds every claim back until a human checks its meaning. This stops unverified summaries and weak score tricks from guiding real decisions. |
+| **FabricOS — Fast Model Serving and Safe Shared State** | Core Platform OS | `waiting_or_movement`, `information` | Splits reading a whole prompt at once from writing one word-piece at a time, reuses saved calculations from shared prompt starts across requests, stores model numbers in smaller formats, and logs every external tool action once in a majority-vote record across machines. This cuts memory waits and stops network retries from running the same action twice. |
+| **AgentOS — Strict Tool Locks and Checked Software Changes** | Core Platform OS | `boundary_constraint`, `incentive_or_proxy_gap` | Runs automated coding and operations tools inside strict permission locks, clear file-ownership rules, replayable isolated test workspaces, and automated pass-fail checks. Engineers review verified test results instead of reading huge unverified code dumps. |
 | **World-Action OS — Safe Robot Control and 3D World Simulators** | Domain Vertical North Star | `feedback_or_delay`, `boundary_constraint` | Pairs fast 4-step action plans with force-limiting soft robot joints, fixed 3D scene point maps, and shorter planning steps when predictions grow uncertain. Robots and driving simulators avoid jamming on contact and stop drifting off course. |
-| **Autonomous Science OS — Physics-Guided Discovery and Lab Testing** | Domain Vertical North Star | `sample_support`, `information` | Builds rotation rules and conservation checks directly into scientific models, and logs every failed lab run next to every success. Limited physical test budgets spend fewer runs on impossible candidates and find more working materials. |
+| **Autonomous Science OS — Physics-Guided Discovery and Lab Testing** | Domain Vertical North Star | `sample_support`, `information` | Builds rotation rules and energy-conservation checks directly into scientific models, and logs every failed lab run next to every success. Limited physical test budgets spend fewer runs on impossible candidates and find more working materials. |
 
 ## 7. Complete 20-Topic Frontier Map
 
@@ -102,7 +117,7 @@ Comparing **Academia**, **Industrial Labs**, and **Industry** across all 20 topi
 
 ## 8. Top Course Constellation Anchors (44 Repositories Total)
 
-| Repository | Label | Why-Ladder Packets | Zero-GPU Labs |
+| Repository | Label | Study Briefs | Fast CPU Labs |
 | --- | --- | ---: | ---: |
 | `eigensteve-concepts-research` | Eigensteve | 138 | 9 |
 | `mit-mmai-concepts-research` | MIT Mmai | 33 | 15 |
@@ -120,11 +135,11 @@ Comparing **Academia**, **Industrial Labs**, and **Industry** across all 20 topi
 | `jax-ml-scaling-book-concepts-research` | JAX ML Scaling Book | 12 | 13 |
 | `mlsys-2026-systems-concepts-research` | MLSYS 2026 Systems | 12 | 13 |
 
-*Showing top 15 of 44 repositories by packet count (37 repositories currently hold Why-Ladder packets; total 582 packets and 378 Zero-GPU labs).*
+*Showing top 15 of 44 repositories by study brief count (37 repositories currently hold plain-language study briefs; total 582 briefs and 378 fast CPU verification labs).*
 
 ## 9. What This Whitepaper Does Not Show
 
-- **Not Human-Approved Truth (`claims_allowed: false`):** Every underlying trend and course packet stays in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Live Telemetry or Invented Benchmarks:** Every number above comes directly from the three SHA-256-pinned JSON files listed at the top. No external leaderboard numbers or live cluster timings are invented.
-- **No Deployment Guarantee:** Listing a lab method or industry pattern does not prove it meets a team's speed, cost, or safety rules. Run the subtopic's disproof test on your own data first.
-- **No Substitute for Primary Sources:** Use the SHA-256 hashes and course anchor paths in each topic whitepaper to inspect the original course packet directly.
+- **Not Human-Approved Truth (`claims_allowed: false`):** Every underlying trend and course brief stays in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
+- **No Live Measurements or Invented Benchmarks:** Every number above comes directly from the three SHA-256-pinned JSON files listed at the top. No external leaderboard numbers or live server timings are invented.
+- **No Deployment Guarantee:** Listing a research lab method or company pattern does not prove it meets a team's speed, cost, or safety rules. Run the subtopic's disproof test on your own data first.
+- **No Substitute for Primary Sources:** Use the digital file fingerprints (SHA-256 hashes) and course anchor paths in each topic whitepaper to inspect the original study file directly.

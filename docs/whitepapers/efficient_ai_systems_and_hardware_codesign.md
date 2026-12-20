@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Running modern AI programs costs huge amounts of time and electricity, mostly because chips spend more time moving stored numbers from memory than doing multiplication. This topic studies how to shrink stored numbers to fewer bits, reuse shared calculations, skip unnecessary zeroed entries, and match software loops to the exact layout of the chip. Every speed trick trades off precision, memory space, or routing overhead. A speedup works in real use only when it removes the exact wire or memory wait that is currently slowing the chip down.
+
 This whitepaper explains **Efficient AI Systems, Compression & Hardware Co-Design** across **10 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (2), `boundary_constraint` (2), `waiting_or_movement` (4), `feedback_or_delay` (1), `incentive_or_proxy_gap` (1).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
@@ -56,7 +60,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why This Is a Real Problem:** How can serving systems handle book-length chats for many users without running out of GPU memory room? Reserving one giant empty strip per chat wastes most of the chip memory room. Breaking stored notes into small blocks lets you fill gaps and share common starts across users. In long texts, most heads only need the opening cover and recent lines, so they can skip old pages.
+1. **Why This Is a Real Problem:** How can serving systems handle book-length chats for many users without running out of GPU memory room? Reserving one giant empty strip per chat wastes most of the chip memory room. Breaking stored notes into small blocks lets you fill gaps and share common starts across users. In long texts, most heads only need the first few input items and the most recent items, so they can skip older middle items.
 2. **Why It Is Hard:** If every chat is short, fixed-length, and demands all heads to cross-reference every token, static buffers work without paging or skipping.
 3. **What Actually Changes & Step-by-Step Mechanism:** Replacing contiguous max-length KV buffers and dense all-head attention with non-contiguous paged KV blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe). Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink tokens plus a recent window cuts KV bytes fetched per generated token.
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Autoregressive decoding must haul the entire live KV cache from HBM for every single generated token, so memory capacity and bandwidth strictly cap concurrent users and speed.
@@ -77,7 +81,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why This Is a Real Problem:** Why does a tiny model that fits easily in a chip storage shelf still crash when it tries to run? A tiny chip has a larger storage shelf for weights but a tiny working desk for live sketches. Early image layers draw huge temporary sketches that overflow the desk and crash the run. Running one small patch at a time with custom compiled code shrinks the peak sketch so it can fit.
+1. **Why This Is a Real Problem:** Why does a tiny model that fits easily in flash memory on a tiny chip still crash when it tries to run? A tiny chip has larger flash memory for stored weights but very small on-chip working memory for live intermediate values. Early image layers create huge temporary intermediate values that overflow on-chip memory and crash the run. Running one small image patch at a time with custom compiled code shrinks peak working memory so it fits.
 2. **Why It Is Hard:** If the chip has megabytes of spare working memory or processes tiny low-resolution inputs, standard layer-by-layer execution fits without patch slicing.
 3. **What Actually Changes & Step-by-Step Mechanism:** Co-designing weight-sharing architecture search (OFA / TinyNAS), patch-based early-layer inference (MCUNetV2), and ahead-of-time model-specific codegen with in-place buffers (TinyEngine). Slicing early high-resolution feature maps into patches cuts peak live SRAM by 4x to 8x, while ahead-of-time codegen strips generic interpreter metadata and eliminates duplicate activation buffers.
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Microcontrollers and tight edge chips have fixed on-chip SRAM walls with no DRAM swap; exceeding the ceiling on even one layer crashes execution completely.

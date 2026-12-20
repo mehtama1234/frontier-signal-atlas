@@ -35,12 +35,18 @@ BANNED_ANALOGIES = (
     "picture a ",
     "think of it as",
     "think of it like",
+    "like a ",
     "grading machine",
     "chef",
     "kitchen",
     "pantry",
     "restaurant",
-    "tall vases",
+    "vases",
+    "storage shelf",
+    "working desk",
+    "live sketches",
+    "opening cover",
+    "old pages",
 )
 BANNED_VAGUE_PHRASES = (
     "works better",
@@ -121,14 +127,28 @@ def test_big_picture_docs_have_no_vision_map_jargon_walls() -> None:
         "disaggregated prefill/decode",
         "idempotent Raft state",
         "hysteresis-gated speculative decoding",
+        "quorum",
+        "prefill",
+        "decode",
+        "token",
+        "hbm",
+        "sram",
+        "kv cache",
+        "rollout",
+        "covariate shift",
+        "triangulation",
+        "mml",
+        "invariant",
     )
     for path in (
         WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md",
         DECKS_DIR / "00-big-picture-keynote-deck.md",
     ):
-        text = path.read_text(encoding="utf-8").lower()
+        text = path.read_text(encoding="utf-8")
         for jargon in jargon_walls:
-            assert jargon.lower() not in text, f"Unexplained jargon '{jargon}' found in {path.name}"
+            assert not re.search(
+                rf"\b{re.escape(jargon)}\b", text, flags=re.IGNORECASE
+            ), f"Unexplained jargon '{jargon}' found in {path.name}"
 
 
 def test_claims_allowed_false_and_provenance_boundaries_preserved() -> None:
@@ -156,6 +176,7 @@ def test_topic_whitepapers_match_all_20_topics_and_95_subtopics() -> None:
         wp_text = (WHITEPAPERS_DIR / f"{tid}.md").read_text(encoding="utf-8")
         assert topic["title"] in wp_text
         assert "## 1. Plain-Language Big Picture" in wp_text
+        assert "### Plain-English Topic Primer (Zero Background Needed)" in wp_text
         assert "## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation" in wp_text
         assert "## 3. Course Anchors & SHA-256 Source Pins" in wp_text
 
@@ -177,6 +198,7 @@ def test_big_picture_whitepaper_matches_pinned_counts() -> None:
     text = (WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md").read_text(
         encoding="utf-8"
     )
+    assert "## Start Here: Zero-Background Primer" in text
     cc_summary = cc["summary"]
     fl_summary = fl["summary"]
 
@@ -201,13 +223,15 @@ def test_keynote_deck_structure_and_speaker_notes() -> None:
     # Remove frontmatter before splitting slides
     body = deck_text.split("\n---\n", 1)[1]
     slides = [s.strip() for s in body.split("\n\n---\n\n") if s.strip()]
-    assert len(slides) == 9
+    assert len(slides) == 10
+    assert "# Start Here: Zero-Background Primer" in slides[1]
 
     for idx, slide in enumerate(slides, start=1):
         assert "<!-- Speaker Notes:" in slide, f"Slide {idx} missing speaker notes"
 
     required_headings = [
         "# Frontier Signal Atlas",
+        "# Start Here: Zero-Background Primer",
         "# Big Picture Map:",
         "# The 6 Fundamental Limits",
         "# 3-Lens Reality Check:",
@@ -255,8 +279,9 @@ def test_all_20_topic_decks_structure_speaker_notes_and_provenance() -> None:
         assert topic["title"] in slides[0]
         assert "claims_allowed: false" in slides[0]
 
-        # Slide 2: Plain-Language Big Picture + 2.5D Isometric Cutaway
+        # Slide 2: Plain-Language Big Picture + Zero-Background Topic Primer + 2.5D Isometric Cutaway
         assert "# Plain-Language Big Picture:" in slides[1]
+        assert "### Plain-English Topic Primer (Zero Background Needed)" in slides[1]
         assert "2.5D Isometric Cutaway" in slides[1]
 
         # Slides 3..(2+N): One Deep 5-Whys + 3-Lens slide per subtopic

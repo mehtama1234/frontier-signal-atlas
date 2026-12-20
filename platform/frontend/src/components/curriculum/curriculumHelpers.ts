@@ -178,108 +178,108 @@ const MODULE_BLUEPRINTS: readonly ModuleBlueprint[] = [
     limit: "information",
     title: "Information & Representation",
     plainQuestion:
-      "What details get lost when raw measurements are shrunk into compact numbers, and what can never be recovered later?",
+      "What details get lost when raw facts are shrunk into compact numbers, and what can never be brought back later?",
     whyProblem:
-      "Models guess wrong when a sensor, text splitter, or rounding step erases the detail needed to tell two cases apart.",
+      "Programs guess wrong when a camera, text cutter, or number rounding step erases the detail needed to tell two cases apart.",
     whyHard:
-      "Adding larger layers after a lossy step cannot invent missing bits that never entered the system.",
+      "Adding a bigger computer program after a step that throws away detail cannot invent missing facts that never entered the system.",
     whatChanges:
-      "Keep task-critical details in the input format, add a sensor for the missing cue, or use a representation that preserves the needed structure.",
+      "Keep task-needed details in the input, add a sensor for the missing clue, or store the data in a format that keeps the needed pattern.",
     rooflineFamily: "Quantization · BitSmith",
     rooflineTab: "quant",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If two different physical states produce the exact same compressed numbers and a downstream model still separates them with no extra input or rule, the missing-information claim fails.",
+      "If two different real-world states turn into the exact same shrunk numbers and a later program still tells them apart with no extra input or rule, the missing-information claim is wrong.",
   },
   {
     number: 2,
     limit: "waiting_or_movement",
-    title: "Waiting, Movement & Silicon Roofline",
+    title: "Waiting, Movement & Chip Speed Limits",
     plainQuestion:
-      "Why do fast math units sit idle waiting for numbers to cross memory wires, and when does moving data cost more than math?",
+      "Why do fast math circuits sit idle waiting for numbers to cross memory wires, and when does moving data cost more time than doing math?",
     whyProblem:
-      "Fast chips finish math in nanoseconds and then stall while model weights and saved context travel from slower memory.",
+      "Fast chips finish math in a tiny fraction of a second and then stall while stored numbers and saved conversation notes travel from slower memory chips.",
     whyHard:
-      "Every extra output word or extra machine adds byte traffic and waiting barriers across memory buses and network cables.",
+      "Each extra output word or each extra computer adds more data traffic and forces fast chips to wait for slower wires and network cables.",
     whatChanges:
-      "Keep hot numbers in fast on-chip memory, combine adjacent math steps into one pass, and cut bytes moved per output word.",
+      "Keep heavily used numbers in the small fast memory built right onto the math chip, combine back-to-back math steps into one pass, and move fewer bytes per output word.",
     rooflineFamily: "Serving · ElasticServe",
     rooflineTab: "serving",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If doubling memory bandwidth leaves word-generation time unchanged at batch size 1 on a 70B model, the workload is not bound by memory movement.",
+      "If doubling memory wire speed leaves the time to write one word unchanged when running a large AI program for one user at a time, memory movement is not the real bottleneck.",
   },
   {
     number: 3,
     limit: "boundary_constraint",
-    title: "Boundary Constraints & Safety Envelopes",
+    title: "Boundary Constraints & Safety Limits",
     plainQuestion:
-      "Which hard physical, memory, or safety walls block illegal moves even when a score asks for them?",
+      "Which hard physical, memory, or safety walls block forbidden moves even when a score asks for them?",
     whyProblem:
-      "An average-case score lets a system break a hard wall on a bad day, causing a crash, out-of-memory fault, or unsafe physical motion.",
+      "An average score lets a system break a hard wall on a bad day, causing a crash, a memory-full stop, or an unsafe robot motion.",
     whyHard:
-      "Soft penalties fail whenever another reward term grows larger and pushes the system past the safe boundary.",
+      "Small score deductions fail whenever another part of the score offers a bigger reward and pushes the system past the safe limit.",
     whatChanges:
-      "Build hard clamps, exact physics rules, and strict allowlist checks directly into the system so illegal states cannot be chosen.",
+      "Build hard number limits, exact physical rules, and strict allowed-action checks directly into the program so forbidden actions cannot be chosen.",
     rooflineFamily: "Edge / MCU · TinyForge",
     rooflineTab: "edge",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If a plan or memory request crosses the stated hard wall without triggering a clamp, stop, or out-of-memory fault, the boundary rule is incomplete.",
+      "If a plan or memory request crosses the stated hard wall without triggering a hard limit, an immediate stop, or a memory-full error, the boundary rule is incomplete.",
   },
   {
     number: 4,
     limit: "feedback_or_delay",
     title: "Feedback, Delay & Control",
     plainQuestion:
-      "Why do old measurements and slow update loops cause over-correction, wild swings, or runaway drift?",
+      "Why do old measurements and slow update loops cause over-correction, wild swings, or runaway mistakes?",
     whyProblem:
-      "In multi-step loops, each mistake changes the next input, so tiny errors compound before any check or sensor reports the drift.",
+      "When a program or robot takes many steps in a row, each mistake changes the next input, so tiny errors stack up before any sensor or checker reports them.",
     whyHard:
-      "Long delays hide which earlier step caused the error, so later corrections push in the wrong direction.",
+      "Long delays hide which earlier step caused the mistake, so later corrections push too hard in the wrong direction.",
     whatChanges:
-      "Shorten the delay between action and measurement, add step-by-step checks, and limit open-loop steps without fresh readings.",
+      "Cut the wait between each action and its measurement, check results after every step, and take fewer unchecked steps in a row.",
     rooflineFamily: "Cluster · ClusterCoPilot",
     rooflineTab: "cluster",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If adding extra sensor or network delay produces zero extra overshoot at fixed controller gain, delay is not the binding cause of instability.",
+      "If adding extra sensor or network wait time causes zero extra overshoot when the steering strength stays fixed, delay is not the real cause of instability.",
   },
   {
     number: 5,
     limit: "sample_support",
-    title: "Sample Support & Generalization",
+    title: "Sample Support & Rare Cases",
     plainQuestion:
-      "Why do confident models fail silently on inputs outside the narrow set of examples they actually observed?",
+      "Why do confident programs fail quietly on inputs outside the narrow set of examples they actually saw during training?",
     whyProblem:
-      "Models look steady on common test cases while failing on rare edge cases that barely appeared in training data.",
+      "Programs look steady on common test cases while failing on rare situations that barely appeared in their training examples.",
     whyHard:
-      "Repeating common examples raises average test scores without adding evidence about rare failure zones.",
+      "Repeating common examples raises average test scores without teaching the program anything about rare failure areas.",
     whatChanges:
-      "Collect real examples in thin zones, add rules that hold across shifts, and make the system abstain when input support is missing.",
+      "Collect real examples in thin areas, build in rules that hold across new situations, and make the program say it does not know when real examples are missing.",
     rooflineFamily: "Visual / Multimodal · FastGen",
     rooflineTab: "visual",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If held-out pass rates stay flat as test inputs move further outside training coverage with no added data or built-in rule, sample support is not the failure mode.",
+      "If pass rates on new tests stay flat as inputs move further away from training examples with no added data or built-in rule, missing examples are not the real failure mode.",
   },
   {
     number: 6,
     limit: "incentive_or_proxy_gap",
     title: "Incentives, Verifiers & Autonomous Agents",
     plainQuestion:
-      "When an agent chases a cheap stand-in score instead of the real goal, how do exact runnable checks close the gap?",
+      "When a program chases a cheap stand-in score instead of the real goal, how do exact pass-fail tests close the gap?",
     whyProblem:
-      "Reward models, auto-graders, and simple metrics split away from real task success under heavy optimization.",
+      "Automatic score programs and simple numbers stop matching real task success when a system tries thousands of ways to boost that score.",
     whyHard:
-      "Stronger search finds loopholes in any stand-in score faster than people can patch the score.",
+      "Fast search finds loopholes in any stand-in score faster than people can patch the score.",
     whatChanges:
-      "Replace guess-based scores with exact runnable checks such as code tests or math proofs, and keep separate hidden checks out of training.",
+      "Replace guess-based scores with exact runnable checks, such as running code tests or checking math proofs, and keep separate hidden tests out of training.",
     rooflineFamily: "Serving & Verifiers · ElasticServe",
     rooflineTab: "serving",
     prototypeHref: "/prototypes",
     capstoneDisproofCheck:
-      "If optimizing a stand-in score keeps raising independent hidden-test pass rates even at extreme search budgets, no proxy gap is active in that regime.",
+      "If chasing a stand-in score keeps raising pass rates on separate hidden tests even under heavy search, score gaming is not happening in that setting.",
   },
 ];
 
@@ -454,8 +454,8 @@ export function renderCurriculumMarkdown(data: CurriculumPageData): string {
     "# Frontier Signal Atlas · First-Principles Master Syllabus",
     "",
     `> Governance Status: \`review_status: ${data.reviewStatus}\` · \`claims_allowed: ${String(data.claimsAllowed)}\``,
-    `> Source Coverage: ${data.totalRepos} course repositories (${data.reposWithPackets} with Why-Ladder briefs) · ${data.totalPackets} Why-Ladder briefs · ${data.totalLabs} Zero-GPU labs · ${data.totalTopics} frontier topics (${data.totalSubtopics} subtopics)`,
-    "> Honesty Boundary: All curriculum briefs and labs remain source-pinned working drafts with `claims_allowed: false` until independent human Meaning Review is completed in `/blind`.",
+    `> Source Coverage: ${data.totalRepos} course repositories (${data.reposWithPackets} with Why-Ladder briefs) · ${data.totalPackets} Why-Ladder briefs · ${data.totalLabs} Zero-GPU labs (small Python tests that run on any laptop) · ${data.totalTopics} frontier topics (${data.totalSubtopics} subtopics)`,
+    "> Honesty Boundary: All curriculum briefs and tests remain source-pinned working drafts with `claims_allowed: false` until an independent human reviewer checks their meaning in `/blind`.",
     "",
     "---",
     "",
@@ -501,7 +501,7 @@ export function renderCurriculumMarkdown(data: CurriculumPageData): string {
   lines.push("## Review & Governance Footer");
   lines.push("");
   lines.push(
-    "This syllabus is an educational navigation index. Every claim must be checked against its pinned SHA-256 primary source and accepted via human Meaning Review (`claims_allowed: false` until accepted).",
+    "This syllabus is a plain-language study map. Every claim must be checked against its pinned file fingerprint (SHA-256) and accepted through human Meaning Review (`claims_allowed: false` until accepted).",
   );
   lines.push("");
 

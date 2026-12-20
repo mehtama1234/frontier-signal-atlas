@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+A video simulator can look sharp to the human eye while still breaking basic laws of motion, solid contact, or cause and effect. This topic studies how to test whether a learned world simulator actually obeys physics instead of just generating pretty frames. It also tracks the real computing cost of collecting video data, filtering bad clips, and running long simulations. Without hard physics checks and clear cost bounds, teams spend huge budgets on simulators that fail the first time a controller relies on them.
+
 This whitepaper explains **World-Model Evaluation, Physics Verification & Deployment Economics** across **3 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `waiting_or_movement` (1), `incentive_or_proxy_gap` (1).
 Current maturity mix: `bottlenecked`: 1, `emerging`: 1, `inflecting`: 1.
 

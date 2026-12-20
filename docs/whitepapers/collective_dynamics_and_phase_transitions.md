@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Large systems made of many interacting parts—such as training runs, power grids, or connected software agents—do not always change smoothly. Small shifts in a single setting can trigger a sudden jump in behavior, a network-wide failure cascade, or a locked state that no local nudge can fix. This topic studies why those sharp thresholds happen and when global shape rules block any smooth continuous fix. Recognizing these tipping points early keeps teams from assuming that gradual tuning will always produce gradual results.
+
 This whitepaper explains **Collective Dynamics, Emergence & Phase Transitions** across **3 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `boundary_constraint` (2), `feedback_or_delay` (1).
 Current maturity mix: `emerging`: 2, `inflecting`: 1.
 

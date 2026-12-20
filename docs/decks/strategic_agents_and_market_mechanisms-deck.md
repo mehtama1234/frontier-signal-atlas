@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: Strategic Agents, Markets & Incentive Design
 
-In direct terms, **Strategic Agents, Markets & Incentive Design** maps where real systems hit physical, data, time, or rule limits across **3 concrete subproblems**.
-The binding limits here are Information Limit (`information`); Feedback or Delay Limit (`feedback_or_delay`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
+### Plain-English Topic Primer (Zero Background Needed)
+
+When multiple automated programs bid for ad space, computing time, or shared resources, each program changes its move based on what the other programs do. This topic studies how to write market rules and message rules so programs cannot gain an edge by hiding facts, faking signals, or secretly raising prices together. Simple averages fail here because one player's rule change shifts every other player's best move. The core design goal is making honest behavior the most profitable move for every participant.
+
+**Binding Limits Here:** Information Limit (`information`); Feedback or Delay Limit (`feedback_or_delay`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -32,12 +35,12 @@ The binding limits here are Information Limit (`information`); Feedback or Delay
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`mit-game-theory-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`mit-game-theory-concepts-research`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 3 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (1) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame Strategic Agents, Markets & Incentive Design in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Strategic Agents, Markets & Incentive Design so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -54,7 +57,7 @@ The binding limits here are Information Limit (`information`); Feedback or Delay
   - *Industrial Lab:* Economics and AI research groups build automated bidding agents and auction simulators to test how learning bidders behave under first-price, second-price, and quality-weighted ranking rules with repeated budget constraints.
   - *Industry:* Digital ad exchanges and cloud spot-compute markets run automated real-time auctions combining bids with quality scores, reserve thresholds, and budget pacing, forcing advertisers and workload schedulers to deploy automated bid-shading agents.
   - *Gap Diagnosis:* Teams routinely cite textbook second-price truthfulness as if calling a platform an auction guarantees honesty, yet real ad and compute markets combine quality scores, multiple slots, shared uncertainty, and budgets where automated bidders must shade bids or risk overpaying.
-- **Disproof Test:** If bidders share a common uncertain value (like an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.
+- **Disproof Test:** If bidders share a common uncertain value (such as an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.
 - **SHA-256 Source Pin:** `60cfb440e55e35f324d62411e5bd2bc7d57352991850a920786d4febc44d66d1` (`mit-game-theory-concepts-research` -> `analysis/deep/auctions.json`)
 
 <!-- Speaker Notes: Direct system explanation for Ad, Attention & Compute Auctions for Automated Bidders: When you pay your own winning bid, telling the truth leaves you no bargain. So smart buyers shade their bid lower and try to guess what rivals will offer. Flip one rule: the highest bid still wins, but the winner pays the runner-up price instead. Now your bid only decides whether you win, not the price you pay if you win. Under private values, honesty becomes the safest move because shading only risks losing a good deal. Highlight the Incentive or Proxy Gap (incentive_or_proxy_gap) and the exact disproof test before moving to the next slide. Provenance pin: 60cfb440e55e35f3... (claims_allowed: false). -->
@@ -104,7 +107,7 @@ The binding limits here are Information Limit (`information`); Feedback or Delay
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `strategic_agents_and_market_mechanisms` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `mit-game-theory-concepts-research` -> `analysis/deep/auctions.json` (`60cfb440e55e35f3...`)

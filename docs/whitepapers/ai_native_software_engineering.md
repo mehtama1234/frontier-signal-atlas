@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Writing real software is not just typing code; it requires reading large existing folders, obeying project rules, running tests, and preventing security bugs. This topic studies how to wrap coding programs inside strict file rules, isolated test environments, and automated pass-fail checks. Without those checks, an AI program can produce thousands of lines of plausible code faster than humans can verify it. Reliable software automation shifts the human job from reading raw text to writing clear rules and running strict automated tests.
+
 This whitepaper explains **AI-Native Coding, Specs, Harnesses & Verification** across **5 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `waiting_or_movement` (1), `incentive_or_proxy_gap` (2).
 Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
