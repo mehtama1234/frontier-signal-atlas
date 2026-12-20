@@ -1,0 +1,214 @@
+{
+  "id": "deck:deck-01-atlas-os-evidence-and-reasoning",
+  "code": "DECK-01",
+  "slug": "deck-01-atlas-os-evidence-and-reasoning",
+  "north_star_id": "atlas-os",
+  "pillar_slug": "verifiable-reasoning-and-data-flywheels",
+  "title": "AtlasOS: Verifiable Reasoning, Causal Rigor & Evidence-Pinned Knowledge",
+  "subtitle": "Closing the Incentive Proxy Gap and Information Bottleneck with Hard Checks & Meaning Review",
+  "audience": "Research Leads, Evaluation & Reasoning Engineers",
+  "duration_min": 25,
+  "slide_count": 10,
+  "fundamental_limit": "incentive_or_proxy_gap",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "slides": [
+    {
+      "number": 1,
+      "layout": "title",
+      "kicker": "Conference Track Talk · 25 Minutes · DECK-01",
+      "title": "AtlasOS: Verifiable Reasoning, Causal Rigor & Evidence-Pinned Knowledge",
+      "subtitle": "Closing the Incentive Proxy Gap and Information Bottleneck with Hard Checks & Meaning Review",
+      "bullets": [
+        "Binding Fundamental Limit: Incentive Or Proxy Gap",
+        "Covers 2 SOTA themes & 8 evidence-pinned trends",
+        "Backed by Zero-GPU lab `lab01_verifiable_reasoning_flywheels` & 6 pinned papers",
+        "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "verifiable-reasoning-and-data-flywheels"
+      },
+      "timing_min": 2.0,
+      "speaker_notes": "Introduce AtlasOS: Verifiable Reasoning, Causal Rigor & Evidence-Pinned Knowledge for Research Leads, Evaluation & Reasoning Engineers. State the plain question immediately."
+    },
+    {
+      "number": 2,
+      "layout": "problem",
+      "kicker": "Plain-Language Puzzle",
+      "title": "Why This Is a Real Problem Today",
+      "subtitle": "Why does giving a helper more guesses and saving its old answers eventually make it worse if its judge can be fooled?",
+      "bullets": [
+        "Models can write fluent answers that sound right while hiding quiet logic mistakes. When a team trains the next model on those unverified drafts, errors pile up across rounds.",
+        "Checking whether a long chain of steps is truly right costs more than scoring how confident it sounds. If you use a cheap score judge instead of a hard check, extra search time rewards shortcut tricks instead of truth.",
+        "Everyday words: guesses, judge, shortcut, memory, check"
+      ],
+      "visual": {
+        "kind": "iso25d_limit",
+        "key": "incentive_or_proxy_gap"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+    },
+    {
+      "number": 3,
+      "layout": "five_whys",
+      "kicker": "First-Principles Root Cause",
+      "title": "Deep 5-Whys: Tracing the Failure to the Wall",
+      "subtitle": "Five causal steps with zero circular words.",
+      "bullets": [
+        "Why 1: Why do fluent reasoning models still fail on multi-step tasks? -> A single hidden error early in a chain makes every later step build on a false premise.",
+        "Why 2: Why does taking more guesses at answer time not fix this automatically? -> Picking the best guess requires a judge, and a soft judge rewards style and lucky patterns.",
+        "Why 3: Why does a soft judge break down as you search harder? -> The more candidates you sample, the more likely one candidate hits a blind spot in the judge.",
+        "Why 4: Why does self-training on those chosen answers degrade future models? -> Saving unverified guesses feeds the judge's blind spots back into the next training set."
+      ],
+      "visual": {
+        "kind": "five_whys",
+        "key": "verifiable-reasoning-and-data-flywheels"
+      },
+      "timing_min": 3.0,
+      "speaker_notes": "Land on Why 5: The Incentive and Proxy Gap: optimizing a cheap proxy score splits away from the real-world goal unless a hard binary check closes the gap."
+    },
+    {
+      "number": 4,
+      "layout": "iso25d",
+      "kicker": "2.5D System Architecture",
+      "title": "Why the Modern SOTA Mechanism Works",
+      "subtitle": "Pairing candidate search with a hard check—like running code tests, math proofs, or pinned source rules—throws away false paths before they enter memory. Spending extra thinking steps then raises true pass rates instead of inflating fake scores.",
+      "bullets": [
+        "What changed: Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable tests before retraining.",
+        "Causal mechanism: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts.",
+        "Physical picture: A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right."
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "verifiable-reasoning-and-data-flywheels"
+      },
+      "timing_min": 3.0,
+      "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+    },
+    {
+      "number": 5,
+      "layout": "three_lens",
+      "kicker": "3-Lens SOTA Triangulation",
+      "title": "Academia vs. Industrial Lab vs. Industry Reality",
+      "subtitle": "Key signals across 8 pinned trends in this pillar.",
+      "bullets": [
+        "Verifiable-Reward RL for Reasoning Models: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only ap",
+        "Repeated Sampling & Test-Time Search Scaling: Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K probl",
+        "Verifier Selection Gaps & Reward Hacking: Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the sa",
+        "Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2): Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test"
+      ],
+      "visual": {
+        "kind": "three_lens",
+        "key": "verifiable-reasoning-and-data-flywheels"
+      },
+      "timing_min": 3.0,
+      "speaker_notes": "Contrast what theorems prove with what labs ship and where production teams currently hit walls."
+    },
+    {
+      "number": 6,
+      "layout": "chart",
+      "kicker": "Deterministic Zero-GPU Proof",
+      "title": "Measured Verification: lab01_verifiable_reasoning_flywheels",
+      "subtitle": "At N=64 guesses, a noisy proxy judge caps true quality far below a hard binary verifier because search exploits grader noise.",
+      "bullets": [
+        "best of 64 noisy proxy true score: 1.142",
+        "best of 64 hard verifier true score: 2.351",
+        "verifier advantage ratio: 2.06"
+      ],
+      "visual": {
+        "kind": "lab_chart",
+        "key": "labs"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`."
+    },
+    {
+      "number": 7,
+      "layout": "north_stars",
+      "kicker": "Platform North Star Blueprint",
+      "title": "AtlasOS — Evidence-Pinned Research & Claim Governance",
+      "subtitle": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.",
+      "bullets": [
+        "Studio routes: /atlas, /evidence, /blind, /overview",
+        "signal-desk-ui modules: @mehtama1234/signal-desk-ui/vision (ProvenanceDrawer, CoordEvidenceCanvas), @mehtama1234/signal-desk-ui/boards (AtlasPage, AtlasChanges, EaGov, Benchmark, Leaderboard)",
+        "Anti-pattern avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review."
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "verifiable-reasoning-and-data-flywheels"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Connect the research findings directly to the production platform architecture and Signal-Desk UI boards."
+    },
+    {
+      "number": 8,
+      "layout": "before_after",
+      "kicker": "Analogy & Honest Boundary",
+      "title": "Everyday Mental Model — And Where It Stops",
+      "subtitle": "Every analogy illuminates a mechanism and hides a limit.",
+      "bullets": [
+        "Familiar situation: Photocopying a photocopy of a recipe card while grading each copy only by how dark the ink looks.",
+        "What the analogy does NOT preserve: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.",
+        "Linked Collision Bets: 4 measured bets"
+      ],
+      "visual": {
+        "kind": "before_after",
+        "key": "verifiable-reasoning-and-data-flywheels"
+      },
+      "timing_min": 2.0,
+      "speaker_notes": "Explicitly call out what the analogy does not preserve—this prevents audience over-generalization."
+    },
+    {
+      "number": 9,
+      "layout": "does_not_show",
+      "kicker": "Disproof Test & Kill Gates",
+      "title": "What Would Prove This Wrong (And What We Do Not Claim)",
+      "subtitle": "If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.",
+      "bullets": [
+        "Kill gate: P",
+        "Kill gate: a",
+        "Kill gate: u",
+        "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
+      ],
+      "visual": {
+        "kind": "does_not_show",
+        "key": "verifiable-reasoning-and-data-flywheels"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "State the exact falsification criterion clearly."
+    },
+    {
+      "number": 10,
+      "layout": "qa",
+      "kicker": "Read the Whitepaper & Run the Lab",
+      "title": "Next Steps & Q&A (WP-01)",
+      "subtitle": "Full whitepaper: whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.md",
+      "bullets": [
+        "Read WP-01: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed",
+        "Inspect all 8 trend packets and 6 pinned papers",
+        "Run Zero-GPU lab `lab01_verifiable_reasoning_flywheels` locally in Python",
+        "Complete Human Meaning Review in the Workbench before publishing claims"
+      ],
+      "visual": {
+        "kind": "iso25d_limit",
+        "key": "incentive_or_proxy_gap"
+      },
+      "timing_min": 2.0,
+      "speaker_notes": "Invite audience questions focused on real production bottlenecks matching this wall."
+    }
+  ],
+  "sources": [
+    {
+      "path": "mml/verifiable-reasoning-and-data-flywheels.json",
+      "sha256": "4d38e8092a838be289b0e0b15f4c4d57757275577ca4e793fd08a1fc572385a4",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
+      "sha256": "41d796132ca95a4ad5ad216b8f561af14cbea6cc8650b8b526bae4484332f6ce",
+      "inspection_scope": "complete_source_read"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-12-01T01:12:37+00:00",
+  "labs_passed": 8,
+  "labs_total": 8,
+  "labs": [
+    {
+      "lab_id": "lab01_verifiable_reasoning_flywheels",
+      "topic": "verifiable-reasoning-and-data-flywheels",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "best_of_64_noisy_proxy_true_score": 1.142,
+        "best_of_64_hard_verifier_true_score": 2.351,
+        "verifier_advantage_ratio": 2.06
+      },
+      "takeaway": "At N=64 guesses, a noisy proxy judge caps true quality far below a hard binary verifier because search exploits grader noise."
+    },
+    {
+      "lab_id": "lab02_memory_bandwidth_roofline",
+      "topic": "memory-bandwidth-serving-and-hardware-codesign",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "batch1_fp16_ms": 41.79,
+        "batch1_int4_ms": 10.45,
+        "batch32_fp16_ms": 41.79,
+        "int4_decode_speedup": 4.0,
+        "batch32_throughput_gain": 32.0
+      },
+      "takeaway": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation."
+    },
+    {
+      "lab_id": "lab03_vericoding_authority_gates",
+      "topic": "ai-native-software-factories-and-vericoding",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "injected_defects": 25,
+        "human_only_escaped": 10,
+        "gate_plus_human_escaped": 5,
+        "escape_reduction_pct": 50.0
+      },
+      "takeaway": "Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions."
+    },
+    {
+      "lab_id": "lab04_compliant_flow_mpc",
+      "topic": "world-models-and-embodied-physical-control",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "rigid_jams_out_of_200": 170,
+        "compliant_jams_out_of_200": 0,
+        "fixed_h25_crashes_out_of_200": 106,
+        "adaptive_h6_crashes_out_of_200": 0
+      },
+      "takeaway": "Compliant impedance eliminates millimeter-jitter contact jams while uncertainty-gated short horizons prevent compounding world-model drift crashes."
+    },
+    {
+      "lab_id": "lab05_coupled_agent_cascades",
+      "topic": "strategic-agents-markets-and-collective-cascades",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "low_coupling_lag1_ac": 0.186,
+        "near_critical_lag1_ac": 0.905,
+        "autocorrelation_rise": 0.719
+      },
+      "takeaway": "As cross-agent imitation coupling approaches the critical threshold, lag-1 autocorrelation climbs steeply, providing an early warning before macroscopic lock-in."
+    },
+    {
+      "lab_id": "lab06_equivariant_wetlab_funnel",
+      "topic": "geometry-invariants-and-scientific-discovery",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "stability_only_hits_per_100": 15.2,
+        "pass_fail_active_hits_per_100": 33.4,
+        "physical_hit_lift": 2.2
+      },
+      "takeaway": "Logging failed physical synthesis trials alongside symmetry priors lifts realized physical hits per 100 furnace runs by >2x."
+    },
+    {
+      "lab_id": "lab07_tool_locks_vs_probes",
+      "topic": "alignment-interpretability-and-tool-safety",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "prompt_only_bypass_pct": 20,
+        "hard_tool_lock_bypass_pct": 0,
+        "prompt_only_false_refusal_pct": 16,
+        "causal_monitor_false_refusal_pct": 4
+      },
+      "takeaway": "Deterministic least-privilege tool locks enforce 0% unauthorized execution regardless of prompt attacks, while activation monitors serve as secondary alerts."
+    },
+    {
+      "lab_id": "lab08_partial_pooling_quorum",
+      "topic": "information-convexity-causality-and-quorum-ops",
+      "fundamental_limit": "information",
+      "metrics": {
+        "raw_slice_false_rollbacks_of_20": 3,
+        "pooled_false_rollbacks_of_20": 0,
+        "naive_retry_duplicate_writes": 17,
+        "idempotent_quorum_duplicate_writes": 0
+      },
+      "takeaway": "Hierarchical partial pooling suppresses small-slice false rollbacks while idempotent quorum receipts eliminate duplicate side effects under packet drops."
+    }
+  ]
+}

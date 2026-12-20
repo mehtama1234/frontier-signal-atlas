@@ -20,6 +20,7 @@ import {
   Search,
   Compass,
   Sparkles,
+  FileText,
   Presentation,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -53,6 +54,8 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       ["/courses", "Course library", BookMarked],
       ["/visionary", "Platform visionary", Compass],
       ["/papers", "Paper findings", BookOpen],
+      ["/whitepapers", "Whitepapers", FileText],
+      ["/decks", "Conference decks", Presentation],
       ["/constellation", "Constellation", Network],
       ["/evidence", "Hardware evidence", HardDrive],
       ["/blind", "Blinded review", Eye],

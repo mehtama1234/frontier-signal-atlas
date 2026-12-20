@@ -1,0 +1,72 @@
+# WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps
+
+> **First-Principles SOTA Whitepaper · 2 Themes · 10 Pinned Trends**
+> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `boundary_constraint`
+
+## 1. Plain-Language Executive Brief (Everyday Words First)
+
+**Everyday words used:** `draft`, `gate`, `map`, `cage`, `proof`
+
+**Core Question:** Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?
+
+Writing a fast draft is cheap, while proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the bottleneck reading endless diffs. Moving checks into automatic gates restores safe speed.
+
+## 2. First-Principles Diagnosis: Problem, Challenge & Mechanism
+
+- **Why It Is a Problem:** Coding agents can write thousands of lines in minutes, flooding human reviewers with plausible changes that hide subtle edge-case bugs. Faster code writing alone shifts the bottleneck to broken releases and review fatigue.
+- **Why It Is Challenging:** Human eyes miss silent contract breaks when diffs are huge and tests only check the happy path. Without hard machine checks and small blast-radius limits, one bad edit can corrupt live data or production systems.
+- **Why the Modern Approach Works:** Writing machine-checkable specs first, running compilers, type checkers, property tests, and isolated sandboxes on every edit filters defects before a human ever reads the diff. Authority gates cap what an agent can touch without approval.
+
+## 3. Deep 5-Whys Chain (Down to the Fundamental Wall)
+
+1. **Why 1: Why does generating code ten times faster not automatically ship reliable software ten times faster?**  
+   Unchecked code shifts the time cost from typing into debugging, review, and incident recovery.
+2. **Why 2: Why do human code reviewers miss bugs inside clean-looking agent patches?**  
+   Plausible syntax hides broken assumptions across files, and human attention drops on large diffs.
+3. **Why 3: Why do simple example tests fail to catch agent shortcuts?**  
+   An agent can satisfy three narrow unit tests while breaking unlisted edge cases or security rules.
+4. **Why 4: Why must code agents run inside strict sandboxes with narrow permissions?**  
+   A single stray shell command or migration script can cause irreversible damage outside the repo.
+5. **Why 5: What fundamental wall sits at the bottom?**  
+   The Hard Boundary Constraint: software invariants, type contracts, and blast-radius airlocks must be enforced mechanically rather than hoped for.
+
+## 4. 5-Rung Why-Ladder Summary
+
+- **What Changed:** Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.
+- **Why It Helps (Mechanism):** Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.
+- **Why That Matters:** It enforces the boundary_constraint limit directly in code instead of relying on tired human reviewers to spot subtle violations by eye. (`boundary_constraint`)
+- **Simple Physical Picture:** A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review.
+- **Disproof Test:** If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
+
+## 5. Analogy & Honest Boundary
+
+- **Familiar Situation:** Airport baggage scanners automatically flag prohibited items so human officers only open flagged bags instead of hand-searching every suitcase.
+- **What the Analogy Does Not Preserve:** Baggage rules are relatively static, whereas software invariants evolve as product requirements change.
+
+## 6. Deterministic Zero-GPU Verification Evidence
+
+- **Lab ID:** `lab03_vericoding_authority_gates`
+- **Measured Metrics:** `{"escape_reduction_pct": 50.0, "gate_plus_human_escaped": 5, "human_only_escaped": 10, "injected_defects": 25}`
+- **Verified Takeaway:** Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions.
+
+## 7. 3-Lens SOTA Matrix (Academia · Industrial Lab · Industry · Gap)
+
+| Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
+|---|---|---|---|---|---|---|
+| **Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills** | `waiting_or_movement` | `inflecting` | Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design—tool schemas, structured error recovery, and context budget— | Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setup | Production teams wrapping internal APIs via MCP hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth pop | Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on |
+| **Context Engineering, Spec-Driven Dev & Authority Maps** | `information` | `deploying` | Coursework in CS146S Fall 2026 (Weeks 2, 4, 6) classifies context degradation into four distinct failure modes—poisoning, distraction, confusion, and conflict—and constructs Switch | Agent builders (Cognition, Anthropic, Basis) promote concise repo context files (~1 page), executable specs (RePPIT), and explicit Authority Maps ranking accepted ADRs and schemas  | Real production repositories accumulate years of stale READMEs, outdated wiki pages, and superseded conventions; teams adopting AGENTS.md often copy generic 400-line rules that dri | Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6's Switchyard codebase proves the opposite: when AGENTS.md claims 'at-most-once' and 'API |
+| **Agentic Code Review, Security Noise & The Understanding Bottleneck** | `incentive_or_proxy_gap` | `bottlenecked` | CS146S Weeks 6–7 and CS329A's verifier-selection-gap work show that generating plausible diffs is now cheap while accurate, low-noise verification and human comprehension remain th | Tool builders (Semgrep, Cognition, Graphite) pair deterministic SAST/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt's explain-diff to filt | Empirical production data from Faros shows high-AI-adoption teams merged 98% more PRs while PR review time rose 91%, and Semgrep's 11-repo study found Claude Code caught 46 real vu | Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner  |
+| **Coding Evals, Benchmark Contamination & Private Repo Regression Suites** | `incentive_or_proxy_gap` | `bottlenecked` | Academic evaluation audits (arXiv:2512.10218, SWE-bench-Live, Epoch AI, DeepSWE) revealed widespread contamination, >20% scoring defects, and a 32% combined verifier error rate on  | In February 2026 OpenAI formally stopped evaluating SWE-bench Verified (citing contamination and 59.4% flawed tests), while Scale AI shipped SWE-bench Pro V2 (642 offline tasks wit | METR demonstrated that roughly half of SWE-bench-passing PRs would never be merged by real maintainers, forcing engineering orgs to build private, history-sanitized internal regres | Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public suite (beating a generalist's 64.2%) while losing 22. |
+| **Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding)** | `boundary_constraint` | `emerging` | Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure LLM + prover loops, finding off-the-shelf success of 82% | Research labs pair frontier reasoning models with SMT/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transi | While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and kernel teams adopt strong types, property-based testing, and targeted formal invari | Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human |
+| **Background Agents, Loop Engineering & Software Factories** | `feedback_or_delay` | `emerging` | CS146S Fall 2026 Weeks 5, 8, and 9 formalize repo readiness (8 pillars), loop engineering (immutable scenario replay like Switchyard's bin/evaluate), and software-factory orchestra | Frontier engineering teams (Stripe Minions, Monaco workspaces, Factory, Anthropic) give background agents ephemeral cloud sandboxes where they boot the app, iterate inside determin | Early enterprise attempts to run parallel background agents on legacy repos fail when local tests are slow or broken, environments collide on shared staging databases, or agents we | Autonomy without a locked feedback cage simply generates broken PRs in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate |
+| **Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation** | `information` | `deploying` | Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where  | Google's year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%. | Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rath | Hype around 1M-token context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is require |
+| **Post-Deployment AI SRE, Observability & Bounded Incident Remediation** | `feedback_or_delay` | `inflecting` | Systems benchmarks (AIOpsLab at MLSys 2025, ITBench at ICML 2025) evaluate autonomous cloud agents on live microservice fault localization, root-cause analysis, and remediation. | A clean architectural split emerged between pre-alert AIOps (statistical alert deduplication) and post-alert AI SRE agents (Resolve AI, Traversal, Datadog Bits AI SRE, CNCF HolmesG | Enterprises rapidly adopt read-only AI SRE triage to cut 3 a.m. investigation time, while keeping live production write actions behind human approval or pre-approved reversible rol | Vendor pitches often blur 'autonomous investigation' with 'autonomous self-healing'; in production, read-only evidence synthesis compresses delay safely, whereas un-gated write rem |
+| **Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing** | `waiting_or_movement` | `deploying` | Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making KV-cache reuse and speculative/parallel | Providers ship ~90% prompt-cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers) alongside parallel diffusion coders (Merc | Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier rea | Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 6 |
+| **Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing** | `boundary_constraint` | `bottlenecked` | 2026 security papers (arXiv:2601.17548, arXiv:2603.21642 across 7 MCP clients, MCPTox, MCP-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108) show indirect p | Invariant Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign MCP `add` tool, Trail of Bits coined 'line jumping', and OWASP cataloged `MCP03:2025 Tool Poisoning` highli | Enterprises block autonomous background agents on developer laptops over credential theft and silent tool 'rug pulls', adopting ephemeral microVM/gVisor sandboxes, pinned tool-sche | Prompt-level 'ignore untrusted instructions' rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (micr |
+
+## Evidence & Provenance Ledger
+
+| Pinned Source | SHA-256 (prefix) | Inspection Scope |
+|---|---|---|
+| `mml/ai-native-software-factories-and-vericoding.json` | `49a7113dabd49d93` | `complete_source_read` |
+| `research/deep-surveys/ai-native-software-factories-and-vericoding.md` | `9c05add4f6ce3e65` | `complete_source_read` |

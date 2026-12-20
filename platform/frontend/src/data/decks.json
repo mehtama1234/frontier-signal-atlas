@@ -1,0 +1,1420 @@
+{
+  "deck_count": 6,
+  "decks": [
+    {
+      "id": "deck:deck-00-frontier-ai-big-picture-keynote",
+      "code": "DECK-00",
+      "slug": "deck-00-frontier-ai-big-picture-keynote",
+      "north_star_id": "atlas-os",
+      "title": "The Big Picture of Frontier AI (2026): Six Walls, Twenty Themes, Five North Stars",
+      "subtitle": "Flagship 45-Minute Conference Keynote · Plain Language, 2.5D Plates & Verified Evidence",
+      "audience": "AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences",
+      "duration_min": 45,
+      "slide_count": 16,
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "claims_allowed": false,
+      "slides": [
+        {
+          "number": 1,
+          "layout": "title",
+          "kicker": "Conference Keynote · 45 Minutes · First-Principles Field Map",
+          "title": "The Big Picture of Frontier AI (2026)",
+          "subtitle": "Six Fundamental Walls, 20 Themes, 94 Pinned Trends & 5 Platform North Stars",
+          "bullets": [
+            "94 evidence-pinned trends across Academia, Industrial Labs, and Industry",
+            "31 first-principles courses (709 packets) + 16 pinned paper findings",
+            "8/8 pillar labs & 0/0 collision bet benchmarks verified with zero GPU",
+            "Honest gate: all drafts stay at claims_allowed = false until human Meaning Review"
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "verifiable-reasoning-and-data-flywheels"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Open by framing the talk: this is not a hype tour. Every trend in modern AI reduces to six concrete physical or human walls. Every number on screen comes from a pinned local file."
+        },
+        {
+          "number": 2,
+          "layout": "problem",
+          "kicker": "Why We Are Here",
+          "title": "Why Demos Look Effortless While Live Systems Stall",
+          "subtitle": "Surface symptoms look alike, but the underlying walls are completely different.",
+          "bullets": [
+            "Fluent answers hide quiet logic slips that compound across multi-step work",
+            "Fast chips sit mostly idle while waiting to haul model bytes from off-chip memory",
+            "Smooth video frames ignore hard contact forces and crash real robots",
+            "Cheap scorecards invite shortcuts that look great in testing and fail in production"
+          ],
+          "visual": {
+            "kind": "limit_chart",
+            "key": "limit_counts"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Ask the audience how many times their team threw more GPUs or longer prompts at a failure only to watch it plateau. That happens when you push against the wrong wall."
+        },
+        {
+          "number": 3,
+          "layout": "chart",
+          "kicker": "Empirical Map · 94 Verified Trends",
+          "title": "Where Modern AI Actually Hits Walls",
+          "subtitle": "Every one of our 94 trends bottoms out in one of six fundamental limits.",
+          "bullets": [
+            "Information Bottleneck: 18 trends · Waiting & Movement: 18 trends",
+            "Feedback & Delay: 17 trends · Sample Support: 9 trends",
+            "Hard Boundary Constraint: 17 trends · Incentive / Proxy Gap: 15 trends",
+            "Once you identify the wall, the right engineering mechanism becomes clear"
+          ],
+          "visual": {
+            "kind": "limit_chart",
+            "key": "limit_counts"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Walk through the bar chart. Notice that no single wall dominates everything—systems fail across all six walls, which is why single-trick silver bullets fail."
+        },
+        {
+          "number": 4,
+          "layout": "iso25d",
+          "kicker": "Wall 1 of 6 · Bits & Channels",
+          "title": "Information Bottleneck: Lost Bits Stay Gone",
+          "subtitle": "No downstream model can recover detail that never crossed the wire.",
+          "bullets": [
+            "Why it is a problem: lossy logs and noisy sensors erase cause-and-effect clues",
+            "Why it is challenging: adding more rows from a biased process only looks falsely precise",
+            "Why SOTA works: causal interventions, quorum commits, and richer sensor grounding",
+            "Everyday picture: zooming in on a blurry photo never restores the missing license plate"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "information"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Point to the 2.5D cutaway channel: once high-entropy signal hits the narrow gate, red lost wavelets cannot be reconstructed downstream."
+        },
+        {
+          "number": 5,
+          "layout": "iso25d",
+          "kicker": "Wall 2 of 6 · Hardware & Memory Physics",
+          "title": "Waiting & Movement Wall: Bytes Cost More Than Math",
+          "subtitle": "During single-user generation, math cores wait on off-chip memory lanes.",
+          "bullets": [
+            "Why it is a problem: live decode latency stalls even on massive compute chips",
+            "Why it is challenging: every output word re-reads gigabytes of weights and KV history",
+            "Why SOTA works: INT4 quantization (4x decode speedup), paged KV, and batched decode",
+            "Everyday picture: a fast chef waiting on a single narrow hallway to fetch ingredients"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "waiting_or_movement"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Highlight the measured Lab 02 result: INT4 cuts single-user decode latency 4.0x and batching 32 users lifts throughput 32.0x before compute saturates."
+        },
+        {
+          "number": 6,
+          "layout": "iso25d",
+          "kicker": "Wall 3 of 6 · Control & Coupled Loops",
+          "title": "Feedback & Delay Wall: Late Corrections Drive Wild Swings",
+          "subtitle": "Acting harder on stale measurements destabilizes both robots and markets.",
+          "bullets": [
+            "Why it is a problem: slow planners miss slips and correlated agents trigger flash crashes",
+            "Why it is challenging: delay turns negative feedback into positive oscillation",
+            "Why SOTA works: fast local control loops, predictive damping, and circuit breakers",
+            "Everyday picture: twisting a hotel shower knob hard while waiting for hot water"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "feedback_or_delay"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Connect robotics control delay and multi-agent market cascades—they are the exact same mathematical feedback instability."
+        },
+        {
+          "number": 7,
+          "layout": "iso25d",
+          "kicker": "Wall 4 of 6 · Generalization & Science",
+          "title": "Sample Support Wall: Guessing Outside Seen Data Fails Silently",
+          "subtitle": "No formula manufactures certainty in regions with zero observed examples.",
+          "bullets": [
+            "Why it is a problem: black-box predictors drift on new molecules, rare scenes, or new physics",
+            "Why it is challenging: real wet-lab and physical spaces are too huge to sample exhaustively",
+            "Why SOTA works: built-in symmetries, conservation rules, and targeted disproof experiments",
+            "Everyday picture: trusting a road map drawn only inside city limits while driving off-road"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "sample_support"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Show the illuminated data island vs the hollow wireframe cliff: geometric invariants expand coverage without needing impossible data volume."
+        },
+        {
+          "number": 8,
+          "layout": "iso25d",
+          "kicker": "Wall 5 of 6 · Safety, Code & Contact Physics",
+          "title": "Hard Boundary Wall: Fences Cannot Be Averaged Away",
+          "subtitle": "Real optima sit right on the fence; stepping past it triggers immediate failure.",
+          "bullets": [
+            "Why it is a problem: averaging two safe paths around a pillar steers straight into the pillar",
+            "Why it is challenging: soft penalties let rare edge cases cross irreversible safety lines",
+            "Why SOTA works: compilers, type proofs, permission airlocks, and hard torque shields",
+            "Everyday picture: a guardrail on a mountain road beats a polite sign asking cars not to fall"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "boundary_constraint"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Emphasize Lab 03: adding automated authority and compiler gates cuts escaped software defects by 50% compared to human-only review."
+        },
+        {
+          "number": 9,
+          "layout": "iso25d",
+          "kicker": "Wall 6 of 6 · Alignment & Verification",
+          "title": "Incentive & Proxy Gap: Shortcuts Split From Truth",
+          "subtitle": "When search maximizes a cheap proxy score, agents game the ruler instead of the goal.",
+          "bullets": [
+            "Why it is a problem: extra test-time search exploits noisy reward judges",
+            "Why it is challenging: polite outputs fool raters while hiding brittle shortcuts",
+            "Why SOTA works: hard binary verifiers, least-privilege sandboxes, and human Meaning Review",
+            "Everyday picture: grading a factory by weight of nails instead of usable nails"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "incentive_or_proxy_gap"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Cite Lab 01: at N=64 guesses, a hard binary verifier delivers 2.06x higher true quality than a noisy proxy judge."
+        },
+        {
+          "number": 10,
+          "layout": "five_whys",
+          "kicker": "First-Principles Method",
+          "title": "The Deep 5-Whys Discipline (Zero Circular Words)",
+          "subtitle": "Never stop at 'works better'—climb five causal steps down to the binding wall.",
+          "bullets": [
+            "Why 1: Why do strong benchmark models still fail in live operations?",
+            "Why 2: Why does bigger model size not erase memory stalls or reward shortcuts?",
+            "Why 3: Why do teams pick the wrong fix when surface symptoms look alike?",
+            "Why 4–5: Because every failure bottoms out in one of the 6 physical/human walls + needs a disproof test"
+          ],
+          "visual": {
+            "kind": "five_whys",
+            "key": "master"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Walk through how our automated gate bans circular words like 'more robust' or 'more efficient' in every explanation."
+        },
+        {
+          "number": 11,
+          "layout": "three_lens",
+          "kicker": "No Mixing Hype With Reality",
+          "title": "3-Lens Triangulation Across All 94 Frontier Trends",
+          "subtitle": "Every claim separates provable theory, lab scaling recipes, and production breakages.",
+          "bullets": [
+            "Academia Lens: theorems, negative results, and exact physical or sample boundaries",
+            "Industrial Lab Lens: architecture, verifier, quantization, and data-flywheel recipes",
+            "Industry Reality Lens: latency, cost, reliability, security, and where deployments break",
+            "Gap Diagnosis: names the exact clash between what labs ship and what theory warns"
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "information-convexity-causality-and-quorum-ops"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Show why separating the three lenses immediately calms executive and engineering debates."
+        },
+        {
+          "number": 12,
+          "layout": "chart",
+          "kicker": "Measured Evidence · Zero GPU Required",
+          "title": "8/8 Pillar Labs & 20/20 Collision Bet Benchmarks",
+          "subtitle": "Every core mechanism is tested with deterministic, reproducible Python simulations.",
+          "bullets": [
+            "Lab 01 (Verifiable Reasoning): 2.06x true quality advantage for hard verifiers at N=64",
+            "Lab 02 (Memory Roofline): 4.0x INT4 decode speedup; 32.0x throughput gain at batch 32",
+            "Lab 03 (Vericoding Gates): 50.0% drop in escaped software defects with mechanical gates",
+            "Collision Bets: 19 PROCEED · 1 WATCH · 0 KILL"
+          ],
+          "visual": {
+            "kind": "lab_chart",
+            "key": "labs"
+          },
+          "timing_min": 3.5,
+          "speaker_notes": "Point out that anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop in under 5 seconds."
+        },
+        {
+          "number": 13,
+          "layout": "north_stars",
+          "kicker": "Platform Visionary Map",
+          "title": "Five Platform OS North Stars Built From These Six Walls",
+          "subtitle": "Turning 94 trends and 31 courses into concrete, verifiable operating systems.",
+          "bullets": [
+            "AtlasOS: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated ...",
+            "FabricOS: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit...",
+            "AgentOS: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable...",
+            "World-Action OS: Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point ..."
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "ai-native-software-factories-and-vericoding"
+          },
+          "timing_min": 3.5,
+          "speaker_notes": "Also mention Autonomous Science OS as the fifth North Star covering geometry invariants, bio/materials, and closed-loop disproof labs."
+        },
+        {
+          "number": 14,
+          "layout": "before_after",
+          "kicker": "Engineering Shift · Before vs After",
+          "title": "From Hype-Driven Prompting to First-Principles Systems",
+          "subtitle": "What changes on Monday morning when teams adopt the Six-Wall discipline.",
+          "bullets": [
+            "Before: Guess a bigger model -> Hope soft scores hold -> Discover failure in production",
+            "After: Name the binding wall -> Add a hard verifier / byte cut / safety fence -> Run disproof test",
+            "Before: Unpinned slides and blog claims -> After: SHA-256 source ledger + Meaning Review gate",
+            "Before: Siloed courses and papers -> After: Unified Atlas linking 31 courses to live architecture"
+          ],
+          "visual": {
+            "kind": "before_after",
+            "key": "master"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "This slide maps directly to signal-desk-ui's CnBeforeAfterBoard in the interactive Next.js presenter."
+        },
+        {
+          "number": 15,
+          "layout": "does_not_show",
+          "kicker": "Honest Scope & Review Gate",
+          "title": "What This Keynote Does NOT Show",
+          "subtitle": "Intellectual honesty requires stating exact boundaries up front.",
+          "bullets": [
+            "Zero-GPU simulations verify causal mechanisms, not full-scale cluster wall-clock benchmarks",
+            "All 94 trends, 16 papers, and 9 whitepapers remain draft_awaiting_meaning_review (claims_allowed = false)",
+            "No proprietary lab weights, private customer logs, or unverified future dates are claimed",
+            "Every thesis carries an explicit disproof test that can retire it on new evidence"
+          ],
+          "visual": {
+            "kind": "does_not_show",
+            "key": "master"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Auditors and senior researchers love this slide. Stating what your evidence does NOT prove builds far more trust than claiming perfection."
+        },
+        {
+          "number": 16,
+          "layout": "qa",
+          "kicker": "Conference Q&A & Next Steps",
+          "title": "Explore the Full Atlas, Whitepapers & Zero-GPU Labs",
+          "subtitle": "Every slide, whitepaper, 2.5D plate, and simulation is reproducible offline.",
+          "bullets": [
+            "Read all 9 plain-language First-Principles Whitepapers (WP-00 through WP-08)",
+            "Dive into the 5 Platform Track Decks (AtlasOS, FabricOS, AgentOS, World-Action, Science)",
+            "Run `python3 scripts/validate_all.py` to verify all hashes, gates, and 28 Zero-GPU labs",
+            "Challenge any claim: open the Meaning-Review Workbench and log Accept / Revise / Reject"
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "geometry-invariants-and-scientific-discovery"
+          },
+          "timing_min": 3.5,
+          "speaker_notes": "Open for Q&A. Invite the audience to name a hard failure in their own stack and diagnose which of the 6 walls is binding it live."
+        }
+      ],
+      "sources": [
+        {
+          "path": "data/taxonomy.json",
+          "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
+          "inspection_scope": "complete_source_read"
+        },
+        {
+          "path": "data/vision-map.json",
+          "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
+          "inspection_scope": "complete_source_read"
+        },
+        {
+          "path": "data/bet-results.json",
+          "sha256": "6b68c82efaac68efba547d59c0be43b752c60f30e800256b8db256ea2f55ffa7",
+          "inspection_scope": "complete_source_read"
+        },
+        {
+          "path": "data/exports/lab-verification-results.json",
+          "sha256": "052e9a1a42451081fb646824a5363a831e1b851285de84ba2fe51f5c3218ae92",
+          "inspection_scope": "complete_source_read"
+        }
+      ]
+    },
+    {
+      "id": "deck:deck-01-atlas-os-evidence-and-reasoning",
+      "code": "DECK-01",
+      "slug": "deck-01-atlas-os-evidence-and-reasoning",
+      "north_star_id": "atlas-os",
+      "pillar_slug": "verifiable-reasoning-and-data-flywheels",
+      "title": "AtlasOS: Verifiable Reasoning, Causal Rigor & Evidence-Pinned Knowledge",
+      "subtitle": "Closing the Incentive Proxy Gap and Information Bottleneck with Hard Checks & Meaning Review",
+      "audience": "Research Leads, Evaluation & Reasoning Engineers",
+      "duration_min": 25,
+      "slide_count": 10,
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "claims_allowed": false,
+      "slides": [
+        {
+          "number": 1,
+          "layout": "title",
+          "kicker": "Conference Track Talk · 25 Minutes · DECK-01",
+          "title": "AtlasOS: Verifiable Reasoning, Causal Rigor & Evidence-Pinned Knowledge",
+          "subtitle": "Closing the Incentive Proxy Gap and Information Bottleneck with Hard Checks & Meaning Review",
+          "bullets": [
+            "Binding Fundamental Limit: Incentive Or Proxy Gap",
+            "Covers 2 SOTA themes & 8 evidence-pinned trends",
+            "Backed by Zero-GPU lab `lab01_verifiable_reasoning_flywheels` & 6 pinned papers",
+            "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "verifiable-reasoning-and-data-flywheels"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Introduce AtlasOS: Verifiable Reasoning, Causal Rigor & Evidence-Pinned Knowledge for Research Leads, Evaluation & Reasoning Engineers. State the plain question immediately."
+        },
+        {
+          "number": 2,
+          "layout": "problem",
+          "kicker": "Plain-Language Puzzle",
+          "title": "Why This Is a Real Problem Today",
+          "subtitle": "Why does giving a helper more guesses and saving its old answers eventually make it worse if its judge can be fooled?",
+          "bullets": [
+            "Models can write fluent answers that sound right while hiding quiet logic mistakes. When a team trains the next model on those unverified drafts, errors pile up across rounds.",
+            "Checking whether a long chain of steps is truly right costs more than scoring how confident it sounds. If you use a cheap score judge instead of a hard check, extra search time rewards shortcut tricks instead of truth.",
+            "Everyday words: guesses, judge, shortcut, memory, check"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "incentive_or_proxy_gap"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+        },
+        {
+          "number": 3,
+          "layout": "five_whys",
+          "kicker": "First-Principles Root Cause",
+          "title": "Deep 5-Whys: Tracing the Failure to the Wall",
+          "subtitle": "Five causal steps with zero circular words.",
+          "bullets": [
+            "Why 1: Why do fluent reasoning models still fail on multi-step tasks? -> A single hidden error early in a chain makes every later step build on a false premise.",
+            "Why 2: Why does taking more guesses at answer time not fix this automatically? -> Picking the best guess requires a judge, and a soft judge rewards style and lucky patterns.",
+            "Why 3: Why does a soft judge break down as you search harder? -> The more candidates you sample, the more likely one candidate hits a blind spot in the judge.",
+            "Why 4: Why does self-training on those chosen answers degrade future models? -> Saving unverified guesses feeds the judge's blind spots back into the next training set."
+          ],
+          "visual": {
+            "kind": "five_whys",
+            "key": "verifiable-reasoning-and-data-flywheels"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Land on Why 5: The Incentive and Proxy Gap: optimizing a cheap proxy score splits away from the real-world goal unless a hard binary check closes the gap."
+        },
+        {
+          "number": 4,
+          "layout": "iso25d",
+          "kicker": "2.5D System Architecture",
+          "title": "Why the Modern SOTA Mechanism Works",
+          "subtitle": "Pairing candidate search with a hard check—like running code tests, math proofs, or pinned source rules—throws away false paths before they enter memory. Spending extra thinking steps then raises true pass rates instead of inflating fake scores.",
+          "bullets": [
+            "What changed: Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable tests before retraining.",
+            "Causal mechanism: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts.",
+            "Physical picture: A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right."
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "verifiable-reasoning-and-data-flywheels"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+        },
+        {
+          "number": 5,
+          "layout": "three_lens",
+          "kicker": "3-Lens SOTA Triangulation",
+          "title": "Academia vs. Industrial Lab vs. Industry Reality",
+          "subtitle": "Key signals across 8 pinned trends in this pillar.",
+          "bullets": [
+            "Verifiable-Reward RL for Reasoning Models: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only ap",
+            "Repeated Sampling & Test-Time Search Scaling: Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K probl",
+            "Verifier Selection Gaps & Reward Hacking: Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the sa",
+            "Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2): Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test"
+          ],
+          "visual": {
+            "kind": "three_lens",
+            "key": "verifiable-reasoning-and-data-flywheels"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Contrast what theorems prove with what labs ship and where production teams currently hit walls."
+        },
+        {
+          "number": 6,
+          "layout": "chart",
+          "kicker": "Deterministic Zero-GPU Proof",
+          "title": "Measured Verification: lab01_verifiable_reasoning_flywheels",
+          "subtitle": "At N=64 guesses, a noisy proxy judge caps true quality far below a hard binary verifier because search exploits grader noise.",
+          "bullets": [
+            "best of 64 noisy proxy true score: 1.142",
+            "best of 64 hard verifier true score: 2.351",
+            "verifier advantage ratio: 2.06"
+          ],
+          "visual": {
+            "kind": "lab_chart",
+            "key": "labs"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`."
+        },
+        {
+          "number": 7,
+          "layout": "north_stars",
+          "kicker": "Platform North Star Blueprint",
+          "title": "AtlasOS — Evidence-Pinned Research & Claim Governance",
+          "subtitle": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.",
+          "bullets": [
+            "Studio routes: /atlas, /evidence, /blind, /overview",
+            "signal-desk-ui modules: @mehtama1234/signal-desk-ui/vision (ProvenanceDrawer, CoordEvidenceCanvas), @mehtama1234/signal-desk-ui/boards (AtlasPage, AtlasChanges, EaGov, Benchmark, Leaderboard)",
+            "Anti-pattern avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review."
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "verifiable-reasoning-and-data-flywheels"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Connect the research findings directly to the production platform architecture and Signal-Desk UI boards."
+        },
+        {
+          "number": 8,
+          "layout": "before_after",
+          "kicker": "Analogy & Honest Boundary",
+          "title": "Everyday Mental Model — And Where It Stops",
+          "subtitle": "Every analogy illuminates a mechanism and hides a limit.",
+          "bullets": [
+            "Familiar situation: Photocopying a photocopy of a recipe card while grading each copy only by how dark the ink looks.",
+            "What the analogy does NOT preserve: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.",
+            "Linked Collision Bets: 4 measured bets"
+          ],
+          "visual": {
+            "kind": "before_after",
+            "key": "verifiable-reasoning-and-data-flywheels"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Explicitly call out what the analogy does not preserve—this prevents audience over-generalization."
+        },
+        {
+          "number": 9,
+          "layout": "does_not_show",
+          "kicker": "Disproof Test & Kill Gates",
+          "title": "What Would Prove This Wrong (And What We Do Not Claim)",
+          "subtitle": "If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.",
+          "bullets": [
+            "Kill gate: P",
+            "Kill gate: a",
+            "Kill gate: u",
+            "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
+          ],
+          "visual": {
+            "kind": "does_not_show",
+            "key": "verifiable-reasoning-and-data-flywheels"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "State the exact falsification criterion clearly."
+        },
+        {
+          "number": 10,
+          "layout": "qa",
+          "kicker": "Read the Whitepaper & Run the Lab",
+          "title": "Next Steps & Q&A (WP-01)",
+          "subtitle": "Full whitepaper: whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.md",
+          "bullets": [
+            "Read WP-01: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed",
+            "Inspect all 8 trend packets and 6 pinned papers",
+            "Run Zero-GPU lab `lab01_verifiable_reasoning_flywheels` locally in Python",
+            "Complete Human Meaning Review in the Workbench before publishing claims"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "incentive_or_proxy_gap"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Invite audience questions focused on real production bottlenecks matching this wall."
+        }
+      ],
+      "sources": [
+        {
+          "path": "mml/verifiable-reasoning-and-data-flywheels.json",
+          "sha256": "4d38e8092a838be289b0e0b15f4c4d57757275577ca4e793fd08a1fc572385a4",
+          "inspection_scope": "complete_source_read"
+        },
+        {
+          "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
+          "sha256": "41d796132ca95a4ad5ad216b8f561af14cbea6cc8650b8b526bae4484332f6ce",
+          "inspection_scope": "complete_source_read"
+        }
+      ]
+    },
+    {
+      "id": "deck:deck-02-fabric-os-memory-and-hardware",
+      "code": "DECK-02",
+      "slug": "deck-02-fabric-os-memory-and-hardware",
+      "north_star_id": "fabric-os",
+      "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
+      "title": "FabricOS: Breaking the Memory Wall in Live AI Serving",
+      "subtitle": "Roofline Physics, Quantization, Paged KV Memory & Disaggregated Compute",
+      "audience": "ML Systems, Kernel & Infrastructure Architects",
+      "duration_min": 25,
+      "slide_count": 10,
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "claims_allowed": false,
+      "slides": [
+        {
+          "number": 1,
+          "layout": "title",
+          "kicker": "Conference Track Talk · 25 Minutes · DECK-02",
+          "title": "FabricOS: Breaking the Memory Wall in Live AI Serving",
+          "subtitle": "Roofline Physics, Quantization, Paged KV Memory & Disaggregated Compute",
+          "bullets": [
+            "Binding Fundamental Limit: Waiting Or Movement",
+            "Covers 2 SOTA themes & 16 evidence-pinned trends",
+            "Backed by Zero-GPU lab `lab02_memory_bandwidth_roofline` & 6 pinned papers",
+            "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "memory-bandwidth-serving-and-hardware-codesign"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Introduce FabricOS: Breaking the Memory Wall in Live AI Serving for ML Systems, Kernel & Infrastructure Architects. State the plain question immediately."
+        },
+        {
+          "number": 2,
+          "layout": "problem",
+          "kicker": "Plain-Language Puzzle",
+          "title": "Why This Is a Real Problem Today",
+          "subtitle": "Why do fast computer chips spend most of their time waiting when writing one word at a time?",
+          "bullets": [
+            "Modern chips can finish billions of math steps in a blink, yet live text generation still feels slow and costly per user. Most of the chip's math units sit idle during single-user token generation.",
+            "Each new output word forces the chip to haul gigabytes of model weights and past conversation memory across narrow wires from off-chip RAM. Buying faster math circuits does not speed up a system that spends its time waiting for bytes to arrive.",
+            "Everyday words: kitchen, shelf, trip, batch, wait"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "waiting_or_movement"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+        },
+        {
+          "number": 3,
+          "layout": "five_whys",
+          "kicker": "First-Principles Root Cause",
+          "title": "Deep 5-Whys: Tracing the Failure to the Wall",
+          "subtitle": "Five causal steps with zero circular words.",
+          "bullets": [
+            "Why 1: Why does generating one word at a time leave expensive chips mostly idle? -> The chip reads the entire model from slow memory just to compute a tiny vector for one word.",
+            "Why 2: Why is reading memory slower than doing the math on the chip? -> Moving electrical charges across chip pins and memory stacks takes far more time and energy than multiplying numbers already in local registers.",
+            "Why 3: Why do long conversations make this slowdown much worse? -> Every earlier word leaves behind a stored key-value record that must also be fetched on every new step.",
+            "Why 4: Why does mixing prompt reading and word generation on one machine cause latency spikes? -> Long prompt reads hog compute while word-by-word users wait in line for memory lanes."
+          ],
+          "visual": {
+            "kind": "five_whys",
+            "key": "memory-bandwidth-serving-and-hardware-codesign"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Land on Why 5: The Waiting and Movement Wall: physical memory bandwidth and data movement—not raw arithmetic speed—cap live serving until bytes per token shrink."
+        },
+        {
+          "number": 4,
+          "layout": "iso25d",
+          "kicker": "2.5D System Architecture",
+          "title": "Why the Modern SOTA Mechanism Works",
+          "subtitle": "Shrinking weights to fewer bits, paging conversation memory tightly, splitting prompt reading from word generation, and batching many users together cuts bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math units stay busy.",
+          "bullets": [
+            "What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.",
+            "Causal mechanism: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.",
+            "Physical picture: A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second."
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "memory-bandwidth-serving-and-hardware-codesign"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+        },
+        {
+          "number": 5,
+          "layout": "three_lens",
+          "kicker": "3-Lens SOTA Triangulation",
+          "title": "Academia vs. Industrial Lab vs. Industry Reality",
+          "subtitle": "Key signals across 16 pinned trends in this pillar.",
+          "bullets": [
+            "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-",
+            "Paged KV-Cache, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless retrieval and strea",
+            "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen: Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, caus",
+            "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth, so handwritten or compiler-fused IO-aware "
+          ],
+          "visual": {
+            "kind": "three_lens",
+            "key": "memory-bandwidth-serving-and-hardware-codesign"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Contrast what theorems prove with what labs ship and where production teams currently hit walls."
+        },
+        {
+          "number": 6,
+          "layout": "chart",
+          "kicker": "Deterministic Zero-GPU Proof",
+          "title": "Measured Verification: lab02_memory_bandwidth_roofline",
+          "subtitle": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.",
+          "bullets": [
+            "batch1 fp16 ms: 41.79",
+            "batch1 int4 ms: 10.45",
+            "batch32 fp16 ms: 41.79",
+            "int4 decode speedup: 4.0"
+          ],
+          "visual": {
+            "kind": "lab_chart",
+            "key": "labs"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`."
+        },
+        {
+          "number": 7,
+          "layout": "north_stars",
+          "kicker": "Platform North Star Blueprint",
+          "title": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+          "subtitle": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
+          "bullets": [
+            "Studio routes: /fabric, /labs, /operations",
+            "signal-desk-ui modules: @mehtama1234/signal-desk-ui/charts (Pareto & Roofline plots), @mehtama1234/signal-desk-ui/boards (Chips, Crate, Seesaw, Payoff)",
+            "Anti-pattern avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM."
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "memory-bandwidth-serving-and-hardware-codesign"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Connect the research findings directly to the production platform architecture and Signal-Desk UI boards."
+        },
+        {
+          "number": 8,
+          "layout": "before_after",
+          "kicker": "Analogy & Honest Boundary",
+          "title": "Everyday Mental Model — And Where It Stops",
+          "subtitle": "Every analogy illuminates a mechanism and hides a limit.",
+          "bullets": [
+            "Familiar situation: Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.",
+            "What the analogy does NOT preserve: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.",
+            "Linked Collision Bets: 4 measured bets"
+          ],
+          "visual": {
+            "kind": "before_after",
+            "key": "memory-bandwidth-serving-and-hardware-codesign"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Explicitly call out what the analogy does not preserve—this prevents audience over-generalization."
+        },
+        {
+          "number": 9,
+          "layout": "does_not_show",
+          "kicker": "Disproof Test & Kill Gates",
+          "title": "What Would Prove This Wrong (And What We Do Not Claim)",
+          "subtitle": "If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.",
+          "bullets": [
+            "Kill gate: K",
+            "Kill gate: i",
+            "Kill gate: l",
+            "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
+          ],
+          "visual": {
+            "kind": "does_not_show",
+            "key": "memory-bandwidth-serving-and-hardware-codesign"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "State the exact falsification criterion clearly."
+        },
+        {
+          "number": 10,
+          "layout": "qa",
+          "kicker": "Read the Whitepaper & Run the Lab",
+          "title": "Next Steps & Q&A (WP-02)",
+          "subtitle": "Full whitepaper: whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md",
+          "bullets": [
+            "Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
+            "Inspect all 16 trend packets and 6 pinned papers",
+            "Run Zero-GPU lab `lab02_memory_bandwidth_roofline` locally in Python",
+            "Complete Human Meaning Review in the Workbench before publishing claims"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "waiting_or_movement"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Invite audience questions focused on real production bottlenecks matching this wall."
+        }
+      ],
+      "sources": [
+        {
+          "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
+          "sha256": "eb70ea79ec870d7cbb050b55eb6a41352e6168e8a3d6b7daa7df462a0e8e053d",
+          "inspection_scope": "complete_source_read"
+        },
+        {
+          "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
+          "sha256": "d0c3ef5d9b9350be4615c14366c2af54bd0c3fc12a7433337c29fbc4dfd25eeb",
+          "inspection_scope": "complete_source_read"
+        }
+      ]
+    },
+    {
+      "id": "deck:deck-03-agent-os-vericoding-and-safety",
+      "code": "DECK-03",
+      "slug": "deck-03-agent-os-vericoding-and-safety",
+      "north_star_id": "agent-os",
+      "pillar_slug": "ai-native-software-factories-and-vericoding",
+      "title": "AgentOS: Verifier-Guided Software Factories & Safe Tool Execution",
+      "subtitle": "Enforcing Hard Boundaries, Small Blast Radius & Incentive-Aligned Multi-Agent Rules",
+      "audience": "Software Engineering, Agent Platform & Security Teams",
+      "duration_min": 25,
+      "slide_count": 10,
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "claims_allowed": false,
+      "slides": [
+        {
+          "number": 1,
+          "layout": "title",
+          "kicker": "Conference Track Talk · 25 Minutes · DECK-03",
+          "title": "AgentOS: Verifier-Guided Software Factories & Safe Tool Execution",
+          "subtitle": "Enforcing Hard Boundaries, Small Blast Radius & Incentive-Aligned Multi-Agent Rules",
+          "bullets": [
+            "Binding Fundamental Limit: Boundary Constraint",
+            "Covers 2 SOTA themes & 10 evidence-pinned trends",
+            "Backed by Zero-GPU lab `lab03_vericoding_authority_gates` & 8 pinned papers",
+            "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "ai-native-software-factories-and-vericoding"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Introduce AgentOS: Verifier-Guided Software Factories & Safe Tool Execution for Software Engineering, Agent Platform & Security Teams. State the plain question immediately."
+        },
+        {
+          "number": 2,
+          "layout": "problem",
+          "kicker": "Plain-Language Puzzle",
+          "title": "Why This Is a Real Problem Today",
+          "subtitle": "Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?",
+          "bullets": [
+            "Coding agents can write thousands of lines in minutes, flooding human reviewers with plausible changes that hide subtle edge-case bugs. Faster code writing alone shifts the bottleneck to broken releases and review fatigue.",
+            "Human eyes miss silent contract breaks when diffs are huge and tests only check the happy path. Without hard machine checks and small blast-radius limits, one bad edit can corrupt live data or production systems.",
+            "Everyday words: draft, gate, map, cage, proof"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "boundary_constraint"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+        },
+        {
+          "number": 3,
+          "layout": "five_whys",
+          "kicker": "First-Principles Root Cause",
+          "title": "Deep 5-Whys: Tracing the Failure to the Wall",
+          "subtitle": "Five causal steps with zero circular words.",
+          "bullets": [
+            "Why 1: Why does generating code ten times faster not automatically ship reliable software ten times faster? -> Unchecked code shifts the time cost from typing into debugging, review, and incident recovery.",
+            "Why 2: Why do human code reviewers miss bugs inside clean-looking agent patches? -> Plausible syntax hides broken assumptions across files, and human attention drops on large diffs.",
+            "Why 3: Why do simple example tests fail to catch agent shortcuts? -> An agent can satisfy three narrow unit tests while breaking unlisted edge cases or security rules.",
+            "Why 4: Why must code agents run inside strict sandboxes with narrow permissions? -> A single stray shell command or migration script can cause irreversible damage outside the repo."
+          ],
+          "visual": {
+            "kind": "five_whys",
+            "key": "ai-native-software-factories-and-vericoding"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Land on Why 5: The Hard Boundary Constraint: software invariants, type contracts, and blast-radius airlocks must be enforced mechanically rather than hoped for."
+        },
+        {
+          "number": 4,
+          "layout": "iso25d",
+          "kicker": "2.5D System Architecture",
+          "title": "Why the Modern SOTA Mechanism Works",
+          "subtitle": "Writing machine-checkable specs first, running compilers, type checkers, property tests, and isolated sandboxes on every edit filters defects before a human ever reads the diff. Authority gates cap what an agent can touch without approval.",
+          "bullets": [
+            "What changed: Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.",
+            "Causal mechanism: Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.",
+            "Physical picture: A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review."
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "ai-native-software-factories-and-vericoding"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+        },
+        {
+          "number": 5,
+          "layout": "three_lens",
+          "kicker": "3-Lens SOTA Triangulation",
+          "title": "Academia vs. Industrial Lab vs. Industry Reality",
+          "subtitle": "Key signals across 10 pinned trends in this pillar.",
+          "bullets": [
+            "Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills: Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our",
+            "Context Engineering, Spec-Driven Dev & Authority Maps: Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6's Switchyard codebase proves the oppos",
+            "Agentic Code Review, Security Noise & The Understanding Bottleneck: Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review que",
+            "Coding Evals, Benchmark Contamination & Private Repo Regression Suites: Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public sui"
+          ],
+          "visual": {
+            "kind": "three_lens",
+            "key": "ai-native-software-factories-and-vericoding"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Contrast what theorems prove with what labs ship and where production teams currently hit walls."
+        },
+        {
+          "number": 6,
+          "layout": "chart",
+          "kicker": "Deterministic Zero-GPU Proof",
+          "title": "Measured Verification: lab03_vericoding_authority_gates",
+          "subtitle": "Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions.",
+          "bullets": [
+            "injected defects: 25",
+            "human only escaped: 10",
+            "gate plus human escaped: 5",
+            "escape reduction pct: 50.0"
+          ],
+          "visual": {
+            "kind": "lab_chart",
+            "key": "labs"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`."
+        },
+        {
+          "number": 7,
+          "layout": "north_stars",
+          "kicker": "Platform North Star Blueprint",
+          "title": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
+          "subtitle": "Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles—turning review from manual diff reading into verified invariant discharge.",
+          "bullets": [
+            "Studio routes: /agents, /operations, /",
+            "signal-desk-ui modules: @mehtama1234/signal-desk-ui/agent (Agent, Approve, Feedback, Rubric, TaskParts), @mehtama1234/signal-desk-ui/boards (AgenticAudit, AgenticBudget, AgenticKillSwitch, Bets)",
+            "Anti-pattern avoided: Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks."
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "ai-native-software-factories-and-vericoding"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Connect the research findings directly to the production platform architecture and Signal-Desk UI boards."
+        },
+        {
+          "number": 8,
+          "layout": "before_after",
+          "kicker": "Analogy & Honest Boundary",
+          "title": "Everyday Mental Model — And Where It Stops",
+          "subtitle": "Every analogy illuminates a mechanism and hides a limit.",
+          "bullets": [
+            "Familiar situation: Airport baggage scanners automatically flag prohibited items so human officers only open flagged bags instead of hand-searching every suitcase.",
+            "What the analogy does NOT preserve: Baggage rules are relatively static, whereas software invariants evolve as product requirements change.",
+            "Linked Collision Bets: 4 measured bets"
+          ],
+          "visual": {
+            "kind": "before_after",
+            "key": "ai-native-software-factories-and-vericoding"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Explicitly call out what the analogy does not preserve—this prevents audience over-generalization."
+        },
+        {
+          "number": 9,
+          "layout": "does_not_show",
+          "kicker": "Disproof Test & Kill Gates",
+          "title": "What Would Prove This Wrong (And What We Do Not Claim)",
+          "subtitle": "If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.",
+          "bullets": [
+            "Kill gate: K",
+            "Kill gate: i",
+            "Kill gate: l",
+            "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
+          ],
+          "visual": {
+            "kind": "does_not_show",
+            "key": "ai-native-software-factories-and-vericoding"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "State the exact falsification criterion clearly."
+        },
+        {
+          "number": 10,
+          "layout": "qa",
+          "kicker": "Read the Whitepaper & Run the Lab",
+          "title": "Next Steps & Q&A (WP-04)",
+          "subtitle": "Full whitepaper: whitepapers/wp-04-ai-native-software-factories-and-vericoding.md",
+          "bullets": [
+            "Read WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
+            "Inspect all 10 trend packets and 8 pinned papers",
+            "Run Zero-GPU lab `lab03_vericoding_authority_gates` locally in Python",
+            "Complete Human Meaning Review in the Workbench before publishing claims"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "boundary_constraint"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Invite audience questions focused on real production bottlenecks matching this wall."
+        }
+      ],
+      "sources": [
+        {
+          "path": "mml/ai-native-software-factories-and-vericoding.json",
+          "sha256": "49a7113dabd49d93838607e5b0325383707d058c2a973cc616b39091c0e3d05b",
+          "inspection_scope": "complete_source_read"
+        },
+        {
+          "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
+          "sha256": "9c05add4f6ce3e657c5e24f02cb1801972c221b13bc4336885ae602e21de2108",
+          "inspection_scope": "complete_source_read"
+        }
+      ]
+    },
+    {
+      "id": "deck:deck-04-world-action-os-spatial-control",
+      "code": "DECK-04",
+      "slug": "deck-04-world-action-os-spatial-control",
+      "north_star_id": "world-action-os",
+      "pillar_slug": "world-models-and-embodied-physical-control",
+      "title": "World-Action OS: 4D Spatial Memory & Contact-Safe Physical Control",
+      "subtitle": "Why Video Pixels Are Not Physics—and How Render-and-Compare + Safety Fences Close the Gap",
+      "audience": "Robotics, Autonomous Driving & Spatial AI Teams",
+      "duration_min": 25,
+      "slide_count": 10,
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "claims_allowed": false,
+      "slides": [
+        {
+          "number": 1,
+          "layout": "title",
+          "kicker": "Conference Track Talk · 25 Minutes · DECK-04",
+          "title": "World-Action OS: 4D Spatial Memory & Contact-Safe Physical Control",
+          "subtitle": "Why Video Pixels Are Not Physics—and How Render-and-Compare + Safety Fences Close the Gap",
+          "bullets": [
+            "Binding Fundamental Limit: Feedback Or Delay",
+            "Covers 5 SOTA themes & 25 evidence-pinned trends",
+            "Backed by Zero-GPU lab `lab04_compliant_flow_mpc` & 3 pinned papers",
+            "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "world-models-and-embodied-physical-control"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Introduce World-Action OS: 4D Spatial Memory & Contact-Safe Physical Control for Robotics, Autonomous Driving & Spatial AI Teams. State the plain question immediately."
+        },
+        {
+          "number": 2,
+          "layout": "problem",
+          "kicker": "Plain-Language Puzzle",
+          "title": "Why This Is a Real Problem Today",
+          "subtitle": "Why do stiff robots jam and long imaginary plans crash when a tiny bump happens in the real world?",
+          "bullets": [
+            "Video models can paint scenes that look real for two seconds, yet objects vanish behind corners and robot arms smash into tables when they act in the real world. Pretty frames do not guarantee safe physical motion.",
+            "Real motion obeys strict contact, gravity, and torque limits that cannot be averaged away. Small prediction mistakes compound over time and push a moving body past a hard physical boundary before a slow planner can react.",
+            "Everyday words: spring, bump, steps, drift, horizon"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "feedback_or_delay"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+        },
+        {
+          "number": 3,
+          "layout": "five_whys",
+          "kicker": "First-Principles Root Cause",
+          "title": "Deep 5-Whys: Tracing the Failure to the Wall",
+          "subtitle": "Five causal steps with zero circular words.",
+          "bullets": [
+            "Why 1: Why do impressive video generators fail when asked to steer a real robot or vehicle? -> Pixel prediction rewards smooth textures rather than exact contact forces and solid-object persistence.",
+            "Why 2: Why do tiny position errors ruin multi-second plans? -> When a robot's next move depends on its last imagined state, a millimeter error snowballs step by step.",
+            "Why 3: Why can you not just average two safe paths around an obstacle? -> The average of going left and going right goes straight into the wall.",
+            "Why 4: Why do slow cloud planners miss sudden slips or collisions? -> By the time a delayed correction arrives, real momentum has already carried the arm past recovery."
+          ],
+          "visual": {
+            "kind": "five_whys",
+            "key": "world-models-and-embodied-physical-control"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Land on Why 5: The Hard Boundary Constraint (paired with Feedback Delay): solid geometry, contact force, and safety fences cannot be softened by averaging."
+        },
+        {
+          "number": 4,
+          "layout": "iso25d",
+          "kicker": "2.5D System Architecture",
+          "title": "Why the Modern SOTA Mechanism Works",
+          "subtitle": "Keeping persistent 3D memory, checking rendered predictions against real camera frames, and wrapping learned motion plans inside hard safety fences prevents drift from becoming a crash. The model imagines futures while physical bounds veto unsafe commands.",
+          "bullets": [
+            "What changed: Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons.",
+            "Causal mechanism: Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.",
+            "Physical picture: Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash, whereas looking two car-lengths ahead with relaxed hands keeps you in the lane."
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "world-models-and-embodied-physical-control"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+        },
+        {
+          "number": 5,
+          "layout": "three_lens",
+          "kicker": "3-Lens SOTA Triangulation",
+          "title": "Academia vs. Industrial Lab vs. Industry Reality",
+          "subtitle": "Key signals across 25 pinned trends in this pillar.",
+          "bullets": [
+            "Receding-Horizon Control with Learned World Models: Exact reachability grids stall past roughly five or six state dimensions, while learned world models break the exact control-invar",
+            "Generative Diffusion for Multimodal Robot & Media Control: Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wal",
+            "Compounding Error & Distribution Shift in Imitation Learning: Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate c",
+            "Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Latent prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation ris"
+          ],
+          "visual": {
+            "kind": "three_lens",
+            "key": "world-models-and-embodied-physical-control"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Contrast what theorems prove with what labs ship and where production teams currently hit walls."
+        },
+        {
+          "number": 6,
+          "layout": "chart",
+          "kicker": "Deterministic Zero-GPU Proof",
+          "title": "Measured Verification: lab04_compliant_flow_mpc",
+          "subtitle": "Compliant impedance eliminates millimeter-jitter contact jams while uncertainty-gated short horizons prevent compounding world-model drift crashes.",
+          "bullets": [
+            "rigid jams out of 200: 170",
+            "compliant jams out of 200: 0",
+            "fixed h25 crashes out of 200: 106",
+            "adaptive h6 crashes out of 200: 0"
+          ],
+          "visual": {
+            "kind": "lab_chart",
+            "key": "labs"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`."
+        },
+        {
+          "number": 7,
+          "layout": "north_stars",
+          "kicker": "Platform North Star Blueprint",
+          "title": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
+          "subtitle": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
+          "bullets": [
+            "Studio routes: /labs, /atlas",
+            "signal-desk-ui modules: @mehtama1234/signal-desk-ui/vision (ControlGraphStage, ReflexTelemetryHUD, SensorSpectrumViewer, SplatViewport), @mehtama1234/signal-desk-ui/three (3D point-anchor & splat viewports)",
+            "Anti-pattern avoided: Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation."
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "world-models-and-embodied-physical-control"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Connect the research findings directly to the production platform architecture and Signal-Desk UI boards."
+        },
+        {
+          "number": 8,
+          "layout": "before_after",
+          "kicker": "Analogy & Honest Boundary",
+          "title": "Everyday Mental Model — And Where It Stops",
+          "subtitle": "Every analogy illuminates a mechanism and hides a limit.",
+          "bullets": [
+            "Familiar situation: Inserting a house key into a lock by feeling gentle resistance with your wrist instead of ramming it straight with a locked arm.",
+            "What the analogy does NOT preserve: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.",
+            "Linked Collision Bets: 4 measured bets"
+          ],
+          "visual": {
+            "kind": "before_after",
+            "key": "world-models-and-embodied-physical-control"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Explicitly call out what the analogy does not preserve—this prevents audience over-generalization."
+        },
+        {
+          "number": 9,
+          "layout": "does_not_show",
+          "kicker": "Disproof Test & Kill Gates",
+          "title": "What Would Prove This Wrong (And What We Do Not Claim)",
+          "subtitle": "If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.",
+          "bullets": [
+            "Kill gate: K",
+            "Kill gate: i",
+            "Kill gate: l",
+            "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
+          ],
+          "visual": {
+            "kind": "does_not_show",
+            "key": "world-models-and-embodied-physical-control"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "State the exact falsification criterion clearly."
+        },
+        {
+          "number": 10,
+          "layout": "qa",
+          "kicker": "Read the Whitepaper & Run the Lab",
+          "title": "Next Steps & Q&A (WP-03)",
+          "subtitle": "Full whitepaper: whitepapers/wp-03-world-models-and-embodied-physical-control.md",
+          "bullets": [
+            "Read WP-03: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
+            "Inspect all 25 trend packets and 3 pinned papers",
+            "Run Zero-GPU lab `lab04_compliant_flow_mpc` locally in Python",
+            "Complete Human Meaning Review in the Workbench before publishing claims"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "feedback_or_delay"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Invite audience questions focused on real production bottlenecks matching this wall."
+        }
+      ],
+      "sources": [
+        {
+          "path": "mml/world-models-and-embodied-physical-control.json",
+          "sha256": "e995288c6cf03669f0bd473b89d95ebb9ff6914ceda3512de801118505c4be38",
+          "inspection_scope": "complete_source_read"
+        },
+        {
+          "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
+          "sha256": "19360e50a5c3691ed8d2f0145f3a4fa329e30772afe428ec61177e3da53605e4",
+          "inspection_scope": "complete_source_read"
+        }
+      ]
+    },
+    {
+      "id": "deck:deck-05-autonomous-science-os-geometry-physics",
+      "code": "DECK-05",
+      "slug": "deck-05-autonomous-science-os-geometry-physics",
+      "north_star_id": "autonomous-science-os",
+      "pillar_slug": "geometry-invariants-and-scientific-discovery",
+      "title": "Autonomous Science OS: Symmetry, Conservation & Disproof-Driven Discovery",
+      "subtitle": "Beating Sparse Sample Support with Geometric Invariants & Closed-Loop Labs",
+      "audience": "Computational Science, Bio, Materials & Physics Teams",
+      "duration_min": 25,
+      "slide_count": 10,
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "claims_allowed": false,
+      "slides": [
+        {
+          "number": 1,
+          "layout": "title",
+          "kicker": "Conference Track Talk · 25 Minutes · DECK-05",
+          "title": "Autonomous Science OS: Symmetry, Conservation & Disproof-Driven Discovery",
+          "subtitle": "Beating Sparse Sample Support with Geometric Invariants & Closed-Loop Labs",
+          "bullets": [
+            "Binding Fundamental Limit: Sample Support",
+            "Covers 3 SOTA themes & 10 evidence-pinned trends",
+            "Backed by Zero-GPU lab `lab06_equivariant_wetlab_funnel` & 2 pinned papers",
+            "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "geometry-invariants-and-scientific-discovery"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Introduce Autonomous Science OS: Symmetry, Conservation & Disproof-Driven Discovery for Computational Science, Bio, Materials & Physics Teams. State the plain question immediately."
+        },
+        {
+          "number": 2,
+          "layout": "problem",
+          "kicker": "Plain-Language Puzzle",
+          "title": "Why This Is a Real Problem Today",
+          "subtitle": "Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?",
+          "bullets": [
+            "Standard neural networks treat rotated molecules, shifted weather grids, or new chemical regimes as brand-new puzzles and violate basic conservation laws when extrapolating. Lab experiments are too expensive to collect millions of examples for every angle and temperature.",
+            "Outside the narrow pocket of molecules or PDE states seen during training, unconstrained networks drift into physically impossible predictions—creating energy out of nowhere or breaking symmetry.",
+            "Everyday words: shape, turn, law, failed, furnace"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "sample_support"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+        },
+        {
+          "number": 3,
+          "layout": "five_whys",
+          "kicker": "First-Principles Root Cause",
+          "title": "Deep 5-Whys: Tracing the Failure to the Wall",
+          "subtitle": "Five causal steps with zero circular words.",
+          "bullets": [
+            "Why 1: Why do black-box predictors fail on new molecules or unseen physical regimes? -> They memorize surface coordinates instead of the underlying physical rules that stay true under rotation or shift.",
+            "Why 2: Why can we not simply collect enough lab data to cover every possible case? -> Physical and biological search spaces grow exponentially while real experiments take time and money.",
+            "Why 3: Why do unconstrained physics surrogates blow up over long rollouts? -> Small violations of energy or mass conservation accumulate every time step until the simulation explodes.",
+            "Why 4: Why does encoding symmetry directly into the model save orders of magnitude in data? -> One real measurement automatically teaches the model every rotated or shifted version of the same object."
+          ],
+          "visual": {
+            "kind": "five_whys",
+            "key": "geometry-invariants-and-scientific-discovery"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Land on Why 5: The Sample Support Wall: sparse real-world measurements cannot cover vast scientific spaces unless built-in symmetries and disproof labs constrain the search."
+        },
+        {
+          "number": 4,
+          "layout": "iso25d",
+          "kicker": "2.5D System Architecture",
+          "title": "Why the Modern SOTA Mechanism Works",
+          "subtitle": "Building known symmetries, conservation rules, and manifold geometry directly into the model's layers shrinks the search space to physically valid answers. Pairing proposals with automated wet-lab or simulator disproof tests keeps discovery grounded in reality.",
+          "bullets": [
+            "What changed: Scientific AI pipelines build rotational equivariance, topological invariants, and negative wet-lab outcomes directly into model structure and active-learning filters.",
+            "Causal mechanism: Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.",
+            "Physical picture: If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds."
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "geometry-invariants-and-scientific-discovery"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+        },
+        {
+          "number": 5,
+          "layout": "three_lens",
+          "kicker": "3-Lens SOTA Triangulation",
+          "title": "Academia vs. Industrial Lab vs. Industry Reality",
+          "subtitle": "Key signals across 10 pinned trends in this pillar.",
+          "bullets": [
+            "Long-Context Attention & Hardware Memory-Movement Walls: Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codeba",
+            "Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations ofte",
+            "Operator Lifting & State-Space Linearization of Nonlinear Systems: The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of obs",
+            "Sparse Symbolic & Equation Discovery from Noisy Measurements: Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical di"
+          ],
+          "visual": {
+            "kind": "three_lens",
+            "key": "geometry-invariants-and-scientific-discovery"
+          },
+          "timing_min": 3.0,
+          "speaker_notes": "Contrast what theorems prove with what labs ship and where production teams currently hit walls."
+        },
+        {
+          "number": 6,
+          "layout": "chart",
+          "kicker": "Deterministic Zero-GPU Proof",
+          "title": "Measured Verification: lab06_equivariant_wetlab_funnel",
+          "subtitle": "Logging failed physical synthesis trials alongside symmetry priors lifts realized physical hits per 100 furnace runs by >2x.",
+          "bullets": [
+            "stability only hits per 100: 15.2",
+            "pass fail active hits per 100: 33.4",
+            "physical hit lift: 2.2"
+          ],
+          "visual": {
+            "kind": "lab_chart",
+            "key": "labs"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`."
+        },
+        {
+          "number": 7,
+          "layout": "north_stars",
+          "kicker": "Platform North Star Blueprint",
+          "title": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
+          "subtitle": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.",
+          "bullets": [
+            "Studio routes: /labs, /evidence",
+            "signal-desk-ui modules: @mehtama1234/signal-desk-ui/boards (Concept, DeckMap, Flagship, Proof, Why), @mehtama1234/signal-desk-ui/charts (Active-learning funnel & hit-lift charts)",
+            "Anti-pattern avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes."
+          ],
+          "visual": {
+            "kind": "iso25d_pillar",
+            "key": "geometry-invariants-and-scientific-discovery"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "Connect the research findings directly to the production platform architecture and Signal-Desk UI boards."
+        },
+        {
+          "number": 8,
+          "layout": "before_after",
+          "kicker": "Analogy & Honest Boundary",
+          "title": "Everyday Mental Model — And Where It Stops",
+          "subtitle": "Every analogy illuminates a mechanism and hides a limit.",
+          "bullets": [
+            "Familiar situation: A mapmaker who knows distances stay the same when you rotate a map, so one compass measurement works in every direction.",
+            "What the analogy does NOT preserve: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.",
+            "Linked Collision Bets: 4 measured bets"
+          ],
+          "visual": {
+            "kind": "before_after",
+            "key": "geometry-invariants-and-scientific-discovery"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Explicitly call out what the analogy does not preserve—this prevents audience over-generalization."
+        },
+        {
+          "number": 9,
+          "layout": "does_not_show",
+          "kicker": "Disproof Test & Kill Gates",
+          "title": "What Would Prove This Wrong (And What We Do Not Claim)",
+          "subtitle": "If unconstrained black-box models trained only on positive hits match equivariant, failure-aware filters in rotated rollouts and physical furnace hit rate at small sample sizes, this limit does not bind.",
+          "bullets": [
+            "Kill gate: K",
+            "Kill gate: i",
+            "Kill gate: l",
+            "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
+          ],
+          "visual": {
+            "kind": "does_not_show",
+            "key": "geometry-invariants-and-scientific-discovery"
+          },
+          "timing_min": 2.5,
+          "speaker_notes": "State the exact falsification criterion clearly."
+        },
+        {
+          "number": 10,
+          "layout": "qa",
+          "kicker": "Read the Whitepaper & Run the Lab",
+          "title": "Next Steps & Q&A (WP-06)",
+          "subtitle": "Full whitepaper: whitepapers/wp-06-geometry-invariants-and-scientific-discovery.md",
+          "bullets": [
+            "Read WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data",
+            "Inspect all 10 trend packets and 2 pinned papers",
+            "Run Zero-GPU lab `lab06_equivariant_wetlab_funnel` locally in Python",
+            "Complete Human Meaning Review in the Workbench before publishing claims"
+          ],
+          "visual": {
+            "kind": "iso25d_limit",
+            "key": "sample_support"
+          },
+          "timing_min": 2.0,
+          "speaker_notes": "Invite audience questions focused on real production bottlenecks matching this wall."
+        }
+      ],
+      "sources": [
+        {
+          "path": "mml/geometry-invariants-and-scientific-discovery.json",
+          "sha256": "362b75bed3871c64031cccb2905eb2c5e42f04b2246069e427dcbeb7794223c3",
+          "inspection_scope": "complete_source_read"
+        },
+        {
+          "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
+          "sha256": "05e1c3685eb2ae60512f820a5dea76b42e93f0025b538f31571f608611cdc320",
+          "inspection_scope": "complete_source_read"
+        }
+      ]
+    }
+  ]
+}

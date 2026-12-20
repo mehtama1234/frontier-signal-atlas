@@ -1,0 +1,250 @@
+{
+  "id": "whitepaper:wp-00-the-six-walls-of-modern-ai",
+  "code": "WP-00",
+  "slug": "wp-00-the-six-walls-of-modern-ai",
+  "pillar_slug": "master-six-walls",
+  "title": "The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide",
+  "subtitle": "End-to-End Synthesis of 20 SOTA Themes, 94 Pinned Trends, 16 Papers, 8 Pillar Labs, 0 Bet Benchmarks & 31 Courses",
+  "north_star_id": "atlas-os",
+  "north_star_name": "All 5 Platform OS North Stars",
+  "fundamental_limit": "information",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "everyday_words": [
+    "wall",
+    "check",
+    "wire",
+    "delay",
+    "fence",
+    "shortcut"
+  ],
+  "question_and_purpose": "Why do AI systems look effortless in short demos yet stall, hallucinate, overspend, or crash in real work? This master whitepaper maps the entire frontier onto six plain physical and human walls.",
+  "plain_language_brief": "Every hard problem across modern AI bottoms out in one of six walls: lost signal across a wire, waiting to move bytes, late feedback delay, empty data outside past examples, hard safety fences, or a cheap shortcut score that splits from the real goal. Once you name which wall blocks a system, you stop throwing random size at the wrong bottleneck and pick the exact check or design that moves the wall.",
+  "why_it_is_a_problem": "Teams burn millions scaling model size or prompt tricks against problems that are actually capped by memory wires, delayed feedback, missing checks, or proxy shortcuts.",
+  "why_it_is_challenging": "Academic theorems, lab benchmarks, and production failures speak different languages. Without a shared map from everyday mechanism down to the binding wall, hype hides where systems truly break.",
+  "why_sota_works": "Triangulating each trend across three lenses—Academia (what is provable), Industrial Lab (what scales), and Industry (where live systems break)—exposes the real mechanism and its exact disproof test.",
+  "five_whys": [
+    {
+      "step": 1,
+      "question": "Why do strong benchmark models still fail unexpectedly in live operations?",
+      "answer": "Benchmarks test narrow static snapshots while live work hits memory delays, distribution shifts, and tool boundaries."
+    },
+    {
+      "step": 2,
+      "question": "Why does simply training a larger model fail to erase every failure mode?",
+      "answer": "Size helps pattern recall, but cannot recover erased input bits, shrink off-chip memory wires, or fix a broken reward proxy."
+    },
+    {
+      "step": 3,
+      "question": "Why do teams keep picking the wrong fix for stalled AI projects?",
+      "answer": "Surface symptoms look alike—slow output or wrong answers—even when the root wall is completely different."
+    },
+    {
+      "step": 4,
+      "question": "Why do six walls cover almost the entire frontier from chips to robotics to science?",
+      "answer": "Every computing and control system is physically bound by bits, byte movement, time lag, observed samples, hard boundaries, and incentives."
+    },
+    {
+      "step": 5,
+      "question": "What fundamental discipline turns this map into reliable engineering?",
+      "answer": "Pinning every claim to primary evidence, pairing every explanation with a disproof test, and gating deployment on human Meaning Review."
+    }
+  ],
+  "why_ladder": {
+    "what_changed": "Mapped all 20 SOTA themes, 94 trends, 16 papers, 20 bet benchmarks, 8 pillar labs, and 31 course repos onto 6 fundamental limits and 5 Platform OS North Stars.",
+    "why_it_helps": "Separating the six binding walls lets builders match each failure mode to a targeted structural fix—verifiers for proxy gaps, quantization/batching for byte movement, safety fences for hard boundaries—instead of blind scaling.",
+    "why_that_matters": "Eliminates wasted compute and silent production incidents by exposing the exact information, movement, delay, support, boundary, or incentive constraint up front.",
+    "fundamental_limit": "information",
+    "simple_picture": "Six distinct walls surround a workshop: adding a bigger engine never widens a narrow door, removes a delay in the steering wheel, or fixes a crooked ruler.",
+    "disproof_test": "If an unconstrained scaling recipe eliminates proxy gaming, memory-bandwidth decode ceilings, and delayed-control overshoot without verifiers, compression, or safety bounds, this six-wall map is falsified."
+  },
+  "familiar_situation": "Diagnosing why a delivery service is late: you must check whether the road is narrow (movement), the map is missing (information), the radio is lagging (delay), or drivers are paid per stop instead of safe arrival (proxy gap).",
+  "what_analogy_does_not_preserve": "Real AI systems often hit two walls at once—for example, a robot hits both feedback delay and hard torque boundaries simultaneously.",
+  "limit_counts": {
+    "incentive_or_proxy_gap": 15,
+    "sample_support": 9,
+    "boundary_constraint": 17,
+    "feedback_or_delay": 17,
+    "information": 18,
+    "waiting_or_movement": 18
+  },
+  "stats": {
+    "themes": 20,
+    "trends": 94,
+    "papers": 16,
+    "pillar_labs_passed": 8,
+    "pillar_labs_total": 8,
+    "bet_benchmarks": 0,
+    "bet_verdicts": {},
+    "north_stars": 5,
+    "course_repos": 31,
+    "course_packets": 709
+  },
+  "pillar_summaries": [
+    {
+      "code": "WP-01",
+      "slug": "wp-01-verifiable-reasoning-and-data-flywheels",
+      "title": "Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "trend_count": 8,
+      "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
+      "lab_takeaway": "At N=64 guesses, a noisy proxy judge caps true quality far below a hard binary verifier because search exploits grader noise."
+    },
+    {
+      "code": "WP-02",
+      "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
+      "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
+      "fundamental_limit": "waiting_or_movement",
+      "trend_count": 16,
+      "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+      "lab_takeaway": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation."
+    },
+    {
+      "code": "WP-03",
+      "slug": "wp-03-world-models-and-embodied-physical-control",
+      "title": "Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
+      "fundamental_limit": "feedback_or_delay",
+      "trend_count": 25,
+      "north_star_name": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
+      "lab_takeaway": "Compliant impedance eliminates millimeter-jitter contact jams while uncertainty-gated short horizons prevent compounding world-model drift crashes."
+    },
+    {
+      "code": "WP-04",
+      "slug": "wp-04-ai-native-software-factories-and-vericoding",
+      "title": "Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
+      "fundamental_limit": "boundary_constraint",
+      "trend_count": 10,
+      "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
+      "lab_takeaway": "Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions."
+    },
+    {
+      "code": "WP-05",
+      "slug": "wp-05-alignment-interpretability-and-tool-safety",
+      "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
+      "fundamental_limit": "boundary_constraint",
+      "trend_count": 11,
+      "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
+      "lab_takeaway": "Deterministic least-privilege tool locks enforce 0% unauthorized execution regardless of prompt attacks, while activation monitors serve as secondary alerts."
+    },
+    {
+      "code": "WP-06",
+      "slug": "wp-06-geometry-invariants-and-scientific-discovery",
+      "title": "Why Baking Physical Laws Into Models Beats Blindly Scraping More Data",
+      "fundamental_limit": "sample_support",
+      "trend_count": 10,
+      "north_star_name": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
+      "lab_takeaway": "Logging failed physical synthesis trials alongside symmetry priors lifts realized physical hits per 100 furnace runs by >2x."
+    },
+    {
+      "code": "WP-07",
+      "slug": "wp-07-strategic-agents-markets-and-collective-cascades",
+      "title": "Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "trend_count": 6,
+      "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
+      "lab_takeaway": "As cross-agent imitation coupling approaches the critical threshold, lag-1 autocorrelation climbs steeply, providing an early warning before macroscopic lock-in."
+    },
+    {
+      "code": "WP-08",
+      "slug": "wp-08-information-convexity-causality-and-quorum-ops",
+      "title": "Why Pooling Noisy Slices and Locking Shared State Stop False Alarms",
+      "fundamental_limit": "information",
+      "trend_count": 8,
+      "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
+      "lab_takeaway": "Hierarchical partial pooling suppresses small-slice false rollbacks while idempotent quorum receipts eliminate duplicate side effects under packet drops."
+    }
+  ],
+  "north_stars": [
+    {
+      "id": "atlas-os",
+      "name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
+      "binding_limits": [
+        "information",
+        "incentive_or_proxy_gap"
+      ],
+      "thesis": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.",
+      "studio_routes": [
+        "/atlas",
+        "/evidence",
+        "/blind",
+        "/overview"
+      ]
+    },
+    {
+      "id": "fabric-os",
+      "name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+      "binding_limits": [
+        "waiting_or_movement",
+        "information"
+      ],
+      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
+      "studio_routes": [
+        "/fabric",
+        "/labs",
+        "/operations"
+      ]
+    },
+    {
+      "id": "agent-os",
+      "name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
+      "binding_limits": [
+        "boundary_constraint",
+        "incentive_or_proxy_gap"
+      ],
+      "thesis": "Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles—turning review from manual diff reading into verified invariant discharge.",
+      "studio_routes": [
+        "/agents",
+        "/operations",
+        "/"
+      ]
+    },
+    {
+      "id": "world-action-os",
+      "name": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
+      "binding_limits": [
+        "feedback_or_delay",
+        "boundary_constraint"
+      ],
+      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
+      "studio_routes": [
+        "/labs",
+        "/atlas"
+      ]
+    },
+    {
+      "id": "autonomous-science-os",
+      "name": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
+      "binding_limits": [
+        "sample_support",
+        "information"
+      ],
+      "thesis": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.",
+      "studio_routes": [
+        "/labs",
+        "/evidence"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/taxonomy.json",
+      "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "data/vision-map.json",
+      "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "data/bet-results.json",
+      "sha256": "6b68c82efaac68efba547d59c0be43b752c60f30e800256b8db256ea2f55ffa7",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "data/exports/lab-verification-results.json",
+      "sha256": "052e9a1a42451081fb646824a5363a831e1b851285de84ba2fe51f5c3218ae92",
+      "inspection_scope": "complete_source_read"
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WP-02 · Why Moving Data Costs More Time Than Doing the Math on Modern Chips · Frontier Signal Desk v2</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../signal-desk-theme.css" />
+  <script defer src="../cmd-palette.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Desk v2</a>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Search</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">WP-02 · First-Principles Whitepaper · Waiting Or Movement</p>
+<h1>Why Moving Data Costs More Time Than Doing the Math on Modern Chips</h1>
+<p class="lede">First-Principles SOTA Whitepaper · 2 Themes · 16 Pinned Trends</p>
+<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
+  <button class="btn primary" onclick="window.print()">Print / Save PDF</button>
+  <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
+  <a class="pill" href="../decks.html">Conference Decks &rarr;</a>
+</div></div></section>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>review_status: draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Platform North Star: <strong>FabricOS — Roofline-Native Serving, KV Fabric &amp; Quorum State</strong></div>
+<h2>1. Plain-Language Executive Brief (Everyday Words First)</h2>
+<div class="panel">
+  <p style="margin-top:0;"><strong>Everyday words:</strong> <span class="chip">kitchen</span> <span class="chip">shelf</span> <span class="chip">trip</span> <span class="chip">batch</span> <span class="chip">wait</span> </p>
+  <p><strong>Core Question:</strong> Why do fast computer chips spend most of their time waiting when writing one word at a time?</p>
+  <p style="margin-bottom:0;">Doing math inside a chip is fast, while hauling stored numbers off a distant shelf is slow. When a chip writes one word at a time, it spends almost every beat waiting on the shelf trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.</p>
+</div>
+
+<h2>2. Custom 2.5D Isometric Plates &amp; Visual Mechanics</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
+  <div><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#131824 0%,#1b2334 55%,#121722 100%);border:1px solid rgba(148,163,184,0.22);">
+  <defs>
+    <radialGradient id="isoGlow-84359" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-84359)" />
+  <rect x="14" y="12" width="128" height="22" rx="11" fill="rgba(255,255,255,0.06)" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="0.9" />
+  <text x="78" y="26.5" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#2dd4bf" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
+  <text x="154" y="26" font-size="12.5" font-weight="700" fill="#f8fafc" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
+  <text x="544" y="25" text-anchor="end" font-size="9.5" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,monospace">2.5D ISOMETRIC PLATE</text>
+  <polygon points="264.8,142.0 401.2,220.8 295.2,282.0 158.8,203.2" fill="rgba(255,255,255,0.03)" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+  <line x1="280.0" y1="150.8" x2="173.9" y2="212.0" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="295.2" y1="159.5" x2="189.1" y2="220.8" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="310.3" y1="168.2" x2="204.2" y2="229.5" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="325.5" y1="177.0" x2="219.4" y2="238.2" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="340.6" y1="185.8" x2="234.5" y2="247.0" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="355.8" y1="194.5" x2="249.7" y2="255.8" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="370.9" y1="203.2" x2="264.8" y2="264.5" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="386.1" y1="212.0" x2="280.0" y2="273.2" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="249.7" y1="150.8" x2="386.1" y2="229.5" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="234.5" y1="159.5" x2="370.9" y2="238.2" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="219.4" y1="168.2" x2="355.8" y2="247.0" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="204.2" y1="177.0" x2="340.6" y2="255.8" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="189.1" y1="185.8" x2="325.5" y2="264.5" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="173.9" y1="194.5" x2="310.3" y2="273.2" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <polygon points="246.7,169.1 272.4,184.0 230.0,208.5 204.2,193.6" fill="rgba(15,23,42,0.28)" />
+  <polygon points="204.2,189.2 230.0,204.1 230.0,165.6 204.2,150.8" fill="#0284c7" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="272.4,179.6 230.0,204.1 230.0,165.6 272.4,141.1" fill="#075985" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="246.7,126.2 272.4,141.1 230.0,165.6 204.2,150.8" fill="#38bdf8" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="219.4,149.0 233.0,156.9 233.0,148.1 219.4,140.2" fill="#38bdf8" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="260.3,141.1 233.0,156.9 233.0,148.1 260.3,132.4" fill="#0284c7" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="246.7,124.5 260.3,132.4 233.0,148.1 219.4,140.2" fill="#bae6fd" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="296.7,191.0 324.0,206.8 269.4,238.2 242.1,222.5" fill="rgba(15,23,42,0.28)" />
+  <polygon points="242.1,218.1 269.4,233.9 269.4,174.4 242.1,158.6" fill="#0d9488" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="324.0,202.4 269.4,233.9 269.4,174.4 324.0,142.9" fill="#115e59" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="296.7,127.1 324.0,142.9 269.4,174.4 242.1,158.6" fill="#2dd4bf" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="255.8,157.8 270.9,166.5 270.9,156.9 255.8,148.1" fill="#2dd4bf" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="310.3,143.8 270.9,166.5 270.9,156.9 310.3,134.1" fill="#0d9488" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="295.2,125.4 310.3,134.1 270.9,156.9 255.8,148.1" fill="#5eead4" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="331.5,221.6 357.3,236.5 317.9,259.2 292.1,244.4" fill="rgba(15,23,42,0.28)" />
+  <polygon points="292.1,240.0 317.9,254.9 317.9,209.4 292.1,194.5" fill="#059669" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="357.3,232.1 317.9,254.9 317.9,209.4 357.3,186.6" fill="#065f46" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="331.5,171.8 357.3,186.6 317.9,209.4 292.1,194.5" fill="#34d399" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <line x1="251.2" y1="162.1" x2="269.4" y2="163.9" stroke="#7dd3fc" stroke-width="2.8" stroke-linecap="round" /><circle cx="269.4" cy="163.9" r="3.4" fill="#7dd3fc" />
+  <line x1="296.7" y1="179.6" x2="313.3" y2="194.5" stroke="#6ee7b7" stroke-width="2.8" stroke-linecap="round" /><circle cx="313.3" cy="194.5" r="3.4" fill="#6ee7b7" />
+  <line x1="302.7" y1="232.1" x2="216.3" y2="182.2" stroke="#5eead4" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="216.3" cy="182.2" r="3.4" fill="#5eead4" />
+  <text x="138" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Prefill Compute Deck</text><text x="138" y="105" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Parallel prompt pass</text>
+  <text x="284" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#5eead4" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">INT4 / KV Highway</text><text x="284" y="81" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4x fewer bytes moved</text>
+  <text x="430" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Batched Decode Cores</text><text x="430" y="109" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">High-reuse token stream</text>
+  <line x1="16" y1="280" x2="544" y2="280" stroke="rgba(148,163,184,0.16)" stroke-width="0.8" />
+  <text x="18" y="297" font-size="10" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">2.5D architecture: Quantized weights &amp; paged KV shrink bytes moved per output token.</text>
+</svg></div>
+  <div><svg viewBox="0 0 560 310" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#131824 0%,#1b2334 55%,#121722 100%);border:1px solid rgba(148,163,184,0.22);">
+  <defs>
+    <radialGradient id="isoGlow-71469" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-71469)" />
+  <rect x="14" y="12" width="128" height="22" rx="11" fill="rgba(255,255,255,0.06)" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="0.9" />
+  <text x="78" y="26.5" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="#2dd4bf" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
+  <text x="154" y="26" font-size="12.5" font-weight="700" fill="#f8fafc" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
+  <text x="544" y="25" text-anchor="end" font-size="9.5" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,monospace">2.5D ISOMETRIC PLATE</text>
+  <polygon points="264.8,142.0 401.2,220.8 295.2,282.0 158.8,203.2" fill="rgba(255,255,255,0.03)" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+  <line x1="280.0" y1="150.8" x2="173.9" y2="212.0" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="295.2" y1="159.5" x2="189.1" y2="220.8" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="310.3" y1="168.2" x2="204.2" y2="229.5" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="325.5" y1="177.0" x2="219.4" y2="238.2" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="340.6" y1="185.8" x2="234.5" y2="247.0" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="355.8" y1="194.5" x2="249.7" y2="255.8" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="370.9" y1="203.2" x2="264.8" y2="264.5" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="386.1" y1="212.0" x2="280.0" y2="273.2" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="249.7" y1="150.8" x2="386.1" y2="229.5" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="234.5" y1="159.5" x2="370.9" y2="238.2" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="219.4" y1="168.2" x2="355.8" y2="247.0" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="204.2" y1="177.0" x2="340.6" y2="255.8" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="189.1" y1="185.8" x2="325.5" y2="264.5" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <line x1="173.9" y1="194.5" x2="310.3" y2="273.2" stroke="rgba(148,163,184,0.10)" stroke-width="0.7" />
+  <polygon points="249.7,167.4 278.5,184.0 230.0,212.0 201.2,195.4" fill="rgba(15,23,42,0.28)" />
+  <polygon points="201.2,191.0 230.0,207.6 230.0,137.6 201.2,121.0" fill="#0d9488" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="278.5,179.6 230.0,207.6 230.0,137.6 278.5,109.6" fill="#115e59" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="249.7,93.0 278.5,109.6 230.0,137.6 201.2,121.0" fill="#2dd4bf" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="210.3,121.0 230.0,132.4 230.0,123.6 210.3,112.2" fill="#2dd4bf" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="269.4,109.6 230.0,132.4 230.0,123.6 269.4,100.9" fill="#0d9488" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="249.7,89.5 269.4,100.9 230.0,123.6 210.3,112.2" fill="#5eead4" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="264.8,198.9 310.3,225.1 296.7,233.0 251.2,206.8" fill="rgba(15,23,42,0.28)" />
+  <polygon points="251.2,188.4 296.7,214.6 296.7,208.5 251.2,182.2" fill="#d97706" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="310.3,206.8 296.7,214.6 296.7,208.5 310.3,200.6" fill="#92400e" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="264.8,174.4 310.3,200.6 296.7,208.5 251.2,182.2" fill="#f59e0b" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <line x1="252.7" y1="171.8" x2="305.8" y2="202.4" stroke="#fde68a" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="305.8" cy="202.4" r="3.4" fill="#fde68a" />
+  <polygon points="333.0,215.5 349.7,225.1 333.0,234.8 316.4,225.1" fill="rgba(15,23,42,0.28)" />
+  <polygon points="316.4,220.8 333.0,230.4 333.0,207.6 316.4,198.0" fill="#0284c7" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="349.7,220.8 333.0,230.4 333.0,207.6 349.7,198.0" fill="#075985" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="333.0,188.4 349.7,198.0 333.0,207.6 316.4,198.0" fill="#38bdf8" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="310.3,228.6 327.0,238.2 310.3,247.9 293.6,238.2" fill="rgba(15,23,42,0.28)" />
+  <polygon points="293.6,233.9 310.3,243.5 310.3,220.8 293.6,211.1" fill="#0284c7" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="327.0,233.9 310.3,243.5 310.3,220.8 327.0,211.1" fill="#075985" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="310.3,201.5 327.0,211.1 310.3,220.8 293.6,211.1" fill="#38bdf8" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="287.6,241.8 304.2,251.4 287.6,261.0 270.9,251.4" fill="rgba(15,23,42,0.28)" />
+  <polygon points="270.9,247.0 287.6,256.6 287.6,233.9 270.9,224.2" fill="#0284c7" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="304.2,247.0 287.6,256.6 287.6,233.9 304.2,224.2" fill="#075985" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <polygon points="287.6,214.6 304.2,224.2 287.6,233.9 270.9,224.2" fill="#38bdf8" stroke="rgba(15,23,42,0.55)" stroke-width="0.9" />
+  <text x="142" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#5eead4" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="142" y="97" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
+  <text x="284" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#fde68a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="147" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
+  <text x="426" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="426" y="121" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
+  <line x1="16" y1="280" x2="544" y2="280" stroke="rgba(148,163,184,0.16)" stroke-width="0.8" />
+  <text x="18" y="297" font-size="10" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Moving weights and cache across memory lanes costs far more time and energy than doing arithmetic.</text>
+</svg></div>
+</div>
+
+<h2>3. First-Principles Diagnosis: Problem, Challenge &amp; Mechanism</h2>
+<div class="grid">
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Modern chips can finish billions of math steps in a blink, yet live text generation still feels slow and costly per user. Most of the chip&#x27;s math units sit idle during single-user token generation.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Challenging</div><p>Each new output word forces the chip to haul gigabytes of model weights and past conversation memory across narrow wires from off-chip RAM. Buying faster math circuits does not speed up a system that spends its time waiting for bytes to arrive.</p></div>
+  <div class="card"><div class="eyebrow">Why SOTA Works</div><p>Shrinking weights to fewer bits, paging conversation memory tightly, splitting prompt reading from word generation, and batching many users together cuts bytes moved per word. Once fewer bytes cross the wire per math step, the chip&#x27;s math units stay busy.</p></div>
+</div>
+
+<h2>4. Deep 5-Whys Chain (Down to the Binding Wall)</h2>
+<div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Rung 1 of 5</div>
+  <strong>Why 1: Why does generating one word at a time leave expensive chips mostly idle?</strong>
+  <p style="margin:0.35rem 0 0;">The chip reads the entire model from slow memory just to compute a tiny vector for one word.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Rung 2 of 5</div>
+  <strong>Why 2: Why is reading memory slower than doing the math on the chip?</strong>
+  <p style="margin:0.35rem 0 0;">Moving electrical charges across chip pins and memory stacks takes far more time and energy than multiplying numbers already in local registers.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Rung 3 of 5</div>
+  <strong>Why 3: Why do long conversations make this slowdown much worse?</strong>
+  <p style="margin:0.35rem 0 0;">Every earlier word leaves behind a stored key-value record that must also be fetched on every new step.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Rung 4 of 5</div>
+  <strong>Why 4: Why does mixing prompt reading and word generation on one machine cause latency spikes?</strong>
+  <p style="margin:0.35rem 0 0;">Long prompt reads hog compute while word-by-word users wait in line for memory lanes.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Rung 5 of 5</div>
+  <strong>Why 5: What fundamental wall sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">The Waiting and Movement Wall: physical memory bandwidth and data movement—not raw arithmetic speed—cap live serving until bytes per token shrink.</p>
+</div>
+
+<div class="grid" style="margin-top:1.2rem;">
+  <div class="card">
+    <div class="eyebrow">Analogy &amp; Honest Boundary</div>
+    <p><strong>Familiar Picture:</strong> Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.</p>
+    <p><strong>What the Analogy Does NOT Preserve:</strong> Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.</p>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Falsification &amp; Disproof Test</div>
+    <p><strong>Simple Physical Picture:</strong> A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.</p>
+    <p><strong>Disproof Test:</strong> If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.</p>
+  </div>
+</div>
+
+<h2>5. Deterministic Zero-GPU Verification Evidence</h2>
+<div class="panel">
+  <p><strong>Lab:</strong> <code>lab02_memory_bandwidth_roofline</code> · <strong>Takeaway:</strong> Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.</p>
+  <div class="table-wrap"><table><thead><tr><th>Measured Metric</th><th>Verified Value</th></tr></thead><tbody><tr><td><code>batch1_fp16_ms</code></td><td><strong>41.79</strong></td></tr><tr><td><code>batch1_int4_ms</code></td><td><strong>10.45</strong></td></tr><tr><td><code>batch32_fp16_ms</code></td><td><strong>41.79</strong></td></tr><tr><td><code>int4_decode_speedup</code></td><td><strong>4.0</strong></td></tr><tr><td><code>batch32_throughput_gain</code></td><td><strong>32.0</strong></td></tr></tbody></table></div>
+</div>
+<h2>6. 3-Lens SOTA Matrix (16 Evidence-Pinned Trends)</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Trend &amp; Limit</th><th>Academia</th><th>Industrial Lab</th><th>Industry Reality</th><th>Gap Diagnosis</th></tr></thead>
+  <tbody><tr>
+  <td><strong><a href="../trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant)</a></strong><br/><span class="chip limit">information</span> <span class="chip maturity">deploying</span></td>
+  <td>Quantization theory and MIT 6.5940 analyses show that large language and diffusion models concentrate 50x to 100x magnitude outliers in a tiny fixed subset of activation channels, causing uniform low-bit scales to waste nearly all integer levels.</td>
+  <td>Research labs migrate scale difficulty across mathematically equivalent transforms (SmoothQuant), protect the 1% activation-salient weight channels (AWQ), and absorb extreme diffusion spikes into a 16-bit low-rank branch (SVDQuant W4A4).</td>
+  <td>Production serving stacks ship W4A16, W4A8KV4 (QServe), and FP8/INT4 kernels on cloud GPUs and laptops, cutting memory-bandwidth demand by 2x to 4x during autoregressive decoding.</td>
+  <td>Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed.</td>
+</tr><tr>
+  <td><strong><a href="../trends/paged-kv-and-sparse-long-context-serving.html">Paged KV-Cache, Attention Sinks &amp; Unified Long-Context Serving</a></strong><br/><span class="chip limit">waiting_or_movement</span> <span class="chip maturity">inflecting</span></td>
+  <td>Long-context systems studies in MIT 6.5940 show that softmax attention dumps unused probability mass onto opening sink tokens (StreamingLLM) and separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).</td>
+  <td>Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both prefill and decode memory traffic across 100k+ token windows.</td>
+  <td>Production LLM engines rely on paged KV blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level KV eviction is beginning to enter long-context agent serving.</td>
+  <td>Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</td>
+</tr><tr>
+  <td><strong><a href="../trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen</a></strong><br/><span class="chip limit">boundary_constraint</span> <span class="chip maturity">deploying</span></td>
+  <td>TinyML co-design in MIT 6.5940 proves that peak early-layer activation SRAM—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.</td>
+  <td>Edge labs combine two-stage memory-aware search (TinyNAS), patch-based spatial scheduling (MCUNetV2), and ahead-of-time model-specific codegen (TinyEngine) with joint neural-accelerator search (NAAS).</td>
+  <td>Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and quantized subnetworks to hit millisecond budgets under tight watt and kilobyte caps.</td>
+  <td>Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.</td>
+</tr><tr>
+  <td><strong><a href="../trends/kernel-compilers-and-io-aware-execution.html">Kernel Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</a></strong><br/><span class="chip limit">waiting_or_movement</span> <span class="chip maturity">deploying</span></td>
+  <td>Roofline analysis and IO-aware algorithms (FlashAttention, MIT 6.5940 Lab 1) prove that off-chip HBM transfers and host kernel launch gaps—not arithmetic FLOPs—dominate runtime whenever operations per byte sit below the hardware ridge point.</td>
+  <td>Labs build warp-specialized SRAM-tiled kernels (FlashAttention-3, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip SRAM.</td>
+  <td>Production inference servers capture static decode steps into CUDA Graphs and ship fused quantization-plus-attention kernels so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or HBM round-trips.</td>
+  <td>Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth, so handwritten or compiler-fused IO-aware kernels matter more than shaving raw parameter counts.</td>
+</tr><tr>
+  <td><strong><a href="../trends/structured-nm-sparsity-and-hardware-pruning.html">Structured 2:4 N:M Sparsity &amp; Hardware-Aligned Pruning</a></strong><br/><span class="chip limit">waiting_or_movement</span> <span class="chip maturity">bottlenecked</span></td>
+  <td>MIT 6.5940 Lectures 3 and 4 show that fine-grained unstructured pruning achieves high zero ratios yet requires bulky CSC/CSR index pointers and irregular memory fetches that cancel speedups on dense SIMD hardware.</td>
+  <td>Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot LLM pruning and structured width/depth pruning (Minitron) to unlock NVIDIA Sparse Tensor Cores.</td>
+  <td>In production LLM serving, weight pruning remains bottlenecked behind 4-bit/8-bit quantization (AWQ, FP8, NVFP4) because 2:4 pruning often requires costly recovery fine-tuning to match quantized quality.</td>
+  <td>Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense quantization delivers cleaner speed-quality trade-offs.</td>
+</tr><tr>
+  <td><strong><a href="../trends/sparse-moe-routing-and-expert-parallelism.html">Sparse Mixture-of-Experts Routing &amp; All-to-All Expert Parallelism</a></strong><br/><span class="chip limit">waiting_or_movement</span> <span class="chip maturity">deploying</span></td>
+  <td>Conditional computation theory shows that activating only top-k experts per token decouples total parameter capacity from per-token FLOPs, yet imbalanced routing collapses capacity onto a few hot experts.</td>
+  <td>Frontier labs (DeepSeek-V3/V4, Qwen3-MoE, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism kernels (DeepEP) and native FP8/MXFP4 expert weights.</td>
+  <td>Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive token throughput on MoE models, but small single-user batches still suffer because all expert weights must sit in HBM even when few are active.</td>
+  <td>MoE cuts active math per token dramatically, yet shifts the bottleneck directly into HBM capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</td>
+</tr><tr>
+  <td><strong><a href="../trends/distributed-parallelism-and-low-precision-training.html">3D/4D Distributed Parallelism &amp; Native FP8/FP4 Pretraining</a></strong><br/><span class="chip limit">feedback_or_delay</span> <span class="chip maturity">inflecting</span></td>
+  <td>MIT 6.5940 Lecture 19 and microscaling research show how 3D parallelism (DP/TP/PP + ZeRO/FSDP) bounds pipeline bubble fraction (p-1)/(m+p-1) and why block-level scaling + stochastic rounding are required to prevent gradient bias in 4-bit training.</td>
+  <td>DeepSeek-V3 proved selective FP8 pretraining (128x128 weight blocks, 128x1 activation tiles, high-precision norms/gating/optimizer), while NVIDIA Blackwell pushes microscaling NVFP4 (16-element blocks + FP8 scales, ~1.5% loss gap vs 2.5% for MXFP4).</td>
+  <td>Frontier clusters run FP8 training with ZeRO/FSDP and intra-node NVLink Tensor Parallelism in production, while native FP4 pretraining remains research-grade in 2026 because tiny numerical instability wastes millions of dollars in extra tokens.</td>
+  <td>Halving numeric bit-width doubles raw Tensor Core FLOPs, which makes inter-node network delay, pipeline bubbles, and subtle backward-pass rounding bias the true scaling walls.</td>
+</tr><tr>
+  <td><strong><a href="../trends/speculative-decoding-and-disaggregated-serving.html">Speculative Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput</a></strong><br/><span class="chip limit">incentive_or_proxy_gap</span> <span class="chip maturity">deploying</span></td>
+  <td>DistServe (OSDI 2024), DuetServe (ICML 2026), EAGLE-3 (NeurIPS 2025), and DFlash (ICML 2026) formalize why co-locating compute-bound prefill with memory-bound decode causes severe tail-latency interference, and prove lossless draft-and-verify acceleration.</td>
+  <td>Labs ship native Multi-Token Prediction (MTP) heads (DeepSeek, Qwen3), EAGLE-3 feature drafters, block-diffusion drafters (DFlash), and disaggregated serving stacks (NVIDIA Dynamo, DeepSeek PD architecture).</td>
+  <td>Production engines (SGLang, vLLM, TensorRT-LLM, llama.cpp) deploy PD disaggregation and MTP/EAGLE-3 to hit strict TTFT and TPOT SLOs—while honestly disabling speculation at high concurrency (batch &gt;= 32) where verification waste drops speed below 1x.</td>
+  <td>Optimizing raw tokens-per-second hides P99 latency spikes and goodput collapse; splitting prefill from decode and speculating tokens only win inside specific traffic and batch regimes.</td>
+</tr><tr>
+  <td><strong><a href="../trends/efficient-multimodal-video-and-diffusion.html">Efficient Multimodal, Video &amp; Diffusion Generation (DC-AE, SANA &amp; Radial Attention)</a></strong><br/><span class="chip limit">information</span> <span class="chip maturity">inflecting</span></td>
+  <td>MIT 6.5940 Lectures 16-18 show that high-resolution images and long videos explode dense quadratic attention across dozens of denoising steps unless spatial tokens are aggressively compressed (DC-AE 32x-64x) and attention is linearized or localized.</td>
+  <td>MIT HAN Lab and frontier media labs ship SANA (linear-attention 4K diffusion), SANA-Video, Sparse VideoGen, Radial Attention for long video, HART hybrid autoregressive-diffusion, and W4A4 SVDQuant.</td>
+  <td>Real-time image and video apps deploy few-step distilled linear/sparse denoisers and 4-bit quantized weights on consumer GPUs and laptops, while multimodal serving begins disaggregating vision encoders (EPDServe).</td>
+  <td>Compressing spatial tokens 64x and skipping distant attention pairs unlock real-time video synthesis, yet aggressive compression still risks blurring small text and fine geometric consistency.</td>
+</tr><tr>
+  <td><strong><a href="../trends/matrix-orthogonalized-optimization-muon.html">Matrix-Orthogonalized Optimization (Muon &amp; Spectral Steepest Descent)</a></strong><br/><span class="chip limit">boundary_constraint</span> <span class="chip maturity">inflecting</span></td>
+  <td>D2L modern optimization synthesis and spectral steepest-descent theory show diagonal preconditioners (AdamW) miss off-diagonal curvature in 2D weight tables, whereas orthogonalizing the momentum matrix equalizes singular-value progress.</td>
+  <td>Moonlight (3B/16B MoE trained to 5.7T tokens, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training FLOP savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.</td>
+  <td>Production pretraining stacks adopting Muon still keep AdamW for 1D norms/embeddings and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.</td>
+  <td>Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul FLOPs and collective traffic for half the total training steps.</td>
+</tr><tr>
+  <td><strong><a href="../trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prefill/Decode Serving &amp; KV-Cache Fabrics</a></strong><br/><span class="chip limit">waiting_or_movement</span> <span class="chip maturity">deploying</span></td>
+  <td>DistServe (Zhong et al., 2024) proved that separating compute-bound prefill from memory-bandwidth-bound decode serves up to 7.4× more requests or meets 12.6× tighter SLOs while keeping &gt;90% of requests inside latency targets.</td>
+  <td>Mooncake (FAST 2025 Best Paper, arXiv:2407.00079) turned KV-cache pooling into a first-class fabric for Kimi, and DeepSeek deployed large-scale PD disaggregation across SGLang and custom transfer engines.</td>
+  <td>By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship disaggregated prefill/decode with Mooncake/LMCache stores—yet small clusters find KV-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.</td>
+  <td>Colocating prefill and decode causes long prompts to stall every concurrent user&#x27;s token stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink KV-transfer bandwidth.</td>
+</tr><tr>
+  <td><strong><a href="../trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated RLVR Post-Training Infrastructure</a></strong><br/><span class="chip limit">feedback_or_delay</span> <span class="chip maturity">inflecting</span></td>
+  <td>Systems research on RLHF/RLVR post-training shows synchronous on-policy rollouts leave learner GPUs idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).</td>
+  <td>2025–2026 frontier reports (DeepSeek-R1/V3, GigaChat 4 Nov 2026) adopt asynchronous post-training separating inference rollout fleets, sandboxed code/math verifiers, and gradient-update workers with periodic weight sync.</td>
+  <td>Teams running GRPO/RLVR over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between rollout weights and learner weights destabilizes RL updates.</td>
+  <td>Synchronous RL wastes 40–70% of cluster hours on straggler rollouts, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.</td>
+</tr><tr>
+  <td><strong><a href="../trends/fp8-fp4-parallel-training-stability.html">FP8/FP4 Mixed-Precision &amp; 3D/4D MoE Parallel Training</a></strong><br/><span class="chip limit">waiting_or_movement</span> <span class="chip maturity">deploying</span></td>
+  <td>Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node MoE all-to-all communication that otherwise sit directly on the training critical path.</td>
+  <td>DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B MoE on 14.8T tokens in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.</td>
+  <td>Enterprises adopting FP8/FP4 training find that naive per-tensor scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.</td>
+  <td>Hardware FP8/FP4 tensor cores promise 2–4× peak FLOPs, yet real training speedup depends equally on hiding cross-node MoE all-to-all communication (DualPipe/DeepEP) and preventing quantization outliers from destabilizing late-stage convergence.</td>
+</tr><tr>
+  <td><strong><a href="../trends/gpu-kernel-engineering-and-ml-compilers.html">Hardware-Aware GPU Kernels &amp; ML Compiler Stacks</a></strong><br/><span class="chip limit">waiting_or_movement</span> <span class="chip maturity">inflecting</span></td>
+  <td>Compiler and kernel research (Triton, ThunderKittens, FlashAttention, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate tensors to and from HBM rather than executing tensor-core math.</td>
+  <td>Frontier labs open-source bespoke architecture-tuned kernels (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, quantization, and all-to-all communication directly into SRAM/register tiles, even dropping older GPU generations for new FP8/FP4 paths.</td>
+  <td>Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/MoE ops until vendor or open-source custom kernels catch up on each new chip generation.</td>
+  <td>Every new GPU generation (Hopper → Blackwell → next-gen) changes tensor-core shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned kernels.</td>
+</tr><tr>
+  <td><strong><a href="../trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, HBM &amp; Interconnect Walls</a></strong><br/><span class="chip limit">boundary_constraint</span> <span class="chip maturity">bottlenecked</span></td>
+  <td>Computer-architecture and systems studies show chip FLOPs scaled far faster than off-chip electrical signaling, HBM packaging yield, and grid-interconnection power capacity.</td>
+  <td>Labs design architectures explicitly around interconnect domains (keeping MoE expert parallelism inside NVLink domains, compressing KV caches via MLA to cut HBM footprint, and co-locating clusters near dedicated power).</td>
+  <td>Hyperscalers face multi-year electrical transformer/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics.</td>
+  <td>Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, HBM capacity, and inter-node optical bandwidth.</td>
+</tr><tr>
+  <td><strong><a href="../trends/async-host-dispatch-and-shard-map-overlap.html">Async Host Dispatch, XLA Fusion &amp; Explicit Shard-Map Collective Overlap</a></strong><br/><span class="chip limit">feedback_or_delay</span> <span class="chip maturity">deploying</span></td>
+  <td>JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single SRAM passes.</td>
+  <td>Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded kernel DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).</td>
+  <td>Teams debugging low MFU on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps.</td>
+  <td>Engineers profile individual kernel FLOPs while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.</td>
+</tr></tbody>
+</table></div>
+
+<h2>Evidence &amp; SHA-256 Provenance Ledger</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Pinned Source</th><th>SHA-256</th><th>Inspection Scope</th></tr></thead>
+  <tbody><tr><td><code>mml/memory-bandwidth-serving-and-hardware-codesign.json</code></td><td><code>eb70ea79ec870d7c...</code></td><td><code>complete_source_read</code></td></tr><tr><td><code>research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md</code></td><td><code>d0c3ef5d9b9350be...</code></td><td><code>complete_source_read</code></td></tr></tbody>
+</table></div></main>
+  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
+</body>
+</html>

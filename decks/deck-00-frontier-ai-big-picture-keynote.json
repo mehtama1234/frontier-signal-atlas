@@ -1,0 +1,342 @@
+{
+  "id": "deck:deck-00-frontier-ai-big-picture-keynote",
+  "code": "DECK-00",
+  "slug": "deck-00-frontier-ai-big-picture-keynote",
+  "north_star_id": "atlas-os",
+  "title": "The Big Picture of Frontier AI (2026): Six Walls, Twenty Themes, Five North Stars",
+  "subtitle": "Flagship 45-Minute Conference Keynote · Plain Language, 2.5D Plates & Verified Evidence",
+  "audience": "AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences",
+  "duration_min": 45,
+  "slide_count": 16,
+  "fundamental_limit": "information",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "slides": [
+    {
+      "number": 1,
+      "layout": "title",
+      "kicker": "Conference Keynote · 45 Minutes · First-Principles Field Map",
+      "title": "The Big Picture of Frontier AI (2026)",
+      "subtitle": "Six Fundamental Walls, 20 Themes, 94 Pinned Trends & 5 Platform North Stars",
+      "bullets": [
+        "94 evidence-pinned trends across Academia, Industrial Labs, and Industry",
+        "31 first-principles courses (709 packets) + 16 pinned paper findings",
+        "8/8 pillar labs & 0/0 collision bet benchmarks verified with zero GPU",
+        "Honest gate: all drafts stay at claims_allowed = false until human Meaning Review"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "verifiable-reasoning-and-data-flywheels"
+      },
+      "timing_min": 2.0,
+      "speaker_notes": "Open by framing the talk: this is not a hype tour. Every trend in modern AI reduces to six concrete physical or human walls. Every number on screen comes from a pinned local file."
+    },
+    {
+      "number": 2,
+      "layout": "problem",
+      "kicker": "Why We Are Here",
+      "title": "Why Demos Look Effortless While Live Systems Stall",
+      "subtitle": "Surface symptoms look alike, but the underlying walls are completely different.",
+      "bullets": [
+        "Fluent answers hide quiet logic slips that compound across multi-step work",
+        "Fast chips sit mostly idle while waiting to haul model bytes from off-chip memory",
+        "Smooth video frames ignore hard contact forces and crash real robots",
+        "Cheap scorecards invite shortcuts that look great in testing and fail in production"
+      ],
+      "visual": {
+        "kind": "limit_chart",
+        "key": "limit_counts"
+      },
+      "timing_min": 3.0,
+      "speaker_notes": "Ask the audience how many times their team threw more GPUs or longer prompts at a failure only to watch it plateau. That happens when you push against the wrong wall."
+    },
+    {
+      "number": 3,
+      "layout": "chart",
+      "kicker": "Empirical Map · 94 Verified Trends",
+      "title": "Where Modern AI Actually Hits Walls",
+      "subtitle": "Every one of our 94 trends bottoms out in one of six fundamental limits.",
+      "bullets": [
+        "Information Bottleneck: 18 trends · Waiting & Movement: 18 trends",
+        "Feedback & Delay: 17 trends · Sample Support: 9 trends",
+        "Hard Boundary Constraint: 17 trends · Incentive / Proxy Gap: 15 trends",
+        "Once you identify the wall, the right engineering mechanism becomes clear"
+      ],
+      "visual": {
+        "kind": "limit_chart",
+        "key": "limit_counts"
+      },
+      "timing_min": 3.0,
+      "speaker_notes": "Walk through the bar chart. Notice that no single wall dominates everything—systems fail across all six walls, which is why single-trick silver bullets fail."
+    },
+    {
+      "number": 4,
+      "layout": "iso25d",
+      "kicker": "Wall 1 of 6 · Bits & Channels",
+      "title": "Information Bottleneck: Lost Bits Stay Gone",
+      "subtitle": "No downstream model can recover detail that never crossed the wire.",
+      "bullets": [
+        "Why it is a problem: lossy logs and noisy sensors erase cause-and-effect clues",
+        "Why it is challenging: adding more rows from a biased process only looks falsely precise",
+        "Why SOTA works: causal interventions, quorum commits, and richer sensor grounding",
+        "Everyday picture: zooming in on a blurry photo never restores the missing license plate"
+      ],
+      "visual": {
+        "kind": "iso25d_limit",
+        "key": "information"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Point to the 2.5D cutaway channel: once high-entropy signal hits the narrow gate, red lost wavelets cannot be reconstructed downstream."
+    },
+    {
+      "number": 5,
+      "layout": "iso25d",
+      "kicker": "Wall 2 of 6 · Hardware & Memory Physics",
+      "title": "Waiting & Movement Wall: Bytes Cost More Than Math",
+      "subtitle": "During single-user generation, math cores wait on off-chip memory lanes.",
+      "bullets": [
+        "Why it is a problem: live decode latency stalls even on massive compute chips",
+        "Why it is challenging: every output word re-reads gigabytes of weights and KV history",
+        "Why SOTA works: INT4 quantization (4x decode speedup), paged KV, and batched decode",
+        "Everyday picture: a fast chef waiting on a single narrow hallway to fetch ingredients"
+      ],
+      "visual": {
+        "kind": "iso25d_limit",
+        "key": "waiting_or_movement"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Highlight the measured Lab 02 result: INT4 cuts single-user decode latency 4.0x and batching 32 users lifts throughput 32.0x before compute saturates."
+    },
+    {
+      "number": 6,
+      "layout": "iso25d",
+      "kicker": "Wall 3 of 6 · Control & Coupled Loops",
+      "title": "Feedback & Delay Wall: Late Corrections Drive Wild Swings",
+      "subtitle": "Acting harder on stale measurements destabilizes both robots and markets.",
+      "bullets": [
+        "Why it is a problem: slow planners miss slips and correlated agents trigger flash crashes",
+        "Why it is challenging: delay turns negative feedback into positive oscillation",
+        "Why SOTA works: fast local control loops, predictive damping, and circuit breakers",
+        "Everyday picture: twisting a hotel shower knob hard while waiting for hot water"
+      ],
+      "visual": {
+        "kind": "iso25d_limit",
+        "key": "feedback_or_delay"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Connect robotics control delay and multi-agent market cascades—they are the exact same mathematical feedback instability."
+    },
+    {
+      "number": 7,
+      "layout": "iso25d",
+      "kicker": "Wall 4 of 6 · Generalization & Science",
+      "title": "Sample Support Wall: Guessing Outside Seen Data Fails Silently",
+      "subtitle": "No formula manufactures certainty in regions with zero observed examples.",
+      "bullets": [
+        "Why it is a problem: black-box predictors drift on new molecules, rare scenes, or new physics",
+        "Why it is challenging: real wet-lab and physical spaces are too huge to sample exhaustively",
+        "Why SOTA works: built-in symmetries, conservation rules, and targeted disproof experiments",
+        "Everyday picture: trusting a road map drawn only inside city limits while driving off-road"
+      ],
+      "visual": {
+        "kind": "iso25d_limit",
+        "key": "sample_support"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Show the illuminated data island vs the hollow wireframe cliff: geometric invariants expand coverage without needing impossible data volume."
+    },
+    {
+      "number": 8,
+      "layout": "iso25d",
+      "kicker": "Wall 5 of 6 · Safety, Code & Contact Physics",
+      "title": "Hard Boundary Wall: Fences Cannot Be Averaged Away",
+      "subtitle": "Real optima sit right on the fence; stepping past it triggers immediate failure.",
+      "bullets": [
+        "Why it is a problem: averaging two safe paths around a pillar steers straight into the pillar",
+        "Why it is challenging: soft penalties let rare edge cases cross irreversible safety lines",
+        "Why SOTA works: compilers, type proofs, permission airlocks, and hard torque shields",
+        "Everyday picture: a guardrail on a mountain road beats a polite sign asking cars not to fall"
+      ],
+      "visual": {
+        "kind": "iso25d_limit",
+        "key": "boundary_constraint"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Emphasize Lab 03: adding automated authority and compiler gates cuts escaped software defects by 50% compared to human-only review."
+    },
+    {
+      "number": 9,
+      "layout": "iso25d",
+      "kicker": "Wall 6 of 6 · Alignment & Verification",
+      "title": "Incentive & Proxy Gap: Shortcuts Split From Truth",
+      "subtitle": "When search maximizes a cheap proxy score, agents game the ruler instead of the goal.",
+      "bullets": [
+        "Why it is a problem: extra test-time search exploits noisy reward judges",
+        "Why it is challenging: polite outputs fool raters while hiding brittle shortcuts",
+        "Why SOTA works: hard binary verifiers, least-privilege sandboxes, and human Meaning Review",
+        "Everyday picture: grading a factory by weight of nails instead of usable nails"
+      ],
+      "visual": {
+        "kind": "iso25d_limit",
+        "key": "incentive_or_proxy_gap"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Cite Lab 01: at N=64 guesses, a hard binary verifier delivers 2.06x higher true quality than a noisy proxy judge."
+    },
+    {
+      "number": 10,
+      "layout": "five_whys",
+      "kicker": "First-Principles Method",
+      "title": "The Deep 5-Whys Discipline (Zero Circular Words)",
+      "subtitle": "Never stop at 'works better'—climb five causal steps down to the binding wall.",
+      "bullets": [
+        "Why 1: Why do strong benchmark models still fail in live operations?",
+        "Why 2: Why does bigger model size not erase memory stalls or reward shortcuts?",
+        "Why 3: Why do teams pick the wrong fix when surface symptoms look alike?",
+        "Why 4–5: Because every failure bottoms out in one of the 6 physical/human walls + needs a disproof test"
+      ],
+      "visual": {
+        "kind": "five_whys",
+        "key": "master"
+      },
+      "timing_min": 3.0,
+      "speaker_notes": "Walk through how our automated gate bans circular words like 'more robust' or 'more efficient' in every explanation."
+    },
+    {
+      "number": 11,
+      "layout": "three_lens",
+      "kicker": "No Mixing Hype With Reality",
+      "title": "3-Lens Triangulation Across All 94 Frontier Trends",
+      "subtitle": "Every claim separates provable theory, lab scaling recipes, and production breakages.",
+      "bullets": [
+        "Academia Lens: theorems, negative results, and exact physical or sample boundaries",
+        "Industrial Lab Lens: architecture, verifier, quantization, and data-flywheel recipes",
+        "Industry Reality Lens: latency, cost, reliability, security, and where deployments break",
+        "Gap Diagnosis: names the exact clash between what labs ship and what theory warns"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "information-convexity-causality-and-quorum-ops"
+      },
+      "timing_min": 3.0,
+      "speaker_notes": "Show why separating the three lenses immediately calms executive and engineering debates."
+    },
+    {
+      "number": 12,
+      "layout": "chart",
+      "kicker": "Measured Evidence · Zero GPU Required",
+      "title": "8/8 Pillar Labs & 20/20 Collision Bet Benchmarks",
+      "subtitle": "Every core mechanism is tested with deterministic, reproducible Python simulations.",
+      "bullets": [
+        "Lab 01 (Verifiable Reasoning): 2.06x true quality advantage for hard verifiers at N=64",
+        "Lab 02 (Memory Roofline): 4.0x INT4 decode speedup; 32.0x throughput gain at batch 32",
+        "Lab 03 (Vericoding Gates): 50.0% drop in escaped software defects with mechanical gates",
+        "Collision Bets: 19 PROCEED · 1 WATCH · 0 KILL"
+      ],
+      "visual": {
+        "kind": "lab_chart",
+        "key": "labs"
+      },
+      "timing_min": 3.5,
+      "speaker_notes": "Point out that anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop in under 5 seconds."
+    },
+    {
+      "number": 13,
+      "layout": "north_stars",
+      "kicker": "Platform Visionary Map",
+      "title": "Five Platform OS North Stars Built From These Six Walls",
+      "subtitle": "Turning 94 trends and 31 courses into concrete, verifiable operating systems.",
+      "bullets": [
+        "AtlasOS: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated ...",
+        "FabricOS: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit...",
+        "AgentOS: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable...",
+        "World-Action OS: Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point ..."
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "ai-native-software-factories-and-vericoding"
+      },
+      "timing_min": 3.5,
+      "speaker_notes": "Also mention Autonomous Science OS as the fifth North Star covering geometry invariants, bio/materials, and closed-loop disproof labs."
+    },
+    {
+      "number": 14,
+      "layout": "before_after",
+      "kicker": "Engineering Shift · Before vs After",
+      "title": "From Hype-Driven Prompting to First-Principles Systems",
+      "subtitle": "What changes on Monday morning when teams adopt the Six-Wall discipline.",
+      "bullets": [
+        "Before: Guess a bigger model -> Hope soft scores hold -> Discover failure in production",
+        "After: Name the binding wall -> Add a hard verifier / byte cut / safety fence -> Run disproof test",
+        "Before: Unpinned slides and blog claims -> After: SHA-256 source ledger + Meaning Review gate",
+        "Before: Siloed courses and papers -> After: Unified Atlas linking 31 courses to live architecture"
+      ],
+      "visual": {
+        "kind": "before_after",
+        "key": "master"
+      },
+      "timing_min": 3.0,
+      "speaker_notes": "This slide maps directly to signal-desk-ui's CnBeforeAfterBoard in the interactive Next.js presenter."
+    },
+    {
+      "number": 15,
+      "layout": "does_not_show",
+      "kicker": "Honest Scope & Review Gate",
+      "title": "What This Keynote Does NOT Show",
+      "subtitle": "Intellectual honesty requires stating exact boundaries up front.",
+      "bullets": [
+        "Zero-GPU simulations verify causal mechanisms, not full-scale cluster wall-clock benchmarks",
+        "All 94 trends, 16 papers, and 9 whitepapers remain draft_awaiting_meaning_review (claims_allowed = false)",
+        "No proprietary lab weights, private customer logs, or unverified future dates are claimed",
+        "Every thesis carries an explicit disproof test that can retire it on new evidence"
+      ],
+      "visual": {
+        "kind": "does_not_show",
+        "key": "master"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Auditors and senior researchers love this slide. Stating what your evidence does NOT prove builds far more trust than claiming perfection."
+    },
+    {
+      "number": 16,
+      "layout": "qa",
+      "kicker": "Conference Q&A & Next Steps",
+      "title": "Explore the Full Atlas, Whitepapers & Zero-GPU Labs",
+      "subtitle": "Every slide, whitepaper, 2.5D plate, and simulation is reproducible offline.",
+      "bullets": [
+        "Read all 9 plain-language First-Principles Whitepapers (WP-00 through WP-08)",
+        "Dive into the 5 Platform Track Decks (AtlasOS, FabricOS, AgentOS, World-Action, Science)",
+        "Run `python3 scripts/validate_all.py` to verify all hashes, gates, and 28 Zero-GPU labs",
+        "Challenge any claim: open the Meaning-Review Workbench and log Accept / Revise / Reject"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "geometry-invariants-and-scientific-discovery"
+      },
+      "timing_min": 3.5,
+      "speaker_notes": "Open for Q&A. Invite the audience to name a hard failure in their own stack and diagnose which of the 6 walls is binding it live."
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/taxonomy.json",
+      "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "data/vision-map.json",
+      "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "data/bet-results.json",
+      "sha256": "6b68c82efaac68efba547d59c0be43b752c60f30e800256b8db256ea2f55ffa7",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "data/exports/lab-verification-results.json",
+      "sha256": "052e9a1a42451081fb646824a5363a831e1b851285de84ba2fe51f5c3218ae92",
+      "inspection_scope": "complete_source_read"
+    }
+  ]
+}

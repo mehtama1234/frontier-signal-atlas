@@ -10,6 +10,12 @@ from pathlib import Path
 from labs_bundle import LAB_META, LABS_JS, THEME_TO_LAB, lab_container_html
 from studio_builder import build_studio_page
 from atlas_views import build_graph_page, build_papers_page, build_search_page, build_vision_page
+from whitepapers_decks_views import (
+    build_deck_presenter,
+    build_decks_index,
+    build_whitepaper_detail,
+    build_whitepapers_index,
+)
 from signal_cli import compute_trend_status
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -174,6 +180,8 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("watchlist", f"{prefix}watchlist.html", "Watchlist"),
         ("opportunities", f"{prefix}opportunities.html", "Collision Bets"),
         ("papers", f"{prefix}papers.html", "Papers"),
+        ("whitepapers", f"{prefix}whitepapers.html", "Whitepapers"),
+        ("decks", f"{prefix}decks.html", "Conference Decks"),
         ("vision", f"{prefix}vision.html", "Vision"),
         ("digest", f"{prefix}digest.html", "Digest"),
         ("bridge", f"{prefix}course-bridge.html", "27-Repo Portal"),
@@ -989,6 +997,28 @@ def main() -> int:
     (SITE / "graph.html").write_text(build_graph_page(taxonomy, trends, graph, bets, bet_results, shell), encoding="utf-8")
     (SITE / "search.html").write_text(build_search_page(taxonomy, trends, graph, bets, bet_results, signal_data, shell), encoding="utf-8")
     (SITE / "studio.html").write_text(build_studio_page(taxonomy, trends, graph, shell), encoding="utf-8")
+
+    wp_path = ROOT / "data" / "whitepapers.json"
+    dk_path = ROOT / "data" / "decks.json"
+    lab_res_path = ROOT / "data" / "exports" / "lab-verification-results.json"
+    limit_counts = dict(Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values()))
+    lab_list = json.loads(lab_res_path.read_text(encoding="utf-8")).get("labs", []) if lab_res_path.exists() else []
+    if wp_path.exists():
+        wps = json.loads(wp_path.read_text(encoding="utf-8")).get("whitepapers", [])
+        (SITE / "whitepapers").mkdir(parents=True, exist_ok=True)
+        (SITE / "whitepapers.html").write_text(build_whitepapers_index(wps, limit_counts, lab_list, shell), encoding="utf-8")
+        for wp in wps:
+            (SITE / "whitepapers" / f"{wp['slug']}.html").write_text(
+                build_whitepaper_detail(wp, limit_counts, lab_list, shell), encoding="utf-8"
+            )
+    if dk_path.exists():
+        dks = json.loads(dk_path.read_text(encoding="utf-8")).get("decks", [])
+        (SITE / "decks").mkdir(parents=True, exist_ok=True)
+        (SITE / "decks.html").write_text(build_decks_index(dks, limit_counts, shell), encoding="utf-8")
+        for dk in dks:
+            (SITE / "decks" / f"{dk['slug']}.html").write_text(
+                build_deck_presenter(dk, limit_counts, lab_list), encoding="utf-8"
+            )
     for theme in taxonomy["themes"]:
         for sub in theme["subthemes"]:
             slug = sub["slug"]

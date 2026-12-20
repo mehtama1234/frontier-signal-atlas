@@ -122,8 +122,18 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    # 5. First-Principles Whitepapers, Conference Decks & Zero-GPU Pillar Labs
+    for rel_src, dst_name in [
+        ("data/whitepapers.json", "whitepapers.json"),
+        ("data/decks.json", "decks.json"),
+        ("data/exports/lab-verification-results.json", "lab-verification-results.json"),
+    ]:
+        src = ROOT / rel_src
+        if src.exists():
+            (FRONTEND_DATA / dst_name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+
     print(
-        f"sync_studio_data: synced vision-map.json, bet-results.json, course-academy.json "
+        f"sync_studio_data: synced vision-map.json, bet-results.json, whitepapers.json, decks.json, course-academy.json "
         f"({academy['repo_count']} repos, {academy['total_packets']} packets), and sota-taxonomy.json "
         f"({len(sota_themes)} topics, {total_subtopics} subtopics) -> {FRONTEND_DATA}"
     )

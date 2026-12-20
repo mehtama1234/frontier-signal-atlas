@@ -1,0 +1,72 @@
+# WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data
+
+> **First-Principles SOTA Whitepaper · 3 Themes · 10 Pinned Trends**
+> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `sample_support`
+
+## 1. Plain-Language Executive Brief (Everyday Words First)
+
+**Everyday words used:** `shape`, `turn`, `law`, `failed`, `furnace`
+
+**Core Question:** Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?
+
+A physical law does not change just because you turn a camera sideways or relabel coordinates. Models that ignore that shape must waste huge amounts of data relearning the same rule from every angle. Recording failed lab runs alongside symmetries focuses sparse experiments on real physical hits.
+
+## 2. First-Principles Diagnosis: Problem, Challenge & Mechanism
+
+- **Why It Is a Problem:** Standard neural networks treat rotated molecules, shifted weather grids, or new chemical regimes as brand-new puzzles and violate basic conservation laws when extrapolating. Lab experiments are too expensive to collect millions of examples for every angle and temperature.
+- **Why It Is Challenging:** Outside the narrow pocket of molecules or PDE states seen during training, unconstrained networks drift into physically impossible predictions—creating energy out of nowhere or breaking symmetry.
+- **Why the Modern Approach Works:** Building known symmetries, conservation rules, and manifold geometry directly into the model's layers shrinks the search space to physically valid answers. Pairing proposals with automated wet-lab or simulator disproof tests keeps discovery grounded in reality.
+
+## 3. Deep 5-Whys Chain (Down to the Fundamental Wall)
+
+1. **Why 1: Why do black-box predictors fail on new molecules or unseen physical regimes?**  
+   They memorize surface coordinates instead of the underlying physical rules that stay true under rotation or shift.
+2. **Why 2: Why can we not simply collect enough lab data to cover every possible case?**  
+   Physical and biological search spaces grow exponentially while real experiments take time and money.
+3. **Why 3: Why do unconstrained physics surrogates blow up over long rollouts?**  
+   Small violations of energy or mass conservation accumulate every time step until the simulation explodes.
+4. **Why 4: Why does encoding symmetry directly into the model save orders of magnitude in data?**  
+   One real measurement automatically teaches the model every rotated or shifted version of the same object.
+5. **Why 5: What fundamental wall sits at the bottom?**  
+   The Sample Support Wall: sparse real-world measurements cannot cover vast scientific spaces unless built-in symmetries and disproof labs constrain the search.
+
+## 4. 5-Rung Why-Ladder Summary
+
+- **What Changed:** Scientific AI pipelines build rotational equivariance, topological invariants, and negative wet-lab outcomes directly into model structure and active-learning filters.
+- **Why It Helps (Mechanism):** Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.
+- **Why That Matters:** It overcomes the sample_support limit where real physical experiments and rare out-of-angle states are too costly to cover by brute-force sampling. (`sample_support`)
+- **Simple Physical Picture:** If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds.
+- **Disproof Test:** If unconstrained black-box models trained only on positive hits match equivariant, failure-aware filters in rotated rollouts and physical furnace hit rate at small sample sizes, this limit does not bind.
+
+## 5. Analogy & Honest Boundary
+
+- **Familiar Situation:** A mapmaker who knows distances stay the same when you rotate a map, so one compass measurement works in every direction.
+- **What the Analogy Does Not Preserve:** Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.
+
+## 6. Deterministic Zero-GPU Verification Evidence
+
+- **Lab ID:** `lab06_equivariant_wetlab_funnel`
+- **Measured Metrics:** `{"pass_fail_active_hits_per_100": 33.4, "physical_hit_lift": 2.2, "stability_only_hits_per_100": 15.2}`
+- **Verified Takeaway:** Logging failed physical synthesis trials alongside symmetry priors lifts realized physical hits per 100 furnace runs by >2x.
+
+## 7. 3-Lens SOTA Matrix (Academia · Industrial Lab · Industry · Gap)
+
+| Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
+|---|---|---|---|---|---|---|
+| **Long-Context Attention & Hardware Memory-Movement Walls** | `waiting_or_movement` | `deploying` | Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every token compare its query directly against every k | Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention kernels, grouped-query sharing, and hybrid recurrent-attent | Cloud inference providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-token  | Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys  |
+| **Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields** | `sample_support` | `inflecting` | Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches tran | Scientific AI labs debate hard-wired rotational and permutation equivariance against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric prio | Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to c | Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware  |
+| **Operator Lifting & State-Space Linearization of Nonlinear Systems** | `boundary_constraint` | `emerging` | Koopman operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions, motivating dynamic mode decomposition a | Control and scientific-ML labs train neural autoencoders and structured state-space lifts to discover compact finite-dimensional coordinates where nonlinear fluid flows, soft robot | Real-world adoption remains exploratory in robotics and fluid-control pilots because engineers must verify that a finite dictionary stays closed and stable across operating regimes | The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables; finding a small finite dictionary that c |
+| **Sparse Symbolic & Equation Discovery from Noisy Measurements** | `information` | `deploying` | Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (SINDy), control extensions (SINDYc), and weak-form integral form | Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs), testing whether integral weak forms and ensembled thresholdin | Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required | Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasur |
+| **Coordinate-Free Geometric Invariants in Physics & Scientific ML** | `information` | `emerging` | Differential geometry and general relativity measure intrinsic curvature directly through geodesic deviation (D^2 X / dt^2 = -K X), showing that tidal relative acceleration between | Scientific ML and geometric deep learning researchers increasingly encode coordinate-free invariants and relative-separation observables into learned physical simulators so models  | Precision sensing systems—from gravitational-wave interferometers measuring tiny changes in mirror separation to satellite gradiometry and autonomous navigation—rely on differentia | Physics formalizes coordinate-free curvature cleanly via Riemann tidal components, while many scientific ML pipelines still train on raw coordinate charts that conflate uniform fra |
+| **Topological Bookkeeping & Formal Invariant Verification** | `boundary_constraint` | `inflecting` | Algebraic and differential topology use integer conservation laws like the Poincare-Hopf theorem to lock global sums of local defect indices to a surface's Euler characteristic (2  | Formal verification and AI-for-math groups pair symbolic provers with invariant bookkeeping checks so automated conjecture generators must satisfy global integer constraints before | Mesh generation, graphics shading, fluid simulation, and liquid-crystal modeling pipelines use topological defect counting as an automated sanity audit to catch non-physical singul | Global topological invariants provide ironclad impossibility and total-count checks, yet they never locate where a defect sits or validate messy real-world measurements that violat |
+| **Biomolecular Structure Prediction & De Novo Protein Design** | `sample_support` | `inflecting` | Structural-biology models progressed from single-chain folding (AlphaFold 2) to all-atom biomolecular complexes (AlphaFold 3, RoseTTAFold All-Atom, open-source Boltz-1/2), modeling | Labs combine diffusion structure generators (RFdiffusion, AlphaFold 3) with inverse-folding models to propose thousands of de novo binders in silico, while open weights (Boltz-1/2) | Pharma and biotech pipelines discover that high in-silico structure confidence does not guarantee real wet-lab binding affinity, solubility, immunogenicity, or clinical safety—keep | Predicting a static 3D crystal-like pose became cheap, yet real drug discovery lives in dynamic water-filled cells where off-target toxicity, expression yield, and sparse experimen |
+| **Generative Materials Discovery & DFT/Synthesizability Bottlenecks** | `feedback_or_delay` | `bottlenecked` | Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (DFT) is only a necessary filter—not proof that a crystal can actually be synthesized  | Google DeepMind's GNoME predicted 2.4 million candidate crystal structures, while target-conditioned diffusion models (MatterGen) generate crystals with desired magnetic, electroni | Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive DFT calculations, synthesis-recipe planning, and physical furnace run | Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the |
+| **Neural Weather, Climate & Physics PDE Surrogates** | `boundary_constraint` | `deploying` | Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical PDE solvers, focusing on spectral bias, long-rollout drift, and | DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction ( | Meteorological agencies, energy grid operators, and aerospace/CFD engineers deploy neural surrogates for rapid ensemble screening while retaining classical physics solvers for extr | Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact c |
+| **Self-Driving Wet Labs & Closed-Loop Robotic Synthesis** | `feedback_or_delay` | `emerging` | Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/LLM experiment planners with robotic powder-handli | Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining  | Real robotic wet labs hit physical friction—powder clumping, contaminated pipettes, ambiguous XRD spectra, and hardware maintenance—making hardware reliability and negative-result  | Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the plann |
+
+## Evidence & Provenance Ledger
+
+| Pinned Source | SHA-256 (prefix) | Inspection Scope |
+|---|---|---|
+| `mml/geometry-invariants-and-scientific-discovery.json` | `362b75bed3871c64` | `complete_source_read` |
+| `research/deep-surveys/geometry-invariants-and-scientific-discovery.md` | `05e1c3685eb2ae60` | `complete_source_read` |

@@ -1,0 +1,425 @@
+"use client";
+
+import React from "react";
+
+export type FundamentalLimitKey =
+  | "information"
+  | "waiting_or_movement"
+  | "feedback_or_delay"
+  | "sample_support"
+  | "boundary_constraint"
+  | "incentive_or_proxy_gap";
+
+const COS30 = Math.cos((30 * Math.PI) / 180);
+const SIN30 = 0.5;
+
+const PALETTES: Record<
+  FundamentalLimitKey,
+  { top: string; left: string; right: string; accent: string; label: string }
+> = {
+  information: {
+    top: "#60a5fa",
+    left: "#2563eb",
+    right: "#1e3a8a",
+    accent: "#93c5fd",
+    label: "Information Wall",
+  },
+  waiting_or_movement: {
+    top: "#2dd4bf",
+    left: "#0d9488",
+    right: "#115e59",
+    accent: "#5eead4",
+    label: "Waiting & Movement Wall",
+  },
+  feedback_or_delay: {
+    top: "#fbbf24",
+    left: "#d97706",
+    right: "#78350f",
+    accent: "#fde68a",
+    label: "Feedback & Delay Wall",
+  },
+  sample_support: {
+    top: "#a78bfa",
+    left: "#7c3aed",
+    right: "#4c1d95",
+    accent: "#ddd6fe",
+    label: "Sample Support Wall",
+  },
+  boundary_constraint: {
+    top: "#f87171",
+    left: "#dc2626",
+    right: "#7f1d1d",
+    accent: "#fecaca",
+    label: "Hard Boundary Wall",
+  },
+  incentive_or_proxy_gap: {
+    top: "#fb923c",
+    left: "#ea580c",
+    right: "#7c2d12",
+    accent: "#fed7aa",
+    label: "Incentive & Proxy Gap Wall",
+  },
+};
+
+function isoPt(x: number, y: number, z: number, ox = 280, oy = 212, scale = 17.5): [number, number] {
+  return [
+    Math.round((ox + (x - y) * COS30 * scale) * 10) / 10,
+    Math.round((oy + (x + y) * SIN30 * scale - z * scale) * 10) / 10,
+  ];
+}
+
+function ptsStr(coords: [number, number][]): string {
+  return coords.map(([x, y]) => `${x},${y}`).join(" ");
+}
+
+function IsoBox({
+  x,
+  y,
+  z,
+  dx,
+  dy,
+  dz,
+  top,
+  left,
+  right,
+  opacity = 1,
+  shadow = true,
+  stroke = "rgba(15,23,42,0.55)",
+}: {
+  x: number;
+  y: number;
+  z: number;
+  dx: number;
+  dy: number;
+  dz: number;
+  top: string;
+  left: string;
+  right: string;
+  opacity?: number;
+  shadow?: boolean;
+  stroke?: string;
+}) {
+  const sh = [
+    isoPt(x + 0.25, y + 0.25, 0),
+    isoPt(x + dx + 0.25, y + 0.25, 0),
+    isoPt(x + dx + 0.25, y + dy + 0.25, 0),
+    isoPt(x + 0.25, y + dy + 0.25, 0),
+  ];
+  const fTop = [
+    isoPt(x, y, z + dz),
+    isoPt(x + dx, y, z + dz),
+    isoPt(x + dx, y + dy, z + dz),
+    isoPt(x, y + dy, z + dz),
+  ];
+  const fLeft = [
+    isoPt(x, y + dy, z),
+    isoPt(x + dx, y + dy, z),
+    isoPt(x + dx, y + dy, z + dz),
+    isoPt(x, y + dy, z + dz),
+  ];
+  const fRight = [
+    isoPt(x + dx, y, z),
+    isoPt(x + dx, y + dy, z),
+    isoPt(x + dx, y + dy, z + dz),
+    isoPt(x + dx, y, z + dz),
+  ];
+  return (
+    <g>
+      {shadow && z >= 0 ? <polygon points={ptsStr(sh)} fill="rgba(15,23,42,0.28)" /> : null}
+      <polygon points={ptsStr(fLeft)} fill={left} fillOpacity={opacity} stroke={stroke} strokeWidth={0.9} />
+      <polygon points={ptsStr(fRight)} fill={right} fillOpacity={opacity} stroke={stroke} strokeWidth={0.9} />
+      <polygon points={ptsStr(fTop)} fill={top} fillOpacity={opacity} stroke={stroke} strokeWidth={0.9} />
+    </g>
+  );
+}
+
+function IsoFloorGrid() {
+  const nx = 9;
+  const ny = 7;
+  const x0 = -nx / 2;
+  const y0 = -ny / 2;
+  const corners = [
+    isoPt(x0, y0, 0),
+    isoPt(x0 + nx, y0, 0),
+    isoPt(x0 + nx, y0 + ny, 0),
+    isoPt(x0, y0 + ny, 0),
+  ];
+  const lines: React.ReactNode[] = [];
+  for (let i = 1; i < nx; i++) {
+    const a = isoPt(x0 + i, y0, 0);
+    const b = isoPt(x0 + i, y0 + ny, 0);
+    lines.push(
+      <line key={`gx-${i}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="rgba(148,163,184,0.10)" strokeWidth={0.7} />
+    );
+  }
+  for (let j = 1; j < ny; j++) {
+    const a = isoPt(x0, y0 + j, 0);
+    const b = isoPt(x0 + nx, y0 + j, 0);
+    lines.push(
+      <line key={`gy-${j}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="rgba(148,163,184,0.10)" strokeWidth={0.7} />
+    );
+  }
+  return (
+    <g>
+      <polygon points={ptsStr(corners)} fill="rgba(255,255,255,0.03)" stroke="rgba(148,163,184,0.22)" strokeWidth={1} />
+      {lines}
+    </g>
+  );
+}
+
+function IsoPipe({
+  from,
+  to,
+  color,
+  dashed = false,
+  width = 2.5,
+}: {
+  from: [number, number, number];
+  to: [number, number, number];
+  color: string;
+  dashed?: boolean;
+  width?: number;
+}) {
+  const a = isoPt(...from);
+  const b = isoPt(...to);
+  return (
+    <g>
+      <line
+        x1={a[0]}
+        y1={a[1]}
+        x2={b[0]}
+        y2={b[1]}
+        stroke={color}
+        strokeWidth={width}
+        strokeDasharray={dashed ? "6 4" : undefined}
+        strokeLinecap="round"
+      />
+      <circle cx={b[0]} cy={b[1]} r={3.4} fill={color} />
+    </g>
+  );
+}
+
+function Callout({ x, y, title, subtitle, color }: { x: number; y: number; title: string; subtitle: string; color: string }) {
+  return (
+    <g>
+      <text x={x} y={y} textAnchor="middle" fontSize={11} fontWeight={700} fill={color}>
+        {title}
+      </text>
+      <text x={x} y={y + 13} textAnchor="middle" fontSize={9.5} fill="#94a3b8">
+        {subtitle}
+      </text>
+    </g>
+  );
+}
+
+const PILLAR_SCENES: Record<
+  string,
+  {
+    limit: FundamentalLimitKey;
+    title: string;
+    subtitle: string;
+    b1: [string, string];
+    b2: [string, string];
+    b3: [string, string];
+  }
+> = {
+  "verifiable-reasoning-and-data-flywheels": {
+    limit: "incentive_or_proxy_gap",
+    title: "Generator -> Binary Verifier Gate -> Verified Memory Flywheel",
+    subtitle: "Candidate thoughts must pass a hard binary check before entering training memory.",
+    b1: ["Candidate Generator", "Explores N paths"],
+    b2: ["Binary Verifier Gate", "Rejects proxy hacks"],
+    b3: ["Verified Flywheel", "Clean training loop"],
+  },
+  "memory-bandwidth-serving-and-hardware-codesign": {
+    limit: "waiting_or_movement",
+    title: "Disaggregated Prefill / Decode + INT4 Weight Highway",
+    subtitle: "Quantized weights & paged KV shrink bytes moved per output word.",
+    b1: ["Prefill Compute Deck", "Parallel prompt pass"],
+    b2: ["INT4 / KV Highway", "4x fewer bytes moved"],
+    b3: ["Batched Decode Cores", "High-reuse token stream"],
+  },
+  "world-models-and-embodied-physical-control": {
+    limit: "boundary_constraint",
+    title: "4D Latent World Cube + Render-and-Compare + Torque Shield",
+    subtitle: "Internal physics simulation checks hard contact limits before moving hardware.",
+    b1: ["4D Spatial Memory", "Persistent 3D geometry"],
+    b2: ["Render-and-Compare", "Closes visual drift"],
+    b3: ["Safety Torque Fence", "Hard contact guardrail"],
+  },
+  "ai-native-software-factories-and-vericoding": {
+    limit: "boundary_constraint",
+    title: "Spec Vault -> Code Builder -> Type / Proof / Sandbox Airlock",
+    subtitle: "Automated compilers and sandbox tests filter defects before human review.",
+    b1: ["Formal Spec & Tests", "Machine-checkable rule"],
+    b2: ["Compiler + Sandbox", "Blocks unsafe diffs"],
+    b3: ["Scoped Merge Gate", "Small blast radius"],
+  },
+  "alignment-interpretability-and-tool-safety": {
+    limit: "incentive_or_proxy_gap",
+    title: "Circuit X-Ray Prism + Capability Sandbox + Human Gate",
+    subtitle: "Layered defense stops hidden shortcuts from reaching live tools.",
+    b1: ["Circuit X-Ray Prism", "Inspects internal paths"],
+    b2: ["Least-Privilege Box", "Caps tool authority"],
+    b3: ["Human Meaning Gate", "Final approval lock"],
+  },
+  "geometry-invariants-and-scientific-discovery": {
+    limit: "sample_support",
+    title: "Symmetry Shield + Equivariant Manifold + Disproof Lab",
+    subtitle: "Built-in physical laws shrink the search space to valid structures.",
+    b1: ["Symmetry Group Lock", "Rotation / shift invariant"],
+    b2: ["Conservation Core", "Respects energy / mass"],
+    b3: ["Wet/Dry Disproof Lab", "Tests every prediction"],
+  },
+  "strategic-agents-markets-and-collective-cascades": {
+    limit: "feedback_or_delay",
+    title: "Multi-Agent Table -> Escrow Clearinghouse -> Circuit Breaker",
+    subtitle: "Commitment rules and dampers stop correlated agent swarms from crashing.",
+    b1: ["Competing Agents", "Strategic interactions"],
+    b2: ["Escrow & Mechanism", "Aligns payoff rules"],
+    b3: ["Cascade Damper", "Halts feedback spirals"],
+  },
+  "information-convexity-causality-and-quorum-ops": {
+    limit: "information",
+    title: "Causal Graph Prism -> Convex Solver -> Quorum Commit Ring",
+    subtitle: "Separate cause from coincidence and commit state only on quorum proof.",
+    b1: ["Causal Intervention", "Separates true cause"],
+    b2: ["Convex Bowl Solver", "Provable global min"],
+    b3: ["Quorum Commit Ring", "Survives split brains"],
+  },
+};
+
+export function Iso25DIllustration({
+  mode,
+  topicKey,
+}: {
+  mode: "limit" | "pillar";
+  topicKey: string;
+}) {
+  const isPillar = mode === "pillar" && PILLAR_SCENES[topicKey];
+  const limitKey: FundamentalLimitKey = isPillar
+    ? PILLAR_SCENES[topicKey].limit
+    : ((PALETTES[topicKey as FundamentalLimitKey] ? topicKey : "information") as FundamentalLimitKey);
+  const p = PALETTES[limitKey];
+
+  const badge = isPillar ? `PILLAR · ${p.label.toUpperCase()}` : p.label.toUpperCase();
+  const title = isPillar ? PILLAR_SCENES[topicKey].title : `${p.label} — 2.5D First-Principles Cutaway`;
+  const subtitle = isPillar
+    ? PILLAR_SCENES[topicKey].subtitle
+    : "Every hard AI bottleneck maps onto one of six concrete physical, data, time, or incentive walls.";
+
+  const scene = isPillar ? PILLAR_SCENES[topicKey] : null;
+
+  return (
+    <svg
+      viewBox="0 0 560 310"
+      role="img"
+      aria-label={title}
+      style={{
+        width: "100%",
+        height: "auto",
+        display: "block",
+        borderRadius: "10px",
+        background: "linear-gradient(155deg,#131824 0%,#1b2334 55%,#121722 100%)",
+        border: "1px solid rgba(148,163,184,0.22)",
+      }}
+    >
+      <rect x={14} y={12} width={156} height={22} rx={11} fill="rgba(255,255,255,0.06)" stroke={p.top} strokeOpacity={0.55} strokeWidth={0.9} />
+      <text x={92} y={26.5} textAnchor="middle" fontSize={9.2} fontWeight={700} fill={p.top}>
+        {badge}
+      </text>
+      <text x={182} y={26} fontSize={11.5} fontWeight={700} fill="#f8fafc">
+        {title.slice(0, 44)}
+      </text>
+      <text x={544} y={25} textAnchor="end" fontSize={9.2} fill="#94a3b8" fontFamily="ui-monospace,monospace">
+        2.5D PLATE
+      </text>
+
+      <IsoFloorGrid />
+
+      {scene ? (
+        <g>
+          <IsoBox x={-3.8} y={-1.6} z={0} dx={1.7} dy={2.8} dz={2.2} top="#38bdf8" left="#0284c7" right="#075985" />
+          <IsoBox x={-3.4} y={-1.2} z={2.2} dx={0.9} dy={1.8} dz={0.5} top="#bae6fd" left="#38bdf8" right="#0284c7" shadow={false} />
+          <IsoBox x={-0.9} y={-2.0} z={0} dx={1.8} dy={3.6} dz={3.4} top={p.top} left={p.left} right={p.right} />
+          <IsoBox x={-0.5} y={-1.5} z={3.4} dx={1.0} dy={2.6} dz={0.55} top={p.accent} left={p.top} right={p.left} shadow={false} />
+          <IsoBox x={2.0} y={-1.4} z={0} dx={1.7} dy={2.6} dz={2.6} top="#34d399" left="#059669" right="#065f46" />
+          <IsoPipe from={[-2.1, -0.2, 1.7]} to={[-0.9, -0.2, 2.2]} color="#7dd3fc" />
+          <IsoPipe from={[0.9, -0.2, 2.2]} to={[2.0, -0.2, 1.9]} color="#6ee7b7" />
+          <IsoPipe from={[2.8, 1.3, 0.9]} to={[-2.9, 1.3, 0.9]} color={p.accent} dashed width={1.8} />
+          <Callout x={138} y={92} title={scene.b1[0]} subtitle={scene.b1[1]} color="#7dd3fc" />
+          <Callout x={284} y={68} title={scene.b2[0]} subtitle={scene.b2[1]} color={p.accent} />
+          <Callout x={430} y={96} title={scene.b3[0]} subtitle={scene.b3[1]} color="#6ee7b7" />
+        </g>
+      ) : (
+        <g>
+          <IsoBox x={-3.6} y={-1.6} z={0} dx={1.7} dy={2.8} dz={3.6} top={p.top} left={p.left} right={p.right} />
+          <IsoBox x={-0.6} y={-2.2} z={0} dx={0.85} dy={4.2} dz={3.3} top="#475569" left="#334155" right="#1e293b" />
+          <IsoBox x={1.8} y={-1.2} z={0} dx={1.7} dy={2.2} dz={1.6} top={p.accent} left={p.top} right={p.left} />
+          <IsoPipe from={[-1.9, -0.2, 2.0]} to={[1.8, -0.2, 1.3]} color={p.accent} dashed />
+          <Callout x={144} y={88} title="Unconstrained Input" subtitle="Raw signal / demand" color={p.accent} />
+          <Callout x={286} y={72} title={p.label} subtitle="Binding physical wall" color="#fca5a5" />
+          <Callout x={428} y={128} title="Bounded Output" subtitle="Capped without structural fix" color="#e2e8f0" />
+        </g>
+      )}
+
+      <line x1={16} y1={280} x2={544} y2={280} stroke="rgba(148,163,184,0.16)" strokeWidth={0.8} />
+      <text x={18} y={297} fontSize={10} fill="#cbd5e1">
+        {subtitle}
+      </text>
+    </svg>
+  );
+}
+
+export function LimitDistributionChart({ limitCounts }: { limitCounts: Record<string, number> }) {
+  const order: FundamentalLimitKey[] = [
+    "information",
+    "waiting_or_movement",
+    "feedback_or_delay",
+    "sample_support",
+    "boundary_constraint",
+    "incentive_or_proxy_gap",
+  ];
+  const maxVal = Math.max(...order.map((k) => limitCounts[k] ?? 0), 1);
+  return (
+    <svg
+      viewBox="0 0 560 264"
+      role="img"
+      aria-label="SOTA trend distribution by fundamental limit"
+      style={{
+        width: "100%",
+        height: "auto",
+        display: "block",
+        borderRadius: "10px",
+        background: "#131824",
+        border: "1px solid rgba(148,163,184,0.22)",
+      }}
+    >
+      <text x={18} y={28} fontSize={13} fontWeight={700} fill="#f8fafc">
+        Where Modern AI Hits Walls (94 Verified SOTA Trends)
+      </text>
+      <line x1={18} y1={38} x2={542} y2={38} stroke="rgba(148,163,184,0.2)" strokeWidth={1} />
+      {order.map((lim, i) => {
+        const cnt = limitCounts[lim] ?? 0;
+        const pal = PALETTES[lim];
+        const y = 54 + i * 32;
+        const barW = Math.max(8, Math.round((cnt / maxVal) * 285));
+        return (
+          <g key={lim}>
+            <text x={18} y={y + 13} fontSize={11} fontWeight={600} fill="#e2e8f0">
+              {pal.label}
+            </text>
+            <rect x={198} y={y + 1} width={295} height={17} rx={4} fill="rgba(255,255,255,0.06)" />
+            <rect x={198} y={y + 1} width={barW} height={17} rx={4} fill={pal.top} />
+            <text x={198 + barW + 8} y={y + 13.5} fontSize={11} fontWeight={700} fill={pal.accent} fontFamily="ui-monospace,monospace">
+              {cnt}
+            </text>
+          </g>
+        );
+      })}
+      <text x={18} y={252} fontSize={9.5} fill="#94a3b8" fontFamily="ui-monospace,monospace">
+        Source: verified analysis/trends/*.json · Deterministic count
+      </text>
+    </svg>
+  );
+}
