@@ -28,6 +28,7 @@ def main() -> int:
         run(["python3", "scripts/build_whitepapers.py"])
         run(["python3", "scripts/build_decks.py"])
         run(["python3", "scripts/whitepaper_gate.py"])
+        run(["python3", "prototypes/run_all_prototypes.py"])
         run(["python3", "scripts/sync_studio_data.py"])
         run(["python3", "scripts/ingest_signals.py"])
         run(["python3", "scripts/build_site.py"])

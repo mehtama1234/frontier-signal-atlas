@@ -13,6 +13,7 @@ from atlas_views import build_graph_page, build_papers_page, build_search_page, 
 from whitepapers_decks_views import (
     build_deck_presenter,
     build_decks_index,
+    build_prototypes_page,
     build_whitepaper_detail,
     build_whitepapers_index,
 )
@@ -182,6 +183,7 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("papers", f"{prefix}papers.html", "Papers"),
         ("whitepapers", f"{prefix}whitepapers.html", "Whitepapers"),
         ("decks", f"{prefix}decks.html", "Conference Decks"),
+        ("prototypes", f"{prefix}prototypes.html", "Prototypes"),
         ("vision", f"{prefix}vision.html", "Vision"),
         ("digest", f"{prefix}digest.html", "Digest"),
         ("bridge", f"{prefix}course-bridge.html", "27-Repo Portal"),
@@ -1019,6 +1021,10 @@ def main() -> int:
             (SITE / "decks" / f"{dk['slug']}.html").write_text(
                 build_deck_presenter(dk, limit_counts, lab_list), encoding="utf-8"
             )
+    proto_path = ROOT / "data" / "prototype-results.json"
+    if proto_path.exists():
+        proto_data = json.loads(proto_path.read_text(encoding="utf-8"))
+        (SITE / "prototypes.html").write_text(build_prototypes_page(proto_data, shell), encoding="utf-8")
     for theme in taxonomy["themes"]:
         for sub in theme["subthemes"]:
             slug = sub["slug"]

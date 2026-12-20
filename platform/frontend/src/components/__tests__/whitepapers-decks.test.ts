@@ -51,4 +51,16 @@ describe("First-Principles Whitepapers & Conference Slide Decks Contract", () =>
       }
     }
   });
+
+  it("ships 7/7 passing standalone Platform OS prototypes across all 5 North Stars with SHA-256 receipts", () => {
+    const raw = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "prototype-results.json"), "utf-8"));
+    expect(raw.prototype_count).toBe(7);
+    expect(raw.passed).toBe(7);
+    expect(raw.north_stars_covered).toHaveLength(5);
+    expect(raw.claims_allowed).toBe(false);
+    for (const p of raw.prototypes) {
+      expect(p.status).toBe("PASS");
+      expect(p.receipt_sha256).toMatch(/^[a-f0-9]{16}$/);
+    }
+  });
 });

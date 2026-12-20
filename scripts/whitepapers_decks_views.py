@@ -407,3 +407,51 @@ def build_deck_presenter(
 </body>
 </html>
 """
+
+
+def build_prototypes_page(
+    proto_data: dict[str, Any],
+    shell_fn: Callable[..., str],
+) -> str:
+    protos = proto_data.get("prototypes", [])
+    north_stars = proto_data.get("north_stars_covered", [])
+    hero = f"""<p class="eyebrow">Executable Collision Bet Reference Tools · Zero External API / GPU Dependencies</p>
+<h1>Platform OS Reference Prototypes ({proto_data.get('passed', len(protos))}/{len(protos)} PASS · {len(north_stars)}/5 North Stars)</h1>
+<p class="lede">Every Platform OS North Star ships with a real, runnable Python CLI reference tool backed by deterministic SHA-256 execution receipts and pytest verification. Run any tool locally on a laptop in under one second.</p>
+<div class="stats">
+  <div class="stat"><strong>{proto_data.get('passed', len(protos))} / {len(protos)}</strong><span>Passing standalone prototypes</span></div>
+  <div class="stat"><strong>{len(north_stars)} / 5</strong><span>Platform OS North Stars</span></div>
+  <div class="stat"><strong>SHA-256</strong><span>Sealed execution receipts</span></div>
+  <div class="stat"><strong>Zero GPU</strong><span>Pure Python stdlib CLIs</span></div>
+</div>"""
+
+    ns_to_pillar = {
+        "atlas-os": "information-convexity-causality-and-quorum-ops",
+        "fabric-os": "memory-bandwidth-serving-and-hardware-codesign",
+        "agent-os": "ai-native-software-factories-and-vericoding",
+        "world-action-os": "world-models-and-embodied-physical-control",
+        "autonomous-science-os": "geometry-invariants-and-scientific-discovery",
+    }
+
+    cards = []
+    for p in protos:
+        pillar = ns_to_pillar.get(p["north_star"], "verifiable-reasoning-and-data-flywheels")
+        cards.append(f"""<article class="card" style="display:flex;flex-direction:column;gap:0.65rem;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+    <span class="chip maturity">{esc(p['north_star'])} · {esc(p['status'])}</span>
+    <span class="chip limit">{esc(p['fundamental_limit'].replace('_', ' '))}</span>
+  </div>
+  <h3 style="margin:0;">{esc(p['prototype_id'].replace('_', ' ').title())}</h3>
+  <p style="margin:0;font-size:0.88rem;">{esc(p['takeaway'])}</p>
+  <div>{render_pillar_25d(pillar)}</div>
+  <pre style="margin:0;padding:0.55rem 0.7rem;background:#131824;color:#7dd3fc;border-radius:6px;font-size:0.78rem;overflow-x:auto;"><code>{esc(p['cli_command'])}</code></pre>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);font-family:ui-monospace,monospace;">
+    <span>bet: {esc(p['bet_slug'][:34])}</span>
+    <span>sha256: {esc(p['receipt_sha256'])}</span>
+  </div>
+</article>""")
+
+    body = f"""<div class="banner"><strong>Run All 7 Prototypes Locally:</strong> <code>python3 prototypes/run_all_prototypes.py</code> &amp; <code>pytest platform/backend/tests/test_prototypes.py</code>. All claims remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>).</div>
+<div class="grid">{"".join(cards)}</div>"""
+    return shell_fn("Platform Prototypes", "prototypes", hero, body, depth=0)
+

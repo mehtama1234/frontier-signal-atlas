@@ -1,0 +1,318 @@
+{
+  "prototype_count": 7,
+  "passed": 7,
+  "north_stars_covered": [
+    "agent-os",
+    "atlas-os",
+    "autonomous-science-os",
+    "fabric-os",
+    "world-action-os"
+  ],
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "prototypes": [
+    {
+      "prototype_id": "atlas_causal_dag_eval_engine",
+      "north_star": "atlas-os",
+      "bet_slug": "causal-dag-and-partial-pooling-eval-engine",
+      "fundamental_limit": "information",
+      "dag_check": {
+        "treatment": "ModelSkill",
+        "outcome": "PassRate",
+        "conditioned": [
+          "SelectedForReview"
+        ],
+        "all_colliders": [
+          "PassRate",
+          "SelectedForReview"
+        ],
+        "collider_traps_triggered": [
+          {
+            "collider": "SelectedForReview",
+            "parents": [
+              "ModelSkill",
+              "TaskDifficulty"
+            ],
+            "triggered_by_conditioning_on": [
+              "SelectedForReview"
+            ],
+            "warning": "Conditioning on ['SelectedForReview'] opens a non-causal path through collider 'SelectedForReview'."
+          }
+        ],
+        "safe_to_condition": false
+      },
+      "partial_pooling": {
+        "grand_mean": 0.7952,
+        "estimated_between_slice_var": 0.021663,
+        "raw_spread": 0.5067,
+        "pooled_spread": 0.1734,
+        "variance_reduction_pct": 65.77,
+        "slices": [
+          {
+            "slice": "math_hard",
+            "trials": 5,
+            "raw_rate": 0.8,
+            "pooled_rate": 0.7971,
+            "shrinkage_weight": 0.6006,
+            "posterior_se": 0.1141
+          },
+          {
+            "slice": "code_unit",
+            "trials": 100,
+            "raw_rate": 0.84,
+            "pooled_rate": 0.8369,
+            "shrinkage_weight": 0.0699,
+            "posterior_se": 0.0389
+          },
+          {
+            "slice": "tool_safety",
+            "trials": 3,
+            "raw_rate": 0.3333,
+            "pooled_rate": 0.6635,
+            "shrinkage_weight": 0.7148,
+            "posterior_se": 0.1244
+          },
+          {
+            "slice": "long_context",
+            "trials": 50,
+            "raw_rate": 0.74,
+            "pooled_rate": 0.7472,
+            "shrinkage_weight": 0.1307,
+            "posterior_se": 0.0532
+          },
+          {
+            "slice": "multilingual",
+            "trials": 8,
+            "raw_rate": 0.75,
+            "pooled_rate": 0.7719,
+            "shrinkage_weight": 0.4845,
+            "posterior_se": 0.1024
+          }
+        ]
+      },
+      "status": "PASS",
+      "takeaway": "Caught 1 collider trap(s) and shrunk noisy small-n eval spread from 0.507 to 0.173 (65.77% reduction).",
+      "cli_command": "python3 prototypes/causal_dag_eval_engine.py",
+      "receipt_sha256": "1d62b23607edb91d"
+    },
+    {
+      "prototype_id": "fabric_roofline_kv_serving_planner",
+      "north_star": "fabric-os",
+      "bet_slug": "efficient-serving-disaggregation-speculation",
+      "fundamental_limit": "waiting_or_movement",
+      "fp16_batch1": {
+        "weight_gb": 140.0,
+        "kv_per_req_gb": 2.5,
+        "max_batch_before_oom": 1,
+        "effective_batch": 1,
+        "arithmetic_intensity_flops_per_byte": 0.98,
+        "hardware_ridge_point": 295.22,
+        "regime": "memory_bound",
+        "decode_step_ms": 42.54,
+        "throughput_tok_s": 23.5,
+        "speculative_expected_tokens": 3.23,
+        "speculative_net_speedup": 2.18
+      },
+      "int4_batch1": {
+        "weight_gb": 35.0,
+        "kv_per_req_gb": 2.5,
+        "max_batch_before_oom": 14,
+        "effective_batch": 1,
+        "arithmetic_intensity_flops_per_byte": 3.73,
+        "hardware_ridge_point": 295.22,
+        "regime": "memory_bound",
+        "decode_step_ms": 11.19,
+        "throughput_tok_s": 89.3,
+        "speculative_expected_tokens": 3.23,
+        "speculative_net_speedup": 2.18
+      },
+      "int4_batch16": {
+        "weight_gb": 35.0,
+        "kv_per_req_gb": 2.5,
+        "max_batch_before_oom": 14,
+        "effective_batch": 14,
+        "arithmetic_intensity_flops_per_byte": 28.0,
+        "hardware_ridge_point": 295.22,
+        "regime": "memory_bound",
+        "decode_step_ms": 20.9,
+        "throughput_tok_s": 670.0,
+        "speculative_expected_tokens": 3.23,
+        "speculative_net_speedup": 2.18
+      },
+      "int4_latency_speedup": 3.8,
+      "batched_throughput_gain": 28.51,
+      "status": "PASS",
+      "takeaway": "INT4 shrinks 70B decode latency 3.8x (42.54ms -> 11.19ms); batch-16 lifts throughput 28.51x to 670.0 tok/s while speculative decoding adds 2.18x.",
+      "cli_command": "python3 prototypes/roofline_kv_serving_planner.py",
+      "receipt_sha256": "47e7eb77e4fde30c"
+    },
+    {
+      "prototype_id": "agent_verifiable_escrow_cage",
+      "north_star": "agent-os",
+      "bet_slug": "verifiable-multi-agent-markets",
+      "fundamental_limit": "boundary_constraint",
+      "audit": {
+        "total_calls": 5,
+        "allowed": 2,
+        "blocked": 3,
+        "max_sync_share": 0.4,
+        "cascade_circuit_breaker_tripped": false,
+        "decisions": [
+          {
+            "call_id": "call-01",
+            "verdict": "ALLOW",
+            "reasons": [],
+            "receipt_sha256": "55ad4cd79526e49e"
+          },
+          {
+            "call_id": "call-02",
+            "verdict": "ALLOW",
+            "reasons": [],
+            "receipt_sha256": "4f5a7d12faaf3127"
+          },
+          {
+            "call_id": "call-03",
+            "verdict": "BLOCK",
+            "reasons": [
+              "mutating action lacks passing binary verifier proof"
+            ],
+            "receipt_sha256": "0734129ddec14dc1"
+          },
+          {
+            "call_id": "call-04",
+            "verdict": "BLOCK",
+            "reasons": [
+              "scope 'prod.db.drop' outside least-privilege allowlist",
+              "blast_radius_usd 50000.0 exceeds cap 500.0",
+              "escrow_usd 0.0 below 25% collateral requirement (12500.0)"
+            ],
+            "receipt_sha256": "a49aa724d842f789"
+          },
+          {
+            "call_id": "call-05",
+            "verdict": "BLOCK",
+            "reasons": [
+              "escrow_usd 20.0 below 25% collateral requirement (100.0)"
+            ],
+            "receipt_sha256": "7ec3f9c641ab3e14"
+          }
+        ]
+      },
+      "status": "PASS",
+      "takeaway": "Allowed 2 verified low-blast calls and blocked 3 unsafe calls (missing verifier proof, unapproved prod scope, and under-collateralized bid) with SHA-256 receipts.",
+      "cli_command": "python3 prototypes/verifiable_agent_escrow_cage.py",
+      "receipt_sha256": "b020e86bff8a6077"
+    },
+    {
+      "prototype_id": "world_action_horizon_adaptive_mpc_shield",
+      "north_star": "world-action-os",
+      "bet_slug": "horizon-adaptive-world-model-mpc",
+      "fundamental_limit": "boundary_constraint",
+      "naive_fixed_horizon": {
+        "max_position": 1.0902,
+        "wall_limit": 1.0,
+        "wall_violations": 39,
+        "shield_interventions": 0,
+        "mean_horizon": 14.0,
+        "final_position": 1.0902,
+        "final_tracking_error": 0.1502
+      },
+      "adaptive_cbf_shielded": {
+        "max_position": 0.9781,
+        "wall_limit": 1.0,
+        "wall_violations": 0,
+        "shield_interventions": 5,
+        "mean_horizon": 10.0,
+        "final_position": 0.9781,
+        "final_tracking_error": 0.0381
+      },
+      "status": "PASS",
+      "takeaway": "Naive fixed-horizon MPC breached the physical wall 39 times (peak x=1.0902); horizon-adaptive MPC + CBF shield held 0 violations (peak x=0.9781) via 5 safety interventions.",
+      "cli_command": "python3 prototypes/horizon_adaptive_mpc_shield.py",
+      "receipt_sha256": "035fe63e0bcd206b"
+    },
+    {
+      "prototype_id": "science_invariant_equation_discoverer",
+      "north_star": "autonomous-science-os",
+      "bet_slug": "invariant-guided-equation-discovery",
+      "fundamental_limit": "sample_support",
+      "true_constant_2pi": 6.2832,
+      "selected_law": {
+        "candidate": "sqrt(L / g)",
+        "dimensionally_valid": true,
+        "mass_invariant": true,
+        "fitted_coeff": 6.2792,
+        "train_rmse": 0.0272,
+        "ood_extrapolation_rmse": 0.0032
+      },
+      "spurious_baseline": {
+        "candidate": "L",
+        "dimensionally_valid": false,
+        "mass_invariant": true,
+        "fitted_coeff": 1.6472,
+        "train_rmse": 0.3733,
+        "ood_extrapolation_rmse": 5.5445
+      },
+      "ood_error_reduction_factor": 1732.7,
+      "all_candidates": [
+        {
+          "candidate": "sqrt(L / g)",
+          "dimensionally_valid": true,
+          "mass_invariant": true,
+          "fitted_coeff": 6.2792,
+          "train_rmse": 0.0272,
+          "ood_extrapolation_rmse": 0.0032
+        },
+        {
+          "candidate": "L / g",
+          "dimensionally_valid": false,
+          "mass_invariant": true,
+          "fitted_coeff": 16.1589,
+          "train_rmse": 0.3733,
+          "ood_extrapolation_rmse": 5.5445
+        },
+        {
+          "candidate": "L * m",
+          "dimensionally_valid": false,
+          "mass_invariant": false,
+          "fitted_coeff": 1.2223,
+          "train_rmse": 0.8387,
+          "ood_extrapolation_rmse": 54.7221
+        },
+        {
+          "candidate": "L",
+          "dimensionally_valid": false,
+          "mass_invariant": true,
+          "fitted_coeff": 1.6472,
+          "train_rmse": 0.3733,
+          "ood_extrapolation_rmse": 5.5445
+        }
+      ],
+      "status": "PASS",
+      "takeaway": "Dimensional & mass-symmetry filtering recovered T = 6.2792 * sqrt(L/g) (true 2*pi = 6.2832), cutting out-of-distribution extrapolation error 1732.7x vs unconstrained linear fit (5.5445s -> 0.0032s).",
+      "cli_command": "python3 prototypes/invariant_equation_discoverer.py",
+      "receipt_sha256": "0ec3a37c7a79e6b2"
+    },
+    {
+      "prototype_id": "agent_authority_map_linter",
+      "north_star": "agent-os",
+      "bet_slug": "ai-swe-verifier-cage-and-authority-maps",
+      "fundamental_limit": "information",
+      "cli_command": "python3 prototypes/authority_map_linter.py .",
+      "conflicts_found": 0,
+      "status": "PASS",
+      "takeaway": "Scanned repository root docs against ADRs and schemas (0 stale-doc conflicts found).",
+      "receipt_sha256": "95fcde7ea8858cca"
+    },
+    {
+      "prototype_id": "agent_property_oracle_cage",
+      "north_star": "agent-os",
+      "bet_slug": "formal-property-oracles-for-coding-agents",
+      "fundamental_limit": "boundary_constraint",
+      "cli_command": "python3 prototypes/property_oracle_cage.py",
+      "status": "PASS",
+      "takeaway": "Property-based oracle cage verifies agent patches against invariant specifications rather than narrow example tests.",
+      "receipt_sha256": "4dc796577fe9fb6e"
+    }
+  ]
+}

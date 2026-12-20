@@ -67,6 +67,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       ["/fabric", "FabricOS", Cpu],
       ["/agents", "AgentOS", Workflow],
       ["/playground", "Interactive labs", Sliders],
+      ["/prototypes", "OS prototypes", FlaskConical],
       ["/labs", "Phase labs", FlaskConical],
     ],
   },

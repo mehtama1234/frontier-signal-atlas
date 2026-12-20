@@ -126,6 +126,7 @@ def main() -> int:
     for rel_src, dst_name in [
         ("data/whitepapers.json", "whitepapers.json"),
         ("data/decks.json", "decks.json"),
+        ("data/prototype-results.json", "prototype-results.json"),
         ("data/exports/lab-verification-results.json", "lab-verification-results.json"),
     ]:
         src = ROOT / rel_src
