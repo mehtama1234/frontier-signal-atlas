@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { BoundaryNote, StatusTag } from "@mehtama1234/signal-desk-ui";
 import { StateBanner } from "@mehtama1234/signal-desk-ui/finance";
 import { DoesNotShowSlide, ExportChecklist, TitleSlide } from "@mehtama1234/signal-desk-ui/exports";
@@ -9,6 +10,7 @@ import { WhyLadderDiagram } from "../WhyLadderDiagram";
 import { StudioComparePanel } from "./StudioComparePanel";
 import {
   buildRooflineHandoffUrl,
+  buildStudioConferenceHref,
   getLimitLabel,
   READER_TABS,
   type CoursePacket,
@@ -106,6 +108,13 @@ export function StudioBriefDetail({
           >
             Export JSON
           </button>
+          <Link
+            href={buildStudioConferenceHref(activePacket.fundamental_limit)}
+            className="btn-inline"
+            data-testid="btn-studio-open-conference"
+          >
+            Conference Whitepaper &amp; Deck →
+          </Link>
           <a
             href={buildRooflineHandoffUrl(activePacket)}
             target="_blank"

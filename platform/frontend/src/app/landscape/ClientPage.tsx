@@ -9,6 +9,7 @@ import { WhyLadderDiagram } from "../../components/WhyLadderDiagram";
 import {
   LIMIT_LABELS,
   buildAnchorCourseHref,
+  buildConferenceTopicHref,
   countMatchingSubtopics,
   filterLandscapeTopics,
   flattenSubtopics,
@@ -181,15 +182,24 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
                     )}
                   </div>
                 </div>
-                {activeSubtopic.anchor_repo && (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
                   <Link
-                    href={buildAnchorCourseHref(activeSubtopic.anchor_repo)}
+                    href={buildConferenceTopicHref(activeSubtopic.topic_id)}
                     className="journey-switch"
-                    data-testid="btn-open-anchor-course"
+                    data-testid="btn-landscape-open-conference"
                   >
-                    Open Anchor Course Briefs →
+                    Open Whitepaper &amp; Slide Deck →
                   </Link>
-                )}
+                  {activeSubtopic.anchor_repo && (
+                    <Link
+                      href={buildAnchorCourseHref(activeSubtopic.anchor_repo)}
+                      className="journey-switch"
+                      data-testid="btn-open-anchor-course"
+                    >
+                      Open Anchor Course Briefs →
+                    </Link>
+                  )}
+                </div>
               </div>
 
               {/* Visual 6-Limit Conceptual Illustration */}

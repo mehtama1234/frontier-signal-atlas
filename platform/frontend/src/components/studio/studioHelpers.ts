@@ -179,6 +179,25 @@ export function mapLimitToWorkloadFamily(fundamentalLimit: string): "serving" | 
   return "quant";
 }
 
+export const LIMIT_TO_CONFERENCE_TOPIC_ID: Record<string, string> = {
+  waiting_or_movement: "efficient_ai_systems_and_hardware_codesign",
+  information: "information_limits_convexity_and_causal_rigor",
+  boundary_constraint: "preference_alignment_interpretability_and_safety",
+  feedback_or_delay: "physical_ai_control_and_world_models",
+  sample_support: "data_flywheels_continual_learning_and_memory",
+  incentive_or_proxy_gap: "strategic_agents_and_market_mechanisms",
+};
+
+export const DEFAULT_CONFERENCE_TOPIC_ID = "efficient_ai_systems_and_hardware_codesign";
+
+export function mapLimitToConferenceTopicId(limit: string): string {
+  return LIMIT_TO_CONFERENCE_TOPIC_ID[limit] ?? DEFAULT_CONFERENCE_TOPIC_ID;
+}
+
+export function buildStudioConferenceHref(limit: string): string {
+  return `/conference?topic=${encodeURIComponent(mapLimitToConferenceTopicId(limit))}`;
+}
+
 export function buildRooflineHandoffPayload(pkt: CoursePacket): RooflineHandoffPayload {
   const family = mapLimitToWorkloadFamily(pkt.fundamental_limit);
   return {

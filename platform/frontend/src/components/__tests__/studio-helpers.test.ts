@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   buildRooflineHandoffPayload,
   buildRooflineHandoffUrl,
+  buildStudioConferenceHref,
   filterCoursePackets,
   getCompareCandidates,
   getLimitLabel,
+  mapLimitToConferenceTopicId,
   mapLimitToWorkloadFamily,
   sortCoursePackets,
   type CoursePacket,
@@ -225,5 +227,47 @@ describe("Studio pure filtering, sorting, and RooflineOS handoff helpers", () =>
     expect(candidates.map((p) => p.id)).toEqual(["p1"]);
     const allCandidates = getCompareCandidates(SAMPLE_PACKETS, "p2", 60);
     expect(allCandidates.map((p) => p.id)).toEqual(["p1", "p3"]);
+  });
+
+  it("maps all 6 fundamental limits to their conference topic IDs with fallback for unknown limits", () => {
+    expect(mapLimitToConferenceTopicId("waiting_or_movement")).toBe(
+      "efficient_ai_systems_and_hardware_codesign",
+    );
+    expect(mapLimitToConferenceTopicId("information")).toBe(
+      "information_limits_convexity_and_causal_rigor",
+    );
+    expect(mapLimitToConferenceTopicId("boundary_constraint")).toBe(
+      "preference_alignment_interpretability_and_safety",
+    );
+    expect(mapLimitToConferenceTopicId("feedback_or_delay")).toBe(
+      "physical_ai_control_and_world_models",
+    );
+    expect(mapLimitToConferenceTopicId("sample_support")).toBe(
+      "data_flywheels_continual_learning_and_memory",
+    );
+    expect(mapLimitToConferenceTopicId("incentive_or_proxy_gap")).toBe(
+      "strategic_agents_and_market_mechanisms",
+    );
+    expect(mapLimitToConferenceTopicId("unknown_limit")).toBe(
+      "efficient_ai_systems_and_hardware_codesign",
+    );
+    expect(mapLimitToConferenceTopicId("")).toBe(
+      "efficient_ai_systems_and_hardware_codesign",
+    );
+  });
+
+  it("builds encoded /conference?topic= links from fundamental limits", () => {
+    expect(buildStudioConferenceHref("waiting_or_movement")).toBe(
+      "/conference?topic=efficient_ai_systems_and_hardware_codesign",
+    );
+    expect(buildStudioConferenceHref("feedback_or_delay")).toBe(
+      "/conference?topic=physical_ai_control_and_world_models",
+    );
+    expect(buildStudioConferenceHref("incentive_or_proxy_gap")).toBe(
+      "/conference?topic=strategic_agents_and_market_mechanisms",
+    );
+    expect(buildStudioConferenceHref("unknown_limit")).toBe(
+      "/conference?topic=efficient_ai_systems_and_hardware_codesign",
+    );
   });
 });

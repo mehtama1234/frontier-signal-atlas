@@ -32,6 +32,8 @@ def main() -> int:
         run(["python3", "scripts/ingest_signals.py"])
         run(["python3", "scripts/build_site.py"])
         run(["python3", "scripts/validate_site.py"])
+        run(["python3", "scripts/build_conference_kit.py", "--verify-only"])
+        run(["python3", "scripts/build_master_curriculum.py", "--verify-only"])
     except subprocess.CalledProcessError as exc:
         return exc.returncode
     return 0

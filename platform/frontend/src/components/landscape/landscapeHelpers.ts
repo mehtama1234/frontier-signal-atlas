@@ -158,6 +158,12 @@ export function buildAnchorCourseHref(anchorRepo: string): string {
   return `/studio?repo=${encodeURIComponent(anchorRepo)}`;
 }
 
+export function buildConferenceTopicHref(topicId: string): string {
+  const trimmed = topicId.trim();
+  if (!trimmed) return "/conference";
+  return `/conference?topic=${encodeURIComponent(trimmed)}`;
+}
+
 export function formatPinnedSourceHead(anchorRepo: string, anchorPath: string): string {
   return `Pinned Source: ${anchorRepo}/${anchorPath}`;
 }

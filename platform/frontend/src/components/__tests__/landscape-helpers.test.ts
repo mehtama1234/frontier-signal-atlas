@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   LIMIT_LABELS,
   buildAnchorCourseHref,
+  buildConferenceTopicHref,
   collectLimitCounts,
   countMatchingSubtopics,
   filterLandscapeTopics,
@@ -326,6 +327,20 @@ describe("landscapeHelpers", () => {
       expect(buildAnchorCourseHref("owner/repo with space")).toBe(
         "/studio?repo=owner%2Frepo%20with%20space",
       );
+    });
+
+    it("builds encoded conference topic href and falls back on blank input", () => {
+      expect(buildConferenceTopicHref("test_time_compute")).toBe(
+        "/conference?topic=test_time_compute",
+      );
+      expect(buildConferenceTopicHref("  world_models  ")).toBe(
+        "/conference?topic=world_models",
+      );
+      expect(buildConferenceTopicHref("topic/with space")).toBe(
+        "/conference?topic=topic%2Fwith%20space",
+      );
+      expect(buildConferenceTopicHref("")).toBe("/conference");
+      expect(buildConferenceTopicHref("   ")).toBe("/conference");
     });
 
     it("formats pinned source head and line with safe fallbacks", () => {
