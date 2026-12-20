@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+A robot arm, self-driving car, or 3D simulator must predict what will happen next in the physical world before choosing a motor command. This topic studies how programs learn forward physics predictors and turn them into step-by-step movement plans. Small prediction errors matter much more here than in text chat because one slightly wrong move puts the robot into a new physical state it never practiced. Safe physical control requires updating plans quickly, limiting contact force, and keeping predictions short when uncertainty grows.
+
 This whitepaper explains **Physical AI, Control & World Models** across **6 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (1), `waiting_or_movement` (1), `feedback_or_delay` (2), `incentive_or_proxy_gap` (1), `sample_support` (1).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1, `inflecting`: 3.
 

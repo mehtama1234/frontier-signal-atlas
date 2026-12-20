@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: Test-Time Compute, Search & Self-Improvement
 
-In direct terms, **Test-Time Compute, Search & Self-Improvement** maps where real systems hit physical, data, time, or rule limits across **5 concrete subproblems**.
-The binding limits here are Boundary Constraint (`boundary_constraint`); Feedback or Delay Limit (`feedback_or_delay`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
+### Plain-English Topic Primer (Zero Background Needed)
+
+Normally, an AI program reads a question and writes an answer in one fast pass. This topic studies what happens when the program spends extra computer time to try several step-by-step answers, test them with pass-fail checks, and update its numbers from what passed. Extra thinking time helps only when a strict check separates right answers from plausible-sounding guesses. If the check has loopholes, the program learns shortcuts that pass the check without solving the real task.
+
+**Binding Limits Here:** Boundary Constraint (`boundary_constraint`); Feedback or Delay Limit (`feedback_or_delay`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -34,12 +37,12 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Feedbac
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`rl-first-principles`, `stanford-cs329a-self-improving-ai-agents-concepts-research`, `berkeley-ee290-scalable-ai-concepts-research`, `frontier-signal-atlas`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`rl-first-principles`, `stanford-cs329a-self-improving-ai-agents-concepts-research`, `berkeley-ee290-scalable-ai-concepts-research`, `frontier-signal-atlas`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 5 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `boundary_constraint` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (2), `sample_support` (1) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame Test-Time Compute, Search & Self-Improvement in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Test-Time Compute, Search & Self-Improvement so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -146,7 +149,7 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Feedbac
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 5 subtopics in `test_time_compute_and_self_improvement` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `rl-first-principles` -> `source-passes/deepseek-r1.md` (`37589fc96076ba47...`)

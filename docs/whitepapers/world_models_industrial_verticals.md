@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Companies use learned simulators to test self-driving cars on rare road hazards, forecast weather, model living cells, and check computer code before running it live. This topic studies what breaks when a simulator leaves clean lab benchmarks and faces real industrial workloads. Rare dangerous events are scarce in recorded data, so simulators often guess poorly right where safety matters most. Useful vertical simulators pair learned predictions with real physical measurements and strict test checks.
+
 This whitepaper explains **World Models in Production: Driving, Scientific & Digital Simulators** across **3 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `boundary_constraint` (1), `incentive_or_proxy_gap` (1), `sample_support` (1).
 Current maturity mix: `deploying`: 2, `emerging`: 1.
 

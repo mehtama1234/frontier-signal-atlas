@@ -231,6 +231,24 @@ describe("conferenceHelpers", () => {
     expect(slides[9].title).toContain("claims_allowed: false");
     expect(slides[9].doesNotShow?.join(" ")).toContain("claims_allowed: false");
 
+    const UNEXPLAINED_JARGON = [
+      "kv cache",
+      "all-reduce",
+      "prefill",
+      "decode",
+      "rollout drift",
+      "covariate shift",
+      "proxy overoptimization",
+      "actuation",
+      "memory bus",
+      "off-chip",
+      "open-loop",
+      "lossy",
+      "telemetry",
+      "convergence proof",
+      "lower bound",
+    ];
+
     for (const slide of slides) {
       expect(slide.speakerNotes.length).toBeGreaterThan(20);
       const combined = [
@@ -245,6 +263,10 @@ describe("conferenceHelpers", () => {
       expect(findBannedCliches(combined)).toEqual([]);
       expect(findVagueWords(combined)).toEqual([]);
       expect(findAnalogyPhrases(combined)).toEqual([]);
+      const lower = combined.toLowerCase();
+      for (const term of UNEXPLAINED_JARGON) {
+        expect(lower).not.toContain(term);
+      }
     }
   });
 

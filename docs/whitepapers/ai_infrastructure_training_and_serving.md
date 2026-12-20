@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Training and serving large AI programs requires thousands of linked chips, fast network cables, cooling systems, and carefully timed data transfers. This topic studies how to split work across machines, overlap math with network transfers, and separate reading long inputs from writing one word-piece at a time. When chips sit idle waiting for power, cooling, memory reads, or slow network links, adding more raw math speed does not help. Good infrastructure keeps every chip fed without letting one stalled machine freeze the whole cluster.
+
 This whitepaper explains **AI Infrastructure, Distributed Training & Inference Serving** across **6 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `boundary_constraint` (1), `waiting_or_movement` (3), `feedback_or_delay` (2).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 

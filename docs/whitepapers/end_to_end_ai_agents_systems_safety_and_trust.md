@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+An AI agent does not just reply with text; it clicks buttons, runs commands, edits files, and calls external tools across many steps. This topic studies how to train, test, and safely confine multi-step agents so one mistake does not corrupt real accounts or leak private keys. Because errors multiply across steps, an agent that succeeds most of the time on one step can still fail often on a ten-step job. Safe deployment requires isolated workspaces, strict permission locks, and tests that check whether the agent passes reliably on repeated runs.
+
 This whitepaper explains **End-to-End AI Agents: RL Systems, Verticals, Safety & Trust** across **10 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `information` (3), `boundary_constraint` (2), `waiting_or_movement` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (2), `sample_support` (1).
 Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflecting`: 3, `maturing`: 2.
 

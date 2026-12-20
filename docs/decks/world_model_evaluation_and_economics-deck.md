@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: World-Model Evaluation, Physics Verification & Deployment Economics
 
-In direct terms, **World-Model Evaluation, Physics Verification & Deployment Economics** maps where real systems hit physical, data, time, or rule limits across **3 concrete subproblems**.
-The binding limits here are Information Limit (`information`); Waiting or Movement Limit (`waiting_or_movement`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
+### Plain-English Topic Primer (Zero Background Needed)
+
+A video simulator can look sharp to the human eye while still breaking basic laws of motion, solid contact, or cause and effect. This topic studies how to test whether a learned world simulator actually obeys physics instead of just generating pretty frames. It also tracks the real computing cost of collecting video data, filtering bad clips, and running long simulations. Without hard physics checks and clear cost bounds, teams spend huge budgets on simulators that fail the first time a controller relies on them.
+
+**Binding Limits Here:** Information Limit (`information`); Waiting or Movement Limit (`waiting_or_movement`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -32,12 +35,12 @@ The binding limits here are Information Limit (`information`); Waiting or Moveme
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 3 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `waiting_or_movement` (1), `incentive_or_proxy_gap` (1) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame World-Model Evaluation, Physics Verification & Deployment Economics in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for World-Model Evaluation, Physics Verification & Deployment Economics so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -104,7 +107,7 @@ The binding limits here are Information Limit (`information`); Waiting or Moveme
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `world_model_evaluation_and_economics` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `frontier-signal-atlas` -> `data/sources/world-models/worldmark-2604.21686.txt` (`7e12f9cb3e2ff54c...`)

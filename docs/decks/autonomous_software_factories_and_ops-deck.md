@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: Autonomous Software Factories, Operations & Economics
 
-In direct terms, **Autonomous Software Factories, Operations & Economics** maps where real systems hit physical, data, time, or rule limits across **5 concrete subproblems**.
-The binding limits here are Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
+### Plain-English Topic Primer (Zero Background Needed)
+
+Software teams now run background programs to update old codebases, watch live servers, and propose fixes when an outage starts. This topic studies the full operating loop: finding exact code dependencies, keeping repeated prompt costs low, limiting what an automated fix can touch, and blocking poisoned external tools. Running agents continuously turns small unit costs and rare security slips into major production risks. Safe software factories rely on exact code-structure tools, isolated virtual machines, and bounded rollback rules.
+
+**Binding Limits Here:** Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -34,12 +37,12 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`stanford-cs146s-modern-software-dev-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`stanford-cs146s-modern-software-dev-concepts-research`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 5 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `boundary_constraint` (1), `waiting_or_movement` (1), `feedback_or_delay` (2) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame Autonomous Software Factories, Operations & Economics in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Autonomous Software Factories, Operations & Economics so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -146,7 +149,7 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 5 subtopics in `autonomous_software_factories_and_ops` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/loop-engineering-feedback-cages.json` (`21687ab2ce2b96a5...`)

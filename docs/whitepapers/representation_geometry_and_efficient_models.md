@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Before an AI program can calculate an answer, it must store text, shapes, molecules, or motion as lists of numbers. This topic studies how the layout of those numbers affects both computer speed and physical accuracy. Reading very long inputs stalls when the chip has to move too many saved numbers back and forth from memory. Building physical symmetry rules (such as knowing a rotated molecule is still the same molecule) directly into the math lets the program learn from far fewer examples.
+
 This whitepaper explains **Representation, Geometry & Efficient Sequence/Field Models** across **3 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `boundary_constraint` (1), `waiting_or_movement` (1), `sample_support` (1).
 Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 

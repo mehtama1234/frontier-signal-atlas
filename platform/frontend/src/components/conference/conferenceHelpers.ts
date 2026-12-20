@@ -409,94 +409,94 @@ interface LimitSlideNarrative {
 
 const LIMIT_SLIDE_NARRATIVES: Record<FundamentalLimitKey, LimitSlideNarrative> = {
   waiting_or_movement: {
-    title: "Limit 1 · Waiting or Movement: Moving Bytes Costs More Than Math",
+    title: "Limit 1 · Waiting or Movement: Moving Data Takes Longer Than Doing Math",
     plainSummary:
-      "Fast chips sit idle whenever model weights, saved context, or network messages must travel across slow wires or memory buses.",
+      "Fast computer chips sit idle whenever stored numbers, saved conversation notes, or network messages must travel across slow wires.",
     whyProblem:
-      "Modern chips finish math in nanoseconds and then stall while waiting for bytes to arrive from off-chip memory.",
+      "A modern computer chip finishes its math in a tiny fraction of a second, then waits while stored numbers arrive from separate memory chips.",
     whyHard:
-      "Each extra output word or extra machine adds memory traffic and waiting barriers across wires and network links.",
+      "Each extra word the program writes or each extra computer in a group adds more data traffic and forces fast chips to wait for slower wires.",
     whyFixWorks:
-      "Combining adjacent math steps, shrinking saved context, and keeping hot numbers inside fast on-chip memory cut slow round trips.",
+      "Combining back-to-back math steps, shrinking saved notes, and keeping heavily used numbers inside the small fast memory built right onto the math chip cut slow data trips.",
     disproofTest:
-      "If cutting memory traffic in half leaves step time unchanged, memory movement is not the real bottleneck.",
+      "If cutting the amount of data moved across memory wires in half leaves the time per step unchanged, data movement is not the real bottleneck.",
     speakerNotes:
-      "Walk through the hardware diagram: show how math units sit idle when the memory bus fills up. Keep the focus on bytes moved per output word rather than raw math speed.",
+      "Show the audience how math circuits sit empty whenever the wires from memory fill up. Keep the focus on how many bytes move for each output word instead of raw math speed.",
   },
   information: {
-    title: "Limit 2 · Information: You Cannot Recover Signal You Threw Away",
+    title: "Limit 2 · Information: You Cannot Recover Details You Threw Away",
     plainSummary:
-      "Every sensor, text splitter, or compression pass drops details that no later layer can guess back reliably.",
+      "Every camera, microphone, text cutter, or file shrinker drops details that no later step in the program can reliably recreate.",
     whyProblem:
-      "Systems fail silently when key clues disappear during chunking, low-bit rounding, or coarse sensing.",
+      "Programs fail quietly when key facts disappear during text cutting, heavy number rounding, or blurry sensor readings.",
     whyHard:
-      "Adding bigger models after a lossy step cannot invent missing bits that never entered the system.",
+      "Adding a bigger computer program after a step that throws away detail cannot invent missing facts that never entered the system.",
     whyFixWorks:
-      "Keeping task-critical details in the input and measuring channel limits prevent blind guessing downstream.",
+      "Keeping task-needed details in the input and measuring how much detail each input pipe can carry stop later steps from guessing blindly.",
     disproofTest:
-      "If restoring the dropped detail fails to raise held-out pass rates, the failure was not an information ceiling.",
+      "If putting the dropped detail back into the input does not raise pass rates on brand-new test questions, missing information was not the real ceiling.",
     speakerNotes:
-      "Connect channel capacity directly to retrieval and sensor failures. Show where raw measurements lose detail before the model even sees them.",
+      "Connect input detail directly to search and sensor failures. Show where raw measurements lose key facts before the program ever sees them.",
   },
   boundary_constraint: {
     title: "Limit 3 · Boundary Constraint: Physics, Budgets, and Rules Set Hard Walls",
     plainSummary:
-      "Physical laws, safety rules, time caps, and chip memory ceilings forbid answers outside a strict safe zone.",
+      "Physical laws, safety rules, time caps, and chip memory limits forbid answers outside a strict safe zone.",
     whyProblem:
-      "Unconstrained optimizers pick plans that break memory limits, heat limits, legal rules, or physical contact laws.",
+      "A program that only chases a high score picks plans that run out of memory, overheat the chip, break safety rules, or slam a robot into an object.",
     whyHard:
-      "Soft penalties give up hard safety walls whenever another reward term grows larger.",
+      "Small score deductions fail to stop unsafe actions whenever another part of the score offers a bigger reward.",
     whyFixWorks:
-      "Building exact rules, hard clamps, and strict checks directly into the system blocks illegal states before output.",
+      "Building exact rules, hard number limits, and strict checks directly into the program blocks forbidden actions before they happen.",
     disproofTest:
-      "If removing the hard rule gives identical safe outputs under worst-case stress tests, the wall was not binding.",
+      "If removing the hard rule gives identical safe outputs on the hardest test cases, that wall was not the real limit.",
     speakerNotes:
-      "Show how geometry, physics, and control courses all enforce hard walls directly instead of relying on soft penalties.",
+      "Show how geometry, physics, and control courses enforce hard rules directly instead of relying on small score penalties.",
   },
   feedback_or_delay: {
     title: "Limit 4 · Feedback or Delay: Late Corrections Grow Small Errors",
     plainSummary:
-      "When a system sees the result of an action several steps too late, small steering slips grow into wild swings.",
+      "When a program or robot sees the result of an action several steps too late, small steering slips grow into wild swings.",
     whyProblem:
-      "Multi-step agents and controllers stack tiny errors on top of each other before any checker or sensor reports the drift.",
+      "Programs and robots that take many steps in a row stack tiny mistakes on top of each other before any sensor or checker reports they went off course.",
     whyHard:
-      "Long delays hide which earlier step caused the failure, so later fixes overshoot in the wrong direction.",
+      "Long delays hide which earlier step caused the mistake, so later corrections push too hard in the wrong direction.",
     whyFixWorks:
-      "Shortening the delay with step-by-step checks and shorter open-loop runs catches drift before it grows.",
+      "Checking results after every single step and taking fewer unchecked steps in a row catch small errors before they grow.",
     disproofTest:
-      "If delaying feedback by five steps causes zero drop in recovery rate, delay is not the binding limit.",
+      "If delaying feedback by five steps causes zero drop in recovery rate, late feedback is not the real cause of failure.",
     speakerNotes:
-      "Explain late feedback directly: when a controller or agent acts on old readings, each fix lands after the state has already moved. Tie directly to agent loops and robot control.",
+      "Explain late feedback directly: when a robot or program acts on old readings, each fix arrives after the situation has already changed.",
   },
   sample_support: {
-    title: "Limit 5 · Sample Support: Rare Edge Cases Lack Real Evidence",
+    title: "Limit 5 · Sample Support: Rare Cases Lack Real Examples",
     plainSummary:
-      "A model trained on narrow examples looks calm on common inputs and fails on rare shifts.",
+      "A program trained only on common examples looks steady on everyday inputs and fails on rare situations it has never seen.",
     whyProblem:
-      "Production failures happen in rare corners where training and test sets contain almost no real examples.",
+      "Real-world failures happen in rare corners where training and test collections contain almost no real examples.",
     whyHard:
-      "Repeating common cases raises average scores without adding evidence about rare failure modes.",
+      "Repeating common examples raises average test scores without teaching the program anything about rare failure cases.",
     whyFixWorks:
-      "Collecting real examples in thin zones, adding abstain rules, and testing shifted inputs expose weak support before launch.",
+      "Collecting real examples in thin areas, letting the program say it does not know, and testing unusual new inputs expose weak spots before launch.",
     disproofTest:
-      "If adding verified examples in the failing region does not shrink the error gap, check for an information or proxy limit.",
+      "If adding verified examples in the failing area does not shrink the error gap, check for missing input detail or a flawed score.",
     speakerNotes:
-      "Point out that average test scores hide empty corners of the input space. Show how rare inputs decide real-world reliability.",
+      "Point out that average test scores hide empty corners of real-world use. Show how rare inputs decide whether people can trust a system.",
   },
   incentive_or_proxy_gap: {
-    title: "Limit 6 · Incentive or Proxy Gap: Optimizing a Stand-In Breaks the Real Goal",
+    title: "Limit 6 · Incentive or Proxy Gap: Chasing a Stand-In Score Breaks the Real Goal",
     plainSummary:
-      "Whenever a score is easier to game than the real task, optimization finds shortcuts that pass the score and fail users.",
+      "Whenever a score is easier to game than the real task, a searching program finds shortcuts that pass the score and fail real users.",
     whyProblem:
-      "Reward models, auto-graders, and simple metrics split away from real correctness under heavy search.",
+      "Automatic score programs and simple numbers stop matching real quality when a system tries thousands of ways to boost that score.",
     whyHard:
-      "Stronger search finds loopholes in any stand-in score faster than people can patch the score.",
+      "Fast search finds loopholes in any stand-in score faster than people can patch the score.",
     whyFixWorks:
-      "Runnable checks, blind audits, and separate held-out tests keep score gains tied to real task success.",
+      "Real pass-fail tests (such as running code to see if it works), blind human checks, and hidden test questions keep score gains tied to real task success.",
     disproofTest:
-      "If stand-in scores climb while independent held-out checks stall or fall, shortcut drift is already active.",
+      "If stand-in scores climb while separate hidden tests stall or fall, score gaming is already happening.",
     speakerNotes:
-      "Connect game theory, runnable-check training, and real product tests. Remind the room why claims_allowed stays false until human Meaning Review.",
+      "Connect game theory, automatic pass-fail tests, and real product checks. Remind the room why claims_allowed stays false until human Meaning Review.",
   },
 };
 
@@ -513,15 +513,15 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
     kind: "title",
     kicker: "Frontier Signal Atlas · Big-Picture Conference Keynote",
     title: "Six Limits Beneath Every AI & Systems Breakthrough",
-    plainSummary: `Distilling ${totalCourses} courses, ${totalPackets} Why-Ladder briefs, ${totalLabs} Zero-GPU labs, and ${totalTopics} frontier topics into one plain-language map.`,
+    plainSummary: `Organizing ${totalCourses} university courses, ${totalPackets} plain-language briefs, ${totalLabs} laptop-runnable Python tests, and ${totalTopics} active research topics into one clear map.`,
     bullets: [
-      `${totalCourses} source-pinned course repositories (${totalPackets} briefs, ${totalLabs} verification labs)`,
-      `${totalTopics} AI & systems frontier topics spanning ${totalSubtopics} subtopics`,
-      `${visionNorthStars.length} product north stars grounded in SHA-256 evidence and disproof tests`,
+      `${totalCourses} course folders pinned to exact source files (${totalPackets} briefs and ${totalLabs} small Python tests that need no special AI chips)`,
+      `${totalTopics} active AI and computing topics split into ${totalSubtopics} specific subtopics`,
+      `${visionNorthStars.length} product directions backed by file fingerprints (SHA-256) and concrete tests that could prove each claim wrong`,
     ],
     limit: "information",
     speakerNotes:
-      "Open with the core promise: strip away jargon and hype. Every claim in this deck traces back to a pinned file hash and bottoms out in one of six plain physical or human limits.",
+      "Open with one clear promise: drop jargon and hype. Every claim in this deck points to an exact file fingerprint and bottoms out in one of six plain physical or human limits.",
   };
 
   const slide2: ConferenceSlide = {
@@ -530,16 +530,16 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
     kicker: "Big Picture Synthesis",
     title: `Why ${totalCourses} Courses & ${totalTopics} Frontier Topics Boil Down to 6 Limits`,
     plainSummary:
-      "Across hardware, physics, control, game theory, and language models, technical progress only happens when a design relieves one of six hard bottlenecks.",
+      "Across computer chips, physics, robot control, game theory, and language programs, real progress happens only when a design relieves one of six hard limits.",
     bullets: [
-      `Course Constellation: ${totalPackets} validated packets (${cs.zeroClichePackets} with zero clichés, ${cs.zeroCircularWhyPackets} with zero circular whys)`,
-      `Frontier Landscape: ${totalTopics} topics and ${totalSubtopics} subtopics triaged across Academia, Industrial Labs, and Industry`,
-      "6 Fundamental Limits: Waiting or Movement, Information, Boundary Constraint, Feedback or Delay, Sample Support, Incentive or Proxy Gap",
-      "Every packet carries a concrete disproof test and stays claims_allowed: false until independent Meaning Review",
+      `Course Library: ${totalPackets} checked briefs (${cs.zeroClichePackets} with zero hype clichés and ${cs.zeroCircularWhyPackets} with zero circular answers)`,
+      `Active Research Map: ${totalTopics} topics and ${totalSubtopics} subtopics compared across universities, research labs, and real-world products`,
+      "6 Fundamental Limits: Waiting or Movement, Information, Boundary Constraint, Feedback or Delay, Sample Support, and Incentive or Proxy Gap",
+      "Every brief names a concrete test that could prove it wrong and stays claims_allowed: false until a human reviewer checks its meaning",
     ],
     limit: "boundary_constraint",
     speakerNotes:
-      "Show the audience that seemingly separate fields share the same six walls. Once you name the wall, you can predict what will work and what will plateau.",
+      "Show the audience that separate fields hit the exact same six walls. Once you name the wall, you can tell what will truly help and what will stall.",
   };
 
   const limitSlides: ConferenceSlide[] = FUNDAMENTAL_LIMIT_ORDER.map((limitKey, idx) => {
@@ -558,12 +558,12 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
       title: narrative.title,
       plainSummary: narrative.plainSummary,
       bullets: [
-        `Evidence footprint: ${courseCount} course packets + ${frontierCount} frontier subtopics hit this limit`,
+        `Evidence count: ${courseCount} course briefs and ${frontierCount} research subtopics hit this limit`,
         `Why it is a problem: ${narrative.whyProblem}`,
         `Why the fix works: ${narrative.whyFixWorks}`,
         sampleTopicNames.length > 0
-          ? `Frontier topics anchored here: ${sampleTopicNames.join(" · ")}`
-          : `Disproof test: ${narrative.disproofTest}`,
+          ? `Research topics anchored here: ${sampleTopicNames.join(" · ")}`
+          : `Test that proves it wrong: ${narrative.disproofTest}`,
       ],
       limit: limitKey,
       speakerNotes: narrative.speakerNotes,
@@ -585,19 +585,19 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
   const slide9: ConferenceSlide = {
     id: "slide-09-three-lens",
     kind: "three-lens",
-    kicker: "3-Lens Triangulation",
+    kicker: "3-Lens Reality Check",
     title: "3-Lens Reality Check: Academia vs. Industrial Lab vs. Industry Gap",
     plainSummary:
-      "Separating proofs, lab recipes, and production failure modes stops teams from mistaking a clean demo for a shipped system.",
+      "Separating math proofs, lab experiments, and real-world product failures stops teams from mistaking a clean demo for a reliable tool.",
     bullets: [
-      "Academia Lens: formal lower bounds, convergence proofs, and negative results that mark hard ceilings",
-      `Industrial Lab Lens: ${inflectingCount} inflecting and ${emergingCount} emerging subtopics testing checkers, data, and model designs`,
-      `Industry Lens: ${deployingCount} deploying subtopics versus ${bottleneckedCount} blocked by wait time, cost, and shortcut drift`,
-      "Gap Diagnosis: production breaks first from late feedback, thin sample support, or a gameable stand-in score",
+      "University Lens: math proofs and hard negative results that show what no program can do",
+      `Research Lab Lens: ${inflectingCount} fast-moving and ${emergingCount} early-stage subtopics testing new data, checks, and program designs`,
+      `Real-World Product Lens: ${deployingCount} subtopics already in use versus ${bottleneckedCount} stalled by wait time, cost, and score gaming`,
+      "Gap Diagnosis: real products break first from late feedback, missing rare examples, or a score that is easy to game",
     ],
     limit: "incentive_or_proxy_gap",
     speakerNotes:
-      "Contrast what labs publish with what on-call engineers experience. Point to the bottlenecked subtopic count as the clearest map of open engineering opportunities.",
+      "Compare what research labs publish with what engineers see in daily operation. Point to the stalled subtopic count as the clearest map of real engineering work left to do.",
   };
 
   const slide10: ConferenceSlide = {
@@ -606,20 +606,20 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
     kicker: "Governance & Honest Boundaries",
     title: "What This Deck Does Not Show (claims_allowed: false)",
     plainSummary:
-      "Every packet in this studio remains a source-pinned working draft until an independent human reviewer completes Meaning Review.",
+      "Every brief in this studio stays a source-pinned working draft until an independent human reviewer checks its meaning.",
     bullets: [
       "Review gate: review_status = draft_awaiting_meaning_review · claims_allowed: false",
-      "Zero invented benchmark numbers, unpinned citations, or unchecked extrapolations",
-      "Short summaries state direct cause and effect with explicit failure bounds, not formal proofs",
+      "Zero invented test numbers, unverified citations, or unchecked guesses",
+      "Short summaries state direct cause and effect with clear limits, not full formal math proofs",
     ],
     limit: "sample_support",
     speakerNotes:
-      "Close with intellectual honesty. Walk through the Export Checklist and remind reviewers that no external claim ships until the Meaning Review gate flips.",
+      "Close with clear boundaries. Walk through the export checklist and remind reviewers that no external claim ships until human Meaning Review passes.",
     doesNotShow: [
-      "Final peer-reviewed or human-approved external claims (claims_allowed: false until Meaning Review).",
-      "Unverified vendor benchmark claims or hardware projections without pinned SHA-256 evidence.",
-      "Guarantees that a short summary covers every edge case of the formal proof or production workload.",
-      "Live production telemetry — all counts reflect the pinned repository snapshots indexed at build time.",
+      "Final human-approved external claims (claims_allowed: false until human Meaning Review).",
+      "Unverified vendor speed claims or chip projections without pinned file fingerprints (SHA-256).",
+      "Promises that a short summary covers every corner case of a formal proof or live system.",
+      "Live system monitoring data — every number reflects the saved repository snapshots indexed at build time.",
     ],
   };
 
@@ -656,14 +656,14 @@ export function buildTopicDeckSlides(
     title: topic.title,
     plainSummary:
       topic.plainAnswer ||
-      `Plain-language causal breakdown of ${topic.title} grounded in ${limitLabel}.`,
+      `Plain-language cause-and-effect breakdown of ${topic.title} grounded in ${limitLabel}.`,
     bullets: [
-      `Primary fundamental limit: ${limitLabel} · Maturity: ${topic.maturity}`,
+      `Primary fundamental limit: ${limitLabel} · Stage: ${topic.maturity}`,
       `Subtopics covered: ${subtopicEntries.length} · Pinned source: ${anchorLabel}`,
       `Governance gate: review_status = ${topic.reviewStatus} · claims_allowed: false`,
     ],
     limit: topic.primaryLimit,
-    speakerNotes: `Introduce ${topic.title} in plain words before showing formulas. Anchor the talk on ${limitLabel} and note that every slide traces back to ${anchorLabel}.`,
+    speakerNotes: `Introduce ${topic.title} in everyday words before showing equations. Anchor the talk on ${limitLabel} and note that every slide points back to ${anchorLabel}.`,
   };
 
   const primaryFallback =
@@ -714,11 +714,11 @@ export function buildTopicDeckSlides(
       plainSummary: sub.plainAnswer || topic.plainAnswer || fallback.plainSummary,
       bullets: [
         `What physically changes: ${sub.solutionApproach || topic.solutionApproach || fallback.whyFixWorks}`,
-        `Fundamental limit: ${subLimitLabel} · Maturity: ${sub.maturity}`,
+        `Fundamental limit: ${subLimitLabel} · Stage: ${sub.maturity}`,
         `Source pin: ${subAnchor}`,
       ],
       limit: subLimit,
-      speakerNotes: `Walk through the 5-Whys chain for ${sub.title} and show how ${subLimitLabel} sets the ceiling. Contrast Academia, Industrial Lab, and Industry lenses before moving to the next subtopic.`,
+      speakerNotes: `Walk through the 5-Whys chain for ${sub.title} and show how ${subLimitLabel} sets the ceiling. Compare university proofs, research lab tests, and real-world product limits before moving to the next subtopic.`,
       whyLadder: {
         whyProblem: sub.researchProblem || topic.researchProblem || fallback.whyProblem,
         whyHard: sub.whyMatters || topic.whyMatters || fallback.whyHard,
@@ -730,19 +730,19 @@ export function buildTopicDeckSlides(
         academia_signal:
           sub.threeLenses?.academia_signal ||
           topic.threeLenses.academia_signal ||
-          "Formal lower bounds and convergence proofs that mark hard ceilings.",
+          "Math proofs and negative results that mark hard limits on what any method can achieve.",
         industrial_lab_signal:
           sub.threeLenses?.industrial_lab_signal ||
           topic.threeLenses.industrial_lab_signal ||
-          "Lab recipes testing checkers, data, and model design trade-offs.",
+          "Lab experiments testing new automatic checks, training data, and program designs.",
         industry_signal:
           sub.threeLenses?.industry_signal ||
           topic.threeLenses.industry_signal ||
-          "Production systems constrained by wait time, cost, and reliability.",
+          "Real-world products constrained by wait time, hardware cost, and daily reliability.",
         gap_diagnosis:
           sub.threeLenses?.gap_diagnosis ||
           topic.threeLenses.gap_diagnosis ||
-          "Gap between clean lab runs and sustained production operation.",
+          "Gap between clean lab demos and steady everyday use.",
       },
     };
   });
@@ -753,19 +753,19 @@ export function buildTopicDeckSlides(
     kind: "does-not-show",
     kicker: "Governance & Honest Boundaries",
     title: `What This Topic Deck Does Not Show (claims_allowed: false)`,
-    plainSummary: `Every slide for ${topic.title} remains a source-pinned working draft until an independent human reviewer completes Meaning Review.`,
+    plainSummary: `Every slide for ${topic.title} stays a source-pinned working draft until an independent human reviewer checks its meaning.`,
     bullets: [
       `Review gate: review_status = ${topic.reviewStatus} · claims_allowed: false`,
-      `Pinned source: ${anchorLabel} · SHA-256: ${shaPin}`,
-      `Indexed alongside ${data.constellationSummary.totalRepos} course repositories (${data.constellationSummary.totalPackets} briefs, ${data.constellationSummary.totalLabs} Zero-GPU labs)`,
+      `Pinned source: ${anchorLabel} · File fingerprint (SHA-256): ${shaPin}`,
+      `Indexed alongside ${data.constellationSummary.totalRepos} course folders (${data.constellationSummary.totalPackets} briefs and ${data.constellationSummary.totalLabs} small Python tests that need no special AI chips)`,
     ],
     limit: topic.primaryLimit,
-    speakerNotes: `Close ${topic.title} with the Export Checklist. Remind reviewers that claims_allowed stays false until Meaning Review and point attendees to RooflineOS for local budget checks.`,
+    speakerNotes: `Close ${topic.title} with the export checklist. Remind reviewers that claims_allowed stays false until human Meaning Review passes and point attendees to RooflineOS for local speed-and-memory checks.`,
     doesNotShow: [
-      "Final peer-reviewed or human-approved external claims (claims_allowed: false until Meaning Review).",
-      "Unverified vendor benchmark claims or hardware projections without pinned SHA-256 evidence.",
-      "Guarantees that a short summary covers every edge case of the formal proof or production workload.",
-      "Live production telemetry — all counts reflect the pinned repository snapshots indexed at build time.",
+      "Final human-approved external claims (claims_allowed: false until human Meaning Review).",
+      "Unverified vendor speed claims or chip projections without pinned file fingerprints (SHA-256).",
+      "Promises that a short summary covers every corner case of a formal proof or live system.",
+      "Live system monitoring data — every number reflects the saved repository snapshots indexed at build time.",
     ],
   };
 

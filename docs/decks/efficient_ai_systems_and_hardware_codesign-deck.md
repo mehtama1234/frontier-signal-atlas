@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: Efficient AI Systems, Compression & Hardware Co-Design
 
-In direct terms, **Efficient AI Systems, Compression & Hardware Co-Design** maps where real systems hit physical, data, time, or rule limits across **10 concrete subproblems**.
-The binding limits here are Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
+### Plain-English Topic Primer (Zero Background Needed)
+
+Running modern AI programs costs huge amounts of time and electricity, mostly because chips spend more time moving stored numbers from memory than doing multiplication. This topic studies how to shrink stored numbers to fewer bits, reuse shared calculations, skip unnecessary zeroed entries, and match software loops to the exact layout of the chip. Every speed trick trades off precision, memory space, or routing overhead. A speedup works in real use only when it removes the exact wire or memory wait that is currently slowing the chip down.
+
+**Binding Limits Here:** Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -39,12 +42,12 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`mit-65940-efficient-ai-concepts-research`, `d2l-dive-into-deep-learning-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`mit-65940-efficient-ai-concepts-research`, `d2l-dive-into-deep-learning-concepts-research`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 10 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (2), `boundary_constraint` (2), `waiting_or_movement` (4), `feedback_or_delay` (1), `incentive_or_proxy_gap` (1) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame Efficient AI Systems, Compression & Hardware Co-Design in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Efficient AI Systems, Compression & Hardware Co-Design so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -84,14 +87,14 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 - **Disproof Test:** If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full KV history, then attention roles are not separable across heads.
 - **SHA-256 Source Pin:** `c05ddee7d5215fc0e036bd130733b2af802a7db4b401920101a4e3d575692507` (`mit-65940-efficient-ai-concepts-research` -> `analysis/why-ladder/long-context-sparse-attention-lserve.json`)
 
-<!-- Speaker Notes: Direct system explanation for Paged KV-Cache, Attention Sinks & Unified Long-Context Serving: Reserving one giant empty strip per chat wastes most of the chip memory room. Breaking stored notes into small blocks lets you fill gaps and share common starts across users. In long texts, most heads only need the opening cover and recent lines, so they can skip old pages. Highlight the Waiting or Movement Limit (waiting_or_movement) and the exact disproof test before moving to the next slide. Provenance pin: c05ddee7d5215fc0... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Paged KV-Cache, Attention Sinks & Unified Long-Context Serving: Reserving one giant empty strip per chat wastes most of the chip memory room. Breaking stored notes into small blocks lets you fill gaps and share common starts across users. In long texts, most heads only need the first few input items and the most recent items, so they can skip older middle items. Highlight the Waiting or Movement Limit (waiting_or_movement) and the exact disproof test before moving to the next slide. Provenance pin: c05ddee7d5215fc0... (claims_allowed: false). -->
 
 ---
 
 # Subtopic 3/10: Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen
 **Maturity:** `deploying` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Anchor:** `mit-65940-efficient-ai-concepts-research` | `claims_allowed: false`
 
-- **Why It Is a Problem:** Why does a tiny model that fits easily in a chip storage shelf still crash when it tries to run?
+- **Why It Is a Problem:** Why does a tiny model that fits easily in flash memory on a tiny chip still crash when it tries to run?
 - **Why It Is Hard:** If the chip has megabytes of spare working memory or processes tiny low-resolution inputs, standard layer-by-layer execution fits without patch slicing.
 - **What Actually Changes:** Co-designing weight-sharing architecture search (OFA / TinyNAS), patch-based early-layer inference (MCUNetV2), and ahead-of-time model-specific codegen with in-place buffers (TinyEngine).
 - **Why the Mechanism Works:** Slicing early high-resolution feature maps into patches cuts peak live SRAM by 4x to 8x, while ahead-of-time codegen strips generic interpreter metadata and eliminates duplicate activation buffers.
@@ -104,7 +107,7 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 - **Disproof Test:** If a standard layer-by-layer interpreter executes a high-resolution vision network inside 256 KB SRAM without patch slicing or ahead-of-time buffer scheduling, then peak activation memory and interpreter overhead are not the binding boundary.
 - **SHA-256 Source Pin:** `81f1a2dac23065fab05dcc68126ec5224470c007e1de0f3f88a24526d2668438` (`mit-65940-efficient-ai-concepts-research` -> `analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json`)
 
-<!-- Speaker Notes: Direct system explanation for Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen: A tiny chip has a larger storage shelf for weights but a tiny working desk for live sketches. Early image layers draw huge temporary sketches that overflow the desk and crash the run. Running one small patch at a time with custom compiled code shrinks the peak sketch so it can fit. Highlight the Boundary Constraint (boundary_constraint) and the exact disproof test before moving to the next slide. Provenance pin: 81f1a2dac23065fa... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen: A tiny chip has larger flash memory for stored weights but very small on-chip working memory for live intermediate values. Early image layers create huge temporary intermediate values that overflow on-chip memory and crash the run. Running one small image patch at a time with custom compiled code shrinks peak working memory so it fits. Highlight the Boundary Constraint (boundary_constraint) and the exact disproof test before moving to the next slide. Provenance pin: 81f1a2dac23065fa... (claims_allowed: false). -->
 
 ---
 
@@ -251,7 +254,7 @@ The binding limits here are Information Limit (`information`); Boundary Constrai
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 10 subtopics in `efficient_ai_systems_and_hardware_codesign` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `mit-65940-efficient-ai-concepts-research` -> `analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json` (`54ab899867daa467...`)

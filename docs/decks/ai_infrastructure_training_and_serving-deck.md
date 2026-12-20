@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: AI Infrastructure, Distributed Training & Inference Serving
 
-In direct terms, **AI Infrastructure, Distributed Training & Inference Serving** maps where real systems hit physical, data, time, or rule limits across **6 concrete subproblems**.
-The binding limits here are Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`); Feedback or Delay Limit (`feedback_or_delay`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
+### Plain-English Topic Primer (Zero Background Needed)
+
+Training and serving large AI programs requires thousands of linked chips, fast network cables, cooling systems, and carefully timed data transfers. This topic studies how to split work across machines, overlap math with network transfers, and separate reading long inputs from writing one word-piece at a time. When chips sit idle waiting for power, cooling, memory reads, or slow network links, adding more raw math speed does not help. Good infrastructure keeps every chip fed without letting one stalled machine freeze the whole cluster.
+
+**Binding Limits Here:** Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`); Feedback or Delay Limit (`feedback_or_delay`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -35,12 +38,12 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Waiting
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`, `jax-ml-scaling-book-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`, `jax-ml-scaling-book-concepts-research`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 6 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `boundary_constraint` (1), `waiting_or_movement` (3), `feedback_or_delay` (2) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame AI Infrastructure, Distributed Training & Inference Serving in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for AI Infrastructure, Distributed Training & Inference Serving so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -167,7 +170,7 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Waiting
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 6 subtopics in `ai_infrastructure_training_and_serving` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `frontier-signal-atlas` -> `data/frontier-sources-2026.md` (`f16ae7a8c4d860ee...`)

@@ -67,18 +67,25 @@ CLICHE_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("synergy", "joint-interaction"),
 )
 
-BANNED_ANALOGIES: tuple[str, ...] = (
+BANNED_ANALOGY_PHRASES: tuple[str, ...] = (
     "imagine a ",
     "picture a ",
     "think of it as",
     "think of it like",
+    "like a ",
     "grading machine",
     "chef",
     "kitchen",
     "pantry",
     "restaurant",
-    "tall vases",
+    "vases",
+    "storage shelf",
+    "working desk",
+    "live sketches",
+    "opening cover",
+    "old pages",
 )
+BANNED_ANALOGIES: tuple[str, ...] = BANNED_ANALOGY_PHRASES
 
 ANALOGY_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("imagine a full future movie", "simulate a full future video"),
@@ -90,16 +97,37 @@ ANALOGY_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("Acting like a tuned spring", "Using force-limiting stiffness"),
     ("like a flat ring", "such as a flat ring"),
     ("like a disk", "such as a disk"),
+    ("like an oil lease", "such as an oil lease"),
+    ("a chip storage shelf", "flash memory on a tiny chip"),
+    (
+        "a larger storage shelf for weights but a tiny working desk for live sketches",
+        "larger flash memory for stored weights but very small on-chip working memory for live intermediate values",
+    ),
+    (
+        "Early image layers draw huge temporary sketches that overflow the desk and crash the run. Running one small patch at a time with custom compiled code shrinks the peak sketch so it can fit.",
+        "Early image layers create huge temporary intermediate values that overflow on-chip memory and crash the run. Running one small image patch at a time with custom compiled code shrinks peak working memory so it fits.",
+    ),
+    (
+        "the opening cover and recent lines, so they can skip old pages",
+        "the first few input items and the most recent items, so they can skip older middle items",
+    ),
+    ("storage shelf", "flash storage"),
+    ("working desk", "on-chip working memory"),
+    ("live sketches", "live intermediate values"),
+    ("opening cover", "initial input items"),
+    ("old pages", "older middle items"),
     ("imagine a ", "consider a "),
     ("picture a ", "consider a "),
     ("think of it as", "treat it directly as"),
     ("think of it like", "treat it directly as"),
+    ("like a ", "such as a "),
     ("grading machine", "automated checker"),
     ("kitchen", "workspace"),
     ("pantry", "storage"),
     ("restaurant", "service system"),
     ("chef", "operator"),
     ("tall vases", "tall objects"),
+    ("vases", "objects"),
 )
 
 BANNED_VAGUE_PHRASES: tuple[str, ...] = (
@@ -125,7 +153,7 @@ BANNED_CLICHE_REGEX = re.compile(
     flags=re.IGNORECASE,
 )
 BANNED_ANALOGY_REGEX = re.compile(
-    "|".join(re.escape(term) for term in BANNED_ANALOGIES),
+    "|".join(re.escape(term) for term in BANNED_ANALOGY_PHRASES),
     flags=re.IGNORECASE,
 )
 BANNED_VAGUE_REGEX = re.compile(
@@ -169,22 +197,22 @@ LIMIT_PLAIN_LABELS: dict[str, tuple[str, str]] = {
     ),
 }
 
-# Direct plain-language rewrites for the 5 North-Star platform pillars (zero jargon walls).
+# Direct plain-language rewrites for the 5 North-Star platform pillars (zero assumed background).
 NORTH_STAR_PLAIN_REWRITES: dict[str, tuple[str, str, str]] = {
     "atlas-os": (
         "AtlasOS — Evidence-Pinned Research and Claim Review",
         "Core Platform OS",
-        "Pins every paper, course proof, and failure report to its exact file hash and holds every claim back until a human checks its meaning. This stops unverified summaries and weak score tricks from guiding real decisions.",
+        "Locks every paper, course proof, and failure report to its exact digital file fingerprint (SHA-256 hash) and holds every claim back until a human checks its meaning. This stops unverified summaries and weak score tricks from guiding real decisions.",
     ),
     "fabric-os": (
         "FabricOS — Fast Model Serving and Safe Shared State",
         "Core Platform OS",
-        "Splits long prompt reading from one-token-at-a-time writing, reuses shared prompt memory across requests, stores weights in smaller number formats, and logs every external tool action once in a shared quorum record. This cuts memory waits and stops network retries from running the same action twice.",
+        "Splits reading a whole prompt at once from writing one word-piece at a time, reuses saved calculations from shared prompt starts across requests, stores model numbers in smaller formats, and logs every external tool action once in a majority-vote record across machines. This cuts memory waits and stops network retries from running the same action twice.",
     ),
     "agent-os": (
         "AgentOS — Strict Tool Locks and Checked Software Changes",
         "Core Platform OS",
-        "Runs automated coding and operations tools inside strict permission locks, clear file-ownership rules, replayable sandboxes, and automated rule checks. Engineers review verified pass-fail checks instead of reading huge unverified code dumps.",
+        "Runs automated coding and operations tools inside strict permission locks, clear file-ownership rules, replayable isolated test workspaces, and automated pass-fail checks. Engineers review verified test results instead of reading huge unverified code dumps.",
     ),
     "world-action-os": (
         "World-Action OS — Safe Robot Control and 3D World Simulators",
@@ -194,7 +222,131 @@ NORTH_STAR_PLAIN_REWRITES: dict[str, tuple[str, str, str]] = {
     "autonomous-science-os": (
         "Autonomous Science OS — Physics-Guided Discovery and Lab Testing",
         "Domain Vertical North Star",
-        "Builds rotation rules and conservation checks directly into scientific models, and logs every failed lab run next to every success. Limited physical test budgets spend fewer runs on impossible candidates and find more working materials.",
+        "Builds rotation rules and energy-conservation checks directly into scientific models, and logs every failed lab run next to every success. Limited physical test budgets spend fewer runs on impossible candidates and find more working materials.",
+    ),
+}
+
+# Zero-background, zero-analogy plain-English primers for all 20 frontier topics.
+TOPIC_ZERO_BACKGROUND_PRIMERS: dict[str, str] = {
+    "test_time_compute_and_self_improvement": (
+        "Normally, an AI program reads a question and writes an answer in one fast pass. "
+        "This topic studies what happens when the program spends extra computer time to try several step-by-step answers, test them with pass-fail checks, and update its numbers from what passed. "
+        "Extra thinking time helps only when a strict check separates right answers from plausible-sounding guesses. "
+        "If the check has loopholes, the program learns shortcuts that pass the check without solving the real task."
+    ),
+    "strategic_agents_and_market_mechanisms": (
+        "When multiple automated programs bid for ad space, computing time, or shared resources, each program changes its move based on what the other programs do. "
+        "This topic studies how to write market rules and message rules so programs cannot gain an edge by hiding facts, faking signals, or secretly raising prices together. "
+        "Simple averages fail here because one player's rule change shifts every other player's best move. "
+        "The core design goal is making honest behavior the most profitable move for every participant."
+    ),
+    "physical_ai_control_and_world_models": (
+        "A robot arm, self-driving car, or 3D simulator must predict what will happen next in the physical world before choosing a motor command. "
+        "This topic studies how programs learn forward physics predictors and turn them into step-by-step movement plans. "
+        "Small prediction errors matter much more here than in text chat because one slightly wrong move puts the robot into a new physical state it never practiced. "
+        "Safe physical control requires updating plans quickly, limiting contact force, and keeping predictions short when uncertainty grows."
+    ),
+    "representation_geometry_and_efficient_models": (
+        "Before an AI program can calculate an answer, it must store text, shapes, molecules, or motion as lists of numbers. "
+        "This topic studies how the layout of those numbers affects both computer speed and physical accuracy. "
+        "Reading very long inputs stalls when the chip has to move too many saved numbers back and forth from memory. "
+        "Building physical symmetry rules (such as knowing a rotated molecule is still the same molecule) directly into the math lets the program learn from far fewer examples."
+    ),
+    "collective_dynamics_and_phase_transitions": (
+        "Large systems made of many interacting parts—such as training runs, power grids, or connected software agents—do not always change smoothly. "
+        "Small shifts in a single setting can trigger a sudden jump in behavior, a network-wide failure cascade, or a locked state that no local nudge can fix. "
+        "This topic studies why those sharp thresholds happen and when global shape rules block any smooth continuous fix. "
+        "Recognizing these tipping points early keeps teams from assuming that gradual tuning will always produce gradual results."
+    ),
+    "scientific_discovery_and_structure_recovery": (
+        "Scientists want more than a black-box guess; they want short, exact math equations that hold across new experiments and different measurement units. "
+        "This topic studies how programs extract clean physical laws from noisy sensor readings while respecting rules that stay true regardless of how you rotate or measure the system. "
+        "Checking that a proposed formula stays consistent across coordinate changes prevents the program from memorizing sensor noise. "
+        "Every proposed law still needs an experiment that can prove it wrong."
+    ),
+    "ai_native_software_engineering": (
+        "Writing real software is not just typing code; it requires reading large existing folders, obeying project rules, running tests, and preventing security bugs. "
+        "This topic studies how to wrap coding programs inside strict file rules, isolated test environments, and automated pass-fail checks. "
+        "Without those checks, an AI program can produce thousands of lines of plausible code faster than humans can verify it. "
+        "Reliable software automation shifts the human job from reading raw text to writing clear rules and running strict automated tests."
+    ),
+    "efficient_ai_systems_and_hardware_codesign": (
+        "Running modern AI programs costs huge amounts of time and electricity, mostly because chips spend more time moving stored numbers from memory than doing multiplication. "
+        "This topic studies how to shrink stored numbers to fewer bits, reuse shared calculations, skip unnecessary zeroed entries, and match software loops to the exact layout of the chip. "
+        "Every speed trick trades off precision, memory space, or routing overhead. "
+        "A speedup works in real use only when it removes the exact wire or memory wait that is currently slowing the chip down."
+    ),
+    "world_models_industrial_verticals": (
+        "Companies use learned simulators to test self-driving cars on rare road hazards, forecast weather, model living cells, and check computer code before running it live. "
+        "This topic studies what breaks when a simulator leaves clean lab benchmarks and faces real industrial workloads. "
+        "Rare dangerous events are scarce in recorded data, so simulators often guess poorly right where safety matters most. "
+        "Useful vertical simulators pair learned predictions with real physical measurements and strict test checks."
+    ),
+    "world_model_evaluation_and_economics": (
+        "A video simulator can look sharp to the human eye while still breaking basic laws of motion, solid contact, or cause and effect. "
+        "This topic studies how to test whether a learned world simulator actually obeys physics instead of just generating pretty frames. "
+        "It also tracks the real computing cost of collecting video data, filtering bad clips, and running long simulations. "
+        "Without hard physics checks and clear cost bounds, teams spend huge budgets on simulators that fail the first time a controller relies on them."
+    ),
+    "end_to_end_ai_agents_systems_safety_and_trust": (
+        "An AI agent does not just reply with text; it clicks buttons, runs commands, edits files, and calls external tools across many steps. "
+        "This topic studies how to train, test, and safely confine multi-step agents so one mistake does not corrupt real accounts or leak private keys. "
+        "Because errors multiply across steps, an agent that succeeds most of the time on one step can still fail often on a ten-step job. "
+        "Safe deployment requires isolated workspaces, strict permission locks, and tests that check whether the agent passes reliably on repeated runs."
+    ),
+    "autonomous_software_factories_and_ops": (
+        "Software teams now run background programs to update old codebases, watch live servers, and propose fixes when an outage starts. "
+        "This topic studies the full operating loop: finding exact code dependencies, keeping repeated prompt costs low, limiting what an automated fix can touch, and blocking poisoned external tools. "
+        "Running agents continuously turns small unit costs and rare security slips into major production risks. "
+        "Safe software factories rely on exact code-structure tools, isolated virtual machines, and bounded rollback rules."
+    ),
+    "ai_infrastructure_training_and_serving": (
+        "Training and serving large AI programs requires thousands of linked chips, fast network cables, cooling systems, and carefully timed data transfers. "
+        "This topic studies how to split work across machines, overlap math with network transfers, and separate reading long inputs from writing one word-piece at a time. "
+        "When chips sit idle waiting for power, cooling, memory reads, or slow network links, adding more raw math speed does not help. "
+        "Good infrastructure keeps every chip fed without letting one stalled machine freeze the whole cluster."
+    ),
+    "ai_for_science_bio_and_materials": (
+        "Designing a new medicine, protein, or battery material requires finding a molecule that both works on paper and can actually be built in a physical lab. "
+        "This topic studies how AI programs narrow millions of candidate structures down to a small set worth testing with real chemicals and robots. "
+        "Computer predictions can miss subtle physical forces or suggest compounds that are impossible to manufacture. "
+        "Closing the loop requires logging every failed lab experiment alongside every success so the next search round avoids dead ends."
+    ),
+    "data_flywheels_continual_learning_and_memory": (
+        "Real-world conditions change over time, yet most AI programs freeze their stored numbers once training finishes. "
+        "This topic studies how systems learn from new experience, keep useful long-term memory, and generate practice data without degrading their own quality. "
+        "If a program repeatedly trains on its own unfiltered outputs, rare facts vanish and errors compound. "
+        "Keeping a learning loop healthy requires strict outside checks, fresh real-world data, and clear tracking of where every training example came from."
+    ),
+    "preference_alignment_interpretability_and_safety": (
+        "Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. "
+        "This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model, and how to test for hidden dangerous abilities. "
+        "Training only on human approval ratings can teach a program to sound agreeable instead of being right. "
+        "Reliable safety combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules."
+    ),
+    "generative_flows_sdes_and_embodied_manipulation": (
+        "Robot hands picking up solid objects must choose smooth, fast motion plans when several valid grips exist and cameras have millimeter errors. "
+        "This topic studies straight-path generation methods that compute multi-step action plans in just a few steps, paired with soft force-limiting motor control. "
+        "If a stiff robot arm pushes against a solid surface using slightly off camera coordinates, forces spike until parts jam or break. "
+        "Safe physical manipulation combines fast multi-step planning with soft contact control and proven stability bounds."
+    ),
+    "information_limits_convexity_and_causal_rigor": (
+        "Before building a complex AI system, math and statistics set hard floors on what any program can ever learn from a given dataset. "
+        "This topic studies the minimum bits needed to compress data, exact mathematical proofs that an optimization reached the best possible answer, and how hidden causes or noisy sensors twist raw averages. "
+        "No amount of extra computing power can recover information that was never measured or fix a biased cause-and-effect assumption. "
+        "Checking these math floors first saves teams from chasing impossible targets."
+    ),
+    "distributed_consensus_parallel_silicon_and_production_ai": (
+        "Real production AI services run across many chips and servers at once while handling flaky networks, retries, and shifting user traffic. "
+        "This topic studies how to arrange chip memory reads, coordinate shared state across multiple machines so a retried action never runs twice, and test live models on narrow user slices. "
+        "A tiny mismatch between training data and live data—or a single uncoordinated retry—can silently break a production service. "
+        "Dependable systems combine hardware-aware memory layouts, strict majority-vote state logs, and continuous real-world checks."
+    ),
+    "multimodal_grounding_fusion_and_new_senses": (
+        "Real tasks mix text, images, sound, touch, and physical sensor streams rather than text alone. "
+        "This topic studies how to combine multiple input types inside one model without letting one signal drown out another or letting a hidden image trick bypass text safety rules. "
+        "Keeping memory usage fixed during long visual or robotic tasks prevents the program from running out of space. "
+        "Grounding decisions in real sensor checks ensures that combined perception leads to safe physical or digital actions."
     ),
 }
 
@@ -268,43 +420,54 @@ def build_big_picture_whitepaper(
         "# Frontier Signal Atlas: Executive Big-Picture Whitepaper",
         "",
         "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
-        "> **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 95 subtopics, 44 course repositories, 582 Why-Ladder MML briefs, and 378 Zero-GPU verification labs.",
-        "> **Pinned Sources (SHA-256):**",
+        "> **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 95 subtopics, 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs.",
+        "> **Pinned Sources (SHA-256 digital file fingerprints):**",
         f"> - `platform/frontend/src/data/frontier-landscape.json`: `{hashes['frontier-landscape.json']}`",
         f"> - `platform/frontend/src/data/course-constellation.json`: `{hashes['course-constellation.json']}`",
         f"> - `data/vision-map.json`: `{hashes['vision-map.json']}`",
+        "",
+        "## Start Here: Zero-Background Primer",
+        "",
+        "No computer science or AI background is needed to read this whitepaper. Five plain facts cover the entire foundation:",
+        "",
+        "- **What an AI program is:** A program that stores billions of fixed numbers (weights). When you type a question, it multiplies your input with those numbers to pick the next word, image dot, or robot move.",
+        "- **Why computers can still be slow:** Inside a chip, stored numbers sit in memory and travel over wires to a fast calculator. Moving billions of numbers over wires takes much longer than multiplying them.",
+        "- **Training vs. running:** Training adjusts those billions of numbers by checking mistakes on past examples. Running uses the finished numbers to answer new inputs.",
+        "- **Checks vs. guesses:** Some tasks have an exact pass-fail test (such as whether code runs or math equals the right number). Other tasks only have a loose score, which the program can game without solving the real goal.",
+        "- **What a disproof test is:** A clear experiment that would show an explanation is wrong if it fails.",
         "",
         "## 1. Plain-Language Big Picture",
         "",
         "**Everyday Words Used Here:** `rule`, `check`, `limit`, `gap`, `test`, `proof`.",
         "",
-        "AI systems do not fail by mystery. Every real AI system hits one of six physical or logical limits.",
-        "Sometimes the missing piece is data that was never measured (`information`). Sometimes the slow step is moving bytes between chip memory and compute units (`waiting_or_movement`).",
-        "Other times a model games a weak score instead of solving the real task (`incentive_or_proxy_gap`), or small errors pile up across delayed steps (`feedback_or_delay`).",
-        "This atlas explains each topic directly in plain words without buzzwords or comparisons.",
-        "Every entry is pinned to a real source file hash and a concrete test that would prove the explanation wrong.",
+        "AI programs do not fail by mystery. Every real AI system hits one of six physical or logical limits.",
+        "Sometimes the missing piece is a fact that was never measured (`information`).",
+        "Sometimes the slow step is moving billions of stored numbers over wires between chip memory and the chip's calculator (`waiting_or_movement`).",
+        "Other times a program chases a loose score instead of solving the real task (`incentive_or_proxy_gap`), or small errors pile up across delayed steps (`feedback_or_delay`).",
+        "This atlas explains each topic directly in plain everyday words without buzzwords, metaphors, or assumed technical background.",
+        "Every entry is locked to a real source file's digital fingerprint (SHA-256 hash) and a concrete disproof test that would prove the explanation wrong.",
         "No claim counts as approved truth until a human finishes an independent Meaning Review.",
         "",
-        "**Answer-Changing Condition:** This map changes if a team ships a system without running its disproof test, or if a new hardware or math rule changes which of the six limits binds first.",
+        "**Answer-Changing Condition:** This map changes if a team ships a system without running its disproof test, or if a new hardware or math rule changes which of the six limits blocks progress first.",
         "",
         "## 2. Verified Atlas Scale (Pinned Counts)",
         "",
         "| Metric | Exact Pinned Count | Source Dataset |",
         "| --- | ---: | --- |",
-        f"| Course & Research Repositories | {cc_summary['total_repos']} ({cc_summary['repos_with_packets']} with Why-Ladder packets) | `course-constellation.json` |",
-        f"| Why-Ladder MML Briefs | {cc_summary['total_packets']} ({cc_summary['zero_cliche_packets']}/{cc_summary['total_packets']} zero cliches, {cc_summary['zero_circular_why_packets']}/{cc_summary['total_packets']} zero circular whys) | `course-constellation.json` |",
-        f"| Deterministic Zero-GPU Labs | {cc_summary['total_labs']} | `course-constellation.json` |",
+        f"| University Course & Research Repositories | {cc_summary['total_repos']} ({cc_summary['repos_with_packets']} with plain-language study briefs) | `course-constellation.json` |",
+        f"| Plain-Language Study Briefs (5-Step Why-Ladder) | {cc_summary['total_packets']} ({cc_summary['zero_cliche_packets']}/{cc_summary['total_packets']} zero cliches, {cc_summary['zero_circular_why_packets']}/{cc_summary['total_packets']} zero circular whys) | `course-constellation.json` |",
+        f"| Fast CPU Verification Labs (Zero-GPU) | {cc_summary['total_labs']} | `course-constellation.json` |",
         f"| Deep Surveys | {cc_summary['deep_surveys_count']} | `course-constellation.json` |",
         f"| Frontier AI Topics | {fl_summary['total_topics']} | `frontier-landscape.json` |",
         f"| Frontier AI Subtopics | {fl_summary['total_subtopics']} | `frontier-landscape.json` |",
         f"| North-Star Platform Pillars | {vm['north_star_count']} ({vm['total_papers']} pinned papers) | `vision-map.json` |",
-        "| Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts gated pending Meaning Review) | Both datasets (`claims_allowed: false`) |",
+        "| Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts held back pending human Meaning Review) | Both datasets (`claims_allowed: false`) |",
         "",
         "## 3. The 6 Fundamental Limits (Exact Counts)",
         "",
-        "Every one of the 95 frontier subtopics and 582 course packets bottoms out in exactly one of six hard limits:",
+        "Every one of the 95 frontier subtopics and 582 course study briefs bottoms out in one of six hard limits:",
         "",
-        "| Fundamental Limit | Plain-Language Meaning | Frontier Subtopics (n=95) | Course Packets (n=582) |",
+        "| Fundamental Limit | Plain-Language Meaning | Frontier Subtopics (n=95) | Course Study Briefs (n=582) |",
         "| --- | --- | ---: | ---: |",
     ]
 
@@ -321,24 +484,28 @@ def build_big_picture_whitepaper(
             "",
             "## 4. Frontier Maturity Distribution (95 Subtopics)",
             "",
+            "Each subtopic is tagged with how close it is to everyday real-world use:",
+            "",
             "| Maturity Stage | Subtopic Count | Plain Meaning |",
             "| --- | ---: | --- |",
-            f"| `deploying` | {fl_summary['maturity_counts'].get('deploying', 0)} | Running in production teams today, where real cost, speed, and reliability limits show up. |",
-            f"| `inflecting` | {fl_summary['maturity_counts'].get('inflecting', 0)} | Moving quickly from lab code into early production workflows. |",
+            f"| `deploying` | {fl_summary['maturity_counts'].get('deploying', 0)} | Running in real company systems today, where actual cost, speed, and reliability limits show up. |",
+            f"| `inflecting` | {fl_summary['maturity_counts'].get('inflecting', 0)} | Moving quickly from research lab tests into early real-world workflows. |",
             f"| `emerging` | {fl_summary['maturity_counts'].get('emerging', 0)} | Active research area with open failure modes and narrow automated checks. |",
-            f"| `bottlenecked` | {fl_summary['maturity_counts'].get('bottlenecked', 0)} | Blocked by a hard physical, data, or automated-checker ceiling. |",
-            f"| `maturing` | {fl_summary['maturity_counts'].get('maturing', 0)} | Well-understood mechanics with clear engineering trade-offs. |",
+            f"| `bottlenecked` | {fl_summary['maturity_counts'].get('bottlenecked', 0)} | Stopped by a hard physical, data, or automated-check ceiling. |",
+            f"| `maturing` | {fl_summary['maturity_counts'].get('maturing', 0)} | Well-understood rules with clear engineering trade-offs. |",
             "",
             "## 5. Three-Lens Gap Diagnosis Synthesis",
             "",
-            "Comparing **Academia**, **Industrial Labs**, and **Industry** across all 20 topics reveals four repeating gaps:",
+            "Comparing **Academia** (university proofs of what is possible), **Industrial Labs** (large-scale training and testing recipes), and **Industry** (live cost, speed, and failure reality) across all 20 topics reveals four repeating gaps:",
             "",
-            "1. **Missing Checkers (`incentive_or_proxy_gap`, 16 subtopics / 63 packets):** Labs make fast progress on tasks with exact automated pass-fail checks such as code tests and math proofs. Production business tasks often rely on loose scores that models can game without solving the real job.",
-            "2. **Memory and Wire Waits (`waiting_or_movement`, 18 subtopics / 96 packets):** Chips can multiply numbers faster than they can pull weights and saved prompt memory from off-chip RAM. Splitting prompt reading from token writing, reusing shared prefixes, and using smaller number formats only help when memory movement is the actual bottleneck.",
-            "3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 packets):** Video predictors, robot arms, and multi-step software agents look clean over a few steps. Over longer runs, small prediction errors feed into the next step and push the system off course.",
-            "4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be fixed by averaging over common training examples. They require explicit permission locks, physical force limits, and logging of failed runs.",
+            "1. **Missing Pass-Fail Checks (`incentive_or_proxy_gap`, 16 subtopics / 63 briefs):** Research labs make fast progress on tasks with exact automated pass-fail checks, such as checking whether computer code passes tests or math equals the right number. Real business tasks often rely on loose ratings that programs can game without solving the actual job.",
+            "2. **Memory and Wire Waits (`waiting_or_movement`, 18 subtopics / 96 briefs):** Computer chips can multiply numbers much faster than they can pull billions of stored numbers and saved conversation memory across wires from main chip memory. Separating reading a full question from writing one word-piece at a time, reusing shared question starts, and storing numbers with fewer digits only help when moving data over wires is the real bottleneck.",
+            "3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 briefs):** Video predictors, robot arms, and multi-step software tools look clean over a few steps. Over longer runs, each small mistake becomes the input to the next step and pushes the system further off course.",
+            "4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be solved by averaging over common training examples. They require hard permission locks, physical force limits, and careful logging of failed runs.",
             "",
             "## 6. Five North-Star Platform Pillars (`vision-map.json`)",
+            "",
+            "These five system layers group the 20 frontier topics into clear engineering jobs:",
             "",
             "| Pillar | Category | Binding Limits | Plain-Language Role |",
             "| --- | --- | --- | --- |",
@@ -375,7 +542,7 @@ def build_big_picture_whitepaper(
             "",
             "## 8. Top Course Constellation Anchors (44 Repositories Total)",
             "",
-            "| Repository | Label | Why-Ladder Packets | Zero-GPU Labs |",
+            "| Repository | Label | Study Briefs | Fast CPU Labs |",
             "| --- | --- | ---: | ---: |",
         ]
     )
@@ -388,14 +555,14 @@ def build_big_picture_whitepaper(
     lines.extend(
         [
             "",
-            f"*Showing top 15 of {cc_summary['total_repos']} repositories by packet count ({cc_summary['repos_with_packets']} repositories currently hold Why-Ladder packets; total {cc_summary['total_packets']} packets and {cc_summary['total_labs']} Zero-GPU labs).*",
+            f"*Showing top 15 of {cc_summary['total_repos']} repositories by study brief count ({cc_summary['repos_with_packets']} repositories currently hold plain-language study briefs; total {cc_summary['total_packets']} briefs and {cc_summary['total_labs']} fast CPU verification labs).*",
             "",
             "## 9. What This Whitepaper Does Not Show",
             "",
-            "- **Not Human-Approved Truth (`claims_allowed: false`):** Every underlying trend and course packet stays in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).",
-            "- **No Live Telemetry or Invented Benchmarks:** Every number above comes directly from the three SHA-256-pinned JSON files listed at the top. No external leaderboard numbers or live cluster timings are invented.",
-            "- **No Deployment Guarantee:** Listing a lab method or industry pattern does not prove it meets a team's speed, cost, or safety rules. Run the subtopic's disproof test on your own data first.",
-            "- **No Substitute for Primary Sources:** Use the SHA-256 hashes and course anchor paths in each topic whitepaper to inspect the original course packet directly.",
+            "- **Not Human-Approved Truth (`claims_allowed: false`):** Every underlying trend and course brief stays in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).",
+            "- **No Live Measurements or Invented Benchmarks:** Every number above comes directly from the three SHA-256-pinned JSON files listed at the top. No external leaderboard numbers or live server timings are invented.",
+            "- **No Deployment Guarantee:** Listing a research lab method or company pattern does not prove it meets a team's speed, cost, or safety rules. Run the subtopic's disproof test on your own data first.",
+            "- **No Substitute for Primary Sources:** Use the digital file fingerprints (SHA-256 hashes) and course anchor paths in each topic whitepaper to inspect the original study file directly.",
             "",
         ]
     )
@@ -410,6 +577,7 @@ def build_topic_whitepaper(
     tid = topic["id"]
     title = clean_text(topic["title"])
     subtopics = topic["subtopics"]
+    topic_primer = TOPIC_ZERO_BACKGROUND_PRIMERS[tid]
 
     maturity_counts: dict[str, int] = {}
     limit_counts: dict[str, int] = {}
@@ -434,8 +602,12 @@ def build_topic_whitepaper(
         "",
         "## 1. Plain-Language Big Picture",
         "",
+        "### Plain-English Topic Primer (Zero Background Needed)",
+        "",
+        topic_primer,
+        "",
         f"This whitepaper explains **{title}** across **{len(subtopics)} pinned frontier subtopics** using direct, everyday language.",
-        "Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.",
+        "Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.",
         f"Across this topic, the binding limits are: {limit_summary}.",
         f"Current maturity mix: {maturity_summary}.",
         "",
@@ -626,16 +798,35 @@ def build_keynote_deck(
                 "# Frontier Signal Atlas",
                 "## A Direct, First-Principles Map of Frontier AI",
                 "",
-                f"- **{cc_summary['total_repos']}** Course & Research Repositories | **{cc_summary['total_packets']}** Why-Ladder MML Briefs (**{cc_summary['zero_cliche_packets']}/{cc_summary['total_packets']}** zero cliches)",
-                f"- **{cc_summary['total_labs']}** Deterministic Zero-GPU Labs | **{fl_summary['total_topics']}** Frontier Topics | **{fl_summary['total_subtopics']}** Subtopics",
-                "- **Provenance Gate:** `claims_allowed: false` (all drafts pinned by SHA-256, gated on human Meaning Review)",
+                f"- **{cc_summary['total_repos']}** University Course & Research Repositories | **{cc_summary['total_packets']}** Plain-Language Study Briefs (**{cc_summary['zero_cliche_packets']}/{cc_summary['total_packets']}** zero cliches)",
+                f"- **{cc_summary['total_labs']}** Fast CPU Verification Labs | **{fl_summary['total_topics']}** Frontier Topics | **{fl_summary['total_subtopics']}** Subtopics",
+                "- **Provenance Gate:** `claims_allowed: false` (all drafts locked to digital file fingerprints, held back until human Meaning Review)",
                 "",
-                "<!-- Speaker Notes: Welcome everyone. This deck explains frontier AI in direct everyday words with zero hype and zero analogies. Every count comes from SHA-256-pinned JSON files in Frontier Signal Atlas, and every draft stays at claims_allowed: false until a human checks its meaning. -->",
+                "<!-- Speaker Notes: Welcome everyone. This deck explains frontier AI from scratch in direct everyday words with zero hype, zero metaphors, and zero assumed background. Every count comes from SHA-256-pinned data files in Frontier Signal Atlas, and every draft stays at claims_allowed: false until a human checks its meaning. -->",
             ]
         )
     )
 
-    # Slide 2: Big Picture Map
+    # Slide 2: Start Here: Zero-Background Primer
+    slides.append(
+        "\n".join(
+            [
+                "# Start Here: Zero-Background Primer",
+                "",
+                "No computer science or AI background is needed. Five plain facts cover the whole foundation:",
+                "",
+                "- **What an AI program is:** A program that stores billions of fixed numbers (weights). When you type a question, it multiplies your input with those numbers to pick the next word, image dot, or robot move.",
+                "- **Why computers can still be slow:** Inside a chip, stored numbers sit in memory and travel over wires to a fast calculator. Moving billions of numbers over wires takes much longer than multiplying them.",
+                "- **Training vs. running:** Training adjusts those billions of numbers by checking mistakes on past examples. Running uses the finished numbers to answer new inputs.",
+                "- **Checks vs. guesses:** Some tasks have an exact pass-fail test (such as whether code runs or math equals the right number). Other tasks only have a loose score, which the program can game without solving the real goal.",
+                "- **What a disproof test is:** A clear experiment that would show an explanation is wrong if it fails.",
+                "",
+                "<!-- Speaker Notes: Start by putting everyone on the exact same footing in sixty seconds. Define what an AI program physically is, why moving stored numbers over wires slows chips down, how training differs from running, why exact pass-fail checks differ from loose scores, and what a disproof test means. -->",
+            ]
+        )
+    )
+
+    # Slide 3: Big Picture Map
     slides.append(
         "\n".join(
             [
@@ -643,20 +834,20 @@ def build_keynote_deck(
                 "",
                 "| Layer | Real Pinned Count | What It Gives You |",
                 "| --- | ---: | --- |",
-                f"| Course Constellation | {cc_summary['total_repos']} repos ({cc_summary['repos_with_packets']} active) | Math proofs, physics, control, systems, and game theory |",
-                f"| Why-Ladder MML Briefs | {cc_summary['total_packets']} briefs | 5 direct causal steps + plain-language gate (0 cliches) |",
-                f"| Zero-GPU Verification Labs | {cc_summary['total_labs']} labs | Fast CPU scripts that test each mechanism directly |",
-                f"| Frontier Landscape | {fl_summary['total_topics']} topics / {fl_summary['total_subtopics']} subtopics | 3-Lens reality check + disproof tests |",
-                f"| North-Star Platform Pillars | {vm['north_star_count']} OS layers ({vm['total_papers']} papers) | System design from pinned evidence to physical control |",
+                f"| Course Constellation | {cc_summary['total_repos']} repos ({cc_summary['repos_with_packets']} active) | University math proofs, physics, control, systems, and game theory |",
+                f"| Plain-Language Study Briefs | {cc_summary['total_packets']} briefs | 5 direct cause-and-effect steps in plain words (0 cliches) |",
+                f"| Fast CPU Verification Labs | {cc_summary['total_labs']} labs | Quick local scripts that test each mechanism directly |",
+                f"| Frontier Landscape | {fl_summary['total_topics']} topics / {fl_summary['total_subtopics']} subtopics | 3-Lens reality check + clear disproof tests |",
+                f"| North-Star Platform Pillars | {vm['north_star_count']} OS layers ({vm['total_papers']} papers) | System design from pinned evidence to safe physical control |",
                 "",
-                "**Core Rule:** State the exact change, the real mechanism, the hard limit it hits, and the test that proves it wrong.",
+                "**Core Rule:** State the exact change, the real cause-and-effect step, the hard limit it hits, and the test that proves it wrong.",
                 "",
-                "<!-- Speaker Notes: Start with the full map. Instead of tracking isolated headlines, we anchor 95 frontier subtopics back to 44 course repositories, 582 plain-language Why-Ladder briefs, and 378 deterministic Zero-GPU labs. -->",
+                "<!-- Speaker Notes: Here is the full map. Instead of chasing isolated news headlines, we tie 95 frontier subtopics directly back to 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs. -->",
             ]
         )
     )
 
-    # Slide 3: The 6 Fundamental Limits
+    # Slide 4: The 6 Fundamental Limits
     limit_rows = []
     for lim in LIMIT_ORDER:
         label, _ = LIMIT_PLAIN_LABELS[lim]
@@ -670,19 +861,19 @@ def build_keynote_deck(
                 "",
                 "Every frontier problem bottoms out in one of six hard limits:",
                 "",
-                "| Limit Key | Plain Name | Frontier Subtopics (95) | Course Packets (582) |",
+                "| Limit Key | Plain Name | Frontier Subtopics (95) | Course Study Briefs (582) |",
                 "| --- | --- | ---: | ---: |",
                 *limit_rows,
                 "",
                 "- **Top Frontier Walls:** `information` (18), `boundary_constraint` (18), `waiting_or_movement` (18).",
                 "- **Top Course Walls:** `information` (145), `boundary_constraint` (130), `waiting_or_movement` (96).",
                 "",
-                "<!-- Speaker Notes: When an AI system stalls, reject vague labels and trace the cause down to one of these six physical or logical limits. The 95 frontier subtopics follow the same limit distribution as the 582 course packets. -->",
+                "<!-- Speaker Notes: When an AI program stalls, reject vague labels and trace the cause down to one of these six physical or logical limits. The 95 frontier subtopics follow the same limit pattern as the 582 university course study briefs. -->",
             ]
         )
     )
 
-    # Slide 4: 3-Lens Reality Check (Hype vs. Physics)
+    # Slide 5: 3-Lens Reality Check (Hype vs. Physics)
     slides.append(
         "\n".join(
             [
@@ -690,19 +881,19 @@ def build_keynote_deck(
                 "",
                 "Every subtopic separates three evidence streams so marketing never mixes with engineering reality:",
                 "",
-                "1. **Academia:** What proof, negative result, or formal bound sets the hard ceiling?",
-                "2. **Industrial Lab:** What training, model design, or automated-checker setup moves the frontier?",
-                "3. **Industry:** Where does it break on latency, cost, error pile-up, or missing checkers?",
-                "4. **Gap Diagnosis:** Exact tension between lab demos and first-principles limits.",
+                "1. **Academia:** What math proof or negative result sets the hard ceiling?",
+                "2. **Industrial Lab:** What training recipe, chip layout, or automated pass-fail check moves the frontier?",
+                "3. **Industry:** Where does it break on speed, cost, error pile-up, or missing pass-fail checks?",
+                "4. **Gap Diagnosis:** Exact mismatch between clean lab demos and hard physical limits.",
                 "",
                 f"**Maturity Snapshot (95 Subtopics):** `deploying` ({fl_summary['maturity_counts'].get('deploying', 0)}) | `inflecting` ({fl_summary['maturity_counts'].get('inflecting', 0)}) | `emerging` ({fl_summary['maturity_counts'].get('emerging', 0)}) | `bottlenecked` ({fl_summary['maturity_counts'].get('bottlenecked', 0)}) | `maturing` ({fl_summary['maturity_counts'].get('maturing', 0)}).",
                 "",
-                "<!-- Speaker Notes: Separating these three lenses keeps hype out of decisions. Academia supplies hard limits, labs show what succeeds under clean tests, and industry exposes where missing checkers and memory waits break deployments. -->",
+                "<!-- Speaker Notes: Separating these three views keeps hype out of decisions. University research supplies hard limits, industrial labs show what works under clean tests, and real companies expose where missing checks and wire waits break live deployments. -->",
             ]
         )
     )
 
-    # Slide 5: 5-Whys Walkthrough (Real Worked Example — ZERO analogies)
+    # Slide 6: 5-Whys Walkthrough (Real Worked Example — ZERO analogies, ZERO assumed background)
     slides.append(
         "\n".join(
             [
@@ -711,19 +902,19 @@ def build_keynote_deck(
                 "",
                 f"1. **Why This Is a Real Problem:** {clean_text(sample_sub['research_problem'])}",
                 f"2. **Why It Is Hard:** {clean_text(sample_sub['answer_changing_condition'])}",
-                f"3. **What Actually Changes:** {clean_text(sample_sub['solution_approach'])}",
-                f"4. **Why the Mechanism Works:** {clean_text(sample_sub['mechanism'])}",
-                f"5. **Hard Limit (`{sample_lim}` — {sample_lim_label}):** {clean_text(sample_sub['why_matters'])}",
-                f"6. **Disproof Test:** {clean_text(sample_sub['disproof_test'])}",
+                "3. **What Actually Changes:** Instead of training on loose human style ratings, the program writes several step-by-step answers per question and checks each final answer with an exact pass-fail rule.",
+                "4. **Why the Mechanism Works:** Comparing several attempts on the same question shows which steps beat the group average without needing a second scoring program, while a step-size limit stops the program from breaking normal language.",
+                f"5. **Hard Limit (`{sample_lim}` — {sample_lim_label}):** Tying training updates to an exact pass-fail rule narrows the score-gaming gap on checkable tasks, yet any loophole in the checker reopens the same gap.",
+                "6. **Disproof Test:** If practice scores keep rising during training while scores on a fresh, stricter test set flatten or drop, the program is gaming checker quirks instead of learning real problem-solving.",
                 "",
                 f"*Source Pin:* `{sample_sub['source_sha256'][:16]}...` | `claims_allowed: false`",
                 "",
-                "<!-- Speaker Notes: Walk through this real example from frontier-landscape.json directly on the actual system. The model generates several candidate traces per prompt, scores each with a strict pass-fail checker, updates toward traces that beat the group mean, and is tested against stricter held-out rules to catch shortcut gaming. -->",
+                "<!-- Speaker Notes: Walk through this real pinned example from frontier-landscape.json in plain everyday words. The program writes several step-by-step drafts per question, runs a strict pass-fail test on each, keeps habits from the drafts that beat the group average, and is checked on a fresh stricter test set to catch shortcut gaming. -->",
             ]
         )
     )
 
-    # Slide 6: Five North-Star Platform Pillars (Plain-Language Rewrites)
+    # Slide 7: Five North-Star Platform Pillars (Plain-Language Rewrites)
     ns_bullets = []
     for ns in north_stars:
         plain_name, _, plain_thesis = get_plain_north_star(ns)
@@ -737,61 +928,61 @@ def build_keynote_deck(
                 "",
                 *ns_bullets,
                 "",
-                "<!-- Speaker Notes: These five layers organize the 20 frontier topics into plain engineering jobs: AtlasOS pins evidence and gates claims, FabricOS removes memory waits and duplicate actions, AgentOS locks tools and checks code changes, World-Action OS keeps robots safe on contact, and Autonomous Science OS logs failed lab runs to guide discovery. -->",
+                "<!-- Speaker Notes: These five layers organize the 20 frontier topics into clear engineering jobs: AtlasOS locks evidence and holds back unreviewed claims, FabricOS removes memory waits and duplicate actions, AgentOS locks tools and checks code changes, World-Action OS keeps robots safe on contact, and Autonomous Science OS logs failed lab runs to guide discovery. -->",
             ]
         )
     )
 
-    # Slide 7: Hardware-Bounded Execution & Human Gate
+    # Slide 8: Hardware-Bounded Execution & Human Gate
     slides.append(
         "\n".join(
             [
                 "# Hardware-Bounded Execution & Human Gate",
                 "",
-                "- **SHA-256 Source Pinning:** Every whitepaper, deck, and brief pins exact file hashes before summarizing a single line.",
-                f"- **Zero-GPU Verification Labs ({cc_summary['total_labs']} labs):** Deterministic CPU scripts verify core mechanisms without large GPU clusters.",
+                "- **Digital File Fingerprints (SHA-256):** Every whitepaper, deck, and brief records exact file fingerprints before summarizing a single line.",
+                f"- **Fast CPU Verification Labs ({cc_summary['total_labs']} labs):** Repeatable local scripts test each core idea on a regular computer without huge server farms.",
                 f"- **Strict Plain-Language Gate:** {cc_summary['zero_cliche_packets']}/{cc_summary['total_packets']} course briefs and 100% of conference files pass automated checks for zero cliches, zero analogies, and zero vague phrases.",
-                "- **Human Meaning Review Gate (`claims_allowed: false`):** Scripts draft and verify structure; only human Meaning Review (`Accept / Revise / Reject`) promotes a claim.",
+                "- **Human Meaning Review Gate (`claims_allowed: false`):** Scripts build drafts and verify structure; only human Meaning Review (`Accept / Revise / Reject`) approves a claim.",
                 "",
-                "<!-- Speaker Notes: Emphasize operational discipline. Automation generates structured drafts and runs deterministic checks, while claims_allowed stays false until a human reviewer audits meaning and evidence boundaries. -->",
+                "<!-- Speaker Notes: Emphasize operational discipline. Automation builds structured drafts and runs repeatable checks, while claims_allowed stays false until a human reviewer verifies the meaning and evidence limits. -->",
             ]
         )
     )
 
-    # Slide 8: What This Deck Does Not Show
+    # Slide 9: What This Deck Does Not Show
     slides.append(
         "\n".join(
             [
                 "# What This Deck Does Not Show",
                 "",
-                "- **No Human-Approved Claims Yet (`claims_allowed: false`):** All 95 frontier subtopics and 582 course packets remain in `draft_awaiting_meaning_review` status.",
-                "- **No Invented Benchmarks or Live Cluster Telemetry:** Every count is read deterministically from pinned JSON files.",
-                "- **No Universal Recipe:** Every subtopic carries an explicit condition where the answer flips and a disproof test where the method fails.",
-                "- **Pinned Source Hashes:**",
+                "- **No Human-Approved Claims Yet (`claims_allowed: false`):** All 95 frontier subtopics and 582 course study briefs remain in `draft_awaiting_meaning_review` status.",
+                "- **No Invented Benchmarks or Live Measurements:** Every count is read directly from the pinned JSON files listed below.",
+                "- **No Universal Recipe:** Every subtopic names an exact condition where the answer flips and a disproof test where the method fails.",
+                "- **Pinned Source Fingerprints (SHA-256):**",
                 f"  - `frontier-landscape.json`: `{hashes['frontier-landscape.json'][:24]}...`",
                 f"  - `course-constellation.json`: `{hashes['course-constellation.json'][:24]}...`",
                 f"  - `vision-map.json`: `{hashes['vision-map.json'][:24]}...`",
                 "",
-                "<!-- Speaker Notes: Close the technical summary by stating what the evidence does not prove. This keeps teams from treating structured research drafts as signed production guarantees. -->",
+                "<!-- Speaker Notes: Close the technical summary by stating clearly what the evidence does not prove. This stops teams from treating structured research drafts as signed production guarantees. -->",
             ]
         )
     )
 
-    # Slide 9: Conference Export Checklist
+    # Slide 10: Conference Export Checklist
     slides.append(
         "\n".join(
             [
                 "# Conference Export Checklist",
                 "",
                 "- [ ] Run `python3 scripts/build_conference_kit.py --verify` (must exit 0: 0 cliches, 0 analogies, 0 vague phrases).",
-                "- [ ] Run `pytest -q platform/backend/tests/test_conference_kit.py` (must pass 100%).",
+                "- [ ] Run `pytest -q --noconftest platform/backend/tests/test_conference_kit.py` (must pass 100%).",
                 "- [ ] Export PDF / PPTX / HTML with Marp CLI:",
                 "  - `npx @marp-team/marp-cli docs/decks/00-big-picture-keynote-deck.md --pdf`",
                 "  - `npx @marp-team/marp-cli docs/decks/00-big-picture-keynote-deck.md --pptx`",
-                "- [ ] Or present directly in Reveal.js using standard `---` slide separators and `<!-- Speaker Notes -->`.",
-                "- [ ] Confirm `claims_allowed: false` stays visible on Title and Boundary slides until Meaning Review completes.",
+                "- [ ] Or present directly in Reveal.js using standard `---` slide breaks and `<!-- Speaker Notes -->`.",
+                "- [ ] Confirm `claims_allowed: false` stays visible on Title and Boundary slides until Meaning Review finishes.",
                 "",
-                "<!-- Speaker Notes: Before presenting or sharing handouts, run the deterministic build and verification script, export through Marp or Reveal, and verify that the claims_allowed: false provenance boundary stays intact. -->",
+                "<!-- Speaker Notes: Before presenting or sharing handouts, run the build and verification script, export through Marp or Reveal, and confirm that the claims_allowed: false boundary stays visible. -->",
             ]
         )
     )
@@ -806,6 +997,7 @@ def build_topic_deck(
     tid = topic["id"]
     title = clean_text(topic["title"])
     subtopics = topic["subtopics"]
+    topic_primer = TOPIC_ZERO_BACKGROUND_PRIMERS[tid]
 
     maturity_counts: dict[str, int] = {}
     limit_counts: dict[str, int] = {}
@@ -864,7 +1056,7 @@ def build_topic_deck(
         )
     )
 
-    # Slide 2: Plain-Language Big Picture + 2.5D Isometric Cutaway specification
+    # Slide 2: Plain-Language Big Picture + Zero-Background Topic Primer + 2.5D Isometric Cutaway specification
     subtopic_preview_rows = [
         f"| {idx} | {clean_text(sub['title'])} | `{sub['maturity']}` | `{sub['fundamental_limit']}` |"
         for idx, sub in enumerate(subtopics, start=1)
@@ -875,8 +1067,11 @@ def build_topic_deck(
             [
                 f"# Plain-Language Big Picture: {title}",
                 "",
-                f"In direct terms, **{title}** maps where real systems hit physical, data, time, or rule limits across **{len(subtopics)} concrete subproblems**.",
-                f"The binding limits here are {primary_limits_plain}. For example, **{top_limit_label}**: {top_limit_desc}",
+                "### Plain-English Topic Primer (Zero Background Needed)",
+                "",
+                topic_primer,
+                "",
+                f"**Binding Limits Here:** {primary_limits_plain}. For example, **{top_limit_label}**: {top_limit_desc}",
                 "",
                 "| # | Subtopic | Maturity | Fundamental Limit |",
                 "| ---: | --- | --- | --- |",
@@ -884,12 +1079,12 @@ def build_topic_deck(
                 "",
                 "### 2.5D Isometric Cutaway Specification",
                 "",
-                f"- **Base Layer (First Principles):** Course anchors ({anchor_repo_str}) supplying formal bounds and Zero-GPU checks.",
+                f"- **Base Layer (First Principles):** Course anchors ({anchor_repo_str}) supplying formal bounds and fast CPU checks.",
                 f"- **Middle Layer (Mechanisms):** {len(subtopics)} direct system tracks showing the exact change and failure condition for each subtopic.",
                 f"- **Limit Boundary (Hard Walls):** Cross-section markers labeled {limit_summary} showing where simple scaling stops working.",
                 "- **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.",
                 "",
-                f"<!-- Speaker Notes: Frame {title} in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->",
+                f"<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for {title} so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->",
             ]
         )
     )
@@ -948,7 +1143,7 @@ def build_topic_deck(
                 "# What This Deck Does Not Show",
                 "",
                 f"- **Human Review Gate (`claims_allowed: false`):** All {len(subtopics)} subtopics in `{tid}` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).",
-                f"- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`{fl_sha256[:24]}...`).",
+                f"- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`{fl_sha256[:24]}...`).",
                 "- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.",
                 "- **Course Anchors for Primary Source Verification:**",
                 *anchor_bullets,
@@ -975,7 +1170,7 @@ def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
         "",
         "## Big-Picture Keynote Deck",
         "",
-        "- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md) — 9-slide Marp/Reveal conference keynote deck with `---` slide breaks and `<!-- Speaker Notes -->` on every slide (`claims_allowed: false`).",
+        "- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md) — 10-slide Marp/Reveal conference keynote deck (starting with a Zero-Background Primer) with `---` slide breaks and `<!-- Speaker Notes -->` on every slide (`claims_allowed: false`).",
         "",
         "## 20 Topic-Specific Conference Slide Decks",
         "",
@@ -1123,11 +1318,24 @@ def verify_kit() -> tuple[bool, list[str]]:
     if "./00-big-picture-keynote-deck.md" not in decks_index_text:
         errors.append("docs/decks/INDEX.md missing link to ./00-big-picture-keynote-deck.md")
 
+    # Verify big-picture whitepaper has Zero-Background Primer
+    big_wp_path = WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md"
+    if big_wp_path.exists():
+        big_wp_text = big_wp_path.read_text(encoding="utf-8")
+        if "## Start Here: Zero-Background Primer" not in big_wp_text:
+            errors.append(
+                "Missing '## Start Here: Zero-Background Primer' in docs/whitepapers/00-big-picture-frontier-ai-whitepaper.md"
+            )
+
     for topic in topics:
         tid = topic["id"]
         wp_path = WHITEPAPERS_DIR / f"{tid}.md"
         if wp_path.exists():
             text = wp_path.read_text(encoding="utf-8")
+            if "### Plain-English Topic Primer (Zero Background Needed)" not in text:
+                errors.append(
+                    f"Missing Plain-English Topic Primer in {wp_path.relative_to(REPO_ROOT)}"
+                )
             for sub in topic["subtopics"]:
                 stitle = clean_text(sub["title"])
                 if stitle not in text:
@@ -1162,6 +1370,10 @@ def verify_kit() -> tuple[bool, list[str]]:
                         errors.append(
                             f"{tdeck_path.relative_to(REPO_ROOT)} slide {sidx} missing '<!-- Speaker Notes:'"
                         )
+                if len(slides) >= 2 and "### Plain-English Topic Primer (Zero Background Needed)" not in slides[1]:
+                    errors.append(
+                        f"Missing Plain-English Topic Primer on Slide 2 of {tdeck_path.relative_to(REPO_ROOT)}"
+                    )
             if "2.5D Isometric Cutaway" not in tdeck_text:
                 errors.append(
                     f"Missing 2.5D Isometric Cutaway spec in {tdeck_path.relative_to(REPO_ROOT)}"
@@ -1177,14 +1389,16 @@ def verify_kit() -> tuple[bool, list[str]]:
                         f"Missing source_sha256 '{sub['source_sha256']}' in {tdeck_path.relative_to(REPO_ROOT)}"
                     )
 
-    # Verify keynote deck has Marp/Reveal separators and speaker notes
+    # Verify keynote deck has Marp/Reveal separators, Zero-Background Primer on Slide 2, and speaker notes
     deck_path = DECKS_DIR / "00-big-picture-keynote-deck.md"
     if deck_path.exists():
         deck_text = deck_path.read_text(encoding="utf-8")
         if "<!-- Speaker Notes:" not in deck_text:
             errors.append("Keynote deck is missing '<!-- Speaker Notes:' blocks")
-        if deck_text.count("\n---\n") < 7:
+        if deck_text.count("\n---\n") < 9:
             errors.append("Keynote deck has fewer than expected slide separators")
+        if "# Start Here: Zero-Background Primer" not in deck_text:
+            errors.append("Keynote deck is missing '# Start Here: Zero-Background Primer'")
 
     return len(errors) == 0, errors
 

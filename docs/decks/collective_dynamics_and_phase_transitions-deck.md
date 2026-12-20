@@ -21,8 +21,11 @@ review_status: draft_awaiting_meaning_review
 
 # Plain-Language Big Picture: Collective Dynamics, Emergence & Phase Transitions
 
-In direct terms, **Collective Dynamics, Emergence & Phase Transitions** maps where real systems hit physical, data, time, or rule limits across **3 concrete subproblems**.
-The binding limits here are Boundary Constraint (`boundary_constraint`); Feedback or Delay Limit (`feedback_or_delay`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
+### Plain-English Topic Primer (Zero Background Needed)
+
+Large systems made of many interacting parts—such as training runs, power grids, or connected software agents—do not always change smoothly. Small shifts in a single setting can trigger a sudden jump in behavior, a network-wide failure cascade, or a locked state that no local nudge can fix. This topic studies why those sharp thresholds happen and when global shape rules block any smooth continuous fix. Recognizing these tipping points early keeps teams from assuming that gradual tuning will always produce gradual results.
+
+**Binding Limits Here:** Boundary Constraint (`boundary_constraint`); Feedback or Delay Limit (`feedback_or_delay`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
 
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
@@ -32,12 +35,12 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Feedbac
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`lmu-physics-course-concepts-research`, `topology-geometry-course-concepts-research`) supplying formal bounds and Zero-GPU checks.
+- **Base Layer (First Principles):** Course anchors (`lmu-physics-course-concepts-research`, `topology-geometry-course-concepts-research`) supplying formal bounds and fast CPU checks.
 - **Middle Layer (Mechanisms):** 3 direct system tracks showing the exact change and failure condition for each subtopic.
 - **Limit Boundary (Hard Walls):** Cross-section markers labeled `boundary_constraint` (2), `feedback_or_delay` (1) showing where simple scaling stops working.
 - **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
 
-<!-- Speaker Notes: Frame Collective Dynamics, Emergence & Phase Transitions in direct everyday words before walking through each subtopic. Use the 2.5D Isometric Cutaway layout to trace from course foundations through each real mechanism to its hard limit and disproof test. -->
+<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Collective Dynamics, Emergence & Phase Transitions so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
 
 ---
 
@@ -104,7 +107,7 @@ The binding limits here are Boundary Constraint (`boundary_constraint`); Feedbac
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `collective_dynamics_and_phase_transitions` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `lmu-physics-course-concepts-research` -> `analysis/deep/ising-phase-transition.json` (`ce913bbc587856c0...`)

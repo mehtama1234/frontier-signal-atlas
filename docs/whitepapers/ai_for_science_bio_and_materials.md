@@ -5,8 +5,12 @@
 
 ## 1. Plain-Language Big Picture
 
+### Plain-English Topic Primer (Zero Background Needed)
+
+Designing a new medicine, protein, or battery material requires finding a molecule that both works on paper and can actually be built in a physical lab. This topic studies how AI programs narrow millions of candidate structures down to a small set worth testing with real chemicals and robots. Computer predictions can miss subtle physical forces or suggest compounds that are impossible to manufacture. Closing the loop requires logging every failed lab experiment alongside every success so the next search round avoids dead ends.
+
 This whitepaper explains **AI for Science, Bio/Drug Discovery & Materials Automation** across **4 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what test proves the claim wrong.
+Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
 Across this topic, the binding limits are: `boundary_constraint` (1), `feedback_or_delay` (2), `sample_support` (1).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
