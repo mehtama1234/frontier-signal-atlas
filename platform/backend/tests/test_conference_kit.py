@@ -1,4 +1,4 @@
-"""Tests for the Frontier Signal Atlas Conference Kit (21 whitepapers + keynote deck)."""
+"""Tests for the Frontier Signal Atlas Conference Kit (21 whitepapers + 21 decks + 2 indices)."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def _load_json(path: pathlib.Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def test_all_21_whitepapers_and_keynote_deck_exist() -> None:
+def test_all_21_whitepapers_and_21_decks_exist() -> None:
     fl = _load_json(FRONTIER_LANDSCAPE_PATH)
     topics = fl["topics"]
     assert len(topics) == 20
@@ -53,11 +53,16 @@ def test_all_21_whitepapers_and_keynote_deck_exist() -> None:
     for topic in topics:
         wp = WHITEPAPERS_DIR / f"{topic['id']}.md"
         assert wp.is_file(), f"Missing topic whitepaper {wp}"
+        deck = DECKS_DIR / f"{topic['id']}-deck.md"
+        assert deck.is_file(), f"Missing topic deck {deck}"
 
     whitepaper_files = [
         p for p in WHITEPAPERS_DIR.glob("*.md") if p.name != "INDEX.md"
     ]
     assert len(whitepaper_files) == 21
+
+    deck_files = [p for p in DECKS_DIR.glob("*.md") if p.name != "INDEX.md"]
+    assert len(deck_files) == 21
 
     assert (DECKS_DIR / "00-big-picture-keynote-deck.md").is_file()
     assert (DECKS_DIR / "INDEX.md").is_file()
@@ -67,7 +72,7 @@ def test_zero_banned_cliches_across_all_generated_markdown() -> None:
     md_files = sorted(
         list(WHITEPAPERS_DIR.glob("*.md")) + list(DECKS_DIR.glob("*.md"))
     )
-    assert len(md_files) == 24
+    assert len(md_files) == 44
 
     for path in md_files:
         text = path.read_text(encoding="utf-8")
@@ -79,6 +84,7 @@ def test_claims_allowed_false_and_provenance_boundaries_preserved() -> None:
     md_files = sorted(
         list(WHITEPAPERS_DIR.glob("*.md")) + list(DECKS_DIR.glob("*.md"))
     )
+    assert len(md_files) == 44
     for path in md_files:
         text = path.read_text(encoding="utf-8")
         assert "claims_allowed: false" in text, f"Missing claims_allowed: false in {path.name}"
@@ -161,6 +167,69 @@ def test_keynote_deck_structure_and_speaker_notes() -> None:
     ]
     for heading in required_headings:
         assert heading in deck_text, f"Missing keynote slide heading: {heading}"
+
+
+def test_all_20_topic_decks_structure_speaker_notes_and_provenance() -> None:
+    fl = _load_json(FRONTIER_LANDSCAPE_PATH)
+    decks_index_text = (DECKS_DIR / "INDEX.md").read_text(encoding="utf-8")
+    assert "./00-big-picture-keynote-deck.md" in decks_index_text
+
+    seen_subtopics = 0
+    for topic in fl["topics"]:
+        tid = topic["id"]
+        subtopics = topic["subtopics"]
+        assert f"./{tid}-deck.md" in decks_index_text, f"docs/decks/INDEX.md missing link to {tid}-deck.md"
+
+        deck_path = DECKS_DIR / f"{tid}-deck.md"
+        assert deck_path.is_file(), f"Missing topic deck {deck_path}"
+        deck_text = deck_path.read_text(encoding="utf-8")
+
+        assert deck_text.startswith("---\nmarp: true\n"), f"{deck_path.name} missing Marp frontmatter"
+        assert "claims_allowed: false" in deck_text
+        assert not BANNED_REGEX.findall(deck_text), f"Banned cliches in {deck_path.name}"
+
+        body = deck_text.split("\n---\n", 1)[1]
+        slides = [s.strip() for s in body.split("\n\n---\n\n") if s.strip()]
+        expected_slides = 3 + len(subtopics)
+        assert len(slides) == expected_slides, (
+            f"{deck_path.name} has {len(slides)} slides, expected {expected_slides}"
+        )
+
+        for idx, slide in enumerate(slides, start=1):
+            assert "<!-- Speaker Notes:" in slide, (
+                f"{deck_path.name} slide {idx} missing speaker notes"
+            )
+
+        # Slide 1: Title Slide
+        assert topic["title"] in slides[0]
+        assert "claims_allowed: false" in slides[0]
+
+        # Slide 2: Plain-Language Big Picture + 2.5D Isometric Cutaway
+        assert "# Plain-Language Big Picture:" in slides[1]
+        assert "2.5D Isometric Cutaway" in slides[1]
+
+        # Slides 3..(2+N): One Deep 5-Whys + 3-Lens slide per subtopic
+        for sub_idx, sub in enumerate(subtopics):
+            seen_subtopics += 1
+            sub_slide = slides[2 + sub_idx]
+            assert sub["title"] in sub_slide
+            assert sub["source_sha256"] in sub_slide
+            assert sub["fundamental_limit"] in sub_slide
+            assert "Why It Is a Problem:" in sub_slide
+            assert "Why It Is Hard:" in sub_slide
+            assert "Why the Mechanism Works:" in sub_slide
+            assert "Academia vs. Lab vs. Industry Gap:" in sub_slide
+            assert "Disproof Test:" in sub_slide
+            assert "claims_allowed: false" in sub_slide
+
+        # Final Slide: What This Deck Does Not Show
+        final_slide = slides[-1]
+        assert "# What This Deck Does Not Show" in final_slide
+        assert "claims_allowed: false" in final_slide
+        for sub in subtopics:
+            assert sub["anchor_repo"] in final_slide
+
+    assert seen_subtopics == 95
 
 
 def test_cli_verify_only_passes() -> None:

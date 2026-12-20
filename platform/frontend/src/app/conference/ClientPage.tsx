@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { BoundaryNote, OpeningBand, StatusTag } from "@mehtama1234/signal-desk-ui";
 import { StateBanner } from "@mehtama1234/signal-desk-ui/finance";
@@ -11,7 +12,9 @@ import { WhyLadderDiagram } from "../../components/WhyLadderDiagram";
 import { IsometricTopicIllustration } from "../../components/conference/IsometricTopicIllustration";
 import { ConferenceCharts } from "../../components/conference/ConferenceCharts";
 import {
+  buildConferenceRooflineHandoffUrl,
   buildConferenceSlides,
+  buildTopicDeckSlides,
   formatLimitLabel,
   FUNDAMENTAL_LIMIT_ORDER,
   renderKeynoteMarkdown,
@@ -35,10 +38,11 @@ function downloadMarkdownFile(filename: string, content: string): void {
 
 export default function ConferenceClientPage({ data }: { data: ConferencePageData }) {
   const [activeTab, setActiveTab] = useState<ConferenceTab>("deck");
+  const [selectedDeckId, setSelectedDeckId] = useState<string>("keynote");
   const [slideIndex, setSlideIndex] = useState<number>(0);
   const [showSpeakerNotes, setShowSpeakerNotes] = useState<boolean>(true);
   const [exportAlt, setExportAlt] = useState<string>(
-    "Frontier Signal Atlas 10-slide keynote figure with six-limit provenance.",
+    "Frontier Signal Atlas conference deck figure with six-limit provenance.",
   );
   const [exportHand, setExportHand] = useState<[boolean, boolean, boolean]>([false, false, false]);
   const [exportReceipt, setExportReceipt] = useState<string>("");
@@ -47,7 +51,35 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
   const [topicSearch, setTopicSearch] = useState<string>("");
   const [showStoryboard, setShowStoryboard] = useState<boolean>(false);
 
-  const slides = useMemo(() => buildConferenceSlides(data), [data]);
+  // Support ?topic=<topic_id> on mount to pre-select that topic in both Deck Selector and Whitepaper Reader
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const topicParam = params.get("topic")?.trim();
+    if (!topicParam) return;
+    const matched = data.topics.find((t) => t.id === topicParam);
+    if (matched) {
+      setSelectedTopicId(matched.id);
+      setSelectedDeckId(matched.id);
+      setSlideIndex(0);
+    }
+  }, [data.topics]);
+
+  const selectedDeckTopic: ConferenceTopic | null = useMemo(
+    () =>
+      selectedDeckId === "keynote"
+        ? null
+        : data.topics.find((t) => t.id === selectedDeckId) ?? null,
+    [data.topics, selectedDeckId],
+  );
+
+  const slides = useMemo(
+    () =>
+      selectedDeckTopic
+        ? buildTopicDeckSlides(selectedDeckTopic, data)
+        : buildConferenceSlides(data),
+    [data, selectedDeckTopic],
+  );
   const currentSlide = slides[slideIndex] ?? slides[0];
 
   const filteredTopics = useMemo(() => {
@@ -68,6 +100,23 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
       data.topics[0] ??
       null,
     [data.topics, selectedTopicId, filteredTopics],
+  );
+
+  const deckActionTopic: ConferenceTopic | null = selectedDeckTopic ?? activeTopic ?? data.topics[0] ?? null;
+  const deckCourseBriefsHref = deckActionTopic?.anchorRepo
+    ? `/studio?repo=${encodeURIComponent(deckActionTopic.anchorRepo)}`
+    : "/studio";
+  const deckRooflineHref = useMemo(
+    () => (deckActionTopic ? buildConferenceRooflineHandoffUrl(deckActionTopic) : null),
+    [deckActionTopic],
+  );
+
+  const activeTopicCourseBriefsHref = activeTopic?.anchorRepo
+    ? `/studio?repo=${encodeURIComponent(activeTopic.anchorRepo)}`
+    : "/studio";
+  const activeTopicRooflineHref = useMemo(
+    () => (activeTopic ? buildConferenceRooflineHandoffUrl(activeTopic) : null),
+    [activeTopic],
   );
 
   const chartTopics = useMemo(
@@ -98,9 +147,23 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeTab, slides.length]);
 
-  const handleDownloadKeynote = () => {
-    const md = renderKeynoteMarkdown(data, slides);
-    downloadMarkdownFile("frontier-signal-atlas-keynote.md", md);
+  const handleDeckChange = (nextDeckId: string) => {
+    setSelectedDeckId(nextDeckId);
+    setSlideIndex(0);
+    if (nextDeckId !== "keynote") {
+      setSelectedTopicId(nextDeckId);
+    }
+  };
+
+  const handleDownloadActiveDeck = () => {
+    const deckTitle = selectedDeckTopic
+      ? `${selectedDeckTopic.title} — Frontier Topic Conference Deck`
+      : "Frontier Signal Atlas · Conference Keynote Deck";
+    const filename = selectedDeckTopic
+      ? `${selectedDeckTopic.id}-conference-deck.md`
+      : "frontier-signal-atlas-keynote.md";
+    const md = renderKeynoteMarkdown(data, slides, deckTitle);
+    downloadMarkdownFile(filename, md);
   };
 
   const handleDownloadWhitepaper = (topic: ConferenceTopic) => {
@@ -114,7 +177,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
 
   const handleExportChecklist = (format: string, openChecks: number) => {
     setExportReceipt(
-      `Prepared ${format.toUpperCase()} keynote packet (${openChecks} open manual checks, claims_allowed: false). Opening print dialog.`,
+      `Prepared ${format.toUpperCase()} conference deck packet (${openChecks} open manual checks, claims_allowed: false). Opening print dialog.`,
     );
     if (typeof window !== "undefined") window.print();
   };
@@ -196,9 +259,9 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               type="button"
               className="btn-inline"
               data-testid="btn-download-keynote-md"
-              onClick={handleDownloadKeynote}
+              onClick={handleDownloadActiveDeck}
             >
-              Download Keynote (.md)
+              Download Deck (.md)
             </button>
           </div>
         </div>
@@ -207,6 +270,66 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
       {/* TAB 1: KEYNOTE DECK PRESENTER */}
       {activeTab === "deck" && currentSlide && (
         <section className="panel" data-testid="conference-panel-deck" aria-label="Keynote Deck Presenter">
+          {/* Deck Selector & Cross-App Launch Bar */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "10px",
+              marginBottom: "12px",
+              paddingBottom: "12px",
+              borderBottom: "1px solid var(--line)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+              <label htmlFor="conference-deck-selector" className="eyebrow" style={{ color: "var(--teal)" }}>
+                Active Deck
+              </label>
+              <select
+                id="conference-deck-selector"
+                data-testid="conference-deck-selector"
+                className="palette-input"
+                aria-label="Select conference deck"
+                value={selectedDeckId}
+                onChange={(e) => handleDeckChange(e.target.value)}
+                style={{ minWidth: "280px", maxWidth: "460px" }}
+              >
+                <option value="keynote">00 · Big-Picture Keynote (10 slides)</option>
+                {data.topics.map((topic, idx) => {
+                  const slideCount = Math.max(1, topic.subtopics.length) + 3;
+                  return (
+                    <option key={topic.id} value={topic.id}>
+                      {String(idx + 1).padStart(2, "0")} · {topic.title} ({slideCount} slides)
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
+              <Link
+                href={deckCourseBriefsHref}
+                className="btn-inline"
+                data-testid="btn-deck-open-course-briefs"
+              >
+                Open Course Briefs →
+              </Link>
+              {deckRooflineHref && (
+                <a
+                  href={deckRooflineHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-inline"
+                  data-testid="btn-conference-roofline-handoff"
+                >
+                  Compile in RooflineOS (?handoff_b64=) ↗
+                </a>
+              )}
+            </div>
+          </div>
+
           <div
             style={{
               display: "flex",
@@ -327,6 +450,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
 
             {(currentSlide.kind === "overview" ||
               currentSlide.kind === "limit" ||
+              currentSlide.kind === "subtopic" ||
               currentSlide.kind === "three-lens") && (
               <div style={{ display: "grid", gap: "16px" }}>
                 <div>
@@ -392,6 +516,35 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                         </p>
                         <p style={{ margin: 0, fontSize: "13px" }}>
                           <strong>5. Disproof Test:</strong> {currentSlide.whyLadder.disproofTest}
+                        </p>
+                      </div>
+                    )}
+
+                    {currentSlide.threeLenses && (
+                      <div
+                        style={{
+                          display: "grid",
+                          gap: "8px",
+                          padding: "12px",
+                          borderRadius: "8px",
+                          border: "1px solid var(--line)",
+                          background: "rgba(128, 145, 168, 0.06)",
+                        }}
+                      >
+                        <div className="eyebrow" style={{ color: "var(--teal)" }}>
+                          3-Lens Triangulation
+                        </div>
+                        <p style={{ margin: 0, fontSize: "13px" }}>
+                          <strong>Academia:</strong> {currentSlide.threeLenses.academia_signal}
+                        </p>
+                        <p style={{ margin: 0, fontSize: "13px" }}>
+                          <strong>Industrial Lab:</strong> {currentSlide.threeLenses.industrial_lab_signal}
+                        </p>
+                        <p style={{ margin: 0, fontSize: "13px" }}>
+                          <strong>Industry:</strong> {currentSlide.threeLenses.industry_signal}
+                        </p>
+                        <p style={{ margin: 0, fontSize: "13px" }}>
+                          <strong>Gap Diagnosis:</strong> {currentSlide.threeLenses.gap_diagnosis}
                         </p>
                       </div>
                     )}
@@ -511,7 +664,25 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                     <span className="palette-group">{activeTopic.reviewStatus}</span>
                   </div>
                 </div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
+                  <Link
+                    href={activeTopicCourseBriefsHref}
+                    className="btn-inline"
+                    data-testid="btn-whitepaper-open-course-briefs"
+                  >
+                    Open Course Briefs →
+                  </Link>
+                  {activeTopicRooflineHref && (
+                    <a
+                      href={activeTopicRooflineHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-inline"
+                      data-testid="btn-conference-roofline-handoff"
+                    >
+                      Compile in RooflineOS (?handoff_b64=) ↗
+                    </a>
+                  )}
                   <button
                     type="button"
                     className="btn-inline"

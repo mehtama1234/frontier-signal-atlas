@@ -6,7 +6,8 @@ Generates:
   - docs/whitepapers/<topic_id>.md  (all 20 frontier topics)
   - docs/whitepapers/INDEX.md       (links all 21 whitepapers)
   - docs/decks/00-big-picture-keynote-deck.md (Marp/Reveal slide deck with speaker notes)
-  - docs/decks/INDEX.md
+  - docs/decks/<topic_id>-deck.md   (all 20 topic-specific Marp/Reveal slide decks)
+  - docs/decks/INDEX.md             (links keynote deck + all 20 topic decks)
 
 Reads ONLY real pinned data from:
   - platform/frontend/src/data/frontier-landscape.json
@@ -674,33 +675,211 @@ def build_keynote_deck(
     return "\n\n---\n\n".join(slides) + "\n"
 
 
-def build_decks_index(hashes: dict[str, str]) -> str:
+def build_topic_deck(
+    topic: dict[str, Any],
+    fl_sha256: str,
+) -> str:
+    tid = topic["id"]
+    title = sanitize_cliches(topic["title"])
+    subtopics = topic["subtopics"]
+
+    maturity_counts: dict[str, int] = {}
+    limit_counts: dict[str, int] = {}
+    unique_repos: list[str] = []
+    for sub in subtopics:
+        mat = sub.get("maturity", "unknown")
+        maturity_counts[mat] = maturity_counts.get(mat, 0) + 1
+        lim = sub.get("fundamental_limit", "unknown")
+        limit_counts[lim] = limit_counts.get(lim, 0) + 1
+        repo = sub["anchor_repo"]
+        if repo not in unique_repos:
+            unique_repos.append(repo)
+
+    ordered_limits = [k for k in LIMIT_ORDER if k in limit_counts]
+    limit_summary = ", ".join(
+        f"`{k}` ({limit_counts[k]})" for k in ordered_limits
+    )
+    maturity_summary = ", ".join(
+        f"`{k}` ({v})" for k, v in sorted(maturity_counts.items())
+    )
+    primary_limits_plain = "; ".join(
+        f"{LIMIT_PLAIN_LABELS[k][0]} (`{k}`)"
+        for k in ordered_limits[:3]
+        if k in LIMIT_PLAIN_LABELS
+    )
+    top_limit_key = ordered_limits[0] if ordered_limits else "information"
+    top_limit_label, top_limit_desc = LIMIT_PLAIN_LABELS.get(
+        top_limit_key, (top_limit_key, "")
+    )
+
+    slides: list[str] = []
+
+    # Slide 1: Title Slide
+    slides.append(
+        "\n".join(
+            [
+                "---",
+                "marp: true",
+                "theme: default",
+                "paginate: true",
+                "claims_allowed: false",
+                "review_status: draft_awaiting_meaning_review",
+                "---",
+                "",
+                f"# {title}",
+                f"## Frontier Topic Conference Deck (`{tid}`)",
+                "",
+                f"- **Subtopic Count:** {len(subtopics)} pinned frontier subtopics",
+                f"- **Primary Fundamental Limits:** {limit_summary}",
+                f"- **Maturity Distribution:** {maturity_summary}",
+                "- **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
+                f"- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`{fl_sha256[:16]}...`)",
+                "",
+                f"<!-- Speaker Notes: Welcome to the topic-specific deck for {title}. We cover {len(subtopics)} pinned subtopics anchored to {len(unique_repos)} course repositories. Remind the audience that claims_allowed: false holds across every slide until human Meaning Review is completed. -->",
+            ]
+        )
+    )
+
+    # Slide 2: Plain-Language Big Picture + 2.5D Isometric Cutaway specification
+    subtopic_preview_rows = [
+        f"| {idx} | {sanitize_cliches(sub['title'])} | `{sub['maturity']}` | `{sub['fundamental_limit']}` |"
+        for idx, sub in enumerate(subtopics, start=1)
+    ]
+    anchor_repo_str = ", ".join(f"`{r}`" for r in unique_repos)
+    slides.append(
+        "\n".join(
+            [
+                f"# Plain-Language Big Picture: {title}",
+                "",
+                f"In everyday terms, **{title}** asks where real systems hit hard physical, data, time, or rule walls across **{len(subtopics)} concrete subproblems**.",
+                f"The binding walls here are {primary_limits_plain}. For example, **{top_limit_label}**: {top_limit_desc}",
+                "",
+                "| # | Subtopic | Maturity | Fundamental Limit |",
+                "| ---: | --- | --- | --- |",
+                *subtopic_preview_rows,
+                "",
+                "### 2.5D Isometric Cutaway Specification",
+                "",
+                f"- **Base Slab (First Principles):** Course anchors ({anchor_repo_str}) supplying formal bounds and Zero-GPU checks.",
+                f"- **Mid Cutaway (Mechanisms):** {len(subtopics)} parallel tracks showing the exact mechanism and answer-changing condition for each subtopic.",
+                f"- **Barrier Wall (Fundamental Limits):** Cross-section walls labeled {limit_summary} showing where naive scaling stalls.",
+                "- **Top Callout (Falsification & Gate):** Disproof tests per track plus `claims_allowed: false` human Meaning Review checkpoint.",
+                "",
+                f"<!-- Speaker Notes: Frame {title} in plain language before diving into mechanisms. Point to the 2.5D Isometric Cutaway spec: start at the course foundation slab, trace each subtopic mechanism up to the binding limit wall, and highlight the disproof test at the top. -->",
+            ]
+        )
+    )
+
+    # Slides 3..(2+N): Deep 5-Whys + 3-Lens Reality Check per subtopic
+    for idx, sub in enumerate(subtopics, start=1):
+        stitle = sanitize_cliches(sub["title"])
+        mat = sub["maturity"]
+        lim = sub["fundamental_limit"]
+        lim_label = LIMIT_PLAIN_LABELS.get(lim, (lim, ""))[0]
+        repo = sub["anchor_repo"]
+        anchor_path_clean = sanitize_cliches(sub["anchor_path"])
+        sha = sub["source_sha256"]
+        lenses = sub["three_lenses"]
+
+        slides.append(
+            "\n".join(
+                [
+                    f"# Subtopic {idx}/{len(subtopics)}: {stitle}",
+                    f"**Maturity:** `{mat}` | **Fundamental Limit:** `{lim}` ({lim_label}) | **Anchor:** `{repo}` | `claims_allowed: false`",
+                    "",
+                    f"- **Why It Is a Problem:** {sanitize_cliches(sub['research_problem'])}",
+                    f"- **Why It Is Hard:** {sanitize_cliches(sub['answer_changing_condition'])}",
+                    f"- **Why the Mechanism Works:** {sanitize_cliches(sub['mechanism'])}",
+                    f"- **Fundamental Limit (`{lim}`):** {sanitize_cliches(sub['why_matters'])}",
+                    f"- **Academia vs. Lab vs. Industry Gap:**",
+                    f"  - *Academia:* {sanitize_cliches(lenses['academia_signal'])}",
+                    f"  - *Industrial Lab:* {sanitize_cliches(lenses['industrial_lab_signal'])}",
+                    f"  - *Industry:* {sanitize_cliches(lenses['industry_signal'])}",
+                    f"  - *Gap Diagnosis:* {sanitize_cliches(lenses['gap_diagnosis'])}",
+                    f"- **Disproof Test:** {sanitize_cliches(sub['disproof_test'])}",
+                    f"- **SHA-256 Source Pin:** `{sha}` (`{repo}` -> `{anchor_path_clean}`)",
+                    "",
+                    f"<!-- Speaker Notes: Everyday picture for {stitle}: {sanitize_cliches(sub['simple_picture'])} Emphasize the 3-Lens gap diagnosis and walk through the disproof test before moving on. Provenance pin: {sha[:16]}... (claims_allowed: false). -->",
+                ]
+            )
+        )
+
+    # Final Slide: What This Deck Does Not Show
+    anchor_bullets = [
+        f"  - `{sub['anchor_repo']}` -> `{sanitize_cliches(sub['anchor_path'])}` (`{sub['source_sha256'][:16]}...`)"
+        for sub in subtopics
+    ]
+    slides.append(
+        "\n".join(
+            [
+                "# What This Deck Does Not Show",
+                "",
+                f"- **Human Review Gate (`claims_allowed: false`):** All {len(subtopics)} subtopics in `{tid}` remain in `draft_awaiting_meaning_review` status until a human reviewer completes Meaning Review (`Accept / Revise / Reject`).",
+                f"- **No Invented Benchmarks or Live Telemetry:** Every line in this deck is deterministically rendered from `frontier-landscape.json` (`{fl_sha256[:24]}...`).",
+                "- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated `answer_changing_condition`; run each slide's disproof test on local data first.",
+                "- **Course Anchors for Primary Source Verification:**",
+                *anchor_bullets,
+                f"- **Companion Whitepaper:** `docs/whitepapers/{tid}.md`",
+                "",
+                f"<!-- Speaker Notes: Close the {title} deck by making the evidence boundaries explicit. None of these slides are human-approved production claims yet (claims_allowed: false). Direct listeners to the listed course anchors and companion whitepaper for primary inspection. -->",
+            ]
+        )
+    )
+
+    return "\n\n---\n\n".join(slides) + "\n"
+
+
+def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
+    topics = fl["topics"]
+    fl_summary = fl["summary"]
+
     lines = [
         "# Frontier Signal Atlas — Conference Decks Index",
         "",
         "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
+        f"> **Coverage:** 1 Big-Picture Keynote Deck + {fl_summary['total_topics']} Topic-Specific Conference Decks ({fl_summary['total_subtopics']} subtopics total).",
         f"> **Pinned Source (`frontier-landscape.json`):** `{hashes['frontier-landscape.json']}`",
         "",
-        "## Keynote Decks",
+        "## Big-Picture Keynote Deck",
         "",
         "- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md) — 9-slide Marp/Reveal conference keynote deck with `---` slide breaks and `<!-- Speaker Notes -->` on every slide (`claims_allowed: false`).",
         "",
-        "## Companion Whitepapers",
+        "## 20 Topic-Specific Conference Slide Decks",
         "",
-        "- [Executive Big-Picture Whitepaper](../whitepapers/00-big-picture-frontier-ai-whitepaper.md)",
-        "- [All 21 Whitepapers Index](../whitepapers/INDEX.md)",
-        "",
-        "## Regeneration & Verification",
-        "",
-        "```bash",
-        "python3 scripts/build_conference_kit.py --verify",
-        "```",
-        "",
-        "## What This Index Does Not Show",
-        "",
-        "- These decks are deterministic drafts generated from SHA-256-pinned snapshots (`claims_allowed: false`) and do not represent human-signed production claims.",
-        "",
+        "| # | Topic Title | Subtopics | Slides | Binding Limits | Deck File |",
+        "| ---: | --- | ---: | ---: | --- | --- |",
     ]
+
+    for idx, topic in enumerate(topics, start=1):
+        tid = topic["id"]
+        title = sanitize_cliches(topic["title"])
+        sub_count = topic["subtopic_count"]
+        slide_count = 3 + sub_count
+        limits_str = ", ".join(f"`{lim}`" for lim in topic.get("limits", []))
+        lines.append(
+            f"| {idx} | {title} | {sub_count} | {slide_count} | {limits_str} | [{tid}-deck.md](./{tid}-deck.md) |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Companion Whitepapers",
+            "",
+            "- [Executive Big-Picture Whitepaper](../whitepapers/00-big-picture-frontier-ai-whitepaper.md)",
+            "- [All 21 Whitepapers Index](../whitepapers/INDEX.md)",
+            "",
+            "## Regeneration & Verification",
+            "",
+            "```bash",
+            "python3 scripts/build_conference_kit.py --verify",
+            "```",
+            "",
+            "## What This Index Does Not Show",
+            "",
+            "- These decks are deterministic drafts generated from SHA-256-pinned snapshots (`claims_allowed: false`) and do not represent human-signed production claims.",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 
@@ -732,8 +911,16 @@ def generate_kit() -> list[pathlib.Path]:
     deck_path.write_text(build_keynote_deck(fl, cc, vm, hashes), encoding="utf-8")
     written.append(deck_path)
 
+    for topic in fl["topics"]:
+        topic_deck_path = DECKS_DIR / f"{topic['id']}-deck.md"
+        topic_deck_path.write_text(
+            build_topic_deck(topic, hashes["frontier-landscape.json"]),
+            encoding="utf-8",
+        )
+        written.append(topic_deck_path)
+
     decks_index = DECKS_DIR / "INDEX.md"
-    decks_index.write_text(build_decks_index(hashes), encoding="utf-8")
+    decks_index.write_text(build_decks_index(fl, hashes), encoding="utf-8")
     written.append(decks_index)
 
     return written
@@ -748,12 +935,15 @@ def verify_kit() -> tuple[bool, list[str]]:
         WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md",
         *[WHITEPAPERS_DIR / f"{t['id']}.md" for t in topics],
     ]
+    expected_decks = [
+        DECKS_DIR / "00-big-picture-keynote-deck.md",
+        *[DECKS_DIR / f"{t['id']}-deck.md" for t in topics],
+    ]
     expected_other = [
         WHITEPAPERS_DIR / "INDEX.md",
-        DECKS_DIR / "00-big-picture-keynote-deck.md",
         DECKS_DIR / "INDEX.md",
     ]
-    all_expected = expected_whitepapers + expected_other
+    all_expected = expected_whitepapers + expected_decks + expected_other
 
     for path in all_expected:
         if not path.exists():
@@ -762,6 +952,9 @@ def verify_kit() -> tuple[bool, list[str]]:
     md_files = sorted(
         list(WHITEPAPERS_DIR.glob("*.md")) + list(DECKS_DIR.glob("*.md"))
     )
+
+    if len(md_files) != 44:
+        errors.append(f"Expected 44 generated markdown files, found {len(md_files)}")
 
     for path in md_files:
         text = path.read_text(encoding="utf-8")
@@ -779,22 +972,67 @@ def verify_kit() -> tuple[bool, list[str]]:
                 f"Missing 'What This ... Does Not Show' boundary section in {path.relative_to(REPO_ROOT)}"
             )
 
-    # Verify all 20 topics and 95 subtopics + SHA-256 pins are represented
+    # Verify all 20 topics and 95 subtopics + SHA-256 pins are represented in whitepapers and topic decks
+    decks_index_path = DECKS_DIR / "INDEX.md"
+    decks_index_text = (
+        decks_index_path.read_text(encoding="utf-8") if decks_index_path.exists() else ""
+    )
+    if "./00-big-picture-keynote-deck.md" not in decks_index_text:
+        errors.append("docs/decks/INDEX.md missing link to ./00-big-picture-keynote-deck.md")
+
     for topic in topics:
-        wp_path = WHITEPAPERS_DIR / f"{topic['id']}.md"
-        if not wp_path.exists():
-            continue
-        text = wp_path.read_text(encoding="utf-8")
-        for sub in topic["subtopics"]:
-            stitle = sanitize_cliches(sub["title"])
-            if stitle not in text:
+        tid = topic["id"]
+        wp_path = WHITEPAPERS_DIR / f"{tid}.md"
+        if wp_path.exists():
+            text = wp_path.read_text(encoding="utf-8")
+            for sub in topic["subtopics"]:
+                stitle = sanitize_cliches(sub["title"])
+                if stitle not in text:
+                    errors.append(
+                        f"Missing subtopic title '{stitle}' in {wp_path.relative_to(REPO_ROOT)}"
+                    )
+                if sub["source_sha256"] not in text:
+                    errors.append(
+                        f"Missing source_sha256 '{sub['source_sha256']}' in {wp_path.relative_to(REPO_ROOT)}"
+                    )
+
+        if f"./{tid}-deck.md" not in decks_index_text:
+            errors.append(f"docs/decks/INDEX.md missing link to ./{tid}-deck.md")
+
+        tdeck_path = DECKS_DIR / f"{tid}-deck.md"
+        if tdeck_path.exists():
+            tdeck_text = tdeck_path.read_text(encoding="utf-8")
+            if not tdeck_text.startswith("---\nmarp: true\n"):
                 errors.append(
-                    f"Missing subtopic title '{stitle}' in {wp_path.relative_to(REPO_ROOT)}"
+                    f"Topic deck missing Marp frontmatter: {tdeck_path.relative_to(REPO_ROOT)}"
                 )
-            if sub["source_sha256"] not in text:
+            else:
+                body = tdeck_text.split("\n---\n", 1)[1]
+                slides = [s.strip() for s in body.split("\n\n---\n\n") if s.strip()]
+                expected_slides = 3 + len(topic["subtopics"])
+                if len(slides) != expected_slides:
+                    errors.append(
+                        f"{tdeck_path.relative_to(REPO_ROOT)} has {len(slides)} slides, expected {expected_slides}"
+                    )
+                for sidx, slide in enumerate(slides, start=1):
+                    if "<!-- Speaker Notes:" not in slide:
+                        errors.append(
+                            f"{tdeck_path.relative_to(REPO_ROOT)} slide {sidx} missing '<!-- Speaker Notes:'"
+                        )
+            if "2.5D Isometric Cutaway" not in tdeck_text:
                 errors.append(
-                    f"Missing source_sha256 '{sub['source_sha256']}' in {wp_path.relative_to(REPO_ROOT)}"
+                    f"Missing 2.5D Isometric Cutaway spec in {tdeck_path.relative_to(REPO_ROOT)}"
                 )
+            for sub in topic["subtopics"]:
+                stitle = sanitize_cliches(sub["title"])
+                if stitle not in tdeck_text:
+                    errors.append(
+                        f"Missing subtopic title '{stitle}' in {tdeck_path.relative_to(REPO_ROOT)}"
+                    )
+                if sub["source_sha256"] not in tdeck_text:
+                    errors.append(
+                        f"Missing source_sha256 '{sub['source_sha256']}' in {tdeck_path.relative_to(REPO_ROOT)}"
+                    )
 
     # Verify keynote deck has Marp/Reveal separators and speaker notes
     deck_path = DECKS_DIR / "00-big-picture-keynote-deck.md"

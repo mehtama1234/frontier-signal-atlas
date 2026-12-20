@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   BANNED_CLICHES,
   FUNDAMENTAL_LIMIT_ORDER,
+  ROOFLINEOS_ORIGIN,
+  buildConferenceRooflineHandoffUrl,
   buildConferenceSlides,
+  buildTopicDeckSlides,
   findBannedCliches,
   formatLimitLabel,
   projectConferencePageData,
@@ -280,5 +283,97 @@ describe("conferenceHelpers", () => {
     for (const limit of FUNDAMENTAL_LIMIT_ORDER) {
       expect(formatLimitLabel(limit)).not.toBe(limit);
     }
+  });
+
+  it("builds a complete topic conference slide deck with Title, Big Picture, per-subtopic 5-Whys + 3-Lens, and DoesNotShow (claims_allowed: false)", () => {
+    const { constellation, landscape, visionMap } = makeFixtureInputs();
+    const data = projectConferencePageData(constellation, landscape, visionMap);
+
+    for (const topic of data.topics) {
+      const slides = buildTopicDeckSlides(topic, data);
+      expect(slides).toHaveLength(topic.subtopics.length + 3);
+
+      expect(slides[0].kind).toBe("title");
+      expect(slides[0].title).toBe(topic.title);
+
+      expect(slides[1].kind).toBe("overview");
+      expect(slides[1].kicker).toContain("Plain-Language Big Picture");
+      expect(slides[1].whyLadder).toBeDefined();
+
+      const subSlides = slides.slice(2, -1);
+      expect(subSlides).toHaveLength(topic.subtopics.length);
+      subSlides.forEach((s, idx) => {
+        expect(s.kind).toBe("subtopic");
+        expect(s.title).toBe(topic.subtopics[idx].title);
+        expect(s.whyLadder).toBeDefined();
+        expect(s.whyLadder?.disproofTest.length).toBeGreaterThan(15);
+        expect(s.threeLenses).toBeDefined();
+        expect(s.threeLenses?.academia_signal.length).toBeGreaterThan(10);
+        expect(s.threeLenses?.industrial_lab_signal.length).toBeGreaterThan(10);
+        expect(s.threeLenses?.industry_signal.length).toBeGreaterThan(10);
+        expect(s.threeLenses?.gap_diagnosis.length).toBeGreaterThan(10);
+      });
+
+      const finalSlide = slides[slides.length - 1];
+      expect(finalSlide.kind).toBe("does-not-show");
+      expect(finalSlide.title).toContain("claims_allowed: false");
+      expect(finalSlide.doesNotShow?.join(" ")).toContain("claims_allowed: false");
+
+      for (const slide of slides) {
+        expect(slide.speakerNotes.length).toBeGreaterThan(20);
+        const combined = [
+          slide.kicker,
+          slide.title,
+          slide.plainSummary,
+          ...slide.bullets,
+          slide.speakerNotes,
+          ...(slide.doesNotShow ?? []),
+          ...(slide.whyLadder ? Object.values(slide.whyLadder) : []),
+          ...(slide.threeLenses ? Object.values(slide.threeLenses) : []),
+        ].join(" ");
+        expect(findBannedCliches(combined)).toEqual([]);
+      }
+
+      const md = renderKeynoteMarkdown(data, slides, `${topic.title} — Frontier Topic Conference Deck`);
+      expect(md).toContain(topic.title);
+      expect(md).toContain("Three-Lens Triangulation");
+      expect(md).toContain("claims_allowed: false");
+      expect(findBannedCliches(md)).toEqual([]);
+    }
+  });
+
+  it("encodes valid base64url ?handoff_b64= MissionSpec + EvidenceBundle with claims_allowed: false targeting ROOFLINEOS_ORIGIN", () => {
+    const { constellation, landscape, visionMap } = makeFixtureInputs();
+    const data = projectConferencePageData(constellation, landscape, visionMap);
+
+    const decodeBase64UrlJson = (b64url: string) => {
+      const padded = b64url.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (b64url.length % 4)) % 4);
+      return JSON.parse(Buffer.from(padded, "base64").toString("utf-8"));
+    };
+
+    const topic0 = data.topics[0];
+    const url0 = buildConferenceRooflineHandoffUrl(topic0);
+    expect(url0.startsWith(`${ROOFLINEOS_ORIGIN}/?handoff_b64=`)).toBe(true);
+    const b64url0 = url0.split("?handoff_b64=")[1];
+    expect(b64url0).not.toMatch(/[+/=]/);
+
+    const decoded0 = decodeBase64UrlJson(b64url0);
+    expect(decoded0.mission_spec.contract_type).toBe("MissionSpec");
+    expect(decoded0.mission_spec.contract_version).toBe("1.0.0");
+    expect(decoded0.mission_spec.id).toBe(`mission:conference:${topic0.id}`);
+    expect(decoded0.mission_spec.workload.family).toBe("quant");
+    expect(decoded0.mission_spec.workload.profile.topic_id).toBe(topic0.id);
+    expect(decoded0.mission_spec.workload.profile.fundamental_limit).toBe(topic0.primaryLimit);
+    expect(decoded0.evidence_bundles).toHaveLength(1);
+    expect(decoded0.evidence_bundles[0].contract_type).toBe("EvidenceBundle");
+    expect(decoded0.evidence_bundles[0].sha256).toBe(topic0.sourceSha256);
+    expect(decoded0.evidence_bundles[0].claims_allowed).toBe(false);
+
+    const topic1 = data.topics[1];
+    const customUrl = buildConferenceRooflineHandoffUrl(topic1, "https://roofline.example.com/");
+    expect(customUrl.startsWith("https://roofline.example.com/?handoff_b64=")).toBe(true);
+    const decoded1 = decodeBase64UrlJson(customUrl.split("?handoff_b64=")[1]);
+    expect(decoded1.mission_spec.workload.family).toBe("serving");
+    expect(decoded1.evidence_bundles[0].claims_allowed).toBe(false);
   });
 });

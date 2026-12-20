@@ -71,11 +71,26 @@ export interface ConferencePlainLanguageAudit {
   has_disproof_test: boolean;
 }
 
+export const ROOFLINEOS_ORIGIN = (
+  process.env.NEXT_PUBLIC_ROOFLINEOS_ORIGIN || "http://127.0.0.1:8090"
+).replace(/\/+$/, "");
+
 export interface ConferenceSubtopicStub {
   slug: string;
   title: string;
   maturity: string;
   limit: string;
+  anchorRepo?: string;
+  anchorPath?: string;
+  sourceSha256?: string;
+  researchProblem?: string;
+  plainAnswer?: string;
+  solutionApproach?: string;
+  mechanism?: string;
+  whyMatters?: string;
+  simplePicture?: string;
+  disproofTest?: string;
+  threeLenses?: Partial<ConferenceThreeLenses>;
 }
 
 export interface ConferenceTopic {
@@ -269,6 +284,17 @@ export function projectConferencePageData(
         title: s.title,
         maturity: s.maturity ?? "emerging",
         limit: s.fundamental_limit ?? primaryLimit,
+        ...(s.anchor_repo ? { anchorRepo: s.anchor_repo } : {}),
+        ...(s.anchor_path ? { anchorPath: s.anchor_path } : {}),
+        ...(s.source_sha256 ? { sourceSha256: s.source_sha256 } : {}),
+        ...(s.research_problem ? { researchProblem: s.research_problem } : {}),
+        ...(s.plain_answer ? { plainAnswer: s.plain_answer } : {}),
+        ...(s.solution_approach ? { solutionApproach: s.solution_approach } : {}),
+        ...(s.mechanism ? { mechanism: s.mechanism } : {}),
+        ...(s.why_matters ? { whyMatters: s.why_matters } : {}),
+        ...(s.simple_picture ? { simplePicture: s.simple_picture } : {}),
+        ...(s.disproof_test ? { disproofTest: s.disproof_test } : {}),
+        ...(s.three_lenses ? { threeLenses: { ...s.three_lenses } } : {}),
       })),
     };
   });
@@ -300,7 +326,7 @@ export function projectConferencePageData(
   };
 }
 
-export type ConferenceSlideKind = "title" | "overview" | "limit" | "three-lens" | "does-not-show";
+export type ConferenceSlideKind = "title" | "overview" | "limit" | "subtopic" | "three-lens" | "does-not-show";
 
 export interface SlideWhyLadder {
   whyProblem: string;
@@ -321,6 +347,7 @@ export interface ConferenceSlide {
   speakerNotes: string;
   doesNotShow?: string[];
   whyLadder?: SlideWhyLadder;
+  threeLenses?: ConferenceThreeLenses;
 }
 
 interface LimitSlideNarrative {
@@ -552,12 +579,272 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
   return [slide1, slide2, ...limitSlides, slide9, slide10];
 }
 
+export function buildTopicDeckSlides(
+  topic: ConferenceTopic,
+  data: ConferencePageData,
+): ConferenceSlide[] {
+  const limitLabel = formatLimitLabel(topic.primaryLimit);
+  const shaPin = topic.sourceSha256 || "unhashed";
+  const anchorLabel =
+    topic.anchorRepo && topic.anchorPath
+      ? `${topic.anchorRepo}/${topic.anchorPath}`
+      : topic.anchorRepo || `frontier-signal-atlas/${topic.id}`;
+
+  const subtopicEntries: ConferenceSubtopicStub[] =
+    topic.subtopics.length > 0
+      ? topic.subtopics
+      : [
+          {
+            slug: topic.id,
+            title: topic.title,
+            maturity: topic.maturity,
+            limit: topic.primaryLimit,
+          },
+        ];
+
+  const slide1: ConferenceSlide = {
+    id: `topic-slide-01-title`,
+    kind: "title",
+    kicker: `Frontier Topic Deck · ${limitLabel}`,
+    title: topic.title,
+    plainSummary:
+      topic.plainAnswer ||
+      `Plain-language causal breakdown of ${topic.title} grounded in ${limitLabel}.`,
+    bullets: [
+      `Primary fundamental limit: ${limitLabel} · Maturity: ${topic.maturity}`,
+      `Subtopics covered: ${subtopicEntries.length} · Pinned source: ${anchorLabel}`,
+      `Governance gate: review_status = ${topic.reviewStatus} · claims_allowed: false`,
+    ],
+    limit: topic.primaryLimit,
+    speakerNotes: `Introduce ${topic.title} in plain language before showing formulas. Anchor the talk on ${limitLabel} and note that every slide traces back to ${anchorLabel}.`,
+  };
+
+  const primaryFallback =
+    LIMIT_SLIDE_NARRATIVES[topic.primaryLimit as FundamentalLimitKey] ??
+    LIMIT_SLIDE_NARRATIVES.information;
+
+  const slide2: ConferenceSlide = {
+    id: `topic-slide-02-big-picture`,
+    kind: "overview",
+    kicker: "Plain-Language Big Picture · 2.5D Cutaway",
+    title: `${topic.title}: The Plain-Language Picture`,
+    plainSummary:
+      topic.plainAnswer || topic.researchProblem || primaryFallback.plainSummary,
+    bullets: [
+      `Core question: ${topic.researchProblem || primaryFallback.whyProblem}`,
+      `Design change: ${topic.solutionApproach || primaryFallback.whyFixWorks}`,
+      `Everyday picture: ${topic.simplePicture || `A concrete physical picture of ${limitLabel}.`}`,
+      `Answer-changing condition: ${topic.answerChangingCondition || primaryFallback.disproofTest}`,
+    ],
+    limit: topic.primaryLimit,
+    speakerNotes: `Use the 2.5D cutaway to orient the audience on ${limitLabel}. Walk through the everyday picture and state the answer-changing condition before opening the subtopic slides.`,
+    whyLadder: {
+      whyProblem: topic.researchProblem || primaryFallback.whyProblem,
+      whyHard: topic.whyMatters || primaryFallback.whyHard,
+      whyFixWorks: topic.mechanism || primaryFallback.whyFixWorks,
+      fundamentalLimit: limitLabel,
+      disproofTest: topic.disproofTest || primaryFallback.disproofTest,
+    },
+  };
+
+  const subtopicSlides: ConferenceSlide[] = subtopicEntries.map((sub, idx) => {
+    const subLimit = sub.limit || topic.primaryLimit;
+    const subLimitLabel = formatLimitLabel(subLimit);
+    const fallback =
+      LIMIT_SLIDE_NARRATIVES[subLimit as FundamentalLimitKey] ??
+      LIMIT_SLIDE_NARRATIVES.information;
+    const slideNum = String(idx + 3).padStart(2, "0");
+    const subAnchor =
+      sub.anchorRepo && sub.anchorPath
+        ? `${sub.anchorRepo}/${sub.anchorPath}`
+        : anchorLabel;
+
+    return {
+      id: `topic-slide-${slideNum}-${sub.slug}`,
+      kind: "subtopic",
+      kicker: `Subtopic ${idx + 1} of ${subtopicEntries.length} · ${sub.maturity}`,
+      title: sub.title,
+      plainSummary: sub.plainAnswer || topic.plainAnswer || fallback.plainSummary,
+      bullets: [
+        `Design change: ${sub.solutionApproach || topic.solutionApproach || fallback.whyFixWorks}`,
+        `Fundamental limit: ${subLimitLabel} · Maturity: ${sub.maturity}`,
+        `Source pin: ${subAnchor}`,
+      ],
+      limit: subLimit,
+      speakerNotes: `Walk through the 5-Whys chain for ${sub.title} and show how ${subLimitLabel} bounds performance. Contrast Academia, Industrial Lab, and Industry lenses before moving to the next subtopic.`,
+      whyLadder: {
+        whyProblem: sub.researchProblem || topic.researchProblem || fallback.whyProblem,
+        whyHard: sub.whyMatters || topic.whyMatters || fallback.whyHard,
+        whyFixWorks: sub.mechanism || topic.mechanism || fallback.whyFixWorks,
+        fundamentalLimit: subLimitLabel,
+        disproofTest: sub.disproofTest || topic.disproofTest || fallback.disproofTest,
+      },
+      threeLenses: {
+        academia_signal:
+          sub.threeLenses?.academia_signal ||
+          topic.threeLenses.academia_signal ||
+          "Formal lower bounds and convergence proofs that mark hard ceilings.",
+        industrial_lab_signal:
+          sub.threeLenses?.industrial_lab_signal ||
+          topic.threeLenses.industrial_lab_signal ||
+          "Lab recipes testing verifier, data, and architecture trade-offs.",
+        industry_signal:
+          sub.threeLenses?.industry_signal ||
+          topic.threeLenses.industry_signal ||
+          "Production systems constrained by latency, cost, and reliability.",
+        gap_diagnosis:
+          sub.threeLenses?.gap_diagnosis ||
+          topic.threeLenses.gap_diagnosis ||
+          "Gap between clean lab demonstrations and sustained production operation.",
+      },
+    };
+  });
+
+  const finalNum = String(subtopicSlides.length + 3).padStart(2, "0");
+  const finalSlide: ConferenceSlide = {
+    id: `topic-slide-${finalNum}-does-not-show`,
+    kind: "does-not-show",
+    kicker: "Governance & Honest Boundaries",
+    title: `What This Topic Deck Does Not Show (claims_allowed: false)`,
+    plainSummary: `Every slide for ${topic.title} remains a source-pinned working draft until an independent human reviewer completes Meaning Review.`,
+    bullets: [
+      `Review gate: review_status = ${topic.reviewStatus} · claims_allowed: false`,
+      `Pinned source: ${anchorLabel} · SHA-256: ${shaPin}`,
+      `Indexed alongside ${data.constellationSummary.totalRepos} course repositories (${data.constellationSummary.totalPackets} briefs, ${data.constellationSummary.totalLabs} Zero-GPU labs)`,
+    ],
+    limit: topic.primaryLimit,
+    speakerNotes: `Close ${topic.title} with the Export Checklist. Remind reviewers that claims_allowed stays false until Meaning Review and point attendees to RooflineOS for local compilation checks.`,
+    doesNotShow: [
+      "Final peer-reviewed or human-approved external claims (claims_allowed: false until Meaning Review).",
+      "Unverified vendor benchmark claims or hardware projections without pinned SHA-256 evidence.",
+      "Guarantees that an everyday picture preserves every edge case of the formal theorem or production workload.",
+      "Live production telemetry — all counts reflect the pinned repository snapshots indexed at build time.",
+    ],
+  };
+
+  return [slide1, slide2, ...subtopicSlides, finalSlide];
+}
+
+export interface ConferenceRooflineHandoffPayload {
+  mission_spec: {
+    contract_type: "MissionSpec";
+    contract_version: "1.0.0";
+    id: string;
+    title: string;
+    outcome: string;
+    workload: {
+      family: "serving" | "edge" | "quant";
+      profile: {
+        profile_version: string;
+        hardware_id: "h100_sxm_80gb";
+        model_params_b: number;
+        target_bits: number;
+        source_repo: string;
+        topic_id: string;
+        fundamental_limit: string;
+      };
+    };
+    constraints: Array<{
+      name: string;
+      operator: "lte";
+      value: number;
+      unit: string;
+      hard_limit: boolean;
+    }>;
+  };
+  evidence_bundles: Array<{
+    contract_type: "EvidenceBundle";
+    contract_version: "1.0.0";
+    id: string;
+    source: string;
+    sha256: string;
+    claims_allowed: false;
+  }>;
+}
+
+function encodeBase64Url(obj: Record<string, unknown>): string {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 1) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function mapConferenceLimitToWorkloadFamily(
+  fundamentalLimit: string,
+): "serving" | "edge" | "quant" {
+  if (fundamentalLimit === "waiting_or_movement") return "serving";
+  if (fundamentalLimit === "boundary_constraint") return "edge";
+  return "quant";
+}
+
+export function buildConferenceRooflineHandoffPayload(
+  topic: ConferenceTopic,
+): ConferenceRooflineHandoffPayload {
+  const family = mapConferenceLimitToWorkloadFamily(topic.primaryLimit);
+  const source =
+    topic.anchorRepo && topic.anchorPath
+      ? `${topic.anchorRepo}/${topic.anchorPath}`
+      : topic.anchorRepo || `frontier-signal-atlas/conference/${topic.id}`;
+
+  return {
+    mission_spec: {
+      contract_type: "MissionSpec",
+      contract_version: "1.0.0",
+      id: `mission:conference:${topic.id}`,
+      title: `Conference Topic: ${topic.title}`,
+      outcome: (
+        topic.plainAnswer ||
+        topic.researchProblem ||
+        `Verify ${topic.title} against ${formatLimitLabel(topic.primaryLimit)} hardware ceilings.`
+      ).slice(0, 220),
+      workload: {
+        family,
+        profile: {
+          profile_version: `rooflineos.${family}.v1`,
+          hardware_id: "h100_sxm_80gb",
+          model_params_b: 70,
+          target_bits: 4,
+          source_repo: topic.anchorRepo || "frontier-signal-atlas",
+          topic_id: topic.id,
+          fundamental_limit: topic.primaryLimit,
+        },
+      },
+      constraints: [
+        { name: "ttft_ms", operator: "lte", value: 500, unit: "ms", hard_limit: true },
+        { name: "tpot_ms", operator: "lte", value: 35, unit: "ms", hard_limit: true },
+      ],
+    },
+    evidence_bundles: [
+      {
+        contract_type: "EvidenceBundle",
+        contract_version: "1.0.0",
+        id: `evidence:conference:${topic.id}`,
+        source,
+        sha256: topic.sourceSha256 || "unhashed",
+        claims_allowed: false,
+      },
+    ],
+  };
+}
+
+export function buildConferenceRooflineHandoffUrl(
+  topic: ConferenceTopic,
+  origin: string = ROOFLINEOS_ORIGIN,
+): string {
+  const cleanOrigin = origin.replace(/\/+$/, "");
+  const payload = buildConferenceRooflineHandoffPayload(topic);
+  return `${cleanOrigin}/?handoff_b64=${encodeBase64Url(payload as unknown as Record<string, unknown>)}`;
+}
+
 export function renderKeynoteMarkdown(
   data: ConferencePageData,
   slides: readonly ConferenceSlide[],
+  deckTitle: string = "Frontier Signal Atlas · Conference Keynote Deck",
 ): string {
   const lines: string[] = [
-    "# Frontier Signal Atlas · Conference Keynote Deck",
+    `# ${deckTitle}`,
     "",
     `> Governance Status: \`review_status: ${data.reviewStatus}\` · \`claims_allowed: ${String(data.claimsAllowed)}\``,
     `> Coverage: ${data.constellationSummary.totalRepos} courses · ${data.constellationSummary.totalPackets} briefs · ${data.constellationSummary.totalLabs} Zero-GPU labs · ${data.landscapeSummary.totalTopics} frontier topics (${data.landscapeSummary.totalSubtopics} subtopics)`,
@@ -590,6 +877,15 @@ export function renderKeynoteMarkdown(
       lines.push(`3. **Why the fix works:** ${slide.whyLadder.whyFixWorks}`);
       lines.push(`4. **Fundamental limit:** ${slide.whyLadder.fundamentalLimit}`);
       lines.push(`5. **Disproof test:** ${slide.whyLadder.disproofTest}`);
+      lines.push("");
+    }
+
+    if (slide.threeLenses) {
+      lines.push("### Three-Lens Triangulation");
+      lines.push(`- **Academia Signal:** ${slide.threeLenses.academia_signal}`);
+      lines.push(`- **Industrial Lab Signal:** ${slide.threeLenses.industrial_lab_signal}`);
+      lines.push(`- **Industry Signal:** ${slide.threeLenses.industry_signal}`);
+      lines.push(`- **Gap Diagnosis:** ${slide.threeLenses.gap_diagnosis}`);
       lines.push("");
     }
 
