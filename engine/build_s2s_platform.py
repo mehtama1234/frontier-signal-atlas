@@ -35,6 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bespoke_plain_editorial import (
     BESPOKE_PLATFORMS,
+    BESPOKE_TOPIC_GUIDES,
     PLAIN_LIMIT_LABELS,
     audit_plain_prose,
 )
@@ -51,6 +52,7 @@ LIMITS = [
 NAV = [
     ("index.html", "Model"),
     ("how.html", "How it works"),
+    ("topics.html", "Topics"),
     ("whitepaper.html", "Whitepaper"),
     ("deck.html", "Deck"),
     ("evidence.html", "Evidence"),
@@ -750,6 +752,11 @@ def _bespoke_for(data: dict) -> dict:
         "brand": data["platform_name"],
         "headline": f"{data['platform_name']}: clear rules, measured checks, and human review",
         "deck_subtitle": f"A plain-language briefing on {data['platform_name']}.",
+        "start_from_zero": (
+            "You do not need any technical background to read this guide. "
+            "Every page starts from everyday facts, shows real before-and-after measurements, "
+            "and explains what would prove the idea wrong."
+        ),
         "plain_thesis": data["thesis"],
         "core_problem": "Complex systems fail when hidden assumptions go untested.",
         "first_principle": "Pin every source, measure every fix directly, and require human review before approval.",
@@ -792,8 +799,9 @@ def render_index(data: dict) -> str:
       <div class="figfoot">
         <p class="cap">{_esc(c0["takeaway"])}</p>
         <div class="btn-row">
-          <a class="cta rust" href="whitepaper.html">Read Plain-Language Whitepaper</a>
-          <a class="cta ghost" href="deck.html">Open 6-Slide Deck</a>
+          <a class="cta rust" href="topics.html">Read Plain Topic Guides</a>
+          <a class="cta ghost" href="whitepaper.html">Whitepaper</a>
+          <a class="cta ghost" href="deck.html">6-Slide Deck</a>
         </div>
       </div>
     </div>
@@ -805,12 +813,23 @@ def render_index(data: dict) -> str:
     target_prod = (mission.get("handoff") or {}).get("target_product", "citedesk")
     figfoot_buttons = f"""
         <div class="btn-row">
-          <a class="cta rust" href="whitepaper.html">Read Whitepaper</a>
+          <a class="cta rust" href="topics.html">Plain Topic Guides</a>
+          <a class="cta ghost" href="whitepaper.html">Whitepaper</a>
           <a class="cta ghost" href="deck.html">6-Slide Deck</a>
           <a class="cta ghost" href="evidence.html">Evidence ({len(data["papers"])})</a>
           <a class="cta ghost" href="app.html">Review Queue ({len(data["mml"])})</a>
-          <button class="cta ghost" id="copy-handoff" type="button" data-b64="{_esc(b64_token)}" title="Copy signed handoff token for {_esc(target_prod)}">Copy Signed Handoff</button>
+          <button class="cta ghost" id="copy-handoff" type="button" data-b64="{_esc(b64_token)}" title="Copy signed handoff link for {_esc(target_prod)}">Copy Signed Handoff</button>
         </div>"""
+
+    start_zero = bp.get("start_from_zero", "")
+    start_zero_card = (
+        f'<div class="card focus" style="margin-bottom:20px">'
+        f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<span class="eyebrow">Start From Zero · No Background Needed</span></div>'
+        f'<p style="font-size:16.5px;line-height:1.65;color:var(--s2s-ink)">{_esc(start_zero)}</p>'
+        f'</div>'
+        if start_zero
+        else ""
+    )
 
     main = f"""
 <section class="sec" aria-labelledby="h1-model">
@@ -830,6 +849,8 @@ def render_index(data: dict) -> str:
         <li><span>Public approval</span><strong class="s2s-num">{"Approved" if data["ledger_claims"] else "Pending"}</strong></li>
       </ul>
     </div>
+
+    {start_zero_card}
 
     <div class="sheet sheet--drawing">
       {svg}
@@ -973,13 +994,18 @@ def render_evidence(data: dict) -> str:
     for p in data["papers"]:
         sha = (p.get("source_sha256") or "")[:12]
         prods = ", ".join(p.get("unlocks_products") or []) or "—"
+        raw_lim = p.get("fundamental_limit") or ""
+        plain_lim = PLAIN_LIMIT_LABELS.get(raw_lim, raw_lim or "—")
+        raw_lens = p.get("institution_type") or ""
+        lens_map = {"academia": "University", "industrial_lab": "Research lab", "industry": "Industry"}
+        plain_lens = lens_map.get(raw_lens, raw_lens or "—")
         paper_rows.append(
-            f'<tr data-lens="{_esc(p.get("institution_type", ""))}" data-limit="{_esc(p.get("fundamental_limit", ""))}">'
+            f'<tr data-lens="{_esc(raw_lens)}" data-limit="{_esc(raw_lim)}">'
             f'<td class="mono" style="font-size:12px">{_esc(p.get("paper_id", "—"))}</td>'
             f'<td><strong>{_esc(p.get("title", "—"))}</strong><br><span style="color:var(--s2s-muted);font-size:13px">{_esc(p.get("measured_delta") or p.get("what_changed") or "")}</span></td>'
-            f'<td><span class="badge">{_esc(p.get("institution_type", "—"))}</span></td>'
-            f'<td><span class="badge rust">{_esc(p.get("fundamental_limit", "—"))}</span></td>'
-            f'<td class="mono" style="font-size:12px">{_esc(p.get("source_path", "—"))}<br><span style="color:var(--s2s-muted)">sha256:{_esc(sha) if sha else "not wired"}</span></td>'
+            f'<td><span class="badge">{_esc(plain_lens)}</span></td>'
+            f'<td><span class="badge rust">{_esc(plain_lim)}</span></td>'
+            f'<td class="mono" style="font-size:12px">{_esc(p.get("source_path", "—"))}<br><span style="color:var(--s2s-muted)">id:{_esc(sha) if sha else "not wired"}</span></td>'
             f'<td class="mono" style="font-size:12px">{_esc(prods)}</td>'
             f'</tr>'
         )
@@ -988,11 +1014,13 @@ def render_evidence(data: dict) -> str:
     for l in data["labs"]:
         metrics = l.get("metrics") or {}
         metric_str = " · ".join(f"{k}={v}" for k, v in list(metrics.items())[:4])
+        raw_lim = l.get("fundamental_limit") or ""
+        plain_lim = PLAIN_LIMIT_LABELS.get(raw_lim, raw_lim or "—")
         lab_rows.append(
             f'<tr>'
             f'<td class="mono" style="font-size:12px">{_esc(l.get("lab_id", "—"))}</td>'
             f'<td><strong>{_esc(l.get("topic", "—"))}</strong></td>'
-            f'<td><span class="badge rust">{_esc(l.get("fundamental_limit", "—"))}</span></td>'
+            f'<td><span class="badge rust">{_esc(plain_lim)}</span></td>'
             f'<td class="mono" style="font-size:12px">{_esc(metric_str or "—")}</td>'
             f'<td style="font-size:13.5px;color:var(--s2s-muted)">{_esc(l.get("takeaway", "—"))}</td>'
             f'</tr>'
@@ -1001,31 +1029,31 @@ def render_evidence(data: dict) -> str:
     main = f"""
 <section class="sec" aria-labelledby="h1-ev">
   <div class="wrap">
-    <p class="eyebrow">Sheet 02 · Evidence &amp; Provenance Register</p>
-    <h1 id="h1-ev">Every claim, <em>pinned to a file and SHA-256 hash</em></h1>
-    <p class="lead">Auditable ledger generated directly from <code>papers/findings-ledger.json</code> and <code>data/exports/lab-verification-results.json</code>. No synthetic benchmarks or unverified numbers.</p>
+    <p class="eyebrow">Sheet 02 · Evidence &amp; Source Record</p>
+    <h1 id="h1-ev">Every claim, <em>tied to a real local file and experiment</em></h1>
+    <p class="lead">Every number shown on this site is pulled directly from verified source notes and local experiments stored in this repository. Nothing is guessed or invented.</p>
 
     <div class="grid g4" style="margin:22px 0">
-      <div class="card"><p class="eyebrow">Pinned Papers</p><div class="kpi-val s2s-num">{len(data["papers"])}</div><p>In findings-ledger.json</p></div>
-      <div class="card"><p class="eyebrow">SHA-256 Verified</p><div class="kpi-val s2s-num">{data["sha_pinned"]}</div><p>Local file hashes pinned</p></div>
-      <div class="card"><p class="eyebrow">Zero-GPU Labs</p><div class="kpi-val s2s-num">{len(data["labs"])}</div><p>Deterministic Python PASS</p></div>
-      <div class="card focus"><p class="eyebrow">Review Gate</p><div class="kpi-val rust s2s-num">{data["claims_false"]} / {len(data["mml"])}</div><p>Held at claims_allowed: false</p></div>
+      <div class="card"><p class="eyebrow">Verified Sources</p><div class="kpi-val s2s-num">{len(data["papers"])}</div><p>Checked primary notes</p></div>
+      <div class="card"><p class="eyebrow">Locked File Checks</p><div class="kpi-val s2s-num">{data["sha_pinned"]}</div><p>Unique file fingerprints stored</p></div>
+      <div class="card"><p class="eyebrow">Passing Experiments</p><div class="kpi-val s2s-num">{len(data["labs"])}</div><p>Reproducible local runs</p></div>
+      <div class="card focus"><p class="eyebrow">Human Review Gate</p><div class="kpi-val rust s2s-num">{data["claims_false"]} / {len(data["mml"])}</div><p>Waiting for human approval</p></div>
     </div>
 
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px">
-      <input type="search" id="ev-search" placeholder="Filter papers by title, hash, or mechanism..." style="max-width:360px" aria-label="Filter papers">
-      <div class="btn-row" role="group" aria-label="Filter by lens">
-        <button class="chip" type="button" data-lens-filter="all" aria-pressed="true">All lenses</button>
-        <button class="chip" type="button" data-lens-filter="academia" aria-pressed="false">Academia</button>
-        <button class="chip" type="button" data-lens-filter="industrial_lab" aria-pressed="false">Industrial lab</button>
+      <input type="search" id="ev-search" placeholder="Filter sources by title, topic, or finding..." style="max-width:360px" aria-label="Filter sources">
+      <div class="btn-row" role="group" aria-label="Filter by source group">
+        <button class="chip" type="button" data-lens-filter="all" aria-pressed="true">All groups</button>
+        <button class="chip" type="button" data-lens-filter="academia" aria-pressed="false">University</button>
+        <button class="chip" type="button" data-lens-filter="industrial_lab" aria-pressed="false">Research lab</button>
         <button class="chip" type="button" data-lens-filter="industry" aria-pressed="false">Industry</button>
       </div>
     </div>
 
     <div class="tbl-wrap">
       <table id="papers-tbl">
-        <thead><tr><th>Paper ID</th><th>Finding &amp; Measured Delta</th><th>Lens</th><th>Limit</th><th>Pinned Source &amp; Hash</th><th>Unlocks</th></tr></thead>
-        <tbody>{"".join(paper_rows) if paper_rows else '<tr><td colspan="6"><span class="ghost-tag">— · papers/findings-ledger.json not wired</span></td></tr>'}</tbody>
+        <thead><tr><th>ID</th><th>Finding &amp; Measured Result</th><th>Group</th><th>Bottleneck</th><th>Source File</th><th>Tools</th></tr></thead>
+        <tbody>{"".join(paper_rows) if paper_rows else '<tr><td colspan="6"><span class="ghost-tag">— · No source ledger wired yet</span></td></tr>'}</tbody>
       </table>
     </div>
   </div>
@@ -1033,12 +1061,12 @@ def render_evidence(data: dict) -> str:
 
 <section class="sec" id="labs" style="padding-top:8px" aria-labelledby="h2-labs">
   <div class="wrap">
-    <p class="eyebrow">Deterministic Verification · data/exports/lab-verification-results.json</p>
-    <h2 id="h2-labs" style="margin:6px 0 16px">Zero-GPU Python labs <em>reproducible in milliseconds</em></h2>
+    <p class="eyebrow">Reproducible Local Experiments</p>
+    <h2 id="h2-labs" style="margin:6px 0 16px">Local computer tests <em>that anyone can re-run in seconds</em></h2>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Lab ID</th><th>Topic</th><th>Fundamental Limit</th><th>Verified Metrics</th><th>Takeaway</th></tr></thead>
-        <tbody>{"".join(lab_rows) if lab_rows else '<tr><td colspan="5"><span class="ghost-tag">— · lab-verification-results.json not wired</span></td></tr>'}</tbody>
+        <thead><tr><th>Test ID</th><th>Topic</th><th>Bottleneck</th><th>Measured Numbers</th><th>Plain Takeaway</th></tr></thead>
+        <tbody>{"".join(lab_rows) if lab_rows else '<tr><td colspan="5"><span class="ghost-tag">— · No local experiments wired yet</span></td></tr>'}</tbody>
       </table>
     </div>
   </div>
@@ -1068,7 +1096,7 @@ def render_evidence(data: dict) -> str:
   }));
 })();
 </script>"""
-    return _chrome(data, "evidence.html", "Sheet 02 · Evidence", f"Evidence and SHA-256 provenance register for {data['platform_name']}.", main, extra_script=script)
+    return _chrome(data, "evidence.html", "Sheet 02 · Evidence", f"Verified evidence and local experiment record for {data['platform_name']}.", main, extra_script=script)
 
 
 def render_app(data: dict) -> str:
@@ -1078,6 +1106,7 @@ def render_app(data: dict) -> str:
         l1 = m.get("layer_1") or {}
         l2 = m.get("layer_2") or {}
         prov = m.get("provenance") or {}
+        raw_lim = wl.get("fundamental_limit") or ""
         packets_payload.append(
             {
                 "id": m.get("id") or m.get("_slug"),
@@ -1086,14 +1115,12 @@ def render_app(data: dict) -> str:
                 "file": m.get("_file"),
                 "review_status": m.get("review_status", "draft_awaiting_meaning_review"),
                 "claims_allowed": bool(m.get("claims_allowed", False)),
-                "limit": wl.get("fundamental_limit", "—"),
+                "limit": PLAIN_LIMIT_LABELS.get(raw_lim, raw_lim or "—"),
                 "what_changed": wl.get("what_changed", ""),
                 "why_it_helps": wl.get("why_it_helps", ""),
                 "why_that_matters": wl.get("why_that_matters", ""),
-                "simple_picture": wl.get("simple_picture", ""),
                 "disproof_test": wl.get("disproof_test", ""),
                 "plain_answer": l1.get("layer_1_plain_answer") or m.get("layer_1_plain_answer") or "",
-                "analogy_limit": l2.get("what_analogy_does_not_preserve") or m.get("what_analogy_does_not_preserve") or "",
                 "sha256": (prov.get("sha256") or m.get("sha256") or "")[:12],
                 "source": prov.get("source") or m.get("source") or "",
             }
@@ -1104,9 +1131,9 @@ def render_app(data: dict) -> str:
     main = f"""
 <section class="sec" aria-labelledby="h1-app">
   <div class="wrap">
-    <p class="eyebrow">Sheet 03 · Human Meaning Review Gate</p>
-    <h1 id="h1-app">Review queue: <em>every draft held at claims_allowed: false</em></h1>
-    <p class="lead">Inspect each 5-Rung Why-Ladder packet before approving it. Decisions save in your browser's local storage and export as a JSON review ledger for CLI commit via <code>why_ladder.py review</code>.</p>
+    <p class="eyebrow">Sheet 03 · Human Review Gate</p>
+    <h1 id="h1-app">Review queue: <em>every draft waits for human sign-off</em></h1>
+    <p class="lead">Check each draft summary, verify its core claim and disproof test, and record your decision (Accept, Revise, or Reject). Your review choices stay saved in this browser and can be downloaded as a file.</p>
 
     <div class="sheet" style="margin:20px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
       <div class="btn-row" id="rq-filters">
@@ -1117,8 +1144,8 @@ def render_app(data: dict) -> str:
         <button class="chip" type="button" data-f="reject" aria-pressed="false">Rejected</button>
       </div>
       <div class="btn-row">
-        <button class="cta rust" id="rq-export" type="button">Export Review Ledger JSON</button>
-        <button class="cta ghost" id="rq-reset" type="button">Reset Local Decisions</button>
+        <button class="cta rust" id="rq-export" type="button">Download Review Record</button>
+        <button class="cta ghost" id="rq-reset" type="button">Reset Decisions</button>
       </div>
     </div>
 
@@ -1140,7 +1167,7 @@ def render_app(data: dict) -> str:
 
   function render(){{
     if (!PACKETS.length) {{
-      list.innerHTML = '<div class="card"><span class="ghost-tag">— · No mml/*.json packets wired</span></div>';
+      list.innerHTML = '<div class="card"><span class="ghost-tag">— · No draft packets wired yet</span></div>';
       return;
     }}
     const items = PACKETS.filter(p => {{
@@ -1148,22 +1175,22 @@ def render_app(data: dict) -> str:
       return filter === "all" || d === filter;
     }});
     if (!items.length) {{
-      list.innerHTML = '<div class="card"><p>No packets match this filter.</p></div>';
+      list.innerHTML = '<div class="card"><p>No items match this filter.</p></div>';
       return;
     }}
     list.innerHTML = items.map(p => {{
       const cur = decisions[p.slug] || {{ decision: "pending", note: "" }};
+      const statusLbl = cur.decision === "pending" ? "Pending human review" : cur.decision.toUpperCase() + " (local)";
       return `<article class="card ${{cur.decision === 'accept' ? '' : 'focus'}}">
         <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
           <span class="badge rust">${{esc(p.limit)}}</span>
-          <span class="badge">${{esc(cur.decision.toUpperCase())}} · claims_allowed: false</span>
+          <span class="badge">${{esc(statusLbl)}}</span>
         </div>
         <h3>${{esc(p.title)}}</h3>
-        <p class="mono" style="font-size:12px">${{esc(p.file)}} · sha256:${{esc(p.sha256 || "n/a")}}</p>
+        <p class="mono" style="font-size:12px">${{esc(p.file)}} · file-id:${{esc(p.sha256 || "n/a")}}</p>
         <p><strong>What changed:</strong> ${{esc(p.what_changed || "—")}}</p>
         <p><strong>Why it helps:</strong> ${{esc(p.why_it_helps || "—")}}</p>
-        <p><strong>Simple picture:</strong> ${{esc(p.simple_picture || "—")}}</p>
-        <p style="color:var(--s2s-rust)"><strong>Disproof test:</strong> ${{esc(p.disproof_test || "—")}}</p>
+        <p style="color:var(--s2s-rust)"><strong>What would prove it wrong:</strong> ${{esc(p.disproof_test || "—")}}</p>
         <div style="margin-top:8px">
           <input type="text" data-note="${{esc(p.slug)}}" value="${{esc(cur.note)}}" placeholder="Reviewer note (optional)..." aria-label="Reviewer note for ${{esc(p.title)}}">
         </div>
@@ -1212,16 +1239,20 @@ def render_app(data: dict) -> str:
   render();
 }})();
 </script>"""
-    return _chrome(data, "app.html", "Sheet 03 · Review Queue", f"Interactive Meaning Review queue for {data['platform_name']}.", main, extra_script=script)
+    return _chrome(data, "app.html", "Sheet 03 · Review Queue", f"Interactive human review queue for {data['platform_name']}.", main, extra_script=script)
 
 
 def render_whitepaper_markdown(data: dict) -> str:
-    """Bespoke plain-language, zero-jargon, zero-analogy Executive Whitepaper written to vision/EXECUTIVE-WHITEPAPER.md."""
+    """Bespoke plain-language, zero-assumed-knowledge, zero-analogy Executive Whitepaper written to vision/EXECUTIVE-WHITEPAPER.md."""
     bp = _bespoke_for(data)
     lines = [
         f"# {bp['brand']}: {bp['headline']}",
         "",
         "> **Review notice:** This whitepaper is a working draft waiting for human review. Every number below comes directly from local experiments on file in this repository.",
+        "",
+        "## 0. Start From Zero (No Background Needed)",
+        "",
+        bp.get("start_from_zero", ""),
         "",
         "## 1. The Short Answer",
         "",
@@ -1278,7 +1309,7 @@ def render_whitepaper_markdown(data: dict) -> str:
 
 
 def render_whitepaper(data: dict) -> str:
-    """Publication-grade, plain-English, zero-jargon, zero-analogy Whitepaper HTML with embedded SVG charts."""
+    """Publication-grade, plain-English, zero-assumed-knowledge, zero-analogy Whitepaper HTML with embedded SVG charts."""
     bp = _bespoke_for(data)
     dom_limit = "Missing or conflicting facts"
     if data["limit_counts"]:
@@ -1317,6 +1348,16 @@ def render_whitepaper(data: dict) -> str:
         bp["products_plain"][0][0] if bp["products_plain"] else "Verified checks",
     )
 
+    start_zero = bp.get("start_from_zero", "")
+    start_zero_block = (
+        f'<div class="card" style="margin-bottom:20px">'
+        f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<span class="eyebrow">0 · Start From Zero (No Background Needed)</span></div>'
+        f'<p style="font-size:17px;line-height:1.65;color:var(--s2s-ink)">{_esc(start_zero)}</p>'
+        f'</div>'
+        if start_zero
+        else ""
+    )
+
     main = f"""
 <section class="sec" aria-labelledby="h1-wp">
   <div class="wrap" style="max-width:980px">
@@ -1328,8 +1369,10 @@ def render_whitepaper(data: dict) -> str:
       <button class="cta ghost no-print" type="button" onclick="window.print()">Print / Save PDF</button>
     </div>
 
+    {start_zero_block}
+
     <div class="card focus" style="margin-bottom:28px">
-      <p class="eyebrow" style="color:var(--s2s-rust)">Short Summary · No Prior Background Needed</p>
+      <p class="eyebrow" style="color:var(--s2s-rust)">Short Summary</p>
       <p style="font-size:18px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["plain_thesis"])}</p>
       <p class="mono" style="font-size:12.5px;margin-top:6px">Based on {len(data["papers"])} verified sources and {len(data["labs"])} local experiments · Working draft waiting for human review.</p>
     </div>
@@ -1365,17 +1408,259 @@ def render_whitepaper(data: dict) -> str:
 
     <div class="card focus">
       <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["check"]}<span class="eyebrow">5 · What Would Prove Us Wrong</span></div>
-      <h3>Falsification test</h3>
+      <h3>Disproof test</h3>
       <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["disproof"])}</p>
       <div class="btn-row" style="margin-top:12px">
-        <a class="cta rust" href="deck.html">Open 6-Slide Presentation Deck</a>
-        <a class="cta ghost" href="evidence.html">Inspect Full Source Ledger</a>
+        <a class="cta rust" href="topics.html">Read Plain Topic Guides</a>
+        <a class="cta ghost" href="deck.html">Open 6-Slide Deck</a>
+        <a class="cta ghost" href="evidence.html">Inspect Source Record</a>
       </div>
     </div>
   </div>
 </section>
 """
     return _chrome(data, "whitepaper.html", "Whitepaper", bp["plain_thesis"], main)
+
+
+def render_topics(data: dict) -> str:
+    """Zero-assumed-knowledge Topic Guides page (`site/s2s/topics.html`) with embedded real-data SVG charts."""
+    bp = _bespoke_for(data)
+    guides = BESPOKE_TOPIC_GUIDES.get(data["repo"]) or []
+
+    if guides:
+        toc_pills = "".join(
+            f'<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#{_esc(g["slug"])}">{i:02d} · {_esc(g["title"][:34])}{"…" if len(g["title"]) > 34 else ""}</a>'
+            for i, g in enumerate(guides, 1)
+        )
+        cards_html = []
+        for idx, g in enumerate(guides, 1):
+            ch = g["chart"]
+            cards_html.append(
+                f'<article class="sheet" id="{_esc(g["slug"])}" style="margin-bottom:28px">'
+                f'<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">'
+                f'<span style="display:inline-flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<span class="eyebrow">Topic {idx:02d} of {len(guides):02d} · Plain-Language Guide</span></span>'
+                f'<span class="badge">Working draft · Pending review</span>'
+                f'</div>'
+                f'<h2 style="margin:10px 0 16px">{_esc(g["title"])}</h2>'
+                f'<div class="card focus" style="margin-bottom:16px">'
+                f'<p class="eyebrow" style="color:var(--s2s-rust)">Start From Zero</p>'
+                f'<p style="font-size:16.5px;line-height:1.65;color:var(--s2s-ink)">{_esc(g["start_from_zero"])}</p>'
+                f'</div>'
+                f'<div class="grid g2" style="margin-bottom:18px">'
+                f'<div class="card">'
+                f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["alert"]}<span class="eyebrow">Why It Breaks</span></div>'
+                f'<p style="font-size:15.5px;line-height:1.65;color:var(--s2s-ink)">{_esc(g["why_it_breaks"])}</p>'
+                f'</div>'
+                f'<div class="card">'
+                f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["shield"]}<span class="eyebrow">What Fixes It</span></div>'
+                f'<p style="font-size:15.5px;line-height:1.65;color:var(--s2s-ink)">{_esc(g["what_fixes_it"])}</p>'
+                f'</div>'
+                f'</div>'
+                f'<div class="sheet sheet--drawing" style="margin-bottom:16px">'
+                f'<div style="display:flex;align-items:center;gap:8px;color:#9b4019">{SVG_ICONS["chart"]}<p class="eyebrow">Measured Before vs. After</p></div>'
+                f'<h3 style="margin:6px 0 4px">{_esc(ch["title"])}</h3>'
+                f'<p class="cap" style="margin-bottom:12px">{_esc(ch["subtitle"])}</p>'
+                f'{build_comparison_chart_svg(ch)}'
+                f'<div class="figfoot"><p class="cap">{_esc(ch["takeaway"])}</p></div>'
+                f'</div>'
+                f'<div class="card">'
+                f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["check"]}<span class="eyebrow">What Would Prove This Wrong</span></div>'
+                f'<p style="font-size:15.5px;line-height:1.6;color:var(--s2s-ink)">{_esc(g["disproof"])}</p>'
+                f'</div>'
+                f'</article>'
+            )
+        body_html = f"""
+    <div class="btn-row" style="margin:20px 0 28px">{toc_pills}</div>
+    {"".join(cards_html)}
+"""
+    else:
+        charts_html = "".join(
+            f'<article class="sheet sheet--drawing" style="margin-bottom:24px">'
+            f'<div style="display:flex;align-items:center;gap:8px;color:#9b4019">{SVG_ICONS["chart"]}<p class="eyebrow">Core Finding 0{i}</p></div>'
+            f'<h3 style="margin:6px 0 4px">{_esc(ch["title"])}</h3>'
+            f'<p class="cap" style="margin-bottom:12px">{_esc(ch["subtitle"])}</p>'
+            f'{build_comparison_chart_svg(ch)}'
+            f'<div class="figfoot"><p class="cap">{_esc(ch["takeaway"])}</p></div>'
+            f'</article>'
+            for i, ch in enumerate(bp["charts"], 1)
+        )
+        tools_html = "".join(
+            f'<article class="card">'
+            f'<p class="eyebrow" style="color:var(--s2s-rust)">Part {i:02d}</p>'
+            f'<h3>{_esc(name)}</h3>'
+            f'<p style="font-size:15.5px;line-height:1.65;color:var(--s2s-ink)">{_esc(desc)}</p>'
+            f'<p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Measured result:</strong> {_esc(proof)}</p>'
+            f'</article>'
+            for i, (name, desc, proof) in enumerate(bp["products_plain"], 1)
+        )
+        body_html = f"""
+    <div class="card focus" style="margin:20px 0 24px">
+      <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<span class="eyebrow">Start From Zero · No Background Needed</span></div>
+      <p style="font-size:17px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp.get("start_from_zero", ""))}</p>
+    </div>
+    <div class="grid g2" style="margin-bottom:24px">
+      <article class="card">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["alert"]}<span class="eyebrow">Why Ordinary Systems Break</span></div>
+        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["core_problem"])}</p>
+      </article>
+      <article class="card">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["shield"]}<span class="eyebrow">What Fixes It Directly</span></div>
+        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["first_principle"])}</p>
+      </article>
+    </div>
+    {charts_html}
+    <div class="grid g2" style="margin-bottom:24px">{tools_html}</div>
+    <div class="card focus">
+      <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["check"]}<span class="eyebrow">What Would Prove This Wrong</span></div>
+      <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["disproof"])}</p>
+    </div>
+"""
+
+    main = f"""
+<section class="sec" aria-labelledby="h1-topics">
+  <div class="wrap" style="max-width:1020px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<p class="eyebrow">Plain-Language Topic Guides · {_esc(bp["brand"])}</p></div>
+        <h1 id="h1-topics" style="margin-top:8px">Every topic explained <em>from zero background</em></h1>
+        <p class="lead">Plain everyday English, real before-and-after measurements, no analogies, and no hidden jargon. Every number comes from reproducible local experiments.</p>
+      </div>
+      <div class="btn-row no-print">
+        <a class="cta ghost" href="whitepaper.html">Whitepaper</a>
+        <a class="cta ghost" href="deck.html">6-Slide Deck</a>
+        <button class="cta" type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+    {body_html}
+  </div>
+</section>
+"""
+    return _chrome(data, "topics.html", "Plain Topic Guides", f"Zero-assumed-knowledge plain-language topic guides for {bp['brand']}.", main)
+
+
+def render_single_topic_markdown(brand: str, idx: int, total: int, guide: dict) -> str:
+    """Render one zero-assumed-knowledge topic guide as clean Markdown and audit it."""
+    ch = guide["chart"]
+    lines = [
+        f"# Topic {idx:02d} of {total:02d}: {guide['title']}",
+        "",
+        f"> **Platform:** {brand} · **Review status:** Working draft waiting for human review.",
+        "",
+        "## Start From Zero",
+        "",
+        guide["start_from_zero"],
+        "",
+        "## Why Ordinary Setups Break",
+        "",
+        guide["why_it_breaks"],
+        "",
+        "## What Fixes It Directly",
+        "",
+        guide["what_fixes_it"],
+        "",
+        "## Measured Before vs. After",
+        "",
+        f"**{ch['title']}**  ",
+        f"*{ch['subtitle']}*",
+        "",
+        "| Approach | Measured Result |",
+        "| :--- | ---: |",
+    ]
+    for b in ch["bars"]:
+        mark = " **(Best)**" if b.get("highlight") else ""
+        lines.append(f"| {b['label']}{mark} | {float(b['value']):g}{ch.get('unit', '')} |")
+    lines.extend([
+        "",
+        ch["takeaway"],
+        "",
+        "## What Would Prove This Wrong",
+        "",
+        guide["disproof"],
+        "",
+    ])
+    md = "\n".join(lines)
+    issues = audit_plain_prose(md)
+    if issues:
+        raise ValueError(f"Plain-language audit failed for {brand} topic {guide['slug']}: {issues}")
+    return md
+
+
+def render_topics_markdown(data: dict) -> str:
+    """Compiled plain-language Topic Guides written to vision/PLAIN-TOPIC-GUIDES.md."""
+    bp = _bespoke_for(data)
+    guides = BESPOKE_TOPIC_GUIDES.get(data["repo"]) or []
+    lines = [
+        f"# {bp['brand']} — Plain-Language Topic Guides (Start From Zero)",
+        "",
+        "> **Review notice:** Every guide below is written for a reader with zero technical background, uses no analogies, and reports only measured numbers from local experiments. Working draft waiting for human review.",
+        "",
+        "## Before You Begin",
+        "",
+        bp.get("start_from_zero", ""),
+        "",
+        "---",
+        "",
+    ]
+    if guides:
+        for idx, g in enumerate(guides, 1):
+            ch = g["chart"]
+            lines.extend([
+                f"## {idx:02d}. {g['title']}",
+                "",
+                f"**Start from zero:** {g['start_from_zero']}",
+                "",
+                f"**Why it breaks:** {g['why_it_breaks']}",
+                "",
+                f"**What fixes it:** {g['what_fixes_it']}",
+                "",
+                f"**Measured proof — {ch['title']}** (*{ch['subtitle']}*):",
+                "",
+                "| Approach | Measured Result |",
+                "| :--- | ---: |",
+            ])
+            for b in ch["bars"]:
+                mark = " **(Best)**" if b.get("highlight") else ""
+                lines.append(f"| {b['label']}{mark} | {float(b['value']):g}{ch.get('unit', '')} |")
+            lines.extend([
+                "",
+                ch["takeaway"],
+                "",
+                f"**What would prove this wrong:** {g['disproof']}",
+                "",
+                "---",
+                "",
+            ])
+    else:
+        lines.extend([
+            "## Core Problem",
+            "",
+            bp["core_problem"],
+            "",
+            "## Core Fix",
+            "",
+            bp["first_principle"],
+            "",
+            "## Four Practical Tools",
+            "",
+        ])
+        for idx, (name, desc, proof) in enumerate(bp["products_plain"], 1):
+            lines.append(f"### {idx:02d}. {name}")
+            lines.append("")
+            lines.append(desc)
+            lines.append("")
+            lines.append(f"*Measured result:* {proof}")
+            lines.append("")
+        lines.extend([
+            "## What Would Prove This Wrong",
+            "",
+            bp["disproof"],
+            "",
+        ])
+    md = "\n".join(lines)
+    issues = audit_plain_prose(md)
+    if issues:
+        raise ValueError(f"Plain-language audit failed for {data['repo']} PLAIN-TOPIC-GUIDES.md: {issues}")
+    return md
 
 
 def render_deck(data: dict) -> str:
@@ -1421,12 +1706,23 @@ def render_deck(data: dict) -> str:
         else f'<div class="sheet sheet--drawing">{build_limits_chart_svg(data)}</div>'
     )
 
+    start_zero = bp.get("start_from_zero", "")
+    start_zero_pill = (
+        f'<div class="card focus" style="margin-bottom:14px;padding:14px 16px">'
+        f'<p class="eyebrow" style="color:var(--s2s-rust)">Start From Zero</p>'
+        f'<p style="font-size:16px;line-height:1.6;color:var(--s2s-ink)">{_esc(start_zero)}</p>'
+        f'</div>'
+        if start_zero
+        else ""
+    )
+
     slides = [
         (
-            "01 / 06 · The Core Insight",
+            "01 / 06 · Start From Zero & Core Insight",
             bp["headline"],
-            f'<p style="font-size:20px;line-height:1.6;max-width:64ch;color:var(--s2s-ink)">{_esc(bp["plain_thesis"])}</p>'
-            f'<div class="grid g3" style="margin-top:20px">'
+            f'{start_zero_pill}'
+            f'<p style="font-size:19px;line-height:1.6;max-width:68ch;color:var(--s2s-ink)">{_esc(bp["plain_thesis"])}</p>'
+            f'<div class="grid g3" style="margin-top:18px">'
             f'<div class="card"><p class="eyebrow">Verified Sources</p><div class="kpi-val">{len(data["papers"])}</div><p>Checked primary files</p></div>'
             f'<div class="card"><p class="eyebrow">Passing Tests</p><div class="kpi-val">{len(data["labs"])} / {len(data["labs"])}</div><p>Reproducible local runs</p></div>'
             f'<div class="card focus"><p class="eyebrow">Review Status</p><div class="kpi-val rust">Draft</div><p>Waiting for human approval</p></div>'
@@ -1458,7 +1754,7 @@ def render_deck(data: dict) -> str:
             "What would prove this approach wrong",
             f'<div class="card focus" style="padding:22px"><p style="font-size:19px;line-height:1.6;color:var(--s2s-ink)">{_esc(bp["disproof"])}</p></div>'
             f'<p style="font-size:16px;line-height:1.6;margin-top:16px;max-width:68ch">Every figure in this briefing comes from reproducible local experiments. No claim is marked approved until a human reviewer checks the source and signs off.</p>'
-            f'<div class="btn-row" style="margin-top:16px"><a class="cta rust" href="whitepaper.html">Read Full Whitepaper</a><a class="cta ghost" href="app.html">Open Human Review Queue</a></div>',
+            f'<div class="btn-row" style="margin-top:16px"><a class="cta rust" href="topics.html">Read Plain Topic Guides</a><a class="cta ghost" href="whitepaper.html">Read Whitepaper</a><a class="cta ghost" href="app.html">Human Review Queue</a></div>',
         ),
     ]
 
@@ -1485,6 +1781,7 @@ def render_deck(data: dict) -> str:
         <p class="lead">{_esc(bp["deck_subtitle"])}</p>
       </div>
       <div class="btn-row no-print">
+        <a class="cta ghost" href="topics.html">Plain Topic Guides</a>
         <a class="cta ghost" href="whitepaper.html">Read Whitepaper</a>
         <button class="cta" type="button" onclick="window.print()">Print / Save PDF</button>
       </div>
@@ -1535,8 +1832,10 @@ def render_deck_markdown(data: dict) -> str:
         "",
         "---",
         "",
-        "## Slide 1 · The Core Insight",
+        "## Slide 1 · Start From Zero & The Core Insight",
         f"### {bp['headline']}",
+        "",
+        f"**Start from zero:** {bp.get('start_from_zero', '')}",
         "",
         bp["plain_thesis"],
         "",
@@ -1779,6 +2078,7 @@ def build_s2s_platform(target: Path, assets_dir: Path) -> dict:
     pages = {
         "index.html": render_index(data),
         "how.html": render_how(data),
+        "topics.html": render_topics(data),
         "whitepaper.html": render_whitepaper(data),
         "evidence.html": render_evidence(data),
         "app.html": render_app(data),
@@ -1789,19 +2089,34 @@ def build_s2s_platform(target: Path, assets_dir: Path) -> dict:
     for fname, content in pages.items():
         (out_dir / fname).write_text(content, encoding="utf-8")
 
-    # Write bespoke plain-language Executive Whitepaper + 6-Slide Deck Markdown into vision/
+    # Write bespoke plain-language Executive Whitepaper, 6-Slide Deck, and Topic Guides Markdown into vision/
     vision_dir = target / "vision"
     vision_dir.mkdir(parents=True, exist_ok=True)
     wp_md = render_whitepaper_markdown(data)
     deck_md = render_deck_markdown(data)
+    topics_md = render_topics_markdown(data)
     (vision_dir / "EXECUTIVE-WHITEPAPER.md").write_text(wp_md, encoding="utf-8")
     (vision_dir / "EXECUTIVE-DECK.md").write_text(deck_md, encoding="utf-8")
+    (vision_dir / "PLAIN-TOPIC-GUIDES.md").write_text(topics_md, encoding="utf-8")
+
+    # Write individual zero-assumed-knowledge topic guides into guides/ (preserves research/deep-surveys SHA-256)
+    guides_written = 0
+    guides = BESPOKE_TOPIC_GUIDES.get(data["repo"]) or []
+    if guides:
+        bp = _bespoke_for(data)
+        guides_dir = target / "guides"
+        guides_dir.mkdir(parents=True, exist_ok=True)
+        for idx, g in enumerate(guides, 1):
+            g_md = render_single_topic_markdown(bp["brand"], idx, len(guides), g)
+            (guides_dir / f"{g['slug']}.md").write_text(g_md, encoding="utf-8")
+            guides_written += 1
 
     return {
         "repo": data["repo"],
         "platform_name": data["platform_name"],
         "out_dir": str(out_dir),
         "pages": len(pages),
+        "guides_written": guides_written,
         "papers": len(data["papers"]),
         "labs": len(data["labs"]),
         "mml": len(data["mml"]),
