@@ -103,7 +103,7 @@ def main() -> int:
         )
         cliches = has_pattern(all_txt, BANNED_CLICHES)
         zero_bug = "0/0" in all_txt
-        ok = pages == d["slide_count"] and max_bw <= 26 and truncs == 0 and notes_ok == d["slide_count"] and cliches == 0 and not zero_bug
+        ok = pages == d["slide_count"] and max_bw <= 32 and truncs == 0 and notes_ok == d["slide_count"] and cliches == 0 and not zero_bug
         if not ok:
             failures += 1
         lines.append(

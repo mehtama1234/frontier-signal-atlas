@@ -33,11 +33,13 @@
     .progress { height:4px; background:#3b2e28; width:100%; }
     .progress-fill { height:100%; background:var(--accent); width:0%; transition:width 0.2s ease; }
     @media print {
-      body { background:#fff; color:#111; }
+      @page { size: 13.333in 7.5in; margin: 0; }
+      body { background:#faf6f0; color:#261e1a; }
       .deck-bar, .grid-drawer, .progress { display:none !important; }
       .stage-wrap { max-width:none; margin:0; padding:0; }
-      .slide { display:flex !important; page-break-after:always; border-radius:0; min-height:92vh; box-shadow:none; }
-      .speaker-notes { display:block !important; }
+      .slide { display:flex !important; page-break-after:always; break-after:page; border-radius:0; height:7.5in; min-height:7.5in; max-height:7.5in; padding:1.45rem 2.1rem 1.05rem; overflow:hidden; box-shadow:none; border:none; }
+      .slide:last-child { page-break-after:auto; break-after:auto; }
+      .speaker-notes { display:block !important; font-size:0.8rem; padding:0.55rem 0.85rem; margin-top:0.55rem; }
     }
   </style>
 </head>
@@ -66,12 +68,12 @@
     <div class="slide-text"><ul><li>Hard Limit: Boundary Constraint</li><li>Covers 2 frontier topics &amp; 10 evidence-pinned trends</li><li>Verified by CPU lab `lab03_vericoding_authority_gates` &amp; 8 pinned papers</li><li>All claims remain draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Spec Vault -&gt; Code Builder -&gt; Type / Proof / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-47937" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-50240" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-47937)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-50240)" />
   <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -133,15 +135,15 @@
   <h1 class="slide-title">Why This Is a Real Problem Today</h1>
   <p class="slide-sub">Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Problem: Coding programs can write thousands of lines in minutes</li><li>Why it is hard: Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases</li><li>Everyday words: draft, gate, map, cage, proof</li></ul></div>
+    <div class="slide-text"><ul><li>Problem: Typing code faster alone shifts the bottleneck to broken releases and tired reviewers</li><li>Why it is hard: Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases</li><li>Everyday words: draft, gate, map, cage, proof</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-88059" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-62344" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-88059)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-62344)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 5</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -198,12 +200,12 @@
     <div class="slide-text"><ul><li>Why 1: Unchecked code shifts the time cost from writing into finding bugs and fixing outages</li><li>Why 2: Clean formatting hides broken rules across files, and human attention drops on huge changes</li><li>Why 3: A program can pass three narrow examples while breaking unlisted edge cases or security rules</li><li>Why 4: One stray command or database edit can cause damage that cannot be undone</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Spec Vault -&gt; Code Builder -&gt; Type / Proof / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-47937" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-50240" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-47937)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-50240)" />
   <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -263,17 +265,17 @@
     <span class="counter">DECK-03 · Slide 4 / 10 · ~3.0 min</span>
   </div>
   <h1 class="slide-title">Why the Modern Fix Works (Direct Cause)</h1>
-  <p class="slide-sub">Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a</p>
+  <p class="slide-sub">Strict permission limits cap what any automated tool can touch without human approval</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>What changed: Modern coding-agent pipelines add machine-checked authority maps</li><li>Direct cause: Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds</li><li>Physical rule: Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a</li></ul></div>
+    <div class="slide-text"><ul><li>What changed: Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch</li><li>Direct cause: Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand</li><li>Physical rule: Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Spec Vault -&gt; Code Builder -&gt; Type / Proof / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-47937" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-50240" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-47937)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-50240)" />
   <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -335,15 +337,15 @@
   <h1 class="slide-title">Academia vs. Industrial Lab vs. Industry Reality</h1>
   <p class="slide-sub">Key gaps across 10 pinned trends in this pillar.</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills: Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront</li><li>Context Engineering, Spec-Driven Dev &amp; Authority Maps: Teams assume adding an AGENTS.md file automatically fixes context errors</li><li>Agentic Code Review, Security Noise &amp; The Understanding Bottleneck: Industry buys coding agents expecting linear delivery speedups</li><li>Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites: Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can</li></ul></div>
+    <div class="slide-text"><ul><li>Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills — inflecting (waiting or movement, sha256:0f343391)</li><li>Context Engineering, Spec-Driven Dev &amp; Authority Maps — deploying (information, sha256:59a95f9e)</li><li>Agentic Code Review, Security Noise &amp; The Understanding Bottleneck — bottlenecked (incentive or proxy gap, sha256:47f2d39a)</li><li>Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites — bottlenecked (incentive or proxy gap, sha256:77d1f394)</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Spec Vault -&gt; Code Builder -&gt; Type / Proof / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-47937" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-50240" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-47937)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-50240)" />
   <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -396,7 +398,7 @@
     <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Contrast what math proves with what labs ship and where real companies currently hit walls.</aside>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Gap diagnoses: Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills: Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment. | Context Engineering, Spec-Driven Dev &amp; Authority Maps: Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6&#x27;s Switchyard codebase proves the opposite: when AGENTS.md claims &#x27;at-most-once&#x27; and &#x27;API assigns IDs&#x27; while accepted ADR-0009/0008 require &#x27;at-least-once&#x27; and &#x27;router assigns IDs&#x27;, an unranked root file becomes an active context-poisoning vector.</aside>
 </section><section class="slide" data-idx="5">
   <div class="slide-meta">
     <span class="kicker">Repeatable CPU Proof</span>
@@ -429,12 +431,12 @@
     <div class="slide-text"><ul><li>Studio routes: /agents, /operations, /</li><li>UI modules: @mehtama1234/signal-desk-ui/agent, @mehtama1234/signal-desk-ui/boards</li><li>Failure avoided: Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Spec Vault -&gt; Code Builder -&gt; Type / Proof / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-47937" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-50240" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-47937)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-50240)" />
   <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -519,7 +521,7 @@
     <span class="counter">DECK-03 · Slide 9 / 10 · ~2.5 min</span>
   </div>
   <h1 class="slide-title">What Would Prove This Wrong (And What We Do Not Claim)</h1>
-  <p class="slide-sub">If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it</p>
+  <p class="slide-sub">If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails</p>
   <div class="slide-grid">
     <div class="slide-text"><ul><li>Kill gate: K</li><li>Kill gate: i</li><li>Kill gate: l</li><li>Review gate: draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
     <div class="slide-visual"><div style="background:#1c1614;border:1px solid rgba(248,113,113,0.45);border-radius:10px;padding:1.25rem;color:#fde8e8;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
@@ -548,12 +550,12 @@
     <div class="slide-text"><ul><li>Read WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps</li><li>Inspect all 10 trend packets and 8 pinned papers</li><li>Run Zero-GPU lab `lab03_vericoding_authority_gates` locally in Python</li><li>Complete Human Meaning Review in the Workbench before publishing claims</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-88059" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-62344" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-88059)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-62344)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 5</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>

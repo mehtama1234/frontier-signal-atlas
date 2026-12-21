@@ -54,7 +54,7 @@ Every hard problem in modern AI hits one of six real walls. Some systems lose mi
 | Whitepaper | Pillar | Binding Limit | Trends | Platform North Star |
 |---|---|---|---:|---|
 | `WP-01` | [Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed](wp-01-verifiable-reasoning-and-data-flywheels.md) | `incentive_or_proxy_gap` | 8 | AtlasOS — Evidence-Pinned Research & Claim Governance |
-| `WP-02` | [Why Moving Data Costs More Time Than Doing the Math on Modern Chips](wp-02-memory-bandwidth-serving-and-hardware-codesign.md) | `waiting_or_movement` | 16 | FabricOS — Memory-First Serving & Majority-Vote Shared State |
+| `WP-02` | [Why Moving Data Costs More Time Than Doing the Math on Modern Chips](wp-02-memory-bandwidth-serving-and-hardware-codesign.md) | `waiting_or_movement` | 16 | FabricOS — Roofline-Native Serving, KV Fabric & Quorum State |
 | `WP-03` | [Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World](wp-03-world-models-and-embodied-physical-control.md) | `feedback_or_delay` | 25 | World-Action OS — Compliant Embodied Control & 3D World Simulators |
 | `WP-04` | [Why Faster Code Generation Stalls Without Hard Checks and Authority Maps](wp-04-ai-native-software-factories-and-vericoding.md) | `boundary_constraint` | 10 | AgentOS — Verifier-Caged Software Factories & Bounded Execution |
 | `WP-05` | [Why Hard Tool Locks Beat Reading a Model's Mind for Safety](wp-05-alignment-interpretability-and-tool-safety.md) | `boundary_constraint` | 11 | AgentOS — Verifier-Caged Software Factories & Bounded Execution |
@@ -67,6 +67,6 @@ Every hard problem in modern AI hits one of six real walls. Some systems lose mi
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
 | `data/taxonomy.json` | `6798bd707f2c2da6` | `complete_source_read` |
-| `data/vision-map.json` | `f46f856ab36e3dd0` | `complete_source_read` |
+| `data/vision-map.json` | `9622a0e0e092addc` | `complete_source_read` |
 | `data/bet-results.json` | `6b68c82efaac68ef` | `complete_source_read` |
 | `data/exports/lab-verification-results.json` | `052e9a1a42451081` | `complete_source_read` |

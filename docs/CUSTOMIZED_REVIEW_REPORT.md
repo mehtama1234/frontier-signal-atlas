@@ -11,8 +11,8 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 | **WP-02** | Why Moving Data Costs More Time Than Doing the | 12 | 17.7 / 23 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
 | **WP-03** | Why Soft Grips and Short Lookahead Beat Rigid  | 20 | 18.0 / 23 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
 | **WP-04** | Why Faster Code Generation Stalls Without Hard | 10 | 16.3 / 23 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
-| **WP-05** | Why Hard Tool Locks Beat Reading a Model's Min | 12 | 18.0 / 25 | 5/5 | 0 / 0 | 11 | `claims_allowed=false` | **PASS** |
-| **WP-06** | Why Baking Physical Laws Into Models Beats Bli | 10 | 15.7 / 18 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
+| **WP-05** | Why Hard Tool Locks Beat Reading a Model's Min | 12 | 15.7 / 21 | 5/5 | 0 / 0 | 11 | `claims_allowed=false` | **PASS** |
+| **WP-06** | Why Baking Physical Laws Into Models Beats Bli | 9 | 15.7 / 18 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
 | **WP-07** | Why Smart Agents Copying Each Other Can Trigge | 8 | 16.3 / 27 | 5/5 | 0 / 0 | 6 | `claims_allowed=false` | **PASS** |
 | **WP-08** | Why Pooling Noisy Slices and Locking Shared St | 8 | 17.0 / 24 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
 
@@ -21,11 +21,11 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 | Code | Deck Title | Slides | PDF Pages | Max Bullet Words | Truncations | Speaker Notes | Clichés | Verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | **DECK-00** | The Big Picture of Frontier AI (2026): Six Wal | 16 | 16 (1:1) | 20w | 0 | 16/16 | 0 | **PASS** |
-| **DECK-01** | AtlasOS: Checkable Reasoning, Cause-and-Effect | 10 | 10 (1:1) | 21w | 0 | 10/10 | 0 | **PASS** |
-| **DECK-02** | FabricOS: Breaking the Memory-Wire Slowdown in | 10 | 10 (1:1) | 23w | 0 | 10/10 | 0 | **PASS** |
-| **DECK-03** | AgentOS: Checked Code Changes & Safe Tool Exec | 10 | 10 (1:1) | 24w | 0 | 10/10 | 0 | **PASS** |
-| **DECK-04** | World-Action OS: Steady 3D Maps & Contact-Safe | 10 | 10 (1:1) | 20w | 0 | 10/10 | 0 | **PASS** |
-| **DECK-05** | Autonomous Science OS: Built-In Physical Laws  | 10 | 10 (1:1) | 22w | 0 | 10/10 | 0 | **PASS** |
+| **DECK-01** | AtlasOS: Checkable Reasoning, Cause-and-Effect | 10 | 10 (1:1) | 30w | 0 | 10/10 | 0 | **PASS** |
+| **DECK-02** | FabricOS: Breaking the Memory-Wire Slowdown in | 10 | 10 (1:1) | 30w | 0 | 10/10 | 0 | **PASS** |
+| **DECK-03** | AgentOS: Checked Code Changes & Safe Tool Exec | 10 | 10 (1:1) | 26w | 0 | 10/10 | 0 | **PASS** |
+| **DECK-04** | World-Action OS: Steady 3D Maps & Contact-Safe | 10 | 10 (1:1) | 32w | 0 | 10/10 | 0 | **PASS** |
+| **DECK-05** | Autonomous Science OS: Built-In Physical Laws  | 10 | 10 (1:1) | 29w | 0 | 10/10 | 0 | **PASS** |
 
 ## 3. Customized Visual & Editorial Improvements Completed
 

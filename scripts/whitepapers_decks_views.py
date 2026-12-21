@@ -355,11 +355,13 @@ def build_deck_presenter(
     .progress {{ height:4px; background:#3b2e28; width:100%; }}
     .progress-fill {{ height:100%; background:var(--accent); width:0%; transition:width 0.2s ease; }}
     @media print {{
-      body {{ background:#fff; color:#111; }}
+      @page {{ size: 13.333in 7.5in; margin: 0; }}
+      body {{ background:#faf6f0; color:#261e1a; }}
       .deck-bar, .grid-drawer, .progress {{ display:none !important; }}
       .stage-wrap {{ max-width:none; margin:0; padding:0; }}
-      .slide {{ display:flex !important; page-break-after:always; border-radius:0; min-height:92vh; box-shadow:none; }}
-      .speaker-notes {{ display:block !important; }}
+      .slide {{ display:flex !important; page-break-after:always; break-after:page; border-radius:0; height:7.5in; min-height:7.5in; max-height:7.5in; padding:1.45rem 2.1rem 1.05rem; overflow:hidden; box-shadow:none; border:none; }}
+      .slide:last-child {{ page-break-after:auto; break-after:auto; }}
+      .speaker-notes {{ display:block !important; font-size:0.8rem; padding:0.55rem 0.85rem; margin-top:0.55rem; }}
     }}
   </style>
 </head>

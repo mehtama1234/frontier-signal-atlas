@@ -35,8 +35,8 @@
 **Five direct cause-and-effect steps with zero vague words.**
 
 - Why 1: One quiet mistake early in the steps forces every later step to build on a wrong base
-- Why 2: You still need a rule to pick the best try
-- Why 3: The more tries you generate, the higher the chance that one wrong try hits a blind spot in the
+- Why 2: You still need a rule to pick the best try, and a loose scorer rewards smooth wording and lucky patterns
+- Why 3: The more tries you generate, the higher the chance that one wrong try hits a blind spot in the scorer
 - Why 4: Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round
 
 > **Speaker Notes:** Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap.
@@ -45,11 +45,11 @@
 ## Slide 4: Why the Modern Fix Works (Direct Cause)
 *2.5D System Architecture · ~3.0 min · Layout: `iso25d` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
 
-**Pairing multiple tries with an exact pass-fail check**
+**Extra thinking time then raises real correctness instead of gaming a loose score**
 
-- What changed: Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable
-- Direct cause: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers
-- Physical rule: A student practicing math with a teacher who only checks whether the final page looks neat will spend
+- What changed: Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable tests before retraining
+- Direct cause: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts
+- Physical rule: A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right
 
 > **Speaker Notes:** Walk left-to-right across the 2.5D plate. Full mechanism: Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. Extra thinking time then raises real correctness instead of gaming a loose score.
 
@@ -59,12 +59,12 @@
 
 **Key gaps across 8 pinned trends in this pillar.**
 
-- Verifiable-Reward RL for Reasoning Models: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers
-- Repeated Sampling & Test-Time Search Scaling: Practitioners often treat extra test-time samples as an open-ended boost
-- Verifier Selection Gaps & Reward Hacking: Generating candidate answers is increasingly cheap
-- Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2): Labs still quote training-only Chinchilla ratios when sizing new model families
+- Verifiable-Reward RL for Reasoning Models — inflecting (incentive or proxy gap, sha256:37589fc9)
+- Repeated Sampling & Test-Time Search Scaling — deploying (sample support, sha256:3f9ca361)
+- Verifier Selection Gaps & Reward Hacking — bottlenecked (incentive or proxy gap, sha256:09ce8089)
+- Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2) — inflecting (boundary constraint, sha256:146c76d0)
 
-> **Speaker Notes:** Contrast what math proves with what labs ship and where real companies currently hit walls.
+> **Speaker Notes:** Gap diagnoses: Verifiable-Reward RL for Reasoning Models: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability. | Repeated Sampling & Test-Time Search Scaling: Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.
 
 ---
 ## Slide 6: Measured Verification: lab01_verifiable_reasoning_flywheels
@@ -82,7 +82,7 @@
 ## Slide 7: AtlasOS — Evidence-Pinned Research & Claim Governance
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
 
-**Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified**
+**Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift**
 
 - Studio routes: /atlas, /evidence, /blind, /overview
 - UI modules: @mehtama1234/signal-desk-ui/vision, @mehtama1234/signal-desk-ui/boards
@@ -97,7 +97,7 @@
 **Direct cause-and-effect scope without metaphors or shortcuts.**
 
 - Rule boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge
-- Answer-flipping condition: When a task has no executable check (such as open-ended taste or creative writing)
+- Answer-flipping condition: When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly
 - Linked Stress Tests: 4 measured benchmarks
 
 > **Speaker Notes:** Full boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.
@@ -106,7 +106,7 @@
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)
 *Disproof Test & Kill Gates · ~2.5 min · Layout: `does_not_show` · Visual: `does_not_show:verifiable-reasoning-and-data-flywheels`*
 
-**If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop**
+**If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind**
 
 - Kill gate: P
 - Kill gate: a

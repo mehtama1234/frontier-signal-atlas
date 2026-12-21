@@ -100,7 +100,7 @@
       "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
       "fundamental_limit": "waiting_or_movement",
       "trend_count": 16,
-      "north_star_name": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
+      "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "lab_takeaway": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation."
     },
     {
@@ -176,12 +176,12 @@
     },
     {
       "id": "fabric-os",
-      "name": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
+      "name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "binding_limits": [
         "waiting_or_movement",
         "information"
       ],
-      "thesis": "Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions.",
+      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
       "studio_routes": [
         "/fabric",
         "/labs",
@@ -209,7 +209,7 @@
         "feedback_or_delay",
         "boundary_constraint"
       ],
-      "thesis": "Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter lookahead when uncertainty grows so robots and driving simulators avoid crashes and drift.",
+      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
       "studio_routes": [
         "/labs",
         "/atlas"
@@ -222,7 +222,7 @@
         "sample_support",
         "information"
       ],
-      "thesis": "Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials.",
+      "thesis": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.",
       "studio_routes": [
         "/labs",
         "/evidence"
@@ -237,7 +237,7 @@
     },
     {
       "path": "data/vision-map.json",
-      "sha256": "f46f856ab36e3dd01dc765092194917ac9ea23095c1a90aacc3e02f86aaa476f",
+      "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
       "inspection_scope": "complete_source_read"
     },
     {

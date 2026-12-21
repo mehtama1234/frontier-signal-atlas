@@ -6,7 +6,7 @@ All 9 whitepapers are evidence-pinned, written in plain everyday words with expl
 |---|---|---|---:|---|
 | **WP-00** | [The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide](wp-00-the-six-walls-of-modern-ai.md) | `information` | 94 | All 5 Platform Pillars |
 | **WP-01** | [Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed](wp-01-verifiable-reasoning-and-data-flywheels.md) | `incentive_or_proxy_gap` | 8 | AtlasOS — Evidence-Pinned Research & Claim Governance |
-| **WP-02** | [Why Moving Data Costs More Time Than Doing the Math on Modern Chips](wp-02-memory-bandwidth-serving-and-hardware-codesign.md) | `waiting_or_movement` | 16 | FabricOS — Memory-First Serving & Majority-Vote Shared State |
+| **WP-02** | [Why Moving Data Costs More Time Than Doing the Math on Modern Chips](wp-02-memory-bandwidth-serving-and-hardware-codesign.md) | `waiting_or_movement` | 16 | FabricOS — Roofline-Native Serving, KV Fabric & Quorum State |
 | **WP-03** | [Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World](wp-03-world-models-and-embodied-physical-control.md) | `feedback_or_delay` | 25 | World-Action OS — Compliant Embodied Control & 3D World Simulators |
 | **WP-04** | [Why Faster Code Generation Stalls Without Hard Checks and Authority Maps](wp-04-ai-native-software-factories-and-vericoding.md) | `boundary_constraint` | 10 | AgentOS — Verifier-Caged Software Factories & Bounded Execution |
 | **WP-05** | [Why Hard Tool Locks Beat Reading a Model's Mind for Safety](wp-05-alignment-interpretability-and-tool-safety.md) | `boundary_constraint` | 11 | AgentOS — Verifier-Caged Software Factories & Bounded Execution |

@@ -22,7 +22,7 @@
 
 **Why do stiff robots jam and long imaginary plans crash when a tiny bump happens in the real world?**
 
-- Problem: Video programs can draw scenes that look real for two seconds
+- Problem: Realistic pictures do not guarantee safe physical motion
 - Why it is hard: Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away
 - Everyday words: spring, bump, steps, drift, horizon
 
@@ -45,11 +45,11 @@
 ## Slide 4: Why the Modern Fix Works (Direct Cause)
 *2.5D System Architecture · ~3.0 min · Layout: `iso25d` · Visual: `iso25d_pillar:world-models-and-embodied-physical-control`*
 
-**Keeping a steady 3D map of where solid objects sit**
+**The planner looks ahead while physical safety limits block any unsafe move**
 
 - What changed: Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons
-- Direct cause: Straight flow paths cut inference delay from dozens of steps to a handful
-- Physical rule: Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash
+- Direct cause: Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift
+- Physical rule: Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash, whereas looking two car-lengths ahead with relaxed hands keeps you in the lane
 
 > **Speaker Notes:** Walk left-to-right across the 2.5D plate. Full mechanism: Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move.
 
@@ -59,12 +59,12 @@
 
 **Key gaps across 25 pinned trends in this pillar.**
 
-- Receding-Horizon Control with Learned World Models: Exact reachability grids stall past roughly five or six state dimensions
-- Generative Diffusion for Multimodal Robot & Media Control: Iterative denoising preserves multi-modal structure that single-pass regression destroys
-- Compounding Error & Distribution Shift in Imitation Learning: Recording flawless demonstrations only thickens coverage where the policy already succeeds
-- Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Latent prediction eliminates the pixel-reconstruction proxy mismatch
+- Receding-Horizon Control with Learned World Models — deploying (feedback or delay, sha256:2dfd4cf2)
+- Generative Diffusion for Multimodal Robot & Media Control — inflecting (information, sha256:7cf681d0)
+- Compounding Error & Distribution Shift in Imitation Learning — bottlenecked (sample support, sha256:2674bf29)
+- Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models — inflecting (incentive or proxy gap, sha256:c16a7220)
 
-> **Speaker Notes:** Contrast what math proves with what labs ship and where real companies currently hit walls.
+> **Speaker Notes:** Gap diagnoses: Receding-Horizon Control with Learned World Models: Exact reachability grids stall past roughly five or six state dimensions, while learned world models break the exact control-invariance assumptions that guarantee a next feasible plan exists, leaving a gap between fast high-dimensional planning and hard safety certificates. | Generative Diffusion for Multimodal Robot & Media Control: Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.
 
 ---
 ## Slide 6: Measured Verification: lab04_compliant_flow_mpc
@@ -83,13 +83,13 @@
 ## Slide 7: World-Action OS — Compliant Embodied Control & 3D World Simulators
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:world-models-and-embodied-physical-control`*
 
-**Pairs fast 4-step action plans with force-limiting soft robot joints**
+**Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift**
 
 - Studio routes: /labs, /atlas
 - UI modules: @mehtama1234/signal-desk-ui/vision, @mehtama1234/signal-desk-ui/three
 - Failure avoided: Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation
 
-> **Speaker Notes:** Full North Star thesis: Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter lookahead when uncertainty grows so robots and driving simulators avoid crashes and drift.
+> **Speaker Notes:** Full North Star thesis: Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.
 
 ---
 ## Slide 8: Where This Rule Holds — and Where It Stops
@@ -98,7 +98,7 @@
 **Direct cause-and-effect scope without metaphors or shortcuts.**
 
 - Rule boundary: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack
-- Answer-flipping condition: Overly soft impedance cannot hold precision against heavy external loads
+- Answer-flipping condition: Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning
 - Linked Stress Tests: 4 measured benchmarks
 
 > **Speaker Notes:** Full boundary: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.
@@ -107,7 +107,7 @@
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)
 *Disproof Test & Kill Gates · ~2.5 min · Layout: `does_not_show` · Visual: `does_not_show:world-models-and-embodied-physical-control`*
 
-**If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions**
+**If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind**
 
 - Kill gate: K
 - Kill gate: i
