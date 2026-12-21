@@ -3,6 +3,13 @@
 > **First-Principles SOTA Whitepaper · 3 Themes · 10 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `sample_support`
 
+## Start Here: Zero-Background Primer
+
+No computer science or math background is needed to read this whitepaper:
+- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
+- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
+- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+
 ## 1. Plain-Language Executive Brief (Everyday Words First)
 
 **Everyday words used:** `shape`, `turn`, `law`, `failed`, `furnace`
@@ -11,37 +18,36 @@
 
 A physical law does not change just because you turn a camera sideways or relabel coordinates. Models that ignore that shape must waste huge amounts of data relearning the same rule from every angle. Recording failed lab runs alongside symmetries focuses sparse experiments on real physical hits.
 
-## 2. First-Principles Diagnosis: Problem, Challenge & Mechanism
+## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
-- **Why It Is a Problem:** Standard neural networks treat rotated molecules, shifted weather grids, or new chemical regimes as brand-new puzzles and violate basic conservation laws when extrapolating. Lab experiments are too expensive to collect millions of examples for every angle and temperature.
-- **Why It Is Challenging:** Outside the narrow pocket of molecules or PDE states seen during training, unconstrained networks drift into physically impossible predictions—creating energy out of nowhere or breaking symmetry.
-- **Why the Modern Approach Works:** Building known symmetries, conservation rules, and manifold geometry directly into the model's layers shrinks the search space to physically valid answers. Pairing proposals with automated wet-lab or simulator disproof tests keeps discovery grounded in reality.
+- **Why It Is a Problem:** Standard AI programs treat a rotated molecule, a shifted weather map, or a new temperature as a brand-new puzzle and break basic laws of physics when predicting outside past data. Real lab experiments cost too much to measure millions of cases for every angle and temperature.
+- **Why It Is Challenging:** Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions—creating energy from nothing or changing answers when an object simply rotates.
+- **Why the Modern Fix Works:** Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality.
 
-## 3. Deep 5-Whys Chain (Down to the Fundamental Wall)
+## 3. Deep 5-Whys Chain (Down to the Hard Limit)
 
-1. **Why 1: Why do black-box predictors fail on new molecules or unseen physical regimes?**  
-   They memorize surface coordinates instead of the underlying physical rules that stay true under rotation or shift.
-2. **Why 2: Why can we not simply collect enough lab data to cover every possible case?**  
-   Physical and biological search spaces grow exponentially while real experiments take time and money.
-3. **Why 3: Why do unconstrained physics surrogates blow up over long rollouts?**  
-   Small violations of energy or mass conservation accumulate every time step until the simulation explodes.
-4. **Why 4: Why does encoding symmetry directly into the model save orders of magnitude in data?**  
-   One real measurement automatically teaches the model every rotated or shifted version of the same object.
-5. **Why 5: What fundamental wall sits at the bottom?**  
-   The Sample Support Wall: sparse real-world measurements cannot cover vast scientific spaces unless built-in symmetries and disproof labs constrain the search.
+1. **Why 1: Why do standard predictors fail on new molecules or unseen physical conditions?**
+   They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts.
+2. **Why 2: Why can teams not simply run enough lab tests to cover every possible case?**
+   Possible combinations of atoms and conditions grow explosively while real lab tests take time and money.
+3. **Why 3: Why do unconstrained physics predictors blow up over long simulations?**
+   Tiny violations of energy or mass conservation add up every step until the numbers explode.
+4. **Why 4: Why does building symmetry directly into the program save huge amounts of lab data?**
+   One real measurement automatically teaches the program every rotated or shifted version of the same object.
+5. **Why 5: What hard limit sits at the bottom?**
+   Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search.
 
 ## 4. 5-Rung Why-Ladder Summary
 
 - **What Changed:** Scientific AI pipelines build rotational equivariance, topological invariants, and negative wet-lab outcomes directly into model structure and active-learning filters.
-- **Why It Helps (Mechanism):** Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.
+- **Why It Helps (Direct Cause):** Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.
 - **Why That Matters:** It overcomes the sample_support limit where real physical experiments and rare out-of-angle states are too costly to cover by brute-force sampling. (`sample_support`)
-- **Simple Physical Picture:** If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds.
-- **Disproof Test:** If unconstrained black-box models trained only on positive hits match equivariant, failure-aware filters in rotated rollouts and physical furnace hit rate at small sample sizes, this limit does not bind.
+- **Direct Physical Reality:** If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds.
+- **Disproof Test (What Would Prove This Wrong):** If unconstrained black-box models trained only on positive hits match equivariant, failure-aware filters in rotated rollouts and physical furnace hit rate at small sample sizes, this limit does not bind.
 
-## 5. Analogy & Honest Boundary
+## 5. Exact Scope & Where This Rule Stops (No Analogies)
 
-- **Familiar Situation:** A mapmaker who knows distances stay the same when you rotate a map, so one compass measurement works in every direction.
-- **What the Analogy Does Not Preserve:** Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.
+- **Where This Rule Stops:** Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.
 
 ## 6. Deterministic Zero-GPU Verification Evidence
 

@@ -34,12 +34,12 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
   <div><svg viewBox="0 0 560 310" role="img" aria-label="4D Latent World Cube + Render-and-Compare + Torque Shield" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-99437" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-43280" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#c25b3a" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#c25b3a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-99437)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-43280)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#c25b3a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#c25b3a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">4D Latent World Cube + Render-and-Compare + Torque Shield</text>
@@ -88,12 +88,12 @@
 </svg></div>
   <div><svg viewBox="0 0 560 310" role="img" aria-label="Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-86445" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-24741" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#c78624" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#c78624" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-86445)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-24741)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#c78624" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#c78624" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 3</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings</text>
@@ -142,32 +142,32 @@
 
 <h2>3. First-Principles Diagnosis: Problem, Challenge &amp; Mechanism</h2>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Video models can paint scenes that look real for two seconds, yet objects vanish behind corners and robot arms smash into tables when they act in the real world. Pretty frames do not guarantee safe physical motion.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Challenging</div><p>Real motion obeys strict contact, gravity, and torque limits that cannot be averaged away. Small prediction mistakes compound over time and push a moving body past a hard physical boundary before a slow planner can react.</p></div>
-  <div class="card"><div class="eyebrow">Why SOTA Works</div><p>Keeping persistent 3D memory, checking rendered predictions against real camera frames, and wrapping learned motion plans inside hard safety fences prevents drift from becoming a crash. The model imagines futures while physical bounds veto unsafe commands.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Video programs can draw scenes that look real for two seconds, yet objects vanish behind corners and robot arms hit tables when they act in the real world. Realistic pictures do not guarantee safe physical motion.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Challenging</div><p>Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react.</p></div>
+  <div class="card"><div class="eyebrow">Why SOTA Works</div><p>Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move.</p></div>
 </div>
 
 <h2>4. Deep 5-Whys Chain (Down to the Binding Wall)</h2>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 1 of 5</div>
-  <strong>Why 1: Why do impressive video generators fail when asked to steer a real robot or vehicle?</strong>
-  <p style="margin:0.35rem 0 0;">Pixel prediction rewards smooth textures rather than exact contact forces and solid-object persistence.</p>
+  <strong>Why 1: Why do realistic video programs fail when asked to steer a real robot or car?</strong>
+  <p style="margin:0.35rem 0 0;">Predicting pixel colors rewards smooth surfaces rather than exact solid contact and object permanence.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 2 of 5</div>
-  <strong>Why 2: Why do tiny position errors ruin multi-second plans?</strong>
-  <p style="margin:0.35rem 0 0;">When a robot&#x27;s next move depends on its last imagined state, a millimeter error snowballs step by step.</p>
+  <strong>Why 2: Why do tiny position mistakes ruin plans that look several seconds ahead?</strong>
+  <p style="margin:0.35rem 0 0;">When the next move depends on the previous predicted position, a tiny error grows larger at every step.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 3 of 5</div>
-  <strong>Why 3: Why can you not just average two safe paths around an obstacle?</strong>
-  <p style="margin:0.35rem 0 0;">The average of going left and going right goes straight into the wall.</p>
+  <strong>Why 3: Why can a robot not simply average two safe paths around an obstacle?</strong>
+  <p style="margin:0.35rem 0 0;">The average of going left and going right goes straight into the obstacle.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 4 of 5</div>
-  <strong>Why 4: Why do slow cloud planners miss sudden slips or collisions?</strong>
-  <p style="margin:0.35rem 0 0;">By the time a delayed correction arrives, real momentum has already carried the arm past recovery.</p>
+  <strong>Why 4: Why do slow remote planners miss sudden slips or bumps?</strong>
+  <p style="margin:0.35rem 0 0;">By the time a late correction arrives, real motion has already carried the arm past recovery.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 5 of 5</div>
-  <strong>Why 5: What fundamental wall sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">The Hard Boundary Constraint (paired with Feedback Delay): solid geometry, contact force, and safety fences cannot be softened by averaging.</p>
+  <strong>Why 5: What hard limit sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and timing delays cannot be softened by averaging.</p>
 </div>
 
 <div class="grid" style="margin-top:1.2rem;">

@@ -19,34 +19,34 @@
   ],
   "question_and_purpose": "Why do fast computer chips spend most of their time waiting when writing one word at a time?",
   "plain_language_brief": "Doing math inside a chip is fast, while hauling stored numbers off a distant shelf is slow. When a chip writes one word at a time, it spends almost every beat waiting on the shelf trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.",
-  "why_it_is_a_problem": "Modern chips can finish billions of math steps in a blink, yet live text generation still feels slow and costly per user. Most of the chip's math units sit idle during single-user token generation.",
-  "why_it_is_challenging": "Each new output word forces the chip to haul gigabytes of model weights and past conversation memory across narrow wires from off-chip RAM. Buying faster math circuits does not speed up a system that spends its time waiting for bytes to arrive.",
-  "why_sota_works": "Shrinking weights to fewer bits, paging conversation memory tightly, splitting prompt reading from word generation, and batching many users together cuts bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math units stay busy.",
+  "why_it_is_a_problem": "Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip's math circuits sit idle while waiting for numbers to arrive.",
+  "why_it_is_challenging": "Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.",
+  "why_sota_works": "Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why 1: Why does generating one word at a time leave expensive chips mostly idle?",
-      "answer": "The chip reads the entire model from slow memory just to compute a tiny vector for one word."
+      "question": "Why 1: Why does writing one word at a time leave fast chips mostly idle?",
+      "answer": "The chip must haul the entire set of stored numbers from main memory just to pick one single word."
     },
     {
       "step": 2,
-      "question": "Why 2: Why is reading memory slower than doing the math on the chip?",
-      "answer": "Moving electrical charges across chip pins and memory stacks takes far more time and energy than multiplying numbers already in local registers."
+      "question": "Why 2: Why is moving data from memory slower than doing math on the chip?",
+      "answer": "Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor."
     },
     {
       "step": 3,
       "question": "Why 3: Why do long conversations make this slowdown much worse?",
-      "answer": "Every earlier word leaves behind a stored key-value record that must also be fetched on every new step."
+      "answer": "Every earlier word leaves behind saved notes in memory that must also be fetched on every new word."
     },
     {
       "step": 4,
-      "question": "Why 4: Why does mixing prompt reading and word generation on one machine cause latency spikes?",
-      "answer": "Long prompt reads hog compute while word-by-word users wait in line for memory lanes."
+      "question": "Why 4: Why does mixing reading long questions and writing single words on one machine cause delays?",
+      "answer": "Reading a long question hogs the chip while single-word writers wait in line for memory wires."
     },
     {
       "step": 5,
-      "question": "Why 5: What fundamental wall sits at the bottom?",
-      "answer": "The Waiting and Movement Wall: physical memory bandwidth and data movement—not raw arithmetic speed—cap live serving until bytes per token shrink."
+      "question": "Why 5: What hard limit sits at the bottom?",
+      "answer": "Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word."
     }
   ],
   "why_ladder": {

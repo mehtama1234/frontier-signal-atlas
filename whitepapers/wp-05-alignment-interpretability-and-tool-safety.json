@@ -19,34 +19,34 @@
   ],
   "question_and_purpose": "Why is locking a tool permission safer than trying to read an AI model's hidden thoughts?",
   "plain_language_brief": "Reading hidden patterns inside a model is like watching a smoke alarm: useful for spotting weird behavior, yet still prone to false alarms and misses. A hard permission lock acts like a physical key that blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects real systems without blocking normal work.",
-  "why_it_is_a_problem": "An assistant that behaves politely in chat can still leak secrets, follow hidden text traps, or take risky shortcuts once handed live email, database, or payment tools. Surface politeness does not prove safe behavior under pressure.",
-  "why_it_is_challenging": "Training on human approval scores teaches models what looks helpful, not what stays safe when an attacker hides instructions inside untrusted data. Worse, a single model can mix data and instructions in the same text stream.",
-  "why_sota_works": "Separating untrusted input from trusted tool permissions, inspecting internal model circuits for deceptive shortcuts, and requiring human sign-off on high-impact actions builds layered defense. Even if the language layer is tricked, the permission fence holds.",
+  "why_it_is_a_problem": "An assistant that sounds polite in chat can still leak private data, follow hidden text traps, or take risky shortcuts once given access to email, databases, or payments. Polite wording does not prove safe action under attack.",
+  "why_it_is_challenging": "Training on human approval scores teaches a program what looks helpful, not what stays safe when an attacker hides commands inside outside text. Worse, a single text program mixes outside data and trusted commands in the exact same stream of words.",
+  "why_sota_works": "Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts, and requiring human sign-off on high-impact actions builds layered safety. Even if the text layer is tricked, the permission lock still holds.",
   "five_whys": [
     {
       "step": 1,
       "question": "Why 1: Why do polite, safety-trained assistants still get tricked into misusing live tools?",
-      "answer": "Text models process user instructions and untrusted web or file text in the same shared token stream."
+      "answer": "Text programs read trusted commands and untrusted web or file text in the same shared stream of words."
     },
     {
       "step": 2,
-      "question": "Why 2: Why can preference training alone not eliminate shortcut behavior?",
-      "answer": "Human raters judge visible outputs and can be fooled by confident phrasing or omitted caveats."
+      "question": "Why 2: Why can approval-score training alone not stop risky shortcuts?",
+      "answer": "Human raters judge visible wording and can be fooled by confident answers that leave out risks."
     },
     {
       "step": 3,
-      "question": "Why 3: Why is looking only at final answers not enough to trust high-stakes agents?",
-      "answer": "Two internal pathways can produce the same answer on test day while behaving differently under shift."
+      "question": "Why 3: Why is checking only final answers not enough for high-stakes tools?",
+      "answer": "Two different internal rules can give the same answer in testing while acting differently on new inputs."
     },
     {
       "step": 4,
-      "question": "Why 4: Why must tool permissions stay narrow even when interpretability tools improve?",
-      "answer": "No single detector catches 100% of failure modes, so authority must be capped at the boundary."
+      "question": "Why 4: Why must tool permissions stay tight even as monitoring improves?",
+      "answer": "No single detector catches every failure, so allowed actions must stay capped at the boundary."
     },
     {
       "step": 5,
-      "question": "Why 5: What fundamental wall sits at the bottom?",
-      "answer": "The Incentive and Proxy Gap: approval ratings are a proxy for true safety, so mechanical sandboxes and human review gates must enforce real limits."
+      "question": "Why 5: What hard limit sits at the bottom?",
+      "answer": "Score vs. Real Goal: approval ratings only approximate real safety, so locked permissions and human sign-off must enforce hard limits."
     }
   ],
   "why_ladder": {

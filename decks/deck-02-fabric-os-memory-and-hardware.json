@@ -4,9 +4,9 @@
   "slug": "deck-02-fabric-os-memory-and-hardware",
   "north_star_id": "fabric-os",
   "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
-  "title": "FabricOS: Breaking the Memory Wall in Live AI Serving",
-  "subtitle": "Roofline Physics, Quantization, Paged KV Memory & Disaggregated Compute",
-  "audience": "ML Systems, Kernel & Infrastructure Architects",
+  "title": "FabricOS: Breaking the Memory-Wire Slowdown in Live AI",
+  "subtitle": "Why Moving Stored Numbers Costs More Time Than Math — and How Smaller Numbers & Batching Fix It",
+  "audience": "Systems, Hardware & Infrastructure Teams",
   "duration_min": 25,
   "slide_count": 10,
   "fundamental_limit": "waiting_or_movement",
@@ -17,12 +17,12 @@
       "number": 1,
       "layout": "title",
       "kicker": "Conference Track Talk · 25 Minutes · DECK-02",
-      "title": "FabricOS: Breaking the Memory Wall in Live AI Serving",
-      "subtitle": "Roofline Physics, Quantization, Paged KV Memory & Disaggregated Compute",
+      "title": "FabricOS: Breaking the Memory-Wire Slowdown in Live AI",
+      "subtitle": "Why Moving Stored Numbers Costs More Time Than Math — and How Smaller Numbers & Batching Fix It",
       "bullets": [
-        "Binding Fundamental Limit: Waiting Or Movement",
-        "Covers 2 SOTA themes & 16 evidence-pinned trends",
-        "Backed by Zero-GPU lab `lab02_memory_bandwidth_roofline` & 6 pinned papers",
+        "Hard Limit: Waiting Or Movement",
+        "Covers 2 frontier topics & 16 evidence-pinned trends",
+        "Backed by fast CPU verification lab `lab02_memory_bandwidth_roofline` & 6 pinned papers",
         "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
       ],
       "visual": {
@@ -30,7 +30,7 @@
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Introduce FabricOS: Breaking the Memory Wall in Live AI Serving for ML Systems, Kernel & Infrastructure Architects. State the plain question immediately."
+      "speaker_notes": "Introduce FabricOS: Breaking the Memory-Wire Slowdown in Live AI for Systems, Hardware & Infrastructure Teams. State the plain question immediately without assuming background."
     },
     {
       "number": 2,
@@ -39,8 +39,8 @@
       "title": "Why This Is a Real Problem Today",
       "subtitle": "Why do fast computer chips spend most of their time waiting when writing one word at a time?",
       "bullets": [
-        "Modern chips can finish billions of math steps in a blink, yet live text generation still feels slow and costly per user. Most of the chip's math units sit idle during single-user token generation.",
-        "Each new output word forces the chip to haul gigabytes of model weights and past conversation memory across narrow wires from off-chip RAM. Buying faster math circuits does not speed up a system that spends its time waiting for bytes to arrive.",
+        "Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip's math circuits sit idle while waiting for numbers to arrive.",
+        "Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.",
         "Everyday words: kitchen, shelf, trip, batch, wait"
       ],
       "visual": {
@@ -54,31 +54,31 @@
       "number": 3,
       "layout": "five_whys",
       "kicker": "First-Principles Root Cause",
-      "title": "Deep 5-Whys: Tracing the Failure to the Wall",
-      "subtitle": "Five causal steps with zero circular words.",
+      "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
+      "subtitle": "Five direct cause-and-effect steps with zero vague words.",
       "bullets": [
-        "Why 1: Why does generating one word at a time leave expensive chips mostly idle? -> The chip reads the entire model from slow memory just to compute a tiny vector for one word.",
-        "Why 2: Why is reading memory slower than doing the math on the chip? -> Moving electrical charges across chip pins and memory stacks takes far more time and energy than multiplying numbers already in local registers.",
-        "Why 3: Why do long conversations make this slowdown much worse? -> Every earlier word leaves behind a stored key-value record that must also be fetched on every new step.",
-        "Why 4: Why does mixing prompt reading and word generation on one machine cause latency spikes? -> Long prompt reads hog compute while word-by-word users wait in line for memory lanes."
+        "Why 1: Why does writing one word at a time leave fast chips mostly idle? -> The chip must haul the entire set of stored numbers from main memory just to pick one single word.",
+        "Why 2: Why is moving data from memory slower than doing math on the chip? -> Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor.",
+        "Why 3: Why do long conversations make this slowdown much worse? -> Every earlier word leaves behind saved notes in memory that must also be fetched on every new word.",
+        "Why 4: Why does mixing reading long questions and writing single words on one machine cause delays? -> Reading a long question hogs the chip while single-word writers wait in line for memory wires."
       ],
       "visual": {
         "kind": "five_whys",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Land on Why 5: The Waiting and Movement Wall: physical memory bandwidth and data movement—not raw arithmetic speed—cap live serving until bytes per token shrink."
+      "speaker_notes": "Land on Why 5: Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word."
     },
     {
       "number": 4,
       "layout": "iso25d",
       "kicker": "2.5D System Architecture",
-      "title": "Why the Modern SOTA Mechanism Works",
-      "subtitle": "Shrinking weights to fewer bits, paging conversation memory tightly, splitting prompt reading from word generation, and batching many users together cuts bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math units stay busy.",
+      "title": "Why the Modern Fix Works (Direct Cause)",
+      "subtitle": "Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy.",
       "bullets": [
         "What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.",
-        "Causal mechanism: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.",
-        "Physical picture: A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second."
+        "Direct cause: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.",
+        "Physical reality: A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -90,7 +90,7 @@
     {
       "number": 5,
       "layout": "three_lens",
-      "kicker": "3-Lens SOTA Triangulation",
+      "kicker": "Three-Angle Reality Check",
       "title": "Academia vs. Industrial Lab vs. Industry Reality",
       "subtitle": "Key signals across 16 pinned trends in this pillar.",
       "bullets": [
@@ -104,12 +104,12 @@
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Contrast what theorems prove with what labs ship and where production teams currently hit walls."
+      "speaker_notes": "Contrast what math proves with what labs ship and where real companies currently hit walls."
     },
     {
       "number": 6,
       "layout": "chart",
-      "kicker": "Deterministic Zero-GPU Proof",
+      "kicker": "Repeatable CPU Proof",
       "title": "Measured Verification: lab02_memory_bandwidth_roofline",
       "subtitle": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.",
       "bullets": [
@@ -128,38 +128,38 @@
     {
       "number": 7,
       "layout": "north_stars",
-      "kicker": "Platform North Star Blueprint",
+      "kicker": "Platform Architecture Blueprint",
       "title": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "subtitle": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
       "bullets": [
         "Studio routes: /fabric, /labs, /operations",
-        "signal-desk-ui modules: @mehtama1234/signal-desk-ui/charts (Pareto & Roofline plots), @mehtama1234/signal-desk-ui/boards (Chips, Crate, Seesaw, Payoff)",
-        "Anti-pattern avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM."
+        "UI modules: @mehtama1234/signal-desk-ui/charts (Pareto & Roofline plots), @mehtama1234/signal-desk-ui/boards (Chips, Crate, Seesaw, Payoff)",
+        "Failure mode avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Connect the research findings directly to the production platform architecture and Signal-Desk UI boards."
+      "speaker_notes": "Connect the research findings directly to the live platform architecture."
     },
     {
       "number": 8,
       "layout": "before_after",
-      "kicker": "Analogy & Honest Boundary",
-      "title": "Everyday Mental Model — And Where It Stops",
-      "subtitle": "Every analogy illuminates a mechanism and hides a limit.",
+      "kicker": "Exact Boundary · No Analogies",
+      "title": "Where This Rule Holds — and Where It Stops",
+      "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
       "bullets": [
-        "Familiar situation: Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.",
-        "What the analogy does NOT preserve: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.",
-        "Linked Collision Bets: 4 measured bets"
+        "Where this rule stops: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.",
+        "Condition that flips the answer: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.",
+        "Linked Stress Tests: 4 measured benchmarks"
       ],
       "visual": {
         "kind": "before_after",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Explicitly call out what the analogy does not preserve—this prevents audience over-generalization."
+      "speaker_notes": "State directly where the rule stops working—no analogies, just exact physical and logical boundaries."
     },
     {
       "number": 9,

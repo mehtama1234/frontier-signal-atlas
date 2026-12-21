@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DECK-02: FabricOS: Breaking the Memory Wall in Live AI Serving · Conference Deck</title>
+  <title>DECK-02: FabricOS: Breaking the Memory-Wire Slowdown in Live AI · Conference Deck</title>
   <style>
     :root { --espresso:#2c221e; --espresso-deep:#1f1714; --cream:#faf6f0; --paper:#fffdf9; --sand:#efe7dc; --ink:#261e1a; --muted:#66584f; --accent:#a64b2a; --teal:#1f5f5b; --border:#d5c7b4; }
     * { box-sizing:border-box; }
@@ -43,7 +43,7 @@
 </head>
 <body class="show-notes">
   <header class="deck-bar">
-    <div><a href="../decks.html">&larr; All Conference Decks</a> · <strong>DECK-02</strong> · FabricOS: Breaking the Memory Wall in Live AI Serving</div>
+    <div><a href="../decks.html">&larr; All Conference Decks</a> · <strong>DECK-02</strong> · FabricOS: Breaking the Memory-Wire Slowdown in Live AI</div>
     <div class="controls">
       <button id="prevBtn">&larr; Prev</button>
       <span id="posLabel" style="font-family:ui-monospace,monospace;font-size:0.8rem;">1 / 10</span>
@@ -54,24 +54,24 @@
     </div>
   </header>
   <div class="progress"><div class="progress-fill" id="progFill"></div></div>
-  <div class="grid-drawer" id="gridDrawer"><button class="grid-thumb" data-jump="0"><span>1.</span> FabricOS: Breaking the Memory Wall in Live AI Serving</button><button class="grid-thumb" data-jump="1"><span>2.</span> Why This Is a Real Problem Today</button><button class="grid-thumb" data-jump="2"><span>3.</span> Deep 5-Whys: Tracing the Failure to the Wall</button><button class="grid-thumb" data-jump="3"><span>4.</span> Why the Modern SOTA Mechanism Works</button><button class="grid-thumb" data-jump="4"><span>5.</span> Academia vs. Industrial Lab vs. Industry Reality</button><button class="grid-thumb" data-jump="5"><span>6.</span> Measured Verification: lab02_memory_bandwidth_roofline</button><button class="grid-thumb" data-jump="6"><span>7.</span> FabricOS — Roofline-Native Serving, KV Fabric &amp; Quorum State</button><button class="grid-thumb" data-jump="7"><span>8.</span> Everyday Mental Model — And Where It Stops</button><button class="grid-thumb" data-jump="8"><span>9.</span> What Would Prove This Wrong (And What We Do Not Claim)</button><button class="grid-thumb" data-jump="9"><span>10.</span> Next Steps &amp; Q&amp;A (WP-02)</button></div>
+  <div class="grid-drawer" id="gridDrawer"><button class="grid-thumb" data-jump="0"><span>1.</span> FabricOS: Breaking the Memory-Wire Slowdown in Live AI</button><button class="grid-thumb" data-jump="1"><span>2.</span> Why This Is a Real Problem Today</button><button class="grid-thumb" data-jump="2"><span>3.</span> Deep 5-Whys: Tracing the Failure to the Hard Limit</button><button class="grid-thumb" data-jump="3"><span>4.</span> Why the Modern Fix Works (Direct Cause)</button><button class="grid-thumb" data-jump="4"><span>5.</span> Academia vs. Industrial Lab vs. Industry Reality</button><button class="grid-thumb" data-jump="5"><span>6.</span> Measured Verification: lab02_memory_bandwidth_roofline</button><button class="grid-thumb" data-jump="6"><span>7.</span> FabricOS — Roofline-Native Serving, KV Fabric &amp; Quorum State</button><button class="grid-thumb" data-jump="7"><span>8.</span> Where This Rule Holds — and Where It Stops</button><button class="grid-thumb" data-jump="8"><span>9.</span> What Would Prove This Wrong (And What We Do Not Claim)</button><button class="grid-thumb" data-jump="9"><span>10.</span> Next Steps &amp; Q&amp;A (WP-02)</button></div>
   <main class="stage-wrap"><section class="slide active" data-idx="0">
   <div class="slide-meta">
     <span class="kicker">Conference Track Talk · 25 Minutes · DECK-02</span>
     <span class="counter">DECK-02 · Slide 1 / 10 · ~2.0 min</span>
   </div>
-  <h1 class="slide-title">FabricOS: Breaking the Memory Wall in Live AI Serving</h1>
-  <p class="slide-sub">Roofline Physics, Quantization, Paged KV Memory &amp; Disaggregated Compute</p>
+  <h1 class="slide-title">FabricOS: Breaking the Memory-Wire Slowdown in Live AI</h1>
+  <p class="slide-sub">Why Moving Stored Numbers Costs More Time Than Math — and How Smaller Numbers &amp; Batching Fix It</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Binding Fundamental Limit: Waiting Or Movement</li><li>Covers 2 SOTA themes &amp; 16 evidence-pinned trends</li><li>Backed by Zero-GPU lab `lab02_memory_bandwidth_roofline` &amp; 6 pinned papers</li><li>All claims remain draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
+    <div class="slide-text"><ul><li>Hard Limit: Waiting Or Movement</li><li>Covers 2 frontier topics &amp; 16 evidence-pinned trends</li><li>Backed by fast CPU verification lab `lab02_memory_bandwidth_roofline` &amp; 6 pinned papers</li><li>All claims remain draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-61753" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-10499" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-61753)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-10499)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
@@ -123,7 +123,7 @@
     <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> Introduce FabricOS: Breaking the Memory Wall in Live AI Serving for ML Systems, Kernel &amp; Infrastructure Architects. State the plain question immediately.</aside>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> Introduce FabricOS: Breaking the Memory-Wire Slowdown in Live AI for Systems, Hardware &amp; Infrastructure Teams. State the plain question immediately without assuming background.</aside>
 </section><section class="slide" data-idx="1">
   <div class="slide-meta">
     <span class="kicker">Plain-Language Puzzle</span>
@@ -132,15 +132,15 @@
   <h1 class="slide-title">Why This Is a Real Problem Today</h1>
   <p class="slide-sub">Why do fast computer chips spend most of their time waiting when writing one word at a time?</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Modern chips can finish billions of math steps in a blink, yet live text generation still feels slow and costly per user. Most of the chip&#x27;s math units sit idle during single-user token generation.</li><li>Each new output word forces the chip to haul gigabytes of model weights and past conversation memory across narrow wires from off-chip RAM. Buying faster math circuits does not speed up a system that spends its time waiting for bytes to arrive.</li><li>Everyday words: kitchen, shelf, trip, batch, wait</li></ul></div>
+    <div class="slide-text"><ul><li>Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip&#x27;s math circuits sit idle while waiting for numbers to arrive.</li><li>Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.</li><li>Everyday words: kitchen, shelf, trip, batch, wait</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-63382" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-98972" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-63382)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-98972)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
@@ -201,18 +201,18 @@
     <span class="kicker">First-Principles Root Cause</span>
     <span class="counter">DECK-02 · Slide 3 / 10 · ~3.0 min</span>
   </div>
-  <h1 class="slide-title">Deep 5-Whys: Tracing the Failure to the Wall</h1>
-  <p class="slide-sub">Five causal steps with zero circular words.</p>
+  <h1 class="slide-title">Deep 5-Whys: Tracing the Failure to the Hard Limit</h1>
+  <p class="slide-sub">Five direct cause-and-effect steps with zero vague words.</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Why 1: Why does generating one word at a time leave expensive chips mostly idle? -&gt; The chip reads the entire model from slow memory just to compute a tiny vector for one word.</li><li>Why 2: Why is reading memory slower than doing the math on the chip? -&gt; Moving electrical charges across chip pins and memory stacks takes far more time and energy than multiplying numbers already in local registers.</li><li>Why 3: Why do long conversations make this slowdown much worse? -&gt; Every earlier word leaves behind a stored key-value record that must also be fetched on every new step.</li><li>Why 4: Why does mixing prompt reading and word generation on one machine cause latency spikes? -&gt; Long prompt reads hog compute while word-by-word users wait in line for memory lanes.</li></ul></div>
+    <div class="slide-text"><ul><li>Why 1: Why does writing one word at a time leave fast chips mostly idle? -&gt; The chip must haul the entire set of stored numbers from main memory just to pick one single word.</li><li>Why 2: Why is moving data from memory slower than doing math on the chip? -&gt; Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor.</li><li>Why 3: Why do long conversations make this slowdown much worse? -&gt; Every earlier word leaves behind saved notes in memory that must also be fetched on every new word.</li><li>Why 4: Why does mixing reading long questions and writing single words on one machine cause delays? -&gt; Reading a long question hogs the chip while single-word writers wait in line for memory wires.</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-61753" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-10499" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-61753)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-10499)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
@@ -264,24 +264,24 @@
     <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Land on Why 5: The Waiting and Movement Wall: physical memory bandwidth and data movement—not raw arithmetic speed—cap live serving until bytes per token shrink.</aside>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Land on Why 5: Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word.</aside>
 </section><section class="slide" data-idx="3">
   <div class="slide-meta">
     <span class="kicker">2.5D System Architecture</span>
     <span class="counter">DECK-02 · Slide 4 / 10 · ~3.0 min</span>
   </div>
-  <h1 class="slide-title">Why the Modern SOTA Mechanism Works</h1>
-  <p class="slide-sub">Shrinking weights to fewer bits, paging conversation memory tightly, splitting prompt reading from word generation, and batching many users together cuts bytes moved per word. Once fewer bytes cross the wire per math step, the chip&#x27;s math units stay busy.</p>
+  <h1 class="slide-title">Why the Modern Fix Works (Direct Cause)</h1>
+  <p class="slide-sub">Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip&#x27;s math circuits stay busy.</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.</li><li>Causal mechanism: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.</li><li>Physical picture: A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.</li></ul></div>
+    <div class="slide-text"><ul><li>What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.</li><li>Direct cause: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.</li><li>Physical reality: A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-61753" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-10499" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-61753)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-10499)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
@@ -336,7 +336,7 @@
   <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Walk left-to-right across the 2.5D isometric architecture plate.</aside>
 </section><section class="slide" data-idx="4">
   <div class="slide-meta">
-    <span class="kicker">3-Lens SOTA Triangulation</span>
+    <span class="kicker">Three-Angle Reality Check</span>
     <span class="counter">DECK-02 · Slide 5 / 10 · ~3.0 min</span>
   </div>
   <h1 class="slide-title">Academia vs. Industrial Lab vs. Industry Reality</h1>
@@ -345,12 +345,12 @@
     <div class="slide-text"><ul><li>Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-</li><li>Paged KV-Cache, Attention Sinks &amp; Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless retrieval and strea</li><li>Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen: Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, caus</li><li>Kernel Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth, so handwritten or compiler-fused IO-aware </li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-61753" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-10499" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-61753)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-10499)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
@@ -402,10 +402,10 @@
     <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Contrast what theorems prove with what labs ship and where production teams currently hit walls.</aside>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Contrast what math proves with what labs ship and where real companies currently hit walls.</aside>
 </section><section class="slide" data-idx="5">
   <div class="slide-meta">
-    <span class="kicker">Deterministic Zero-GPU Proof</span>
+    <span class="kicker">Repeatable CPU Proof</span>
     <span class="counter">DECK-02 · Slide 6 / 10 · ~2.5 min</span>
   </div>
   <h1 class="slide-title">Measured Verification: lab02_memory_bandwidth_roofline</h1>
@@ -426,21 +426,21 @@
   <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.</aside>
 </section><section class="slide" data-idx="6">
   <div class="slide-meta">
-    <span class="kicker">Platform North Star Blueprint</span>
+    <span class="kicker">Platform Architecture Blueprint</span>
     <span class="counter">DECK-02 · Slide 7 / 10 · ~2.5 min</span>
   </div>
   <h1 class="slide-title">FabricOS — Roofline-Native Serving, KV Fabric &amp; Quorum State</h1>
   <p class="slide-sub">Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Studio routes: /fabric, /labs, /operations</li><li>signal-desk-ui modules: @mehtama1234/signal-desk-ui/charts (Pareto &amp; Roofline plots), @mehtama1234/signal-desk-ui/boards (Chips, Crate, Seesaw, Payoff)</li><li>Anti-pattern avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM.</li></ul></div>
+    <div class="slide-text"><ul><li>Studio routes: /fabric, /labs, /operations</li><li>UI modules: @mehtama1234/signal-desk-ui/charts (Pareto &amp; Roofline plots), @mehtama1234/signal-desk-ui/boards (Chips, Crate, Seesaw, Payoff)</li><li>Failure mode avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM.</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-61753" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-10499" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-61753)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-10499)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
@@ -492,16 +492,16 @@
     <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Connect the research findings directly to the production platform architecture and Signal-Desk UI boards.</aside>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Connect the research findings directly to the live platform architecture.</aside>
 </section><section class="slide" data-idx="7">
   <div class="slide-meta">
-    <span class="kicker">Analogy &amp; Honest Boundary</span>
+    <span class="kicker">Exact Boundary · No Analogies</span>
     <span class="counter">DECK-02 · Slide 8 / 10 · ~2.0 min</span>
   </div>
-  <h1 class="slide-title">Everyday Mental Model — And Where It Stops</h1>
-  <p class="slide-sub">Every analogy illuminates a mechanism and hides a limit.</p>
+  <h1 class="slide-title">Where This Rule Holds — and Where It Stops</h1>
+  <p class="slide-sub">Direct cause-and-effect scope without metaphors or shortcuts.</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Familiar situation: Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.</li><li>What the analogy does NOT preserve: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.</li><li>Linked Collision Bets: 4 measured bets</li></ul></div>
+    <div class="slide-text"><ul><li>Where this rule stops: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.</li><li>Condition that flips the answer: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.</li><li>Linked Stress Tests: 4 measured benchmarks</li></ul></div>
     <div class="slide-visual"><div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
   <div style="background:#261b18;border:1px solid rgba(248,113,113,0.38);border-radius:10px;padding:1rem;color:#f8fafc;">
     <div style="font-size:0.72rem;text-transform:uppercase;color:#fca5a5;font-weight:700;">BEFORE · SURFACE GUESSING</div>
@@ -517,7 +517,7 @@
     <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> Explicitly call out what the analogy does not preserve—this prevents audience over-generalization.</aside>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> State directly where the rule stops working—no analogies, just exact physical and logical boundaries.</aside>
 </section><section class="slide" data-idx="8">
   <div class="slide-meta">
     <span class="kicker">Disproof Test &amp; Kill Gates</span>
@@ -553,12 +553,12 @@
     <div class="slide-text"><ul><li>Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips</li><li>Inspect all 16 trend packets and 6 pinned papers</li><li>Run Zero-GPU lab `lab02_memory_bandwidth_roofline` locally in Python</li><li>Complete Human Meaning Review in the Workbench before publishing claims</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-63382" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-98972" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-63382)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-98972)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>

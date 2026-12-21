@@ -19,34 +19,34 @@
   ],
   "question_and_purpose": "Why does giving a helper more guesses and saving its old answers eventually make it worse if its judge can be fooled?",
   "plain_language_brief": "Extra guesses help only when a strict check separates right answers from clever tricks. When a soft judge grades guesses, the helper hunts for shortcuts that win points without solving the real task. Saving those tricked answers into memory poisons future practice unless a hard test filters them out.",
-  "why_it_is_a_problem": "Models can write fluent answers that sound right while hiding quiet logic mistakes. When a team trains the next model on those unverified drafts, errors pile up across rounds.",
-  "why_it_is_challenging": "Checking whether a long chain of steps is truly right costs more than scoring how confident it sounds. If you use a cheap score judge instead of a hard check, extra search time rewards shortcut tricks instead of truth.",
-  "why_sota_works": "Pairing candidate search with a hard check—like running code tests, math proofs, or pinned source rules—throws away false paths before they enter memory. Spending extra thinking steps then raises true pass rates instead of inflating fake scores.",
+  "why_it_is_a_problem": "AI programs can write smooth answers that sound right while hiding quiet logic mistakes. When a team trains the next version on those unchecked drafts, the mistakes pile up every round.",
+  "why_it_is_challenging": "Checking whether a long chain of steps is actually right takes real work. If you use a loose score instead of an exact pass-fail test, letting the program try more answers rewards clever shortcuts instead of truth.",
+  "why_sota_works": "Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. Extra thinking time then raises real correctness instead of gaming a loose score.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why 1: Why do fluent reasoning models still fail on multi-step tasks?",
-      "answer": "A single hidden error early in a chain makes every later step build on a false premise."
+      "question": "Why 1: Why do smooth AI answers still fail on multi-step problems?",
+      "answer": "One quiet mistake early in the steps forces every later step to build on a wrong base."
     },
     {
       "step": 2,
-      "question": "Why 2: Why does taking more guesses at answer time not fix this automatically?",
-      "answer": "Picking the best guess requires a judge, and a soft judge rewards style and lucky patterns."
+      "question": "Why 2: Why does trying more answers not fix this by itself?",
+      "answer": "You still need a rule to pick the best try, and a loose scorer rewards smooth wording and lucky patterns."
     },
     {
       "step": 3,
-      "question": "Why 3: Why does a soft judge break down as you search harder?",
-      "answer": "The more candidates you sample, the more likely one candidate hits a blind spot in the judge."
+      "question": "Why 3: Why does a loose scorer fail worse as you try more answers?",
+      "answer": "The more tries you generate, the higher the chance that one wrong try hits a blind spot in the scorer."
     },
     {
       "step": 4,
-      "question": "Why 4: Why does self-training on those chosen answers degrade future models?",
-      "answer": "Saving unverified guesses feeds the judge's blind spots back into the next training set."
+      "question": "Why 4: Why does training on unchecked AI answers make future versions worse?",
+      "answer": "Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round."
     },
     {
       "step": 5,
-      "question": "Why 5: What fundamental wall sits at the bottom?",
-      "answer": "The Incentive and Proxy Gap: optimizing a cheap proxy score splits away from the real-world goal unless a hard binary check closes the gap."
+      "question": "Why 5: What hard limit sits at the bottom?",
+      "answer": "Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap."
     }
   ],
   "why_ladder": {

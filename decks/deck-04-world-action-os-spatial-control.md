@@ -1,20 +1,20 @@
-# DECK-04: World-Action OS: 4D Spatial Memory & Contact-Safe Physical Control
+# DECK-04: World-Action OS: Steady 3D Maps & Contact-Safe Physical Control
 
-> **Why Video Pixels Are Not Physics—and How Render-and-Compare + Safety Fences Close the Gap**
-> **Audience:** Robotics, Autonomous Driving & Spatial AI Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Why Realistic Video Pixels Are Not Physics — and How Camera Checks & Hard Force Limits Stop Crashes**
+> **Audience:** Robotics, Autonomous Driving & Physical Control Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
-## Slide 1: World-Action OS: 4D Spatial Memory & Contact-Safe Physical Control
+## Slide 1: World-Action OS: Steady 3D Maps & Contact-Safe Physical Control
 *Conference Track Talk · 25 Minutes · DECK-04 · ~2.0 min · Layout: `title` · Visual: `iso25d_pillar:world-models-and-embodied-physical-control`*
 
-**Why Video Pixels Are Not Physics—and How Render-and-Compare + Safety Fences Close the Gap**
+**Why Realistic Video Pixels Are Not Physics — and How Camera Checks & Hard Force Limits Stop Crashes**
 
-- Binding Fundamental Limit: Feedback Or Delay
-- Covers 5 SOTA themes & 25 evidence-pinned trends
-- Backed by Zero-GPU lab `lab04_compliant_flow_mpc` & 3 pinned papers
+- Hard Limit: Feedback Or Delay
+- Covers 5 frontier topics & 25 evidence-pinned trends
+- Backed by fast CPU verification lab `lab04_compliant_flow_mpc` & 3 pinned papers
 - All claims remain draft_awaiting_meaning_review (claims_allowed = false)
 
-> **Speaker Notes:** Introduce World-Action OS: 4D Spatial Memory & Contact-Safe Physical Control for Robotics, Autonomous Driving & Spatial AI Teams. State the plain question immediately.
+> **Speaker Notes:** Introduce World-Action OS: Steady 3D Maps & Contact-Safe Physical Control for Robotics, Autonomous Driving & Physical Control Teams. State the plain question immediately without assuming background.
 
 ---
 ## Slide 2: Why This Is a Real Problem Today
@@ -22,40 +22,40 @@
 
 **Why do stiff robots jam and long imaginary plans crash when a tiny bump happens in the real world?**
 
-- Video models can paint scenes that look real for two seconds, yet objects vanish behind corners and robot arms smash into tables when they act in the real world. Pretty frames do not guarantee safe physical motion.
-- Real motion obeys strict contact, gravity, and torque limits that cannot be averaged away. Small prediction mistakes compound over time and push a moving body past a hard physical boundary before a slow planner can react.
+- Video programs can draw scenes that look real for two seconds, yet objects vanish behind corners and robot arms hit tables when they act in the real world. Realistic pictures do not guarantee safe physical motion.
+- Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react.
 - Everyday words: spring, bump, steps, drift, horizon
 
 > **Speaker Notes:** Ground the talk in everyday words before introducing a single technical term.
 
 ---
-## Slide 3: Deep 5-Whys: Tracing the Failure to the Wall
+## Slide 3: Deep 5-Whys: Tracing the Failure to the Hard Limit
 *First-Principles Root Cause · ~3.0 min · Layout: `five_whys` · Visual: `five_whys:world-models-and-embodied-physical-control`*
 
-**Five causal steps with zero circular words.**
+**Five direct cause-and-effect steps with zero vague words.**
 
-- Why 1: Why do impressive video generators fail when asked to steer a real robot or vehicle? -> Pixel prediction rewards smooth textures rather than exact contact forces and solid-object persistence.
-- Why 2: Why do tiny position errors ruin multi-second plans? -> When a robot's next move depends on its last imagined state, a millimeter error snowballs step by step.
-- Why 3: Why can you not just average two safe paths around an obstacle? -> The average of going left and going right goes straight into the wall.
-- Why 4: Why do slow cloud planners miss sudden slips or collisions? -> By the time a delayed correction arrives, real momentum has already carried the arm past recovery.
+- Why 1: Why do realistic video programs fail when asked to steer a real robot or car? -> Predicting pixel colors rewards smooth surfaces rather than exact solid contact and object permanence.
+- Why 2: Why do tiny position mistakes ruin plans that look several seconds ahead? -> When the next move depends on the previous predicted position, a tiny error grows larger at every step.
+- Why 3: Why can a robot not simply average two safe paths around an obstacle? -> The average of going left and going right goes straight into the obstacle.
+- Why 4: Why do slow remote planners miss sudden slips or bumps? -> By the time a late correction arrives, real motion has already carried the arm past recovery.
 
-> **Speaker Notes:** Land on Why 5: The Hard Boundary Constraint (paired with Feedback Delay): solid geometry, contact force, and safety fences cannot be softened by averaging.
+> **Speaker Notes:** Land on Why 5: Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and timing delays cannot be softened by averaging.
 
 ---
-## Slide 4: Why the Modern SOTA Mechanism Works
+## Slide 4: Why the Modern Fix Works (Direct Cause)
 *2.5D System Architecture · ~3.0 min · Layout: `iso25d` · Visual: `iso25d_pillar:world-models-and-embodied-physical-control`*
 
-**Keeping persistent 3D memory, checking rendered predictions against real camera frames, and wrapping learned motion plans inside hard safety fences prevents drift from becoming a crash. The model imagines futures while physical bounds veto unsafe commands.**
+**Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move.**
 
 - What changed: Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons.
-- Causal mechanism: Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.
-- Physical picture: Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash, whereas looking two car-lengths ahead with relaxed hands keeps you in the lane.
+- Direct cause: Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.
+- Physical reality: Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash, whereas looking two car-lengths ahead with relaxed hands keeps you in the lane.
 
 > **Speaker Notes:** Walk left-to-right across the 2.5D isometric architecture plate.
 
 ---
 ## Slide 5: Academia vs. Industrial Lab vs. Industry Reality
-*3-Lens SOTA Triangulation · ~3.0 min · Layout: `three_lens` · Visual: `three_lens:world-models-and-embodied-physical-control`*
+*Three-Angle Reality Check · ~3.0 min · Layout: `three_lens` · Visual: `three_lens:world-models-and-embodied-physical-control`*
 
 **Key signals across 25 pinned trends in this pillar.**
 
@@ -64,11 +64,11 @@
 - Compounding Error & Distribution Shift in Imitation Learning: Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate c
 - Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Latent prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation ris
 
-> **Speaker Notes:** Contrast what theorems prove with what labs ship and where production teams currently hit walls.
+> **Speaker Notes:** Contrast what math proves with what labs ship and where real companies currently hit walls.
 
 ---
 ## Slide 6: Measured Verification: lab04_compliant_flow_mpc
-*Deterministic Zero-GPU Proof · ~2.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
+*Repeatable CPU Proof · ~2.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
 
 **Compliant impedance eliminates millimeter-jitter contact jams while uncertainty-gated short horizons prevent compounding world-model drift crashes.**
 
@@ -81,27 +81,27 @@
 
 ---
 ## Slide 7: World-Action OS — Compliant Embodied Control & 3D World Simulators
-*Platform North Star Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:world-models-and-embodied-physical-control`*
+*Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:world-models-and-embodied-physical-control`*
 
 **Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.**
 
 - Studio routes: /labs, /atlas
-- signal-desk-ui modules: @mehtama1234/signal-desk-ui/vision (ControlGraphStage, ReflexTelemetryHUD, SensorSpectrumViewer, SplatViewport), @mehtama1234/signal-desk-ui/three (3D point-anchor & splat viewports)
-- Anti-pattern avoided: Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation.
+- UI modules: @mehtama1234/signal-desk-ui/vision (ControlGraphStage, ReflexTelemetryHUD, SensorSpectrumViewer, SplatViewport), @mehtama1234/signal-desk-ui/three (3D point-anchor & splat viewports)
+- Failure mode avoided: Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation.
 
-> **Speaker Notes:** Connect the research findings directly to the production platform architecture and Signal-Desk UI boards.
+> **Speaker Notes:** Connect the research findings directly to the live platform architecture.
 
 ---
-## Slide 8: Everyday Mental Model — And Where It Stops
-*Analogy & Honest Boundary · ~2.0 min · Layout: `before_after` · Visual: `before_after:world-models-and-embodied-physical-control`*
+## Slide 8: Where This Rule Holds — and Where It Stops
+*Exact Boundary · No Analogies · ~2.0 min · Layout: `before_after` · Visual: `before_after:world-models-and-embodied-physical-control`*
 
-**Every analogy illuminates a mechanism and hides a limit.**
+**Direct cause-and-effect scope without metaphors or shortcuts.**
 
-- Familiar situation: Inserting a house key into a lock by feeling gentle resistance with your wrist instead of ramming it straight with a locked arm.
-- What the analogy does NOT preserve: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.
-- Linked Collision Bets: 4 measured bets
+- Where this rule stops: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.
+- Condition that flips the answer: Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.
+- Linked Stress Tests: 4 measured benchmarks
 
-> **Speaker Notes:** Explicitly call out what the analogy does not preserve—this prevents audience over-generalization.
+> **Speaker Notes:** State directly where the rule stops working—no analogies, just exact physical and logical boundaries.
 
 ---
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)

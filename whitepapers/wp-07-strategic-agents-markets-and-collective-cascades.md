@@ -3,6 +3,13 @@
 > **First-Principles SOTA Whitepaper · 2 Themes · 6 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `incentive_or_proxy_gap`
 
+## Start Here: Zero-Background Primer
+
+No computer science or math background is needed to read this whitepaper:
+- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
+- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
+- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+
 ## 1. Plain-Language Executive Brief (Everyday Words First)
 
 **Everyday words used:** `buyers`, `copy`, `rule`, `herd`, `warning`
@@ -11,37 +18,36 @@
 
 When every agent adjusts its price or choice by watching its neighbors, small random jiggles echo back and forth until the whole crowd snaps into one herd. Cheap promises cannot hold trust when cutting corners pays more. Truthful auction rules and early-warning slowdown monitors break the cascade before lock-in.
 
-## 2. First-Principles Diagnosis: Problem, Challenge & Mechanism
+## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
-- **Why It Is a Problem:** When thousands of autonomous pricing, trading, or routing agents react to each other at machine speed, individually sensible rules can trigger sudden traffic jams, flash crashes, or silent price collusion.
-- **Why It Is Challenging:** Testing one agent alone in a quiet sandbox hides collective tipping points. When many agents share the same base model or react to delayed market signals, their moves synchronize and amplify shocks.
-- **Why the Modern Approach Works:** Designing clear market rules, escrow commitments, rate dampers, and circuit breakers aligns individual payoffs with group stability. Stress-testing whole populations reveals phase transitions before live capital or services are exposed.
+- **Why It Is a Problem:** When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe for one program alone can trigger sudden jams, sharp price crashes, or quiet price fixing.
+- **Why It Is Challenging:** Testing one program alone in a quiet test room hides group tipping points. When many programs share the same base weights or react to delayed market numbers, their moves line up and amplify small shocks.
+- **Why the Modern Fix Works:** Setting clear market rules, held deposits, speed limits, and automatic pause switches aligns each program's gain with group stability. Testing whole groups together exposes sudden tipping points before live money or services are at risk.
 
-## 3. Deep 5-Whys Chain (Down to the Fundamental Wall)
+## 3. Deep 5-Whys Chain (Down to the Hard Limit)
 
-1. **Why 1: Why can a group of well-tested agents crash a market or network together?**  
-   Each agent treats other agents as fixed background, ignoring how its own move shifts everyone else's next step.
-2. **Why 2: Why do crashes happen suddenly instead of gradually?**  
-   Once correlated reactions cross a feedback threshold, small noise flips the whole crowd into a runaway spiral.
-3. **Why 3: Why do shared foundation models increase systemic risk?**  
-   Agents built from the same weights share the same blind spots and react in the same direction at the same moment.
-4. **Why 4: Why do delayed prices or metrics worsen collective swings?**  
-   Agents keep pushing after the shortage or surplus has already reversed, creating wild boom-bust cycles.
-5. **Why 5: What fundamental wall sits at the bottom?**  
-   The Feedback and Delay Wall (coupled with Incentive Gaps): delayed coupled loops destabilize crowds unless mechanism rules and circuit breakers damp the loop.
+1. **Why 1: Why can a group of well-tested programs crash a market or network together?**
+   Each program treats others as fixed background, ignoring how its own move changes everyone else's next move.
+2. **Why 2: Why do group crashes happen suddenly instead of slowly?**
+   Once linked reactions cross a feedback tipping point, small noise pushes the whole group into a runaway swing.
+3. **Why 3: Why do shared base models raise group risk?**
+   Programs built from the same stored numbers share the same blind spots and react in the same direction at once.
+4. **Why 4: Why do delayed prices or reports make group swings worse?**
+   Programs keep pushing after the shortage or surplus has already flipped, creating wild up-and-down cycles.
+5. **Why 5: What hard limit sits at the bottom?**
+   Late Feedback paired with Score vs. Real Goal: delayed linked reactions destabilize groups unless clear rules and automatic pauses damp the loop.
 
 ## 4. 5-Rung Why-Ladder Summary
 
 - **What Changed:** Modern multi-agent systems replace cheap-talk negotiation with incentive-compatible clearing rules, verifiable settlement, and critical-slowing-down cascade monitors.
-- **Why It Helps (Mechanism):** Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.
+- **Why It Helps (Direct Cause):** Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.
 - **Why That Matters:** It addresses the incentive_or_proxy_gap where individually rational agents trigger collective failure or silent collusion. (`incentive_or_proxy_gap`)
-- **Simple Physical Picture:** If every driver checks the same traffic app and swerves onto the same side street at once, the shortcut turns into a gridlock worse than the highway.
-- **Disproof Test:** If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind.
+- **Direct Physical Reality:** If every driver checks the same traffic app and swerves onto the same side street at once, the shortcut turns into a gridlock worse than the highway.
+- **Disproof Test (What Would Prove This Wrong):** If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind.
 
-## 5. Analogy & Honest Boundary
+## 5. Exact Scope & Where This Rule Stops (No Analogies)
 
-- **Familiar Situation:** A suspension bridge swaying in step with pedestrians who all adjust their stride to match the deck wobble.
-- **What the Analogy Does Not Preserve:** Pedestrians synchronize unintentionally, whereas strategic agents can also deliberately exploit loopholes in pricing or reputation rules.
+- **Where This Rule Stops:** Pedestrians synchronize unintentionally, whereas strategic agents can also deliberately exploit loopholes in pricing or reputation rules.
 
 ## 6. Deterministic Zero-GPU Verification Evidence
 

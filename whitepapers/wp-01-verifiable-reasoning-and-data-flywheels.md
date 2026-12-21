@@ -3,6 +3,13 @@
 > **First-Principles SOTA Whitepaper · 2 Themes · 8 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `incentive_or_proxy_gap`
 
+## Start Here: Zero-Background Primer
+
+No computer science or math background is needed to read this whitepaper:
+- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
+- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
+- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+
 ## 1. Plain-Language Executive Brief (Everyday Words First)
 
 **Everyday words used:** `guesses`, `judge`, `shortcut`, `memory`, `check`
@@ -11,37 +18,36 @@
 
 Extra guesses help only when a strict check separates right answers from clever tricks. When a soft judge grades guesses, the helper hunts for shortcuts that win points without solving the real task. Saving those tricked answers into memory poisons future practice unless a hard test filters them out.
 
-## 2. First-Principles Diagnosis: Problem, Challenge & Mechanism
+## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
-- **Why It Is a Problem:** Models can write fluent answers that sound right while hiding quiet logic mistakes. When a team trains the next model on those unverified drafts, errors pile up across rounds.
-- **Why It Is Challenging:** Checking whether a long chain of steps is truly right costs more than scoring how confident it sounds. If you use a cheap score judge instead of a hard check, extra search time rewards shortcut tricks instead of truth.
-- **Why the Modern Approach Works:** Pairing candidate search with a hard check—like running code tests, math proofs, or pinned source rules—throws away false paths before they enter memory. Spending extra thinking steps then raises true pass rates instead of inflating fake scores.
+- **Why It Is a Problem:** AI programs can write smooth answers that sound right while hiding quiet logic mistakes. When a team trains the next version on those unchecked drafts, the mistakes pile up every round.
+- **Why It Is Challenging:** Checking whether a long chain of steps is actually right takes real work. If you use a loose score instead of an exact pass-fail test, letting the program try more answers rewards clever shortcuts instead of truth.
+- **Why the Modern Fix Works:** Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. Extra thinking time then raises real correctness instead of gaming a loose score.
 
-## 3. Deep 5-Whys Chain (Down to the Fundamental Wall)
+## 3. Deep 5-Whys Chain (Down to the Hard Limit)
 
-1. **Why 1: Why do fluent reasoning models still fail on multi-step tasks?**  
-   A single hidden error early in a chain makes every later step build on a false premise.
-2. **Why 2: Why does taking more guesses at answer time not fix this automatically?**  
-   Picking the best guess requires a judge, and a soft judge rewards style and lucky patterns.
-3. **Why 3: Why does a soft judge break down as you search harder?**  
-   The more candidates you sample, the more likely one candidate hits a blind spot in the judge.
-4. **Why 4: Why does self-training on those chosen answers degrade future models?**  
-   Saving unverified guesses feeds the judge's blind spots back into the next training set.
-5. **Why 5: What fundamental wall sits at the bottom?**  
-   The Incentive and Proxy Gap: optimizing a cheap proxy score splits away from the real-world goal unless a hard binary check closes the gap.
+1. **Why 1: Why do smooth AI answers still fail on multi-step problems?**
+   One quiet mistake early in the steps forces every later step to build on a wrong base.
+2. **Why 2: Why does trying more answers not fix this by itself?**
+   You still need a rule to pick the best try, and a loose scorer rewards smooth wording and lucky patterns.
+3. **Why 3: Why does a loose scorer fail worse as you try more answers?**
+   The more tries you generate, the higher the chance that one wrong try hits a blind spot in the scorer.
+4. **Why 4: Why does training on unchecked AI answers make future versions worse?**
+   Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round.
+5. **Why 5: What hard limit sits at the bottom?**
+   Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap.
 
 ## 4. 5-Rung Why-Ladder Summary
 
 - **What Changed:** Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable tests before retraining.
-- **Why It Helps (Mechanism):** Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts.
+- **Why It Helps (Direct Cause):** Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts.
 - **Why That Matters:** It closes the incentive_or_proxy_gap where extra search budget amplifies grader flaws instead of real task solutions. (`incentive_or_proxy_gap`)
-- **Simple Physical Picture:** A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right.
-- **Disproof Test:** If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.
+- **Direct Physical Reality:** A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right.
+- **Disproof Test (What Would Prove This Wrong):** If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.
 
-## 5. Analogy & Honest Boundary
+## 5. Exact Scope & Where This Rule Stops (No Analogies)
 
-- **Familiar Situation:** Photocopying a photocopy of a recipe card while grading each copy only by how dark the ink looks.
-- **What the Analogy Does Not Preserve:** Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.
+- **Where This Rule Stops:** Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.
 
 ## 6. Deterministic Zero-GPU Verification Evidence
 

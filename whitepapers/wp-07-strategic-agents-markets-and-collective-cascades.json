@@ -19,34 +19,34 @@
   ],
   "question_and_purpose": "Why can smart agents copying each other suddenly lock a whole market into a bad outcome?",
   "plain_language_brief": "When every agent adjusts its price or choice by watching its neighbors, small random jiggles echo back and forth until the whole crowd snaps into one herd. Cheap promises cannot hold trust when cutting corners pays more. Truthful auction rules and early-warning slowdown monitors break the cascade before lock-in.",
-  "why_it_is_a_problem": "When thousands of autonomous pricing, trading, or routing agents react to each other at machine speed, individually sensible rules can trigger sudden traffic jams, flash crashes, or silent price collusion.",
-  "why_it_is_challenging": "Testing one agent alone in a quiet sandbox hides collective tipping points. When many agents share the same base model or react to delayed market signals, their moves synchronize and amplify shocks.",
-  "why_sota_works": "Designing clear market rules, escrow commitments, rate dampers, and circuit breakers aligns individual payoffs with group stability. Stress-testing whole populations reveals phase transitions before live capital or services are exposed.",
+  "why_it_is_a_problem": "When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe for one program alone can trigger sudden jams, sharp price crashes, or quiet price fixing.",
+  "why_it_is_challenging": "Testing one program alone in a quiet test room hides group tipping points. When many programs share the same base weights or react to delayed market numbers, their moves line up and amplify small shocks.",
+  "why_sota_works": "Setting clear market rules, held deposits, speed limits, and automatic pause switches aligns each program's gain with group stability. Testing whole groups together exposes sudden tipping points before live money or services are at risk.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why 1: Why can a group of well-tested agents crash a market or network together?",
-      "answer": "Each agent treats other agents as fixed background, ignoring how its own move shifts everyone else's next step."
+      "question": "Why 1: Why can a group of well-tested programs crash a market or network together?",
+      "answer": "Each program treats others as fixed background, ignoring how its own move changes everyone else's next move."
     },
     {
       "step": 2,
-      "question": "Why 2: Why do crashes happen suddenly instead of gradually?",
-      "answer": "Once correlated reactions cross a feedback threshold, small noise flips the whole crowd into a runaway spiral."
+      "question": "Why 2: Why do group crashes happen suddenly instead of slowly?",
+      "answer": "Once linked reactions cross a feedback tipping point, small noise pushes the whole group into a runaway swing."
     },
     {
       "step": 3,
-      "question": "Why 3: Why do shared foundation models increase systemic risk?",
-      "answer": "Agents built from the same weights share the same blind spots and react in the same direction at the same moment."
+      "question": "Why 3: Why do shared base models raise group risk?",
+      "answer": "Programs built from the same stored numbers share the same blind spots and react in the same direction at once."
     },
     {
       "step": 4,
-      "question": "Why 4: Why do delayed prices or metrics worsen collective swings?",
-      "answer": "Agents keep pushing after the shortage or surplus has already reversed, creating wild boom-bust cycles."
+      "question": "Why 4: Why do delayed prices or reports make group swings worse?",
+      "answer": "Programs keep pushing after the shortage or surplus has already flipped, creating wild up-and-down cycles."
     },
     {
       "step": 5,
-      "question": "Why 5: What fundamental wall sits at the bottom?",
-      "answer": "The Feedback and Delay Wall (coupled with Incentive Gaps): delayed coupled loops destabilize crowds unless mechanism rules and circuit breakers damp the loop."
+      "question": "Why 5: What hard limit sits at the bottom?",
+      "answer": "Late Feedback paired with Score vs. Real Goal: delayed linked reactions destabilize groups unless clear rules and automatic pauses damp the loop."
     }
   ],
   "why_ladder": {

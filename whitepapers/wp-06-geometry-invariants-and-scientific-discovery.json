@@ -19,34 +19,34 @@
   ],
   "question_and_purpose": "Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?",
   "plain_language_brief": "A physical law does not change just because you turn a camera sideways or relabel coordinates. Models that ignore that shape must waste huge amounts of data relearning the same rule from every angle. Recording failed lab runs alongside symmetries focuses sparse experiments on real physical hits.",
-  "why_it_is_a_problem": "Standard neural networks treat rotated molecules, shifted weather grids, or new chemical regimes as brand-new puzzles and violate basic conservation laws when extrapolating. Lab experiments are too expensive to collect millions of examples for every angle and temperature.",
-  "why_it_is_challenging": "Outside the narrow pocket of molecules or PDE states seen during training, unconstrained networks drift into physically impossible predictions—creating energy out of nowhere or breaking symmetry.",
-  "why_sota_works": "Building known symmetries, conservation rules, and manifold geometry directly into the model's layers shrinks the search space to physically valid answers. Pairing proposals with automated wet-lab or simulator disproof tests keeps discovery grounded in reality.",
+  "why_it_is_a_problem": "Standard AI programs treat a rotated molecule, a shifted weather map, or a new temperature as a brand-new puzzle and break basic laws of physics when predicting outside past data. Real lab experiments cost too much to measure millions of cases for every angle and temperature.",
+  "why_it_is_challenging": "Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions—creating energy from nothing or changing answers when an object simply rotates.",
+  "why_sota_works": "Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why 1: Why do black-box predictors fail on new molecules or unseen physical regimes?",
-      "answer": "They memorize surface coordinates instead of the underlying physical rules that stay true under rotation or shift."
+      "question": "Why 1: Why do standard predictors fail on new molecules or unseen physical conditions?",
+      "answer": "They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts."
     },
     {
       "step": 2,
-      "question": "Why 2: Why can we not simply collect enough lab data to cover every possible case?",
-      "answer": "Physical and biological search spaces grow exponentially while real experiments take time and money."
+      "question": "Why 2: Why can teams not simply run enough lab tests to cover every possible case?",
+      "answer": "Possible combinations of atoms and conditions grow explosively while real lab tests take time and money."
     },
     {
       "step": 3,
-      "question": "Why 3: Why do unconstrained physics surrogates blow up over long rollouts?",
-      "answer": "Small violations of energy or mass conservation accumulate every time step until the simulation explodes."
+      "question": "Why 3: Why do unconstrained physics predictors blow up over long simulations?",
+      "answer": "Tiny violations of energy or mass conservation add up every step until the numbers explode."
     },
     {
       "step": 4,
-      "question": "Why 4: Why does encoding symmetry directly into the model save orders of magnitude in data?",
-      "answer": "One real measurement automatically teaches the model every rotated or shifted version of the same object."
+      "question": "Why 4: Why does building symmetry directly into the program save huge amounts of lab data?",
+      "answer": "One real measurement automatically teaches the program every rotated or shifted version of the same object."
     },
     {
       "step": 5,
-      "question": "Why 5: What fundamental wall sits at the bottom?",
-      "answer": "The Sample Support Wall: sparse real-world measurements cannot cover vast scientific spaces unless built-in symmetries and disproof labs constrain the search."
+      "question": "Why 5: What hard limit sits at the bottom?",
+      "answer": "Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search."
     }
   ],
   "why_ladder": {

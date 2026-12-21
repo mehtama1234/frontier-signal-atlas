@@ -3,6 +3,13 @@
 > **First-Principles SOTA Whitepaper · 5 Themes · 25 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `feedback_or_delay`
 
+## Start Here: Zero-Background Primer
+
+No computer science or math background is needed to read this whitepaper:
+- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
+- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
+- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+
 ## 1. Plain-Language Executive Brief (Everyday Words First)
 
 **Everyday words used:** `spring`, `bump`, `steps`, `drift`, `horizon`
@@ -11,37 +18,36 @@
 
 A stiff arm turns a tiny position mismatch into a huge crash force, while a soft spring absorbs the bump. In the same way, planning too many steps ahead with a slightly imperfect mental model lets tiny errors pile up into huge drift. Pairing soft contact with a short, fast horizon keeps control steady.
 
-## 2. First-Principles Diagnosis: Problem, Challenge & Mechanism
+## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
-- **Why It Is a Problem:** Video models can paint scenes that look real for two seconds, yet objects vanish behind corners and robot arms smash into tables when they act in the real world. Pretty frames do not guarantee safe physical motion.
-- **Why It Is Challenging:** Real motion obeys strict contact, gravity, and torque limits that cannot be averaged away. Small prediction mistakes compound over time and push a moving body past a hard physical boundary before a slow planner can react.
-- **Why the Modern Approach Works:** Keeping persistent 3D memory, checking rendered predictions against real camera frames, and wrapping learned motion plans inside hard safety fences prevents drift from becoming a crash. The model imagines futures while physical bounds veto unsafe commands.
+- **Why It Is a Problem:** Video programs can draw scenes that look real for two seconds, yet objects vanish behind corners and robot arms hit tables when they act in the real world. Realistic pictures do not guarantee safe physical motion.
+- **Why It Is Challenging:** Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react.
+- **Why the Modern Fix Works:** Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move.
 
-## 3. Deep 5-Whys Chain (Down to the Fundamental Wall)
+## 3. Deep 5-Whys Chain (Down to the Hard Limit)
 
-1. **Why 1: Why do impressive video generators fail when asked to steer a real robot or vehicle?**  
-   Pixel prediction rewards smooth textures rather than exact contact forces and solid-object persistence.
-2. **Why 2: Why do tiny position errors ruin multi-second plans?**  
-   When a robot's next move depends on its last imagined state, a millimeter error snowballs step by step.
-3. **Why 3: Why can you not just average two safe paths around an obstacle?**  
-   The average of going left and going right goes straight into the wall.
-4. **Why 4: Why do slow cloud planners miss sudden slips or collisions?**  
-   By the time a delayed correction arrives, real momentum has already carried the arm past recovery.
-5. **Why 5: What fundamental wall sits at the bottom?**  
-   The Hard Boundary Constraint (paired with Feedback Delay): solid geometry, contact force, and safety fences cannot be softened by averaging.
+1. **Why 1: Why do realistic video programs fail when asked to steer a real robot or car?**
+   Predicting pixel colors rewards smooth surfaces rather than exact solid contact and object permanence.
+2. **Why 2: Why do tiny position mistakes ruin plans that look several seconds ahead?**
+   When the next move depends on the previous predicted position, a tiny error grows larger at every step.
+3. **Why 3: Why can a robot not simply average two safe paths around an obstacle?**
+   The average of going left and going right goes straight into the obstacle.
+4. **Why 4: Why do slow remote planners miss sudden slips or bumps?**
+   By the time a late correction arrives, real motion has already carried the arm past recovery.
+5. **Why 5: What hard limit sits at the bottom?**
+   Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and timing delays cannot be softened by averaging.
 
 ## 4. 5-Rung Why-Ladder Summary
 
 - **What Changed:** Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons.
-- **Why It Helps (Mechanism):** Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.
+- **Why It Helps (Direct Cause):** Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.
 - **Why That Matters:** It respects the feedback_or_delay limit where latency, stiffness, and compounding rollout error destabilize closed-loop physical action. (`feedback_or_delay`)
-- **Simple Physical Picture:** Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash, whereas looking two car-lengths ahead with relaxed hands keeps you in the lane.
-- **Disproof Test:** If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.
+- **Direct Physical Reality:** Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash, whereas looking two car-lengths ahead with relaxed hands keeps you in the lane.
+- **Disproof Test (What Would Prove This Wrong):** If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.
 
-## 5. Analogy & Honest Boundary
+## 5. Exact Scope & Where This Rule Stops (No Analogies)
 
-- **Familiar Situation:** Inserting a house key into a lock by feeling gentle resistance with your wrist instead of ramming it straight with a locked arm.
-- **What the Analogy Does Not Preserve:** Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.
+- **Where This Rule Stops:** Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.
 
 ## 6. Deterministic Zero-GPU Verification Evidence
 

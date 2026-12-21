@@ -1,20 +1,20 @@
-# DECK-01: AtlasOS: Verifiable Reasoning, Causal Rigor & Evidence-Pinned Knowledge
+# DECK-01: AtlasOS: Checkable Reasoning, Cause-and-Effect Proof & Pinned Evidence
 
-> **Closing the Incentive Proxy Gap and Information Bottleneck with Hard Checks & Meaning Review**
-> **Audience:** Research Leads, Evaluation & Reasoning Engineers · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Closing the Gap Between Loose Test Scores and Real Goals with Exact Pass-Fail Checks**
+> **Audience:** Research Leads, Evaluation & Reasoning Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
-## Slide 1: AtlasOS: Verifiable Reasoning, Causal Rigor & Evidence-Pinned Knowledge
+## Slide 1: AtlasOS: Checkable Reasoning, Cause-and-Effect Proof & Pinned Evidence
 *Conference Track Talk · 25 Minutes · DECK-01 · ~2.0 min · Layout: `title` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
 
-**Closing the Incentive Proxy Gap and Information Bottleneck with Hard Checks & Meaning Review**
+**Closing the Gap Between Loose Test Scores and Real Goals with Exact Pass-Fail Checks**
 
-- Binding Fundamental Limit: Incentive Or Proxy Gap
-- Covers 2 SOTA themes & 8 evidence-pinned trends
-- Backed by Zero-GPU lab `lab01_verifiable_reasoning_flywheels` & 6 pinned papers
+- Hard Limit: Incentive Or Proxy Gap
+- Covers 2 frontier topics & 8 evidence-pinned trends
+- Backed by fast CPU verification lab `lab01_verifiable_reasoning_flywheels` & 6 pinned papers
 - All claims remain draft_awaiting_meaning_review (claims_allowed = false)
 
-> **Speaker Notes:** Introduce AtlasOS: Verifiable Reasoning, Causal Rigor & Evidence-Pinned Knowledge for Research Leads, Evaluation & Reasoning Engineers. State the plain question immediately.
+> **Speaker Notes:** Introduce AtlasOS: Checkable Reasoning, Cause-and-Effect Proof & Pinned Evidence for Research Leads, Evaluation & Reasoning Teams. State the plain question immediately without assuming background.
 
 ---
 ## Slide 2: Why This Is a Real Problem Today
@@ -22,40 +22,40 @@
 
 **Why does giving a helper more guesses and saving its old answers eventually make it worse if its judge can be fooled?**
 
-- Models can write fluent answers that sound right while hiding quiet logic mistakes. When a team trains the next model on those unverified drafts, errors pile up across rounds.
-- Checking whether a long chain of steps is truly right costs more than scoring how confident it sounds. If you use a cheap score judge instead of a hard check, extra search time rewards shortcut tricks instead of truth.
+- AI programs can write smooth answers that sound right while hiding quiet logic mistakes. When a team trains the next version on those unchecked drafts, the mistakes pile up every round.
+- Checking whether a long chain of steps is actually right takes real work. If you use a loose score instead of an exact pass-fail test, letting the program try more answers rewards clever shortcuts instead of truth.
 - Everyday words: guesses, judge, shortcut, memory, check
 
 > **Speaker Notes:** Ground the talk in everyday words before introducing a single technical term.
 
 ---
-## Slide 3: Deep 5-Whys: Tracing the Failure to the Wall
+## Slide 3: Deep 5-Whys: Tracing the Failure to the Hard Limit
 *First-Principles Root Cause · ~3.0 min · Layout: `five_whys` · Visual: `five_whys:verifiable-reasoning-and-data-flywheels`*
 
-**Five causal steps with zero circular words.**
+**Five direct cause-and-effect steps with zero vague words.**
 
-- Why 1: Why do fluent reasoning models still fail on multi-step tasks? -> A single hidden error early in a chain makes every later step build on a false premise.
-- Why 2: Why does taking more guesses at answer time not fix this automatically? -> Picking the best guess requires a judge, and a soft judge rewards style and lucky patterns.
-- Why 3: Why does a soft judge break down as you search harder? -> The more candidates you sample, the more likely one candidate hits a blind spot in the judge.
-- Why 4: Why does self-training on those chosen answers degrade future models? -> Saving unverified guesses feeds the judge's blind spots back into the next training set.
+- Why 1: Why do smooth AI answers still fail on multi-step problems? -> One quiet mistake early in the steps forces every later step to build on a wrong base.
+- Why 2: Why does trying more answers not fix this by itself? -> You still need a rule to pick the best try, and a loose scorer rewards smooth wording and lucky patterns.
+- Why 3: Why does a loose scorer fail worse as you try more answers? -> The more tries you generate, the higher the chance that one wrong try hits a blind spot in the scorer.
+- Why 4: Why does training on unchecked AI answers make future versions worse? -> Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round.
 
-> **Speaker Notes:** Land on Why 5: The Incentive and Proxy Gap: optimizing a cheap proxy score splits away from the real-world goal unless a hard binary check closes the gap.
+> **Speaker Notes:** Land on Why 5: Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap.
 
 ---
-## Slide 4: Why the Modern SOTA Mechanism Works
+## Slide 4: Why the Modern Fix Works (Direct Cause)
 *2.5D System Architecture · ~3.0 min · Layout: `iso25d` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
 
-**Pairing candidate search with a hard check—like running code tests, math proofs, or pinned source rules—throws away false paths before they enter memory. Spending extra thinking steps then raises true pass rates instead of inflating fake scores.**
+**Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. Extra thinking time then raises real correctness instead of gaming a loose score.**
 
 - What changed: Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable tests before retraining.
-- Causal mechanism: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts.
-- Physical picture: A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right.
+- Direct cause: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts.
+- Physical reality: A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right.
 
 > **Speaker Notes:** Walk left-to-right across the 2.5D isometric architecture plate.
 
 ---
 ## Slide 5: Academia vs. Industrial Lab vs. Industry Reality
-*3-Lens SOTA Triangulation · ~3.0 min · Layout: `three_lens` · Visual: `three_lens:verifiable-reasoning-and-data-flywheels`*
+*Three-Angle Reality Check · ~3.0 min · Layout: `three_lens` · Visual: `three_lens:verifiable-reasoning-and-data-flywheels`*
 
 **Key signals across 8 pinned trends in this pillar.**
 
@@ -64,11 +64,11 @@
 - Verifier Selection Gaps & Reward Hacking: Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the sa
 - Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2): Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test
 
-> **Speaker Notes:** Contrast what theorems prove with what labs ship and where production teams currently hit walls.
+> **Speaker Notes:** Contrast what math proves with what labs ship and where real companies currently hit walls.
 
 ---
 ## Slide 6: Measured Verification: lab01_verifiable_reasoning_flywheels
-*Deterministic Zero-GPU Proof · ~2.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
+*Repeatable CPU Proof · ~2.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
 
 **At N=64 guesses, a noisy proxy judge caps true quality far below a hard binary verifier because search exploits grader noise.**
 
@@ -80,27 +80,27 @@
 
 ---
 ## Slide 7: AtlasOS — Evidence-Pinned Research & Claim Governance
-*Platform North Star Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
+*Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
 
 **Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.**
 
 - Studio routes: /atlas, /evidence, /blind, /overview
-- signal-desk-ui modules: @mehtama1234/signal-desk-ui/vision (ProvenanceDrawer, CoordEvidenceCanvas), @mehtama1234/signal-desk-ui/boards (AtlasPage, AtlasChanges, EaGov, Benchmark, Leaderboard)
-- Anti-pattern avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review.
+- UI modules: @mehtama1234/signal-desk-ui/vision (ProvenanceDrawer, CoordEvidenceCanvas), @mehtama1234/signal-desk-ui/boards (AtlasPage, AtlasChanges, EaGov, Benchmark, Leaderboard)
+- Failure mode avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review.
 
-> **Speaker Notes:** Connect the research findings directly to the production platform architecture and Signal-Desk UI boards.
+> **Speaker Notes:** Connect the research findings directly to the live platform architecture.
 
 ---
-## Slide 8: Everyday Mental Model — And Where It Stops
-*Analogy & Honest Boundary · ~2.0 min · Layout: `before_after` · Visual: `before_after:verifiable-reasoning-and-data-flywheels`*
+## Slide 8: Where This Rule Holds — and Where It Stops
+*Exact Boundary · No Analogies · ~2.0 min · Layout: `before_after` · Visual: `before_after:verifiable-reasoning-and-data-flywheels`*
 
-**Every analogy illuminates a mechanism and hides a limit.**
+**Direct cause-and-effect scope without metaphors or shortcuts.**
 
-- Familiar situation: Photocopying a photocopy of a recipe card while grading each copy only by how dark the ink looks.
-- What the analogy does NOT preserve: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.
-- Linked Collision Bets: 4 measured bets
+- Where this rule stops: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.
+- Condition that flips the answer: When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly.
+- Linked Stress Tests: 4 measured benchmarks
 
-> **Speaker Notes:** Explicitly call out what the analogy does not preserve—this prevents audience over-generalization.
+> **Speaker Notes:** State directly where the rule stops working—no analogies, just exact physical and logical boundaries.
 
 ---
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)

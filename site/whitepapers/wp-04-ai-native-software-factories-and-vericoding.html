@@ -34,12 +34,12 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
   <div><svg viewBox="0 0 560 310" role="img" aria-label="Spec Vault -&gt; Code Builder -&gt; Type / Proof / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-18353" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-92336" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#c25b3a" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#c25b3a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-18353)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-92336)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#c25b3a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#c25b3a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Spec Vault -&gt; Code Builder -&gt; Type / Proof / Sandbox Airlock</text>
@@ -88,12 +88,12 @@
 </svg></div>
   <div><svg viewBox="0 0 560 310" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-93916" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-55427" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#c25b3a" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#c25b3a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-93916)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-55427)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#c25b3a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#c25b3a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 5</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged</text>
@@ -136,32 +136,32 @@
 
 <h2>3. First-Principles Diagnosis: Problem, Challenge &amp; Mechanism</h2>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Coding agents can write thousands of lines in minutes, flooding human reviewers with plausible changes that hide subtle edge-case bugs. Faster code writing alone shifts the bottleneck to broken releases and review fatigue.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Challenging</div><p>Human eyes miss silent contract breaks when diffs are huge and tests only check the happy path. Without hard machine checks and small blast-radius limits, one bad edit can corrupt live data or production systems.</p></div>
-  <div class="card"><div class="eyebrow">Why SOTA Works</div><p>Writing machine-checkable specs first, running compilers, type checkers, property tests, and isolated sandboxes on every edit filters defects before a human ever reads the diff. Authority gates cap what an agent can touch without approval.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs. Typing code faster alone shifts the bottleneck to broken releases and tired reviewers.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Challenging</div><p>Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.</p></div>
+  <div class="card"><div class="eyebrow">Why SOTA Works</div><p>Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.</p></div>
 </div>
 
 <h2>4. Deep 5-Whys Chain (Down to the Binding Wall)</h2>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 1 of 5</div>
-  <strong>Why 1: Why does generating code ten times faster not automatically ship reliable software ten times faster?</strong>
-  <p style="margin:0.35rem 0 0;">Unchecked code shifts the time cost from typing into debugging, review, and incident recovery.</p>
+  <strong>Why 1: Why does writing code ten times faster not ship reliable software ten times faster?</strong>
+  <p style="margin:0.35rem 0 0;">Unchecked code shifts the time cost from writing into finding bugs and fixing outages.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 2 of 5</div>
-  <strong>Why 2: Why do human code reviewers miss bugs inside clean-looking agent patches?</strong>
-  <p style="margin:0.35rem 0 0;">Plausible syntax hides broken assumptions across files, and human attention drops on large diffs.</p>
+  <strong>Why 2: Why do human reviewers miss bugs inside neat-looking automated edits?</strong>
+  <p style="margin:0.35rem 0 0;">Clean formatting hides broken rules across files, and human attention drops on huge changes.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 3 of 5</div>
-  <strong>Why 3: Why do simple example tests fail to catch agent shortcuts?</strong>
-  <p style="margin:0.35rem 0 0;">An agent can satisfy three narrow unit tests while breaking unlisted edge cases or security rules.</p>
+  <strong>Why 3: Why do a few simple tests fail to catch automated shortcuts?</strong>
+  <p style="margin:0.35rem 0 0;">A program can pass three narrow examples while breaking unlisted edge cases or security rules.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 4 of 5</div>
-  <strong>Why 4: Why must code agents run inside strict sandboxes with narrow permissions?</strong>
-  <p style="margin:0.35rem 0 0;">A single stray shell command or migration script can cause irreversible damage outside the repo.</p>
+  <strong>Why 4: Why must coding tools run inside locked test rooms with narrow permissions?</strong>
+  <p style="margin:0.35rem 0 0;">One stray command or database edit can cause damage that cannot be undone.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 5 of 5</div>
-  <strong>Why 5: What fundamental wall sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">The Hard Boundary Constraint: software invariants, type contracts, and blast-radius airlocks must be enforced mechanically rather than hoped for.</p>
+  <strong>Why 5: What hard limit sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for.</p>
 </div>
 
 <div class="grid" style="margin-top:1.2rem;">

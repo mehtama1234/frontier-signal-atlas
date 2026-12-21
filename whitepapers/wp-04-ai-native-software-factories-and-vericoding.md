@@ -3,6 +3,13 @@
 > **First-Principles SOTA Whitepaper · 2 Themes · 10 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `boundary_constraint`
 
+## Start Here: Zero-Background Primer
+
+No computer science or math background is needed to read this whitepaper:
+- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
+- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
+- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+
 ## 1. Plain-Language Executive Brief (Everyday Words First)
 
 **Everyday words used:** `draft`, `gate`, `map`, `cage`, `proof`
@@ -11,37 +18,36 @@
 
 Writing a fast draft is cheap, while proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the bottleneck reading endless diffs. Moving checks into automatic gates restores safe speed.
 
-## 2. First-Principles Diagnosis: Problem, Challenge & Mechanism
+## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
-- **Why It Is a Problem:** Coding agents can write thousands of lines in minutes, flooding human reviewers with plausible changes that hide subtle edge-case bugs. Faster code writing alone shifts the bottleneck to broken releases and review fatigue.
-- **Why It Is Challenging:** Human eyes miss silent contract breaks when diffs are huge and tests only check the happy path. Without hard machine checks and small blast-radius limits, one bad edit can corrupt live data or production systems.
-- **Why the Modern Approach Works:** Writing machine-checkable specs first, running compilers, type checkers, property tests, and isolated sandboxes on every edit filters defects before a human ever reads the diff. Authority gates cap what an agent can touch without approval.
+- **Why It Is a Problem:** Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs. Typing code faster alone shifts the bottleneck to broken releases and tired reviewers.
+- **Why It Is Challenging:** Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.
+- **Why the Modern Fix Works:** Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.
 
-## 3. Deep 5-Whys Chain (Down to the Fundamental Wall)
+## 3. Deep 5-Whys Chain (Down to the Hard Limit)
 
-1. **Why 1: Why does generating code ten times faster not automatically ship reliable software ten times faster?**  
-   Unchecked code shifts the time cost from typing into debugging, review, and incident recovery.
-2. **Why 2: Why do human code reviewers miss bugs inside clean-looking agent patches?**  
-   Plausible syntax hides broken assumptions across files, and human attention drops on large diffs.
-3. **Why 3: Why do simple example tests fail to catch agent shortcuts?**  
-   An agent can satisfy three narrow unit tests while breaking unlisted edge cases or security rules.
-4. **Why 4: Why must code agents run inside strict sandboxes with narrow permissions?**  
-   A single stray shell command or migration script can cause irreversible damage outside the repo.
-5. **Why 5: What fundamental wall sits at the bottom?**  
-   The Hard Boundary Constraint: software invariants, type contracts, and blast-radius airlocks must be enforced mechanically rather than hoped for.
+1. **Why 1: Why does writing code ten times faster not ship reliable software ten times faster?**
+   Unchecked code shifts the time cost from writing into finding bugs and fixing outages.
+2. **Why 2: Why do human reviewers miss bugs inside neat-looking automated edits?**
+   Clean formatting hides broken rules across files, and human attention drops on huge changes.
+3. **Why 3: Why do a few simple tests fail to catch automated shortcuts?**
+   A program can pass three narrow examples while breaking unlisted edge cases or security rules.
+4. **Why 4: Why must coding tools run inside locked test rooms with narrow permissions?**
+   One stray command or database edit can cause damage that cannot be undone.
+5. **Why 5: What hard limit sits at the bottom?**
+   Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for.
 
 ## 4. 5-Rung Why-Ladder Summary
 
 - **What Changed:** Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.
-- **Why It Helps (Mechanism):** Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.
+- **Why It Helps (Direct Cause):** Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.
 - **Why That Matters:** It enforces the boundary_constraint limit directly in code instead of relying on tired human reviewers to spot subtle violations by eye. (`boundary_constraint`)
-- **Simple Physical Picture:** A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review.
-- **Disproof Test:** If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
+- **Direct Physical Reality:** A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review.
+- **Disproof Test (What Would Prove This Wrong):** If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
 
-## 5. Analogy & Honest Boundary
+## 5. Exact Scope & Where This Rule Stops (No Analogies)
 
-- **Familiar Situation:** Airport baggage scanners automatically flag prohibited items so human officers only open flagged bags instead of hand-searching every suitcase.
-- **What the Analogy Does Not Preserve:** Baggage rules are relatively static, whereas software invariants evolve as product requirements change.
+- **Where This Rule Stops:** Baggage rules are relatively static, whereas software invariants evolve as product requirements change.
 
 ## 6. Deterministic Zero-GPU Verification Evidence
 

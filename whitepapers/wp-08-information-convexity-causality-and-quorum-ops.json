@@ -19,34 +19,34 @@
   ],
   "question_and_purpose": "Why do small noisy test slices trigger false alarms and retries cause double charges in live systems?",
   "plain_language_brief": "A tiny test slice swings wildly from pure chance, so reacting to every dip causes false rollbacks. Pooling information across related slices separates real drops from noise. In the same way, stamping every action with a unique receipt and a quorum vote stops network retries from running the same change twice.",
-  "why_it_is_a_problem": "Production AI teams regularly mistake correlation for cause, chase noisy metrics with fragile non-convex tuning, or lose state consistency when network links drop between machines.",
-  "why_it_is_challenging": "Observational logs mix true causes with hidden confounders, and distributed servers cannot tell a slow peer from a dead peer during a network split. No amount of extra compute can extract causal truth or consensus that violates information limits.",
-  "why_sota_works": "Using causal intervention designs separates real levers from coincidence, convex formulations give provable global optima, and quorum commit protocols keep distributed state consistent even when machines fail.",
+  "why_it_is_a_problem": "Live AI teams often mistake two things happening together for true cause and effect, tune fragile settings on noisy numbers, or corrupt shared records when network links drop between servers.",
+  "why_it_is_challenging": "Past logs mix true causes with hidden third factors, and separated servers cannot tell a slow partner from a dead partner during a network drop. No amount of extra computing can recover causal proof or shared agreement that was never carried by the signals.",
+  "why_sota_works": "Running controlled change tests separates real causes from coincidence, well-shaped optimization problems have one reliable best answer, and majority-vote server logs keep shared records consistent even when machines fail.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why 1: Why do models trained on rich historical logs often fail when a team changes a real-world policy?",
-      "answer": "Historical correlations break as soon as an intervention changes the hidden path that linked two variables."
+      "question": "Why 1: Why do programs trained on past logs often fail when a team changes a real-world rule?",
+      "answer": "Past patterns break as soon as a real change breaks the hidden link between two measured numbers."
     },
     {
       "step": 2,
-      "question": "Why 2: Why can adding more observational data not fix a confounded estimate?",
-      "answer": "More rows from the same biased process only make the wrong number look falsely precise."
+      "question": "Why 2: Why does collecting more past log rows not fix a biased estimate?",
+      "answer": "More rows from the same biased process only make the wrong answer look more certain."
     },
     {
       "step": 3,
-      "question": "Why 3: Why do distributed AI clusters corrupt shared memory during network hiccups?",
-      "answer": "Two isolated groups of servers can each believe they are the leader and commit conflicting updates."
+      "question": "Why 3: Why do multi-server systems corrupt shared records during network drops?",
+      "answer": "Two cut-off groups of servers can each believe they are in charge and save conflicting updates."
     },
     {
       "step": 4,
-      "question": "Why 4: Why do quorum protocols require a strict majority before committing?",
-      "answer": "Any two majorities must overlap in at least one server, preserving a single ordered history."
+      "question": "Why 4: Why do shared logs require a strict majority of servers to agree before saving?",
+      "answer": "Any two majorities must share at least one server, which guarantees one single agreed history."
     },
     {
       "step": 5,
-      "question": "Why 5: What fundamental wall sits at the bottom?",
-      "answer": "The Information Bottleneck: you cannot recover causal direction or global agreement from signals that never carried the distinguishing bits."
+      "question": "Why 5: What hard limit sits at the bottom?",
+      "answer": "Missing Information: you cannot recover true cause-and-effect or shared agreement from signals that never carried the needed facts."
     }
   ],
   "why_ladder": {

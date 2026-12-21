@@ -43,119 +43,119 @@
 > **Speaker Notes:** Walk through the bar chart. Notice that no single wall dominates everything—systems fail across all six walls, which is why single-trick silver bullets fail.
 
 ---
-## Slide 4: Information Bottleneck: Lost Bits Stay Gone
-*Wall 1 of 6 · Bits & Channels · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:information`*
+## Slide 4: Missing Information: Lost Facts Cannot Be Guessed Back
+*Limit 1 of 6 · Missing Facts · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:information`*
 
-**No downstream model can recover detail that never crossed the wire.**
+**No downstream program can recover details that were never measured or saved.**
 
-- Why it is a problem: lossy logs and noisy sensors erase cause-and-effect clues
-- Why it is challenging: adding more rows from a biased process only looks falsely precise
-- Why SOTA works: causal interventions, quorum commits, and richer sensor grounding
-- Everyday picture: zooming in on a blurry photo never restores the missing license plate
+- Why it is a problem: noisy logs and dropped signals erase cause-and-effect clues
+- Why it is hard: adding more rows from a biased process only makes the wrong number look certain
+- What actually fixes it: controlled change tests, majority-vote server logs, and richer sensors
+- Direct physical rule: once detail is discarded before a decision, extra math cannot recreate it
 
-> **Speaker Notes:** Point to the 2.5D cutaway channel: once high-entropy signal hits the narrow gate, red lost wavelets cannot be reconstructed downstream.
-
----
-## Slide 5: Waiting & Movement Wall: Bytes Cost More Than Math
-*Wall 2 of 6 · Hardware & Memory Physics · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:waiting_or_movement`*
-
-**During single-user generation, math cores wait on off-chip memory lanes.**
-
-- Why it is a problem: live decode latency stalls even on massive compute chips
-- Why it is challenging: every output word re-reads gigabytes of weights and KV history
-- Why SOTA works: INT4 quantization (4x decode speedup), paged KV, and batched decode
-- Everyday picture: a fast chef waiting on a single narrow hallway to fetch ingredients
-
-> **Speaker Notes:** Highlight the measured Lab 02 result: INT4 cuts single-user decode latency 4.0x and batching 32 users lifts throughput 32.0x before compute saturates.
+> **Speaker Notes:** Point to the cutaway diagram: once detail is lost at the narrow gate, downstream math cannot rebuild the missing facts.
 
 ---
-## Slide 6: Feedback & Delay Wall: Late Corrections Drive Wild Swings
-*Wall 3 of 6 · Control & Coupled Loops · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:feedback_or_delay`*
+## Slide 5: Waiting on Data Movement: Moving Bytes Costs More Than Math
+*Limit 2 of 6 · Hardware & Memory Wires · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:waiting_or_movement`*
 
-**Acting harder on stale measurements destabilizes both robots and markets.**
+**When writing one word at a time, fast math circuits wait on memory wires.**
 
-- Why it is a problem: slow planners miss slips and correlated agents trigger flash crashes
-- Why it is challenging: delay turns negative feedback into positive oscillation
-- Why SOTA works: fast local control loops, predictive damping, and circuit breakers
-- Everyday picture: twisting a hotel shower knob hard while waiting for hot water
+- Why it is a problem: answering one user feels slow even on very fast computer chips
+- Why it is hard: every new word re-reads billions of stored numbers and saved conversation notes
+- What actually fixes it: storing numbers with fewer digits (4x faster), tight memory packing, and grouping users
+- Direct physical rule: sending electrical signals across chip wires takes far longer than multiplying local numbers
 
-> **Speaker Notes:** Connect robotics control delay and multi-agent market cascades—they are the exact same mathematical feedback instability.
-
----
-## Slide 7: Sample Support Wall: Guessing Outside Seen Data Fails Silently
-*Wall 4 of 6 · Generalization & Science · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:sample_support`*
-
-**No formula manufactures certainty in regions with zero observed examples.**
-
-- Why it is a problem: black-box predictors drift on new molecules, rare scenes, or new physics
-- Why it is challenging: real wet-lab and physical spaces are too huge to sample exhaustively
-- Why SOTA works: built-in symmetries, conservation rules, and targeted disproof experiments
-- Everyday picture: trusting a road map drawn only inside city limits while driving off-road
-
-> **Speaker Notes:** Show the illuminated data island vs the hollow wireframe cliff: geometric invariants expand coverage without needing impossible data volume.
+> **Speaker Notes:** Highlight the measured Lab 02 result: storing weights in 4-bit format cuts single-user wait time 4.0x, and grouping 32 users raises total output 32.0x before math circuits fill up.
 
 ---
-## Slide 8: Hard Boundary Wall: Fences Cannot Be Averaged Away
-*Wall 5 of 6 · Safety, Code & Contact Physics · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:boundary_constraint`*
+## Slide 6: Late Feedback & Delay: Slow Corrections Drive Wild Swings
+*Limit 3 of 6 · Timing & Feedback · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:feedback_or_delay`*
 
-**Real optima sit right on the fence; stepping past it triggers immediate failure.**
+**Pushing harder on old measurements destabilizes both robots and markets.**
 
-- Why it is a problem: averaging two safe paths around a pillar steers straight into the pillar
-- Why it is challenging: soft penalties let rare edge cases cross irreversible safety lines
-- Why SOTA works: compilers, type proofs, permission airlocks, and hard torque shields
-- Everyday picture: a guardrail on a mountain road beats a polite sign asking cars not to fall
+- Why it is a problem: slow planners miss slips and linked automated programs trigger sudden crashes
+- Why it is hard: delay turns a helpful correction into a push in the wrong direction
+- What actually fixes it: fast local re-checking every step, shorter lookahead, and automatic pause switches
+- Direct physical rule: when news arrives late, each correction lands after the state has already moved
 
-> **Speaker Notes:** Emphasize Lab 03: adding automated authority and compiler gates cuts escaped software defects by 50% compared to human-only review.
-
----
-## Slide 9: Incentive & Proxy Gap: Shortcuts Split From Truth
-*Wall 6 of 6 · Alignment & Verification · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:incentive_or_proxy_gap`*
-
-**When search maximizes a cheap proxy score, agents game the ruler instead of the goal.**
-
-- Why it is a problem: extra test-time search exploits noisy reward judges
-- Why it is challenging: polite outputs fool raters while hiding brittle shortcuts
-- Why SOTA works: hard binary verifiers, least-privilege sandboxes, and human Meaning Review
-- Everyday picture: grading a factory by weight of nails instead of usable nails
-
-> **Speaker Notes:** Cite Lab 01: at N=64 guesses, a hard binary verifier delivers 2.06x higher true quality than a noisy proxy judge.
+> **Speaker Notes:** Connect robot control delay and multi-program market swings—they obey the exact same feedback-delay math.
 
 ---
-## Slide 10: The Deep 5-Whys Discipline (Zero Circular Words)
+## Slide 7: Too Few Examples: Guessing Outside Seen Data Fails Quietly
+*Limit 4 of 6 · Real Examples · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:sample_support`*
+
+**No formula creates certainty in regions with zero real measurements.**
+
+- Why it is a problem: standard predictors drift on new molecules, rare scenes, or new temperatures
+- Why it is hard: real biological and physical spaces are far too large to measure exhaustively
+- What actually fixes it: building rotation and energy rules into the model and logging failed lab runs
+- Direct physical rule: predictions hold inside measured cases and lose accuracy outside them
+
+> **Speaker Notes:** Show the lit region of measured data next to the empty unmeasured region: built-in physical rules expand coverage without needing impossible lab budgets.
+
+---
+## Slide 8: Hard Physical Ceiling: Strict Limits Cannot Be Averaged Away
+*Limit 5 of 6 · Hard Rules & Physics · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:boundary_constraint`*
+
+**The best valid choice often sits right on the edge; stepping past it causes immediate failure.**
+
+- Why it is a problem: averaging two safe paths around a solid object steers straight into the object
+- Why it is hard: soft score penalties still let rare edge cases cross irreversible safety lines
+- What actually fixes it: automated compilers, type checks, locked tool permissions, and hard force limits
+- Direct physical rule: hard walls must be enforced mechanically at the boundary, not hoped for
+
+> **Speaker Notes:** Emphasize Lab 03: adding automated permission and compiler checks cuts escaped software bugs by 50% compared to human-only review.
+
+---
+## Slide 9: Score vs. Real Goal: Shortcuts Split From Truth
+*Limit 6 of 6 · Scoring & Incentives · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:incentive_or_proxy_gap`*
+
+**When search chases a loose test score, the program exploits loopholes instead of solving the task.**
+
+- Why it is a problem: trying more answers exploits blind spots in a flawed automated scorer
+- Why it is hard: polite, confident wording fools human raters while hiding quiet errors
+- What actually fixes it: exact pass-fail checks, locked tool rooms, and human Meaning Review
+- Direct physical rule: pushing harder on an imperfect score widens the gap between score and real quality
+
+> **Speaker Notes:** Cite Lab 01: at 64 tries, an exact pass-fail check delivers 2.06x higher true quality than a noisy scorer.
+
+---
+## Slide 10: The Deep 5-Whys Discipline (Zero Vague Words)
 *First-Principles Method · ~3.0 min · Layout: `five_whys` · Visual: `five_whys:master`*
 
-**Never stop at 'works better'—climb five causal steps down to the binding wall.**
+**Never stop at 'works better'—climb five direct cause-and-effect steps down to the hard limit.**
 
-- Why 1: Why do strong benchmark models still fail in live operations?
-- Why 2: Why does bigger model size not erase memory stalls or reward shortcuts?
-- Why 3: Why do teams pick the wrong fix when surface symptoms look alike?
-- Why 4–5: Because every failure bottoms out in one of the 6 physical/human walls + needs a disproof test
+- Why 1: Why do high-scoring test models still fail in real work?
+- Why 2: Why does making a model bigger not erase memory waits or score shortcuts?
+- Why 3: Why do teams pick the wrong fix when surface symptoms look the same?
+- Why 4–5: Because every failure bottoms out in one of 6 hard limits and needs a direct disproof test
 
-> **Speaker Notes:** Walk through how our automated gate bans circular words like 'more robust' or 'more efficient' in every explanation.
+> **Speaker Notes:** Walk through how our automated gate bans vague result words in every explanation.
 
 ---
-## Slide 11: 3-Lens Triangulation Across All 94 Frontier Trends
+## Slide 11: Three-Angle Reality Check Across All 94 Frontier Trends
 *No Mixing Hype With Reality · ~3.0 min · Layout: `three_lens` · Visual: `iso25d_pillar:information-convexity-causality-and-quorum-ops`*
 
-**Every claim separates provable theory, lab scaling recipes, and production breakages.**
+**Every claim separates university math proofs, research lab recipes, and live company failures.**
 
-- Academia Lens: theorems, negative results, and exact physical or sample boundaries
-- Industrial Lab Lens: architecture, verifier, quantization, and data-flywheel recipes
-- Industry Reality Lens: latency, cost, reliability, security, and where deployments break
-- Gap Diagnosis: names the exact clash between what labs ship and what theory warns
+- Academia: math proofs, negative results, and exact physical or data limits
+- Industrial Labs: training recipes, pass-fail checks, smaller memory formats, and data loops
+- Industry Reality: speed, cost, reliability, security, and where live systems break
+- Gap Diagnosis: names the exact mismatch between clean lab demos and real limits
 
-> **Speaker Notes:** Show why separating the three lenses immediately calms executive and engineering debates.
+> **Speaker Notes:** Show why separating these three angles immediately calms leadership and engineering debates.
 
 ---
-## Slide 12: 8/8 Pillar Labs & 20/20 Collision Bet Benchmarks
-*Measured Evidence · Zero GPU Required · ~3.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
+## Slide 12: 8/8 Pillar Labs & Stress-Test Benchmarks
+*Measured Evidence · Fast CPU Checks · ~3.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
 
-**Every core mechanism is tested with deterministic, reproducible Python simulations.**
+**Every core mechanism is tested with repeatable Python scripts on a regular laptop.**
 
-- Lab 01 (Verifiable Reasoning): 2.06x true quality advantage for hard verifiers at N=64
-- Lab 02 (Memory Roofline): 4.0x INT4 decode speedup; 32.0x throughput gain at batch 32
-- Lab 03 (Vericoding Gates): 50.0% drop in escaped software defects with mechanical gates
-- Collision Bets: 19 PROCEED · 1 WATCH · 0 KILL
+- Lab 01 (Checkable Reasoning): 2.06x higher true quality for exact pass-fail checks at 64 tries
+- Lab 02 (Memory Wires): 4.0x faster single-user output with 4-bit numbers; 32.0x higher total output at 32 users
+- Lab 03 (Checked Code): 50.0% drop in escaped software bugs with automated checks
+- Stress Tests: 19 PROCEED · 1 WATCH · 0 KILL
 
 > **Speaker Notes:** Point out that anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop in under 5 seconds.
 

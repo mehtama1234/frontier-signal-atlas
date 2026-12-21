@@ -19,34 +19,34 @@
   ],
   "question_and_purpose": "Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?",
   "plain_language_brief": "Writing a fast draft is cheap, while proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the bottleneck reading endless diffs. Moving checks into automatic gates restores safe speed.",
-  "why_it_is_a_problem": "Coding agents can write thousands of lines in minutes, flooding human reviewers with plausible changes that hide subtle edge-case bugs. Faster code writing alone shifts the bottleneck to broken releases and review fatigue.",
-  "why_it_is_challenging": "Human eyes miss silent contract breaks when diffs are huge and tests only check the happy path. Without hard machine checks and small blast-radius limits, one bad edit can corrupt live data or production systems.",
-  "why_sota_works": "Writing machine-checkable specs first, running compilers, type checkers, property tests, and isolated sandboxes on every edit filters defects before a human ever reads the diff. Authority gates cap what an agent can touch without approval.",
+  "why_it_is_a_problem": "Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs. Typing code faster alone shifts the bottleneck to broken releases and tired reviewers.",
+  "why_it_is_challenging": "Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.",
+  "why_sota_works": "Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why 1: Why does generating code ten times faster not automatically ship reliable software ten times faster?",
-      "answer": "Unchecked code shifts the time cost from typing into debugging, review, and incident recovery."
+      "question": "Why 1: Why does writing code ten times faster not ship reliable software ten times faster?",
+      "answer": "Unchecked code shifts the time cost from writing into finding bugs and fixing outages."
     },
     {
       "step": 2,
-      "question": "Why 2: Why do human code reviewers miss bugs inside clean-looking agent patches?",
-      "answer": "Plausible syntax hides broken assumptions across files, and human attention drops on large diffs."
+      "question": "Why 2: Why do human reviewers miss bugs inside neat-looking automated edits?",
+      "answer": "Clean formatting hides broken rules across files, and human attention drops on huge changes."
     },
     {
       "step": 3,
-      "question": "Why 3: Why do simple example tests fail to catch agent shortcuts?",
-      "answer": "An agent can satisfy three narrow unit tests while breaking unlisted edge cases or security rules."
+      "question": "Why 3: Why do a few simple tests fail to catch automated shortcuts?",
+      "answer": "A program can pass three narrow examples while breaking unlisted edge cases or security rules."
     },
     {
       "step": 4,
-      "question": "Why 4: Why must code agents run inside strict sandboxes with narrow permissions?",
-      "answer": "A single stray shell command or migration script can cause irreversible damage outside the repo."
+      "question": "Why 4: Why must coding tools run inside locked test rooms with narrow permissions?",
+      "answer": "One stray command or database edit can cause damage that cannot be undone."
     },
     {
       "step": 5,
-      "question": "Why 5: What fundamental wall sits at the bottom?",
-      "answer": "The Hard Boundary Constraint: software invariants, type contracts, and blast-radius airlocks must be enforced mechanically rather than hoped for."
+      "question": "Why 5: What hard limit sits at the bottom?",
+      "answer": "Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for."
     }
   ],
   "why_ladder": {

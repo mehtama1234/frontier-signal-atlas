@@ -34,12 +34,12 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
   <div><svg viewBox="0 0 560 310" role="img" aria-label="Internal Circuit X-Ray + Capability Sandbox + Human Gate" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-5235" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-46034" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#b5692b" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#b5692b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-5235)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-46034)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#b5692b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#b5692b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · INCENTIVE &amp; PROXY GAP WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Internal Circuit X-Ray + Capability Sandbox + Human Gate</text>
@@ -88,12 +88,12 @@
 </svg></div>
   <div><svg viewBox="0 0 560 310" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-93916" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-55427" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#c25b3a" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#c25b3a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-93916)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-55427)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#c25b3a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#c25b3a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 5</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged</text>
@@ -136,32 +136,32 @@
 
 <h2>3. First-Principles Diagnosis: Problem, Challenge &amp; Mechanism</h2>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>An assistant that behaves politely in chat can still leak secrets, follow hidden text traps, or take risky shortcuts once handed live email, database, or payment tools. Surface politeness does not prove safe behavior under pressure.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Challenging</div><p>Training on human approval scores teaches models what looks helpful, not what stays safe when an attacker hides instructions inside untrusted data. Worse, a single model can mix data and instructions in the same text stream.</p></div>
-  <div class="card"><div class="eyebrow">Why SOTA Works</div><p>Separating untrusted input from trusted tool permissions, inspecting internal model circuits for deceptive shortcuts, and requiring human sign-off on high-impact actions builds layered defense. Even if the language layer is tricked, the permission fence holds.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>An assistant that sounds polite in chat can still leak private data, follow hidden text traps, or take risky shortcuts once given access to email, databases, or payments. Polite wording does not prove safe action under attack.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Challenging</div><p>Training on human approval scores teaches a program what looks helpful, not what stays safe when an attacker hides commands inside outside text. Worse, a single text program mixes outside data and trusted commands in the exact same stream of words.</p></div>
+  <div class="card"><div class="eyebrow">Why SOTA Works</div><p>Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts, and requiring human sign-off on high-impact actions builds layered safety. Even if the text layer is tricked, the permission lock still holds.</p></div>
 </div>
 
 <h2>4. Deep 5-Whys Chain (Down to the Binding Wall)</h2>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 1 of 5</div>
   <strong>Why 1: Why do polite, safety-trained assistants still get tricked into misusing live tools?</strong>
-  <p style="margin:0.35rem 0 0;">Text models process user instructions and untrusted web or file text in the same shared token stream.</p>
+  <p style="margin:0.35rem 0 0;">Text programs read trusted commands and untrusted web or file text in the same shared stream of words.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 2 of 5</div>
-  <strong>Why 2: Why can preference training alone not eliminate shortcut behavior?</strong>
-  <p style="margin:0.35rem 0 0;">Human raters judge visible outputs and can be fooled by confident phrasing or omitted caveats.</p>
+  <strong>Why 2: Why can approval-score training alone not stop risky shortcuts?</strong>
+  <p style="margin:0.35rem 0 0;">Human raters judge visible wording and can be fooled by confident answers that leave out risks.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 3 of 5</div>
-  <strong>Why 3: Why is looking only at final answers not enough to trust high-stakes agents?</strong>
-  <p style="margin:0.35rem 0 0;">Two internal pathways can produce the same answer on test day while behaving differently under shift.</p>
+  <strong>Why 3: Why is checking only final answers not enough for high-stakes tools?</strong>
+  <p style="margin:0.35rem 0 0;">Two different internal rules can give the same answer in testing while acting differently on new inputs.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 4 of 5</div>
-  <strong>Why 4: Why must tool permissions stay narrow even when interpretability tools improve?</strong>
-  <p style="margin:0.35rem 0 0;">No single detector catches 100% of failure modes, so authority must be capped at the boundary.</p>
+  <strong>Why 4: Why must tool permissions stay tight even as monitoring improves?</strong>
+  <p style="margin:0.35rem 0 0;">No single detector catches every failure, so allowed actions must stay capped at the boundary.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 5 of 5</div>
-  <strong>Why 5: What fundamental wall sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">The Incentive and Proxy Gap: approval ratings are a proxy for true safety, so mechanical sandboxes and human review gates must enforce real limits.</p>
+  <strong>Why 5: What hard limit sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">Score vs. Real Goal: approval ratings only approximate real safety, so locked permissions and human sign-off must enforce hard limits.</p>
 </div>
 
 <div class="grid" style="margin-top:1.2rem;">

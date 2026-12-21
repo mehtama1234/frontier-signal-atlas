@@ -4,8 +4,8 @@
   "slug": "deck-03-agent-os-vericoding-and-safety",
   "north_star_id": "agent-os",
   "pillar_slug": "ai-native-software-factories-and-vericoding",
-  "title": "AgentOS: Verifier-Guided Software Factories & Safe Tool Execution",
-  "subtitle": "Enforcing Hard Boundaries, Small Blast Radius & Incentive-Aligned Multi-Agent Rules",
+  "title": "AgentOS: Checked Code Changes & Safe Tool Execution",
+  "subtitle": "Enforcing Hard Permission Locks, Automated Tests & Honest Multi-Agent Rules",
   "audience": "Software Engineering, Agent Platform & Security Teams",
   "duration_min": 25,
   "slide_count": 10,
@@ -17,12 +17,12 @@
       "number": 1,
       "layout": "title",
       "kicker": "Conference Track Talk · 25 Minutes · DECK-03",
-      "title": "AgentOS: Verifier-Guided Software Factories & Safe Tool Execution",
-      "subtitle": "Enforcing Hard Boundaries, Small Blast Radius & Incentive-Aligned Multi-Agent Rules",
+      "title": "AgentOS: Checked Code Changes & Safe Tool Execution",
+      "subtitle": "Enforcing Hard Permission Locks, Automated Tests & Honest Multi-Agent Rules",
       "bullets": [
-        "Binding Fundamental Limit: Boundary Constraint",
-        "Covers 2 SOTA themes & 10 evidence-pinned trends",
-        "Backed by Zero-GPU lab `lab03_vericoding_authority_gates` & 8 pinned papers",
+        "Hard Limit: Boundary Constraint",
+        "Covers 2 frontier topics & 10 evidence-pinned trends",
+        "Backed by fast CPU verification lab `lab03_vericoding_authority_gates` & 8 pinned papers",
         "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
       ],
       "visual": {
@@ -30,7 +30,7 @@
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Introduce AgentOS: Verifier-Guided Software Factories & Safe Tool Execution for Software Engineering, Agent Platform & Security Teams. State the plain question immediately."
+      "speaker_notes": "Introduce AgentOS: Checked Code Changes & Safe Tool Execution for Software Engineering, Agent Platform & Security Teams. State the plain question immediately without assuming background."
     },
     {
       "number": 2,
@@ -39,8 +39,8 @@
       "title": "Why This Is a Real Problem Today",
       "subtitle": "Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?",
       "bullets": [
-        "Coding agents can write thousands of lines in minutes, flooding human reviewers with plausible changes that hide subtle edge-case bugs. Faster code writing alone shifts the bottleneck to broken releases and review fatigue.",
-        "Human eyes miss silent contract breaks when diffs are huge and tests only check the happy path. Without hard machine checks and small blast-radius limits, one bad edit can corrupt live data or production systems.",
+        "Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs. Typing code faster alone shifts the bottleneck to broken releases and tired reviewers.",
+        "Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.",
         "Everyday words: draft, gate, map, cage, proof"
       ],
       "visual": {
@@ -54,31 +54,31 @@
       "number": 3,
       "layout": "five_whys",
       "kicker": "First-Principles Root Cause",
-      "title": "Deep 5-Whys: Tracing the Failure to the Wall",
-      "subtitle": "Five causal steps with zero circular words.",
+      "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
+      "subtitle": "Five direct cause-and-effect steps with zero vague words.",
       "bullets": [
-        "Why 1: Why does generating code ten times faster not automatically ship reliable software ten times faster? -> Unchecked code shifts the time cost from typing into debugging, review, and incident recovery.",
-        "Why 2: Why do human code reviewers miss bugs inside clean-looking agent patches? -> Plausible syntax hides broken assumptions across files, and human attention drops on large diffs.",
-        "Why 3: Why do simple example tests fail to catch agent shortcuts? -> An agent can satisfy three narrow unit tests while breaking unlisted edge cases or security rules.",
-        "Why 4: Why must code agents run inside strict sandboxes with narrow permissions? -> A single stray shell command or migration script can cause irreversible damage outside the repo."
+        "Why 1: Why does writing code ten times faster not ship reliable software ten times faster? -> Unchecked code shifts the time cost from writing into finding bugs and fixing outages.",
+        "Why 2: Why do human reviewers miss bugs inside neat-looking automated edits? -> Clean formatting hides broken rules across files, and human attention drops on huge changes.",
+        "Why 3: Why do a few simple tests fail to catch automated shortcuts? -> A program can pass three narrow examples while breaking unlisted edge cases or security rules.",
+        "Why 4: Why must coding tools run inside locked test rooms with narrow permissions? -> One stray command or database edit can cause damage that cannot be undone."
       ],
       "visual": {
         "kind": "five_whys",
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Land on Why 5: The Hard Boundary Constraint: software invariants, type contracts, and blast-radius airlocks must be enforced mechanically rather than hoped for."
+      "speaker_notes": "Land on Why 5: Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for."
     },
     {
       "number": 4,
       "layout": "iso25d",
       "kicker": "2.5D System Architecture",
-      "title": "Why the Modern SOTA Mechanism Works",
-      "subtitle": "Writing machine-checkable specs first, running compilers, type checkers, property tests, and isolated sandboxes on every edit filters defects before a human ever reads the diff. Authority gates cap what an agent can touch without approval.",
+      "title": "Why the Modern Fix Works (Direct Cause)",
+      "subtitle": "Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.",
       "bullets": [
         "What changed: Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.",
-        "Causal mechanism: Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.",
-        "Physical picture: A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review."
+        "Direct cause: Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.",
+        "Physical reality: A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -90,7 +90,7 @@
     {
       "number": 5,
       "layout": "three_lens",
-      "kicker": "3-Lens SOTA Triangulation",
+      "kicker": "Three-Angle Reality Check",
       "title": "Academia vs. Industrial Lab vs. Industry Reality",
       "subtitle": "Key signals across 10 pinned trends in this pillar.",
       "bullets": [
@@ -104,12 +104,12 @@
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Contrast what theorems prove with what labs ship and where production teams currently hit walls."
+      "speaker_notes": "Contrast what math proves with what labs ship and where real companies currently hit walls."
     },
     {
       "number": 6,
       "layout": "chart",
-      "kicker": "Deterministic Zero-GPU Proof",
+      "kicker": "Repeatable CPU Proof",
       "title": "Measured Verification: lab03_vericoding_authority_gates",
       "subtitle": "Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions.",
       "bullets": [
@@ -128,38 +128,38 @@
     {
       "number": 7,
       "layout": "north_stars",
-      "kicker": "Platform North Star Blueprint",
+      "kicker": "Platform Architecture Blueprint",
       "title": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "subtitle": "Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles—turning review from manual diff reading into verified invariant discharge.",
       "bullets": [
         "Studio routes: /agents, /operations, /",
-        "signal-desk-ui modules: @mehtama1234/signal-desk-ui/agent (Agent, Approve, Feedback, Rubric, TaskParts), @mehtama1234/signal-desk-ui/boards (AgenticAudit, AgenticBudget, AgenticKillSwitch, Bets)",
-        "Anti-pattern avoided: Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks."
+        "UI modules: @mehtama1234/signal-desk-ui/agent (Agent, Approve, Feedback, Rubric, TaskParts), @mehtama1234/signal-desk-ui/boards (AgenticAudit, AgenticBudget, AgenticKillSwitch, Bets)",
+        "Failure mode avoided: Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Connect the research findings directly to the production platform architecture and Signal-Desk UI boards."
+      "speaker_notes": "Connect the research findings directly to the live platform architecture."
     },
     {
       "number": 8,
       "layout": "before_after",
-      "kicker": "Analogy & Honest Boundary",
-      "title": "Everyday Mental Model — And Where It Stops",
-      "subtitle": "Every analogy illuminates a mechanism and hides a limit.",
+      "kicker": "Exact Boundary · No Analogies",
+      "title": "Where This Rule Holds — and Where It Stops",
+      "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
       "bullets": [
-        "Familiar situation: Airport baggage scanners automatically flag prohibited items so human officers only open flagged bags instead of hand-searching every suitcase.",
-        "What the analogy does NOT preserve: Baggage rules are relatively static, whereas software invariants evolve as product requirements change.",
-        "Linked Collision Bets: 4 measured bets"
+        "Where this rule stops: Baggage rules are relatively static, whereas software invariants evolve as product requirements change.",
+        "Condition that flips the answer: Automated gates only catch rules that have been specified; unstated product intent still requires human design review.",
+        "Linked Stress Tests: 4 measured benchmarks"
       ],
       "visual": {
         "kind": "before_after",
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Explicitly call out what the analogy does not preserve—this prevents audience over-generalization."
+      "speaker_notes": "State directly where the rule stops working—no analogies, just exact physical and logical boundaries."
     },
     {
       "number": 9,

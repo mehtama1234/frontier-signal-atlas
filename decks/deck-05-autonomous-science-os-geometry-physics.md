@@ -1,20 +1,20 @@
-# DECK-05: Autonomous Science OS: Symmetry, Conservation & Disproof-Driven Discovery
+# DECK-05: Autonomous Science OS: Built-In Physical Laws & Direct Lab Testing
 
-> **Beating Sparse Sample Support with Geometric Invariants & Closed-Loop Labs**
-> **Audience:** Computational Science, Bio, Materials & Physics Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Beating Small Lab Datasets with Rotation Rules, Energy Conservation & Failed-Run Logs**
+> **Audience:** Science, Bio, Materials & Physics Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
-## Slide 1: Autonomous Science OS: Symmetry, Conservation & Disproof-Driven Discovery
+## Slide 1: Autonomous Science OS: Built-In Physical Laws & Direct Lab Testing
 *Conference Track Talk · 25 Minutes · DECK-05 · ~2.0 min · Layout: `title` · Visual: `iso25d_pillar:geometry-invariants-and-scientific-discovery`*
 
-**Beating Sparse Sample Support with Geometric Invariants & Closed-Loop Labs**
+**Beating Small Lab Datasets with Rotation Rules, Energy Conservation & Failed-Run Logs**
 
-- Binding Fundamental Limit: Sample Support
-- Covers 3 SOTA themes & 10 evidence-pinned trends
-- Backed by Zero-GPU lab `lab06_equivariant_wetlab_funnel` & 2 pinned papers
+- Hard Limit: Sample Support
+- Covers 3 frontier topics & 10 evidence-pinned trends
+- Backed by fast CPU verification lab `lab06_equivariant_wetlab_funnel` & 2 pinned papers
 - All claims remain draft_awaiting_meaning_review (claims_allowed = false)
 
-> **Speaker Notes:** Introduce Autonomous Science OS: Symmetry, Conservation & Disproof-Driven Discovery for Computational Science, Bio, Materials & Physics Teams. State the plain question immediately.
+> **Speaker Notes:** Introduce Autonomous Science OS: Built-In Physical Laws & Direct Lab Testing for Science, Bio, Materials & Physics Teams. State the plain question immediately without assuming background.
 
 ---
 ## Slide 2: Why This Is a Real Problem Today
@@ -22,40 +22,40 @@
 
 **Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?**
 
-- Standard neural networks treat rotated molecules, shifted weather grids, or new chemical regimes as brand-new puzzles and violate basic conservation laws when extrapolating. Lab experiments are too expensive to collect millions of examples for every angle and temperature.
-- Outside the narrow pocket of molecules or PDE states seen during training, unconstrained networks drift into physically impossible predictions—creating energy out of nowhere or breaking symmetry.
+- Standard AI programs treat a rotated molecule, a shifted weather map, or a new temperature as a brand-new puzzle and break basic laws of physics when predicting outside past data. Real lab experiments cost too much to measure millions of cases for every angle and temperature.
+- Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions—creating energy from nothing or changing answers when an object simply rotates.
 - Everyday words: shape, turn, law, failed, furnace
 
 > **Speaker Notes:** Ground the talk in everyday words before introducing a single technical term.
 
 ---
-## Slide 3: Deep 5-Whys: Tracing the Failure to the Wall
+## Slide 3: Deep 5-Whys: Tracing the Failure to the Hard Limit
 *First-Principles Root Cause · ~3.0 min · Layout: `five_whys` · Visual: `five_whys:geometry-invariants-and-scientific-discovery`*
 
-**Five causal steps with zero circular words.**
+**Five direct cause-and-effect steps with zero vague words.**
 
-- Why 1: Why do black-box predictors fail on new molecules or unseen physical regimes? -> They memorize surface coordinates instead of the underlying physical rules that stay true under rotation or shift.
-- Why 2: Why can we not simply collect enough lab data to cover every possible case? -> Physical and biological search spaces grow exponentially while real experiments take time and money.
-- Why 3: Why do unconstrained physics surrogates blow up over long rollouts? -> Small violations of energy or mass conservation accumulate every time step until the simulation explodes.
-- Why 4: Why does encoding symmetry directly into the model save orders of magnitude in data? -> One real measurement automatically teaches the model every rotated or shifted version of the same object.
+- Why 1: Why do standard predictors fail on new molecules or unseen physical conditions? -> They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts.
+- Why 2: Why can teams not simply run enough lab tests to cover every possible case? -> Possible combinations of atoms and conditions grow explosively while real lab tests take time and money.
+- Why 3: Why do unconstrained physics predictors blow up over long simulations? -> Tiny violations of energy or mass conservation add up every step until the numbers explode.
+- Why 4: Why does building symmetry directly into the program save huge amounts of lab data? -> One real measurement automatically teaches the program every rotated or shifted version of the same object.
 
-> **Speaker Notes:** Land on Why 5: The Sample Support Wall: sparse real-world measurements cannot cover vast scientific spaces unless built-in symmetries and disproof labs constrain the search.
+> **Speaker Notes:** Land on Why 5: Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search.
 
 ---
-## Slide 4: Why the Modern SOTA Mechanism Works
+## Slide 4: Why the Modern Fix Works (Direct Cause)
 *2.5D System Architecture · ~3.0 min · Layout: `iso25d` · Visual: `iso25d_pillar:geometry-invariants-and-scientific-discovery`*
 
-**Building known symmetries, conservation rules, and manifold geometry directly into the model's layers shrinks the search space to physically valid answers. Pairing proposals with automated wet-lab or simulator disproof tests keeps discovery grounded in reality.**
+**Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality.**
 
 - What changed: Scientific AI pipelines build rotational equivariance, topological invariants, and negative wet-lab outcomes directly into model structure and active-learning filters.
-- Causal mechanism: Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.
-- Physical picture: If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds.
+- Direct cause: Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.
+- Physical reality: If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds.
 
 > **Speaker Notes:** Walk left-to-right across the 2.5D isometric architecture plate.
 
 ---
 ## Slide 5: Academia vs. Industrial Lab vs. Industry Reality
-*3-Lens SOTA Triangulation · ~3.0 min · Layout: `three_lens` · Visual: `three_lens:geometry-invariants-and-scientific-discovery`*
+*Three-Angle Reality Check · ~3.0 min · Layout: `three_lens` · Visual: `three_lens:geometry-invariants-and-scientific-discovery`*
 
 **Key signals across 10 pinned trends in this pillar.**
 
@@ -64,11 +64,11 @@
 - Operator Lifting & State-Space Linearization of Nonlinear Systems: The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of obs
 - Sparse Symbolic & Equation Discovery from Noisy Measurements: Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical di
 
-> **Speaker Notes:** Contrast what theorems prove with what labs ship and where production teams currently hit walls.
+> **Speaker Notes:** Contrast what math proves with what labs ship and where real companies currently hit walls.
 
 ---
 ## Slide 6: Measured Verification: lab06_equivariant_wetlab_funnel
-*Deterministic Zero-GPU Proof · ~2.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
+*Repeatable CPU Proof · ~2.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
 
 **Logging failed physical synthesis trials alongside symmetry priors lifts realized physical hits per 100 furnace runs by >2x.**
 
@@ -80,27 +80,27 @@
 
 ---
 ## Slide 7: Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels
-*Platform North Star Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:geometry-invariants-and-scientific-discovery`*
+*Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:geometry-invariants-and-scientific-discovery`*
 
 **Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.**
 
 - Studio routes: /labs, /evidence
-- signal-desk-ui modules: @mehtama1234/signal-desk-ui/boards (Concept, DeckMap, Flagship, Proof, Why), @mehtama1234/signal-desk-ui/charts (Active-learning funnel & hit-lift charts)
-- Anti-pattern avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes.
+- UI modules: @mehtama1234/signal-desk-ui/boards (Concept, DeckMap, Flagship, Proof, Why), @mehtama1234/signal-desk-ui/charts (Active-learning funnel & hit-lift charts)
+- Failure mode avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes.
 
-> **Speaker Notes:** Connect the research findings directly to the production platform architecture and Signal-Desk UI boards.
+> **Speaker Notes:** Connect the research findings directly to the live platform architecture.
 
 ---
-## Slide 8: Everyday Mental Model — And Where It Stops
-*Analogy & Honest Boundary · ~2.0 min · Layout: `before_after` · Visual: `before_after:geometry-invariants-and-scientific-discovery`*
+## Slide 8: Where This Rule Holds — and Where It Stops
+*Exact Boundary · No Analogies · ~2.0 min · Layout: `before_after` · Visual: `before_after:geometry-invariants-and-scientific-discovery`*
 
-**Every analogy illuminates a mechanism and hides a limit.**
+**Direct cause-and-effect scope without metaphors or shortcuts.**
 
-- Familiar situation: A mapmaker who knows distances stay the same when you rotate a map, so one compass measurement works in every direction.
-- What the analogy does NOT preserve: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.
-- Linked Collision Bets: 4 measured bets
+- Where this rule stops: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.
+- Condition that flips the answer: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent.
+- Linked Stress Tests: 4 measured benchmarks
 
-> **Speaker Notes:** Explicitly call out what the analogy does not preserve—this prevents audience over-generalization.
+> **Speaker Notes:** State directly where the rule stops working—no analogies, just exact physical and logical boundaries.
 
 ---
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)

@@ -4,7 +4,7 @@ All 9 whitepapers are evidence-pinned, written in plain everyday words with expl
 
 | Code | Title | Binding Limit | Trends | Platform North Star |
 |---|---|---|---:|---|
-| **WP-00** | [The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide](wp-00-the-six-walls-of-modern-ai.md) | `information` | 94 | All 5 Platform OS North Stars |
+| **WP-00** | [The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide](wp-00-the-six-walls-of-modern-ai.md) | `information` | 94 | All 5 Platform Pillars |
 | **WP-01** | [Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed](wp-01-verifiable-reasoning-and-data-flywheels.md) | `incentive_or_proxy_gap` | 8 | AtlasOS — Evidence-Pinned Research & Claim Governance |
 | **WP-02** | [Why Moving Data Costs More Time Than Doing the Math on Modern Chips](wp-02-memory-bandwidth-serving-and-hardware-codesign.md) | `waiting_or_movement` | 16 | FabricOS — Roofline-Native Serving, KV Fabric & Quorum State |
 | **WP-03** | [Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World](wp-03-world-models-and-embodied-physical-control.md) | `feedback_or_delay` | 25 | World-Action OS — Compliant Embodied Control & 3D World Simulators |

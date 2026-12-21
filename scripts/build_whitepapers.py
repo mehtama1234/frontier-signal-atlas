@@ -33,23 +33,23 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             "data_flywheels_continual_learning_and_memory",
         ],
         "why_problem": (
-            "Models can write fluent answers that sound right while hiding quiet logic mistakes. "
-            "When a team trains the next model on those unverified drafts, errors pile up across rounds."
+            "AI programs can write smooth answers that sound right while hiding quiet logic mistakes. "
+            "When a team trains the next version on those unchecked drafts, the mistakes pile up every round."
         ),
         "why_challenging": (
-            "Checking whether a long chain of steps is truly right costs more than scoring how confident it sounds. "
-            "If you use a cheap score judge instead of a hard check, extra search time rewards shortcut tricks instead of truth."
+            "Checking whether a long chain of steps is actually right takes real work. "
+            "If you use a loose score instead of an exact pass-fail test, letting the program try more answers rewards clever shortcuts instead of truth."
         ),
         "why_works": (
-            "Pairing candidate search with a hard check—like running code tests, math proofs, or pinned source rules—throws away false paths before they enter memory. "
-            "Spending extra thinking steps then raises true pass rates instead of inflating fake scores."
+            "Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. "
+            "Extra thinking time then raises real correctness instead of gaming a loose score."
         ),
         "five_whys": [
-            ("Why 1: Why do fluent reasoning models still fail on multi-step tasks?", "A single hidden error early in a chain makes every later step build on a false premise."),
-            ("Why 2: Why does taking more guesses at answer time not fix this automatically?", "Picking the best guess requires a judge, and a soft judge rewards style and lucky patterns."),
-            ("Why 3: Why does a soft judge break down as you search harder?", "The more candidates you sample, the more likely one candidate hits a blind spot in the judge."),
-            ("Why 4: Why does self-training on those chosen answers degrade future models?", "Saving unverified guesses feeds the judge's blind spots back into the next training set."),
-            ("Why 5: What fundamental wall sits at the bottom?", "The Incentive and Proxy Gap: optimizing a cheap proxy score splits away from the real-world goal unless a hard binary check closes the gap."),
+            ("Why 1: Why do smooth AI answers still fail on multi-step problems?", "One quiet mistake early in the steps forces every later step to build on a wrong base."),
+            ("Why 2: Why does trying more answers not fix this by itself?", "You still need a rule to pick the best try, and a loose scorer rewards smooth wording and lucky patterns."),
+            ("Why 3: Why does a loose scorer fail worse as you try more answers?", "The more tries you generate, the higher the chance that one wrong try hits a blind spot in the scorer."),
+            ("Why 4: Why does training on unchecked AI answers make future versions worse?", "Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round."),
+            ("Why 5: What hard limit sits at the bottom?", "Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap."),
         ],
     },
     {
@@ -61,23 +61,23 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             "ai_infrastructure_training_and_serving",
         ],
         "why_problem": (
-            "Modern chips can finish billions of math steps in a blink, yet live text generation still feels slow and costly per user. "
-            "Most of the chip's math units sit idle during single-user token generation."
+            "Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. "
+            "Most of the chip's math circuits sit idle while waiting for numbers to arrive."
         ),
         "why_challenging": (
-            "Each new output word forces the chip to haul gigabytes of model weights and past conversation memory across narrow wires from off-chip RAM. "
-            "Buying faster math circuits does not speed up a system that spends its time waiting for bytes to arrive."
+            "Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. "
+            "Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires."
         ),
         "why_works": (
-            "Shrinking weights to fewer bits, paging conversation memory tightly, splitting prompt reading from word generation, and batching many users together cuts bytes moved per word. "
-            "Once fewer bytes cross the wire per math step, the chip's math units stay busy."
+            "Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. "
+            "Once fewer bytes cross the wire per math step, the chip's math circuits stay busy."
         ),
         "five_whys": [
-            ("Why 1: Why does generating one word at a time leave expensive chips mostly idle?", "The chip reads the entire model from slow memory just to compute a tiny vector for one word."),
-            ("Why 2: Why is reading memory slower than doing the math on the chip?", "Moving electrical charges across chip pins and memory stacks takes far more time and energy than multiplying numbers already in local registers."),
-            ("Why 3: Why do long conversations make this slowdown much worse?", "Every earlier word leaves behind a stored key-value record that must also be fetched on every new step."),
-            ("Why 4: Why does mixing prompt reading and word generation on one machine cause latency spikes?", "Long prompt reads hog compute while word-by-word users wait in line for memory lanes."),
-            ("Why 5: What fundamental wall sits at the bottom?", "The Waiting and Movement Wall: physical memory bandwidth and data movement—not raw arithmetic speed—cap live serving until bytes per token shrink."),
+            ("Why 1: Why does writing one word at a time leave fast chips mostly idle?", "The chip must haul the entire set of stored numbers from main memory just to pick one single word."),
+            ("Why 2: Why is moving data from memory slower than doing math on the chip?", "Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor."),
+            ("Why 3: Why do long conversations make this slowdown much worse?", "Every earlier word leaves behind saved notes in memory that must also be fetched on every new word."),
+            ("Why 4: Why does mixing reading long questions and writing single words on one machine cause delays?", "Reading a long question hogs the chip while single-word writers wait in line for memory wires."),
+            ("Why 5: What hard limit sits at the bottom?", "Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word."),
         ],
     },
     {
@@ -92,23 +92,23 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             "multimodal_grounding_fusion_and_new_senses",
         ],
         "why_problem": (
-            "Video models can paint scenes that look real for two seconds, yet objects vanish behind corners and robot arms smash into tables when they act in the real world. "
-            "Pretty frames do not guarantee safe physical motion."
+            "Video programs can draw scenes that look real for two seconds, yet objects vanish behind corners and robot arms hit tables when they act in the real world. "
+            "Realistic pictures do not guarantee safe physical motion."
         ),
         "why_challenging": (
-            "Real motion obeys strict contact, gravity, and torque limits that cannot be averaged away. "
-            "Small prediction mistakes compound over time and push a moving body past a hard physical boundary before a slow planner can react."
+            "Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. "
+            "Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react."
         ),
         "why_works": (
-            "Keeping persistent 3D memory, checking rendered predictions against real camera frames, and wrapping learned motion plans inside hard safety fences prevents drift from becoming a crash. "
-            "The model imagines futures while physical bounds veto unsafe commands."
+            "Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. "
+            "The planner looks ahead while physical safety limits block any unsafe move."
         ),
         "five_whys": [
-            ("Why 1: Why do impressive video generators fail when asked to steer a real robot or vehicle?", "Pixel prediction rewards smooth textures rather than exact contact forces and solid-object persistence."),
-            ("Why 2: Why do tiny position errors ruin multi-second plans?", "When a robot's next move depends on its last imagined state, a millimeter error snowballs step by step."),
-            ("Why 3: Why can you not just average two safe paths around an obstacle?", "The average of going left and going right goes straight into the wall."),
-            ("Why 4: Why do slow cloud planners miss sudden slips or collisions?", "By the time a delayed correction arrives, real momentum has already carried the arm past recovery."),
-            ("Why 5: What fundamental wall sits at the bottom?", "The Hard Boundary Constraint (paired with Feedback Delay): solid geometry, contact force, and safety fences cannot be softened by averaging."),
+            ("Why 1: Why do realistic video programs fail when asked to steer a real robot or car?", "Predicting pixel colors rewards smooth surfaces rather than exact solid contact and object permanence."),
+            ("Why 2: Why do tiny position mistakes ruin plans that look several seconds ahead?", "When the next move depends on the previous predicted position, a tiny error grows larger at every step."),
+            ("Why 3: Why can a robot not simply average two safe paths around an obstacle?", "The average of going left and going right goes straight into the obstacle."),
+            ("Why 4: Why do slow remote planners miss sudden slips or bumps?", "By the time a late correction arrives, real motion has already carried the arm past recovery."),
+            ("Why 5: What hard limit sits at the bottom?", "Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and timing delays cannot be softened by averaging."),
         ],
     },
     {
@@ -120,23 +120,23 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             "autonomous_software_factories_and_ops",
         ],
         "why_problem": (
-            "Coding agents can write thousands of lines in minutes, flooding human reviewers with plausible changes that hide subtle edge-case bugs. "
-            "Faster code writing alone shifts the bottleneck to broken releases and review fatigue."
+            "Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs. "
+            "Typing code faster alone shifts the bottleneck to broken releases and tired reviewers."
         ),
         "why_challenging": (
-            "Human eyes miss silent contract breaks when diffs are huge and tests only check the happy path. "
-            "Without hard machine checks and small blast-radius limits, one bad edit can corrupt live data or production systems."
+            "Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. "
+            "Without automated machine checks and tight permission limits, one bad edit can damage live data or running services."
         ),
         "why_works": (
-            "Writing machine-checkable specs first, running compilers, type checkers, property tests, and isolated sandboxes on every edit filters defects before a human ever reads the diff. "
-            "Authority gates cap what an agent can touch without approval."
+            "Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. "
+            "Strict permission limits cap what any automated tool can touch without human approval."
         ),
         "five_whys": [
-            ("Why 1: Why does generating code ten times faster not automatically ship reliable software ten times faster?", "Unchecked code shifts the time cost from typing into debugging, review, and incident recovery."),
-            ("Why 2: Why do human code reviewers miss bugs inside clean-looking agent patches?", "Plausible syntax hides broken assumptions across files, and human attention drops on large diffs."),
-            ("Why 3: Why do simple example tests fail to catch agent shortcuts?", "An agent can satisfy three narrow unit tests while breaking unlisted edge cases or security rules."),
-            ("Why 4: Why must code agents run inside strict sandboxes with narrow permissions?", "A single stray shell command or migration script can cause irreversible damage outside the repo."),
-            ("Why 5: What fundamental wall sits at the bottom?", "The Hard Boundary Constraint: software invariants, type contracts, and blast-radius airlocks must be enforced mechanically rather than hoped for."),
+            ("Why 1: Why does writing code ten times faster not ship reliable software ten times faster?", "Unchecked code shifts the time cost from writing into finding bugs and fixing outages."),
+            ("Why 2: Why do human reviewers miss bugs inside neat-looking automated edits?", "Clean formatting hides broken rules across files, and human attention drops on huge changes."),
+            ("Why 3: Why do a few simple tests fail to catch automated shortcuts?", "A program can pass three narrow examples while breaking unlisted edge cases or security rules."),
+            ("Why 4: Why must coding tools run inside locked test rooms with narrow permissions?", "One stray command or database edit can cause damage that cannot be undone."),
+            ("Why 5: What hard limit sits at the bottom?", "Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for."),
         ],
     },
     {
@@ -148,23 +148,23 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             "preference_alignment_interpretability_and_safety",
         ],
         "why_problem": (
-            "An assistant that behaves politely in chat can still leak secrets, follow hidden text traps, or take risky shortcuts once handed live email, database, or payment tools. "
-            "Surface politeness does not prove safe behavior under pressure."
+            "An assistant that sounds polite in chat can still leak private data, follow hidden text traps, or take risky shortcuts once given access to email, databases, or payments. "
+            "Polite wording does not prove safe action under attack."
         ),
         "why_challenging": (
-            "Training on human approval scores teaches models what looks helpful, not what stays safe when an attacker hides instructions inside untrusted data. "
-            "Worse, a single model can mix data and instructions in the same text stream."
+            "Training on human approval scores teaches a program what looks helpful, not what stays safe when an attacker hides commands inside outside text. "
+            "Worse, a single text program mixes outside data and trusted commands in the exact same stream of words."
         ),
         "why_works": (
-            "Separating untrusted input from trusted tool permissions, inspecting internal model circuits for deceptive shortcuts, and requiring human sign-off on high-impact actions builds layered defense. "
-            "Even if the language layer is tricked, the permission fence holds."
+            "Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts, and requiring human sign-off on high-impact actions builds layered safety. "
+            "Even if the text layer is tricked, the permission lock still holds."
         ),
         "five_whys": [
-            ("Why 1: Why do polite, safety-trained assistants still get tricked into misusing live tools?", "Text models process user instructions and untrusted web or file text in the same shared token stream."),
-            ("Why 2: Why can preference training alone not eliminate shortcut behavior?", "Human raters judge visible outputs and can be fooled by confident phrasing or omitted caveats."),
-            ("Why 3: Why is looking only at final answers not enough to trust high-stakes agents?", "Two internal pathways can produce the same answer on test day while behaving differently under shift."),
-            ("Why 4: Why must tool permissions stay narrow even when interpretability tools improve?", "No single detector catches 100% of failure modes, so authority must be capped at the boundary."),
-            ("Why 5: What fundamental wall sits at the bottom?", "The Incentive and Proxy Gap: approval ratings are a proxy for true safety, so mechanical sandboxes and human review gates must enforce real limits."),
+            ("Why 1: Why do polite, safety-trained assistants still get tricked into misusing live tools?", "Text programs read trusted commands and untrusted web or file text in the same shared stream of words."),
+            ("Why 2: Why can approval-score training alone not stop risky shortcuts?", "Human raters judge visible wording and can be fooled by confident answers that leave out risks."),
+            ("Why 3: Why is checking only final answers not enough for high-stakes tools?", "Two different internal rules can give the same answer in testing while acting differently on new inputs."),
+            ("Why 4: Why must tool permissions stay tight even as monitoring improves?", "No single detector catches every failure, so allowed actions must stay capped at the boundary."),
+            ("Why 5: What hard limit sits at the bottom?", "Score vs. Real Goal: approval ratings only approximate real safety, so locked permissions and human sign-off must enforce hard limits."),
         ],
     },
     {
@@ -177,22 +177,22 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             "ai_for_science_bio_and_materials",
         ],
         "why_problem": (
-            "Standard neural networks treat rotated molecules, shifted weather grids, or new chemical regimes as brand-new puzzles and violate basic conservation laws when extrapolating. "
-            "Lab experiments are too expensive to collect millions of examples for every angle and temperature."
+            "Standard AI programs treat a rotated molecule, a shifted weather map, or a new temperature as a brand-new puzzle and break basic laws of physics when predicting outside past data. "
+            "Real lab experiments cost too much to measure millions of cases for every angle and temperature."
         ),
         "why_challenging": (
-            "Outside the narrow pocket of molecules or PDE states seen during training, unconstrained networks drift into physically impossible predictions—creating energy out of nowhere or breaking symmetry."
+            "Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions—creating energy from nothing or changing answers when an object simply rotates."
         ),
         "why_works": (
-            "Building known symmetries, conservation rules, and manifold geometry directly into the model's layers shrinks the search space to physically valid answers. "
-            "Pairing proposals with automated wet-lab or simulator disproof tests keeps discovery grounded in reality."
+            "Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. "
+            "Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality."
         ),
         "five_whys": [
-            ("Why 1: Why do black-box predictors fail on new molecules or unseen physical regimes?", "They memorize surface coordinates instead of the underlying physical rules that stay true under rotation or shift."),
-            ("Why 2: Why can we not simply collect enough lab data to cover every possible case?", "Physical and biological search spaces grow exponentially while real experiments take time and money."),
-            ("Why 3: Why do unconstrained physics surrogates blow up over long rollouts?", "Small violations of energy or mass conservation accumulate every time step until the simulation explodes."),
-            ("Why 4: Why does encoding symmetry directly into the model save orders of magnitude in data?", "One real measurement automatically teaches the model every rotated or shifted version of the same object."),
-            ("Why 5: What fundamental wall sits at the bottom?", "The Sample Support Wall: sparse real-world measurements cannot cover vast scientific spaces unless built-in symmetries and disproof labs constrain the search."),
+            ("Why 1: Why do standard predictors fail on new molecules or unseen physical conditions?", "They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts."),
+            ("Why 2: Why can teams not simply run enough lab tests to cover every possible case?", "Possible combinations of atoms and conditions grow explosively while real lab tests take time and money."),
+            ("Why 3: Why do unconstrained physics predictors blow up over long simulations?", "Tiny violations of energy or mass conservation add up every step until the numbers explode."),
+            ("Why 4: Why does building symmetry directly into the program save huge amounts of lab data?", "One real measurement automatically teaches the program every rotated or shifted version of the same object."),
+            ("Why 5: What hard limit sits at the bottom?", "Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search."),
         ],
     },
     {
@@ -204,22 +204,22 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             "collective_dynamics_and_phase_transitions",
         ],
         "why_problem": (
-            "When thousands of autonomous pricing, trading, or routing agents react to each other at machine speed, individually sensible rules can trigger sudden traffic jams, flash crashes, or silent price collusion."
+            "When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe for one program alone can trigger sudden jams, sharp price crashes, or quiet price fixing."
         ),
         "why_challenging": (
-            "Testing one agent alone in a quiet sandbox hides collective tipping points. "
-            "When many agents share the same base model or react to delayed market signals, their moves synchronize and amplify shocks."
+            "Testing one program alone in a quiet test room hides group tipping points. "
+            "When many programs share the same base weights or react to delayed market numbers, their moves line up and amplify small shocks."
         ),
         "why_works": (
-            "Designing clear market rules, escrow commitments, rate dampers, and circuit breakers aligns individual payoffs with group stability. "
-            "Stress-testing whole populations reveals phase transitions before live capital or services are exposed."
+            "Setting clear market rules, held deposits, speed limits, and automatic pause switches aligns each program's gain with group stability. "
+            "Testing whole groups together exposes sudden tipping points before live money or services are at risk."
         ),
         "five_whys": [
-            ("Why 1: Why can a group of well-tested agents crash a market or network together?", "Each agent treats other agents as fixed background, ignoring how its own move shifts everyone else's next step."),
-            ("Why 2: Why do crashes happen suddenly instead of gradually?", "Once correlated reactions cross a feedback threshold, small noise flips the whole crowd into a runaway spiral."),
-            ("Why 3: Why do shared foundation models increase systemic risk?", "Agents built from the same weights share the same blind spots and react in the same direction at the same moment."),
-            ("Why 4: Why do delayed prices or metrics worsen collective swings?", "Agents keep pushing after the shortage or surplus has already reversed, creating wild boom-bust cycles."),
-            ("Why 5: What fundamental wall sits at the bottom?", "The Feedback and Delay Wall (coupled with Incentive Gaps): delayed coupled loops destabilize crowds unless mechanism rules and circuit breakers damp the loop."),
+            ("Why 1: Why can a group of well-tested programs crash a market or network together?", "Each program treats others as fixed background, ignoring how its own move changes everyone else's next move."),
+            ("Why 2: Why do group crashes happen suddenly instead of slowly?", "Once linked reactions cross a feedback tipping point, small noise pushes the whole group into a runaway swing."),
+            ("Why 3: Why do shared base models raise group risk?", "Programs built from the same stored numbers share the same blind spots and react in the same direction at once."),
+            ("Why 4: Why do delayed prices or reports make group swings worse?", "Programs keep pushing after the shortage or surplus has already flipped, creating wild up-and-down cycles."),
+            ("Why 5: What hard limit sits at the bottom?", "Late Feedback paired with Score vs. Real Goal: delayed linked reactions destabilize groups unless clear rules and automatic pauses damp the loop."),
         ],
     },
     {
@@ -231,21 +231,21 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             "distributed_consensus_parallel_silicon_and_production_ai",
         ],
         "why_problem": (
-            "Production AI teams regularly mistake correlation for cause, chase noisy metrics with fragile non-convex tuning, or lose state consistency when network links drop between machines."
+            "Live AI teams often mistake two things happening together for true cause and effect, tune fragile settings on noisy numbers, or corrupt shared records when network links drop between servers."
         ),
         "why_challenging": (
-            "Observational logs mix true causes with hidden confounders, and distributed servers cannot tell a slow peer from a dead peer during a network split. "
-            "No amount of extra compute can extract causal truth or consensus that violates information limits."
+            "Past logs mix true causes with hidden third factors, and separated servers cannot tell a slow partner from a dead partner during a network drop. "
+            "No amount of extra computing can recover causal proof or shared agreement that was never carried by the signals."
         ),
         "why_works": (
-            "Using causal intervention designs separates real levers from coincidence, convex formulations give provable global optima, and quorum commit protocols keep distributed state consistent even when machines fail."
+            "Running controlled change tests separates real causes from coincidence, well-shaped optimization problems have one reliable best answer, and majority-vote server logs keep shared records consistent even when machines fail."
         ),
         "five_whys": [
-            ("Why 1: Why do models trained on rich historical logs often fail when a team changes a real-world policy?", "Historical correlations break as soon as an intervention changes the hidden path that linked two variables."),
-            ("Why 2: Why can adding more observational data not fix a confounded estimate?", "More rows from the same biased process only make the wrong number look falsely precise."),
-            ("Why 3: Why do distributed AI clusters corrupt shared memory during network hiccups?", "Two isolated groups of servers can each believe they are the leader and commit conflicting updates."),
-            ("Why 4: Why do quorum protocols require a strict majority before committing?", "Any two majorities must overlap in at least one server, preserving a single ordered history."),
-            ("Why 5: What fundamental wall sits at the bottom?", "The Information Bottleneck: you cannot recover causal direction or global agreement from signals that never carried the distinguishing bits."),
+            ("Why 1: Why do programs trained on past logs often fail when a team changes a real-world rule?", "Past patterns break as soon as a real change breaks the hidden link between two measured numbers."),
+            ("Why 2: Why does collecting more past log rows not fix a biased estimate?", "More rows from the same biased process only make the wrong answer look more certain."),
+            ("Why 3: Why do multi-server systems corrupt shared records during network drops?", "Two cut-off groups of servers can each believe they are in charge and save conflicting updates."),
+            ("Why 4: Why do shared logs require a strict majority of servers to agree before saving?", "Any two majorities must share at least one server, which guarantees one single agreed history."),
+            ("Why 5: What hard limit sits at the bottom?", "Missing Information: you cannot recover true cause-and-effect or shared agreement from signals that never carried the needed facts."),
         ],
     },
 ]
@@ -381,52 +381,52 @@ def build_master_whitepaper(
         "pillar_slug": "master-six-walls",
         "title": "The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide",
         "subtitle": (
-            f"End-to-End Synthesis of 20 SOTA Themes, {len(trends)} Pinned Trends, {len(papers)} Papers, "
-            f"{lab_results.get('labs_total', 8)} Pillar Labs, {len(bet_results.get('results', []))} Bet Benchmarks & "
+            f"Plain-Language Map of 20 Frontier Topics, {len(trends)} Pinned Trends, {len(papers)} Papers, "
+            f"{lab_results.get('labs_total', 8)} CPU Verification Labs, {len(bet_results.get('results', []))} Stress Tests & "
             f"{course_graph.get('repo_count', 31)} Courses"
         ),
         "north_star_id": "atlas-os",
-        "north_star_name": "All 5 Platform OS North Stars",
+        "north_star_name": "All 5 Platform Pillars",
         "fundamental_limit": "information",
         "review_status": "draft_awaiting_meaning_review",
         "claims_allowed": False,
         "everyday_words": ["wall", "check", "wire", "delay", "fence", "shortcut"],
         "question_and_purpose": (
-            "Why do AI systems look effortless in short demos yet stall, hallucinate, overspend, or crash in real work? "
-            "This master whitepaper maps the entire frontier onto six plain physical and human walls."
+            "Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail in real work? "
+            "This master guide explains the entire field through six plain physical and logical limits — with zero assumed background."
         ),
         "plain_language_brief": (
-            "Every hard problem across modern AI bottoms out in one of six walls: lost signal across a wire, waiting to move bytes, "
-            "late feedback delay, empty data outside past examples, hard safety fences, or a cheap shortcut score that splits from the real goal. "
-            "Once you name which wall blocks a system, you stop throwing random size at the wrong bottleneck and pick the exact check or design that moves the wall."
+            "Every hard problem in modern AI hits one of six real limits: missing facts that were never measured, waiting to move stored numbers over wires, "
+            "late corrections that let small errors pile up, too few real examples outside past data, hard safety or physical walls, or a loose score that splits from the real goal. "
+            "Once you name which limit blocks a system, you stop throwing bigger hardware at the wrong cause and pick the exact check or design that fixes it."
         ),
         "why_it_is_a_problem": (
-            "Teams burn millions scaling model size or prompt tricks against problems that are actually capped by memory wires, delayed feedback, missing checks, or proxy shortcuts."
+            "Teams spend millions making models bigger against problems that are actually capped by slow memory wires, delayed feedback, missing pass-fail checks, or loose scoring rules."
         ),
         "why_it_is_challenging": (
-            "Academic theorems, lab benchmarks, and production failures speak different languages. "
-            "Without a shared map from everyday mechanism down to the binding wall, hype hides where systems truly break."
+            "University proofs, research lab demos, and real company outages use different words for the same failures. "
+            "Without one plain map from everyday cause-and-effect down to the real limit, hype hides where systems actually break."
         ),
         "why_sota_works": (
-            "Triangulating each trend across three lenses—Academia (what is provable), Industrial Lab (what scales), and Industry (where live systems break)—exposes the real mechanism and its exact disproof test."
+            "Checking every topic from three separate angles—what university math proves, what research labs build, and where real companies hit failures—shows the real mechanism and the exact test that would prove it wrong."
         ),
         "five_whys": [
-            {"step": 1, "question": "Why do strong benchmark models still fail unexpectedly in live operations?", "answer": "Benchmarks test narrow static snapshots while live work hits memory delays, distribution shifts, and tool boundaries."},
-            {"step": 2, "question": "Why does simply training a larger model fail to erase every failure mode?", "answer": "Size helps pattern recall, but cannot recover erased input bits, shrink off-chip memory wires, or fix a broken reward proxy."},
-            {"step": 3, "question": "Why do teams keep picking the wrong fix for stalled AI projects?", "answer": "Surface symptoms look alike—slow output or wrong answers—even when the root wall is completely different."},
-            {"step": 4, "question": "Why do six walls cover almost the entire frontier from chips to robotics to science?", "answer": "Every computing and control system is physically bound by bits, byte movement, time lag, observed samples, hard boundaries, and incentives."},
-            {"step": 5, "question": "What fundamental discipline turns this map into reliable engineering?", "answer": "Pinning every claim to primary evidence, pairing every explanation with a disproof test, and gating deployment on human Meaning Review."},
+            {"step": 1, "question": "Why do high-scoring test models still fail unexpectedly in real work?", "answer": "Short tests check fixed snapshots while real work hits memory delays, unseen situations, and strict tool rules."},
+            {"step": 2, "question": "Why does making the model bigger not erase every failure?", "answer": "Bigger size helps recall past patterns, but cannot bring back missing input facts, widen chip wires, or fix a flawed scoring rule."},
+            {"step": 3, "question": "Why do teams keep picking the wrong fix for stalled AI projects?", "answer": "Surface symptoms look the same—slow answers or wrong answers—even when the real cause is completely different."},
+            {"step": 4, "question": "Why do six limits cover the entire field from chips to robots to science?", "answer": "Every computing and physical control system is bound by facts measured, bytes moved, timing delay, examples seen, hard physical or rule walls, and how goals are scored."},
+            {"step": 5, "question": "What habit turns this map into reliable engineering?", "answer": "Pinning every claim to a real source file, pairing every explanation with a test that could prove it wrong, and waiting for human Meaning Review before trusting any claim."},
         ],
         "why_ladder": {
-            "what_changed": "Mapped all 20 SOTA themes, 94 trends, 16 papers, 20 bet benchmarks, 8 pillar labs, and 31 course repos onto 6 fundamental limits and 5 Platform OS North Stars.",
-            "why_it_helps": "Separating the six binding walls lets builders match each failure mode to a targeted structural fix—verifiers for proxy gaps, quantization/batching for byte movement, safety fences for hard boundaries—instead of blind scaling.",
-            "why_that_matters": "Eliminates wasted compute and silent production incidents by exposing the exact information, movement, delay, support, boundary, or incentive constraint up front.",
+            "what_changed": "Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs, and 31 university courses onto 6 plain physical and logical limits.",
+            "why_it_helps": "Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires, and hard permission locks for safety boundaries—instead of blind scaling.",
+            "why_that_matters": "Prevents wasted spending and silent failures by exposing the exact information, movement, delay, data, boundary, or scoring limit up front.",
             "fundamental_limit": "information",
-            "simple_picture": "Six distinct walls surround a workshop: adding a bigger engine never widens a narrow door, removes a delay in the steering wheel, or fixes a crooked ruler.",
-            "disproof_test": "If an unconstrained scaling recipe eliminates proxy gaming, memory-bandwidth decode ceilings, and delayed-control overshoot without verifiers, compression, or safety bounds, this six-wall map is falsified.",
+            "simple_picture": "Every real AI system is limited by six direct physical facts: what facts were recorded, how fast bytes cross wires, how quickly feedback arrives, how many real cases were observed, what hard physical or rule ceiling applies, and whether the score matches the real goal.",
+            "disproof_test": "If simply making a model bigger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.",
         },
-        "familiar_situation": "Diagnosing why a delivery service is late: you must check whether the road is narrow (movement), the map is missing (information), the radio is lagging (delay), or drivers are paid per stop instead of safe arrival (proxy gap).",
-        "what_analogy_does_not_preserve": "Real AI systems often hit two walls at once—for example, a robot hits both feedback delay and hard torque boundaries simultaneously.",
+        "familiar_situation": "Direct principle (no analogy): diagnose every stalled system by checking which of the six physical or logical limits is actually binding before adding more hardware.",
+        "what_analogy_does_not_preserve": "Real systems often hit two limits at once—for example, a physical robot hits both timing delay and hard force ceilings at the exact same moment.",
         "limit_counts": dict(limit_counts),
         "stats": {
             "themes": 20,
@@ -473,6 +473,13 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
         f"> **{wp['subtitle']}**",
         f"> **Review Gate:** `review_status: {wp['review_status']}` · `claims_allowed: {str(wp['claims_allowed']).lower()}` · **Binding Limit:** `{wp['fundamental_limit']}`",
         "",
+        "## Start Here: Zero-Background Primer",
+        "",
+        "No computer science or math background is needed to read this whitepaper:",
+        "- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.",
+        "- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.",
+        "- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.",
+        "",
         "## 1. Plain-Language Executive Brief (Everyday Words First)",
         "",
         f"**Everyday words used:** {', '.join(f'`{w}`' for w in wp.get('everyday_words', []))}",
@@ -481,17 +488,17 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
         "",
         wp["plain_language_brief"],
         "",
-        "## 2. First-Principles Diagnosis: Problem, Challenge & Mechanism",
+        "## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism",
         "",
         f"- **Why It Is a Problem:** {wp['why_it_is_a_problem']}",
         f"- **Why It Is Challenging:** {wp['why_it_is_challenging']}",
-        f"- **Why the Modern Approach Works:** {wp['why_sota_works']}",
+        f"- **Why the Modern Fix Works:** {wp['why_sota_works']}",
         "",
-        "## 3. Deep 5-Whys Chain (Down to the Fundamental Wall)",
+        "## 3. Deep 5-Whys Chain (Down to the Hard Limit)",
         "",
     ]
     for item in wp["five_whys"]:
-        lines.append(f"{item['step']}. **{item['question']}**  ")
+        lines.append(f"{item['step']}. **{item['question']}**")
         lines.append(f"   {item['answer']}")
     wl = wp["why_ladder"]
     lines.extend([
@@ -499,15 +506,14 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
         "## 4. 5-Rung Why-Ladder Summary",
         "",
         f"- **What Changed:** {wl['what_changed']}",
-        f"- **Why It Helps (Mechanism):** {wl['why_it_helps']}",
+        f"- **Why It Helps (Direct Cause):** {wl['why_it_helps']}",
         f"- **Why That Matters:** {wl['why_that_matters']} (`{wl['fundamental_limit']}`)",
-        f"- **Simple Physical Picture:** {wl['simple_picture']}",
-        f"- **Disproof Test:** {wl['disproof_test']}",
+        f"- **Direct Physical Reality:** {wl['simple_picture']}",
+        f"- **Disproof Test (What Would Prove This Wrong):** {wl['disproof_test']}",
         "",
-        "## 5. Analogy & Honest Boundary",
+        "## 5. Exact Scope & Where This Rule Stops (No Analogies)",
         "",
-        f"- **Familiar Situation:** {wp['familiar_situation']}",
-        f"- **What the Analogy Does Not Preserve:** {wp['what_analogy_does_not_preserve']}",
+        f"- **Where This Rule Stops:** {wp['what_analogy_does_not_preserve']}",
         "",
     ])
 

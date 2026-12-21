@@ -3,6 +3,13 @@
 > **First-Principles SOTA Whitepaper · 2 Themes · 16 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `waiting_or_movement`
 
+## Start Here: Zero-Background Primer
+
+No computer science or math background is needed to read this whitepaper:
+- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
+- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
+- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+
 ## 1. Plain-Language Executive Brief (Everyday Words First)
 
 **Everyday words used:** `kitchen`, `shelf`, `trip`, `batch`, `wait`
@@ -11,37 +18,36 @@
 
 Doing math inside a chip is fast, while hauling stored numbers off a distant shelf is slow. When a chip writes one word at a time, it spends almost every beat waiting on the shelf trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.
 
-## 2. First-Principles Diagnosis: Problem, Challenge & Mechanism
+## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
-- **Why It Is a Problem:** Modern chips can finish billions of math steps in a blink, yet live text generation still feels slow and costly per user. Most of the chip's math units sit idle during single-user token generation.
-- **Why It Is Challenging:** Each new output word forces the chip to haul gigabytes of model weights and past conversation memory across narrow wires from off-chip RAM. Buying faster math circuits does not speed up a system that spends its time waiting for bytes to arrive.
-- **Why the Modern Approach Works:** Shrinking weights to fewer bits, paging conversation memory tightly, splitting prompt reading from word generation, and batching many users together cuts bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math units stay busy.
+- **Why It Is a Problem:** Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip's math circuits sit idle while waiting for numbers to arrive.
+- **Why It Is Challenging:** Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.
+- **Why the Modern Fix Works:** Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy.
 
-## 3. Deep 5-Whys Chain (Down to the Fundamental Wall)
+## 3. Deep 5-Whys Chain (Down to the Hard Limit)
 
-1. **Why 1: Why does generating one word at a time leave expensive chips mostly idle?**  
-   The chip reads the entire model from slow memory just to compute a tiny vector for one word.
-2. **Why 2: Why is reading memory slower than doing the math on the chip?**  
-   Moving electrical charges across chip pins and memory stacks takes far more time and energy than multiplying numbers already in local registers.
-3. **Why 3: Why do long conversations make this slowdown much worse?**  
-   Every earlier word leaves behind a stored key-value record that must also be fetched on every new step.
-4. **Why 4: Why does mixing prompt reading and word generation on one machine cause latency spikes?**  
-   Long prompt reads hog compute while word-by-word users wait in line for memory lanes.
-5. **Why 5: What fundamental wall sits at the bottom?**  
-   The Waiting and Movement Wall: physical memory bandwidth and data movement—not raw arithmetic speed—cap live serving until bytes per token shrink.
+1. **Why 1: Why does writing one word at a time leave fast chips mostly idle?**
+   The chip must haul the entire set of stored numbers from main memory just to pick one single word.
+2. **Why 2: Why is moving data from memory slower than doing math on the chip?**
+   Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor.
+3. **Why 3: Why do long conversations make this slowdown much worse?**
+   Every earlier word leaves behind saved notes in memory that must also be fetched on every new word.
+4. **Why 4: Why does mixing reading long questions and writing single words on one machine cause delays?**
+   Reading a long question hogs the chip while single-word writers wait in line for memory wires.
+5. **Why 5: What hard limit sits at the bottom?**
+   Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word.
 
 ## 4. 5-Rung Why-Ladder Summary
 
 - **What Changed:** Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.
-- **Why It Helps (Mechanism):** Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.
+- **Why It Helps (Direct Cause):** Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.
 - **Why That Matters:** It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate. (`waiting_or_movement`)
-- **Simple Physical Picture:** A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.
-- **Disproof Test:** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
+- **Direct Physical Reality:** A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.
+- **Disproof Test (What Would Prove This Wrong):** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
 
-## 5. Analogy & Honest Boundary
+## 5. Exact Scope & Where This Rule Stops (No Analogies)
 
-- **Familiar Situation:** Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.
-- **What the Analogy Does Not Preserve:** Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.
+- **Where This Rule Stops:** Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.
 
 ## 6. Deterministic Zero-GPU Verification Evidence
 

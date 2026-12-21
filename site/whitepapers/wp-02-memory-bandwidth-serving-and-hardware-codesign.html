@@ -34,12 +34,12 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
   <div><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-61753" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-10499" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-61753)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-10499)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
@@ -88,12 +88,12 @@
 </svg></div>
   <div><svg viewBox="0 0 560 310" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-63382" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-98972" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-63382)" />
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-98972)" />
   <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
   <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
@@ -147,32 +147,32 @@
 
 <h2>3. First-Principles Diagnosis: Problem, Challenge &amp; Mechanism</h2>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Modern chips can finish billions of math steps in a blink, yet live text generation still feels slow and costly per user. Most of the chip&#x27;s math units sit idle during single-user token generation.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Challenging</div><p>Each new output word forces the chip to haul gigabytes of model weights and past conversation memory across narrow wires from off-chip RAM. Buying faster math circuits does not speed up a system that spends its time waiting for bytes to arrive.</p></div>
-  <div class="card"><div class="eyebrow">Why SOTA Works</div><p>Shrinking weights to fewer bits, paging conversation memory tightly, splitting prompt reading from word generation, and batching many users together cuts bytes moved per word. Once fewer bytes cross the wire per math step, the chip&#x27;s math units stay busy.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip&#x27;s math circuits sit idle while waiting for numbers to arrive.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Challenging</div><p>Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.</p></div>
+  <div class="card"><div class="eyebrow">Why SOTA Works</div><p>Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip&#x27;s math circuits stay busy.</p></div>
 </div>
 
 <h2>4. Deep 5-Whys Chain (Down to the Binding Wall)</h2>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 1 of 5</div>
-  <strong>Why 1: Why does generating one word at a time leave expensive chips mostly idle?</strong>
-  <p style="margin:0.35rem 0 0;">The chip reads the entire model from slow memory just to compute a tiny vector for one word.</p>
+  <strong>Why 1: Why does writing one word at a time leave fast chips mostly idle?</strong>
+  <p style="margin:0.35rem 0 0;">The chip must haul the entire set of stored numbers from main memory just to pick one single word.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 2 of 5</div>
-  <strong>Why 2: Why is reading memory slower than doing the math on the chip?</strong>
-  <p style="margin:0.35rem 0 0;">Moving electrical charges across chip pins and memory stacks takes far more time and energy than multiplying numbers already in local registers.</p>
+  <strong>Why 2: Why is moving data from memory slower than doing math on the chip?</strong>
+  <p style="margin:0.35rem 0 0;">Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 3 of 5</div>
   <strong>Why 3: Why do long conversations make this slowdown much worse?</strong>
-  <p style="margin:0.35rem 0 0;">Every earlier word leaves behind a stored key-value record that must also be fetched on every new step.</p>
+  <p style="margin:0.35rem 0 0;">Every earlier word leaves behind saved notes in memory that must also be fetched on every new word.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 4 of 5</div>
-  <strong>Why 4: Why does mixing prompt reading and word generation on one machine cause latency spikes?</strong>
-  <p style="margin:0.35rem 0 0;">Long prompt reads hog compute while word-by-word users wait in line for memory lanes.</p>
+  <strong>Why 4: Why does mixing reading long questions and writing single words on one machine cause delays?</strong>
+  <p style="margin:0.35rem 0 0;">Reading a long question hogs the chip while single-word writers wait in line for memory wires.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 5 of 5</div>
-  <strong>Why 5: What fundamental wall sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">The Waiting and Movement Wall: physical memory bandwidth and data movement—not raw arithmetic speed—cap live serving until bytes per token shrink.</p>
+  <strong>Why 5: What hard limit sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word.</p>
 </div>
 
 <div class="grid" style="margin-top:1.2rem;">

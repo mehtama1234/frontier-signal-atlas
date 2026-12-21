@@ -19,34 +19,34 @@
   ],
   "question_and_purpose": "Why do stiff robots jam and long imaginary plans crash when a tiny bump happens in the real world?",
   "plain_language_brief": "A stiff arm turns a tiny position mismatch into a huge crash force, while a soft spring absorbs the bump. In the same way, planning too many steps ahead with a slightly imperfect mental model lets tiny errors pile up into huge drift. Pairing soft contact with a short, fast horizon keeps control steady.",
-  "why_it_is_a_problem": "Video models can paint scenes that look real for two seconds, yet objects vanish behind corners and robot arms smash into tables when they act in the real world. Pretty frames do not guarantee safe physical motion.",
-  "why_it_is_challenging": "Real motion obeys strict contact, gravity, and torque limits that cannot be averaged away. Small prediction mistakes compound over time and push a moving body past a hard physical boundary before a slow planner can react.",
-  "why_sota_works": "Keeping persistent 3D memory, checking rendered predictions against real camera frames, and wrapping learned motion plans inside hard safety fences prevents drift from becoming a crash. The model imagines futures while physical bounds veto unsafe commands.",
+  "why_it_is_a_problem": "Video programs can draw scenes that look real for two seconds, yet objects vanish behind corners and robot arms hit tables when they act in the real world. Realistic pictures do not guarantee safe physical motion.",
+  "why_it_is_challenging": "Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react.",
+  "why_sota_works": "Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why 1: Why do impressive video generators fail when asked to steer a real robot or vehicle?",
-      "answer": "Pixel prediction rewards smooth textures rather than exact contact forces and solid-object persistence."
+      "question": "Why 1: Why do realistic video programs fail when asked to steer a real robot or car?",
+      "answer": "Predicting pixel colors rewards smooth surfaces rather than exact solid contact and object permanence."
     },
     {
       "step": 2,
-      "question": "Why 2: Why do tiny position errors ruin multi-second plans?",
-      "answer": "When a robot's next move depends on its last imagined state, a millimeter error snowballs step by step."
+      "question": "Why 2: Why do tiny position mistakes ruin plans that look several seconds ahead?",
+      "answer": "When the next move depends on the previous predicted position, a tiny error grows larger at every step."
     },
     {
       "step": 3,
-      "question": "Why 3: Why can you not just average two safe paths around an obstacle?",
-      "answer": "The average of going left and going right goes straight into the wall."
+      "question": "Why 3: Why can a robot not simply average two safe paths around an obstacle?",
+      "answer": "The average of going left and going right goes straight into the obstacle."
     },
     {
       "step": 4,
-      "question": "Why 4: Why do slow cloud planners miss sudden slips or collisions?",
-      "answer": "By the time a delayed correction arrives, real momentum has already carried the arm past recovery."
+      "question": "Why 4: Why do slow remote planners miss sudden slips or bumps?",
+      "answer": "By the time a late correction arrives, real motion has already carried the arm past recovery."
     },
     {
       "step": 5,
-      "question": "Why 5: What fundamental wall sits at the bottom?",
-      "answer": "The Hard Boundary Constraint (paired with Feedback Delay): solid geometry, contact force, and safety fences cannot be softened by averaging."
+      "question": "Why 5: What hard limit sits at the bottom?",
+      "answer": "Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and timing delays cannot be softened by averaging."
     }
   ],
   "why_ladder": {

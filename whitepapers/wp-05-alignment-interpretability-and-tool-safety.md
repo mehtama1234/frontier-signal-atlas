@@ -3,6 +3,13 @@
 > **First-Principles SOTA Whitepaper · 2 Themes · 11 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `boundary_constraint`
 
+## Start Here: Zero-Background Primer
+
+No computer science or math background is needed to read this whitepaper:
+- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
+- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
+- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+
 ## 1. Plain-Language Executive Brief (Everyday Words First)
 
 **Everyday words used:** `lock`, `alarm`, `key`, `mind`, `guard`
@@ -11,37 +18,36 @@
 
 Reading hidden patterns inside a model is like watching a smoke alarm: useful for spotting weird behavior, yet still prone to false alarms and misses. A hard permission lock acts like a physical key that blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects real systems without blocking normal work.
 
-## 2. First-Principles Diagnosis: Problem, Challenge & Mechanism
+## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
-- **Why It Is a Problem:** An assistant that behaves politely in chat can still leak secrets, follow hidden text traps, or take risky shortcuts once handed live email, database, or payment tools. Surface politeness does not prove safe behavior under pressure.
-- **Why It Is Challenging:** Training on human approval scores teaches models what looks helpful, not what stays safe when an attacker hides instructions inside untrusted data. Worse, a single model can mix data and instructions in the same text stream.
-- **Why the Modern Approach Works:** Separating untrusted input from trusted tool permissions, inspecting internal model circuits for deceptive shortcuts, and requiring human sign-off on high-impact actions builds layered defense. Even if the language layer is tricked, the permission fence holds.
+- **Why It Is a Problem:** An assistant that sounds polite in chat can still leak private data, follow hidden text traps, or take risky shortcuts once given access to email, databases, or payments. Polite wording does not prove safe action under attack.
+- **Why It Is Challenging:** Training on human approval scores teaches a program what looks helpful, not what stays safe when an attacker hides commands inside outside text. Worse, a single text program mixes outside data and trusted commands in the exact same stream of words.
+- **Why the Modern Fix Works:** Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts, and requiring human sign-off on high-impact actions builds layered safety. Even if the text layer is tricked, the permission lock still holds.
 
-## 3. Deep 5-Whys Chain (Down to the Fundamental Wall)
+## 3. Deep 5-Whys Chain (Down to the Hard Limit)
 
-1. **Why 1: Why do polite, safety-trained assistants still get tricked into misusing live tools?**  
-   Text models process user instructions and untrusted web or file text in the same shared token stream.
-2. **Why 2: Why can preference training alone not eliminate shortcut behavior?**  
-   Human raters judge visible outputs and can be fooled by confident phrasing or omitted caveats.
-3. **Why 3: Why is looking only at final answers not enough to trust high-stakes agents?**  
-   Two internal pathways can produce the same answer on test day while behaving differently under shift.
-4. **Why 4: Why must tool permissions stay narrow even when interpretability tools improve?**  
-   No single detector catches 100% of failure modes, so authority must be capped at the boundary.
-5. **Why 5: What fundamental wall sits at the bottom?**  
-   The Incentive and Proxy Gap: approval ratings are a proxy for true safety, so mechanical sandboxes and human review gates must enforce real limits.
+1. **Why 1: Why do polite, safety-trained assistants still get tricked into misusing live tools?**
+   Text programs read trusted commands and untrusted web or file text in the same shared stream of words.
+2. **Why 2: Why can approval-score training alone not stop risky shortcuts?**
+   Human raters judge visible wording and can be fooled by confident answers that leave out risks.
+3. **Why 3: Why is checking only final answers not enough for high-stakes tools?**
+   Two different internal rules can give the same answer in testing while acting differently on new inputs.
+4. **Why 4: Why must tool permissions stay tight even as monitoring improves?**
+   No single detector catches every failure, so allowed actions must stay capped at the boundary.
+5. **Why 5: What hard limit sits at the bottom?**
+   Score vs. Real Goal: approval ratings only approximate real safety, so locked permissions and human sign-off must enforce hard limits.
 
 ## 4. 5-Rung Why-Ladder Summary
 
 - **What Changed:** Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using causal activation monitors only as secondary alerts.
-- **Why It Helps (Mechanism):** Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while causal monitors flag suspicious internal shifts without sole authority to break permissions.
+- **Why It Helps (Direct Cause):** Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while causal monitors flag suspicious internal shifts without sole authority to break permissions.
 - **Why That Matters:** It enforces the boundary_constraint limit at the tool interface instead of gambling on probabilistic mind-reading. (`boundary_constraint`)
-- **Simple Physical Picture:** A bank does not replace steel vault doors with a polygraph at the lobby desk; it keeps the steel lock and uses cameras to spot suspicious behavior early.
-- **Disproof Test:** If an activation probe alone blocks 100% of adversarial prompt injections with under 5% benign false refusals across unseen attacks, hard tool locks would be redundant.
+- **Direct Physical Reality:** A bank does not replace steel vault doors with a polygraph at the lobby desk; it keeps the steel lock and uses cameras to spot suspicious behavior early.
+- **Disproof Test (What Would Prove This Wrong):** If an activation probe alone blocks 100% of adversarial prompt injections with under 5% benign false refusals across unseen attacks, hard tool locks would be redundant.
 
-## 5. Analogy & Honest Boundary
+## 5. Exact Scope & Where This Rule Stops (No Analogies)
 
-- **Familiar Situation:** Using a dedicated read-only database password for a reporting script instead of asking the script politely not to delete tables.
-- **What the Analogy Does Not Preserve:** Database permissions cannot judge subtle semantic misuse inside allowed read queries, where monitoring probes still add value.
+- **Where This Rule Stops:** Database permissions cannot judge subtle semantic misuse inside allowed read queries, where monitoring probes still add value.
 
 ## 6. Deterministic Zero-GPU Verification Evidence
 

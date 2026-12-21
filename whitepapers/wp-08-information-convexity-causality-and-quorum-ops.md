@@ -3,6 +3,13 @@
 > **First-Principles SOTA Whitepaper · 2 Themes · 8 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `information`
 
+## Start Here: Zero-Background Primer
+
+No computer science or math background is needed to read this whitepaper:
+- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
+- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
+- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+
 ## 1. Plain-Language Executive Brief (Everyday Words First)
 
 **Everyday words used:** `slice`, `pool`, `vote`, `receipt`, `noise`
@@ -11,37 +18,36 @@
 
 A tiny test slice swings wildly from pure chance, so reacting to every dip causes false rollbacks. Pooling information across related slices separates real drops from noise. In the same way, stamping every action with a unique receipt and a quorum vote stops network retries from running the same change twice.
 
-## 2. First-Principles Diagnosis: Problem, Challenge & Mechanism
+## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
-- **Why It Is a Problem:** Production AI teams regularly mistake correlation for cause, chase noisy metrics with fragile non-convex tuning, or lose state consistency when network links drop between machines.
-- **Why It Is Challenging:** Observational logs mix true causes with hidden confounders, and distributed servers cannot tell a slow peer from a dead peer during a network split. No amount of extra compute can extract causal truth or consensus that violates information limits.
-- **Why the Modern Approach Works:** Using causal intervention designs separates real levers from coincidence, convex formulations give provable global optima, and quorum commit protocols keep distributed state consistent even when machines fail.
+- **Why It Is a Problem:** Live AI teams often mistake two things happening together for true cause and effect, tune fragile settings on noisy numbers, or corrupt shared records when network links drop between servers.
+- **Why It Is Challenging:** Past logs mix true causes with hidden third factors, and separated servers cannot tell a slow partner from a dead partner during a network drop. No amount of extra computing can recover causal proof or shared agreement that was never carried by the signals.
+- **Why the Modern Fix Works:** Running controlled change tests separates real causes from coincidence, well-shaped optimization problems have one reliable best answer, and majority-vote server logs keep shared records consistent even when machines fail.
 
-## 3. Deep 5-Whys Chain (Down to the Fundamental Wall)
+## 3. Deep 5-Whys Chain (Down to the Hard Limit)
 
-1. **Why 1: Why do models trained on rich historical logs often fail when a team changes a real-world policy?**  
-   Historical correlations break as soon as an intervention changes the hidden path that linked two variables.
-2. **Why 2: Why can adding more observational data not fix a confounded estimate?**  
-   More rows from the same biased process only make the wrong number look falsely precise.
-3. **Why 3: Why do distributed AI clusters corrupt shared memory during network hiccups?**  
-   Two isolated groups of servers can each believe they are the leader and commit conflicting updates.
-4. **Why 4: Why do quorum protocols require a strict majority before committing?**  
-   Any two majorities must overlap in at least one server, preserving a single ordered history.
-5. **Why 5: What fundamental wall sits at the bottom?**  
-   The Information Bottleneck: you cannot recover causal direction or global agreement from signals that never carried the distinguishing bits.
+1. **Why 1: Why do programs trained on past logs often fail when a team changes a real-world rule?**
+   Past patterns break as soon as a real change breaks the hidden link between two measured numbers.
+2. **Why 2: Why does collecting more past log rows not fix a biased estimate?**
+   More rows from the same biased process only make the wrong answer look more certain.
+3. **Why 3: Why do multi-server systems corrupt shared records during network drops?**
+   Two cut-off groups of servers can each believe they are in charge and save conflicting updates.
+4. **Why 4: Why do shared logs require a strict majority of servers to agree before saving?**
+   Any two majorities must share at least one server, which guarantees one single agreed history.
+5. **Why 5: What hard limit sits at the bottom?**
+   Missing Information: you cannot recover true cause-and-effect or shared agreement from signals that never carried the needed facts.
 
 ## 4. 5-Rung Why-Ladder Summary
 
 - **What Changed:** Production assurance stacks combine hierarchical partial pooling, causal DAG checks, convex duality certificates, and idempotent quorum ledgers.
-- **Why It Helps (Mechanism):** Partial pooling shrinks noisy small-slice estimates toward the group average without hiding real global drops, while idempotent quorum receipts ensure retries never duplicate external side effects.
+- **Why It Helps (Direct Cause):** Partial pooling shrinks noisy small-slice estimates toward the group average without hiding real global drops, while idempotent quorum receipts ensure retries never duplicate external side effects.
 - **Why That Matters:** It obeys the information limit by extracting every bit of real signal from sparse slices while preserving exact state identity across lossy networks. (`information`)
-- **Simple Physical Picture:** A baseball scout does not cut a batter after one 0-for-4 game; they blend that game with the player's season record, and a cashier stamps each bill PAID so a dropped card reader never charges twice.
-- **Disproof Test:** If raw unpooled slice gating triggers as few false rollbacks as partial pooling on n=6 slices, or naive retries cause zero duplicate writes under 15% packet drop, these guards are unnecessary.
+- **Direct Physical Reality:** A baseball scout does not cut a batter after one 0-for-4 game; they blend that game with the player's season record, and a cashier stamps each bill PAID so a dropped card reader never charges twice.
+- **Disproof Test (What Would Prove This Wrong):** If raw unpooled slice gating triggers as few false rollbacks as partial pooling on n=6 slices, or naive retries cause zero duplicate writes under 15% packet drop, these guards are unnecessary.
 
-## 5. Analogy & Honest Boundary
+## 5. Exact Scope & Where This Rule Stops (No Analogies)
 
-- **Familiar Situation:** A bank wire transfer using a unique transaction ID so clicking Submit twice during bad Wi-Fi sends the money only once.
-- **What the Analogy Does Not Preserve:** Bank transfers check exact equality of an ID, whereas causal partial pooling must also guard against confounding variables when blending statistical groups.
+- **Where This Rule Stops:** Bank transfers check exact equality of an ID, whereas causal partial pooling must also guard against confounding variables when blending statistical groups.
 
 ## 6. Deterministic Zero-GPU Verification Evidence
 

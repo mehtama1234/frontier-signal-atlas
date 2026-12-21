@@ -19,6 +19,12 @@ BANNED_CLICHES = [
     r"\bdisruptive\b",
     r"\bnext[- ]gen(?:eration)?\b",
     r"\bcutting[- ]edge\b",
+    r"\bhotel shower\b",
+    r"\bfast chef\b",
+    r"\bblurry photo\b",
+    r"\bdelivery service\b",
+    r"\bweight of nails\b",
+    r"\bguardrail on a mountain\b",
 ]
 
 CIRCULAR_WHY = [
