@@ -8,7 +8,7 @@
     "stale_trend_count": 3,
     "single_signal_bottlenecks": 13,
     "bet_watch_alerts": 1,
-    "candidate_signal_count": 0
+    "candidate_signal_count": 8
   },
   "bet_watch_alerts": [
     {
@@ -123,5 +123,78 @@
       "signal_count": 0
     }
   ],
-  "candidate_signals": []
+  "candidate_signals": [
+    {
+      "trend_slug": "rlvr-verifiable-reasoning",
+      "title": "VeriLogic: Reinforcement Learning over Verifiable Logical Reasoning Traces",
+      "url": "http://arxiv.org/abs/2611.29147v1",
+      "published": "2026-11-22",
+      "feed_sha256": "06839a514f840be852f0eb75a8f45921624c09f9583a5151484d7cf2a08d5fb9",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "rlvr-verifiable-reasoning",
+      "title": "Flat-RLVR: Sharpness-Aware Reinforcement Learning with Verifiable Rewards for Reasoning Capacity in LLMs",
+      "url": "http://arxiv.org/abs/2610.29281v1",
+      "published": "2026-10-21",
+      "feed_sha256": "06839a514f840be852f0eb75a8f45921624c09f9583a5151484d7cf2a08d5fb9",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "flow-matching-ot-speedup",
+      "title": "Flow-GRO: A Conditioned-Source Action Head for Flow-Matching Vision-Language-Action Models",
+      "url": "http://arxiv.org/abs/2612.30686v1",
+      "published": "2026-12-18",
+      "feed_sha256": "e11a9b1933f663ed6ea50751a1672da1c40fb9b74399ee6d0a9d4db3eee0fc25",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "flow-matching-ot-speedup",
+      "title": "Photonic Flow Matching",
+      "url": "http://arxiv.org/abs/2612.28158v1",
+      "published": "2026-12-17",
+      "feed_sha256": "e11a9b1933f663ed6ea50751a1672da1c40fb9b74399ee6d0a9d4db3eee0fc25",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "mechanistic-interp-circuits",
+      "title": "From Observation to Explanation: Mechanistic Interpretability of LLM-Generated Code for Principled Repair",
+      "url": "http://arxiv.org/abs/2611.28153v1",
+      "published": "2026-11-19",
+      "feed_sha256": "62b0a7f81d03161a27e077ac74d09f95427d630534774d7ff4a45a8abbaece72",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "mechanistic-interp-circuits",
+      "title": "Can Mechanistic Interpretability Help Explain LLM Agent Failures? A Case Study on Web Element Hallucination",
+      "url": "http://arxiv.org/abs/2611.18514v1",
+      "published": "2026-11-13",
+      "feed_sha256": "62b0a7f81d03161a27e077ac74d09f95427d630534774d7ff4a45a8abbaece72",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "disaggregated-kv-serving",
+      "title": "PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving",
+      "url": "http://arxiv.org/abs/2612.26609v1",
+      "published": "2026-12-16",
+      "feed_sha256": "5903e9c7d3615d5f46f164fec238c0e200e1c73be6911a652d22b8b4e3b17387",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "disaggregated-kv-serving",
+      "title": "Two Birds, One Pass: Unified Prefill and Decode Routing for PD-Disaggregated LLM Serving",
+      "url": "http://arxiv.org/abs/2612.14893v1",
+      "published": "2026-12-09",
+      "feed_sha256": "5903e9c7d3615d5f46f164fec238c0e200e1c73be6911a652d22b8b4e3b17387",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    }
+  ]
 }
