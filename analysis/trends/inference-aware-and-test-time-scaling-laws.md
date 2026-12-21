@@ -10,14 +10,14 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla's 20-tokens-per-parameter rule optimizes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 tokens per parameter.
-- **Industrial Lab Signal**: T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly optimize model size N, tokens D, and repeated test-time samples k across >100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.
-- **Industry Deployment Signal**: Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving FLOPs thousands of times per weight, making smaller overtrained models far cheaper over the full deployment lifecycle.
+- **Academia Signal**: Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla's 20-tokens-per-parameter rule tunes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 tokens per parameter.
+- **Industrial Lab Signal**: T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly tune model size N, tokens D, and repeated test-time samples k across >100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.
+- **Industry Deployment Signal**: Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving math operations thousands of times per weight, making smaller overtrained models far cheaper over the full deployment lifecycle.
 - **Gap Diagnosis**: Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test-time sampling cost blows past serving budgets.
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Scaling-law optimization moved from minimizing pretraining loss at fixed training FLOPs (D = 20N) to jointly minimizing total lifecycle error across model size N, pretraining tokens D, and repeated test-time samples k.
+1. **What changed**: Scaling-law optimization moved from minimizing pretraining loss at fixed training math operations (D = 20N) to jointly minimizing total lifecycle error across model size N, pretraining tokens D, and repeated test-time samples k.
 2. **Why it helps**: Packing more training experience into a smaller model shrinks the per-token cost of every future inference pass and allows more test-time tries within the same fixed serving compute budget.
 3. **Why that matters** (`boundary_constraint`): Every real deployment faces a hard combined compute budget across training and serving, so over-sizing weights starves repeated test-time search.
 4. **Simple picture**: Hiring a compact, deeply practiced sprinter who can run ten fast heats on race day instead of a giant heavy runner who burns the entire travel budget getting to the stadium.

@@ -20,7 +20,7 @@
 1. **What changed**: Replace single-unit or averaged mean-field extrapolations with finite-size order-parameter tracking across dimension and coupling-to-noise ratios, as modeled by Metropolis updates on a coupled 2D Ising lattice.
 2. **Why it helps**: Tracking spatial correlations and neighbor fluctuations separates genuine collective alignment across a critical boundary from smooth finite-grid rounding or mean-field overestimates that ignore local noise.
 3. **Why that matters** (`boundary_constraint`): It directly addresses a boundary_constraint limit: global order cannot form below the required interaction dimension (1D never transitions above zero temperature) or above the critical noise boundary, and finite grids inevitably blur the sharp corner.
-4. **Simple picture**: Imagine a crowd of neighbors on a city grid deciding whether to face north or south: when chatter noise is high each block flips randomly, but once chatter drops past a tipping point, neighbor agreement locks the whole city into one direction.
+4. **Simple picture**: On a grid of interacting agents choosing between two states, high random noise keeps each unit flipping independently, but once noise drops past a sharp threshold, local agreement locks the entire grid into one state.
 5. **Disproof test**: If increasing grid size from 40 by 40 upward fails to sharpen the magnetization drop around T_c = 2.269—or if a 1D chain develops lasting nonzero alignment at positive temperature—then the dimensional and critical-boundary mechanism is falsified.
 
 ## MML 3-Layer Plain-Language Brief

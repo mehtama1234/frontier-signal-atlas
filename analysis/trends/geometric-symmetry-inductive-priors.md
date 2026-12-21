@@ -1,4 +1,4 @@
-# Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields
+# Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields
 
 > **Review Gate**: `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Maturity**: `inflecting` · **Fundamental Limit**: `sample_support`
 
@@ -11,7 +11,7 @@
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
 - **Academia Signal**: Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.
-- **Industrial Lab Signal**: Scientific AI labs debate hard-wired rotational and permutation equivariance against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
+- **Industrial Lab Signal**: Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
 - **Industry Deployment Signal**: Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.
 - **Gap Diagnosis**: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.
 
@@ -20,7 +20,7 @@
 1. **What changed**: Instead of letting a neural network search over arbitrary functions and hope data augmentation teaches every rotation or node reordering, designers restrict every hidden layer to commute with the domain's symmetry group before producing an invariant final answer.
 2. **Why it helps**: Removing candidate functions that violate known domain symmetries shrinks the search space so far fewer labeled examples are needed to pin down the right rule, while keeping intermediate layers equivariant preserves how object parts sit relative to one another.
 3. **Why that matters** (`sample_support`): In high-dimensional domains like 3D molecules and graphs, the number of samples needed to cover every pose and node ordering grows exponentially; without symmetry sharing, even huge datasets leave most orientations unsupported.
-4. **Simple picture**: Picture teaching a child to recognize a wooden chair: if you build the rule so turning the chair simply turns the mental picture of its legs and back together, one view teaches every angle, whereas throwing away part positions early makes a pile of loose chair parts look like a whole chair.
+4. **Simple picture**: A 3D model built with rotation-preserving rules recognizes a molecule at every angle from one training view, whereas dropping part positions early mixes separate atoms into a false match.
 5. **Disproof test**: If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck.
 
 ## MML 3-Layer Plain-Language Brief

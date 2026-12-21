@@ -13,7 +13,7 @@
 - **Academia Signal**: MIT 6.5940 Lectures 16-18 show that high-resolution images and long videos explode dense quadratic attention across dozens of denoising steps unless spatial tokens are aggressively compressed (DC-AE 32x-64x) and attention is linearized or localized.
 - **Industrial Lab Signal**: MIT HAN Lab and frontier media labs ship SANA (linear-attention 4K diffusion), SANA-Video, Sparse VideoGen, Radial Attention for long video, HART hybrid autoregressive-diffusion, and W4A4 SVDQuant.
 - **Industry Deployment Signal**: Real-time image and video apps deploy few-step distilled linear/sparse denoisers and 4-bit quantized weights on consumer GPUs and laptops, while multimodal serving begins disaggregating vision encoders (EPDServe).
-- **Gap Diagnosis**: Compressing spatial tokens 64x and skipping distant attention pairs unlock real-time video synthesis, yet aggressive compression still risks blurring small text and fine geometric consistency.
+- **Gap Diagnosis**: Compressing spatial tokens 64x and skipping distant attention pairs enable real-time video synthesis, yet aggressive compression still risks blurring small text and fine geometric consistency.
 
 ## 5-Rung Why-Ladder
 
@@ -21,7 +21,7 @@
 2. **Why it helps**: Shrinking spatial token grids by 64x and focusing attention on local spatial-temporal neighborhoods removes quadratic token scaling, while the low-rank branch absorbs extreme outliers so 4-bit math preserves fine edges.
 3. **Why that matters** (`information`): Visual generation multiplies tens of thousands of spatial-temporal tokens by dozens of denoising steps, overwhelming compute and memory unless redundant pixel information is compressed first.
 4. **Simple picture**: Picture sketching an animated storyboard by shrinking each frame to compact visual shorthand, checking only nearby frames for motion, and keeping one sharp ink pen for tiny crisp lettering.
-5. **Disproof test**: If 32x-64x latent compression or Radial Attention visibly degrades small text legibility and multi-second object permanence compared to dense 8x latent baselines, then too much spatial information was discarded.
+5. **Disproof test**: If 32x-64x compact internal compression or Radial Attention visibly degrades small text legibility and multi-second object permanence compared to dense 8x compact internal baselines, then too much spatial information was discarded.
 
 ## MML 3-Layer Plain-Language Brief
 

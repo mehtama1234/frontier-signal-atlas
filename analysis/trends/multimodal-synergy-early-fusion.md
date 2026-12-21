@@ -29,7 +29,7 @@
 
 **Everyday words**: `clue`, `joint`, `fast`, `slow`, `check`
 
-**Question & purpose**: When does mixing two data streams early unlock joint meaning that separate scoring can never see, and when does one fast stream quietly starve the other?
+**Question & purpose**: When does mixing two data streams early enable joint meaning that separate scoring can never see, and when does one fast stream quietly starve the other?
 
 **Plain answer**: Sometimes two clues repeat the same fact, and scoring each clue separately works fine. Other times, the real answer only appears when you compare both clues together as a joint pair. Mixing streams early lets a model catch those joint twists. Yet during training, a fast easy stream can grab all the credit before a slow stream learns. A plain sum check and balanced training pauses keep both streams working.
 

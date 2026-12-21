@@ -10,18 +10,18 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Roofline analysis and IO-aware algorithms (FlashAttention, MIT 6.5940 Lab 1) prove that off-chip HBM transfers and host kernel launch gaps—not arithmetic FLOPs—dominate runtime whenever operations per byte sit below the hardware ridge point.
+- **Academia Signal**: Roofline analysis and IO-aware algorithms (FlashAttention, MIT 6.5940 Lab 1) prove that off-chip chip memory transfers and host kernel launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.
 - **Industrial Lab Signal**: Labs build warp-specialized SRAM-tiled kernels (FlashAttention-3, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip SRAM.
-- **Industry Deployment Signal**: Production inference servers capture static decode steps into CUDA Graphs and ship fused quantization-plus-attention kernels so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or HBM round-trips.
-- **Gap Diagnosis**: Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth, so handwritten or compiler-fused IO-aware kernels matter more than shaving raw parameter counts.
+- **Industry Deployment Signal**: Production inference servers capture static decode steps into CUDA Graphs and ship fused quantization-plus-attention kernels so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or fast chip memory round-trips.
+- **Gap Diagnosis**: Every new chip generation widens the gap between Tensor Core compute and chip memory speed, so handwritten or compiler-fused IO-aware kernels matter more than shaving raw parameter counts.
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Replacing unfused eager kernel launches and HBM-materialized intermediate tables with SRAM-tiled fused kernels (FlashAttention/Triton) and replayable CUDA Graphs.
+1. **What changed**: Replacing unfused eager kernel launches and fast chip memory-materialized intermediate tables with SRAM-tiled fused kernels (FlashAttention/Triton) and replayable CUDA Graphs.
 2. **Why it helps**: Keeping intermediate blocks in on-chip SRAM eliminates redundant off-chip memory round-trips, while CUDA Graph capture removes repeated CPU-to-GPU launch pauses between tiny ops.
-3. **Why that matters** (`waiting_or_movement`): Off-chip HBM bandwidth grows far slower than chip arithmetic throughput, leaving compute cores idle whenever intermediate tensors spill to main memory.
+3. **Why that matters** (`waiting_or_movement`): Off-chip chip memory speed grows far slower than chip arithmetic throughput, leaving compute cores idle whenever intermediate tensors spill to main memory.
 4. **Simple picture**: Picture a carpenter who stops after every single nail waiting for instructions and walks half-built chairs back to a distant shed between screws, versus keeping all parts on one workbench and following one printed blueprint.
-5. **Disproof test**: If fusing elementwise ops into SRAM tiles and capturing static CUDA Graphs fails to reduce HBM bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.
+5. **Disproof test**: If fusing elementwise ops into SRAM tiles and capturing static CUDA Graphs fails to reduce fast chip memory bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.
 
 ## MML 3-Layer Plain-Language Brief
 

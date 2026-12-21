@@ -1,10 +1,10 @@
 # Frontier Signal Atlas: Master End-to-End Course Curriculum
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Atlas Scale:** 44 repositories (37 with Why-Ladder packets) | 582 Why-Ladder MML briefs (582/582 zero cliches) | 378 Zero-GPU labs | 20 frontier topics (95 subtopics) | 21 Whitepapers | 21 Slide Decks | 5 RooflineOS hardware families.
+> **Atlas Scale:** 44 repositories (37 with Why-Ladder packets) | 582 Why-Ladder MML briefs (582/582 zero cliches) | 378 Zero-GPU labs | 20 frontier topics (97 subtopics) | 21 Whitepapers | 21 Slide Decks | 5 RooflineOS hardware families.
 > **Pinned Sources (SHA-256):**
 > - `platform/frontend/src/data/course-constellation.json`: `fa85d27c33da33fa12be9e10d08ad9302c8944c21828b8ab27ae3e9c97ca4188`
-> - `platform/frontend/src/data/frontier-landscape.json`: `4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`
+> - `platform/frontend/src/data/frontier-landscape.json`: `22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`
 
 ## 1. Plain-Language Curriculum Overview
 
@@ -27,7 +27,7 @@ This curriculum turns all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-G
 | Why-Ladder MML Briefs | 582 (582/582 zero cliches, 582/582 zero circular whys) | `course-constellation.json` |
 | Deterministic Zero-GPU Labs | 378 | `course-constellation.json` |
 | Deep Surveys | 188 | `course-constellation.json` |
-| Frontier AI Topics / Subtopics | 20 topics / 95 subtopics | `frontier-landscape.json` |
+| Frontier AI Topics / Subtopics | 20 topics / 97 subtopics | `frontier-landscape.json` |
 | Frontier Whitepapers | 21 (1 big-picture + 20 topic deep dives) | `docs/whitepapers/INDEX.md` |
 | Conference Slide Decks | 21 (1 keynote + 20 topic decks) | `docs/decks/INDEX.md` |
 | RooflineOS Hardware Families | 5 (`Serving`, `Quantization`, `Edge / MCU`, `Cluster`, `Visual / Multimodal`) | RooflineOS hardware target matrix |
@@ -52,8 +52,8 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | **Module 1: Information & Representation** | `information` | 31 | 145 | 13 | 18 | Visual / Multimodal (`FastGen`), Quantization (`BitSmith`) |
 | **Module 2: Waiting, Movement & Silicon Roofline** | `waiting_or_movement` | 27 | 96 | 11 | 18 | Serving (`ElasticServe`), Cluster (`ClusterCoPilot`) |
 | **Module 3: Boundary Constraints & Safety Envelopes** | `boundary_constraint` | 34 | 130 | 14 | 18 | Edge / MCU (`TinyForge`), Quantization (`BitSmith`) |
-| **Module 4: Feedback, Delay & Control** | `feedback_or_delay` | 28 | 75 | 12 | 16 | Edge / MCU (`TinyForge`), Cluster (`ClusterCoPilot`) |
-| **Module 5: Sample Support & Generalization** | `sample_support` | 23 | 73 | 8 | 9 | Cluster (`ClusterCoPilot`), Visual / Multimodal (`FastGen`) |
+| **Module 4: Feedback, Delay & Control** | `feedback_or_delay` | 28 | 75 | 12 | 17 | Edge / MCU (`TinyForge`), Cluster (`ClusterCoPilot`) |
+| **Module 5: Sample Support & Generalization** | `sample_support` | 23 | 73 | 8 | 10 | Cluster (`ClusterCoPilot`), Visual / Multimodal (`FastGen`) |
 | **Module 6: Incentives, Verifiers & Autonomous Agents** | `incentive_or_proxy_gap` | 20 | 63 | 11 | 16 | Serving (`ElasticServe`) |
 
 ### Module 1: Information & Representation
@@ -98,7 +98,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | Distributed Consensus, Parallel Silicon & Production AI Assurance | 1 / 4 | [`docs/whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md`](./whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md) | [`docs/decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md`](./decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md) |
 | Flow Matching, SDEs & Contact-Rich Embodied Robotics | 1 / 4 | [`docs/whitepapers/generative_flows_sdes_and_embodied_manipulation.md`](./whitepapers/generative_flows_sdes_and_embodied_manipulation.md) | [`docs/decks/generative_flows_sdes_and_embodied_manipulation-deck.md`](./decks/generative_flows_sdes_and_embodied_manipulation-deck.md) |
 | Information Theory, Convex Duality & Causal-Bayesian Rigor | 1 / 4 | [`docs/whitepapers/information_limits_convexity_and_causal_rigor.md`](./whitepapers/information_limits_convexity_and_causal_rigor.md) | [`docs/decks/information_limits_convexity_and_causal_rigor-deck.md`](./decks/information_limits_convexity_and_causal_rigor-deck.md) |
-| Physical AI, Control & World Models | 1 / 6 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
+| Physical AI, Control & World Models | 1 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
 | Preference Aggregation, Interpretability & Technical AI Safety | 1 / 4 | [`docs/whitepapers/preference_alignment_interpretability_and_safety.md`](./whitepapers/preference_alignment_interpretability_and_safety.md) | [`docs/decks/preference_alignment_interpretability_and_safety-deck.md`](./decks/preference_alignment_interpretability_and_safety-deck.md) |
 | Strategic Agents, Markets & Incentive Design | 1 / 3 | [`docs/whitepapers/strategic_agents_and_market_mechanisms.md`](./whitepapers/strategic_agents_and_market_mechanisms.md) | [`docs/decks/strategic_agents_and_market_mechanisms-deck.md`](./decks/strategic_agents_and_market_mechanisms-deck.md) |
 | World-Model Evaluation, Physics Verification & Deployment Economics | 1 / 3 | [`docs/whitepapers/world_model_evaluation_and_economics.md`](./whitepapers/world_model_evaluation_and_economics.md) | [`docs/decks/world_model_evaluation_and_economics-deck.md`](./decks/world_model_evaluation_and_economics-deck.md) |
@@ -144,7 +144,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | Autonomous Software Factories, Operations & Economics | 1 / 5 | [`docs/whitepapers/autonomous_software_factories_and_ops.md`](./whitepapers/autonomous_software_factories_and_ops.md) | [`docs/decks/autonomous_software_factories_and_ops-deck.md`](./decks/autonomous_software_factories_and_ops-deck.md) |
 | End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 1 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
 | Flow Matching, SDEs & Contact-Rich Embodied Robotics | 1 / 4 | [`docs/whitepapers/generative_flows_sdes_and_embodied_manipulation.md`](./whitepapers/generative_flows_sdes_and_embodied_manipulation.md) | [`docs/decks/generative_flows_sdes_and_embodied_manipulation-deck.md`](./decks/generative_flows_sdes_and_embodied_manipulation-deck.md) |
-| Physical AI, Control & World Models | 1 / 6 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
+| Physical AI, Control & World Models | 1 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
 | Representation, Geometry & Efficient Sequence/Field Models | 1 / 3 | [`docs/whitepapers/representation_geometry_and_efficient_models.md`](./whitepapers/representation_geometry_and_efficient_models.md) | [`docs/decks/representation_geometry_and_efficient_models-deck.md`](./decks/representation_geometry_and_efficient_models-deck.md) |
 | World-Model Evaluation, Physics Verification & Deployment Economics | 1 / 3 | [`docs/whitepapers/world_model_evaluation_and_economics.md`](./whitepapers/world_model_evaluation_and_economics.md) | [`docs/decks/world_model_evaluation_and_economics-deck.md`](./decks/world_model_evaluation_and_economics-deck.md) |
 
@@ -203,7 +203,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 - **Why It Is a Problem:** In multi-step loops, each mistake alters the next input, so small errors compound until the system swings wildly or fails.
 - **Why It Is Hard:** When feedback arrives many steps late, the system cannot tell which earlier move caused the error and over-corrects.
 - **What Physically Changes:** Shorten the delay between action and measurement, add step-by-step checks, and limit how far ahead a system acts without fresh readings.
-- **Real Repo & Packet Counts:** 28 anchored course repositories, 75 Why-Ladder MML packets, 12 frontier topics, and 16 frontier subtopics.
+- **Real Repo & Packet Counts:** 28 anchored course repositories, 75 Why-Ladder MML packets, 12 frontier topics, and 17 frontier subtopics.
 - **RooflineOS Hardware Family Target:** Edge / MCU (`TinyForge`), Cluster (`ClusterCoPilot`)
 - **Capstone Disproof Check:** Add controlled measurement delay or extra open-loop steps in a deterministic control lab. If error stays flat as delay grows without closed-loop correction, the feedback-delay diagnosis is disproved.
 
@@ -229,10 +229,10 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 
 | Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
 | --- | ---: | --- | --- |
+| Physical AI, Control & World Models | 3 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
 | AI for Science, Bio/Drug Discovery & Materials Automation | 2 / 4 | [`docs/whitepapers/ai_for_science_bio_and_materials.md`](./whitepapers/ai_for_science_bio_and_materials.md) | [`docs/decks/ai_for_science_bio_and_materials-deck.md`](./decks/ai_for_science_bio_and_materials-deck.md) |
 | AI Infrastructure, Distributed Training & Inference Serving | 2 / 6 | [`docs/whitepapers/ai_infrastructure_training_and_serving.md`](./whitepapers/ai_infrastructure_training_and_serving.md) | [`docs/decks/ai_infrastructure_training_and_serving-deck.md`](./decks/ai_infrastructure_training_and_serving-deck.md) |
 | Autonomous Software Factories, Operations & Economics | 2 / 5 | [`docs/whitepapers/autonomous_software_factories_and_ops.md`](./whitepapers/autonomous_software_factories_and_ops.md) | [`docs/decks/autonomous_software_factories_and_ops-deck.md`](./decks/autonomous_software_factories_and_ops-deck.md) |
-| Physical AI, Control & World Models | 2 / 6 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
 | Collective Dynamics, Emergence & Phase Transitions | 1 / 3 | [`docs/whitepapers/collective_dynamics_and_phase_transitions.md`](./whitepapers/collective_dynamics_and_phase_transitions.md) | [`docs/decks/collective_dynamics_and_phase_transitions-deck.md`](./decks/collective_dynamics_and_phase_transitions-deck.md) |
 | Data Flywheels, Synthetic Data, Continual Learning & Memory | 1 / 3 | [`docs/whitepapers/data_flywheels_continual_learning_and_memory.md`](./whitepapers/data_flywheels_continual_learning_and_memory.md) | [`docs/decks/data_flywheels_continual_learning_and_memory-deck.md`](./decks/data_flywheels_continual_learning_and_memory-deck.md) |
 | Distributed Consensus, Parallel Silicon & Production AI Assurance | 1 / 4 | [`docs/whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md`](./whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md) | [`docs/decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md`](./decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md) |
@@ -249,7 +249,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 - **Why It Is a Problem:** Models look calm on common test cases while failing silently on rare edge cases that barely appeared in training data.
 - **Why It Is Hard:** Repeating common examples raises average scores without adding any real evidence about rare failure zones.
 - **What Physically Changes:** Collect real examples in thin zones, add rules that hold across shifts, and make the system abstain when input support is missing.
-- **Real Repo & Packet Counts:** 23 anchored course repositories, 73 Why-Ladder MML packets, 8 frontier topics, and 9 frontier subtopics.
+- **Real Repo & Packet Counts:** 23 anchored course repositories, 73 Why-Ladder MML packets, 8 frontier topics, and 10 frontier subtopics.
 - **RooflineOS Hardware Family Target:** Cluster (`ClusterCoPilot`), Visual / Multimodal (`FastGen`)
 - **Capstone Disproof Check:** Test the model on a held-out shifted slice with zero overlap in training data. If error matches common-case error with no added data coverage or built-in rule, the sample-support claim is disproved.
 
@@ -276,10 +276,10 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
 | --- | ---: | --- | --- |
 | Information Theory, Convex Duality & Causal-Bayesian Rigor | 2 / 4 | [`docs/whitepapers/information_limits_convexity_and_causal_rigor.md`](./whitepapers/information_limits_convexity_and_causal_rigor.md) | [`docs/decks/information_limits_convexity_and_causal_rigor-deck.md`](./decks/information_limits_convexity_and_causal_rigor-deck.md) |
+| Physical AI, Control & World Models | 2 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
 | AI for Science, Bio/Drug Discovery & Materials Automation | 1 / 4 | [`docs/whitepapers/ai_for_science_bio_and_materials.md`](./whitepapers/ai_for_science_bio_and_materials.md) | [`docs/decks/ai_for_science_bio_and_materials-deck.md`](./decks/ai_for_science_bio_and_materials-deck.md) |
 | Data Flywheels, Synthetic Data, Continual Learning & Memory | 1 / 3 | [`docs/whitepapers/data_flywheels_continual_learning_and_memory.md`](./whitepapers/data_flywheels_continual_learning_and_memory.md) | [`docs/decks/data_flywheels_continual_learning_and_memory-deck.md`](./decks/data_flywheels_continual_learning_and_memory-deck.md) |
 | End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 1 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
-| Physical AI, Control & World Models | 1 / 6 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
 | Representation, Geometry & Efficient Sequence/Field Models | 1 / 3 | [`docs/whitepapers/representation_geometry_and_efficient_models.md`](./whitepapers/representation_geometry_and_efficient_models.md) | [`docs/decks/representation_geometry_and_efficient_models-deck.md`](./decks/representation_geometry_and_efficient_models-deck.md) |
 | Test-Time Compute, Search & Self-Improvement | 1 / 5 | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
 | World Models in Production: Driving, Scientific & Digital Simulators | 1 / 3 | [`docs/whitepapers/world_models_industrial_verticals.md`](./whitepapers/world_models_industrial_verticals.md) | [`docs/decks/world_models_industrial_verticals-deck.md`](./decks/world_models_industrial_verticals-deck.md) |
@@ -324,7 +324,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | Test-Time Compute, Search & Self-Improvement | 2 / 5 | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
 | Data Flywheels, Synthetic Data, Continual Learning & Memory | 1 / 3 | [`docs/whitepapers/data_flywheels_continual_learning_and_memory.md`](./whitepapers/data_flywheels_continual_learning_and_memory.md) | [`docs/decks/data_flywheels_continual_learning_and_memory-deck.md`](./decks/data_flywheels_continual_learning_and_memory-deck.md) |
 | Efficient AI Systems, Compression & Hardware Co-Design | 1 / 10 | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
-| Physical AI, Control & World Models | 1 / 6 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
+| Physical AI, Control & World Models | 1 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
 | Strategic Agents, Markets & Incentive Design | 1 / 3 | [`docs/whitepapers/strategic_agents_and_market_mechanisms.md`](./whitepapers/strategic_agents_and_market_mechanisms.md) | [`docs/decks/strategic_agents_and_market_mechanisms-deck.md`](./decks/strategic_agents_and_market_mechanisms-deck.md) |
 | World-Model Evaluation, Physics Verification & Deployment Economics | 1 / 3 | [`docs/whitepapers/world_model_evaluation_and_economics.md`](./whitepapers/world_model_evaluation_and_economics.md) | [`docs/decks/world_model_evaluation_and_economics-deck.md`](./decks/world_model_evaluation_and_economics-deck.md) |
 | World Models in Production: Driving, Scientific & Digital Simulators | 1 / 3 | [`docs/whitepapers/world_models_industrial_verticals.md`](./whitepapers/world_models_industrial_verticals.md) | [`docs/decks/world_models_industrial_verticals-deck.md`](./decks/world_models_industrial_verticals-deck.md) |

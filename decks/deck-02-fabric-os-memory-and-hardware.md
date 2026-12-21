@@ -87,7 +87,7 @@
 
 - Studio routes: /fabric, /labs, /operations
 - UI modules: @mehtama1234/signal-desk-ui/charts, @mehtama1234/signal-desk-ui/boards
-- Failure avoided: Buying faster math chips while single-user text generation stays stuck waiting on off-chip memory speed
+- Failure avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM
 
 > **Speaker Notes:** Full North Star thesis: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.
 

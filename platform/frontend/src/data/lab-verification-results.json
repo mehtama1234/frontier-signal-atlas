@@ -95,7 +95,7 @@
         "naive_retry_duplicate_writes": 17,
         "idempotent_quorum_duplicate_writes": 0
       },
-      "takeaway": "Hierarchical partial pooling suppresses small-slice false rollbacks while idempotent quorum receipts eliminate duplicate side effects under packet drops."
+      "takeaway": "Hierarchical partial pooling suppresses small-slice false rollbacks while one-time majority-vote receipts eliminate duplicate side effects under packet drops."
     }
   ]
 }

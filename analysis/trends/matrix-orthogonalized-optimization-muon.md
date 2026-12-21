@@ -11,17 +11,17 @@
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
 - **Academia Signal**: D2L modern optimization synthesis and spectral steepest-descent theory show diagonal preconditioners (AdamW) miss off-diagonal curvature in 2D weight tables, whereas orthogonalizing the momentum matrix equalizes singular-value progress.
-- **Industrial Lab Signal**: Moonlight (3B/16B MoE trained to 5.7T tokens, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training FLOP savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.
+- **Industrial Lab Signal**: Moonlight (3B/16B MoE trained to 5.7T tokens, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training math operation savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.
 - **Industry Deployment Signal**: Production pretraining stacks adopting Muon still keep AdamW for 1D norms/embeddings and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.
-- **Gap Diagnosis**: Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul FLOPs and collective traffic for half the total training steps.
+- **Gap Diagnosis**: Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul math operations and collective traffic for half the total training steps.
 
 ## 5-Rung Why-Ladder
 
 1. **What changed**: Muon replaces per-coordinate diagonal rescaling (AdamW) on 2D weight layers with fast Newton-Schulz matrix orthogonalization, matched RMS update scaling, and decoupled weight decay.
 2. **Why it helps**: Pushing all nonzero singular values of the momentum update toward one moves weights equally along rare, low-curvature directions instead of letting high-variance directions dominate every step.
-3. **Why that matters** (`boundary_constraint`): Ill-conditioned curvature boundaries in coupled 2D layers force diagonal optimizers to take tiny steps along flat directions, doubling total training FLOPs.
+3. **Why that matters** (`boundary_constraint`): Ill-conditioned curvature boundaries in coupled 2D layers force diagonal optimizers to take tiny steps along flat directions, doubling total training math operations.
 4. **Simple picture**: Stepping down a slanted canyon where your compass equalizes stride length across both steep canyon walls and the gentle floor at once, instead of taking giant leaps sideways and tiny shuffles forward.
-5. **Disproof test**: Optimize an ill-conditioned matrix regression loss whose singular values span 1000x using AdamW and Newton-Schulz Muon at matched step budgets; if Muon fails to equalize progress across small singular modes, the explanation is falsified.
+5. **Disproof test**: Train an ill-conditioned matrix regression loss whose singular values span 1000x using AdamW and Newton-Schulz Muon at matched step budgets; if Muon fails to equalize progress across small singular modes, the explanation is falsified.
 
 ## MML 3-Layer Plain-Language Brief
 

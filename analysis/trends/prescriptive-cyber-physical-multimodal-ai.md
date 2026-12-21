@@ -10,15 +10,15 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Operations research and multimodal AI converge on Prescriptive Neural Networks (PNN) with doubly-robust counterfactual rewards + Mirrored Optimal Classification Trees, multistage Decision-Focused Learning (arXiv:2611.34419, Nov 2026), Axiomatic FR-DP functional uncoupling, and Grounded AI for wicked urban problems.
+- **Academia Signal**: Operations research and multimodal AI converge on Prescriptive Neural Networks (PNN) with doubly-steady counterfactual rewards + Mirrored Optimal Classification Trees, multistage Decision-Focused Learning (arXiv:2611.34419, Nov 2026), Axiomatic FR-DP functional uncoupling, and Grounded AI for wicked urban problems.
 - **Industrial Lab Signal**: Applied labs build multimodal digital threads for LPBF metal manufacturing (IR + optical + acoustic emission per voxel), stepwise 3-stage ControlNet urban planning (He et al. 2025), and self-evolving algorithmic discovery agents (AlphaEvolve, CORAL, Meta-Harness) for operations and systems.
 - **Industry Deployment Signal**: Hospitals (TAVR, REBOA trauma), transit agencies (Chicago Transit Authority Route 81 RL bus dispatching), and power-grid/supply-chain operators report large operational gains when training directly on decision cost—but only when human compliance, interpretability, and functional uncoupling are designed in from day one.
-- **Gap Diagnosis**: Standard ML teams still optimize forecast MSE and ship opaque commands, even though REBOA trauma benchmarks (-19.69% Regress & Compare vs. +17.87% PNN), Newton Wellesley ER flow (~50% wait drop only after uncoupling), and CTA driver non-compliance (58% vs. 19% wait reduction) prove prediction accuracy alone fails in physical loops.
+- **Gap Diagnosis**: Standard ML teams still tune forecast MSE and ship opaque commands, even though REBOA trauma benchmarks (-19.69% Regress & Compare vs. +17.87% PNN), Newton Wellesley ER flow (~50% wait drop only after uncoupling), and CTA driver non-compliance (58% vs. 19% wait reduction) prove prediction accuracy alone fails in physical loops.
 
 ## 5-Rung Why-Ladder
 
 1. **What changed**: Replace two-stage MSE forecasting and functionally coupled black-box controllers with decision-focused prescriptive losses (PNN + Mirrored OCT), Axiomatic functional uncoupling, and human-in-the-loop stepwise physical control.
-2. **Why it helps**: Training directly on doubly-robust counterfactual action cost aligns updates with asymmetric operational penalties, uncoupling functional requirements removes structural bottlenecks that parameter tuning cannot clear, and human-auditable rules preserve operator compliance.
+2. **Why it helps**: Training directly on doubly-steady counterfactual action cost aligns updates with asymmetric operational penalties, uncoupling functional requirements removes structural bottlenecks that parameter tuning cannot clear, and human-auditable rules preserve operator compliance.
 3. **Why that matters** (`incentive_or_proxy_gap`): Closes both the incentive_or_proxy_gap between forecast error and real operational cost and the feedback_or_delay wall caused by human operator overrides in live physical systems.
 4. **Simple picture**: Packing an umbrella at a 30% rain chance beats predicting 'no rain' by average error because getting soaked hurts far more—and telling a bus driver to wait only works if the driver trusts the prompt.
 5. **Disproof test**: If minimizing symmetric forecast MSE consistently matched decision-focused prescriptive policies under asymmetric shortage/mortality costs, or if aggressive opaque RL commands maintained full operator compliance in transit and factories, prescriptive grounded design would not be needed.

@@ -20,7 +20,7 @@
 1. **What changed**: Post-training replaces a learned human-preference reward model with an automated verifier on checkable tasks, scoring a group of sampled reasoning traces per prompt relative to their group baseline while constraining drift from a reference policy.
 2. **Why it helps**: Comparing each sampled trace against other tries on the same prompt removes the need to train a separate critic network and directly reinforces reasoning steps that pass an objective check rather than mimicking human style preferences.
 3. **Why that matters** (`incentive_or_proxy_gap`): It narrows the incentive_or_proxy_gap on tasks with exact checkers, because the training signal is tied to a rule-based correctness test instead of a noisy surrogate preference model—yet any loophole in the checker reopens the same proxy gap.
-4. **Simple picture**: Imagine a student practicing math with a grading machine that checks the final boxed answer and compares eight practice attempts against each other; the student learns which work habits reach the right box, unless the machine only checks whether the right number appears somewhere on the page.
+4. **Simple picture**: An automated math grader checks the final answer and scores eight attempts against each other; the model learns working steps that reach the right answer, unless the grader only checks whether the number appears anywhere in the text.
 5. **Disproof test**: If a model's verifier reward climbs steadily during training while its score on a separate held-out evaluation set with stricter grading rules stalls or drops, then the update signal is exploiting checker quirks rather than building general reasoning.
 
 ## MML 3-Layer Plain-Language Brief

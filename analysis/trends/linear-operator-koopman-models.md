@@ -19,9 +19,9 @@
 
 1. **What changed**: Instead of linearizing a bending nonlinear system only near one operating point, the model lifts the raw state into a richer list of derived measurements—such as squares, products, or learned features—and fits a fixed linear step-ahead rule on that lifted list.
 2. **Why it helps**: Tracking derived combinations alongside raw variables absorbs the bending interaction terms into the lifted coordinates, allowing global linear prediction, filtering, and control tools to operate across a wide region rather than failing the moment the state moves away from one point.
-3. **Why that matters** (`boundary_constraint`): Exact closure of the linear operator requires an infinite function space, so any finite computer model faces a hard truncation boundary where missing observables leak approximation error or instability back into long-horizon rollouts.
-4. **Simple picture**: Picture a curved roller-coaster track painted on a flat sheet of paper: if you lift the sheet into three dimensions and tilt it just right, the curving path can look like a straight ruler line, but only if you added enough extra dimensions to capture every twist.
-5. **Disproof test**: If expanding the lifted coordinate dictionary fails to reduce multi-step rollout error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics.
+3. **Why that matters** (`boundary_constraint`): Exact closure of the linear operator requires an infinite function space, so any finite computer model faces a hard truncation boundary where missing observables leak approximation error or instability back into long-horizon step-by-step trials.
+4. **Simple picture**: Lifting a curved physical trajectory into a higher-dimensional feature list lets a single linear matrix step predict the motion forward, provided the feature list captures every active mode.
+5. **Disproof test**: If expanding the lifted coordinate dictionary fails to reduce multi-step step-by-step trial error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics.
 
 ## MML 3-Layer Plain-Language Brief
 

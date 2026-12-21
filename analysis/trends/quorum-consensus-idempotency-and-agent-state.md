@@ -1,4 +1,4 @@
-# Quorum Consensus, Idempotency Keys & Linearizable Agent State
+# Majority-Vote Consensus, Idempotency Keys & Linearizable Agent State
 
 > **Review Gate**: `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Maturity**: `inflecting` · **Fundamental Limit**: `information`
 
@@ -17,7 +17,7 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-quorum replicated logs (Raft).
+1. **What changed**: Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-majority-vote replicated logs (Raft).
 2. **Why it helps**: Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.
 3. **Why that matters** (`information`): Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.
 4. **Simple picture**: Writing a unique check number on every bank check so mailing a photocopy twice never pays twice, and needing 3 of 5 board votes so two split rooms cannot pass rival rules.

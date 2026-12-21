@@ -11,7 +11,7 @@
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
 - **Academia Signal**: David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.
-- **Industrial Lab Signal**: Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.
+- **Industrial Lab Signal**: Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with compact internal measurement-error submodels so noisy instruments neither overfit nor understate physical laws.
 - **Industry Deployment Signal**: Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.
 - **Gap Diagnosis**: Teams assume 'more rows fix noisy sensors' and 'cross-validation alone picks complexity,' missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.
 
@@ -21,7 +21,7 @@
 2. **Why it helps**: Probability conservation automatically penalizes vague overly flexible models, while explicit sensor-error modeling restores slopes flattened by input noise.
 3. **Why that matters** (`sample_support`): With finite data, peak-fit scoring overfits; and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.
 4. **Simple picture**: Reading a blurry ruler makes tall and short bars look closer together than they are, flattening the real trend no matter how many bars you measure.
-5. **Disproof test**: If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.
+5. **Disproof test**: If predictor measurement noise is tiny compared to true population variation, naive regression and compact internal error modeling give virtually identical slopes.
 
 ## MML 3-Layer Plain-Language Brief
 

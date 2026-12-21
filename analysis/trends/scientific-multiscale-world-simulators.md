@@ -10,7 +10,7 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Computational physics and scientific ML formalize learned PDE and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error rollouts blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.
+- **Academia Signal**: Computational physics and scientific ML formalize learned PDE and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error step-by-step trials blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.
 - **Industrial Lab Signal**: Google DeepMind's GraphCast and diffusion-based GenCast generate 15-day global ensemble forecasts (0.25-degree resolution, >80 variables) in 8 minutes—beating ECMWF ENS on 97.4% of 1,320 evaluated targets—while GenBio AI's AIDO Cell Simulator extends multi-scale world modeling to cellular perturbation dynamics.
 - **Industry Deployment Signal**: National meteorological agencies, renewable-grid operators, insurers, and biotech R&D teams adopt learned scientific world models for orders-of-magnitude faster ensemble risk sweeps, yet keep traditional physics solvers and wet-lab assays as ground-truth anchors whenever regimes drift outside historical reanalysis or assay distributions.
 - **Gap Diagnosis**: Data-driven scientific simulators slash inference time from supercomputer hours to minutes, but because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations.
@@ -21,7 +21,7 @@
 2. **Why it helps**: Learning the coarse-to-fine transition directly from decades of reanalysis data bypasses tiny numerical stability time-steps, while diffusion-based ensemble sampling preserves sharp extreme-event tails (such as cyclone tracks) instead of washing them out into a blurry mean.
 3. **Why that matters** (`boundary_constraint`): Chaotic physical systems obey strict conservation boundaries and amplify small initial uncertainties; if a simulator blurs uncertainty or runs too slowly to sample ensembles, decision makers miss rare extreme tail risks.
 4. **Simple picture**: Picture forecasting where a hurricane will make landfall: averaging five possible storm paths into one blurry line right down the middle predicts calm weather everywhere, whereas drawing fifty sharp sample tracks shows every coastal town its real storm risk.
-5. **Disproof test**: If a learned weather or cellular world model drifts into unphysical energy/mass violations over multi-week rollouts or scores worse than a numerical physics solver on unprecedented out-of-distribution climate regimes, then learned data transitions cannot replace explicit conservation constraints alone.
+5. **Disproof test**: If a learned weather or cellular world model drifts into unphysical energy/mass violations over multi-week step-by-step trials or scores worse than a numerical physics solver on unprecedented out-of-distribution climate regimes, then learned data transitions cannot replace explicit conservation constraints alone.
 
 ## MML 3-Layer Plain-Language Brief
 

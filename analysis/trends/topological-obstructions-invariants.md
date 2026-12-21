@@ -11,9 +11,9 @@
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
 - **Academia Signal**: Topology, game theory, and differential equations use fixed-point obstructions like Brouwer's theorem to prove that steady states or Nash equilibria must exist on closed convex domains without relying on any specific distance metric or update formula.
-- **Industrial Lab Signal**: Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or latent sets guarantee a stationary point, while confronting the gap between existence proofs and iterative convergence.
+- **Industrial Lab Signal**: Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or compact internal sets guarantee a stationary point, while confronting the gap between existence proofs and iterative convergence.
 - **Industry Deployment Signal**: Automated market makers, routing optimizers, and multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable, only to see cycles when domain holes or non-contractive updates appear.
-- **Gap Diagnosis**: Academia's topological obstruction guarantees existence on hole-free closed domains like a disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.
+- **Gap Diagnosis**: Academia's topological obstruction guarantees existence on hole-free closed domains such as a solid disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.
 
 ## 5-Rung Why-Ladder
 
@@ -33,7 +33,7 @@
 
 **Plain answer**: On a solid disk with no hole, you cannot smoothly stir every spot away from its start without a tear. Any smooth rule that keeps every spot inside the shape gets trapped by the rim and must leave at least one spot still.
 
-**What flips the answer**: If the shape has a hole in the middle, like a flat ring, you can spin the whole ring smoothly and leave no spot still. Also, knowing a still spot exists does not tell you where to find it.
+**What flips the answer**: If the shape has a hole in the middle, such as a flat ring, you can spin the whole ring smoothly and leave no spot still. Also, knowing a still spot exists does not tell you where to find it.
 
 ### Layer 2 — Familiar Analogy & Transfer
 

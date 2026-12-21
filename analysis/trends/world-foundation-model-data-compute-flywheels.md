@@ -10,7 +10,7 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and KV-cache memory-movement walls.
+- **Academia Signal**: Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved prompt memory memory-movement walls.
 - **Industrial Lab Signal**: NVIDIA's Cosmos platform (Cosmos-Predict1 -> Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation.
 - **Industry Deployment Signal**: Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch, so the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and GPU budgets.
 - **Gap Diagnosis**: Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation, yet raw video volume alone hits a hard ceiling without action-aligned telemetry, 3D geometry, and memory-bounded inference architectures.
@@ -19,7 +19,7 @@
 
 1. **What changed**: Instead of every robotics or driving team training a brittle visual simulator from scratch on tiny in-house logs, World Foundation Model platforms curate hundreds of millions of filtered video clips into a shared flow-based pretrained backbone (2B–14B) and pair it with compressed Sim2Real transfer models (3.5x smaller) and RL post-training.
 2. **Why it helps**: Centralizing video curation and broad physical pretraining amortizes the steep compute cost across downstream domains, while smaller specialized transfer models cut inference memory traffic and wall-clock latency during synthetic data generation and policy testing.
-3. **Why that matters** (`waiting_or_movement`): Video world models face twin bottlenecks of data-curation cost and inference memory movement: uncurated web video wastes training flops on cuts and camera shake, while oversized unpruned models stall real-time simulation loops.
+3. **Why that matters** (`waiting_or_movement`): Video world models face twin bottlenecks of data-curation cost and inference memory movement: uncurated web video wastes training math work on cuts and camera shake, while oversized unpruned models stall real-time simulation loops.
 4. **Simple picture**: Picture building a commercial kitchen: instead of every chef smelting their own steel and forging pans from ore, one foundry stamps durable base cookware and each chef seasons it for their own menu so meals leave the stove on time.
 5. **Disproof test**: If small domain-specific simulators trained solely on in-house robot or driving logs match the physical generalization and synthetic-data value of 200M-clip pretrained World Foundation Models at lower total compute cost, then general WFM pretraining is not paying off.
 

@@ -190,8 +190,8 @@
       ],
       "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
       "anti_patterns": [
-        "Buying faster math chips while single-user text generation stays stuck waiting on off-chip memory speed.",
-        "Retrying failed external tool calls without one-time majority-vote receipts."
+        "Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM.",
+        "Retrying failed external tool calls without idempotent quorum receipts."
       ],
       "theme_ids": [
         "efficient_ai_systems_and_hardware_codesign",
@@ -199,7 +199,7 @@
         "distributed_consensus_parallel_silicon_and_production_ai"
       ],
       "roadmap": {
-        "now_2w": "Benchmark split prompt-and-answer routing, shared prompt memory reuse, and one-time majority-vote handoffs in the Fabric planner.",
+        "now_2w": "Benchmark regime-aware routing + shared prefix KV fabric + idempotent quorum handoffs in Fabric planner.",
         "next_90d": "Connect FabricOS `/fabric` plans directly into live RooflineOS Mission Control telemetry & hardware traces.",
         "north_star_12m": "Self-tuning serving & state fabric that auto-switches quantization, speculation, and disaggregation by live prefix load."
       },

@@ -10,18 +10,18 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Conditional computation theory shows that activating only top-k experts per token decouples total parameter capacity from per-token FLOPs, yet imbalanced routing collapses capacity onto a few hot experts.
+- **Academia Signal**: Conditional computation theory shows that activating only top-k experts per token decouples total parameter capacity from per-token math operations, yet imbalanced routing collapses capacity onto a few hot experts.
 - **Industrial Lab Signal**: Frontier labs (DeepSeek-V3/V4, Qwen3-MoE, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism kernels (DeepEP) and native FP8/MXFP4 expert weights.
-- **Industry Deployment Signal**: Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive token throughput on MoE models, but small single-user batches still suffer because all expert weights must sit in HBM even when few are active.
-- **Gap Diagnosis**: MoE cuts active math per token dramatically, yet shifts the bottleneck directly into HBM capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.
+- **Industry Deployment Signal**: Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive token throughput on MoE models, but small single-user batches still suffer because all expert weights must sit in fast chip memory even when few are active.
+- **Gap Diagnosis**: MoE cuts active math per token dramatically, yet shifts the bottleneck directly into fast chip memory capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.
 
 ## 5-Rung Why-Ladder
 
 1. **What changed**: Replacing dense feed-forward layers (where every token uses 100% of weights) with routed Sparse Mixture-of-Experts sharded across GPUs via Expert Parallelism and overlapped All-to-All communication (DeepEP).
 2. **Why it helps**: Routing each token to a tiny subset of specialist experts slashes active arithmetic per token while keeping total stored knowledge huge, and dedicated All-to-All kernels overlap token dispatch with local expert math.
-3. **Why that matters** (`waiting_or_movement`): Even though active math shrinks, every GPU must still hold large dormant expert weights in HBM and shuffle tokens across interconnects whenever experts live on different chips.
+3. **Why that matters** (`waiting_or_movement`): Even though active math shrinks, every GPU must still hold large dormant expert weights in fast chip memory and shuffle tokens across interconnects whenever experts live on different chips.
 4. **Simple picture**: Picture a giant clinic with sixty specialist doctors where each patient only sees two doctors: each visit is fast, unless everyone lines up at one overloaded doctor or wastes twenty minutes walking between buildings.
-5. **Disproof test**: If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user HBM footprint flat, then expert movement and capacity walls are not binding.
+5. **Disproof test**: If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user fast chip memory footprint flat, then expert movement and capacity walls are not binding.
 
 ## MML 3-Layer Plain-Language Brief
 
