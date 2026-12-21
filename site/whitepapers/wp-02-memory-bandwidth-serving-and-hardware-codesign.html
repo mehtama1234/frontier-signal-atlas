@@ -17,8 +17,8 @@
 <h1>Why Moving Data Costs More Time Than Doing the Math on Modern Chips</h1>
 <p class="lede">First-Principles Plain-Language Whitepaper · 2 Topics · 16 Pinned Trends</p>
 <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <a class="pill active" href="../pdf/whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="btn primary" onclick="window.print()">Print Page</button>
+  <a class="pill" style="background:#a64b2a;color:#fffdf9;border-color:#d6987a;font-weight:700;" href="../pdf/whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="btn" style="background:transparent;color:#faf6f0;border:1px solid rgba(250,246,240,0.45);" onclick="window.print()">Print Page</button>
   <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
   <a class="pill" href="../decks.html">Conference Decks &rarr;</a>
 </div></div></section>
@@ -32,116 +32,118 @@
 
 <h2>2. Custom 2.5D Isometric Plates &amp; Visual Mechanics</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
-  <div><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <div><svg viewBox="0 0 560 330" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-49653" cx="50%" cy="48%" r="54%">
-      <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
-      <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
+    <radialGradient id="isoGlow-12958" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-49653)" />
-  <rect x="14" y="10" width="228" height="20" rx="10" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="128.0" y="23.5" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
-  <text x="544" y="23" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="16" y="47" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
-  <polygon points="264.8,142.0 401.2,220.8 295.2,282.0 158.8,203.2" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="150.8" x2="173.9" y2="212.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="295.2" y1="159.5" x2="189.1" y2="220.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="310.3" y1="168.2" x2="204.2" y2="229.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="325.5" y1="177.0" x2="219.4" y2="238.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="340.6" y1="185.8" x2="234.5" y2="247.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="355.8" y1="194.5" x2="249.7" y2="255.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="370.9" y1="203.2" x2="264.8" y2="264.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="386.1" y1="212.0" x2="280.0" y2="273.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="249.7" y1="150.8" x2="386.1" y2="229.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="234.5" y1="159.5" x2="370.9" y2="238.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="219.4" y1="168.2" x2="355.8" y2="247.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="204.2" y1="177.0" x2="340.6" y2="255.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="189.1" y1="185.8" x2="325.5" y2="264.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="173.9" y1="194.5" x2="310.3" y2="273.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="246.7,169.1 272.4,184.0 230.0,208.5 204.2,193.6" fill="rgba(44,34,30,0.14)" />
-  <polygon points="204.2,189.2 230.0,204.1 230.0,165.6 204.2,150.8" fill="#0284c7" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="272.4,179.6 230.0,204.1 230.0,165.6 272.4,141.1" fill="#075985" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="246.7,126.2 272.4,141.1 230.0,165.6 204.2,150.8" fill="#38bdf8" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="219.4,149.0 233.0,156.9 233.0,148.1 219.4,140.2" fill="#38bdf8" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="260.3,141.1 233.0,156.9 233.0,148.1 260.3,132.4" fill="#0284c7" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="246.7,124.5 260.3,132.4 233.0,148.1 219.4,140.2" fill="#bae6fd" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="296.7,191.0 324.0,206.8 269.4,238.2 242.1,222.5" fill="rgba(44,34,30,0.14)" />
-  <polygon points="242.1,218.1 269.4,233.9 269.4,174.4 242.1,158.6" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="324.0,202.4 269.4,233.9 269.4,174.4 324.0,142.9" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="296.7,127.1 324.0,142.9 269.4,174.4 242.1,158.6" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="255.8,157.8 270.9,166.5 270.9,156.9 255.8,148.1" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="310.3,143.8 270.9,166.5 270.9,156.9 310.3,134.1" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="295.2,125.4 310.3,134.1 270.9,156.9 255.8,148.1" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="331.5,221.6 357.3,236.5 317.9,259.2 292.1,244.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="292.1,240.0 317.9,254.9 317.9,209.4 292.1,194.5" fill="#059669" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="357.3,232.1 317.9,254.9 317.9,209.4 357.3,186.6" fill="#065f46" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="331.5,171.8 357.3,186.6 317.9,209.4 292.1,194.5" fill="#34d399" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="251.2" y1="162.1" x2="269.4" y2="163.9" stroke="#7dd3fc" stroke-width="2.8" stroke-linecap="round" /><circle cx="269.4" cy="163.9" r="3.4" fill="#7dd3fc" />
-  <line x1="296.7" y1="179.6" x2="313.3" y2="194.5" stroke="#6ee7b7" stroke-width="2.8" stroke-linecap="round" /><circle cx="313.3" cy="194.5" r="3.4" fill="#6ee7b7" />
-  <line x1="302.7" y1="232.1" x2="216.3" y2="182.2" stroke="#1f5f5b" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="216.3" cy="182.2" r="3.4" fill="#1f5f5b" />
-  <text x="138" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Prefill Compute Deck</text><text x="138" y="105" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Parallel prompt pass</text>
-  <text x="284" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">INT4 / KV Highway</text><text x="284" y="81" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4x fewer bytes moved</text>
-  <text x="430" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Batched Decode Cores</text><text x="430" y="109" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">High-reuse token stream</text>
-  <line x1="16" y1="280" x2="544" y2="280" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="297" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">2.5D architecture: Quantized weights &amp; paged KV shrink bytes moved per output token.</text>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-12958)" />
+  <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="247.6,190.3 272.6,204.8 231.4,228.6 206.4,214.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="206.4,209.9 231.4,224.3 231.4,186.9 206.4,172.5" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="272.6,200.6 231.4,224.3 231.4,186.9 272.6,163.2" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="247.6,148.7 272.6,163.2 231.4,186.9 206.4,172.5" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="221.1,170.8 234.4,178.4 234.4,169.9 221.1,162.3" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="260.9,163.2 234.4,178.4 234.4,169.9 260.9,154.7" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="247.6,147.0 260.9,154.7 234.4,169.9 221.1,162.3" fill="#7a9bb8" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="296.2,211.6 322.7,226.9 269.7,257.5 243.2,242.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="243.2,237.9 269.7,253.2 269.7,195.4 243.2,180.1" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="322.7,222.7 269.7,253.2 269.7,195.4 322.7,164.9" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="296.2,149.6 322.7,164.9 269.7,195.4 243.2,180.1" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="256.4,179.3 271.2,187.8 271.2,178.4 256.4,169.9" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="309.4,165.7 271.2,187.8 271.2,178.4 309.4,156.3" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="294.7,147.8 309.4,156.3 271.2,178.4 256.4,169.9" fill="#e8c7aa" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.1,241.3 355.1,255.8 316.8,277.9 291.8,263.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="291.8,259.2 316.8,273.6 316.8,229.4 291.8,215.0" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="355.1,251.6 316.8,273.6 316.8,229.4 355.1,207.4" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.1,192.9 355.1,207.4 316.8,229.4 291.8,215.0" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="252.0" y1="183.5" x2="269.7" y2="185.2" stroke="#345270" stroke-width="2.8" stroke-linecap="round" /><circle cx="269.7" cy="185.2" r="3.4" fill="#345270" />
+  <line x1="296.2" y1="200.5" x2="312.4" y2="215.0" stroke="#1f5f5b" stroke-width="2.8" stroke-linecap="round" /><circle cx="312.4" cy="215.0" r="3.4" fill="#1f5f5b" />
+  <line x1="302.1" y1="251.6" x2="218.2" y2="203.1" stroke="#1f5f5b" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="218.2" cy="203.1" r="3.4" fill="#1f5f5b" />
+  <text x="136" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Prefill Compute Deck</text><text x="136" y="125" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Parallel prompt pass</text>
+  <text x="284" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">INT4 / KV Highway</text><text x="284" y="101" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4x fewer bytes moved</text>
+  <text x="432" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Batched Decode Cores</text><text x="432" y="129" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">High-reuse token stream</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">2.5D architecture: Quantized weights &amp; paged KV shrink bytes moved per output token.</text>
 </svg></div>
-  <div><svg viewBox="0 0 560 310" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <div><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-6689" cx="50%" cy="48%" r="54%">
-      <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
-      <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
+    <radialGradient id="isoGlow-81433" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-6689)" />
-  <rect x="14" y="10" width="145" height="20" rx="10" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.5" y="23.5" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
-  <text x="544" y="23" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="16" y="47" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
-  <polygon points="264.8,142.0 401.2,220.8 295.2,282.0 158.8,203.2" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="150.8" x2="173.9" y2="212.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="295.2" y1="159.5" x2="189.1" y2="220.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="310.3" y1="168.2" x2="204.2" y2="229.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="325.5" y1="177.0" x2="219.4" y2="238.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="340.6" y1="185.8" x2="234.5" y2="247.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="355.8" y1="194.5" x2="249.7" y2="255.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="370.9" y1="203.2" x2="264.8" y2="264.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="386.1" y1="212.0" x2="280.0" y2="273.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="249.7" y1="150.8" x2="386.1" y2="229.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="234.5" y1="159.5" x2="370.9" y2="238.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="219.4" y1="168.2" x2="355.8" y2="247.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="204.2" y1="177.0" x2="340.6" y2="255.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="189.1" y1="185.8" x2="325.5" y2="264.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="173.9" y1="194.5" x2="310.3" y2="273.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="249.7,167.4 278.5,184.0 230.0,212.0 201.2,195.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="201.2,191.0 230.0,207.6 230.0,137.6 201.2,121.0" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.5,179.6 230.0,207.6 230.0,137.6 278.5,109.6" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="249.7,93.0 278.5,109.6 230.0,137.6 201.2,121.0" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="210.3,121.0 230.0,132.4 230.0,123.6 210.3,112.2" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="269.4,109.6 230.0,132.4 230.0,123.6 269.4,100.9" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="249.7,89.5 269.4,100.9 230.0,123.6 210.3,112.2" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="264.8,198.9 310.3,225.1 296.7,233.0 251.2,206.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="251.2,188.4 296.7,214.6 296.7,208.5 251.2,182.2" fill="#d97706" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="310.3,206.8 296.7,214.6 296.7,208.5 310.3,200.6" fill="#92400e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="264.8,174.4 310.3,200.6 296.7,208.5 251.2,182.2" fill="#f59e0b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="252.7" y1="171.8" x2="305.8" y2="202.4" stroke="#fde68a" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="305.8" cy="202.4" r="3.4" fill="#fde68a" />
-  <polygon points="333.0,215.5 349.7,225.1 333.0,234.8 316.4,225.1" fill="rgba(44,34,30,0.14)" />
-  <polygon points="316.4,220.8 333.0,230.4 333.0,207.6 316.4,198.0" fill="#0284c7" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="349.7,220.8 333.0,230.4 333.0,207.6 349.7,198.0" fill="#075985" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="333.0,188.4 349.7,198.0 333.0,207.6 316.4,198.0" fill="#38bdf8" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="310.3,228.6 327.0,238.2 310.3,247.9 293.6,238.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="293.6,233.9 310.3,243.5 310.3,220.8 293.6,211.1" fill="#0284c7" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="327.0,233.9 310.3,243.5 310.3,220.8 327.0,211.1" fill="#075985" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="310.3,201.5 327.0,211.1 310.3,220.8 293.6,211.1" fill="#38bdf8" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="287.6,241.8 304.2,251.4 287.6,261.0 270.9,251.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="270.9,247.0 287.6,256.6 287.6,233.9 270.9,224.2" fill="#0284c7" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="304.2,247.0 287.6,256.6 287.6,233.9 304.2,224.2" fill="#075985" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="287.6,214.6 304.2,224.2 287.6,233.9 270.9,224.2" fill="#38bdf8" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <text x="142" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="142" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
-  <text x="284" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#fde68a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="147" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
-  <text x="426" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="426" y="121" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
-  <line x1="16" y1="280" x2="544" y2="280" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="297" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Moving weights and cache across memory lanes costs far more time and energy than doing arithmetic.</text>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-81433)" />
+  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="250.6,188.7 278.5,204.8 231.4,232.0 203.4,215.8" fill="rgba(44,34,30,0.14)" />
+  <polygon points="203.4,211.6 231.4,227.8 231.4,159.8 203.4,143.6" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="278.5,200.6 231.4,227.8 231.4,159.8 278.5,132.6" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="250.6,116.4 278.5,132.6 231.4,159.8 203.4,143.6" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="212.3,143.6 231.4,154.7 231.4,146.2 212.3,135.1" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="269.7,132.6 231.4,154.7 231.4,146.2 269.7,124.1" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="250.6,113.0 269.7,124.1 231.4,146.2 212.3,135.1" fill="#68a8a1" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="265.3,219.2 309.4,244.8 296.2,252.4 252.0,226.9" fill="rgba(44,34,30,0.14)" />
+  <polygon points="252.0,209.1 296.2,234.6 296.2,228.6 252.0,203.1" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="309.4,226.9 296.2,234.6 296.2,228.6 309.4,220.9" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="265.3,195.4 309.4,220.9 296.2,228.6 252.0,203.1" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="253.5" y1="192.9" x2="305.0" y2="222.6" stroke="#8a5a00" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="305.0" cy="222.6" r="3.4" fill="#8a5a00" />
+  <polygon points="331.5,235.4 347.7,244.8 331.5,254.1 315.3,244.8" fill="rgba(44,34,30,0.14)" />
+  <polygon points="315.3,240.5 331.5,249.8 331.5,227.8 315.3,218.4" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="347.7,240.5 331.5,249.8 331.5,227.8 347.7,218.4" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="331.5,209.1 347.7,218.4 331.5,227.8 315.3,218.4" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="309.4,248.2 325.6,257.5 309.4,266.9 293.3,257.5" fill="rgba(44,34,30,0.14)" />
+  <polygon points="293.3,253.2 309.4,262.6 309.4,240.5 293.3,231.2" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="325.6,253.2 309.4,262.6 309.4,240.5 325.6,231.2" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="309.4,221.8 325.6,231.2 309.4,240.5 293.3,231.2" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="287.4,260.9 303.6,270.2 287.4,279.6 271.2,270.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
+  <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
+  <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Moving weights and cache across memory lanes costs far more time than arithmetic.</text>
 </svg></div>
 </div>
 

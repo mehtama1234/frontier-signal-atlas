@@ -287,12 +287,14 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "title": "Five Platform OS North Stars Built From These Six Walls",
             "subtitle": "Turning 94 trends and 31 courses into concrete, verifiable operating systems.",
             "bullets": [
-                f"{ns['name'].split('—')[0].strip()}: {ns['thesis'][:105]}..."
-                for ns in ns_list[:4]
+                "AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review",
+                "FabricOS: cuts memory-wire stalls with 4-bit weights, paged KV, and batched decode",
+                "AgentOS: runs coding and ops agents inside hard permission and verifier airlocks",
+                "World-Action & Science OS: enforces 3D contact fences and physical symmetry laws",
             ],
             "visual": {"kind": "iso25d_pillar", "key": "ai-native-software-factories-and-vericoding"},
             "timing_min": 3.5,
-            "speaker_notes": "Also mention Autonomous Science OS as the fifth North Star covering geometry invariants, bio/materials, and closed-loop disproof labs.",
+            "speaker_notes": "All five Platform OS North Stars now ship with standalone, pytest-verified Python reference prototypes in prototypes/.",
         },
         {
             "number": 14,
@@ -362,6 +364,20 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
     }
 
 
+def _first_sentence(text: str, max_words: int = 20) -> str:
+    """Return a crisp, complete slide-ready sentence without mid-word ellipsis truncation."""
+    s = (text or "").strip().split(". ")[0].strip().rstrip(".")
+    words = s.split()
+    if len(words) <= max_words:
+        return s
+    # Prefer cutting cleanly at a natural clause boundary (comma, semicolon, em-dash)
+    for sep in ("—", ";", ","):
+        head = s.split(sep)[0].strip()
+        if 6 <= len(head.split()) <= max_words:
+            return head
+    return " ".join(words[:max_words])
+
+
 def build_track_deck(
     cfg: dict[str, Any],
     wp_by_pillar: dict[str, dict[str, Any]],
@@ -384,7 +400,7 @@ def build_track_deck(
             "bullets": [
                 f"Hard Limit: {wp['fundamental_limit'].replace('_', ' ').title()}",
                 f"Covers {len(wp['themes'])} frontier topics & {len(trends)} evidence-pinned trends",
-                f"Backed by fast CPU verification lab `{lab.get('lab_id', 'verified')}` & {len(ns.get('papers', []))} pinned papers",
+                f"Verified by CPU lab `{lab.get('lab_id', 'verified')}` & {len(ns.get('papers', []))} pinned papers",
                 "All claims remain draft_awaiting_meaning_review (claims_allowed = false)",
             ],
             "visual": {"kind": "iso25d_pillar", "key": cfg["pillar_slug"]},
@@ -398,13 +414,13 @@ def build_track_deck(
             "title": "Why This Is a Real Problem Today",
             "subtitle": wp["question_and_purpose"],
             "bullets": [
-                wp["why_it_is_a_problem"],
-                wp["why_it_is_challenging"],
+                f"Problem: {_first_sentence(wp['why_it_is_a_problem'], 18)}",
+                f"Why it is hard: {_first_sentence(wp['why_it_is_challenging'], 18)}",
                 f"Everyday words: {', '.join(wp.get('everyday_words', []))}",
             ],
             "visual": {"kind": "iso25d_limit", "key": wp["fundamental_limit"]},
             "timing_min": 2.5,
-            "speaker_notes": "Ground the talk in everyday words before introducing a single technical term.",
+            "speaker_notes": f"Full context: {wp['why_it_is_a_problem']} {wp['why_it_is_challenging']}",
         },
         {
             "number": 3,
@@ -412,34 +428,34 @@ def build_track_deck(
             "kicker": "First-Principles Root Cause",
             "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
             "subtitle": "Five direct cause-and-effect steps with zero vague words.",
-            "bullets": [f"{item['question']} -> {item['answer']}" for item in fw[:4]],
+            "bullets": [f"Why {item['step']}: {_first_sentence(item['answer'], 19)}" for item in fw[:4]],
             "visual": {"kind": "five_whys", "key": cfg["pillar_slug"]},
             "timing_min": 3.0,
-            "speaker_notes": f"Land on Why 5: {fw[4]['answer']}",
+            "speaker_notes": f"Full 5-Whys landing on Why 5: {fw[4]['question']} {fw[4]['answer']}",
         },
         {
             "number": 4,
             "layout": "iso25d",
             "kicker": "2.5D System Architecture",
             "title": "Why the Modern Fix Works (Direct Cause)",
-            "subtitle": wp["why_sota_works"],
+            "subtitle": _first_sentence(wp["why_sota_works"], 24),
             "bullets": [
-                f"What changed: {wp['why_ladder']['what_changed']}",
-                f"Direct cause: {wp['why_ladder']['why_it_helps']}",
-                f"Physical reality: {wp['why_ladder']['simple_picture']}",
+                f"What changed: {_first_sentence(wp['why_ladder']['what_changed'], 18)}",
+                f"Direct cause: {_first_sentence(wp['why_ladder']['why_it_helps'], 18)}",
+                f"Physical rule: {_first_sentence(wp['why_ladder']['simple_picture'], 18)}",
             ],
             "visual": {"kind": "iso25d_pillar", "key": cfg["pillar_slug"]},
             "timing_min": 3.0,
-            "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate.",
+            "speaker_notes": f"Walk left-to-right across the 2.5D plate. Full mechanism: {wp['why_sota_works']}",
         },
         {
             "number": 5,
             "layout": "three_lens",
             "kicker": "Three-Angle Reality Check",
             "title": "Academia vs. Industrial Lab vs. Industry Reality",
-            "subtitle": f"Key signals across {len(trends)} pinned trends in this pillar.",
+            "subtitle": f"Key gaps across {len(trends)} pinned trends in this pillar.",
             "bullets": [
-                f"{t['title']}: {t['gap_diagnosis'][:130]}" for t in top_trends
+                f"{t['title']}: {_first_sentence(t['gap_diagnosis'], 15)}" for t in top_trends
             ],
             "visual": {"kind": "three_lens", "key": cfg["pillar_slug"]},
             "timing_min": 3.0,
@@ -463,15 +479,15 @@ def build_track_deck(
             "layout": "north_stars",
             "kicker": "Platform Architecture Blueprint",
             "title": ns["name"],
-            "subtitle": ns["thesis"],
+            "subtitle": _first_sentence(ns["thesis"], 24),
             "bullets": [
                 f"Studio routes: {', '.join(ns.get('studio_routes', []))}",
-                f"UI modules: {', '.join(ns.get('signal_desk_ui_modules', [])[:2])}",
-                f"Failure mode avoided: {(ns.get('anti_patterns') or ['Unverified drift'])[0]}",
+                f"UI modules: {', '.join(m.split(' ')[0] for m in ns.get('signal_desk_ui_modules', [])[:2])}",
+                f"Failure avoided: {_first_sentence((ns.get('anti_patterns') or ['Unverified drift'])[0], 18)}",
             ],
             "visual": {"kind": "iso25d_pillar", "key": cfg["pillar_slug"]},
             "timing_min": 2.5,
-            "speaker_notes": "Connect the research findings directly to the live platform architecture.",
+            "speaker_notes": f"Full North Star thesis: {ns['thesis']}",
         },
         {
             "number": 8,
@@ -480,26 +496,26 @@ def build_track_deck(
             "title": "Where This Rule Holds — and Where It Stops",
             "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
             "bullets": [
-                f"Where this rule stops: {wp['what_analogy_does_not_preserve']}",
-                f"Condition that flips the answer: {wp.get('answer_changing_condition') or wp['why_ladder']['disproof_test']}",
+                f"Rule boundary: {_first_sentence(wp['what_analogy_does_not_preserve'], 18)}",
+                f"Answer-flipping condition: {_first_sentence(wp.get('answer_changing_condition') or wp['why_ladder']['disproof_test'], 18)}",
                 f"Linked Stress Tests: {len(wp.get('linked_bets', []))} measured benchmarks",
             ],
             "visual": {"kind": "before_after", "key": cfg["pillar_slug"]},
             "timing_min": 2.0,
-            "speaker_notes": "State directly where the rule stops working—no analogies, just exact physical and logical boundaries.",
+            "speaker_notes": f"Full boundary: {wp['what_analogy_does_not_preserve']}",
         },
         {
             "number": 9,
             "layout": "does_not_show",
             "kicker": "Disproof Test & Kill Gates",
             "title": "What Would Prove This Wrong (And What We Do Not Claim)",
-            "subtitle": wp["why_ladder"]["disproof_test"],
+            "subtitle": _first_sentence(wp["why_ladder"]["disproof_test"], 24),
             "bullets": [
-                f"Kill gate: {kg}" for kg in (ns.get("kill_gates") or ["Observable regression on held-out checks"])[:3]
+                f"Kill gate: {_first_sentence(kg, 18)}" for kg in (ns.get("kill_gates") or ["Observable regression on held-out checks"])[:3]
             ] + ["Review gate: draft_awaiting_meaning_review (claims_allowed = false)"],
             "visual": {"kind": "does_not_show", "key": cfg["pillar_slug"]},
             "timing_min": 2.5,
-            "speaker_notes": "State the exact falsification criterion clearly.",
+            "speaker_notes": f"Full disproof test: {wp['why_ladder']['disproof_test']}",
         },
         {
             "number": 10,

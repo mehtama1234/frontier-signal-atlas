@@ -367,8 +367,9 @@ def build_master_whitepaper(
     course_graph: dict[str, Any],
 ) -> dict[str, Any]:
     limit_counts = Counter(t["why_ladder"]["fundamental_limit"] for t in trends)
-    bet_count = int(bet_results.get("benchmark_count") or len(bet_results.get("by_slug", {})) or len(bet_results.get("results", [])))
-    verdicts = bet_results.get("verdicts") or Counter(r.get("verdict", "UNKNOWN") for r in bet_results.get("results", []))
+    bet_items = list((bet_results.get("by_slug") or {}).values()) or bet_results.get("results", [])
+    bet_count = int(bet_results.get("benchmark_count") or len(bet_items))
+    verdicts = bet_results.get("verdicts") or dict(Counter(r.get("verdict", "UNKNOWN") for r in bet_items))
     sources = [
         {"path": "data/taxonomy.json", "sha256": sha256_file(ROOT / "data" / "taxonomy.json"), "inspection_scope": "complete_source_read"},
         {"path": "data/vision-map.json", "sha256": sha256_file(ROOT / "data" / "vision-map.json"), "inspection_scope": "complete_source_read"},
@@ -397,9 +398,11 @@ def build_master_whitepaper(
             "This master guide explains the entire field through six plain physical and logical limits — with zero assumed background."
         ),
         "plain_language_brief": (
-            "Every hard problem in modern AI hits one of six real limits: missing facts that were never measured, waiting to move stored numbers over wires, "
-            "late corrections that let small errors pile up, too few real examples outside past data, hard safety or physical walls, or a loose score that splits from the real goal. "
-            "Once you name which limit blocks a system, you stop throwing bigger hardware at the wrong cause and pick the exact check or design that fixes it."
+            "Every hard problem in modern AI hits one of six real walls. "
+            "Some systems lose missing facts before they cross a wire. "
+            "Others wait on slow memory wires, drift under feedback delay, or guess outside seen examples. "
+            "Many fail when they cross a hard safety fence or chase a cheap shortcut score instead of the real goal. "
+            "Once you name the exact wall blocking a system, you pick the right pass-fail check or design fix instead of blind size."
         ),
         "why_it_is_a_problem": (
             "Teams spend millions making models bigger against problems that are actually capped by slow memory wires, delayed feedback, missing pass-fail checks, or loose scoring rules."

@@ -119,8 +119,8 @@ def build_whitepaper_detail(
 <h1>{esc(wp['title'])}</h1>
 <p class="lede">{esc(wp['subtitle'])}</p>
 <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <a class="pill active" href="../pdf/whitepapers/{esc(wp['slug'])}.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="btn primary" onclick="window.print()">Print Page</button>
+  <a class="pill" style="background:#a64b2a;color:#fffdf9;border-color:#d6987a;font-weight:700;" href="../pdf/whitepapers/{esc(wp['slug'])}.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="btn" style="background:transparent;color:#faf6f0;border:1px solid rgba(250,246,240,0.45);" onclick="window.print()">Print Page</button>
   <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
   <a class="pill" href="../decks.html">Conference Decks &rarr;</a>
 </div>"""

@@ -22,7 +22,7 @@
       "bullets": [
         "Hard Limit: Sample Support",
         "Covers 3 frontier topics & 10 evidence-pinned trends",
-        "Backed by fast CPU verification lab `lab06_equivariant_wetlab_funnel` & 2 pinned papers",
+        "Verified by CPU lab `lab06_equivariant_wetlab_funnel` & 2 pinned papers",
         "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
       ],
       "visual": {
@@ -39,8 +39,8 @@
       "title": "Why This Is a Real Problem Today",
       "subtitle": "Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?",
       "bullets": [
-        "Standard AI programs treat a rotated molecule, a shifted weather map, or a new temperature as a brand-new puzzle and break basic laws of physics when predicting outside past data. Real lab experiments cost too much to measure millions of cases for every angle and temperature.",
-        "Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions—creating energy from nothing or changing answers when an object simply rotates.",
+        "Problem: Standard AI programs treat a rotated molecule",
+        "Why it is hard: Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions",
         "Everyday words: shape, turn, law, failed, furnace"
       ],
       "visual": {
@@ -48,7 +48,7 @@
         "key": "sample_support"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+      "speaker_notes": "Full context: Standard AI programs treat a rotated molecule, a shifted weather map, or a new temperature as a brand-new puzzle and break basic laws of physics when predicting outside past data. Real lab experiments cost too much to measure millions of cases for every angle and temperature. Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions—creating energy from nothing or changing answers when an object simply rotates."
     },
     {
       "number": 3,
@@ -57,47 +57,47 @@
       "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
       "subtitle": "Five direct cause-and-effect steps with zero vague words.",
       "bullets": [
-        "Why 1: Why do standard predictors fail on new molecules or unseen physical conditions? -> They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts.",
-        "Why 2: Why can teams not simply run enough lab tests to cover every possible case? -> Possible combinations of atoms and conditions grow explosively while real lab tests take time and money.",
-        "Why 3: Why do unconstrained physics predictors blow up over long simulations? -> Tiny violations of energy or mass conservation add up every step until the numbers explode.",
-        "Why 4: Why does building symmetry directly into the program save huge amounts of lab data? -> One real measurement automatically teaches the program every rotated or shifted version of the same object."
+        "Why 1: They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts",
+        "Why 2: Possible combinations of atoms and conditions grow explosively while real lab tests take time and money",
+        "Why 3: Tiny violations of energy or mass conservation add up every step until the numbers explode",
+        "Why 4: One real measurement automatically teaches the program every rotated or shifted version of the same object"
       ],
       "visual": {
         "kind": "five_whys",
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Land on Why 5: Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search."
+      "speaker_notes": "Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search."
     },
     {
       "number": 4,
       "layout": "iso25d",
       "kicker": "2.5D System Architecture",
       "title": "Why the Modern Fix Works (Direct Cause)",
-      "subtitle": "Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality.",
+      "subtitle": "Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones",
       "bullets": [
-        "What changed: Scientific AI pipelines build rotation rules, shape-conservation rules, and failed lab outcomes directly into model structure and experiment filters.",
-        "Direct cause: Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space.",
-        "Physical reality: Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement."
+        "What changed: Scientific AI pipelines build rotation rules",
+        "Direct cause: Built-in symmetry rules collapse all rotated copies of a problem into one shared family",
+        "Physical rule: Because physical laws stay the same when a molecule rotates"
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+      "speaker_notes": "Walk left-to-right across the 2.5D plate. Full mechanism: Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality."
     },
     {
       "number": 5,
       "layout": "three_lens",
       "kicker": "Three-Angle Reality Check",
       "title": "Academia vs. Industrial Lab vs. Industry Reality",
-      "subtitle": "Key signals across 10 pinned trends in this pillar.",
+      "subtitle": "Key gaps across 10 pinned trends in this pillar.",
       "bullets": [
-        "Long-Context Attention & Hardware Memory-Movement Walls: Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codeba",
-        "Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations ofte",
-        "Operator Lifting & State-Space Linearization of Nonlinear Systems: The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of obs",
-        "Sparse Symbolic & Equation Discovery from Noisy Measurements: Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical di"
+        "Long-Context Attention & Hardware Memory-Movement Walls: Direct all-to-all links solved sequential fading and enabled parallel training",
+        "Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains",
+        "Operator Lifting & State-Space Linearization of Nonlinear Systems: The exact linear operator lives in an infinite-dimensional function space",
+        "Sparse Symbolic & Equation Discovery from Noisy Measurements: Clean simulated runs like the Lorenz system recover exact equations"
       ],
       "visual": {
         "kind": "three_lens",
@@ -129,18 +129,18 @@
       "layout": "north_stars",
       "kicker": "Platform Architecture Blueprint",
       "title": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
-      "subtitle": "Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials.",
+      "subtitle": "Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials",
       "bullets": [
         "Studio routes: /labs, /evidence",
-        "UI modules: @mehtama1234/signal-desk-ui/boards (Concept, DeckMap, Flagship, Proof, Why), @mehtama1234/signal-desk-ui/charts (Active-learning funnel & hit-lift charts)",
-        "Failure mode avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes."
+        "UI modules: @mehtama1234/signal-desk-ui/boards, @mehtama1234/signal-desk-ui/charts",
+        "Failure avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes"
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Connect the research findings directly to the live platform architecture."
+      "speaker_notes": "Full North Star thesis: Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials."
     },
     {
       "number": 8,
@@ -149,8 +149,8 @@
       "title": "Where This Rule Holds — and Where It Stops",
       "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
       "bullets": [
-        "Where this rule stops: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.",
-        "Condition that flips the answer: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent.",
+        "Rule boundary: Exact symmetries can break in real hardware or biology when gravity",
+        "Answer-flipping condition: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden",
         "Linked Stress Tests: 4 measured benchmarks"
       ],
       "visual": {
@@ -158,14 +158,14 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.0,
-      "speaker_notes": "State directly where the rule stops working—no analogies, just exact physical and logical boundaries."
+      "speaker_notes": "Full boundary: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction."
     },
     {
       "number": 9,
       "layout": "does_not_show",
       "kicker": "Disproof Test & Kill Gates",
       "title": "What Would Prove This Wrong (And What We Do Not Claim)",
-      "subtitle": "If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.",
+      "subtitle": "If unconstrained models trained only on positive hits match symmetry-guided",
       "bullets": [
         "Kill gate: K",
         "Kill gate: i",
@@ -177,7 +177,7 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.5,
-      "speaker_notes": "State the exact falsification criterion clearly."
+      "speaker_notes": "Full disproof test: If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind."
     },
     {
       "number": 10,

@@ -310,9 +310,11 @@ export function Iso25DIllustration({
 
   const scene = isPillar ? PILLAR_SCENES[topicKey] : null;
 
+  const pillW = Math.max(136, Math.min(285, badge.length * 6 + 26));
+
   return (
     <svg
-      viewBox="0 0 560 310"
+      viewBox="0 0 560 330"
       role="img"
       aria-label={title}
       style={{
@@ -324,47 +326,50 @@ export function Iso25DIllustration({
         border: "1px solid #d5c7b4",
       }}
     >
-      <rect x={14} y={12} width={156} height={22} rx={11} fill="#efe7dc" stroke={p.top} strokeOpacity={0.65} strokeWidth={0.9} />
-      <text x={92} y={26.5} textAnchor="middle" fontSize={9.2} fontWeight={700} fill={p.accent}>
+      <rect x={16} y={12} width={pillW} height={21} rx={10.5} fill="#efe7dc" stroke={p.top} strokeOpacity={0.65} strokeWidth={0.9} />
+      <text x={16 + pillW / 2} y={25.8} textAnchor="middle" fontSize={8.8} fontWeight={700} fill={p.accent}>
         {badge}
       </text>
-      <text x={182} y={26} fontSize={11.5} fontWeight={700} fill="#2c221e">
-        {title.slice(0, 44)}
-      </text>
-      <text x={544} y={25} textAnchor="end" fontSize={9.0} fill="#66584f" fontFamily="ui-monospace,monospace">
+      <text x={544} y={25.5} textAnchor="end" fontSize={8.8} fill="#66584f" fontFamily="ui-monospace,monospace">
         2.5D COFFEE &amp; CREAM
       </text>
+      <text x={18} y={51} fontSize={12.8} fontWeight={700} fill="#2c221e" fontFamily="Georgia,serif">
+        {title}
+      </text>
+      <line x1={16} y1={60} x2={544} y2={60} stroke="#e4d8c8" strokeWidth={0.8} />
 
-      <IsoFloorGrid />
+      <g transform="translate(0, 18)">
+        <IsoFloorGrid />
 
-      {scene ? (
-        <g>
-          <IsoBox x={-3.8} y={-1.6} z={0} dx={1.7} dy={2.8} dz={2.2} top="#4c7296" left="#345270" right="#22384e" />
-          <IsoBox x={-3.4} y={-1.2} z={2.2} dx={0.9} dy={1.8} dz={0.5} top="#7a9bb8" left="#4c7296" right="#345270" shadow={false} />
-          <IsoBox x={-0.9} y={-2.0} z={0} dx={1.8} dy={3.6} dz={3.4} top={p.top} left={p.left} right={p.right} />
-          <IsoBox x={-0.5} y={-1.5} z={3.4} dx={1.0} dy={2.6} dz={0.55} top="#e8c7aa" left={p.top} right={p.left} shadow={false} />
-          <IsoBox x={2.0} y={-1.4} z={0} dx={1.7} dy={2.6} dz={2.6} top="#2d7a74" left="#1f5f5b" right="#15423f" />
-          <IsoPipe from={[-2.1, -0.2, 1.7]} to={[-0.9, -0.2, 2.2]} color="#345270" />
-          <IsoPipe from={[0.9, -0.2, 2.2]} to={[2.0, -0.2, 1.9]} color="#1f5f5b" />
-          <IsoPipe from={[2.8, 1.3, 0.9]} to={[-2.9, 1.3, 0.9]} color={p.accent} dashed width={1.8} />
-          <Callout x={138} y={92} title={scene.b1[0]} subtitle={scene.b1[1]} color="#2b4d6e" />
-          <Callout x={284} y={68} title={scene.b2[0]} subtitle={scene.b2[1]} color={p.accent} />
-          <Callout x={430} y={96} title={scene.b3[0]} subtitle={scene.b3[1]} color="#1f5f5b" />
-        </g>
-      ) : (
-        <g>
-          <IsoBox x={-3.6} y={-1.6} z={0} dx={1.7} dy={2.8} dz={3.6} top={p.top} left={p.left} right={p.right} />
-          <IsoBox x={-0.6} y={-2.2} z={0} dx={0.85} dy={4.2} dz={3.3} top="#4a3b34" left="#2c221e" right="#1f1714" />
-          <IsoBox x={1.8} y={-1.2} z={0} dx={1.7} dy={2.2} dz={1.6} top="#c78624" left="#9b6412" right="#6e4408" />
-          <IsoPipe from={[-1.9, -0.2, 2.0]} to={[1.8, -0.2, 1.3]} color={p.accent} dashed />
-          <Callout x={144} y={88} title="Unconstrained Input" subtitle="Raw signal / demand" color={p.accent} />
-          <Callout x={286} y={72} title={p.label} subtitle="Binding physical wall" color="#a64b2a" />
-          <Callout x={428} y={128} title="Bounded Output" subtitle="Capped without structural fix" color="#2c221e" />
-        </g>
-      )}
+        {scene ? (
+          <g>
+            <IsoBox x={-3.8} y={-1.6} z={0} dx={1.7} dy={2.8} dz={2.2} top="#4c7296" left="#345270" right="#22384e" />
+            <IsoBox x={-3.4} y={-1.2} z={2.2} dx={0.9} dy={1.8} dz={0.5} top="#7a9bb8" left="#4c7296" right="#345270" shadow={false} />
+            <IsoBox x={-0.9} y={-2.0} z={0} dx={1.8} dy={3.6} dz={3.4} top={p.top} left={p.left} right={p.right} />
+            <IsoBox x={-0.5} y={-1.5} z={3.4} dx={1.0} dy={2.6} dz={0.55} top="#e8c7aa" left={p.top} right={p.left} shadow={false} />
+            <IsoBox x={2.0} y={-1.4} z={0} dx={1.7} dy={2.6} dz={2.6} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+            <IsoPipe from={[-2.1, -0.2, 1.7]} to={[-0.9, -0.2, 2.2]} color="#345270" />
+            <IsoPipe from={[0.9, -0.2, 2.2]} to={[2.0, -0.2, 1.9]} color="#1f5f5b" />
+            <IsoPipe from={[2.8, 1.3, 0.9]} to={[-2.9, 1.3, 0.9]} color={p.accent} dashed width={1.8} />
+            <Callout x={138} y={92} title={scene.b1[0]} subtitle={scene.b1[1]} color="#2b4d6e" />
+            <Callout x={284} y={68} title={scene.b2[0]} subtitle={scene.b2[1]} color={p.accent} />
+            <Callout x={430} y={96} title={scene.b3[0]} subtitle={scene.b3[1]} color="#1f5f5b" />
+          </g>
+        ) : (
+          <g>
+            <IsoBox x={-3.6} y={-1.6} z={0} dx={1.7} dy={2.8} dz={3.6} top={p.top} left={p.left} right={p.right} />
+            <IsoBox x={-0.6} y={-2.2} z={0} dx={0.85} dy={4.2} dz={3.3} top="#4a3b34" left="#2c221e" right="#1f1714" />
+            <IsoBox x={1.8} y={-1.2} z={0} dx={1.7} dy={2.2} dz={1.6} top="#c78624" left="#9b6412" right="#6e4408" />
+            <IsoPipe from={[-1.9, -0.2, 2.0]} to={[1.8, -0.2, 1.3]} color={p.accent} dashed />
+            <Callout x={144} y={88} title="Unconstrained Input" subtitle="Raw signal / demand" color={p.accent} />
+            <Callout x={286} y={72} title={p.label} subtitle="Binding physical wall" color="#a64b2a" />
+            <Callout x={428} y={128} title="Bounded Output" subtitle="Capped without structural fix" color="#2c221e" />
+          </g>
+        )}
+      </g>
 
-      <line x1={16} y1={280} x2={544} y2={280} stroke="#d5c7b4" strokeWidth={0.9} />
-      <text x={18} y={297} fontSize={10} fill="#4f433b">
+      <line x1={16} y1={300} x2={544} y2={300} stroke="#d5c7b4" strokeWidth={0.9} />
+      <text x={18} y={317} fontSize={10} fill="#4f433b">
         {subtitle}
       </text>
     </svg>

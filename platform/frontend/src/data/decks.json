@@ -250,17 +250,17 @@
           "title": "Five Platform OS North Stars Built From These Six Walls",
           "subtitle": "Turning 94 trends and 31 courses into concrete, verifiable operating systems.",
           "bullets": [
-            "AtlasOS: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated ...",
-            "FabricOS: Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, ...",
-            "AgentOS: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable...",
-            "World-Action OS: Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter ..."
+            "AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review",
+            "FabricOS: cuts memory-wire stalls with 4-bit weights, paged KV, and batched decode",
+            "AgentOS: runs coding and ops agents inside hard permission and verifier airlocks",
+            "World-Action & Science OS: enforces 3D contact fences and physical symmetry laws"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 3.5,
-          "speaker_notes": "Also mention Autonomous Science OS as the fifth North Star covering geometry invariants, bio/materials, and closed-loop disproof labs."
+          "speaker_notes": "All five Platform OS North Stars now ship with standalone, pytest-verified Python reference prototypes in prototypes/."
         },
         {
           "number": 14,
@@ -367,7 +367,7 @@
           "bullets": [
             "Hard Limit: Incentive Or Proxy Gap",
             "Covers 2 frontier topics & 8 evidence-pinned trends",
-            "Backed by fast CPU verification lab `lab01_verifiable_reasoning_flywheels` & 6 pinned papers",
+            "Verified by CPU lab `lab01_verifiable_reasoning_flywheels` & 6 pinned papers",
             "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -384,8 +384,8 @@
           "title": "Why This Is a Real Problem Today",
           "subtitle": "Why does giving a helper more guesses and saving its old answers eventually make it worse if its judge can be fooled?",
           "bullets": [
-            "AI programs can write smooth answers that sound right while hiding quiet logic mistakes. When a team trains the next version on those unchecked drafts, the mistakes pile up every round.",
-            "Checking whether a long chain of steps is actually right takes real work. If you use a loose score instead of an exact pass-fail test, letting the program try more answers rewards clever shortcuts instead of truth.",
+            "Problem: AI programs can write smooth answers that sound right while hiding quiet logic mistakes",
+            "Why it is hard: Checking whether a long chain of steps is actually right takes real work",
             "Everyday words: guesses, judge, shortcut, memory, check"
           ],
           "visual": {
@@ -393,7 +393,7 @@
             "key": "incentive_or_proxy_gap"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+          "speaker_notes": "Full context: AI programs can write smooth answers that sound right while hiding quiet logic mistakes. When a team trains the next version on those unchecked drafts, the mistakes pile up every round. Checking whether a long chain of steps is actually right takes real work. If you use a loose score instead of an exact pass-fail test, letting the program try more answers rewards clever shortcuts instead of truth."
         },
         {
           "number": 3,
@@ -402,47 +402,47 @@
           "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
           "subtitle": "Five direct cause-and-effect steps with zero vague words.",
           "bullets": [
-            "Why 1: Why do smooth AI answers still fail on multi-step problems? -> One quiet mistake early in the steps forces every later step to build on a wrong base.",
-            "Why 2: Why does trying more answers not fix this by itself? -> You still need a rule to pick the best try, and a loose scorer rewards smooth wording and lucky patterns.",
-            "Why 3: Why does a loose scorer fail worse as you try more answers? -> The more tries you generate, the higher the chance that one wrong try hits a blind spot in the scorer.",
-            "Why 4: Why does training on unchecked AI answers make future versions worse? -> Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round."
+            "Why 1: One quiet mistake early in the steps forces every later step to build on a wrong base",
+            "Why 2: You still need a rule to pick the best try",
+            "Why 3: The more tries you generate, the higher the chance that one wrong try hits a blind spot in the",
+            "Why 4: Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round"
           ],
           "visual": {
             "kind": "five_whys",
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Land on Why 5: Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap."
+          "speaker_notes": "Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap."
         },
         {
           "number": 4,
           "layout": "iso25d",
           "kicker": "2.5D System Architecture",
           "title": "Why the Modern Fix Works (Direct Cause)",
-          "subtitle": "Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. Extra thinking time then raises real correctness instead of gaming a loose score.",
+          "subtitle": "Pairing multiple tries with an exact pass-fail check",
           "bullets": [
-            "What changed: Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable tests before retraining.",
-            "Direct cause: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts.",
-            "Physical reality: A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right."
+            "What changed: Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable",
+            "Direct cause: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers",
+            "Physical rule: A student practicing math with a teacher who only checks whether the final page looks neat will spend"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+          "speaker_notes": "Walk left-to-right across the 2.5D plate. Full mechanism: Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. Extra thinking time then raises real correctness instead of gaming a loose score."
         },
         {
           "number": 5,
           "layout": "three_lens",
           "kicker": "Three-Angle Reality Check",
           "title": "Academia vs. Industrial Lab vs. Industry Reality",
-          "subtitle": "Key signals across 8 pinned trends in this pillar.",
+          "subtitle": "Key gaps across 8 pinned trends in this pillar.",
           "bullets": [
-            "Verifiable-Reward RL for Reasoning Models: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only ap",
-            "Repeated Sampling & Test-Time Search Scaling: Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K probl",
-            "Verifier Selection Gaps & Reward Hacking: Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the sa",
-            "Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2): Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test"
+            "Verifiable-Reward RL for Reasoning Models: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers",
+            "Repeated Sampling & Test-Time Search Scaling: Practitioners often treat extra test-time samples as an open-ended boost",
+            "Verifier Selection Gaps & Reward Hacking: Generating candidate answers is increasingly cheap",
+            "Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2): Labs still quote training-only Chinchilla ratios when sizing new model families"
           ],
           "visual": {
             "kind": "three_lens",
@@ -474,18 +474,18 @@
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
           "title": "AtlasOS — Evidence-Pinned Research & Claim Governance",
-          "subtitle": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.",
+          "subtitle": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified",
           "bullets": [
             "Studio routes: /atlas, /evidence, /blind, /overview",
-            "UI modules: @mehtama1234/signal-desk-ui/vision (ProvenanceDrawer, CoordEvidenceCanvas), @mehtama1234/signal-desk-ui/boards (AtlasPage, AtlasChanges, EaGov, Benchmark, Leaderboard)",
-            "Failure mode avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review."
+            "UI modules: @mehtama1234/signal-desk-ui/vision, @mehtama1234/signal-desk-ui/boards",
+            "Failure avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Connect the research findings directly to the live platform architecture."
+          "speaker_notes": "Full North Star thesis: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift."
         },
         {
           "number": 8,
@@ -494,8 +494,8 @@
           "title": "Where This Rule Holds — and Where It Stops",
           "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
           "bullets": [
-            "Where this rule stops: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.",
-            "Condition that flips the answer: When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly.",
+            "Rule boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge",
+            "Answer-flipping condition: When a task has no executable check (such as open-ended taste or creative writing)",
             "Linked Stress Tests: 4 measured benchmarks"
           ],
           "visual": {
@@ -503,14 +503,14 @@
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 2.0,
-          "speaker_notes": "State directly where the rule stops working—no analogies, just exact physical and logical boundaries."
+          "speaker_notes": "Full boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge."
         },
         {
           "number": 9,
           "layout": "does_not_show",
           "kicker": "Disproof Test & Kill Gates",
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
-          "subtitle": "If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.",
+          "subtitle": "If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop",
           "bullets": [
             "Kill gate: P",
             "Kill gate: a",
@@ -522,7 +522,7 @@
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 2.5,
-          "speaker_notes": "State the exact falsification criterion clearly."
+          "speaker_notes": "Full disproof test: If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind."
         },
         {
           "number": 10,
@@ -581,7 +581,7 @@
           "bullets": [
             "Hard Limit: Waiting Or Movement",
             "Covers 2 frontier topics & 16 evidence-pinned trends",
-            "Backed by fast CPU verification lab `lab02_memory_bandwidth_roofline` & 6 pinned papers",
+            "Verified by CPU lab `lab02_memory_bandwidth_roofline` & 6 pinned papers",
             "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -598,8 +598,8 @@
           "title": "Why This Is a Real Problem Today",
           "subtitle": "Why do fast computer chips spend most of their time waiting when writing one word at a time?",
           "bullets": [
-            "Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip's math circuits sit idle while waiting for numbers to arrive.",
-            "Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.",
+            "Problem: Modern computer chips can multiply billions of numbers in a split second",
+            "Why it is hard: Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across",
             "Everyday words: kitchen, shelf, trip, batch, wait"
           ],
           "visual": {
@@ -607,7 +607,7 @@
             "key": "waiting_or_movement"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+          "speaker_notes": "Full context: Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip's math circuits sit idle while waiting for numbers to arrive. Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires."
         },
         {
           "number": 3,
@@ -616,47 +616,47 @@
           "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
           "subtitle": "Five direct cause-and-effect steps with zero vague words.",
           "bullets": [
-            "Why 1: Why does writing one word at a time leave fast chips mostly idle? -> The chip must haul the entire set of stored numbers from main memory just to pick one single word.",
-            "Why 2: Why is moving data from memory slower than doing math on the chip? -> Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor.",
-            "Why 3: Why do long conversations make this slowdown much worse? -> Every earlier word leaves behind saved notes in memory that must also be fetched on every new word.",
-            "Why 4: Why does mixing reading long questions and writing single words on one machine cause delays? -> Reading a long question hogs the chip while single-word writers wait in line for memory wires."
+            "Why 1: The chip must haul the entire set of stored numbers from main memory just to pick one single word",
+            "Why 2: Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers",
+            "Why 3: Every earlier word leaves behind saved notes in memory that must also be fetched on every new word",
+            "Why 4: Reading a long question hogs the chip while single-word writers wait in line for memory wires"
           ],
           "visual": {
             "kind": "five_whys",
             "key": "memory-bandwidth-serving-and-hardware-codesign"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Land on Why 5: Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word."
+          "speaker_notes": "Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word."
         },
         {
           "number": 4,
           "layout": "iso25d",
           "kicker": "2.5D System Architecture",
           "title": "Why the Modern Fix Works (Direct Cause)",
-          "subtitle": "Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy.",
+          "subtitle": "Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many",
           "bullets": [
-            "What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.",
-            "Direct cause: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.",
-            "Physical reality: Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies."
+            "What changed: Modern serving stacks fuse memory-bound kernels",
+            "Direct cause: Fusing operations keeps intermediate values in fast on-chip memory",
+            "Physical rule: Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "memory-bandwidth-serving-and-hardware-codesign"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+          "speaker_notes": "Walk left-to-right across the 2.5D plate. Full mechanism: Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy."
         },
         {
           "number": 5,
           "layout": "three_lens",
           "kicker": "Three-Angle Reality Check",
           "title": "Academia vs. Industrial Lab vs. Industry Reality",
-          "subtitle": "Key signals across 16 pinned trends in this pillar.",
+          "subtitle": "Key gaps across 16 pinned trends in this pillar.",
           "bullets": [
-            "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-",
-            "Paged KV-Cache, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless retrieval and strea",
-            "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen: Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, caus",
-            "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth, so handwritten or compiler-fused IO-aware "
+            "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning",
+            "Paged KV-Cache, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless",
+            "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen: Many edge teams still prune static weight count while ignoring peak live activation buffers and",
+            "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth"
           ],
           "visual": {
             "kind": "three_lens",
@@ -689,18 +689,18 @@
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
           "title": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
-          "subtitle": "Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions.",
+          "subtitle": "Splits reading a whole prompt from writing one word at a time",
           "bullets": [
             "Studio routes: /fabric, /labs, /operations",
-            "UI modules: @mehtama1234/signal-desk-ui/charts (Pareto & Roofline plots), @mehtama1234/signal-desk-ui/boards (Chips, Crate, Seesaw, Payoff)",
-            "Failure mode avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM."
+            "UI modules: @mehtama1234/signal-desk-ui/charts, @mehtama1234/signal-desk-ui/boards",
+            "Failure avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "memory-bandwidth-serving-and-hardware-codesign"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Connect the research findings directly to the live platform architecture."
+          "speaker_notes": "Full North Star thesis: Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions."
         },
         {
           "number": 8,
@@ -709,8 +709,8 @@
           "title": "Where This Rule Holds — and Where It Stops",
           "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
           "bullets": [
-            "Where this rule stops: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.",
-            "Condition that flips the answer: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.",
+            "Rule boundary: Chip memory has strict byte capacities",
+            "Answer-flipping condition: At very large batch sizes or long dense prefills",
             "Linked Stress Tests: 4 measured benchmarks"
           ],
           "visual": {
@@ -718,14 +718,14 @@
             "key": "memory-bandwidth-serving-and-hardware-codesign"
           },
           "timing_min": 2.0,
-          "speaker_notes": "State directly where the rule stops working—no analogies, just exact physical and logical boundaries."
+          "speaker_notes": "Full boundary: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply."
         },
         {
           "number": 9,
           "layout": "does_not_show",
           "kicker": "Disproof Test & Kill Gates",
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
-          "subtitle": "If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.",
+          "subtitle": "If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck",
           "bullets": [
             "Kill gate: K",
             "Kill gate: i",
@@ -737,7 +737,7 @@
             "key": "memory-bandwidth-serving-and-hardware-codesign"
           },
           "timing_min": 2.5,
-          "speaker_notes": "State the exact falsification criterion clearly."
+          "speaker_notes": "Full disproof test: If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck."
         },
         {
           "number": 10,
@@ -796,7 +796,7 @@
           "bullets": [
             "Hard Limit: Boundary Constraint",
             "Covers 2 frontier topics & 10 evidence-pinned trends",
-            "Backed by fast CPU verification lab `lab03_vericoding_authority_gates` & 8 pinned papers",
+            "Verified by CPU lab `lab03_vericoding_authority_gates` & 8 pinned papers",
             "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -813,8 +813,8 @@
           "title": "Why This Is a Real Problem Today",
           "subtitle": "Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?",
           "bullets": [
-            "Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs. Typing code faster alone shifts the bottleneck to broken releases and tired reviewers.",
-            "Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.",
+            "Problem: Coding programs can write thousands of lines in minutes",
+            "Why it is hard: Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases",
             "Everyday words: draft, gate, map, cage, proof"
           ],
           "visual": {
@@ -822,7 +822,7 @@
             "key": "boundary_constraint"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+          "speaker_notes": "Full context: Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs. Typing code faster alone shifts the bottleneck to broken releases and tired reviewers. Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services."
         },
         {
           "number": 3,
@@ -831,47 +831,47 @@
           "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
           "subtitle": "Five direct cause-and-effect steps with zero vague words.",
           "bullets": [
-            "Why 1: Why does writing code ten times faster not ship reliable software ten times faster? -> Unchecked code shifts the time cost from writing into finding bugs and fixing outages.",
-            "Why 2: Why do human reviewers miss bugs inside neat-looking automated edits? -> Clean formatting hides broken rules across files, and human attention drops on huge changes.",
-            "Why 3: Why do a few simple tests fail to catch automated shortcuts? -> A program can pass three narrow examples while breaking unlisted edge cases or security rules.",
-            "Why 4: Why must coding tools run inside locked test rooms with narrow permissions? -> One stray command or database edit can cause damage that cannot be undone."
+            "Why 1: Unchecked code shifts the time cost from writing into finding bugs and fixing outages",
+            "Why 2: Clean formatting hides broken rules across files, and human attention drops on huge changes",
+            "Why 3: A program can pass three narrow examples while breaking unlisted edge cases or security rules",
+            "Why 4: One stray command or database edit can cause damage that cannot be undone"
           ],
           "visual": {
             "kind": "five_whys",
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Land on Why 5: Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for."
+          "speaker_notes": "Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for."
         },
         {
           "number": 4,
           "layout": "iso25d",
           "kicker": "2.5D System Architecture",
           "title": "Why the Modern Fix Works (Direct Cause)",
-          "subtitle": "Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.",
+          "subtitle": "Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a",
           "bullets": [
-            "What changed: Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.",
-            "Direct cause: Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.",
-            "Physical reality: Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change."
+            "What changed: Modern coding-agent pipelines add machine-checked authority maps",
+            "Direct cause: Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds",
+            "Physical rule: Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+          "speaker_notes": "Walk left-to-right across the 2.5D plate. Full mechanism: Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval."
         },
         {
           "number": 5,
           "layout": "three_lens",
           "kicker": "Three-Angle Reality Check",
           "title": "Academia vs. Industrial Lab vs. Industry Reality",
-          "subtitle": "Key signals across 10 pinned trends in this pillar.",
+          "subtitle": "Key gaps across 10 pinned trends in this pillar.",
           "bullets": [
-            "Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills: Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our",
-            "Context Engineering, Spec-Driven Dev & Authority Maps: Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6's Switchyard codebase proves the oppos",
-            "Agentic Code Review, Security Noise & The Understanding Bottleneck: Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review que",
-            "Coding Evals, Benchmark Contamination & Private Repo Regression Suites: Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public sui"
+            "Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills: Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront",
+            "Context Engineering, Spec-Driven Dev & Authority Maps: Teams assume adding an AGENTS.md file automatically fixes context errors",
+            "Agentic Code Review, Security Noise & The Understanding Bottleneck: Industry buys coding agents expecting linear delivery speedups",
+            "Coding Evals, Benchmark Contamination & Private Repo Regression Suites: Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can"
           ],
           "visual": {
             "kind": "three_lens",
@@ -904,18 +904,18 @@
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
           "title": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
-          "subtitle": "Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles—turning review from manual diff reading into verified invariant discharge.",
+          "subtitle": "Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles",
           "bullets": [
             "Studio routes: /agents, /operations, /",
-            "UI modules: @mehtama1234/signal-desk-ui/agent (Agent, Approve, Feedback, Rubric, TaskParts), @mehtama1234/signal-desk-ui/boards (AgenticAudit, AgenticBudget, AgenticKillSwitch, Bets)",
-            "Failure mode avoided: Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks."
+            "UI modules: @mehtama1234/signal-desk-ui/agent, @mehtama1234/signal-desk-ui/boards",
+            "Failure avoided: Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Connect the research findings directly to the live platform architecture."
+          "speaker_notes": "Full North Star thesis: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles—turning review from manual diff reading into verified invariant discharge."
         },
         {
           "number": 8,
@@ -924,8 +924,8 @@
           "title": "Where This Rule Holds — and Where It Stops",
           "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
           "bullets": [
-            "Where this rule stops: Baggage rules are relatively static, whereas software invariants evolve as product requirements change.",
-            "Condition that flips the answer: Automated gates only catch rules that have been specified; unstated product intent still requires human design review.",
+            "Rule boundary: Baggage rules are relatively static, whereas software invariants evolve as product requirements change",
+            "Answer-flipping condition: Automated gates only catch rules that have been specified; unstated product intent still requires human design review",
             "Linked Stress Tests: 4 measured benchmarks"
           ],
           "visual": {
@@ -933,14 +933,14 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 2.0,
-          "speaker_notes": "State directly where the rule stops working—no analogies, just exact physical and logical boundaries."
+          "speaker_notes": "Full boundary: Baggage rules are relatively static, whereas software invariants evolve as product requirements change."
         },
         {
           "number": 9,
           "layout": "does_not_show",
           "kicker": "Disproof Test & Kill Gates",
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
-          "subtitle": "If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.",
+          "subtitle": "If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it",
           "bullets": [
             "Kill gate: K",
             "Kill gate: i",
@@ -952,7 +952,7 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 2.5,
-          "speaker_notes": "State the exact falsification criterion clearly."
+          "speaker_notes": "Full disproof test: If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails."
         },
         {
           "number": 10,
@@ -1011,7 +1011,7 @@
           "bullets": [
             "Hard Limit: Feedback Or Delay",
             "Covers 5 frontier topics & 25 evidence-pinned trends",
-            "Backed by fast CPU verification lab `lab04_compliant_flow_mpc` & 3 pinned papers",
+            "Verified by CPU lab `lab04_compliant_flow_mpc` & 3 pinned papers",
             "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -1028,8 +1028,8 @@
           "title": "Why This Is a Real Problem Today",
           "subtitle": "Why do stiff robots jam and long imaginary plans crash when a tiny bump happens in the real world?",
           "bullets": [
-            "Video programs can draw scenes that look real for two seconds, yet objects vanish behind corners and robot arms hit tables when they act in the real world. Realistic pictures do not guarantee safe physical motion.",
-            "Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react.",
+            "Problem: Video programs can draw scenes that look real for two seconds",
+            "Why it is hard: Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away",
             "Everyday words: spring, bump, steps, drift, horizon"
           ],
           "visual": {
@@ -1037,7 +1037,7 @@
             "key": "feedback_or_delay"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+          "speaker_notes": "Full context: Video programs can draw scenes that look real for two seconds, yet objects vanish behind corners and robot arms hit tables when they act in the real world. Realistic pictures do not guarantee safe physical motion. Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react."
         },
         {
           "number": 3,
@@ -1046,47 +1046,47 @@
           "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
           "subtitle": "Five direct cause-and-effect steps with zero vague words.",
           "bullets": [
-            "Why 1: Why do realistic video programs fail when asked to steer a real robot or car? -> Predicting pixel colors rewards smooth surfaces rather than exact solid contact and object permanence.",
-            "Why 2: Why do tiny position mistakes ruin plans that look several seconds ahead? -> When the next move depends on the previous predicted position, a tiny error grows larger at every step.",
-            "Why 3: Why can a robot not simply average two safe paths around an obstacle? -> The average of going left and going right goes straight into the obstacle.",
-            "Why 4: Why do slow remote planners miss sudden slips or bumps? -> By the time a late correction arrives, real motion has already carried the arm past recovery."
+            "Why 1: Predicting pixel colors rewards smooth surfaces rather than exact solid contact and object permanence",
+            "Why 2: When the next move depends on the previous predicted position, a tiny error grows larger at every step",
+            "Why 3: The average of going left and going right goes straight into the obstacle",
+            "Why 4: By the time a late correction arrives, real motion has already carried the arm past recovery"
           ],
           "visual": {
             "kind": "five_whys",
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Land on Why 5: Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and timing delays cannot be softened by averaging."
+          "speaker_notes": "Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and timing delays cannot be softened by averaging."
         },
         {
           "number": 4,
           "layout": "iso25d",
           "kicker": "2.5D System Architecture",
           "title": "Why the Modern Fix Works (Direct Cause)",
-          "subtitle": "Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move.",
+          "subtitle": "Keeping a steady 3D map of where solid objects sit",
           "bullets": [
-            "What changed: Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons.",
-            "Direct cause: Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.",
-            "Physical reality: Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash, whereas looking two car-lengths ahead with relaxed hands keeps you in the lane."
+            "What changed: Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons",
+            "Direct cause: Straight flow paths cut inference delay from dozens of steps to a handful",
+            "Physical rule: Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+          "speaker_notes": "Walk left-to-right across the 2.5D plate. Full mechanism: Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move."
         },
         {
           "number": 5,
           "layout": "three_lens",
           "kicker": "Three-Angle Reality Check",
           "title": "Academia vs. Industrial Lab vs. Industry Reality",
-          "subtitle": "Key signals across 25 pinned trends in this pillar.",
+          "subtitle": "Key gaps across 25 pinned trends in this pillar.",
           "bullets": [
-            "Receding-Horizon Control with Learned World Models: Exact reachability grids stall past roughly five or six state dimensions, while learned world models break the exact control-invar",
-            "Generative Diffusion for Multimodal Robot & Media Control: Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wal",
-            "Compounding Error & Distribution Shift in Imitation Learning: Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate c",
-            "Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Latent prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation ris"
+            "Receding-Horizon Control with Learned World Models: Exact reachability grids stall past roughly five or six state dimensions",
+            "Generative Diffusion for Multimodal Robot & Media Control: Iterative denoising preserves multi-modal structure that single-pass regression destroys",
+            "Compounding Error & Distribution Shift in Imitation Learning: Recording flawless demonstrations only thickens coverage where the policy already succeeds",
+            "Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Latent prediction eliminates the pixel-reconstruction proxy mismatch"
           ],
           "visual": {
             "kind": "three_lens",
@@ -1119,18 +1119,18 @@
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
           "title": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
-          "subtitle": "Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter lookahead when uncertainty grows so robots and driving simulators avoid crashes and drift.",
+          "subtitle": "Pairs fast 4-step action plans with force-limiting soft robot joints",
           "bullets": [
             "Studio routes: /labs, /atlas",
-            "UI modules: @mehtama1234/signal-desk-ui/vision (ControlGraphStage, ReflexTelemetryHUD, SensorSpectrumViewer, SplatViewport), @mehtama1234/signal-desk-ui/three (3D point-anchor & splat viewports)",
-            "Failure mode avoided: Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation."
+            "UI modules: @mehtama1234/signal-desk-ui/vision, @mehtama1234/signal-desk-ui/three",
+            "Failure avoided: Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Connect the research findings directly to the live platform architecture."
+          "speaker_notes": "Full North Star thesis: Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter lookahead when uncertainty grows so robots and driving simulators avoid crashes and drift."
         },
         {
           "number": 8,
@@ -1139,8 +1139,8 @@
           "title": "Where This Rule Holds — and Where It Stops",
           "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
           "bullets": [
-            "Where this rule stops: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.",
-            "Condition that flips the answer: Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.",
+            "Rule boundary: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack",
+            "Answer-flipping condition: Overly soft impedance cannot hold precision against heavy external loads",
             "Linked Stress Tests: 4 measured benchmarks"
           ],
           "visual": {
@@ -1148,14 +1148,14 @@
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 2.0,
-          "speaker_notes": "State directly where the rule stops working—no analogies, just exact physical and logical boundaries."
+          "speaker_notes": "Full boundary: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack."
         },
         {
           "number": 9,
           "layout": "does_not_show",
           "kicker": "Disproof Test & Kill Gates",
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
-          "subtitle": "If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.",
+          "subtitle": "If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions",
           "bullets": [
             "Kill gate: K",
             "Kill gate: i",
@@ -1167,7 +1167,7 @@
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 2.5,
-          "speaker_notes": "State the exact falsification criterion clearly."
+          "speaker_notes": "Full disproof test: If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind."
         },
         {
           "number": 10,
@@ -1226,7 +1226,7 @@
           "bullets": [
             "Hard Limit: Sample Support",
             "Covers 3 frontier topics & 10 evidence-pinned trends",
-            "Backed by fast CPU verification lab `lab06_equivariant_wetlab_funnel` & 2 pinned papers",
+            "Verified by CPU lab `lab06_equivariant_wetlab_funnel` & 2 pinned papers",
             "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -1243,8 +1243,8 @@
           "title": "Why This Is a Real Problem Today",
           "subtitle": "Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?",
           "bullets": [
-            "Standard AI programs treat a rotated molecule, a shifted weather map, or a new temperature as a brand-new puzzle and break basic laws of physics when predicting outside past data. Real lab experiments cost too much to measure millions of cases for every angle and temperature.",
-            "Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions—creating energy from nothing or changing answers when an object simply rotates.",
+            "Problem: Standard AI programs treat a rotated molecule",
+            "Why it is hard: Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions",
             "Everyday words: shape, turn, law, failed, furnace"
           ],
           "visual": {
@@ -1252,7 +1252,7 @@
             "key": "sample_support"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+          "speaker_notes": "Full context: Standard AI programs treat a rotated molecule, a shifted weather map, or a new temperature as a brand-new puzzle and break basic laws of physics when predicting outside past data. Real lab experiments cost too much to measure millions of cases for every angle and temperature. Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions—creating energy from nothing or changing answers when an object simply rotates."
         },
         {
           "number": 3,
@@ -1261,47 +1261,47 @@
           "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
           "subtitle": "Five direct cause-and-effect steps with zero vague words.",
           "bullets": [
-            "Why 1: Why do standard predictors fail on new molecules or unseen physical conditions? -> They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts.",
-            "Why 2: Why can teams not simply run enough lab tests to cover every possible case? -> Possible combinations of atoms and conditions grow explosively while real lab tests take time and money.",
-            "Why 3: Why do unconstrained physics predictors blow up over long simulations? -> Tiny violations of energy or mass conservation add up every step until the numbers explode.",
-            "Why 4: Why does building symmetry directly into the program save huge amounts of lab data? -> One real measurement automatically teaches the program every rotated or shifted version of the same object."
+            "Why 1: They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts",
+            "Why 2: Possible combinations of atoms and conditions grow explosively while real lab tests take time and money",
+            "Why 3: Tiny violations of energy or mass conservation add up every step until the numbers explode",
+            "Why 4: One real measurement automatically teaches the program every rotated or shifted version of the same object"
           ],
           "visual": {
             "kind": "five_whys",
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Land on Why 5: Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search."
+          "speaker_notes": "Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search."
         },
         {
           "number": 4,
           "layout": "iso25d",
           "kicker": "2.5D System Architecture",
           "title": "Why the Modern Fix Works (Direct Cause)",
-          "subtitle": "Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality.",
+          "subtitle": "Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones",
           "bullets": [
-            "What changed: Scientific AI pipelines build rotation rules, shape-conservation rules, and failed lab outcomes directly into model structure and experiment filters.",
-            "Direct cause: Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space.",
-            "Physical reality: Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement."
+            "What changed: Scientific AI pipelines build rotation rules",
+            "Direct cause: Built-in symmetry rules collapse all rotated copies of a problem into one shared family",
+            "Physical rule: Because physical laws stay the same when a molecule rotates"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+          "speaker_notes": "Walk left-to-right across the 2.5D plate. Full mechanism: Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality."
         },
         {
           "number": 5,
           "layout": "three_lens",
           "kicker": "Three-Angle Reality Check",
           "title": "Academia vs. Industrial Lab vs. Industry Reality",
-          "subtitle": "Key signals across 10 pinned trends in this pillar.",
+          "subtitle": "Key gaps across 10 pinned trends in this pillar.",
           "bullets": [
-            "Long-Context Attention & Hardware Memory-Movement Walls: Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codeba",
-            "Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations ofte",
-            "Operator Lifting & State-Space Linearization of Nonlinear Systems: The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of obs",
-            "Sparse Symbolic & Equation Discovery from Noisy Measurements: Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical di"
+            "Long-Context Attention & Hardware Memory-Movement Walls: Direct all-to-all links solved sequential fading and enabled parallel training",
+            "Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains",
+            "Operator Lifting & State-Space Linearization of Nonlinear Systems: The exact linear operator lives in an infinite-dimensional function space",
+            "Sparse Symbolic & Equation Discovery from Noisy Measurements: Clean simulated runs like the Lorenz system recover exact equations"
           ],
           "visual": {
             "kind": "three_lens",
@@ -1333,18 +1333,18 @@
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
           "title": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
-          "subtitle": "Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials.",
+          "subtitle": "Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials",
           "bullets": [
             "Studio routes: /labs, /evidence",
-            "UI modules: @mehtama1234/signal-desk-ui/boards (Concept, DeckMap, Flagship, Proof, Why), @mehtama1234/signal-desk-ui/charts (Active-learning funnel & hit-lift charts)",
-            "Failure mode avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes."
+            "UI modules: @mehtama1234/signal-desk-ui/boards, @mehtama1234/signal-desk-ui/charts",
+            "Failure avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Connect the research findings directly to the live platform architecture."
+          "speaker_notes": "Full North Star thesis: Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials."
         },
         {
           "number": 8,
@@ -1353,8 +1353,8 @@
           "title": "Where This Rule Holds — and Where It Stops",
           "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
           "bullets": [
-            "Where this rule stops: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.",
-            "Condition that flips the answer: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent.",
+            "Rule boundary: Exact symmetries can break in real hardware or biology when gravity",
+            "Answer-flipping condition: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden",
             "Linked Stress Tests: 4 measured benchmarks"
           ],
           "visual": {
@@ -1362,14 +1362,14 @@
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 2.0,
-          "speaker_notes": "State directly where the rule stops working—no analogies, just exact physical and logical boundaries."
+          "speaker_notes": "Full boundary: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction."
         },
         {
           "number": 9,
           "layout": "does_not_show",
           "kicker": "Disproof Test & Kill Gates",
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
-          "subtitle": "If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.",
+          "subtitle": "If unconstrained models trained only on positive hits match symmetry-guided",
           "bullets": [
             "Kill gate: K",
             "Kill gate: i",
@@ -1381,7 +1381,7 @@
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 2.5,
-          "speaker_notes": "State the exact falsification criterion clearly."
+          "speaker_notes": "Full disproof test: If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind."
         },
         {
           "number": 10,

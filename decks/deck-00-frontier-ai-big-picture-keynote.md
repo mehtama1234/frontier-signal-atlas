@@ -165,12 +165,12 @@
 
 **Turning 94 trends and 31 courses into concrete, verifiable operating systems.**
 
-- AtlasOS: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated ...
-- FabricOS: Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, ...
-- AgentOS: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable...
-- World-Action OS: Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter ...
+- AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review
+- FabricOS: cuts memory-wire stalls with 4-bit weights, paged KV, and batched decode
+- AgentOS: runs coding and ops agents inside hard permission and verifier airlocks
+- World-Action & Science OS: enforces 3D contact fences and physical symmetry laws
 
-> **Speaker Notes:** Also mention Autonomous Science OS as the fifth North Star covering geometry invariants, bio/materials, and closed-loop disproof labs.
+> **Speaker Notes:** All five Platform OS North Stars now ship with standalone, pytest-verified Python reference prototypes in prototypes/.
 
 ---
 ## Slide 14: From Hype-Driven Prompting to First-Principles Systems

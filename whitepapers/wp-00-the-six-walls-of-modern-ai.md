@@ -16,7 +16,7 @@ No computer science or math background is needed to read this whitepaper:
 
 **Core Question:** Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail in real work? This master guide explains the entire field through six plain physical and logical limits — with zero assumed background.
 
-Every hard problem in modern AI hits one of six real limits: missing facts that were never measured, waiting to move stored numbers over wires, late corrections that let small errors pile up, too few real examples outside past data, hard safety or physical walls, or a loose score that splits from the real goal. Once you name which limit blocks a system, you stop throwing bigger hardware at the wrong cause and pick the exact check or design that fixes it.
+Every hard problem in modern AI hits one of six real walls. Some systems lose missing facts before they cross a wire. Others wait on slow memory wires, drift under feedback delay, or guess outside seen examples. Many fail when they cross a hard safety fence or chase a cheap shortcut score instead of the real goal. Once you name the exact wall blocking a system, you pick the right pass-fail check or design fix instead of blind size.
 
 ## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
