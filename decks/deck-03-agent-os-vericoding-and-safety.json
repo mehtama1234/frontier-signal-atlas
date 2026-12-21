@@ -78,7 +78,7 @@
       "bullets": [
         "What changed: Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.",
         "Direct cause: Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.",
-        "Physical reality: A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review."
+        "Physical reality: Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -203,7 +203,7 @@
   "sources": [
     {
       "path": "mml/ai-native-software-factories-and-vericoding.json",
-      "sha256": "49a7113dabd49d93838607e5b0325383707d058c2a973cc616b39091c0e3d05b",
+      "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",
       "inspection_scope": "complete_source_read"
     },
     {

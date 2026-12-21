@@ -4,7 +4,7 @@
   "slug": "wp-00-the-six-walls-of-modern-ai",
   "pillar_slug": "master-six-walls",
   "title": "The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide",
-  "subtitle": "Plain-Language Map of 20 Frontier Topics, 94 Pinned Trends, 16 Papers, 8 CPU Verification Labs, 0 Stress Tests & 31 Courses",
+  "subtitle": "Plain-Language Map of 20 Frontier Topics, 94 Pinned Trends, 16 Papers, 8 CPU Verification Labs, 20 Stress Tests & 31 Courses",
   "north_star_id": "atlas-os",
   "north_star_name": "All 5 Platform Pillars",
   "fundamental_limit": "information",
@@ -74,8 +74,12 @@
     "papers": 16,
     "pillar_labs_passed": 8,
     "pillar_labs_total": 8,
-    "bet_benchmarks": 0,
-    "bet_verdicts": {},
+    "bet_benchmarks": 20,
+    "bet_verdicts": {
+      "PROCEED": 19,
+      "WATCH": 1,
+      "KILL": 0
+    },
     "north_stars": 5,
     "course_repos": 31,
     "course_packets": 709
@@ -96,7 +100,7 @@
       "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
       "fundamental_limit": "waiting_or_movement",
       "trend_count": 16,
-      "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+      "north_star_name": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
       "lab_takeaway": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation."
     },
     {
@@ -172,12 +176,12 @@
     },
     {
       "id": "fabric-os",
-      "name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+      "name": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
       "binding_limits": [
         "waiting_or_movement",
         "information"
       ],
-      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
+      "thesis": "Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions.",
       "studio_routes": [
         "/fabric",
         "/labs",
@@ -205,7 +209,7 @@
         "feedback_or_delay",
         "boundary_constraint"
       ],
-      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
+      "thesis": "Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter lookahead when uncertainty grows so robots and driving simulators avoid crashes and drift.",
       "studio_routes": [
         "/labs",
         "/atlas"
@@ -218,7 +222,7 @@
         "sample_support",
         "information"
       ],
-      "thesis": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.",
+      "thesis": "Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials.",
       "studio_routes": [
         "/labs",
         "/evidence"
@@ -233,7 +237,7 @@
     },
     {
       "path": "data/vision-map.json",
-      "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
+      "sha256": "f46f856ab36e3dd01dc765092194917ac9ea23095c1a90aacc3e02f86aaa476f",
       "inspection_scope": "complete_source_read"
     },
     {

@@ -4,7 +4,7 @@
   "slug": "wp-07-strategic-agents-markets-and-collective-cascades",
   "pillar_slug": "strategic-agents-markets-and-collective-cascades",
   "title": "Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades",
-  "subtitle": "First-Principles SOTA Whitepaper · 2 Themes · 6 Pinned Trends",
+  "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 6 Pinned Trends",
   "north_star_id": "agent-os",
   "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
   "fundamental_limit": "incentive_or_proxy_gap",
@@ -54,7 +54,7 @@
     "why_it_helps": "Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.",
     "why_that_matters": "It addresses the incentive_or_proxy_gap where individually rational agents trigger collective failure or silent collusion.",
     "fundamental_limit": "incentive_or_proxy_gap",
-    "simple_picture": "If every driver checks the same traffic app and swerves onto the same side street at once, the shortcut turns into a gridlock worse than the highway.",
+    "simple_picture": "When hundreds of automated programs react to the exact same price signal at once, their combined moves amplify small changes into a sudden market swing.",
     "disproof_test": "If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind."
   },
   "familiar_situation": "A suspension bridge swaying in step with pedestrians who all adjust their stride to match the deck wobble.",
@@ -216,7 +216,7 @@
   "sources": [
     {
       "path": "mml/strategic-agents-markets-and-collective-cascades.json",
-      "sha256": "50fe96e651752d6872a755b0e1ae8ebffb8b493ff93bb416f1cafc2645652f31",
+      "sha256": "8ca8c5d257e9a6d28349831f29b076443df0e132f6f6009d8f6671de1e0aeab2",
       "inspection_scope": "complete_source_read"
     },
     {

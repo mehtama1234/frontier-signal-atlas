@@ -1,6 +1,6 @@
 # WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips
 
-> **First-Principles SOTA Whitepaper · 2 Themes · 16 Pinned Trends**
+> **First-Principles Plain-Language Whitepaper · 2 Topics · 16 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `waiting_or_movement`
 
 ## Start Here: Zero-Background Primer
@@ -42,7 +42,7 @@ Doing math inside a chip is fast, while hauling stored numbers off a distant she
 - **What Changed:** Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.
 - **Why It Helps (Direct Cause):** Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.
 - **Why That Matters:** It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate. (`waiting_or_movement`)
-- **Direct Physical Reality:** A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.
+- **Direct Physical Reality:** Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.
 - **Disproof Test (What Would Prove This Wrong):** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
 
 ## 5. Exact Scope & Where This Rule Stops (No Analogies)
@@ -55,7 +55,7 @@ Doing math inside a chip is fast, while hauling stored numbers off a distant she
 - **Measured Metrics:** `{"batch1_fp16_ms": 41.79, "batch1_int4_ms": 10.45, "batch32_fp16_ms": 41.79, "batch32_throughput_gain": 32.0, "int4_decode_speedup": 4.0}`
 - **Verified Takeaway:** Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.
 
-## 7. 3-Lens SOTA Matrix (Academia · Industrial Lab · Industry · Gap)
+## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)
 
 | Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
 |---|---|---|---|---|---|---|
@@ -80,5 +80,5 @@ Doing math inside a chip is fast, while hauling stored numbers off a distant she
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
-| `mml/memory-bandwidth-serving-and-hardware-codesign.json` | `eb70ea79ec870d7c` | `complete_source_read` |
+| `mml/memory-bandwidth-serving-and-hardware-codesign.json` | `5fa7d88f52594849` | `complete_source_read` |
 | `research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md` | `d0c3ef5d9b9350be` | `complete_source_read` |

@@ -4,7 +4,7 @@
   "slug": "wp-04-ai-native-software-factories-and-vericoding",
   "pillar_slug": "ai-native-software-factories-and-vericoding",
   "title": "Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
-  "subtitle": "First-Principles SOTA Whitepaper · 2 Themes · 10 Pinned Trends",
+  "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 10 Pinned Trends",
   "north_star_id": "agent-os",
   "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
   "fundamental_limit": "boundary_constraint",
@@ -54,7 +54,7 @@
     "why_it_helps": "Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.",
     "why_that_matters": "It enforces the boundary_constraint limit directly in code instead of relying on tired human reviewers to spot subtle violations by eye.",
     "fundamental_limit": "boundary_constraint",
-    "simple_picture": "A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review.",
+    "simple_picture": "Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.",
     "disproof_test": "If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails."
   },
   "familiar_situation": "Airport baggage scanners automatically flag prohibited items so human officers only open flagged bags instead of hand-searching every suitcase.",
@@ -273,7 +273,7 @@
   "sources": [
     {
       "path": "mml/ai-native-software-factories-and-vericoding.json",
-      "sha256": "49a7113dabd49d93838607e5b0325383707d058c2a973cc616b39091c0e3d05b",
+      "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",
       "inspection_scope": "complete_source_read"
     },
     {

@@ -7,7 +7,7 @@
       "slug": "wp-00-the-six-walls-of-modern-ai",
       "pillar_slug": "master-six-walls",
       "title": "The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide",
-      "subtitle": "Plain-Language Map of 20 Frontier Topics, 94 Pinned Trends, 16 Papers, 8 CPU Verification Labs, 0 Stress Tests & 31 Courses",
+      "subtitle": "Plain-Language Map of 20 Frontier Topics, 94 Pinned Trends, 16 Papers, 8 CPU Verification Labs, 20 Stress Tests & 31 Courses",
       "north_star_id": "atlas-os",
       "north_star_name": "All 5 Platform Pillars",
       "fundamental_limit": "information",
@@ -77,8 +77,12 @@
         "papers": 16,
         "pillar_labs_passed": 8,
         "pillar_labs_total": 8,
-        "bet_benchmarks": 0,
-        "bet_verdicts": {},
+        "bet_benchmarks": 20,
+        "bet_verdicts": {
+          "PROCEED": 19,
+          "WATCH": 1,
+          "KILL": 0
+        },
         "north_stars": 5,
         "course_repos": 31,
         "course_packets": 709
@@ -99,7 +103,7 @@
           "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
           "fundamental_limit": "waiting_or_movement",
           "trend_count": 16,
-          "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+          "north_star_name": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
           "lab_takeaway": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation."
         },
         {
@@ -175,12 +179,12 @@
         },
         {
           "id": "fabric-os",
-          "name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+          "name": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
           "binding_limits": [
             "waiting_or_movement",
             "information"
           ],
-          "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
+          "thesis": "Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions.",
           "studio_routes": [
             "/fabric",
             "/labs",
@@ -208,7 +212,7 @@
             "feedback_or_delay",
             "boundary_constraint"
           ],
-          "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
+          "thesis": "Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter lookahead when uncertainty grows so robots and driving simulators avoid crashes and drift.",
           "studio_routes": [
             "/labs",
             "/atlas"
@@ -221,7 +225,7 @@
             "sample_support",
             "information"
           ],
-          "thesis": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.",
+          "thesis": "Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials.",
           "studio_routes": [
             "/labs",
             "/evidence"
@@ -236,7 +240,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
+          "sha256": "f46f856ab36e3dd01dc765092194917ac9ea23095c1a90aacc3e02f86aaa476f",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -257,7 +261,7 @@
       "slug": "wp-01-verifiable-reasoning-and-data-flywheels",
       "pillar_slug": "verifiable-reasoning-and-data-flywheels",
       "title": "Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed",
-      "subtitle": "First-Principles SOTA Whitepaper · 2 Themes · 8 Pinned Trends",
+      "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 8 Pinned Trends",
       "north_star_id": "atlas-os",
       "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
       "fundamental_limit": "incentive_or_proxy_gap",
@@ -513,9 +517,9 @@
       "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
       "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
       "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
-      "subtitle": "First-Principles SOTA Whitepaper · 2 Themes · 16 Pinned Trends",
+      "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 16 Pinned Trends",
       "north_star_id": "fabric-os",
-      "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+      "north_star_name": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
       "fundamental_limit": "waiting_or_movement",
       "review_status": "draft_awaiting_meaning_review",
       "claims_allowed": false,
@@ -563,7 +567,7 @@
         "why_it_helps": "Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.",
         "why_that_matters": "It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate.",
         "fundamental_limit": "waiting_or_movement",
-        "simple_picture": "A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.",
+        "simple_picture": "Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.",
         "disproof_test": "If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck."
       },
       "familiar_situation": "Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.",
@@ -867,7 +871,7 @@
       "sources": [
         {
           "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
-          "sha256": "eb70ea79ec870d7cbb050b55eb6a41352e6168e8a3d6b7daa7df462a0e8e053d",
+          "sha256": "5fa7d88f52594849953f58f45fa6899004ff2733862a26f799b3cc6b49f74e24",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -883,7 +887,7 @@
       "slug": "wp-03-world-models-and-embodied-physical-control",
       "pillar_slug": "world-models-and-embodied-physical-control",
       "title": "Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
-      "subtitle": "First-Principles SOTA Whitepaper · 5 Themes · 25 Pinned Trends",
+      "subtitle": "First-Principles Plain-Language Whitepaper · 5 Topics · 25 Pinned Trends",
       "north_star_id": "world-action-os",
       "north_star_name": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
       "fundamental_limit": "feedback_or_delay",
@@ -1393,7 +1397,7 @@
       "slug": "wp-04-ai-native-software-factories-and-vericoding",
       "pillar_slug": "ai-native-software-factories-and-vericoding",
       "title": "Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
-      "subtitle": "First-Principles SOTA Whitepaper · 2 Themes · 10 Pinned Trends",
+      "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 10 Pinned Trends",
       "north_star_id": "agent-os",
       "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "fundamental_limit": "boundary_constraint",
@@ -1443,7 +1447,7 @@
         "why_it_helps": "Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.",
         "why_that_matters": "It enforces the boundary_constraint limit directly in code instead of relying on tired human reviewers to spot subtle violations by eye.",
         "fundamental_limit": "boundary_constraint",
-        "simple_picture": "A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review.",
+        "simple_picture": "Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.",
         "disproof_test": "If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails."
       },
       "familiar_situation": "Airport baggage scanners automatically flag prohibited items so human officers only open flagged bags instead of hand-searching every suitcase.",
@@ -1662,7 +1666,7 @@
       "sources": [
         {
           "path": "mml/ai-native-software-factories-and-vericoding.json",
-          "sha256": "49a7113dabd49d93838607e5b0325383707d058c2a973cc616b39091c0e3d05b",
+          "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -1678,7 +1682,7 @@
       "slug": "wp-05-alignment-interpretability-and-tool-safety",
       "pillar_slug": "alignment-interpretability-and-tool-safety",
       "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
-      "subtitle": "First-Principles SOTA Whitepaper · 2 Themes · 11 Pinned Trends",
+      "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 11 Pinned Trends",
       "north_star_id": "agent-os",
       "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "fundamental_limit": "boundary_constraint",
@@ -1692,7 +1696,7 @@
         "guard"
       ],
       "question_and_purpose": "Why is locking a tool permission safer than trying to read an AI model's hidden thoughts?",
-      "plain_language_brief": "Reading hidden patterns inside a model is like watching a smoke alarm: useful for spotting weird behavior, yet still prone to false alarms and misses. A hard permission lock acts like a physical key that blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects real systems without blocking normal work.",
+      "plain_language_brief": "Reading hidden patterns inside a model can spot strange behavior early, yet it still produces false alarms and misses new attacks. A hard permission lock outside the model blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects live tools without blocking normal work.",
       "why_it_is_a_problem": "An assistant that sounds polite in chat can still leak private data, follow hidden text traps, or take risky shortcuts once given access to email, databases, or payments. Polite wording does not prove safe action under attack.",
       "why_it_is_challenging": "Training on human approval scores teaches a program what looks helpful, not what stays safe when an attacker hides commands inside outside text. Worse, a single text program mixes outside data and trusted commands in the exact same stream of words.",
       "why_sota_works": "Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts, and requiring human sign-off on high-impact actions builds layered safety. Even if the text layer is tricked, the permission lock still holds.",
@@ -1724,11 +1728,11 @@
         }
       ],
       "why_ladder": {
-        "what_changed": "Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using causal activation monitors only as secondary alerts.",
-        "why_it_helps": "Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while causal monitors flag suspicious internal shifts without sole authority to break permissions.",
-        "why_that_matters": "It enforces the boundary_constraint limit at the tool interface instead of gambling on probabilistic mind-reading.",
+        "what_changed": "Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using internal monitors only as secondary alerts.",
+        "why_it_helps": "Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while internal monitors flag suspicious shifts without sole authority to break permissions.",
+        "why_that_matters": "It enforces the boundary_constraint limit at the tool interface instead of gambling on uncertain pattern-reading.",
         "fundamental_limit": "boundary_constraint",
-        "simple_picture": "A bank does not replace steel vault doors with a polygraph at the lobby desk; it keeps the steel lock and uses cameras to spot suspicious behavior early.",
+        "simple_picture": "Hard permission locks stop unauthorized tool calls at the boundary every time, while internal alerts warn humans early when inputs look unusual.",
         "disproof_test": "If an activation probe alone blocks 100% of adversarial prompt injections with under 5% benign false refusals across unseen attacks, hard tool locks would be redundant."
       },
       "familiar_situation": "Using a dedicated read-only database password for a reporting script instead of asking the script politely not to delete tables.",
@@ -1961,7 +1965,7 @@
       "sources": [
         {
           "path": "mml/alignment-interpretability-and-tool-safety.json",
-          "sha256": "2b45c3127ee613ddf1e06d4a5a965c794900b76d8cec4eef650b6100f8ee1166",
+          "sha256": "886e7d324d40206cb1feec106f36d30c084907b9fd19ca8c9c24c359428e5ab1",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -1977,7 +1981,7 @@
       "slug": "wp-06-geometry-invariants-and-scientific-discovery",
       "pillar_slug": "geometry-invariants-and-scientific-discovery",
       "title": "Why Baking Physical Laws Into Models Beats Blindly Scraping More Data",
-      "subtitle": "First-Principles SOTA Whitepaper · 3 Themes · 10 Pinned Trends",
+      "subtitle": "First-Principles Plain-Language Whitepaper · 3 Topics · 10 Pinned Trends",
       "north_star_id": "autonomous-science-os",
       "north_star_name": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
       "fundamental_limit": "sample_support",
@@ -2023,12 +2027,12 @@
         }
       ],
       "why_ladder": {
-        "what_changed": "Scientific AI pipelines build rotational equivariance, topological invariants, and negative wet-lab outcomes directly into model structure and active-learning filters.",
-        "why_it_helps": "Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.",
-        "why_that_matters": "It overcomes the sample_support limit where real physical experiments and rare out-of-angle states are too costly to cover by brute-force sampling.",
+        "what_changed": "Scientific AI pipelines build rotation rules, shape-conservation rules, and failed lab outcomes directly into model structure and experiment filters.",
+        "why_it_helps": "Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space.",
+        "why_that_matters": "It overcomes the sample_support limit where real physical experiments and rare unseen angles are too costly to cover by brute-force sampling.",
         "fundamental_limit": "sample_support",
-        "simple_picture": "If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds.",
-        "disproof_test": "If unconstrained black-box models trained only on positive hits match equivariant, failure-aware filters in rotated rollouts and physical furnace hit rate at small sample sizes, this limit does not bind."
+        "simple_picture": "Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement.",
+        "disproof_test": "If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind."
       },
       "familiar_situation": "A mapmaker who knows distances stay the same when you rotate a map, so one compass measurement works in every direction.",
       "what_analogy_does_not_preserve": "Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.",
@@ -2250,7 +2254,7 @@
       "sources": [
         {
           "path": "mml/geometry-invariants-and-scientific-discovery.json",
-          "sha256": "362b75bed3871c64031cccb2905eb2c5e42f04b2246069e427dcbeb7794223c3",
+          "sha256": "c22b9497f22507dc4b27cbedb9b41285783cbaac2d098d0f347c4267f4e7bbcf",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -2266,7 +2270,7 @@
       "slug": "wp-07-strategic-agents-markets-and-collective-cascades",
       "pillar_slug": "strategic-agents-markets-and-collective-cascades",
       "title": "Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades",
-      "subtitle": "First-Principles SOTA Whitepaper · 2 Themes · 6 Pinned Trends",
+      "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 6 Pinned Trends",
       "north_star_id": "agent-os",
       "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "fundamental_limit": "incentive_or_proxy_gap",
@@ -2316,7 +2320,7 @@
         "why_it_helps": "Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.",
         "why_that_matters": "It addresses the incentive_or_proxy_gap where individually rational agents trigger collective failure or silent collusion.",
         "fundamental_limit": "incentive_or_proxy_gap",
-        "simple_picture": "If every driver checks the same traffic app and swerves onto the same side street at once, the shortcut turns into a gridlock worse than the highway.",
+        "simple_picture": "When hundreds of automated programs react to the exact same price signal at once, their combined moves amplify small changes into a sudden market swing.",
         "disproof_test": "If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind."
       },
       "familiar_situation": "A suspension bridge swaying in step with pedestrians who all adjust their stride to match the deck wobble.",
@@ -2478,7 +2482,7 @@
       "sources": [
         {
           "path": "mml/strategic-agents-markets-and-collective-cascades.json",
-          "sha256": "50fe96e651752d6872a755b0e1ae8ebffb8b493ff93bb416f1cafc2645652f31",
+          "sha256": "8ca8c5d257e9a6d28349831f29b076443df0e132f6f6009d8f6671de1e0aeab2",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -2494,7 +2498,7 @@
       "slug": "wp-08-information-convexity-causality-and-quorum-ops",
       "pillar_slug": "information-convexity-causality-and-quorum-ops",
       "title": "Why Pooling Noisy Slices and Locking Shared State Stop False Alarms",
-      "subtitle": "First-Principles SOTA Whitepaper · 2 Themes · 8 Pinned Trends",
+      "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 8 Pinned Trends",
       "north_star_id": "atlas-os",
       "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
       "fundamental_limit": "information",
@@ -2508,7 +2512,7 @@
         "noise"
       ],
       "question_and_purpose": "Why do small noisy test slices trigger false alarms and retries cause double charges in live systems?",
-      "plain_language_brief": "A tiny test slice swings wildly from pure chance, so reacting to every dip causes false rollbacks. Pooling information across related slices separates real drops from noise. In the same way, stamping every action with a unique receipt and a quorum vote stops network retries from running the same change twice.",
+      "plain_language_brief": "A tiny test slice swings wildly from pure chance, so reacting to every dip causes false rollbacks. Pooling information across related slices separates real drops from noise. In the same way, stamping every action with a unique receipt and a majority-server vote stops network retries from running the same change twice.",
       "why_it_is_a_problem": "Live AI teams often mistake two things happening together for true cause and effect, tune fragile settings on noisy numbers, or corrupt shared records when network links drop between servers.",
       "why_it_is_challenging": "Past logs mix true causes with hidden third factors, and separated servers cannot tell a slow partner from a dead partner during a network drop. No amount of extra computing can recover causal proof or shared agreement that was never carried by the signals.",
       "why_sota_works": "Running controlled change tests separates real causes from coincidence, well-shaped optimization problems have one reliable best answer, and majority-vote server logs keep shared records consistent even when machines fail.",
@@ -2540,11 +2544,11 @@
         }
       ],
       "why_ladder": {
-        "what_changed": "Production assurance stacks combine hierarchical partial pooling, causal DAG checks, convex duality certificates, and idempotent quorum ledgers.",
-        "why_it_helps": "Partial pooling shrinks noisy small-slice estimates toward the group average without hiding real global drops, while idempotent quorum receipts ensure retries never duplicate external side effects.",
-        "why_that_matters": "It obeys the information limit by extracting every bit of real signal from sparse slices while preserving exact state identity across lossy networks.",
+        "what_changed": "Production assurance stacks combine group-averaged slice estimates, cause-and-effect checks, provable global-best checks, and majority-vote action ledgers.",
+        "why_it_helps": "Blending small-slice counts toward the group average shrinks random noise without hiding real drops, while majority-vote action receipts ensure retries never run an external action twice.",
+        "why_that_matters": "It obeys the information limit by extracting every bit of real signal from sparse slices while preserving exact action identity across dropped networks.",
         "fundamental_limit": "information",
-        "simple_picture": "A baseball scout does not cut a batter after one 0-for-4 game; they blend that game with the player's season record, and a cashier stamps each bill PAID so a dropped card reader never charges twice.",
+        "simple_picture": "Blending a small noisy slice with related groups stops random swings from triggering false alarms, and recording a unique receipt across a majority of servers stops retries from charging or writing twice.",
         "disproof_test": "If raw unpooled slice gating triggers as few false rollbacks as partial pooling on n=6 slices, or naive retries cause zero duplicate writes under 15% packet drop, these guards are unnecessary."
       },
       "familiar_situation": "A bank wire transfer using a unique transaction ID so clicking Submit twice during bad Wi-Fi sends the money only once.",
@@ -2735,7 +2739,7 @@
       "sources": [
         {
           "path": "mml/information-convexity-causality-and-quorum-ops.json",
-          "sha256": "87bdd815f67f2533410826a94a244219eeceb1012a70f95424feb7ad6e2ec492",
+          "sha256": "ae9b6cbf4c6c26e05c28d8a5759b0f86d3fe0da8be2f6626b4c2e83bba18c63c",
           "inspection_scope": "complete_source_read"
         },
         {

@@ -4,9 +4,9 @@
   "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
   "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
   "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
-  "subtitle": "First-Principles SOTA Whitepaper · 2 Themes · 16 Pinned Trends",
+  "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 16 Pinned Trends",
   "north_star_id": "fabric-os",
-  "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+  "north_star_name": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
   "fundamental_limit": "waiting_or_movement",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
@@ -54,7 +54,7 @@
     "why_it_helps": "Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.",
     "why_that_matters": "It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate.",
     "fundamental_limit": "waiting_or_movement",
-    "simple_picture": "A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.",
+    "simple_picture": "Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.",
     "disproof_test": "If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck."
   },
   "familiar_situation": "Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.",
@@ -358,7 +358,7 @@
   "sources": [
     {
       "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
-      "sha256": "eb70ea79ec870d7cbb050b55eb6a41352e6168e8a3d6b7daa7df462a0e8e053d",
+      "sha256": "5fa7d88f52594849953f58f45fa6899004ff2733862a26f799b3cc6b49f74e24",
       "inspection_scope": "complete_source_read"
     },
     {

@@ -11,7 +11,7 @@
 
 - 94 evidence-pinned trends across Academia, Industrial Labs, and Industry
 - 31 first-principles courses (709 packets) + 16 pinned paper findings
-- 8/8 pillar labs & 0/0 collision bet benchmarks verified with zero GPU
+- 8/8 pillar labs & 20/20 collision bet benchmarks verified with zero GPU
 - Honest gate: all drafts stay at claims_allowed = false until human Meaning Review
 
 > **Speaker Notes:** Open by framing the talk: this is not a hype tour. Every trend in modern AI reduces to six concrete physical or human walls. Every number on screen comes from a pinned local file.
@@ -166,9 +166,9 @@
 **Turning 94 trends and 31 courses into concrete, verifiable operating systems.**
 
 - AtlasOS: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated ...
-- FabricOS: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit...
+- FabricOS: Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, ...
 - AgentOS: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable...
-- World-Action OS: Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point ...
+- World-Action OS: Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter ...
 
 > **Speaker Notes:** Also mention Autonomous Science OS as the fifth North Star covering geometry invariants, bio/materials, and closed-loop disproof labs.
 

@@ -54,7 +54,7 @@
     </div>
   </header>
   <div class="progress"><div class="progress-fill" id="progFill"></div></div>
-  <div class="grid-drawer" id="gridDrawer"><button class="grid-thumb" data-jump="0"><span>1.</span> FabricOS: Breaking the Memory-Wire Slowdown in Live AI</button><button class="grid-thumb" data-jump="1"><span>2.</span> Why This Is a Real Problem Today</button><button class="grid-thumb" data-jump="2"><span>3.</span> Deep 5-Whys: Tracing the Failure to the Hard Limit</button><button class="grid-thumb" data-jump="3"><span>4.</span> Why the Modern Fix Works (Direct Cause)</button><button class="grid-thumb" data-jump="4"><span>5.</span> Academia vs. Industrial Lab vs. Industry Reality</button><button class="grid-thumb" data-jump="5"><span>6.</span> Measured Verification: lab02_memory_bandwidth_roofline</button><button class="grid-thumb" data-jump="6"><span>7.</span> FabricOS — Roofline-Native Serving, KV Fabric &amp; Quorum State</button><button class="grid-thumb" data-jump="7"><span>8.</span> Where This Rule Holds — and Where It Stops</button><button class="grid-thumb" data-jump="8"><span>9.</span> What Would Prove This Wrong (And What We Do Not Claim)</button><button class="grid-thumb" data-jump="9"><span>10.</span> Next Steps &amp; Q&amp;A (WP-02)</button></div>
+  <div class="grid-drawer" id="gridDrawer"><button class="grid-thumb" data-jump="0"><span>1.</span> FabricOS: Breaking the Memory-Wire Slowdown in Live AI</button><button class="grid-thumb" data-jump="1"><span>2.</span> Why This Is a Real Problem Today</button><button class="grid-thumb" data-jump="2"><span>3.</span> Deep 5-Whys: Tracing the Failure to the Hard Limit</button><button class="grid-thumb" data-jump="3"><span>4.</span> Why the Modern Fix Works (Direct Cause)</button><button class="grid-thumb" data-jump="4"><span>5.</span> Academia vs. Industrial Lab vs. Industry Reality</button><button class="grid-thumb" data-jump="5"><span>6.</span> Measured Verification: lab02_memory_bandwidth_roofline</button><button class="grid-thumb" data-jump="6"><span>7.</span> FabricOS — Memory-First Serving &amp; Majority-Vote Shared State</button><button class="grid-thumb" data-jump="7"><span>8.</span> Where This Rule Holds — and Where It Stops</button><button class="grid-thumb" data-jump="8"><span>9.</span> What Would Prove This Wrong (And What We Do Not Claim)</button><button class="grid-thumb" data-jump="9"><span>10.</span> Next Steps &amp; Q&amp;A (WP-02)</button></div>
   <main class="stage-wrap"><section class="slide active" data-idx="0">
   <div class="slide-meta">
     <span class="kicker">Conference Track Talk · 25 Minutes · DECK-02</span>
@@ -66,16 +66,16 @@
     <div class="slide-text"><ul><li>Hard Limit: Waiting Or Movement</li><li>Covers 2 frontier topics &amp; 16 evidence-pinned trends</li><li>Backed by fast CPU verification lab `lab02_memory_bandwidth_roofline` &amp; 6 pinned papers</li><li>All claims remain draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-10499" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-49653" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-10499)" />
-  <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
-  <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
-  <text x="544" y="25" text-anchor="end" font-size="9.2" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D COFFEE &amp; CREAM PLATE</text>
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-49653)" />
+  <rect x="14" y="10" width="228" height="20" rx="10" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="128.0" y="23.5" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
+  <text x="544" y="23" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="16" y="47" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
   <polygon points="264.8,142.0 401.2,220.8 295.2,282.0 158.8,203.2" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="150.8" x2="173.9" y2="212.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <line x1="295.2" y1="159.5" x2="189.1" y2="220.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -120,7 +120,7 @@
 </svg></div>
   </div>
   <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> Introduce FabricOS: Breaking the Memory-Wire Slowdown in Live AI for Systems, Hardware &amp; Infrastructure Teams. State the plain question immediately without assuming background.</aside>
@@ -135,16 +135,16 @@
     <div class="slide-text"><ul><li>Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip&#x27;s math circuits sit idle while waiting for numbers to arrive.</li><li>Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.</li><li>Everyday words: kitchen, shelf, trip, batch, wait</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-98972" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-6689" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-98972)" />
-  <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
-  <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
-  <text x="544" y="25" text-anchor="end" font-size="9.2" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D COFFEE &amp; CREAM PLATE</text>
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-6689)" />
+  <rect x="14" y="10" width="145" height="20" rx="10" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.5" y="23.5" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
+  <text x="544" y="23" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="16" y="47" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
   <polygon points="264.8,142.0 401.2,220.8 295.2,282.0 158.8,203.2" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="150.8" x2="173.9" y2="212.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <line x1="295.2" y1="159.5" x2="189.1" y2="220.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -192,7 +192,7 @@
 </svg></div>
   </div>
   <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Ground the talk in everyday words before introducing a single technical term.</aside>
@@ -207,16 +207,16 @@
     <div class="slide-text"><ul><li>Why 1: Why does writing one word at a time leave fast chips mostly idle? -&gt; The chip must haul the entire set of stored numbers from main memory just to pick one single word.</li><li>Why 2: Why is moving data from memory slower than doing math on the chip? -&gt; Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor.</li><li>Why 3: Why do long conversations make this slowdown much worse? -&gt; Every earlier word leaves behind saved notes in memory that must also be fetched on every new word.</li><li>Why 4: Why does mixing reading long questions and writing single words on one machine cause delays? -&gt; Reading a long question hogs the chip while single-word writers wait in line for memory wires.</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-10499" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-49653" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-10499)" />
-  <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
-  <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
-  <text x="544" y="25" text-anchor="end" font-size="9.2" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D COFFEE &amp; CREAM PLATE</text>
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-49653)" />
+  <rect x="14" y="10" width="228" height="20" rx="10" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="128.0" y="23.5" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
+  <text x="544" y="23" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="16" y="47" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
   <polygon points="264.8,142.0 401.2,220.8 295.2,282.0 158.8,203.2" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="150.8" x2="173.9" y2="212.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <line x1="295.2" y1="159.5" x2="189.1" y2="220.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -261,7 +261,7 @@
 </svg></div>
   </div>
   <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Land on Why 5: Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word.</aside>
@@ -273,19 +273,19 @@
   <h1 class="slide-title">Why the Modern Fix Works (Direct Cause)</h1>
   <p class="slide-sub">Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip&#x27;s math circuits stay busy.</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.</li><li>Direct cause: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.</li><li>Physical reality: A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.</li></ul></div>
+    <div class="slide-text"><ul><li>What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.</li><li>Direct cause: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.</li><li>Physical reality: Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-10499" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-49653" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-10499)" />
-  <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
-  <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
-  <text x="544" y="25" text-anchor="end" font-size="9.2" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D COFFEE &amp; CREAM PLATE</text>
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-49653)" />
+  <rect x="14" y="10" width="228" height="20" rx="10" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="128.0" y="23.5" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
+  <text x="544" y="23" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="16" y="47" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
   <polygon points="264.8,142.0 401.2,220.8 295.2,282.0 158.8,203.2" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="150.8" x2="173.9" y2="212.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <line x1="295.2" y1="159.5" x2="189.1" y2="220.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -330,7 +330,7 @@
 </svg></div>
   </div>
   <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Walk left-to-right across the 2.5D isometric architecture plate.</aside>
@@ -345,16 +345,16 @@
     <div class="slide-text"><ul><li>Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-</li><li>Paged KV-Cache, Attention Sinks &amp; Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless retrieval and strea</li><li>Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen: Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, caus</li><li>Kernel Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth, so handwritten or compiler-fused IO-aware </li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-10499" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-49653" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-10499)" />
-  <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
-  <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
-  <text x="544" y="25" text-anchor="end" font-size="9.2" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D COFFEE &amp; CREAM PLATE</text>
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-49653)" />
+  <rect x="14" y="10" width="228" height="20" rx="10" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="128.0" y="23.5" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
+  <text x="544" y="23" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="16" y="47" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
   <polygon points="264.8,142.0 401.2,220.8 295.2,282.0 158.8,203.2" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="150.8" x2="173.9" y2="212.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <line x1="295.2" y1="159.5" x2="189.1" y2="220.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -399,7 +399,7 @@
 </svg></div>
   </div>
   <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Contrast what math proves with what labs ship and where real companies currently hit walls.</aside>
@@ -420,7 +420,7 @@
 </svg></div>
   </div>
   <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.</aside>
@@ -429,22 +429,22 @@
     <span class="kicker">Platform Architecture Blueprint</span>
     <span class="counter">DECK-02 · Slide 7 / 10 · ~2.5 min</span>
   </div>
-  <h1 class="slide-title">FabricOS — Roofline-Native Serving, KV Fabric &amp; Quorum State</h1>
-  <p class="slide-sub">Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.</p>
+  <h1 class="slide-title">FabricOS — Memory-First Serving &amp; Majority-Vote Shared State</h1>
+  <p class="slide-sub">Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions.</p>
   <div class="slide-grid">
     <div class="slide-text"><ul><li>Studio routes: /fabric, /labs, /operations</li><li>UI modules: @mehtama1234/signal-desk-ui/charts (Pareto &amp; Roofline plots), @mehtama1234/signal-desk-ui/boards (Chips, Crate, Seesaw, Payoff)</li><li>Failure mode avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM.</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-10499" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-49653" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-10499)" />
-  <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
-  <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
-  <text x="544" y="25" text-anchor="end" font-size="9.2" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D COFFEE &amp; CREAM PLATE</text>
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-49653)" />
+  <rect x="14" y="10" width="228" height="20" rx="10" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="128.0" y="23.5" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
+  <text x="544" y="23" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="16" y="47" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
   <polygon points="264.8,142.0 401.2,220.8 295.2,282.0 158.8,203.2" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="150.8" x2="173.9" y2="212.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <line x1="295.2" y1="159.5" x2="189.1" y2="220.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -489,7 +489,7 @@
 </svg></div>
   </div>
   <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Connect the research findings directly to the live platform architecture.</aside>
@@ -514,7 +514,7 @@
 </div></div>
   </div>
   <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> State directly where the rule stops working—no analogies, just exact physical and logical boundaries.</aside>
@@ -538,7 +538,7 @@
 </div></div>
   </div>
   <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> State the exact falsification criterion clearly.</aside>
@@ -553,16 +553,16 @@
     <div class="slide-text"><ul><li>Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips</li><li>Inspect all 16 trend packets and 6 pinned papers</li><li>Run Zero-GPU lab `lab02_memory_bandwidth_roofline` locally in Python</li><li>Complete Human Meaning Review in the Workbench before publishing claims</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 310" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-98972" cx="50%" cy="48%" r="54%">
+    <radialGradient id="isoGlow-6689" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#2d7a74" stop-opacity="0.11" />
       <stop offset="100%" stop-color="#2d7a74" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-98972)" />
-  <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
-  <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
-  <text x="544" y="25" text-anchor="end" font-size="9.2" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D COFFEE &amp; CREAM PLATE</text>
+  <rect x="0" y="0" width="560" height="310" fill="url(#isoGlow-6689)" />
+  <rect x="14" y="10" width="145" height="20" rx="10" fill="#efe7dc" stroke="#2d7a74" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.5" y="23.5" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#2d7a74" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
+  <text x="544" y="23" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="16" y="47" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
   <polygon points="264.8,142.0 401.2,220.8 295.2,282.0 158.8,203.2" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="150.8" x2="173.9" y2="212.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <line x1="295.2" y1="159.5" x2="189.1" y2="220.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -610,7 +610,7 @@
 </svg></div>
   </div>
   <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> Invite audience questions focused on real production bottlenecks matching this wall.</aside>

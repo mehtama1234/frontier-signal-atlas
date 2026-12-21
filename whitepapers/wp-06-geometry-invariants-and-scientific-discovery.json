@@ -4,7 +4,7 @@
   "slug": "wp-06-geometry-invariants-and-scientific-discovery",
   "pillar_slug": "geometry-invariants-and-scientific-discovery",
   "title": "Why Baking Physical Laws Into Models Beats Blindly Scraping More Data",
-  "subtitle": "First-Principles SOTA Whitepaper · 3 Themes · 10 Pinned Trends",
+  "subtitle": "First-Principles Plain-Language Whitepaper · 3 Topics · 10 Pinned Trends",
   "north_star_id": "autonomous-science-os",
   "north_star_name": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
   "fundamental_limit": "sample_support",
@@ -50,12 +50,12 @@
     }
   ],
   "why_ladder": {
-    "what_changed": "Scientific AI pipelines build rotational equivariance, topological invariants, and negative wet-lab outcomes directly into model structure and active-learning filters.",
-    "why_it_helps": "Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.",
-    "why_that_matters": "It overcomes the sample_support limit where real physical experiments and rare out-of-angle states are too costly to cover by brute-force sampling.",
+    "what_changed": "Scientific AI pipelines build rotation rules, shape-conservation rules, and failed lab outcomes directly into model structure and experiment filters.",
+    "why_it_helps": "Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space.",
+    "why_that_matters": "It overcomes the sample_support limit where real physical experiments and rare unseen angles are too costly to cover by brute-force sampling.",
     "fundamental_limit": "sample_support",
-    "simple_picture": "If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds.",
-    "disproof_test": "If unconstrained black-box models trained only on positive hits match equivariant, failure-aware filters in rotated rollouts and physical furnace hit rate at small sample sizes, this limit does not bind."
+    "simple_picture": "Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement.",
+    "disproof_test": "If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind."
   },
   "familiar_situation": "A mapmaker who knows distances stay the same when you rotate a map, so one compass measurement works in every direction.",
   "what_analogy_does_not_preserve": "Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.",
@@ -277,7 +277,7 @@
   "sources": [
     {
       "path": "mml/geometry-invariants-and-scientific-discovery.json",
-      "sha256": "362b75bed3871c64031cccb2905eb2c5e42f04b2246069e427dcbeb7794223c3",
+      "sha256": "c22b9497f22507dc4b27cbedb9b41285783cbaac2d098d0f347c4267f4e7bbcf",
       "inspection_scope": "complete_source_read"
     },
     {

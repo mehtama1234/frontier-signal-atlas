@@ -1,6 +1,6 @@
 # WP-05: Why Hard Tool Locks Beat Reading a Model's Mind for Safety
 
-> **First-Principles SOTA Whitepaper · 2 Themes · 11 Pinned Trends**
+> **First-Principles Plain-Language Whitepaper · 2 Topics · 11 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `boundary_constraint`
 
 ## Start Here: Zero-Background Primer
@@ -16,7 +16,7 @@ No computer science or math background is needed to read this whitepaper:
 
 **Core Question:** Why is locking a tool permission safer than trying to read an AI model's hidden thoughts?
 
-Reading hidden patterns inside a model is like watching a smoke alarm: useful for spotting weird behavior, yet still prone to false alarms and misses. A hard permission lock acts like a physical key that blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects real systems without blocking normal work.
+Reading hidden patterns inside a model can spot strange behavior early, yet it still produces false alarms and misses new attacks. A hard permission lock outside the model blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects live tools without blocking normal work.
 
 ## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
@@ -39,10 +39,10 @@ Reading hidden patterns inside a model is like watching a smoke alarm: useful fo
 
 ## 4. 5-Rung Why-Ladder Summary
 
-- **What Changed:** Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using causal activation monitors only as secondary alerts.
-- **Why It Helps (Direct Cause):** Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while causal monitors flag suspicious internal shifts without sole authority to break permissions.
-- **Why That Matters:** It enforces the boundary_constraint limit at the tool interface instead of gambling on probabilistic mind-reading. (`boundary_constraint`)
-- **Direct Physical Reality:** A bank does not replace steel vault doors with a polygraph at the lobby desk; it keeps the steel lock and uses cameras to spot suspicious behavior early.
+- **What Changed:** Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using internal monitors only as secondary alerts.
+- **Why It Helps (Direct Cause):** Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while internal monitors flag suspicious shifts without sole authority to break permissions.
+- **Why That Matters:** It enforces the boundary_constraint limit at the tool interface instead of gambling on uncertain pattern-reading. (`boundary_constraint`)
+- **Direct Physical Reality:** Hard permission locks stop unauthorized tool calls at the boundary every time, while internal alerts warn humans early when inputs look unusual.
 - **Disproof Test (What Would Prove This Wrong):** If an activation probe alone blocks 100% of adversarial prompt injections with under 5% benign false refusals across unseen attacks, hard tool locks would be redundant.
 
 ## 5. Exact Scope & Where This Rule Stops (No Analogies)
@@ -55,7 +55,7 @@ Reading hidden patterns inside a model is like watching a smoke alarm: useful fo
 - **Measured Metrics:** `{"causal_monitor_false_refusal_pct": 4, "hard_tool_lock_bypass_pct": 0, "prompt_only_bypass_pct": 20, "prompt_only_false_refusal_pct": 16}`
 - **Verified Takeaway:** Deterministic least-privilege tool locks enforce 0% unauthorized execution regardless of prompt attacks, while activation monitors serve as secondary alerts.
 
-## 7. 3-Lens SOTA Matrix (Academia · Industrial Lab · Industry · Gap)
+## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)
 
 | Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
 |---|---|---|---|---|---|---|
@@ -75,5 +75,5 @@ Reading hidden patterns inside a model is like watching a smoke alarm: useful fo
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
-| `mml/alignment-interpretability-and-tool-safety.json` | `2b45c3127ee613dd` | `complete_source_read` |
+| `mml/alignment-interpretability-and-tool-safety.json` | `886e7d324d40206c` | `complete_source_read` |
 | `research/deep-surveys/alignment-interpretability-and-tool-safety.md` | `6cde99c799e15f48` | `complete_source_read` |

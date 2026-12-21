@@ -202,6 +202,7 @@ def _callout(x: float, y: float, title: str, subtitle: str = "", color: str = "#
 
 
 def _svg_frame(title: str, subtitle: str, badge: str, accent: str, body: str, width: int = 560, height: int = 310) -> str:
+    badge_w = max(132, int(len(badge) * 6.4) + 24)
     return f"""<svg viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(title)}" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
     <radialGradient id="isoGlow-{abs(hash(title)) % 99999}" cx="50%" cy="48%" r="54%">
@@ -210,10 +211,10 @@ def _svg_frame(title: str, subtitle: str, badge: str, accent: str, body: str, wi
     </radialGradient>
   </defs>
   <rect x="0" y="0" width="{width}" height="{height}" fill="url(#isoGlow-{abs(hash(title)) % 99999})" />
-  <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="{accent}" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="{accent}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(badge.upper())}</text>
-  <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">{html.escape(title)}</text>
-  <text x="{width - 16}" y="25" text-anchor="end" font-size="9.2" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D COFFEE &amp; CREAM PLATE</text>
+  <rect x="14" y="10" width="{badge_w}" height="20" rx="10" fill="#efe7dc" stroke="{accent}" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="{14 + badge_w / 2:.1f}" y="23.5" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="{accent}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(badge.upper())}</text>
+  <text x="{width - 16}" y="23" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="16" y="47" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">{html.escape(title)}</text>
   {body}
   <line x1="16" y1="{height - 30}" x2="{width - 16}" y2="{height - 30}" stroke="#d5c7b4" stroke-width="0.9" />
   <text x="18" y="{height - 13}" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(subtitle)}</text>

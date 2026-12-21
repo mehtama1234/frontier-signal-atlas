@@ -1,6 +1,6 @@
 # WP-03: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World
 
-> **First-Principles SOTA Whitepaper · 5 Themes · 25 Pinned Trends**
+> **First-Principles Plain-Language Whitepaper · 5 Topics · 25 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `feedback_or_delay`
 
 ## Start Here: Zero-Background Primer
@@ -55,7 +55,7 @@ A stiff arm turns a tiny position mismatch into a huge crash force, while a soft
 - **Measured Metrics:** `{"adaptive_h6_crashes_out_of_200": 0, "compliant_jams_out_of_200": 0, "fixed_h25_crashes_out_of_200": 106, "rigid_jams_out_of_200": 170}`
 - **Verified Takeaway:** Compliant impedance eliminates millimeter-jitter contact jams while uncertainty-gated short horizons prevent compounding world-model drift crashes.
 
-## 7. 3-Lens SOTA Matrix (Academia · Industrial Lab · Industry · Gap)
+## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)
 
 | Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
 |---|---|---|---|---|---|---|

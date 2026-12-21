@@ -4,7 +4,7 @@
   "slug": "wp-05-alignment-interpretability-and-tool-safety",
   "pillar_slug": "alignment-interpretability-and-tool-safety",
   "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
-  "subtitle": "First-Principles SOTA Whitepaper · 2 Themes · 11 Pinned Trends",
+  "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 11 Pinned Trends",
   "north_star_id": "agent-os",
   "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
   "fundamental_limit": "boundary_constraint",
@@ -18,7 +18,7 @@
     "guard"
   ],
   "question_and_purpose": "Why is locking a tool permission safer than trying to read an AI model's hidden thoughts?",
-  "plain_language_brief": "Reading hidden patterns inside a model is like watching a smoke alarm: useful for spotting weird behavior, yet still prone to false alarms and misses. A hard permission lock acts like a physical key that blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects real systems without blocking normal work.",
+  "plain_language_brief": "Reading hidden patterns inside a model can spot strange behavior early, yet it still produces false alarms and misses new attacks. A hard permission lock outside the model blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects live tools without blocking normal work.",
   "why_it_is_a_problem": "An assistant that sounds polite in chat can still leak private data, follow hidden text traps, or take risky shortcuts once given access to email, databases, or payments. Polite wording does not prove safe action under attack.",
   "why_it_is_challenging": "Training on human approval scores teaches a program what looks helpful, not what stays safe when an attacker hides commands inside outside text. Worse, a single text program mixes outside data and trusted commands in the exact same stream of words.",
   "why_sota_works": "Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts, and requiring human sign-off on high-impact actions builds layered safety. Even if the text layer is tricked, the permission lock still holds.",
@@ -50,11 +50,11 @@
     }
   ],
   "why_ladder": {
-    "what_changed": "Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using causal activation monitors only as secondary alerts.",
-    "why_it_helps": "Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while causal monitors flag suspicious internal shifts without sole authority to break permissions.",
-    "why_that_matters": "It enforces the boundary_constraint limit at the tool interface instead of gambling on probabilistic mind-reading.",
+    "what_changed": "Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using internal monitors only as secondary alerts.",
+    "why_it_helps": "Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while internal monitors flag suspicious shifts without sole authority to break permissions.",
+    "why_that_matters": "It enforces the boundary_constraint limit at the tool interface instead of gambling on uncertain pattern-reading.",
     "fundamental_limit": "boundary_constraint",
-    "simple_picture": "A bank does not replace steel vault doors with a polygraph at the lobby desk; it keeps the steel lock and uses cameras to spot suspicious behavior early.",
+    "simple_picture": "Hard permission locks stop unauthorized tool calls at the boundary every time, while internal alerts warn humans early when inputs look unusual.",
     "disproof_test": "If an activation probe alone blocks 100% of adversarial prompt injections with under 5% benign false refusals across unseen attacks, hard tool locks would be redundant."
   },
   "familiar_situation": "Using a dedicated read-only database password for a reporting script instead of asking the script politely not to delete tables.",
@@ -287,7 +287,7 @@
   "sources": [
     {
       "path": "mml/alignment-interpretability-and-tool-safety.json",
-      "sha256": "2b45c3127ee613ddf1e06d4a5a965c794900b76d8cec4eef650b6100f8ee1166",
+      "sha256": "886e7d324d40206cb1feec106f36d30c084907b9fd19ca8c9c24c359428e5ab1",
       "inspection_scope": "complete_source_read"
     },
     {

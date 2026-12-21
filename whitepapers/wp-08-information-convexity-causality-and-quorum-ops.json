@@ -4,7 +4,7 @@
   "slug": "wp-08-information-convexity-causality-and-quorum-ops",
   "pillar_slug": "information-convexity-causality-and-quorum-ops",
   "title": "Why Pooling Noisy Slices and Locking Shared State Stop False Alarms",
-  "subtitle": "First-Principles SOTA Whitepaper · 2 Themes · 8 Pinned Trends",
+  "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 8 Pinned Trends",
   "north_star_id": "atlas-os",
   "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
   "fundamental_limit": "information",
@@ -18,7 +18,7 @@
     "noise"
   ],
   "question_and_purpose": "Why do small noisy test slices trigger false alarms and retries cause double charges in live systems?",
-  "plain_language_brief": "A tiny test slice swings wildly from pure chance, so reacting to every dip causes false rollbacks. Pooling information across related slices separates real drops from noise. In the same way, stamping every action with a unique receipt and a quorum vote stops network retries from running the same change twice.",
+  "plain_language_brief": "A tiny test slice swings wildly from pure chance, so reacting to every dip causes false rollbacks. Pooling information across related slices separates real drops from noise. In the same way, stamping every action with a unique receipt and a majority-server vote stops network retries from running the same change twice.",
   "why_it_is_a_problem": "Live AI teams often mistake two things happening together for true cause and effect, tune fragile settings on noisy numbers, or corrupt shared records when network links drop between servers.",
   "why_it_is_challenging": "Past logs mix true causes with hidden third factors, and separated servers cannot tell a slow partner from a dead partner during a network drop. No amount of extra computing can recover causal proof or shared agreement that was never carried by the signals.",
   "why_sota_works": "Running controlled change tests separates real causes from coincidence, well-shaped optimization problems have one reliable best answer, and majority-vote server logs keep shared records consistent even when machines fail.",
@@ -50,11 +50,11 @@
     }
   ],
   "why_ladder": {
-    "what_changed": "Production assurance stacks combine hierarchical partial pooling, causal DAG checks, convex duality certificates, and idempotent quorum ledgers.",
-    "why_it_helps": "Partial pooling shrinks noisy small-slice estimates toward the group average without hiding real global drops, while idempotent quorum receipts ensure retries never duplicate external side effects.",
-    "why_that_matters": "It obeys the information limit by extracting every bit of real signal from sparse slices while preserving exact state identity across lossy networks.",
+    "what_changed": "Production assurance stacks combine group-averaged slice estimates, cause-and-effect checks, provable global-best checks, and majority-vote action ledgers.",
+    "why_it_helps": "Blending small-slice counts toward the group average shrinks random noise without hiding real drops, while majority-vote action receipts ensure retries never run an external action twice.",
+    "why_that_matters": "It obeys the information limit by extracting every bit of real signal from sparse slices while preserving exact action identity across dropped networks.",
     "fundamental_limit": "information",
-    "simple_picture": "A baseball scout does not cut a batter after one 0-for-4 game; they blend that game with the player's season record, and a cashier stamps each bill PAID so a dropped card reader never charges twice.",
+    "simple_picture": "Blending a small noisy slice with related groups stops random swings from triggering false alarms, and recording a unique receipt across a majority of servers stops retries from charging or writing twice.",
     "disproof_test": "If raw unpooled slice gating triggers as few false rollbacks as partial pooling on n=6 slices, or naive retries cause zero duplicate writes under 15% packet drop, these guards are unnecessary."
   },
   "familiar_situation": "A bank wire transfer using a unique transaction ID so clicking Submit twice during bad Wi-Fi sends the money only once.",
@@ -245,7 +245,7 @@
   "sources": [
     {
       "path": "mml/information-convexity-causality-and-quorum-ops.json",
-      "sha256": "87bdd815f67f2533410826a94a244219eeceb1012a70f95424feb7ad6e2ec492",
+      "sha256": "ae9b6cbf4c6c26e05c28d8a5759b0f86d3fe0da8be2f6626b4c2e83bba18c63c",
       "inspection_scope": "complete_source_read"
     },
     {

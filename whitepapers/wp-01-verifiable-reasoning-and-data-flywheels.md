@@ -1,6 +1,6 @@
 # WP-01: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed
 
-> **First-Principles SOTA Whitepaper · 2 Themes · 8 Pinned Trends**
+> **First-Principles Plain-Language Whitepaper · 2 Topics · 8 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `incentive_or_proxy_gap`
 
 ## Start Here: Zero-Background Primer
@@ -55,7 +55,7 @@ Extra guesses help only when a strict check separates right answers from clever 
 - **Measured Metrics:** `{"best_of_64_hard_verifier_true_score": 2.351, "best_of_64_noisy_proxy_true_score": 1.142, "verifier_advantage_ratio": 2.06}`
 - **Verified Takeaway:** At N=64 guesses, a noisy proxy judge caps true quality far below a hard binary verifier because search exploits grader noise.
 
-## 7. 3-Lens SOTA Matrix (Academia · Industrial Lab · Industry · Gap)
+## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)
 
 | Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
 |---|---|---|---|---|---|---|

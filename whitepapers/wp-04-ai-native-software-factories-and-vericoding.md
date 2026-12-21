@@ -1,6 +1,6 @@
 # WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps
 
-> **First-Principles SOTA Whitepaper · 2 Themes · 10 Pinned Trends**
+> **First-Principles Plain-Language Whitepaper · 2 Topics · 10 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `boundary_constraint`
 
 ## Start Here: Zero-Background Primer
@@ -42,7 +42,7 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 - **What Changed:** Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.
 - **Why It Helps (Direct Cause):** Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.
 - **Why That Matters:** It enforces the boundary_constraint limit directly in code instead of relying on tired human reviewers to spot subtle violations by eye. (`boundary_constraint`)
-- **Direct Physical Reality:** A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review.
+- **Direct Physical Reality:** Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.
 - **Disproof Test (What Would Prove This Wrong):** If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
 
 ## 5. Exact Scope & Where This Rule Stops (No Analogies)
@@ -55,7 +55,7 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 - **Measured Metrics:** `{"escape_reduction_pct": 50.0, "gate_plus_human_escaped": 5, "human_only_escaped": 10, "injected_defects": 25}`
 - **Verified Takeaway:** Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions.
 
-## 7. 3-Lens SOTA Matrix (Academia · Industrial Lab · Industry · Gap)
+## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)
 
 | Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
 |---|---|---|---|---|---|---|
@@ -74,5 +74,5 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
-| `mml/ai-native-software-factories-and-vericoding.json` | `49a7113dabd49d93` | `complete_source_read` |
+| `mml/ai-native-software-factories-and-vericoding.json` | `41bc035fe4700eee` | `complete_source_read` |
 | `research/deep-surveys/ai-native-software-factories-and-vericoding.md` | `9c05add4f6ce3e65` | `complete_source_read` |

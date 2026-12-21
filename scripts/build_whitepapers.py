@@ -322,7 +322,7 @@ def build_pillar_whitepaper(
         "slug": f"{cfg['code'].lower()}-{slug}",
         "pillar_slug": slug,
         "title": mml["title"],
-        "subtitle": f"First-Principles SOTA Whitepaper · {len(linked_themes)} Themes · {len(linked_trends)} Pinned Trends",
+        "subtitle": f"First-Principles Plain-Language Whitepaper · {len(linked_themes)} Topics · {len(linked_trends)} Pinned Trends",
         "north_star_id": cfg["north_star"],
         "north_star_name": ns.get("name", cfg["north_star"]),
         "fundamental_limit": wl["fundamental_limit"],
@@ -367,7 +367,8 @@ def build_master_whitepaper(
     course_graph: dict[str, Any],
 ) -> dict[str, Any]:
     limit_counts = Counter(t["why_ladder"]["fundamental_limit"] for t in trends)
-    verdicts = Counter(r.get("verdict", "UNKNOWN") for r in bet_results.get("results", []))
+    bet_count = int(bet_results.get("benchmark_count") or len(bet_results.get("by_slug", {})) or len(bet_results.get("results", [])))
+    verdicts = bet_results.get("verdicts") or Counter(r.get("verdict", "UNKNOWN") for r in bet_results.get("results", []))
     sources = [
         {"path": "data/taxonomy.json", "sha256": sha256_file(ROOT / "data" / "taxonomy.json"), "inspection_scope": "complete_source_read"},
         {"path": "data/vision-map.json", "sha256": sha256_file(ROOT / "data" / "vision-map.json"), "inspection_scope": "complete_source_read"},
@@ -382,7 +383,7 @@ def build_master_whitepaper(
         "title": "The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide",
         "subtitle": (
             f"Plain-Language Map of 20 Frontier Topics, {len(trends)} Pinned Trends, {len(papers)} Papers, "
-            f"{lab_results.get('labs_total', 8)} CPU Verification Labs, {len(bet_results.get('results', []))} Stress Tests & "
+            f"{lab_results.get('labs_total', 8)} CPU Verification Labs, {bet_count} Stress Tests & "
             f"{course_graph.get('repo_count', 31)} Courses"
         ),
         "north_star_id": "atlas-os",
@@ -434,7 +435,7 @@ def build_master_whitepaper(
             "papers": len(papers),
             "pillar_labs_passed": lab_results.get("labs_passed", 8),
             "pillar_labs_total": lab_results.get("labs_total", 8),
-            "bet_benchmarks": len(bet_results.get("results", [])),
+            "bet_benchmarks": bet_count,
             "bet_verdicts": dict(verdicts),
             "north_stars": len(vision_map.get("north_stars", [])),
             "course_repos": course_graph.get("repo_count", 31),
@@ -530,7 +531,7 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
 
     if wp.get("trends"):
         lines.extend([
-            "## 7. 3-Lens SOTA Matrix (Academia · Industrial Lab · Industry · Gap)",
+            "## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)",
             "",
             "| Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |",
             "|---|---|---|---|---|---|---|",

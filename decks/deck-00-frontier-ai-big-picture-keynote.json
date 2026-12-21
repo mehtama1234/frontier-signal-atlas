@@ -21,7 +21,7 @@
       "bullets": [
         "94 evidence-pinned trends across Academia, Industrial Labs, and Industry",
         "31 first-principles courses (709 packets) + 16 pinned paper findings",
-        "8/8 pillar labs & 0/0 collision bet benchmarks verified with zero GPU",
+        "8/8 pillar labs & 20/20 collision bet benchmarks verified with zero GPU",
         "Honest gate: all drafts stay at claims_allowed = false until human Meaning Review"
       ],
       "visual": {
@@ -248,9 +248,9 @@
       "subtitle": "Turning 94 trends and 31 courses into concrete, verifiable operating systems.",
       "bullets": [
         "AtlasOS: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated ...",
-        "FabricOS: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit...",
+        "FabricOS: Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, ...",
         "AgentOS: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable...",
-        "World-Action OS: Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point ..."
+        "World-Action OS: Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter ..."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -325,7 +325,7 @@
     },
     {
       "path": "data/vision-map.json",
-      "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
+      "sha256": "f46f856ab36e3dd01dc765092194917ac9ea23095c1a90aacc3e02f86aaa476f",
       "inspection_scope": "complete_source_read"
     },
     {

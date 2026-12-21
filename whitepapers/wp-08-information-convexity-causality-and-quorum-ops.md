@@ -1,6 +1,6 @@
 # WP-08: Why Pooling Noisy Slices and Locking Shared State Stop False Alarms
 
-> **First-Principles SOTA Whitepaper · 2 Themes · 8 Pinned Trends**
+> **First-Principles Plain-Language Whitepaper · 2 Topics · 8 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `information`
 
 ## Start Here: Zero-Background Primer
@@ -16,7 +16,7 @@ No computer science or math background is needed to read this whitepaper:
 
 **Core Question:** Why do small noisy test slices trigger false alarms and retries cause double charges in live systems?
 
-A tiny test slice swings wildly from pure chance, so reacting to every dip causes false rollbacks. Pooling information across related slices separates real drops from noise. In the same way, stamping every action with a unique receipt and a quorum vote stops network retries from running the same change twice.
+A tiny test slice swings wildly from pure chance, so reacting to every dip causes false rollbacks. Pooling information across related slices separates real drops from noise. In the same way, stamping every action with a unique receipt and a majority-server vote stops network retries from running the same change twice.
 
 ## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
@@ -39,10 +39,10 @@ A tiny test slice swings wildly from pure chance, so reacting to every dip cause
 
 ## 4. 5-Rung Why-Ladder Summary
 
-- **What Changed:** Production assurance stacks combine hierarchical partial pooling, causal DAG checks, convex duality certificates, and idempotent quorum ledgers.
-- **Why It Helps (Direct Cause):** Partial pooling shrinks noisy small-slice estimates toward the group average without hiding real global drops, while idempotent quorum receipts ensure retries never duplicate external side effects.
-- **Why That Matters:** It obeys the information limit by extracting every bit of real signal from sparse slices while preserving exact state identity across lossy networks. (`information`)
-- **Direct Physical Reality:** A baseball scout does not cut a batter after one 0-for-4 game; they blend that game with the player's season record, and a cashier stamps each bill PAID so a dropped card reader never charges twice.
+- **What Changed:** Production assurance stacks combine group-averaged slice estimates, cause-and-effect checks, provable global-best checks, and majority-vote action ledgers.
+- **Why It Helps (Direct Cause):** Blending small-slice counts toward the group average shrinks random noise without hiding real drops, while majority-vote action receipts ensure retries never run an external action twice.
+- **Why That Matters:** It obeys the information limit by extracting every bit of real signal from sparse slices while preserving exact action identity across dropped networks. (`information`)
+- **Direct Physical Reality:** Blending a small noisy slice with related groups stops random swings from triggering false alarms, and recording a unique receipt across a majority of servers stops retries from charging or writing twice.
 - **Disproof Test (What Would Prove This Wrong):** If raw unpooled slice gating triggers as few false rollbacks as partial pooling on n=6 slices, or naive retries cause zero duplicate writes under 15% packet drop, these guards are unnecessary.
 
 ## 5. Exact Scope & Where This Rule Stops (No Analogies)
@@ -55,7 +55,7 @@ A tiny test slice swings wildly from pure chance, so reacting to every dip cause
 - **Measured Metrics:** `{"idempotent_quorum_duplicate_writes": 0, "naive_retry_duplicate_writes": 17, "pooled_false_rollbacks_of_20": 0, "raw_slice_false_rollbacks_of_20": 3}`
 - **Verified Takeaway:** Hierarchical partial pooling suppresses small-slice false rollbacks while idempotent quorum receipts eliminate duplicate side effects under packet drops.
 
-## 7. 3-Lens SOTA Matrix (Academia · Industrial Lab · Industry · Gap)
+## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)
 
 | Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
 |---|---|---|---|---|---|---|
@@ -72,5 +72,5 @@ A tiny test slice swings wildly from pure chance, so reacting to every dip cause
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
-| `mml/information-convexity-causality-and-quorum-ops.json` | `87bdd815f67f2533` | `complete_source_read` |
+| `mml/information-convexity-causality-and-quorum-ops.json` | `ae9b6cbf4c6c26e0` | `complete_source_read` |
 | `research/deep-surveys/information-convexity-causality-and-quorum-ops.md` | `4c58efb3967c8d16` | `complete_source_read` |

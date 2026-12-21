@@ -1,6 +1,6 @@
 # WP-07: Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades
 
-> **First-Principles SOTA Whitepaper · 2 Themes · 6 Pinned Trends**
+> **First-Principles Plain-Language Whitepaper · 2 Topics · 6 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `incentive_or_proxy_gap`
 
 ## Start Here: Zero-Background Primer
@@ -42,7 +42,7 @@ When every agent adjusts its price or choice by watching its neighbors, small ra
 - **What Changed:** Modern multi-agent systems replace cheap-talk negotiation with incentive-compatible clearing rules, verifiable settlement, and critical-slowing-down cascade monitors.
 - **Why It Helps (Direct Cause):** Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.
 - **Why That Matters:** It addresses the incentive_or_proxy_gap where individually rational agents trigger collective failure or silent collusion. (`incentive_or_proxy_gap`)
-- **Direct Physical Reality:** If every driver checks the same traffic app and swerves onto the same side street at once, the shortcut turns into a gridlock worse than the highway.
+- **Direct Physical Reality:** When hundreds of automated programs react to the exact same price signal at once, their combined moves amplify small changes into a sudden market swing.
 - **Disproof Test (What Would Prove This Wrong):** If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind.
 
 ## 5. Exact Scope & Where This Rule Stops (No Analogies)
@@ -55,7 +55,7 @@ When every agent adjusts its price or choice by watching its neighbors, small ra
 - **Measured Metrics:** `{"autocorrelation_rise": 0.719, "low_coupling_lag1_ac": 0.186, "near_critical_lag1_ac": 0.905}`
 - **Verified Takeaway:** As cross-agent imitation coupling approaches the critical threshold, lag-1 autocorrelation climbs steeply, providing an early warning before macroscopic lock-in.
 
-## 7. 3-Lens SOTA Matrix (Academia · Industrial Lab · Industry · Gap)
+## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)
 
 | Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
 |---|---|---|---|---|---|---|
@@ -70,5 +70,5 @@ When every agent adjusts its price or choice by watching its neighbors, small ra
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
-| `mml/strategic-agents-markets-and-collective-cascades.json` | `50fe96e651752d68` | `complete_source_read` |
+| `mml/strategic-agents-markets-and-collective-cascades.json` | `8ca8c5d257e9a6d2` | `complete_source_read` |
 | `research/deep-surveys/strategic-agents-markets-and-collective-cascades.md` | `bc233cdad9be7375` | `complete_source_read` |

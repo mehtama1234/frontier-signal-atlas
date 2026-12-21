@@ -311,7 +311,7 @@ def build_deck_presenter(
     <div class="slide-visual">{vis}</div>
   </div>
   <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles SOTA Conference Series</span>
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="speaker-notes"><strong>Speaker Notes (~{s['timing_min']} min):</strong> {esc(s['speaker_notes'])}</aside>

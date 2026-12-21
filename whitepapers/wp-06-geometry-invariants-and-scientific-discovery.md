@@ -1,6 +1,6 @@
 # WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data
 
-> **First-Principles SOTA Whitepaper · 3 Themes · 10 Pinned Trends**
+> **First-Principles Plain-Language Whitepaper · 3 Topics · 10 Pinned Trends**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `sample_support`
 
 ## Start Here: Zero-Background Primer
@@ -39,11 +39,11 @@ A physical law does not change just because you turn a camera sideways or relabe
 
 ## 4. 5-Rung Why-Ladder Summary
 
-- **What Changed:** Scientific AI pipelines build rotational equivariance, topological invariants, and negative wet-lab outcomes directly into model structure and active-learning filters.
-- **Why It Helps (Direct Cause):** Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.
-- **Why That Matters:** It overcomes the sample_support limit where real physical experiments and rare out-of-angle states are too costly to cover by brute-force sampling. (`sample_support`)
-- **Direct Physical Reality:** If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds.
-- **Disproof Test (What Would Prove This Wrong):** If unconstrained black-box models trained only on positive hits match equivariant, failure-aware filters in rotated rollouts and physical furnace hit rate at small sample sizes, this limit does not bind.
+- **What Changed:** Scientific AI pipelines build rotation rules, shape-conservation rules, and failed lab outcomes directly into model structure and experiment filters.
+- **Why It Helps (Direct Cause):** Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space.
+- **Why That Matters:** It overcomes the sample_support limit where real physical experiments and rare unseen angles are too costly to cover by brute-force sampling. (`sample_support`)
+- **Direct Physical Reality:** Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement.
+- **Disproof Test (What Would Prove This Wrong):** If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.
 
 ## 5. Exact Scope & Where This Rule Stops (No Analogies)
 
@@ -55,7 +55,7 @@ A physical law does not change just because you turn a camera sideways or relabe
 - **Measured Metrics:** `{"pass_fail_active_hits_per_100": 33.4, "physical_hit_lift": 2.2, "stability_only_hits_per_100": 15.2}`
 - **Verified Takeaway:** Logging failed physical synthesis trials alongside symmetry priors lifts realized physical hits per 100 furnace runs by >2x.
 
-## 7. 3-Lens SOTA Matrix (Academia · Industrial Lab · Industry · Gap)
+## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)
 
 | Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
 |---|---|---|---|---|---|---|
@@ -74,5 +74,5 @@ A physical law does not change just because you turn a camera sideways or relabe
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
-| `mml/geometry-invariants-and-scientific-discovery.json` | `362b75bed3871c64` | `complete_source_read` |
+| `mml/geometry-invariants-and-scientific-discovery.json` | `c22b9497f22507dc` | `complete_source_read` |
 | `research/deep-surveys/geometry-invariants-and-scientific-discovery.md` | `05e1c3685eb2ae60` | `complete_source_read` |

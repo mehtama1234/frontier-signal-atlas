@@ -24,7 +24,7 @@
           "bullets": [
             "94 evidence-pinned trends across Academia, Industrial Labs, and Industry",
             "31 first-principles courses (709 packets) + 16 pinned paper findings",
-            "8/8 pillar labs & 0/0 collision bet benchmarks verified with zero GPU",
+            "8/8 pillar labs & 20/20 collision bet benchmarks verified with zero GPU",
             "Honest gate: all drafts stay at claims_allowed = false until human Meaning Review"
           ],
           "visual": {
@@ -251,9 +251,9 @@
           "subtitle": "Turning 94 trends and 31 courses into concrete, verifiable operating systems.",
           "bullets": [
             "AtlasOS: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated ...",
-            "FabricOS: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit...",
+            "FabricOS: Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, ...",
             "AgentOS: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable...",
-            "World-Action OS: Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point ..."
+            "World-Action OS: Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter ..."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -328,7 +328,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
+          "sha256": "f46f856ab36e3dd01dc765092194917ac9ea23095c1a90aacc3e02f86aaa476f",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -637,7 +637,7 @@
           "bullets": [
             "What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.",
             "Direct cause: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.",
-            "Physical reality: A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second."
+            "Physical reality: Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -688,8 +688,8 @@
           "number": 7,
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
-          "title": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
-          "subtitle": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
+          "title": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
+          "subtitle": "Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions.",
           "bullets": [
             "Studio routes: /fabric, /labs, /operations",
             "UI modules: @mehtama1234/signal-desk-ui/charts (Pareto & Roofline plots), @mehtama1234/signal-desk-ui/boards (Chips, Crate, Seesaw, Payoff)",
@@ -762,7 +762,7 @@
       "sources": [
         {
           "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
-          "sha256": "eb70ea79ec870d7cbb050b55eb6a41352e6168e8a3d6b7daa7df462a0e8e053d",
+          "sha256": "5fa7d88f52594849953f58f45fa6899004ff2733862a26f799b3cc6b49f74e24",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -852,7 +852,7 @@
           "bullets": [
             "What changed: Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.",
             "Direct cause: Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.",
-            "Physical reality: A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review."
+            "Physical reality: Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -977,7 +977,7 @@
       "sources": [
         {
           "path": "mml/ai-native-software-factories-and-vericoding.json",
-          "sha256": "49a7113dabd49d93838607e5b0325383707d058c2a973cc616b39091c0e3d05b",
+          "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -1119,7 +1119,7 @@
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
           "title": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
-          "subtitle": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
+          "subtitle": "Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter lookahead when uncertainty grows so robots and driving simulators avoid crashes and drift.",
           "bullets": [
             "Studio routes: /labs, /atlas",
             "UI modules: @mehtama1234/signal-desk-ui/vision (ControlGraphStage, ReflexTelemetryHUD, SensorSpectrumViewer, SplatViewport), @mehtama1234/signal-desk-ui/three (3D point-anchor & splat viewports)",
@@ -1280,9 +1280,9 @@
           "title": "Why the Modern Fix Works (Direct Cause)",
           "subtitle": "Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality.",
           "bullets": [
-            "What changed: Scientific AI pipelines build rotational equivariance, topological invariants, and negative wet-lab outcomes directly into model structure and active-learning filters.",
-            "Direct cause: Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.",
-            "Physical reality: If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds."
+            "What changed: Scientific AI pipelines build rotation rules, shape-conservation rules, and failed lab outcomes directly into model structure and experiment filters.",
+            "Direct cause: Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space.",
+            "Physical reality: Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1333,7 +1333,7 @@
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
           "title": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
-          "subtitle": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.",
+          "subtitle": "Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials.",
           "bullets": [
             "Studio routes: /labs, /evidence",
             "UI modules: @mehtama1234/signal-desk-ui/boards (Concept, DeckMap, Flagship, Proof, Why), @mehtama1234/signal-desk-ui/charts (Active-learning funnel & hit-lift charts)",
@@ -1369,7 +1369,7 @@
           "layout": "does_not_show",
           "kicker": "Disproof Test & Kill Gates",
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
-          "subtitle": "If unconstrained black-box models trained only on positive hits match equivariant, failure-aware filters in rotated rollouts and physical furnace hit rate at small sample sizes, this limit does not bind.",
+          "subtitle": "If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.",
           "bullets": [
             "Kill gate: K",
             "Kill gate: i",
@@ -1406,7 +1406,7 @@
       "sources": [
         {
           "path": "mml/geometry-invariants-and-scientific-discovery.json",
-          "sha256": "362b75bed3871c64031cccb2905eb2c5e42f04b2246069e427dcbeb7794223c3",
+          "sha256": "c22b9497f22507dc4b27cbedb9b41285783cbaac2d098d0f347c4267f4e7bbcf",
           "inspection_scope": "complete_source_read"
         },
         {
