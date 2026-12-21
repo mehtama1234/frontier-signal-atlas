@@ -609,6 +609,9 @@ def _split_one_sentence(sentence: str, max_words: int, depth: int = 0) -> list[s
     if _word_count(s) <= max_words or depth >= 8:
         return [s]
 
+    if s.endswith("?") and _word_count(s) <= 35:
+        return [s]
+
     # Tier 1: strong punctuation boundaries outside parentheses
     tier1: tuple[tuple[str, str], ...] = (
         ("; ", ""),
@@ -623,17 +626,15 @@ def _split_one_sentence(sentence: str, max_words: int, depth: int = 0) -> list[s
             pair[1], max_words, depth + 1
         )
 
-    # Tier 2: natural clause conjunctions outside parentheses
+    # Tier 2: true independent clause conjunctions outside parentheses (no robotic 'Also,'/'Meanwhile,')
     tier2: tuple[tuple[str, str], ...] = (
-        (", while ", "Meanwhile, "),
         (", whereas ", "In contrast, "),
         (", because ", "This happens because "),
         (", which ", "This "),
         (", so ", "As a result, "),
         (", but ", "However, "),
         (", yet ", "Yet "),
-        (", and ", "Also, "),
-        (", or ", "Alternatively, "),
+        (", while ", "At the same time, "),
         (", finding that ", "This shows that "),
         (", closing ", "This closes "),
         (", leaving ", "This leaves "),
@@ -652,10 +653,9 @@ def _split_one_sentence(sentence: str, max_words: int, depth: int = 0) -> list[s
         (", proving ", "This proves "),
         (", meaning ", "This means "),
         (", rather than ", "It avoids "),
-        (", then ", "Then "),
         (" versus ", "By contrast, "),
     )
-    pair = _find_best_split(s, tier2, min_side_words=4, require_depth_zero=True)
+    pair = _find_best_split(s, tier2, min_side_words=5, require_depth_zero=True)
     if pair:
         return _split_one_sentence(pair[0], max_words, depth + 1) + _split_one_sentence(
             pair[1], max_words, depth + 1
@@ -668,33 +668,39 @@ def _split_one_sentence(sentence: str, max_words: int, depth: int = 0) -> list[s
             lifted[1], max_words, depth + 1
         )
 
-    # Tier 4: plain comma outside parentheses
-    pair = _find_best_split(s, ((", ", ""),), min_side_words=4, require_depth_zero=True)
+    # Tier 4: unpunctuated clause conjunctions outside parentheses (fallback only for very long sentences)
+    tier4: tuple[tuple[str, str], ...] = (
+        (" because ", "This happens because "),
+        (" so ", "As a result, "),
+        (" instead of ", "It avoids "),
+        (" rather than ", "It avoids "),
+        (" while ", "At the same time, "),
+        (", and ", "In addition, "),
+    )
+    pair = _find_best_split(s, tier4, min_side_words=6, require_depth_zero=True)
     if pair:
         return _split_one_sentence(pair[0], max_words, depth + 1) + _split_one_sentence(
             pair[1], max_words, depth + 1
         )
 
-    # Tier 5: unpunctuated clause conjunctions outside parentheses
-    tier5: tuple[tuple[str, str], ...] = (
-        (" while ", "Meanwhile, "),
-        (" because ", "This happens because "),
-        (" so ", "As a result, "),
-        (" instead of ", "It avoids "),
-        (" rather than ", "It avoids "),
+    # Tier 5: plain comma outside parentheses (only when sentence still exceeds max_words)
+    pair = _find_best_split(s, ((", ", ""),), min_side_words=6, require_depth_zero=True)
+    if pair:
+        return _split_one_sentence(pair[0], max_words, depth + 1) + _split_one_sentence(
+            pair[1], max_words, depth + 1
+        )
+
+    # Tier 6: last-resort clause split for 36+ word sentences that had no punctuation boundary
+    tier6: tuple[tuple[str, str], ...] = (
         (" without ", "This avoids "),
-        (" before ", "Before that, "),
-        (" until ", "Otherwise, "),
-        (" plus ", "It also includes "),
-        (" and ", "Also, "),
-        (" or ", "Alternatively, "),
-        (" with ", "It uses "),
+        (" and ", "It also "),
         (" where ", "Here, "),
         (" when ", "When "),
+        (" with ", "It uses "),
         (" that ", "That "),
-        (" across ", "Across "),
+        (" or ", "Or "),
     )
-    pair = _find_best_split(s, tier5, min_side_words=4, require_depth_zero=True)
+    pair = _find_best_split(s, tier6, min_side_words=4, require_depth_zero=True)
     if pair:
         return _split_one_sentence(pair[0], max_words, depth + 1) + _split_one_sentence(
             pair[1], max_words, depth + 1
@@ -1154,7 +1160,7 @@ def build_topic_whitepaper(
                 "#### 5-Whys First-Principles Breakdown",
                 "",
                 f"1. **Why This Is a Real Problem:** {problem_direct}",
-                f"2. **Why It Is Hard:** {hard_direct}",
+                f"2. **When This Answer Flips:** {hard_direct}",
                 f"3. **What Actually Changes & Step-by-Step Mechanism:** {change_mech_direct}",
                 f"4. **The Hard Limit It Hits (`{lim}` — {lim_label}):** {limit_direct}",
                 f"5. **What Test Proves It Wrong (Disproof Test):** {disproof_direct}",
@@ -1434,7 +1440,7 @@ def build_keynote_deck(
                 f"## {clean_text(sample_sub['title'])} (`{sample_sub['anchor_repo']}`)",
                 "",
                 f"1. **Why This Is a Real Problem:** {shorten_prose_sentences(clean_text(sample_sub['research_problem']), max_words=30, first_sentence_prefix_words=6)}",
-                f"2. **Why It Is Hard:** {shorten_prose_sentences(clean_text(sample_sub['answer_changing_condition']), max_words=30, first_sentence_prefix_words=4)}",
+                f"2. **When This Answer Flips:** {shorten_prose_sentences(clean_text(sample_sub['answer_changing_condition']), max_words=30, first_sentence_prefix_words=4)}",
                 "3. **What Actually Changes:** The program stops training on loose human style ratings. Instead, it writes several answers per question and checks each final answer with an exact pass-fail rule.",
                 "4. **Why the Mechanism Works:** Comparing several attempts shows which steps beat the group average without a second scorer. A step-size limit stops the program from breaking normal language.",
                 f"5. **Hard Limit (`{sample_lim}` — {sample_lim_label}):** Exact pass-fail rules narrow score gaming on checkable tasks. Any loophole in the checker reopens the same gap.",
@@ -1699,7 +1705,7 @@ def build_topic_deck(
                     f"**Maturity:** `{mat}` | **Fundamental Limit:** `{lim}` ({lim_label}) | **Anchor:** `{repo}` | `claims_allowed: false`",
                     "",
                     f"- **Why It Is a Problem:** {problem_direct}",
-                    f"- **Why It Is Hard:** {hard_direct}",
+                    f"- **When This Answer Flips:** {hard_direct}",
                     f"- **What Actually Changes:** {change_direct}",
                     f"- **Why the Mechanism Works:** {mech_direct}",
                     f"- **Fundamental Limit (`{lim}` — {lim_label}):** {why_matters_direct}",

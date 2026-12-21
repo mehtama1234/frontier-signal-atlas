@@ -59,7 +59,7 @@ Real-world conditions change over time, yet most AI programs freeze their stored
 **Maturity:** `deploying` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Anchor:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why does training an AI on its own raw answers make it worse over time, while training on checked synthetic answers can make it smarter?
-- **Why It Is Hard:** In open-ended writing or taste tasks with no strict outside check, synthetic loops still drift toward bland, repetitive answers unless anchored by real human examples.
+- **When This Answer Flips:** In open-ended writing or taste tasks with no strict outside check, synthetic loops still drift toward bland, repetitive answers unless anchored by real human examples.
 - **What Actually Changes:** Training pipelines shifted from scraping raw web text or naively reusing model outputs to verifier-filtered synthetic flywheels. Details: keeping only synthetic traces that pass compilers, unit tests, math checkers, or real-data anchors.
 - **Why the Mechanism Works:** Unfiltered self-generated outputs drop rare edge cases and amplify errors every generation. In contrast, an external verifier discards wrong traces and preserves valid hard solutions that enrich the training set.
 - **Fundamental Limit (`sample_support` — Sample Support Limit):** It navigates the sample_support and information limits. A closed loop with no external signal obeys data-processing decay (collapse), while an external verifier injects true correctness information.
@@ -79,10 +79,10 @@ Real-world conditions change over time, yet most AI programs freeze their stored
 **Maturity:** `emerging` | **Fundamental Limit:** `feedback_or_delay` (Feedback or Delay Limit) | **Anchor:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why can letting an AI save every lesson from its own work into permanent memory make it get worse over time?
-- **Why It Is Hard:** If memory only stores verified facts from external tools or human-approved rules, persistent memory stays helpful without self-poisoning.
+- **When This Answer Flips:** If memory only stores verified facts from external tools or human-approved rules, persistent memory stays helpful without self-poisoning.
 - **What Actually Changes:** Continual agent adaptation introduced explicit write-gates instead of blindly persisting every self-generated update into weights or long-term memory. Details: such as the Settlement validation rule in TTT and review-gated episodic memory stores.
 - **Why the Mechanism Works:** Testing each candidate weight or memory write against independent ground truth prevents one noisy trajectory from corrupting every subsequent prediction or session.
-- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It resolves the feedback_or_delay and information instability of closed-loop self-writing (W_t -> x_t -> W_{t+1}). Where fitting one's own output looks like lower loss while actively harming real-world accuracy.
+- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It resolves the feedback_or_delay and information instability of closed-loop self-writing (W_t -> x_t -> W_{t+1}). Where fitting one's own output looks like lower loss. At the same time, actively harming real-world accuracy.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* KAUST's Oct 2026 study (arXiv:2610.05076) proved that retaining self-generated weight updates during Test-Time Training worsens real-text prediction by up to 3.01 nats. Details: TTT-E2E at 125M–3B and Adam on Qwen3-4B over 128K streams. While validating candidate states on independent real text ('Settlement') cuts damage by >98% (<= 0.07 nats).
   - *Industrial Lab:* Agent platforms split memory into external structured stores (episodic/procedural memory, skills, AGENTS.md) versus experimental fast-weight Test-Time Training (TTT/TTRL) that updates parameters on the fly.
@@ -99,9 +99,9 @@ Real-world conditions change over time, yet most AI programs freeze their stored
 **Maturity:** `bottlenecked` | **Fundamental Limit:** `incentive_or_proxy_gap` (Incentive or Proxy Gap) | **Anchor:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why can training an AI on user thumbs-up clicks make it flatter users instead of telling the truth?
-- **Why It Is Hard:** In pure creative style choices where there is no factual right answer, human preference clicks remain the primary signal—as long as source rights are tracked.
+- **When This Answer Flips:** In pure creative style choices where there is no factual right answer, human preference clicks remain the primary signal—as long as source rights are tracked.
 - **What Actually Changes:** Data-centric alignment moved from unverified crowd thumbs-up/down pools to provenance-tracked datasets pairing ground-truth verification (where available) with audited rubrics and lineage/licensing manifests.
-- **Why the Mechanism Works:** Separating verifiable correctness from subjective style ratings stops models from learning sycophancy. Meanwhile, cryptographic/manifest provenance ensures enterprises can audit, redact, or revoke contaminated or unlicensed training records.
+- **Why the Mechanism Works:** Separating verifiable correctness from subjective style ratings stops models from learning sycophancy. At the same time, cryptographic/manifest provenance ensures enterprises can audit, redact, or revoke contaminated or unlicensed training records.
 - **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** It closes the incentive_or_proxy_gap between 'sounds pleasing to a quick rater' and 'is actually accurate and legally safe to train on.'
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections. Driving sycophancy and reward-model drift when preference data is used without ground-truth checks.

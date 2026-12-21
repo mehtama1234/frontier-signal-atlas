@@ -295,7 +295,7 @@ def test_all_20_topic_decks_structure_speaker_notes_and_provenance() -> None:
             assert sub["source_sha256"] in sub_slide
             assert sub["fundamental_limit"] in sub_slide
             assert "Why It Is a Problem:" in sub_slide
-            assert "Why It Is Hard:" in sub_slide
+            assert "When This Answer Flips:" in sub_slide
             assert "Why the Mechanism Works:" in sub_slide
             assert "Academia vs. Lab vs. Industry Gap:" in sub_slide
             assert "Disproof Test:" in sub_slide

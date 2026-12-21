@@ -64,7 +64,7 @@ Real production AI services run across many chips and servers at once while hand
 **Maturity:** `deploying` | **Fundamental Limit:** `waiting_or_movement` (Waiting or Movement Limit) | **Anchor:** `stanford-cs336-lm-from-scratch-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster?
-- **Why It Is Hard:** If a block grows too large to fit on the fast desk, numbers spill back to the slow shelf and the speedup vanishes.
+- **When This Answer Flips:** If a block grows too large to fit on the fast desk, numbers spill back to the slow shelf and the speedup vanishes.
 - **What Actually Changes:** Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to HBM.
 - **Why the Mechanism Works:** Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.
 - **Fundamental Limit (`waiting_or_movement` — Waiting or Movement Limit):** GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused kernels starved waiting on data movement.
@@ -84,14 +84,14 @@ Real production AI services run across many chips and servers at once while hand
 **Maturity:** `deploying` | **Fundamental Limit:** `waiting_or_movement` (Waiting or Movement Limit) | **Anchor:** `stanford-cs149-parallel-computing-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why does scaling a job from 8 chips to 1,000 chips often hit a frustrating ceiling?
-- **Why It Is Hard:** If you grow the total job size along with the cluster while keeping serial setup tiny, useful throughput scales much further.
+- **When This Answer Flips:** If you grow the total job size along with the cluster while keeping serial setup tiny, useful throughput scales much further.
 - **What Actually Changes:** Distributed training partitions optimizer states across GPUs (FSDP/ZeRO), overlaps communication with compute, and structures multi-dimensional decompositions to minimize boundary-to-interior traffic.
 - **Why the Mechanism Works:** Sharding removes redundant memory copies per GPU while overlapping collectives and compact partitioning keeps slow inter-node wires from stalling fast compute cores.
 - **Fundamental Limit (`waiting_or_movement` — Waiting or Movement Limit):** Any un-parallelized serial step or slow communication barrier caps cluster-wide utilization regardless of how many GPUs you add.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl's serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.
   - *Industrial Lab:* Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.
-  - *Industry:* Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives. Alternatively, straggler GPUs trigger Amdahl's cap.
+  - *Industry:* Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x. This happens because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl's cap.
   - *Gap Diagnosis:* Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl's 10% serial wall (9.9x ceiling on 1,000 cores) immediately.
 - **Disproof Test:** If inter-node bandwidth drops below the layer's communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.
 - **SHA-256 Source Pin:** `a0ef5e5f89b62b99efd8c82937057e2e17ba85d5639355729a5501f5bfec4d17` (`stanford-cs149-parallel-computing-concepts-research` -> `analysis/why-ladder/amdahls-law-serial-bottleneck.json`)
@@ -104,7 +104,7 @@ Real production AI services run across many chips and servers at once while hand
 **Maturity:** `inflecting` | **Fundamental Limit:** `information` (Information Limit) | **Anchor:** `mit-65840-distributed-systems-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain?
-- **Why It Is Hard:** If a server forgets its stamp table across a reboot—or if more than half the servers crash—safety or availability breaks until state is recovered.
+- **When This Answer Flips:** If a server forgets its stamp table across a reboot—or if more than half the servers crash—safety or availability breaks until state is recovered.
 - **What Actually Changes:** Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-quorum replicated logs (Raft).
 - **Why the Mechanism Works:** Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.
 - **Fundamental Limit (`information` — Information Limit):** Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.
@@ -124,7 +124,7 @@ Real production AI services run across many chips and servers at once while hand
 **Maturity:** `deploying` | **Fundamental Limit:** `feedback_or_delay` (Feedback or Delay Limit) | **Anchor:** `cmu-mlip-ai-engineering-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why do models that score 95% in offline testing fail silently in live production without crashing once?
-- **Why It Is Hard:** In a static offline batch job with one shared script and external ground-truth labels on every item, skew and closed-loop blindness do not arise.
+- **When This Answer Flips:** In a static offline batch job with one shared script and external ground-truth labels on every item, skew and closed-loop blindness do not arise.
 - **What Actually Changes:** Production AI engineering enforces shared training/serving transforms, sliced subgroup release gates, deterministic output guardrails, and bounded randomized exploration holdouts.
 - **Why the Mechanism Works:** Shared transforms eliminate silent unit/null skew, sliced evals expose minority-group failures hidden by global averages, and 5% exploration breaks closed-loop blindness.
 - **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** Probabilistic models never throw a syntax error when fed skewed units or drifted traffic. They emit confident wrong answers until system assurance catches them.
