@@ -185,19 +185,18 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
   return (
     <div className="courses-studio" data-testid="conference-studio-page">
       <OpeningBand
-        kicker="Frontier Signal Atlas · Conference Studio"
+        kicker="Frontier Signal Atlas · Plain-Language Briefing Studio"
         title={
           <>
-            Keynote Deck, 20 Frontier Whitepapers &amp; <em>2.5D Limit Cutaways</em>
+            Keynote Slides, 20 Plain-Language Briefs &amp; <em>Visual Limit Diagrams</em>
           </>
         }
-        dek={`Distilling ${data.constellationSummary.totalRepos} course repositories, ${data.constellationSummary.totalPackets} Why-Ladder briefs, ${data.constellationSummary.totalLabs} Zero-GPU labs, and ${data.landscapeSummary.totalTopics} frontier topics (${data.landscapeSummary.totalSubtopics} subtopics) into plain-language presentation materials.`}
+        dek={`Turns ${data.constellationSummary.totalRepos} courses, ${data.constellationSummary.totalPackets} 5-step plain-language proofs (Why-Ladder), ${data.constellationSummary.totalLabs} laptop-ready labs (Zero-GPU), and ${data.landscapeSummary.totalTopics} topics (${data.landscapeSummary.totalSubtopics} subtopics) into clear slides.`}
       />
 
       <div style={{ margin: "14px 0" }}>
         <BoundaryNote>
-          All keynote slides, whitepapers, and visual boards remain source-pinned working drafts with{" "}
-          <code>claims_allowed: false</code> until independent human Meaning Review is recorded.
+          Every slide, report, and diagram stays a draft waiting for human approval (<code>claims_allowed: false</code>). Each item is locked to a source file fingerprint until a human checks its meaning.
         </BoundaryNote>
       </div>
 
@@ -221,7 +220,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               className={`journey-step ${activeTab === "deck" ? "active" : ""}`}
               onClick={() => setActiveTab("deck")}
             >
-              1. Keynote Deck Presenter ({slides.length} Slides)
+              1. Slide Deck Presenter ({slides.length} Slides)
             </button>
             <button
               type="button"
@@ -231,7 +230,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               className={`journey-step ${activeTab === "whitepapers" ? "active" : ""}`}
               onClick={() => setActiveTab("whitepapers")}
             >
-              2. 20-Topic Whitepaper Reader ({data.topics.length})
+              2. 20-Topic Plain-Language Reports ({data.topics.length})
             </button>
             <button
               type="button"
@@ -241,12 +240,12 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               className={`journey-step ${activeTab === "visuals" ? "active" : ""}`}
               onClick={() => setActiveTab("visuals")}
             >
-              3. 2.5D Visuals, Charts &amp; Provenance Boards
+              3. Visual Diagrams, Charts &amp; Source Fingerprints
             </button>
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
-            <StatusTag kind="reading">claims_allowed: false</StatusTag>
+            <StatusTag kind="reading">Draft waiting for human approval (claims_allowed: false)</StatusTag>
             <button
               type="button"
               className="btn-inline"
@@ -324,7 +323,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                   className="btn-inline"
                   data-testid="btn-conference-roofline-handoff"
                 >
-                  Compile in RooflineOS (?handoff_b64=) ↗
+                  Test chip speed limit in RooflineOS ↗
                 </a>
               )}
             </div>
@@ -414,7 +413,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                   area={currentSlide.kicker}
                   title={currentSlide.title}
                   subtitle={currentSlide.plainSummary}
-                  footer={`review_status: ${data.reviewStatus} · claims_allowed: false`}
+                  footer={`Draft waiting for human approval (${data.reviewStatus} · claims_allowed: false)`}
                 />
                 <ul style={{ margin: 0, paddingLeft: "20px", display: "grid", gap: "8px" }}>
                   {currentSlide.bullets.map((b) => (
@@ -431,7 +430,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                   heading={currentSlide.title}
                   points={currentSlide.doesNotShow ?? currentSlide.bullets}
                   status="reading"
-                  note={`claims_allowed: false · ${data.reviewStatus}`}
+                  note={`Draft waiting for human approval (claims_allowed: false · ${data.reviewStatus})`}
                 />
                 <ExportChecklist
                   alt={exportAlt}
@@ -470,7 +469,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                   }}
                 >
                   <PanelBoundary
-                    title="2.5D Isometric Concept Cutaway"
+                    title="Visual Limit Diagram"
                     stillWorks="Slide takeaways and speaker notes remain readable."
                   >
                     <IsometricTopicIllustration
@@ -500,7 +499,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                         }}
                       >
                         <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                          Deep 5-Whys Causal Chain
+                          5-Step Plain-Language Proof (Why-Ladder)
                         </div>
                         <p style={{ margin: 0, fontSize: "13px" }}>
                           <strong>1. Why it is a problem:</strong> {currentSlide.whyLadder.whyProblem}
@@ -512,10 +511,10 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                           <strong>3. Why the fix works:</strong> {currentSlide.whyLadder.whyFixWorks}
                         </p>
                         <p style={{ margin: 0, fontSize: "13px" }}>
-                          <strong>4. Fundamental Limit:</strong> {currentSlide.whyLadder.fundamentalLimit}
+                          <strong>4. Real-World Limit:</strong> {currentSlide.whyLadder.fundamentalLimit}
                         </p>
                         <p style={{ margin: 0, fontSize: "13px" }}>
-                          <strong>5. Disproof Test:</strong> {currentSlide.whyLadder.disproofTest}
+                          <strong>5. Test That Proves It Wrong:</strong> {currentSlide.whyLadder.disproofTest}
                         </p>
                       </div>
                     )}
@@ -532,19 +531,19 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                         }}
                       >
                         <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                          3-Lens Triangulation
+                          3-View Reality Check (Universities, Labs, Companies)
                         </div>
                         <p style={{ margin: 0, fontSize: "13px" }}>
-                          <strong>Academia:</strong> {currentSlide.threeLenses.academia_signal}
+                          <strong>University Theory:</strong> {currentSlide.threeLenses.academia_signal}
                         </p>
                         <p style={{ margin: 0, fontSize: "13px" }}>
-                          <strong>Industrial Lab:</strong> {currentSlide.threeLenses.industrial_lab_signal}
+                          <strong>Research Lab Recipe:</strong> {currentSlide.threeLenses.industrial_lab_signal}
                         </p>
                         <p style={{ margin: 0, fontSize: "13px" }}>
-                          <strong>Industry:</strong> {currentSlide.threeLenses.industry_signal}
+                          <strong>Real Company Reality:</strong> {currentSlide.threeLenses.industry_signal}
                         </p>
                         <p style={{ margin: 0, fontSize: "13px" }}>
-                          <strong>Gap Diagnosis:</strong> {currentSlide.threeLenses.gap_diagnosis}
+                          <strong>Where Theory and Practice Clash:</strong> {currentSlide.threeLenses.gap_diagnosis}
                         </p>
                       </div>
                     )}
@@ -557,7 +556,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               <StateBanner
                 tone="hold"
                 label={data.reviewStatus}
-                meaning="claims_allowed: false"
+                meaning="Draft waiting for human approval (claims_allowed: false)"
                 head={`Slide ${slideIndex + 1} · Limit Focus: ${formatLimitLabel(currentSlide.limit)}`}
                 line={`Grounded in ${data.constellationSummary.totalRepos} courses (${data.constellationSummary.totalPackets} briefs) and ${data.landscapeSummary.totalTopics} frontier topics.`}
               />
@@ -659,7 +658,9 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                   <h2 style={{ margin: "4px 0 6px" }}>{activeTopic.title}</h2>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
                     <StatusTag kind={activeTopic.claimsAllowed ? "company" : "reading"}>
-                      claims_allowed: {String(activeTopic.claimsAllowed)}
+                      {activeTopic.claimsAllowed
+                        ? "Human approved (claims_allowed: true)"
+                        : "Draft waiting for human approval (claims_allowed: false)"}
                     </StatusTag>
                     <span className="palette-group">{activeTopic.reviewStatus}</span>
                   </div>
@@ -680,7 +681,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                       className="btn-inline"
                       data-testid="btn-conference-roofline-handoff"
                     >
-                      Compile in RooflineOS (?handoff_b64=) ↗
+                      Test chip speed limit in RooflineOS ↗
                     </a>
                   )}
                   <button
@@ -719,14 +720,14 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                   <p style={{ margin: 0, lineHeight: 1.6 }}>{activeTopic.plainAnswer}</p>
                   {activeTopic.answerChangingCondition && (
                     <BoundaryNote>
-                      <strong>Answer-changing condition:</strong> {activeTopic.answerChangingCondition}
+                      <strong>When the answer changes:</strong> {activeTopic.answerChangingCondition}
                     </BoundaryNote>
                   )}
                 </div>
 
                 <PanelBoundary
-                  title="Topic 2.5D Isometric Illustration"
-                  stillWorks="The written whitepaper and 5-Whys remain readable."
+                  title="Visual Limit Diagram"
+                  stillWorks="The written report and 5-step proof remain readable."
                 >
                   <IsometricTopicIllustration
                     limit={activeTopic.primaryLimit}
@@ -753,11 +754,11 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                         picture: <div style={{ padding: "10px", fontSize: "13px" }}>{activeTopic.solutionApproach}</div>,
                       },
                       {
-                        caption: "3. Causal Mechanism & Limit",
+                        caption: "3. Why the Fix Works & Limit",
                         picture: <div style={{ padding: "10px", fontSize: "13px" }}>{activeTopic.mechanism}</div>,
                       },
                       {
-                        caption: "4. Disproof Test",
+                        caption: "4. Test That Proves It Wrong",
                         picture: <div style={{ padding: "10px", fontSize: "13px" }}>{activeTopic.disproofTest}</div>,
                       },
                     ]}
@@ -767,7 +768,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
 
               {/* Interactive Deep 5-Whys Breakdown */}
               <div style={{ marginBottom: "18px" }}>
-                <h3 style={{ margin: "0 0 10px" }}>Interactive Deep 5-Whys Breakdown</h3>
+                <h3 style={{ margin: "0 0 10px" }}>Interactive 5-Step Plain-Language Proof (Why-Ladder)</h3>
                 <WhyLadderDiagram
                   fundamentalLimitLabel={formatLimitLabel(activeTopic.primaryLimit)}
                   whatChanged={activeTopic.solutionApproach}
@@ -781,7 +782,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
 
               {/* 3-Lens Triangulation */}
               <div style={{ marginBottom: "18px" }}>
-                <h3 style={{ margin: "0 0 10px" }}>3-Lens Triangulation</h3>
+                <h3 style={{ margin: "0 0 10px" }}>3-View Reality Check (Universities, Labs, and Real Companies)</h3>
                 <div
                   style={{
                     display: "grid",
@@ -791,7 +792,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                 >
                   <div className="panel" style={{ padding: "12px" }}>
                     <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                      Academia Signal
+                      University Theory (Academia)
                     </div>
                     <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>
                       {activeTopic.threeLenses.academia_signal}
@@ -799,7 +800,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                   </div>
                   <div className="panel" style={{ padding: "12px" }}>
                     <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                      Industrial Lab Signal
+                      Research Lab Recipe (Industrial Lab)
                     </div>
                     <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>
                       {activeTopic.threeLenses.industrial_lab_signal}
@@ -807,7 +808,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                   </div>
                   <div className="panel" style={{ padding: "12px" }}>
                     <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                      Industry Signal
+                      Real Company Reality (Industry)
                     </div>
                     <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>
                       {activeTopic.threeLenses.industry_signal}
@@ -815,7 +816,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                   </div>
                   <div className="panel" style={{ padding: "12px" }}>
                     <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                      Gap Diagnosis
+                      Where Theory and Practice Clash (Gap Diagnosis)
                     </div>
                     <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>
                       {activeTopic.threeLenses.gap_diagnosis}
@@ -844,9 +845,13 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               <StateBanner
                 tone={activeTopic.claimsAllowed ? "calm" : "hold"}
                 label={activeTopic.reviewStatus}
-                meaning={`claims_allowed: ${String(activeTopic.claimsAllowed)}`}
+                meaning={
+                  activeTopic.claimsAllowed
+                    ? "Human approved (claims_allowed: true)"
+                    : "Draft waiting for human approval (claims_allowed: false)"
+                }
                 head={`Pinned Source: ${activeTopic.anchorRepo}/${activeTopic.anchorPath}`}
-                line={`SHA-256: ${activeTopic.sourceSha256 || "not recorded"}`}
+                line={`File fingerprint (SHA-256): ${activeTopic.sourceSha256 || "not recorded"}`}
               />
             </section>
           ) : (
@@ -862,9 +867,12 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
         <div data-testid="conference-panel-visuals" style={{ display: "grid", gap: "18px" }}>
           <section className="panel" aria-label="6 Fundamental Limits 2.5D Isometric Gallery">
             <div className="eyebrow" style={{ color: "var(--teal)" }}>
-              2.5D Isometric Cutaway Gallery
+              Visual Limit Diagrams
             </div>
-            <h2 style={{ margin: "4px 0 12px" }}>The Six Fundamental Limits</h2>
+            <h2 style={{ margin: "4px 0 6px" }}>The Six Real-World Limits</h2>
+            <p className="muted" style={{ margin: "0 0 12px" }}>
+              Every AI and hardware bottleneck comes down to one of these six plain physical or data limits.
+            </p>
             <div
               style={{
                 display: "grid",
@@ -909,14 +917,14 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
           <PanelBoundary
             title="Conference Analytics Charts"
             mode="board"
-            stillWorks="The 2.5D gallery and sealed provenance board remain available."
+            stillWorks="The visual gallery and sealed evidence board remain available."
           >
             <section className="panel" aria-label="Conference distribution charts">
               <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                Quantitative Atlas Summary
+                Atlas Counts at a Glance
               </div>
               <h2 style={{ margin: "4px 0 12px" }}>
-                6-Limit Distribution, Maturity Stages &amp; 20-Topic Breadth
+                How Topics Split Across Limits and Readiness
               </h2>
               <ConferenceCharts
                 courseLimitCounts={data.constellationSummary.limitCounts}
@@ -931,11 +939,11 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
             <div style={{ marginBottom: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
               <div>
                 <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                  Provenance &amp; Blind Review Governance
+                  Source Fingerprints &amp; Human Review
                 </div>
-                <h2 style={{ margin: "4px 0 0" }}>EvSealed Board (claims_allowed: false)</h2>
+                <h2 style={{ margin: "4px 0 0" }}>Sealed Evidence Board (Drafts Waiting for Human Approval)</h2>
               </div>
-              <StatusTag kind="reading">claims_allowed: false</StatusTag>
+              <StatusTag kind="reading">Draft waiting for human approval (claims_allowed: false)</StatusTag>
             </div>
             <EvSealedBoard />
           </section>

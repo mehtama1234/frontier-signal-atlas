@@ -9,52 +9,54 @@ review_status: draft_awaiting_meaning_review
 # AI for Science, Bio/Drug Discovery & Materials Automation
 ## A Zero-Background, First-Principles Keynote (Topic 14)
 
-- **4** source-pinned frontier subtopics across protein modeling, crystal discovery, physics weather surrogates, and robotic wet labs
+- **4** source-pinned frontier subtopics across protein modeling, crystal discovery, fast weather models, and robotic wet labs
 - **Anchor Repo:** `frontier-signal-atlas`
 - **No analogies. No buzzwords. No unverified claims.**
 - **Review Gate:** `claims_allowed: false` (human review required before final approval)
 
-<!-- Speaker Notes: Welcome to Topic 14 on AI for science, biology, and materials. Today we look at where scientific models genuinely accelerate discovery and where physical experiments, quantum checks, and conservation laws remain the hard bottleneck. -->
+<!-- Speaker Notes: Welcome to Topic 14 on AI for science, biology, and materials. Today we look at where scientific models speed up discovery and where physical tests, quantum checks, and conservation laws stay hard walls. -->
 
 ---
 
 # Start From Zero: How AI Assists Physical Science
 
-- Discovering a new medicine, battery crystal, or storm forecast requires testing rules of atoms and fluid motion.
-- Classic physics simulations solve exact equations step by step, which can take hours or weeks on supercomputers.
-- **Scientific AI models** learn patterns from past lab structures and simulations to propose candidates or forecasts in seconds.
-- Fast virtual guesses shrink millions of options down to a small shortlist quickly.
-- However, a computer guess still cannot replace physical chemistry, living biology, or conservation of mass and energy.
+- Finding a new medicine, battery crystal, or storm forecast requires checking rules of atoms and moving air.
+- Classic physics programs solve exact step-by-step equations, which can take hours or weeks on supercomputers.
+- Suppose testing 1,000,000 molecules in a real lab at 1 day each takes 2,740 years. An AI filter narrows 1,000,000 options down to 100 top candidates in 1 hour.
+- Fast virtual screening shrinks huge lists down to small shortlists quickly.
+- Still, a computer guess cannot replace real chemistry, living cells, or conservation of mass and energy.
 
-<!-- Speaker Notes: Let us start from zero background. In physical science, generating a candidate on a screen is now fast and cheap. Proving that a molecule works safely inside a living body or cooks cleanly inside a real furnace is still slow and physical. -->
+<!-- Speaker Notes: Let us start from zero background. In physical science, generating a candidate on a screen is now fast and cheap. Proving that a molecule works safely inside a living body or bakes cleanly in a real furnace is still slow and physical. -->
 
 ---
 
 # 1. Biomolecular Structure Prediction & De Novo Protein Design
 
 - **Problem:** Even when AI predicts the 3D shape of protein and drug pairs in minutes, real medicines still take years to test.
-- **What Changes:** Models move from rigid single-protein folding to unified all-atom diffusion models that predict proteins, DNA, RNA, and drugs together.
-- **Why It Works:** Joint all-atom modeling narrows millions of candidate molecules down to a focused shortlist of plausible binders in hours instead of years.
-- **Hard Limit:** `sample_support` — training datasets mostly contain static crystallized structures rather than dynamic living cells and human toxicity responses.
-- **Disproof Test:** If computer structure confidence scores predicted real lab binding, expression, and human safety above 95% without physical assays, wet labs would vanish.
+- **What Changes:** Models move from rigid single-protein folding to unified all-atom models that predict proteins, DNA, RNA, and drugs together.
+- **Concrete Math:** Suppose an AI screens 1,000,000 drug shapes in 2 hours and picks the top 100 binders. If 10 bind in a real dish and 1 passes human safety tests, physical lab work still drives 95% of total years.
+- **Why It Works:** Joint all-atom modeling cuts early screening from years down to hours by discarding poor shapes before touching a lab bench.
+- **Hard Limit:** `sample_support` — training datasets mostly hold static crystallized shapes rather than moving living cells and human toxicity data.
+- **Disproof Test:** If computer shape confidence predicted real lab binding, expression, and human safety above 95% without physical assays, wet labs would vanish.
 - **Evidence Pin:** `frontier-signal-atlas` | `inflecting` | `sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
 
 *Visual Cue: 2.5D Isometric Cutaway — All-Atom 3D Complex Generator → Narrow Candidate Shortlist → Mandatory Wet-Lab Assay Bench.*
 
-<!-- Speaker Notes: All-atom structure models cut early molecule screening from years to hours. Still, static crystal data does not cover living cell chemistry, so physical wet-lab testing remains mandatory before any drug reaches patients. -->
+<!-- Speaker Notes: All-atom shape models cut early molecule screening from years to hours. Still, static crystal data does not cover living cell chemistry, so physical wet-lab testing stays mandatory before any drug reaches patients. -->
 
 ---
 
 # 2. Generative Materials Discovery & DFT/Synthesizability Bottlenecks
 
 - **Problem:** AI models have proposed millions of new battery and chip crystals, yet almost none sit inside phones or factories today.
-- **What Changes:** Discovery shifts from manual element swaps to graph networks and crystal diffusion models that generate millions of candidate structures rapidly.
-- **Why It Works:** Fast learned filters prune huge chemical search spaces cheaply before spending slow quantum calculation hours or physical furnace time.
+- **What Changes:** Discovery shifts from manual element swaps to learned crystal generators that propose millions of atomic layouts rapidly.
+- **Concrete Math:** Suppose a generator proposes 10,000 crystals in 10 seconds (1 millisecond each). Checking 10,000 with 4-hour quantum energy math takes 40,000 compute-hours, and baking 100 finalists in a furnace at 1 week each takes 100 furnace-weeks.
+- **Why It Works:** Fast learned filters prune huge chemical search spaces cheaply before spending slow quantum math hours or physical furnace time.
 - **Hard Limit:** `feedback_or_delay` — virtual generation takes milliseconds, quantum stability checks take hours, and proving a real furnace recipe takes weeks.
 - **Disproof Test:** If over 80% of AI-proposed crystals formed cleanly on the first furnace try without quantum filtering or recipe tuning, synthesis would not be the wall.
 - **Evidence Pin:** `frontier-signal-atlas` | `bottlenecked` | `sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
 
-*Visual Cue: 2.5D Isometric Cutaway — Millisecond Crystal Generator → Hour-Long Quantum DFT Filter → Week-Long Furnace Synthesis Wall.*
+*Visual Cue: 2.5D Isometric Cutaway — Millisecond Crystal Generator → Hour-Long Quantum Energy Filter → Week-Long Furnace Synthesis Wall.*
 
 <!-- Speaker Notes: Proposing a stable crystal on paper is only step one. Knowing which temperatures, pressures, and precursor powders actually make that crystal in a physical furnace is where the real delay sits. -->
 
@@ -62,25 +64,27 @@ review_status: draft_awaiting_meaning_review
 
 # 3. Neural Weather, Climate & Physics PDE Surrogates
 
-- **Problem:** AI weather models run a thousand times faster than physics supercomputers, yet still require physics checks during rare extreme storms.
-- **What Changes:** Forecasting systems adopt learned multi-scale surrogates trained on decades of weather records to step forward in seconds on one GPU.
-- **Why It Works:** Replacing fine-grid step-by-step equation solving with one forward neural pass cuts compute over 1,000 times and enables large forecast ensembles.
-- **Hard Limit:** `boundary_constraint` — fast surrogates can drift outside historical regimes and violate exact conservation of energy or mass during unprecedented extremes.
+- **Problem:** AI weather models run 1,000 times faster than physics supercomputers, yet still require physics checks during rare extreme storms.
+- **What Changes:** Forecasting teams use learned multi-scale shortcut models trained on decades of weather records to step forward in seconds on 1 chip.
+- **Concrete Math:** Suppose a physics supercomputer takes 1,000 seconds (16.7 minutes) for 1 global forecast. A learned shortcut runs in 1 second on 1 chip, letting centers run 100 storm paths in 100 seconds instead of 28 hours.
+- **Why It Works:** Replacing fine-grid step-by-step equation solving with one forward neural pass cuts compute over 1,000 times and enables large forecast sets.
+- **Hard Limit:** `boundary_constraint` — fast shortcut models can drift outside past weather records and break exact mass or energy balance during unprecedented storms.
 - **Disproof Test:** If purely data-driven weather models kept exact mass and energy balance on record-breaking unseen storms without physics rules, conservation limits would not bind.
 - **Evidence Pin:** `frontier-signal-atlas` | `deploying` | `sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
 
-*Visual Cue: 2.5D Isometric Cutaway — Single-GPU Neural Forecast Step (1000x Speed) → Physical Conservation Boundary Check → Extreme-Storm Guard.*
+*Visual Cue: 2.5D Isometric Cutaway — Single-Chip Neural Forecast Step (1000x Speed) → Physical Conservation Boundary Check → Extreme-Storm Guard.*
 
-<!-- Speaker Notes: Learned weather surrogates cut forecast runtimes from hours on a supercomputer to seconds on one chip. The catch is rare extreme weather outside historical records, where exact physical conservation laws still must guard the output. -->
+<!-- Speaker Notes: Learned weather models cut forecast runtimes from sixteen minutes on a supercomputer to one second on one chip. The catch is rare extreme weather outside historical records, where exact physical conservation laws still must guard the output. -->
 
 ---
 
 # 4. Self-Driving Wet Labs & Closed-Loop Robotic Synthesis
 
-- **Problem:** Printing a list of a thousand AI experiments for humans to run later leaves models stuck guessing without fresh physical results.
-- **What Changes:** Labs connect AI planners directly to robotic mixers, furnaces, and sensors in a continuous propose, build, measure, and update loop.
-- **Why It Works:** Automatically logging every real physical success and failed batch turns slow manual bench work into steady learning grounded in true lab yields.
-- **Hard Limit:** `feedback_or_delay` — without rapid real-world measurements returning to the planner, models keep optimizing virtual proxies instead of physical reality.
+- **Problem:** Printing a list of 1,000 AI experiments for humans to run later leaves models stuck guessing without fresh physical results.
+- **What Changes:** Labs wire AI planners directly to robotic mixers, furnaces, and sensors in a continuous propose, build, measure, and update loop.
+- **Concrete Math:** Suppose a manual lab runs 10 batches per month and logs only 2 winners. A robotic loop running 20 batches per week logs 80 real pass-fail results per month, giving the planner 40 times more real feedback.
+- **Why It Works:** Logging every real success and failed batch turns slow manual bench work into steady learning grounded in true lab yields.
+- **Hard Limit:** `feedback_or_delay` — without rapid real-world measurements returning to the planner, models keep chasing virtual scores instead of physical reality.
 - **Disproof Test:** If lab robots spent more hours clearing hardware jams and misreading noisy sensors than running valid assays versus humans, closed loops would not speed discovery.
 - **Evidence Pin:** `frontier-signal-atlas` | `emerging` | `sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
 

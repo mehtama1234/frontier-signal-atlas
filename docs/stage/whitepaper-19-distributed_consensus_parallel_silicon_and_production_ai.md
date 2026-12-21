@@ -10,14 +10,14 @@
 
 ## 1. Start From Zero
 
-Running an AI model in production is a physical systems problem, not just a math problem. Even when a model's equations are completely fixed, four hardware and software realities decide whether a live system runs fast, stays consistent, and avoids silent failures:
+Running an AI program in production is a physical systems problem, not just a math problem. Even when a program's equations are fixed, four hardware and software realities decide whether a live service runs fast, stays consistent, and avoids silent failures:
 
-1. **Chip Memory Traffic:** Modern AI chips multiply numbers far faster than their internal wires carry those numbers from main chip memory to the calculator cores.
-2. **Multi-Chip Waiting:** Splitting a training job across 1,000 chips forces machines to exchange updates over slower network cables. Any serial step or slow network wait stalls the entire cluster.
-3. **Unreliable Networks:** Over real networks, a lost reply looks identical to a lost request, and a cut cable looks identical to a dead server. Simple retry loops execute payments or database writes twice.
-4. **Silent Production Drift:** Unlike ordinary software, a statistical model does not crash when live input units shift or user populations change. It quietly returns confident wrong answers.
+1. **Chip Memory Traffic:** Modern AI chips multiply numbers 100 times faster than their internal wires carry those numbers from main chip memory to the calculator cores.
+2. **Multi-Chip Waiting:** Splitting a training job across 1,000 chips forces machines to exchange updates over slower network cables. Any serial step or slow network wait stalls the whole cluster.
+3. **Unreliable Networks:** Over real networks, a lost reply looks identical to a lost request, and a cut cable looks identical to a dead server. Simple retry loops run payments or database writes twice.
+4. **Silent Production Drift:** Unlike ordinary software, a statistical program does not crash when live input units shift or rare user groups change. It quietly returns confident wrong answers.
 
-Reliable production AI combines memory-aware chip kernels, communication-overlapping parallelism, majority-vote state logs, and strict live monitoring.
+Reliable production AI combines memory-aware chip tiling, overlapped cluster traffic, majority-vote state logs, and strict live monitoring.
 
 ---
 
@@ -25,13 +25,13 @@ Reliable production AI combines memory-aware chip kernels, communication-overlap
 
 ### 2.1 IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline
 
-**Why It Is a Problem:** GPU calculator throughput has grown far faster than main chip memory bandwidth. When deep learning code runs each mathematical step as a separate kernel and writes large intermediate tables back to main chip memory, the calculator cores sit idle waiting for bytes to move across wires.
+**Why It Is a Problem:** Chip calculator speed has grown far faster than main chip memory wire speed. Suppose a chip computes 1,000 math operations per nanosecond, while main memory wires deliver only 10 numbers per nanosecond. When software runs each math step separately and writes a huge 4,096 × 4,096 intermediate score table back to main memory, calculators sit idle waiting for bytes to move.
 
-**What Physically Changes & Why It Works:** IO-aware kernels fuse chained operations and tile matrix multiplies and attention blocks inside fast on-chip SRAM and registers. Each loaded block gets reused multiple times before leaving fast local memory, and attention score tables never touch slow main memory. This cuts slow memory traffic by 16x to 32x while computing the exact same mathematical output.
+**What Physically Changes & Why It Works:** Memory-aware code combines chained math steps and slices matrix and attention work into small 64 × 64 tiles inside fast on-chip memory. Each loaded tile gets reused 16 to 32 times before leaving local chip memory, and full score tables never touch slow main memory. This cuts slow wire traffic by 16x to 32x while computing the exact same numbers.
 
-**Hard Limit:** `waiting_or_movement`. Memory bandwidth, not peak arithmetic speed, caps execution time whenever arithmetic intensity stays too low.
+**Hard Limit:** `waiting_or_movement`. Main memory wire speed, not peak calculator speed, caps runtime whenever each loaded number gets reused too few times.
 
-**What Proves It Wrong:** If a fused tile grows larger than available per-thread registers or on-chip SRAM, intermediate numbers spill back into slow main memory and the speedup vanishes immediately.
+**What Proves It Wrong:** If a combined tile grows larger than available fast on-chip memory, intermediate numbers spill back into slow main memory and the speedup vanishes immediately.
 
 **Pinned Source:** `stanford-cs336-lm-from-scratch-concepts-research` (`analysis/why-ladder/flash-attention-tiling.json`) | SHA-256: `d1dae4cc4f0a1a77a310b8c1bd6711b400a49365427e2768ad252658fbe6a290`
 
@@ -39,13 +39,13 @@ Reliable production AI combines memory-aware chip kernels, communication-overlap
 
 ### 2.2 Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality
 
-**Why It Is a Problem:** Scaling training from 8 GPUs to 1,000 GPUs rarely delivers a proportional speedup. Storing duplicate copies of optimizer states wastes GPU memory, while un-parallelized serial steps and slow cross-machine synchronization barriers leave fast compute cores waiting.
+**Why It Is a Problem:** Scaling training from 8 chips to 1,000 chips rarely delivers a proportional speedup. Suppose 10% of a job must run serially on one machine and 90% runs across 1,000 chips. Total time drops only from 1.00 to 0.10 + 0.90/1000 = 0.1009, capping speedup under 10x. Storing duplicate copies of training state also fills chip memory while slow network barriers leave cores waiting.
 
-**What Physically Changes & Why It Works:** Distributed training shards optimizer states and weights across GPUs (FSDP or ZeRO) to eliminate redundant copies. Systems overlap network collectives with active math operations and choose multi-dimensional partitions that shrink boundary communication relative to interior compute volume. Slow inter-node links then stay hidden behind ongoing local arithmetic.
+**What Physically Changes & Why It Works:** Distributed training splits stored state tables across chips, cutting duplicate memory 8x across 8 chips. Systems overlap 4 ms of cross-server cable transfer with 5 ms of ongoing local math, hiding the network wait completely. Multi-dimensional work partitions also shrink cross-server boundary traffic relative to local interior math volume.
 
-**Hard Limit:** `waiting_or_movement`. Any un-parallelized serial fraction or network communication barrier bounds cluster utilization regardless of how many extra chips are added.
+**Hard Limit:** `waiting_or_movement`. Any un-parallelized serial fraction or slow cable barrier bounds cluster utilization regardless of how many extra chips are added.
 
-**What Proves It Wrong:** If inter-node network bandwidth drops below a layer's communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets. Conversely, growing total batch work alongside cluster size while keeping serial setup tiny pushes useful throughput much further.
+**What Proves It Wrong:** If cross-server cable speed drops below a layer's transfer-to-math ratio, overlapping fails and every chip stalls waiting on incoming packets. Conversely, growing total batch work alongside cluster size while keeping serial setup tiny pushes useful throughput much further.
 
 **Pinned Source:** `stanford-cs149-parallel-computing-concepts-research` (`analysis/why-ladder/amdahls-law-serial-bottleneck.json`) | SHA-256: `a0ef5e5f89b62b99efd8c82937057e2e17ba85d5639355729a5501f5bfec4d17`
 
@@ -53,13 +53,13 @@ Reliable production AI combines memory-aware chip kernels, communication-overlap
 
 ### 2.3 Majority-Vote Consensus, Idempotency Keys & Linearizable Agent State
 
-**Why It Is a Problem:** When an AI agent calls an external payment or booking API and the network drops the reply, the agent cannot tell whether the action succeeded. Naive retry loops send the request again and trigger double charges. Across server clusters, a network split can cause two isolated groups of servers to elect rival leaders and corrupt shared state.
+**Why It Is a Problem:** When an automated agent calls an external payment service and the network drops the reply, the agent cannot tell whether the $50 charge succeeded. Simple retry loops send the request again and charge $100. Across server clusters, a cut cable can cause two isolated groups to elect rival leaders and corrupt shared records.
 
-**What Physically Changes & Why It Works:** Durable runtimes attach a unique idempotency key to every side-effecting call and commit shared state through majority-quorum replicated logs such as Raft. Servers record each processed key and return the saved result on retries instead of running the action twice. Because any two strict majorities must share at least one overlapping server, rival leaders cannot both commit conflicting writes.
+**What Physically Changes & Why It Works:** Durable runtimes attach a unique request ID (such as `pay-9041`) to every action and commit shared state through a strict majority-vote server log. Servers save each processed ID and return the stored $50 receipt on retries instead of charging twice. In a 5-server cluster, a strict majority needs 3 servers. Any two groups of 3 must share at least 3 + 3 - 5 = 1 overlapping server, so rival leaders cannot both commit conflicting writes.
 
-**Hard Limit:** `information`. Over an asynchronous network, a client cannot distinguish a delayed packet from a crashed server without explicit state stamps and quorum agreement.
+**Hard Limit:** `information`. Over an unreliable network, a client cannot distinguish a delayed packet from a crashed server without explicit request IDs and majority agreement.
 
-**What Proves It Wrong:** If a server erases its deduplication key table after a reboot before clients finish retrying, duplicate charges execute a second time. If more than half of the cluster servers crash at once, majority commits halt until servers recover.
+**What Proves It Wrong:** If a server erases its saved request-ID table after a reboot before clients finish retrying, duplicate charges execute a second time. If 3 of 5 servers crash at once, majority commits halt until servers recover.
 
 **Pinned Source:** `mit-65840-distributed-systems-concepts-research` (`analysis/why-ladder/raft-majority-quorum-split-brain.json`) | SHA-256: `311e8eda33b8d503a6f8b1353175e097ce853729184398e6a421452d1544ff1b`
 
@@ -67,13 +67,13 @@ Reliable production AI combines memory-aware chip kernels, communication-overlap
 
 ### 2.4 Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops
 
-**Why It Is a Problem:** Models that score 95% on offline benchmarks routinely fail in live production without throwing a single software error. Live pipelines often compute features differently from offline training scripts, and overall averages hide failures on minority subgroups. Acting only on model predictions also blocks the system from observing outcomes for rejected choices.
+**Why It Is a Problem:** Models that score high in offline tests routinely fail in live production without throwing a single software crash. Suppose a model scores 96% on 950 common cases and 50% on 50 rare cases. The overall average is (912 + 25) / 1,000 = 93.7%, hiding a 50% subgroup failure. Live pipelines also drift away from offline scripts (such as mixing meters and centimeters), and acting only on model choices blocks observing outcomes for rejected options.
 
-**What Physically Changes & Why It Works:** Production engineering enforces identical shared code for training and serving transforms and gates releases on subgroup-sliced evaluations. Teams also wrap outputs in deterministic guardrails and reserve a bounded 5% randomized exploration holdout. Shared transforms remove silent unit or null mismatches, sliced gates catch subgroup breakdowns, and controlled exploration restores unbiased feedback.
+**What Physically Changes & Why It Works:** Production engineering runs one shared transform codebase for both training and live serving and gates releases on subgroup-sliced test suites. Teams wrap outputs in hard safety checks and reserve a 5% randomized exploration holdout (50 of every 1,000 live requests). Shared code removes silent unit mismatches, sliced gates expose rare-group failures, and 5% exploration restores unbiased feedback.
 
 **Hard Limit:** `feedback_or_delay`. Deployed models alter which outcomes get observed, creating closed-loop blindness and silent drift unless measurement stays independent.
 
-**What Proves It Wrong:** Replaying live logged inputs through the offline training pipeline immediately exposes feature skew whenever any transformed column disagrees. In a static offline batch job with one shared script and external ground-truth labels on every item, skew and closed-loop blindness do not occur.
+**What Proves It Wrong:** Replaying live logged inputs through the offline training pipeline immediately exposes skew whenever any transformed column disagrees. In a static offline batch job with one shared script and external true labels on every item, skew and closed-loop blindness do not occur.
 
 **Pinned Source:** `cmu-mlip-ai-engineering-concepts-research` (`analysis/why-ladder/training-serving-skew.json`) | SHA-256: `a5030de55604d54dbd5846c6649f75e26578ad81d2ef87a35bd31b6646217de5`
 
@@ -82,5 +82,5 @@ Reliable production AI combines memory-aware chip kernels, communication-overlap
 ## 3. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
-2. **No Live Cluster Benchmarks:** Speedup ranges and bandwidth ratios reflect pinned course analyses rather than newly executed GPU cluster runs.
+2. **No Live Cluster Benchmarks:** Speedup ranges and wire-speed ratios reflect pinned course analyses rather than newly executed cluster runs.
 3. **Pinned Anchor Repositories:** All four sections trace directly to `stanford-cs336-lm-from-scratch-concepts-research`, `stanford-cs149-parallel-computing-concepts-research`, `mit-65840-distributed-systems-concepts-research`, and `cmu-mlip-ai-engineering-concepts-research`.

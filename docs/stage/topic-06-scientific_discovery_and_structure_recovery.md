@@ -14,77 +14,77 @@ review_status: draft_awaiting_meaning_review
 - **Anchor Repositories:** `eigensteve-concepts-research`, `gravity-light-course-concepts-research`, `topology-geometry-course-concepts-research`
 - **Review Gate:** `claims_allowed: false` (human verification required before final approval)
 
-<!-- Speaker Notes: Welcome to Topic 6 on scientific discovery and structure recovery. Instead of settling for opaque prediction models, these three methods recover short physical formulas, intrinsic surface curvature, and exact global counts. Every slide is pinned to a real source hash and stays at claims_allowed: false until human review. -->
+<!-- Speaker Notes: Welcome to Topic 6 on scientific discovery and structure recovery. Instead of settling for unreadable tables of millions of numbers, these three methods recover short physical formulas, true surface bending, and exact global counts. Every slide is pinned to a real source hash and stays at claims_allowed: false until human review. -->
 
 ---
 
 # Start From Zero: Finding Structure Inside Raw Data
 
 - Sensors record streams of numbers from motion, wind, or gravity.
-- A dense prediction model can forecast the next reading without explaining why it happens.
-- Science needs compact rules that hold even when you change measuring grids or bend a surface smoothly.
-- Three questions drive this field:
-  1. Which few terms actually control how a measured quantity changes?
-  2. How do you detect true bending without stepping outside the space?
-  3. Which global totals stay locked no matter how you smooth a local flow?
+- A large prediction program can guess the next reading using millions of stored numbers without showing the rule.
+- Science needs short formulas that still hold when you change your measuring grid or bend a surface.
+- Three concrete questions drive this field:
+  1. Which 2 or 3 terms out of 20 actually control how a measured number changes?
+  2. How do you detect true bending using 2 neighboring paths instead of 1?
+  3. Which integer totals stay locked (2 on a sphere, 0 on a ring) under any smooth local change?
 
-<!-- Speaker Notes: Let us start from zero background. Recording sensor data is easy; extracting a short law that survives new conditions is hard. These three questions separate real physical structure from fragile curve fitting. -->
+<!-- Speaker Notes: Start from zero background. Recording sensor numbers is easy; extracting a short rule that survives new conditions is hard. These three questions separate real physical structure from fragile curve fitting. -->
 
 ---
 
 # 1. Sparse Symbolic & Equation Discovery from Noisy Measurements
 
-- **Problem:** Dense prediction models fit sensor streams well, yet hide the exact physical rule inside millions of weights.
-- **What Changes:** Sparse regression tests a menu of simple math terms and penalizes every extra term kept in the rate equation.
-- **Why It Works:** Charging a cost for each active term stops the fit from absorbing random sensor noise into fake coefficients.
-- **Hard Limit (`information`):** Noisy time derivatives or a missing true term in the candidate menu destroy rule recovery.
-- **Disproof Test:** Add realistic sensor noise or drop one true nonlinear term; if the fit still recovers the exact law, this limit fails.
+- **Problem:** Fitting 20 candidate math terms to noisy sensor readings assigns tiny fake weights (like `0.004 * x*x*x`) to all 20 terms.
+- **What Changes:** Sparse discovery tests a finite menu of simple terms and zeros out every coefficient below a cutoff (such as 0.05).
+- **Why It Works:** Charging a penalty per kept term strips out random noise fits and leaves only the 2 or 3 real physical terms.
+- **Hard Limit (`information`):** A 0.01 sensor error over a 0.01-second step creates a 1.0 slope error (100x), and missing menu terms cannot be recovered.
+- **Disproof Test:** Add realistic sensor noise or drop 1 true term from the menu; if exact recovery still succeeds, this limit fails.
 - **Source Pin:** `eigensteve-concepts-research` · `analysis/deep/sindy.json` · SHA-256 `ab9814673dc6f37f3bf0e6095499b1409b149fc6fca0945e8f50fb4d20d69e91`
 
-*Visual Cue: 2.5D Isometric Cutaway — Noisy Sensor Stream → Candidate Term Filter → Three Active Terms.*
+*Visual Cue: 2.5D Isometric Cutaway — Noisy Sensor Stream → 20-Term Cutoff Filter → 3 Active Terms.*
 
-<!-- Speaker Notes: Clean simulated systems recover exact formulas easily. Real factory and lab sensors carry noise and unmeasured disturbances. When you take slopes of noisy numbers, noise amplifies fast and tricks sparse regression into picking wrong terms unless you filter carefully and build the right term menu. -->
+<!-- Speaker Notes: Clean simulated data recovers exact formulas easily. Real factory sensors carry jitter. Dividing a 0.01 error by a 0.01-second step multiplies noise by 100x, tricking the fit unless you filter carefully and include the true terms in the menu. -->
 
 ---
 
 # 2. Coordinate-Free Geometric Invariants in Physics & Scientific ML
 
-- **Problem:** Raw grid numbers mix true surface bending with arbitrary choices of how you drew the grid or accelerated your frame.
-- **What Changes:** Track whether two neighboring straightest paths drift closer together or farther apart instead of watching one lone path.
-- **Why It Works:** A uniform push moves nearby free-falling objects together, while changing spacing between two paths isolates true intrinsic curvature.
-- **Hard Limit (`information`):** A single point looks flat, so detecting curvature requires a nonzero distance or travel span for drift to grow.
-- **Disproof Test:** If two neighboring straightest paths on a sphere stay equally spaced across latitudes, geodesic deviation does not measure curvature.
+- **Problem:** Inside a room accelerating upward at 10 meters per second squared, 1 falling ball looks curved even in flat space.
+- **What Changes:** Track the changing gap between 2 neighboring straight paths instead of watching 1 lone path on a grid.
+- **Why It Works:** Two straight north paths starting 100 km apart on Earth shrink to 70.7 km at 45 degrees north and 0 km at the pole.
+- **Hard Limit (`information`):** Over 1 meter on a 6,371 km globe, the gap shifts by under 0.000000001 meters, so you need nonzero distance to detect curvature.
+- **Disproof Test:** If 2 straight north paths on a sphere stay 100 km apart across all latitudes, gap drift does not measure curvature.
 - **Source Pin:** `gravity-light-course-concepts-research` · `analysis/deep/curvature-geodesic-deviation.json` · SHA-256 `21034f6b72b0935fec5d5319653bdd41da60093b737aa150ca965c88b812f4ed`
 
-*Visual Cue: 2.5D Isometric Cutaway — Curved Surface Slab → Two Neighboring Paths Converging Over Distance.*
+*Visual Cue: 2.5D Isometric Cutaway — Curved Globe Slab → Two Northbound Paths Shrinking From 100 km to 0 km.*
 
-<!-- Speaker Notes: Many scientific machine learning models train directly on raw coordinate tables. That mixes frame acceleration with true geometry. Tracking the relative drift between two nearby free-falling paths strips away coordinate artifacts and measures only intrinsic curvature. -->
+<!-- Speaker Notes: Training directly on raw coordinate tables mixes room acceleration with true bending. A uniform push moves two nearby balls together so their 100 km gap stays fixed. Only true curvature changes the gap between two neighboring straight paths. -->
 
 ---
 
 # 3. Topological Bookkeeping & Formal Invariant Verification
 
-- **Problem:** Searching by trial and error for a smooth global flow with zero calm spots wastes work when the shape forbids it.
-- **What Changes:** Count the signed spin number around each isolated zero and compare their total against the closed surface invariant.
-- **Why It Works:** Every smooth local change leaves the total signed spin sum fixed, proving impossibility directly without testing formulas.
-- **Hard Limit (`boundary_constraint`):** A closed sphere locks the signed spin total to 2, so no local edit can erase the last calm spot.
-- **Disproof Test:** Construct a smooth tangent arrow field on a closed sphere with zero calm spots; doing so refutes the Poincare-Hopf law.
+- **Problem:** Searching by trial and error for a smooth wind pattern on a globe with 0 calm spots wastes work when shape forbids it.
+- **What Changes:** Count full arrow turns around each calm spot (+1 for a swirl, -1 for a saddle) and check their sum against the surface total.
+- **Why It Works:** Every smooth local edit preserves the total sum, so a sphere stays locked at `1 + 1 = 2` (or `1 + 1 + 1 - 1 = 2`).
+- **Hard Limit (`boundary_constraint`):** A closed sphere locks the signed total to 2, while a donut ring locks it to 0, so no local edit can erase the last sphere calm spot.
+- **Disproof Test:** Draw a smooth arrow field on a closed sphere with 0 calm spots; doing so refutes the Poincare-Hopf rule.
 - **Source Pin:** `topology-geometry-course-concepts-research` · `analysis/deep/poincare-hopf.json` · SHA-256 `e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a`
 
-*Visual Cue: 2.5D Isometric Cutaway — Closed Sphere Flow → Locked Calm Points Summing to Two.*
+*Visual Cue: 2.5D Isometric Cutaway — Closed Sphere Flow → Locked Calm Points Summing to +2.*
 
-<!-- Speaker Notes: Global shape sets hard arithmetic rules that local edits cannot break. On a sphere, the signed counts of calm spots must sum to two, whereas on a donut surface they sum to zero. This bookkeeping gives instant impossibility proofs, though it never tells you the exact coordinates of a defect. -->
+<!-- Speaker Notes: Global shape sets hard integer rules that local edits cannot break. On a sphere, signed calm-spot counts always sum to 2, whereas on a donut ring they sum to 0. This gives instant impossibility proofs, though it never gives the exact coordinates of a calm spot. -->
 
 ---
 
 # What This Keynote Does Not Show
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.
-- **No Unfiltered Industrial Telemetry Benchmarks:** Sparse recovery works cleanly on simulated data; noisy factory sensors still require custom filtering and domain libraries.
-- **No Exact Defect Localization:** Topological invariants prove total defect counts on smooth surfaces, not where messy real-world defects appear.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.
+- **No Unfiltered Factory Sensor Benchmarks:** Sparse recovery works cleanly on simulated data; noisy factory sensors still need custom filtering and domain menus.
+- **No Exact Calm-Spot Coordinates:** Shape totals prove how many defects must exist on smooth surfaces, not where messy real-world defects sit.
 - **Pinned Anchor Repositories:**
   - `eigensteve-concepts-research` (`analysis/deep/sindy.json`)
   - `gravity-light-course-concepts-research` (`analysis/deep/curvature-geodesic-deviation.json`)
   - `topology-geometry-course-concepts-research` (`analysis/deep/poincare-hopf.json`)
 
-<!-- Speaker Notes: Always close by naming what the evidence does not cover. These three methods give sharp structural checks under clear mathematical assumptions, while real noisy sensors and unreviewed drafts remain explicitly gated at claims_allowed: false. Thank you. -->
+<!-- Speaker Notes: Always close by naming what the evidence does not cover. These three methods give sharp structural checks under clear mathematical rules, while noisy sensors and unreviewed drafts remain explicitly gated at claims_allowed: false. Thank you. -->

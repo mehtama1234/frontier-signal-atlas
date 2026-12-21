@@ -14,19 +14,19 @@ review_status: draft_awaiting_meaning_review
 - **No analogies. No unexplained acronyms. No invented benchmarks.**
 - **Review Gate:** `claims_allowed: false` | `execution_authorized: false`
 
-<!-- Speaker Notes: Welcome to the hardware systems track. Most people assume AI is slow because multiplying billions of numbers is hard for a computer. In reality, multiplying is the easy part. Today we will trace what physically happens inside real silicon, starting from zero background. -->
+<!-- Speaker Notes: Welcome to the hardware systems track. Most people assume AI is slow because multiplying billions of numbers is hard. In reality, multiplying is the fast part. Today we trace what physically happens inside real silicon using basic arithmetic. -->
 
 ---
 
 # What Physically Happens When AI Writes One Word
 
-- An AI text program stores billions of fixed numbers (weights).
-- Inside an AI chip, those numbers sit in a large storage area.
-- A fast calculator sits next to it, connected by wires.
-- Writing **one** word requires moving all those billions of numbers across the wires, multiplying them once, and picking one word.
-- Writing the next word repeats the entire wire transfer from scratch.
+- An AI text program stores billions of fixed numbers.
+- A 70-billion-number program at 2 bytes per number holds **140 GB** in a large memory bank.
+- A fast calculator sits next to that memory bank, connected by wires.
+- Writing **1** word moves all **140 GB** across the wires, multiplies each number once, and picks one word.
+- Writing the next word repeats the entire **140 GB** wire trip from scratch.
 
-<!-- Speaker Notes: Keep this physical picture in your head for the entire talk. Storage area. Wires. Fast calculator. Every single word forces a full trip across the wires. -->
+<!-- Speaker Notes: Keep this physical layout in mind for the entire talk. Memory bank, wires, fast calculator. Every single generated word forces a full 140 GB trip across the wires. -->
 
 ---
 
@@ -41,19 +41,19 @@ review_status: draft_awaiting_meaning_review
 | `jetson_thor_128gb` | 250.0 | 0.273 | 915.75 | **0.11%** |
 | `cortex_m7_256kb` | 0.0005 | 0.002 | 0.25 | **100.0%** |
 
-- On `h100_sxm_80gb`, the calculator sits empty **99.66%** of the time for one user.
-- **What flips it:** Serving many users together reuses each wire trip across many answers.
+- On `h100_sxm_80gb`, wires deliver `3.35` trillion bytes per second while math needs `295` operations per byte to stay full.
+- For 1 user, the calculator sits empty **99.66%** of the time; serving **64** users together reuses each wire trip `64x`.
 
-<!-- Speaker Notes: Look at the last column. These are deterministic catalog calculations from RooflineOS, not fabricated benchmarks. On H100, single-word writing uses 0.34 percent of peak math speed. On tiny Cortex-M7, math is tiny and the 256 KB working memory cap is the real wall. -->
+<!-- Speaker Notes: These are deterministic catalog calculations from RooflineOS, not fabricated benchmarks. On H100, single-word writing uses 0.34 percent of peak math speed. On tiny Cortex-M7, math is tiny and the 256 KB working memory cap is the real wall. -->
 
 ---
 
 # Fix 1: Serving Live Users (`ElasticServe`)
 
-- **Problem:** Reserving one huge memory slab per chat wastes space; long prompts freeze other users.
-- **Physical Fix 1:** Split saved chat notes into small fixed 16-word blocks so free space is shared.
+- **Problem:** Reserving `2,048` word slots for a `50`-word chat wastes `1,998` slots (**97%**); long prompts stall other users.
+- **Physical Fix 1:** Split saved chat notes into small `16`-word blocks; a `50`-word chat uses `4` blocks (`64` slots), cutting waste to `14` slots.
 - **Physical Fix 2:** Put long prompt reading and one-word writing on separate chip pools.
-- **Physical Fix 3:** Guess extra words ahead only when few users are active; turn guessing off at `24` users on H100 (`28` on B200) before the calculator fills up.
+- **Physical Fix 3:** Guess extra words ahead only during low traffic; turn guessing off at `24` users on H100 (`28` on B200) before queues build.
 - **Hard Limit:** `waiting_or_movement` and `feedback_or_delay`.
 
 <!-- Speaker Notes: Notice the cutoff rule. Guessing extra words speeds up low traffic because the calculator is idle. Once 24 users fill the H100 calculator, extra guesses only create a line and slow everyone down. -->
@@ -62,22 +62,22 @@ review_status: draft_awaiting_meaning_review
 
 # Fix 2: Shrinking Stored Numbers (`BitSmith`)
 
-- **Problem:** Moving 16 binary digits per weight fills the wires.
-- **Why It Is Hard:** 1% of channels carry numbers 50x larger than normal; one shared 4-bit scale crushes the other 99% to zero.
-- **Physical Fix 1:** Shift scale from huge inputs onto weights before rounding (`SmoothQuant` / `AWQ`).
-- **Physical Fix 2:** Move the worst spikes into a tiny separate 16-bit side list (`SVDQuant`) or scale every 16 numbers separately (`NVFP4`).
+- **Problem:** Normally each stored number uses 16 binary digits (`65,536` values); shrinking to 4 binary digits (`16` values, `0` to `15`) cuts wire data by **4x**.
+- **Why It Is Hard:** Suppose 99 numbers sit in `0.01..0.50` and 1 spike hits `50.0`. Stretching `16` values across `0..50` makes steps `3.1` wide, rounding all 99 to `0`.
+- **Physical Fix 1:** Use `(x / 10) * (w * 10) = x * w` to shrink `50.0` down to `5.0` before rounding (`SmoothQuant` / `AWQ`).
+- **Physical Fix 2:** Move the worst spikes into a tiny 16-bit side list (`SVDQuant`) or scale every `16` numbers separately (`NVFP4`).
 - **Hard Limit:** `information` and `waiting_or_movement`.
 
-<!-- Speaker Notes: Cutting 16 bits to 4 bits cuts wire traffic by four. The entire game is protecting the tiny fraction of giant numbers so they do not ruin the rounding grid for normal weights. -->
+<!-- Speaker Notes: Cutting 16 binary digits to 4 cuts wire traffic by four. The entire game is protecting the rare giant numbers so they do not ruin the 16-step rounding grid for normal stored numbers. -->
 
 ---
 
 # Fix 3: Tiny Edge & Sensor Chips (`TinyForge`)
 
-- **Problem:** A sensor chip (`cortex_m7_256kb`) has **1 MB** storage but only **256 KB** working memory.
-- **Why It Is Hard:** Early image layers build huge temporary pixel tables that crash the chip at byte 256,001.
-- **Physical Fix 1:** Process the first image layers in small `4x4` pixel squares instead of the whole image at once.
-- **Physical Fix 2:** Compile fixed machine code that overwrites temporary buffers in place.
+- **Problem:** A sensor chip (`cortex_m7_256kb`) has **1 MB** storage, only **256 KB** working memory, and no backup disk.
+- **Why It Is Hard:** One early `128 x 128` image layer with `16` channels needs `128 * 128 * 16 = 262,144` bytes and crashes at byte `256,001`.
+- **Physical Fix 1:** Process early image layers in `4 x 4` pixel squares (`4 * 4 * 16 = 256` bytes at a time) instead of the whole image.
+- **Physical Fix 2:** Compile fixed machine code that reuses the same small scratch memory in place.
 - **Hard Limit:** `boundary_constraint`.
 
 <!-- Speaker Notes: On a bare-metal microcontroller there is no swap disk. One byte over 256 KB is an instant crash. Slicing early image layers into 4x4 squares cuts peak working memory enough to fit. -->
@@ -86,36 +86,36 @@ review_status: draft_awaiting_meaning_review
 
 # Fix 4: Multi-Chip Training Clusters (`ClusterCoPilot`)
 
-- **Problem:** Training stores weights, gradients, and optimizer tables (~16 GB per billion numbers), overflowing one chip.
-- **Why It Is Hard:** Wires inside one server (`900 GB/s` on H100, `1800 GB/s` on B200) are **18x–36x faster** than cables between servers (`50 GB/s`).
-- **Physical Fix 1:** Keep frequent layer-by-layer sums strictly inside one server's fast wires.
-- **Physical Fix 2:** Send only slower stage handoffs and split optimizer storage across inter-server cables.
+- **Problem:** Training stores each fixed number, its step correction, and update history (~`16` bytes per number, or `16 GB` per billion numbers), overflowing one chip.
+- **Why It Is Hard:** Wires inside one server (`900 GB/s` on H100, `1800 GB/s` on B200) run **18x–36x faster** than cables between servers (`50 GB/s`).
+- **Physical Fix 1:** Keep frequent layer-by-layer sums strictly inside one server's fast `900 GB/s` wires.
+- **Physical Fix 2:** Send only slower stage handoffs and split update tables across `50 GB/s` inter-server cables.
 - **Hard Limit:** `waiting_or_movement` and `boundary_constraint`.
 
-<!-- Speaker Notes: Placement follows wire speed. If you put frequent per-layer synchronization over 50 GB per second cross-server cables, every GPU in the cluster sits idle waiting for network packets. -->
+<!-- Speaker Notes: Placement follows wire speed. If you put frequent per-layer sums over 50 GB per second cross-server cables, every chip in the cluster sits idle waiting for network packets. -->
 
 ---
 
 # Fix 5: Fast Image & Video Generation (`FastGen`)
 
-- **Problem:** High-resolution images and video create tens of thousands of pieces; comparing every piece to every other piece grows as `N^2`.
-- **Why It Is Hard:** Simply shrinking resolution or dropping frames blurs edges and causes flicker.
-- **Physical Fix 1:** Compress each frame `32x` instead of `8x` before running the generator, cutting pairs by **256x**.
-- **Physical Fix 2:** Replace all-to-all comparisons with linear-time or distance-decaying sparse comparisons.
+- **Problem:** Comparing every piece of an image to every other piece grows as `N * N`; `4,096` pieces require `16,777,216` pair checks.
+- **Why It Is Hard:** Simply shrinking resolution or dropping frames blurs sharp edges and creates video flicker.
+- **Physical Fix 1:** Compress each frame `32x` instead of `8x` before running the generator, cutting `4,096` pieces down to `256` and pairs to `65,536` (**256x** fewer).
+- **Physical Fix 2:** Replace all-pairs checks with linear-time or distance-decaying sparse checks.
 - **Hard Limit:** `waiting_or_movement`.
 
-<!-- Speaker Notes: Cutting token count by 16x cuts quadratic pair comparisons by 256x. That is what lets high-resolution generation fit inside a 32 GB consumer GPU like the RTX 5090. -->
+<!-- Speaker Notes: Cutting piece count by 16x cuts quadratic pair checks by 256x because 16 times 16 equals 256. That is what lets high-resolution generation fit inside a 32 GB consumer GPU like the RTX 5090. -->
 
 ---
 
 # Safety Before Actuation: Fail-Closed Preflight & Rollback
 
 - **Fail-Closed Preflight:** Checks 7 governance gates before authorizing production execution; any missing gate returns `BLOCKED_FOR_PRODUCTION_ACCEPTANCE`.
-- **Governed Canary Rollout:** Snapshots live serving state, applies candidate thresholds, and probes real latency.
-- **Automatic Rollback:** If latency breaches the cap, RooflineOS immediately restores the prior policy and logs a SHA-256 receipt.
+- **Governed Canary Rollout:** Snapshots live serving state, applies candidate thresholds, and probes real wait time.
+- **Automatic Rollback:** If wait time breaches the cap, RooflineOS immediately restores the prior policy and logs a SHA-256 receipt.
 - **Cross-Plane Loop:** Atlas sends `?handoff_b64=` plans to RooflineOS; RooflineOS sends `?drift_b64=` breach proposals back to Atlas `/blind`.
 
-<!-- Speaker Notes: Planning math is never allowed to silently modify production traffic. Every policy change snapshots first, probes latency, rolls back automatically on breach, and routes drift to a human reviewer. -->
+<!-- Speaker Notes: Planning math is never allowed to silently modify production traffic. Every policy change snapshots first, probes wait time, rolls back automatically on breach, and routes drift to a human reviewer. -->
 
 ---
 

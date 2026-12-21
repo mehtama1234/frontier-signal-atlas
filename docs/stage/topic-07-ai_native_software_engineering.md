@@ -14,106 +14,106 @@ review_status: draft_awaiting_meaning_review
 - **Anchor Repository:** `stanford-cs146s-modern-software-dev-concepts-research`
 - **Review Gate:** `claims_allowed: false` (human verification required before final approval)
 
-<!-- Speaker Notes: Welcome to Topic 7 on AI-native software engineering. Writing code is now cheap and fast, which exposes five real bottlenecks: bloated tool menus, conflicting documents, noisy reviewers, leaky public benchmarks, and the shift toward machine-checked proofs. Every claim stays gated at claims_allowed: false until human review. -->
+<!-- Speaker Notes: Welcome to Topic 7 on AI-native software engineering. Writing code is now cheap and fast, which exposes five real bottlenecks: bloated tool menus, conflicting documents, noisy reviewers, leaky public tests, and the shift toward machine-checked proofs. Every claim stays gated at claims_allowed: false until human review. -->
 
 ---
 
 # Start From Zero: What Happens When Code Gets Cheap
 
-- A coding agent reads repository files, calls developer tools, and proposes code changes.
-- Every tool description and document you load upfront uses limited prompt space on every turn.
-- Generating twice as many pull requests does not ship software twice as fast if humans must still verify every line.
-- Five concrete questions govern reliable coding agents:
-  1. How do you load only the tools needed right now?
-  2. Which file wins when two project docs disagree?
-  3. Why do noisy AI scanners slow human reviewers down?
-  4. Why do public coding leaderboards mislead engineering teams?
-  5. How can formal verifiers check critical code with zero false alarms?
+- An AI coding assistant reads project files, runs commands, and edits software.
+- Every tool manual loaded upfront fills limited working prompt space on every single turn.
+- Writing 20 code changes instead of 10 does not double shipping speed if humans must check every line.
+- Five concrete questions govern reliable coding assistants:
+  1. How do you cut prompt bloat from 22,800 word units down to 3,780 per turn?
+  2. Which file wins when 1 stale guide disagrees with 2 newer decisions?
+  3. Why do 85% false-alarm AI security scanners slow human reviewers down?
+  4. Why did a 77.9% public leaderboard winner drop to 22.4% on private code?
+  5. How do proof checkers verify 100% of valid inputs with 0% false alarms?
 
-<!-- Speaker Notes: Start from zero. A coding agent is a loop of reading context, calling tools, writing edits, and running checks. When generation speeds up, every flaw in context loading, documentation, and verification becomes the main bottleneck. -->
+<!-- Speaker Notes: Start from zero. A coding assistant loops through reading files, calling tools, writing edits, and running checks. When code writing speeds up, every flaw in prompt loading, documentation, and verification becomes the main wall. -->
 
 ---
 
 # 1. Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills
 
-- **Problem:** Loading dozens of raw tool schemas upfront bloats every prompt, slows replies, and causes wrong tool picks.
-- **What Changes:** Pair compact typed MCP tools with progressive-disclosure skills (`SKILL.md`) that load full steps only when triggered.
-- **Why It Works:** Keeping unused schemas out of default context cuts recurring token overhead from 22,800 to 3,780 tokens per turn in lab tests.
-- **Hard Limit (`waiting_or_movement`):** Every always-loaded schema pays a prompt latency and attention tax on every single turn.
-- **Disproof Test:** Load 100+ raw schemas on every turn; if token latency, cost, and wrong-tool errors stay flat, lazy loading adds no value.
+- **Problem:** Loading 120 tool manuals upfront burns 22,800 word units on every single turn (`120 * 190 = 22,800`), slowing replies.
+- **What Changes:** Keep short 1-line triggers in default context and load full skill checklists (`SKILL.md`) only when a task matches.
+- **Why It Works:** Lazy loading cuts overhead from 22,800 to 3,780 word units per turn (6x less), saving 380,400 units over 20 turns.
+- **Hard Limit (`waiting_or_movement`):** Every always-loaded manual pays a repeated reading and wait tax on every turn inside a fixed prompt budget.
+- **Disproof Test:** Load 100+ raw tool manuals every turn; if wait time, cost, and wrong-tool picks stay flat, lazy loading adds no value.
 - **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json` · SHA-256 `0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5`
 
-*Visual Cue: 2.5D Isometric Cutaway — 120 Loaded Schemas Crowding Context vs. Compact Triggered Skill Loader.*
+*Visual Cue: 2.5D Isometric Cutaway — 120 Loaded Manuals (22,800 Units) vs. Compact Triggered Loader (3,780 Units).*
 
-<!-- Speaker Notes: Early harnesses dumped every vendor API into the prompt upfront. Our deterministic CS146S lab shows 120 always-on schemas burn 22,800 tokens per turn versus 3,780 with progressive disclosure. Separate clean typed tools from on-demand procedural checklists. -->
+<!-- Speaker Notes: Early wrappers dumped every tool manual into the prompt upfront. The pinned CS146S lab shows 120 always-on manuals burn 22,800 word units per turn versus 3,780 with on-demand loading. Separate compact tool interfaces from triggered checklists. -->
 
 ---
 
 # 2. Context Engineering, Spec-Driven Dev & Authority Maps
 
-- **Problem:** When a root guide file contradicts a newer architecture decision, a coding agent often obeys the stale rule.
-- **What Changes:** Add an explicit Authority Map ranking runtime contracts, tests, and dated accepted ADRs above prose guides, plus short one-page specs.
-- **Why It Works:** Explicit precedence tells the agent which rule wins during conflicts, while short specs lock non-goals before multi-file edits begin.
-- **Hard Limit (`information`):** Without a clear ranking rule, contradictory text leaves the agent guessing which instruction reflects true system behavior.
-- **Disproof Test:** If agents ignore stale `AGENTS.md` files and follow newer ADRs without an Authority Map, explicit precedence rules are unnecessary.
+- **Problem:** When 1 stale root guide (`AGENTS.md`) contradicts 2 newer architecture decisions, a coding assistant often obeys the stale rule.
+- **What Changes:** Add a 3-tier Authority Map ranking passing tests (1) and dated accepted decisions (2) above prose guides (3), plus 1-page specs.
+- **Why It Works:** Explicit rank resolves 50/50 document clashes automatically, while 1-page specs lock non-goals before multi-file edits start.
+- **Hard Limit (`information`):** Without a clear ranking rule, contradictory text leaves the assistant guessing which rule matches real system behavior.
+- **Disproof Test:** If assistants ignore stale `AGENTS.md` files and follow newer decisions without an Authority Map, ranking rules are unnecessary.
 - **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json` · SHA-256 `59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820`
 
-*Visual Cue: 2.5D Isometric Cutaway — Conflicting Stale Guide vs. Ranked Authority Stack (Tests → ADRs → Docs).*
+*Visual Cue: 2.5D Isometric Cutaway — Conflicting Stale Guide vs. 3-Tier Authority Stack (Tests → Decisions → Docs).*
 
-<!-- Speaker Notes: Adding a root instruction file does not guarantee clean context. In the CS146S Switchyard codebase, a stale root file contradicted two accepted ADRs on delivery guarantees and ID assignment. An Authority Map prevents stale prose from poisoning generated code. -->
+<!-- Speaker Notes: Adding a root instruction file does not guarantee clean guidance. In the CS146S Switchyard codebase, a stale root file contradicted two accepted decisions on delivery rules and ID assignment. An Authority Map stops stale prose from breaking new code. -->
 
 ---
 
 # 3. Agentic Code Review, Security Noise & The Understanding Bottleneck
 
-- **Problem:** AI writes neat code quickly, yet doubling pull requests while adding noisy AI scanners clogs review queues and misses bugs.
-- **What Changes:** Put low-noise deterministic checks (SAST, SCA, locked tests) in the blocking path and use comprehension checks (`explain-diff`) before merge.
-- **Why It Works:** Removing ~85% false-alarm noise stops alert fatigue, smaller diffs unclog reviewers, and walkthrough checks expose uncomprehended side effects.
-- **Hard Limit (`incentive_or_proxy_gap`):** Clean syntax and noisy AI scanners look safe on dashboards while letting production defects slip through rubber-stamped reviews.
-- **Disproof Test:** If uncalibrated LLM scanners hit under 5% false positives and doubled PR volume causes no review delay, review is not the wall.
+- **Problem:** Doubling weekly code changes from 10 to 20 while running a scanner with 85 false alarms per 100 alerts clogs human review.
+- **What Changes:** Put low-noise rule checks and locked tests in the blocking gate, and require a short behavioral walkthrough (`explain-diff`) before merge.
+- **Why It Works:** Cutting 85% false-alarm noise stops alert fatigue, smaller diffs shorten queues, and walkthroughs catch uncomprehended side effects.
+- **Hard Limit (`incentive_or_proxy_gap`):** Neat syntax and noisy scanners look safe on dashboards while real defects slip past tired reviewers.
+- **Disproof Test:** If uncalibrated AI scanners drop below 5% false alarms and doubled change volume adds zero review delay, noise is not the wall.
 - **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/ai-security-scanning-false-positive-trap.json` · SHA-256 `47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440`
 
-*Visual Cue: 2.5D Isometric Cutaway — Flooded Review Queue With 85% False Alarms vs. Locked Deterministic Gate.*
+*Visual Cue: 2.5D Isometric Cutaway — Flooded Review Queue (85/100 False Alarms) vs. Locked Deterministic Gate.*
 
-<!-- Speaker Notes: Many teams buy coding agents expecting instant shipping speed, then drown their senior engineers. Putting an 85% false-positive AI scanner in the blocking path trains reviewers to click approve blindly. Keep deterministic checks blocking and require real human comprehension. -->
+<!-- Speaker Notes: Many teams buy coding assistants expecting instant shipping speed, then flood senior engineers. Putting an 85% false-alarm scanner in the blocking path trains reviewers to click approve blindly. Keep exact rule checks blocking and verify real human understanding. -->
 
 ---
 
 # 4. Coding Evals, Benchmark Contamination & Private Repo Regression Suites
 
-- **Problem:** A coding agent can top a famous public leaderboard and still fail most real pull requests inside a private company repo.
-- **What Changes:** Move from static public benchmarks to live refreshed tasks, history-sanitized offline containers, and private internal PR regression suites.
-- **Why It Works:** Stripping leaked git history and auditing test scripts stops memorized fixes and loose graders from hiding poor real-world merge rates.
-- **Hard Limit (`incentive_or_proxy_gap`):** Static public scores reward memorization; in Lab 6, a leaky specialist scored 77.9% publicly yet merged only 22.4% privately.
-- **Disproof Test:** If static public leaderboard ranks reliably predict private repo merge rates without history cleaning, private regression suites are redundant.
+- **Problem:** In CS146S Lab 6, a leaky specialist scored 77.9% on a public test yet merged only 22.4% of private company changes.
+- **What Changes:** Replace static public tests with freshly pulled issues, history-cleaned offline containers, and private internal change suites.
+- **Why It Works:** Stripping leaked git history and auditing test scripts stops memorized fixes from beating stronger generalists (38.2% private merge).
+- **Hard Limit (`incentive_or_proxy_gap`):** Static public scores reward recall of leaked history, creating a 55.5-point gap between public score and private merges.
+- **Disproof Test:** If static public ranks reliably predict private merge rates without history cleaning, private regression suites are redundant.
 - **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/coding-evals-contamination-private-benchmarks.json` · SHA-256 `77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4`
 
-*Visual Cue: 2.5D Isometric Cutaway — Public Scoreboard Rising While Private Merge Gate Rejects Patches.*
+*Visual Cue: 2.5D Isometric Cutaway — Public Score (77.9%) vs. Private Merge Gate (22.4%).*
 
-<!-- Speaker Notes: Public coding leaderboards broke as a buying guide once models absorbed public git histories. In our Lab 6 simulation, a contaminated specialist beat a generalist 77.9% to 64.2% publicly, then lost 22.4% to 38.2% on private maintainer merges. Measure on your own private PR history. -->
+<!-- Speaker Notes: Public coding scoreboards broke once models absorbed public git histories. In Lab 6, a contaminated specialist beat a generalist 77.9% to 64.2% publicly, then lost 22.4% to 38.2% on private merges. Measure on your own private change history. -->
 
 ---
 
 # 5. Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding)
 
-- **Problem:** Unit tests only check sampled inputs, and AI code reviewers produce 82% to 86% false alarms on critical logic.
-- **What Changes:** Pair LLM code generators with machine-checked verifiers (Dafny, Verus/Rust, Lean 4) inside automated retry loops.
-- **Why It Works:** A formal verifier rejects every invalid proof with zero false positives, turning cheap retries into guarantees across all valid inputs.
-- **Hard Limit (`boundary_constraint`):** The machine checker never fatigues, though humans must still write and audit specifications that match real intent.
-- **Disproof Test:** If generated proofs pass Dafny, Verus, or Lean while breaking the stated rule, or spec authoring always exceeds outage risk, vericoding fails.
+- **Problem:** Unit tests check only sampled cases (say 50 inputs out of billions), and AI reviewers produce 82% to 86% false alarms.
+- **What Changes:** Pair AI code writers with mathematical proof checkers (Dafny, Verus for Rust, Lean 4) inside automated retry loops.
+- **Why It Works:** A formal checker rejects every invalid proof with 0% false alarms, turning 10 cheap retries into guarantees over 100% of valid inputs.
+- **Hard Limit (`boundary_constraint`):** The machine checker never tires, though humans must still write specifications that match real business intent.
+- **Disproof Test:** If invalid code passes Dafny, Verus, or Lean while breaking its stated rule, or writing specs always beats outage cost, vericoding fails.
 - **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json` · SHA-256 `7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6`
 
-*Visual Cue: 2.5D Isometric Cutaway — LLM Code Generator → Formal Proof Gate (Zero False Alarms) → Verified Module.*
+*Visual Cue: 2.5D Isometric Cutaway — AI Code Writer → Formal Proof Gate (0% False Alarms) → Verified Module.*
 
-<!-- Speaker Notes: Vericoding flips the economics of formal methods. Instead of humans writing tedious proofs by hand, agents iterate against an unforgiving mathematical checker until the proof compiles. The human job shifts from hunting syntax bugs to writing clear, non-trivial specifications. -->
+<!-- Speaker Notes: Vericoding flips the cost of formal proofs. Instead of humans writing long proofs by hand, assistants retry against an exact mathematical checker until the proof compiles. The human job shifts from hunting syntax bugs to writing clear specifications. -->
 
 ---
 
 # What This Keynote Does Not Show
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All five subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
-- **No Universal Enterprise Telemetry:** Token counts (22,800 vs. 3,780) and benchmark splits (77.9% vs. 22.4%) come from pinned CS146S deterministic labs, not a live company rollout.
-- **No Automated Spec Truthfulness:** Formal verifiers prove code matches a written spec, not that the human wrote the right spec.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All 5 subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
+- **No Live Company Rollout Telemetry:** Word-unit counts (22,800 vs. 3,780) and test splits (77.9% vs. 22.4%) come from pinned CS146S deterministic labs.
+- **No Automated Spec Truthfulness:** Proof checkers confirm code matches a written rule, not that the human wrote the right rule.
 - **Pinned Anchor Repository:**
   - `stanford-cs146s-modern-software-dev-concepts-research` (5 pinned Why-Ladder briefs)
 

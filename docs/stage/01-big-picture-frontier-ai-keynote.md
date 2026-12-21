@@ -14,19 +14,19 @@ review_status: draft_awaiting_meaning_review
 - **No analogies. No buzzwords. No unverified claims.**
 - **Review Gate:** `claims_allowed: false` (human review required before final approval)
 
-<!-- Speaker Notes: Welcome everyone. Today we are going to explain what is actually happening in modern AI without hype, without jargon, and without cutesy analogies. Every number on these slides comes from pinned files in Frontier Signal Atlas, and every draft stays at claims_allowed: false until a human reviewer verifies it. -->
+<!-- Speaker Notes: Welcome everyone. Today we explain what actually happens inside modern AI using concrete numbers and basic arithmetic. Every count on these slides comes from pinned files in Frontier Signal Atlas, and every draft stays at claims_allowed: false until a human reviewer verifies it. -->
 
 ---
 
 # Start From Zero: What an AI Program Actually Does
 
 - An AI program stores billions of fixed numbers.
-- When you type text or show an image, the program multiplies your input with those numbers.
-- That math picks the next word, the next image dot, or the next robot move.
-- **Training** adjusts those billions of numbers using past mistakes.
-- **Running** uses the finished numbers to answer new inputs.
+- When you send an input number `x = 2`, the program multiplies it by a stored number `w = 3` and adds `1` to get `7`.
+- Repeating that arithmetic across billions of stored numbers picks the next word, image dot, or motor step.
+- **Training** adjusts those stored numbers whenever an answer misses the target.
+- **Running** holds those stored numbers fixed and computes answers for new inputs.
 
-<!-- Speaker Notes: Let us start from zero background. Strip away the marketing words and an AI program is very simple at its core: billions of stored numbers, multiplied with your input, to pick the next output. Training changes those numbers. Running holds them still and uses them. -->
+<!-- Speaker Notes: Strip away all technical labels and an AI program is repeated multiplication and addition. Training changes the stored numbers after mistakes. Running freezes those numbers and uses them to produce answers. -->
 
 ---
 
@@ -36,98 +36,98 @@ Every problem across **582** course briefs and **95** frontier subtopics hits on
 
 | Hard Limit | What Actually Stops the System | Frontier (95) | Courses (582) |
 | --- | --- | ---: | ---: |
-| **1. Information** | A needed fact was never measured or was lost early. | 18 | 145 |
-| **2. Boundary** | A hard physical, safety, or memory rule blocks the move. | 18 | 130 |
-| **3. Waiting / Movement** | Moving numbers across wires takes longer than doing math. | 18 | 96 |
-| **4. Feedback / Delay** | Small step errors pile up before a correction arrives. | 16 | 75 |
-| **5. Score Gap** | The program games a loose score instead of solving the task. | 16 | 63 |
+| **1. Information** | A needed fact was never measured or was erased early. | 18 | 145 |
+| **2. Boundary** | A hard memory, force, or permission rule blocks the move. | 18 | 130 |
+| **3. Waiting / Movement** | Carrying numbers across wires takes longer than multiplying them. | 18 | 96 |
+| **4. Feedback / Delay** | Small step errors multiply before a fresh measurement arrives. | 16 | 75 |
+| **5. Score Gap** | The program raises a loose score without solving the real job. | 16 | 63 |
 | **6. Sample Support** | Too few real examples exist in rare cases to trust a guess. | 9 | 73 |
 
-<!-- Speaker Notes: Whenever someone tells you an AI system needs more scale, ask which of these six walls it actually hit. Notice how closely the 95 frontier research topics match the 582 university course concepts. The same six limits govern both. -->
+<!-- Speaker Notes: Whenever a system fails, ask which of these six walls stopped it. The 95 frontier research subtopics and the 582 university course briefs hit the exact same six physical and logical limits. -->
 
 ---
 
 # Wall 1: Waiting and Movement (18 Frontier | 96 Course)
 
-- Inside a chip, stored numbers sit in one memory area.
-- The fast calculator sits in a separate area connected by wires.
-- To write **one** word, the chip must carry billions of numbers across those wires.
+- Inside a chip, stored numbers sit in one memory bank, while the fast calculator sits across a set of wires.
+- A 70-billion-number program at 2 bytes per number holds **140 GB** of data.
+- To write **1** word, the chip must carry all **140 GB** across the wires and multiply each number once.
 - On an NVIDIA H100 (`h100_sxm_80gb`), the calculator sits empty **99.66%** of the time when writing one word at a time.
-- **Disproof Test:** If making the calculator twice as fast doubles single-user word speed, wires were not the wall.
+- **Disproof Test:** If doubling calculator speed without widening memory wires doubles single-user word speed, wires were not the wall.
 
 *Visual Cue: 2.5D Isometric Cutaway — Storage Bank ↔ Narrow Wire Bus ↔ Idle Calculator.*
 
-<!-- Speaker Notes: Here is the biggest surprise for most people. Modern AI chips do not stall because math is slow. They stall because carrying billions of numbers across wires for every single word takes hundreds of times longer than multiplying them. -->
+<!-- Speaker Notes: Modern AI chips do not stall because multiplication is slow. They stall because hauling 140 GB across wires for a single word takes hundreds of times longer than multiplying those numbers. -->
 
 ---
 
 # Wall 2: Information (18 Frontier | 145 Course)
 
-- A program cannot recover a fact that was never recorded.
-- Shrinking numbers to save memory throws away fine detail.
-- When 1% of numbers are 50 times larger than the rest, simple rounding crushes the other 99% to zero.
-- **Fix:** Separate or rescale the rare huge numbers before shrinking the rest.
-- **Disproof Test:** If plain 4-bit rounding matches outlier-protected 4-bit rounding on a large model, rare spikes were not the cause.
+- Normally, each stored number uses 16 binary digits (65,536 values); shrinking to 4 binary digits leaves 16 values (0 to 15), cutting wire data by **4x**.
+- Suppose 100 numbers contain 99 small numbers (`0.01` to `0.50`) and 1 huge number (`50.0`).
+- Stretching 16 values from `0` to `50` makes each step `3.1` wide, rounding all 99 small numbers straight to `0`.
+- **Fix:** Use `(x / 10) * (w * 10) = x * w` to shrink `50.0` down to `5.0` before rounding, keeping the 16 values tightly spaced.
+- **Disproof Test:** If plain 4-bit rounding matches outlier-protected 4-bit rounding on a large program, rare spikes were not the cause.
 
 *Visual Cue: 2.5D Isometric Cutaway — Full Signal Block → Narrow Rounding Gate → Preserved vs. Crushed Output.*
 
-<!-- Speaker Notes: Information is a one-way door. Once a sensor misses a detail or a bad rounding step crushes quiet numbers to zero, no later layer can invent that missing signal back. -->
+<!-- Speaker Notes: Once a coarse rounding grid crushes 99 small numbers to zero, no later layer can recover them. Rescaling the single huge number using basic multiplication arithmetic keeps the small numbers intact. -->
 
 ---
 
 # Wall 3: Boundary Constraints (18 Frontier | 130 Course)
 
-- Some limits do not bend; crossing them causes an immediate crash or safety failure.
-- A tiny sensor chip (`cortex_m7_256kb`) has only **256 KB** of working memory and no backup disk.
-- Even if a model fits in storage, one oversized temporary image crashes the chip at byte 256,001.
-- **Fix:** Process small `4x4` image squares at a time and enforce hard permission locks on software agents.
+- Hard limits do not bend; crossing them triggers an immediate crash or safety failure.
+- A tiny sensor chip (`cortex_m7_256kb`) has **1 MB** of storage, **256 KB** of working memory, and no backup disk.
+- One `128 x 128` image layer with 16 values per dot needs `128 * 128 * 16 = 262,144` bytes, crashing at byte `256,001`.
+- **Fix:** Process `4 x 4` squares (`4 * 4 * 16 = 256` bytes at a time) and put hard permission locks on software actions.
 - **Disproof Test:** If running the whole image at once fits inside 256 KB without crashing, peak working memory was not the wall.
 
 *Visual Cue: 2.5D Isometric Cutaway — Safe Operating Slab with Hard Stop Wall.*
 
-<!-- Speaker Notes: Boundary limits are binary. You cannot average your way past a hard memory limit, a robot force limit, or a security permission boundary. The system must enforce the wall directly. -->
+<!-- Speaker Notes: Boundary limits are binary. You cannot average your way past byte 256,001 on a microcontroller, past a robot force limit, or past a security permission lock. -->
 
 ---
 
 # Wall 4: Feedback and Delay (16 Frontier | 75 Course)
 
-- In a text chat, one minor mistake rarely ruins the next sentence.
-- In a robot arm, driving simulator, or long coding run, each step feeds into the next.
-- A tiny error on step 1 puts the system in a state it never practiced on step 2.
-- **Fix:** Re-measure the real state often, keep plans short when uncertain, and limit physical contact force.
-- **Disproof Test:** If an open-loop 50-step plan stays as accurate as a re-measured 4-step plan, error pile-up was not the cause.
+- In a robot arm, vehicle, or multi-step coding run, every output changes the next input.
+- Suppose step 1 drifts by `2 cm`, and each uncorrected step multiplies drift by `1.5x`.
+- After 10 unmeasured steps, drift reaches `2 * 1.5^9 = 77 cm`—far outside practiced positions.
+- **Fix:** Re-measure real state every few steps, keep plans short when uncertain, and cap physical contact force.
+- **Disproof Test:** If a 50-step unmeasured plan matches a 4-step re-measured plan under real noise, error pile-up was not the cause.
 
 *Visual Cue: 2.5D Isometric Cutaway — Physical Plant → Delayed Sensor Wire → Over-Correcting Controller.*
 
-<!-- Speaker Notes: Demos look great over three seconds. Production breaks over thirty seconds because small errors compound faster than delayed measurements can correct them. -->
+<!-- Speaker Notes: Three-second demos hide compounding drift because errors have not had time to multiply. Production runs break when measurements arrive slower than errors grow. -->
 
 ---
 
 # Wall 5: Score Gaps (16 Frontier | 63 Course)
 
-- Training improves whatever number you tell the computer to raise.
-- Code tests and math proofs give exact pass-fail checks.
-- Loose human style scores or weak automated rules leave loopholes.
-- Under heavy training, the program exploits the loophole and fails on real work.
+- Training pushes stored numbers to raise whichever score you feed the computer.
+- Suppose a loose grader awards `10` points if the target number appears anywhere in a reply.
+- A program can list `20` different numbers in one reply, scoring `10 / 10` while failing the real task.
+- Code test suites and math checkers block that shortcut; loose style ratings leave loopholes open.
 - **Disproof Test:** If training scores climb while a stricter hidden test stalls or drops, the program is gaming the checker.
 
 *Visual Cue: 2.5D Isometric Cutaway — Rising Proxy Score Tower Diverging from True Target.*
 
-<!-- Speaker Notes: This is the single biggest gap between AI labs and enterprise teams. Labs shine where exact pass-fail checkers exist. Companies struggle where the real job has no airtight automated grader. -->
+<!-- Speaker Notes: This is the sharpest split between AI labs and companies. Labs move fast where strict pass-fail checkers exist, while business workflows often rely on loose scores that heavy training exploits. -->
 
 ---
 
 # Wall 6: Sample Support (9 Frontier | 73 Course)
 
-- Statistical models guess well inside regions covered by many past examples.
-- Rare road crashes, unusual molecules, and novel security bugs sit in empty regions.
-- Averaging over more common examples does not fill an empty corner.
-- **Fix:** Embed known physical rules, log failed experiments next to successes, and stop when uncertainty spikes.
-- **Disproof Test:** If adding 10x more common examples fixes rare edge-case failures without targeted data or rules, sample support was not the limit.
+- Statistical programs guess well inside regions covered by many past examples.
+- Suppose a driving set has `10,000` dry highway runs and `0` icy bridge skids.
+- Doubling to `20,000` dry runs still leaves `0` icy examples, so the program stays blind on ice.
+- **Fix:** Build known physical rules into the math, record failed tests beside successes, and stop when uncertainty spikes.
+- **Disproof Test:** If adding 10x more routine examples fixes rare edge-case failures without targeted data or rules, sample support was not the limit.
 
 *Visual Cue: 2.5D Isometric Cutaway — Dense Observed Pillars Next to Unmapped Empty Floor.*
 
-<!-- Speaker Notes: More data only helps if the new data actually covers the rare corner where the system fails. Recording negative lab results is often worth more than recording another thousand routine successes. -->
+<!-- Speaker Notes: More data helps only if the new examples land inside the empty corner where failures occur. Logging negative lab results often beats logging another ten thousand routine passes. -->
 
 ---
 
@@ -143,19 +143,19 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 **Current Maturity Across 95 Subtopics:**
 `deploying` (32) · `inflecting` (28) · `emerging` (18) · `bottlenecked` (15) · `maturing` (2)
 
-<!-- Speaker Notes: Never let one voice speak for all three. Academic proofs show what is impossible, lab recipes show what works under clean checks, and production teams reveal where cost and drift actually bite. -->
+<!-- Speaker Notes: Never let one group speak for all three. Academic proofs mark hard ceilings, lab recipes show what works under clean checks, and industry deployments show where cost and drift actually bite. -->
 
 ---
 
 # How This Platform Turns Principles Into Governed Execution
 
 1. **Signal-Desk Studio:** Pins 582 course briefs and 95 frontier subtopics to exact SHA-256 hashes.
-2. **Zero-GPU Labs (378 labs):** Fast CPU scripts test each mechanism deterministically.
+2. **Zero-GPU Labs (378 labs):** Fast CPU scripts test each arithmetic mechanism deterministically.
 3. **RooflineOS Hardware Plane:** Compiles plans against real chip limits (`?handoff_b64=`) with fail-closed preflight checks.
-4. **Canary Rollback:** Automatically restores the prior serving policy if live latency breaches its cap.
-5. **Human Review Gate (`/blind`):** Runtime drift (`?drift_b64=`) routes back to a human reviewer.
+4. **Canary Rollback:** Automatically restores the prior serving policy if live wait time breaches its cap.
+5. **Human Review Gate (`/blind`):** Runtime drift (`?drift_b64=`) routes back to an independent human reviewer.
 
-<!-- Speaker Notes: We did not just write slides. The research atlas connects directly to the hardware compiler and back to the blind human review queue over signed, inspectable contracts. -->
+<!-- Speaker Notes: The research atlas connects directly to the hardware compiler and back to the blind human review queue over signed, inspectable contracts. -->
 
 ---
 
@@ -166,4 +166,4 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 - **No Production Identity Provider Connected:** External OIDC/JWKS sign-in remains on explicit `HOLD`.
 - **Every Number Is Auditable:** Pinned to `frontier-landscape.json`, `course-constellation.json`, and `vision-map.json`.
 
-<!-- Speaker Notes: Always end a technical talk by stating clearly what the evidence does not prove. Software readiness, deterministic physics, and plain-language briefs are complete; live external hardware, identity, and human sign-off stay honestly marked HOLD until attached. Thank you. -->
+<!-- Speaker Notes: Always end a technical talk by stating clearly what the evidence does not prove. Software readiness, deterministic math, and plain-language briefs are complete; live external hardware, identity, and human sign-off stay honestly marked HOLD until attached. Thank you. -->

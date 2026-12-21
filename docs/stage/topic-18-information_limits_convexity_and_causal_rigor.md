@@ -14,93 +14,97 @@ review_status: draft_awaiting_meaning_review
 - **No analogies. No buzzwords. No unverified claims.**
 - **Review Gate:** `claims_allowed: false` (`review_status: draft_awaiting_meaning_review`)
 
-<!-- Speaker Notes: Welcome to Topic 18. Today we examine four mathematical foundations that govern every AI system: lossless compression limits, provable optimization bounds, causal graph traps, and noisy measurement correction. Every slide starts from zero background. -->
+<!-- Speaker Notes: Welcome to Topic 18. Today we examine four mathematical laws that govern every AI program: lossless compression floors, provable best-answer bounds, cause-and-effect traps, and noisy measurement correction. Every slide starts from zero background. -->
 
 ---
 
 # Start From Zero: Four Mathematical Laws That Never Bend
 
-- Before any neural network runs, basic math sets strict floors on compression, optimization, and inference.
-- No lossless code can shrink random data below its true entropy, and wrong probabilities always waste extra bits.
-- Without convex structure, an optimizer can stop in a poor local trap without knowing how far off it sits.
-- Adding the wrong control column to a data table can invent fake correlations out of thin air.
-- Even millions of rows flatten real trends toward zero whenever the input sensor itself carries random measurement noise.
+- Before any program runs, basic arithmetic sets strict floors on compression, optimization, and statistical conclusions.
+- No lossless code shrinks random data below its true unpredictability, and wrong probability guesses waste extra bits.
+- Without a single smooth bowl shape, a search can stop in a poor local valley with no proof of closeness.
+- Filtering on a shared outcome column can manufacture fake negative links out of unrelated numbers.
+- Even 1,000,000 rows cut a real slope in half whenever input sensor blur equals true signal spread.
 
-<!-- Speaker Notes: Engineering teams often try to fix math walls with bigger datasets or larger models. These four laws show where more rows alone cannot help, and what exact structural fix actually clears the wall. -->
+<!-- Speaker Notes: Engineering teams often try to bypass math walls with bigger datasets or larger models. These four laws show where more rows alone cannot help, and what exact structural fix actually clears the wall. -->
 
 ---
 
 # 1. Language Modeling Is Lossless Compression
 ## Shannon Coding Floors, KL Mismatch & Subword Token Compression
 
-- **Problem:** Uncompressed text wastes sequence length, and poor probability guesses waste extra bits on every predicted symbol.
-- **What Changes:** Unify subword tokenization and cross-entropy training as optimal variable-length coding targeting the source entropy floor.
-- **Why It Works:** Matching token lengths and predicted probabilities to real frequencies shortens sequences and trims mismatch bits.
-- **Hard Limit:** `information` (`deploying`) — no lossless code compresses below true source entropy, and probability mismatch always pays a penalty.
-- **Disproof Test:** Falsified if any lossless tokenizer or language model compresses uniform random bytes below raw length without collisions.
+- **Problem:** Fixed-width text codes waste sequence length, and poor probability guesses waste extra bits on every predicted symbol.
+- **What Changes:** Unify common word-piece splitting and prediction-loss training as shortest-length lossless coding targeting true stream unpredictability.
+- **Concrete Math:** If "A" appears 75% and "B" 25%, giving "A" 1 bit and "B" 2 bits averages 0.75 × 1 + 0.25 × 2 = 1.25 bits, versus 2 fixed bits.
+- **Why It Works:** Shorter codes for frequent pieces cut sequence length, and matching true frequencies removes wasted mismatch bits.
+- **Hard Limit:** `information` (`deploying`) — no lossless code shrinks below true unpredictability, and wrong guesses always pay a bit penalty.
+- **Disproof Test:** Falsified if any lossless text splitter or language model shrinks uniform random bytes below 8 bits per byte without collisions.
 - **Evidence Pin:** `david-mackay-information-theory-concepts-research` · `sha256: 8e304f73bfaea6006f0d2b5e4482a2ef8ffed38fc1fae3c9815632fa529fa2a4`
 
-*Visual Cue: 2.5D Isometric Cutaway — Raw Byte Stream Entering Variable-Length Subword Encoder Against a Hard Shannon Entropy Floor.*
+*Visual Cue: 2.5D Isometric Cutaway — Raw Byte Stream Entering Variable-Length Word-Piece Encoder Against a Hard Shannon Unpredictability Floor.*
 
-<!-- Speaker Notes: Training a language model with cross-entropy loss is mathematically identical to building the shortest possible lossless code. If a stream is pure uniform noise with zero repeating pattern, no tokenizer or model can shrink it below its raw size. -->
+<!-- Speaker Notes: Training a language model on prediction error is mathematically identical to building the shortest lossless code. On pure uniform random bytes with all 256 values equally likely, no splitter or model can shrink the stream below 8 bits per byte. -->
 
 ---
 
 # 2. Proving You Found the Exact Global Best
 ## Convex Duality Certificates, KKT Slackness & Log-Barrier Paths
 
-- **Problem:** Non-convex search routines can stop in a poor local valley without ever revealing how much cost they missed.
-- **What Changes:** Cast resource, control, and safety subproblems as convex programs solved with log-barrier methods and primal-dual certificates.
-- **Why It Works:** Every local minimum is guaranteed global, KKT conditions pinpoint active bottlenecks, and the duality gap bounds remaining error to zero.
-- **Hard Limit:** `boundary_constraint` (`deploying`) — discrete jumps or non-convex ripples break the single-valley guarantee and leave a permanent gap.
-- **Disproof Test:** Adding discrete integer switches or extra non-convex hills opens a non-zero gap between the dual floor and the true optimum.
+- **Problem:** Non-convex searches can halt in a poor local valley without ever revealing how much cost they missed.
+- **What Changes:** Write resource, control, and safety subproblems as single-bowl convex programs solved with smooth barrier paths and lower-bound receipts.
+- **Concrete Math:** If a valid plan costs 102 dollars and a mathematical floor proves no plan costs under 100 dollars, the gap is 102 - 100 = 2 dollars.
+- **Why It Works:** Every local low point is the global best, active limits stand out cleanly, and driving the gap to 0 certifies optimality.
+- **Hard Limit:** `boundary_constraint` (`deploying`) — discrete yes-or-no jumps break the single-bowl guarantee and leave a permanent gap.
+- **Disproof Test:** Adding discrete integer switches or extra non-convex hills opens a non-zero gap between the lower floor and the true best answer.
 - **Evidence Pin:** `stanford-ee364a-convex-optimization-concepts-research` · `sha256: b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776`
 
-*Visual Cue: 2.5D Isometric Cutaway — Single Convex Bowl With Upper Primal Point and Lower Dual Floor Converging to Zero Gap.*
+*Visual Cue: 2.5D Isometric Cutaway — Single Convex Bowl With Upper Candidate Cost and Lower Mathematical Floor Converging to Zero Gap.*
 
-<!-- Speaker Notes: A dual floor gives you a mathematical receipt. When the upper candidate cost meets the lower dual bound, you have proved no better feasible answer exists anywhere on the map. Discrete yes-or-no jumps break that receipt. -->
+<!-- Speaker Notes: A mathematical lower floor gives you a receipt. When the upper candidate cost of 100 dollars meets the lower bound of 100 dollars, you proved no cheaper feasible answer exists anywhere. Discrete yes-or-no jumps break that receipt. -->
 
 ---
 
 # 3. Avoiding Fake Controls & Tiny-Group Extremes
 ## Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling
 
-- **Problem:** Adding extra control columns can manufacture fake patterns, while tiny noisy groups always top raw rankings by chance.
-- **What Changes:** Declare the causal arrow graph before choosing controls, and pool small groups toward the learned population via hierarchical models.
-- **Why It Works:** Blocking shared-effect colliders stops manufactured bias, while partial pooling shrinks noisy small groups without distorting large ones.
-- **Hard Limit:** `sample_support` (`deploying`) — observational tables look identical for forks and colliders, and tiny groups are dominated by random luck.
-- **Disproof Test:** Randomizing treatment breaks confounding, and giving every group thousands of samples makes raw averages match partial pooling.
+- **Problem:** Filtering on extra columns can manufacture fake links, while tiny noisy groups top raw rankings purely by chance.
+- **What Changes:** Draw the cause-and-effect arrow map before picking controls, and pull tiny groups toward the overall average via multilevel pooling.
+- **Concrete Math:** Admitting players with height + speed >= 10 forces height 3 to have speed >= 7, creating a fake negative link. A 2-patient clinic at 100% pulls toward the 50% baseline.
+- **Why It Works:** Leaving shared-effect columns unconditioned blocks manufactured bias, while partial pooling calms tiny groups without distorting 2,000-row groups.
+- **Hard Limit:** `sample_support` (`deploying`) — raw data tables look identical for shared causes and shared effects, and tiny groups are dominated by chance.
+- **Disproof Test:** Randomizing treatment breaks observational confounding, and giving every group 2,000 samples makes raw averages match partial pooling.
 - **Evidence Pin:** `statistical-rethinking-2026-concepts-research` · `sha256: a074cbcf5f037cef34f396b4071eee259cddccb397c7487545319e77dc810ae7`
 
-*Visual Cue: 2.5D Isometric Cutaway — Fork vs. Collider Arrow Graph Next to Small Noisy Group Bars Shrinking Toward the Population Mean.*
+*Visual Cue: 2.5D Isometric Cutaway — Shared-Cause vs. Shared-Effect Arrow Map Next to Small Noisy Group Bars Pulling Toward the Overall Average.*
 
-<!-- Speaker Notes: Never throw every available column into a regression. Controlling for a shared cause removes bias, but controlling for a shared effect creates fake correlation. Likewise, hierarchical pooling stabilizes small groups while leaving huge well-measured groups untouched. -->
+<!-- Speaker Notes: Never throw every available column into a regression. Adjusting for a shared cause removes bias, while adjusting for a shared effect invents fake correlation. Multilevel pooling stabilizes tiny groups while leaving large groups untouched. -->
 
 ---
 
 # 4. Automatic Complexity Penalties & Noisy Sensors
 ## Marginal-Evidence Occam's Razor & Sensor Attenuation Correction
 
-- **Problem:** Peak-fit scoring overfits finite data, and noisy input sensors flatten real slopes toward zero even with millions of rows.
-- **What Changes:** Score models by integrating likelihood across all plausible settings, and model noisy inputs as readings of hidden true values.
-- **Why It Works:** Probability conservation penalizes vague overly flexible models automatically, while latent error modeling restores flattened slopes.
-- **Hard Limit:** `sample_support` (`emerging`) — finite data rewards overfitting, and unmodeled input noise causes permanent attenuation bias.
-- **Disproof Test:** If sensor noise is tiny compared to real population spread, plain regression and latent error modeling yield nearly identical slopes.
+- **Problem:** Peak-fit scoring memorizes random noise, and noisy input sensors flatten real slopes toward zero even with 1,000,000 rows.
+- **What Changes:** Score models by summing probability across all plausible settings, and model noisy readings as blurred copies of true hidden values.
+- **Concrete Math:** Spreading 100% probability over 10 outcomes gives 10% each versus 0.1% over 1,000 outcomes (a 100x edge). Equal signal and blur variance (100 each) halves the measured slope (100 / 200 = 0.5).
+- **Why It Works:** Total probability conservation penalizes overly flexible rules automatically, while modeling sensor blur restores the true steeper slope.
+- **Hard Limit:** `sample_support` (`emerging`) — finite data rewards overfitting, and unmodeled input blur causes permanent slope flattening.
+- **Disproof Test:** If sensor blur variance is tiny (1 versus 100 signal variance), plain line fitting and blur-corrected fitting give nearly identical slopes.
 - **Evidence Pin:** `david-mackay-information-theory-concepts-research` · `sha256: 3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce`
 
-*Visual Cue: 2.5D Isometric Cutaway — True Steep Signal Flattened by Sensor Blur vs. Restored Latent Slope and Normalized Evidence Volume.*
+*Visual Cue: 2.5D Isometric Cutaway — True Steep Signal Flattened by Sensor Blur vs. Restored Hidden-Value Slope and Total Evidence Volume.*
 
-<!-- Speaker Notes: More rows do not fix noisy input measurements; they only lock in the wrong flattened slope with higher confidence. Explicitly modeling the sensor blur restores the true slope, and marginal evidence automatically guards against overly flexible models. -->
+<!-- Speaker Notes: More rows do not fix noisy input measurements; they only lock in the halved slope with tighter bars. Explicitly modeling the sensor blur restores the true slope, and total probability scoring guards against overly flexible models automatically. -->
 
 ---
 
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.
-- **No Domain-Specific Causal Discovery Guarantees:** Causal arrow graphs must be defended from domain physics or randomized experiments, not guessed from tables alone.
+- **No Domain-Specific Causal Discovery Guarantees:** Causal arrow maps must be defended from domain physics or randomized experiments, not guessed from tables alone.
 - **No Unpinned Numbers:** Every claim traces to real anchor repositories in Frontier Signal Atlas:
   - `david-mackay-information-theory-concepts-research`
   - `stanford-ee364a-convex-optimization-concepts-research`
   - `statistical-rethinking-2026-concepts-research`
 
-<!-- Speaker Notes: Mathematical guarantees hold only when their assumptions hold. Non-convex jumps, unmodeled confounders, and unverified human reviews remain outside these proofs. Thank you. -->
+<!-- Speaker Notes: Mathematical guarantees hold only when their assumptions hold. Non-convex jumps, unmodeled shared causes, and unverified human reviews remain outside these proofs. Thank you. -->

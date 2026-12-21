@@ -76,19 +76,18 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
   return (
     <div className="courses-studio" data-testid="curriculum-hub-page">
       <OpeningBand
-        kicker="Frontier Signal Atlas · First-Principles Curriculum"
+        kicker="Frontier Signal Atlas · Step-by-Step Learning Path"
         title={
           <>
-            Six Fundamental Limits: <em>Progressive Mastery Path</em>
+            Six Real-World Limits: <em>Step-by-Step Study Path</em>
           </>
         }
-        dek={`Organizing ${data.totalRepos} course repositories, ${data.totalPackets} Why-Ladder briefs, ${data.totalLabs} Zero-GPU labs, and ${data.totalTopics} frontier topics (${data.totalSubtopics} subtopics) into six ordered modules that build from raw signal compression to verifier-guided agents.`}
+        dek={`Groups ${data.totalRepos} courses, ${data.totalPackets} 5-step plain-language proofs (Why-Ladder), ${data.totalLabs} laptop-ready labs (Zero-GPU), and ${data.totalTopics} topics into six ordered units. Start with basic data limits and build up to self-checking software.`}
       />
 
       <div style={{ margin: "14px 0" }}>
         <BoundaryNote>
-          Every brief, lab, and topic link in this curriculum stays source-pinned with{" "}
-          <code>claims_allowed: false</code> until independent human Meaning Review is recorded in{" "}
+          Every brief, lab, and topic stays a draft waiting for human approval (<code>claims_allowed: false</code>). Each item is locked to a source file fingerprint until independent human review is recorded in{" "}
           <Link href="/blind">/blind</Link>.
         </BoundaryNote>
       </div>
@@ -110,21 +109,21 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
         >
           <div style={{ display: "grid", gap: "4px" }}>
             <span className="eyebrow" style={{ color: "var(--teal)" }}>
-              Mastery Progress · Saved Locally
+              Study Progress · Saved in Your Browser
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "10px" }}>
               <strong style={{ fontSize: "1.15rem" }}>
                 {progress.completed} / {progress.total} Modules Reviewed ({progress.pct}%)
               </strong>
               <span className="mono muted" style={{ fontSize: "0.82rem" }}>
-                {data.totalRepos} repos · {data.totalPackets} briefs · {data.totalLabs} labs ·{" "}
+                {data.totalRepos} courses · {data.totalPackets} proofs · {data.totalLabs} labs ·{" "}
                 {data.totalTopics} topics ({data.totalSubtopics} subtopics)
               </span>
             </div>
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
-            <StatusTag kind="reading">claims_allowed: false</StatusTag>
+            <StatusTag kind="reading">Draft waiting for human approval (claims_allowed: false)</StatusTag>
             <button
               type="button"
               className="btn primary"
@@ -238,7 +237,7 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
               {/* Plain-Language Question */}
               <div style={{ display: "grid", gap: "4px" }}>
                 <span className="mono muted" style={{ fontSize: "0.75rem", textTransform: "uppercase" }}>
-                  Plain-Language Question
+                  Everyday Starting Question
                 </span>
                 <p style={{ margin: 0, lineHeight: 1.5 }}>{mod.plainQuestion}</p>
               </div>
@@ -252,9 +251,9 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
                   fontSize: "0.8rem",
                 }}
               >
-                <span className="tag">{mod.packetCount} Why-Ladder briefs</span>
+                <span className="tag">{mod.packetCount} plain-language proofs</span>
                 <span className="tag">
-                  {mod.topics.length} frontier topics ({totalModuleSubtopics} subtopics)
+                  {mod.topics.length} research topics ({totalModuleSubtopics} subtopics)
                 </span>
                 <span className="tag">{mod.rooflineFamily}</span>
               </div>
@@ -263,7 +262,7 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
               {mod.repoNames.length > 0 && (
                 <div style={{ display: "grid", gap: "4px" }}>
                   <span className="mono muted" style={{ fontSize: "0.75rem", textTransform: "uppercase" }}>
-                    Top Anchored Course Repos
+                    Linked Course Repositories
                   </span>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                     {mod.repoNames.map((repo) => (
@@ -284,7 +283,7 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
               {mod.topics.length > 0 && (
                 <div style={{ display: "grid", gap: "4px" }}>
                   <span className="mono muted" style={{ fontSize: "0.75rem", textTransform: "uppercase" }}>
-                    Assigned Frontier Topics
+                    Research Topics in This Unit
                   </span>
                   <ul style={{ margin: 0, paddingLeft: "18px", display: "grid", gap: "4px", fontSize: "0.86rem" }}>
                     {mod.topics.map((topic) => (
@@ -311,7 +310,7 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
                 }}
               >
                 <span className="mono muted" style={{ fontSize: "0.74rem", textTransform: "uppercase" }}>
-                  Capstone Disproof Check
+                  Test That Could Prove This Wrong (Disproof Check)
                 </span>
                 <p style={{ margin: 0, fontSize: "0.86rem", lineHeight: 1.45 }}>
                   {mod.capstoneDisproofCheck}
@@ -343,7 +342,7 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  RooflineOS ({mod.rooflineTab})
+                  Chip Speed Lab: RooflineOS ({mod.rooflineTab})
                 </a>
               </div>
             </article>
@@ -355,9 +354,9 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
       <StateBanner
         tone="hold"
         label={data.reviewStatus}
-        meaning="claims_allowed: false"
-        head="Independent Meaning Review Required"
-        line="All 6 curriculum modules remain source-pinned working drafts with claims_allowed: false until independent human review is completed in /blind."
+        meaning="Draft waiting for human approval (claims_allowed: false)"
+        head="Human Review Required Before Making Claims"
+        line="All 6 study units stay source-locked drafts waiting for human approval until independent review is recorded in /blind."
       />
     </div>
   );

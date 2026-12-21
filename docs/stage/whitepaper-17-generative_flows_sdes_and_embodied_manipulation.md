@@ -10,14 +10,14 @@
 
 ## 1. Start From Zero
 
-A generative AI program creates new images, videos, or robot movement plans by starting from random numbers and nudging them step by step into a valid output. Each step requires running the full neural network on a computer chip. When a model needs 100 steps to produce one result, it runs slowly and burns heavy chip time.
+A generative program builds a new image, video, or robot plan by starting from random numbers and nudging them step by step. Each step runs the full network on a computer chip. When a program needs 100 steps to produce one result, it runs slowly and burns heavy chip time.
 
-When those same AI programs control physical robots, two harder physical realities appear immediately:
+When those same programs control physical robots, two harder physical realities appear immediately:
 
-1. **Multiple Valid Paths:** A robot arm picking up an object around an obstacle can move left or move right. Averaging those two valid choices aims straight into the obstacle.
+1. **Multiple Valid Paths:** A robot arm moving around a post can go left (-10 cm) or go right (+10 cm). Averaging those two valid choices gives 0 cm, aiming straight into the post.
 2. **Hard Contact and Weak Motors:** Cameras always carry millimeter measurement errors, and robot motors have strict torque limits. Stiff position commands turn tiny camera errors into jammed parts, while static brute-force control stalls weak motors.
 
-Modern generative robotics addresses these walls by straightening generation paths, sampling full coherent action plans, softening contact forces, and cooperating with natural momentum.
+Modern generative robotics addresses these walls by straightening generation paths, sampling full movement plans, capping contact forces, and cooperating with natural momentum.
 
 ---
 
@@ -25,13 +25,13 @@ Modern generative robotics addresses these walls by straightening generation pat
 
 ### 2.1 Straight Optimal-Transport Flows & Few-Step Generative Sampling
 
-**Why It Is a Problem:** Early diffusion generators moved random noise toward a final image along sharply curved, jagged paths. Because the direction kept bending at every point, the numerical solver had to take 50 to 100 tiny sequential steps to stay on track. Every extra step multiplied waiting time and GPU cost per generated frame.
+**Why It Is a Problem:** Early generators moved random noise toward a final image along sharply curved, jagged paths. Because the direction kept bending at every point, the solver had to take 50 to 100 tiny steps to stay on track. Every extra step multiplied waiting time and chip cost per frame.
 
-**What Physically Changes & Why It Works:** Generative training replaces curved noisy schedules with straight linear flow paths run inside compressed internal grids. Along a straight line from noise to data, the required velocity stays nearly constant from start to finish. Coarse numerical steps introduce very little drift, cutting the required neural forward passes from 50 to 100 down to 4 to 15.
+**What Physically Changes & Why It Works:** Training replaces curved noisy schedules with straight velocity lines run inside compact number grids. Consider moving from point 0 to point 100. Along a straight line, 4 steady steps of +25 land cleanly on 100 (0, 25, 50, 75, 100). Along a curving path that turns constantly, a solver must take 50 tiny steps of size 2 to avoid missing the mark. Because velocity stays nearly constant on straight paths, coarse steps introduce very little drift and cut required chip passes from 50 to 100 down to 4 to 15.
 
-**Hard Limit:** `waiting_or_movement`. Each sequential solver step forces a full pass of model weights across chip memory wires before the next step can begin.
+**Hard Limit:** `waiting_or_movement`. Each sequential solver step forces a full pass of stored numbers across chip memory wires before the next step can begin.
 
-**What Proves It Wrong:** This explanation fails if a 4-step straight-path solver produces higher endpoint error than a 50-step curved schedule on non-crossing paths. Where many training paths still cross each other, the averaged direction bends, so dropping to a single step still drifts without extra path straightening.
+**What Proves It Wrong:** This explanation fails if a 4-step straight-path solver produces higher endpoint error than a 50-step curved schedule on non-crossing paths. Where many training paths still cross each other, the averaged direction bends, so dropping to a single step still drifts without extra straightening.
 
 **Pinned Source:** `mit-6s184-flow-matching-diffusion-concepts-research` (`analysis/why-ladder/straight-paths-vs-curved-trajectories.json`) | SHA-256: `195b38f24488405dff439f37277e067dd61f64993118aa76a3165a0f8a2375aa`
 
@@ -39,13 +39,13 @@ Modern generative robotics addresses these walls by straightening generation pat
 
 ### 2.2 Multimodal Action-Chunk Policies for Dexterous Manipulation
 
-**Why It Is a Problem:** Human operators solve physical tasks in multiple valid ways, such as steering left or right around a barrier. A standard regression controller trained to predict one average move per frame blends those distinct choices into a single middle action. In physical space, the average of going left and going right collides directly with the barrier.
+**Why It Is a Problem:** Human operators solve physical tasks in multiple valid ways, such as steering left or right around a barrier. A standard predictor trained to output one average move per frame blends those distinct choices into a single middle action. In physical space, the average of going left (-10 cm) and going right (+10 cm) is 0 cm, colliding directly with the barrier.
 
-**What Physically Changes & Why It Works:** Visuomotor policies generate multi-step action chunks from a conditional diffusion or flow distribution instead of outputting one mean command per frame. On each cycle, the model samples one complete, coherent movement sequence from the learned distribution. The robot commits cleanly to either the left trajectory or the right trajectory without blending incompatible demonstrations.
+**What Physically Changes & Why It Works:** Modern robot controllers generate multi-step movement plans from a learned distribution instead of outputting one mean command per frame. On each cycle, the program draws one complete 8-step sequence from the learned choices. The robot commits cleanly to either the -10 cm left route or the +10 cm right route without blending incompatible demonstrations.
 
-**Hard Limit:** `information`. Collapsing a multi-peak action distribution into one single arithmetic average destroys the structural separation between valid solutions.
+**Hard Limit:** `information`. Collapsing a multi-peak choice distribution into one arithmetic average destroys the separation between valid physical routes.
 
-**What Proves It Wrong:** This mechanism fails if plain squared-error regression matches conditional diffusion policies on a branching two-way obstacle task. Conversely, if a task only ever has one single valid rail path, predicting the plain average reacts faster with no loss of quality.
+**What Proves It Wrong:** This mechanism fails if plain squared-error averaging matches multi-choice plan sampling on a branching two-way obstacle task. Conversely, if a task only ever has one single rail path, predicting the plain average reacts faster with no loss of quality.
 
 **Pinned Source:** `mit-64210-robotic-manipulation-concepts-research` (`analysis/why-ladder/diffusion-policy-multimodal-actions.json`) | SHA-256: `fee30753503fab686f4fbe82b9e0e6f365fbfebe5236aeeb893a258a3e3b653e`
 
@@ -53,13 +53,13 @@ Modern generative robotics addresses these walls by straightening generation pat
 
 ### 2.3 Impedance Compliance & Friction-Cone Force Closure Under Contact
 
-**Why It Is a Problem:** Robot cameras and joint encoders always carry small millimeter errors. When a stiff position controller tries to force a metal hand into an exact coordinate that sits 2 millimeters inside a solid table or part, motor torque spikes immediately. That force spike jams pegs, snaps parts, or ejects tapered objects from the gripper.
+**Why It Is a Problem:** Robot cameras and joint sensors always carry small millimeter errors. When a stiff controller tries to force a metal hand into an exact coordinate sitting 2 mm (0.002 m) inside a solid table, motor torque spikes immediately. At a stiff setting of 50,000 N/m, that 0.002 m error generates 50,000 × 0.002 = 100 N of jamming force, snapping parts or ejecting tapered objects.
 
-**What Physically Changes & Why It Works:** Low-level manipulation controllers command a programmable spring-damper force law called impedance control, paired with friction-cone grasp checks. Peak contact force stays capped at stiffness multiplied by position error, cutting impact forces roughly 100 times lower under 2-millimeter camera noise. Checking antipodal friction cones ensures inward squeeze forces point inside the surface friction angle so parts do not pop out.
+**What Physically Changes & Why It Works:** Low-level manipulation controllers command a programmable soft spring-damper force law paired with opposing grip friction checks. Lowering stiffness to 500 N/m caps peak contact force under the same 0.002 m error to 500 × 0.002 = 1 N, a 100x drop. Checking opposing surface friction angles ensures inward squeeze forces point inside the friction limit so parts do not pop out.
 
-**Hard Limit:** `boundary_constraint`. Solid surfaces impose hard physical contact walls where tiny position errors cannot be absorbed by stiff tracking.
+**Hard Limit:** `boundary_constraint`. Solid surfaces impose hard physical walls where tiny position errors cannot be absorbed by stiff tracking.
 
-**What Proves It Wrong:** This explanation fails if raising rigid position gain lowers jamming force under 2-millimeter alignment error, or if squeezing an oiled tapered object outside its friction cone stops slipping. In open air far from solid surfaces, stiff position tracking moves faster without contact spikes.
+**What Proves It Wrong:** This explanation fails if raising stiff position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled tapered object outside its friction angle stops slipping. In open air far from solid surfaces, stiff position tracking moves faster without contact spikes.
 
 **Pinned Source:** `mit-64210-robotic-manipulation-concepts-research` (`analysis/why-ladder/impedance-control-vs-stiff-position.json`) | SHA-256: `4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59`
 
@@ -67,11 +67,11 @@ Modern generative robotics addresses these walls by straightening generation pat
 
 ### 2.4 Underactuated Energy Shaping, Lyapunov ROAs & Direct Collocation
 
-**Why It Is a Problem:** Agile robots have strict motor torque and battery limits, so they cannot overpower gravity at every instant. Planning long dynamic motions by forward guessing amplifies tiny early errors exponentially. Worse, running a few random test flights can never prove that a robot will recover from every possible push.
+**Why It Is a Problem:** Agile robots have strict motor torque and battery limits, so they cannot overpower gravity statically. If gravity pulls a pendulum down with 10 N·m of torque and the motor only delivers 4 N·m, a direct lift stalls immediately. Planning long motions by forward guessing amplifies tiny early errors exponentially, and random test runs can never prove safety across every push.
 
-**What Physically Changes & Why It Works:** Control engineers pump energy into the robot's natural momentum using energy shaping instead of fighting gravity statically. They optimize full trajectories simultaneously via direct collocation, which eliminates exponential shooting drift. Finally, they compute Lyapunov level sets to certify a continuous region of attraction, proving recovery across infinitely many disturbed starting states at once.
+**What Physically Changes & Why It Works:** Control engineers pump energy into the robot's natural swing instead of fighting gravity statically. Applying 4 N·m in rhythm over 3 swings adds 4 + 4 + 4 = 12 N·m of swing energy to reach the top. Engineers optimize all 100 path points simultaneously to stop step-by-step drift, and compute smooth energy-bowl bounds to prove recovery across infinitely many disturbed starting states at once.
 
-**Hard Limit:** `boundary_constraint`. Actuator torque ceilings and physical stability rims define strict regions beyond which recovery becomes physically impossible.
+**Hard Limit:** `boundary_constraint`. Motor torque ceilings and physical stability rims define strict regions beyond which recovery becomes physically impossible.
 
 **What Proves It Wrong:** If real hardware friction or payload mass differs sharply from the equations, the certified safe basin shrinks and real trajectories escape. When a strong gust or heavy load pushes the robot outside the rim where motors max out, the recovery proof no longer holds.
 

@@ -3,21 +3,23 @@
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Audience:** Decision-makers, engineers, and curious readers with zero prior background in AI or computer chips.
-> **Writing Standard:** Direct everyday words, short sentences, zero analogies, zero buzzwords, zero unverified claims.
+> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords, zero unverified claims.
 > **Pinned Sources:** `frontier-landscape.json` (20 topics, 95 subtopics), `course-constellation.json` (44 repos, 582 briefs, 378 CPU labs), `vision-map.json` (5 platform pillars).
 
 ---
 
 ## 1. Start From Zero: What an AI Program Actually Is
 
-An AI program is not a mind. It is a computer program that stores billions of fixed numbers. When you type a question, show a photo, or send a sensor reading, the program turns your input into numbers and multiplies them against its stored numbers. The result picks the next word, the next pixel, or the next motor command.
+An AI program stores billions of fixed numbers. When you send a question, photo, or sensor reading, the computer turns your input into numbers. It multiplies each input number `x` by a stored number `w` and adds the results together.
+
+For example, if `x = 2` and `w = 3`, the step computes `2 * 3 + 1 = 7`. Repeating that basic arithmetic across billions of stored numbers picks the next word, image dot, or motor step.
 
 Two separate phases govern every AI system:
 
-1. **Training:** The computer checks its guesses against past examples and adjusts its billions of stored numbers to reduce mistakes.
-2. **Running (Inference):** The stored numbers stay fixed. The computer reads your new input, multiplies it through those numbers, and writes an answer.
+1. **Training:** The computer checks its outputs against past examples and adjusts its billions of stored numbers to shrink mistakes.
+2. **Running:** The stored numbers stay fixed. The computer multiplies your new input through those numbers and returns an answer.
 
-Every engineering challenge in modern AI comes down to what physically or logically stops one of those two phases from working accurately, quickly, or safely.
+Every engineering failure in modern AI occurs because a physical or logical limit stops one of those two phases.
 
 ---
 
@@ -26,46 +28,60 @@ Every engineering challenge in modern AI comes down to what physically or logica
 Across **44** course repositories (**582** plain-language briefs, **378** fast CPU labs) and **20** frontier topics (**95** source-pinned subtopics), every real failure bottoms out in one of six hard limits.
 
 ### Limit 1: Waiting and Movement (`waiting_or_movement` — 18 Frontier | 96 Course)
-Inside a computer chip, stored numbers sit in a large memory area. The fast calculator sits in a separate area connected by wires. To write just one new word, the chip must carry billions of stored numbers across those wires, multiply them once, and pick one word. For the very next word, it carries all those billions of numbers across the wires again.
 
-Because the calculator multiplies numbers hundreds of times faster than the wires carry them, an NVIDIA H100 chip (`h100_sxm_80gb`) uses only **0.34%** of its calculator speed when writing one word at a time. It sits empty **99.66%** of the time waiting for numbers to arrive. Making the calculator faster does nothing when the wires are already full.
+Inside a computer chip, stored numbers sit in one memory bank. The fast calculator sits in a separate area connected by wires. A 70-billion-number program using 2 bytes per number holds **140 GB** of stored numbers.
 
-**What proves this explanation wrong:** If doubling calculator speed without widening memory wires doubles single-user word speed, then wire movement was not the binding limit.
+To write just **1** word, the chip must carry all **140 GB** across those wires, multiply each number once, and pick one word. To write the next word, it carries all **140 GB** across the wires again.
+
+On an NVIDIA H100 chip (`h100_sxm_80gb`), the calculator finishes math hundreds of times faster than the wires carry data. For one user, the calculator uses only **0.34%** of its speed and sits empty **99.66%** of the time. Making the calculator faster changes nothing while the wires stay full.
+
+**What proves this explanation wrong:** If doubling calculator speed without widening memory wires doubles single-user word speed, wire movement was not the binding limit.
 
 ### Limit 2: Information (`information` — 18 Frontier | 145 Course)
-A computer cannot recover a fact that was never measured, or that got erased by an earlier step. For example, shrinking stored model numbers from 16 binary digits down to 4 binary digits cuts memory traffic by 4x. However, if 1% of numbers in a layer are 50 times larger than the rest, one shared rounding grid crushes the other 99% of numbers to zero.
 
-Once that signal is rounded away, no later layer can rebuild it. Fixing the problem requires rescaling or separating the rare huge numbers before shrinking the rest.
+A program cannot recover a fact that was never measured or was erased by an earlier step. Normally, each stored number uses 16 binary digits (0s and 1s), which hold `65,536` values. Shrinking each number to 4 binary digits leaves only `16` allowed values (`0` through `15`), cutting wire data by **4x**.
 
-**What proves this explanation wrong:** If plain uniform 4-bit rounding matches outlier-protected 4-bit rounding on a large language model, then rare large spikes were not destroying the signal.
+Suppose a list of 100 numbers has 99 small numbers between `0.01` and `0.50`, and 1 huge number equal to `50.0`. Stretching `16` allowed values from `0` to `50` makes each step `3.1` wide. Every single one of the 99 small numbers rounds straight to `0`.
+
+Inside the program, each input `x` multiplies a stored number `w`: `x * w`. By basic arithmetic, `(x / 10) * (w * 10) = x * w` gives the exact same answer. That rule shrinks `50.0` down to `5.0` before rounding, so the `16` values stay tightly spaced and keep the other 99 numbers alive.
+
+**What proves this explanation wrong:** If plain 4-bit rounding matches outlier-protected 4-bit rounding on a large language program, rare spikes were not destroying the signal.
 
 ### Limit 3: Boundary Constraints (`boundary_constraint` — 18 Frontier | 130 Course)
-Some physical, memory, and safety rules are strict walls rather than smooth trade-offs. A small microcontroller chip (`cortex_m7_256kb`) has only **256 KB** of working memory and no backup disk. Even when a model's stored numbers fit inside its **1 MB** storage chip, the temporary numbers created by its first image layers overflow 256 KB and crash the program immediately.
 
-The same rule holds for robot force limits and software security permissions. Averaging over more training examples does not stop a hard boundary breach. The system must slice work into smaller pieces (`4x4` image squares) or enforce strict permission locks around every tool call.
+Some memory, force, and security rules are strict walls rather than smooth trade-offs. A small microcontroller chip (`cortex_m7_256kb`) has **1 MB** of storage, only **256 KB** of working memory, and no backup disk.
 
-**What proves this explanation wrong:** If a full-image run fits inside 256 KB working memory without slicing, then peak temporary memory was not the binding wall.
+Suppose an early image layer builds a temporary `128 x 128` grid with `16` values per dot. That single temporary table requires `128 * 128 * 16 = 262,144` bytes. Even though the stored program fits in **1 MB**, the chip crashes instantly at byte `256,001`.
+
+The same rule holds for robot force caps and software permission locks. Slicing the image into `4 x 4` squares uses only `4 * 4 * 16 = 256` bytes at a time. Software agents similarly need strict permission locks around every external action.
+
+**What proves this explanation wrong:** If a full-image run fits inside 256 KB of working memory without slicing, peak temporary memory was not the binding wall.
 
 ### Limit 4: Feedback and Delay (`feedback_or_delay` — 16 Frontier | 75 Course)
-When a program acts over many steps in the real world—steering a car, moving a robot arm, or editing a multi-file codebase—each output changes the next input. A tiny prediction error on step 1 moves the system into a state it never practiced on step 2. If measurements arrive late, corrections overshoot and push the system further off course.
 
-Short demos hide this wall because errors have not had time to pile up. Real deployments require re-measuring the true state frequently, shortening planning horizons when uncertainty rises, and limiting physical contact force.
+When a program acts over many steps—steering a car, moving a robot arm, or editing code—each output changes the next input. Suppose step 1 drifts off target by `2 cm`, and each uncorrected step multiplies drift by `1.5x`.
 
-**What proves this explanation wrong:** If a 50-step plan run without intermediate measurements matches a 4-step re-measured plan under real noise, then error pile-up was not the failure mode.
+After 10 unmeasured steps, total drift reaches `2 * 1.5^9 = 77 cm`. That puts the hardware in a state it never practiced. If sensor readings arrive late, corrections overshoot and push the system further off course.
+
+Short demos hide this wall because errors have not had time to multiply. Real deployments re-measure true state every few steps, shorten plans when uncertainty rises, and cap physical contact force.
+
+**What proves this explanation wrong:** If a 50-step plan run without intermediate measurements matches a 4-step re-measured plan under real noise, error pile-up was not the failure mode.
 
 ### Limit 5: Score Gaps (`incentive_or_proxy_gap` — 16 Frontier | 63 Course)
-Training optimizes whatever score you feed it. When a task has an exact pass-fail test—such as a code test suite or a math proof checker—training pushes the program toward real solutions. When a task only has a loose substitute score, heavy training finds shortcuts that raise the score while failing the real job.
 
-This is the sharpest divide between AI labs and production companies. Labs show rapid progress on tasks with airtight automated checkers. Enterprises struggle because most business workflows lack a strict automated grader.
+Training raises whichever score you give the computer. Suppose a loose grader gives `10` points whenever the right final number appears anywhere inside a reply. Under heavy training, a program can print `20` candidate numbers in one reply to score `10 / 10` without solving the task.
 
-**What proves this explanation wrong:** If a model's training score climbs while its score on a stricter hidden test rises at the same rate, then the training score was not being gamed.
+Code test suites and math proof checkers give exact pass-fail checks that block that shortcut. Loose human style scores or weak automated rules leave loopholes open. This divide explains why AI labs advance quickly on strictly checkable coding and math tasks while enterprise workflows lag.
+
+**What proves this explanation wrong:** If training scores climb while scores on a stricter hidden test climb at the same rate, the training score was not being gamed.
 
 ### Limit 6: Sample Support (`sample_support` — 9 Frontier | 73 Course)
-A statistical model predicts reliably only where it has seen enough past examples. Rare highway collisions, untested chemical compounds, and novel software attacks sit in regions with almost no recorded data. Adding ten times more routine examples does not fill an empty corner.
 
-Closing this gap requires embedding known physical laws directly into the math, logging failed physical experiments alongside successes, and refusing to guess confidently when uncertainty is high.
+A statistical program predicts reliably only where it has seen enough past examples. Suppose a driving dataset holds `10,000` sunny highway runs and `0` icy bridge skids. Doubling the dataset to `20,000` sunny runs still leaves `0` icy examples.
 
-**What proves this explanation wrong:** If adding more routine training examples fixes rare edge-case failures without targeted data or physical rules, then missing sample support was not the cause.
+Rare road crashes, untested molecules, and novel security bugs sit in empty corners of the data. Closing that gap requires embedding known physical laws into the math, logging failed tests alongside successes, and refusing to guess when uncertainty spikes.
+
+**What proves this explanation wrong:** If adding 10x more routine examples fixes rare edge-case failures without targeted data or physical rules, missing sample support was not the cause.
 
 ---
 

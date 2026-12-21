@@ -29,14 +29,14 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
       <div className="s2s-sheet-head">
         <div>
           <div className="eyebrow" style={{ color: "var(--teal)" }}>
-            Sheet 00 · Platform Floor Model (Sense-to-Silicon Drawing Set)
+            Sheet 00 · Full Platform Map (From Research Files to Computer Chips)
           </div>
           <h1 style={{ margin: "6px 0 8px", fontFamily: "var(--font-display, Georgia, serif)" }}>
-            {data.constellationSummary.total_packets} course briefs &amp; {data.landscapeSummary.total_subtopics} frontier subtopics flow to{" "}
-            <em>one human gate.</em>
+            {data.constellationSummary.total_packets} course briefs &amp; {data.landscapeSummary.total_subtopics} research topics flow to{" "}
+            <em>one human approval gate.</em>
           </h1>
           <p className="muted" style={{ margin: 0, maxWidth: "68ch" }}>
-            Breadth across 44 repositories, 4 platform planes, and 20 frontier topics; depth down to 5 hardware families, 145 Zero-GPU labs, interactive roofline physics, and SHA-256 disproof tests.
+            Track 44 course repositories across 4 workspaces and 20 research areas. Inspect 5 computer chip families, 145 laptop-ready labs (Zero-GPU), chip memory-wire speed limits (Roofline), and file fingerprint (SHA-256) disproof tests.
           </p>
         </div>
         <div className="s2s-controls">
@@ -68,9 +68,9 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
             value={floorState}
             onChange={(e) => setFloorState(e.target.value as FloorState)}
           >
-            <option value="populated">State: Populated</option>
-            <option value="blocked">State: Preflight Blocked</option>
-            <option value="rollback">State: Canary Rollback</option>
+            <option value="populated">State: Normal (Populated)</option>
+            <option value="blocked">State: Safety Check Paused (Preflight Blocked)</option>
+            <option value="rollback">State: Automatic Undo (Canary Rollback)</option>
             <option value="empty">State: Empty Queue</option>
           </select>
           <button type="button" className="btn-inline" data-testid="btn-export-drawing-set" onClick={onExportSpecJson}>
@@ -110,10 +110,10 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
         <svg
           viewBox="0 0 1030 270"
           role="img"
-          aria-label="2.5D architectural floor model of the Signal-Desk Studio and RooflineOS platform"
+          aria-label="Visual map of the Signal-Desk Studio and chip speed limit (RooflineOS) platform"
           className="s2s-floor-svg"
         >
-          <title>FSA-000 Platform Floor — 6 Active Stations and 1 Ghost External GPU Station</title>
+          <title>FSA-000 Platform Map — 6 Active Stations and 1 Optional Graphics Chip Station</title>
           <defs>
             <marker id="s2s-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
@@ -130,7 +130,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
             markerEnd="url(#s2s-arr)"
           />
           <text x="724" y="254" textAnchor="middle" className="s2s-sub-txt">
-            ?drift_b64= immutable draft proposal
+            Tamper-proof draft link (?drift_b64=)
           </text>
 
           {stations.map((st, idx) => {
@@ -191,7 +191,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
       {/* Mobile DETAIL A 2:1 Cropped Callout List */}
       <div className="s2s-floor-mobile" data-testid="s2s-floor-mobile">
         <p className="eyebrow" style={{ color: "var(--teal)", margin: "0 0 8px" }}>
-          DETAIL A · 2:1 — Platform Stations &amp; Human Gate
+          DETAIL A · Platform Stations &amp; Human Approval Gate
         </p>
         <ol className="s2s-crop-key">
           {stations.map((st) => (
@@ -222,9 +222,9 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
             <p style={{ margin: "0 0 6px", fontSize: "13.5px" }}>{activeStation.summary}</p>
             <div className="muted" style={{ fontSize: "12px" }}>
               Source file: <code>{activeStation.fileRef}</code>
-              {floorState === "blocked" && " · Simulation: Preflight Gate blocked on missing external OIDC/JWKS & GPU."}
-              {floorState === "rollback" && " · Simulation: Canary latency breached SLA; automatic rollback restored prior policy."}
-              {floorState === "empty" && " · Simulation: Queue empty — zero pending drafts."}
+              {floorState === "blocked" && " · Simulation: Safety check paused because sign-in keys and graphics chip checks are missing."}
+              {floorState === "rollback" && " · Simulation: Test run missed its speed target, so automatic undo restored the earlier safe setting."}
+              {floorState === "empty" && " · Simulation: Queue is empty with zero drafts waiting for review."}
             </div>
           </div>
           <div>
@@ -242,8 +242,8 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
       </div>
 
       <div className="s2s-title-block">
-        <span>FIG. 1 — Unified Signal-Desk Studio &amp; RooflineOS pipeline. Rust: Human Meaning Review Gate. Dashed: Ghost external GPU promotion.</span>
-        <span className="mono">FSA-000 PLATFORM FLOOR · DRAFT · REV B</span>
+        <span>FIG. 1 — Full Signal-Desk Studio and chip speed limit (RooflineOS) pipeline. Rust: Human Approval Gate. Dashed: Optional external graphics chip step.</span>
+        <span className="mono">FSA-000 PLATFORM MAP · DRAFT WAITING FOR HUMAN APPROVAL</span>
       </div>
     </section>
   );

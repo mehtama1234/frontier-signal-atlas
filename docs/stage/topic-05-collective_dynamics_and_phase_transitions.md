@@ -14,73 +14,73 @@ review_status: draft_awaiting_meaning_review
 - **No analogies. No buzzwords. No unverified claims.**
 - **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
 
-<!-- Speaker Notes: Welcome to Topic 5: Collective Dynamics, Emergence, and Phase Transitions. Here we study how large groups of interacting units suddenly snap into global alignment, lock into shared rhythms, or hit unbreakable geometric obstructions without any central controller. -->
+<!-- Speaker Notes: Welcome to Topic 5: Collective Dynamics, Emergence, and Phase Transitions. Here we study how large groups of interacting units suddenly snap into global alignment, lock into shared timing, or hit strict shape rules without any central leader. -->
 
 ---
 
 # Start From Zero: Why Large Groups Snap Suddenly
 
-- Studying one isolated unit cannot predict what thousands of coupled units will do together.
-- When each unit adjusts slightly toward its neighbors, local noise and mutual pull compete.
-- Below a sharp threshold, random noise wins and the group stays disordered.
-- Crossing that threshold triggers sudden global order or synchronized cascades across the whole network.
-- The shape and dimension of the system set strict rules on what steady states can exist.
-- Simple averages often mispredict both where the jump happens and whether it can happen at all.
+- Studying 1 isolated unit cannot predict what 1,600 connected units will do together.
+- Each unit adjusts slightly toward its neighbors while random noise pushes it away.
+- Below a sharp threshold, random noise wins and the group average stays near 0.
+- Crossing that threshold flips the group into sudden alignment or a shared timing lock.
+- The layout and shape of the system decide which steady states can exist.
+- Straight-line averages miss both where the jump happens and whether it can happen at all.
 
-<!-- Speaker Notes: Start from zero background. Collective jumps are not mysterious magic. They happen when local coupling overcomes noise, when mutual feedback amplifies shared timing, or when the global boundary of a state space traps at least one stationary point. -->
+<!-- Speaker Notes: Start from zero background. Collective jumps are not magic. They happen when neighbor pull beats noise, when group feedback amplifies shared timing, or when a closed shape traps at least one unmoved point. -->
 
 ---
 
 # 1. Critical Thresholds, Grokking & Emergent Order in Large Systems
 
-- **Problem:** Why can a large interacting group stay disordered for a long time and then snap into order suddenly?
-- **What Changes:** Analysis replaces naive averaged extrapolations with finite-size order-parameter tracking across dimension and coupling-to-noise ratios.
-- **Why It Works:** Measuring spatial neighbor fluctuations separates true critical alignment (2D Ising `T_c = 2.269`) from smooth finite-grid rounding.
-- **Hard Limit:** `boundary_constraint` — Global order cannot form in 1D above zero noise or past the critical boundary, and small grids blur the jump.
-- **Disproof Test:** Growing the grid from 40 by 40 upward fails to sharpen the drop near `T_c = 2.269`, or a 1D chain aligns above zero noise.
+- **Problem:** A group of 1,600 switches stays random at noise 3.0, then snaps into global alignment near noise 2.269.
+- **What Changes:** Track how neighbors align on real 2D grids (40 by 40 and up) instead of guessing with single-unit averages.
+- **Why It Works:** Each 2D switch has 4 neighbors, so alignment snaps at noise `T_c = 2.269`, whereas simple averages wrongly predict 4.0.
+- **Hard Limit:** `boundary_constraint` — On a 1D line, each switch has 2 neighbors; 1 random flip splits the chain, blocking order above noise 0.
+- **Disproof Test:** Growing the grid past 40 by 40 fails to sharpen the drop near `T_c = 2.269`, or a 1D line stays aligned above noise 0.
 - **Evidence Pin:** `lmu-physics-course-concepts-research :: analysis/deep/ising-phase-transition.json` · SHA-256 `ce913bbc587856c0c75c8664f8c01ed6dbc3f3d731326541c6c4d2d6a683088a` · Maturity: `emerging`
 
-*Visual Cue: 2.5D Isometric Cutaway — 2D Neighbor Lattice Grid → Critical Noise Threshold Plane → Sudden Global Alignment Slab.*
+*Visual Cue: 2.5D Isometric Cutaway — 40x40 Neighbor Switch Grid → Critical Noise Threshold Plane (2.269) → Sudden Global Alignment Slab.*
 
-<!-- Speaker Notes: Dimension and boundary rules decide whether sudden order is even possible. On a 1D line, one broken link splits the chain, so lasting order never survives positive noise; on a 2D grid, alignment snaps sharply around T_c = 2.269 as size grows. -->
+<!-- Speaker Notes: Dimension decides whether sudden order is even possible. On a 1D line, one broken link splits the chain, so lasting order never survives positive noise. On a 2D grid of 40 by 40 switches, alignment snaps sharply around 2.269 as grid size grows. -->
 
 ---
 
 # 2. Coupled Synchronization & Systemic Cascades in Networks
 
-- **Problem:** How can independent units with different natural speeds suddenly lock into one shared rhythm without a leader?
-- **What Changes:** Network models represent distributed agents as coupled oscillators pulled by a shared collective alignment term `r`.
-- **Why It Works:** Once coupling `K` passes `2/(pi*g(0))`, locked units raise `r`, widening the capture band and pulling still more units in.
-- **Hard Limit:** `feedback_or_delay` — Mutual feedback amplifies tiny alignments above the `1/sqrt(N)` finite-size noise floor into a self-sustaining cascade.
-- **Disproof Test:** Raising `K` past `2/(pi*g(0))` fails to lift `r` above `1/sqrt(N)`, or `r` grows linearly from zero instead of jumping.
+- **Problem:** 100 servers running checks between 58 and 62 times per minute can suddenly lock onto the exact same second.
+- **What Changes:** Model each unit as a repeating clock pulled toward the group alignment score `r` with strength `K * r`.
+- **Why It Works:** Once `K` passes `2 / (pi * g(0))`, 15 locked units lift `r` from 0.10 to 0.25, pulling more units into lockstep.
+- **Hard Limit:** `feedback_or_delay` — Mutual feedback amplifies tiny alignments above the `1 / sqrt(100) = 0.10` random floor into a full cascade.
+- **Disproof Test:** Raising `K` past `2 / (pi * g(0))` fails to lift `r` above `1 / sqrt(N)`, or `r` grows in a straight line from 0.
 - **Evidence Pin:** `lmu-physics-course-concepts-research :: analysis/deep/kuramoto-synchronization.json` · SHA-256 `f6de47f1544241f68c2c22982406ed095cc94ca2b8be476515c2a4f41b791607` · Maturity: `inflecting`
 
-*Visual Cue: 2.5D Isometric Cutaway — Independent Oscillator Ring → Coupling Threshold Gate → Self-Reinforcing Shared-Beat Loop.*
+*Visual Cue: 2.5D Isometric Cutaway — 100 Independent Clocks → Coupling Threshold Gate → Self-Reinforcing Shared-Beat Loop.*
 
-<!-- Speaker Notes: Mutual observation creates a self-reinforcing loop once coupling beats natural diversity. The same feedback threshold explains both physical synchronization and unwanted retry storms or correlated cascades across automated software agents. -->
+<!-- Speaker Notes: Watching the same group signal creates a feedback loop once pull beats natural speed spread. With 100 servers, random timing leaves an alignment floor of 0.10. Crossing the threshold turns that 0.10 floor into a synchronized storm. -->
 
 ---
 
 # 3. Global Topological Obstructions & Fixed-Point Guarantees
 
-- **Problem:** Can a smooth rule move every point inside a closed, hole-free region so nothing stays where it began?
-- **What Changes:** Analysis shifts from tracing individual update steps to checking global domain shape and continuity of the self-map.
-- **Why It Works:** Moving every point on a closed hole-free disk would force an impossible tear-free collapse onto its rim, guaranteeing one fixed point.
-- **Hard Limit:** `boundary_constraint` — A closed, hole-free boundary forbids escaping a stationary point; punching a hole lets every point spin forever.
-- **Disproof Test:** A continuous self-map moves every point on a closed hole-free disk without tearing, or a ring still forbids full rotation.
+- **Problem:** Can a smooth rule move every point inside a solid circle of radius 1 so zero points stay where they began?
+- **What Changes:** Check the global shape of the region and whether the rule tears it, rather than tracing single update steps.
+- **Why It Works:** Moving every point in `x*x + y*y <= 1` without tearing forces an impossible collapse onto the rim, trapping at least 1 fixed point.
+- **Hard Limit:** `boundary_constraint` — A solid circle traps 1 fixed point; punching a center hole (`0.2 <= radius <= 1`) lets a 10-degree turn move 100% of points.
+- **Disproof Test:** A tear-free rule moves every point on a solid circle, or a 10-degree turn on a punched ring leaves a point fixed.
 - **Evidence Pin:** `topology-geometry-course-concepts-research :: analysis/deep/brouwer-fixed-point.json` · SHA-256 `62b25d127535469ece9fbdfe91138938f857a454574ac541f697fb7fbaa4875c` · Maturity: `emerging`
 
-*Visual Cue: 2.5D Isometric Cutaway — Solid Hole-Free Disk with Trapped Fixed Point vs. Punched Ring Allowing Continuous Rotation.*
+*Visual Cue: 2.5D Isometric Cutaway — Solid Hole-Free Circle With Trapped Fixed Point vs. Punched Ring Turning 10 Degrees.*
 
-<!-- Speaker Notes: Global shape sets hard existence guarantees independent of formula details. Note the crucial limit: proving that a stationary point or equilibrium must exist on a closed hole-free domain does not tell an algorithm how to find it quickly. -->
+<!-- Speaker Notes: Global shape sets hard existence rules independent of formula details. For example, moving (x, y) to (0.5*x + 0.2, 0.5*y) leaves (0.4, 0) fixed. Note the limit: proving a fixed point exists does not give a fast way to find it. -->
 
 ---
 
 # What This Keynote Does Not Show
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
-- **No Proof That Every AI Capability Jump Is a Phase Transition:** Apparent step-changes in benchmarks can also come from discrete grading metrics.
-- **No Constructive Search Algorithm for Fixed Points:** Topological existence theorems prove a stationary point exists without giving a fast way to compute it.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
+- **No Proof That Every AI Jump Is a Phase Transition:** Sharp jumps on test scores can also come from pass-fail grading cutoffs.
+- **No Fast Search Rule for Fixed Points:** Shape theorems prove a fixed point exists without giving a fast way to compute it.
 - **Pinned Anchor Repositories:** `lmu-physics-course-concepts-research` and `topology-geometry-course-concepts-research`.
 
-<!-- Speaker Notes: We close with the exact boundary of what the pinned math proves. Critical thresholds, coupled cascades, and topological obstructions set hard structural limits, while every claim remains gated at claims_allowed: false until human review. Thank you. -->
+<!-- Speaker Notes: We close with the exact boundary of what the pinned math proves. Critical thresholds, coupled cascades, and shape rules set hard limits, while every claim remains gated at claims_allowed: false until human review. Thank you. -->

@@ -2,25 +2,25 @@
 ## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in statistical physics, network dynamics, or topology.
-> **Writing Standard:** Direct everyday words, short sentences, zero analogies, zero buzzwords, zero unverified claims.
+> **Audience:** Decision-makers, engineers, and readers with zero prior background in physics, network math, or geometry.
+> **Writing Standard:** Direct everyday words, concrete numbers, short sentences, zero analogies, zero buzzwords, zero unverified claims.
 > **Pinned Sources:** `frontier-landscape.json` (Topic 5, 3 subtopics), anchored across `lmu-physics-course-concepts-research` and `topology-geometry-course-concepts-research`.
 
 ---
 
 ## 1. Start From Zero
 
-When engineers scale up a system—adding more neural network parameters, more automated trading bots, or more connected servers—they often expect behavior to change smoothly. Double the input, expect double the output.
+When engineers grow a system—adding more servers, more trading bots, or more stored numbers—they expect smooth change. Double the size, expect double the output.
 
-**Collective dynamics** studies systems where thousands of interacting units break that straight-line expectation. Each unit follows a simple local rule, yet mutual interactions across the whole group can produce sudden global jumps.
+Large groups of connected units break that straight-line rule. Each unit follows a simple rule based on its neighbors, yet mutual pull can trigger sudden global jumps.
 
-A small nudge to one setting can flip a disordered group into sudden global alignment. It can also lock independent agents into a synchronized outage storm or trap a solver at a fixed point.
+A tiny change to one setting can snap a random group into full alignment. It can also lock independent servers into a simultaneous outage storm or trap an update rule at one fixed point.
 
-Three hard walls govern collective behavior in large-scale AI and networked systems:
+Three hard walls govern collective behavior in large systems:
 
-1. **Critical boundaries:** Global order forms only past exact dimension and noise thresholds, never smoothly everywhere.
-2. **Feedback cascades:** When units react to shared group signals faster than local diversity damps them, lockstep spreads rapidly.
-3. **Global domain shape:** A closed, hole-free state space forces at least one unmoved fixed point regardless of local update formulas.
+1. **Critical boundaries:** Global order appears only past exact layout and noise thresholds, never smoothly everywhere.
+2. **Feedback cascades:** When units react to shared group signals faster than speed differences spread them out, lockstep spreads fast.
+3. **Global shape rules:** A solid, hole-free region forces at least 1 unmoved point no matter what smooth update formula you pick.
 
 ---
 
@@ -28,32 +28,32 @@ Three hard walls govern collective behavior in large-scale AI and networked syst
 
 ### 2.1 Critical Thresholds, Grokking & Emergent Order in Large Systems
 
-- **Why It Is a Problem:** Teams routinely extrapolate small-scale pilot curves linearly when planning compute budgets or agent fleets. That straight-line habit misses sudden reliability cliffs and sharp capability jumps caused by collective interactions.
-- **What Physically Changes & Why It Works:** Statistical physics replaces single-unit averages with finite-size order-parameter tracking across spatial dimension and coupling-to-noise ratios. Metropolis updates on a 2D Ising lattice separate genuine collective alignment at `T_c = 2.269` from naive mean-field overestimates (`T_c = 4`). This framework shows why sharp global transitions require sufficient interaction dimensions and why small grids blur sharp corners into slopes.
-- **Hard Limit:** **Boundary Constraint (`boundary_constraint`).** Global order cannot form below the required interaction dimension or above the critical noise threshold. A 1D chain never transitions at positive temperature because one break splits the line. Industrial AI labs still lack reliable finite-size order parameters for neural training runs.
-- **What Proves It Wrong:** Suppose growing a 2D lattice past 40 by 40 fails to sharpen the alignment drop near `T_c = 2.269`. Or suppose a 1D chain holds lasting alignment at positive temperature. Then this boundary mechanism fails.
+- **Why It Is a Problem:** Teams often extend small pilot charts in a straight line when planning compute budgets or server fleets. That straight-line habit misses sudden reliability cliffs and sharp jumps caused by neighbor interactions.
+- **What Physically Changes & Why It Works:** Suppose 1,600 switches sit on a 40 by 40 grid, each set to +1 or -1. Each switch checks its 4 neighbors and flips to match them unless random noise flips it. At noise 3.0, the grid average stays near 0. At noise `T_c = 2.269`, the whole grid snaps toward +1 or -1. A naive average guess predicts the jump at noise 4.0, missing the true 2D jump by 76%. Tracking real 2D grids separates genuine jumps from smooth finite-grid rounding.
+- **Hard Limit:** **Boundary Constraint (`boundary_constraint`).** Global order cannot form below the required number of neighbor links or above the critical noise limit. On a 1D line of 1,600 switches, each switch has only 2 neighbors. One random flip cuts the chain in half, so lasting order never survives any noise above 0.
+- **What Proves It Wrong:** Suppose growing a 2D grid past 40 by 40 fails to sharpen the alignment drop near `T_c = 2.269`. Or suppose a 1D chain holds lasting alignment above noise 0. Then this boundary rule fails.
 - **Evidence Pin:** `lmu-physics-course-concepts-research` — `analysis/deep/ising-phase-transition.json` | SHA-256: `ce913bbc587856c0c75c8664f8c01ed6dbc3f3d731326541c6c4d2d6a683088a`
 
 ### 2.2 Coupled Synchronization & Systemic Cascades in Networks
 
-- **Why It Is a Problem:** Independent servers, power controllers, or trading bots often run on different natural schedules. Once they react to shared live telemetry, the fleet can lock into a synchronized retry storm or crash without any central leader.
-- **What Physically Changes & Why It Works:** Network dynamics models distributed units as coupled phase oscillators pulled toward a shared order parameter `r` via `K*r*sin(psi - theta_i)`. Once coupling `K` crosses `2 / (pi * g(0))`, locked units raise `r`. Higher `r` widens the capture band and pulls more units into lockstep. Finite populations also carry a `1 / sqrt(N)` coherence floor that seeds this loop.
-- **Hard Limit:** **Feedback or Delay (`feedback_or_delay`).** Mutual feedback amplifies tiny alignments into a network-wide cascade whenever coupling beats natural diversity. Real systems run on sparse graphs with latency and split pace groups, where naive all-to-all thresholds miss sudden herd lock-in.
-- **What Proves It Wrong:** Suppose raising coupling `K` past `2 / (pi * g(0))` fails to lift `r` above the `1 / sqrt(N)` noise floor in a dense single-peaked group. Or suppose `r` grows linearly from zero with no jump. Then this loop fails.
+- **Why It Is a Problem:** Suppose 100 servers run checks on their own natural beats, spread between 58 and 62 times per minute. Once they react to the same live load chart, the whole fleet can lock onto the exact same second without any leader.
+- **What Physically Changes & Why It Works:** Network math tracks each unit's beat and measures group alignment `r` from 0 (spread out) to 1 (locked). With 100 random servers, beats cancel out near `1 / sqrt(100) = 0.10`. Each server shifts its beat toward the group by strength `K * r`. Once `K` passes `2 / (pi * g(0))`, 15 locked servers lift `r` from 0.10 to 0.25. That jump multiplies the pull `K * r` by 2.5x, grabbing 30 more servers until the fleet fires in lockstep.
+- **Hard Limit:** **Feedback or Delay (`feedback_or_delay`).** Mutual feedback amplifies tiny alignments above the `1 / sqrt(N)` random floor whenever pull beats natural speed spread. Real networks also have message delays and partial links, so simple all-to-all formulas miss sudden herd lock-in.
+- **What Proves It Wrong:** Suppose raising `K` past `2 / (pi * g(0))` fails to lift `r` above the `1 / sqrt(N)` floor in a fully linked group. Or suppose `r` grows in a straight line from 0 with no sudden jump. Then this feedback loop fails.
 - **Evidence Pin:** `lmu-physics-course-concepts-research` — `analysis/deep/kuramoto-synchronization.json` | SHA-256: `f6de47f1544241f68c2c22982406ed095cc94ca2b8be476515c2a4f41b791607`
 
 ### 2.3 Global Topological Obstructions & Fixed-Point Guarantees
 
-- **Why It Is a Problem:** Multi-agent learning, automated market makers, and implicit neural layers rely on iterative updates to reach equilibrium. Checking local update formulas alone cannot show whether a steady point exists or whether updates will cycle forever.
-- **What Physically Changes & Why It Works:** Topological analysis checks the global shape of the state domain and continuity of the self-map rather than single trajectories. By Brouwer's theorem, any fixed-point-free continuous map on a closed, hole-free disk would retract the disk onto its rim without tearing. Because that collapse is impossible, at least one unmoved fixed point must exist regardless of formula details.
-- **Hard Limit:** **Boundary Constraint (`boundary_constraint`).** A closed, hole-free boundary forces a fixed point to exist. Punching a hole (turning a disk into a flat ring) removes that obstruction so rotation moves every point endlessly. Existence also guarantees neither where the fixed point sits nor that iterative solvers will reach it.
-- **What Proves It Wrong:** Suppose a continuous map on a closed, hole-free disk moves every point without tearing. Or suppose cutting a hole still blocks rotation from moving every point. Then the topological obstruction breaks.
+- **Why It Is a Problem:** Multi-agent games and automated pricing rules repeat small update steps to find a steady state. Checking local formulas alone cannot show whether a steady point exists or whether updates will loop forever.
+- **What Physically Changes & Why It Works:** Take a solid flat circle of radius 1, holding every point `(x, y)` with `x*x + y*y <= 1`. Suppose a smooth rule moves every point inside the circle without tearing—for example, moving `(x, y)` to `(0.5*x + 0.2, 0.5*y)`. Here `(0.4, 0)` lands right back on `(0.4, 0)`. Moving every single point without tearing would fold the solid circle onto its outer rim, which is impossible. By Brouwer's theorem, at least 1 point must stay fixed.
+- **Hard Limit:** **Boundary Constraint (`boundary_constraint`).** A solid, hole-free boundary forces at least 1 fixed point to exist. Punching a hole of radius 0.2 makes a flat ring (`0.2 <= radius <= 1`). Now turning every point by 10 degrees moves 100% of the points forever. Proving a fixed point exists also does not tell a program how to find it quickly.
+- **What Proves It Wrong:** Suppose a tear-free rule moves every point on a solid circle of radius 1. Or suppose a 10-degree turn on a punched ring still leaves a point fixed. Then this shape rule fails.
 - **Evidence Pin:** `topology-geometry-course-concepts-research` — `analysis/deep/brouwer-fixed-point.json` | SHA-256: `62b25d127535469ece9fbdfe91138938f857a454574ac541f697fb7fbaa4875c`
 
 ---
 
 ## 3. What This Whitepaper Does Not Show
 
-1. **No Human-Approved Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and boundaries.
-2. **No Constructive Convergence Proof:** Proving a threshold or fixed point exists in an ideal lattice or disk does not guarantee fast numerical convergence in live networks.
+1. **No Human-Approved Claims (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and boundaries.
+2. **No Fast Search Guarantee:** Proving a threshold or fixed point exists on an ideal grid or circle does not guarantee fast convergence in live networks.
 3. **Pinned Anchor Repositories Only:** All evidence traces strictly to `lmu-physics-course-concepts-research` and `topology-geometry-course-concepts-research`.

@@ -54,19 +54,19 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
   return (
     <div className="landscape-page" data-testid="frontier-landscape-page">
       <OpeningBand
-        kicker="Frontier Taxonomy · Topics, Subtopics, Research Problems & Solution Approaches"
+        kicker="Frontier Map · Everyday Problems, Design Changes & Real-World Limits"
         title={
           <>
-            {data.summary.total_topics} frontier topics, {data.summary.total_subtopics} subtopics —{" "}
-            <em>every problem mapped to its solution and physical limit</em>
+            {data.summary.total_topics} research topics, {data.summary.total_subtopics} subtopics —{" "}
+            <em>every problem paired with its fix and physical limit</em>
           </>
         }
-        dek="A plain-language, source-pinned map across AI systems, agents, world models, control, optimization, and alignment: what breaks, what changed, why it helps, and what test would disprove it."
+        dek="A plain-language map of modern AI, chips, and control systems. See what breaks, what changed, why the fix works, and what test proves it wrong."
       />
 
       <div style={{ margin: "14px 0" }}>
         <BoundaryNote>
-          Every subtopic below is anchored to a SHA-256-pinned trend packet and separates Academic theory, Industrial Lab recipes, and Industry production reality. Unreviewed entries keep <code>claims_allowed: false</code>.
+          Every subtopic is locked to a file fingerprint (SHA-256) and separates university theory, lab recipes, and real company results. Unreviewed entries stay drafts waiting for human approval (<code>claims_allowed: false</code>).
         </BoundaryNote>
       </div>
 
@@ -100,7 +100,7 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
             className="palette-input"
             data-testid="landscape-search"
             style={{ maxWidth: "360px" }}
-            placeholder="Search topics, research problems, or solution approaches…"
+            placeholder="Search topics, problems, or fixes…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -174,11 +174,13 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
                   <h2 style={{ margin: "4px 0 6px" }}>{activeSubtopic.title}</h2>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
                     <StatusTag kind={activeSubtopic.claims_allowed ? "company" : "reading"}>
-                      {activeSubtopic.claims_allowed ? "claims_allowed: true" : "claims_allowed: false"}
+                      {activeSubtopic.claims_allowed
+                        ? "Human approved (claims_allowed: true)"
+                        : "Draft waiting for human approval (claims_allowed: false)"}
                     </StatusTag>
-                    <span className="palette-group">Maturity: {activeSubtopic.maturity}</span>
+                    <span className="palette-group">Readiness: {activeSubtopic.maturity}</span>
                     {activeSubtopic.anchor_repo && (
-                      <span className="palette-group">Anchor: {activeSubtopic.anchor_repo}</span>
+                      <span className="palette-group">Course source: {activeSubtopic.anchor_repo}</span>
                     )}
                   </div>
                 </div>
@@ -213,39 +215,39 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
               {/* Structured Problem -> Solution Summary Grid */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "12px", marginBottom: "16px" }}>
                 <div className="drift-banner" style={{ margin: 0 }}>
-                  <div className="eyebrow" style={{ color: "var(--teal)", marginBottom: "4px" }}>Research Problem</div>
+                  <div className="eyebrow" style={{ color: "var(--teal)", marginBottom: "4px" }}>What Breaks (Research Problem)</div>
                   <p style={{ margin: "0 0 8px", fontSize: "13.5px" }}>{activeSubtopic.research_problem || "Not recorded."}</p>
                   <p style={{ margin: 0, fontSize: "12.5px", color: "var(--muted)" }}>
                     <strong>Plain answer:</strong> {activeSubtopic.plain_answer || "—"}
                   </p>
                 </div>
                 <div className="drift-banner" style={{ margin: 0 }}>
-                  <div className="eyebrow" style={{ color: "var(--teal)", marginBottom: "4px" }}>Solution Approach</div>
+                  <div className="eyebrow" style={{ color: "var(--teal)", marginBottom: "4px" }}>What Changed (Solution Approach)</div>
                   <p style={{ margin: "0 0 8px", fontSize: "13.5px" }}>{activeSubtopic.solution_approach || "Not recorded."}</p>
                   <p style={{ margin: 0, fontSize: "12.5px", color: "var(--muted)" }}>
-                    <strong>Causal mechanism:</strong> {activeSubtopic.mechanism || "—"}
+                    <strong>Why the fix works:</strong> {activeSubtopic.mechanism || "—"}
                   </p>
                 </div>
               </div>
 
               {/* 3-Lens Triangulation */}
               <div style={{ marginBottom: "16px" }} data-testid="landscape-three-lenses">
-                <h3 style={{ margin: "0 0 8px" }}>3-Lens Triangulation (Academia vs Industrial Lab vs Industry)</h3>
+                <h3 style={{ margin: "0 0 8px" }}>3-View Reality Check (Universities vs. Research Labs vs. Real Companies)</h3>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px" }}>
                   <div className="why-rung-card" style={{ cursor: "default" }}>
-                    <div className="eyebrow" style={{ color: "var(--teal)" }}>1. Academia Signal</div>
+                    <div className="eyebrow" style={{ color: "var(--teal)" }}>1. University Theory (Academia)</div>
                     <p className="why-rung-a" style={{ marginTop: "4px" }}>{activeSubtopic.three_lenses.academia_signal || "—"}</p>
                   </div>
                   <div className="why-rung-card" style={{ cursor: "default" }}>
-                    <div className="eyebrow" style={{ color: "var(--teal)" }}>2. Industrial Lab Signal</div>
+                    <div className="eyebrow" style={{ color: "var(--teal)" }}>2. Research Lab Recipe (Industrial Lab)</div>
                     <p className="why-rung-a" style={{ marginTop: "4px" }}>{activeSubtopic.three_lenses.industrial_lab_signal || "—"}</p>
                   </div>
                   <div className="why-rung-card" style={{ cursor: "default" }}>
-                    <div className="eyebrow" style={{ color: "var(--teal)" }}>3. Industry Reality</div>
+                    <div className="eyebrow" style={{ color: "var(--teal)" }}>3. Real Company Reality (Industry)</div>
                     <p className="why-rung-a" style={{ marginTop: "4px" }}>{activeSubtopic.three_lenses.industry_signal || "—"}</p>
                   </div>
                   <div className="why-rung-card" style={{ cursor: "default", borderColor: "#d97745" }}>
-                    <div className="eyebrow" style={{ color: "#f5b995" }}>4. Gap Diagnosis</div>
+                    <div className="eyebrow" style={{ color: "#f5b995" }}>4. Where Theory and Practice Clash (Gap Diagnosis)</div>
                     <p className="why-rung-a" style={{ marginTop: "4px" }}>{activeSubtopic.three_lenses.gap_diagnosis || "—"}</p>
                   </div>
                 </div>
@@ -253,7 +255,7 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
 
               {/* Interactive 5-Rung Why-Ladder */}
               <div style={{ marginBottom: "16px" }}>
-                <h3 style={{ margin: "0 0 8px" }}>5-Rung Deep Why-Ladder &amp; Disproof Test</h3>
+                <h3 style={{ margin: "0 0 8px" }}>5-Step Plain-Language Proof (Why-Ladder) &amp; Disproof Test</h3>
                 <WhyLadderDiagram
                   fundamentalLimitLabel={formatLimitLabel(activeSubtopic.fundamental_limit)}
                   whatChanged={activeSubtopic.solution_approach}
@@ -269,13 +271,17 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
               <StateBanner
                 tone={activeSubtopic.claims_allowed ? "calm" : "hold"}
                 label={activeSubtopic.review_status}
-                meaning={activeSubtopic.claims_allowed ? "claims_allowed: true" : "claims_allowed: false"}
+                meaning={
+                  activeSubtopic.claims_allowed
+                    ? "Human approved (claims_allowed: true)"
+                    : "Draft waiting for human approval (claims_allowed: false)"
+                }
                 head={formatPinnedSourceHead(activeSubtopic.anchor_repo, activeSubtopic.anchor_path)}
                 line={formatPinnedSourceLine(activeSubtopic.source_sha256, activeSubtopic.answer_changing_condition)}
               />
             </>
           ) : (
-            <p className="muted">Select a subtopic from the taxonomy tree to inspect its research problem and solution approach.</p>
+            <p className="muted">Pick any subtopic on the left to read its plain-language problem, fix, and real-world limit.</p>
           )}
         </section>
       </div>

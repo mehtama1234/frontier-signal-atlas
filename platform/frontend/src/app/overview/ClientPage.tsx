@@ -30,43 +30,43 @@ export default function Home() {
   } = summarizeOperationsAttention(ops);
   return (
     <>
-      <div className="eyebrow">Signal-Desk Studio</div>
+      <div className="eyebrow">Signal-Desk Studio · Plain-Language Guide</div>
       <h1>Workspace overview</h1>
       <p className="intro">
-        Trace research evidence into serving decisions and verified department
-        runs.
+        Follow research facts from source files to hardware plans and checked team runs.
+        Every step stays a draft waiting for human approval.
       </p>
       <section className="journey-map" aria-labelledby="journey-heading">
         <div className="row journey-heading">
           <div>
-            <div className="eyebrow">Connected workflow</div>
+            <div className="eyebrow">Four-step workflow</div>
             <h2 id="journey-heading">Move evidence toward action</h2>
           </div>
-          <span className="muted">Each stage keeps its own review gate</span>
+          <span className="muted">A human reviews each stage before the next stage starts</span>
         </div>
         <div className="journey-steps">
           <Link className="journey-step" href="/atlas">
             <span className="journey-number">01 · RESEARCH</span>
             <strong>Inspect evidence</strong>
-            <span>Review sources, claims, and open Watchlist signals.</span>
+            <span>Read pinned source files, plain-language claims, and active alerts.</span>
             <span className="journey-link">Open AtlasOS →</span>
           </Link>
           <Link className="journey-step" href="/fabric">
             <span className="journey-number">02 · PLAN</span>
             <strong>Compare resource choices</strong>
-            <span>Explore bounded plans and inspect their assumptions.</span>
+            <span>Compare computer chip speed and cost before choosing a plan.</span>
             <span className="journey-link">Open FabricOS →</span>
           </Link>
           <Link className="journey-step" href="/agents">
             <span className="journey-number">03 · RUN</span>
             <strong>Execute verified work</strong>
-            <span>Track runs, human gates, replays, and outcomes.</span>
+            <span>Run checked tasks with human approval stops and full replay logs.</span>
             <span className="journey-link">Open AgentOS →</span>
           </Link>
           <Link className="journey-step" href="/operations">
             <span className="journey-number">04 · LEARN</span>
             <strong>Review and recover</strong>
-            <span>Follow audit history, worker health, and recovery work.</span>
+            <span>Check audit logs, fix stalled workers, and inspect past recoveries.</span>
             <span className="journey-link">Open Operations →</span>
           </Link>
         </div>
@@ -76,19 +76,19 @@ export default function Home() {
         <div>
           <div className="eyebrow">Focused workflows</div>
           <h2 id="specialist-workflows-heading">Review evidence and recover experiments</h2>
-          <p className="muted">These routes handle evidence intake and durable experiment recovery alongside the main research-to-action path.</p>
+          <p className="muted">Use these two tools to check uploaded hardware proof and restart stalled tests.</p>
         </div>
         <div className="journey-steps specialist-workflow-steps">
           <Link className="journey-step" href="/evidence">
             <span className="journey-number">EVIDENCE · INTAKE</span>
             <strong>Review hardware evidence</strong>
-            <span>Verify uploaded bundles, record an independent review, and propose a private Watchlist candidate.</span>
+            <span>Check uploaded hardware files, record an independent review, and suggest a new alert.</span>
             <span className="journey-link">Open evidence review →</span>
           </Link>
           <Link className="journey-step" href="/labs">
             <span className="journey-number">EXPERIMENTS · RECOVERY</span>
             <strong>Run and recover experiments</strong>
-            <span>Inspect run history, handle queue backpressure, compare retries, and record an operator disposition.</span>
+            <span>Inspect past test runs, clear busy queues, compare retries, and log your decision.</span>
             <span className="journey-link">Open phase labs →</span>
           </Link>
         </div>
@@ -96,7 +96,7 @@ export default function Home() {
       <section className="overview-attention" aria-labelledby="overview-attention-heading">
         <div className="row overview-attention-heading">
           <div>
-            <div className="eyebrow">Tenant-scoped status</div>
+            <div className="eyebrow">Team workspace status</div>
           <h2 id="overview-attention-heading">Tenant operations</h2>
           </div>
           <Link className="journey-link" href="/operations">Open full Operations →</Link>
@@ -114,23 +114,23 @@ export default function Home() {
           <article className="attention-card">
             <div className="row attention-card-label"><div className="eyebrow">AgentOS · recovery</div><span className={`attention-state ${agentNeedsReview ? "needs-attention" : "all-clear"}`}>{agentNeedsReview ? "Needs review" : "Clear"}</span></div>
             <h3>{ops.agent_jobs.expired_leases} expired leases</h3>
-            <p>{ops.agent_jobs.failed} failed runs in this tenant snapshot. Open the lease list to inspect the verified run history.</p>
+            <p>{ops.agent_jobs.failed} failed runs in this team snapshot. Open the list to inspect the verified run history.</p>
             <Link href="/operations#expired-leases">Review AgentOS recovery →</Link>
           </article>
           <article className="attention-card">
             <div className="row attention-card-label"><div className="eyebrow">Labs · worker</div><span className={`attention-state ${labNeedsReview ? "needs-attention" : "all-clear"}`}>{labNeedsReview ? "Needs review" : "Healthy"}</span></div>
             <h3>{ops.lab_worker.queue.recovery_items.length} recovery items</h3>
-            <p>Worker {ops.lab_worker.status.replaceAll("_", " ")}. Review queue recovery and recent attempts before retrying work.</p>
+            <p>Worker {ops.lab_worker.status.replaceAll("_", " ")}. Check stalled queue items and recent attempts before retrying work.</p>
             <Link href="/operations#lab-worker-recovery">Review lab recovery →</Link>
           </article>
           <article className="attention-card">
             <div className="row attention-card-label"><div className="eyebrow">Atlas · publication</div><span className={`attention-state ${publicationNeedsReview ? "needs-attention" : ciPending ? "in-progress" : "all-clear"}`}>{publicationNeedsReview ? "Needs review" : ciPending ? "In progress" : "Clear"}</span></div>
-            <h3>Delivery and CI status</h3>
+            <h3>Delivery and automated check status</h3>
             <dl>
               <div><dt>Missing delivery reports</dt><dd>{missingReports}</dd></div>
               <div><dt>Publisher failures</dt><dd>{publisherFailures}</dd></div>
-              <div><dt>CI pending / failed</dt><dd>{ciPending} / {ciFailures}</dd></div>
-              <div><dt>Integrity failures</dt><dd>{integrityFailures}</dd></div>
+              <div><dt>Automated checks (CI) pending / failed</dt><dd>{ciPending} / {ciFailures}</dd></div>
+              <div><dt>File fingerprint failures</dt><dd>{integrityFailures}</dd></div>
             </dl>
             <Link href="/operations#publication-flow">Review publication activity →</Link>
           </article>
@@ -157,7 +157,10 @@ export default function Home() {
       </div>}
       <div className="columns">
         <section className="panel hero" style={{ flex: 1.7 }}>
-          <h2>North Star flywheel</h2>
+          <h2>How the three workspaces connect</h2>
+          <p className="muted" style={{ marginTop: 0 }}>
+            Evidence flows from research reading to chip planning and checked runs.
+          </p>
           <svg
             className="chart"
             viewBox="0 0 560 270"
@@ -185,9 +188,9 @@ export default function Home() {
               <path d="M258 62L134 182M166 203H398M429 182L305 65" />
             </g>
             {[
-              [280, 53, "AtlasOS", "Evidence radar", "atlas", "#82d8c0"],
-              [422, 203, "FabricOS", "Inference fabric", "fabric", "#b3a5ef"],
-              [135, 203, "AgentOS", "Verified workflows", "agents", "#83baf0"],
+              [280, 53, "AtlasOS", "Research & evidence", "atlas", "#82d8c0"],
+              [422, 203, "FabricOS", "Chip speed & cost", "fabric", "#b3a5ef"],
+              [135, 203, "AgentOS", "Checked team runs", "agents", "#83baf0"],
             ].map(([x, y, name, sub, url, col]) => (
               <Link href={"/" + url} key={name}>
                 <g transform={`translate(${x},${y})`}>
@@ -212,7 +215,10 @@ export default function Home() {
           </svg>
         </section>
         <section className="panel">
-          <h2>Fundamental limits</h2>
+          <h2>Six physical and data limits</h2>
+          <p className="muted" style={{ marginTop: 0 }}>
+            Every research finding hits one of six real-world walls, such as missing data or slow wires.
+          </p>
           {limits.map((l, i) => (
             <div key={l}>
               <div className="row">
@@ -236,24 +242,24 @@ export default function Home() {
       </div>
       <section className="panel" style={{ marginTop: "1rem" }}>
         <div className="row">
-          <h2>Live flywheel telemetry</h2>
+          <h2>Live savings and safety checks</h2>
           <span className="tag">
             {fw ? `${fw.completed_runs}/${fw.runs_count} runs completed` : "—"}
           </span>
         </div>
         <div className="kpis" style={{ marginTop: "0.75rem" }}>
           <div className="card">
-            <div className="muted">Tokens saved</div>
+            <div className="muted">Words (tokens) saved</div>
             <div className="big">{fw?.total_tokens_saved ?? "—"}</div>
           </div>
           <div className="card">
-            <div className="muted">FabricOS ms saved</div>
+            <div className="muted">Chip wait time saved (ms)</div>
             <div className="big">
               {fw ? fw.total_fabric_ms_saved.toFixed(1) : "—"}
             </div>
           </div>
           <div className="card">
-            <div className="muted">Decision alerts</div>
+            <div className="muted">Paused safety alerts</div>
             <div className="big">{fw?.flywheel_alerts.length ?? "—"}</div>
           </div>
           <div className="card">
@@ -263,7 +269,7 @@ export default function Home() {
         </div>
         {fw && fw.flywheel_alerts.length > 0 && (
           <div style={{ marginTop: "0.75rem" }}>
-            <div className="muted">Recent halted verifier escalations</div>
+            <div className="muted">Recent runs paused for human check</div>
             {fw.flywheel_alerts.slice(0, 3).map((a, i) => (
               <div key={i} className="mono" style={{ marginTop: "0.25rem" }}>
                 <Link href={`/agents?run=${encodeURIComponent(a.run_id)}`}>Inspect {a.blueprint_id} run</Link> · {a.role} ({a.gate_type}): {a.reason}
@@ -295,7 +301,7 @@ export default function Home() {
         {!fw && !flywheelError && <p className="muted" role="status">Loading live flywheel telemetry…</p>}
       </section>
       <Link className="action" href="/labs">
-        Explore phase-transition labs →
+        Explore hands-on test labs →
       </Link>
     </>
   );

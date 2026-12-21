@@ -3,24 +3,24 @@
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Audience:** Decision-makers, engineers, and readers with zero prior background in game theory or automated markets.
-> **Writing Standard:** Direct everyday words, short sentences, zero analogies, zero buzzwords, zero unverified claims.
+> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords, zero unverified claims.
 > **Pinned Sources:** `frontier-landscape.json` (Topic 2, 3 subtopics), anchored in `mit-game-theory-concepts-research`.
 
 ---
 
 ## 1. Start From Zero
 
-Most single-user AI tools solve a fixed puzzle where the environment does not fight back. **Strategic agents** operate in a different world. Multiple automated programs buy cloud compute, bid for ad slots, set retail prices, or negotiate tasks at the same time.
+One isolated AI tool solves a fixed puzzle where the rules never push back. **Strategic agents** operate in a different setting. Many automated programs buy cloud compute, bid for ad slots, set retail prices, or negotiate tasks at the same time.
 
-In these shared spaces, your best move depends on what every other program decides to do. When one company changes its bidding software or pricing rule, rival programs observe the shift and change their own rules in response.
+In shared markets, your best move depends on what every rival program does. When one firm changes its bidding software, rival programs see the shift and change their rules in response.
 
-**Incentive design** studies how to write market rules, message protocols, and reputation systems so self-interested programs behave predictably. Engineers cannot assume agents will tell the truth just because a prompt asks them to be honest. If lying, shading a bid, or quietly matching high prices earns more profit, optimizing software will find that path.
+**Incentive design** sets payment rules, proof costs, and memory rules so self-interested programs act predictably. Asking a program to be honest does not work if shading a bid, bluffing, or matching high prices earns more profit.
 
 Three hard walls govern every multi-agent market:
 
-1. **Payment rules:** Paying your own bid rewards hiding your true value, while decoupling price from bid can shift behavior.
-2. **Hidden facts:** Free words carry zero proof whenever two agents have conflicting goals.
-3. **Delayed consequences:** Future punishment deters cheating only when agents care about tomorrow and can see who broke the rule.
+1. **Payment rules:** Paying your own bid rewards hiding true value, while charging the runner-up's bid changes the math.
+2. **Hidden facts:** Free words carry zero proof whenever sender and receiver goals conflict.
+3. **Delayed consequences:** Future punishment stops cheating only when programs care about tomorrow and can see who broke the rule.
 
 ---
 
@@ -28,26 +28,26 @@ Three hard walls govern every multi-agent market:
 
 ### 2.1 Ad, Attention & Compute Auctions for Automated Bidders
 
-- **Why It Is a Problem:** When a buyer pays their own winning bid, reporting the full true value leaves zero profit. Automated bidders therefore shade their offers downward and waste compute guessing what rivals will bid.
-- **What Physically Changes & Why It Works:** A second-price sealed auction decouples winning from pricing. The highest bidder still wins the item or compute slot, but pays the second-highest bid instead of their own. Under private independent values, a bidder's submitted number decides only whether they win, not what they pay upon winning. Shading downward risks losing a profitable slot, while bidding above true value risks overpaying.
-- **Hard Limit:** **Incentive or Proxy Gap (`incentive_or_proxy_gap`).** Decoupling payment from bid closes the reporting gap only for a single item with private values and no budget limits. Real ad exchanges and cloud spot markets combine multiple slots, hidden quality multipliers, tight budgets, and shared uncertain values, which immediately reopen strategic bid shading.
-- **What Proves It Wrong:** If bidders share one uncertain value or face tight multi-round budgets, truthful bidding loses money to overpayment or drains budgets early, disproving universal second-price honesty.
+- **Why It Is a Problem:** Suppose an ad slot is worth `$10` to you. If you pay your own winning bid, bidding `$10` leaves `$10 - $10 = $0` profit. Automated bidders therefore cut their bids to `$7` or `$8` and burn compute guessing rival bids.
+- **What Physically Changes & Why It Works:** A second-price sealed auction separates winning from price. The highest bidder wins the slot, but pays the second-highest bid. Suppose your rival bids `$7`. Bidding your true `$10` wins and charges `$7`, leaving `$3` profit. Shading down to `$6` loses that `$3` profit, while bidding `$12` risks paying `$11` for a `$10` slot (`-$1` loss). Under private independent values, reporting true value beats every other bid.
+- **Hard Limit:** **Incentive or Proxy Gap (`incentive_or_proxy_gap`).** Decoupling price from bid works only for `1` item with private values and no cash cap. Suppose you have a `$12` daily cap across `3` slots. Bidding `$10` on slot 1 can drain your cash before cheaper `$3` slots arrive, bringing bid shading right back.
+- **What Proves It Wrong:** If bidders share one uncertain value or face tight multi-round budgets, truthful bidding loses money to overpayment or drains budgets early.
 - **Evidence Pin:** `mit-game-theory-concepts-research` — `analysis/deep/auctions.json` | SHA-256: `60cfb440e55e35f324d62411e5bd2bc7d57352991850a920786d4febc44d66d1`
 
 ### 2.2 Costly Signaling vs. Cheap Talk in Agent Communication
 
-- **Why It Is a Problem:** Multi-agent software platforms routinely pass free-text confidence scores and status summaries across trust boundaries. When an external vendor or sub-agent has a conflicting objective, a low-quality agent can copy the exact same confident claim at zero cost.
-- **What Physically Changes & Why It Works:** Communication design separates free messages (**cheap talk**) from observable commitments whose cost differs by hidden sender type (**costly signaling**). Free words transfer useful information only when sender and receiver goals stay closely aligned. When goals diverge, the receiver requires an action—such as a repair warranty, financial stake, or cryptographic proof—that costs a weak agent much more than a strong agent. Checking that differential cost prevents receivers from trusting empty assertions.
-- **Hard Limit:** **Information (`information`).** Private facts cannot move reliably from sender to receiver through mere claims. Information transfers across a trust boundary only when aligned incentives or type-dependent costs separate honest senders from imitators.
-- **What Proves It Wrong:** Suppose a fee or certificate costs weak and strong agents the same share of their payoff. Both types then pay it, and the signal fails to separate them.
+- **Why It Is a Problem:** Multi-agent platforms often pass free-text confidence scores between vendors. When goals conflict, a weak agent can copy a strong agent's "99% confident" message for `$0`.
+- **What Physically Changes & Why It Works:** Protocol design separates free words (**cheap talk**) from observable actions whose cost differs by true quality (**costly signaling**). Suppose a strong seller has a `2%` defect rate, a weak seller has a `40%` defect rate, and buyers pay a `$15` bonus for proven quality. Requiring a `$100` refund per defect costs the strong seller `0.02 * $100 = $2` per unit (`+$13` net gain). It costs the weak seller `0.40 * $100 = $40` per unit (`-$25` net loss). Only the strong seller accepts the rule, revealing true quality.
+- **Hard Limit:** **Information (`information`).** Private facts do not move reliably through free claims. Information crosses a trust boundary only when goals match or type-dependent costs stop weak senders from copying.
+- **What Proves It Wrong:** Suppose a flat `$10` certificate costs weak and strong agents equally. Both pay `$10` to grab the `$15` bonus, and the signal fails to separate them.
 - **Evidence Pin:** `mit-game-theory-concepts-research` — `analysis/concepts/concept-atlas.json` | SHA-256: `5ab4d99bd0a616b7a562bde88db7ea2d57e03f9b8c3026e8025376c38fefb199`
 
 ### 2.3 Repeated Play, Algorithmic Collusion & Reputation Enforcement
 
-- **Why It Is a Problem:** In a single isolated encounter, cheating pays more immediately and carries no future penalty. Yet repeating interactions with automated pricing software creates a second risk: programs can learn to hold prices artificially high without ever sending an explicit message.
-- **What Physically Changes & Why It Works:** Moving from one-shot encounters to indefinitely repeated play with memory links today's choice to tomorrow's payoff. Contingent strategies—such as matching cooperation until a partner defects and then retaliating—turn future rounds into a self-enforcing lever. When agents value future rounds strongly enough, the lost future profit from a price war outweighs a one-day gain from undercutting. However, the Folk Theorem proves this exact same mechanism sustains both healthy reputation trust and tacit algorithmic collusion.
-- **Hard Limit:** **Feedback or Delay (`feedback_or_delay`).** Retaliation and reputation updates arrive only in later rounds. Cooperation or collusion holds only when players discount future rounds slowly enough and observe past deviations clearly enough for the delayed penalty to bite.
-- **What Proves It Wrong:** If patience drops below the critical threshold (`0.50` in the pinned Prisoner's Dilemma model) or agents cannot see who cheated, cooperation collapses back to defection.
+- **Why It Is a Problem:** In `1` isolated round, cheating pays more immediately with zero future penalty. Yet repeating rounds with automated pricing bots creates a second hazard: bots can hold prices high without ever sending an explicit agreement.
+- **What Physically Changes & Why It Works:** Repeated play with move memory links today's move to tomorrow's payoff. Suppose cooperating pays `$5` per round, cheating today pays `$8` (`+$3` gain), and retaliation drops every future round to `$2` (`-$3` loss per round). If an agent values each next round at `0.60` of today's dollar, total future loss equals `$3 * 0.60 / (1 - 0.60) = $4.50`. Because `$4.50 > $3`, cheating does not pay. The Folk Theorem proves this exact same math sustains both honest reputation and tacit price fixing.
+- **Hard Limit:** **Feedback or Delay (`feedback_or_delay`).** Penalties arrive only in future rounds. Cooperation or collusion holds only when agents value future rounds highly enough and observe who cheated.
+- **What Proves It Wrong:** If patience drops below `0.50` in the pinned Prisoner's Dilemma model (where future loss falls below `$3`) or agents cannot see who cheated, cooperation collapses back to defection.
 - **Evidence Pin:** `mit-game-theory-concepts-research` — `analysis/deep/folk_theorem.json` | SHA-256: `33a5a55d3cb992af1b2e33f451911a56474163525655a731baceaa32a49a669d`
 
 ---

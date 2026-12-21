@@ -2,19 +2,19 @@
 ## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Engineering leaders, developers, and decision-makers with zero prior background in AI coding agents.
-> **Writing Standard:** Direct everyday words, short sentences, zero analogies, zero buzzwords, zero unverified claims.
+> **Audience:** Engineering leaders, developers, and decision-makers with zero prior background in AI coding assistants.
+> **Writing Standard:** Direct everyday words, concrete numbers, short sentences, zero analogies, zero buzzwords, zero unverified claims.
 > **Pinned Sources:** `frontier-landscape.json` (Topic 7, 5 subtopics), `stanford-cs146s-modern-software-dev-concepts-research`.
 
 ---
 
 ## 1. Start From Zero
 
-An AI coding agent is a program that reads code files, runs terminal commands, and edits software on a developer's behalf. Writing code lines is now cheap and fast. Shipping reliable software has not become equally fast.
+An AI coding assistant is a program that reads software files, runs terminal commands, and writes code edits. Typing code lines is now cheap and fast. Shipping reliable software has not sped up at the same rate.
 
-When an agent edits a real codebase, five bottlenecks replace raw typing speed. Loading too many tool manuals crowds its working context. Contradictory repository documents push it toward stale rules. Noisy security alerts exhaust human reviewers. Public coding leaderboards leak past solutions, and sampled unit tests still miss rare edge cases.
+When an assistant edits a real project, five concrete walls replace typing speed. Loading 120 tool manuals upfront crowds every prompt. Conflicting project files push the assistant toward stale rules. Noisy security alerts bury human reviewers. Public scoreboards leak past answers, and sampled unit tests still miss rare inputs.
 
-Modern AI-native software engineering focuses on the harness around the model rather than raw generation speed. Teams strip unused tool definitions, rank authoritative documents, filter review noise, evaluate on private repositories, and verify critical logic with mathematical proof checkers.
+AI-native software engineering focuses on the checks around the model rather than raw typing speed. Teams load tools only on demand, rank authoritative documents, cut review noise, test on private repositories, and verify critical rules with mathematical proof checkers.
 
 ---
 
@@ -22,65 +22,65 @@ Modern AI-native software engineering focuses on the harness around the model ra
 
 ### 2.1 Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills
 
-**Why It Is a Problem:** Many coding harnesses dump dozens of verbose tool definitions and full runbooks into every prompt. On every turn, the model must read thousands of unused tokens before choosing a single action. Crowded context increases latency, raises token cost, and causes wrong tool selections.
+**Why It Is a Problem:** Many coding wrappers load every tool manual and full checklist into every prompt upfront. In the pinned CS146S lab, 120 always-loaded manuals average 190 word units each, burning `120 * 190 = 22,800` word units on every single turn. Reading thousands of unused instructions slows replies, raises cost, and causes wrong tool picks.
 
-**What Physically Changes & Why It Works:** Harnesses pair compact, typed tool interfaces with progressive-disclosure skill files that stay tiny until triggered. The default context holds only short trigger descriptions. When a matching task arrives, the harness loads the exact commands and judgment rules for that task alone.
+**What Physically Changes & Why It Works:** Wrappers pair compact tool definitions with on-demand skill files (`SKILL.md`) that stay hidden until needed. The default prompt holds only short 1-line triggers. When a matching task arrives, the wrapper loads only that checklist, cutting overhead from 22,800 down to 3,780 word units per turn (6x less, saving 380,400 units over 20 turns).
 
-**Hard Limit (`waiting_or_movement`):** Every always-loaded schema pays a repeated token-movement and attention tax on every turn inside a finite context window. Poorly written trigger lines flip this benefit by missing the right skill or firing on unrelated tasks.
+**Hard Limit (`waiting_or_movement`):** Every always-loaded manual pays a repeated reading and wait tax on every turn inside a fixed prompt budget. Poorly written trigger lines flip this gain by missing the right skill or firing on the wrong task.
 
-**What Proves It Wrong:** Load 100 or more raw tool schemas and full runbooks on every turn. If token latency, compute cost, and wrong-tool rates do not increase compared with lazy-loaded skills, progressive disclosure does not justify its trigger-testing overhead.
+**What Proves It Wrong:** Load 100 or more raw tool manuals and full checklists on every turn. If wait time, compute cost, and wrong-tool picks do not rise compared with on-demand loading, lazy loading does not pay for its trigger checks.
 
 - **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json`)
 - **Pinned SHA-256:** `0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5`
 
 ### 2.2 Context Engineering, Spec-Driven Dev & Authority Maps
 
-**Why It Is a Problem:** Real codebases accumulate outdated README files, old design notes, and newer architecture decisions that contradict one another. Without a rule for resolving clashes, a coding agent treats any prominent stale instruction file as ground truth and writes code against obsolete assumptions.
+**Why It Is a Problem:** Real codebases collect old guides, outdated notes, and newer architecture decisions that contradict one another. In one case study, 1 stale root file (`AGENTS.md`) disagreed with 2 newer accepted decisions on delivery guarantees and ID rules. Without a clear tie-breaker, the coding assistant guesses 50/50 and writes code against stale rules.
 
-**What Physically Changes & Why It Works:** Teams replace open-ended chat prompts with short one-page specifications and explicit Authority Maps. The Authority Map ranks runtime contracts, passing tests, and dated accepted decision records strictly above prose summaries. Locking constraints and non-goals before multi-file edits stops the agent from obeying stale files.
+**What Physically Changes & Why It Works:** Teams replace open-ended chat instructions with 1-page specifications and a 3-tier Authority Map. The map ranks (1) passing runtime tests, (2) dated accepted decisions, and (3) general prose guides in strict order. Locking non-goals and winning rules before multi-file edits stops stale files from poisoning new code.
 
-**Hard Limit (`information`):** Contradictory context destroys certainty about which rule is true. No ranking map can resolve a conflict if the human engineering team itself has not agreed which document is current and pruned the stale rule.
+**Hard Limit (`information`):** Contradictory instructions destroy certainty about which rule is true. No ranking map can fix a clash if the human engineering team has not agreed which rule is current and deleted the stale one.
 
-**What Proves It Wrong:** Give coding agents a repository containing a stale root instruction file and a newer decision record. If agents reliably obey the newer record without an Authority Map, or if bare prompts match one-page specs in consistency, explicit rankings are redundant.
+**What Proves It Wrong:** Give coding assistants a repository containing 1 stale root guide and 2 newer decision records. If assistants reliably follow the newer records without an Authority Map, explicit ranking rules are redundant.
 
 - **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json`)
 - **Pinned SHA-256:** `59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820`
 
 ### 2.3 Agentic Code Review, Security Noise & The Understanding Bottleneck
 
-**Why It Is a Problem:** AI agents generate clean-looking pull requests twice as fast, yet human reviews take longer and still miss production bugs. Blocking pull requests with uncalibrated LLM security scanners floods engineers with over 80% false alarms, causing alert fatigue and rubber-stamping.
+**Why It Is a Problem:** AI assistants can double weekly code changes from 10 to 20, yet human review queues grow slower and still miss bugs. Blocking merges with an uncalibrated AI security scanner raises roughly 85 false alarms out of every 100 alerts (85% noise), causing alert fatigue and blind approvals.
 
-**What Physically Changes & Why It Works:** Review pipelines separate deterministic low-noise checks (static analysis, dependency scans, and locked tests) from evidence-filtered AI critique. Smaller diffs cut queue wait times. Active comprehension checks require reviewers to verify behavioral side effects before merging instead of skimming raw generated code.
+**What Physically Changes & Why It Works:** Review pipelines put low-noise exact checks (static rule scans, dependency checks, and locked tests) in the blocking gate. Smaller code diffs shorten review wait times. Active walkthrough checks (`explain-diff`) require reviewers to verify real side effects before merging instead of skimming neat syntax.
 
-**Hard Limit (`incentive_or_proxy_gap`):** Clean syntax and noisy proxy scanners create a false appearance of safety. Only when a change sits behind complete automated checks that prove every real behavior can humans skip line-by-line review safely.
+**Hard Limit (`incentive_or_proxy_gap`):** Clean code formatting and noisy scanners create a false appearance of safety. Only when automated checks prove every real behavior can humans safely skip line-by-line review.
 
-**What Proves It Wrong:** Run uncalibrated LLM security scanners deterministically on doubled AI pull-request volume. If false positives stay below 5% and neither human review wait times nor escaped production defects rise, verification noise is not the bottleneck.
+**What Proves It Wrong:** Run uncalibrated AI security scanners on doubled code-change volume. If false alarms stay below 5% and neither review wait times nor production defects rise, verification noise is not the bottleneck.
 
 - **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/ai-security-scanning-false-positive-trap.json`)
 - **Pinned SHA-256:** `47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440`
 
 ### 2.4 Coding Evals, Benchmark Contamination & Private Repo Regression Suites
 
-**Why It Is a Problem:** A coding agent can rank first on a famous public leaderboard and still fail half of its real pull requests inside a company. Public benchmarks leak git history into training data, and loose test scripts reward memorized patches that fail real maintainer review.
+**Why It Is a Problem:** A coding assistant can top a public scoreboard and still fail most real changes inside a private company codebase. In the pinned CS146S Lab 6 test, a contaminated specialist beat a generalist 77.9% to 64.2% publicly. On private merges, that same specialist dropped 55.5 points to 22.4%, losing to the generalist's 38.2%.
 
-**What Physically Changes & Why It Works:** Evaluation moves from static public issue sets to continuously refreshed tasks, history-sanitized offline containers, and private internal pull-request regression suites. Stripping leaked commits and auditing test verifiers ensures that scores measure real problem solving rather than recall.
+**What Physically Changes & Why It Works:** Evaluation moves from static public issue sets to freshly pulled tasks, history-cleaned offline containers, and private internal change suites. Stripping leaked git commits and auditing test scripts ensures scores measure real engineering work instead of recalled public patches.
 
-**Hard Limit (`incentive_or_proxy_gap`):** Optimizing models against a contaminated or loose benchmark selects agents that pass narrow checks while breaking real repositories. Public benchmarks stay trustworthy only when they pull fresh issues, strip future git history, and audit grading scripts.
+**Hard Limit (`incentive_or_proxy_gap`):** Optimizing models for a leaked or loose public test selects assistants that pass narrow checks while breaking real repositories. Public tests stay trustworthy only when they pull fresh issues, scrub future git history, and audit graders.
 
-**What Proves It Wrong:** Measure static public leaderboard scores alongside private internal pull-request merge rates. If static public scores predict real private merge rates without git-history sanitization or verifier audits, private and live evaluation suites are unnecessary.
+**What Proves It Wrong:** Compare static public scoreboard ranks against private internal merge rates. If static public ranks reliably predict private merge rates without history cleaning or grader audits, private regression suites are unnecessary.
 
 - **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/coding-evals-contamination-private-benchmarks.json`)
 - **Pinned SHA-256:** `77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4`
 
 ### 2.5 Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding)
 
-**Why It Is a Problem:** When agents write code ten times faster, human reviewers and sampled unit tests cannot verify every critical edge case. Noisy LLM reviewers miss logic flaws and tire out engineers with false warnings.
+**Why It Is a Problem:** When assistants write code 10 times faster, humans and sampled unit tests (checking say 50 cases out of billions) cannot catch every rare bug. Meanwhile, AI code reviewers produce 82% to 86% false alarms on critical logic.
 
-**What Physically Changes & Why It Works:** Vericoding pairs LLM code generators with machine-checked proof assistants and automated formal verifiers such as Dafny, Verus for Rust, and Lean 4. The verifier rejects every invalid proof with zero false positives. Cheap agent retries turn into mathematical guarantees across all possible inputs.
+**What Physically Changes & Why It Works:** Vericoding pairs AI code writers with mathematical proof checkers such as Dafny, Verus for Rust, and Lean 4. The checker rejects every invalid proof with 0% false alarms. Even if the AI needs 10 cheap retries to pass, the accepted proof holds across 100% of valid inputs.
 
-**Hard Limit (`boundary_constraint`):** The formal checker enforces an exact mathematical boundary and never fatigues. However, if humans write weak rules or omit a real requirement, a valid proof still certifies the wrong program behavior.
+**Hard Limit (`boundary_constraint`):** The formal checker enforces an exact mathematical boundary and never tires. However, if a human writes an incomplete rule or misses a real requirement, a valid proof still certifies the wrong program behavior.
 
-**What Proves It Wrong:** Run LLM-generated proofs through Dafny, Verus, or Lean checkers on critical modules. If invalid code routinely passes verification while breaking its stated rule, or if writing specs always costs more than outage risk, vericoding does not pay off.
+**What Proves It Wrong:** Run AI-generated proofs through Dafny, Verus, or Lean on critical modules. If invalid code routinely passes while breaking its stated rule, or writing specs always costs more than outage risk, vericoding does not pay off.
 
 - **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json`)
 - **Pinned SHA-256:** `7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6`
@@ -90,5 +90,5 @@ Modern AI-native software engineering focuses on the harness around the model ra
 ## 3. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
-2. **No Universal Harness Formula:** Every safeguard depends on clean human specifications, active pruning of stale rules, and audited pass-fail tests.
+2. **No Universal Harness Formula:** Every safeguard depends on clean human specifications, active deletion of stale rules, and audited pass-fail tests.
 3. **Pinned Course Anchor:** All 5 subtopics above are anchored to `stanford-cs146s-modern-software-dev-concepts-research`.
