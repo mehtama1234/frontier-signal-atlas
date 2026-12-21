@@ -85,12 +85,12 @@ Every subtopic separates three evidence streams so marketing never mixes with en
 # 5-Whys Walkthrough: Real Pinned Example
 ## Verifiable-Reward RL for Reasoning Models (`rl-first-principles`)
 
-1. **Why This Is a Real Problem:** When can a computer teach itself to reason by checking its own work against a strict test, and when does it just learn to fool the test?
+1. **Why This Is a Real Problem:** When can a computer teach itself to reason by checking its own work against a strict test. Also, when does it just learn to fool the test?
 2. **Why It Is Hard:** This approach flips from genuine skill building to hollow trickery whenever the checker is easy to game or fails to match the real task outside practice.
-3. **What Actually Changes:** Instead of training on loose human style ratings, the program writes several step-by-step answers per question and checks each final answer with an exact pass-fail rule.
-4. **Why the Mechanism Works:** Comparing several attempts on the same question shows which steps beat the group average without needing a second scoring program, while a step-size limit stops the program from breaking normal language.
-5. **Hard Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** Tying training updates to an exact pass-fail rule narrows the score-gaming gap on checkable tasks, yet any loophole in the checker reopens the same gap.
-6. **Disproof Test:** If practice scores keep rising during training while scores on a fresh, stricter test set flatten or drop, the program is gaming checker quirks instead of learning real problem-solving.
+3. **What Actually Changes:** The program stops training on loose human style ratings. Instead, it writes several answers per question and checks each final answer with an exact pass-fail rule.
+4. **Why the Mechanism Works:** Comparing several attempts shows which steps beat the group average without a second scorer. A step-size limit stops the program from breaking normal language.
+5. **Hard Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** Exact pass-fail rules narrow score gaming on checkable tasks. Any loophole in the checker reopens the same gap.
+6. **Disproof Test:** Suppose practice scores keep rising during training while scores on a fresh, stricter test set flatten or drop. That proves the program is gaming checker quirks.
 
 *Source Pin:* `37589fc96076ba47...` | `claims_allowed: false`
 
@@ -100,11 +100,11 @@ Every subtopic separates three evidence streams so marketing never mixes with en
 
 # Five North-Star Platform Pillars (`vision-map.json`)
 
-- **AtlasOS — Evidence-Pinned Research and Claim Review** (`information`, `incentive_or_proxy_gap`): Locks every paper, course proof, and failure report to its exact digital file fingerprint (SHA-256 hash) and holds every claim back until a human checks its meaning. This stops unverified summaries and weak score tricks from guiding real decisions.
-- **FabricOS — Fast Model Serving and Safe Shared State** (`waiting_or_movement`, `information`): Splits reading a whole prompt at once from writing one word-piece at a time, reuses saved calculations from shared prompt starts across requests, stores model numbers in smaller formats, and logs every external tool action once in a majority-vote record across machines. This cuts memory waits and stops network retries from running the same action twice.
-- **AgentOS — Strict Tool Locks and Checked Software Changes** (`boundary_constraint`, `incentive_or_proxy_gap`): Runs automated coding and operations tools inside strict permission locks, clear file-ownership rules, replayable isolated test workspaces, and automated pass-fail checks. Engineers review verified test results instead of reading huge unverified code dumps.
-- **World-Action OS — Safe Robot Control and 3D World Simulators** (`feedback_or_delay`, `boundary_constraint`): Pairs fast 4-step action plans with force-limiting soft robot joints, fixed 3D scene point maps, and shorter planning steps when predictions grow uncertain. Robots and driving simulators avoid jamming on contact and stop drifting off course.
-- **Autonomous Science OS — Physics-Guided Discovery and Lab Testing** (`sample_support`, `information`): Builds rotation rules and energy-conservation checks directly into scientific models, and logs every failed lab run next to every success. Limited physical test budgets spend fewer runs on impossible candidates and find more working materials.
+- **AtlasOS — Evidence-Pinned Research and Claim Review** (`information`, `incentive_or_proxy_gap`): Locks every paper, course proof. Also, failure report to its exact digital file fingerprint (SHA-256 hash). Also, holds every claim back until a human checks its meaning. This stops unverified summaries and weak score tricks from guiding real decisions.
+- **FabricOS — Fast Model Serving and Safe Shared State** (`waiting_or_movement`, `information`): Splits reading a whole prompt at once from writing one word-piece at a time. Reuses saved calculations from shared prompt starts across requests, stores model numbers in smaller formats. Also, logs every external tool action once in a majority-vote record across machines. This cuts memory waits and stops network retries from running the same action twice.
+- **AgentOS — Strict Tool Locks and Checked Software Changes** (`boundary_constraint`, `incentive_or_proxy_gap`): Runs automated coding and operations tools inside strict permission locks, clear file-ownership rules, replayable isolated test workspaces. Also, automated pass-fail checks. Engineers review verified test results instead of reading huge unverified code dumps.
+- **World-Action OS — Safe Robot Control and 3D World Simulators** (`feedback_or_delay`, `boundary_constraint`): Pairs fast 4-step action plans with force-limiting soft robot joints, fixed 3D scene point maps. Also, shorter planning steps when predictions grow uncertain. Robots and driving simulators avoid jamming on contact and stop drifting off course.
+- **Autonomous Science OS — Physics-Guided Discovery and Lab Testing** (`sample_support`, `information`): Builds rotation rules and energy-conservation checks directly into scientific models. Also, logs every failed lab run next to every success. Limited physical test budgets spend fewer runs on impossible candidates and find more working materials.
 
 <!-- Speaker Notes: These five layers organize the 20 frontier topics into clear engineering jobs: AtlasOS locks evidence and holds back unreviewed claims, FabricOS removes memory waits and duplicate actions, AgentOS locks tools and checks code changes, World-Action OS keeps robots safe on contact, and Autonomous Science OS logs failed lab runs to guide discovery. -->
 
@@ -114,8 +114,8 @@ Every subtopic separates three evidence streams so marketing never mixes with en
 
 - **Digital File Fingerprints (SHA-256):** Every whitepaper, deck, and brief records exact file fingerprints before summarizing a single line.
 - **Fast CPU Verification Labs (378 labs):** Repeatable local scripts test each core idea on a regular computer without huge server farms.
-- **Strict Plain-Language Gate:** 582/582 course briefs and 100% of conference files pass automated checks for zero cliches, zero analogies, and zero vague phrases.
-- **Human Meaning Review Gate (`claims_allowed: false`):** Scripts build drafts and verify structure; only human Meaning Review (`Accept / Revise / Reject`) approves a claim.
+- **Strict Plain-Language Gate:** 582/582 course briefs and all conference files pass automated checks. They enforce zero cliches, zero analogies, and zero vague phrases.
+- **Human Meaning Review Gate (`claims_allowed: false`):** Scripts build drafts and verify structure. Only human Meaning Review (`Accept / Revise / Reject`) approves a claim.
 
 <!-- Speaker Notes: Emphasize operational discipline. Automation builds structured drafts and runs repeatable checks, while claims_allowed stays false until a human reviewer verifies the meaning and evidence limits. -->
 

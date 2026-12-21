@@ -265,7 +265,7 @@ def test_all_20_topic_decks_structure_speaker_notes_and_provenance() -> None:
 
         body = deck_text.split("\n---\n", 1)[1]
         slides = [s.strip() for s in body.split("\n\n---\n\n") if s.strip()]
-        expected_slides = 3 + len(subtopics)
+        expected_slides = 4 + len(subtopics)
         assert len(slides) == expected_slides, (
             f"{deck_path.name} has {len(slides)} slides, expected {expected_slides}"
         )
@@ -284,10 +284,13 @@ def test_all_20_topic_decks_structure_speaker_notes_and_provenance() -> None:
         assert "### Plain-English Topic Primer (Zero Background Needed)" in slides[1]
         assert "2.5D Isometric Cutaway" in slides[1]
 
-        # Slides 3..(2+N): One Deep 5-Whys + 3-Lens slide per subtopic
+        # Slide 3: Words Defined Before You Read
+        assert "# Words Defined Before You Read" in slides[2]
+
+        # Slides 4..(3+N): One Deep 5-Whys + 3-Lens slide per subtopic
         for sub_idx, sub in enumerate(subtopics):
             seen_subtopics += 1
-            sub_slide = slides[2 + sub_idx]
+            sub_slide = slides[3 + sub_idx]
             assert sub["title"] in sub_slide
             assert sub["source_sha256"] in sub_slide
             assert sub["fundamental_limit"] in sub_slide
@@ -318,3 +321,18 @@ def test_cli_verify_only_passes() -> None:
     )
     assert proc.returncode == 0, f"CLI --verify-only failed: {proc.stderr}\n{proc.stdout}"
     assert "Verification PASSED" in proc.stdout
+
+
+def test_per_document_editorial_audit_passes_all_42_docs() -> None:
+    proc = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "scripts" / "review_conference_docs.py")],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"Editorial audit failed: {proc.stderr}\n{proc.stdout}"
+    assert "42/42 documents PASSED" in proc.stdout
+    audit_md = (REPO_ROOT / "docs" / "CONFERENCE_EDITORIAL_AUDIT.md").read_text(encoding="utf-8")
+    assert "`PASS` (42/42 documents passed all gates)" in audit_md
+

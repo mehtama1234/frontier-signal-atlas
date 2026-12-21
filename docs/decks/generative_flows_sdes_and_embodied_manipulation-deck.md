@@ -36,12 +36,27 @@ Robot hands picking up solid objects must choose smooth, fast motion plans when 
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`mit-6s184-flow-matching-diffusion-concepts-research`, `mit-64210-robotic-manipulation-concepts-research`, `mit-68210-underactuated-robotics-concepts-research`) supplying formal bounds and fast CPU checks.
-- **Middle Layer (Mechanisms):** 4 direct system tracks showing the exact change and failure condition for each subtopic.
-- **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `boundary_constraint` (2), `waiting_or_movement` (1) showing where simple scaling stops working.
-- **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
+- **Base Layer (First Principles):** Course anchors (`mit-6s184-flow-matching-diffusion-concepts-research`, `mit-64210-robotic-manipulation-concepts-research`, `mit-68210-underactuated-robotics-concepts-research`) supply formal bounds and fast CPU checks.
+- **Middle Layer (Mechanisms):** 4 direct system tracks show each exact change and failure condition.
+- **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `boundary_constraint` (2), `waiting_or_movement` (1) mark where simple scaling stops working.
+- **Top Layer (Disproof & Gate):** Disproof tests per track sit under the `claims_allowed: false` human Meaning Review gate.
 
 <!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Flow Matching, SDEs & Contact-Rich Embodied Robotics so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
+
+---
+
+# Words Defined Before You Read
+## Plain-English Terms Used in This Deck (5 terms)
+
+| Word or Term | Plain-English Meaning |
+| --- | --- |
+| `lyapunov` | A nonnegative energy-like score used to prove that a moving system settles back to safety instead of drifting out of control. |
+| `collocation` | A planning method that picks states and controls at fixed time checkpoints and enforces the laws of motion at every checkpoint. |
+| `sdes` | Stochastic Differential Equations, rules for how a system moves step by step when both smooth forces and random noise act on it. |
+| `visuomotor` | Directly mapping live camera images to physical robot joint or hand movement commands. |
+| `impedance` | Controlling how stiffly or softly a robot joint pushes back against outside contact force instead of forcing a rigid position. |
+
+<!-- Speaker Notes: Define only the exact technical words that appear in the Flow Matching, SDEs & Contact-Rich Embodied Robotics slides before diving into the mechanisms. Readers need zero prior background to follow the rest of the deck. -->
 
 ---
 
@@ -54,10 +69,10 @@ Robot hands picking up solid objects must choose smooth, fast motion plans when 
 - **Why the Mechanism Works:** Nearly constant velocity along straight paths keeps coarse numerical solver steps accurate, cutting required neural forward passes from 50–100 down to 4–15.
 - **Fundamental Limit (`waiting_or_movement` — Waiting or Movement Limit):** Every extra numerical integration step multiplies inference latency and GPU cost across every generated frame or image.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error and that straighter optimal-transport paths slash ODE discretization error.
+  - *Academia:* MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error. Also, that straighter optimal-transport paths slash ODE discretization error.
   - *Industrial Lab:* Image, video, and audio foundation models (Flux, SD3, Sora-class latent flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed latent spaces.
-  - *Industry:* Production creative and simulation APIs cut inference latency by 5x–10x by pairing straight flow paths with latent autoencoders, hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.
-  - *Gap Diagnosis:* Marketing claims '1-step generation' everywhere, while MIT 6.S184 shows that path crossings still create local curvature unless straightened by reflow/distillation, and autoencoder compression permanently caps fine detail.
+  - *Industry:* Production creative and simulation APIs cut inference latency by 5x–10x by pairing straight flow paths with latent autoencoders. Hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.
+  - *Gap Diagnosis:* Marketing claims '1-step generation' everywhere, while MIT 6.S184 shows that path crossings still create local curvature unless straightened by reflow/distillation. Also, autoencoder compression permanently caps fine detail.
 - **Disproof Test:** Falsified if a 4-step straight-path Euler solver shows higher endpoint error than a 50-step curved schedule on non-crossing paths, or plateaus when random pair crossings remain un-reflowed.
 - **SHA-256 Source Pin:** `195b38f24488405dff439f37277e067dd61f64993118aa76a3165a0f8a2375aa` (`mit-6s184-flow-matching-diffusion-concepts-research` -> `analysis/why-ladder/straight-paths-vs-curved-trajectories.json`)
 
@@ -77,7 +92,7 @@ Robot hands picking up solid objects must choose smooth, fast motion plans when 
   - *Academia:* MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.
   - *Industrial Lab:* Robotics foundation labs combine Vision-Language-Action (VLA) backbones with flow-matching / diffusion action heads predicting 16–50 step chunks at 10–50 Hz.
   - *Industry:* Warehouse and home manipulation pilots see major gains on deformable objects (folding cloth, pouring) from multimodal action chunks, yet still fail sharply outside camera viewpoints and demo support.
-  - *Gap Diagnosis:* Demo videos show fluid bimanual dexterity in familiar lab rooms, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.
+  - *Gap Diagnosis:* Demo videos show fluid bimanual dexterity in familiar lab rooms. Meanwhile, first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.
 - **Disproof Test:** Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform MSE on single-solution rail tasks.
 - **SHA-256 Source Pin:** `fee30753503fab686f4fbe82b9e0e6f365fbfebe5236aeeb893a258a3e3b653e` (`mit-64210-robotic-manipulation-concepts-research` -> `analysis/why-ladder/diffusion-policy-multimodal-actions.json`)
 
@@ -94,7 +109,7 @@ Robot hands picking up solid objects must choose smooth, fast motion plans when 
 - **Why the Mechanism Works:** Programmable compliance caps peak contact force to stiffness times position error (100x lower on 2 mm camera noise), while friction-cone closure prevents squeeze-induced ejection.
 - **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** Perception will always carry millimeter uncertainty; rigid controllers amplify tiny errors into broken parts or jammed pegs.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.
+  - *Academia:* MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces. In contrast, programmable impedance control and antipodal friction-cone grasps keep forces bounded.
   - *Industrial Lab:* Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/impedance controllers and tactile force sensors so learned millimeter jitter never breaks parts.
   - *Industry:* Factory assembly and humanoid pilots discover that pure kinematic position playback fails on peg-in-hole and slippery objects until compliant wrists and force closure are enforced.
   - *Gap Diagnosis:* End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.
@@ -114,7 +129,7 @@ Robot hands picking up solid objects must choose smooth, fast motion plans when 
 - **Why the Mechanism Works:** Pumping natural dynamics overcomes actuator torque ceilings, collocation eliminates exponential shooting sensitivity, and Lyapunov bowls certify infinitely many initial states at once.
 - **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** Brute-force static control hits actuator/battery ceilings, and finite random test flights can never prove safety across a continuous disturbance region.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.
+  - *Academia:* MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation. Also, certify whole regions of attraction with Lyapunov bowls.
   - *Industrial Lab:* Locomotion and aerial robotics labs blend sim-to-real RL with model-based Lyapunov safety filters and direct collocation reference trajectories to achieve agile flips and low-energy walking.
   - *Industry:* Humanoid and drone companies face hard battery and safety-certification walls: brute-force stiff controllers drain batteries fast, and black-box RL policies lack formal recovery guarantees for regulators.
   - *Gap Diagnosis:* Pure RL policies often learn twitchy, energy-hungry gaits without formal safety boundaries, whereas underactuated control theory supplies natural limit cycles and certified Lyapunov capture basins.
@@ -129,7 +144,7 @@ Robot hands picking up solid objects must choose smooth, fast motion plans when 
 
 - **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `generative_flows_sdes_and_embodied_manipulation` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
 - **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
-- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
+- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `mit-6s184-flow-matching-diffusion-concepts-research` -> `analysis/why-ladder/straight-paths-vs-curved-trajectories.json` (`195b38f24488405d...`)
   - `mit-64210-robotic-manipulation-concepts-research` -> `analysis/why-ladder/diffusion-policy-multimodal-actions.json` (`fee30753503fab68...`)

@@ -7,12 +7,21 @@
 
 ### Plain-English Topic Primer (Zero Background Needed)
 
-Before building a complex AI system, math and statistics set hard floors on what any program can ever learn from a given dataset. This topic studies the minimum bits needed to compress data, exact mathematical proofs that an optimization reached the best possible answer, and how hidden causes or noisy sensors twist raw averages. No amount of extra computing power can recover information that was never measured or fix a biased cause-and-effect assumption. Checking these math floors first saves teams from chasing impossible targets.
+Before building a complex AI system, math and statistics set hard floors on what any program can ever learn from a given dataset. This topic studies the minimum bits needed to compress data, exact mathematical proofs that an optimization reached the best possible answer. Also, how hidden causes or noisy sensors twist raw averages. No amount of extra computing power can recover information that was never measured or fix a biased cause-and-effect assumption. Checking these math floors first saves teams from chasing impossible targets.
 
-This whitepaper explains **Information Theory, Convex Duality & Causal-Bayesian Rigor** across **4 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
+This whitepaper explains **Information Theory, Convex Duality & Causal-Bayesian Rigor** across **4 pinned frontier subtopics** in direct everyday language.
+Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `sample_support` (2).
 Current maturity mix: `deploying`: 3, `emerging`: 1.
+
+### Plain-English Words Defined Before You Read
+
+| Word or Term | Plain-English Meaning |
+| --- | --- |
+| `kl divergence` | A directional score measuring how far one probability distribution drifts away from a chosen reference distribution. |
+| `convex duality` | A math pairing that turns a hard constrained optimization problem into a companion problem whose value certifies how close any answer is to optimal. |
+| `bayesian` | A probability framework that updates beliefs systematically whenever new data arrives and tracks uncertainty instead of a single point guess. |
+| `collider` | A variable caused by two separate factors; filtering on it creates a false statistical link between those two independent causes. |
 
 ### Subtopic Overview
 
@@ -41,10 +50,10 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 
 #### 3-Lens Triangulation
 
-- **Academia:** David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
+- **Academia:** David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length. Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
 - **Industrial Lab:** Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
 - **Industry:** Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.
-- **Gap Diagnosis:** Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.
+- **Gap Diagnosis:** Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail. In contrast, MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.
 
 ### 2.2 Convex Duality Certificates, KKT Slackness & Log-Barrier Paths
 
@@ -62,7 +71,7 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 
 #### 3-Lens Triangulation
 
-- **Academia:** Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition, and solve hard constraints in polynomial time via log-barrier paths.
+- **Academia:** Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition. Also, solve hard constraints in polynomial time via log-barrier paths.
 - **Industrial Lab:** Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.
 - **Industry:** Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.
 - **Gap Diagnosis:** Deep-learning engineers often default to heuristic non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.
@@ -76,14 +85,14 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 #### 5-Whys First-Principles Breakdown
 
 1. **Why This Is a Real Problem:** Why can adding more control columns to a study invent fake patterns, and why do tiny groups always top raw rankings? Filtering on a shared effect creates a fake link between two totally separate causes, so adding the wrong control column makes answers worse. Meanwhile, small groups hit extreme scores by pure luck. Drawing causal arrows first and blending tiny groups toward the overall average prevents both traps.
-2. **Why It Is Hard:** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias; and when a group has huge data, blending barely moves it.
-3. **What Actually Changes & Step-by-Step Mechanism:** Causal-Bayesian modeling declares the arrow structure (DAG) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution. Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.
+2. **Why It Is Hard:** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias. And when a group has huge data, blending barely moves it.
+3. **What Actually Changes & Step-by-Step Mechanism:** Causal-Bayesian modeling declares the arrow structure (DAG) before choosing control variables. Also, fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution. Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.
 4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. Observational tables look identical for forks and colliders, and isolated small-group averages are dominated by random luck.
 5. **What Test Proves It Wrong (Disproof Test):** Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling.
 
 #### 3-Lens Triangulation
 
-- **Academia:** Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically.
+- **Academia:** Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on. Also, that hierarchical partial pooling cuts small-group MSE dramatically.
 - **Industrial Lab:** Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.
 - **Industry:** Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.
 - **Gap Diagnosis:** Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions.
@@ -96,8 +105,8 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why This Is a Real Problem:** Why do noisy measuring tools shrink real trends toward zero even when you collect millions of readings? Random blur on an input ruler makes high readings look too high and low readings too low, tilting the fitted trend flat toward zero no matter how many rows you collect. Meanwhile, overly flexible models spread their total credit too thin to beat a simple explanation that predicts the data cleanly.
-2. **Why It Is Hard:** When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model—naive slopes stay sharp and richer models earn higher credit.
+1. **Why This Is a Real Problem:** Why do noisy measuring tools shrink real trends toward zero even when you collect millions of readings? Random blur on an input ruler makes high readings look too high and low readings too low. Tilting the fitted trend flat toward zero no matter how many rows you collect. Meanwhile, overly flexible models spread their total credit too thin to beat a simple explanation that predicts the data cleanly.
+2. **Why It Is Hard:** When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model. Naive slopes stay sharp and richer models earn higher credit.
 3. **What Actually Changes & Step-by-Step Mechanism:** Probabilistic model evaluation integrates likelihood over all plausible parameter settings (marginal evidence) and models noisy inputs as measurements of hidden true variables. Probability conservation automatically penalizes vague overly flexible models, while explicit sensor-error modeling restores slopes flattened by input noise.
 4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. With finite data, peak-fit scoring overfits; and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.
 5. **What Test Proves It Wrong (Disproof Test):** If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.
@@ -106,7 +115,7 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 
 - **Academia:** David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.
 - **Industrial Lab:** Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.
-- **Industry:** Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.
+- **Industry:** Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows. This happens because input noise bias does not average out with N.
 - **Gap Diagnosis:** Teams assume 'more rows fix noisy sensors' and 'cross-validation alone picks complexity,' missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.
 
 ## 3. Course Anchors & SHA-256 Source Pins
@@ -120,9 +129,9 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
+- **Review Status (`claims_allowed: false`):** All subtopics stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only pinned fields in `frontier-landscape.json`. It does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each mechanism holds only when its stated condition is met. Run the listed disproof test before relying on it in production.
 
 ---
 

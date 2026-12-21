@@ -17,6 +17,14 @@ No computer science or AI background is needed to read this whitepaper. Five pla
 - **Checks vs. guesses:** Some tasks have an exact pass-fail test (such as whether code runs or math equals the right number). Other tasks only have a loose score, which the program can game without solving the real goal.
 - **What a disproof test is:** A clear experiment that would show an explanation is wrong if it fails.
 
+### Plain-English Words Defined Before You Read
+
+| Word or Term | Plain-English Meaning |
+| --- | --- |
+| `sdes` | Stochastic Differential Equations, rules for how a system moves step by step when both smooth forces and random noise act on it. |
+| `convex duality` | A math pairing that turns a hard constrained optimization problem into a companion problem whose value certifies how close any answer is to optimal. |
+| `bayesian` | A probability framework that updates beliefs systematically whenever new data arrives and tracks uncertainty instead of a single point guess. |
+
 ## 1. Plain-Language Big Picture
 
 **Everyday Words Used Here:** `rule`, `check`, `limit`, `gap`, `test`, `proof`.
@@ -24,12 +32,12 @@ No computer science or AI background is needed to read this whitepaper. Five pla
 AI programs do not fail by mystery. Every real AI system hits one of six physical or logical limits.
 Sometimes the missing piece is a fact that was never measured (`information`).
 Sometimes the slow step is moving billions of stored numbers over wires between chip memory and the chip's calculator (`waiting_or_movement`).
-Other times a program chases a loose score instead of solving the real task (`incentive_or_proxy_gap`), or small errors pile up across delayed steps (`feedback_or_delay`).
+Other times a program chases a loose score instead of solving the real task (`incentive_or_proxy_gap`). Small errors can also pile up across delayed steps (`feedback_or_delay`).
 This atlas explains each topic directly in plain everyday words without buzzwords, metaphors, or assumed technical background.
 Every entry is locked to a real source file's digital fingerprint (SHA-256 hash) and a concrete disproof test that would prove the explanation wrong.
 No claim counts as approved truth until a human finishes an independent Meaning Review.
 
-**Answer-Changing Condition:** This map changes if a team ships a system without running its disproof test, or if a new hardware or math rule changes which of the six limits blocks progress first.
+**Answer-Changing Condition:** This map changes if a team ships a system without running its disproof test. It also changes if a new hardware or math rule shifts which limit blocks progress first.
 
 ## 2. Verified Atlas Scale (Pinned Counts)
 
@@ -71,12 +79,12 @@ Each subtopic is tagged with how close it is to everyday real-world use:
 
 ## 5. Three-Lens Gap Diagnosis Synthesis
 
-Comparing **Academia** (university proofs of what is possible), **Industrial Labs** (large-scale training and testing recipes), and **Industry** (live cost, speed, and failure reality) across all 20 topics reveals four repeating gaps:
+This atlas compares **Academia** (university proofs), **Industrial Labs** (large-scale training recipes), and **Industry** (live cost and failure reality). Four repeating gaps appear across all 20 topics:
 
-1. **Missing Pass-Fail Checks (`incentive_or_proxy_gap`, 16 subtopics / 63 briefs):** Research labs make fast progress on tasks with exact automated pass-fail checks, such as checking whether computer code passes tests or math equals the right number. Real business tasks often rely on loose ratings that programs can game without solving the actual job.
-2. **Memory and Wire Waits (`waiting_or_movement`, 18 subtopics / 96 briefs):** Computer chips can multiply numbers much faster than they can pull billions of stored numbers and saved conversation memory across wires from main chip memory. Separating reading a full question from writing one word-piece at a time, reusing shared question starts, and storing numbers with fewer digits only help when moving data over wires is the real bottleneck.
-3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 briefs):** Video predictors, robot arms, and multi-step software tools look clean over a few steps. Over longer runs, each small mistake becomes the input to the next step and pushes the system further off course.
-4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be solved by averaging over common training examples. They require hard permission locks, physical force limits, and careful logging of failed runs.
+1. **Missing Pass-Fail Checks (`incentive_or_proxy_gap`, 16 subtopics / 63 briefs):** Research labs advance fast when exact automated tests exist, such as code tests or math checks. Real business tasks often rely on loose ratings that programs can game.
+2. **Memory and Wire Waits (`waiting_or_movement`, 18 subtopics / 96 briefs):** Chips multiply numbers much faster than wires can pull stored numbers from main memory. Splitting prompt reading from answer writing, reusing shared prompt starts, and shrinking number formats only help when wire movement is the real bottleneck.
+3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 briefs):** Video predictors, robot arms, and multi-step software tools look clean over a few steps. Over longer runs, each small mistake feeds into the next step and pushes the system off course.
+4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be solved by averaging common examples. They require hard permission locks, physical force limits, and logs of failed runs.
 
 ## 6. Five North-Star Platform Pillars (`vision-map.json`)
 
@@ -135,11 +143,11 @@ These five system layers group the 20 frontier topics into clear engineering job
 | `jax-ml-scaling-book-concepts-research` | JAX ML Scaling Book | 12 | 13 |
 | `mlsys-2026-systems-concepts-research` | MLSYS 2026 Systems | 12 | 13 |
 
-*Showing top 15 of 44 repositories by study brief count (37 repositories currently hold plain-language study briefs; total 582 briefs and 378 fast CPU verification labs).*
+*Showing top 15 of 44 repositories by study brief count. In total, 37 repositories hold 582 study briefs and 378 fast CPU verification labs.*
 
 ## 9. What This Whitepaper Does Not Show
 
-- **Not Human-Approved Truth (`claims_allowed: false`):** Every underlying trend and course brief stays in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
+- **Not Human-Approved Truth (`claims_allowed: false`):** Every trend and course brief stays in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
 - **No Live Measurements or Invented Benchmarks:** Every number above comes directly from the three SHA-256-pinned JSON files listed at the top. No external leaderboard numbers or live server timings are invented.
 - **No Deployment Guarantee:** Listing a research lab method or company pattern does not prove it meets a team's speed, cost, or safety rules. Run the subtopic's disproof test on your own data first.
-- **No Substitute for Primary Sources:** Use the digital file fingerprints (SHA-256 hashes) and course anchor paths in each topic whitepaper to inspect the original study file directly.
+- **No Substitute for Primary Sources:** Use the SHA-256 hashes and course anchor paths in each topic whitepaper to inspect the original study file directly.

@@ -9,10 +9,27 @@
 
 Training and serving large AI programs requires thousands of linked chips, fast network cables, cooling systems, and carefully timed data transfers. This topic studies how to split work across machines, overlap math with network transfers, and separate reading long inputs from writing one word-piece at a time. When chips sit idle waiting for power, cooling, memory reads, or slow network links, adding more raw math speed does not help. Good infrastructure keeps every chip fed without letting one stalled machine freeze the whole cluster.
 
-This whitepaper explains **AI Infrastructure, Distributed Training & Inference Serving** across **6 pinned frontier subtopics** using direct, everyday language.
-Each subtopic states the real problem, why simple fixes fail, what actually changes in the computer or physical system, which hard limit it hits, and what disproof test proves the claim wrong.
+This whitepaper explains **AI Infrastructure, Distributed Training & Inference Serving** across **6 pinned frontier subtopics** in direct everyday language.
+Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
 Across this topic, the binding limits are: `boundary_constraint` (1), `waiting_or_movement` (3), `feedback_or_delay` (2).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
+
+### Plain-English Words Defined Before You Read
+
+| Word or Term | Plain-English Meaning |
+| --- | --- |
+| `quantization` | Storing model numbers with fewer binary digits to shrink memory size and speed up reads, at the cost of small rounding error. |
+| `kv-cache` | A saved memory table of past key and value numbers from earlier words so the program does not recompute the whole prompt on every new word. |
+| `rlvr` | Reinforcement Learning with Verifiable Rewards, training a program with automatic pass-fail tests instead of loose human style ratings. |
+| `fp8` | An 8-bit floating-point number format that halves memory transfers compared with 16-bit formats while keeping wide numeric range. |
+| `fp4` | A 4-bit floating-point number format that cuts stored weight size roughly fourfold compared with 16-bit formats at higher rounding risk. |
+| `hbm` | High Bandwidth Memory, the large main memory bank stacked beside an AI chip that holds billions of weights but moves data slower than on-chip memory. |
+| `sram` | Static Random-Access Memory, tiny ultra-fast memory sitting directly inside the chip right next to the math units. |
+| `nvlink` | A high-speed direct wire link between AI chips that lets them share numbers far faster than standard server network cables. |
+| `prefill` | The first serving stage that reads an entire user prompt in parallel across the chip to build the initial saved prompt memory. |
+| `decode` | The second serving stage that writes one output word-piece at a time, spending most of its time reading stored weights from memory. |
+| `disaggregated` | Running prompt reading and one-by-one answer writing on separate pools of chips so long prompts do not stall live replies. |
+| `grpo` | Group Relative Policy Optimization, a training rule that scores several candidate answers to the same question against their group average. |
 
 ### Subtopic Overview
 
@@ -36,16 +53,16 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 #### 5-Whys First-Principles Breakdown
 
 1. **Why This Is a Real Problem:** Why does one long prompt freeze replies for everyone else sharing the same AI server, and how does splitting the work fix it? Reading a huge prompt is heavy math work, while typing each reply word is quick memory work. Running both on one chip makes quick replies wait behind every heavy read. Splitting them onto separate chips linked by a fast pipe keeps replies smooth.
-2. **Why It Is Hard:** If prompts are short or the network pipe between chips is slow, copying saved memory across the pipe costs more time than keeping both steps on one chip.
-3. **What Actually Changes & Step-by-Step Mechanism:** LLM serving engines split prompt reading (prefill) and token generation (decode) onto dedicated GPU pools connected by a distributed KV-cache transfer fabric (Mooncake, LMCache, NVIDIA Dynamo). Prefill saturates matrix-multiply compute while decode waits on HBM memory bandwidth; putting them on separate GPUs stops one heavy prompt from freezing the token-generation pace of every active user on the same chip.
+2. **Why It Is Hard:** If prompts are short or the network pipe between chips is slow. Copying saved memory across the pipe costs more time than keeping both steps on one chip.
+3. **What Actually Changes & Step-by-Step Mechanism:** LLM serving engines split prompt reading (prefill). Also, token generation (decode) onto dedicated GPU pools connected by a distributed KV-cache transfer fabric (Mooncake, LMCache, NVIDIA Dynamo). Prefill saturates matrix-multiply compute while decode waits on HBM memory bandwidth. Putting them on separate GPUs stops one heavy prompt from freezing the token-generation pace of every active user on the same chip.
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. It resolves the waiting_or_movement interference wall between two mismatched workloads, lifting tail-latency goodput dramatically once traffic and prompt lengths are large enough to amortize KV transfer.
-5. **What Test Proves It Wrong (Disproof Test):** If colocated prefill and decode matched disaggregated pools in P99 time-between-tokens under mixed 32K-prompt and short-chat traffic without stalling active streams, splitting GPU pools would add pure network overhead.
+5. **What Test Proves It Wrong (Disproof Test):** If colocated prefill and decode matched disaggregated pools in P99 time-between-tokens under mixed 32K-prompt and short-chat traffic without stalling active streams. Splitting GPU pools would add pure network overhead.
 
 #### 3-Lens Triangulation
 
-- **Academia:** DistServe (Zhong et al., 2024) proved that separating compute-bound prefill from memory-bandwidth-bound decode serves up to 7.4× more requests or meets 12.6× tighter SLOs while keeping >90% of requests inside latency targets.
-- **Industrial Lab:** Mooncake (FAST 2025 Best Paper, arXiv:2407.00079) turned KV-cache pooling into a first-class fabric for Kimi, and DeepSeek deployed large-scale PD disaggregation across SGLang and custom transfer engines.
-- **Industry:** By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship disaggregated prefill/decode with Mooncake/LMCache stores—yet small clusters find KV-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.
+- **Academia:** DistServe (Zhong et al., 2024) proved that separating compute-bound prefill from memory-bandwidth-bound decode serves up to 7.4× more requests. Alternatively, meets 12.6× tighter SLOs while keeping >90% of requests inside latency targets.
+- **Industrial Lab:** Mooncake (FAST 2025 Best Paper, arXiv:2407.00079) turned KV-cache pooling into a first-class fabric for Kimi. Also, DeepSeek deployed large-scale PD disaggregation across SGLang and custom transfer engines.
+- **Industry:** By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship disaggregated prefill/decode with Mooncake/LMCache stores. Yet small clusters find KV-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.
 - **Gap Diagnosis:** Colocating prefill and decode causes long prompts to stall every concurrent user's token stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink KV-transfer bandwidth.
 
 ### 2.2 Asynchronous & Disaggregated RLVR Post-Training Infrastructure
@@ -58,16 +75,16 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 
 1. **Why This Is a Real Problem:** Why do training chips sit mostly idle during reasoning-model practice, and what goes wrong if you update too loosely? In lockstep practice, every chip sits idle waiting for the single slowest coding test to finish. Splitting practice workers from learning workers with a rolling queue removes that idle wait. Yet if the queue gets too stale, the learner trains on outdated habits and starts to drift.
 2. **Why It Is Hard:** If every practice rollout finishes in nearly the same short time, lockstep training stays simple and avoids stale-update drift.
-3. **What Actually Changes & Step-by-Step Mechanism:** RLVR training stacks decoupled rollout generation (running on serving-optimized engines + external verifiers) from policy gradient updates (running on training GPUs) via asynchronous queues and fast weight-broadcast channels. Learner GPUs consume verified trajectories continuously instead of sitting idle while one slow 32K-token coding rollout finishes running unit tests in a sandbox.
+3. **What Actually Changes & Step-by-Step Mechanism:** RLVR training stacks decoupled rollout generation from policy gradient updates (running on training GPUs) via asynchronous queues. Details: running on serving-optimized engines + external verifiers. Also, fast weight-broadcast channels. Learner GPUs consume verified trajectories continuously instead of sitting idle while one slow 32K-token coding rollout finishes running unit tests in a sandbox.
 4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It breaks the feedback_or_delay straggler bottleneck of synchronous multi-turn RL without sacrificing cluster utilization, provided weight staleness stays bounded.
-5. **What Test Proves It Wrong (Disproof Test):** If all RLVR rollouts had identical short lengths with zero external verifier latency, or if bounded-staleness async updates diverged on GRPO even at 1-step lag, asynchronous RL infra would fail to beat synchronous loops.
+5. **What Test Proves It Wrong (Disproof Test):** If all RLVR rollouts had identical short lengths with zero external verifier latency. Alternatively, if bounded-staleness async updates diverged on GRPO even at 1-step lag, asynchronous RL infra would fail to beat synchronous loops.
 
 #### 3-Lens Triangulation
 
 - **Academia:** Systems research on RLHF/RLVR post-training shows synchronous on-policy rollouts leave learner GPUs idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).
 - **Industrial Lab:** 2025–2026 frontier reports (DeepSeek-R1/V3, GigaChat 4 Nov 2026) adopt asynchronous post-training separating inference rollout fleets, sandboxed code/math verifiers, and gradient-update workers with periodic weight sync.
-- **Industry:** Teams running GRPO/RLVR over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between rollout weights and learner weights destabilizes RL updates.
-- **Gap Diagnosis:** Synchronous RL wastes 40–70% of cluster hours on straggler rollouts, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.
+- **Industry:** Teams running GRPO/RLVR over tool-using coding agents hit a dual bottleneck. Long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between rollout weights and learner weights destabilizes RL updates.
+- **Gap Diagnosis:** Synchronous RL wastes 40–70% of cluster hours on straggler rollouts. Yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.
 
 ### 2.3 FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training
 
@@ -79,16 +96,16 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 
 1. **Why This Is a Real Problem:** How can a lab train a giant model with half-sized numbers without the math blowing up or chips waiting on each other? Using small numbers doubles speed, yet one huge outlier can cause a math spike across an entire layer. Scaling numbers in tiny local blocks contains each spike. At the same time, sending data between chips while other math runs creates overlap so chips rarely wait.
 2. **Why It Is Hard:** If sensitive layers like master weights or normalizations are also forced into tiny numbers, small rounding errors accumulate and ruin late training.
-3. **What Actually Changes & Step-by-Step Mechanism:** Large-scale MoE pre-training shifted from BF16 with synchronous pipeline/all-to-all stalls to blockwise FP8 mixed precision (128×128 weight / 1×128 activation tiles) paired with bidirectional compute-communication overlap (DualPipe + DeepEP). Fine-grained block scaling isolates activation outliers so low-precision matrix multiplies stay accurate without loss spikes, while overlapping MoE all-to-all transfers with forward/backward compute hides network wait time.
+3. **What Actually Changes & Step-by-Step Mechanism:** Large-scale MoE pre-training shifted from BF16 with synchronous pipeline/all-to-all stalls to blockwise FP8 mixed precision paired. It uses bidirectional compute-communication overlap (DualPipe + DeepEP). Details: 128×128 weight / 1×128 activation tiles. Fine-grained block scaling isolates activation outliers so low-precision matrix multiplies stay accurate without loss spikes, while overlapping MoE all-to-all transfers with forward/backward compute hides network wait time.
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. It attacks the waiting_or_movement limit of multi-thousand-GPU training—shrinking both memory-bandwidth traffic and cross-node communication bubbles simultaneously.
-5. **What Test Proves It Wrong (Disproof Test):** If naive per-tensor FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node MoE all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary.
+5. **What Test Proves It Wrong (Disproof Test):** If naive per-tensor FP8 matched blockwise FP8 stability at 600B+ scale. Alternatively, if cross-node MoE all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary.
 
 #### 3-Lens Triangulation
 
 - **Academia:** Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node MoE all-to-all communication that otherwise sit directly on the training critical path.
-- **Industrial Lab:** DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B MoE on 14.8T tokens in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.
-- **Industry:** Enterprises adopting FP8/FP4 training find that naive per-tensor scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.
-- **Gap Diagnosis:** Hardware FP8/FP4 tensor cores promise 2–4× peak FLOPs, yet real training speedup depends equally on hiding cross-node MoE all-to-all communication (DualPipe/DeepEP) and preventing quantization outliers from destabilizing late-stage convergence.
+- **Industrial Lab:** DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B MoE on 14.8T tokens in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling. DualPipe bidirectional overlap, and auxiliary-loss-free balancing. GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.
+- **Industry:** Enterprises adopting FP8/FP4 training find that naive per-tensor scaling triggers loss spikes and expert-routing collapse. This requires fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.
+- **Gap Diagnosis:** Hardware FP8/FP4 tensor cores promise 2–4× peak FLOPs. Yet real training speedup depends equally on hiding cross-node MoE all-to-all communication (DualPipe/DeepEP) and preventing quantization outliers from destabilizing late-stage convergence.
 
 ### 2.4 Hardware-Aware GPU Kernels & ML Compiler Stacks
 
@@ -99,17 +116,17 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 #### 5-Whys First-Principles Breakdown
 
 1. **Why This Is a Real Problem:** Why can two programs doing the exact same AI math run at totally different speeds on the exact same chip? A chip can multiply numbers much faster than it can fetch them from main memory. Naive code makes wasted trips back and forth, leaving the math units idle. Fused kernels pack several steps onto the fast on-chip bench and match the chip's exact layout.
-2. **Why It Is Hard:** When a new chip generation changes its hardware layout, hand-tuned kernels break or lose speed until rewritten, whereas portable compilers adapt automatically with a modest speed gap.
-3. **What Actually Changes & Step-by-Step Mechanism:** Core Transformer and MoE operators moved from unfused high-level tensor ops to fused, tile-scheduled kernels (FlashMLA, DeepGEMM, Triton, ThunderKittens) that keep intermediate values inside fast on-chip SRAM instead of writing back to HBM. Fusing operations eliminates redundant HBM round-trips and saturates asynchronous tensor-core pipelines, turning memory-bound steps into compute-bound throughput.
+2. **Why It Is Hard:** When a new chip generation changes its hardware layout, hand-tuned kernels break or lose speed until rewritten. In contrast, portable compilers adapt automatically with a modest speed gap.
+3. **What Actually Changes & Step-by-Step Mechanism:** Core Transformer and MoE operators moved from unfused high-level tensor ops to fused. Tile-scheduled kernels (FlashMLA, DeepGEMM, Triton, ThunderKittens) that keep intermediate values inside fast on-chip SRAM instead of writing back to HBM. Fusing operations eliminates redundant HBM round-trips and saturates asynchronous tensor-core pipelines, turning memory-bound steps into compute-bound throughput.
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. It directly attacks the waiting_or_movement limit inside a single chip: HBM memory bandwidth grows far slower than tensor-core FLOPs, so avoiding off-chip reads is the primary lever for real speedup.
-5. **What Test Proves It Wrong (Disproof Test):** If unfused eager PyTorch ops achieved the same tokens/sec and HBM utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference, custom kernel fusion would not matter.
+5. **What Test Proves It Wrong (Disproof Test):** If unfused eager PyTorch ops achieved the same tokens/sec and HBM utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference. Custom kernel fusion would not matter.
 
 #### 3-Lens Triangulation
 
 - **Academia:** Compiler and kernel research (Triton, ThunderKittens, FlashAttention, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate tensors to and from HBM rather than executing tensor-core math.
-- **Industrial Lab:** Frontier labs open-source bespoke architecture-tuned kernels (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, quantization, and all-to-all communication directly into SRAM/register tiles, even dropping older GPU generations for new FP8/FP4 paths.
-- **Industry:** Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/MoE ops until vendor or open-source custom kernels catch up on each new chip generation.
-- **Gap Diagnosis:** Every new GPU generation (Hopper → Blackwell → next-gen) changes tensor-core shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned kernels.
+- **Industrial Lab:** Frontier labs open-source bespoke architecture-tuned kernels (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, quantization. Also, all-to-all communication directly into SRAM/register tiles, even dropping older GPU generations for new FP8/FP4 paths.
+- **Industry:** Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/MoE ops. Otherwise, vendor or open-source custom kernels catch up on each new chip generation.
+- **Gap Diagnosis:** Every new GPU generation (Hopper → Blackwell → next-gen) changes tensor-core shapes, async copy engines. Also, FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned kernels.
 
 ### 2.5 Datacenter Power, Cooling, HBM & Interconnect Walls
 
@@ -121,14 +138,14 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 
 1. **Why This Is a Real Problem:** When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables? Packing faster chips tighter demands far more electrical power, sheds intense heat, and needs faster cables between racks. When the building hits a power or cable wall, extra chips cannot run at full speed. Real progress now tracks useful tokens per watt, not raw chip count.
 2. **Why It Is Hard:** If sparse models, quantization, or local edge hardware cut energy per token sharply, existing power and cooling budgets can serve far more users without new plants.
-3. **What Actually Changes & Step-by-Step Mechanism:** AI scaling shifted from a pure chip-count problem to a co-designed physical infrastructure problem spanning rack power/liquid cooling, HBM capacity, NVLink domain topology, and optical networking. Designing model architectures (MLA, MoE sparsity, FP8/FP4) directly against rack-power and NVLink boundaries extracts higher tokens-per-watt and avoids cross-node communication cliffs.
+3. **What Actually Changes & Step-by-Step Mechanism:** AI scaling shifted from a pure chip-count problem to a co-designed physical infrastructure problem spanning rack power/liquid cooling. HBM capacity, NVLink domain topology, and optical networking. Designing model architectures (MLA, MoE sparsity, FP8/FP4) directly against rack-power and NVLink boundaries extracts higher tokens-per-watt and avoids cross-node communication cliffs.
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It hits a hard physical boundary_constraint: you cannot software-patch a missing electrical substation, an overheated rack, or a saturated copper link.
-5. **What Test Proves It Wrong (Disproof Test):** If scaling cluster size by 10× scaled training and serving throughput linearly without rack-power limits, cooling redesigns, or cross-node interconnect stalls, physical datacenter walls would not bind AI scaling.
+5. **What Test Proves It Wrong (Disproof Test):** If scaling cluster size by 10× scaled training and serving throughput linearly without rack-power limits, cooling redesigns. Alternatively, cross-node interconnect stalls, physical datacenter walls would not bind AI scaling.
 
 #### 3-Lens Triangulation
 
 - **Academia:** Computer-architecture and systems studies show chip FLOPs scaled far faster than off-chip electrical signaling, HBM packaging yield, and grid-interconnection power capacity.
-- **Industrial Lab:** Labs design architectures explicitly around interconnect domains (keeping MoE expert parallelism inside NVLink domains, compressing KV caches via MLA to cut HBM footprint, and co-locating clusters near dedicated power).
+- **Industrial Lab:** Labs design architectures explicitly around interconnect domains. Details: keeping MoE expert parallelism inside NVLink domains, compressing KV caches via MLA to cut HBM footprint, and co-locating clusters near dedicated power.
 - **Industry:** Hyperscalers face multi-year electrical transformer/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics.
 - **Gap Diagnosis:** Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, HBM capacity, and inter-node optical bandwidth.
 
@@ -144,12 +161,12 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 2. **Why It Is Hard:** If each compiled step already takes many seconds of heavy math, a one-millisecond wait per step barely matters.
 3. **What Actually Changes & Step-by-Step Mechanism:** Whole-graph compilation (`jax.jit`), asynchronous host-device dispatch, operator fusion, and explicit `shard_map` collective placement replace eager un-fused ops and per-step host sync. Enqueuing future compiled steps ahead of time keeps hardware streams full, while explicit `shard_map` collectives overlap network transfers with math instead of triggering silent resharding stalls.
 4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. Synchronous host feedback barriers and un-overlapped collectives drain the execution queue, wasting huge fractions of cluster throughput.
-5. **What Test Proves It Wrong (Disproof Test):** Simulate a 100-step loop comparing eager un-fused ops plus per-step host sync against JIT-fused async dispatch (logging every 50 steps) with 80% collective overlap; if stall time does not drop sharply, the dispatch-delay explanation is falsified.
+5. **What Test Proves It Wrong (Disproof Test):** Simulate a 100-step loop comparing eager un-fused ops. It also includes per-step host sync against JIT-fused async dispatch (logging every 50 steps) with 80% collective overlap. If stall time does not drop sharply, the dispatch-delay explanation is falsified.
 
 #### 3-Lens Triangulation
 
 - **Academia:** JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single SRAM passes.
-- **Industrial Lab:** Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded kernel DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).
+- **Industrial Lab:** Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap. Also, Python-embedded kernel DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).
 - **Industry:** Teams debugging low MFU on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps.
 - **Gap Diagnosis:** Engineers profile individual kernel FLOPs while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.
 
@@ -166,9 +183,9 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 
 ## 4. What This Document Does Not Show
 
-- **Review Status (`claims_allowed: false`):** All subtopics in this whitepaper stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
-- **Scope Boundary:** This document reports only the pinned fields in `frontier-landscape.json` and does not invent benchmark numbers, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each subtopic's mechanism holds only when its stated condition is met; run the listed disproof test before relying on it in production.
+- **Review Status (`claims_allowed: false`):** All subtopics stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
+- **Scope Boundary:** This document reports only pinned fields in `frontier-landscape.json`. It does not invent benchmark numbers, hardware timings, or live deployment metrics.
+- **Transfer Boundary:** Each mechanism holds only when its stated condition is met. Run the listed disproof test before relying on it in production.
 
 ---
 
