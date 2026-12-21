@@ -383,6 +383,39 @@ def _first_sentence(text: str, max_words: int = 24) -> str:
     return shortest
 
 
+_LAB_METRIC_LABELS: dict[str, tuple[str, str]] = {
+    "best_of_64_noisy_proxy_true_score": ("Best of 64 guesses with noisy judge (true quality)", ""),
+    "best_of_64_hard_verifier_true_score": ("Best of 64 guesses with strict pass-fail check", ""),
+    "verifier_advantage_ratio": ("Strict-checker quality gain", "x"),
+    "batch1_fp16_ms": ("1 user, standard 16-bit numbers", " ms/word"),
+    "batch1_int4_ms": ("1 user, compact 4-bit numbers", " ms/word"),
+    "batch32_fp16_ms": ("32 users batched together (16-bit)", " ms/word"),
+    "int4_decode_speedup": ("4-bit single-user speedup", "x"),
+    "injected_defects": ("Test bugs planted in code", ""),
+    "human_only_escaped": ("Bugs missed by human review alone", ""),
+    "gate_plus_human_escaped": ("Bugs missed with automated checks + review", ""),
+    "escape_reduction_pct": ("Reduction in escaped bugs", "%"),
+    "rigid_jams_out_of_200": ("Stiff-arm jams (out of 200 contact trials)", ""),
+    "compliant_jams_out_of_200": ("Soft-spring jams (out of 200 contact trials)", ""),
+    "fixed_h25_crashes_out_of_200": ("Long 25-step forecast crashes (out of 200)", ""),
+    "adaptive_h6_crashes_out_of_200": ("Short adaptive 6-step crashes (out of 200)", ""),
+    "stability_only_hits_per_100": ("Hits per 100 furnace runs (positive-only filter)", ""),
+    "pass_fail_active_hits_per_100": ("Hits per 100 furnace runs (pass + fail filter)", ""),
+    "physical_hit_lift": ("Real lab success gain", "x"),
+}
+
+
+def _format_lab_metrics(metrics: dict[str, Any]) -> list[str]:
+    out: list[str] = []
+    for k, v in list(metrics.items())[:4]:
+        if k in _LAB_METRIC_LABELS:
+            label, suffix = _LAB_METRIC_LABELS[k]
+            out.append(f"{label}: {v}{suffix}")
+        else:
+            out.append(f"{k.replace('_', ' ').capitalize()}: {v}")
+    return out
+
+
 def build_track_deck(
     cfg: dict[str, Any],
     wp_by_pillar: dict[str, dict[str, Any]],
@@ -460,12 +493,14 @@ def build_track_deck(
             "title": "Academia vs. Industrial Lab vs. Industry Reality",
             "subtitle": f"Key gaps across {len(trends)} pinned trends in this pillar.",
             "bullets": [
-                f"{t['title']} — {t['maturity']} ({t['fundamental_limit'].replace('_', ' ')}, sha256:{t['source_sha256'][:8]})"
+                f"{t['title']} — {t['maturity']} ({t['fundamental_limit'].replace('_', ' ')})"
                 for t in top_trends
             ],
             "visual": {"kind": "three_lens", "key": cfg["pillar_slug"]},
             "timing_min": 3.0,
-            "speaker_notes": "Gap diagnoses: " + " | ".join(f"{t['title']}: {t['gap_diagnosis']}" for t in top_trends[:2]),
+            "speaker_notes": "Gap diagnoses (SHA-256 pinned): " + " | ".join(
+                f"{t['title']} [sha256:{t['source_sha256'][:8]}]: {t['gap_diagnosis']}" for t in top_trends[:2]
+            ),
         },
         {
             "number": 6,
@@ -473,9 +508,7 @@ def build_track_deck(
             "kicker": "Repeatable CPU Proof",
             "title": f"Measured Verification: {lab.get('lab_id', 'CPU Lab')}",
             "subtitle": lab.get("takeaway", "Repeatable Python check of the core mechanism."),
-            "bullets": [
-                f"{k.replace('_', ' ')}: {v}" for k, v in list((lab.get("metrics") or {}).items())[:4]
-            ],
+            "bullets": _format_lab_metrics(lab.get("metrics") or {}),
             "visual": {"kind": "lab_chart", "key": "labs"},
             "timing_min": 2.5,
             "speaker_notes": "Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.",
@@ -485,11 +518,11 @@ def build_track_deck(
             "layout": "north_stars",
             "kicker": "Platform Architecture Blueprint",
             "title": ns["name"],
-            "subtitle": _first_sentence(ns["thesis"], 24),
+            "subtitle": _first_sentence(ns["thesis"], 26),
             "bullets": [
-                f"Studio routes: {', '.join(ns.get('studio_routes', []))}",
-                f"UI modules: {', '.join(m.split(' ')[0] for m in ns.get('signal_desk_ui_modules', [])[:2])}",
-                f"Failure avoided: {_first_sentence((ns.get('anti_patterns') or ['Unverified drift'])[0], 18)}",
+                f"Live workspaces: {', '.join(ns.get('studio_routes', []))}",
+                f"Failure avoided: {_first_sentence((ns.get('anti_patterns') or ['Unverified drift'])[0], 20)}",
+                f"Next 2-week target: {_first_sentence((ns.get('roadmap') or {}).get('now_2w', 'Run end-to-end verification benchmarks'), 20)}",
             ],
             "visual": {"kind": "iso25d_pillar", "key": cfg["pillar_slug"]},
             "timing_min": 2.5,

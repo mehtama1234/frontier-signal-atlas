@@ -325,7 +325,7 @@
     },
     {
       "path": "data/vision-map.json",
-      "sha256": "861cd2ff300accf9b815ba1efd73717f381ae791f0c8d59f59d9e09d4580ee1f",
+      "sha256": "4465f4609dd0c23d7516c9335cc9485d15a1598d12fc8ac602da3379eb15ff89",
       "inspection_scope": "complete_source_read"
     },
     {

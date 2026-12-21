@@ -59,12 +59,12 @@
 
 **Key gaps across 25 pinned trends in this pillar.**
 
-- Receding-Horizon Control with Learned World Models — deploying (feedback or delay, sha256:2dfd4cf2)
-- Generative Diffusion for Multimodal Robot & Media Control — inflecting (information, sha256:7cf681d0)
-- Compounding Error & Distribution Shift in Imitation Learning — bottlenecked (sample support, sha256:2674bf29)
-- Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models — inflecting (incentive or proxy gap, sha256:c16a7220)
+- Receding-Horizon Control with Learned World Models — deploying (feedback or delay)
+- Generative Diffusion for Multimodal Robot & Media Control — inflecting (information)
+- Compounding Error & Distribution Shift in Imitation Learning — bottlenecked (sample support)
+- Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models — inflecting (incentive or proxy gap)
 
-> **Speaker Notes:** Gap diagnoses: Receding-Horizon Control with Learned World Models: Exact reachability grids stall past roughly five or six state dimensions, while learned world models break the exact control-invariance assumptions that guarantee a next feasible plan exists, leaving a gap between fast high-dimensional planning and hard safety certificates. | Generative Diffusion for Multimodal Robot & Media Control: Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.
+> **Speaker Notes:** Gap diagnoses (SHA-256 pinned): Receding-Horizon Control with Learned World Models [sha256:2dfd4cf2]: Exact reachability grids stall past roughly five or six state dimensions, while learned world models break the exact control-invariance assumptions that guarantee a next feasible plan exists, leaving a gap between fast high-dimensional planning and hard safety certificates. | Generative Diffusion for Multimodal Robot & Media Control [sha256:7cf681d0]: Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.
 
 ---
 ## Slide 6: Measured Verification: lab04_compliant_flow_mpc
@@ -72,24 +72,24 @@
 
 **Compliant impedance eliminates millimeter-jitter contact jams while uncertainty-gated short horizons prevent compounding world-model drift crashes.**
 
-- rigid jams out of 200: 170
-- compliant jams out of 200: 0
-- fixed h25 crashes out of 200: 106
-- adaptive h6 crashes out of 200: 0
+- Stiff-arm jams (out of 200 contact trials): 170
+- Soft-spring jams (out of 200 contact trials): 0
+- Long 25-step forecast crashes (out of 200): 106
+- Short adaptive 6-step crashes (out of 200): 0
 
 > **Speaker Notes:** Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.
 
 ---
-## Slide 7: World-Action OS — Compliant Embodied Control & 3D World Simulators
+## Slide 7: World-Action OS — Contact-Safe Robots & Steady 3D World Simulators
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:world-models-and-embodied-physical-control`*
 
-**Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift**
+**Pairs fast 4-step straight action paths, gentle spring-like force limits, persistent 3D point maps, and short adaptive lookahead so robots and simulators stay safe under millimeter bumps and drift**
 
-- Studio routes: /labs, /atlas
-- UI modules: @mehtama1234/signal-desk-ui/vision, @mehtama1234/signal-desk-ui/three
-- Failure avoided: Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation
+- Live workspaces: /labs, /atlas
+- Failure avoided: Running slow 50-step action generation with stiff rigid arms during tight physical contact
+- Next 2-week target: Validate 4-step OT flow + impedance compliance + async 2 Hz physics conservation probes in Zero-GPU sims
 
-> **Speaker Notes:** Full North Star thesis: Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.
+> **Speaker Notes:** Full North Star thesis: Pairs fast 4-step straight action paths, gentle spring-like force limits, persistent 3D point maps, and short adaptive lookahead so robots and simulators stay safe under millimeter bumps and drift.
 
 ---
 ## Slide 8: Where This Rule Holds — and Where It Stops
@@ -109,7 +109,7 @@
 
 **If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind**
 
-- Kill gate: Kill 3D point hybridization if loop-closure mismatch drop is <3x or if rare-event diversity collapses to static log replay
+- Kill gate: Stop 3D point-map anchoring if loop-closure drift drops by less than 3x or if rare-event variety collapses into static replay
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.

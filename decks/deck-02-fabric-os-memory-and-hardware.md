@@ -59,12 +59,12 @@
 
 **Key gaps across 16 pinned trends in this pillar.**
 
-- Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant) — deploying (information, sha256:54ab8998)
-- Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving — inflecting (waiting or movement, sha256:c05ddee7)
-- Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen — deploying (boundary constraint, sha256:81f1a2da)
-- Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution — deploying (waiting or movement, sha256:28a9d587)
+- Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant) — deploying (information)
+- Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving — inflecting (waiting or movement)
+- Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen — deploying (boundary constraint)
+- Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution — deploying (waiting or movement)
 
-> **Speaker Notes:** Gap diagnoses: Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed. | Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU fast chip memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.
+> **Speaker Notes:** Gap diagnoses (SHA-256 pinned): Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant) [sha256:54ab8998]: Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed. | Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving [sha256:c05ddee7]: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU fast chip memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.
 
 ---
 ## Slide 6: Measured Verification: lab02_memory_bandwidth_roofline
@@ -72,24 +72,24 @@
 
 **Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.**
 
-- batch1 fp16 ms: 41.79
-- batch1 int4 ms: 10.45
-- batch32 fp16 ms: 41.79
-- int4 decode speedup: 4.0
+- 1 user, standard 16-bit numbers: 41.79 ms/word
+- 1 user, compact 4-bit numbers: 10.45 ms/word
+- 32 users batched together (16-bit): 41.79 ms/word
+- 4-bit single-user speedup: 4.0x
 
 > **Speaker Notes:** Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.
 
 ---
-## Slide 7: FabricOS — Roofline-Native Serving, KV Fabric & Quorum State
+## Slide 7: FabricOS — Fast Memory-Wire Serving & One-Time Server State
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:memory-bandwidth-serving-and-hardware-codesign`*
 
-**Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects**
+**Splits reading long prompts from writing single words, reuses shared prompt memory across users, stores numbers in compact formats, and logs every external action once across a majority of servers**
 
-- Studio routes: /fabric, /labs, /operations
-- UI modules: @mehtama1234/signal-desk-ui/charts, @mehtama1234/signal-desk-ui/boards
+- Live workspaces: /fabric, /labs, /operations
 - Failure avoided: Buying faster math chips while single-user text generation stays stuck waiting on off-chip memory speed
+- Next 2-week target: Benchmark split prompt-and-answer routing, shared prompt memory reuse, and one-time majority-vote handoffs in the Fabric planner
 
-> **Speaker Notes:** Full North Star thesis: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.
+> **Speaker Notes:** Full North Star thesis: Splits reading long prompts from writing single words, reuses shared prompt memory across users, stores numbers in compact formats, and logs every external action once across a majority of servers.
 
 ---
 ## Slide 8: Where This Rule Holds — and Where It Stops
@@ -109,7 +109,7 @@
 
 **If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck**
 
-- Kill gate: Kill regime switching if KV migration adds >15 ms overhead or fails to beat the best static serving profile by >=20% goodput
+- Kill gate: Stop dynamic routing if moving saved prompt memory adds more than 15 ms delay or fails to beat the best fixed serving setup by at least 20%
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.

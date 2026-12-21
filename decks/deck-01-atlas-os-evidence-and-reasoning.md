@@ -59,12 +59,12 @@
 
 **Key gaps across 8 pinned trends in this pillar.**
 
-- Verifiable-Reward RL for Reasoning Models — inflecting (incentive or proxy gap, sha256:37589fc9)
-- Repeated Sampling & Test-Time Search Scaling — deploying (sample support, sha256:3f9ca361)
-- Verifier Selection Gaps & Reward Hacking — bottlenecked (incentive or proxy gap, sha256:09ce8089)
-- Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2) — inflecting (boundary constraint, sha256:146c76d0)
+- Verifiable-Reward RL for Reasoning Models — inflecting (incentive or proxy gap)
+- Repeated Sampling & Test-Time Search Scaling — deploying (sample support)
+- Verifier Selection Gaps & Reward Hacking — bottlenecked (incentive or proxy gap)
+- Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2) — inflecting (boundary constraint)
 
-> **Speaker Notes:** Gap diagnoses: Verifiable-Reward RL for Reasoning Models: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability. | Repeated Sampling & Test-Time Search Scaling: Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.
+> **Speaker Notes:** Gap diagnoses (SHA-256 pinned): Verifiable-Reward RL for Reasoning Models [sha256:37589fc9]: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability. | Repeated Sampling & Test-Time Search Scaling [sha256:3f9ca361]: Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.
 
 ---
 ## Slide 6: Measured Verification: lab01_verifiable_reasoning_flywheels
@@ -72,9 +72,9 @@
 
 **At N=64 guesses, a noisy proxy judge caps true quality far below a hard binary verifier because search exploits grader noise.**
 
-- best of 64 noisy proxy true score: 1.142
-- best of 64 hard verifier true score: 2.351
-- verifier advantage ratio: 2.06
+- Best of 64 guesses with noisy judge (true quality): 1.142
+- Best of 64 guesses with strict pass-fail check: 2.351
+- Strict-checker quality gain: 2.06x
 
 > **Speaker Notes:** Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.
 
@@ -82,13 +82,13 @@
 ## Slide 7: AtlasOS — Evidence-Pinned Research & Claim Governance
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
 
-**Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift**
+**Turns raw papers, course proofs, and incident reports into file-hashed claims that stay blocked until independent human Meaning Review, stopping hype and unverified drift**
 
-- Studio routes: /atlas, /evidence, /blind, /overview
-- UI modules: @mehtama1234/signal-desk-ui/vision, @mehtama1234/signal-desk-ui/boards
-- Failure avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review
+- Live workspaces: /atlas, /evidence, /blind, /overview
+- Failure avoided: Promoting raw model summaries into trusted facts without file hashes or human Meaning Review
+- Next 2-week target: Unify Paper Findings Vault (`analysis/papers/`) with Watchlist drift radar and blind Meaning Review
 
-> **Speaker Notes:** Full North Star thesis: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.
+> **Speaker Notes:** Full North Star thesis: Turns raw papers, course proofs, and incident reports into file-hashed claims that stay blocked until independent human Meaning Review, stopping hype and unverified drift.
 
 ---
 ## Slide 8: Where This Rule Holds — and Where It Stops
@@ -108,7 +108,7 @@
 
 **If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind**
 
-- Kill gate: Pause expansion if Meaning Review turnaround blocks weekly curation or if partial-pooling eval gates fail to cut false rollbacks by >=50%
+- Kill gate: Pause rollout if human Meaning Review slows weekly updates or if group-level pooling fails to cut false rollbacks by at least 50%
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.

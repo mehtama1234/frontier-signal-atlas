@@ -59,12 +59,12 @@
 
 **Key gaps across 10 pinned trends in this pillar.**
 
-- Long-Context Attention & Hardware Memory-Movement Walls — deploying (waiting or movement, sha256:715a9984)
-- Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields — inflecting (sample support, sha256:805b4054)
-- Operator Lifting & State-Space Linearization of Nonlinear Systems — emerging (boundary constraint, sha256:cc62eb7e)
-- Sparse Symbolic & Equation Discovery from Noisy Measurements — deploying (information, sha256:ab981467)
+- Long-Context Attention & Hardware Memory-Movement Walls — deploying (waiting or movement)
+- Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields — inflecting (sample support)
+- Operator Lifting & State-Space Linearization of Nonlinear Systems — emerging (boundary constraint)
+- Sparse Symbolic & Equation Discovery from Noisy Measurements — deploying (information)
 
-> **Speaker Notes:** Gap diagnoses: Long-Context Attention & Hardware Memory-Movement Walls: Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck. | Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.
+> **Speaker Notes:** Gap diagnoses (SHA-256 pinned): Long-Context Attention & Hardware Memory-Movement Walls [sha256:715a9984]: Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck. | Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields [sha256:805b4054]: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.
 
 ---
 ## Slide 6: Measured Verification: lab06_equivariant_wetlab_funnel
@@ -72,23 +72,23 @@
 
 **Logging failed physical synthesis trials alongside symmetry priors lifts realized physical hits per 100 furnace runs by >2x.**
 
-- stability only hits per 100: 15.2
-- pass fail active hits per 100: 33.4
-- physical hit lift: 2.2
+- Hits per 100 furnace runs (positive-only filter): 15.2
+- Hits per 100 furnace runs (pass + fail filter): 33.4
+- Real lab success gain: 2.2x
 
 > **Speaker Notes:** Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.
 
 ---
-## Slide 7: Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels
+## Slide 7: Autonomous Science OS — Built-In Physical Laws & Direct Lab Funnels
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:geometry-invariants-and-scientific-discovery`*
 
-**Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits**
+**Builds rotation rules, shape-conservation laws, and failed lab outcomes directly into discovery models so small furnace and wet-lab budgets yield more than 2x as many real hits**
 
-- Studio routes: /labs, /evidence
-- UI modules: @mehtama1234/signal-desk-ui/boards, @mehtama1234/signal-desk-ui/charts
-- Failure avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes
+- Live workspaces: /labs, /evidence
+- Failure avoided: Training discovery models only on published successes while throwing away failed lab and furnace trials
+- Next 2-week target: Quantify negative-label active-learning hit lift and invariant-filtered SINDy recovery at 12% noise
 
-> **Speaker Notes:** Full North Star thesis: Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.
+> **Speaker Notes:** Full North Star thesis: Builds rotation rules, shape-conservation laws, and failed lab outcomes directly into discovery models so small furnace and wet-lab budgets yield more than 2x as many real hits.
 
 ---
 ## Slide 8: Where This Rule Holds — and Where It Stops
@@ -108,7 +108,7 @@
 
 **If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind**
 
-- Kill gate: Kill negative-label active filtering if realized physical hit lift is <1.5x per 100 furnace runs
+- Kill gate: Stop failure-aware active filtering if real lab success lift drops below 1.5x per 100 furnace runs
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.

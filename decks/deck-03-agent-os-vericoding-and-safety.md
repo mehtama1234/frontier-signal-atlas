@@ -59,12 +59,12 @@
 
 **Key gaps across 10 pinned trends in this pillar.**
 
-- Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills — inflecting (waiting or movement, sha256:0f343391)
-- Context Engineering, Spec-Driven Dev & Authority Maps — deploying (information, sha256:59a95f9e)
-- Agentic Code Review, Security Noise & The Understanding Bottleneck — bottlenecked (incentive or proxy gap, sha256:47f2d39a)
-- Coding Evals, Benchmark Contamination & Private Repo Regression Suites — bottlenecked (incentive or proxy gap, sha256:77d1f394)
+- Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills — inflecting (waiting or movement)
+- Context Engineering, Spec-Driven Dev & Authority Maps — deploying (information)
+- Agentic Code Review, Security Noise & The Understanding Bottleneck — bottlenecked (incentive or proxy gap)
+- Coding Evals, Benchmark Contamination & Private Repo Regression Suites — bottlenecked (incentive or proxy gap)
 
-> **Speaker Notes:** Gap diagnoses: Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills: Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment. | Context Engineering, Spec-Driven Dev & Authority Maps: Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6's Switchyard codebase proves the opposite: when AGENTS.md claims 'at-most-once' and 'API assigns IDs' while accepted ADR-0009/0008 require 'at-least-once' and 'router assigns IDs', an unranked root file becomes an active context-poisoning vector.
+> **Speaker Notes:** Gap diagnoses (SHA-256 pinned): Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills [sha256:0f343391]: Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment. | Context Engineering, Spec-Driven Dev & Authority Maps [sha256:59a95f9e]: Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6's Switchyard codebase proves the opposite: when AGENTS.md claims 'at-most-once' and 'API assigns IDs' while accepted ADR-0009/0008 require 'at-least-once' and 'router assigns IDs', an unranked root file becomes an active context-poisoning vector.
 
 ---
 ## Slide 6: Measured Verification: lab03_vericoding_authority_gates
@@ -72,24 +72,24 @@
 
 **Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions.**
 
-- injected defects: 25
-- human only escaped: 10
-- gate plus human escaped: 5
-- escape reduction pct: 50.0
+- Test bugs planted in code: 25
+- Bugs missed by human review alone: 10
+- Bugs missed with automated checks + review: 5
+- Reduction in escaped bugs: 50.0%
 
 > **Speaker Notes:** Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.
 
 ---
-## Slide 7: AgentOS — Verifier-Caged Software Factories & Bounded Execution
+## Slide 7: AgentOS — Checked Software Factories & Locked Tool Execution
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:ai-native-software-factories-and-vericoding`*
 
-**Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles**
+**Runs automated coding and operations helpers inside locked tool permissions, explicit change-authority maps, saved replay rooms, and automatic property checks so bugs are blocked before human review**
 
-- Studio routes: /agents, /operations, /
-- UI modules: @mehtama1234/signal-desk-ui/agent, @mehtama1234/signal-desk-ui/boards
-- Failure avoided: Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks
+- Live workspaces: /agents, /operations, /
+- Failure avoided: Trusting polite prompt refusals instead of hard least-privilege permission locks on every tool
+- Next 2-week target: Enforce least-privilege tool locks + authority maps + TITO verified trace logging in durable AgentOS runs
 
-> **Speaker Notes:** Full North Star thesis: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles—turning review from manual diff reading into verified invariant discharge.
+> **Speaker Notes:** Full North Star thesis: Runs automated coding and operations helpers inside locked tool permissions, explicit change-authority maps, saved replay rooms, and automatic property checks so bugs are blocked before human review.
 
 ---
 ## Slide 8: Where This Rule Holds — and Where It Stops
@@ -109,7 +109,7 @@
 
 **If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails**
 
-- Kill gate: Kill formal-oracle authoring if invariant maintenance exceeds 3 engineer-days/module or auto-discharge falls below 60%
+- Kill gate: Stop writing formal check rules if upkeep takes more than 3 engineer-days per module or automatic checks clear fewer than 60% of routine changes
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
