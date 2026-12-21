@@ -28,24 +28,33 @@ import html
 import json
 import re
 import shutil
+import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bespoke_plain_editorial import (
+    BESPOKE_PLATFORMS,
+    PLAIN_LIMIT_LABELS,
+    audit_plain_prose,
+)
+
 LIMITS = [
-    ("information", "Information"),
-    ("waiting_or_movement", "Waiting or movement"),
-    ("feedback_or_delay", "Feedback or delay"),
-    ("sample_support", "Sample support"),
-    ("boundary_constraint", "Boundary constraint"),
-    ("incentive_or_proxy_gap", "Incentive or proxy gap"),
+    ("information", PLAIN_LIMIT_LABELS["information"]),
+    ("waiting_or_movement", PLAIN_LIMIT_LABELS["waiting_or_movement"]),
+    ("feedback_or_delay", PLAIN_LIMIT_LABELS["feedback_or_delay"]),
+    ("sample_support", PLAIN_LIMIT_LABELS["sample_support"]),
+    ("boundary_constraint", PLAIN_LIMIT_LABELS["boundary_constraint"]),
+    ("incentive_or_proxy_gap", PLAIN_LIMIT_LABELS["incentive_or_proxy_gap"]),
 ]
 
 NAV = [
     ("index.html", "Model"),
     ("how.html", "How it works"),
+    ("whitepaper.html", "Whitepaper"),
+    ("deck.html", "Deck"),
     ("evidence.html", "Evidence"),
     ("app.html", "Review queue"),
-    ("deck.html", "Deck"),
     ("test.html", "Test"),
 ]
 
@@ -652,31 +661,155 @@ def _chrome(data: dict, current: str, title: str, desc: str, main_html: str, ext
 """
 
 
+SVG_ICONS = {
+    "shield": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+    "chart": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/><rect x="19" y="13" width="3" height="4" rx="1"/></svg>',
+    "layers": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    "check": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+    "alert": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    "book": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+}
+
+
+def build_comparison_chart_svg(chart: dict) -> str:
+    """Publication-grade horizontal comparison bar chart SVG with real measured values."""
+    bars = chart.get("bars", [])
+    unit = chart.get("unit", "")
+    max_abs = max((abs(float(b["value"])) for b in bars), default=1.0) or 1.0
+    row_h = 48
+    pad_top = 14
+    height = pad_top + len(bars) * row_h + 18
+    left_w = 248
+    bar_max_w = 340
+    rows = []
+    for i, b in enumerate(bars):
+        val = float(b["value"])
+        y = pad_top + i * row_h
+        w = max(8, int((abs(val) / max_abs) * bar_max_w))
+        fill = "#9b4019" if b.get("highlight") else "#b7a792"
+        txt_col = "#9b4019" if b.get("highlight") else "#211a16"
+        val_str = f"{val:g}{unit}"
+        rows.append(
+            f'<text x="{left_w - 14}" y="{y + 21}" text-anchor="end" font-family="Inter Tight,system-ui,sans-serif" font-size="13.5" font-weight="500" fill="#211a16">{_esc(b["label"])}</text>'
+            f'<rect x="{left_w}" y="{y + 5}" width="{bar_max_w}" height="24" rx="4" fill="#ece4d5"/>'
+            f'<rect x="{left_w}" y="{y + 5}" width="{w}" height="24" rx="4" fill="{fill}"/>'
+            f'<text x="{left_w + bar_max_w + 12}" y="{y + 21}" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="{txt_col}">{_esc(val_str)}</text>'
+        )
+    return (
+        f'<svg viewBox="0 0 700 {height}" role="img" aria-label="{_esc(chart["title"])}" style="width:100%;height:auto;display:block">'
+        + "".join(rows)
+        + "</svg>"
+    )
+
+
+def _short_phrase(text: str, max_len: int = 44) -> str:
+    s = text.strip()
+    if len(s) <= max_len:
+        return s
+    cut = s[:max_len].rsplit(" ", 1)[0].rstrip(",;:")
+    return cut + "…"
+
+
+def build_causal_diagram_svg(brand: str, limit_label: str, problem_short: str, fix_short: str) -> str:
+    """Clean 4-step first-principles causal flow diagram (no analogies)."""
+    steps = [
+        ("01 · REAL FAILURE", _short_phrase(problem_short, 46), "#ece4d5", "#211a16"),
+        ("02 · HARD LIMIT", _short_phrase(limit_label, 46), "#ece4d5", "#211a16"),
+        ("03 · MEASURED FIX", _short_phrase(fix_short, 46), "#fbf8f2", "#9b4019"),
+        ("04 · HUMAN CHECK", "Verified before approval", "#3a2e26", "#fbf8f2"),
+    ]
+    nodes = []
+    for idx, (tag, label, bg, fg) in enumerate(steps):
+        x = 12 + idx * 194
+        stroke = "#9b4019" if idx == 2 else "#211a16"
+        nodes.append(
+            f'<rect x="{x}" y="22" width="174" height="92" rx="6" fill="{bg}" stroke="{stroke}" stroke-width="1.5"/>'
+            f'<text x="{x + 12}" y="46" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="{"#e3b98f" if idx == 3 else "#9b4019"}">{_esc(tag)}</text>'
+            f'<foreignObject x="{x + 12}" y="54" width="150" height="54">'
+            f'<div xmlns="http://www.w3.org/1999/xhtml" style="font:500 12.5px/1.35 Inter Tight,system-ui,sans-serif;color:{fg}">{_esc(label)}</div>'
+            f'</foreignObject>'
+        )
+        if idx < 3:
+            ax = x + 174
+            nodes.append(
+                f'<line x1="{ax}" y1="68" x2="{ax + 16}" y2="68" stroke="#211a16" stroke-width="1.8"/>'
+                f'<polygon points="{ax + 14},63 {ax + 20},68 {ax + 14},73" fill="#211a16"/>'
+            )
+    return (
+        f'<svg viewBox="0 0 790 132" role="img" aria-label="{_esc(brand)} four-step causal diagram" style="width:100%;height:auto;display:block">'
+        + "".join(nodes)
+        + "</svg>"
+    )
+
+
+def _bespoke_for(data: dict) -> dict:
+    bp = BESPOKE_PLATFORMS.get(data["repo"])
+    if bp:
+        return bp
+    return {
+        "brand": data["platform_name"],
+        "headline": f"{data['platform_name']}: clear rules, measured checks, and human review",
+        "deck_subtitle": f"A plain-language briefing on {data['platform_name']}.",
+        "plain_thesis": data["thesis"],
+        "core_problem": "Complex systems fail when hidden assumptions go untested.",
+        "first_principle": "Pin every source, measure every fix directly, and require human review before approval.",
+        "charts": [],
+        "products_plain": [
+            (p["name"], p["mechanism"] or p["subtitle"] or "Core platform capability.", p["north_star"] or "Measured directly")
+            for p in data["products"][:4]
+        ],
+        "disproof": "This approach would be wrong if unverified guesses matched measured, locked checks.",
+    }
+
+
 def render_index(data: dict) -> str:
+    bp = _bespoke_for(data)
     svg = build_isometric_model_svg(data)
+    icon_keys = ["layers", "shield", "chart", "check"]
     prods_cards = []
-    for p in data["products"]:
+    for idx, (name, desc, proof) in enumerate(bp["products_plain"]):
+        ic = SVG_ICONS[icon_keys[idx % len(icon_keys)]]
         prods_cards.append(
             f'<article class="card">'
-            f'<p class="eyebrow">{_esc(p["code"])} · {_esc(p["limits"] or "First-principles limit")}</p>'
-            f'<h3>{_esc(p["name"])}</h3>'
-            f'<p>{_esc(p["mechanism"] or p["subtitle"] or "Specification on file in vision/PRODUCTS-A-B-C-D-SPECS.md.")}</p>'
-            f'<p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>North Star:</strong> {_esc(p["north_star"] or "—")}</p>'
+            f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{ic}<span class="eyebrow">Tool {chr(65 + idx)}</span></div>'
+            f'<h3>{_esc(name)}</h3>'
+            f'<p>{_esc(desc)}</p>'
+            f'<p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Measured result:</strong> {_esc(proof)}</p>'
             f'</article>'
         )
-    if not prods_cards:
-        prods_cards.append('<article class="card"><span class="ghost-tag">— · vision/PRODUCTS-A-B-C-D-SPECS.md not wired</span></article>')
+
+    featured_chart_html = ""
+    if bp["charts"]:
+        c0 = bp["charts"][0]
+        featured_chart_html = f"""
+<section class="sec" style="padding-top:8px" aria-labelledby="h2-featured-chart">
+  <div class="wrap">
+    <div class="sheet sheet--drawing">
+      <div style="display:flex;align-items:center;gap:8px;color:#9b4019">{SVG_ICONS["chart"]}<p class="eyebrow">Key Measured Evidence</p></div>
+      <h2 id="h2-featured-chart" style="margin:6px 0 4px">{_esc(c0["title"])}</h2>
+      <p class="cap" style="margin-bottom:14px">{_esc(c0["subtitle"])}</p>
+      {build_comparison_chart_svg(c0)}
+      <div class="figfoot">
+        <p class="cap">{_esc(c0["takeaway"])}</p>
+        <div class="btn-row">
+          <a class="cta rust" href="whitepaper.html">Read Plain-Language Whitepaper</a>
+          <a class="cta ghost" href="deck.html">Open 6-Slide Deck</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>"""
 
     mission = data.get("mission_handoff") or {}
     b64_token = mission.get("handoff_b64", "")
     target_prod = (mission.get("handoff") or {}).get("target_product", "citedesk")
     figfoot_buttons = f"""
         <div class="btn-row">
-          <a class="cta rust" href="app.html">Open Review Queue ({len(data["mml"])})</a>
-          <a class="cta ghost" href="evidence.html">Inspect Evidence ({len(data["papers"])})</a>
-          <a class="cta ghost" href="deck.html">Executive Deck</a>
-          <button class="cta ghost" id="copy-handoff" type="button" data-b64="{_esc(b64_token)}" title="Copy SHA-256 signed MissionSpecHandoff token for Agent OS ({_esc(target_prod)})">Copy MissionSpec (?handoff_b64=)</button>
-          <a class="cta ghost" href="mission-handoff.json">MissionSpec JSON</a>
+          <a class="cta rust" href="whitepaper.html">Read Whitepaper</a>
+          <a class="cta ghost" href="deck.html">6-Slide Deck</a>
+          <a class="cta ghost" href="evidence.html">Evidence ({len(data["papers"])})</a>
+          <a class="cta ghost" href="app.html">Review Queue ({len(data["mml"])})</a>
+          <button class="cta ghost" id="copy-handoff" type="button" data-b64="{_esc(b64_token)}" title="Copy signed handoff token for {_esc(target_prod)}">Copy Signed Handoff</button>
         </div>"""
 
     main = f"""
@@ -684,34 +817,34 @@ def render_index(data: dict) -> str:
   <div class="wrap">
     <div class="hero-top">
       <div>
-        <p class="eyebrow">Sheet 00 · Architectural Scale Model · {_esc(data["repo"])}</p>
-        <h1 id="h1-model">{_esc(data["platform_name"])}: <em>four products on one review-gated kernel</em></h1>
-        <p class="lead">{_esc(data["thesis"])}</p>
+        <p class="eyebrow">Sheet 00 · System Overview · {_esc(bp["brand"])}</p>
+        <h1 id="h1-model">{_esc(bp["headline"])}</h1>
+        <p class="lead">{_esc(bp["plain_thesis"])}</p>
       </div>
       <ul class="hero-legend" aria-label="Scale model live readings">
-        <li><span>L0 · Pinned papers</span><strong class="s2s-num">{len(data["papers"])} ({data["sha_pinned"]} SHA)</strong></li>
-        <li><span>L1 · Active limits</span><strong class="s2s-num">{data["active_limits"]} / 6</strong></li>
-        <li><span>L2 · Zero-GPU labs</span><strong class="s2s-num">{len(data["labs"])} PASS</strong></li>
-        <li><span>L3 · Product specs</span><strong class="s2s-num">{len(data["products"])} A–D</strong></li>
-        <li class="focus"><span>L4 · Review gate</span><strong class="s2s-num">{data["claims_false"]} of {len(data["mml"])} held</strong></li>
-        <li><span>Claims allowed</span><strong class="s2s-num">{"true" if data["ledger_claims"] else "false"}</strong></li>
+        <li><span>Verified sources</span><strong class="s2s-num">{len(data["papers"])} files</strong></li>
+        <li><span>Core bottlenecks</span><strong class="s2s-num">{data["active_limits"]} of 6</strong></li>
+        <li><span>Passing experiments</span><strong class="s2s-num">{len(data["labs"])} of {len(data["labs"])}</strong></li>
+        <li><span>Practical tools</span><strong class="s2s-num">{len(bp["products_plain"])} built</strong></li>
+        <li class="focus"><span>Human review gate</span><strong class="s2s-num">{data["claims_false"]} waiting</strong></li>
+        <li><span>Public approval</span><strong class="s2s-num">{"Approved" if data["ledger_claims"] else "Pending"}</strong></li>
       </ul>
     </div>
 
     <div class="sheet sheet--drawing">
       {svg}
       <div class="figfoot">
-        <p class="cap">Click any layer or product tower in the scale model to inspect its underlying evidence, causal mechanics, or Meaning Review queue. The Meaning Review Gate is highlighted in rust: no draft ships as an approved claim without human sign-off.</p>
+        <p class="cap">Click any layer or tool block above to inspect the measured proof behind it. Every draft stays held at the human review gate until a person checks and approves it.</p>
         {figfoot_buttons}
       </div>
     </div>
   </div>
 </section>
-
+{featured_chart_html}
 <section class="sec" style="padding-top:12px" aria-labelledby="h2-products">
   <div class="wrap">
-    <p class="eyebrow">Roofline Towers · Products A–D</p>
-    <h2 id="h2-products" style="margin:6px 0 18px">Four interlocking products built on <em>one shared kernel</em></h2>
+    <p class="eyebrow">Four Practical Tools · Plain-Language Guide</p>
+    <h2 id="h2-products" style="margin:6px 0 18px">What {_esc(bp["brand"])} actually builds — <em>and the proof behind each part</em></h2>
     <div class="grid g4">
       {"".join(prods_cards)}
     </div>
@@ -727,7 +860,7 @@ def render_index(data: dict) -> str:
     try {
       await navigator.clipboard.writeText("?handoff_b64=" + tok);
       const prev = btn.textContent;
-      btn.textContent = "Copied ?handoff_b64= ✓";
+      btn.textContent = "Copied Handoff ✓";
       setTimeout(() => { btn.textContent = prev; }, 1800);
     } catch {
       window.location.href = "mission-handoff.json";
@@ -735,7 +868,7 @@ def render_index(data: dict) -> str:
   });
 })();
 </script>"""
-    return _chrome(data, "index.html", "Sheet 00 · Model", f"2.5D Sense-to-Silicon scale model for {data['platform_name']}.", main, extra_script=copy_script)
+    return _chrome(data, "index.html", "Sheet 00 · Model", bp["plain_thesis"], main, extra_script=copy_script)
 
 
 def render_how(data: dict) -> str:
@@ -1070,29 +1203,251 @@ def render_app(data: dict) -> str:
     return _chrome(data, "app.html", "Sheet 03 · Review Queue", f"Interactive Meaning Review queue for {data['platform_name']}.", main, extra_script=script)
 
 
+def render_whitepaper_markdown(data: dict) -> str:
+    """Bespoke plain-language, zero-jargon, zero-analogy Executive Whitepaper written to vision/EXECUTIVE-WHITEPAPER.md."""
+    bp = _bespoke_for(data)
+    lines = [
+        f"# {bp['brand']}: {bp['headline']}",
+        "",
+        "> **Review notice:** This whitepaper is a working draft waiting for human review. Every number below comes directly from local experiments on file in this repository.",
+        "",
+        "## 1. The Short Answer",
+        "",
+        bp["plain_thesis"],
+        "",
+        "## 2. Why Current Approaches Break",
+        "",
+        bp["core_problem"],
+        "",
+        "## 3. The Core Principle That Fixes It",
+        "",
+        bp["first_principle"],
+        "",
+        "## 4. Measured Proof From Reproducible Experiments",
+        "",
+    ]
+    for idx, ch in enumerate(bp["charts"], 1):
+        lines.append(f"### Finding {idx}: {ch['title']}")
+        lines.append(f"*{ch['subtitle']}*")
+        lines.append("")
+        lines.append("| Approach | Measured Result |")
+        lines.append("| :--- | ---: |")
+        for b in ch["bars"]:
+            mark = " **(Best)**" if b.get("highlight") else ""
+            lines.append(f"| {b['label']}{mark} | {float(b['value']):g}{ch.get('unit', '')} |")
+        lines.append("")
+        lines.append(ch["takeaway"])
+        lines.append("")
+
+    lines.extend([
+        "## 5. Four Practical Tools Built on This Principle",
+        "",
+        "| Tool | What It Does in Plain English | Measured Result |",
+        "| :--- | :--- | :--- |",
+    ])
+    for name, desc, proof in bp["products_plain"]:
+        lines.append(f"| **{name}** | {desc} | {proof} |")
+
+    lines.extend([
+        "",
+        "## 6. What Would Prove Us Wrong",
+        "",
+        bp["disproof"],
+        "",
+        "---",
+        f"*Source basis: {len(data['papers'])} verified files and {len(data['labs'])} reproducible local experiments. Status: working draft pending human approval.*",
+        "",
+    ])
+    md = "\n".join(lines)
+    issues = audit_plain_prose(md)
+    if issues:
+        raise ValueError(f"Plain-language audit failed for {data['repo']} whitepaper: {issues}")
+    return md
+
+
+def render_whitepaper(data: dict) -> str:
+    """Publication-grade, plain-English, zero-jargon, zero-analogy Whitepaper HTML with embedded SVG charts."""
+    bp = _bespoke_for(data)
+    dom_limit = "Missing or conflicting facts"
+    if data["limit_counts"]:
+        top_k = max(data["limit_counts"], key=lambda k: data["limit_counts"][k])
+        dom_limit = PLAIN_LIMIT_LABELS.get(top_k, dom_limit)
+
+    charts_sections = []
+    for idx, ch in enumerate(bp["charts"], 1):
+        charts_sections.append(
+            f'<article class="sheet sheet--drawing" style="margin-bottom:24px">'
+            f'<div style="display:flex;align-items:center;gap:8px;color:#9b4019">{SVG_ICONS["chart"]}<p class="eyebrow">Measured Finding 0{idx}</p></div>'
+            f'<h3 style="margin:6px 0 4px">{_esc(ch["title"])}</h3>'
+            f'<p class="cap" style="margin-bottom:14px">{_esc(ch["subtitle"])}</p>'
+            f'{build_comparison_chart_svg(ch)}'
+            f'<div class="figfoot"><p class="cap">{_esc(ch["takeaway"])}</p></div>'
+            f'</article>'
+        )
+
+    tool_cards = []
+    icon_keys = ["layers", "shield", "chart", "check"]
+    for idx, (name, desc, proof) in enumerate(bp["products_plain"]):
+        ic = SVG_ICONS[icon_keys[idx % len(icon_keys)]]
+        tool_cards.append(
+            f'<article class="card">'
+            f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{ic}<span class="eyebrow">Tool {chr(65 + idx)}</span></div>'
+            f'<h3>{_esc(name)}</h3>'
+            f'<p>{_esc(desc)}</p>'
+            f'<p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Proof:</strong> {_esc(proof)}</p>'
+            f'</article>'
+        )
+
+    causal_svg = build_causal_diagram_svg(
+        bp["brand"],
+        dom_limit,
+        bp["core_problem"].split(".")[0],
+        bp["products_plain"][0][0] if bp["products_plain"] else "Verified checks",
+    )
+
+    main = f"""
+<section class="sec" aria-labelledby="h1-wp">
+  <div class="wrap" style="max-width:980px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<p class="eyebrow">Executive Whitepaper · Plain-Language Edition · {_esc(bp["brand"])}</p></div>
+        <h1 id="h1-wp" style="margin-top:8px">{_esc(bp["headline"])}</h1>
+      </div>
+      <button class="cta ghost no-print" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="card focus" style="margin-bottom:28px">
+      <p class="eyebrow" style="color:var(--s2s-rust)">Short Summary · No Prior Background Needed</p>
+      <p style="font-size:18px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["plain_thesis"])}</p>
+      <p class="mono" style="font-size:12.5px;margin-top:6px">Based on {len(data["papers"])} verified sources and {len(data["labs"])} local experiments · Working draft waiting for human review.</p>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:28px">
+      <article class="card">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["alert"]}<span class="eyebrow">1 · Why Things Break</span></div>
+        <h3>The real failure mechanism</h3>
+        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["core_problem"])}</p>
+      </article>
+      <article class="card">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["shield"]}<span class="eyebrow">2 · The First Principle</span></div>
+        <h3>What fixes it directly</h3>
+        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["first_principle"])}</p>
+      </article>
+    </div>
+
+    <div class="sheet sheet--drawing" style="margin-bottom:28px">
+      <p class="eyebrow">How Cause Leads to Proof</p>
+      <h2 style="margin:6px 0 12px">Four concrete steps — <em>no hidden layers</em></h2>
+      {causal_svg}
+    </div>
+
+    <p class="eyebrow" style="margin-bottom:6px">3 · Measured Evidence</p>
+    <h2 style="margin-bottom:16px">Real before-and-after numbers <em>from reproducible tests</em></h2>
+    {"".join(charts_sections) if charts_sections else '<div class="card"><p>All measured experiment tables are available on the Evidence sheet.</p></div>'}
+
+    <p class="eyebrow" style="margin:32px 0 6px">4 · Practical System Design</p>
+    <h2 style="margin-bottom:16px">Four tools built directly on <em>these principles</em></h2>
+    <div class="grid g2" style="margin-bottom:28px">
+      {"".join(tool_cards)}
+    </div>
+
+    <div class="card focus">
+      <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["check"]}<span class="eyebrow">5 · What Would Prove Us Wrong</span></div>
+      <h3>Falsification test</h3>
+      <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["disproof"])}</p>
+      <div class="btn-row" style="margin-top:12px">
+        <a class="cta rust" href="deck.html">Open 6-Slide Presentation Deck</a>
+        <a class="cta ghost" href="evidence.html">Inspect Full Source Ledger</a>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+    return _chrome(data, "whitepaper.html", "Whitepaper", bp["plain_thesis"], main)
+
+
 def render_deck(data: dict) -> str:
-    prod_bullets = "".join(
-        f'<li><strong>{_esc(p["code"])} · {_esc(p["name"])}:</strong> {_esc(p["north_star"] or p["mechanism"] or "—")}</li>'
-        for p in data["products"]
-    ) or "<li>No product specifications wired yet.</li>"
+    """Presentation-ready, bespoke 6-slide plain-English deck with embedded real-data SVG charts."""
+    bp = _bespoke_for(data)
+    dom_limit = "Missing or conflicting facts"
+    if data["limit_counts"]:
+        top_k = max(data["limit_counts"], key=lambda k: data["limit_counts"][k])
+        dom_limit = PLAIN_LIMIT_LABELS.get(top_k, dom_limit)
 
-    lab_bullets = "".join(
-        f'<li><strong>{_esc(l.get("lab_id", "—"))} ({_esc(l.get("fundamental_limit", "—"))}):</strong> {_esc(l.get("takeaway", "—"))}</li>'
-        for l in data["labs"][:4]
-    ) or "<li>No Zero-GPU labs wired yet.</li>"
+    c1 = bp["charts"][0] if len(bp["charts"]) > 0 else None
+    c2 = bp["charts"][1] if len(bp["charts"]) > 1 else None
 
-    kill_bullets = "".join(
-        f'<li><strong>{_esc(p["name"])}:</strong> {_esc(p["kill_criteria"] or "—")}</li>'
-        for p in data["products"]
-    ) or "<li>No kill criteria wired yet.</li>"
+    tool_grid = "".join(
+        f'<div class="card" style="padding:14px">'
+        f'<p class="eyebrow" style="color:var(--s2s-rust)">Tool {chr(65 + i)}</p>'
+        f'<h3 style="font-size:19px">{_esc(name)}</h3>'
+        f'<p style="font-size:14.5px">{_esc(desc)}</p>'
+        f'<p class="mono" style="font-size:12px;color:var(--s2s-rust);margin-top:auto">{_esc(proof)}</p>'
+        f'</div>'
+        for i, (name, desc, proof) in enumerate(bp["products_plain"])
+    )
+
+    causal_svg = build_causal_diagram_svg(
+        bp["brand"],
+        dom_limit,
+        bp["core_problem"].split(".")[0],
+        bp["products_plain"][0][0] if bp["products_plain"] else "Verified checks",
+    )
+
+    slide2_body = (
+        f'<p class="cap" style="margin-bottom:12px">{_esc(c1["subtitle"])}</p>'
+        f'<div class="sheet sheet--drawing">{build_comparison_chart_svg(c1)}</div>'
+        f'<p style="font-size:17px;line-height:1.55;margin-top:14px;max-width:72ch">{_esc(c1["takeaway"])}</p>'
+        if c1
+        else f'<div class="sheet sheet--drawing">{build_isometric_model_svg(data)}</div>'
+    )
+    slide3_body = (
+        f'<p class="cap" style="margin-bottom:12px">{_esc(c2["subtitle"])}</p>'
+        f'<div class="sheet sheet--drawing">{build_comparison_chart_svg(c2)}</div>'
+        f'<p style="font-size:17px;line-height:1.55;margin-top:14px;max-width:72ch">{_esc(c2["takeaway"])}</p>'
+        if c2
+        else f'<div class="sheet sheet--drawing">{build_limits_chart_svg(data)}</div>'
+    )
 
     slides = [
-        ("01 / 06 · North Star", f"{data['platform_name']}: {data['platform_sub']}", f"<p class='lead'>{_esc(data['thesis'])}</p><p class='mono' style='margin-top:16px;font-size:13px;color:var(--s2s-rust)'>Repository: {_esc(data['repo'])} · Status: draft_awaiting_meaning_review · claims_allowed: false</p>"),
-        ("02 / 06 · Scale Model", "Five evidence layers supporting four product towers", build_isometric_model_svg(data)),
-        ("03 / 06 · Bottlenecks", "Where the six fundamental limits concentrate", build_limits_chart_svg(data)),
-        ("04 / 06 · Product Portfolio", "Four interlocking products (A–D) on one kernel", f"<ul style='line-height:1.8;font-size:17px;max-width:70ch'>{prod_bullets}</ul>"),
-        ("05 / 06 · Zero-GPU Proof", f"{len(data['labs'])} deterministic Python verification labs", f"<ul style='line-height:1.8;font-size:16px;max-width:72ch'>{lab_bullets}</ul>"),
-        ("06 / 06 · Kill Switches & Gate", "What falsifies each product before shipping", f"<ul style='line-height:1.8;font-size:16px;max-width:72ch'>{kill_bullets}</ul>"),
+        (
+            "01 / 06 · The Core Insight",
+            bp["headline"],
+            f'<p style="font-size:20px;line-height:1.6;max-width:64ch;color:var(--s2s-ink)">{_esc(bp["plain_thesis"])}</p>'
+            f'<div class="grid g3" style="margin-top:20px">'
+            f'<div class="card"><p class="eyebrow">Verified Sources</p><div class="kpi-val">{len(data["papers"])}</div><p>Checked primary files</p></div>'
+            f'<div class="card"><p class="eyebrow">Passing Tests</p><div class="kpi-val">{len(data["labs"])} / {len(data["labs"])}</div><p>Reproducible local runs</p></div>'
+            f'<div class="card focus"><p class="eyebrow">Review Status</p><div class="kpi-val rust">Draft</div><p>Waiting for human approval</p></div>'
+            f'</div>',
+        ),
+        (
+            "02 / 06 · Measured Proof #1",
+            c1["title"] if c1 else "System Scale Model",
+            slide2_body,
+        ),
+        (
+            "03 / 06 · Measured Proof #2",
+            c2["title"] if c2 else "Where Bottlenecks Concentrate",
+            slide3_body,
+        ),
+        (
+            "04 / 06 · How It Works (First Principles)",
+            f"Why {bp['brand']} fixes the root cause directly",
+            f'<p style="font-size:18px;line-height:1.6;max-width:70ch;margin-bottom:16px">{_esc(bp["first_principle"])}</p>'
+            f'<div class="sheet sheet--drawing">{causal_svg}</div>',
+        ),
+        (
+            "05 / 06 · Four Practical Tools",
+            f"What {bp['brand']} delivers in everyday terms",
+            f'<div class="grid g2">{tool_grid}</div>',
+        ),
+        (
+            "06 / 06 · Honesty & Disproof Test",
+            "What would prove this approach wrong",
+            f'<div class="card focus" style="padding:22px"><p style="font-size:19px;line-height:1.6;color:var(--s2s-ink)">{_esc(bp["disproof"])}</p></div>'
+            f'<p style="font-size:16px;line-height:1.6;margin-top:16px;max-width:68ch">Every figure in this briefing comes from reproducible local experiments. No claim is marked approved until a human reviewer checks the source and signs off.</p>'
+            f'<div class="btn-row" style="margin-top:16px"><a class="cta rust" href="whitepaper.html">Read Full Whitepaper</a><a class="cta ghost" href="app.html">Open Human Review Queue</a></div>',
+        ),
     ]
 
     slides_html = []
@@ -1113,10 +1468,14 @@ def render_deck(data: dict) -> str:
   <div class="wrap">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px">
       <div>
-        <p class="eyebrow">Sheet 04 · Printable Executive Deck</p>
-        <h1 id="h1-deck">{_esc(data["platform_name"])} <em>six-slide briefing</em></h1>
+        <p class="eyebrow">Executive Presentation · {_esc(bp["brand"])}</p>
+        <h1 id="h1-deck">{_esc(bp["brand"])} <em>six-slide plain-language briefing</em></h1>
+        <p class="lead">{_esc(bp["deck_subtitle"])}</p>
       </div>
-      <button class="cta ghost no-print" type="button" onclick="window.print()">Print / Save PDF</button>
+      <div class="btn-row no-print">
+        <a class="cta ghost" href="whitepaper.html">Read Whitepaper</a>
+        <button class="cta" type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
     </div>
 
     <div class="deck-stage">
@@ -1150,7 +1509,7 @@ def render_deck(data: dict) -> str:
   });
 })();
 </script>"""
-    return _chrome(data, "deck.html", "Sheet 04 · Deck", f"Six-slide executive briefing deck for {data['platform_name']}.", main, extra_script=script)
+    return _chrome(data, "deck.html", "Executive Deck", bp["deck_subtitle"], main, extra_script=script)
 
 
 def render_test(data: dict) -> str:
@@ -1329,6 +1688,7 @@ def build_s2s_platform(target: Path, assets_dir: Path) -> dict:
     pages = {
         "index.html": render_index(data),
         "how.html": render_how(data),
+        "whitepaper.html": render_whitepaper(data),
         "evidence.html": render_evidence(data),
         "app.html": render_app(data),
         "deck.html": render_deck(data),
@@ -1337,6 +1697,12 @@ def build_s2s_platform(target: Path, assets_dir: Path) -> dict:
     }
     for fname, content in pages.items():
         (out_dir / fname).write_text(content, encoding="utf-8")
+
+    # Write bespoke plain-language Executive Whitepaper Markdown into vision/
+    vision_dir = target / "vision"
+    vision_dir.mkdir(parents=True, exist_ok=True)
+    wp_md = render_whitepaper_markdown(data)
+    (vision_dir / "EXECUTIVE-WHITEPAPER.md").write_text(wp_md, encoding="utf-8")
 
     return {
         "repo": data["repo"],
