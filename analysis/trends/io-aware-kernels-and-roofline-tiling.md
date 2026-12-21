@@ -10,14 +10,14 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.
-- **Industrial Lab Signal**: AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate HBM round-trips.
+- **Academia Signal**: Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.
+- **Industrial Lab Signal**: AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate fast chip memory round-trips.
 - **Industry Deployment Signal**: Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.
-- **Gap Diagnosis**: Practitioners still optimize FLOP counts on paper while ignoring HBM bytes moved; a 'fewer-FLOP' layer that reads HBM twice often runs slower than a fused higher-FLOP kernel that stays in SRAM.
+- **Gap Diagnosis**: Practitioners still tune math operation counts on paper while ignoring fast chip memory bytes moved; a 'fewer-math operation' layer that reads fast chip memory twice often runs slower than a fused higher-math operation kernel that stays in SRAM.
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to HBM.
+1. **What changed**: Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to fast chip memory.
 2. **Why it helps**: Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.
 3. **Why that matters** (`waiting_or_movement`): GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused kernels starved waiting on data movement.
 4. **Simple picture**: Bringing a full tray of ingredients to the cutting board and finishing all prep in one stop instead of walking back to the pantry after slicing every single carrot.

@@ -13,7 +13,7 @@
 - **Academia Signal**: JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single SRAM passes.
 - **Industrial Lab Signal**: Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded kernel DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).
 - **Industry Deployment Signal**: Teams debugging low MFU on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps.
-- **Gap Diagnosis**: Engineers profile individual kernel FLOPs while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.
+- **Gap Diagnosis**: Engineers profile individual kernel math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.
 
 ## 5-Rung Why-Ladder
 

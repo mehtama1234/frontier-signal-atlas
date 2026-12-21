@@ -10,7 +10,7 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making KV-cache reuse and speculative/parallel editing decisive for latency and cost.
+- **Academia Signal**: Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.
 - **Industrial Lab Signal**: Providers ship ~90% prompt-cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).
 - **Industry Deployment Signal**: Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.
 - **Gap Diagnosis**: Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).

@@ -8,8 +8,8 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 |---|---|---:|---:|---:|---:|---:|---|---|
 | **WP-00** | The Six Walls of Modern AI: A Big-Picture Firs | 5 | 15.8 / 22 | 5/5 | 0 / 0 | 94 | `claims_allowed=false` | **PASS** |
 | **WP-01** | Why Spending More Thinking Time Fails When the | 10 | 16.3 / 19 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
-| **WP-02** | Why Moving Data Costs More Time Than Doing the | 12 | 17.7 / 23 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
-| **WP-03** | Why Soft Grips and Short Lookahead Beat Rigid  | 20 | 18.0 / 23 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
+| **WP-02** | Why Moving Data Costs More Time Than Doing the | 13 | 18.0 / 23 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
+| **WP-03** | Why Soft Grips and Short Lookahead Beat Rigid  | 21 | 18.0 / 23 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
 | **WP-04** | Why Faster Code Generation Stalls Without Hard | 10 | 16.3 / 23 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
 | **WP-05** | Why Hard Tool Locks Beat Reading a Model's Min | 12 | 15.7 / 21 | 5/5 | 0 / 0 | 11 | `claims_allowed=false` | **PASS** |
 | **WP-06** | Why Baking Physical Laws Into Models Beats Bli | 9 | 15.7 / 18 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
@@ -24,7 +24,7 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 | **DECK-01** | AtlasOS: Checkable Reasoning, Cause-and-Effect | 10 | 10 (1:1) | 30w | 0 | 10/10 | 0 | **PASS** |
 | **DECK-02** | FabricOS: Breaking the Memory-Wire Slowdown in | 10 | 10 (1:1) | 30w | 0 | 10/10 | 0 | **PASS** |
 | **DECK-03** | AgentOS: Checked Code Changes & Safe Tool Exec | 10 | 10 (1:1) | 26w | 0 | 10/10 | 0 | **PASS** |
-| **DECK-04** | World-Action OS: Steady 3D Maps & Contact-Safe | 10 | 10 (1:1) | 32w | 0 | 10/10 | 0 | **PASS** |
+| **DECK-04** | World-Action OS: Steady 3D Maps & Contact-Safe | 10 | 10 (1:1) | 31w | 0 | 10/10 | 0 | **PASS** |
 | **DECK-05** | Autonomous Science OS: Built-In Physical Laws  | 10 | 10 (1:1) | 29w | 0 | 10/10 | 0 | **PASS** |
 
 ## 3. Customized Visual & Editorial Improvements Completed

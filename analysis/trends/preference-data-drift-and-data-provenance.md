@@ -13,7 +13,7 @@
 - **Academia Signal**: Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data is used without ground-truth checks.
 - **Industrial Lab Signal**: Labs supplement crowd-sourced preference pairs with verifiable-reward RL (RLVR), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.
 - **Industry Deployment Signal**: Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.
-- **Gap Diagnosis**: Raw user thumbs-up/down clicks optimize for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.
+- **Gap Diagnosis**: Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.
 
 ## 5-Rung Why-Ladder
 

@@ -289,6 +289,239 @@ const PILLAR_SCENES: Record<
   },
 };
 
+function PillarBespokeShapes({
+  slug,
+  p,
+}: {
+  slug: string;
+  p: { top: string; left: string; right: string; accent: string };
+}) {
+  if (slug === "verifiable-reasoning-and-data-flywheels") {
+    return (
+      <g>
+        <IsoBox x={-4.0} y={-2.4} z={0} dx={1.1} dy={1.1} dz={1.8} top="#7a9bb8" left="#4c7296" right="#22384e" />
+        <IsoBox x={-4.0} y={-0.6} z={0} dx={1.1} dy={1.1} dz={2.6} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={-4.0} y={1.2} z={0} dx={1.1} dy={1.1} dz={1.5} top="#7a9bb8" left="#4c7296" right="#22384e" />
+        <IsoBox x={-0.9} y={-2.5} z={0} dx={1.0} dy={1.4} dz={3.6} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={-0.9} y={0.7} z={0} dx={1.0} dy={1.4} dz={3.6} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={-0.9} y={-2.5} z={3.6} dx={1.0} dy={4.6} dz={0.55} top="#e8c7aa" left={p.top} right={p.left} shadow={false} />
+        <IsoBox x={1.6} y={-1.8} z={0} dx={2.4} dy={3.4} dz={1.0} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+        <IsoBox x={2.0} y={-1.3} z={1.0} dx={1.6} dy={2.4} dz={1.2} top="#46948d" left="#2d7a74" right="#1f5f5b" shadow={false} />
+        <IsoBox x={2.4} y={-0.8} z={2.2} dx={0.8} dy={1.4} dz={0.9} top="#68a8a1" left="#46948d" right="#2d7a74" shadow={false} />
+        <IsoPipe from={[-2.9, -1.8, 1.5]} to={[-0.9, -1.8, 1.5]} color="#a64b2a" dashed width={2.0} />
+        <IsoPipe from={[-2.9, 1.7, 1.3]} to={[-0.9, 1.4, 1.3]} color="#a64b2a" dashed width={2.0} />
+        <IsoPipe from={[-2.9, 0.0, 1.8]} to={[1.9, 0.0, 1.8]} color="#1f5f5b" width={2.8} />
+      </g>
+    );
+  }
+  if (slug === "memory-bandwidth-serving-and-hardware-codesign") {
+    return (
+      <g>
+        <IsoBox x={-4.2} y={-2.4} z={0} dx={1.8} dy={2.2} dz={1.0} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={-4.2} y={0.2} z={0} dx={1.8} dy={2.2} dz={3.4} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={-1.8} y={-1.6} z={0.7} dx={2.8} dy={0.55} dz={0.35} top="#c78624" left="#9b6412" right="#6e4408" />
+        <IsoBox x={-1.8} y={-0.3} z={0.7} dx={2.8} dy={0.55} dz={0.35} top="#c78624" left="#9b6412" right="#6e4408" />
+        <IsoBox x={-1.8} y={1.0} z={0.7} dx={2.8} dy={0.55} dz={0.35} top="#c78624" left="#9b6412" right="#6e4408" />
+        <IsoBox x={1.4} y={-2.0} z={0} dx={1.2} dy={1.5} dz={1.8} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+        <IsoBox x={2.9} y={-2.0} z={0} dx={1.2} dy={1.5} dz={1.8} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+        <IsoBox x={1.4} y={0.0} z={0} dx={1.2} dy={1.5} dz={1.8} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+        <IsoBox x={2.9} y={0.0} z={0} dx={1.2} dy={1.5} dz={1.8} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+        <IsoPipe from={[-2.4, -1.3, 1.2]} to={[1.4, -1.3, 1.2]} color="#8a5a00" width={2.3} />
+        <IsoPipe from={[-2.4, 0.0, 1.2]} to={[1.4, 0.0, 1.2]} color="#8a5a00" width={2.3} />
+      </g>
+    );
+  }
+  if (slug === "world-models-and-embodied-physical-control") {
+    return (
+      <g>
+        <IsoBox x={-4.0} y={-1.6} z={0} dx={1.1} dy={1.1} dz={1.1} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={-2.7} y={-1.6} z={0} dx={1.1} dy={1.1} dz={1.1} top="#7a9bb8" left="#4c7296" right="#345270" />
+        <IsoBox x={-4.0} y={-0.3} z={0} dx={1.1} dy={1.1} dz={1.1} top="#7a9bb8" left="#4c7296" right="#345270" />
+        <IsoBox x={-2.7} y={-0.3} z={0} dx={1.1} dy={1.1} dz={1.1} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={-3.4} y={-1.0} z={1.25} dx={1.2} dy={1.2} dz={1.2} top="#c78624" left="#9b6412" right="#6e4408" shadow={false} />
+        <IsoBox x={-0.7} y={-1.2} z={0.6} dx={1.4} dy={2.2} dz={1.4} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+        <IsoBox x={1.3} y={-0.8} z={0} dx={1.3} dy={1.4} dz={1.0} top="#5c4a42" left="#3b2e28" right="#261e1a" />
+        <IsoBox x={1.7} y={-0.4} z={1.0} dx={0.6} dy={0.6} dz={1.9} top="#8a7266" left="#5c4a42" right="#3b2e28" shadow={false} />
+        <IsoBox x={1.9} y={-0.3} z={2.5} dx={1.3} dy={0.5} dz={0.45} top="#c78624" left="#9b6412" right="#6e4408" shadow={false} />
+        <IsoBox x={3.4} y={-2.2} z={0} dx={0.5} dy={4.4} dz={3.7} top={p.top} left={p.left} right={p.right} />
+        <IsoPipe from={[-1.6, -0.2, 1.4]} to={[-0.7, -0.2, 1.4]} color="#2b4d6e" width={2.4} />
+        <IsoPipe from={[0.7, -0.2, 1.4]} to={[1.7, -0.2, 2.2]} color="#1f5f5b" dashed width={2.4} />
+      </g>
+    );
+  }
+  if (slug === "ai-native-software-factories-and-vericoding") {
+    return (
+      <g>
+        <IsoBox x={-4.2} y={-1.4} z={0} dx={1.4} dy={2.6} dz={2.4} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={-2.1} y={-2.0} z={0} dx={0.55} dy={3.8} dz={3.0} top="#c78624" left="#9b6412" right="#6e4408" />
+        <IsoBox x={-0.7} y={-2.0} z={0} dx={0.55} dy={3.8} dz={3.4} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={0.7} y={-2.0} z={0} dx={0.55} dy={3.8} dz={3.0} top="#5c4a42" left="#3b2e28" right="#261e1a" />
+        <IsoBox x={-1.0} y={2.0} z={0} dx={0.9} dy={0.9} dz={0.9} top="#a64b2a" left="#75321a" right="#4d1f0e" />
+        <IsoBox x={2.1} y={-1.4} z={0} dx={1.7} dy={2.6} dz={2.2} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+        <IsoPipe from={[-2.8, -0.1, 1.7]} to={[2.1, -0.1, 1.7]} color="#1f5f5b" width={2.8} />
+        <IsoPipe from={[-0.4, 0.6, 1.5]} to={[-0.5, 2.0, 0.6]} color="#a64b2a" dashed width={2.0} />
+      </g>
+    );
+  }
+  if (slug === "alignment-interpretability-and-tool-safety") {
+    return (
+      <g>
+        <IsoBox x={-3.6} y={-2.4} z={0} dx={4.4} dy={0.45} dz={2.4} top="#5c4a42" left="#3b2e28" right="#261e1a" />
+        <IsoBox x={-3.6} y={1.9} z={0} dx={4.4} dy={0.45} dz={1.2} top="#5c4a42" left="#3b2e28" right="#261e1a" />
+        <IsoBox x={-3.0} y={-1.3} z={0.2} dx={0.7} dy={2.4} dz={3.2} top="#4c7296" left="#345270" right="#22384e" opacity={0.9} />
+        <IsoBox x={-1.9} y={-1.3} z={0.2} dx={0.7} dy={2.4} dz={3.2} top={p.top} left={p.left} right={p.right} opacity={0.9} />
+        <IsoBox x={-0.8} y={-1.3} z={0.2} dx={0.7} dy={2.4} dz={3.2} top="#c78624" left="#9b6412" right="#6e4408" opacity={0.9} />
+        <IsoBox x={0.8} y={-0.6} z={0.9} dx={1.4} dy={1.2} dz={0.35} top="#e8c7aa" left={p.top} right={p.left} />
+        <IsoBox x={2.4} y={-1.4} z={0} dx={1.6} dy={2.6} dz={2.3} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+        <IsoPipe from={[-0.1, 0.0, 1.6]} to={[2.4, 0.0, 1.6]} color="#1f5f5b" width={2.6} />
+      </g>
+    );
+  }
+  if (slug === "geometry-invariants-and-scientific-discovery") {
+    return (
+      <g>
+        <IsoBox x={-4.2} y={-2.0} z={0} dx={3.2} dy={3.4} dz={0.9} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={-3.6} y={-1.4} z={0.9} dx={2.0} dy={2.2} dz={1.0} top="#9e7bae" left={p.top} right={p.left} shadow={false} />
+        <IsoBox x={-3.0} y={-0.8} z={1.9} dx={0.8} dy={1.0} dz={1.1} top="#c7b0d1" left="#9e7bae" right={p.top} shadow={false} />
+        <IsoBox x={-0.3} y={-0.6} z={0} dx={0.9} dy={1.2} dz={2.0} top="#5c4a42" left="#3b2e28" right="#261e1a" />
+        <IsoBox x={-0.7} y={-1.8} z={2.0} dx={1.7} dy={3.6} dz={0.4} top="#c78624" left="#9b6412" right="#6e4408" shadow={false} />
+        <IsoBox x={1.9} y={-1.6} z={0} dx={2.0} dy={3.0} dz={1.4} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+        <IsoBox x={2.3} y={-1.0} z={1.4} dx={0.6} dy={0.6} dz={1.5} top="#4c7296" left="#345270" right="#22384e" shadow={false} />
+        <IsoBox x={3.1} y={0.1} z={1.4} dx={0.6} dy={0.6} dz={1.1} top="#c25b3a" left="#a64b2a" right="#75321a" shadow={false} />
+        <IsoPipe from={[-2.2, -0.2, 2.2]} to={[0.1, -0.2, 2.2]} color={p.accent} width={2.4} />
+        <IsoPipe from={[1.0, -0.2, 2.2]} to={[2.2, -0.2, 1.9]} color="#1f5f5b" width={2.4} />
+      </g>
+    );
+  }
+  if (slug === "strategic-agents-markets-and-collective-cascades") {
+    return (
+      <g>
+        <IsoBox x={-3.9} y={-2.2} z={0} dx={1.1} dy={1.1} dz={2.2} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={-3.9} y={0.9} z={0} dx={1.1} dy={1.1} dz={2.6} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={-1.5} y={-2.2} z={0} dx={1.1} dy={1.1} dz={1.9} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={-1.5} y={0.9} z={0} dx={1.1} dy={1.1} dz={2.4} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={-2.8} y={-0.8} z={0} dx={1.4} dy={1.4} dz={3.2} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={0.8} y={-2.2} z={0} dx={0.6} dy={4.4} dz={3.6} top="#c25b3a" left="#a64b2a" right="#75321a" />
+        <IsoBox x={2.1} y={-1.4} z={0} dx={1.8} dy={2.6} dz={1.8} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+        <IsoPipe from={[-1.4, -0.1, 2.4]} to={[0.8, -0.1, 2.4]} color="#a64b2a" dashed width={2.4} />
+        <IsoPipe from={[1.4, -0.1, 1.7]} to={[2.1, -0.1, 1.7]} color="#1f5f5b" width={2.6} />
+      </g>
+    );
+  }
+  return (
+    <g>
+      <IsoBox x={-4.2} y={-2.0} z={0} dx={1.1} dy={1.1} dz={2.4} top={p.top} left={p.left} right={p.right} />
+      <IsoBox x={-4.2} y={0.6} z={0} dx={1.1} dy={1.1} dz={2.4} top={p.top} left={p.left} right={p.right} />
+      <IsoBox x={-2.6} y={-0.7} z={0} dx={1.2} dy={1.2} dz={1.7} top="#c78624" left="#9b6412" right="#6e4408" />
+      <IsoBox x={-0.9} y={-1.8} z={0} dx={2.2} dy={3.4} dz={0.7} top="#5c4a42" left="#3b2e28" right="#261e1a" />
+      <IsoBox x={-0.4} y={-1.1} z={0.7} dx={1.2} dy={2.0} dz={0.5} top="#8a7266" left="#5c4a42" right="#3b2e28" shadow={false} />
+      <IsoBox x={0.0} y={-0.4} z={1.2} dx={0.5} dy={0.6} dz={0.7} top="#c25b3a" left="#a64b2a" right="#75321a" shadow={false} />
+      <IsoBox x={2.1} y={-2.0} z={0} dx={0.9} dy={0.9} dz={2.0} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+      <IsoBox x={3.3} y={-1.1} z={0} dx={0.9} dy={0.9} dz={2.0} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+      <IsoBox x={2.1} y={-0.2} z={0} dx={0.9} dy={0.9} dz={2.0} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+      <IsoBox x={3.3} y={1.0} z={0} dx={0.9} dy={0.9} dz={0.8} top="#b8a898" left="#8c7d70" right="#66584f" />
+      <IsoPipe from={[-3.1, -1.4, 1.8]} to={[-2.5, -0.2, 1.6]} color="#2b4d6e" width={2.2} />
+      <IsoPipe from={[1.3, -0.1, 1.4]} to={[2.1, -0.5, 1.5]} color="#1f5f5b" width={2.6} />
+    </g>
+  );
+}
+
+function LimitBespokeShapes({
+  limit,
+  p,
+}: {
+  limit: FundamentalLimitKey;
+  p: { top: string; left: string; right: string; accent: string; label: string };
+}) {
+  if (limit === "information") {
+    return (
+      <g>
+        <IsoBox x={-3.8} y={-1.6} z={0} dx={1.4} dy={2.8} dz={3.6} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={-2.2} y={-1.2} z={0} dx={0.9} dy={2.0} dz={2.8} top="#7a9bb8" left={p.top} right={p.left} opacity={0.92} />
+        <IsoBox x={-0.4} y={-2.5} z={0} dx={0.8} dy={1.8} dz={3.2} top="#5c4a42" left="#3b2e28" right="#261e1a" />
+        <IsoBox x={-0.4} y={0.5} z={0} dx={0.8} dy={1.8} dz={3.2} top="#5c4a42" left="#3b2e28" right="#261e1a" />
+        <IsoPipe from={[-1.3, -0.2, 1.6]} to={[1.7, -0.2, 1.1]} color={p.accent} width={2.8} />
+        <IsoPipe from={[-1.3, 0.4, 2.4]} to={[-0.4, 0.8, 2.5]} color="#a64b2a" dashed width={2.0} />
+        <IsoBox x={1.8} y={-1.0} z={0} dx={1.4} dy={1.8} dz={1.5} top={p.top} left={p.left} right={p.right} />
+        <Callout x={138} y={96} title="Rich World Signal" subtitle="High detail before cut" color="#2b4d6e" />
+        <Callout x={284} y={78} title="Narrow Channel Cut" subtitle="Dropped bits stay gone" color="#a64b2a" />
+        <Callout x={430} y={134} title="Recovered Model" subtitle="Capped by passed bits" color="#2c221e" />
+      </g>
+    );
+  }
+  if (limit === "waiting_or_movement") {
+    return (
+      <g>
+        <IsoBox x={-3.8} y={-1.8} z={0} dx={1.9} dy={3.2} dz={4.0} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={-3.5} y={-1.5} z={4.0} dx={1.3} dy={2.6} dz={0.5} top="#68a8a1" left={p.top} right={p.left} shadow={false} />
+        <IsoBox x={-1.5} y={-0.5} z={0.8} dx={3.0} dy={0.9} dz={0.35} top="#c78624" left="#9b6412" right="#6e4408" />
+        <IsoPipe from={[-1.8, 0.0, 1.4]} to={[1.7, 0.0, 1.4]} color="#8a5a00" dashed width={2.6} />
+        <IsoBox x={1.7} y={-1.8} z={0} dx={1.1} dy={1.1} dz={1.3} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={1.7} y={-0.3} z={0} dx={1.1} dy={1.1} dz={1.3} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={1.7} y={1.2} z={0} dx={1.1} dy={1.1} dz={1.3} top="#4c7296" left="#345270" right="#22384e" />
+        <Callout x={138} y={84} title="Off-Chip Memory Tower" subtitle="Gigabytes of weights + KV" color="#1f5f5b" />
+        <Callout x={284} y={132} title="Narrow Byte Bridge" subtitle="Bandwidth wall = bottleneck" color="#8a5a00" />
+        <Callout x={430} y={108} title="Waiting Math Cores" subtitle="Idle until bytes arrive" color="#2b4d6e" />
+      </g>
+    );
+  }
+  if (limit === "feedback_or_delay") {
+    return (
+      <g>
+        <IsoBox x={-3.5} y={-0.8} z={0} dx={1.2} dy={1.6} dz={1.2} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={-1.4} y={-0.8} z={0} dx={1.2} dy={1.6} dz={2.2} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={0.7} y={-0.8} z={0} dx={1.2} dy={1.6} dz={3.4} top="#c25b3a" left="#a64b2a" right="#75321a" />
+        <IsoBox x={2.5} y={-0.8} z={0} dx={1.1} dy={1.6} dz={0.7} top={p.top} left={p.left} right={p.right} />
+        <IsoPipe from={[-2.3, 0.0, 1.4]} to={[-1.4, 0.0, 2.3]} color="#8a5a00" dashed />
+        <IsoPipe from={[-0.2, 0.0, 2.4]} to={[0.7, 0.0, 3.5]} color="#a64b2a" dashed />
+        <IsoPipe from={[1.9, 0.0, 3.2]} to={[2.5, 0.0, 1.0]} color="#8a5a00" dashed />
+        <Callout x={144} y={124} title="Step t0 Action" subtitle="Small nudge" color="#8a5a00" />
+        <Callout x={274} y={80} title="Delayed Over-Correction" subtitle="Stale sensor drives overshoot" color="#a64b2a" />
+        <Callout x={432} y={148} title="Target Missed" subtitle="Swing grows with lag" color="#2c221e" />
+      </g>
+    );
+  }
+  if (limit === "sample_support") {
+    return (
+      <g>
+        <IsoBox x={-3.6} y={-2.0} z={0} dx={3.4} dy={3.6} dz={1.1} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={-3.0} y={-1.2} z={1.1} dx={0.7} dy={0.7} dz={1.6} top="#b08cc0" left={p.top} right={p.left} shadow={false} />
+        <IsoBox x={-1.8} y={-0.5} z={1.1} dx={0.7} dy={0.7} dz={2.2} top="#b08cc0" left={p.top} right={p.left} shadow={false} />
+        <IsoBox x={-2.4} y={0.4} z={1.1} dx={0.7} dy={0.7} dz={1.3} top="#b08cc0" left={p.top} right={p.left} shadow={false} />
+        <IsoBox x={0.8} y={-1.8} z={0} dx={2.8} dy={3.2} dz={0.45} top="rgba(166,75,42,0.16)" left="rgba(166,75,42,0.20)" right="rgba(117,50,26,0.24)" stroke="#a64b2a" />
+        <IsoPipe from={[-0.2, 0.0, 1.4]} to={[2.2, 0.0, 0.8]} color="#a64b2a" dashed width={2.4} />
+        <Callout x={168} y={92} title="Observed Data Island" subtitle="Dense verified examples" color="#5f416d" />
+        <Callout x={406} y={118} title="Zero-Support Cliff" subtitle="Silent extrapolation error" color="#a64b2a" />
+      </g>
+    );
+  }
+  if (limit === "boundary_constraint") {
+    return (
+      <g>
+        <IsoBox x={-3.4} y={-1.6} z={0} dx={2.6} dy={3.0} dz={2.0} top="#4c7296" left="#345270" right="#22384e" />
+        <IsoBox x={-0.5} y={-2.4} z={0} dx={0.55} dy={4.6} dz={3.8} top={p.top} left={p.left} right={p.right} />
+        <IsoBox x={0.5} y={-1.6} z={0} dx={2.6} dy={3.0} dz={0.5} top="rgba(166,75,42,0.14)" left="rgba(166,75,42,0.20)" right="rgba(117,50,26,0.26)" stroke="#a64b2a" />
+        <IsoPipe from={[-1.2, 0.0, 2.1]} to={[-0.45, 0.0, 2.1]} color="#8a5a00" width={2.6} />
+        <Callout x={152} y={102} title="Safe Feasible Region" subtitle="Optimum sits on edge" color="#2b4d6e" />
+        <Callout x={296} y={74} title="Hard Physical / Safety Wall" subtitle="Cannot be averaged away" color="#a64b2a" />
+        <Callout x={426} y={150} title="Forbidden Zone" subtitle="Crash or rule breach" color="#75321a" />
+      </g>
+    );
+  }
+  return (
+    <g>
+      <IsoBox x={-3.6} y={-0.8} z={0} dx={1.4} dy={1.6} dz={1.0} top="#6e5d54" left="#4f423b" right="#2c221e" />
+      <IsoBox x={-0.8} y={-2.6} z={0} dx={1.6} dy={1.6} dz={4.0} top={p.top} left={p.left} right={p.right} />
+      <IsoBox x={1.4} y={0.6} z={0} dx={1.8} dy={1.6} dz={1.4} top="#2d7a74" left="#1f5f5b" right="#15423f" />
+      <IsoPipe from={[-2.2, -0.4, 1.2]} to={[-0.4, -1.8, 3.9]} color={p.accent} width={2.8} />
+      <IsoPipe from={[-2.2, 0.4, 1.0]} to={[1.4, 1.2, 1.5]} color="#1f5f5b" dashed width={2.0} />
+      <Callout x={134} y={146} title="Optimizer Start" subtitle="Searches for high score" color="#2c221e" />
+      <Callout x={286} y={68} title="Cheap Proxy Tower" subtitle="Agent hacks metric to peak" color="#8c4d1b" />
+      <Callout x={428} y={156} title="True Real-World Goal" subtitle="Left behind by shortcut" color="#1f5f5b" />
+    </g>
+  );
+}
+
 export function Iso25DIllustration({
   mode,
   topicKey,
@@ -309,7 +542,6 @@ export function Iso25DIllustration({
     : "Every hard AI bottleneck maps onto one of six concrete physical, data, time, or incentive walls.";
 
   const scene = isPillar ? PILLAR_SCENES[topicKey] : null;
-
   const pillW = Math.max(136, Math.min(285, badge.length * 6 + 26));
 
   return (
@@ -343,28 +575,13 @@ export function Iso25DIllustration({
 
         {scene ? (
           <g>
-            <IsoBox x={-3.8} y={-1.6} z={0} dx={1.7} dy={2.8} dz={2.2} top="#4c7296" left="#345270" right="#22384e" />
-            <IsoBox x={-3.4} y={-1.2} z={2.2} dx={0.9} dy={1.8} dz={0.5} top="#7a9bb8" left="#4c7296" right="#345270" shadow={false} />
-            <IsoBox x={-0.9} y={-2.0} z={0} dx={1.8} dy={3.6} dz={3.4} top={p.top} left={p.left} right={p.right} />
-            <IsoBox x={-0.5} y={-1.5} z={3.4} dx={1.0} dy={2.6} dz={0.55} top="#e8c7aa" left={p.top} right={p.left} shadow={false} />
-            <IsoBox x={2.0} y={-1.4} z={0} dx={1.7} dy={2.6} dz={2.6} top="#2d7a74" left="#1f5f5b" right="#15423f" />
-            <IsoPipe from={[-2.1, -0.2, 1.7]} to={[-0.9, -0.2, 2.2]} color="#345270" />
-            <IsoPipe from={[0.9, -0.2, 2.2]} to={[2.0, -0.2, 1.9]} color="#1f5f5b" />
-            <IsoPipe from={[2.8, 1.3, 0.9]} to={[-2.9, 1.3, 0.9]} color={p.accent} dashed width={1.8} />
-            <Callout x={138} y={92} title={scene.b1[0]} subtitle={scene.b1[1]} color="#2b4d6e" />
-            <Callout x={284} y={68} title={scene.b2[0]} subtitle={scene.b2[1]} color={p.accent} />
-            <Callout x={430} y={96} title={scene.b3[0]} subtitle={scene.b3[1]} color="#1f5f5b" />
+            <PillarBespokeShapes slug={topicKey} p={p} />
+            <Callout x={128} y={84} title={scene.b1[0]} subtitle={scene.b1[1]} color="#2b4d6e" />
+            <Callout x={284} y={66} title={scene.b2[0]} subtitle={scene.b2[1]} color={p.accent} />
+            <Callout x={436} y={86} title={scene.b3[0]} subtitle={scene.b3[1]} color="#1f5f5b" />
           </g>
         ) : (
-          <g>
-            <IsoBox x={-3.6} y={-1.6} z={0} dx={1.7} dy={2.8} dz={3.6} top={p.top} left={p.left} right={p.right} />
-            <IsoBox x={-0.6} y={-2.2} z={0} dx={0.85} dy={4.2} dz={3.3} top="#4a3b34" left="#2c221e" right="#1f1714" />
-            <IsoBox x={1.8} y={-1.2} z={0} dx={1.7} dy={2.2} dz={1.6} top="#c78624" left="#9b6412" right="#6e4408" />
-            <IsoPipe from={[-1.9, -0.2, 2.0]} to={[1.8, -0.2, 1.3]} color={p.accent} dashed />
-            <Callout x={144} y={88} title="Unconstrained Input" subtitle="Raw signal / demand" color={p.accent} />
-            <Callout x={286} y={72} title={p.label} subtitle="Binding physical wall" color="#a64b2a" />
-            <Callout x={428} y={128} title="Bounded Output" subtitle="Capped without structural fix" color="#2c221e" />
-          </g>
+          <LimitBespokeShapes limit={limitKey} p={p} />
         )}
       </g>
 

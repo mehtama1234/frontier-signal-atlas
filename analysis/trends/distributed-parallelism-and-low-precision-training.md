@@ -13,7 +13,7 @@
 - **Academia Signal**: MIT 6.5940 Lecture 19 and microscaling research show how 3D parallelism (DP/TP/PP + ZeRO/FSDP) bounds pipeline bubble fraction (p-1)/(m+p-1) and why block-level scaling + stochastic rounding are required to prevent gradient bias in 4-bit training.
 - **Industrial Lab Signal**: DeepSeek-V3 proved selective FP8 pretraining (128x128 weight blocks, 128x1 activation tiles, high-precision norms/gating/optimizer), while NVIDIA Blackwell pushes microscaling NVFP4 (16-element blocks + FP8 scales, ~1.5% loss gap vs 2.5% for MXFP4).
 - **Industry Deployment Signal**: Frontier clusters run FP8 training with ZeRO/FSDP and intra-node NVLink Tensor Parallelism in production, while native FP4 pretraining remains research-grade in 2026 because tiny numerical instability wastes millions of dollars in extra tokens.
-- **Gap Diagnosis**: Halving numeric bit-width doubles raw Tensor Core FLOPs, which makes inter-node network delay, pipeline bubbles, and subtle backward-pass rounding bias the true scaling walls.
+- **Gap Diagnosis**: Halving numeric bit-width doubles raw Tensor Core math operations, which makes inter-node network delay, pipeline bubbles, and subtle backward-pass rounding bias the true scaling walls.
 
 ## 5-Rung Why-Ladder
 

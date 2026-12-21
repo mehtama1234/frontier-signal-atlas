@@ -29,9 +29,9 @@
 
 **Everyday words**: `stiff`, `spring`, `bump`, `slip`, `force`
 
-**Question & purpose**: Why must a robot hand act like a soft spring when touching solid objects instead of holding rigid exact coordinates?
+**Question & purpose**: Why must a robot hand use a soft spring force law when touching solid objects instead of holding rigid exact coordinates?
 
-**Plain answer**: Cameras always have tiny millimeter errors. A stiff arm fighting a solid wall over a two-millimeter bump cranks motor force until parts jam or snap, and squeezing a steep surface outside its safe grip angle makes it slip out faster. Acting like a tuned spring bounds force safely during every bump.
+**Plain answer**: Cameras always have tiny millimeter errors. A stiff arm fighting a solid wall over a two-millimeter bump cranks motor force until parts jam or snap, and squeezing a steep surface outside its safe grip angle makes it slip out faster. Using a tuned spring force law bounds contact force safely during every bump.
 
 **What flips the answer**: In open empty air far from any solid surface, stiff position tracking moves faster and hits targets more accurately without contact force spikes.
 

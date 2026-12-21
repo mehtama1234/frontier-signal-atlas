@@ -44,9 +44,9 @@
     },
     {
       "slug": "datacenter-power-hbm-optical-walls",
-      "title": "Datacenter Power, Cooling, HBM & Interconnect Walls",
+      "title": "Datacenter Power, Cooling, fast chip memory & Interconnect Walls",
       "signal_count": 1,
-      "gap_diagnosis": "Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, HBM capacity, and inter-node optical bandwidth."
+      "gap_diagnosis": "Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, fast chip memory capacity, and inter-node optical bandwidth."
     },
     {
       "slug": "defense-in-depth-and-elicitation-evals",
@@ -70,7 +70,7 @@
       "slug": "preference-data-drift-and-data-provenance",
       "title": "Preference-Data Drift, Sycophancy & Enterprise Data Provenance",
       "signal_count": 1,
-      "gap_diagnosis": "Raw user thumbs-up/down clicks optimize for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels."
+      "gap_diagnosis": "Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels."
     },
     {
       "slug": "recursive-self-improvement-mfl-pivot-gap",

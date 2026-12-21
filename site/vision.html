@@ -64,7 +64,7 @@
     <div class="card">
       <h3>Staged Roadmap &amp; Kill Gates</h3>
       <ul>
-        <li><strong>Now (2 Weeks):</strong> Benchmark split prompt-and-answer routing, shared prompt memory reuse, and one-time majority-vote handoffs in the Fabric planner.</li>
+        <li><strong>Now (2 Weeks):</strong> Benchmark regime-aware routing + shared prefix KV fabric + idempotent quorum handoffs in Fabric planner.</li>
         <li><strong>Next (90 Days):</strong> Connect FabricOS `/fabric` plans directly into live RooflineOS Mission Control telemetry &amp; hardware traces.</li>
         <li><strong>North Star (12 Months):</strong> Self-tuning serving &amp; state fabric that auto-switches quantization, speculation, and disaggregation by live prefix load.</li>
       </ul>
@@ -72,7 +72,7 @@
     </div>
     <div class="card">
       <h3>Anti-Patterns (What Breaks Naive Competitors)</h3>
-      <ul><li>Buying faster math chips while single-user text generation stays stuck waiting on off-chip memory speed.</li><li>Retrying failed external tool calls without one-time majority-vote receipts.</li></ul>
+      <ul><li>Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM.</li><li>Retrying failed external tool calls without idempotent quorum receipts.</li></ul>
     </div>
   </div>
   <h3>Pinned Paper Findings (6)</h3>

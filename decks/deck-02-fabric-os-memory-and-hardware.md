@@ -86,8 +86,8 @@
 **Splits reading long prompts from writing single words, reuses shared prompt memory across users, stores numbers in compact formats, and logs every external action once across a majority of servers**
 
 - Live workspaces: /fabric, /labs, /operations
-- Failure avoided: Buying faster math chips while single-user text generation stays stuck waiting on off-chip memory speed
-- Next 2-week target: Benchmark split prompt-and-answer routing, shared prompt memory reuse, and one-time majority-vote handoffs in the Fabric planner
+- Failure avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM
+- Next 2-week target: Benchmark regime-aware routing + shared prefix KV fabric + idempotent quorum handoffs in Fabric planner
 
 > **Speaker Notes:** Full North Star thesis: Splits reading long prompts from writing single words, reuses shared prompt memory across users, stores numbers in compact formats, and logs every external action once across a majority of servers.
 

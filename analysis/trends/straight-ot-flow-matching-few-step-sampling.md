@@ -11,13 +11,13 @@
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
 - **Academia Signal**: MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error and that straighter optimal-transport paths slash ODE discretization error.
-- **Industrial Lab Signal**: Image, video, and audio foundation models (Flux, SD3, Sora-class latent flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed latent spaces.
-- **Industry Deployment Signal**: Production creative and simulation APIs cut inference latency by 5x–10x by pairing straight flow paths with latent autoencoders, hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.
+- **Industrial Lab Signal**: Image, video, and audio foundation models (Flux, SD3, Sora-class compact internal flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed compact internal spaces.
+- **Industry Deployment Signal**: Production creative and simulation APIs cut inference latency by 5x–10x by pairing straight flow paths with compact internal autoencoders, hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.
 - **Gap Diagnosis**: Marketing claims '1-step generation' everywhere, while MIT 6.S184 shows that path crossings still create local curvature unless straightened by reflow/distillation, and autoencoder compression permanently caps fine detail.
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Generative training replaces curved stochastic diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed latent grids.
+1. **What changed**: Generative training replaces curved stochastic diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed compact internal grids.
 2. **Why it helps**: Nearly constant velocity along straight paths keeps coarse numerical solver steps accurate, cutting required neural forward passes from 50–100 down to 4–15.
 3. **Why that matters** (`waiting_or_movement`): Every extra numerical integration step multiplies inference latency and GPU cost across every generated frame or image.
 4. **Simple picture**: Driving down a straight highway with a handful of gentle steering checks instead of creeping through fifty hairpin switchbacks.

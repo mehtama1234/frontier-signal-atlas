@@ -28,7 +28,7 @@
     "layer_1": {
       "question_and_purpose": "Why does training an AI on its own raw answers make it worse over time, while training on checked synthetic answers can make it smarter?",
       "everyday_words": [
-        "copy",
+        "raw",
         "rare",
         "check",
         "keep",
