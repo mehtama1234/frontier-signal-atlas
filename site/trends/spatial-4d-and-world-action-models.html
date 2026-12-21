@@ -46,7 +46,7 @@
     <li><strong>Why it helps:</strong> Joint future-prediction training forces the shared backbone to learn object motion and contact geometry from broad video data, while direct or overlapped action decoding removes the hundreds of milliseconds of waiting time that would otherwise stall closed-loop physical control.</li>
     <li><strong>Why that matters (waiting_or_movement):</strong> Physical robots operate under strict millisecond control clocks; waiting for a heavy world simulator to render future frames before every joint command turns small contact slips into dropped objects or collisions.</li>
     <li><strong>Simple picture:</strong> Picture a tennis player who watches hours of match film during practice to read spin and bounce, then reacts on court in a split second without pausing mid-swing to replay a full slow-motion video in their head.</li>
-    <li><strong>Disproof / plateau test:</strong> If a World-Action Model that skips visual rollout at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.</li>
+    <li><strong>Disproof / plateau test:</strong> If a World-Action Model that skips visual step-by-step trial at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.</li>
   </ol>
 </section>
 
@@ -54,7 +54,7 @@
   <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
   <h2>Layer 1 — Everyday Words First</h2>
   <div class="chips"><span class="chip">watch</span><span class="chip">move</span><span class="chip">delay</span><span class="chip">practice</span><span class="chip">react</span><span class="chip">scene</span></div>
-  <p><strong>Plain answer:</strong> Robot action logs are scarce, while videos of how objects move are abundant. A robot can practice predicting how a scene changes next while learning how to move at the same time. That shared practice builds a strong feel for weight, shape, and push. But if the robot stops to imagine a full future movie before every tiny hand move, the delay makes it react too late. Keeping the shared practice during training while letting the hand react directly during live work avoids that delay.</p>
+  <p><strong>Plain answer:</strong> Robot action logs are scarce, while videos of how objects move are abundant. A robot can practice predicting how a scene changes next while learning how to move at the same time. That shared practice builds a strong feel for weight, shape, and push. But if the robot stops to simulate a full future video before every tiny hand move, the delay makes it react too late. Keeping the shared practice during training while letting the hand react directly during live work avoids that delay.</p>
   <p><strong>What flips the answer:</strong> Direct fast reaction stops being enough when a task needs multi-step lookahead around obstacles, where slow planning or a lightweight 3D map must step back in.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> A carpenter who builds spatial intuition over years of measuring and cutting wood, then adjusts a saw cut in milliseconds by feel without stopping to draft a new blueprint mid-stroke.</p>

@@ -2,7 +2,7 @@
   "id": "trend:geometric-symmetry-inductive-priors",
   "slug": "geometric-symmetry-inductive-priors",
   "theme_id": "representation_geometry_and_efficient_models",
-  "title": "Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields",
+  "title": "Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields",
   "maturity": "inflecting",
   "source_repo": "ammi-geometric-deep-learning-2022",
   "source_path": "analysis/lectures/session-03.md",
@@ -12,7 +12,7 @@
   "claims_allowed": false,
   "three_lenses": {
     "academia_signal": "Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.",
-    "industrial_lab_signal": "Scientific AI labs debate hard-wired rotational and permutation equivariance against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.",
+    "industrial_lab_signal": "Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.",
     "industry_signal": "Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.",
     "gap_diagnosis": "Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput."
   },
@@ -21,7 +21,7 @@
     "why_it_helps": "Removing candidate functions that violate known domain symmetries shrinks the search space so far fewer labeled examples are needed to pin down the right rule, while keeping intermediate layers equivariant preserves how object parts sit relative to one another.",
     "why_that_matters": "In high-dimensional domains like 3D molecules and graphs, the number of samples needed to cover every pose and node ordering grows exponentially; without symmetry sharing, even huge datasets leave most orientations unsupported.",
     "fundamental_limit": "sample_support",
-    "simple_picture": "Picture teaching a child to recognize a wooden chair: if you build the rule so turning the chair simply turns the mental picture of its legs and back together, one view teaches every angle, whereas throwing away part positions early makes a pile of loose chair parts look like a whole chair.",
+    "simple_picture": "A 3D model built with rotation-preserving rules recognizes a molecule at every angle from one training view, whereas dropping part positions early mixes separate atoms into a false match.",
     "disproof_test": "If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck."
   },
   "mml": {

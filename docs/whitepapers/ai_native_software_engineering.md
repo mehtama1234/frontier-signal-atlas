@@ -1,7 +1,7 @@
 # AI-Native Coding, Specs, Harnesses & Verification
 
 > **Topic ID:** `ai_native_software_engineering` | **Subtopics:** 5 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
 
 ## 1. Plain-Language Big Picture
 

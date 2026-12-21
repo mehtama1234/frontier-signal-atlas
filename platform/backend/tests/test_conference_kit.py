@@ -78,7 +78,7 @@ def test_all_21_whitepapers_and_21_decks_exist() -> None:
     fl = _load_json(FRONTIER_LANDSCAPE_PATH)
     topics = fl["topics"]
     assert len(topics) == 20
-    assert sum(len(t["subtopics"]) for t in topics) == 95
+    assert sum(len(t["subtopics"]) for t in topics) == 97
 
     big_wp = WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md"
     assert big_wp.is_file(), f"Missing {big_wp}"
@@ -187,7 +187,7 @@ def test_topic_whitepapers_match_all_20_topics_and_95_subtopics() -> None:
             assert sub["anchor_repo"] in wp_text, f"Missing anchor_repo in {tid}.md"
             assert sub["fundamental_limit"] in wp_text
 
-    assert seen_subtopics == 95
+    assert seen_subtopics == 97
 
 
 def test_big_picture_whitepaper_matches_pinned_counts() -> None:
@@ -308,7 +308,7 @@ def test_all_20_topic_decks_structure_speaker_notes_and_provenance() -> None:
         for sub in subtopics:
             assert sub["anchor_repo"] in final_slide
 
-    assert seen_subtopics == 95
+    assert seen_subtopics == 97
 
 
 def test_cli_verify_only_passes() -> None:

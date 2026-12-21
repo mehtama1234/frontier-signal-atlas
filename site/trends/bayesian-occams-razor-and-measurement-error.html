@@ -23,7 +23,7 @@
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
     <div class="lens"><h3>Academia Signal</h3><p>David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with compact internal measurement-error submodels so noisy instruments neither overfit nor understate physical laws.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Teams assume &#x27;more rows fix noisy sensors&#x27; and &#x27;cross-validation alone picks complexity,&#x27; missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.</p>
@@ -46,7 +46,7 @@
     <li><strong>Why it helps:</strong> Probability conservation automatically penalizes vague overly flexible models, while explicit sensor-error modeling restores slopes flattened by input noise.</li>
     <li><strong>Why that matters (sample_support):</strong> With finite data, peak-fit scoring overfits; and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.</li>
     <li><strong>Simple picture:</strong> Reading a blurry ruler makes tall and short bars look closer together than they are, flattening the real trend no matter how many bars you measure.</li>
-    <li><strong>Disproof / plateau test:</strong> If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.</li>
+    <li><strong>Disproof / plateau test:</strong> If predictor measurement noise is tiny compared to true population variation, naive regression and compact internal error modeling give virtually identical slopes.</li>
   </ol>
 </section>
 

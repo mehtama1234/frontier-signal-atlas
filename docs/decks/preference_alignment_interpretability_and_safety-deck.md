@@ -13,7 +13,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Fundamental Limits:** `information` (1), `boundary_constraint` (1), `incentive_or_proxy_gap` (2)
 - **Maturity Distribution:** `bottlenecked` (1), `emerging` (2), `inflecting` (1)
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
+- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
 
 <!-- Speaker Notes: Welcome to the topic deck for Preference Aggregation, Interpretability & Technical AI Safety. We cover 4 pinned subtopics anchored to 3 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
@@ -143,7 +143,7 @@ Even when an AI program is capable, getting it to follow human rules—and verif
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `preference_alignment_interpretability_and_safety` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `stanford-cs336-lm-from-scratch-concepts-research` -> `analysis/why-ladder/rlvr-verifiable-rewards.json` (`c5d39befa29a7acf...`)

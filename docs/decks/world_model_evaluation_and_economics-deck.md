@@ -13,7 +13,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Fundamental Limits:** `information` (1), `waiting_or_movement` (1), `incentive_or_proxy_gap` (1)
 - **Maturity Distribution:** `bottlenecked` (1), `emerging` (1), `inflecting` (1)
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
+- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
 
 <!-- Speaker Notes: Welcome to the topic deck for World-Model Evaluation, Physics Verification & Deployment Economics. We cover 3 pinned subtopics anchored to 2 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
@@ -45,11 +45,10 @@ A video simulator can look sharp to the human eye while still breaking basic law
 ---
 
 # Words Defined Before You Read
-## Plain-English Terms Used in This Deck (3 terms)
+## Plain-English Terms Used in This Deck (2 terms)
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
-| `kv-cache` | A saved memory table of past key and value numbers from earlier words so the program does not recompute the whole prompt on every new word. |
 | `autoregressive` | Generating an answer one piece at a time, where each new piece depends on every piece already written. |
 | `counterfactual` | A structured what-if test that alters one factor while holding the rest of the scenario fixed to measure its causal effect. |
 
@@ -87,10 +86,10 @@ A video simulator can look sharp to the human eye while still breaking basic law
 - **Fundamental Limit (`information` — Information Limit):** Planning under uncertainty requires knowing how much information supports a predicted branch versus whether a planner has wandered into an unsupported hallucination.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Recent autoregressive Transformer normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising. Meanwhile, Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.
-  - *Industrial Lab:* While most frontier labs default to latent diffusion or flow matching for video generation. Specialized research groups are testing scalable Transformer flows because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring. Details: STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70. Also, exact multimodal branching likelihoods.
+  - *Industrial Lab:* While most frontier labs default to compact internal diffusion or flow matching for video generation. Specialized research groups are testing large-scale Transformer flows because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring. Details: STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70. Also, exact multimodal branching likelihoods.
   - *Industry:* Production robotics and safety-critical planning teams need calibrated uncertainty—knowing when an imagined state is impossible or out-of-distribution. Yet normalizing flows still face adoption hurdles around invertible-block compute overhead and mature tooling compared to diffusion DiTs.
   - *Gap Diagnosis:* Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning. In contrast, Transformer normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.
-- **Disproof Test:** If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution rollout failures or scoring multimodal branching outcomes. Then exact density tractability does not translate into a planning advantage.
+- **Disproof Test:** If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution step-by-step trial failures or scoring multimodal branching outcomes. Then exact density tractability does not translate into a planning advantage.
 - **SHA-256 Source Pin:** `717427433a29a52c9f9d3fee139045672a1dcf1dc00bbe980cf4ffd3d196f145` (`upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/st-normalizing-flows-world-models.json`)
 
 <!-- Speaker Notes: Direct system explanation for Exact-Likelihood Normalizing Flows as Probabilistic World Models: Most video models can draw a crisp next frame, but they cannot easily score how believable a given future state really is. That blind spot lets a planner chase fake dream states that look neat yet could never happen. A reversible flow model solves this by linking every scene and simple random noise through a clean two-way map. Because every step can run in reverse, the model can both draw distinct branch futures and compute an exact belief score to check whether a planned state stays real. Highlight the Information Limit (information) and the exact disproof test before moving to the next slide. Provenance pin: 717427433a29a52c... (claims_allowed: false). -->
@@ -104,9 +103,9 @@ A video simulator can look sharp to the human eye while still breaking basic law
 - **Why It Is Hard:** A shared video base hits a ceiling when the task depends on exact touch forces, rare machine quirks. Alternatively, action logs that passive video clips never show.
 - **What Actually Changes:** Instead of every robotics or driving team training a brittle visual simulator from scratch on tiny in-house logs. World Foundation Model platforms curate hundreds of millions of filtered video clips into a shared flow-based pretrained backbone (2B–14B). Also, pair it with compressed Sim2Real transfer models (3.5x smaller) and RL post-training.
 - **Why the Mechanism Works:** Centralizing video curation and broad physical pretraining amortizes the steep compute cost across downstream domains. Meanwhile, smaller specialized transfer models cut inference memory traffic and wall-clock latency during synthetic data generation and policy testing.
-- **Fundamental Limit (`waiting_or_movement` — Waiting or Movement Limit):** Video world models face twin bottlenecks of data-curation cost and inference memory movement. Uncurated web video wastes training flops on cuts and camera shake, while oversized unpruned models stall real-time simulation loops.
+- **Fundamental Limit (`waiting_or_movement` — Waiting or Movement Limit):** Video world models face twin bottlenecks of data-curation cost and inference memory movement. Uncurated web video wastes training math work on cuts and camera shake, while oversized unpruned models stall real-time simulation loops.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling. Action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and KV-cache memory-movement walls.
+  - *Academia:* Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling. Action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved prompt memory memory-movement walls.
   - *Industrial Lab:* NVIDIA's Cosmos platform exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation. Details: Cosmos-Predict1 -> Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size.
   - *Industry:* Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch. As a result, the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and GPU budgets.
   - *Gap Diagnosis:* Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation. Yet raw video volume alone hits a hard ceiling without action-aligned telemetry, 3D geometry, and memory-bounded inference architectures.
@@ -120,7 +119,7 @@ A video simulator can look sharp to the human eye while still breaking basic law
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `world_model_evaluation_and_economics` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `frontier-signal-atlas` -> `data/sources/world-models/worldmark-2604.21686.txt` (`7e12f9cb3e2ff54c...`)

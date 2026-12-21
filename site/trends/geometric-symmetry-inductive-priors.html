@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Equivariant &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields · Frontier Signal Desk v2</title>
+  <title>Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -14,7 +14,7 @@
     <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Search</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Sample Support · inflecting</p>
-<h1>Equivariant &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</h1>
+<h1>Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</h1>
 <p class="lede">How can a learner recognize a 3D shape or molecule from any angle without seeing thousands of rotated examples of every single one?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>ammi-geometric-deep-learning-2022/analysis/lectures/session-03.md</code> (<code>sha256: 805b40547d5a…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
@@ -23,7 +23,7 @@
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
     <div class="lens"><h3>Academia Signal</h3><p>Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Scientific AI labs debate hard-wired rotational and permutation equivariance against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.</p>
@@ -45,7 +45,7 @@
     <li><strong>What changed:</strong> Instead of letting a neural network search over arbitrary functions and hope data augmentation teaches every rotation or node reordering, designers restrict every hidden layer to commute with the domain&#x27;s symmetry group before producing an invariant final answer.</li>
     <li><strong>Why it helps:</strong> Removing candidate functions that violate known domain symmetries shrinks the search space so far fewer labeled examples are needed to pin down the right rule, while keeping intermediate layers equivariant preserves how object parts sit relative to one another.</li>
     <li><strong>Why that matters (sample_support):</strong> In high-dimensional domains like 3D molecules and graphs, the number of samples needed to cover every pose and node ordering grows exponentially; without symmetry sharing, even huge datasets leave most orientations unsupported.</li>
-    <li><strong>Simple picture:</strong> Picture teaching a child to recognize a wooden chair: if you build the rule so turning the chair simply turns the mental picture of its legs and back together, one view teaches every angle, whereas throwing away part positions early makes a pile of loose chair parts look like a whole chair.</li>
+    <li><strong>Simple picture:</strong> A 3D model built with rotation-preserving rules recognizes a molecule at every angle from one training view, whereas dropping part positions early mixes separate atoms into a false match.</li>
     <li><strong>Disproof / plateau test:</strong> If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck.</li>
   </ol>
 </section>

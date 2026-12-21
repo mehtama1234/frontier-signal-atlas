@@ -13,7 +13,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Fundamental Limits:** `boundary_constraint` (2), `feedback_or_delay` (1)
 - **Maturity Distribution:** `emerging` (2), `inflecting` (1)
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
+- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
 
 <!-- Speaker Notes: Welcome to the topic deck for Collective Dynamics, Emergence & Phase Transitions. We cover 3 pinned subtopics anchored to 2 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
@@ -105,9 +105,9 @@ Large systems made of many interacting parts—such as training runs, power grid
 - **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** It isolates a boundary_constraint limit. The closed, hole-free domain boundary forbids escaping a fixed point. In contrast, punching a hole (turning a disk into a ring) removes the obstruction and lets every point move endlessly.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Topology, game theory, and differential equations use fixed-point obstructions like Brouwer's theorem to prove that steady states. Alternatively, Nash equilibria must exist on closed convex domains without relying on any specific distance metric or update formula.
-  - *Industrial Lab:* Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or latent sets guarantee a stationary point. Meanwhile, confronting the gap between existence proofs and iterative convergence.
+  - *Industrial Lab:* Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or compact internal sets guarantee a stationary point. Meanwhile, confronting the gap between existence proofs and iterative convergence.
   - *Industry:* Automated market makers, routing optimizers. Also, multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable. Only to see cycles when domain holes or non-contractive updates appear.
-  - *Gap Diagnosis:* Academia's topological obstruction guarantees existence on hole-free closed domains such as a disk, but offers no constructive locator or convergence proof. This leaves industrial labs and production solvers to supply separate numerical stability conditions.
+  - *Gap Diagnosis:* Academia's topological obstruction guarantees existence on hole-free closed domains such as a solid disk. However, offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.
 - **Disproof Test:** If a continuous self-map on a closed, hole-free disk moves every single point away from its start without tearing. Or if cutting a hole in the disk still prevents a rotation from moving every point—then the topological boundary obstruction explanation breaks.
 - **SHA-256 Source Pin:** `62b25d127535469ece9fbdfe91138938f857a454574ac541f697fb7fbaa4875c` (`topology-geometry-course-concepts-research` -> `analysis/deep/brouwer-fixed-point.json`)
 
@@ -118,7 +118,7 @@ Large systems made of many interacting parts—such as training runs, power grid
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `collective_dynamics_and_phase_transitions` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `lmu-physics-course-concepts-research` -> `analysis/deep/ising-phase-transition.json` (`ce913bbc587856c0...`)

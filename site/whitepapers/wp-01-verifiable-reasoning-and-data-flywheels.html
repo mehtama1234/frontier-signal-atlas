@@ -34,12 +34,12 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Generator -&gt; Hard Verifier Airlock -&gt; Verified Memory Flywheel" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-40684" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-89207" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#8c4d1b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#8c4d1b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-40684)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-89207)" />
   <rect x="16" y="12" width="236" height="21" rx="10.5" fill="#efe7dc" stroke="#8c4d1b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="134.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8c4d1b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · INCENTIVE &amp; PROXY GAP WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -89,12 +89,12 @@
 </svg></div>
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-46983" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-90106" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#8c4d1b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#8c4d1b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-46983)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-90106)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#8c4d1b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8c4d1b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 6</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -208,13 +208,13 @@
   <td>Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the same 25 math traces in the course lab, four grading rules produced 0%, 64%, 40%, and 44% scores, proving that a weak proxy signal actively misguides any verifier or training loop built on top of it.</td>
 </tr><tr>
   <td><strong><a href="../trends/inference-aware-and-test-time-scaling-laws.html">Inference-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</a></strong><br/><span class="chip limit">boundary_constraint</span> <span class="chip maturity">inflecting</span></td>
-  <td>Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla&#x27;s 20-tokens-per-parameter rule optimizes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 tokens per parameter.</td>
-  <td>T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly optimize model size N, tokens D, and repeated test-time samples k across &gt;100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.</td>
-  <td>Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving FLOPs thousands of times per weight, making smaller overtrained models far cheaper over the full deployment lifecycle.</td>
+  <td>Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla&#x27;s 20-tokens-per-parameter rule tunes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 tokens per parameter.</td>
+  <td>T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly tune model size N, tokens D, and repeated test-time samples k across &gt;100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.</td>
+  <td>Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving math operations thousands of times per weight, making smaller overtrained models far cheaper over the full deployment lifecycle.</td>
   <td>Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test-time sampling cost blows past serving budgets.</td>
 </tr><tr>
   <td><strong><a href="../trends/recursive-self-improvement-mfl-pivot-gap.html">Recursive Self-Improvement &amp; the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)</a></strong><br/><span class="chip limit">feedback_or_delay</span> <span class="chip maturity">bottlenecked</span></td>
-  <td>Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW) evaluates autonomous AI research on 29 long-horizon open-ended LLM R&amp;D tasks (8xH100/H200, up to 14h, 9B-36B training, up to 763B serving) plus a 5-stage full-loop chain (Pretrain -&gt; Midtrain -&gt; SFT -&gt; RL -&gt; RLHF, 54 agent hours, 1.5e21 FLOP), finding that agents rerun a variant of the same idea roughly 5x as often as they pivot to a new hypothesis.</td>
+  <td>Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW) evaluates autonomous AI research on 29 long-horizon open-ended LLM R&amp;D tasks (8xH100/H200, up to 14h, 9B-36B training, up to 763B serving) plus a 5-stage full-loop chain (Pretrain -&gt; Midtrain -&gt; SFT -&gt; RL -&gt; RLHF, 54 agent hours, 1.5e21 math operation), finding that agents rerun a variant of the same idea roughly 5x as often as they pivot to a new hypothesis.</td>
   <td>Across 8 frontier models tested on Mini-Frontier-Lab, the best reaches the Frontier bar at only 3.4% pass@1 (Fable 5.2 at 3.4% pass@1 and 40.4% Frontier score using 46.7M tokens/run; Gemini 4 Neon at 3.4% pass@1 and 35.6% score; gpt-6-2-astra at 1.7% pass@1 and 43.7% score using 142.0M tokens/run), closing less than half the gap from baseline to Frontier.</td>
   <td>Production ML engineering teams see a sharp capability split: agents already score near 100% on well-scoped systems and recipe execution (mfl14 stale INT4 async RL at 100%, mfl42 763B serving at 100%, mfl16 scaling-law forecast at 98.7%, mfl02 1M-context LoRA at 93.9% across verl, slime, vLLM, SGLang, and Harbor), yet stall on structural discovery (mfl11 cross-tokenizer distillation 0.0%, mfl21 closed-book fresh news 10.4%, mfl20 smallest LM 20.2%) and solve 0 of 2,349 TB-Lite terminal attempts with full-loop agent-trained LMs.</td>
   <td>Narratives of autonomous recursive self-improvement assume that extra agent hours and tokens automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long delayed training feedback, agents burn GPU budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs.</td>
@@ -235,7 +235,7 @@
   <td>Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data is used without ground-truth checks.</td>
   <td>Labs supplement crowd-sourced preference pairs with verifiable-reward RL (RLVR), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.</td>
   <td>Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.</td>
-  <td>Raw user thumbs-up/down clicks optimize for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.</td>
+  <td>Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.</td>
 </tr></tbody>
 </table></div>
 

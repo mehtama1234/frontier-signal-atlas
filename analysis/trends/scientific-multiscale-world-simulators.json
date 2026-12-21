@@ -11,7 +11,7 @@
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "three_lenses": {
-    "academia_signal": "Computational physics and scientific ML formalize learned PDE and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error rollouts blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.",
+    "academia_signal": "Computational physics and scientific ML formalize learned PDE and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error step-by-step trials blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.",
     "industrial_lab_signal": "Google DeepMind's GraphCast and diffusion-based GenCast generate 15-day global ensemble forecasts (0.25-degree resolution, >80 variables) in 8 minutes—beating ECMWF ENS on 97.4% of 1,320 evaluated targets—while GenBio AI's AIDO Cell Simulator extends multi-scale world modeling to cellular perturbation dynamics.",
     "industry_signal": "National meteorological agencies, renewable-grid operators, insurers, and biotech R&D teams adopt learned scientific world models for orders-of-magnitude faster ensemble risk sweeps, yet keep traditional physics solvers and wet-lab assays as ground-truth anchors whenever regimes drift outside historical reanalysis or assay distributions.",
     "gap_diagnosis": "Data-driven scientific simulators slash inference time from supercomputer hours to minutes, but because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations."
@@ -22,7 +22,7 @@
     "why_that_matters": "Chaotic physical systems obey strict conservation boundaries and amplify small initial uncertainties; if a simulator blurs uncertainty or runs too slowly to sample ensembles, decision makers miss rare extreme tail risks.",
     "fundamental_limit": "boundary_constraint",
     "simple_picture": "Picture forecasting where a hurricane will make landfall: averaging five possible storm paths into one blurry line right down the middle predicts calm weather everywhere, whereas drawing fifty sharp sample tracks shows every coastal town its real storm risk.",
-    "disproof_test": "If a learned weather or cellular world model drifts into unphysical energy/mass violations over multi-week rollouts or scores worse than a numerical physics solver on unprecedented out-of-distribution climate regimes, then learned data transitions cannot replace explicit conservation constraints alone."
+    "disproof_test": "If a learned weather or cellular world model drifts into unphysical energy/mass violations over multi-week step-by-step trials or scores worse than a numerical physics solver on unprecedented out-of-distribution climate regimes, then learned data transitions cannot replace explicit conservation constraints alone."
   },
   "mml": {
     "layer_1": {

@@ -390,7 +390,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:latent-jepa-vs-pixel-world-models" data-slug="latent-jepa-vs-pixel-world-models">
   <p class="eyebrow">Physical AI, Control &amp; World Models · <code>trend:latent-jepa-vs-pixel-world-models</code></p>
-  <h3><a href="trends/latent-jepa-vs-pixel-world-models.html">Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why does trying to predict every tiny pixel of a video often make a robot worse at planning its next move?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A warehouse camera monitors a robotic gripper sorting small metal bolts under flickering overhead skylights and passing forklift shadows. One team trains a model to reconstruct full next-frame video before planning; a second team trains a latent predictor with anti-collapse regularization. Explain which team handles skylight flicker without wasting capacity and what new failure mode the second team must guard against.</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
@@ -588,7 +588,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:geometric-symmetry-inductive-priors" data-slug="geometric-symmetry-inductive-priors">
   <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · <code>trend:geometric-symmetry-inductive-priors</code></p>
-  <h3><a href="trends/geometric-symmetry-inductive-priors.html">Equivariant &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/geometric-symmetry-inductive-priors.html">Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> How can a learner recognize a 3D shape or molecule from any angle without seeing thousands of rotated examples of every single one?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A materials team builds a crystal-property predictor where every hidden layer immediately averages all atom features into a single rotation-blind summary. The model recognizes which elements are present, yet fails to distinguish two isomers with the exact same atoms arranged in different 3D shapes. Explain why and how to fix the middle layers.</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
@@ -1050,7 +1050,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:paged-kv-and-sparse-long-context-serving" data-slug="paged-kv-and-sparse-long-context-serving">
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:paged-kv-and-sparse-long-context-serving</code></p>
-  <h3><a href="trends/paged-kv-and-sparse-long-context-serving.html">Paged KV-Cache, Attention Sinks &amp; Unified Long-Context Serving</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/paged-kv-and-sparse-long-context-serving.html">Paged Saved Prompt Memory, Attention Sinks &amp; Unified Long-Context Serving</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> How can serving systems handle book-length chats for many users without running out of GPU memory room?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A coding agent serves 500 developers sharing a 10k-token repo header with variable replies, and HBM fills up at batch size 10. Later, a naive sliding window drops the opening tokens and output turns to gibberish. Explain both failures and fixes.</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
@@ -1941,7 +1941,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:disaggregated-prefill-decode-kv-fabrics" data-slug="disaggregated-prefill-decode-kv-fabrics">
   <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:disaggregated-prefill-decode-kv-fabrics</code></p>
-  <h3><a href="trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prefill/Decode Serving &amp; KV-Cache Fabrics</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prefill/Decode Serving &amp; Saved Prompt Memory Fabrics</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why does one long prompt freeze replies for everyone else sharing the same AI server, and how does splitting the work fix it?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A SaaS startup runs 2 GPUs over standard 10Gbps Ethernet serving short 400-token customer chats and plans to deploy disaggregated prefill/decode. Should they split or stay colocated, and when does the answer flip?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
@@ -2073,7 +2073,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:datacenter-power-hbm-optical-walls" data-slug="datacenter-power-hbm-optical-walls">
   <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:datacenter-power-hbm-optical-walls</code></p>
-  <h3><a href="trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, HBM &amp; Interconnect Walls</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, fast chip memory &amp; Interconnect Walls</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A cloud provider proposes expanding an air-cooled 20kW-per-rack datacenter with 120kW AI racks linked by standard copper Ethernet for MoE training. What three physical bottlenecks will stall the deployment?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
@@ -2569,7 +2569,7 @@
 </article><article class="panel wb-card" data-pid="trend:impedance-compliance-and-friction-closure" data-slug="impedance-compliance-and-friction-closure">
   <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · <code>trend:impedance-compliance-and-friction-closure</code></p>
   <h3><a href="trends/impedance-compliance-and-friction-closure.html">Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
-  <p><strong>Layer 1 puzzle:</strong> Why must a robot hand act like a soft spring when touching solid objects instead of holding rigid exact coordinates?</p>
+  <p><strong>Layer 1 puzzle:</strong> Why must a robot hand use a soft spring force law when touching solid objects instead of holding rigid exact coordinates?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A learned vision policy guides a robot arm to plug a USB cable into a server rack, but 2 mm depth-camera jitter snaps connectors. Should the team train a bigger vision model or change the low-level controller?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
@@ -2832,7 +2832,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:quorum-consensus-idempotency-and-agent-state" data-slug="quorum-consensus-idempotency-and-agent-state">
   <p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · <code>trend:quorum-consensus-idempotency-and-agent-state</code></p>
-  <h3><a href="trends/quorum-consensus-idempotency-and-agent-state.html">Quorum Consensus, Idempotency Keys &amp; Linearizable Agent State</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/quorum-consensus-idempotency-and-agent-state.html">Majority-Vote Consensus, Idempotency Keys &amp; Linearizable Agent State</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An autonomous support agent issues refunds via an HTTP API and retries after a 5-second timeout. During a brief network blip, 14 customers receive double refunds. What protocol change fixes this permanently?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
@@ -2899,7 +2899,7 @@
 </article><article class="panel wb-card" data-pid="trend:multimodal-synergy-early-fusion" data-slug="multimodal-synergy-early-fusion">
   <p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence · <code>trend:multimodal-synergy-early-fusion</code></p>
   <h3><a href="trends/multimodal-synergy-early-fusion.html">Cross-Modal Interaction Decomposition &amp; Native Early Fusion</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
-  <p><strong>Layer 1 puzzle:</strong> When does mixing two data streams early unlock joint meaning that separate scoring can never see, and when does one fast stream quietly starve the other?</p>
+  <p><strong>Layer 1 puzzle:</strong> When does mixing two data streams early enable joint meaning that separate scoring can never see, and when does one fast stream quietly starve the other?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A factory fuses high-frame-rate camera video with acoustic emission sensors to catch weld defects. Joint training scores 3% lower than video alone, and accuracy collapses whenever smoke dims the camera. Explain both mechanisms and how to audit them.</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>

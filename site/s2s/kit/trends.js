@@ -99,7 +99,7 @@ window.FSA_TRENDS = [
 "limit": "feedback_or_delay",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If all RLVR rollouts had identical short lengths with zero external verifier latency, or if bounded-staleness async updates diverged on GRPO even at 1-step lag, asynchronous RL infra would fail to beat synchronous loops.",
+"disproof": "If all RLVR step-by-step trials had identical short lengths with zero external verifier latency, or if bounded-staleness async updates diverged on GRPO even at 1-step lag, asynchronous RL infra would fail to beat synchronous loops.",
 "file": "analysis/trends/async-rlvr-post-training-infra.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -138,7 +138,7 @@ window.FSA_TRENDS = [
 "limit": "sample_support",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If a planner validated on synthetic rare-event rollouts fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.",
+"disproof": "If a planner validated on synthetic rare-event step-by-step trials fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.",
 "file": "analysis/trends/autonomous-driving-neural-world-simulators.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -151,7 +151,7 @@ window.FSA_TRENDS = [
 "limit": "feedback_or_delay",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If a video world model trained with Self Forcing and few-step flow distillation still drifts into unrecognizable frames at the exact same rollout step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of rollout collapse.",
+"disproof": "If a video world model trained with Self Forcing and few-step flow distillation still drifts into unrecognizable frames at the exact same step-by-step trial step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of step-by-step trial collapse.",
 "file": "analysis/trends/autoregressive-video-rollout-forcing.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -177,7 +177,7 @@ window.FSA_TRENDS = [
 "limit": "sample_support",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.",
+"disproof": "If predictor measurement noise is tiny compared to true population variation, naive regression and compact internal error modeling give virtually identical slopes.",
 "file": "analysis/trends/bayesian-occams-razor-and-measurement-error.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -314,7 +314,7 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "datacenter-power-hbm-optical-walls",
-"title": "Datacenter Power, Cooling, HBM & Interconnect Walls",
+"title": "Datacenter Power, Cooling, fast chip memory & Interconnect Walls",
 "theme": "AI Infrastructure, Distributed Training & Inference Serving",
 "maturity": "bottlenecked",
 "limit": "boundary_constraint",
@@ -379,7 +379,7 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "disaggregated-prefill-decode-kv-fabrics",
-"title": "Disaggregated Prefill/Decode Serving & KV-Cache Fabrics",
+"title": "Disaggregated Prefill/Decode Serving & Saved Prompt Memory Fabrics",
 "theme": "AI Infrastructure, Distributed Training & Inference Serving",
 "maturity": "deploying",
 "limit": "waiting_or_movement",
@@ -411,7 +411,7 @@ window.FSA_TRENDS = [
 "limit": "information",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If 32x-64x latent compression or Radial Attention visibly degrades small text legibility and multi-second object permanence compared to dense 8x latent baselines, then too much spatial information was discarded.",
+"disproof": "If 32x-64x compact internal compression or Radial Attention visibly degrades small text legibility and multi-second object permanence compared to dense 8x compact internal baselines, then too much spatial information was discarded.",
 "file": "analysis/trends/efficient-multimodal-video-and-diffusion.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -450,7 +450,7 @@ window.FSA_TRENDS = [
 "limit": "information",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution rollout failures or scoring multimodal branching outcomes, then exact density tractability does not translate into a planning advantage.",
+"disproof": "If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution step-by-step trial failures or scoring multimodal branching outcomes, then exact density tractability does not translate into a planning advantage.",
 "file": "analysis/trends/exact-likelihood-normalizing-flow-world-models.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -463,7 +463,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If curved diffusion paths matched straight rectified flow endpoint fidelity at 4 Euler steps, or if raw pixel-space models matched latent flow speed and quality at equal compute, trajectory straightness and latent compression would not be the drivers.",
+"disproof": "If curved diffusion paths matched straight rectified flow endpoint fidelity at 4 Euler steps, or if raw pixel-space models matched compact internal flow speed and quality at equal compute, trajectory straightness and compact internal compression would not be the drivers.",
 "file": "analysis/trends/flow-matching-multimodal-generation.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -522,7 +522,7 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "geometric-symmetry-inductive-priors",
-"title": "Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields",
+"title": "Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields",
 "theme": "Representation, Geometry & Efficient Sequence/Field Models",
 "maturity": "inflecting",
 "limit": "sample_support",
@@ -541,7 +541,7 @@ window.FSA_TRENDS = [
 "limit": "sample_support",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-rollout budget on unseen multi-step agent tasks, then textual diagnostic traces do not confer the claimed sample-support advantage.",
+"disproof": "If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-step-by-step trial budget on unseen multi-step agent tasks, then textual diagnostic traces do not confer the claimed sample-support advantage.",
 "file": "analysis/trends/gepa-reflective-prompt-evolution-vs-rl.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -554,7 +554,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If unfused eager PyTorch ops achieved the same tokens/sec and HBM utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference, custom kernel fusion would not matter.",
+"disproof": "If unfused eager PyTorch ops achieved the same tokens/sec and fast chip memory utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference, custom kernel fusion would not matter.",
 "file": "analysis/trends/gpu-kernel-engineering-and-ml-compilers.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -658,7 +658,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If fusing elementwise ops into SRAM tiles and capturing static CUDA Graphs fails to reduce HBM bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.",
+"disproof": "If fusing elementwise ops into SRAM tiles and capturing static CUDA Graphs fails to reduce fast chip memory bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.",
 "file": "analysis/trends/kernel-compilers-and-io-aware-execution.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -678,13 +678,13 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "latent-jepa-vs-pixel-world-models",
-"title": "Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models",
+"title": "Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models",
 "theme": "Physical AI, Control & World Models",
 "maturity": "inflecting",
 "limit": "incentive_or_proxy_gap",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If adding high-variance random background textures causes a latent joint-embedding planner's success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity, then the latent objective is not filtering out irrelevant pixel variance.",
+"disproof": "If adding high-variance random background textures causes a compact internal joint-embedding planner's success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity, then the compact internal objective is not filtering out irrelevant pixel variance.",
 "file": "analysis/trends/latent-jepa-vs-pixel-world-models.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -697,7 +697,7 @@ window.FSA_TRENDS = [
 "limit": "boundary_constraint",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If expanding the lifted coordinate dictionary fails to reduce multi-step rollout error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics.",
+"disproof": "If expanding the lifted coordinate dictionary fails to reduce multi-step step-by-step trial error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics.",
 "file": "analysis/trends/linear-operator-koopman-models.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -710,7 +710,7 @@ window.FSA_TRENDS = [
 "limit": "boundary_constraint",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "Optimize an ill-conditioned matrix regression loss whose singular values span 1000x using AdamW and Newton-Schulz Muon at matched step budgets; if Muon fails to equalize progress across small singular modes, the explanation is falsified.",
+"disproof": "Train an ill-conditioned matrix regression loss whose singular values span 1000x using AdamW and Newton-Schulz Muon at matched step budgets; if Muon fails to equalize progress across small singular modes, the explanation is falsified.",
 "file": "analysis/trends/matrix-orthogonalized-optimization-muon.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -814,7 +814,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active FLOPs, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.",
+"disproof": "If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active math operations, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.",
 "file": "analysis/trends/native-multimodal-moe-rebalancing.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -840,7 +840,7 @@ window.FSA_TRENDS = [
 "limit": "feedback_or_delay",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If removing render-and-compare conditioning while keeping the same hybrid KV-cache compression causes no PSNR drop on DL3DV unposed-uncalibrated streams across 32 to 256 views, or if long-stream PSNR falls below the uncompressed KV-cache baseline beyond 600 views, then render-and-compare feedback is not what closes the pose-drift gap.",
+"disproof": "If removing render-and-compare conditioning while keeping the same hybrid saved prompt memory compression causes no PSNR drop on DL3DV unposed-uncalibrated streams across 32 to 256 views, or if long-stream PSNR falls below the uncompressed saved prompt memory baseline beyond 600 views, then render-and-compare feedback is not what closes the pose-drift gap.",
 "file": "analysis/trends/online-render-and-compare-3d-kv-compression.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -860,7 +860,7 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "paged-kv-and-sparse-long-context-serving",
-"title": "Paged KV-Cache, Attention Sinks & Unified Long-Context Serving",
+"title": "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving",
 "theme": "Efficient AI Systems, Compression & Hardware Co-Design",
 "maturity": "inflecting",
 "limit": "waiting_or_movement",
@@ -951,7 +951,7 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "quorum-consensus-idempotency-and-agent-state",
-"title": "Quorum Consensus, Idempotency Keys & Linearizable Agent State",
+"title": "Majority-Vote Consensus, Idempotency Keys & Linearizable Agent State",
 "theme": "Distributed Consensus, Parallel Silicon & Production AI Assurance",
 "maturity": "inflecting",
 "limit": "information",
@@ -1035,7 +1035,7 @@ window.FSA_TRENDS = [
 "limit": "boundary_constraint",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If a learned weather or cellular world model drifts into unphysical energy/mass violations over multi-week rollouts or scores worse than a numerical physics solver on unprecedented out-of-distribution climate regimes, then learned data transitions cannot replace explicit conservation constraints alone.",
+"disproof": "If a learned weather or cellular world model drifts into unphysical energy/mass violations over multi-week step-by-step trials or scores worse than a numerical physics solver on unprecedented out-of-distribution climate regimes, then learned data transitions cannot replace explicit conservation constraints alone.",
 "file": "analysis/trends/scientific-multiscale-world-simulators.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -1113,7 +1113,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user HBM footprint flat, then expert movement and capacity walls are not binding.",
+"disproof": "If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user fast chip memory footprint flat, then expert movement and capacity walls are not binding.",
 "file": "analysis/trends/sparse-moe-routing-and-expert-parallelism.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -1126,7 +1126,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If a World-Action Model that skips visual rollout at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.",
+"disproof": "If a World-Action Model that skips visual step-by-step trial at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.",
 "file": "analysis/trends/spatial-4d-and-world-action-models.json",
 "lStatus": 11,
 "lDisproof": 25

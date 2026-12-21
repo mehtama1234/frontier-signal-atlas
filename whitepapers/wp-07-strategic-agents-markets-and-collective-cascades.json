@@ -169,9 +169,9 @@
       "fundamental_limit": "boundary_constraint",
       "what_changed": "Shift from checking individual update trajectories to checking the global shape of the state domain and continuity of the self-map, using the impossibility of retracting a disk onto its boundary.",
       "academia_signal": "Topology, game theory, and differential equations use fixed-point obstructions like Brouwer's theorem to prove that steady states or Nash equilibria must exist on closed convex domains without relying on any specific distance metric or update formula.",
-      "industrial_lab_signal": "Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or latent sets guarantee a stationary point, while confronting the gap between existence proofs and iterative convergence.",
+      "industrial_lab_signal": "Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or compact internal sets guarantee a stationary point, while confronting the gap between existence proofs and iterative convergence.",
       "industry_signal": "Automated market makers, routing optimizers, and multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable, only to see cycles when domain holes or non-contractive updates appear.",
-      "gap_diagnosis": "Academia's topological obstruction guarantees existence on hole-free closed domains like a disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.",
+      "gap_diagnosis": "Academia's topological obstruction guarantees existence on hole-free closed domains such as a solid disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.",
       "disproof_test": "If a continuous self-map on a closed, hole-free disk moves every single point away from its start without tearing—or if cutting a hole in the disk still prevents a rotation from moving every point—then the topological boundary obstruction explanation breaks.",
       "source_sha256": "62b25d127535469e"
     }

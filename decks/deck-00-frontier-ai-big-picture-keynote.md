@@ -124,7 +124,7 @@
 ## Slide 10: The Deep 5-Whys Discipline (Zero Vague Words)
 *First-Principles Method · ~3.0 min · Layout: `five_whys` · Visual: `five_whys:master`*
 
-**Never stop at 'works better'—climb five direct cause-and-effect steps down to the hard limit.**
+**Never stop at vague praise — climb five direct cause-and-effect steps down to the hard limit.**
 
 - Why 1: Why do high-scoring test models still fail in real work?
 - Why 2: Why does making a model bigger not erase memory waits or score shortcuts?

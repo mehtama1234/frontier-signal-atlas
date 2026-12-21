@@ -54,7 +54,7 @@
   ],
   "mechanism": [
     "Load model weights and cached context in tiled blocks that fit inside fast on-chip SRAM.",
-    "Fuse adjacent math steps so intermediate tensors never return to slow off-chip HBM.",
+    "Fuse adjacent math steps so intermediate numbers never return to slow off-chip memory.",
     "Route heavy prompt prefills and memory-bound decode steps to specialized pools with shared prefix caches."
   ],
   "boundary": "At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.",

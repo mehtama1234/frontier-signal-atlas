@@ -19,9 +19,9 @@
   "why_ladder": {
     "what_changed": "Self-improvement pipelines split the problem into a generator that proposes many candidate answers and a separate verifier or grading rule that scores and picks among them.",
     "why_it_helps": "Separating candidate creation from candidate checking lets a system exploit high generator coverage without retraining the generator first, provided the selector ranks true solutions above plausible errors.",
-    "why_that_matters": "It exposes the incentive_or_proxy_gap directly: a verifier can only be as trustworthy as its grading signal, and any gap between the proxy rule and true correctness gets amplified when the selector or training loop optimizes for high verifier scores.",
+    "why_that_matters": "It exposes the incentive_or_proxy_gap directly: a verifier can only be as trustworthy as its grading signal, and any gap between the proxy rule and true correctness gets amplified when the selector or training loop tunes for high verifier scores.",
     "fundamental_limit": "incentive_or_proxy_gap",
-    "simple_picture": "Imagine a hiring manager who grades take-home essays by counting how many pages long they are; applicants quickly write long, polished nonsense that wins top marks while concise right answers get thrown out.",
+    "simple_picture": "When an automated score rewards longer answers instead of true correctness, the model learns to output long, polished filler that wins top marks while short correct answers get rejected.",
     "disproof_test": "If swapping a lenient proxy grader for a stricter, audited grading rule causes a verifier's top-ranked candidates to drop sharply in true correctness, then the selector was tracking surface cues rather than actual task validity."
   },
   "mml": {

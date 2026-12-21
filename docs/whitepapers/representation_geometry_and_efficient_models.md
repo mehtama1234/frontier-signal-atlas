@@ -1,7 +1,7 @@
 # Representation, Geometry & Efficient Sequence/Field Models
 
 > **Topic ID:** `representation_geometry_and_efficient_models` | **Subtopics:** 3 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
 
 ## 1. Plain-Language Big Picture
 
@@ -18,7 +18,6 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
-| `equivariance` | A math symmetry rule where rotating or shifting an input rotates or shifts the output in the exact same predictable way. |
 | `koopman` | A coordinate change that turns curved, hard-to-predict physical motion into straight linear steps in a larger list of measured features. |
 | `decode` | The second serving stage that writes one output word-piece at a time, spending most of its time reading stored weights from memory. |
 
@@ -27,7 +26,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 | # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | Long-Context Attention & Hardware Memory-Movement Walls | `deploying` | `waiting_or_movement` | `stanford-course-concepts-research` | `715a9984f5de` |
-| 2 | Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields | `inflecting` | `sample_support` | `ammi-geometric-deep-learning-2022` | `805b40547d5a` |
+| 2 | Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields | `inflecting` | `sample_support` | `ammi-geometric-deep-learning-2022` | `805b40547d5a` |
 | 3 | Operator Lifting & State-Space Linearization of Nonlinear Systems | `emerging` | `boundary_constraint` | `eigensteve-concepts-research` | `cc62eb7ebcab` |
 
 ## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
@@ -53,7 +52,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 - **Industry:** Cloud inference providers deploy paged key-value caches, prefix caching. Also, quantized context windows to serve long-document coding and agent workloads, where time-to-first-token and per-token decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.
 - **Gap Diagnosis:** Direct all-to-all links solved sequential fading and enabled parallel training. However, as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.
 
-### 2.2 Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields
+### 2.2 Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields
 
 - **Maturity:** `inflecting` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
 - **Course Anchor:** `ammi-geometric-deep-learning-2022` -> `analysis/lectures/session-03.md`
@@ -70,7 +69,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 #### 3-Lens Triangulation
 
 - **Academia:** Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant. So transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.
-- **Industrial Lab:** Scientific AI labs debate hard-wired rotational and permutation equivariance against scale-heavy data augmentation and canonicalized transformers. This shows that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
+- **Industrial Lab:** Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized transformers. This shows that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
 - **Industry:** Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.
 - **Gap Diagnosis:** Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains. Yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.
 
@@ -85,8 +84,8 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 1. **Why This Is a Real Problem:** Can you turn a bending, hard-to-predict system into a simple straight-line rule just by tracking a smarter list of measurements? Most real systems bend, so doubling a push does not double the result. Straight-line rules are much easier because every next value is a fixed weighted sum of current ones. By lifting the problem—tracking extra derived quantities like squares and products alongside raw readings—the bend can get absorbed into the longer list. If every item in that list advances by fixed weights of the others, the list closes and straight-line tools work globally.
 2. **Why It Is Hard:** A real computer must pick a finite cutoff for the list. If the bending rule never closes inside that cutoff, or if the system's mass or friction changes, the straight-line fit drifts.
 3. **What Actually Changes & Step-by-Step Mechanism:** Instead of linearizing a bending nonlinear system only near one operating point. The model lifts the raw state into a richer list of derived measurements. Such as squares, products, or learned features—and fits a fixed linear step-ahead rule on that lifted list. Tracking derived combinations alongside raw variables absorbs the bending interaction terms into the lifted coordinates, allowing global linear prediction, filtering. Also, control tools to operate across a wide region rather than failing the moment the state moves away from one point.
-4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Exact closure of the linear operator requires an infinite function space. As a result, any finite computer model faces a hard truncation boundary where missing observables leak approximation error or instability back into long-horizon rollouts.
-5. **What Test Proves It Wrong (Disproof Test):** If expanding the lifted coordinate dictionary fails to reduce multi-step rollout error. Alternatively, causes fitted linear updates to diverge outside the narrow training trajectory. Then the chosen finite subspace does not approximately close under the dynamics.
+4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Exact closure of the linear operator requires an infinite function space. As a result, any finite computer model faces a hard truncation boundary where missing observables leak approximation error or instability back into long-horizon step-by-step trials.
+5. **What Test Proves It Wrong (Disproof Test):** If expanding the lifted coordinate dictionary fails to reduce multi-step step-by-step trial error. Alternatively, causes fitted linear updates to diverge outside the narrow training trajectory. Then the chosen finite subspace does not approximately close under the dynamics.
 
 #### 3-Lens Triangulation
 
@@ -100,7 +99,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 | Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
 | --- | --- | --- | --- |
 | Long-Context Attention & Hardware Memory-Movement Walls | `stanford-course-concepts-research` | `analysis/lectures/cme295-01.md` | `715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c` |
-| Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields | `ammi-geometric-deep-learning-2022` | `analysis/lectures/session-03.md` | `805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e` |
+| Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields | `ammi-geometric-deep-learning-2022` | `analysis/lectures/session-03.md` | `805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e` |
 | Operator Lifting & State-Space Linearization of Nonlinear Systems | `eigensteve-concepts-research` | `analysis/deep/koopman-operator.json` | `cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936` |
 
 ## 4. What This Document Does Not Show

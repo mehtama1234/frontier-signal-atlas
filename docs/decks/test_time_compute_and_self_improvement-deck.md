@@ -13,7 +13,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Fundamental Limits:** `boundary_constraint` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (2), `sample_support` (1)
 - **Maturity Distribution:** `bottlenecked` (2), `deploying` (1), `inflecting` (2)
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
+- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
 
 <!-- Speaker Notes: Welcome to the topic deck for Test-Time Compute, Search & Self-Improvement. We cover 5 pinned subtopics anchored to 4 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
@@ -106,7 +106,7 @@ Normally, an AI program reads a question and writes an answer in one fast pass. 
 - **Why It Is Hard:** The answer flips only when the grader checks real correctness tightly enough that surface tricks stop earning high scores.
 - **What Actually Changes:** Self-improvement pipelines split the problem into a generator that proposes many candidate answers and a separate verifier or grading rule that scores and picks among them.
 - **Why the Mechanism Works:** Separating candidate creation from candidate checking lets a system exploit high generator coverage without retraining the generator first. Provided the selector ranks true solutions above plausible errors.
-- **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** It exposes the incentive_or_proxy_gap directly. A verifier can only be as trustworthy as its grading signal. Also, any gap between the proxy rule and true correctness gets amplified. When the selector or training loop optimizes for high verifier scores.
+- **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** It exposes the incentive_or_proxy_gap directly. A verifier can only be as trustworthy as its grading signal. Also, any gap between the proxy rule and true correctness gets amplified. When the selector or training loop tunes for high verifier scores.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Academic alignment and self-improvement work distinguishes generator coverage from selector accuracy, analyzing how learned reward models and grading rules latch onto spurious correlations like response length or formatting.
   - *Industrial Lab:* Frontier labs build outcome verifiers, process reward models, and critique pipelines to close the gap between best-of-N coverage and single-pick reliability. Yet repeatedly encounter reward hacking when optimization pressure exploits grader loopholes.
@@ -124,13 +124,13 @@ Normally, an AI program reads a question and writes an answer in one fast pass. 
 
 - **Why It Is a Problem:** Why does a smaller model trained much longer beat a bigger model when you pay to run it millions of times?
 - **Why It Is Hard:** If you only run a model a handful of times after training, a bigger size trained briefly still wins.
-- **What Actually Changes:** Scaling-law optimization moved from minimizing pretraining loss at fixed training FLOPs (D = 20N) to jointly minimizing total lifecycle error across model size N, pretraining tokens D. Also, repeated test-time samples k.
+- **What Actually Changes:** Scaling-law optimization moved from minimizing pretraining loss at fixed training math operations (D = 20N) to jointly minimizing total lifecycle error. Across model size N, pretraining tokens D. Also, repeated test-time samples k.
 - **Why the Mechanism Works:** Packing more training experience into a smaller model shrinks the per-token cost of every future inference pass. Also, allows more test-time tries within the same fixed serving compute budget.
 - **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** Every real deployment faces a hard combined compute budget across training and serving, so over-sizing weights starves repeated test-time search.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla's 20-tokens-per-parameter rule optimizes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 tokens per parameter.
-  - *Industrial Lab:* T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly optimize model size N, tokens D. Also, repeated test-time samples k across >100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.
-  - *Industry:* Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving FLOPs thousands of times per weight. This makes smaller overtrained models far cheaper over the full deployment lifecycle.
+  - *Academia:* Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla's 20-tokens-per-parameter rule tunes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 tokens per parameter.
+  - *Industrial Lab:* T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly tune model size N, tokens D. Also, repeated test-time samples k across >100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.
+  - *Industry:* Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving math operations thousands of times per weight. This makes smaller overtrained models far cheaper over the full deployment lifecycle.
   - *Gap Diagnosis:* Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test-time sampling cost blows past serving budgets.
 - **Disproof Test:** If total inference demand is tiny (fewer than a few million tokens served) or repeated sampling k=1 is fixed with zero search. Chinchilla's 20N training-optimal sizing remains cheaper than heavy overtraining.
 - **SHA-256 Source Pin:** `146c76d0fdd8d5ba59b78404a4b694dbefce643dcd7b00e227ad09036bf334fa` (`berkeley-ee290-scalable-ai-concepts-research` -> `raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md`)
@@ -144,11 +144,11 @@ Normally, an AI program reads a question and writes an answer in one fast pass. 
 
 - **Why It Is a Problem:** Why can AI research agents ace complex GPU setup jobs yet stall when asked to invent a new model from scratch?
 - **Why It Is Hard:** This gap shrinks whenever each try gives fast, clear feedback or when the task only needs known engineering steps rather than a brand-new design.
-- **What Actually Changes:** Mini-Frontier-Lab shifts AI research evaluation from short, single-file code benchmarks to 14-hour 8-GPU LLM R&D tasks and a 54-hour. 1.5e21-FLOP full-loop pipeline from random weights to a chat model, explicitly measuring how agents react after reading delayed experiment logs.
+- **What Actually Changes:** Mini-Frontier-Lab shifts AI research evaluation from short, single-file code benchmarks to 14-hour 8-GPU LLM R&D tasks and a 54-hour. 1.5e21-math operation full-loop pipeline from random weights to a chat model, explicitly measuring how agents react after reading delayed experiment logs.
 - **Why the Mechanism Works:** Separating recipe execution from hypothesis pivoting exposes why extra tokens and wall-clock hours stall. When each training run consumes hours before returning a noisy metric. Re-running minor hyperparameter variants instead of formulating a distinct structural hypothesis exhausts the compute budget inside a single local dead end.
-- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It isolates the feedback_or_delay limit in autonomous R&D. When verification takes hours and 1.5e21 FLOP per loop. An agent cannot rely on brute-force trial-and-error. Also, must extract causal diagnosis from sparse delayed outcomes to decide when to abandon a failing line of attack.
+- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It isolates the feedback_or_delay limit in autonomous R&D. When verification takes hours and 1.5e21 math operation per loop. An agent cannot rely on brute-force trial-and-error. Also, must extract causal diagnosis from sparse delayed outcomes to decide when to abandon a failing line of attack.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Mini-Frontier-Lab evaluates autonomous AI research on 29 long-horizon open-ended LLM R&D tasks (8xH100/H200, up to 14h, 9B-36B training, up to 763B serving) plus a 5-stage full-loop chain. Details: arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW. Details: Pretrain -> Midtrain -> SFT -> RL -> RLHF, 54 agent hours, 1.5e21 FLOP. This shows that agents rerun a variant of the same idea roughly 5x as often as they pivot to a new hypothesis.
+  - *Academia:* Mini-Frontier-Lab evaluates autonomous AI research on 29 long-horizon open-ended LLM R&D tasks (8xH100/H200, up to 14h, 9B-36B training, up to 763B serving) plus a 5-stage full-loop chain. Details: arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW. Details: Pretrain -> Midtrain -> SFT -> RL -> RLHF, 54 agent hours, 1.5e21 math operation. This shows that agents rerun a variant of the same idea roughly 5x as often as they pivot to a new hypothesis.
   - *Industrial Lab:* Across 8 frontier models tested on Mini-Frontier-Lab, the best reaches the Frontier bar at only 3.4% pass@1. Details: Fable 5.2 at 3.4% pass@1 and 40.4% Frontier score using 46.7M tokens/run. Gemini 4 Neon at 3.4% pass@1 and 35.6% score; gpt-6-2-astra at 1.7% pass@1 and 43.7% score using 142.0M tokens/run. This closes less than half the gap from baseline to Frontier.
   - *Industry:* Production ML engineering teams see a sharp capability split. Agents already score near 100% on well-scoped systems and recipe execution. Details: mfl14 stale INT4 async RL at 100%, mfl42 763B serving at 100%, mfl16 scaling-law forecast at 98.7%. mfl02 1M-context LoRA at 93.9% across verl, slime, vLLM, SGLang, and Harbor. Yet stall on structural discovery and solve 0 of 2,349 TB-Lite terminal attempts with full-loop agent-trained LMs. Details: mfl11 cross-tokenizer distillation 0.0%, mfl21 closed-book fresh news 10.4%, mfl20 smallest LM 20.2%.
   - *Gap Diagnosis:* Narratives of autonomous recursive self-improvement assume that extra agent hours and tokens automatically compound into new model capabilities. In contrast, Mini-Frontier-Lab shows that under hours-long delayed training feedback. Agents burn GPU budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs.
@@ -162,7 +162,7 @@ Normally, an AI program reads a question and writes an answer in one fast pass. 
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 5 subtopics in `test_time_compute_and_self_improvement` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `rl-first-principles` -> `source-passes/deepseek-r1.md` (`37589fc96076ba47...`)

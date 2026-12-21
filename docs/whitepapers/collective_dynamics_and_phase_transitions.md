@@ -1,7 +1,7 @@
 # Collective Dynamics, Emergence & Phase Transitions
 
 > **Topic ID:** `collective_dynamics_and_phase_transitions` | **Subtopics:** 3 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
 
 ## 1. Plain-Language Big Picture
 
@@ -89,9 +89,9 @@ Current maturity mix: `emerging`: 2, `inflecting`: 1.
 #### 3-Lens Triangulation
 
 - **Academia:** Topology, game theory, and differential equations use fixed-point obstructions like Brouwer's theorem to prove that steady states. Alternatively, Nash equilibria must exist on closed convex domains without relying on any specific distance metric or update formula.
-- **Industrial Lab:** Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or latent sets guarantee a stationary point. Meanwhile, confronting the gap between existence proofs and iterative convergence.
+- **Industrial Lab:** Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or compact internal sets guarantee a stationary point. Meanwhile, confronting the gap between existence proofs and iterative convergence.
 - **Industry:** Automated market makers, routing optimizers. Also, multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable. Only to see cycles when domain holes or non-contractive updates appear.
-- **Gap Diagnosis:** Academia's topological obstruction guarantees existence on hole-free closed domains such as a disk, but offers no constructive locator or convergence proof. This leaves industrial labs and production solvers to supply separate numerical stability conditions.
+- **Gap Diagnosis:** Academia's topological obstruction guarantees existence on hole-free closed domains such as a solid disk. However, offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.
 
 ## 3. Course Anchors & SHA-256 Source Pins
 

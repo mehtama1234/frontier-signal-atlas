@@ -95,9 +95,9 @@
       "subtitle": "Key gaps across 16 pinned trends in this pillar.",
       "bullets": [
         "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning",
-        "Paged KV-Cache, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless",
+        "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU fast chip",
         "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen: Many edge teams still prune static weight count while ignoring peak live activation buffers and",
-        "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth"
+        "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and chip memory speed"
       ],
       "visual": {
         "kind": "three_lens",
@@ -134,7 +134,7 @@
       "bullets": [
         "Studio routes: /fabric, /labs, /operations",
         "UI modules: @mehtama1234/signal-desk-ui/charts, @mehtama1234/signal-desk-ui/boards",
-        "Failure avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM"
+        "Failure avoided: Buying faster math chips while single-user text generation stays stuck waiting on off-chip memory speed"
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -203,7 +203,7 @@
   "sources": [
     {
       "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
-      "sha256": "5fa7d88f52594849953f58f45fa6899004ff2733862a26f799b3cc6b49f74e24",
+      "sha256": "d9ec3a54d04e5f0b45d64bfcc6f806bf62a6c7129020a1de20a5096c9e599f39",
       "inspection_scope": "complete_source_read"
     },
     {

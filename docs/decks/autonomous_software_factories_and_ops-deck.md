@@ -13,7 +13,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Fundamental Limits:** `information` (1), `boundary_constraint` (1), `waiting_or_movement` (1), `feedback_or_delay` (2)
 - **Maturity Distribution:** `bottlenecked` (1), `deploying` (2), `emerging` (1), `inflecting` (1)
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
+- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
 
 <!-- Speaker Notes: Welcome to the topic deck for Autonomous Software Factories, Operations & Economics. We cover 5 pinned subtopics anchored to 1 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
@@ -47,11 +47,10 @@ Software teams now run background programs to update old codebases, watch live s
 ---
 
 # Words Defined Before You Read
-## Plain-English Terms Used in This Deck (4 terms)
+## Plain-English Terms Used in This Deck (3 terms)
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
-| `kv-cache` | A saved memory table of past key and value numbers from earlier words so the program does not recompute the whole prompt on every new word. |
 | `prefill` | The first serving stage that reads an entire user prompt in parallel across the chip to build the initial saved prompt memory. |
 | `speculative` | Using a small fast draft model to guess several upcoming word-pieces at once and having the main model verify them in one parallel check. |
 | `mcp` | Model Context Protocol, a standard typed interface that lets an AI agent call external tools and data sources under explicit schemas. |
@@ -129,7 +128,7 @@ Software teams now run background programs to update old codebases, watch live s
 - **Why the Mechanism Works:** Avoiding full-price quadratic re-prefill of unchanged repository context eliminates wasted memory-bandwidth work on every turn and cuts both API spend and wall-clock wait time.
 - **Fundamental Limit (`waiting_or_movement` — Waiting or Movement Limit):** It directly relieves the waiting_or_movement limit of transformer inference: re-computing identical KV states across 80 turns is pure memory-movement waste.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories. This makes KV-cache reuse and speculative/parallel editing decisive for latency and cost.
+  - *Academia:* Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories. This makes saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.
   - *Industrial Lab:* Providers ship ~90% prompt-cache read discounts alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5). Details: $0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers.
   - *Industry:* Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits). Alternatively, send routine grep/edit turns to frontier reasoning models.
   - *Gap Diagnosis:* Prompt-level 'optimization' often ignores inference physics. Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens). This keeps a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).
@@ -163,7 +162,7 @@ Software teams now run background programs to update old codebases, watch live s
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 5 subtopics in `autonomous_software_factories_and_ops` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/loop-engineering-feedback-cages.json` (`21687ab2ce2b96a5...`)

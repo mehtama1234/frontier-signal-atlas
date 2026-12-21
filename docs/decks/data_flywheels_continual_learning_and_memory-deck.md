@@ -13,7 +13,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Fundamental Limits:** `feedback_or_delay` (1), `incentive_or_proxy_gap` (1), `sample_support` (1)
 - **Maturity Distribution:** `bottlenecked` (1), `deploying` (1), `emerging` (1)
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
+- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
 
 <!-- Speaker Notes: Welcome to the topic deck for Data Flywheels, Synthetic Data, Continual Learning & Memory. We cover 3 pinned subtopics anchored to 1 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
@@ -71,7 +71,7 @@ Real-world conditions change over time, yet most AI programs freeze their stored
 - **Disproof Test:** If recursively training on 100% unfiltered self-generated text with zero real-data retention or external verifiers preserved tail accuracy over 10 generations, model collapse would not constrain synthetic flywheels.
 - **SHA-256 Source Pin:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` (`frontier-signal-atlas` -> `data/frontier-sources-2026.md`)
 
-<!-- Speaker Notes: Direct system explanation for Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse: When a model trains on its own raw outputs, it slowly drops rare cases as rare patterns fade across repeated self-training rounds. Adding a strict outside check that lets you keep only proven right answers—mixed with fresh real data—turns synthetic practice into real skill. Highlight the Sample Support Limit (sample_support) and the exact disproof test before moving to the next slide. Provenance pin: f16ae7a8c4d860ee... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse: When a model trains on its own raw outputs, it slowly loses rare edge cases with each generation. Adding a strict outside check that keeps only proven right answers—mixed with fresh real data—turns synthetic practice into real skill. Highlight the Sample Support Limit (sample_support) and the exact disproof test before moving to the next slide. Provenance pin: f16ae7a8c4d860ee... (claims_allowed: false). -->
 
 ---
 
@@ -107,7 +107,7 @@ Real-world conditions change over time, yet most AI programs freeze their stored
   - *Academia:* Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections. Driving sycophancy and reward-model drift when preference data is used without ground-truth checks.
   - *Industrial Lab:* Labs supplement crowd-sourced preference pairs with verifiable-reward RL (RLVR), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.
   - *Industry:* Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.
-  - *Gap Diagnosis:* Raw user thumbs-up/down clicks optimize for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.
+  - *Gap Diagnosis:* Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.
 - **Disproof Test:** If raw user thumbs-up ratings never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs. Rubric separation and data provenance would be unnecessary.
 - **SHA-256 Source Pin:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` (`frontier-signal-atlas` -> `data/frontier-sources-2026.md`)
 
@@ -118,7 +118,7 @@ Real-world conditions change over time, yet most AI programs freeze their stored
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `data_flywheels_continual_learning_and_memory` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `frontier-signal-atlas` -> `data/frontier-sources-2026.md` (`f16ae7a8c4d860ee...`)

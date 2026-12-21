@@ -67,6 +67,6 @@ Every hard problem in modern AI hits one of six real walls. Some systems lose mi
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
 | `data/taxonomy.json` | `6798bd707f2c2da6` | `complete_source_read` |
-| `data/vision-map.json` | `f46f856ab36e3dd0` | `complete_source_read` |
+| `data/vision-map.json` | `80e1365974a1fe60` | `complete_source_read` |
 | `data/bet-results.json` | `6b68c82efaac68ef` | `complete_source_read` |
-| `data/exports/lab-verification-results.json` | `052e9a1a42451081` | `complete_source_read` |
+| `data/exports/lab-verification-results.json` | `16660b867960caec` | `complete_source_read` |

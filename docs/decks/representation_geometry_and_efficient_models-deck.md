@@ -13,7 +13,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Fundamental Limits:** `boundary_constraint` (1), `waiting_or_movement` (1), `sample_support` (1)
 - **Maturity Distribution:** `deploying` (1), `emerging` (1), `inflecting` (1)
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
+- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
 
 <!-- Speaker Notes: Welcome to the topic deck for Representation, Geometry & Efficient Sequence/Field Models. We cover 3 pinned subtopics anchored to 3 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
@@ -30,7 +30,7 @@ Before an AI program can calculate an answer, it must store text, shapes, molecu
 | # | Subtopic | Maturity | Fundamental Limit |
 | ---: | --- | --- | --- |
 | 1 | Long-Context Attention & Hardware Memory-Movement Walls | `deploying` | `waiting_or_movement` |
-| 2 | Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields | `inflecting` | `sample_support` |
+| 2 | Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields | `inflecting` | `sample_support` |
 | 3 | Operator Lifting & State-Space Linearization of Nonlinear Systems | `emerging` | `boundary_constraint` |
 
 ### 2.5D Isometric Cutaway Specification
@@ -45,11 +45,10 @@ Before an AI program can calculate an answer, it must store text, shapes, molecu
 ---
 
 # Words Defined Before You Read
-## Plain-English Terms Used in This Deck (3 terms)
+## Plain-English Terms Used in This Deck (2 terms)
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
-| `equivariance` | A math symmetry rule where rotating or shifting an input rotates or shifts the output in the exact same predictable way. |
 | `koopman` | A coordinate change that turns curved, hard-to-predict physical motion into straight linear steps in a larger list of measured features. |
 | `decode` | The second serving stage that writes one output word-piece at a time, spending most of its time reading stored weights from memory. |
 
@@ -77,7 +76,7 @@ Before an AI program can calculate an answer, it must store text, shapes, molecu
 
 ---
 
-# Subtopic 2/3: Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields
+# Subtopic 2/3: Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields
 **Maturity:** `inflecting` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Anchor:** `ammi-geometric-deep-learning-2022` | `claims_allowed: false`
 
 - **Why It Is a Problem:** How can a learner recognize a 3D shape or molecule from any angle without seeing thousands of rotated examples of every single one?
@@ -87,13 +86,13 @@ Before an AI program can calculate an answer, it must store text, shapes, molecu
 - **Fundamental Limit (`sample_support` — Sample Support Limit):** In high-dimensional domains like 3D molecules and graphs, the number of samples needed to cover every pose and node ordering grows exponentially. Without symmetry sharing, even huge datasets leave most orientations unsupported.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant. So transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.
-  - *Industrial Lab:* Scientific AI labs debate hard-wired rotational and permutation equivariance against scale-heavy data augmentation and canonicalized transformers. This shows that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
+  - *Industrial Lab:* Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized transformers. This shows that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
   - *Industry:* Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.
   - *Gap Diagnosis:* Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains. Yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.
 - **Disproof Test:** If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset. Then hard symmetry constraints are not reducing the sample-support bottleneck.
 - **SHA-256 Source Pin:** `805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e` (`ammi-geometric-deep-learning-2022` -> `analysis/lectures/session-03.md`)
 
-<!-- Speaker Notes: Direct system explanation for Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields: Build the learner so every inner rule respects a known turn or shift of the world. Turning the input first and then running the rule must give the same answer as running the rule first and then turning the output. That choice shrinks the set of allowed rules without throwing away the true one, so much less data is needed. Keeping each part's pose intact inside the middle layers stops a scrambled pile of parts from looking like the real whole. Highlight the Sample Support Limit (sample_support) and the exact disproof test before moving to the next slide. Provenance pin: 805b40547d5a278c... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields: Build the learner so every inner rule respects a known turn or shift of the world. Turning the input first and then running the rule must give the same answer as running the rule first and then turning the output. That choice shrinks the set of allowed rules without throwing away the true one, so much less data is needed. Keeping each part's pose intact inside the middle layers stops a scrambled pile of parts from looking like the real whole. Highlight the Sample Support Limit (sample_support) and the exact disproof test before moving to the next slide. Provenance pin: 805b40547d5a278c... (claims_allowed: false). -->
 
 ---
 
@@ -104,13 +103,13 @@ Before an AI program can calculate an answer, it must store text, shapes, molecu
 - **Why It Is Hard:** A real computer must pick a finite cutoff for the list. If the bending rule never closes inside that cutoff, or if the system's mass or friction changes, the straight-line fit drifts.
 - **What Actually Changes:** Instead of linearizing a bending nonlinear system only near one operating point, the model lifts the raw state into a richer list of derived measurements. Such as squares, products, or learned features—and fits a fixed linear step-ahead rule on that lifted list.
 - **Why the Mechanism Works:** Tracking derived combinations alongside raw variables absorbs the bending interaction terms into the lifted coordinates, allowing global linear prediction, filtering. Also, control tools to operate across a wide region rather than failing the moment the state moves away from one point.
-- **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** Exact closure of the linear operator requires an infinite function space. As a result, any finite computer model faces a hard truncation boundary. Here, missing observables leak approximation error or instability back into long-horizon rollouts.
+- **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** Exact closure of the linear operator requires an infinite function space. As a result, any finite computer model faces a hard truncation boundary. Here, missing observables leak approximation error or instability back into long-horizon step-by-step trials.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Koopman operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions. Motivating dynamic mode decomposition and learned lifting dictionaries so global linear control tools can replace brittle local tangent approximations.
   - *Industrial Lab:* Control and scientific-ML labs train neural autoencoders and structured state-space lifts to discover compact finite-dimensional coordinates where nonlinear fluid flows, soft robots. Also, physical simulators advance by fixed linear updates.
   - *Industry:* Real-world adoption remains exploratory in robotics and fluid-control pilots because engineers must verify. That a finite dictionary stays closed and stable across operating regimes rather than blowing up when payloads or friction shift.
   - *Gap Diagnosis:* The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables. Finding a small finite dictionary that closes accurately across the whole operating region remains the central unsolved boundary.
-- **Disproof Test:** If expanding the lifted coordinate dictionary fails to reduce multi-step rollout error or causes fitted linear updates to diverge outside the narrow training trajectory. Then the chosen finite subspace does not approximately close under the dynamics.
+- **Disproof Test:** If expanding the lifted coordinate dictionary fails to reduce multi-step step-by-step trial error or causes fitted linear updates to diverge outside the narrow training trajectory. Then the chosen finite subspace does not approximately close under the dynamics.
 - **SHA-256 Source Pin:** `cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936` (`eigensteve-concepts-research` -> `analysis/deep/koopman-operator.json`)
 
 <!-- Speaker Notes: Direct system explanation for Operator Lifting & State-Space Linearization of Nonlinear Systems: Most real systems bend, so doubling a push does not double the result. Straight-line rules are much easier because every next value is a fixed weighted sum of current ones. By lifting the problem—tracking extra derived quantities like squares and products alongside raw readings—the bend can get absorbed into the longer list. If every item in that list advances by fixed weights of the others, the list closes and straight-line tools work globally. Highlight the Boundary Constraint (boundary_constraint) and the exact disproof test before moving to the next slide. Provenance pin: cc62eb7ebcab8ab1... (claims_allowed: false). -->
@@ -120,7 +119,7 @@ Before an AI program can calculate an answer, it must store text, shapes, molecu
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `representation_geometry_and_efficient_models` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `stanford-course-concepts-research` -> `analysis/lectures/cme295-01.md` (`715a9984f5decbb8...`)

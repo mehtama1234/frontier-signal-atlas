@@ -1,8 +1,8 @@
 # Frontier Signal Atlas — Conference Decks Index
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Coverage:** 1 Big-Picture Keynote Deck + 20 Topic-Specific Conference Decks (95 subtopics total).
-> **Pinned Source (`frontier-landscape.json`):** `4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`
+> **Coverage:** 1 Big-Picture Keynote Deck + 20 Topic-Specific Conference Decks (97 subtopics total).
+> **Pinned Source (`frontier-landscape.json`):** `22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`
 
 ## Big-Picture Keynote Deck
 
@@ -14,7 +14,7 @@
 | ---: | --- | ---: | ---: | --- | --- |
 | 1 | Test-Time Compute, Search & Self-Improvement | 5 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `sample_support` | [test_time_compute_and_self_improvement-deck.md](./test_time_compute_and_self_improvement-deck.md) |
 | 2 | Strategic Agents, Markets & Incentive Design | 3 | 7 | `feedback_or_delay`, `incentive_or_proxy_gap`, `information` | [strategic_agents_and_market_mechanisms-deck.md](./strategic_agents_and_market_mechanisms-deck.md) |
-| 3 | Physical AI, Control & World Models | 6 | 10 | `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` | [physical_ai_control_and_world_models-deck.md](./physical_ai_control_and_world_models-deck.md) |
+| 3 | Physical AI, Control & World Models | 8 | 12 | `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` | [physical_ai_control_and_world_models-deck.md](./physical_ai_control_and_world_models-deck.md) |
 | 4 | Representation, Geometry & Efficient Sequence/Field Models | 3 | 7 | `boundary_constraint`, `sample_support`, `waiting_or_movement` | [representation_geometry_and_efficient_models-deck.md](./representation_geometry_and_efficient_models-deck.md) |
 | 5 | Collective Dynamics, Emergence & Phase Transitions | 3 | 7 | `boundary_constraint`, `feedback_or_delay` | [collective_dynamics_and_phase_transitions-deck.md](./collective_dynamics_and_phase_transitions-deck.md) |
 | 6 | Scientific Discovery & Structure Recovery | 3 | 7 | `boundary_constraint`, `information` | [scientific_discovery_and_structure_recovery-deck.md](./scientific_discovery_and_structure_recovery-deck.md) |

@@ -12,9 +12,9 @@
   "claims_allowed": false,
   "three_lenses": {
     "academia_signal": "Topology, game theory, and differential equations use fixed-point obstructions like Brouwer's theorem to prove that steady states or Nash equilibria must exist on closed convex domains without relying on any specific distance metric or update formula.",
-    "industrial_lab_signal": "Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or latent sets guarantee a stationary point, while confronting the gap between existence proofs and iterative convergence.",
+    "industrial_lab_signal": "Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or compact internal sets guarantee a stationary point, while confronting the gap between existence proofs and iterative convergence.",
     "industry_signal": "Automated market makers, routing optimizers, and multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable, only to see cycles when domain holes or non-contractive updates appear.",
-    "gap_diagnosis": "Academia's topological obstruction guarantees existence on hole-free closed domains like a disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions."
+    "gap_diagnosis": "Academia's topological obstruction guarantees existence on hole-free closed domains such as a solid disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions."
   },
   "why_ladder": {
     "what_changed": "Shift from checking individual update trajectories to checking the global shape of the state domain and continuity of the self-map, using the impossibility of retracting a disk onto its boundary.",
@@ -35,7 +35,7 @@
         "still"
       ],
       "layer_1_plain_answer": "On a solid disk with no hole, you cannot smoothly stir every spot away from its start without a tear. Any smooth rule that keeps every spot inside the shape gets trapped by the rim and must leave at least one spot still.",
-      "answer_changing_condition": "If the shape has a hole in the middle, like a flat ring, you can spin the whole ring smoothly and leave no spot still. Also, knowing a still spot exists does not tell you where to find it."
+      "answer_changing_condition": "If the shape has a hole in the middle, such as a flat ring, you can spin the whole ring smoothly and leave no spot still. Also, knowing a still spot exists does not tell you where to find it."
     },
     "layer_2": {
       "familiar_situation": "Stirring coffee gently in a round cup without splashing or tearing the liquid: the continuous swirl inside the cup's wall cannot move every single speck away from its starting spot.",

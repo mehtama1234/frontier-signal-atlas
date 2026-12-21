@@ -3,9 +3,9 @@
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 95 subtopics, 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs.
 > **Pinned Sources (SHA-256 digital file fingerprints):**
-> - `platform/frontend/src/data/frontier-landscape.json`: `4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`
+> - `platform/frontend/src/data/frontier-landscape.json`: `22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`
 > - `platform/frontend/src/data/course-constellation.json`: `fa85d27c33da33fa12be9e10d08ad9302c8944c21828b8ab27ae3e9c97ca4188`
-> - `data/vision-map.json`: `9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967`
+> - `data/vision-map.json`: `80e1365974a1fe6092b136e8ae0c6efc7a3d1f898f68840b3a8fdffd547b66ae`
 
 ## Start Here: Zero-Background Primer
 
@@ -48,7 +48,7 @@ No claim counts as approved truth until a human finishes an independent Meaning 
 | Fast CPU Verification Labs (Zero-GPU) | 378 | `course-constellation.json` |
 | Deep Surveys | 188 | `course-constellation.json` |
 | Frontier AI Topics | 20 | `frontier-landscape.json` |
-| Frontier AI Subtopics | 95 | `frontier-landscape.json` |
+| Frontier AI Subtopics | 97 | `frontier-landscape.json` |
 | North-Star Platform Pillars | 5 (16 pinned papers) | `vision-map.json` |
 | Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts held back pending human Meaning Review) | Both datasets (`claims_allowed: false`) |
 
@@ -61,9 +61,9 @@ Every one of the 95 frontier subtopics and 582 course study briefs bottoms out i
 | `information` (Information Limit) | A system cannot recover a hidden fact that was never measured, or that was lost before the decision. | 18 | 145 |
 | `boundary_constraint` (Boundary Constraint) | Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. | 18 | 130 |
 | `waiting_or_movement` (Waiting or Movement Limit) | Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. | 18 | 96 |
-| `feedback_or_delay` (Feedback or Delay Limit) | Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. | 16 | 75 |
+| `feedback_or_delay` (Feedback or Delay Limit) | Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. | 17 | 75 |
 | `incentive_or_proxy_gap` (Incentive or Proxy Gap) | When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. | 16 | 63 |
-| `sample_support` (Sample Support Limit) | Too few real examples exist in rare or shifted cases to trust a statistical guess. | 9 | 73 |
+| `sample_support` (Sample Support Limit) | Too few real examples exist in rare or shifted cases to trust a statistical guess. | 10 | 73 |
 
 ## 4. Frontier Maturity Distribution (95 Subtopics)
 
@@ -73,7 +73,7 @@ Each subtopic is tagged with how close it is to everyday real-world use:
 | --- | ---: | --- |
 | `deploying` | 32 | Running in real company systems today, where actual cost, speed, and reliability limits show up. |
 | `inflecting` | 28 | Moving quickly from research lab tests into early real-world workflows. |
-| `emerging` | 18 | Active research area with open failure modes and narrow automated checks. |
+| `emerging` | 20 | Active research area with open failure modes and narrow automated checks. |
 | `bottlenecked` | 15 | Stopped by a hard physical, data, or automated-check ceiling. |
 | `maturing` | 2 | Well-understood rules with clear engineering trade-offs. |
 
@@ -104,7 +104,7 @@ These five system layers group the 20 frontier topics into clear engineering job
 | ---: | --- | ---: | --- | --- |
 | 1 | Test-Time Compute, Search & Self-Improvement | 5 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `sample_support` | [test_time_compute_and_self_improvement.md](./test_time_compute_and_self_improvement.md) |
 | 2 | Strategic Agents, Markets & Incentive Design | 3 | `feedback_or_delay`, `incentive_or_proxy_gap`, `information` | [strategic_agents_and_market_mechanisms.md](./strategic_agents_and_market_mechanisms.md) |
-| 3 | Physical AI, Control & World Models | 6 | `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` | [physical_ai_control_and_world_models.md](./physical_ai_control_and_world_models.md) |
+| 3 | Physical AI, Control & World Models | 8 | `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` | [physical_ai_control_and_world_models.md](./physical_ai_control_and_world_models.md) |
 | 4 | Representation, Geometry & Efficient Sequence/Field Models | 3 | `boundary_constraint`, `sample_support`, `waiting_or_movement` | [representation_geometry_and_efficient_models.md](./representation_geometry_and_efficient_models.md) |
 | 5 | Collective Dynamics, Emergence & Phase Transitions | 3 | `boundary_constraint`, `feedback_or_delay` | [collective_dynamics_and_phase_transitions.md](./collective_dynamics_and_phase_transitions.md) |
 | 6 | Scientific Discovery & Structure Recovery | 3 | `boundary_constraint`, `information` | [scientific_discovery_and_structure_recovery.md](./scientific_discovery_and_structure_recovery.md) |

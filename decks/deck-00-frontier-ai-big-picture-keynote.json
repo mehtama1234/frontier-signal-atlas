@@ -188,7 +188,7 @@
       "layout": "five_whys",
       "kicker": "First-Principles Method",
       "title": "The Deep 5-Whys Discipline (Zero Vague Words)",
-      "subtitle": "Never stop at 'works better'—climb five direct cause-and-effect steps down to the hard limit.",
+      "subtitle": "Never stop at vague praise — climb five direct cause-and-effect steps down to the hard limit.",
       "bullets": [
         "Why 1: Why do high-scoring test models still fail in real work?",
         "Why 2: Why does making a model bigger not erase memory waits or score shortcuts?",
@@ -325,7 +325,7 @@
     },
     {
       "path": "data/vision-map.json",
-      "sha256": "f46f856ab36e3dd01dc765092194917ac9ea23095c1a90aacc3e02f86aaa476f",
+      "sha256": "80e1365974a1fe6092b136e8ae0c6efc7a3d1f898f68840b3a8fdffd547b66ae",
       "inspection_scope": "complete_source_read"
     },
     {
@@ -335,7 +335,7 @@
     },
     {
       "path": "data/exports/lab-verification-results.json",
-      "sha256": "052e9a1a42451081fb646824a5363a831e1b851285de84ba2fe51f5c3218ae92",
+      "sha256": "16660b867960caec8b173c2398a849c76cf95ca919e716b06a26f9f7e82c2017",
       "inspection_scope": "complete_source_read"
     }
   ]

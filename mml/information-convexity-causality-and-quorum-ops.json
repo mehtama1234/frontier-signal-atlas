@@ -50,12 +50,12 @@
   ],
   "relationships": [
     "Smaller sample slices carry higher random noise, increasing false rollback alarms under hard thresholds.",
-    "Unique receipts paired with quorum votes guarantee at-most-once side effects across network drops."
+    "Unique receipts paired with majority-vote server logs guarantee at-most-once side effects across network drops."
   ],
   "mechanism": [
-    "Draw the causal DAG to exclude collider traps before computing release metrics.",
-    "Apply hierarchical partial pooling across small evaluation slices to cut false rollbacks while catching real regressions.",
-    "Commit external agent state transitions through an idempotent quorum ledger so dropped packets never duplicate mutations."
+    "Map the cause-and-effect arrows first to exclude shared-outcome traps before computing release metrics.",
+    "Apply group-level pooling across small evaluation slices to cut false rollbacks while catching real drops.",
+    "Commit external agent state changes through a one-time majority-vote log so dropped messages never duplicate actions."
   ],
   "boundary": "Excessive pooling across truly unrelated populations can mask a sharp localized outage if group variance is forced too small.",
   "precise_terms": [
@@ -84,7 +84,7 @@
     "question": "What two operational failures will occur, and what two mechanisms fix them?"
   },
   "rubric": {
-    "strong": "Predicts frequent false rollbacks from small-sample noise and duplicate customer webhooks from unkeyed retries; prescribes hierarchical partial pooling and idempotent quorum receipts.",
+    "strong": "Predicts frequent false rollbacks from small-sample noise and duplicate customer alerts from unkeyed retries; prescribes group-level pooling and one-time majority-vote receipts.",
     "partial": "Spots either the small-slice noise or the duplicate webhooks, but misses the second failure mode.",
     "misconception": "Assumes stricter per-slice cutoffs and aggressive automatic retries always increase reliability."
   },

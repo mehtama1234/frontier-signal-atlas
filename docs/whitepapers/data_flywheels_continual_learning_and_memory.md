@@ -1,7 +1,7 @@
 # Data Flywheels, Synthetic Data, Continual Learning & Memory
 
 > **Topic ID:** `data_flywheels_continual_learning_and_memory` | **Subtopics:** 3 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
 
 ## 1. Plain-Language Big Picture
 
@@ -38,7 +38,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why This Is a Real Problem:** Why does training an AI on its own raw answers make it worse over time. Meanwhile, training on checked synthetic answers can make it smarter? When a model trains on its own raw outputs, it slowly drops rare cases as rare patterns fade across repeated self-training rounds. Adding a strict outside check that lets you keep only proven right answers—mixed with fresh real data—turns synthetic practice into real skill.
+1. **Why This Is a Real Problem:** Why does training an AI on its own raw answers make it worse over time. Meanwhile, training on checked synthetic answers can make it smarter? When a model trains on its own raw outputs, it slowly loses rare edge cases with each generation. Adding a strict outside check that keeps only proven right answers—mixed with fresh real data—turns synthetic practice into real skill.
 2. **Why It Is Hard:** In open-ended writing or taste tasks with no strict outside check, synthetic loops still drift toward bland, repetitive answers unless anchored by real human examples.
 3. **What Actually Changes & Step-by-Step Mechanism:** Training pipelines shifted from scraping raw web text or naively reusing model outputs to verifier-filtered synthetic flywheels. Details: keeping only synthetic traces that pass compilers, unit tests, math checkers, or real-data anchors. Unfiltered self-generated outputs drop rare edge cases and amplify errors every generation, whereas an external verifier discards wrong traces and preserves valid hard solutions that enrich the training set.
 4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. It navigates the sample_support and information limits: a closed loop with no external signal obeys data-processing decay (collapse), while an external verifier injects true correctness information.
@@ -91,7 +91,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1.
 - **Academia:** Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections. Driving sycophancy and reward-model drift when preference data is used without ground-truth checks.
 - **Industrial Lab:** Labs supplement crowd-sourced preference pairs with verifiable-reward RL (RLVR), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.
 - **Industry:** Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.
-- **Gap Diagnosis:** Raw user thumbs-up/down clicks optimize for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.
+- **Gap Diagnosis:** Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.
 
 ## 3. Course Anchors & SHA-256 Source Pins
 

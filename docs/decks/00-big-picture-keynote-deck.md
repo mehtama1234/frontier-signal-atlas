@@ -10,7 +10,7 @@ review_status: draft_awaiting_meaning_review
 ## A Direct, First-Principles Map of Frontier AI
 
 - **44** University Course & Research Repositories | **582** Plain-Language Study Briefs (**582/582** zero cliches)
-- **378** Fast CPU Verification Labs | **20** Frontier Topics | **95** Subtopics
+- **378** Fast CPU Verification Labs | **20** Frontier Topics | **97** Subtopics
 - **Provenance Gate:** `claims_allowed: false` (all drafts locked to digital file fingerprints, held back until human Meaning Review)
 
 <!-- Speaker Notes: Welcome everyone. This deck explains frontier AI from scratch in direct everyday words with zero hype, zero metaphors, and zero assumed background. Every count comes from SHA-256-pinned data files in Frontier Signal Atlas, and every draft stays at claims_allowed: false until a human checks its meaning. -->
@@ -38,7 +38,7 @@ No computer science or AI background is needed. Five plain facts cover the whole
 | Course Constellation | 44 repos (37 active) | University math proofs, physics, control, systems, and game theory |
 | Plain-Language Study Briefs | 582 briefs | 5 direct cause-and-effect steps in plain words (0 cliches) |
 | Fast CPU Verification Labs | 378 labs | Quick local scripts that test each mechanism directly |
-| Frontier Landscape | 20 topics / 95 subtopics | 3-Lens reality check + clear disproof tests |
+| Frontier Landscape | 20 topics / 97 subtopics | 3-Lens reality check + clear disproof tests |
 | North-Star Platform Pillars | 5 OS layers (16 papers) | System design from pinned evidence to safe physical control |
 
 **Core Rule:** State the exact change, the real cause-and-effect step, the hard limit it hits, and the test that proves it wrong.
@@ -56,9 +56,9 @@ Every frontier problem bottoms out in one of six hard limits:
 | `information` | Information Limit | 18 | 145 |
 | `boundary_constraint` | Boundary Constraint | 18 | 130 |
 | `waiting_or_movement` | Waiting or Movement Limit | 18 | 96 |
-| `feedback_or_delay` | Feedback or Delay Limit | 16 | 75 |
+| `feedback_or_delay` | Feedback or Delay Limit | 17 | 75 |
 | `incentive_or_proxy_gap` | Incentive or Proxy Gap | 16 | 63 |
-| `sample_support` | Sample Support Limit | 9 | 73 |
+| `sample_support` | Sample Support Limit | 10 | 73 |
 
 - **Top Frontier Walls:** `information` (18), `boundary_constraint` (18), `waiting_or_movement` (18).
 - **Top Course Walls:** `information` (145), `boundary_constraint` (130), `waiting_or_movement` (96).
@@ -76,7 +76,7 @@ Every subtopic separates three evidence streams so marketing never mixes with en
 3. **Industry:** Where does it break on speed, cost, error pile-up, or missing pass-fail checks?
 4. **Gap Diagnosis:** Exact mismatch between clean lab demos and hard physical limits.
 
-**Maturity Snapshot (95 Subtopics):** `deploying` (32) | `inflecting` (28) | `emerging` (18) | `bottlenecked` (15) | `maturing` (2).
+**Maturity Snapshot (95 Subtopics):** `deploying` (32) | `inflecting` (28) | `emerging` (20) | `bottlenecked` (15) | `maturing` (2).
 
 <!-- Speaker Notes: Separating these three views keeps hype out of decisions. University research supplies hard limits, industrial labs show what works under clean tests, and real companies expose where missing checks and wire waits break live deployments. -->
 
@@ -127,9 +127,9 @@ Every subtopic separates three evidence streams so marketing never mixes with en
 - **No Invented Benchmarks or Live Measurements:** Every count is read directly from the pinned JSON files listed below.
 - **No Universal Recipe:** Every subtopic names an exact condition where the answer flips and a disproof test where the method fails.
 - **Pinned Source Fingerprints (SHA-256):**
-  - `frontier-landscape.json`: `4ae0347063525d98037e067f...`
+  - `frontier-landscape.json`: `22bdcbe6939f3132248f463f...`
   - `course-constellation.json`: `fa85d27c33da33fa12be9e10...`
-  - `vision-map.json`: `9622a0e0e092addc0e59cbf8...`
+  - `vision-map.json`: `80e1365974a1fe6092b136e8...`
 
 <!-- Speaker Notes: Close the technical summary by stating clearly what the evidence does not prove. This stops teams from treating structured research drafts as signed production guarantees. -->
 

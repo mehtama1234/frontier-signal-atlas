@@ -78,7 +78,7 @@
       "bullets": [
         "What changed: Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons",
         "Direct cause: Straight flow paths cut inference delay from dozens of steps to a handful",
-        "Physical rule: Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash"
+        "Physical rule: A robot arm guided by a short lookahead and a gentle spring adjusts smoothly on contact"
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -97,7 +97,7 @@
         "Receding-Horizon Control with Learned World Models: Exact reachability grids stall past roughly five or six state dimensions",
         "Generative Diffusion for Multimodal Robot & Media Control: Iterative denoising preserves multi-modal structure that single-pass regression destroys",
         "Compounding Error & Distribution Shift in Imitation Learning: Recording flawless demonstrations only thickens coverage where the policy already succeeds",
-        "Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Latent prediction eliminates the pixel-reconstruction proxy mismatch"
+        "Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Compact-State prediction eliminates the pixel-reconstruction proxy mismatch"
       ],
       "visual": {
         "kind": "three_lens",
@@ -203,7 +203,7 @@
   "sources": [
     {
       "path": "mml/world-models-and-embodied-physical-control.json",
-      "sha256": "e995288c6cf03669f0bd473b89d95ebb9ff6914ceda3512de801118505c4be38",
+      "sha256": "1144701f0c35a88908333746a97be5155821d196a9d781b94fcee86d7c4930df",
       "inspection_scope": "complete_source_read"
     },
     {

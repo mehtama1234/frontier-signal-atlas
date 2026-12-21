@@ -13,7 +13,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Fundamental Limits:** `information` (1), `boundary_constraint` (1), `sample_support` (2)
 - **Maturity Distribution:** `deploying` (3), `emerging` (1)
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
+- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
 
 <!-- Speaker Notes: Welcome to the topic deck for Information Theory, Convex Duality & Causal-Bayesian Rigor. We cover 4 pinned subtopics anchored to 3 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
@@ -104,12 +104,12 @@ Before building a complex AI system, math and statistics set hard floors on what
 
 - **Why It Is a Problem:** Why can adding more control columns to a study invent fake patterns, and why do tiny groups always top raw rankings?
 - **Why It Is Hard:** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias. And when a group has huge data, blending barely moves it.
-- **What Actually Changes:** Causal-Bayesian modeling declares the arrow structure (DAG) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution.
+- **What Actually Changes:** Causal-Bayesian modeling declares the arrow structure (cause-and-effect map) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution.
 - **Why the Mechanism Works:** Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.
 - **Fundamental Limit (`sample_support` — Sample Support Limit):** Observational tables look identical for forks and colliders, and isolated small-group averages are dominated by random luck.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on. Also, that hierarchical partial pooling cuts small-group MSE dramatically.
-  - *Industrial Lab:* Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.
+  - *Industrial Lab:* Experimentation, evaluation, and clinical-AI labs adopt explicit cause-and-effect maps before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.
   - *Industry:* Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.
   - *Gap Diagnosis:* Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions.
 - **Disproof Test:** Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling.
@@ -129,10 +129,10 @@ Before building a complex AI system, math and statistics set hard floors on what
 - **Fundamental Limit (`sample_support` — Sample Support Limit):** With finite data, peak-fit scoring overfits. And with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.
-  - *Industrial Lab:* Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.
+  - *Industrial Lab:* Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with compact internal measurement-error submodels so noisy instruments neither overfit nor understate physical laws.
   - *Industry:* Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows. This happens because input noise bias does not average out with N.
   - *Gap Diagnosis:* Teams assume 'more rows fix noisy sensors' and 'cross-validation alone picks complexity,' missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.
-- **Disproof Test:** If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.
+- **Disproof Test:** If predictor measurement noise is tiny compared to true population variation, naive regression and compact internal error modeling give virtually identical slopes.
 - **SHA-256 Source Pin:** `3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce` (`david-mackay-information-theory-concepts-research` -> `analysis/why-ladder/bayesian-occams-razor.json`)
 
 <!-- Speaker Notes: Direct system explanation for Marginal-Evidence Occam's Razor & Sensor Attenuation Correction: Random blur on an input ruler makes high readings look too high and low readings too low, tilting the fitted trend flat toward zero no matter how many rows you collect. Meanwhile, overly flexible models spread their total credit too thin to beat a simple explanation that predicts the data cleanly. Highlight the Sample Support Limit (sample_support) and the exact disproof test before moving to the next slide. Provenance pin: 3d23388eea9064c8... (claims_allowed: false). -->
@@ -142,7 +142,7 @@ Before building a complex AI system, math and statistics set hard floors on what
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `information_limits_convexity_and_causal_rigor` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `david-mackay-information-theory-concepts-research` -> `analysis/why-ladder/shannon-source-coding-limit.json` (`8e304f73bfaea600...`)

@@ -34,12 +34,12 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Causal Graph Prism -&gt; Convex Solver -&gt; Quorum Consensus Ring" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-32727" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-68013" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#2b4d6e" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#2b4d6e" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-32727)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-68013)" />
   <rect x="16" y="12" width="176" height="21" rx="10.5" fill="#efe7dc" stroke="#2b4d6e" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="104.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · INFORMATION WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -89,12 +89,12 @@
 </svg></div>
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Information Bottleneck — Signal Loss Across a Narrow Wire" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-49471" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-15713" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#2b4d6e" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#2b4d6e" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-49471)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-15713)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#2b4d6e" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 1</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -190,7 +190,7 @@
 
 <h2>5. Deterministic Zero-GPU Verification Evidence</h2>
 <div class="panel">
-  <p><strong>Lab:</strong> <code>lab08_partial_pooling_quorum</code> · <strong>Takeaway:</strong> Hierarchical partial pooling suppresses small-slice false rollbacks while idempotent quorum receipts eliminate duplicate side effects under packet drops.</p>
+  <p><strong>Lab:</strong> <code>lab08_partial_pooling_quorum</code> · <strong>Takeaway:</strong> Hierarchical partial pooling suppresses small-slice false rollbacks while one-time majority-vote receipts eliminate duplicate side effects under packet drops.</p>
   <div class="table-wrap"><table><thead><tr><th>Measured Metric</th><th>Verified Value</th></tr></thead><tbody><tr><td><code>raw_slice_false_rollbacks_of_20</code></td><td><strong>3</strong></td></tr><tr><td><code>pooled_false_rollbacks_of_20</code></td><td><strong>0</strong></td></tr><tr><td><code>naive_retry_duplicate_writes</code></td><td><strong>17</strong></td></tr><tr><td><code>idempotent_quorum_duplicate_writes</code></td><td><strong>0</strong></td></tr></tbody></table></div>
 </div>
 <h2>6. 3-Lens SOTA Matrix (8 Evidence-Pinned Trends)</h2>
@@ -211,21 +211,21 @@
 </tr><tr>
   <td><strong><a href="../trends/causal-dags-collider-traps-and-partial-pooling.html">Causal DAGs, Collider Bias Traps &amp; Hierarchical Partial Pooling</a></strong><br/><span class="chip limit">sample_support</span> <span class="chip maturity">deploying</span></td>
   <td>Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically.</td>
-  <td>Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.</td>
+  <td>Experimentation, evaluation, and clinical-AI labs adopt explicit cause-and-effect maps before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.</td>
   <td>Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.</td>
   <td>Standard ML pipelines treat feature selection purely as &#x27;add every column that boosts correlation,&#x27; directly violating causal graph rules and causing severe bias on interventional decisions.</td>
 </tr><tr>
   <td><strong><a href="../trends/bayesian-occams-razor-and-measurement-error.html">Marginal-Evidence Occam&#x27;s Razor &amp; Sensor Attenuation Correction</a></strong><br/><span class="chip limit">sample_support</span> <span class="chip maturity">emerging</span></td>
   <td>David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.</td>
-  <td>Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.</td>
+  <td>Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with compact internal measurement-error submodels so noisy instruments neither overfit nor understate physical laws.</td>
   <td>Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.</td>
   <td>Teams assume &#x27;more rows fix noisy sensors&#x27; and &#x27;cross-validation alone picks complexity,&#x27; missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.</td>
 </tr><tr>
   <td><strong><a href="../trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Kernels, Cache Tiling &amp; Operator Fusion at the Roofline</a></strong><br/><span class="chip limit">waiting_or_movement</span> <span class="chip maturity">deploying</span></td>
-  <td>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.</td>
-  <td>AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate HBM round-trips.</td>
+  <td>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.</td>
+  <td>AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate fast chip memory round-trips.</td>
   <td>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.</td>
-  <td>Practitioners still optimize FLOP counts on paper while ignoring HBM bytes moved; a &#x27;fewer-FLOP&#x27; layer that reads HBM twice often runs slower than a fused higher-FLOP kernel that stays in SRAM.</td>
+  <td>Practitioners still tune math operation counts on paper while ignoring fast chip memory bytes moved; a &#x27;fewer-math operation&#x27; layer that reads fast chip memory twice often runs slower than a fused higher-math operation kernel that stays in SRAM.</td>
 </tr><tr>
   <td><strong><a href="../trends/sharded-training-and-surface-to-volume-locality.html">Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</a></strong><br/><span class="chip limit">waiting_or_movement</span> <span class="chip maturity">deploying</span></td>
   <td>Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</td>
@@ -233,7 +233,7 @@
   <td>Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl&#x27;s cap.</td>
   <td>Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl&#x27;s 10% serial wall (9.9x ceiling on 1,000 cores) immediately.</td>
 </tr><tr>
-  <td><strong><a href="../trends/quorum-consensus-idempotency-and-agent-state.html">Quorum Consensus, Idempotency Keys &amp; Linearizable Agent State</a></strong><br/><span class="chip limit">information</span> <span class="chip maturity">inflecting</span></td>
+  <td><strong><a href="../trends/quorum-consensus-idempotency-and-agent-state.html">Majority-Vote Consensus, Idempotency Keys &amp; Linearizable Agent State</a></strong><br/><span class="chip limit">information</span> <span class="chip maturity">inflecting</span></td>
   <td>MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.</td>
   <td>Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.</td>
   <td>Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern LLM loops.</td>
@@ -250,7 +250,7 @@
 <h2>Evidence &amp; SHA-256 Provenance Ledger</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Pinned Source</th><th>SHA-256</th><th>Inspection Scope</th></tr></thead>
-  <tbody><tr><td><code>mml/information-convexity-causality-and-quorum-ops.json</code></td><td><code>ae9b6cbf4c6c26e0...</code></td><td><code>complete_source_read</code></td></tr><tr><td><code>research/deep-surveys/information-convexity-causality-and-quorum-ops.md</code></td><td><code>4c58efb3967c8d16...</code></td><td><code>complete_source_read</code></td></tr></tbody>
+  <tbody><tr><td><code>mml/information-convexity-causality-and-quorum-ops.json</code></td><td><code>dd7c48f7449fcc4e...</code></td><td><code>complete_source_read</code></td></tr><tr><td><code>research/deep-surveys/information-convexity-causality-and-quorum-ops.md</code></td><td><code>4c58efb3967c8d16...</code></td><td><code>complete_source_read</code></td></tr></tbody>
 </table></div></main>
   <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>
 </body>

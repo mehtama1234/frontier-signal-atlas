@@ -13,7 +13,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Fundamental Limits:** `boundary_constraint` (1), `feedback_or_delay` (2), `sample_support` (1)
 - **Maturity Distribution:** `bottlenecked` (1), `deploying` (1), `emerging` (1), `inflecting` (1)
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
+- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
 
 <!-- Speaker Notes: Welcome to the topic deck for AI for Science, Bio/Drug Discovery & Materials Automation. We cover 4 pinned subtopics anchored to 1 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
@@ -106,7 +106,7 @@ Designing a new medicine, protein, or battery material requires finding a molecu
 - **Why the Mechanism Works:** Replacing fine-grid iterative PDE stepping with a learned multi-scale forward pass cuts inference compute by 1,000×+, unlocking large probabilistic ensembles that were previously unaffordable.
 - **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** It relieves the waiting_or_movement compute wall of numerical simulation. Meanwhile, hitting a boundary_constraint whenever the system drifts outside historical training regimes or violates physical conservation.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical PDE solvers, focusing on spectral bias, long-rollout drift, and conservation-law violations.
+  - *Academia:* Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical PDE solvers, focusing on spectral bias, long-step-by-step trial drift, and conservation-law violations.
   - *Industrial Lab:* DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction (NWP) models.
   - *Industry:* Meteorological agencies, energy grid operators, and aerospace/CFD engineers deploy neural surrogates for rapid ensemble screening while retaining classical physics solvers for extreme out-of-distribution events and regulatory certification.
   - *Gap Diagnosis:* Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter.
@@ -140,7 +140,7 @@ Designing a new medicine, protein, or battery material requires finding a molecu
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `ai_for_science_bio_and_materials` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `frontier-signal-atlas` -> `data/frontier-sources-2026.md` (`f16ae7a8c4d860ee...`)

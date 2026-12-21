@@ -191,7 +191,7 @@
           "layout": "five_whys",
           "kicker": "First-Principles Method",
           "title": "The Deep 5-Whys Discipline (Zero Vague Words)",
-          "subtitle": "Never stop at 'works better'—climb five direct cause-and-effect steps down to the hard limit.",
+          "subtitle": "Never stop at vague praise — climb five direct cause-and-effect steps down to the hard limit.",
           "bullets": [
             "Why 1: Why do high-scoring test models still fail in real work?",
             "Why 2: Why does making a model bigger not erase memory waits or score shortcuts?",
@@ -328,7 +328,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "f46f856ab36e3dd01dc765092194917ac9ea23095c1a90aacc3e02f86aaa476f",
+          "sha256": "80e1365974a1fe6092b136e8ae0c6efc7a3d1f898f68840b3a8fdffd547b66ae",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -338,7 +338,7 @@
         },
         {
           "path": "data/exports/lab-verification-results.json",
-          "sha256": "052e9a1a42451081fb646824a5363a831e1b851285de84ba2fe51f5c3218ae92",
+          "sha256": "16660b867960caec8b173c2398a849c76cf95ca919e716b06a26f9f7e82c2017",
           "inspection_scope": "complete_source_read"
         }
       ]
@@ -654,9 +654,9 @@
           "subtitle": "Key gaps across 16 pinned trends in this pillar.",
           "bullets": [
             "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning",
-            "Paged KV-Cache, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless",
+            "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU fast chip",
             "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen: Many edge teams still prune static weight count while ignoring peak live activation buffers and",
-            "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth"
+            "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and chip memory speed"
           ],
           "visual": {
             "kind": "three_lens",
@@ -693,7 +693,7 @@
           "bullets": [
             "Studio routes: /fabric, /labs, /operations",
             "UI modules: @mehtama1234/signal-desk-ui/charts, @mehtama1234/signal-desk-ui/boards",
-            "Failure avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM"
+            "Failure avoided: Buying faster math chips while single-user text generation stays stuck waiting on off-chip memory speed"
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -762,7 +762,7 @@
       "sources": [
         {
           "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
-          "sha256": "5fa7d88f52594849953f58f45fa6899004ff2733862a26f799b3cc6b49f74e24",
+          "sha256": "d9ec3a54d04e5f0b45d64bfcc6f806bf62a6c7129020a1de20a5096c9e599f39",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -1067,7 +1067,7 @@
           "bullets": [
             "What changed: Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons",
             "Direct cause: Straight flow paths cut inference delay from dozens of steps to a handful",
-            "Physical rule: Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash"
+            "Physical rule: A robot arm guided by a short lookahead and a gentle spring adjusts smoothly on contact"
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1086,7 +1086,7 @@
             "Receding-Horizon Control with Learned World Models: Exact reachability grids stall past roughly five or six state dimensions",
             "Generative Diffusion for Multimodal Robot & Media Control: Iterative denoising preserves multi-modal structure that single-pass regression destroys",
             "Compounding Error & Distribution Shift in Imitation Learning: Recording flawless demonstrations only thickens coverage where the policy already succeeds",
-            "Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Latent prediction eliminates the pixel-reconstruction proxy mismatch"
+            "Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Compact-State prediction eliminates the pixel-reconstruction proxy mismatch"
           ],
           "visual": {
             "kind": "three_lens",
@@ -1192,7 +1192,7 @@
       "sources": [
         {
           "path": "mml/world-models-and-embodied-physical-control.json",
-          "sha256": "e995288c6cf03669f0bd473b89d95ebb9ff6914ceda3512de801118505c4be38",
+          "sha256": "1144701f0c35a88908333746a97be5155821d196a9d781b94fcee86d7c4930df",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -1299,7 +1299,7 @@
           "subtitle": "Key gaps across 10 pinned trends in this pillar.",
           "bullets": [
             "Long-Context Attention & Hardware Memory-Movement Walls: Direct all-to-all links solved sequential fading and enabled parallel training",
-            "Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains",
+            "Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains",
             "Operator Lifting & State-Space Linearization of Nonlinear Systems: The exact linear operator lives in an infinite-dimensional function space",
             "Sparse Symbolic & Equation Discovery from Noisy Measurements: Clean simulated runs like the Lorenz system recover exact equations"
           ],

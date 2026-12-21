@@ -22,8 +22,8 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks token-level logprob parity (requiring Token-In Token-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix tokens over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn rollouts up to 9.43x.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so rollout workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks token-level logprob parity (requiring Token-In Token-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix tokens over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so step-by-step trial workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Outside frontier labs, almost no production engineering teams run multi-turn agentic RL yet; sandbox flakes, straggler GPU idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and harness patches.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn fine-tuning job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.</p>
@@ -43,7 +43,7 @@
   <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> Agentic RL stacks replaced synchronous string-logged training loops with Token-In Token-Out (TITO) trajectory transport, single-sequence prefix stitching, prefix-tree batching, and asynchronous producer-consumer GRPO with bounded staleness.</li>
-    <li><strong>Why it helps:</strong> Transporting exact token IDs prevents retokenization logprob drift, stitching avoids recomputing shared prefixes per turn, and overlapping rollouts with weight updates eliminates GPU barrier idle time caused by slow straggler episodes.</li>
+    <li><strong>Why it helps:</strong> Transporting exact token IDs prevents retokenization logprob drift, stitching avoids recomputing shared prefixes per turn, and overlapping step-by-step trials with weight updates eliminates GPU barrier idle time caused by slow straggler episodes.</li>
     <li><strong>Why that matters (waiting_or_movement):</strong> It directly relieves the waiting_or_movement limit of distributed RL GPUs: our CMU 11-768 lab shows sync barriers drop utilization to 29.0% under stragglers vs. 92.4% with async overlap, while preserving sequence extension cuts 12-turn token processing by 5.63x.</li>
     <li><strong>Simple picture:</strong> A busy kitchen sends finished dishes out as they cook instead of holding seven salads under a lamp for one slow steak, while handing the chef exact recipe cards instead of re-translating orders by ear.</li>
     <li><strong>Disproof / plateau test:</strong> If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical token IDs, synchronous string-based RL would match async TITO throughput and stability.</li>
@@ -55,7 +55,7 @@
   <h2>Layer 1 — Everyday Words First</h2>
   <div class="chips"><span class="chip">wait</span><span class="chip">idle</span><span class="chip">pieces</span><span class="chip">stale</span><span class="chip">steady</span></div>
   <p><strong>Plain answer:</strong> Some agent runs finish fast while one slow run drags on, leaving every other machine idle if they all wait together. Overlapping work removes the wait, as long as older runs are adjusted before they turn stale. Passing exact token pieces instead of plain text keeps every update steady.</p>
-  <p><strong>What flips the answer:</strong> If rollouts grow too stale before training uses them—or if you skip the staleness adjustment—the updates push the model off course and collapse learning.</p>
+  <p><strong>What flips the answer:</strong> If step-by-step trials grow too stale before training uses them—or if you skip the staleness adjustment—the updates push the model off course and collapse learning.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> An assembly line with a small buffer between stations so one slow weld does not freeze the whole floor, paired with an expiration stamp that discards outdated parts.</p>
   <p><strong>What the analogy does not preserve:</strong> Physical parts do not change their own probabilities when a machine adjusts, whereas in RL a stale rollout was sampled from an older policy and biases gradients unless importance-weighted or dropped.</p>

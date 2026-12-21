@@ -60,9 +60,9 @@
 **Key gaps across 16 pinned trends in this pillar.**
 
 - Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning
-- Paged KV-Cache, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU HBM unless
+- Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU fast chip
 - Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen: Many edge teams still prune static weight count while ignoring peak live activation buffers and
-- Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and HBM bandwidth
+- Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and chip memory speed
 
 > **Speaker Notes:** Contrast what math proves with what labs ship and where real companies currently hit walls.
 
@@ -87,7 +87,7 @@
 
 - Studio routes: /fabric, /labs, /operations
 - UI modules: @mehtama1234/signal-desk-ui/charts, @mehtama1234/signal-desk-ui/boards
-- Failure avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM
+- Failure avoided: Buying faster math chips while single-user text generation stays stuck waiting on off-chip memory speed
 
 > **Speaker Notes:** Full North Star thesis: Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions.
 

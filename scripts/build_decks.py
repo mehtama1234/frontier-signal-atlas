@@ -237,7 +237,7 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "layout": "five_whys",
             "kicker": "First-Principles Method",
             "title": "The Deep 5-Whys Discipline (Zero Vague Words)",
-            "subtitle": "Never stop at 'works better'—climb five direct cause-and-effect steps down to the hard limit.",
+            "subtitle": "Never stop at vague praise — climb five direct cause-and-effect steps down to the hard limit.",
             "bullets": [
                 "Why 1: Why do high-scoring test models still fail in real work?",
                 "Why 2: Why does making a model bigger not erase memory waits or score shortcuts?",

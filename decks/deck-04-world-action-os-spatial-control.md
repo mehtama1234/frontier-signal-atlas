@@ -49,7 +49,7 @@
 
 - What changed: Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons
 - Direct cause: Straight flow paths cut inference delay from dozens of steps to a handful
-- Physical rule: Steering a car in thick fog by locking the wheel for ten blocks ahead guarantees a crash
+- Physical rule: A robot arm guided by a short lookahead and a gentle spring adjusts smoothly on contact
 
 > **Speaker Notes:** Walk left-to-right across the 2.5D plate. Full mechanism: Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move.
 
@@ -62,7 +62,7 @@
 - Receding-Horizon Control with Learned World Models: Exact reachability grids stall past roughly five or six state dimensions
 - Generative Diffusion for Multimodal Robot & Media Control: Iterative denoising preserves multi-modal structure that single-pass regression destroys
 - Compounding Error & Distribution Shift in Imitation Learning: Recording flawless demonstrations only thickens coverage where the policy already succeeds
-- Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Latent prediction eliminates the pixel-reconstruction proxy mismatch
+- Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Compact-State prediction eliminates the pixel-reconstruction proxy mismatch
 
 > **Speaker Notes:** Contrast what math proves with what labs ship and where real companies currently hit walls.
 

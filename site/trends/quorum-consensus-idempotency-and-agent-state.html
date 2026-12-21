@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quorum Consensus, Idempotency Keys &amp; Linearizable Agent State · Frontier Signal Desk v2</title>
+  <title>Majority-Vote Consensus, Idempotency Keys &amp; Linearizable Agent State · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -14,7 +14,7 @@
     <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Search</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Information · inflecting</p>
-<h1>Quorum Consensus, Idempotency Keys &amp; Linearizable Agent State</h1>
+<h1>Majority-Vote Consensus, Idempotency Keys &amp; Linearizable Agent State</h1>
 <p class="lede">Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-65840-distributed-systems-concepts-research/analysis/why-ladder/raft-majority-quorum-split-brain.json</code> (<code>sha256: 311e8eda33b8…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
@@ -42,7 +42,7 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Information)</h2>
   <ol>
-    <li><strong>What changed:</strong> Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-quorum replicated logs (Raft).</li>
+    <li><strong>What changed:</strong> Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-majority-vote replicated logs (Raft).</li>
     <li><strong>Why it helps:</strong> Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.</li>
     <li><strong>Why that matters (information):</strong> Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.</li>
     <li><strong>Simple picture:</strong> Writing a unique check number on every bank check so mailing a photocopy twice never pays twice, and needing 3 of 5 board votes so two split rooms cannot pass rival rules.</li>

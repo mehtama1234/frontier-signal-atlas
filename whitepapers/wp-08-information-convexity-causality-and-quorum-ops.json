@@ -125,9 +125,9 @@
       "theme_id": "information_limits_convexity_and_causal_rigor",
       "maturity": "deploying",
       "fundamental_limit": "sample_support",
-      "what_changed": "Causal-Bayesian modeling declares the arrow structure (DAG) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution.",
+      "what_changed": "Causal-Bayesian modeling declares the arrow structure (cause-and-effect map) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution.",
       "academia_signal": "Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically.",
-      "industrial_lab_signal": "Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.",
+      "industrial_lab_signal": "Experimentation, evaluation, and clinical-AI labs adopt explicit cause-and-effect maps before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.",
       "industry_signal": "Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.",
       "gap_diagnosis": "Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions.",
       "disproof_test": "Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling.",
@@ -141,10 +141,10 @@
       "fundamental_limit": "sample_support",
       "what_changed": "Probabilistic model evaluation integrates likelihood over all plausible parameter settings (marginal evidence) and models noisy inputs as measurements of hidden true variables.",
       "academia_signal": "David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.",
-      "industrial_lab_signal": "Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.",
+      "industrial_lab_signal": "Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with compact internal measurement-error submodels so noisy instruments neither overfit nor understate physical laws.",
       "industry_signal": "Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.",
       "gap_diagnosis": "Teams assume 'more rows fix noisy sensors' and 'cross-validation alone picks complexity,' missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.",
-      "disproof_test": "If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.",
+      "disproof_test": "If predictor measurement noise is tiny compared to true population variation, naive regression and compact internal error modeling give virtually identical slopes.",
       "source_sha256": "3d23388eea9064c8"
     },
     {
@@ -153,11 +153,11 @@
       "theme_id": "distributed_consensus_parallel_silicon_and_production_ai",
       "maturity": "deploying",
       "fundamental_limit": "waiting_or_movement",
-      "what_changed": "Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to HBM.",
-      "academia_signal": "Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.",
-      "industrial_lab_signal": "AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate HBM round-trips.",
+      "what_changed": "Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to fast chip memory.",
+      "academia_signal": "Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.",
+      "industrial_lab_signal": "AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate fast chip memory round-trips.",
       "industry_signal": "Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.",
-      "gap_diagnosis": "Practitioners still optimize FLOP counts on paper while ignoring HBM bytes moved; a 'fewer-FLOP' layer that reads HBM twice often runs slower than a fused higher-FLOP kernel that stays in SRAM.",
+      "gap_diagnosis": "Practitioners still tune math operation counts on paper while ignoring fast chip memory bytes moved; a 'fewer-math operation' layer that reads fast chip memory twice often runs slower than a fused higher-math operation kernel that stays in SRAM.",
       "disproof_test": "If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.",
       "source_sha256": "d1dae4cc4f0a1a77"
     },
@@ -177,11 +177,11 @@
     },
     {
       "slug": "quorum-consensus-idempotency-and-agent-state",
-      "title": "Quorum Consensus, Idempotency Keys & Linearizable Agent State",
+      "title": "Majority-Vote Consensus, Idempotency Keys & Linearizable Agent State",
       "theme_id": "distributed_consensus_parallel_silicon_and_production_ai",
       "maturity": "inflecting",
       "fundamental_limit": "information",
-      "what_changed": "Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-quorum replicated logs (Raft).",
+      "what_changed": "Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-majority-vote replicated logs (Raft).",
       "academia_signal": "MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.",
       "industrial_lab_signal": "Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.",
       "industry_signal": "Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern LLM loops.",
@@ -214,7 +214,7 @@
       "naive_retry_duplicate_writes": 17,
       "idempotent_quorum_duplicate_writes": 0
     },
-    "takeaway": "Hierarchical partial pooling suppresses small-slice false rollbacks while idempotent quorum receipts eliminate duplicate side effects under packet drops."
+    "takeaway": "Hierarchical partial pooling suppresses small-slice false rollbacks while one-time majority-vote receipts eliminate duplicate side effects under packet drops."
   },
   "linked_bets": [
     {
@@ -245,7 +245,7 @@
   "sources": [
     {
       "path": "mml/information-convexity-causality-and-quorum-ops.json",
-      "sha256": "ae9b6cbf4c6c26e05c28d8a5759b0f86d3fe0da8be2f6626b4c2e83bba18c63c",
+      "sha256": "dd7c48f7449fcc4e0f8cc276e45f9bf8d6db33f025dd1379faf95e490fff4c91",
       "inspection_scope": "complete_source_read"
     },
     {

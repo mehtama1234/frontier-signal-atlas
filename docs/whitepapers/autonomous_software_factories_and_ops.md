@@ -1,7 +1,7 @@
 # Autonomous Software Factories, Operations & Economics
 
 > **Topic ID:** `autonomous_software_factories_and_ops` | **Subtopics:** 5 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
 
 ## 1. Plain-Language Big Picture
 
@@ -18,7 +18,6 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
-| `kv-cache` | A saved memory table of past key and value numbers from earlier words so the program does not recompute the whole prompt on every new word. |
 | `prefill` | The first serving stage that reads an entire user prompt in parallel across the chip to build the initial saved prompt memory. |
 | `speculative` | Using a small fast draft model to guess several upcoming word-pieces at once and having the main model verify them in one parallel check. |
 | `mcp` | Model Context Protocol, a standard typed interface that lets an AI agent call external tools and data sources under explicit schemas. |
@@ -114,7 +113,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 
 #### 3-Lens Triangulation
 
-- **Academia:** Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories. This makes KV-cache reuse and speculative/parallel editing decisive for latency and cost.
+- **Academia:** Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories. This makes saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.
 - **Industrial Lab:** Providers ship ~90% prompt-cache read discounts alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5). Details: $0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers.
 - **Industry:** Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits). Alternatively, send routine grep/edit turns to frontier reasoning models.
 - **Gap Diagnosis:** Prompt-level 'optimization' often ignores inference physics. Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens). This keeps a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).

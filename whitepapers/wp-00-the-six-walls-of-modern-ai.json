@@ -155,7 +155,7 @@
       "fundamental_limit": "information",
       "trend_count": 8,
       "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
-      "lab_takeaway": "Hierarchical partial pooling suppresses small-slice false rollbacks while idempotent quorum receipts eliminate duplicate side effects under packet drops."
+      "lab_takeaway": "Hierarchical partial pooling suppresses small-slice false rollbacks while one-time majority-vote receipts eliminate duplicate side effects under packet drops."
     }
   ],
   "north_stars": [
@@ -237,7 +237,7 @@
     },
     {
       "path": "data/vision-map.json",
-      "sha256": "f46f856ab36e3dd01dc765092194917ac9ea23095c1a90aacc3e02f86aaa476f",
+      "sha256": "80e1365974a1fe6092b136e8ae0c6efc7a3d1f898f68840b3a8fdffd547b66ae",
       "inspection_scope": "complete_source_read"
     },
     {
@@ -247,7 +247,7 @@
     },
     {
       "path": "data/exports/lab-verification-results.json",
-      "sha256": "052e9a1a42451081fb646824a5363a831e1b851285de84ba2fe51f5c3218ae92",
+      "sha256": "16660b867960caec8b173c2398a849c76cf95ca919e716b06a26f9f7e82c2017",
       "inspection_scope": "complete_source_read"
     }
   ]

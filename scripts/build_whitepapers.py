@@ -610,7 +610,7 @@ def main() -> int:
     idx_lines = [
         "# Frontier Signal Atlas — First-Principles Whitepapers",
         "",
-        "All 9 whitepapers are evidence-pinned, written in plain everyday words with explicit 5-Whys chains and 3-Lens SOTA matrices, and remain at `review_status: draft_awaiting_meaning_review` (`claims_allowed: false`) until human Meaning Review.",
+        "All 9 whitepapers are evidence-pinned, written in plain everyday words with explicit 5-Whys chains and three-lens research matrices, and remain at `review_status: draft_awaiting_meaning_review` (`claims_allowed: false`) until human Meaning Review.",
         "",
         "| Code | Title | Binding Limit | Trends | Platform North Star |",
         "|---|---|---|---:|---|",

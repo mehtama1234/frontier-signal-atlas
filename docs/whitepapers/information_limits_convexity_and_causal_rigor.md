@@ -1,7 +1,7 @@
 # Information Theory, Convex Duality & Causal-Bayesian Rigor
 
 > **Topic ID:** `information_limits_convexity_and_causal_rigor` | **Subtopics:** 4 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
 
 ## 1. Plain-Language Big Picture
 
@@ -86,14 +86,14 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 
 1. **Why This Is a Real Problem:** Why can adding more control columns to a study invent fake patterns, and why do tiny groups always top raw rankings? Filtering on a shared effect creates a fake link between two totally separate causes, so adding the wrong control column makes answers worse. Meanwhile, small groups hit extreme scores by pure luck. Drawing causal arrows first and blending tiny groups toward the overall average prevents both traps.
 2. **Why It Is Hard:** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias. And when a group has huge data, blending barely moves it.
-3. **What Actually Changes & Step-by-Step Mechanism:** Causal-Bayesian modeling declares the arrow structure (DAG) before choosing control variables. Also, fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution. Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.
+3. **What Actually Changes & Step-by-Step Mechanism:** Causal-Bayesian modeling declares the arrow structure (cause-and-effect map) before choosing control variables. Also, fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution. Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.
 4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. Observational tables look identical for forks and colliders, and isolated small-group averages are dominated by random luck.
 5. **What Test Proves It Wrong (Disproof Test):** Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling.
 
 #### 3-Lens Triangulation
 
 - **Academia:** Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on. Also, that hierarchical partial pooling cuts small-group MSE dramatically.
-- **Industrial Lab:** Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.
+- **Industrial Lab:** Experimentation, evaluation, and clinical-AI labs adopt explicit cause-and-effect maps before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.
 - **Industry:** Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.
 - **Gap Diagnosis:** Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions.
 
@@ -109,12 +109,12 @@ Current maturity mix: `deploying`: 3, `emerging`: 1.
 2. **Why It Is Hard:** When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model. Naive slopes stay sharp and richer models earn higher credit.
 3. **What Actually Changes & Step-by-Step Mechanism:** Probabilistic model evaluation integrates likelihood over all plausible parameter settings (marginal evidence) and models noisy inputs as measurements of hidden true variables. Probability conservation automatically penalizes vague overly flexible models, while explicit sensor-error modeling restores slopes flattened by input noise.
 4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. With finite data, peak-fit scoring overfits; and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.
-5. **What Test Proves It Wrong (Disproof Test):** If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.
+5. **What Test Proves It Wrong (Disproof Test):** If predictor measurement noise is tiny compared to true population variation, naive regression and compact internal error modeling give virtually identical slopes.
 
 #### 3-Lens Triangulation
 
 - **Academia:** David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.
-- **Industrial Lab:** Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.
+- **Industrial Lab:** Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with compact internal measurement-error submodels so noisy instruments neither overfit nor understate physical laws.
 - **Industry:** Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows. This happens because input noise bias does not average out with N.
 - **Gap Diagnosis:** Teams assume 'more rows fix noisy sensors' and 'cross-validation alone picks complexity,' missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.
 

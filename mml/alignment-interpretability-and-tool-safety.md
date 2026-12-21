@@ -5,13 +5,13 @@
 ## Layer 1 — Everyday Puzzle & Plain Answer
 **Puzzle:** Why is locking a tool permission safer than trying to read an AI model's hidden thoughts?
 
-Reading hidden patterns inside a model is like watching a smoke alarm: useful for spotting weird behavior, yet still prone to false alarms and misses. A hard permission lock acts like a physical key that blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects real systems without blocking normal work.
+Reading hidden patterns inside a model can spot strange behavior early, yet it still produces false alarms and misses new attacks. A hard permission lock outside the model blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects live tools without blocking normal work.
 
 ## 5-Rung Why-Ladder (Fundamental Limit: `boundary_constraint`)
-1. **What changed:** Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using causal activation monitors only as secondary alerts.
-2. **Why it helps:** Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while causal monitors flag suspicious internal shifts without sole authority to break permissions.
-3. **Why that matters:** It enforces the boundary_constraint limit at the tool interface instead of gambling on probabilistic mind-reading.
-4. **Simple picture:** A bank does not replace steel vault doors with a polygraph at the lobby desk; it keeps the steel lock and uses cameras to spot suspicious behavior early.
+1. **What changed:** Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using internal monitors only as secondary alerts.
+2. **Why it helps:** Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while internal monitors flag suspicious shifts without sole authority to break permissions.
+3. **Why that matters:** It enforces the boundary_constraint limit at the tool interface instead of gambling on uncertain pattern-reading.
+4. **Simple picture:** Hard permission locks stop unauthorized tool calls at the boundary every time, while internal alerts warn humans early when inputs look unusual.
 5. **What would disprove it:** If an activation probe alone blocks 100% of adversarial prompt injections with under 5% benign false refusals across unseen attacks, hard tool locks would be redundant.
 
 ## Layer 2 — Familiar Example, Break Point & Transfer Check

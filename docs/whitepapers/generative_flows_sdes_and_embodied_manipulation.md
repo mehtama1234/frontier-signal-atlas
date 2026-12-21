@@ -1,7 +1,7 @@
 # Flow Matching, SDEs & Contact-Rich Embodied Robotics
 
 > **Topic ID:** `generative_flows_sdes_and_embodied_manipulation` | **Subtopics:** 4 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98037e067f7784670a28867795ab0a0a6d961d30cff3c79744`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
 
 ## 1. Plain-Language Big Picture
 
@@ -45,15 +45,15 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 1. **Why This Is a Real Problem:** Why do straight noise-to-data paths let modern generators draw sharp results in ten steps instead of a hundred? Every generation step moves in a short straight line along the local direction. On a curved road with tight bends, big steps miss the turn and force many tiny slow steps. Training along straight paths keeps direction steady so a few big steps land on target with far less wait.
 2. **Why It Is Hard:** Where many training paths cross each other, the average direction still bends, so dropping all the way to one step still drifts without extra straightening.
-3. **What Actually Changes & Step-by-Step Mechanism:** Generative training replaces curved stochastic diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed latent grids. Nearly constant velocity along straight paths keeps coarse numerical solver steps accurate, cutting required neural forward passes from 50–100 down to 4–15.
+3. **What Actually Changes & Step-by-Step Mechanism:** Generative training replaces curved stochastic diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed compact internal grids. Nearly constant velocity along straight paths keeps coarse numerical solver steps accurate, cutting required neural forward passes from 50–100 down to 4–15.
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Every extra numerical integration step multiplies inference latency and GPU cost across every generated frame or image.
 5. **What Test Proves It Wrong (Disproof Test):** Falsified if a 4-step straight-path Euler solver shows higher endpoint error than a 50-step curved schedule on non-crossing paths. Alternatively, plateaus when random pair crossings remain un-reflowed.
 
 #### 3-Lens Triangulation
 
 - **Academia:** MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error. Also, that straighter optimal-transport paths slash ODE discretization error.
-- **Industrial Lab:** Image, video, and audio foundation models (Flux, SD3, Sora-class latent flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed latent spaces.
-- **Industry:** Production creative and simulation APIs cut inference latency by 5x–10x by pairing straight flow paths with latent autoencoders. Hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.
+- **Industrial Lab:** Image, video, and audio foundation models (Flux, SD3, Sora-class compact internal flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed compact internal spaces.
+- **Industry:** Production creative and simulation APIs cut inference latency by 5x–10x by pairing straight flow paths with compact internal autoencoders. Hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.
 - **Gap Diagnosis:** Marketing claims '1-step generation' everywhere, while MIT 6.S184 shows that path crossings still create local curvature unless straightened by reflow/distillation. Also, autoencoder compression permanently caps fine detail.
 
 ### 2.2 Multimodal Action-Chunk Policies for Dexterous Manipulation
@@ -85,7 +85,7 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 #### 5-Whys First-Principles Breakdown
 
-1. **Why This Is a Real Problem:** Why must a robot hand use soft force-limiting control when touching solid objects instead of holding rigid exact coordinates? Cameras always have tiny millimeter errors. A stiff arm fighting a solid wall over a two-millimeter bump cranks motor force until parts jam or snap. Also, squeezing a steep surface outside its safe grip angle makes it slip out faster. Using force-limiting stiffness bounds force safely during every bump.
+1. **Why This Is a Real Problem:** Why must a robot hand use a soft spring force law when touching solid objects instead of holding rigid exact coordinates? Cameras always have tiny millimeter errors. A stiff arm fighting a solid wall over a two-millimeter bump cranks motor force until parts jam or snap. Also, squeezing a steep surface outside its safe grip angle makes it slip out faster. Using a tuned spring force law bounds contact force safely during every bump.
 2. **Why It Is Hard:** In open empty air far from any solid surface, stiff position tracking moves faster and hits targets more accurately without contact force spikes.
 3. **What Actually Changes & Step-by-Step Mechanism:** Low-level robot controllers command virtual spring-damper impedance and verify antipodal friction cones instead of enforcing rigid millimeter coordinates. Programmable compliance caps peak contact force to stiffness times position error (100x lower on 2 mm camera noise), while friction-cone closure prevents squeeze-induced ejection.
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Perception will always carry millimeter uncertainty; rigid controllers amplify tiny errors into broken parts or jammed pegs.

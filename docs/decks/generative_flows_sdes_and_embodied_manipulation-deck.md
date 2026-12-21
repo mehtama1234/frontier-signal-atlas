@@ -13,7 +13,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Fundamental Limits:** `information` (1), `boundary_constraint` (2), `waiting_or_movement` (1)
 - **Maturity Distribution:** `deploying` (3), `inflecting` (1)
 - **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`4ae0347063525d98...`)
+- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
 
 <!-- Speaker Notes: Welcome to the topic deck for Flow Matching, SDEs & Contact-Rich Embodied Robotics. We cover 4 pinned subtopics anchored to 3 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
 
@@ -65,13 +65,13 @@ Robot hands picking up solid objects must choose smooth, fast motion plans when 
 
 - **Why It Is a Problem:** Why do straight noise-to-data paths let modern generators draw sharp results in ten steps instead of a hundred?
 - **Why It Is Hard:** Where many training paths cross each other, the average direction still bends, so dropping all the way to one step still drifts without extra straightening.
-- **What Actually Changes:** Generative training replaces curved stochastic diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed latent grids.
+- **What Actually Changes:** Generative training replaces curved stochastic diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed compact internal grids.
 - **Why the Mechanism Works:** Nearly constant velocity along straight paths keeps coarse numerical solver steps accurate, cutting required neural forward passes from 50–100 down to 4–15.
 - **Fundamental Limit (`waiting_or_movement` — Waiting or Movement Limit):** Every extra numerical integration step multiplies inference latency and GPU cost across every generated frame or image.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error. Also, that straighter optimal-transport paths slash ODE discretization error.
-  - *Industrial Lab:* Image, video, and audio foundation models (Flux, SD3, Sora-class latent flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed latent spaces.
-  - *Industry:* Production creative and simulation APIs cut inference latency by 5x–10x by pairing straight flow paths with latent autoencoders. Hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.
+  - *Industrial Lab:* Image, video, and audio foundation models (Flux, SD3, Sora-class compact internal flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed compact internal spaces.
+  - *Industry:* Production creative and simulation APIs cut inference latency by 5x–10x by pairing straight flow paths with compact internal autoencoders. Hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.
   - *Gap Diagnosis:* Marketing claims '1-step generation' everywhere, while MIT 6.S184 shows that path crossings still create local curvature unless straightened by reflow/distillation. Also, autoencoder compression permanently caps fine detail.
 - **Disproof Test:** Falsified if a 4-step straight-path Euler solver shows higher endpoint error than a 50-step curved schedule on non-crossing paths, or plateaus when random pair crossings remain un-reflowed.
 - **SHA-256 Source Pin:** `195b38f24488405dff439f37277e067dd61f64993118aa76a3165a0f8a2375aa` (`mit-6s184-flow-matching-diffusion-concepts-research` -> `analysis/why-ladder/straight-paths-vs-curved-trajectories.json`)
@@ -103,7 +103,7 @@ Robot hands picking up solid objects must choose smooth, fast motion plans when 
 # Subtopic 3/4: Impedance Compliance & Friction-Cone Force Closure Under Contact
 **Maturity:** `deploying` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Anchor:** `mit-64210-robotic-manipulation-concepts-research` | `claims_allowed: false`
 
-- **Why It Is a Problem:** Why must a robot hand use soft force-limiting control when touching solid objects instead of holding rigid exact coordinates?
+- **Why It Is a Problem:** Why must a robot hand use a soft spring force law when touching solid objects instead of holding rigid exact coordinates?
 - **Why It Is Hard:** In open empty air far from any solid surface, stiff position tracking moves faster and hits targets more accurately without contact force spikes.
 - **What Actually Changes:** Low-level robot controllers command virtual spring-damper impedance and verify antipodal friction cones instead of enforcing rigid millimeter coordinates.
 - **Why the Mechanism Works:** Programmable compliance caps peak contact force to stiffness times position error (100x lower on 2 mm camera noise), while friction-cone closure prevents squeeze-induced ejection.
@@ -116,7 +116,7 @@ Robot hands picking up solid objects must choose smooth, fast motion plans when 
 - **Disproof Test:** Falsified if increasing rigid position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled taper outside the friction cone stops slipping.
 - **SHA-256 Source Pin:** `4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59` (`mit-64210-robotic-manipulation-concepts-research` -> `analysis/why-ladder/impedance-control-vs-stiff-position.json`)
 
-<!-- Speaker Notes: Direct system explanation for Impedance Compliance & Friction-Cone Force Closure Under Contact: Cameras always have tiny millimeter errors. A stiff arm fighting a solid wall over a two-millimeter bump cranks motor force until parts jam or snap, and squeezing a steep surface outside its safe grip angle makes it slip out faster. Using force-limiting stiffness bounds force safely during every bump. Highlight the Boundary Constraint (boundary_constraint) and the exact disproof test before moving to the next slide. Provenance pin: 4fa9bb3d84857f68... (claims_allowed: false). -->
+<!-- Speaker Notes: Direct system explanation for Impedance Compliance & Friction-Cone Force Closure Under Contact: Cameras always have tiny millimeter errors. A stiff arm fighting a solid wall over a two-millimeter bump cranks motor force until parts jam or snap, and squeezing a steep surface outside its safe grip angle makes it slip out faster. Using a tuned spring force law bounds contact force safely during every bump. Highlight the Boundary Constraint (boundary_constraint) and the exact disproof test before moving to the next slide. Provenance pin: 4fa9bb3d84857f68... (claims_allowed: false). -->
 
 ---
 
@@ -143,7 +143,7 @@ Robot hands picking up solid objects must choose smooth, fast motion plans when 
 # What This Deck Does Not Show
 
 - **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `generative_flows_sdes_and_embodied_manipulation` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
+- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
 - **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `mit-6s184-flow-matching-diffusion-concepts-research` -> `analysis/why-ladder/straight-paths-vs-curved-trajectories.json` (`195b38f24488405d...`)

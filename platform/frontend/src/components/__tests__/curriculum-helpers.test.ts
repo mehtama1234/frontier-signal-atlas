@@ -134,7 +134,7 @@ describe("projectCurriculumPageData", () => {
     expect(data.modules[5].prototypeHref).toBe("/prototypes");
   });
 
-  it("organizes the real pinned constellation (44 repos, 582 briefs, 378 labs) and landscape (20 topics, 95 subtopics)", () => {
+  it("organizes the real pinned constellation (44 repos, 582 briefs, 378 labs) and landscape (20 topics, 97 subtopics)", () => {
     const data = projectCurriculumPageData(
       rawConstellationData as RawCurriculumConstellationInput,
       rawLandscapeData as RawCurriculumLandscapeInput,
@@ -145,7 +145,7 @@ describe("projectCurriculumPageData", () => {
     expect(data.totalPackets).toBe(582);
     expect(data.totalLabs).toBe(378);
     expect(data.totalTopics).toBe(20);
-    expect(data.totalSubtopics).toBe(95);
+    expect(data.totalSubtopics).toBe(97);
     expect(data.modules).toHaveLength(6);
 
     const assignedTopics = data.modules.reduce((sum, m) => sum + m.topics.length, 0);
@@ -156,7 +156,7 @@ describe("projectCurriculumPageData", () => {
     const assignedPackets = data.modules.reduce((sum, m) => sum + m.packetCount, 0);
 
     expect(assignedTopics).toBe(20);
-    expect(assignedSubtopics).toBe(95);
+    expect(assignedSubtopics).toBe(97);
     expect(assignedPackets).toBe(582);
 
     const UNEXPLAINED_JARGON = [
@@ -247,7 +247,7 @@ describe("renderCurriculumMarkdown", () => {
     expect(md).toContain("44 course repositories");
     expect(md).toContain("582 Why-Ladder briefs");
     expect(md).toContain("378 Zero-GPU labs");
-    expect(md).toContain("20 frontier topics (95 subtopics)");
+    expect(md).toContain("20 frontier topics (97 subtopics)");
 
     for (const mod of data.modules) {
       expect(md).toContain(`## Module ${mod.number}: ${mod.title}`);

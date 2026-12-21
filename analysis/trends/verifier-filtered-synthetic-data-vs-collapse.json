@@ -34,7 +34,7 @@
         "keep",
         "fresh"
       ],
-      "layer_1_plain_answer": "When a model trains on its own raw outputs, it slowly drops rare cases like a copy of a copy fading to gray. Adding a strict outside check that lets you keep only proven right answers—mixed with fresh real data—turns synthetic practice into real skill.",
+      "layer_1_plain_answer": "When a model trains on its own raw outputs, it slowly loses rare edge cases with each generation. Adding a strict outside check that keeps only proven right answers—mixed with fresh real data—turns synthetic practice into real skill.",
       "answer_changing_condition": "In open-ended writing or taste tasks with no strict outside check, synthetic loops still drift toward bland, repetitive answers unless anchored by real human examples."
     },
     "layer_2": {

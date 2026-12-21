@@ -11,7 +11,7 @@ When every agent adjusts its price or choice by watching its neighbors, small ra
 1. **What changed:** Modern multi-agent systems replace cheap-talk negotiation with incentive-compatible clearing rules, verifiable settlement, and critical-slowing-down cascade monitors.
 2. **Why it helps:** Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.
 3. **Why that matters:** It addresses the incentive_or_proxy_gap where individually rational agents trigger collective failure or silent collusion.
-4. **Simple picture:** If every driver checks the same traffic app and swerves onto the same side street at once, the shortcut turns into a gridlock worse than the highway.
+4. **Simple picture:** When hundreds of automated programs react to the exact same price signal at once, their combined moves amplify small changes into a sudden market swing.
 5. **What would disprove it:** If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind.
 
 ## Layer 2 — Familiar Example, Break Point & Transfer Check
