@@ -9,12 +9,12 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 | **WP-00** | The Six Walls of Modern AI: A Big-Picture Firs | 5 | 15.8 / 22 | 5/5 | 0 / 0 | 94 | `claims_allowed=false` | **PASS** |
 | **WP-01** | Why Spending More Thinking Time Fails When the | 10 | 16.3 / 19 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
 | **WP-02** | Why Moving Data Costs More Time Than Doing the | 13 | 18.0 / 23 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
-| **WP-03** | Why Soft Grips and Short Lookahead Beat Rigid  | 21 | 18.0 / 23 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
-| **WP-04** | Why Faster Code Generation Stalls Without Hard | 10 | 16.3 / 23 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
-| **WP-05** | Why Hard Tool Locks Beat Reading a Model's Min | 12 | 15.7 / 21 | 5/5 | 0 / 0 | 11 | `claims_allowed=false` | **PASS** |
-| **WP-06** | Why Baking Physical Laws Into Models Beats Bli | 9 | 15.7 / 18 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
+| **WP-03** | Why Soft Grips and Short Lookahead Beat Rigid  | 22 | 18.0 / 23 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
+| **WP-04** | Why Faster Code Generation Stalls Without Hard | 11 | 16.3 / 23 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
+| **WP-05** | Why Hard Tool Locks Beat Reading a Model's Min | 13 | 15.7 / 21 | 5/5 | 0 / 0 | 11 | `claims_allowed=false` | **PASS** |
+| **WP-06** | Why Baking Physical Laws Into Models Beats Bli | 10 | 15.7 / 18 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
 | **WP-07** | Why Smart Agents Copying Each Other Can Trigge | 8 | 16.3 / 27 | 5/5 | 0 / 0 | 6 | `claims_allowed=false` | **PASS** |
-| **WP-08** | Why Pooling Noisy Slices and Locking Shared St | 8 | 17.0 / 24 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
+| **WP-08** | Why Pooling Noisy Slices and Locking Shared St | 9 | 17.0 / 24 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
 
 ## 2. Conference Slide Decks — 16:9 Coffee & Cream PDFs (6/6 Audited · 66 Slides)
 

@@ -82,13 +82,13 @@
 ## Slide 7: AtlasOS — Evidence-Pinned Research & Claim Governance
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
 
-**Turns raw papers, course proofs, and incident reports into file-hashed claims that stay blocked until independent human Meaning Review, stopping hype and unverified drift**
+**Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift**
 
 - Live workspaces: /atlas, /evidence, /blind, /overview
-- Failure avoided: Promoting raw model summaries into trusted facts without file hashes or human Meaning Review
+- Failure avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review
 - Next 2-week target: Unify Paper Findings Vault (`analysis/papers/`) with Watchlist drift radar and blind Meaning Review
 
-> **Speaker Notes:** Full North Star thesis: Turns raw papers, course proofs, and incident reports into file-hashed claims that stay blocked until independent human Meaning Review, stopping hype and unverified drift.
+> **Speaker Notes:** Full North Star thesis: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.
 
 ---
 ## Slide 8: Where This Rule Holds — and Where It Stops
@@ -108,7 +108,7 @@
 
 **If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind**
 
-- Kill gate: Pause rollout if human Meaning Review slows weekly updates or if group-level pooling fails to cut false rollbacks by at least 50%
+- Kill gate: Pause expansion if Meaning Review turnaround blocks weekly curation or if partial-pooling eval gates fail to cut false rollbacks by >=50%
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.

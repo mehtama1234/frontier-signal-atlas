@@ -6,7 +6,7 @@
   "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
   "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 11 Pinned Trends",
   "north_star_id": "agent-os",
-  "north_star_name": "AgentOS — Checked Software Factories & Locked Tool Execution",
+  "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
   "fundamental_limit": "boundary_constraint",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

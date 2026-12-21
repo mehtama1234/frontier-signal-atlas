@@ -128,11 +128,11 @@
       "number": 7,
       "layout": "north_stars",
       "kicker": "Platform Architecture Blueprint",
-      "title": "Autonomous Science OS — Built-In Physical Laws & Direct Lab Funnels",
-      "subtitle": "Builds rotation rules, shape-conservation laws, and failed lab outcomes directly into discovery models so small furnace and wet-lab budgets yield more than 2x as many real hits",
+      "title": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
+      "subtitle": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits",
       "bullets": [
         "Live workspaces: /labs, /evidence",
-        "Failure avoided: Training discovery models only on published successes while throwing away failed lab and furnace trials",
+        "Failure avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes",
         "Next 2-week target: Quantify negative-label active-learning hit lift and invariant-filtered SINDy recovery at 12% noise"
       ],
       "visual": {
@@ -140,7 +140,7 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Full North Star thesis: Builds rotation rules, shape-conservation laws, and failed lab outcomes directly into discovery models so small furnace and wet-lab budgets yield more than 2x as many real hits."
+      "speaker_notes": "Full North Star thesis: Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits."
     },
     {
       "number": 8,
@@ -167,7 +167,7 @@
       "title": "What Would Prove This Wrong (And What We Do Not Claim)",
       "subtitle": "If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind",
       "bullets": [
-        "Kill gate: Stop failure-aware active filtering if real lab success lift drops below 1.5x per 100 furnace runs",
+        "Kill gate: Kill negative-label active filtering if realized physical hit lift is <1.5x per 100 furnace runs",
         "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
       ],
       "visual": {

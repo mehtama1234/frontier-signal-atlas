@@ -5,7 +5,7 @@
   "north_stars": [
     {
       "id": "atlas-os",
-      "name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
+      "name": "AtlasOS \u2014 Evidence-Pinned Research & Claim Governance",
       "category": "Core Platform OS",
       "charter_docs": [
         "vision/00-PLATFORM-VISION.md",
@@ -27,10 +27,10 @@
         "information",
         "incentive_or_proxy_gap"
       ],
-      "thesis": "Turns raw papers, course proofs, and incident reports into file-hashed claims that stay blocked until independent human Meaning Review, stopping hype and unverified drift.",
+      "thesis": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.",
       "anti_patterns": [
-        "Promoting raw model summaries into trusted facts without file hashes or human Meaning Review.",
-        "Using tiny noisy test slices (fewer than 10 samples) as hard release gates without group-level pooling."
+        "Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review.",
+        "Using raw small-slice metrics (n<10) as hard release gates without hierarchical partial pooling."
       ],
       "theme_ids": [
         "test_time_compute_and_self_improvement",
@@ -43,7 +43,7 @@
         "next_90d": "Wire `@mehtama1234/signal-desk-ui` ProvenanceDrawer & Atlas boards into `/atlas` and `/evidence` after PR #85.",
         "north_star_12m": "Continuous multi-tenant epistemic ledger linking every production decision back to pinned primary evidence."
       },
-      "kill_gates": "Pause rollout if human Meaning Review slows weekly updates or if group-level pooling fails to cut false rollbacks by at least 50%.",
+      "kill_gates": "Pause expansion if Meaning Review turnaround blocks weekly curation or if partial-pooling eval gates fail to cut false rollbacks by >=50%.",
       "counts": {
         "themes": 4,
         "trends": 16,
@@ -167,7 +167,7 @@
     },
     {
       "id": "fabric-os",
-      "name": "FabricOS — Fast Memory-Wire Serving & One-Time Server State",
+      "name": "FabricOS \u2014 Roofline-Native Serving, KV Fabric & Quorum State",
       "category": "Core Platform OS",
       "charter_docs": [
         "vision/00-PLATFORM-VISION.md",
@@ -188,7 +188,7 @@
         "waiting_or_movement",
         "information"
       ],
-      "thesis": "Splits reading long prompts from writing single words, reuses shared prompt memory across users, stores numbers in compact formats, and logs every external action once across a majority of servers.",
+      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
       "anti_patterns": [
         "Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM.",
         "Retrying failed external tool calls without idempotent quorum receipts."
@@ -203,7 +203,7 @@
         "next_90d": "Connect FabricOS `/fabric` plans directly into live RooflineOS Mission Control telemetry & hardware traces.",
         "north_star_12m": "Self-tuning serving & state fabric that auto-switches quantization, speculation, and disaggregation by live prefix load."
       },
-      "kill_gates": "Stop dynamic routing if moving saved prompt memory adds more than 15 ms delay or fails to beat the best fixed serving setup by at least 20%.",
+      "kill_gates": "Kill regime switching if KV migration adds >15 ms overhead or fails to beat the best static serving profile by >=20% goodput.",
       "counts": {
         "themes": 3,
         "trends": 20,
@@ -313,7 +313,7 @@
     },
     {
       "id": "agent-os",
-      "name": "AgentOS — Checked Software Factories & Locked Tool Execution",
+      "name": "AgentOS \u2014 Verifier-Caged Software Factories & Bounded Execution",
       "category": "Core Platform OS",
       "charter_docs": [
         "vision/00-PLATFORM-VISION.md",
@@ -334,10 +334,10 @@
         "boundary_constraint",
         "incentive_or_proxy_gap"
       ],
-      "thesis": "Runs automated coding and operations helpers inside locked tool permissions, explicit change-authority maps, saved replay rooms, and automatic property checks so bugs are blocked before human review.",
+      "thesis": "Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles\u2014turning review from manual diff reading into verified invariant discharge.",
       "anti_patterns": [
-        "Trusting polite prompt refusals instead of hard least-privilege permission locks on every tool.",
-        "Generating ten times more code drafts without automatic property checks or authority-map gates."
+        "Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks.",
+        "Generating 10x more PRs without automated property oracles or authority-map linting."
       ],
       "theme_ids": [
         "ai_native_software_engineering",
@@ -351,7 +351,7 @@
         "next_90d": "Embed `@mehtama1234/signal-desk-ui/agent` approval & kill-switch boards into `/agents` and `/operations`.",
         "north_star_12m": "Closed-loop software & SRE factory with formal property oracles, truthful compute markets, and cascade early warnings."
       },
-      "kill_gates": "Stop writing formal check rules if upkeep takes more than 3 engineer-days per module or automatic checks clear fewer than 60% of routine changes.",
+      "kill_gates": "Kill formal-oracle authoring if invariant maintenance exceeds 3 engineer-days/module or auto-discharge falls below 60%.",
       "counts": {
         "themes": 5,
         "trends": 23,
@@ -490,7 +490,7 @@
     },
     {
       "id": "world-action-os",
-      "name": "World-Action OS — Contact-Safe Robots & Steady 3D World Simulators",
+      "name": "World-Action OS \u2014 Compliant Embodied Control & 3D World Simulators",
       "category": "Domain Vertical North Star",
       "charter_docs": [
         "vision/00-PLATFORM-VISION.md"
@@ -507,10 +507,10 @@
         "feedback_or_delay",
         "boundary_constraint"
       ],
-      "thesis": "Pairs fast 4-step straight action paths, gentle spring-like force limits, persistent 3D point maps, and short adaptive lookahead so robots and simulators stay safe under millimeter bumps and drift.",
+      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
       "anti_patterns": [
-        "Running slow 50-step action generation with stiff rigid arms during tight physical contact.",
-        "Planning 25 steps ahead with an uncalibrated world simulator whose small errors compound into crashes."
+        "Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation.",
+        "Planning fixed long horizons (H=25) with uncalibrated world models that diverge quadratically."
       ],
       "theme_ids": [
         "physical_ai_control_and_world_models",
@@ -523,7 +523,7 @@
         "next_90d": "Wire `@mehtama1234/signal-desk-ui/vision` ReflexTelemetryHUD and SplatViewport into world-model eval labs.",
         "north_star_12m": "Real-time hardware-in-the-loop world-action stack with verifiable conservation probes and 3D scene permanence."
       },
-      "kill_gates": "Stop 3D point-map anchoring if loop-closure drift drops by less than 3x or if rare-event variety collapses into static replay.",
+      "kill_gates": "Kill 3D point hybridization if loop-closure mismatch drop is <3x or if rare-event diversity collapses to static log replay.",
       "counts": {
         "themes": 4,
         "trends": 18,
@@ -616,7 +616,7 @@
     },
     {
       "id": "autonomous-science-os",
-      "name": "Autonomous Science OS — Built-In Physical Laws & Direct Lab Funnels",
+      "name": "Autonomous Science OS \u2014 Symmetry-Guided Discovery & Wet-Lab Funnels",
       "category": "Domain Vertical North Star",
       "charter_docs": [
         "vision/00-PLATFORM-VISION.md"
@@ -633,10 +633,10 @@
         "sample_support",
         "information"
       ],
-      "thesis": "Builds rotation rules, shape-conservation laws, and failed lab outcomes directly into discovery models so small furnace and wet-lab budgets yield more than 2x as many real hits.",
+      "thesis": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.",
       "anti_patterns": [
-        "Training discovery models only on published successes while throwing away failed lab and furnace trials.",
-        "Ignoring known 3D rotation symmetry and conservation laws when fitting equations to noisy lab data."
+        "Training discovery models only on published positive hits while discarding failed bench/furnace outcomes.",
+        "Ignoring SE(3) symmetry and topological conservation when discovering equations from noisy trajectories."
       ],
       "theme_ids": [
         "representation_geometry_and_efficient_models",
@@ -648,7 +648,7 @@
         "next_90d": "Integrate equivariant Koopman & wet-lab pass/fail ledgers into AtlasOS evidence intake.",
         "north_star_12m": "Closed-loop computational-to-wet-lab discovery OS with auditable negative-result provenance."
       },
-      "kill_gates": "Stop failure-aware active filtering if real lab success lift drops below 1.5x per 100 furnace runs.",
+      "kill_gates": "Kill negative-label active filtering if realized physical hit lift is <1.5x per 100 furnace runs.",
       "counts": {
         "themes": 3,
         "trends": 10,

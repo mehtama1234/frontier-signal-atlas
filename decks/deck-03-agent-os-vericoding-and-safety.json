@@ -129,11 +129,11 @@
       "number": 7,
       "layout": "north_stars",
       "kicker": "Platform Architecture Blueprint",
-      "title": "AgentOS — Checked Software Factories & Locked Tool Execution",
-      "subtitle": "Runs automated coding and operations helpers inside locked tool permissions, explicit change-authority maps, saved replay rooms, and automatic property checks so bugs are blocked before human review",
+      "title": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
+      "subtitle": "Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles",
       "bullets": [
         "Live workspaces: /agents, /operations, /",
-        "Failure avoided: Trusting polite prompt refusals instead of hard least-privilege permission locks on every tool",
+        "Failure avoided: Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks",
         "Next 2-week target: Enforce least-privilege tool locks + authority maps + TITO verified trace logging in durable AgentOS runs"
       ],
       "visual": {
@@ -141,7 +141,7 @@
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Full North Star thesis: Runs automated coding and operations helpers inside locked tool permissions, explicit change-authority maps, saved replay rooms, and automatic property checks so bugs are blocked before human review."
+      "speaker_notes": "Full North Star thesis: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles—turning review from manual diff reading into verified invariant discharge."
     },
     {
       "number": 8,
@@ -168,7 +168,7 @@
       "title": "What Would Prove This Wrong (And What We Do Not Claim)",
       "subtitle": "If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails",
       "bullets": [
-        "Kill gate: Stop writing formal check rules if upkeep takes more than 3 engineer-days per module or automatic checks clear fewer than 60% of routine changes",
+        "Kill gate: Kill formal-oracle authoring if invariant maintenance exceeds 3 engineer-days/module or auto-discharge falls below 60%",
         "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
       ],
       "visual": {

@@ -248,7 +248,7 @@
       "subtitle": "Turning 94 trends and 31 courses into concrete, verifiable operating systems.",
       "bullets": [
         "AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review",
-        "FabricOS: cuts memory-wire stalls with 4-bit weights, paged KV, and batched decode",
+        "FabricOS: cuts memory-wire stalls with compact 4-bit numbers, tight memory packing, and grouped user output",
         "AgentOS: runs coding and ops agents inside hard permission and verifier airlocks",
         "World-Action & Science OS: enforces 3D contact fences and physical symmetry laws"
       ],
@@ -325,7 +325,7 @@
     },
     {
       "path": "data/vision-map.json",
-      "sha256": "b8b5ebbb37742bf0f481e9be4650d88446c0afb626660a7718974b44a04c6526",
+      "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
       "inspection_scope": "complete_source_read"
     },
     {

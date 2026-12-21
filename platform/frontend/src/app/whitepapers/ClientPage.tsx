@@ -88,9 +88,10 @@ export default function WhitepapersClientPage({
       />
 
       <BoundaryNote>
-        <strong>Honest Review Gate:</strong> All {whitepapers.length} whitepapers remain at{" "}
-        <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until Human
-        Meaning Review in <Link href="/blind">/blind</Link>. Use <strong>Print / PDF</strong> for conference handouts.
+        <strong>New Here? Zero Background Needed:</strong> Every whitepaper starts with an everyday puzzle, a 2.5D
+        visual diagram, and five plain <em>Why?</em> steps before any technical table. All {whitepapers.length}{" "}
+        whitepapers stay at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>
+        ) until Human Meaning Review in <Link href="/blind">/blind</Link>. Use <strong>Print / PDF</strong> for handouts.
       </BoundaryNote>
 
       <section className="panel" style={{ padding: "14px 16px" }}>

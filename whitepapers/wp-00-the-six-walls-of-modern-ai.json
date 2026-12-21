@@ -100,7 +100,7 @@
       "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
       "fundamental_limit": "waiting_or_movement",
       "trend_count": 16,
-      "north_star_name": "FabricOS — Fast Memory-Wire Serving & One-Time Server State",
+      "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "lab_takeaway": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation."
     },
     {
@@ -109,7 +109,7 @@
       "title": "Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
       "fundamental_limit": "feedback_or_delay",
       "trend_count": 25,
-      "north_star_name": "World-Action OS — Contact-Safe Robots & Steady 3D World Simulators",
+      "north_star_name": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
       "lab_takeaway": "Compliant impedance eliminates millimeter-jitter contact jams while uncertainty-gated short horizons prevent compounding world-model drift crashes."
     },
     {
@@ -118,7 +118,7 @@
       "title": "Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
       "fundamental_limit": "boundary_constraint",
       "trend_count": 10,
-      "north_star_name": "AgentOS — Checked Software Factories & Locked Tool Execution",
+      "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "lab_takeaway": "Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions."
     },
     {
@@ -127,7 +127,7 @@
       "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
       "fundamental_limit": "boundary_constraint",
       "trend_count": 11,
-      "north_star_name": "AgentOS — Checked Software Factories & Locked Tool Execution",
+      "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "lab_takeaway": "Deterministic least-privilege tool locks enforce 0% unauthorized execution regardless of prompt attacks, while activation monitors serve as secondary alerts."
     },
     {
@@ -136,7 +136,7 @@
       "title": "Why Baking Physical Laws Into Models Beats Blindly Scraping More Data",
       "fundamental_limit": "sample_support",
       "trend_count": 10,
-      "north_star_name": "Autonomous Science OS — Built-In Physical Laws & Direct Lab Funnels",
+      "north_star_name": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
       "lab_takeaway": "Logging failed physical synthesis trials alongside symmetry priors lifts realized physical hits per 100 furnace runs by >2x."
     },
     {
@@ -145,7 +145,7 @@
       "title": "Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades",
       "fundamental_limit": "incentive_or_proxy_gap",
       "trend_count": 6,
-      "north_star_name": "AgentOS — Checked Software Factories & Locked Tool Execution",
+      "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "lab_takeaway": "As cross-agent imitation coupling approaches the critical threshold, lag-1 autocorrelation climbs steeply, providing an early warning before macroscopic lock-in."
     },
     {
@@ -166,7 +166,7 @@
         "information",
         "incentive_or_proxy_gap"
       ],
-      "thesis": "Turns raw papers, course proofs, and incident reports into file-hashed claims that stay blocked until independent human Meaning Review, stopping hype and unverified drift.",
+      "thesis": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.",
       "studio_routes": [
         "/atlas",
         "/evidence",
@@ -176,12 +176,12 @@
     },
     {
       "id": "fabric-os",
-      "name": "FabricOS — Fast Memory-Wire Serving & One-Time Server State",
+      "name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "binding_limits": [
         "waiting_or_movement",
         "information"
       ],
-      "thesis": "Splits reading long prompts from writing single words, reuses shared prompt memory across users, stores numbers in compact formats, and logs every external action once across a majority of servers.",
+      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
       "studio_routes": [
         "/fabric",
         "/labs",
@@ -190,12 +190,12 @@
     },
     {
       "id": "agent-os",
-      "name": "AgentOS — Checked Software Factories & Locked Tool Execution",
+      "name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "binding_limits": [
         "boundary_constraint",
         "incentive_or_proxy_gap"
       ],
-      "thesis": "Runs automated coding and operations helpers inside locked tool permissions, explicit change-authority maps, saved replay rooms, and automatic property checks so bugs are blocked before human review.",
+      "thesis": "Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles—turning review from manual diff reading into verified invariant discharge.",
       "studio_routes": [
         "/agents",
         "/operations",
@@ -204,12 +204,12 @@
     },
     {
       "id": "world-action-os",
-      "name": "World-Action OS — Contact-Safe Robots & Steady 3D World Simulators",
+      "name": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
       "binding_limits": [
         "feedback_or_delay",
         "boundary_constraint"
       ],
-      "thesis": "Pairs fast 4-step straight action paths, gentle spring-like force limits, persistent 3D point maps, and short adaptive lookahead so robots and simulators stay safe under millimeter bumps and drift.",
+      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
       "studio_routes": [
         "/labs",
         "/atlas"
@@ -217,12 +217,12 @@
     },
     {
       "id": "autonomous-science-os",
-      "name": "Autonomous Science OS — Built-In Physical Laws & Direct Lab Funnels",
+      "name": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
       "binding_limits": [
         "sample_support",
         "information"
       ],
-      "thesis": "Builds rotation rules, shape-conservation laws, and failed lab outcomes directly into discovery models so small furnace and wet-lab budgets yield more than 2x as many real hits.",
+      "thesis": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.",
       "studio_routes": [
         "/labs",
         "/evidence"
@@ -237,7 +237,7 @@
     },
     {
       "path": "data/vision-map.json",
-      "sha256": "b8b5ebbb37742bf0f481e9be4650d88446c0afb626660a7718974b44a04c6526",
+      "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
       "inspection_scope": "complete_source_read"
     },
     {

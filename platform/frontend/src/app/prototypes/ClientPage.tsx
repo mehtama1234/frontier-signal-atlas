@@ -190,9 +190,10 @@ export default function PrototypesClientPage({ payload }: { payload: PrototypePa
       />
 
       <BoundaryNote>
-        <strong>Zero-GPU Local &amp; API Verification:</strong> Run <code>python3 prototypes/run_all_prototypes.py</code>,{" "}
-        <code>pytest --noconftest platform/backend/tests/test_prototypes*.py</code>, or click{" "}
-        <strong>Run Live via Backend API</strong> below. All receipts remain <code>claims_allowed: false</code>.
+        <strong>New Here? Zero Background Needed:</strong> Each tab below is a live, laptop-friendly simulator for one
+        core AI failure wall (cause-and-effect bias, memory wire speed, unsafe tool permissions, robot crashes, and
+        physical laws). Move any slider to see the wall in action, or click <strong>Run Live via Backend API</strong>{" "}
+        for a fresh SHA-256 receipt. All receipts remain <code>claims_allowed: false</code>.
       </BoundaryNote>
 
       <section className="panel" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "14px" }}>

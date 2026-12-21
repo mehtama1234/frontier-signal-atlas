@@ -166,7 +166,7 @@
 **Turning 94 trends and 31 courses into concrete, verifiable operating systems.**
 
 - AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review
-- FabricOS: cuts memory-wire stalls with 4-bit weights, paged KV, and batched decode
+- FabricOS: cuts memory-wire stalls with compact 4-bit numbers, tight memory packing, and grouped user output
 - AgentOS: runs coding and ops agents inside hard permission and verifier airlocks
 - World-Action & Science OS: enforces 3D contact fences and physical symmetry laws
 

@@ -80,16 +80,16 @@
 > **Speaker Notes:** Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.
 
 ---
-## Slide 7: World-Action OS — Contact-Safe Robots & Steady 3D World Simulators
+## Slide 7: World-Action OS — Compliant Embodied Control & 3D World Simulators
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:world-models-and-embodied-physical-control`*
 
-**Pairs fast 4-step straight action paths, gentle spring-like force limits, persistent 3D point maps, and short adaptive lookahead so robots and simulators stay safe under millimeter bumps and drift**
+**Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short short-step lookahead plans so physical robots and driving simulators stay safe under contact jitter and rollout drift**
 
 - Live workspaces: /labs, /atlas
-- Failure avoided: Running slow 50-step action generation with stiff rigid arms during tight physical contact
+- Failure avoided: Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation
 - Next 2-week target: Validate 4-step OT flow + impedance compliance + async 2 Hz physics conservation probes in Zero-GPU sims
 
-> **Speaker Notes:** Full North Star thesis: Pairs fast 4-step straight action paths, gentle spring-like force limits, persistent 3D point maps, and short adaptive lookahead so robots and simulators stay safe under millimeter bumps and drift.
+> **Speaker Notes:** Full North Star thesis: Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.
 
 ---
 ## Slide 8: Where This Rule Holds — and Where It Stops
@@ -109,7 +109,7 @@
 
 **If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind**
 
-- Kill gate: Stop 3D point-map anchoring if loop-closure drift drops by less than 3x or if rare-event variety collapses into static replay
+- Kill gate: Kill 3D point hybridization if loop-closure mismatch drop is <3x or if rare-event diversity collapses to static log replay
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.

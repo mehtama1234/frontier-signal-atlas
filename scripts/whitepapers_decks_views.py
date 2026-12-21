@@ -100,7 +100,10 @@ def build_whitepapers_index(
   </div>
 </article>""")
 
-    body = f"""<div class="banner"><strong>Review Gate &amp; Direct PDFs:</strong> All {len(whitepapers)} whitepapers are evidence-pinned (<code>claims_allowed: false</code>) and pre-rendered as Coffee &amp; Cream PDFs in <code>site/pdf/whitepapers/</code>.</div>
+    body = f"""<div class="panel" style="margin-bottom:1.2rem;border-left:4px solid var(--teal);">
+  <p class="eyebrow">New Here? Start With Zero Background</p>
+  <p style="margin:0.2rem 0 0;">You do not need an AI or math background to read any whitepaper below. Each paper begins with everyday words, explains why a problem happens, walks through 5 plain <em>Why?</em> questions down to a physical limit, shows a 2.5D diagram, and lists the exact test that could prove the claim wrong. Every draft stays marked <code>claims_allowed: false</code> until a human finishes checking it.</p>
+</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin-bottom:1.6rem;">
   <div>{svg_limit_distribution_chart(limit_counts)}</div>
   <div>{svg_lab_verification_chart(labs)}</div>
@@ -115,7 +118,7 @@ def build_whitepaper_detail(
     labs: list[dict[str, Any]],
     shell_fn: Callable[..., str],
 ) -> str:
-    hero = f"""<p class="eyebrow">{esc(wp['code'])} · First-Principles Whitepaper · {esc(wp['fundamental_limit'].replace('_', ' ').title())}</p>
+    hero = f"""<p class="eyebrow">{esc(wp['code'])} · Plain-Language Whitepaper · {esc(wp['fundamental_limit'].replace('_', ' ').title())}</p>
 <h1>{esc(wp['title'])}</h1>
 <p class="lede">{esc(wp['subtitle'])}</p>
 <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
@@ -201,6 +204,10 @@ def build_whitepaper_detail(
 
     wl = wp["why_ladder"]
     body = f"""<div class="banner"><strong>Plain-Language Guide (Zero Background Needed):</strong> <code>review_status: {esc(wp['review_status'])}</code> · <code>claims_allowed: false</code> · Platform North Star: <strong>{esc(wp['north_star_name'])}</strong></div>
+<div class="panel" style="background:#efe7dc;border-color:#c9b8a3;margin-bottom:1.1rem;">
+  <div class="eyebrow">New Here? Plain-English Starting Guide (Zero Background Needed)</div>
+  <p style="margin:0.35rem 0 0;font-size:0.93rem;">You do not need an AI or math background to read this paper. Section 1 explains the real-world puzzle in everyday words, Section 2 shows it as a 2.5D diagram, Section 4 asks <em>Why?</em> five times to reach the underlying physical or human wall, and Sections 5–6 show the verified tests and source hashes.</p>
+</div>
 <h2>1. Plain-Language Executive Brief (Everyday Words First)</h2>
 <div class="panel">
   <p style="margin-top:0;"><strong>Everyday words:</strong> {everyday}</p>
@@ -282,7 +289,10 @@ def build_decks_index(
   </div>
 </article>""")
 
-    body = f"""<div class="banner"><strong>Direct 16:9 PDFs &amp; Presenter Controls:</strong> Download any deck directly as a 16:9 Coffee &amp; Cream PDF or launch interactive mode (<code>&larr;</code>/<code>&rarr;</code>, <code>N</code> notes, <code>G</code> grid, <code>F</code> fullscreen).</div>
+    body = f"""<div class="panel" style="margin-bottom:1.2rem;border-left:4px solid var(--teal);">
+  <p class="eyebrow">How to Read or Present These Decks (Zero Background Assumed)</p>
+  <p style="margin:0.2rem 0 0;">Every deck explains the big picture in plain everyday words before introducing any technical term. Open any deck to present in your browser (<code>&larr;</code>/<code>&rarr;</code> to move slides, <code>N</code> for speaker notes, <code>G</code> for slide overview) or click <strong>Download 16:9 PDF</strong> for a ready-to-share conference slide file.</p>
+</div>
 <div class="grid">{"".join(cards)}</div>"""
     return shell_fn("Conference Slide Decks", "decks", hero, body, depth=0)
 
@@ -455,6 +465,10 @@ def build_prototypes_page(
 </article>""")
 
     body = f"""<div class="banner"><strong>Run All 7 Prototypes Locally:</strong> <code>python3 prototypes/run_all_prototypes.py</code> &amp; <code>pytest platform/backend/tests/test_prototypes.py</code>. All claims remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>).</div>
+<div class="panel" style="background:#efe7dc;border-color:#c9b8a3;margin-bottom:1.1rem;">
+  <div class="eyebrow">New Here? Plain-English Starting Guide (Zero Background Needed)</div>
+  <p style="margin:0.35rem 0 0;font-size:0.93rem;">Each card below is a small, self-contained Python program you can run on a normal laptop with no special AI chips. Each tool proves one real-world failure wall—like memory-wire slowdowns, unsafe tool permissions, or robot crashes—and prints a tamper-evident SHA-256 receipt you can verify yourself.</p>
+</div>
 <div class="grid">{"".join(cards)}</div>"""
     return shell_fn("Platform Prototypes", "prototypes", hero, body, depth=0)
 

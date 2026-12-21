@@ -93,9 +93,10 @@ export default function DecksClientPage({
       />
 
       <BoundaryNote>
-        <strong>Presenter Shortcuts:</strong> Use <code>←</code> / <code>→</code> to navigate slides, <code>N</code> to
-        toggle speaker notes, <code>G</code> for slide grid overview, and <code>P</code> to print/export PDF. All decks
-        stay at <code>claims_allowed: false</code> until Human Meaning Review.
+        <strong>New Here? Zero Background Needed:</strong> Start with <strong>DECK-00 (Big-Picture Keynote)</strong> for
+        the full 6-wall overview in plain English, then pick any platform track. Shortcuts: <code>←</code> /{" "}
+        <code>→</code> navigate slides, <code>N</code> toggles speaker notes, <code>G</code> opens slide grid,{" "}
+        <code>P</code> prints 16:9 PDF. All decks stay at <code>claims_allowed: false</code> until Human Meaning Review.
       </BoundaryNote>
 
       <section className="panel" style={{ padding: "12px 16px" }}>

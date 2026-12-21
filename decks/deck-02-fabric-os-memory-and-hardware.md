@@ -70,7 +70,7 @@
 ## Slide 6: Measured Verification: lab02_memory_bandwidth_roofline
 *Repeatable CPU Proof · ~2.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
 
-**Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.**
+**Single-user decode is strictly memory-bound: 4-bit number packing cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting math-unit capacity.**
 
 - 1 user, standard 16-bit numbers: 41.79 ms/word
 - 1 user, compact 4-bit numbers: 10.45 ms/word
@@ -80,16 +80,16 @@
 > **Speaker Notes:** Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.
 
 ---
-## Slide 7: FabricOS — Fast Memory-Wire Serving & One-Time Server State
+## Slide 7: FabricOS — Memory-First Serving, Shared Memory Lanes & Majority-Vote State
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:memory-bandwidth-serving-and-hardware-codesign`*
 
-**Splits reading long prompts from writing single words, reuses shared prompt memory across users, stores numbers in compact formats, and logs every external action once across a majority of servers**
+**Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prompt memory, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects**
 
 - Live workspaces: /fabric, /labs, /operations
-- Failure avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM
-- Next 2-week target: Benchmark regime-aware routing + shared prefix KV fabric + idempotent quorum handoffs in Fabric planner
+- Failure avoided: Buying faster math speed while single-user decode remains limited by memory-wire speed on off-chip chip memory
+- Next 2-week target: Benchmark regime-aware routing + shared prompt memory + safe majority-vote handoffs in Fabric planner
 
-> **Speaker Notes:** Full North Star thesis: Splits reading long prompts from writing single words, reuses shared prompt memory across users, stores numbers in compact formats, and logs every external action once across a majority of servers.
+> **Speaker Notes:** Full North Star thesis: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.
 
 ---
 ## Slide 8: Where This Rule Holds — and Where It Stops
@@ -109,7 +109,7 @@
 
 **If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck**
 
-- Kill gate: Stop dynamic routing if moving saved prompt memory adds more than 15 ms delay or fails to beat the best fixed serving setup by at least 20%
+- Kill gate: Kill regime switching if saved-memory handoff adds >15 ms overhead or fails to beat the best static serving profile by >=20% goodput
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.

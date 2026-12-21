@@ -129,10 +129,10 @@
       "layout": "north_stars",
       "kicker": "Platform Architecture Blueprint",
       "title": "AtlasOS — Evidence-Pinned Research & Claim Governance",
-      "subtitle": "Turns raw papers, course proofs, and incident reports into file-hashed claims that stay blocked until independent human Meaning Review, stopping hype and unverified drift",
+      "subtitle": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift",
       "bullets": [
         "Live workspaces: /atlas, /evidence, /blind, /overview",
-        "Failure avoided: Promoting raw model summaries into trusted facts without file hashes or human Meaning Review",
+        "Failure avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review",
         "Next 2-week target: Unify Paper Findings Vault (`analysis/papers/`) with Watchlist drift radar and blind Meaning Review"
       ],
       "visual": {
@@ -140,7 +140,7 @@
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Full North Star thesis: Turns raw papers, course proofs, and incident reports into file-hashed claims that stay blocked until independent human Meaning Review, stopping hype and unverified drift."
+      "speaker_notes": "Full North Star thesis: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift."
     },
     {
       "number": 8,
@@ -167,7 +167,7 @@
       "title": "What Would Prove This Wrong (And What We Do Not Claim)",
       "subtitle": "If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind",
       "bullets": [
-        "Kill gate: Pause rollout if human Meaning Review slows weekly updates or if group-level pooling fails to cut false rollbacks by at least 50%",
+        "Kill gate: Pause expansion if Meaning Review turnaround blocks weekly curation or if partial-pooling eval gates fail to cut false rollbacks by >=50%",
         "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
       ],
       "visual": {

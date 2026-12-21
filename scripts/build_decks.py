@@ -288,7 +288,7 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "subtitle": "Turning 94 trends and 31 courses into concrete, verifiable operating systems.",
             "bullets": [
                 "AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review",
-                "FabricOS: cuts memory-wire stalls with 4-bit weights, paged KV, and batched decode",
+                "FabricOS: cuts memory-wire stalls with compact 4-bit numbers, tight memory packing, and grouped user output",
                 "AgentOS: runs coding and ops agents inside hard permission and verifier airlocks",
                 "World-Action & Science OS: enforces 3D contact fences and physical symmetry laws",
             ],
@@ -416,6 +416,35 @@ def _format_lab_metrics(metrics: dict[str, Any]) -> list[str]:
     return out
 
 
+_SLIDE_PLAIN_MAP: tuple[tuple[str, str], ...] = (
+    ("Roofline-Native", "Memory-First"),
+    ("KV Fabric", "Shared Memory Lanes"),
+    ("Quorum State", "Majority-Vote State"),
+    ("KV migration", "saved-memory handoff"),
+    ("MPC horizons", "short-step lookahead plans"),
+    ("INT4 compression", "4-bit number packing"),
+    ("INT4", "4-bit"),
+    ("off-chip HBM", "off-chip chip memory"),
+    ("HBM", "chip memory"),
+    ("FLOPs", "math speed"),
+    ("shared prefix KV fabric", "shared prompt memory"),
+    ("paged KV", "tight memory packing"),
+    ("KV cache", "saved conversation memory"),
+    ("idempotent quorum handoffs", "safe majority-vote handoffs"),
+    ("quorum", "majority-vote"),
+    ("compute saturation", "math-unit capacity"),
+    ("memory-bandwidth bound", "limited by memory-wire speed"),
+)
+
+
+def _plain_slide_text(text: str) -> str:
+    """Translate insider acronyms on slide surfaces into plain, zero-background English."""
+    out = text or ""
+    for old, new in _SLIDE_PLAIN_MAP:
+        out = out.replace(old, new)
+    return out
+
+
 def build_track_deck(
     cfg: dict[str, Any],
     wp_by_pillar: dict[str, dict[str, Any]],
@@ -507,7 +536,7 @@ def build_track_deck(
             "layout": "chart",
             "kicker": "Repeatable CPU Proof",
             "title": f"Measured Verification: {lab.get('lab_id', 'CPU Lab')}",
-            "subtitle": lab.get("takeaway", "Repeatable Python check of the core mechanism."),
+            "subtitle": _plain_slide_text(lab.get("takeaway", "Repeatable Python check of the core mechanism.")),
             "bullets": _format_lab_metrics(lab.get("metrics") or {}),
             "visual": {"kind": "lab_chart", "key": "labs"},
             "timing_min": 2.5,
@@ -517,12 +546,12 @@ def build_track_deck(
             "number": 7,
             "layout": "north_stars",
             "kicker": "Platform Architecture Blueprint",
-            "title": ns["name"],
-            "subtitle": _first_sentence(ns["thesis"], 26),
+            "title": _plain_slide_text(ns["name"]),
+            "subtitle": _plain_slide_text(_first_sentence(ns["thesis"], 26)),
             "bullets": [
                 f"Live workspaces: {', '.join(ns.get('studio_routes', []))}",
-                f"Failure avoided: {_first_sentence((ns.get('anti_patterns') or ['Unverified drift'])[0], 20)}",
-                f"Next 2-week target: {_first_sentence((ns.get('roadmap') or {}).get('now_2w', 'Run end-to-end verification benchmarks'), 20)}",
+                f"Failure avoided: {_plain_slide_text(_first_sentence((ns.get('anti_patterns') or ['Unverified drift'])[0], 20))}",
+                f"Next 2-week target: {_plain_slide_text(_first_sentence((ns.get('roadmap') or {}).get('now_2w', 'Run end-to-end verification benchmarks'), 20))}",
             ],
             "visual": {"kind": "iso25d_pillar", "key": cfg["pillar_slug"]},
             "timing_min": 2.5,
@@ -550,7 +579,7 @@ def build_track_deck(
             "title": "What Would Prove This Wrong (And What We Do Not Claim)",
             "subtitle": _first_sentence(wp["why_ladder"]["disproof_test"], 24),
             "bullets": [
-                f"Kill gate: {_first_sentence(kg, 20)}"
+                f"Kill gate: {_plain_slide_text(_first_sentence(kg, 20))}"
                 for kg in (
                     [ns["kill_gates"]]
                     if isinstance(ns.get("kill_gates"), str) and ns.get("kill_gates").strip()

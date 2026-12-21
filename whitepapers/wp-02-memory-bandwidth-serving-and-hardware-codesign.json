@@ -6,7 +6,7 @@
   "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
   "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 16 Pinned Trends",
   "north_star_id": "fabric-os",
-  "north_star_name": "FabricOS — Fast Memory-Wire Serving & One-Time Server State",
+  "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
   "fundamental_limit": "waiting_or_movement",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

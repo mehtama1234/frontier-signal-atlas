@@ -251,7 +251,7 @@
           "subtitle": "Turning 94 trends and 31 courses into concrete, verifiable operating systems.",
           "bullets": [
             "AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review",
-            "FabricOS: cuts memory-wire stalls with 4-bit weights, paged KV, and batched decode",
+            "FabricOS: cuts memory-wire stalls with compact 4-bit numbers, tight memory packing, and grouped user output",
             "AgentOS: runs coding and ops agents inside hard permission and verifier airlocks",
             "World-Action & Science OS: enforces 3D contact fences and physical symmetry laws"
           ],
@@ -328,7 +328,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "b8b5ebbb37742bf0f481e9be4650d88446c0afb626660a7718974b44a04c6526",
+          "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -474,10 +474,10 @@
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
           "title": "AtlasOS — Evidence-Pinned Research & Claim Governance",
-          "subtitle": "Turns raw papers, course proofs, and incident reports into file-hashed claims that stay blocked until independent human Meaning Review, stopping hype and unverified drift",
+          "subtitle": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift",
           "bullets": [
             "Live workspaces: /atlas, /evidence, /blind, /overview",
-            "Failure avoided: Promoting raw model summaries into trusted facts without file hashes or human Meaning Review",
+            "Failure avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review",
             "Next 2-week target: Unify Paper Findings Vault (`analysis/papers/`) with Watchlist drift radar and blind Meaning Review"
           ],
           "visual": {
@@ -485,7 +485,7 @@
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Full North Star thesis: Turns raw papers, course proofs, and incident reports into file-hashed claims that stay blocked until independent human Meaning Review, stopping hype and unverified drift."
+          "speaker_notes": "Full North Star thesis: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift."
         },
         {
           "number": 8,
@@ -512,7 +512,7 @@
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
           "subtitle": "If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind",
           "bullets": [
-            "Kill gate: Pause rollout if human Meaning Review slows weekly updates or if group-level pooling fails to cut false rollbacks by at least 50%",
+            "Kill gate: Pause expansion if Meaning Review turnaround blocks weekly curation or if partial-pooling eval gates fail to cut false rollbacks by >=50%",
             "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -668,7 +668,7 @@
           "layout": "chart",
           "kicker": "Repeatable CPU Proof",
           "title": "Measured Verification: lab02_memory_bandwidth_roofline",
-          "subtitle": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.",
+          "subtitle": "Single-user decode is strictly memory-bound: 4-bit number packing cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting math-unit capacity.",
           "bullets": [
             "1 user, standard 16-bit numbers: 41.79 ms/word",
             "1 user, compact 4-bit numbers: 10.45 ms/word",
@@ -686,19 +686,19 @@
           "number": 7,
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
-          "title": "FabricOS — Fast Memory-Wire Serving & One-Time Server State",
-          "subtitle": "Splits reading long prompts from writing single words, reuses shared prompt memory across users, stores numbers in compact formats, and logs every external action once across a majority of servers",
+          "title": "FabricOS — Memory-First Serving, Shared Memory Lanes & Majority-Vote State",
+          "subtitle": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prompt memory, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects",
           "bullets": [
             "Live workspaces: /fabric, /labs, /operations",
-            "Failure avoided: Buying faster FLOPs while single-user decode remains memory-bandwidth bound on off-chip HBM",
-            "Next 2-week target: Benchmark regime-aware routing + shared prefix KV fabric + idempotent quorum handoffs in Fabric planner"
+            "Failure avoided: Buying faster math speed while single-user decode remains limited by memory-wire speed on off-chip chip memory",
+            "Next 2-week target: Benchmark regime-aware routing + shared prompt memory + safe majority-vote handoffs in Fabric planner"
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "memory-bandwidth-serving-and-hardware-codesign"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Full North Star thesis: Splits reading long prompts from writing single words, reuses shared prompt memory across users, stores numbers in compact formats, and logs every external action once across a majority of servers."
+          "speaker_notes": "Full North Star thesis: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects."
         },
         {
           "number": 8,
@@ -725,7 +725,7 @@
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
           "subtitle": "If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck",
           "bullets": [
-            "Kill gate: Stop dynamic routing if moving saved prompt memory adds more than 15 ms delay or fails to beat the best fixed serving setup by at least 20%",
+            "Kill gate: Kill regime switching if saved-memory handoff adds >15 ms overhead or fails to beat the best static serving profile by >=20% goodput",
             "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -899,11 +899,11 @@
           "number": 7,
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
-          "title": "AgentOS — Checked Software Factories & Locked Tool Execution",
-          "subtitle": "Runs automated coding and operations helpers inside locked tool permissions, explicit change-authority maps, saved replay rooms, and automatic property checks so bugs are blocked before human review",
+          "title": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
+          "subtitle": "Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles",
           "bullets": [
             "Live workspaces: /agents, /operations, /",
-            "Failure avoided: Trusting polite prompt refusals instead of hard least-privilege permission locks on every tool",
+            "Failure avoided: Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks",
             "Next 2-week target: Enforce least-privilege tool locks + authority maps + TITO verified trace logging in durable AgentOS runs"
           ],
           "visual": {
@@ -911,7 +911,7 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Full North Star thesis: Runs automated coding and operations helpers inside locked tool permissions, explicit change-authority maps, saved replay rooms, and automatic property checks so bugs are blocked before human review."
+          "speaker_notes": "Full North Star thesis: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles—turning review from manual diff reading into verified invariant discharge."
         },
         {
           "number": 8,
@@ -938,7 +938,7 @@
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
           "subtitle": "If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails",
           "bullets": [
-            "Kill gate: Stop writing formal check rules if upkeep takes more than 3 engineer-days per module or automatic checks clear fewer than 60% of routine changes",
+            "Kill gate: Kill formal-oracle authoring if invariant maintenance exceeds 3 engineer-days/module or auto-discharge falls below 60%",
             "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -1112,11 +1112,11 @@
           "number": 7,
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
-          "title": "World-Action OS — Contact-Safe Robots & Steady 3D World Simulators",
-          "subtitle": "Pairs fast 4-step straight action paths, gentle spring-like force limits, persistent 3D point maps, and short adaptive lookahead so robots and simulators stay safe under millimeter bumps and drift",
+          "title": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
+          "subtitle": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short short-step lookahead plans so physical robots and driving simulators stay safe under contact jitter and rollout drift",
           "bullets": [
             "Live workspaces: /labs, /atlas",
-            "Failure avoided: Running slow 50-step action generation with stiff rigid arms during tight physical contact",
+            "Failure avoided: Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation",
             "Next 2-week target: Validate 4-step OT flow + impedance compliance + async 2 Hz physics conservation probes in Zero-GPU sims"
           ],
           "visual": {
@@ -1124,7 +1124,7 @@
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Full North Star thesis: Pairs fast 4-step straight action paths, gentle spring-like force limits, persistent 3D point maps, and short adaptive lookahead so robots and simulators stay safe under millimeter bumps and drift."
+          "speaker_notes": "Full North Star thesis: Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift."
         },
         {
           "number": 8,
@@ -1151,7 +1151,7 @@
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
           "subtitle": "If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind",
           "bullets": [
-            "Kill gate: Stop 3D point-map anchoring if loop-closure drift drops by less than 3x or if rare-event variety collapses into static replay",
+            "Kill gate: Kill 3D point hybridization if loop-closure mismatch drop is <3x or if rare-event diversity collapses to static log replay",
             "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -1324,11 +1324,11 @@
           "number": 7,
           "layout": "north_stars",
           "kicker": "Platform Architecture Blueprint",
-          "title": "Autonomous Science OS — Built-In Physical Laws & Direct Lab Funnels",
-          "subtitle": "Builds rotation rules, shape-conservation laws, and failed lab outcomes directly into discovery models so small furnace and wet-lab budgets yield more than 2x as many real hits",
+          "title": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
+          "subtitle": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits",
           "bullets": [
             "Live workspaces: /labs, /evidence",
-            "Failure avoided: Training discovery models only on published successes while throwing away failed lab and furnace trials",
+            "Failure avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes",
             "Next 2-week target: Quantify negative-label active-learning hit lift and invariant-filtered SINDy recovery at 12% noise"
           ],
           "visual": {
@@ -1336,7 +1336,7 @@
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Full North Star thesis: Builds rotation rules, shape-conservation laws, and failed lab outcomes directly into discovery models so small furnace and wet-lab budgets yield more than 2x as many real hits."
+          "speaker_notes": "Full North Star thesis: Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits."
         },
         {
           "number": 8,
@@ -1363,7 +1363,7 @@
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
           "subtitle": "If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind",
           "bullets": [
-            "Kill gate: Stop failure-aware active filtering if real lab success lift drops below 1.5x per 100 furnace runs",
+            "Kill gate: Kill negative-label active filtering if realized physical hit lift is <1.5x per 100 furnace runs",
             "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
