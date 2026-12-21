@@ -23,7 +23,7 @@ review_status: draft_awaiting_meaning_review
 
 ### Plain-English Topic Primer (Zero Background Needed)
 
-Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model, and how to test for hidden dangerous abilities. Training only on human approval ratings can teach a program to sound agreeable instead of being right. Reliable safety combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules.
+Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model. Also, how to test for hidden dangerous abilities. Training only on human approval ratings can teach a program to sound agreeable instead of being right. Reliable safety combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules.
 
 **Binding Limits Here:** Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
@@ -36,12 +36,27 @@ Even when an AI program is capable, getting it to follow human rules—and verif
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`stanford-cs336-lm-from-scratch-concepts-research`, `stanford-cs329h-human-preferences-concepts-research`, `ai-safety-mechanistic-interp-concepts-research`) supplying formal bounds and fast CPU checks.
-- **Middle Layer (Mechanisms):** 4 direct system tracks showing the exact change and failure condition for each subtopic.
-- **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `boundary_constraint` (1), `incentive_or_proxy_gap` (2) showing where simple scaling stops working.
-- **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
+- **Base Layer (First Principles):** Course anchors (`stanford-cs336-lm-from-scratch-concepts-research`, `stanford-cs329h-human-preferences-concepts-research`, `ai-safety-mechanistic-interp-concepts-research`) supply formal bounds and fast CPU checks.
+- **Middle Layer (Mechanisms):** 4 direct system tracks show each exact change and failure condition.
+- **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `boundary_constraint` (1), `incentive_or_proxy_gap` (2) mark where simple scaling stops working.
+- **Top Layer (Disproof & Gate):** Disproof tests per track sit under the `claims_allowed: false` human Meaning Review gate.
 
 <!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Preference Aggregation, Interpretability & Technical AI Safety so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
+
+---
+
+# Words Defined Before You Read
+## Plain-English Terms Used in This Deck (5 terms)
+
+| Word or Term | Plain-English Meaning |
+| --- | --- |
+| `sae` / `saes` | Sparse Autoencoder, a small side network trained to break dense internal model numbers into a few readable on-off signals at a time. |
+| `rlvr` | Reinforcement Learning with Verifiable Rewards, training a program with automatic pass-fail tests instead of loose human style ratings. |
+| `superposition` | Packing more distinct concepts into a neural layer than it has dimensions by storing them along overlapping directions. |
+| `mechanistic` | Tracing step-by-step internal circuits and number operations inside a model rather than judging it only by outside inputs and outputs. |
+| `counterfactual` | A structured what-if test that alters one factor while holding the rest of the scenario fixed to measure its causal effect. |
+
+<!-- Speaker Notes: Define only the exact technical words that appear in the Preference Aggregation, Interpretability & Technical AI Safety slides before diving into the mechanisms. Readers need zero prior background to follow the rest of the deck. -->
 
 ---
 
@@ -54,10 +69,10 @@ Even when an AI program is capable, getting it to follow human rules—and verif
 - **Why the Mechanism Works:** Exact outcome checks cannot be fooled by polite formatting or verbose flattery, focusing reinforcement updates on genuine error checking and self-correction.
 - **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** Learned preference proxies carry out-of-distribution blind spots that aggressive policy optimization exploits until true quality collapses.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.
+  - *Academia:* Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization). In contrast, deterministic outcome verifiers eliminate style-hacking inside checkable domains.
   - *Industrial Lab:* Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.
-  - *Industry:* Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.
-  - *Gap Diagnosis:* Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.
+  - *Industry:* Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists. Also, discover that weak test suites still get reward-hacked.
+  - *Gap Diagnosis:* Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy. Even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.
 - **Disproof Test:** If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.
 - **SHA-256 Source Pin:** `c5d39befa29a7acfac821d93d3c59448255850477bdabb39d9c0b045c0879ddc` (`stanford-cs336-lm-from-scratch-concepts-research` -> `analysis/why-ladder/rlvr-verifiable-rewards.json`)
 
@@ -72,12 +87,12 @@ Even when an AI program is capable, getting it to follow human rules—and verif
 - **Why It Is Hard:** If everyone agrees on one shared axis—such as faster speed or fewer bugs—no voting loop happens and one shared ranking works cleanly.
 - **What Actually Changes:** Alignment design replaces one-size-fits-all scalar preference averaging with steerable, pluralistic, or explicitly policy-scoped preference models.
 - **Why the Mechanism Works:** Separating genuinely conflicting user preferences avoids collapsing distinct valid styles into a bland averaged compromise that loses pairwise votes to specialized alternatives.
-- **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** Even perfectly rational voters produce cyclic majority loops (A > B > C > A), proving no single scalar ranking can faithfully represent diverse groups.
+- **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** Even perfectly rational voters produce cyclic majority loops (A > B > C > A). This proves no single scalar ranking can faithfully represent diverse groups.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove that aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow's impossibility limits.
+  - *Academia:* Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove. That aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow's impossibility limits.
   - *Industrial Lab:* Alignment labs are moving beyond single scalar Bradley-Terry reward models toward steerable system prompts, constitutional multi-objective specs, and preference-conditioned policies.
   - *Industry:* Global enterprise deployments hit friction when one default assistant tone satisfies neither terse developers, cautious legal teams, nor exploratory students.
-  - *Gap Diagnosis:* Most post-training pipelines still assume human comparisons are noisy samples of one universal scalar utility, ignoring social-choice cycles that make a single averaged model unsatisfying to every subgroup.
+  - *Gap Diagnosis:* Most post-training pipelines still assume human comparisons are noisy samples of one universal scalar utility. Ignoring social-choice cycles that make a single averaged model unsatisfying to every subgroup.
 - **Disproof Test:** When all users share single-peaked preferences along one shared axis (like lower latency), a unique Condorcet winner exists and scalar ranking works cleanly.
 - **SHA-256 Source Pin:** `94fa69ebdf25a58ce0133599e8fad220c76bead4d450cc241dc41a4b44dec944` (`stanford-cs329h-human-preferences-concepts-research` -> `analysis/why-ladder/social-choice-condorcet-cycles.json`)
 
@@ -97,7 +112,7 @@ Even when an AI program is capable, getting it to follow human rules—and verif
   - *Academia:* Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching.
   - *Industrial Lab:* Interpretability teams scale overcomplete Sparse Autoencoders (SAEs) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.
   - *Industry:* Applied safety teams still struggle to deploy SAE monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.
-  - *Gap Diagnosis:* Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.
+  - *Gap Diagnosis:* Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use. And backup circuits can hide true drivers.
 - **Disproof Test:** If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.
 - **SHA-256 Source Pin:** `0bebfa68c7ba036ae2dd29e0987651b5322ef051a9eb1c004cc3bf4b0865de59` (`ai-safety-mechanistic-interp-concepts-research` -> `analysis/why-ladder/causal-activation-patching.json`)
 
@@ -117,7 +132,7 @@ Even when an AI program is capable, getting it to follow human rules—and verif
   - *Academia:* Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.
   - *Industrial Lab:* Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.
   - *Industry:* Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.
-  - *Gap Diagnosis:* Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model.
+  - *Gap Diagnosis:* Teams treat zero-shot public refusal benchmarks as safety certificates. Ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model.
 - **Disproof Test:** If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together.
 - **SHA-256 Source Pin:** `b2f259918b01633e02bc49e4df6abc3a7901a1c1774df3120be5df1a8a95fdb1` (`ai-safety-mechanistic-interp-concepts-research` -> `analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json`)
 
@@ -129,7 +144,7 @@ Even when an AI program is capable, getting it to follow human rules—and verif
 
 - **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `preference_alignment_interpretability_and_safety` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
 - **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
-- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
+- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `stanford-cs336-lm-from-scratch-concepts-research` -> `analysis/why-ladder/rlvr-verifiable-rewards.json` (`c5d39befa29a7acf...`)
   - `stanford-cs329h-human-preferences-concepts-research` -> `analysis/why-ladder/social-choice-condorcet-cycles.json` (`94fa69ebdf25a58c...`)

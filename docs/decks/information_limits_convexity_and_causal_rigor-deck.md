@@ -23,7 +23,7 @@ review_status: draft_awaiting_meaning_review
 
 ### Plain-English Topic Primer (Zero Background Needed)
 
-Before building a complex AI system, math and statistics set hard floors on what any program can ever learn from a given dataset. This topic studies the minimum bits needed to compress data, exact mathematical proofs that an optimization reached the best possible answer, and how hidden causes or noisy sensors twist raw averages. No amount of extra computing power can recover information that was never measured or fix a biased cause-and-effect assumption. Checking these math floors first saves teams from chasing impossible targets.
+Before building a complex AI system, math and statistics set hard floors on what any program can ever learn from a given dataset. This topic studies the minimum bits needed to compress data, exact mathematical proofs that an optimization reached the best possible answer. Also, how hidden causes or noisy sensors twist raw averages. No amount of extra computing power can recover information that was never measured or fix a biased cause-and-effect assumption. Checking these math floors first saves teams from chasing impossible targets.
 
 **Binding Limits Here:** Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Sample Support Limit (`sample_support`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
@@ -36,12 +36,26 @@ Before building a complex AI system, math and statistics set hard floors on what
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`david-mackay-information-theory-concepts-research`, `stanford-ee364a-convex-optimization-concepts-research`, `statistical-rethinking-2026-concepts-research`) supplying formal bounds and fast CPU checks.
-- **Middle Layer (Mechanisms):** 4 direct system tracks showing the exact change and failure condition for each subtopic.
-- **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `boundary_constraint` (1), `sample_support` (2) showing where simple scaling stops working.
-- **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
+- **Base Layer (First Principles):** Course anchors (`david-mackay-information-theory-concepts-research`, `stanford-ee364a-convex-optimization-concepts-research`, `statistical-rethinking-2026-concepts-research`) supply formal bounds and fast CPU checks.
+- **Middle Layer (Mechanisms):** 4 direct system tracks show each exact change and failure condition.
+- **Limit Boundary (Hard Walls):** Cross-section markers labeled `information` (1), `boundary_constraint` (1), `sample_support` (2) mark where simple scaling stops working.
+- **Top Layer (Disproof & Gate):** Disproof tests per track sit under the `claims_allowed: false` human Meaning Review gate.
 
 <!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Information Theory, Convex Duality & Causal-Bayesian Rigor so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
+
+---
+
+# Words Defined Before You Read
+## Plain-English Terms Used in This Deck (4 terms)
+
+| Word or Term | Plain-English Meaning |
+| --- | --- |
+| `kl divergence` | A directional score measuring how far one probability distribution drifts away from a chosen reference distribution. |
+| `convex duality` | A math pairing that turns a hard constrained optimization problem into a companion problem whose value certifies how close any answer is to optimal. |
+| `bayesian` | A probability framework that updates beliefs systematically whenever new data arrives and tracks uncertainty instead of a single point guess. |
+| `collider` | A variable caused by two separate factors; filtering on it creates a false statistical link between those two independent causes. |
+
+<!-- Speaker Notes: Define only the exact technical words that appear in the Information Theory, Convex Duality & Causal-Bayesian Rigor slides before diving into the mechanisms. Readers need zero prior background to follow the rest of the deck. -->
 
 ---
 
@@ -52,12 +66,12 @@ Before building a complex AI system, math and statistics set hard floors on what
 - **Why It Is Hard:** If a stream is pure uniform random noise with zero repeating structure, no code or model can shrink it below raw length.
 - **What Actually Changes:** Information-theoretic analysis unifies BPE tokenization and cross-entropy pretraining as optimal variable-length coding approaching the source entropy floor.
 - **Why the Mechanism Works:** Matching symbol lengths and predicted probabilities to true stream frequencies minimizes both sequence length (quadratic attention cost) and wasted mismatch bits.
-- **Fundamental Limit (`information` — Information Limit):** No lossless representation can compress below true source entropy, and every mismatch between model Q and reality P pays a strict non-negative bit penalty.
+- **Fundamental Limit (`information` — Information Limit):** No lossless representation can compress below true source entropy. Also, every mismatch between model Q and reality P pays a strict non-negative bit penalty.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
+  - *Academia:* David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length. Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
   - *Industrial Lab:* Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
   - *Industry:* Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.
-  - *Gap Diagnosis:* Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.
+  - *Gap Diagnosis:* Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail. In contrast, MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.
 - **Disproof Test:** Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.
 - **SHA-256 Source Pin:** `8e304f73bfaea6006f0d2b5e4482a2ef8ffed38fc1fae3c9815632fa529fa2a4` (`david-mackay-information-theory-concepts-research` -> `analysis/why-ladder/shannon-source-coding-limit.json`)
 
@@ -74,7 +88,7 @@ Before building a complex AI system, math and statistics set hard floors on what
 - **Why the Mechanism Works:** Every local valley is guaranteed global, KKT complementary slackness identifies exact bottleneck constraints, and the duality gap bounds remaining error to zero.
 - **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** Non-convex heuristics can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition, and solve hard constraints in polynomial time via log-barrier paths.
+  - *Academia:* Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition. Also, solve hard constraints in polynomial time via log-barrier paths.
   - *Industrial Lab:* Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.
   - *Industry:* Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.
   - *Gap Diagnosis:* Deep-learning engineers often default to heuristic non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.
@@ -89,12 +103,12 @@ Before building a complex AI system, math and statistics set hard floors on what
 **Maturity:** `deploying` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Anchor:** `statistical-rethinking-2026-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why can adding more control columns to a study invent fake patterns, and why do tiny groups always top raw rankings?
-- **Why It Is Hard:** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias; and when a group has huge data, blending barely moves it.
+- **Why It Is Hard:** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias. And when a group has huge data, blending barely moves it.
 - **What Actually Changes:** Causal-Bayesian modeling declares the arrow structure (DAG) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution.
 - **Why the Mechanism Works:** Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.
 - **Fundamental Limit (`sample_support` — Sample Support Limit):** Observational tables look identical for forks and colliders, and isolated small-group averages are dominated by random luck.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically.
+  - *Academia:* Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on. Also, that hierarchical partial pooling cuts small-group MSE dramatically.
   - *Industrial Lab:* Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.
   - *Industry:* Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.
   - *Gap Diagnosis:* Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions.
@@ -109,14 +123,14 @@ Before building a complex AI system, math and statistics set hard floors on what
 **Maturity:** `emerging` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Anchor:** `david-mackay-information-theory-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why do noisy measuring tools shrink real trends toward zero even when you collect millions of readings?
-- **Why It Is Hard:** When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model—naive slopes stay sharp and richer models earn higher credit.
+- **Why It Is Hard:** When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model. Naive slopes stay sharp and richer models earn higher credit.
 - **What Actually Changes:** Probabilistic model evaluation integrates likelihood over all plausible parameter settings (marginal evidence) and models noisy inputs as measurements of hidden true variables.
 - **Why the Mechanism Works:** Probability conservation automatically penalizes vague overly flexible models, while explicit sensor-error modeling restores slopes flattened by input noise.
-- **Fundamental Limit (`sample_support` — Sample Support Limit):** With finite data, peak-fit scoring overfits; and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.
+- **Fundamental Limit (`sample_support` — Sample Support Limit):** With finite data, peak-fit scoring overfits. And with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.
   - *Industrial Lab:* Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.
-  - *Industry:* Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.
+  - *Industry:* Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows. This happens because input noise bias does not average out with N.
   - *Gap Diagnosis:* Teams assume 'more rows fix noisy sensors' and 'cross-validation alone picks complexity,' missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.
 - **Disproof Test:** If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes.
 - **SHA-256 Source Pin:** `3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce` (`david-mackay-information-theory-concepts-research` -> `analysis/why-ladder/bayesian-occams-razor.json`)
@@ -129,7 +143,7 @@ Before building a complex AI system, math and statistics set hard floors on what
 
 - **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `information_limits_convexity_and_causal_rigor` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
 - **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
-- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
+- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `david-mackay-information-theory-concepts-research` -> `analysis/why-ladder/shannon-source-coding-limit.json` (`8e304f73bfaea600...`)
   - `stanford-ee364a-convex-optimization-concepts-research` -> `analysis/why-ladder/lagrange-duality-and-slater.json` (`b54fe9279b31423c...`)

@@ -36,28 +36,40 @@ Designing a new medicine, protein, or battery material requires finding a molecu
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`) supplying formal bounds and fast CPU checks.
-- **Middle Layer (Mechanisms):** 4 direct system tracks showing the exact change and failure condition for each subtopic.
-- **Limit Boundary (Hard Walls):** Cross-section markers labeled `boundary_constraint` (1), `feedback_or_delay` (2), `sample_support` (1) showing where simple scaling stops working.
-- **Top Layer (Disproof & Gate):** Disproof tests per track plus the `claims_allowed: false` human Meaning Review gate.
+- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`) supply formal bounds and fast CPU checks.
+- **Middle Layer (Mechanisms):** 4 direct system tracks show each exact change and failure condition.
+- **Limit Boundary (Hard Walls):** Cross-section markers labeled `boundary_constraint` (1), `feedback_or_delay` (2), `sample_support` (1) mark where simple scaling stops working.
+- **Top Layer (Disproof & Gate):** Disproof tests per track sit under the `claims_allowed: false` human Meaning Review gate.
 
 <!-- Speaker Notes: Start by reading the Plain-English Topic Primer for AI for Science, Bio/Drug Discovery & Materials Automation so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
+
+---
+
+# Words Defined Before You Read
+## Plain-English Terms Used in This Deck (2 terms)
+
+| Word or Term | Plain-English Meaning |
+| --- | --- |
+| `dft` | Density Functional Theory, a quantum-physics calculation that estimates electron energy in atoms and molecules from electron density. |
+| `bayesian` | A probability framework that updates beliefs systematically whenever new data arrives and tracks uncertainty instead of a single point guess. |
+
+<!-- Speaker Notes: Define only the exact technical words that appear in the AI for Science, Bio/Drug Discovery & Materials Automation slides before diving into the mechanisms. Readers need zero prior background to follow the rest of the deck. -->
 
 ---
 
 # Subtopic 1/4: Biomolecular Structure Prediction & De Novo Protein Design
 **Maturity:** `inflecting` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Anchor:** `frontier-signal-atlas` | `claims_allowed: false`
 
-- **Why It Is a Problem:** If AI can now predict the 3D shape of almost any protein and drug pair, why do new medicines still take years to test in real labs?
+- **Why It Is a Problem:** If AI can now predict the 3D shape of almost any protein and drug pair. Why do new medicines still take years to test in real labs?
 - **Why It Is Hard:** For narrow, well-characterized binder targets where lab assays run fast in parallel, AI shortlists already cut early discovery from years to months.
 - **What Actually Changes:** Computational biology shifted from rigid physics docking and single-protein folding to unified all-atom diffusion models (AlphaFold 3, Boltz-1/2) that jointly predict protein, nucleic-acid, and small-molecule complexes.
 - **Why the Mechanism Works:** Joint all-atom modeling narrows millions of candidate molecules down to a focused shortlist of plausible binders in hours instead of years of blind high-throughput screening.
-- **Fundamental Limit (`sample_support` — Sample Support Limit):** It addresses the sample_support limit of exploring vast chemical/sequence space, though physical wet-lab assays remain mandatory because training data over-represents crystallized static structures rather than messy living biology.
+- **Fundamental Limit (`sample_support` — Sample Support Limit):** It addresses the sample_support limit of exploring vast chemical/sequence space. Though physical wet-lab assays remain mandatory because training data over-represents crystallized static structures rather than messy living biology.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Structural-biology models progressed from single-chain folding (AlphaFold 2) to all-atom biomolecular complexes (AlphaFold 3, RoseTTAFold All-Atom, open-source Boltz-1/2), modeling proteins, DNA/RNA, and small-molecule ligands together.
-  - *Industrial Lab:* Labs combine diffusion structure generators (RFdiffusion, AlphaFold 3) with inverse-folding models to propose thousands of de novo binders in silico, while open weights (Boltz-1/2) democratize academic and biotech iteration.
-  - *Industry:* Pharma and biotech pipelines discover that high in-silico structure confidence does not guarantee real wet-lab binding affinity, solubility, immunogenicity, or clinical safety—keeping physical assays and clinical trials as the true gate.
-  - *Gap Diagnosis:* Predicting a static 3D crystal-like pose became cheap, yet real drug discovery lives in dynamic water-filled cells where off-target toxicity, expression yield, and sparse experimental binding data limit transfer.
+  - *Industrial Lab:* Labs combine diffusion structure generators (RFdiffusion, AlphaFold 3) with inverse-folding models to propose thousands of de novo binders in silico. Meanwhile, open weights (Boltz-1/2) democratize academic and biotech iteration.
+  - *Industry:* Pharma and biotech pipelines discover that high in-silico structure confidence does not guarantee real wet-lab binding affinity, solubility, immunogenicity, or clinical safety. Keeping physical assays and clinical trials as the true gate.
+  - *Gap Diagnosis:* Predicting a static 3D crystal-like pose became cheap, yet real drug discovery lives in dynamic water-filled cells where off-target toxicity, expression yield. Also, sparse experimental binding data limit transfer.
 - **Disproof Test:** If in-silico structure confidence scores predicted real wet-lab binding affinity, expression, and human toxicity with >95% precision without physical assays, wet-lab screening bottlenecks would disappear.
 - **SHA-256 Source Pin:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` (`frontier-signal-atlas` -> `data/frontier-sources-2026.md`)
 
@@ -72,12 +84,12 @@ Designing a new medicine, protein, or battery material requires finding a molecu
 - **Why It Is Hard:** When generative models are paired directly with synthesis-recipe predictors and automated robotic furnaces, the lab funnel widens significantly.
 - **What Actually Changes:** Materials discovery moved from manual element substitution to graph neural networks and crystal diffusion models (GNoME, MatterGen) capable of proposing millions of novel inorganic structures.
 - **Why the Mechanism Works:** Generative and graph surrogates filter vast compositional spaces cheaply before spending expensive quantum-mechanical (DFT) compute or lab furnace time.
-- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It exposes a stark feedback_or_delay bottleneck: virtual generation takes milliseconds, quantum DFT verification takes hours, and proving a real synthesis pathway in a physical furnace takes weeks.
+- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It exposes a stark feedback_or_delay bottleneck. Virtual generation takes milliseconds, quantum DFT verification takes hours, and proving a real synthesis pathway in a physical furnace takes weeks.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (DFT) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.
+  - *Academia:* Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (DFT) is only a necessary filter. Not proof that a crystal can actually be synthesized at realistic temperatures and pressures.
   - *Industrial Lab:* Google DeepMind's GNoME predicted 2.4 million candidate crystal structures, while target-conditioned diffusion models (MatterGen) generate crystals with desired magnetic, electronic, or mechanical properties.
-  - *Industry:* Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive DFT calculations, synthesis-recipe planning, and physical furnace runs validate only dozens per month.
-  - *Gap Diagnosis:* Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into DFT queues and wet-lab furnaces.
+  - *Industry:* Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive DFT calculations, synthesis-recipe planning. Also, physical furnace runs validate only dozens per month.
+  - *Gap Diagnosis:* Candidate generation scaled 10,000× faster than verification. Without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into DFT queues and wet-lab furnaces.
 - **Disproof Test:** If >80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without DFT filtering or recipe iteration, verification and synthesizability would not be the bottleneck.
 - **SHA-256 Source Pin:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` (`frontier-signal-atlas` -> `data/frontier-sources-2026.md`)
 
@@ -89,10 +101,10 @@ Designing a new medicine, protein, or battery material requires finding a molecu
 **Maturity:** `deploying` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Anchor:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why can AI weather models run a thousand times faster than classic physics supercomputers, yet still need physics checks during rare extreme storms?
-- **Why It Is Hard:** When physics conservation laws are built directly into the model or when a fast AI screens scenarios before a strict physics solver verifies the worst cases, drift stays contained.
-- **What Actually Changes:** Forecasting and engineering simulation adopted learned neural surrogates (GraphCast, GenCast, Aurora) trained on decades of reanalysis and PDE trajectories to step forward in seconds on a single GPU instead of hours on a supercomputer.
+- **Why It Is Hard:** When physics conservation laws are built directly into the model or when a fast AI screens scenarios. Before that, a strict physics solver verifies the worst cases, drift stays contained.
+- **What Actually Changes:** Forecasting and engineering simulation adopted learned neural surrogates (GraphCast, GenCast, Aurora) trained on decades of reanalysis. Also, PDE trajectories to step forward in seconds on a single GPU instead of hours on a supercomputer.
 - **Why the Mechanism Works:** Replacing fine-grid iterative PDE stepping with a learned multi-scale forward pass cuts inference compute by 1,000×+, unlocking large probabilistic ensembles that were previously unaffordable.
-- **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** It relieves the waiting_or_movement compute wall of numerical simulation, while hitting a boundary_constraint whenever the system drifts outside historical training regimes or violates physical conservation.
+- **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** It relieves the waiting_or_movement compute wall of numerical simulation. Meanwhile, hitting a boundary_constraint whenever the system drifts outside historical training regimes or violates physical conservation.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical PDE solvers, focusing on spectral bias, long-rollout drift, and conservation-law violations.
   - *Industrial Lab:* DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction (NWP) models.
@@ -112,7 +124,7 @@ Designing a new medicine, protein, or battery material requires finding a molecu
 - **Why It Is Hard:** If the lab robots jam often or misread noisy measurements, bad sensor data misleads the planner and slows work below a skilled human chemist.
 - **What Actually Changes:** Experimental science connected AI planners directly to robotic synthesis and characterization hardware in a closed physical loop (propose → synthesize → measure → update model).
 - **Why the Mechanism Works:** Logging every real physical success and failure automatically turns slow, sporadic human bench work into continuous active learning grounded in actual lab yields.
-- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It directly attacks the feedback_or_delay limit of physical R&D: without fast physical measurements feeding back into the model, AI planners stay stuck optimizing virtual proxies.
+- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It directly attacks the feedback_or_delay limit of physical R&D. Without fast physical measurements feeding back into the model, AI planners stay stuck optimizing virtual proxies.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/LLM experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.
   - *Industrial Lab:* Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining misses.
@@ -129,7 +141,7 @@ Designing a new medicine, protein, or battery material requires finding a molecu
 
 - **Human Review Gate (`claims_allowed: false`):** All 4 subtopics in `ai_for_science_bio_and_materials` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
 - **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`4ae0347063525d98037e067f...`).
-- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition; run each slide's disproof test on local data first.
+- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
 - **Course Anchors for Primary Source Verification:**
   - `frontier-signal-atlas` -> `data/frontier-sources-2026.md` (`f16ae7a8c4d860ee...`)
   - `frontier-signal-atlas` -> `data/frontier-sources-2026.md` (`f16ae7a8c4d860ee...`)
