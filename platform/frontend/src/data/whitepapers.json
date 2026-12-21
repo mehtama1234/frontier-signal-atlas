@@ -524,14 +524,14 @@
       "review_status": "draft_awaiting_meaning_review",
       "claims_allowed": false,
       "everyday_words": [
-        "kitchen",
-        "shelf",
+        "wires",
+        "memory",
         "trip",
         "batch",
         "wait"
       ],
       "question_and_purpose": "Why do fast computer chips spend most of their time waiting when writing one word at a time?",
-      "plain_language_brief": "Doing math inside a chip is fast, while hauling stored numbers off a distant shelf is slow. When a chip writes one word at a time, it spends almost every beat waiting on the shelf trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.",
+      "plain_language_brief": "Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.",
       "why_it_is_a_problem": "Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip's math circuits sit idle while waiting for numbers to arrive.",
       "why_it_is_challenging": "Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.",
       "why_sota_works": "Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy.",
@@ -871,7 +871,7 @@
       "sources": [
         {
           "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
-          "sha256": "d9ec3a54d04e5f0b45d64bfcc6f806bf62a6c7129020a1de20a5096c9e599f39",
+          "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
           "inspection_scope": "complete_source_read"
         },
         {

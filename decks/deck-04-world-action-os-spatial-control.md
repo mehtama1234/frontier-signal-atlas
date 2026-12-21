@@ -97,11 +97,11 @@
 
 **Direct cause-and-effect scope without metaphors or shortcuts.**
 
-- Rule boundary: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack
-- Answer-flipping condition: Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning
+- Where this rule stops: Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning
+- Hard limit that governs this boundary: Feedback Or Delay
 - Linked Stress Tests: 4 measured benchmarks
 
-> **Speaker Notes:** Full boundary: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.
+> **Speaker Notes:** Full boundary: Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.
 
 ---
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)
@@ -109,9 +109,7 @@
 
 **If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind**
 
-- Kill gate: K
-- Kill gate: i
-- Kill gate: l
+- Kill gate: Kill 3D point hybridization if loop-closure mismatch drop is <3x or if rare-event diversity collapses to static log replay
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.

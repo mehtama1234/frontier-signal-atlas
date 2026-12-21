@@ -96,11 +96,11 @@
 
 **Direct cause-and-effect scope without metaphors or shortcuts.**
 
-- Rule boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge
-- Answer-flipping condition: When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly
+- Where this rule stops: When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly
+- Hard limit that governs this boundary: Incentive Or Proxy Gap
 - Linked Stress Tests: 4 measured benchmarks
 
-> **Speaker Notes:** Full boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.
+> **Speaker Notes:** Full boundary: When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly.
 
 ---
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)
@@ -108,9 +108,7 @@
 
 **If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind**
 
-- Kill gate: P
-- Kill gate: a
-- Kill gate: u
+- Kill gate: Pause expansion if Meaning Review turnaround blocks weekly curation or if partial-pooling eval gates fail to cut false rollbacks by >=50%
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.

@@ -97,11 +97,11 @@
 
 **Direct cause-and-effect scope without metaphors or shortcuts.**
 
-- Rule boundary: Baggage rules are relatively static, whereas software invariants evolve as product requirements change
-- Answer-flipping condition: Automated gates only catch rules that have been specified; unstated product intent still requires human design review
+- Where this rule stops: Automated gates only catch rules that have been specified; unstated product intent still requires human design review
+- Hard limit that governs this boundary: Boundary Constraint
 - Linked Stress Tests: 4 measured benchmarks
 
-> **Speaker Notes:** Full boundary: Baggage rules are relatively static, whereas software invariants evolve as product requirements change.
+> **Speaker Notes:** Full boundary: Automated gates only catch rules that have been specified; unstated product intent still requires human design review.
 
 ---
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)
@@ -109,9 +109,7 @@
 
 **If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails**
 
-- Kill gate: K
-- Kill gate: i
-- Kill gate: l
+- Kill gate: Kill formal-oracle authoring if invariant maintenance exceeds 3 engineer-days/module or auto-discharge falls below 60%
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.

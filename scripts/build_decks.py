@@ -502,13 +502,13 @@ def build_track_deck(
             "title": "Where This Rule Holds — and Where It Stops",
             "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
             "bullets": [
-                f"Rule boundary: {_first_sentence(wp['what_analogy_does_not_preserve'], 18)}",
-                f"Answer-flipping condition: {_first_sentence(wp.get('answer_changing_condition') or wp['why_ladder']['disproof_test'], 18)}",
+                f"Where this rule stops: {_first_sentence(wp.get('answer_changing_condition') or wp['why_ladder']['disproof_test'], 22)}",
+                f"Hard limit that governs this boundary: {wp['fundamental_limit'].replace('_', ' ').title()}",
                 f"Linked Stress Tests: {len(wp.get('linked_bets', []))} measured benchmarks",
             ],
             "visual": {"kind": "before_after", "key": cfg["pillar_slug"]},
             "timing_min": 2.0,
-            "speaker_notes": f"Full boundary: {wp['what_analogy_does_not_preserve']}",
+            "speaker_notes": f"Full boundary: {wp.get('answer_changing_condition') or wp['why_ladder']['disproof_test']}",
         },
         {
             "number": 9,
@@ -517,7 +517,12 @@ def build_track_deck(
             "title": "What Would Prove This Wrong (And What We Do Not Claim)",
             "subtitle": _first_sentence(wp["why_ladder"]["disproof_test"], 24),
             "bullets": [
-                f"Kill gate: {_first_sentence(kg, 18)}" for kg in (ns.get("kill_gates") or ["Observable regression on held-out checks"])[:3]
+                f"Kill gate: {_first_sentence(kg, 20)}"
+                for kg in (
+                    [ns["kill_gates"]]
+                    if isinstance(ns.get("kill_gates"), str) and ns.get("kill_gates").strip()
+                    else (ns.get("kill_gates") or ["Observable regression on held-out checks"])[:3]
+                )
             ] + ["Review gate: draft_awaiting_meaning_review (claims_allowed = false)"],
             "visual": {"kind": "does_not_show", "key": cfg["pillar_slug"]},
             "timing_min": 2.5,

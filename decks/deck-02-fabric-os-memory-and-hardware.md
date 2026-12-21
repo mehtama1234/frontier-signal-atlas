@@ -24,7 +24,7 @@
 
 - Problem: Most of the chip's math circuits sit idle while waiting for numbers to arrive
 - Why it is hard: Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires
-- Everyday words: kitchen, shelf, trip, batch, wait
+- Everyday words: wires, memory, trip, batch, wait
 
 > **Speaker Notes:** Full context: Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip's math circuits sit idle while waiting for numbers to arrive. Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.
 
@@ -97,11 +97,11 @@
 
 **Direct cause-and-effect scope without metaphors or shortcuts.**
 
-- Rule boundary: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply
-- Answer-flipping condition: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution
+- Where this rule stops: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution
+- Hard limit that governs this boundary: Waiting Or Movement
 - Linked Stress Tests: 4 measured benchmarks
 
-> **Speaker Notes:** Full boundary: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.
+> **Speaker Notes:** Full boundary: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.
 
 ---
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)
@@ -109,9 +109,7 @@
 
 **If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck**
 
-- Kill gate: K
-- Kill gate: i
-- Kill gate: l
+- Kill gate: Kill regime switching if KV migration adds >15 ms overhead or fails to beat the best static serving profile by >=20% goodput
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.

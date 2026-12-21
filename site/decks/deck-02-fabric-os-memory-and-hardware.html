@@ -68,12 +68,12 @@
     <div class="slide-text"><ul><li>Hard Limit: Waiting Or Movement</li><li>Covers 2 frontier topics &amp; 16 evidence-pinned trends</li><li>Verified by CPU lab `lab02_memory_bandwidth_roofline` &amp; 6 pinned papers</li><li>All claims remain draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-6355" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-12252" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-6355)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-12252)" />
   <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -135,15 +135,15 @@
   <h1 class="slide-title">Why This Is a Real Problem Today</h1>
   <p class="slide-sub">Why do fast computer chips spend most of their time waiting when writing one word at a time?</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Problem: Most of the chip&#x27;s math circuits sit idle while waiting for numbers to arrive</li><li>Why it is hard: Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires</li><li>Everyday words: kitchen, shelf, trip, batch, wait</li></ul></div>
+    <div class="slide-text"><ul><li>Problem: Most of the chip&#x27;s math circuits sit idle while waiting for numbers to arrive</li><li>Why it is hard: Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires</li><li>Everyday words: wires, memory, trip, batch, wait</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-62659" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-38589" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-62659)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-38589)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -211,12 +211,12 @@
     <div class="slide-text"><ul><li>Why 1: The chip must haul the entire set of stored numbers from main memory just to pick one single word</li><li>Why 2: Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor</li><li>Why 3: Every earlier word leaves behind saved notes in memory that must also be fetched on every new word</li><li>Why 4: Reading a long question hogs the chip while single-word writers wait in line for memory wires</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-6355" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-12252" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-6355)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-12252)" />
   <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -281,12 +281,12 @@
     <div class="slide-text"><ul><li>What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches</li><li>Direct cause: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers</li><li>Physical rule: Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-6355" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-12252" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-6355)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-12252)" />
   <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -351,12 +351,12 @@
     <div class="slide-text"><ul><li>Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant) — deploying (information, sha256:54ab8998)</li><li>Paged Saved Prompt Memory, Attention Sinks &amp; Unified Long-Context Serving — inflecting (waiting or movement, sha256:c05ddee7)</li><li>Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen — deploying (boundary constraint, sha256:81f1a2da)</li><li>Kernel Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution — deploying (waiting or movement, sha256:28a9d587)</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-6355" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-12252" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-6355)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-12252)" />
   <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -442,12 +442,12 @@
     <div class="slide-text"><ul><li>Studio routes: /fabric, /labs, /operations</li><li>UI modules: @mehtama1234/signal-desk-ui/charts, @mehtama1234/signal-desk-ui/boards</li><li>Failure avoided: Buying faster math chips while single-user text generation stays stuck waiting on off-chip memory speed</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-6355" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-12252" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-6355)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-12252)" />
   <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -509,7 +509,7 @@
   <h1 class="slide-title">Where This Rule Holds — and Where It Stops</h1>
   <p class="slide-sub">Direct cause-and-effect scope without metaphors or shortcuts.</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Rule boundary: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply</li><li>Answer-flipping condition: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution</li><li>Linked Stress Tests: 4 measured benchmarks</li></ul></div>
+    <div class="slide-text"><ul><li>Where this rule stops: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution</li><li>Hard limit that governs this boundary: Waiting Or Movement</li><li>Linked Stress Tests: 4 measured benchmarks</li></ul></div>
     <div class="slide-visual"><div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
   <div style="background:#261b18;border:1px solid rgba(248,113,113,0.38);border-radius:10px;padding:1rem;color:#f8fafc;">
     <div style="font-size:0.72rem;text-transform:uppercase;color:#fca5a5;font-weight:700;">BEFORE · SURFACE GUESSING</div>
@@ -525,7 +525,7 @@
     <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> Full boundary: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.</aside>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> Full boundary: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.</aside>
 </section><section class="slide" data-idx="8">
   <div class="slide-meta">
     <span class="kicker">Disproof Test &amp; Kill Gates</span>
@@ -534,7 +534,7 @@
   <h1 class="slide-title">What Would Prove This Wrong (And What We Do Not Claim)</h1>
   <p class="slide-sub">If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Kill gate: K</li><li>Kill gate: i</li><li>Kill gate: l</li><li>Review gate: draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
+    <div class="slide-text"><ul><li>Kill gate: Kill regime switching if KV migration adds &gt;15 ms overhead or fails to beat the best static serving profile by &gt;=20% goodput</li><li>Review gate: draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
     <div class="slide-visual"><div style="background:#1c1614;border:1px solid rgba(248,113,113,0.45);border-radius:10px;padding:1.25rem;color:#fde8e8;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
   <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#fca5a5;font-weight:700;margin-bottom:0.5rem;">HONEST BOUNDARY · SIGNAL-DESK GATE</div>
   <h3 style="color:#fff;margin:0 0 0.6rem;font-size:1.05rem;">What This Presentation Does NOT Claim</h3>
@@ -561,12 +561,12 @@
     <div class="slide-text"><ul><li>Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips</li><li>Inspect all 16 trend packets and 6 pinned papers</li><li>Run Zero-GPU lab `lab02_memory_bandwidth_roofline` locally in Python</li><li>Complete Human Meaning Review in the Workbench before publishing claims</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-62659" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-38589" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-62659)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-38589)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>

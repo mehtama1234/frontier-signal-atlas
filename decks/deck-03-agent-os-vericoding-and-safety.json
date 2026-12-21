@@ -150,8 +150,8 @@
       "title": "Where This Rule Holds — and Where It Stops",
       "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
       "bullets": [
-        "Rule boundary: Baggage rules are relatively static, whereas software invariants evolve as product requirements change",
-        "Answer-flipping condition: Automated gates only catch rules that have been specified; unstated product intent still requires human design review",
+        "Where this rule stops: Automated gates only catch rules that have been specified; unstated product intent still requires human design review",
+        "Hard limit that governs this boundary: Boundary Constraint",
         "Linked Stress Tests: 4 measured benchmarks"
       ],
       "visual": {
@@ -159,7 +159,7 @@
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Full boundary: Baggage rules are relatively static, whereas software invariants evolve as product requirements change."
+      "speaker_notes": "Full boundary: Automated gates only catch rules that have been specified; unstated product intent still requires human design review."
     },
     {
       "number": 9,
@@ -168,9 +168,7 @@
       "title": "What Would Prove This Wrong (And What We Do Not Claim)",
       "subtitle": "If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails",
       "bullets": [
-        "Kill gate: K",
-        "Kill gate: i",
-        "Kill gate: l",
+        "Kill gate: Kill formal-oracle authoring if invariant maintenance exceeds 3 engineer-days/module or auto-discharge falls below 60%",
         "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
       ],
       "visual": {

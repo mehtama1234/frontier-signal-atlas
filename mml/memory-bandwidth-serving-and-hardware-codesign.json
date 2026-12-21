@@ -7,13 +7,13 @@
   "question_and_purpose": "Why do fast computer chips spend most of their time waiting when writing one word at a time?",
   "prior_understanding": "unknown",
   "everyday_words": [
-    "kitchen",
-    "shelf",
+    "wires",
+    "memory",
     "trip",
     "batch",
     "wait"
   ],
-  "layer_1_plain_answer": "Doing math inside a chip is fast, while hauling stored numbers off a distant shelf is slow. When a chip writes one word at a time, it spends almost every beat waiting on the shelf trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.",
+  "layer_1_plain_answer": "Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.",
   "why_ladder": {
     "what_changed": "Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.",
     "why_it_helps": "Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.",
@@ -28,12 +28,12 @@
   },
   "concepts": [
     {
-      "word": "kitchen",
-      "meaning": "The fast on-chip workspace where calculations happen."
+      "word": "wires",
+      "meaning": "The electrical links carrying numbers between main chip memory and the math circuits."
     },
     {
-      "word": "shelf",
-      "meaning": "The larger, slower off-chip memory holding weights and past context."
+      "word": "memory",
+      "meaning": "The larger, slower off-chip storage holding model weights and saved conversation notes."
     },
     {
       "word": "trip",

@@ -96,11 +96,11 @@
 
 **Direct cause-and-effect scope without metaphors or shortcuts.**
 
-- Rule boundary: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction
-- Answer-flipping condition: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent
+- Where this rule stops: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent
+- Hard limit that governs this boundary: Sample Support
 - Linked Stress Tests: 4 measured benchmarks
 
-> **Speaker Notes:** Full boundary: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.
+> **Speaker Notes:** Full boundary: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent.
 
 ---
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)
@@ -108,9 +108,7 @@
 
 **If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind**
 
-- Kill gate: K
-- Kill gate: i
-- Kill gate: l
+- Kill gate: Kill negative-label active filtering if realized physical hit lift is <1.5x per 100 furnace runs
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Full disproof test: If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.

@@ -517,7 +517,7 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
         "",
         "## 5. Exact Scope & Where This Rule Stops (No Analogies)",
         "",
-        f"- **Where This Rule Stops:** {wp['what_analogy_does_not_preserve']}",
+        f"- **Where This Rule Stops:** {wp.get('answer_changing_condition') or wp['why_ladder']['disproof_test']}",
         "",
     ])
 
@@ -540,10 +540,18 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
             "|---|---|---|---|---|---|---|",
         ])
         for t in wp["trends"]:
-            def clean(s: str) -> str:
-                return s.replace("|", "/").replace("\n", " ")[:180]
+            def clean(s: str, limit: int = 210) -> str:
+                txt = s.replace("|", "/").replace("\n", " ").strip()
+                if len(txt) <= limit:
+                    return txt
+                # Cut cleanly at sentence boundary if available, else word boundary — never mid-word
+                first_sent = txt.split(". ")[0].strip()
+                if 40 <= len(first_sent) <= limit:
+                    return first_sent + ("." if not first_sent.endswith(".") else "")
+                cut = txt[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
+                return cut + "…"
             lines.append(
-                f"| **{clean(t['title'])}** | `{t['fundamental_limit']}` | `{t['maturity']}` | "
+                f"| **{clean(t['title'], 140)}** | `{t['fundamental_limit']}` | `{t['maturity']}` | "
                 f"{clean(t['academia_signal'])} | {clean(t['industrial_lab_signal'])} | "
                 f"{clean(t['industry_signal'])} | {clean(t['gap_diagnosis'])} |"
             )

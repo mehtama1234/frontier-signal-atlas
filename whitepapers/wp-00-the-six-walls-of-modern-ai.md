@@ -47,7 +47,7 @@ Every hard problem in modern AI hits one of six real walls. Some systems lose mi
 
 ## 5. Exact Scope & Where This Rule Stops (No Analogies)
 
-- **Where This Rule Stops:** Real systems often hit two limits at once—for example, a physical robot hits both timing delay and hard force ceilings at the exact same moment.
+- **Where This Rule Stops:** If simply making a model bigger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.
 
 ## 6. The 8 Frontier Pillars Covered in This Atlas
 

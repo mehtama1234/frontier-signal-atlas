@@ -494,8 +494,8 @@
           "title": "Where This Rule Holds — and Where It Stops",
           "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
           "bullets": [
-            "Rule boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge",
-            "Answer-flipping condition: When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly",
+            "Where this rule stops: When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly",
+            "Hard limit that governs this boundary: Incentive Or Proxy Gap",
             "Linked Stress Tests: 4 measured benchmarks"
           ],
           "visual": {
@@ -503,7 +503,7 @@
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Full boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge."
+          "speaker_notes": "Full boundary: When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly."
         },
         {
           "number": 9,
@@ -512,9 +512,7 @@
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
           "subtitle": "If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind",
           "bullets": [
-            "Kill gate: P",
-            "Kill gate: a",
-            "Kill gate: u",
+            "Kill gate: Pause expansion if Meaning Review turnaround blocks weekly curation or if partial-pooling eval gates fail to cut false rollbacks by >=50%",
             "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -600,7 +598,7 @@
           "bullets": [
             "Problem: Most of the chip's math circuits sit idle while waiting for numbers to arrive",
             "Why it is hard: Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires",
-            "Everyday words: kitchen, shelf, trip, batch, wait"
+            "Everyday words: wires, memory, trip, batch, wait"
           ],
           "visual": {
             "kind": "iso25d_limit",
@@ -709,8 +707,8 @@
           "title": "Where This Rule Holds — and Where It Stops",
           "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
           "bullets": [
-            "Rule boundary: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply",
-            "Answer-flipping condition: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution",
+            "Where this rule stops: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution",
+            "Hard limit that governs this boundary: Waiting Or Movement",
             "Linked Stress Tests: 4 measured benchmarks"
           ],
           "visual": {
@@ -718,7 +716,7 @@
             "key": "memory-bandwidth-serving-and-hardware-codesign"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Full boundary: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply."
+          "speaker_notes": "Full boundary: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution."
         },
         {
           "number": 9,
@@ -727,9 +725,7 @@
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
           "subtitle": "If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck",
           "bullets": [
-            "Kill gate: K",
-            "Kill gate: i",
-            "Kill gate: l",
+            "Kill gate: Kill regime switching if KV migration adds >15 ms overhead or fails to beat the best static serving profile by >=20% goodput",
             "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -762,7 +758,7 @@
       "sources": [
         {
           "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
-          "sha256": "d9ec3a54d04e5f0b45d64bfcc6f806bf62a6c7129020a1de20a5096c9e599f39",
+          "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -924,8 +920,8 @@
           "title": "Where This Rule Holds — and Where It Stops",
           "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
           "bullets": [
-            "Rule boundary: Baggage rules are relatively static, whereas software invariants evolve as product requirements change",
-            "Answer-flipping condition: Automated gates only catch rules that have been specified; unstated product intent still requires human design review",
+            "Where this rule stops: Automated gates only catch rules that have been specified; unstated product intent still requires human design review",
+            "Hard limit that governs this boundary: Boundary Constraint",
             "Linked Stress Tests: 4 measured benchmarks"
           ],
           "visual": {
@@ -933,7 +929,7 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Full boundary: Baggage rules are relatively static, whereas software invariants evolve as product requirements change."
+          "speaker_notes": "Full boundary: Automated gates only catch rules that have been specified; unstated product intent still requires human design review."
         },
         {
           "number": 9,
@@ -942,9 +938,7 @@
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
           "subtitle": "If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails",
           "bullets": [
-            "Kill gate: K",
-            "Kill gate: i",
-            "Kill gate: l",
+            "Kill gate: Kill formal-oracle authoring if invariant maintenance exceeds 3 engineer-days/module or auto-discharge falls below 60%",
             "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -1139,8 +1133,8 @@
           "title": "Where This Rule Holds — and Where It Stops",
           "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
           "bullets": [
-            "Rule boundary: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack",
-            "Answer-flipping condition: Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning",
+            "Where this rule stops: Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning",
+            "Hard limit that governs this boundary: Feedback Or Delay",
             "Linked Stress Tests: 4 measured benchmarks"
           ],
           "visual": {
@@ -1148,7 +1142,7 @@
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Full boundary: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack."
+          "speaker_notes": "Full boundary: Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning."
         },
         {
           "number": 9,
@@ -1157,9 +1151,7 @@
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
           "subtitle": "If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind",
           "bullets": [
-            "Kill gate: K",
-            "Kill gate: i",
-            "Kill gate: l",
+            "Kill gate: Kill 3D point hybridization if loop-closure mismatch drop is <3x or if rare-event diversity collapses to static log replay",
             "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
@@ -1353,8 +1345,8 @@
           "title": "Where This Rule Holds — and Where It Stops",
           "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
           "bullets": [
-            "Rule boundary: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction",
-            "Answer-flipping condition: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent",
+            "Where this rule stops: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent",
+            "Hard limit that governs this boundary: Sample Support",
             "Linked Stress Tests: 4 measured benchmarks"
           ],
           "visual": {
@@ -1362,7 +1354,7 @@
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Full boundary: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction."
+          "speaker_notes": "Full boundary: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent."
         },
         {
           "number": 9,
@@ -1371,9 +1363,7 @@
           "title": "What Would Prove This Wrong (And What We Do Not Claim)",
           "subtitle": "If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind",
           "bullets": [
-            "Kill gate: K",
-            "Kill gate: i",
-            "Kill gate: l",
+            "Kill gate: Kill negative-label active filtering if realized physical hit lift is <1.5x per 100 furnace runs",
             "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
           ],
           "visual": {
