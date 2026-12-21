@@ -17,12 +17,40 @@ from whitepapers_decks_views import (
     build_whitepaper_detail,
     build_whitepapers_index,
 )
+from iso25d_illustrations import (
+    render_limit_25d,
+    render_pillar_25d,
+    svg_limit_distribution_chart,
+)
 from signal_cli import compute_trend_status
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 TRENDS_DIR = ROOT / "analysis" / "trends"
 BETS_DIR = ROOT / "analysis" / "bets"
+
+THEME_TO_PILLAR = {
+    "test_time_compute_and_self_improvement": "verifiable-reasoning-and-data-flywheels",
+    "data_flywheels_continual_learning_and_memory": "verifiable-reasoning-and-data-flywheels",
+    "efficient_ai_systems_and_hardware_codesign": "memory-bandwidth-serving-and-hardware-codesign",
+    "ai_infrastructure_training_and_serving": "memory-bandwidth-serving-and-hardware-codesign",
+    "physical_ai_control_and_world_models": "world-models-and-embodied-physical-control",
+    "world_models_industrial_verticals": "world-models-and-embodied-physical-control",
+    "world_model_evaluation_and_economics": "world-models-and-embodied-physical-control",
+    "generative_flows_sdes_and_embodied_manipulation": "world-models-and-embodied-physical-control",
+    "multimodal_grounding_fusion_and_new_senses": "world-models-and-embodied-physical-control",
+    "ai_native_software_engineering": "ai-native-software-factories-and-vericoding",
+    "autonomous_software_factories_and_ops": "ai-native-software-factories-and-vericoding",
+    "end_to_end_ai_agents_systems_safety_and_trust": "alignment-interpretability-and-tool-safety",
+    "preference_alignment_interpretability_and_safety": "alignment-interpretability-and-tool-safety",
+    "representation_geometry_and_efficient_models": "geometry-invariants-and-scientific-discovery",
+    "scientific_discovery_and_structure_recovery": "geometry-invariants-and-scientific-discovery",
+    "ai_for_science_bio_and_materials": "geometry-invariants-and-scientific-discovery",
+    "strategic_agents_and_market_mechanisms": "strategic-agents-markets-and-collective-cascades",
+    "collective_dynamics_and_phase_transitions": "strategic-agents-markets-and-collective-cascades",
+    "information_limits_convexity_and_causal_rigor": "information-convexity-causality-and-quorum-ops",
+    "distributed_consensus_parallel_silicon_and_production_ai": "information-convexity-causality-and-quorum-ops",
+}
 
 LIMIT_LABELS = {
     "information": "Information",
@@ -235,8 +263,10 @@ def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list
     filter_pills = ['<button class="pill active" data-limit="all">All limits</button>'] + [
         f'<button class="pill" data-limit="{k}">{esc(v)}</button>' for k, v in LIMIT_LABELS.items()
     ]
+    limit_counts = dict(Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values()))
     sections = [
         f'<div class="banner"><strong>Review Gate:</strong> All {len(trends)} trend briefs and {len(bets)} bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>',
+        f'<div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;align-items:center;margin-bottom:1.4rem;"><div><p class="eyebrow">Coffee &amp; Cream Publication Suite</p><h2 style="margin-top:0;">Whitepapers, 16:9 Conference Decks &amp; Prototypes</h2><p>Every topic is backed by plain-language 5-Whys whitepapers, 16:9 Coffee &amp; Cream conference slide decks (downloadable vector PDFs), 14 bespoke 2.5D isometric architectural plates, and 7 runnable Platform OS CLI prototypes.</p><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a class="pill active" href="whitepapers.html">9 Whitepapers (PDF)</a><a class="pill" href="decks.html">6 Conference Decks (16:9 PDF)</a><a class="pill" href="prototypes.html">7 OS Prototypes</a></div></div><div>{svg_limit_distribution_chart(limit_counts, f"{len(trends)} SOTA Trends")}</div></div>',
         f'<div class="filters" id="limit-filters">{"".join(filter_pills)}</div>',
     ]
 
@@ -801,7 +831,19 @@ def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:
         for s in trend_signals
     )
 
+    pillar_slug = THEME_TO_PILLAR.get(theme["id"], "verifiable-reasoning-and-data-flywheels")
+    plates_html = f"""<section class="panel">
+  <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
+  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
+    <div>{render_pillar_25d(pillar_slug)}</div>
+    <div>{render_limit_25d(lim)}</div>
+  </div>
+</section>"""
+
     main = f"""<div class="banner"><strong>Review Gate:</strong> <code>{esc(t['review_status'])}</code> · <code>claims_allowed: {str(t['claims_allowed']).lower()}</code> · Pinned source: <code>{esc(t['source_repo'])}/{esc(t['source_path'])}</code> (<code>sha256: {esc(t['source_sha256'][:12])}…</code>, {esc(t['inspection_scope'])}) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+{plates_html}
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
