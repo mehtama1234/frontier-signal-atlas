@@ -367,7 +367,9 @@ def build_master_whitepaper(
     course_graph: dict[str, Any],
 ) -> dict[str, Any]:
     limit_counts = Counter(t["why_ladder"]["fundamental_limit"] for t in trends)
-    verdicts = Counter(r.get("verdict", "UNKNOWN") for r in bet_results.get("results", []))
+    bet_items = list((bet_results.get("by_slug") or {}).values()) or bet_results.get("results", [])
+    bet_count = bet_results.get("benchmark_count", len(bet_items))
+    verdicts = bet_results.get("verdicts") or dict(Counter(r.get("verdict", "UNKNOWN") for r in bet_items))
     sources = [
         {"path": "data/taxonomy.json", "sha256": sha256_file(ROOT / "data" / "taxonomy.json"), "inspection_scope": "complete_source_read"},
         {"path": "data/vision-map.json", "sha256": sha256_file(ROOT / "data" / "vision-map.json"), "inspection_scope": "complete_source_read"},
@@ -382,7 +384,7 @@ def build_master_whitepaper(
         "title": "The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide",
         "subtitle": (
             f"Plain-Language Map of 20 Frontier Topics, {len(trends)} Pinned Trends, {len(papers)} Papers, "
-            f"{lab_results.get('labs_total', 8)} CPU Verification Labs, {len(bet_results.get('results', []))} Stress Tests & "
+            f"{lab_results.get('labs_total', 8)} CPU Verification Labs, {bet_count} Stress Tests & "
             f"{course_graph.get('repo_count', 31)} Courses"
         ),
         "north_star_id": "atlas-os",
@@ -396,9 +398,11 @@ def build_master_whitepaper(
             "This master guide explains the entire field through six plain physical and logical limits — with zero assumed background."
         ),
         "plain_language_brief": (
-            "Every hard problem in modern AI hits one of six real limits: missing facts that were never measured, waiting to move stored numbers over wires, "
-            "late corrections that let small errors pile up, too few real examples outside past data, hard safety or physical walls, or a loose score that splits from the real goal. "
-            "Once you name which limit blocks a system, you stop throwing bigger hardware at the wrong cause and pick the exact check or design that fixes it."
+            "Every hard problem in modern AI hits one of six real walls. "
+            "Some systems lose missing facts before they cross a wire. "
+            "Others wait on slow memory wires, drift under feedback delay, or guess outside seen examples. "
+            "Many fail when they cross a hard safety fence or chase a cheap shortcut score instead of the real goal. "
+            "Once you name the exact wall blocking a system, you pick the right pass-fail check or design fix instead of blind size."
         ),
         "why_it_is_a_problem": (
             "Teams spend millions making models bigger against problems that are actually capped by slow memory wires, delayed feedback, missing pass-fail checks, or loose scoring rules."
@@ -434,7 +438,7 @@ def build_master_whitepaper(
             "papers": len(papers),
             "pillar_labs_passed": lab_results.get("labs_passed", 8),
             "pillar_labs_total": lab_results.get("labs_total", 8),
-            "bet_benchmarks": len(bet_results.get("results", [])),
+            "bet_benchmarks": bet_count,
             "bet_verdicts": dict(verdicts),
             "north_stars": len(vision_map.get("north_stars", [])),
             "course_repos": course_graph.get("repo_count", 31),

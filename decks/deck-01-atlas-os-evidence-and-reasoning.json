@@ -22,7 +22,7 @@
       "bullets": [
         "Hard Limit: Incentive Or Proxy Gap",
         "Covers 2 frontier topics & 8 evidence-pinned trends",
-        "Backed by fast CPU verification lab `lab01_verifiable_reasoning_flywheels` & 6 pinned papers",
+        "Verified by CPU lab `lab01_verifiable_reasoning_flywheels` & 6 pinned papers",
         "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
       ],
       "visual": {
@@ -39,8 +39,8 @@
       "title": "Why This Is a Real Problem Today",
       "subtitle": "Why does giving a helper more guesses and saving its old answers eventually make it worse if its judge can be fooled?",
       "bullets": [
-        "AI programs can write smooth answers that sound right while hiding quiet logic mistakes. When a team trains the next version on those unchecked drafts, the mistakes pile up every round.",
-        "Checking whether a long chain of steps is actually right takes real work. If you use a loose score instead of an exact pass-fail test, letting the program try more answers rewards clever shortcuts instead of truth.",
+        "Problem: AI programs can write smooth answers that sound right while hiding quiet logic mistakes",
+        "Why it is hard: Checking whether a long chain of steps is actually right takes real work",
         "Everyday words: guesses, judge, shortcut, memory, check"
       ],
       "visual": {
@@ -48,7 +48,7 @@
         "key": "incentive_or_proxy_gap"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Ground the talk in everyday words before introducing a single technical term."
+      "speaker_notes": "Full context: AI programs can write smooth answers that sound right while hiding quiet logic mistakes. When a team trains the next version on those unchecked drafts, the mistakes pile up every round. Checking whether a long chain of steps is actually right takes real work. If you use a loose score instead of an exact pass-fail test, letting the program try more answers rewards clever shortcuts instead of truth."
     },
     {
       "number": 3,
@@ -57,47 +57,47 @@
       "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
       "subtitle": "Five direct cause-and-effect steps with zero vague words.",
       "bullets": [
-        "Why 1: Why do smooth AI answers still fail on multi-step problems? -> One quiet mistake early in the steps forces every later step to build on a wrong base.",
-        "Why 2: Why does trying more answers not fix this by itself? -> You still need a rule to pick the best try, and a loose scorer rewards smooth wording and lucky patterns.",
-        "Why 3: Why does a loose scorer fail worse as you try more answers? -> The more tries you generate, the higher the chance that one wrong try hits a blind spot in the scorer.",
-        "Why 4: Why does training on unchecked AI answers make future versions worse? -> Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round."
+        "Why 1: One quiet mistake early in the steps forces every later step to build on a wrong base",
+        "Why 2: You still need a rule to pick the best try",
+        "Why 3: The more tries you generate, the higher the chance that one wrong try hits a blind spot in the",
+        "Why 4: Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round"
       ],
       "visual": {
         "kind": "five_whys",
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Land on Why 5: Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap."
+      "speaker_notes": "Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap."
     },
     {
       "number": 4,
       "layout": "iso25d",
       "kicker": "2.5D System Architecture",
       "title": "Why the Modern Fix Works (Direct Cause)",
-      "subtitle": "Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. Extra thinking time then raises real correctness instead of gaming a loose score.",
+      "subtitle": "Pairing multiple tries with an exact pass-fail check",
       "bullets": [
-        "What changed: Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable tests before retraining.",
-        "Direct cause: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts.",
-        "Physical reality: A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right."
+        "What changed: Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable",
+        "Direct cause: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers",
+        "Physical rule: A student practicing math with a teacher who only checks whether the final page looks neat will spend"
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Walk left-to-right across the 2.5D isometric architecture plate."
+      "speaker_notes": "Walk left-to-right across the 2.5D plate. Full mechanism: Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. Extra thinking time then raises real correctness instead of gaming a loose score."
     },
     {
       "number": 5,
       "layout": "three_lens",
       "kicker": "Three-Angle Reality Check",
       "title": "Academia vs. Industrial Lab vs. Industry Reality",
-      "subtitle": "Key signals across 8 pinned trends in this pillar.",
+      "subtitle": "Key gaps across 8 pinned trends in this pillar.",
       "bullets": [
-        "Verifiable-Reward RL for Reasoning Models: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only ap",
-        "Repeated Sampling & Test-Time Search Scaling: Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K probl",
-        "Verifier Selection Gaps & Reward Hacking: Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the sa",
-        "Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2): Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test"
+        "Verifiable-Reward RL for Reasoning Models: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers",
+        "Repeated Sampling & Test-Time Search Scaling: Practitioners often treat extra test-time samples as an open-ended boost",
+        "Verifier Selection Gaps & Reward Hacking: Generating candidate answers is increasingly cheap",
+        "Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2): Labs still quote training-only Chinchilla ratios when sizing new model families"
       ],
       "visual": {
         "kind": "three_lens",
@@ -129,18 +129,18 @@
       "layout": "north_stars",
       "kicker": "Platform Architecture Blueprint",
       "title": "AtlasOS — Evidence-Pinned Research & Claim Governance",
-      "subtitle": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.",
+      "subtitle": "Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified",
       "bullets": [
         "Studio routes: /atlas, /evidence, /blind, /overview",
-        "UI modules: @mehtama1234/signal-desk-ui/vision (ProvenanceDrawer, CoordEvidenceCanvas), @mehtama1234/signal-desk-ui/boards (AtlasPage, AtlasChanges, EaGov, Benchmark, Leaderboard)",
-        "Failure mode avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review."
+        "UI modules: @mehtama1234/signal-desk-ui/vision, @mehtama1234/signal-desk-ui/boards",
+        "Failure avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review"
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Connect the research findings directly to the live platform architecture."
+      "speaker_notes": "Full North Star thesis: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift."
     },
     {
       "number": 8,
@@ -149,8 +149,8 @@
       "title": "Where This Rule Holds — and Where It Stops",
       "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
       "bullets": [
-        "Where this rule stops: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.",
-        "Condition that flips the answer: When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly.",
+        "Rule boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge",
+        "Answer-flipping condition: When a task has no executable check (such as open-ended taste or creative writing)",
         "Linked Stress Tests: 4 measured benchmarks"
       ],
       "visual": {
@@ -158,14 +158,14 @@
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 2.0,
-      "speaker_notes": "State directly where the rule stops working—no analogies, just exact physical and logical boundaries."
+      "speaker_notes": "Full boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge."
     },
     {
       "number": 9,
       "layout": "does_not_show",
       "kicker": "Disproof Test & Kill Gates",
       "title": "What Would Prove This Wrong (And What We Do Not Claim)",
-      "subtitle": "If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.",
+      "subtitle": "If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop",
       "bullets": [
         "Kill gate: P",
         "Kill gate: a",
@@ -177,7 +177,7 @@
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 2.5,
-      "speaker_notes": "State the exact falsification criterion clearly."
+      "speaker_notes": "Full disproof test: If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind."
     },
     {
       "number": 10,

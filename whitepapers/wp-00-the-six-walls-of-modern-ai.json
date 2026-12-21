@@ -4,7 +4,7 @@
   "slug": "wp-00-the-six-walls-of-modern-ai",
   "pillar_slug": "master-six-walls",
   "title": "The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide",
-  "subtitle": "Plain-Language Map of 20 Frontier Topics, 94 Pinned Trends, 16 Papers, 8 CPU Verification Labs, 0 Stress Tests & 31 Courses",
+  "subtitle": "Plain-Language Map of 20 Frontier Topics, 94 Pinned Trends, 16 Papers, 8 CPU Verification Labs, 20 Stress Tests & 31 Courses",
   "north_star_id": "atlas-os",
   "north_star_name": "All 5 Platform Pillars",
   "fundamental_limit": "information",
@@ -19,7 +19,7 @@
     "shortcut"
   ],
   "question_and_purpose": "Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail in real work? This master guide explains the entire field through six plain physical and logical limits — with zero assumed background.",
-  "plain_language_brief": "Every hard problem in modern AI hits one of six real limits: missing facts that were never measured, waiting to move stored numbers over wires, late corrections that let small errors pile up, too few real examples outside past data, hard safety or physical walls, or a loose score that splits from the real goal. Once you name which limit blocks a system, you stop throwing bigger hardware at the wrong cause and pick the exact check or design that fixes it.",
+  "plain_language_brief": "Every hard problem in modern AI hits one of six real walls. Some systems lose missing facts before they cross a wire. Others wait on slow memory wires, drift under feedback delay, or guess outside seen examples. Many fail when they cross a hard safety fence or chase a cheap shortcut score instead of the real goal. Once you name the exact wall blocking a system, you pick the right pass-fail check or design fix instead of blind size.",
   "why_it_is_a_problem": "Teams spend millions making models bigger against problems that are actually capped by slow memory wires, delayed feedback, missing pass-fail checks, or loose scoring rules.",
   "why_it_is_challenging": "University proofs, research lab demos, and real company outages use different words for the same failures. Without one plain map from everyday cause-and-effect down to the real limit, hype hides where systems actually break.",
   "why_sota_works": "Checking every topic from three separate angles—what university math proves, what research labs build, and where real companies hit failures—shows the real mechanism and the exact test that would prove it wrong.",
@@ -74,8 +74,12 @@
     "papers": 16,
     "pillar_labs_passed": 8,
     "pillar_labs_total": 8,
-    "bet_benchmarks": 0,
-    "bet_verdicts": {},
+    "bet_benchmarks": 20,
+    "bet_verdicts": {
+      "PROCEED": 19,
+      "WATCH": 1,
+      "KILL": 0
+    },
     "north_stars": 5,
     "course_repos": 31,
     "course_packets": 709

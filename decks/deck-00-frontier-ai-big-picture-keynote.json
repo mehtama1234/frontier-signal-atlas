@@ -21,7 +21,7 @@
       "bullets": [
         "94 evidence-pinned trends across Academia, Industrial Labs, and Industry",
         "31 first-principles courses (709 packets) + 16 pinned paper findings",
-        "8/8 pillar labs & 0/0 collision bet benchmarks verified with zero GPU",
+        "8/8 pillar labs & 20/20 collision bet benchmarks verified with zero GPU",
         "Honest gate: all drafts stay at claims_allowed = false until human Meaning Review"
       ],
       "visual": {
@@ -247,17 +247,17 @@
       "title": "Five Platform OS North Stars Built From These Six Walls",
       "subtitle": "Turning 94 trends and 31 courses into concrete, verifiable operating systems.",
       "bullets": [
-        "AtlasOS: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated ...",
-        "FabricOS: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit...",
-        "AgentOS: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable...",
-        "World-Action OS: Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point ..."
+        "AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review",
+        "FabricOS: cuts memory-wire stalls with 4-bit weights, paged KV, and batched decode",
+        "AgentOS: runs coding and ops agents inside hard permission and verifier airlocks",
+        "World-Action & Science OS: enforces 3D contact fences and physical symmetry laws"
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 3.5,
-      "speaker_notes": "Also mention Autonomous Science OS as the fifth North Star covering geometry invariants, bio/materials, and closed-loop disproof labs."
+      "speaker_notes": "All five Platform OS North Stars now ship with standalone, pytest-verified Python reference prototypes in prototypes/."
     },
     {
       "number": 14,

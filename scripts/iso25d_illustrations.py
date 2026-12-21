@@ -201,19 +201,22 @@ def _callout(x: float, y: float, title: str, subtitle: str = "", color: str = "#
     )
 
 
-def _svg_frame(title: str, subtitle: str, badge: str, accent: str, body: str, width: int = 560, height: int = 310) -> str:
+def _svg_frame(title: str, subtitle: str, badge: str, accent: str, body: str, width: int = 560, height: int = 330) -> str:
+    badge_txt = badge.upper()
+    pill_w = max(136, min(285, len(badge_txt) * 6 + 26))
     return f"""<svg viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(title)}" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-{abs(hash(title)) % 99999}" cx="50%" cy="48%" r="54%">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="0.11" />
+    <radialGradient id="isoGlow-{abs(hash(title)) % 99999}" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.10" />
       <stop offset="100%" stop-color="{accent}" stop-opacity="0" />
     </radialGradient>
   </defs>
   <rect x="0" y="0" width="{width}" height="{height}" fill="url(#isoGlow-{abs(hash(title)) % 99999})" />
-  <rect x="14" y="12" width="132" height="22" rx="11" fill="#efe7dc" stroke="{accent}" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="80" y="26.5" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="{accent}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(badge.upper())}</text>
-  <text x="156" y="26" font-size="12.5" font-weight="700" fill="#2c221e" font-family="Georgia,serif">{html.escape(title)}</text>
-  <text x="{width - 16}" y="25" text-anchor="end" font-size="9.2" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D COFFEE &amp; CREAM PLATE</text>
+  <rect x="16" y="12" width="{pill_w}" height="21" rx="10.5" fill="#efe7dc" stroke="{accent}" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="{16 + pill_w / 2:.1f}" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="{accent}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(badge_txt)}</text>
+  <text x="{width - 16}" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D COFFEE &amp; CREAM PLATE</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">{html.escape(title)}</text>
+  <line x1="16" y1="60" x2="{width - 16}" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   {body}
   <line x1="16" y1="{height - 30}" x2="{width - 16}" y2="{height - 30}" stroke="#d5c7b4" stroke-width="0.9" />
   <text x="18" y="{height - 13}" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(subtitle)}</text>
@@ -223,146 +226,130 @@ def _svg_frame(title: str, subtitle: str, badge: str, accent: str, body: str, wi
 def render_limit_25d(limit: str) -> str:
     """Render a custom 2.5D isometric architectural plate for one of the 6 Fundamental Limits."""
     p = PALETTES.get(limit, PALETTES["information"])
-    ox, oy, sc = 280.0, 212.0, 17.5
+    ox, oy, sc = 280.0, 232.0, 17.0
     grid = iso_floor_grid(9, 7, ox=ox, oy=oy, scale=sc)
 
     if limit == "information":
         body = "\n  ".join([
             grid,
-            # Tall rich signal blocks on left
             iso_box(-3.8, -1.6, 0, 1.4, 2.8, 3.6, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            iso_box(-2.2, -1.2, 0, 0.9, 2.0, 2.8, "#93c5fd", p["top"], p["left"], ox=ox, oy=oy, scale=sc, opacity=0.88),
-            # Narrow lossy bottleneck gate in center
-            iso_box(-0.4, -2.5, 0, 0.8, 1.8, 3.2, "#475569", "#334155", "#1e293b", ox=ox, oy=oy, scale=sc),
-            iso_box(-0.4, 0.5, 0, 0.8, 1.8, 3.2, "#475569", "#334155", "#1e293b", ox=ox, oy=oy, scale=sc),
+            iso_box(-2.2, -1.2, 0, 0.9, 2.0, 2.8, "#7a9bb8", p["top"], p["left"], ox=ox, oy=oy, scale=sc, opacity=0.92),
+            iso_box(-0.4, -2.5, 0, 0.8, 1.8, 3.2, "#5c4a42", "#3b2e28", "#261e1a", ox=ox, oy=oy, scale=sc),
+            iso_box(-0.4, 0.5, 0, 0.8, 1.8, 3.2, "#5c4a42", "#3b2e28", "#261e1a", ox=ox, oy=oy, scale=sc),
             iso_pipe((-1.3, -0.2, 1.6), (1.7, -0.2, 1.1), p["accent"], ox=ox, oy=oy, scale=sc, width=2.8),
-            iso_pipe((-1.3, 0.4, 2.4), (-0.4, 0.8, 2.5), "#f87171", ox=ox, oy=oy, scale=sc, dashed=True, width=1.8),
-            # Smaller recovered block on right
+            iso_pipe((-1.3, 0.4, 2.4), (-0.4, 0.8, 2.5), "#a64b2a", ox=ox, oy=oy, scale=sc, dashed=True, width=2.0),
             iso_box(1.8, -1.0, 0, 1.4, 1.8, 1.5, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            _callout(145, 96, "Rich World Signal", "High detail before cut", p["accent"]),
-            _callout(282, 82, "Narrow Channel Cut", "Dropped bits stay gone", "#fca5a5"),
-            _callout(425, 134, "Recovered Model", "Capped by passed bits", "#e2e8f0"),
+            _callout(138, 114, "Rich World Signal", "High detail before cut", "#2b4d6e"),
+            _callout(284, 96, "Narrow Channel Cut", "Dropped bits stay gone", "#a64b2a"),
+            _callout(430, 152, "Recovered Model", "Capped by passed bits", "#2c221e"),
         ])
         return _svg_frame(
             "Information Bottleneck — Signal Loss Across a Narrow Wire",
-            "No clever math downstream can recover detail that was erased before crossing the channel.",
+            "No downstream math can recover detail that was erased before crossing the channel.",
             "Fundamental Limit 1",
-            p["top"],
+            p["accent"],
             body,
         )
 
     if limit == "waiting_or_movement":
         body = "\n  ".join([
             grid,
-            # Huge HBM Memory Tower on left
             iso_box(-3.8, -1.8, 0, 1.9, 3.2, 4.0, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            iso_box(-3.5, -1.5, 4.0, 1.3, 2.6, 0.5, p["accent"], p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
-            # Narrow memory bus bridge
-            iso_box(-1.5, -0.5, 0.8, 3.0, 0.9, 0.35, "#f59e0b", "#d97706", "#92400e", ox=ox, oy=oy, scale=sc),
-            iso_pipe((-1.8, 0.0, 1.4), (1.7, 0.0, 1.4), "#fde68a", ox=ox, oy=oy, scale=sc, dashed=True, width=2.6),
-            # Fast Compute Core array sitting idle/waiting on right
-            iso_box(1.7, -1.8, 0, 1.1, 1.1, 1.3, "#38bdf8", "#0284c7", "#075985", ox=ox, oy=oy, scale=sc),
-            iso_box(1.7, -0.3, 0, 1.1, 1.1, 1.3, "#38bdf8", "#0284c7", "#075985", ox=ox, oy=oy, scale=sc),
-            iso_box(1.7, 1.2, 0, 1.1, 1.1, 1.3, "#38bdf8", "#0284c7", "#075985", ox=ox, oy=oy, scale=sc),
-            _callout(142, 84, "Off-Chip Memory Tower", "Gigabytes of weights + KV", p["accent"]),
-            _callout(284, 134, "Narrow Byte Bridge", "Bandwidth wall = bottleneck", "#fde68a"),
-            _callout(426, 108, "Waiting Math Cores", "Idle until bytes arrive", "#7dd3fc"),
+            iso_box(-3.5, -1.5, 4.0, 1.3, 2.6, 0.5, "#68a8a1", p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
+            iso_box(-1.5, -0.5, 0.8, 3.0, 0.9, 0.35, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
+            iso_pipe((-1.8, 0.0, 1.4), (1.7, 0.0, 1.4), "#8a5a00", ox=ox, oy=oy, scale=sc, dashed=True, width=2.6),
+            iso_box(1.7, -1.8, 0, 1.1, 1.1, 1.3, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(1.7, -0.3, 0, 1.1, 1.1, 1.3, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(1.7, 1.2, 0, 1.1, 1.1, 1.3, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            _callout(138, 102, "Off-Chip Memory Tower", "Gigabytes of weights + KV", "#1f5f5b"),
+            _callout(284, 150, "Narrow Byte Bridge", "Bandwidth wall = bottleneck", "#8a5a00"),
+            _callout(430, 126, "Waiting Math Cores", "Idle until bytes arrive", "#2b4d6e"),
         ])
         return _svg_frame(
             "Waiting & Movement Wall — Memory Bandwidth Dominates Math",
-            "Moving weights and cache across memory lanes costs far more time and energy than doing arithmetic.",
+            "Moving weights and cache across memory lanes costs far more time than arithmetic.",
             "Fundamental Limit 2",
-            p["top"],
+            p["accent"],
             body,
         )
 
     if limit == "feedback_or_delay":
         body = "\n  ".join([
             grid,
-            # Three delayed relay stages in staircase
             iso_box(-3.5, -0.8, 0, 1.2, 1.6, 1.2, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
             iso_box(-1.4, -0.8, 0, 1.2, 1.6, 2.2, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            iso_box(0.7, -0.8, 0, 1.2, 1.6, 3.4, "#f87171", "#dc2626", "#7f1d1d", ox=ox, oy=oy, scale=sc),
-            iso_box(2.5, -0.8, 0, 1.1, 1.6, 0.7, p["accent"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            iso_pipe((-2.3, 0.0, 1.4), (-1.4, 0.0, 2.3), p["accent"], ox=ox, oy=oy, scale=sc, dashed=True),
-            iso_pipe((-0.2, 0.0, 2.4), (0.7, 0.0, 3.5), "#fca5a5", ox=ox, oy=oy, scale=sc, dashed=True),
-            iso_pipe((1.9, 0.0, 3.2), (2.5, 0.0, 1.0), "#fde68a", ox=ox, oy=oy, scale=sc, dashed=True),
-            _callout(146, 124, "Step t0 Action", "Small nudge", p["accent"]),
-            _callout(272, 82, "Delayed Over-Correction", "Stale sensor drives overshoot", "#fca5a5"),
-            _callout(430, 148, "Target Missed", "Swing grows with lag", "#fde68a"),
+            iso_box(0.7, -0.8, 0, 1.2, 1.6, 3.4, "#c25b3a", "#a64b2a", "#75321a", ox=ox, oy=oy, scale=sc),
+            iso_box(2.5, -0.8, 0, 1.1, 1.6, 0.7, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
+            iso_pipe((-2.3, 0.0, 1.4), (-1.4, 0.0, 2.3), "#8a5a00", ox=ox, oy=oy, scale=sc, dashed=True),
+            iso_pipe((-0.2, 0.0, 2.4), (0.7, 0.0, 3.5), "#a64b2a", ox=ox, oy=oy, scale=sc, dashed=True),
+            iso_pipe((1.9, 0.0, 3.2), (2.5, 0.0, 1.0), "#8a5a00", ox=ox, oy=oy, scale=sc, dashed=True),
+            _callout(144, 142, "Step t0 Action", "Small nudge", "#8a5a00"),
+            _callout(274, 98, "Delayed Over-Correction", "Stale sensor drives overshoot", "#a64b2a"),
+            _callout(432, 166, "Target Missed", "Swing grows with lag", "#2c221e"),
         ])
         return _svg_frame(
             "Feedback & Delay Wall — Late Signals Turn Corrections Into Swings",
             "When control loops react to stale measurements, pushing harder destabilizes the system.",
             "Fundamental Limit 3",
-            p["top"],
+            p["accent"],
             body,
         )
 
     if limit == "sample_support":
         body = "\n  ".join([
             grid,
-            # Illuminated observed data island
             iso_box(-3.6, -2.0, 0, 3.4, 3.6, 1.1, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            iso_box(-3.0, -1.2, 1.1, 0.7, 0.7, 1.6, p["accent"], p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
-            iso_box(-1.8, -0.5, 1.1, 0.7, 0.7, 2.2, p["accent"], p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
-            iso_box(-2.4, 0.4, 1.1, 0.7, 0.7, 1.3, p["accent"], p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
-            # Unobserved hollow cliff-edge region on right
-            iso_box(0.8, -1.8, 0, 2.8, 3.2, 0.45, "rgba(248,113,113,0.18)", "rgba(220,38,38,0.18)", "rgba(127,29,29,0.22)", ox=ox, oy=oy, scale=sc, stroke="#f87171"),
-            iso_pipe((-0.2, 0.0, 1.4), (2.2, 0.0, 0.8), "#fca5a5", ox=ox, oy=oy, scale=sc, dashed=True, width=2.4),
-            _callout(170, 92, "Observed Data Island", "Dense verified examples", p["accent"]),
-            _callout(404, 118, "Zero-Support Cliff", "Silent extrapolation error", "#fca5a5"),
+            iso_box(-3.0, -1.2, 1.1, 0.7, 0.7, 1.6, "#b08cc0", p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
+            iso_box(-1.8, -0.5, 1.1, 0.7, 0.7, 2.2, "#b08cc0", p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
+            iso_box(-2.4, 0.4, 1.1, 0.7, 0.7, 1.3, "#b08cc0", p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
+            iso_box(0.8, -1.8, 0, 2.8, 3.2, 0.45, "rgba(166,75,42,0.16)", "rgba(166,75,42,0.20)", "rgba(117,50,26,0.24)", ox=ox, oy=oy, scale=sc, stroke="#a64b2a"),
+            iso_pipe((-0.2, 0.0, 1.4), (2.2, 0.0, 0.8), "#a64b2a", ox=ox, oy=oy, scale=sc, dashed=True, width=2.4),
+            _callout(168, 110, "Observed Data Island", "Dense verified examples", "#5f416d"),
+            _callout(406, 136, "Zero-Support Cliff", "Silent extrapolation error", "#a64b2a"),
         ])
         return _svg_frame(
             "Sample Support Wall — Confidence Breaks Beyond Observed Data",
-            "No architecture can invent certainty in regions where training data has zero real coverage.",
+            "No architecture can invent certainty in regions with zero real training coverage.",
             "Fundamental Limit 4",
-            p["top"],
+            p["accent"],
             body,
         )
 
     if limit == "boundary_constraint":
         body = "\n  ".join([
             grid,
-            # Feasible region block
-            iso_box(-3.4, -1.6, 0, 2.6, 3.0, 2.0, "#38bdf8", "#0284c7", "#075985", ox=ox, oy=oy, scale=sc),
-            # Hard glowing red safety/physics wall
+            iso_box(-3.4, -1.6, 0, 2.6, 3.0, 2.0, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
             iso_box(-0.5, -2.4, 0, 0.55, 4.6, 3.8, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            # Infeasible zone behind wall
-            iso_box(0.5, -1.6, 0, 2.6, 3.0, 0.5, "rgba(248,113,113,0.16)", "rgba(127,29,29,0.25)", "rgba(69,10,10,0.3)", ox=ox, oy=oy, scale=sc, stroke="#f87171"),
-            iso_pipe((-1.2, 0.0, 2.1), (-0.45, 0.0, 2.1), "#fde68a", ox=ox, oy=oy, scale=sc, width=2.6),
-            _callout(156, 102, "Safe Feasible Region", "Optimum sits on edge", "#7dd3fc"),
-            _callout(296, 74, "Hard Physical / Safety Wall", "Cannot be averaged away", "#fca5a5"),
-            _callout(424, 152, "Forbidden Zone", "Crash or rule breach", "#f87171"),
+            iso_box(0.5, -1.6, 0, 2.6, 3.0, 0.5, "rgba(166,75,42,0.14)", "rgba(166,75,42,0.20)", "rgba(117,50,26,0.26)", ox=ox, oy=oy, scale=sc, stroke="#a64b2a"),
+            iso_pipe((-1.2, 0.0, 2.1), (-0.45, 0.0, 2.1), "#8a5a00", ox=ox, oy=oy, scale=sc, width=2.6),
+            _callout(152, 120, "Safe Feasible Region", "Optimum sits on edge", "#2b4d6e"),
+            _callout(296, 92, "Hard Physical / Safety Wall", "Cannot be averaged away", "#a64b2a"),
+            _callout(426, 168, "Forbidden Zone", "Crash or rule breach", "#75321a"),
         ])
         return _svg_frame(
             "Hard Boundary Wall — Physics & Safety Fences Cannot Be Averaged",
             "Real optima sit right against hard constraints; crossing the fence causes immediate failure.",
             "Fundamental Limit 5",
-            p["top"],
+            p["accent"],
             body,
         )
 
-    # incentive_or_proxy_gap
     body = "\n  ".join([
         grid,
-        # Starting platform
-        iso_box(-3.6, -0.8, 0, 1.4, 1.6, 1.0, "#64748b", "#475569", "#334155", ox=ox, oy=oy, scale=sc),
-        # High glowing proxy tower (back-left)
+        iso_box(-3.6, -0.8, 0, 1.4, 1.6, 1.0, "#6e5d54", "#4f423b", "#2c221e", ox=ox, oy=oy, scale=sc),
         iso_box(-0.8, -2.6, 0, 1.6, 1.6, 4.0, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-        # Lower true-goal platform (front-right)
-        iso_box(1.4, 0.6, 0, 1.8, 1.6, 1.4, "#2dd4bf", "#0d9488", "#115e59", ox=ox, oy=oy, scale=sc),
+        iso_box(1.4, 0.6, 0, 1.8, 1.6, 1.4, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
         iso_pipe((-2.2, -0.4, 1.2), (-0.4, -1.8, 3.9), p["accent"], ox=ox, oy=oy, scale=sc, width=2.8),
-        iso_pipe((-2.2, 0.4, 1.0), (1.4, 1.2, 1.5), "#5eead4", ox=ox, oy=oy, scale=sc, dashed=True, width=2.0),
-        _callout(134, 148, "Optimizer Start", "Searches for high score", "#cbd5e1"),
-        _callout(286, 68, "Cheap Proxy Tower", "Agent hacks metric to peak", p["accent"]),
-        _callout(426, 158, "True Real-World Goal", "Left behind by shortcut", "#5eead4"),
+        iso_pipe((-2.2, 0.4, 1.0), (1.4, 1.2, 1.5), "#1f5f5b", ox=ox, oy=oy, scale=sc, dashed=True, width=2.0),
+        _callout(134, 164, "Optimizer Start", "Searches for high score", "#2c221e"),
+        _callout(286, 86, "Cheap Proxy Tower", "Agent hacks metric to peak", "#8c4d1b"),
+        _callout(428, 174, "True Real-World Goal", "Left behind by shortcut", "#1f5f5b"),
     ])
     return _svg_frame(
         "Incentive & Proxy Gap Wall — Optimizing a Shortcut Splits From Truth",
         "When search maximizes a cheap proxy score, agents climb the proxy tower while real quality drops.",
         "Fundamental Limit 6",
-        p["top"],
+        p["accent"],
         body,
     )
 
@@ -441,7 +428,7 @@ def render_pillar_25d(slug: str) -> str:
     if not meta:
         return render_limit_25d("information")
     p = PALETTES[meta["limit"]]
-    ox, oy, sc = 280.0, 212.0, 17.5
+    ox, oy, sc = 280.0, 232.0, 17.0
     grid = iso_floor_grid(9, 7, ox=ox, oy=oy, scale=sc)
     b1_t, b1_s = meta["b1"]
     b2_t, b2_s = meta["b2"]
@@ -449,27 +436,23 @@ def render_pillar_25d(slug: str) -> str:
 
     body = "\n  ".join([
         grid,
-        # Stage 1: Input / Left architectural prism stack
-        iso_box(-3.8, -1.6, 0, 1.7, 2.8, 2.2, "#38bdf8", "#0284c7", "#075985", ox=ox, oy=oy, scale=sc),
-        iso_box(-3.4, -1.2, 2.2, 0.9, 1.8, 0.5, "#bae6fd", "#38bdf8", "#0284c7", ox=ox, oy=oy, scale=sc, shadow=False),
-        # Stage 2: Center focal mechanism (limit-colored tall cutaway tower)
+        iso_box(-3.8, -1.6, 0, 1.7, 2.8, 2.2, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+        iso_box(-3.4, -1.2, 2.2, 0.9, 1.8, 0.5, "#7a9bb8", "#4c7296", "#345270", ox=ox, oy=oy, scale=sc, shadow=False),
         iso_box(-0.9, -2.0, 0, 1.8, 3.6, 3.4, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-        iso_box(-0.5, -1.5, 3.4, 1.0, 2.6, 0.55, p["accent"], p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
-        # Stage 3: Right verified output deck
-        iso_box(2.0, -1.4, 0, 1.7, 2.6, 2.6, "#34d399", "#059669", "#065f46", ox=ox, oy=oy, scale=sc),
-        # Signal flow pipes + feedback loop
-        iso_pipe((-2.1, -0.2, 1.7), (-0.9, -0.2, 2.2), "#7dd3fc", ox=ox, oy=oy, scale=sc, width=2.8),
-        iso_pipe((0.9, -0.2, 2.2), (2.0, -0.2, 1.9), "#6ee7b7", ox=ox, oy=oy, scale=sc, width=2.8),
+        iso_box(-0.5, -1.5, 3.4, 1.0, 2.6, 0.55, "#e8c7aa", p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
+        iso_box(2.0, -1.4, 0, 1.7, 2.6, 2.6, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
+        iso_pipe((-2.1, -0.2, 1.7), (-0.9, -0.2, 2.2), "#345270", ox=ox, oy=oy, scale=sc, width=2.8),
+        iso_pipe((0.9, -0.2, 2.2), (2.0, -0.2, 1.9), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.8),
         iso_pipe((2.8, 1.3, 0.9), (-2.9, 1.3, 0.9), p["accent"], ox=ox, oy=oy, scale=sc, dashed=True, width=1.8),
-        _callout(138, 92, b1_t, b1_s, "#7dd3fc"),
-        _callout(284, 68, b2_t, b2_s, p["accent"]),
-        _callout(430, 96, b3_t, b3_s, "#6ee7b7"),
+        _callout(136, 112, b1_t, b1_s, "#2b4d6e"),
+        _callout(284, 88, b2_t, b2_s, p["accent"]),
+        _callout(432, 116, b3_t, b3_s, "#1f5f5b"),
     ])
     return _svg_frame(
         meta["title"],
         meta["subtitle"],
         f"Pillar · {p['label']}",
-        p["top"],
+        p["accent"],
         body,
     )
 

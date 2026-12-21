@@ -11,7 +11,7 @@
 
 - Hard Limit: Incentive Or Proxy Gap
 - Covers 2 frontier topics & 8 evidence-pinned trends
-- Backed by fast CPU verification lab `lab01_verifiable_reasoning_flywheels` & 6 pinned papers
+- Verified by CPU lab `lab01_verifiable_reasoning_flywheels` & 6 pinned papers
 - All claims remain draft_awaiting_meaning_review (claims_allowed = false)
 
 > **Speaker Notes:** Introduce AtlasOS: Checkable Reasoning, Cause-and-Effect Proof & Pinned Evidence for Research Leads, Evaluation & Reasoning Teams. State the plain question immediately without assuming background.
@@ -22,11 +22,11 @@
 
 **Why does giving a helper more guesses and saving its old answers eventually make it worse if its judge can be fooled?**
 
-- AI programs can write smooth answers that sound right while hiding quiet logic mistakes. When a team trains the next version on those unchecked drafts, the mistakes pile up every round.
-- Checking whether a long chain of steps is actually right takes real work. If you use a loose score instead of an exact pass-fail test, letting the program try more answers rewards clever shortcuts instead of truth.
+- Problem: AI programs can write smooth answers that sound right while hiding quiet logic mistakes
+- Why it is hard: Checking whether a long chain of steps is actually right takes real work
 - Everyday words: guesses, judge, shortcut, memory, check
 
-> **Speaker Notes:** Ground the talk in everyday words before introducing a single technical term.
+> **Speaker Notes:** Full context: AI programs can write smooth answers that sound right while hiding quiet logic mistakes. When a team trains the next version on those unchecked drafts, the mistakes pile up every round. Checking whether a long chain of steps is actually right takes real work. If you use a loose score instead of an exact pass-fail test, letting the program try more answers rewards clever shortcuts instead of truth.
 
 ---
 ## Slide 3: Deep 5-Whys: Tracing the Failure to the Hard Limit
@@ -34,35 +34,35 @@
 
 **Five direct cause-and-effect steps with zero vague words.**
 
-- Why 1: Why do smooth AI answers still fail on multi-step problems? -> One quiet mistake early in the steps forces every later step to build on a wrong base.
-- Why 2: Why does trying more answers not fix this by itself? -> You still need a rule to pick the best try, and a loose scorer rewards smooth wording and lucky patterns.
-- Why 3: Why does a loose scorer fail worse as you try more answers? -> The more tries you generate, the higher the chance that one wrong try hits a blind spot in the scorer.
-- Why 4: Why does training on unchecked AI answers make future versions worse? -> Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round.
+- Why 1: One quiet mistake early in the steps forces every later step to build on a wrong base
+- Why 2: You still need a rule to pick the best try
+- Why 3: The more tries you generate, the higher the chance that one wrong try hits a blind spot in the
+- Why 4: Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round
 
-> **Speaker Notes:** Land on Why 5: Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap.
+> **Speaker Notes:** Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap.
 
 ---
 ## Slide 4: Why the Modern Fix Works (Direct Cause)
 *2.5D System Architecture · ~3.0 min · Layout: `iso25d` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
 
-**Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. Extra thinking time then raises real correctness instead of gaming a loose score.**
+**Pairing multiple tries with an exact pass-fail check**
 
-- What changed: Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable tests before retraining.
-- Direct cause: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts.
-- Physical reality: A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right.
+- What changed: Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable
+- Direct cause: Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers
+- Physical rule: A student practicing math with a teacher who only checks whether the final page looks neat will spend
 
-> **Speaker Notes:** Walk left-to-right across the 2.5D isometric architecture plate.
+> **Speaker Notes:** Walk left-to-right across the 2.5D plate. Full mechanism: Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. Extra thinking time then raises real correctness instead of gaming a loose score.
 
 ---
 ## Slide 5: Academia vs. Industrial Lab vs. Industry Reality
 *Three-Angle Reality Check · ~3.0 min · Layout: `three_lens` · Visual: `three_lens:verifiable-reasoning-and-data-flywheels`*
 
-**Key signals across 8 pinned trends in this pillar.**
+**Key gaps across 8 pinned trends in this pillar.**
 
-- Verifiable-Reward RL for Reasoning Models: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only ap
-- Repeated Sampling & Test-Time Search Scaling: Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K probl
-- Verifier Selection Gaps & Reward Hacking: Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the sa
-- Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2): Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test
+- Verifiable-Reward RL for Reasoning Models: Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers
+- Repeated Sampling & Test-Time Search Scaling: Practitioners often treat extra test-time samples as an open-ended boost
+- Verifier Selection Gaps & Reward Hacking: Generating candidate answers is increasingly cheap
+- Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2): Labs still quote training-only Chinchilla ratios when sizing new model families
 
 > **Speaker Notes:** Contrast what math proves with what labs ship and where real companies currently hit walls.
 
@@ -82,13 +82,13 @@
 ## Slide 7: AtlasOS — Evidence-Pinned Research & Claim Governance
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
 
-**Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.**
+**Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified**
 
 - Studio routes: /atlas, /evidence, /blind, /overview
-- UI modules: @mehtama1234/signal-desk-ui/vision (ProvenanceDrawer, CoordEvidenceCanvas), @mehtama1234/signal-desk-ui/boards (AtlasPage, AtlasChanges, EaGov, Benchmark, Leaderboard)
-- Failure mode avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review.
+- UI modules: @mehtama1234/signal-desk-ui/vision, @mehtama1234/signal-desk-ui/boards
+- Failure avoided: Auto-promoting LLM summaries into canonical truth without SHA-256 provenance or human Meaning Review
 
-> **Speaker Notes:** Connect the research findings directly to the live platform architecture.
+> **Speaker Notes:** Full North Star thesis: Turns raw papers, course theorems, and production postmortems into SHA-256-pinned claims that stay gated until independent human Meaning Review, preventing proxy hype and unverified drift.
 
 ---
 ## Slide 8: Where This Rule Holds — and Where It Stops
@@ -96,24 +96,24 @@
 
 **Direct cause-and-effect scope without metaphors or shortcuts.**
 
-- Where this rule stops: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.
-- Condition that flips the answer: When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly.
+- Rule boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge
+- Answer-flipping condition: When a task has no executable check (such as open-ended taste or creative writing)
 - Linked Stress Tests: 4 measured benchmarks
 
-> **Speaker Notes:** State directly where the rule stops working—no analogies, just exact physical and logical boundaries.
+> **Speaker Notes:** Full boundary: Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.
 
 ---
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)
 *Disproof Test & Kill Gates · ~2.5 min · Layout: `does_not_show` · Visual: `does_not_show:verifiable-reasoning-and-data-flywheels`*
 
-**If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.**
+**If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop**
 
 - Kill gate: P
 - Kill gate: a
 - Kill gate: u
 - Review gate: draft_awaiting_meaning_review (claims_allowed = false)
 
-> **Speaker Notes:** State the exact falsification criterion clearly.
+> **Speaker Notes:** Full disproof test: If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.
 
 ---
 ## Slide 10: Next Steps & Q&A (WP-01)

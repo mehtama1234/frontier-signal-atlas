@@ -117,6 +117,13 @@ def validate_decks() -> list[str]:
             check_text(f"{code}.slide{s.get('number')}", f"{s.get('title','')} {s.get('subtitle','')} {' '.join(s.get('bullets',[]))} {s.get('speaker_notes','')}", errors, check_circular=False)
             if not s.get("speaker_notes", "").strip():
                 errors.append(f"{code}.slide{s.get('number')}: missing speaker_notes")
+            for b in s.get("bullets", []):
+                if b.endswith("...") or b.endswith("…"):
+                    errors.append(f"{code}.slide{s.get('number')}: truncated bullet '{b[:50]}'")
+                if "0/0" in b:
+                    errors.append(f"{code}.slide{s.get('number')}: broken 0/0 count in '{b[:50]}'")
+                if len(b.split()) > 26:
+                    errors.append(f"{code}.slide{s.get('number')}: bullet too dense ({len(b.split())}w > 26w)")
     return errors
 
 
