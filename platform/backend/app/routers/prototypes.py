@@ -13,9 +13,8 @@ from typing import Any
 
 from fastapi import APIRouter, Query
 
-from ..db.session import ROOT
-
-PROTOTYPES_DIR = ROOT / "prototypes"
+REPO_ROOT = Path(__file__).resolve().parents[4]
+PROTOTYPES_DIR = REPO_ROOT / "prototypes"
 if str(PROTOTYPES_DIR) not in sys.path:
     sys.path.insert(0, str(PROTOTYPES_DIR))
 
@@ -40,7 +39,7 @@ def _seal(payload: dict[str, Any]) -> dict[str, Any]:
 
 @router.get("")
 def list_prototypes() -> dict[str, Any]:
-    path = ROOT / "data" / "prototype-results.json"
+    path = REPO_ROOT / "data" / "prototype-results.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
     return {
