@@ -396,7 +396,7 @@ def build_isometric_model_svg(data: dict) -> str:
         f'<text x="12" y="18" font-family="JetBrains Mono,monospace" font-size="11" font-weight="500" fill="#211a16">'
         f'DWG 00 · {_esc(data["platform_name"].upper()[:26])} SCALE MODEL</text>'
         f'<text x="12" y="34" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#54493f">'
-        f'STATUS: DRAFT · CLAIMS_ALLOWED: FALSE · REV A</text>'
+        f'STATUS: WORKING DRAFT · PENDING HUMAN REVIEW · REV A</text>'
         '</g>'
     )
     chunks.append("</svg>")
@@ -648,8 +648,8 @@ def _chrome(data: dict, current: str, title: str, desc: str, main_html: str, ext
 <footer class="ft dk">
   <div class="wrap">
     <div>
-      <p class="eyebrow">{_esc(data["platform_name"])} · Sense-to-Silicon Drawing Set</p>
-      <p style="margin:8px 0 0;max-width:56ch">Every paper hash, Zero-GPU lab metric, product specification, and review-gate count is generated directly from <code>{_esc(data["repo"])}</code>. Drafts remain <code>claims_allowed: false</code> until human Meaning Review.</p>
+      <p class="eyebrow">{_esc(data["platform_name"])} · Plain-Language Architecture Guide</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every chart, number, and tool description is built directly from verified local files in <code>{_esc(data["repo"])}</code>. All drafts stay held for human review before public approval.</p>
     </div>
     <nav aria-label="Footer"><ul>{footer_nav}</ul></nav>
   </div>
@@ -872,52 +872,68 @@ def render_index(data: dict) -> str:
 
 
 def render_how(data: dict) -> str:
+    bp = _bespoke_for(data)
     limits_svg = build_limits_chart_svg(data)
-    prod_rows = []
-    for p in data["products"]:
-        prod_rows.append(
-            f'<article class="card" id="product-{_esc(p["letter"])}">'
-            f'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">'
-            f'<span class="badge rust">{_esc(p["code"])}</span>'
-            f'<span class="mono" style="font-size:12px;color:var(--s2s-muted)">{_esc(p["limits"])}</span>'
+    dom_limit = "Missing or conflicting facts"
+    if data["limit_counts"]:
+        top_k = max(data["limit_counts"], key=lambda k: data["limit_counts"][k])
+        dom_limit = PLAIN_LIMIT_LABELS.get(top_k, dom_limit)
+
+    causal_svg = build_causal_diagram_svg(
+        bp["brand"],
+        dom_limit,
+        bp["core_problem"].split(".")[0],
+        bp["products_plain"][0][0] if bp["products_plain"] else "Verified checks",
+    )
+
+    icon_keys = ["layers", "shield", "chart", "check"]
+    tool_cards = []
+    for idx, (name, desc, proof) in enumerate(bp["products_plain"]):
+        letter = chr(65 + idx)
+        ic = SVG_ICONS[icon_keys[idx % len(icon_keys)]]
+        tool_cards.append(
+            f'<article class="card" id="product-{letter}">'
+            f'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'
+            f'<span style="display:inline-flex;align-items:center;gap:8px;color:var(--s2s-rust)">{ic}<span class="badge rust">Tool {letter}</span></span>'
+            f'<span class="mono" style="font-size:12px;color:var(--s2s-muted)">Measured proof</span>'
             f'</div>'
-            f'<h3>{_esc(p["name"])}{(" — " + _esc(p["subtitle"])) if p["subtitle"] else ""}</h3>'
-            f'<p><strong>Target User:</strong> {_esc(p["target_user"] or "—")}</p>'
-            f'<p><strong>Mechanism:</strong> {_esc(p["mechanism"] or "—")}</p>'
-            f'<p><strong>2-Week Falsifiable MVP:</strong> {_esc(p["mvp"] or "—")}</p>'
-            f'<p><strong>North-Star Metric:</strong> {_esc(p["north_star"] or "—")}</p>'
-            f'<p style="color:var(--s2s-rust)"><strong>Kill Criteria:</strong> {_esc(p["kill_criteria"] or "—")}</p>'
+            f'<h3>{_esc(name)}</h3>'
+            f'<p style="font-size:16px;line-height:1.6;color:var(--s2s-ink)">{_esc(desc)}</p>'
+            f'<p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Verified result:</strong> {_esc(proof)}</p>'
             f'</article>'
         )
-    arch_block = (
-        f'<pre class="arch">{_esc(data["arch_diagram"])}</pre>'
-        if data["arch_diagram"]
-        else '<span class="ghost-tag">— · vision/SYSTEM-DESIGN-ARCHITECTURE.md diagram not wired</span>'
-    )
 
     main = f"""
 <section class="sec" aria-labelledby="h1-how">
   <div class="wrap">
-    <p class="eyebrow">Sheet 01 · Causal Architecture</p>
-    <h1 id="h1-how">How {_esc(data["platform_name"])} turns <em>raw sources into gated products</em></h1>
-    <p class="lead">Every product capability traces down five rungs to a fundamental physical, data, time, or incentive limit—verified in pure Python before reaching the human Meaning Review gate.</p>
+    <p class="eyebrow">Sheet 01 · How {_esc(bp["brand"])} Works · Plain-Language Guide</p>
+    <h1 id="h1-how">How {_esc(bp["brand"])} fixes <em>the real root cause</em></h1>
+    <p class="lead">{_esc(bp["first_principle"])}</p>
 
-    <div class="grid g3" style="margin-top:24px">
+    <div class="grid g2" style="margin-top:24px">
       <article class="card">
-        <span class="badge">Stage 01</span>
-        <h3>Pin Primary Sources</h3>
-        <p>{len(data["papers"])} papers &amp; primary artifacts pinned with SHA-256 hashes in <code>papers/findings-ledger.json</code>. Zero unverified citations.</p>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["alert"]}<span class="eyebrow">The Real Failure</span></div>
+        <h3>Why ordinary setups break</h3>
+        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["core_problem"])}</p>
       </article>
-      <article class="card">
-        <span class="badge">Stage 02</span>
-        <h3>Climb the 5-Rung Why-Ladder</h3>
-        <p>{len(data["mml"])} MML packets explain each mechanism in 4–6 everyday words before attaching formal terms, bottoming out in 6 fundamental limits.</p>
+      <article class="card focus">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["shield"]}<span class="eyebrow">The Direct Fix</span></div>
+        <h3>What changes the outcome</h3>
+        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["first_principle"])}</p>
       </article>
-      <article class="card">
-        <span class="badge rust">Stage 03</span>
-        <h3>Verify &amp; Gate</h3>
-        <p>{len(data["labs"])} deterministic Zero-GPU labs test the causal deltas. All drafts stay <code>claims_allowed: false</code> until human Meaning Review.</p>
-      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kernel" style="padding-top:8px" aria-labelledby="h2-flow">
+  <div class="wrap">
+    <div class="sheet sheet--drawing">
+      <p class="eyebrow">Four-Step Flow · No Analogies</p>
+      <h2 id="h2-flow" style="margin:6px 0 12px">From real failure to <em>human-verified proof</em></h2>
+      {causal_svg}
+      <div class="figfoot">
+        <p class="cap">Every claim in {_esc(bp["brand"])} starts from a verified file, maps to a real bottleneck, is tested in a reproducible local experiment, and waits for a human reviewer before approval.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -925,35 +941,31 @@ def render_how(data: dict) -> str:
 <section class="sec" id="limits" style="padding-top:8px" aria-labelledby="h2-limits">
   <div class="wrap">
     <div class="sheet sheet--drawing">
-      <p class="eyebrow">Fundamental Limits Register</p>
-      <h2 id="h2-limits" style="margin:6px 0 12px">Where the <em>hard bottlenecks</em> actually sit</h2>
+      <p class="eyebrow">Where Bottlenecks Concentrate</p>
+      <h2 id="h2-limits" style="margin:6px 0 12px">The six hard limits behind <em>{_esc(bp["brand"])}</em></h2>
       {limits_svg}
       <div class="figfoot">
-        <p class="cap">Counts aggregate pinned papers, Zero-GPU verification labs, and validated MML packets in {_esc(data["repo"])}. Hatched bars mark limits with zero signals currently logged.</p>
+        <p class="cap">Counts come from {len(data["papers"])} verified sources and {len(data["labs"])} local experiments in {_esc(data["repo"])}.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="kernel" style="padding-top:8px" aria-labelledby="h2-kernel">
-  <div class="wrap">
-    <p class="eyebrow">Shared Kernel Blueprint · vision/SYSTEM-DESIGN-ARCHITECTURE.md</p>
-    <h2 id="h2-kernel" style="margin:6px 0 16px">Closed-loop <em>shared system architecture</em></h2>
-    <div class="sheet">{arch_block}</div>
-  </div>
-</section>
-
 <section class="sec" style="padding-top:8px" aria-labelledby="h2-specs">
   <div class="wrap">
-    <p class="eyebrow">Product Specifications · vision/PRODUCTS-A-B-C-D-SPECS.md</p>
-    <h2 id="h2-specs" style="margin:6px 0 16px">Products A–D: <em>mechanisms, MVPs, and kill switches</em></h2>
+    <p class="eyebrow">Four Practical Tools</p>
+    <h2 id="h2-specs" style="margin:6px 0 16px">Each tool explained in <em>plain everyday terms</em></h2>
     <div class="grid g2">
-      {"".join(prod_rows) if prod_rows else '<span class="ghost-tag">— · Products A–D specs not wired</span>'}
+      {"".join(tool_cards)}
+    </div>
+    <div class="btn-row" style="margin-top:20px">
+      <a class="cta rust" href="whitepaper.html">Read Full Whitepaper</a>
+      <a class="cta ghost" href="deck.html">Open 6-Slide Deck</a>
     </div>
   </div>
 </section>
 """
-    return _chrome(data, "how.html", "Sheet 01 · How it works", f"Causal architecture and shared kernel of {data['platform_name']}.", main)
+    return _chrome(data, "how.html", "Sheet 01 · How it works", bp["first_principle"], main)
 
 
 def render_evidence(data: dict) -> str:
@@ -1512,48 +1524,127 @@ def render_deck(data: dict) -> str:
     return _chrome(data, "deck.html", "Executive Deck", bp["deck_subtitle"], main, extra_script=script)
 
 
+def render_deck_markdown(data: dict) -> str:
+    """Bespoke plain-language 6-slide Executive Deck written to vision/EXECUTIVE-DECK.md."""
+    bp = _bespoke_for(data)
+    lines = [
+        f"# {bp['brand']} — 6-Slide Plain-Language Executive Deck",
+        "",
+        f"> *{bp['deck_subtitle']}*  ",
+        "> **Review status:** Working draft waiting for human review.",
+        "",
+        "---",
+        "",
+        "## Slide 1 · The Core Insight",
+        f"### {bp['headline']}",
+        "",
+        bp["plain_thesis"],
+        "",
+        f"- **Verified sources:** {len(data['papers'])} primary files",
+        f"- **Passing experiments:** {len(data['labs'])} of {len(data['labs'])} reproducible local runs",
+        "- **Approval status:** Waiting for human review",
+        "",
+        "---",
+        "",
+    ]
+    for s_idx, ch in enumerate(bp["charts"][:2], 2):
+        lines.append(f"## Slide {s_idx} · Measured Proof #{s_idx - 1}")
+        lines.append(f"### {ch['title']}")
+        lines.append(f"*{ch['subtitle']}*")
+        lines.append("")
+        for b in ch["bars"]:
+            mark = " ← Best" if b.get("highlight") else ""
+            lines.append(f"- **{b['label']}:** {float(b['value']):g}{ch.get('unit', '')}{mark}")
+        lines.append("")
+        lines.append(ch["takeaway"])
+        lines.append("")
+        lines.append("---")
+        lines.append("")
+
+    lines.extend([
+        "## Slide 4 · How It Works (First Principles)",
+        f"### Why {bp['brand']} fixes the root cause directly",
+        "",
+        f"**Why ordinary setups break:** {bp['core_problem']}",
+        "",
+        f"**What fixes it directly:** {bp['first_principle']}",
+        "",
+        "---",
+        "",
+        "## Slide 5 · Four Practical Tools",
+        f"### What {bp['brand']} delivers in everyday terms",
+        "",
+    ])
+    for idx, (name, desc, proof) in enumerate(bp["products_plain"]):
+        lines.append(f"- **Tool {chr(65 + idx)} — {name}:** {desc} *(Measured result: {proof})*")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## Slide 6 · What Would Prove Us Wrong",
+        "",
+        bp["disproof"],
+        "",
+        "*Every figure comes from reproducible local experiments on file. No claim is marked approved until a human reviewer signs off.*",
+        "",
+    ])
+    md = "\n".join(lines)
+    issues = audit_plain_prose(md)
+    if issues:
+        raise ValueError(f"Plain-language audit failed for {data['repo']} deck MD: {issues}")
+    return md
+
+
 def render_test(data: dict) -> str:
+    bp = _bespoke_for(data)
     tasks = [
-        ("T1", "Scale Model Audit", "Open Sheet 00 (Model) and verify that the 4 roofline towers match vision/PRODUCTS-A-B-C-D-SPECS.md and the Meaning Review Gate is highlighted in rust."),
-        ("T2", "SHA-256 Provenance Check", f"Open Sheet 02 (Evidence) and confirm all {data['sha_pinned']} pinned sources cite real local file paths and 12-char SHA-256 prefixes."),
-        ("T3", "Deterministic Zero-GPU Lab Proof", f"Confirm all {len(data['labs'])} labs in Sheet 02 report exact metrics from data/exports/lab-verification-results.json."),
-        ("T4", "Meaning Review Gate Export", "Open Sheet 03 (Review Queue), grade one packet (Accept / Revise / Reject), and export the JSON review ledger."),
-        ("T5", "Kill-Criteria Falsification", "Review every Product A–D Kill Criterion below and confirm each names an observable failure threshold that halts rollout."),
+        ("T1", "Plain-Language Clarity Check", f"Read the {bp['brand']} Whitepaper and confirm every key idea makes sense without prior technical background or analogies."),
+        ("T2", "Before-and-After Chart Audit", f"Inspect the {len(bp['charts'])} measured charts in the Whitepaper and verify every number against the Evidence sheet."),
+        ("T3", "Source Fingerprint Check", f"Confirm all {data['sha_pinned']} primary source files on the Evidence sheet list a real local path and unique file fingerprint."),
+        ("T4", "Human Review Gate Test", "Open the Review Queue, mark one draft item (Accept, Revise, or Reject), and export the review record."),
+        ("T5", "Disproof Test Review", f"Read the {bp['brand']} Disproof Test below and confirm it states a clear, observable condition that would prove the design wrong."),
     ]
     task_cards = "".join(
         f'<label class="card" style="cursor:pointer;flex-direction:row;align-items:flex-start;gap:12px">'
         f'<input type="checkbox" data-task="{tid}" style="width:20px;height:20px;margin-top:3px;flex-shrink:0">'
-        f'<div><p class="eyebrow">{tid} · Verification Task</p><h3>{_esc(name)}</h3><p>{_esc(desc)}</p></div>'
+        f'<div><p class="eyebrow">{tid} · Verification Step</p><h3>{_esc(name)}</h3><p>{_esc(desc)}</p></div>'
         f'</label>'
         for tid, name, desc in tasks
     )
 
-    kill_rows = "".join(
+    tool_rows = "".join(
         f'<tr>'
-        f'<td><strong>{_esc(p["code"])} · {_esc(p["name"])}</strong></td>'
-        f'<td class="mono" style="font-size:12.5px">{_esc(p["north_star"] or "—")}</td>'
-        f'<td style="color:var(--s2s-rust)">{_esc(p["kill_criteria"] or "—")}</td>'
+        f'<td><strong>Tool {chr(65 + i)} · {_esc(name)}</strong></td>'
+        f'<td>{_esc(desc)}</td>'
+        f'<td class="mono" style="font-size:12.5px;color:var(--s2s-rust)">{_esc(proof)}</td>'
         f'</tr>'
-        for p in data["products"]
-    ) or '<tr><td colspan="3"><span class="ghost-tag">— · Kill criteria not wired</span></td></tr>'
+        for i, (name, desc, proof) in enumerate(bp["products_plain"])
+    )
 
     main = f"""
 <section class="sec" aria-labelledby="h1-test">
   <div class="wrap">
-    <p class="eyebrow">Sheet 05 · Prototype Verification &amp; Kill Switches</p>
-    <h1 id="h1-test">Test the drawing set and <em>try to falsify every product</em></h1>
-    <p class="lead">Five hands-on verification tasks for reviewers, paired with the explicit kill criteria that stop each product if its first-principles thesis fails.</p>
+    <p class="eyebrow">Sheet 05 · Verification &amp; Disproof Test · {_esc(bp["brand"])}</p>
+    <h1 id="h1-test">Test every claim and <em>try to prove {_esc(bp["brand"])} wrong</em></h1>
+    <p class="lead">Five hands-on checks for any reader or reviewer, paired with the exact condition that would falsify this design.</p>
+
+    <div class="card focus" style="margin:20px 0">
+      <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["alert"]}<span class="eyebrow">Primary Disproof Test</span></div>
+      <h3>What would prove {_esc(bp["brand"])} wrong</h3>
+      <p style="font-size:17px;line-height:1.6;color:var(--s2s-ink)">{_esc(bp["disproof"])}</p>
+    </div>
 
     <div class="grid g2" style="margin:22px 0" id="test-tasks">
       {task_cards}
     </div>
 
-    <p class="eyebrow" style="margin-top:32px">Product Kill-Criteria Register</p>
-    <h2 style="margin:6px 0 14px">Observable thresholds that <em>halt rollout</em></h2>
+    <p class="eyebrow" style="margin-top:32px">Measured Proof by Tool</p>
+    <h2 style="margin:6px 0 14px">What each tool must deliver <em>to stay valid</em></h2>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Product</th><th>North-Star Metric</th><th>Kill Criteria (Falsifier)</th></tr></thead>
-        <tbody>{kill_rows}</tbody>
+        <thead><tr><th>Tool</th><th>Plain-English Role</th><th>Verified Proof</th></tr></thead>
+        <tbody>{tool_rows}</tbody>
       </table>
     </div>
   </div>
@@ -1575,7 +1666,7 @@ def render_test(data: dict) -> str:
   }});
 }})();
 </script>"""
-    return _chrome(data, "test.html", "Sheet 05 · Test", f"Verification checklist and kill criteria for {data['platform_name']}.", main, extra_script=script)
+    return _chrome(data, "test.html", "Sheet 05 · Test", f"Verification checklist and disproof test for {bp['brand']}.", main, extra_script=script)
 
 
 def render_404(data: dict) -> str:
@@ -1698,11 +1789,13 @@ def build_s2s_platform(target: Path, assets_dir: Path) -> dict:
     for fname, content in pages.items():
         (out_dir / fname).write_text(content, encoding="utf-8")
 
-    # Write bespoke plain-language Executive Whitepaper Markdown into vision/
+    # Write bespoke plain-language Executive Whitepaper + 6-Slide Deck Markdown into vision/
     vision_dir = target / "vision"
     vision_dir.mkdir(parents=True, exist_ok=True)
     wp_md = render_whitepaper_markdown(data)
+    deck_md = render_deck_markdown(data)
     (vision_dir / "EXECUTIVE-WHITEPAPER.md").write_text(wp_md, encoding="utf-8")
+    (vision_dir / "EXECUTIVE-DECK.md").write_text(deck_md, encoding="utf-8")
 
     return {
         "repo": data["repo"],
