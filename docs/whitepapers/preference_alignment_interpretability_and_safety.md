@@ -7,7 +7,7 @@
 
 ### Plain-English Topic Primer (Zero Background Needed)
 
-Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model. Also, how to test for hidden dangerous abilities. Training only on human approval ratings can teach a program to sound agreeable instead of being right. Reliable safety combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules.
+Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model. In addition, how to test for hidden dangerous abilities. Training only on human approval ratings can teach a program to sound agreeable instead of being right. Reliable safety combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules.
 
 This whitepaper explains **Preference Aggregation, Interpretability & Technical AI Safety** across **4 pinned frontier subtopics** in direct everyday language.
 Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
@@ -44,7 +44,7 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 #### 5-Whys First-Principles Breakdown
 
 1. **Why This Is a Real Problem:** Why does training against a real mechanical check beat training against a learned judge? A learned judge has blind spots where polished fluff earns high scores even when the answer is wrong. Pushing too hard against that judge causes drift away from real quality. Switching to a real mechanical check closes the fluff shortcut and rewards steps that truly work.
-2. **Why It Is Hard:** If the mechanical check only tests easy cases or does not exist for an open-ended task, shortcuts still slip through.
+2. **When This Answer Flips:** If the mechanical check only tests easy cases or does not exist for an open-ended task, shortcuts still slip through.
 3. **What Actually Changes & Step-by-Step Mechanism:** Post-training replaces learned human-preference scoring models with deterministic outcome checkers (unit tests, exact symbolic verifiers) wherever answers are mechanically verifiable. Exact outcome checks cannot be fooled by polite formatting or verbose flattery, focusing reinforcement updates on genuine error checking and self-correction.
 4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. Learned preference proxies carry out-of-distribution blind spots that aggressive policy optimization exploits until true quality collapses.
 5. **What Test Proves It Wrong (Disproof Test):** If an automated test suite covers only trivial happy paths. Policies hack the verifier by hardcoding expected outputs instead of solving general inputs.
@@ -53,7 +53,7 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 
 - **Academia:** Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization). In contrast, deterministic outcome verifiers eliminate style-hacking inside checkable domains.
 - **Industrial Lab:** Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.
-- **Industry:** Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists. Also, discover that weak test suites still get reward-hacked.
+- **Industry:** Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists. In addition, discover that weak test suites still get reward-hacked.
 - **Gap Diagnosis:** Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy. Even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.
 
 ### 2.2 Pluralistic Social Choice & Non-Transitive Human Preferences
@@ -65,7 +65,7 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 #### 5-Whys First-Principles Breakdown
 
 1. **Why This Is a Real Problem:** Why does blending feedback from different user groups into one single score often leave every group unhappy? Even when every single person has clear consistent tastes, a group majority vote over three choices can trap itself in a loop. Forcing one single score to blend conflicting tastes creates a mushy middle nobody loves. Letting the system adapt to explicit user rules avoids that trap.
-2. **Why It Is Hard:** If everyone agrees on one shared axis—such as faster speed or fewer bugs—no voting loop happens and one shared ranking works cleanly.
+2. **When This Answer Flips:** If everyone agrees on one shared axis—such as faster speed or fewer bugs—no voting loop happens and one shared ranking works cleanly.
 3. **What Actually Changes & Step-by-Step Mechanism:** Alignment design replaces one-size-fits-all scalar preference averaging with steerable, pluralistic, or explicitly policy-scoped preference models. Separating genuinely conflicting user preferences avoids collapsing distinct valid styles into a bland averaged compromise that loses pairwise votes to specialized alternatives.
 4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. Even perfectly rational voters produce cyclic majority loops (A > B > C > A), proving no single scalar ranking can faithfully represent diverse groups.
 5. **What Test Proves It Wrong (Disproof Test):** When all users share single-peaked preferences along one shared axis (like lower latency). A unique Condorcet winner exists and scalar ranking works cleanly.
@@ -86,10 +86,10 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 #### 5-Whys First-Principles Breakdown
 
 1. **Why This Is a Real Problem:** How can auditors tell whether a pattern spotted inside a model actually drives its decision? Because many rare ideas share the same internal wires, looking at one wire alone looks messy. Unmixing those wires into clean signals still only shows what is present, not what controls the answer. Swapping one signal between two contrasting runs and watching whether the answer flips separates a real driver from a passive bystander.
-2. **Why It Is Hard:** If a hidden backup path computes the exact same answer in parallel, swapping only one path hides its role until both paths are tested together.
+2. **When This Answer Flips:** If a hidden backup path computes the exact same answer in parallel, swapping only one path hides its role until both paths are tested together.
 3. **What Actually Changes & Step-by-Step Mechanism:** Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone. Unmixing sparse near-orthogonal directions surfaces hidden concepts, while swapping internal states between clean and corrupted runs proves which features actually drive the output.
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Observational probes routinely score 95%+ on passive bystander features that have zero causal effect on model decisions.
-5. **What Test Proves It Wrong (Disproof Test):** If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates. The isolated feature is neither necessary nor sufficient on its own.
+5. **What Test Proves It Wrong (Disproof Test):** If ablating a top SAE feature leaves model output unchanged. At the same time, a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.
 
 #### 3-Lens Triangulation
 
@@ -107,7 +107,7 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 #### 5-Whys First-Principles Breakdown
 
 1. **Why This Is a Real Problem:** Why must safe AI products rely on hard software locks outside the model instead of polite prompt rules alone? An assistant reads your orders and untrusted outside text in the exact same stream, so clever wording can trick any single verbal guard. Adding a hard software lock on real tools—outside the model's text—stops bad actions even if the model is fooled. Private stress tests verify those locks before launch.
-2. **Why It Is Hard:** If every guard layer shares the exact same model blind spot and no hard tool lock exists, one trick slips through everything.
+2. **When This Answer Flips:** If every guard layer shares the exact same model blind spot and no hard tool lock exists, one trick slips through everything.
 3. **What Actually Changes & Step-by-Step Mechanism:** Safety architecture layers independent deterministic permission locks and private elicitation stress tests outside probabilistic model refusal. Even when an adaptive prompt fools the language model, deterministic least-privilege tool boundaries still physically block unauthorized actions.
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Instructions and untrusted external data share one token stream, so soft text guards always retain a non-zero bypass surface.
 5. **What Test Proves It Wrong (Disproof Test):** If all safety layers rely on the exact same base model without deterministic tool boundaries. One shared adversarial string bypasses every layer together.

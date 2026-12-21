@@ -43,7 +43,7 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 #### 5-Whys First-Principles Breakdown
 
 1. **Why This Is a Real Problem:** Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster? Modern chips do math far faster than they carry numbers from the main shelf to the desk. Running steps separately or saving giant tables forces endless shelf trips while the math units wait. Combining steps and working on small desk-sized blocks cuts shelf trips dramatically for the exact same math.
-2. **Why It Is Hard:** If a block grows too large to fit on the fast desk, numbers spill back to the slow shelf and the speedup vanishes.
+2. **When This Answer Flips:** If a block grows too large to fit on the fast desk, numbers spill back to the slow shelf and the speedup vanishes.
 3. **What Actually Changes & Step-by-Step Mechanism:** Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers. It avoids writing large intermediates back to fast chip memory. Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused kernels starved waiting on data movement.
 5. **What Test Proves It Wrong (Disproof Test):** If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.
@@ -64,7 +64,7 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 #### 5-Whys First-Principles Breakdown
 
 1. **Why This Is a Real Problem:** Why does scaling a job from 8 chips to 1,000 chips often hit a frustrating ceiling? Even a tiny ten-percent single-file step puts a hard cap of ten times speedup on a thousand chips. Meanwhile, copying giant states onto every chip overflows memory, and poorly shaped splits force huge edge chatter across slow wires. Sharding slices, shrinking shared edges, and removing single-file waits keep large clusters moving.
-2. **Why It Is Hard:** If you grow the total job size along with the cluster while keeping serial setup tiny, useful throughput scales much further.
+2. **When This Answer Flips:** If you grow the total job size along with the cluster while keeping serial setup tiny, useful throughput scales much further.
 3. **What Actually Changes & Step-by-Step Mechanism:** Distributed training partitions optimizer states across GPUs (FSDP/ZeRO), overlaps communication with compute, and structures multi-dimensional decompositions to minimize boundary-to-interior traffic. Sharding removes redundant memory copies per GPU while overlapping collectives and compact partitioning keeps slow inter-node wires from stalling fast compute cores.
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Any un-parallelized serial step or slow communication barrier caps cluster-wide utilization regardless of how many GPUs you add.
 5. **What Test Proves It Wrong (Disproof Test):** If inter-node bandwidth drops below the layer's communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.
@@ -73,7 +73,7 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 - **Academia:** Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl's serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.
 - **Industrial Lab:** Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.
-- **Industry:** Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives. Alternatively, straggler GPUs trigger Amdahl's cap.
+- **Industry:** Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x. This happens because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl's cap.
 - **Gap Diagnosis:** Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl's 10% serial wall (9.9x ceiling on 1,000 cores) immediately.
 
 ### 2.3 Majority-Vote Consensus, Idempotency Keys & Linearizable Agent State
@@ -85,7 +85,7 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 #### 5-Whys First-Principles Breakdown
 
 1. **Why This Is a Real Problem:** Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain? When a reply drops over a network, the caller cannot tell whether the job ran or never arrived. Stamping every request with a unique ID lets the server hand back the saved answer on any retry instead of running twice. Requiring more than half of servers to agree guarantees rival halves never split the record, keeping state safe.
-2. **Why It Is Hard:** If a server forgets its stamp table across a reboot—or if more than half the servers crash—safety or availability breaks until state is recovered.
+2. **When This Answer Flips:** If a server forgets its stamp table across a reboot—or if more than half the servers crash—safety or availability breaks until state is recovered.
 3. **What Actually Changes & Step-by-Step Mechanism:** Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-majority-vote replicated logs (Raft). Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.
 5. **What Test Proves It Wrong (Disproof Test):** If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.
@@ -106,7 +106,7 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 #### 5-Whys First-Principles Breakdown
 
 1. **Why This Is a Real Problem:** Why do models that score 95% in offline testing fail silently in live production without crashing once? Separate offline and live data paths introduce silent unit mismatches that never trigger a crash. Global averages hide failing rare slices, and retraining only on past approvals creates a blind loop. Sharing one transform path, checking every critical slice, keeping a small exploration window, and wrapping outputs in hard guards keep live systems dependable.
-2. **Why It Is Hard:** In a static offline batch job with one shared script and external ground-truth labels on every item, skew and closed-loop blindness do not arise.
+2. **When This Answer Flips:** In a static offline batch job with one shared script and external ground-truth labels on every item, skew and closed-loop blindness do not arise.
 3. **What Actually Changes & Step-by-Step Mechanism:** Production AI engineering enforces shared training/serving transforms, sliced subgroup release gates, deterministic output guardrails, and bounded randomized exploration holdouts. Shared transforms eliminate silent unit/null skew, sliced evals expose minority-group failures hidden by global averages, and 5% exploration breaks closed-loop blindness.
 4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. Probabilistic models never throw a syntax error when fed skewed units or drifted traffic; they emit confident wrong answers until system assurance catches them.
 5. **What Test Proves It Wrong (Disproof Test):** Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees.

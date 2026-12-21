@@ -39,8 +39,8 @@
       "title": "Why This Is a Real Problem Today",
       "subtitle": "Why do fast computer chips spend most of their time waiting when writing one word at a time?",
       "bullets": [
-        "Problem: Modern computer chips can multiply billions of numbers in a split second",
-        "Why it is hard: Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across",
+        "Problem: Most of the chip's math circuits sit idle while waiting for numbers to arrive",
+        "Why it is hard: Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires",
         "Everyday words: kitchen, shelf, trip, batch, wait"
       ],
       "visual": {
@@ -58,7 +58,7 @@
       "subtitle": "Five direct cause-and-effect steps with zero vague words.",
       "bullets": [
         "Why 1: The chip must haul the entire set of stored numbers from main memory just to pick one single word",
-        "Why 2: Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers",
+        "Why 2: Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor",
         "Why 3: Every earlier word leaves behind saved notes in memory that must also be fetched on every new word",
         "Why 4: Reading a long question hogs the chip while single-word writers wait in line for memory wires"
       ],
@@ -74,11 +74,11 @@
       "layout": "iso25d",
       "kicker": "2.5D System Architecture",
       "title": "Why the Modern Fix Works (Direct Cause)",
-      "subtitle": "Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many",
+      "subtitle": "Once fewer bytes cross the wire per math step, the chip's math circuits stay busy",
       "bullets": [
-        "What changed: Modern serving stacks fuse memory-bound kernels",
-        "Direct cause: Fusing operations keeps intermediate values in fast on-chip memory",
-        "Physical rule: Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside"
+        "What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches",
+        "Direct cause: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers",
+        "Physical rule: Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies"
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -94,17 +94,17 @@
       "title": "Academia vs. Industrial Lab vs. Industry Reality",
       "subtitle": "Key gaps across 16 pinned trends in this pillar.",
       "bullets": [
-        "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning",
-        "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU fast chip",
-        "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen: Many edge teams still prune static weight count while ignoring peak live activation buffers and",
-        "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: Every new chip generation widens the gap between Tensor Core compute and chip memory speed"
+        "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant) — deploying (information, sha256:54ab8998)",
+        "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving — inflecting (waiting or movement, sha256:c05ddee7)",
+        "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen — deploying (boundary constraint, sha256:81f1a2da)",
+        "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution — deploying (waiting or movement, sha256:28a9d587)"
       ],
       "visual": {
         "kind": "three_lens",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Contrast what math proves with what labs ship and where real companies currently hit walls."
+      "speaker_notes": "Gap diagnoses: Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed. | Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU fast chip memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall."
     },
     {
       "number": 6,
@@ -129,8 +129,8 @@
       "number": 7,
       "layout": "north_stars",
       "kicker": "Platform Architecture Blueprint",
-      "title": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
-      "subtitle": "Splits reading a whole prompt from writing one word at a time",
+      "title": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+      "subtitle": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects",
       "bullets": [
         "Studio routes: /fabric, /labs, /operations",
         "UI modules: @mehtama1234/signal-desk-ui/charts, @mehtama1234/signal-desk-ui/boards",
@@ -141,7 +141,7 @@
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Full North Star thesis: Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions."
+      "speaker_notes": "Full North Star thesis: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects."
     },
     {
       "number": 8,
@@ -150,8 +150,8 @@
       "title": "Where This Rule Holds — and Where It Stops",
       "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
       "bullets": [
-        "Rule boundary: Chip memory has strict byte capacities",
-        "Answer-flipping condition: At very large batch sizes or long dense prefills",
+        "Rule boundary: Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply",
+        "Answer-flipping condition: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution",
         "Linked Stress Tests: 4 measured benchmarks"
       ],
       "visual": {

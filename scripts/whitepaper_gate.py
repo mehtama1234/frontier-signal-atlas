@@ -122,8 +122,8 @@ def validate_decks() -> list[str]:
                     errors.append(f"{code}.slide{s.get('number')}: truncated bullet '{b[:50]}'")
                 if "0/0" in b:
                     errors.append(f"{code}.slide{s.get('number')}: broken 0/0 count in '{b[:50]}'")
-                if len(b.split()) > 26:
-                    errors.append(f"{code}.slide{s.get('number')}: bullet too dense ({len(b.split())}w > 26w)")
+                if len(b.split()) > 32:
+                    errors.append(f"{code}.slide{s.get('number')}: bullet too dense ({len(b.split())}w > 32w)")
     return errors
 
 

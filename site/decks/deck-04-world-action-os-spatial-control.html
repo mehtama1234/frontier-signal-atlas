@@ -33,11 +33,13 @@
     .progress { height:4px; background:#3b2e28; width:100%; }
     .progress-fill { height:100%; background:var(--accent); width:0%; transition:width 0.2s ease; }
     @media print {
-      body { background:#fff; color:#111; }
+      @page { size: 13.333in 7.5in; margin: 0; }
+      body { background:#faf6f0; color:#261e1a; }
       .deck-bar, .grid-drawer, .progress { display:none !important; }
       .stage-wrap { max-width:none; margin:0; padding:0; }
-      .slide { display:flex !important; page-break-after:always; border-radius:0; min-height:92vh; box-shadow:none; }
-      .speaker-notes { display:block !important; }
+      .slide { display:flex !important; page-break-after:always; break-after:page; border-radius:0; height:7.5in; min-height:7.5in; max-height:7.5in; padding:1.45rem 2.1rem 1.05rem; overflow:hidden; box-shadow:none; border:none; }
+      .slide:last-child { page-break-after:auto; break-after:auto; }
+      .speaker-notes { display:block !important; font-size:0.8rem; padding:0.55rem 0.85rem; margin-top:0.55rem; }
     }
   </style>
 </head>
@@ -66,12 +68,12 @@
     <div class="slide-text"><ul><li>Hard Limit: Feedback Or Delay</li><li>Covers 5 frontier topics &amp; 25 evidence-pinned trends</li><li>Verified by CPU lab `lab04_compliant_flow_mpc` &amp; 3 pinned papers</li><li>All claims remain draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="4D Latent World Cube + Render-and-Compare + Torque Shield" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-77276" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-91094" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-77276)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-91094)" />
   <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -133,15 +135,15 @@
   <h1 class="slide-title">Why This Is a Real Problem Today</h1>
   <p class="slide-sub">Why do stiff robots jam and long imaginary plans crash when a tiny bump happens in the real world?</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Problem: Video programs can draw scenes that look real for two seconds</li><li>Why it is hard: Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away</li><li>Everyday words: spring, bump, steps, drift, horizon</li></ul></div>
+    <div class="slide-text"><ul><li>Problem: Realistic pictures do not guarantee safe physical motion</li><li>Why it is hard: Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away</li><li>Everyday words: spring, bump, steps, drift, horizon</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-96246" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-558" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#8a5a00" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#8a5a00" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-96246)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-558)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#8a5a00" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 3</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -204,12 +206,12 @@
     <div class="slide-text"><ul><li>Why 1: Predicting pixel colors rewards smooth surfaces rather than exact solid contact and object permanence</li><li>Why 2: When the next move depends on the previous predicted position, a tiny error grows larger at every step</li><li>Why 3: The average of going left and going right goes straight into the obstacle</li><li>Why 4: By the time a late correction arrives, real motion has already carried the arm past recovery</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="4D Latent World Cube + Render-and-Compare + Torque Shield" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-77276" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-91094" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-77276)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-91094)" />
   <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -269,17 +271,17 @@
     <span class="counter">DECK-04 · Slide 4 / 10 · ~3.0 min</span>
   </div>
   <h1 class="slide-title">Why the Modern Fix Works (Direct Cause)</h1>
-  <p class="slide-sub">Keeping a steady 3D map of where solid objects sit</p>
+  <p class="slide-sub">The planner looks ahead while physical safety limits block any unsafe move</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>What changed: Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons</li><li>Direct cause: Straight flow paths cut inference delay from dozens of steps to a handful</li><li>Physical rule: A robot arm guided by a short lookahead and a gentle spring adjusts smoothly on contact</li></ul></div>
+    <div class="slide-text"><ul><li>What changed: Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons</li><li>Direct cause: Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift</li><li>Physical rule: A robot arm with a short lookahead and gentle spring adjusts smoothly on contact</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="4D Latent World Cube + Render-and-Compare + Torque Shield" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-77276" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-91094" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-77276)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-91094)" />
   <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -341,15 +343,15 @@
   <h1 class="slide-title">Academia vs. Industrial Lab vs. Industry Reality</h1>
   <p class="slide-sub">Key gaps across 25 pinned trends in this pillar.</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Receding-Horizon Control with Learned World Models: Exact reachability grids stall past roughly five or six state dimensions</li><li>Generative Diffusion for Multimodal Robot &amp; Media Control: Iterative denoising preserves multi-modal structure that single-pass regression destroys</li><li>Compounding Error &amp; Distribution Shift in Imitation Learning: Recording flawless demonstrations only thickens coverage where the policy already succeeds</li><li>Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: Compact-State prediction eliminates the pixel-reconstruction proxy mismatch</li></ul></div>
+    <div class="slide-text"><ul><li>Receding-Horizon Control with Learned World Models — deploying (feedback or delay, sha256:2dfd4cf2)</li><li>Generative Diffusion for Multimodal Robot &amp; Media Control — inflecting (information, sha256:7cf681d0)</li><li>Compounding Error &amp; Distribution Shift in Imitation Learning — bottlenecked (sample support, sha256:2674bf29)</li><li>Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models — inflecting (incentive or proxy gap, sha256:c16a7220)</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="4D Latent World Cube + Render-and-Compare + Torque Shield" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-77276" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-91094" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-77276)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-91094)" />
   <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -402,7 +404,7 @@
     <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Contrast what math proves with what labs ship and where real companies currently hit walls.</aside>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Gap diagnoses: Receding-Horizon Control with Learned World Models: Exact reachability grids stall past roughly five or six state dimensions, while learned world models break the exact control-invariance assumptions that guarantee a next feasible plan exists, leaving a gap between fast high-dimensional planning and hard safety certificates. | Generative Diffusion for Multimodal Robot &amp; Media Control: Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.</aside>
 </section><section class="slide" data-idx="5">
   <div class="slide-meta">
     <span class="kicker">Repeatable CPU Proof</span>
@@ -430,17 +432,17 @@
     <span class="counter">DECK-04 · Slide 7 / 10 · ~2.5 min</span>
   </div>
   <h1 class="slide-title">World-Action OS — Compliant Embodied Control &amp; 3D World Simulators</h1>
-  <p class="slide-sub">Pairs fast 4-step action plans with force-limiting soft robot joints</p>
+  <p class="slide-sub">Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift</p>
   <div class="slide-grid">
     <div class="slide-text"><ul><li>Studio routes: /labs, /atlas</li><li>UI modules: @mehtama1234/signal-desk-ui/vision, @mehtama1234/signal-desk-ui/three</li><li>Failure avoided: Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="4D Latent World Cube + Render-and-Compare + Torque Shield" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-77276" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-91094" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-77276)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-91094)" />
   <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -493,7 +495,7 @@
     <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Full North Star thesis: Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter lookahead when uncertainty grows so robots and driving simulators avoid crashes and drift.</aside>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Full North Star thesis: Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.</aside>
 </section><section class="slide" data-idx="7">
   <div class="slide-meta">
     <span class="kicker">Exact Boundary · No Analogies</span>
@@ -502,7 +504,7 @@
   <h1 class="slide-title">Where This Rule Holds — and Where It Stops</h1>
   <p class="slide-sub">Direct cause-and-effect scope without metaphors or shortcuts.</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Rule boundary: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack</li><li>Answer-flipping condition: Overly soft impedance cannot hold precision against heavy external loads</li><li>Linked Stress Tests: 4 measured benchmarks</li></ul></div>
+    <div class="slide-text"><ul><li>Rule boundary: Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack</li><li>Answer-flipping condition: Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning</li><li>Linked Stress Tests: 4 measured benchmarks</li></ul></div>
     <div class="slide-visual"><div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
   <div style="background:#261b18;border:1px solid rgba(248,113,113,0.38);border-radius:10px;padding:1rem;color:#f8fafc;">
     <div style="font-size:0.72rem;text-transform:uppercase;color:#fca5a5;font-weight:700;">BEFORE · SURFACE GUESSING</div>
@@ -525,7 +527,7 @@
     <span class="counter">DECK-04 · Slide 9 / 10 · ~2.5 min</span>
   </div>
   <h1 class="slide-title">What Would Prove This Wrong (And What We Do Not Claim)</h1>
-  <p class="slide-sub">If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions</p>
+  <p class="slide-sub">If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind</p>
   <div class="slide-grid">
     <div class="slide-text"><ul><li>Kill gate: K</li><li>Kill gate: i</li><li>Kill gate: l</li><li>Review gate: draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
     <div class="slide-visual"><div style="background:#1c1614;border:1px solid rgba(248,113,113,0.45);border-radius:10px;padding:1.25rem;color:#fde8e8;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
@@ -554,12 +556,12 @@
     <div class="slide-text"><ul><li>Read WP-03: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World</li><li>Inspect all 25 trend packets and 3 pinned papers</li><li>Run Zero-GPU lab `lab04_compliant_flow_mpc` locally in Python</li><li>Complete Human Meaning Review in the Workbench before publishing claims</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-96246" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-558" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#8a5a00" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#8a5a00" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-96246)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-558)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#8a5a00" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 3</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>

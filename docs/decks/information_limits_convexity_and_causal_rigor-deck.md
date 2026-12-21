@@ -23,7 +23,7 @@ review_status: draft_awaiting_meaning_review
 
 ### Plain-English Topic Primer (Zero Background Needed)
 
-Before building a complex AI system, math and statistics set hard floors on what any program can ever learn from a given dataset. This topic studies the minimum bits needed to compress data, exact mathematical proofs that an optimization reached the best possible answer. Also, how hidden causes or noisy sensors twist raw averages. No amount of extra computing power can recover information that was never measured or fix a biased cause-and-effect assumption. Checking these math floors first saves teams from chasing impossible targets.
+Before building a complex AI system, math and statistics set hard floors on what any program can ever learn from a given dataset. This topic studies the minimum bits needed to compress data, exact mathematical proofs that an optimization reached the best possible answer. In addition, how hidden causes or noisy sensors twist raw averages. No amount of extra computing power can recover information that was never measured or fix a biased cause-and-effect assumption. Checking these math floors first saves teams from chasing impossible targets.
 
 **Binding Limits Here:** Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Sample Support Limit (`sample_support`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
@@ -63,10 +63,10 @@ Before building a complex AI system, math and statistics set hard floors on what
 **Maturity:** `deploying` | **Fundamental Limit:** `information` (Information Limit) | **Anchor:** `david-mackay-information-theory-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why is training a language model the exact same problem as building the shortest possible lossless code?
-- **Why It Is Hard:** If a stream is pure uniform random noise with zero repeating structure, no code or model can shrink it below raw length.
+- **When This Answer Flips:** If a stream is pure uniform random noise with zero repeating structure, no code or model can shrink it below raw length.
 - **What Actually Changes:** Information-theoretic analysis unifies BPE tokenization and cross-entropy pretraining as optimal variable-length coding approaching the source entropy floor.
 - **Why the Mechanism Works:** Matching symbol lengths and predicted probabilities to true stream frequencies minimizes both sequence length (quadratic attention cost) and wasted mismatch bits.
-- **Fundamental Limit (`information` — Information Limit):** No lossless representation can compress below true source entropy. Also, every mismatch between model Q and reality P pays a strict non-negative bit penalty.
+- **Fundamental Limit (`information` — Information Limit):** No lossless representation can compress below true source entropy. In addition, every mismatch between model Q and reality P pays a strict non-negative bit penalty.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length. Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
   - *Industrial Lab:* Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
@@ -83,12 +83,12 @@ Before building a complex AI system, math and statistics set hard floors on what
 **Maturity:** `deploying` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Anchor:** `stanford-ee364a-convex-optimization-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** When can an optimizer prove it found the exact best answer on the whole map instead of merely hoping it did not get stuck?
-- **Why It Is Hard:** If the problem has discrete yes-or-no jumps or extra hills, a permanent gap can remain between the best floor and the true answer.
+- **When This Answer Flips:** If the problem has discrete yes-or-no jumps or extra hills, a permanent gap can remain between the best floor and the true answer.
 - **What Actually Changes:** Casting resource, control, and safety subproblems as convex programs pairs fast curvature-aware log-barrier solvers with exact primal-dual optimality certificates.
 - **Why the Mechanism Works:** Every local valley is guaranteed global, KKT complementary slackness identifies exact bottleneck constraints, and the duality gap bounds remaining error to zero.
 - **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** Non-convex heuristics can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition. Also, solve hard constraints in polynomial time via log-barrier paths.
+  - *Academia:* Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition. In addition, solve hard constraints in polynomial time via log-barrier paths.
   - *Industrial Lab:* Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.
   - *Industry:* Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.
   - *Gap Diagnosis:* Deep-learning engineers often default to heuristic non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.
@@ -103,12 +103,12 @@ Before building a complex AI system, math and statistics set hard floors on what
 **Maturity:** `deploying` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Anchor:** `statistical-rethinking-2026-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why can adding more control columns to a study invent fake patterns, and why do tiny groups always top raw rankings?
-- **Why It Is Hard:** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias. And when a group has huge data, blending barely moves it.
+- **When This Answer Flips:** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias. And when a group has huge data, blending barely moves it.
 - **What Actually Changes:** Causal-Bayesian modeling declares the arrow structure (cause-and-effect map) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution.
 - **Why the Mechanism Works:** Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.
 - **Fundamental Limit (`sample_support` — Sample Support Limit):** Observational tables look identical for forks and colliders, and isolated small-group averages are dominated by random luck.
 - **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on. Also, that hierarchical partial pooling cuts small-group MSE dramatically.
+  - *Academia:* Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on. In addition, that hierarchical partial pooling cuts small-group MSE dramatically.
   - *Industrial Lab:* Experimentation, evaluation, and clinical-AI labs adopt explicit cause-and-effect maps before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.
   - *Industry:* Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.
   - *Gap Diagnosis:* Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions.
@@ -123,7 +123,7 @@ Before building a complex AI system, math and statistics set hard floors on what
 **Maturity:** `emerging` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Anchor:** `david-mackay-information-theory-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why do noisy measuring tools shrink real trends toward zero even when you collect millions of readings?
-- **Why It Is Hard:** When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model. Naive slopes stay sharp and richer models earn higher credit.
+- **When This Answer Flips:** When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model. Naive slopes stay sharp and richer models earn higher credit.
 - **What Actually Changes:** Probabilistic model evaluation integrates likelihood over all plausible parameter settings (marginal evidence) and models noisy inputs as measurements of hidden true variables.
 - **Why the Mechanism Works:** Probability conservation automatically penalizes vague overly flexible models, while explicit sensor-error modeling restores slopes flattened by input noise.
 - **Fundamental Limit (`sample_support` — Sample Support Limit):** With finite data, peak-fit scoring overfits. And with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.

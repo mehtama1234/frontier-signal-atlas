@@ -61,15 +61,15 @@ When multiple automated programs bid for ad space, computing time, or shared res
 # Subtopic 1/3: Ad, Attention & Compute Auctions for Automated Bidders
 **Maturity:** `deploying` | **Fundamental Limit:** `incentive_or_proxy_gap` (Incentive or Proxy Gap) | **Anchor:** `mit-game-theory-concepts-research` | `claims_allowed: false`
 
-- **Why It Is a Problem:** Can a seller write simple sale rules so selfish buyers tell the truth about what an item is worth to them. Also, when do those rules break?
-- **Why It Is Hard:** Honesty stops being the safest move as soon as the item has one shared uncertain value, buyers face tight budgets. Alternatively, the platform mixes bids with hidden quality scores.
+- **Why It Is a Problem:** Can a seller write simple sale rules so selfish buyers tell the truth about what an item is worth to them, and when do those rules break?
+- **When This Answer Flips:** Honesty stops being the safest move as soon as the item has one shared uncertain value. Buyers face tight budgets, or the platform mixes bids with hidden quality scores.
 - **What Actually Changes:** Auction designers decouple what a winner pays from the winner's own submitted bid. Charging the runner-up's bid in a Vickrey rule rather than the winner's bid—or add quality scores and thresholds to govern allocation.
 - **Why the Mechanism Works:** In the single-item private-value setting, charging the runner-up's price means a bidder's own number decides only whether they win. Not what they pay conditional on winning, removing the incentive to guess rivals' bids and shade below true value.
-- **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** It directly addresses the incentive_or_proxy_gap between a bidder's private valuation and their reported bid. Meanwhile, proving that any change to the payment rule, value structure, or budget constraint reopens strategic shading.
+- **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** It directly addresses the incentive_or_proxy_gap between a bidder's private valuation and their reported bid. At the same time, proving that any change to the payment rule, value structure, or budget constraint reopens strategic shading.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Academic mechanism design studies how payment rules shape strategic bidding. This shows that single-item private-value second-price rules make truthful bidding weakly dominant while common values, budgets, and multi-slot scoring break simple truthfulness.
-  - *Industrial Lab:* Economics and AI research groups build automated bidding agents and auction simulators to test how learning bidders behave under first-price, second-price. Also, quality-weighted ranking rules with repeated budget constraints.
-  - *Industry:* Digital ad exchanges and cloud spot-compute markets run automated real-time auctions combining bids with quality scores, reserve thresholds. Also, budget pacing, forcing advertisers and workload schedulers to deploy automated bid-shading agents.
+  - *Industrial Lab:* Economics and AI research groups build automated bidding agents and auction simulators to test how learning bidders behave under first-price, second-price. In addition, quality-weighted ranking rules with repeated budget constraints.
+  - *Industry:* Digital ad exchanges and cloud spot-compute markets run automated real-time auctions combining bids with quality scores, reserve thresholds, and budget pacing. This forces advertisers and workload schedulers to deploy automated bid-shading agents.
   - *Gap Diagnosis:* Teams routinely cite textbook second-price truthfulness as if calling a platform an auction guarantees honesty. Yet real ad and compute markets combine quality scores, multiple slots, shared uncertainty, and budgets where automated bidders must shade bids or risk overpaying.
 - **Disproof Test:** If bidders share a common uncertain value (such as an oil lease) or face tight multi-round budgets and quality multipliers. Truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.
 - **SHA-256 Source Pin:** `60cfb440e55e35f324d62411e5bd2bc7d57352991850a920786d4febc44d66d1` (`mit-game-theory-concepts-research` -> `analysis/deep/auctions.json`)
@@ -82,7 +82,7 @@ When multiple automated programs bid for ad space, computing time, or shared res
 **Maturity:** `emerging` | **Fundamental Limit:** `information` (Information Limit) | **Anchor:** `mit-game-theory-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** When can one agent trust what another agent says, and when are free words just empty noise?
-- **Why It Is Hard:** Free talk flips from informative to useless as soon as the speaker's hidden bias grows large enough. That they want to push the listener regardless of the true state.
+- **When This Answer Flips:** Free talk flips from informative to useless as soon as the speaker's hidden bias grows large enough. That they want to push the listener regardless of the true state.
 - **What Actually Changes:** Communication design distinguishes free messages (cheap talk) from observable actions whose cost differs across hidden sender types (costly signaling). Checking whether each type prefers its own message rather than copying another.
 - **Why the Mechanism Works:** Checking differential imitation costs or goal alignment predicts. When a receiver can safely update beliefs from a sender's message and when all sender types will pool on the exact same claim. Saving systems from trusting empty boasts.
 - **Fundamental Limit (`information` — Information Limit):** It hits the fundamental information limit: private facts cannot cross from sender to receiver by mere assertion. Information transfers only when incentives separate honest senders from imitators.
@@ -102,10 +102,10 @@ When multiple automated programs bid for ad space, computing time, or shared res
 **Maturity:** `inflecting` | **Fundamental Limit:** `feedback_or_delay` (Feedback or Delay Limit) | **Anchor:** `mit-game-theory-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** How can repeating the same encounter turn selfish cheaters into steady partners—or into quiet price-fixers—without any signed contract?
-- **Why It Is Hard:** Cooperation flips back to immediate cheating whenever patience drops too low, tomorrow feels too far away, or players cannot tell who broke the rule.
+- **When This Answer Flips:** Cooperation flips back to immediate cheating whenever patience drops too low, tomorrow feels too far away, or players cannot tell who broke the rule.
 - **What Actually Changes:** Agents move from isolated one-shot encounters to infinitely or indefinitely repeated interactions with memory of past moves. This allows contingent strategies (like grim-trigger or Tit-for-Tat) to punish betrayal in later rounds.
 - **Why the Mechanism Works:** Memory plus future interaction turns future rounds into a self-enforcing lever. A short-term gain from cheating today is weighed against the loss of ongoing cooperative returns tomorrow.
-- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It is governed by the feedback_or_delay limit. Punishment arrives only in future rounds. As a result, cooperation or collusion holds only when agents discount future feedback slowly enough. Also, observe deviations clearly enough for the delayed penalty to outweigh today's temptation.
+- **Fundamental Limit (`feedback_or_delay` — Feedback or Delay Limit):** It is governed by the feedback_or_delay limit. Punishment arrives only in future rounds. As a result, cooperation or collusion holds only when agents discount future feedback slowly enough. It also observe deviations clearly enough for the delayed penalty to outweigh today's temptation.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Repeated-game theory (the Folk Theorem) proves that when players value future rounds enough and can monitor past actions, credible punishment threats can sustain a wide set of outcomes. From mutual cooperation to tacit price collusion—without naming which one will emerge.
   - *Industrial Lab:* Multi-agent RL and economic AI labs test autonomous pricing and trading agents in repeated environments. Observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.

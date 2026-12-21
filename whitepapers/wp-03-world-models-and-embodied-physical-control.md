@@ -42,7 +42,7 @@ A stiff arm turns a tiny position mismatch into a huge crash force, while a soft
 - **What Changed:** Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons.
 - **Why It Helps (Direct Cause):** Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.
 - **Why That Matters:** It respects the feedback_or_delay limit where delay, stiffness, and compounding step-by-step prediction error destabilize closed-loop physical action. (`feedback_or_delay`)
-- **Direct Physical Reality:** A robot arm guided by a short lookahead and a gentle spring adjusts smoothly on contact, whereas a stiff arm locked to a 25-step forecast slams into the fixture when sensors shift by one millimeter.
+- **Direct Physical Reality:** A robot arm with a short lookahead and gentle spring adjusts smoothly on contact; a stiff arm locked to long forecasts jams on millimeter error.
 - **Disproof Test (What Would Prove This Wrong):** If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.
 
 ## 5. Exact Scope & Where This Rule Stops (No Analogies)
@@ -89,5 +89,5 @@ A stiff arm turns a tiny position mismatch into a huge crash force, while a soft
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
-| `mml/world-models-and-embodied-physical-control.json` | `1144701f0c35a889` | `complete_source_read` |
+| `mml/world-models-and-embodied-physical-control.json` | `37219f81cd7549ea` | `complete_source_read` |
 | `research/deep-surveys/world-models-and-embodied-physical-control.md` | `19360e50a5c3691e` | `complete_source_read` |

@@ -33,11 +33,13 @@
     .progress { height:4px; background:#3b2e28; width:100%; }
     .progress-fill { height:100%; background:var(--accent); width:0%; transition:width 0.2s ease; }
     @media print {
-      body { background:#fff; color:#111; }
+      @page { size: 13.333in 7.5in; margin: 0; }
+      body { background:#faf6f0; color:#261e1a; }
       .deck-bar, .grid-drawer, .progress { display:none !important; }
       .stage-wrap { max-width:none; margin:0; padding:0; }
-      .slide { display:flex !important; page-break-after:always; border-radius:0; min-height:92vh; box-shadow:none; }
-      .speaker-notes { display:block !important; }
+      .slide { display:flex !important; page-break-after:always; break-after:page; border-radius:0; height:7.5in; min-height:7.5in; max-height:7.5in; padding:1.45rem 2.1rem 1.05rem; overflow:hidden; box-shadow:none; border:none; }
+      .slide:last-child { page-break-after:auto; break-after:auto; }
+      .speaker-notes { display:block !important; font-size:0.8rem; padding:0.55rem 0.85rem; margin-top:0.55rem; }
     }
   </style>
 </head>
@@ -66,12 +68,12 @@
     <div class="slide-text"><ul><li>Hard Limit: Sample Support</li><li>Covers 3 frontier topics &amp; 10 evidence-pinned trends</li><li>Verified by CPU lab `lab06_equivariant_wetlab_funnel` &amp; 2 pinned papers</li><li>All claims remain draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Symmetry Shield + Equivariant Manifold + Disproof Lab" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-35889" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-1559" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#5f416d" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#5f416d" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-35889)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-1559)" />
   <rect x="16" y="12" width="194" height="21" rx="10.5" fill="#efe7dc" stroke="#5f416d" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="113.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · SAMPLE SUPPORT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -133,15 +135,15 @@
   <h1 class="slide-title">Why This Is a Real Problem Today</h1>
   <p class="slide-sub">Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Problem: Standard AI programs treat a rotated molecule</li><li>Why it is hard: Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions</li><li>Everyday words: shape, turn, law, failed, furnace</li></ul></div>
+    <div class="slide-text"><ul><li>Problem: Real lab experiments cost too much to measure millions of cases for every angle and temperature</li><li>Why it is hard: Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions</li><li>Everyday words: shape, turn, law, failed, furnace</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Sample Support Wall — Confidence Breaks Beyond Observed Data" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-84568" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-48470" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#5f416d" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#5f416d" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-84568)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-48470)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#5f416d" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 4</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -202,12 +204,12 @@
     <div class="slide-text"><ul><li>Why 1: They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts</li><li>Why 2: Possible combinations of atoms and conditions grow explosively while real lab tests take time and money</li><li>Why 3: Tiny violations of energy or mass conservation add up every step until the numbers explode</li><li>Why 4: One real measurement automatically teaches the program every rotated or shifted version of the same object</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Symmetry Shield + Equivariant Manifold + Disproof Lab" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-35889" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-1559" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#5f416d" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#5f416d" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-35889)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-1559)" />
   <rect x="16" y="12" width="194" height="21" rx="10.5" fill="#efe7dc" stroke="#5f416d" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="113.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · SAMPLE SUPPORT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -269,15 +271,15 @@
   <h1 class="slide-title">Why the Modern Fix Works (Direct Cause)</h1>
   <p class="slide-sub">Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program&#x27;s structure restricts answers to physically valid ones</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>What changed: Scientific AI pipelines build rotation rules</li><li>Direct cause: Built-in symmetry rules collapse all rotated copies of a problem into one shared family</li><li>Physical rule: Because physical laws stay the same when a molecule rotates</li></ul></div>
+    <div class="slide-text"><ul><li>What changed: Scientific AI pipelines build rotation rules, shape-conservation rules, and failed lab outcomes directly into model structure and experiment filters</li><li>Direct cause: Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space</li><li>Physical rule: Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Symmetry Shield + Equivariant Manifold + Disproof Lab" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-35889" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-1559" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#5f416d" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#5f416d" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-35889)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-1559)" />
   <rect x="16" y="12" width="194" height="21" rx="10.5" fill="#efe7dc" stroke="#5f416d" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="113.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · SAMPLE SUPPORT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -339,15 +341,15 @@
   <h1 class="slide-title">Academia vs. Industrial Lab vs. Industry Reality</h1>
   <p class="slide-sub">Key gaps across 10 pinned trends in this pillar.</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Long-Context Attention &amp; Hardware Memory-Movement Walls: Direct all-to-all links solved sequential fading and enabled parallel training</li><li>Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains</li><li>Operator Lifting &amp; State-Space Linearization of Nonlinear Systems: The exact linear operator lives in an infinite-dimensional function space</li><li>Sparse Symbolic &amp; Equation Discovery from Noisy Measurements: Clean simulated runs like the Lorenz system recover exact equations</li></ul></div>
+    <div class="slide-text"><ul><li>Long-Context Attention &amp; Hardware Memory-Movement Walls — deploying (waiting or movement, sha256:715a9984)</li><li>Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields — inflecting (sample support, sha256:805b4054)</li><li>Operator Lifting &amp; State-Space Linearization of Nonlinear Systems — emerging (boundary constraint, sha256:cc62eb7e)</li><li>Sparse Symbolic &amp; Equation Discovery from Noisy Measurements — deploying (information, sha256:ab981467)</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Symmetry Shield + Equivariant Manifold + Disproof Lab" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-35889" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-1559" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#5f416d" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#5f416d" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-35889)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-1559)" />
   <rect x="16" y="12" width="194" height="21" rx="10.5" fill="#efe7dc" stroke="#5f416d" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="113.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · SAMPLE SUPPORT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -400,7 +402,7 @@
     <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Contrast what math proves with what labs ship and where real companies currently hit walls.</aside>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Gap diagnoses: Long-Context Attention &amp; Hardware Memory-Movement Walls: Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck. | Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.</aside>
 </section><section class="slide" data-idx="5">
   <div class="slide-meta">
     <span class="kicker">Repeatable CPU Proof</span>
@@ -428,17 +430,17 @@
     <span class="counter">DECK-05 · Slide 7 / 10 · ~2.5 min</span>
   </div>
   <h1 class="slide-title">Autonomous Science OS — Symmetry-Guided Discovery &amp; Wet-Lab Funnels</h1>
-  <p class="slide-sub">Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials</p>
+  <p class="slide-sub">Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield &gt;2x realized hits</p>
   <div class="slide-grid">
     <div class="slide-text"><ul><li>Studio routes: /labs, /evidence</li><li>UI modules: @mehtama1234/signal-desk-ui/boards, @mehtama1234/signal-desk-ui/charts</li><li>Failure avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Symmetry Shield + Equivariant Manifold + Disproof Lab" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-35889" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-1559" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#5f416d" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#5f416d" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-35889)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-1559)" />
   <rect x="16" y="12" width="194" height="21" rx="10.5" fill="#efe7dc" stroke="#5f416d" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="113.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · SAMPLE SUPPORT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -491,7 +493,7 @@
     <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Full North Star thesis: Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials.</aside>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Full North Star thesis: Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield &gt;2x realized hits.</aside>
 </section><section class="slide" data-idx="7">
   <div class="slide-meta">
     <span class="kicker">Exact Boundary · No Analogies</span>
@@ -500,7 +502,7 @@
   <h1 class="slide-title">Where This Rule Holds — and Where It Stops</h1>
   <p class="slide-sub">Direct cause-and-effect scope without metaphors or shortcuts.</p>
   <div class="slide-grid">
-    <div class="slide-text"><ul><li>Rule boundary: Exact symmetries can break in real hardware or biology when gravity</li><li>Answer-flipping condition: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden</li><li>Linked Stress Tests: 4 measured benchmarks</li></ul></div>
+    <div class="slide-text"><ul><li>Rule boundary: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction</li><li>Answer-flipping condition: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent</li><li>Linked Stress Tests: 4 measured benchmarks</li></ul></div>
     <div class="slide-visual"><div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
   <div style="background:#261b18;border:1px solid rgba(248,113,113,0.38);border-radius:10px;padding:1rem;color:#f8fafc;">
     <div style="font-size:0.72rem;text-transform:uppercase;color:#fca5a5;font-weight:700;">BEFORE · SURFACE GUESSING</div>
@@ -523,7 +525,7 @@
     <span class="counter">DECK-05 · Slide 9 / 10 · ~2.5 min</span>
   </div>
   <h1 class="slide-title">What Would Prove This Wrong (And What We Do Not Claim)</h1>
-  <p class="slide-sub">If unconstrained models trained only on positive hits match symmetry-guided</p>
+  <p class="slide-sub">If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind</p>
   <div class="slide-grid">
     <div class="slide-text"><ul><li>Kill gate: K</li><li>Kill gate: i</li><li>Kill gate: l</li><li>Review gate: draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
     <div class="slide-visual"><div style="background:#1c1614;border:1px solid rgba(248,113,113,0.45);border-radius:10px;padding:1.25rem;color:#fde8e8;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
@@ -552,12 +554,12 @@
     <div class="slide-text"><ul><li>Read WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data</li><li>Inspect all 10 trend packets and 2 pinned papers</li><li>Run Zero-GPU lab `lab06_equivariant_wetlab_funnel` locally in Python</li><li>Complete Human Meaning Review in the Workbench before publishing claims</li></ul></div>
     <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Sample Support Wall — Confidence Breaks Beyond Observed Data" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-84568" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-48470" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#5f416d" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#5f416d" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-84568)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-48470)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#5f416d" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 4</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>

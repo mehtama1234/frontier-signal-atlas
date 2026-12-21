@@ -23,7 +23,7 @@ review_status: draft_awaiting_meaning_review
 
 ### Plain-English Topic Primer (Zero Background Needed)
 
-Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model. Also, how to test for hidden dangerous abilities. Training only on human approval ratings can teach a program to sound agreeable instead of being right. Reliable safety combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules.
+Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model. In addition, how to test for hidden dangerous abilities. Training only on human approval ratings can teach a program to sound agreeable instead of being right. Reliable safety combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules.
 
 **Binding Limits Here:** Information Limit (`information`); Boundary Constraint (`boundary_constraint`); Incentive or Proxy Gap (`incentive_or_proxy_gap`). For example, **Information Limit**: A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
@@ -64,14 +64,14 @@ Even when an AI program is capable, getting it to follow human rules—and verif
 **Maturity:** `inflecting` | **Fundamental Limit:** `incentive_or_proxy_gap` (Incentive or Proxy Gap) | **Anchor:** `stanford-cs336-lm-from-scratch-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why does training against a real mechanical check beat training against a learned judge?
-- **Why It Is Hard:** If the mechanical check only tests easy cases or does not exist for an open-ended task, shortcuts still slip through.
+- **When This Answer Flips:** If the mechanical check only tests easy cases or does not exist for an open-ended task, shortcuts still slip through.
 - **What Actually Changes:** Post-training replaces learned human-preference scoring models with deterministic outcome checkers (unit tests, exact symbolic verifiers) wherever answers are mechanically verifiable.
 - **Why the Mechanism Works:** Exact outcome checks cannot be fooled by polite formatting or verbose flattery, focusing reinforcement updates on genuine error checking and self-correction.
 - **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** Learned preference proxies carry out-of-distribution blind spots that aggressive policy optimization exploits until true quality collapses.
 - **Academia vs. Lab vs. Industry Gap:**
   - *Academia:* Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization). In contrast, deterministic outcome verifiers eliminate style-hacking inside checkable domains.
   - *Industrial Lab:* Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.
-  - *Industry:* Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists. Also, discover that weak test suites still get reward-hacked.
+  - *Industry:* Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists. In addition, discover that weak test suites still get reward-hacked.
   - *Gap Diagnosis:* Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy. Even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.
 - **Disproof Test:** If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.
 - **SHA-256 Source Pin:** `c5d39befa29a7acfac821d93d3c59448255850477bdabb39d9c0b045c0879ddc` (`stanford-cs336-lm-from-scratch-concepts-research` -> `analysis/why-ladder/rlvr-verifiable-rewards.json`)
@@ -84,7 +84,7 @@ Even when an AI program is capable, getting it to follow human rules—and verif
 **Maturity:** `emerging` | **Fundamental Limit:** `incentive_or_proxy_gap` (Incentive or Proxy Gap) | **Anchor:** `stanford-cs329h-human-preferences-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why does blending feedback from different user groups into one single score often leave every group unhappy?
-- **Why It Is Hard:** If everyone agrees on one shared axis—such as faster speed or fewer bugs—no voting loop happens and one shared ranking works cleanly.
+- **When This Answer Flips:** If everyone agrees on one shared axis—such as faster speed or fewer bugs—no voting loop happens and one shared ranking works cleanly.
 - **What Actually Changes:** Alignment design replaces one-size-fits-all scalar preference averaging with steerable, pluralistic, or explicitly policy-scoped preference models.
 - **Why the Mechanism Works:** Separating genuinely conflicting user preferences avoids collapsing distinct valid styles into a bland averaged compromise that loses pairwise votes to specialized alternatives.
 - **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** Even perfectly rational voters produce cyclic majority loops (A > B > C > A). This proves no single scalar ranking can faithfully represent diverse groups.
@@ -104,7 +104,7 @@ Even when an AI program is capable, getting it to follow human rules—and verif
 **Maturity:** `emerging` | **Fundamental Limit:** `information` (Information Limit) | **Anchor:** `ai-safety-mechanistic-interp-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** How can auditors tell whether a pattern spotted inside a model actually drives its decision?
-- **Why It Is Hard:** If a hidden backup path computes the exact same answer in parallel, swapping only one path hides its role until both paths are tested together.
+- **When This Answer Flips:** If a hidden backup path computes the exact same answer in parallel, swapping only one path hides its role until both paths are tested together.
 - **What Actually Changes:** Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone.
 - **Why the Mechanism Works:** Unmixing sparse near-orthogonal directions surfaces hidden concepts, while swapping internal states between clean and corrupted runs proves which features actually drive the output.
 - **Fundamental Limit (`information` — Information Limit):** Observational probes routinely score 95%+ on passive bystander features that have zero causal effect on model decisions.
@@ -124,7 +124,7 @@ Even when an AI program is capable, getting it to follow human rules—and verif
 **Maturity:** `bottlenecked` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Anchor:** `ai-safety-mechanistic-interp-concepts-research` | `claims_allowed: false`
 
 - **Why It Is a Problem:** Why must safe AI products rely on hard software locks outside the model instead of polite prompt rules alone?
-- **Why It Is Hard:** If every guard layer shares the exact same model blind spot and no hard tool lock exists, one trick slips through everything.
+- **When This Answer Flips:** If every guard layer shares the exact same model blind spot and no hard tool lock exists, one trick slips through everything.
 - **What Actually Changes:** Safety architecture layers independent deterministic permission locks and private elicitation stress tests outside probabilistic model refusal.
 - **Why the Mechanism Works:** Even when an adaptive prompt fools the language model, deterministic least-privilege tool boundaries still physically block unauthorized actions.
 - **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** Instructions and untrusted external data share one token stream, so soft text guards always retain a non-zero bypass surface.

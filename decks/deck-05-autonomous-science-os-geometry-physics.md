@@ -22,7 +22,7 @@
 
 **Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?**
 
-- Problem: Standard AI programs treat a rotated molecule
+- Problem: Real lab experiments cost too much to measure millions of cases for every angle and temperature
 - Why it is hard: Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions
 - Everyday words: shape, turn, law, failed, furnace
 
@@ -47,9 +47,9 @@
 
 **Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones**
 
-- What changed: Scientific AI pipelines build rotation rules
-- Direct cause: Built-in symmetry rules collapse all rotated copies of a problem into one shared family
-- Physical rule: Because physical laws stay the same when a molecule rotates
+- What changed: Scientific AI pipelines build rotation rules, shape-conservation rules, and failed lab outcomes directly into model structure and experiment filters
+- Direct cause: Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space
+- Physical rule: Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement
 
 > **Speaker Notes:** Walk left-to-right across the 2.5D plate. Full mechanism: Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality.
 
@@ -59,12 +59,12 @@
 
 **Key gaps across 10 pinned trends in this pillar.**
 
-- Long-Context Attention & Hardware Memory-Movement Walls: Direct all-to-all links solved sequential fading and enabled parallel training
-- Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains
-- Operator Lifting & State-Space Linearization of Nonlinear Systems: The exact linear operator lives in an infinite-dimensional function space
-- Sparse Symbolic & Equation Discovery from Noisy Measurements: Clean simulated runs like the Lorenz system recover exact equations
+- Long-Context Attention & Hardware Memory-Movement Walls — deploying (waiting or movement, sha256:715a9984)
+- Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields — inflecting (sample support, sha256:805b4054)
+- Operator Lifting & State-Space Linearization of Nonlinear Systems — emerging (boundary constraint, sha256:cc62eb7e)
+- Sparse Symbolic & Equation Discovery from Noisy Measurements — deploying (information, sha256:ab981467)
 
-> **Speaker Notes:** Contrast what math proves with what labs ship and where real companies currently hit walls.
+> **Speaker Notes:** Gap diagnoses: Long-Context Attention & Hardware Memory-Movement Walls: Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck. | Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.
 
 ---
 ## Slide 6: Measured Verification: lab06_equivariant_wetlab_funnel
@@ -82,13 +82,13 @@
 ## Slide 7: Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels
 *Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:geometry-invariants-and-scientific-discovery`*
 
-**Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials**
+**Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits**
 
 - Studio routes: /labs, /evidence
 - UI modules: @mehtama1234/signal-desk-ui/boards, @mehtama1234/signal-desk-ui/charts
 - Failure avoided: Training discovery models only on published positive hits while discarding failed bench/furnace outcomes
 
-> **Speaker Notes:** Full North Star thesis: Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials.
+> **Speaker Notes:** Full North Star thesis: Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.
 
 ---
 ## Slide 8: Where This Rule Holds — and Where It Stops
@@ -96,8 +96,8 @@
 
 **Direct cause-and-effect scope without metaphors or shortcuts.**
 
-- Rule boundary: Exact symmetries can break in real hardware or biology when gravity
-- Answer-flipping condition: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden
+- Rule boundary: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction
+- Answer-flipping condition: Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent
 - Linked Stress Tests: 4 measured benchmarks
 
 > **Speaker Notes:** Full boundary: Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.
@@ -106,7 +106,7 @@
 ## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)
 *Disproof Test & Kill Gates · ~2.5 min · Layout: `does_not_show` · Visual: `does_not_show:geometry-invariants-and-scientific-discovery`*
 
-**If unconstrained models trained only on positive hits match symmetry-guided**
+**If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind**
 
 - Kill gate: K
 - Kill gate: i

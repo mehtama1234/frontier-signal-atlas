@@ -364,18 +364,23 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
     }
 
 
-def _first_sentence(text: str, max_words: int = 20) -> str:
-    """Return a crisp, complete slide-ready sentence without mid-word ellipsis truncation."""
-    s = (text or "").strip().split(". ")[0].strip().rstrip(".")
-    words = s.split()
-    if len(words) <= max_words:
-        return s
-    # Prefer cutting cleanly at a natural clause boundary (comma, semicolon, em-dash)
-    for sep in ("—", ";", ","):
-        head = s.split(sep)[0].strip()
-        if 6 <= len(head.split()) <= max_words:
-            return head
-    return " ".join(words[:max_words])
+def _first_sentence(text: str, max_words: int = 24) -> str:
+    """Return a grammatically complete sentence without ever cutting mid-phrase."""
+    parts = [p.strip().rstrip(".") for p in (text or "").replace("\n", " ").split(". ") if p.strip()]
+    if not parts:
+        return ""
+    # Prefer the first complete sentence that fits within max_words; else pick the shortest complete sentence
+    for p in parts:
+        if len(p.split()) <= max_words:
+            return p
+    shortest = min(parts, key=lambda p: len(p.split()))
+    # Only split at an em-dash or semicolon clause boundary if still long — never mid-phrase
+    for sep in ("—", ";"):
+        if sep in shortest:
+            head = shortest.split(sep)[0].strip()
+            if 6 <= len(head.split()) <= max_words:
+                return head
+    return shortest
 
 
 def build_track_deck(
@@ -455,11 +460,12 @@ def build_track_deck(
             "title": "Academia vs. Industrial Lab vs. Industry Reality",
             "subtitle": f"Key gaps across {len(trends)} pinned trends in this pillar.",
             "bullets": [
-                f"{t['title']}: {_first_sentence(t['gap_diagnosis'], 15)}" for t in top_trends
+                f"{t['title']} — {t['maturity']} ({t['fundamental_limit'].replace('_', ' ')}, sha256:{t['source_sha256'][:8]})"
+                for t in top_trends
             ],
             "visual": {"kind": "three_lens", "key": cfg["pillar_slug"]},
             "timing_min": 3.0,
-            "speaker_notes": "Contrast what math proves with what labs ship and where real companies currently hit walls.",
+            "speaker_notes": "Gap diagnoses: " + " | ".join(f"{t['title']}: {t['gap_diagnosis']}" for t in top_trends[:2]),
         },
         {
             "number": 6,

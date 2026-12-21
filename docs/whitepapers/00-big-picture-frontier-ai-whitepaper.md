@@ -5,7 +5,7 @@
 > **Pinned Sources (SHA-256 digital file fingerprints):**
 > - `platform/frontend/src/data/frontier-landscape.json`: `22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`
 > - `platform/frontend/src/data/course-constellation.json`: `fa85d27c33da33fa12be9e10d08ad9302c8944c21828b8ab27ae3e9c97ca4188`
-> - `data/vision-map.json`: `80e1365974a1fe6092b136e8ae0c6efc7a3d1f898f68840b3a8fdffd547b66ae`
+> - `data/vision-map.json`: `861cd2ff300accf9b815ba1efd73717f381ae791f0c8d59f59d9e09d4580ee1f`
 
 ## Start Here: Zero-Background Primer
 

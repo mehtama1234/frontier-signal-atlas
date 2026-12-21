@@ -54,7 +54,7 @@
     "why_it_helps": "Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.",
     "why_that_matters": "It respects the feedback_or_delay limit where delay, stiffness, and compounding step-by-step prediction error destabilize closed-loop physical action.",
     "fundamental_limit": "feedback_or_delay",
-    "simple_picture": "A robot arm guided by a short lookahead and a gentle spring adjusts smoothly on contact, whereas a stiff arm locked to a 25-step forecast slams into the fixture when sensors shift by one millimeter.",
+    "simple_picture": "A robot arm with a short lookahead and gentle spring adjusts smoothly on contact; a stiff arm locked to long forecasts jams on millimeter error.",
     "disproof_test": "If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind."
   },
   "familiar_situation": "Inserting a house key into a lock by feeling gentle resistance with your wrist instead of ramming it straight with a locked arm.",
@@ -498,7 +498,7 @@
   "sources": [
     {
       "path": "mml/world-models-and-embodied-physical-control.json",
-      "sha256": "1144701f0c35a88908333746a97be5155821d196a9d781b94fcee86d7c4930df",
+      "sha256": "37219f81cd7549ea321561468fb46934fa3c31e3ed76ad791ea3c51131392f8c",
       "inspection_scope": "complete_source_read"
     },
     {

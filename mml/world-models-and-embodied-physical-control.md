@@ -11,7 +11,7 @@ A stiff arm turns a tiny position mismatch into a huge crash force, while a soft
 1. **What changed:** Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons.
 2. **Why it helps:** Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.
 3. **Why that matters:** It respects the feedback_or_delay limit where delay, stiffness, and compounding step-by-step prediction error destabilize closed-loop physical action.
-4. **Simple picture:** A robot arm guided by a short lookahead and a gentle spring adjusts smoothly on contact, whereas a stiff arm locked to a 25-step forecast slams into the fixture when sensors shift by one millimeter.
+4. **Simple picture:** A robot arm with a short lookahead and gentle spring adjusts smoothly on contact; a stiff arm locked to long forecasts jams on millimeter error.
 5. **What would disprove it:** If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.
 
 ## Layer 2 — Familiar Example, Break Point & Transfer Check

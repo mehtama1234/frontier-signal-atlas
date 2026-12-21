@@ -167,7 +167,7 @@
     },
     {
       "id": "fabric-os",
-      "name": "FabricOS \u2014 Memory-First Serving & Majority-Vote Shared State",
+      "name": "FabricOS \u2014 Roofline-Native Serving, KV Fabric & Quorum State",
       "category": "Core Platform OS",
       "charter_docs": [
         "vision/00-PLATFORM-VISION.md",
@@ -188,7 +188,7 @@
         "waiting_or_movement",
         "information"
       ],
-      "thesis": "Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions.",
+      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
       "anti_patterns": [
         "Buying faster math chips while single-user text generation stays stuck waiting on off-chip memory speed.",
         "Retrying failed external tool calls without one-time majority-vote receipts."
@@ -507,7 +507,7 @@
         "feedback_or_delay",
         "boundary_constraint"
       ],
-      "thesis": "Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter lookahead when uncertainty grows so robots and driving simulators avoid crashes and drift.",
+      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
       "anti_patterns": [
         "Running 50-step curved diffusion with rigid high-gain stiffness in contact-rich manipulation.",
         "Planning fixed long horizons (H=25) with uncalibrated world models that diverge quadratically."
@@ -633,7 +633,7 @@
         "sample_support",
         "information"
       ],
-      "thesis": "Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials.",
+      "thesis": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.",
       "anti_patterns": [
         "Training discovery models only on published positive hits while discarding failed bench/furnace outcomes.",
         "Ignoring SE(3) symmetry and topological conservation when discovering equations from noisy trajectories."

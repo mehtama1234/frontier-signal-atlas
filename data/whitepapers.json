@@ -103,7 +103,7 @@
           "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
           "fundamental_limit": "waiting_or_movement",
           "trend_count": 16,
-          "north_star_name": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
+          "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
           "lab_takeaway": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation."
         },
         {
@@ -179,12 +179,12 @@
         },
         {
           "id": "fabric-os",
-          "name": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
+          "name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
           "binding_limits": [
             "waiting_or_movement",
             "information"
           ],
-          "thesis": "Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions.",
+          "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
           "studio_routes": [
             "/fabric",
             "/labs",
@@ -212,7 +212,7 @@
             "feedback_or_delay",
             "boundary_constraint"
           ],
-          "thesis": "Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter lookahead when uncertainty grows so robots and driving simulators avoid crashes and drift.",
+          "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
           "studio_routes": [
             "/labs",
             "/atlas"
@@ -225,7 +225,7 @@
             "sample_support",
             "information"
           ],
-          "thesis": "Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials.",
+          "thesis": "Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield >2x realized hits.",
           "studio_routes": [
             "/labs",
             "/evidence"
@@ -240,7 +240,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "80e1365974a1fe6092b136e8ae0c6efc7a3d1f898f68840b3a8fdffd547b66ae",
+          "sha256": "861cd2ff300accf9b815ba1efd73717f381ae791f0c8d59f59d9e09d4580ee1f",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -519,7 +519,7 @@
       "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
       "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 16 Pinned Trends",
       "north_star_id": "fabric-os",
-      "north_star_name": "FabricOS — Memory-First Serving & Majority-Vote Shared State",
+      "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "fundamental_limit": "waiting_or_movement",
       "review_status": "draft_awaiting_meaning_review",
       "claims_allowed": false,
@@ -937,7 +937,7 @@
         "why_it_helps": "Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.",
         "why_that_matters": "It respects the feedback_or_delay limit where delay, stiffness, and compounding step-by-step prediction error destabilize closed-loop physical action.",
         "fundamental_limit": "feedback_or_delay",
-        "simple_picture": "A robot arm guided by a short lookahead and a gentle spring adjusts smoothly on contact, whereas a stiff arm locked to a 25-step forecast slams into the fixture when sensors shift by one millimeter.",
+        "simple_picture": "A robot arm with a short lookahead and gentle spring adjusts smoothly on contact; a stiff arm locked to long forecasts jams on millimeter error.",
         "disproof_test": "If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind."
       },
       "familiar_situation": "Inserting a house key into a lock by feeling gentle resistance with your wrist instead of ramming it straight with a locked arm.",
@@ -1381,7 +1381,7 @@
       "sources": [
         {
           "path": "mml/world-models-and-embodied-physical-control.json",
-          "sha256": "1144701f0c35a88908333746a97be5155821d196a9d781b94fcee86d7c4930df",
+          "sha256": "37219f81cd7549ea321561468fb46934fa3c31e3ed76ad791ea3c51131392f8c",
           "inspection_scope": "complete_source_read"
         },
         {

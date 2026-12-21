@@ -50,9 +50,9 @@
   <div class="chips" style="margin-top:0.75rem"><a class="chip" href="trends/rlvr-verifiable-reasoning.html">Verifiable-Reward RL for Reasoning Models</a><a class="chip" href="trends/test-time-search-coverage.html">Repeated Sampling &amp; Test-Time Search Scaling</a><a class="chip" href="trends/verifier-proxy-hacking.html">Verifier Selection Gaps &amp; Reward Hacking</a><a class="chip" href="trends/inference-aware-and-test-time-scaling-laws.html">Inference-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</a><a class="chip" href="trends/recursive-self-improvement-mfl-pivot-gap.html">Recursive Self-Improvement &amp; the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)</a><a class="chip" href="trends/verifier-filtered-synthetic-data-vs-collapse.html">Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse</a><a class="chip" href="trends/continual-learning-and-episodic-agent-memory.html">Continual Learning, Test-Time Training &amp; Episodic Agent Memory</a><a class="chip" href="trends/preference-data-drift-and-data-provenance.html">Preference-Data Drift, Sycophancy &amp; Enterprise Data Provenance</a><a class="chip" href="trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, KL Mismatch &amp; Subword Token Compression</a><a class="chip" href="trends/convex-duality-certificates-and-interior-point.html">Convex Duality Certificates, KKT Slackness &amp; Log-Barrier Paths</a></div>
 </section><section class="panel vision-card" id="fabric-os" data-vns="fabric-os">
   <p class="eyebrow">Core Platform OS · 3 themes · 20 trends · 6 papers · 4 PROCEED / 0 WATCH bets</p>
-  <h2>FabricOS — Memory-First Serving &amp; Majority-Vote Shared State</h2>
+  <h2>FabricOS — Roofline-Native Serving, KV Fabric &amp; Quorum State</h2>
   <div class="chips" style="margin-bottom:0.75rem"><span class="chip limit">Waiting / Movement</span><span class="chip limit">Information</span><span class="chip"><code>/fabric</code></span><span class="chip"><code>/labs</code></span><span class="chip"><code>/operations</code></span></div>
-  <p><strong>North-Star Thesis:</strong> Splits reading a whole prompt from writing one word at a time, reuses shared prompt memory across users, stores numbers in smaller formats, and logs every action once across a majority of servers so systems stay fast without duplicating actions.</p>
+  <p><strong>North-Star Thesis:</strong> Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.</p>
   <div class="grid" style="margin:0.85rem 0">
     <div class="card">
       <h3>Composable UI &amp; Charters</h3>
@@ -116,7 +116,7 @@
   <p class="eyebrow">Domain Vertical North Star · 4 themes · 18 trends · 3 papers · 5 PROCEED / 0 WATCH bets</p>
   <h2>World-Action OS — Compliant Embodied Control &amp; 3D World Simulators</h2>
   <div class="chips" style="margin-bottom:0.75rem"><span class="chip limit">Feedback / Delay</span><span class="chip limit">Boundary Constraint</span><span class="chip"><code>/labs</code></span><span class="chip"><code>/atlas</code></span></div>
-  <p><strong>North-Star Thesis:</strong> Pairs fast 4-step action plans with force-limiting soft robot joints, steady 3D object maps, and shorter lookahead when uncertainty grows so robots and driving simulators avoid crashes and drift.</p>
+  <p><strong>North-Star Thesis:</strong> Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.</p>
   <div class="grid" style="margin:0.85rem 0">
     <div class="card">
       <h3>Composable UI &amp; Charters</h3>
@@ -148,7 +148,7 @@
   <p class="eyebrow">Domain Vertical North Star · 3 themes · 10 trends · 2 papers · 4 PROCEED / 0 WATCH bets</p>
   <h2>Autonomous Science OS — Symmetry-Guided Discovery &amp; Wet-Lab Funnels</h2>
   <div class="chips" style="margin-bottom:0.75rem"><span class="chip limit">Sample Support</span><span class="chip limit">Information</span><span class="chip"><code>/labs</code></span><span class="chip"><code>/evidence</code></span></div>
-  <p><strong>North-Star Thesis:</strong> Builds rotation rules, energy-conservation checks, and failed lab-run logs directly into discovery programs so limited physical lab budgets find far more working materials.</p>
+  <p><strong>North-Star Thesis:</strong> Embeds rotational equivariance, topological invariants, and negative wet-lab failure logging into active discovery funnels so sparse physical furnace and assay budgets yield &gt;2x realized hits.</p>
   <div class="grid" style="margin:0.85rem 0">
     <div class="card">
       <h3>Composable UI &amp; Charters</h3>
